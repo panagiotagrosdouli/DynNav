@@ -72,6 +72,33 @@ jobs:
           --smoke
           --out-dir results/ci_benchmarks
 
+      - name: Validate synthetic benchmark outputs
+        if: matrix.python-version == '3.12'
+        run: |
+          python - <<'PY'
+          import csv
+          from pathlib import Path
+
+          path = Path("results/ci_benchmarks/metrics/benchmark_summary.csv")
+          assert path.is_file(), f"Missing benchmark summary: {path}"
+          with path.open(newline="", encoding="utf-8") as stream:
+              rows = list(csv.DictReader(stream))
+          assert rows, "Benchmark produced zero rows"
+          assert Path("results/ci_benchmarks/reports/benchmark_report.md").is_file()
+          print(f"Validated {len(rows)} benchmark summary rows")
+          PY
+
+      - name: Archive synthetic reproducibility evidence
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dynnav-synthetic-benchmarks
+          path: |
+            results/ci_benchmarks/metrics/benchmark_summary.csv
+            results/ci_benchmarks/reports/benchmark_report.md
+          if-no-files-found: error
+          retention-days: 14
+
   ros2-jazzy:
     name: ROS 2 Jazzy / Nav2 plugin
     runs-on: ubuntu-24.04
