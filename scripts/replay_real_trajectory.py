@@ -85,7 +85,7 @@ def replay(map_yaml: Path, poses_path: Path, *, allow_unknown: bool = False) -> 
         "adjacent_cell_transitions": adjacent,
         "same_cell_samples": repeated,
         "skipped_cell_intervals": skipped,
-        "frame_alignment_validated": outside == 0 and blocked == 0,
+        "map_membership_checks_pass": outside == 0 and blocked == 0,
         "interpretation": (
             "Map membership alone cannot establish frame alignment or sensor accuracy; "
             "verify the dataset map frame, transformations, and robot footprint independently. "
