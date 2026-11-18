@@ -46,7 +46,7 @@ def test_replay_flags_outside_map(tmp_path: Path) -> None:
     map_yaml, poses = _write_fixture(tmp_path, [(0.5, 0.5), (7.0, 1.5)])
     summary, rows = replay(map_yaml, poses)
     assert summary["outside_map_samples"] == 1
-    assert not summary["frame_alignment_validated"]
+    assert not summary["map_membership_checks_pass"]
     assert rows[-1]["map_status"] == "outside_map"
 
 
