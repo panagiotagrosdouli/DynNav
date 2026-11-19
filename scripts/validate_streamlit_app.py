@@ -12,6 +12,7 @@ from dynnav_dashboard.recorded_sensor_evidence import parse_report
 from dynnav_dashboard.recorded_sensor_timing import parse_timing_report
 from dynnav_dashboard.recorded_header_tf_evidence import parse_header_tf
 from dynnav_dashboard.recorded_odom_bridge_evidence import parse_bridge_report
+from dynnav_dashboard.odom_projection_evidence import parse_projection_report
 
 
 REQUIRED_PAGES = {
@@ -53,6 +54,8 @@ REQUIRED_APP_ASSETS = {
     "app/data/recorded_dingo_header_tf_summary.json",
     "app/data/recorded_dingo_odom_bridge_summary.json",
     "src/dynnav_dashboard/recorded_odom_bridge_evidence.py",
+    "src/dynnav_dashboard/odom_projection_evidence.py",
+    "app/data/recorded_dingo_odom_projection.json",
 }
 
 
@@ -103,6 +106,15 @@ def main() -> int:
         )
     except (OSError, ValueError, KeyError, TypeError) as exc:
         failures.append(f'recorded odometry frame bridge evidence invalid: {exc}')
+
+    try:
+        pinned_sensor = parse_report((root / 'app/data/recorded_dingo_sensors_summary.json').read_text(encoding='utf-8'))
+        parse_projection_report(
+            (root / 'app/data/recorded_dingo_odom_projection.json').read_text(encoding='utf-8'),
+            expected_sha=pinned_sensor['bag_sha256'],
+        )
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        failures.append(f'odom-frame LiDAR projection evidence invalid: {exc}')
 
     registry = load_contribution_registry()
     expected_ids = [f"C{i:02d}" for i in range(1, 27)]
