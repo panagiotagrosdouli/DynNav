@@ -194,3 +194,7 @@ For measured evidence see `app/data/lilocbench_real_map_validation.json` (pinned
 ### Recorded sensor timestamp audit
 
 The Recorded Sensors page now includes a pinned official ROS bag-record timestamp nearest-neighbor audit (LaserScan to Odometry), with median/95th-percentile mismatch and a fixed 100 ms acceptance threshold. The audit uses *bag record time* rather than sensor header clocks and cannot validate TF transforms, sensor calibration or fused localization. The report can be reproduced with `python scripts/analyze_recorded_sensor_timing.py /path/to/dynamics_0.bag --output results/real_data/timing_summary.json`.
+
+### Recorded sensor headers and TF graph
+
+The Recorded Sensors page also shows the pinned official header timestamp/TF inventory. All 2,400 LaserScan and 2,328 Odometry messages had valid headers in the audited original bag. The published frame graph contains 32 distinct edges among 18,931 TF transform records. The requested undirected `scan_front_link` → `odom` path **was not observed** in the recorded TF edge graph; this is a frame-connectivity gap for spatial fusion, not proof that an external TF publisher cannot provide the missing transform. The observed bag-header medians were 0.148 ms (LiDAR) and 0.438 ms (Odometry), but these differences alone are NOT a clock synchronization certificate.
