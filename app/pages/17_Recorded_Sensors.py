@@ -10,6 +10,7 @@ import streamlit as st
 
 from dynnav_dashboard.recorded_sensor_evidence import parse_report
 from dynnav_dashboard.recorded_sensor_timing import parse_timing_report
+from dynnav_dashboard.recorded_header_tf_evidence import parse_header_tf
 
 st.set_page_config(page_title="DynNav | Real LiDAR & Odometry", page_icon="📡", layout="wide")
 st.title("📡 Recorded Robot Sensors | LiDAR & Odometry")
@@ -101,6 +102,38 @@ else:
                 f'[Verified workflow run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/'
                 f'{timing["github_actions_run_id"]})'
             )
+
+st.divider()
+st.subheader("Recorded message header stamps and TF inventory")
+st.caption(
+    "ROS message header timestamps and recorded TF frame edges. "
+    "Frame graph connectivity does NOT establish transform availability at the time of each scan."
+)
+tf_upload = st.file_uploader("Optional header_tf_summary.json", type=["json"], key="header_tf_upload")
+header_file = Path(__file__).resolve().parents[1] / "data" / "recorded_dingo_header_tf_summary.json"
+if tf_upload is None and not header_file.exists():
+    st.info("The header/TF inventory has not yet been pinned; no unverified results are shown.")
+else:
+    tf_text = tf_upload.getvalue().decode("utf-8") if tf_upload else header_file.read_text(encoding="utf-8")
+    try:
+        tf_report = parse_header_tf(tf_text, expected_sha=report["bag_sha256"])
+    except (OSError, UnicodeError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+        st.error(f"Invalid header/TF inventory: {exc}")
+    else:
+        left, right = st.columns(2)
+        left.metric("LiDAR messages with header stamps", tf_report["lidar"]["valid_header_stamps"])
+        right.metric("Odometry messages with header stamps", tf_report["odometry"]["valid_header_stamps"])
+        graph = tf_report["frame_graph"]
+        st.write(
+            "Recorded frame-name graph has an undirected connection between the selected "
+            f"LiDAR and Odometry frames: **{graph['undirected_frame_graph_path_exists']}**."
+        )
+        st.warning(
+            "Observed TF edges do not verify time-indexed transforms, acquisition-time "
+            "correction, extrinsic calibration or safe robot control."
+        )
+        with st.expander("Full header/TF recorded-data evidence"):
+            st.json(tf_report)
 
 with st.expander("Source provenance and strict claim boundary"):
     st.json(report)
