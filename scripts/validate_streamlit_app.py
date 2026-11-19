@@ -27,6 +27,7 @@ REQUIRED_PAGES = {
     "app/pages/13_System_Status.py",
     "app/pages/14_Publication_Evidence.py",
     "app/pages/15_Real_Robot_Data.py",
+    "app/pages/16_Complete_Project.py",
 }
 
 REQUIRED_APP_ASSETS = {
@@ -38,6 +39,7 @@ REQUIRED_APP_ASSETS = {
     ".dockerignore",
     "tests/test_streamlit_lab_smoke.py",
     "app/data/lilocbench_real_map_validation.json",
+    "src/dynnav_dashboard/project_atlas.py",
 }
 
 
@@ -87,8 +89,7 @@ def main() -> int:
     }
     report_path = root / "results/manifests/streamlit_validation.json"
     report_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.write_text(json.dumps(report, indent=2) + "
-", encoding="utf-8")
+    report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
     for failure in failures:
         print(f"ERROR {failure}")
