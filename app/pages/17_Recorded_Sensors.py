@@ -225,10 +225,17 @@ if alignment_file.exists():
         a.metric("Paired real pose observations", alignment["matched_unique_ground_truth_pairs"])
         b.metric("Training RMSE", f'{alignment["training"]["rmse_m"]:.3f} m')
         c.metric("Held-out RMSE", f'{alignment["held_out_contiguous_later_30_percent"]["rmse_m"]:.3f} m')
-        st.bar_chart({
-            "First 70% (train)": alignment["training"]["rmse_m"],
-            "Last 30% (held out)": alignment["held_out_contiguous_later_30_percent"]["rmse_m"],
-        })
+        st.bar_chart(
+            pd.DataFrame(
+                {
+                    "RMSE (m)": [
+                        alignment["training"]["rmse_m"],
+                        alignment["held_out_contiguous_later_30_percent"]["rmse_m"],
+                    ]
+                },
+                index=["First 70% (train)", "Last 30% (held out)"],
+            )
+        )
         st.warning(
             "This is a fitted XY trajectory relationship, NOT a certified map↔odom TF. "
             "Ground truth may be a different rigid-body origin, and the frame extrinsic "
