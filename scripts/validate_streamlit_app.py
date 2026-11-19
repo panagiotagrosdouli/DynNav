@@ -10,6 +10,7 @@ from dynnav_dashboard.registry import load_contribution_registry
 from dynnav_dashboard.real_data_evidence import load_lilocbench_evidence
 from dynnav_dashboard.recorded_sensor_evidence import parse_report
 from dynnav_dashboard.recorded_sensor_timing import parse_timing_report
+from dynnav_dashboard.recorded_header_tf_evidence import parse_header_tf
 
 
 REQUIRED_PAGES = {
@@ -47,6 +48,8 @@ REQUIRED_APP_ASSETS = {
     "app/data/recorded_dingo_sensors_summary.json",
     "app/data/recorded_dingo_timing_summary.json",
     "src/dynnav_dashboard/recorded_sensor_timing.py",
+    "src/dynnav_dashboard/recorded_header_tf_evidence.py",
+    "app/data/recorded_dingo_header_tf_summary.json",
 }
 
 
@@ -80,6 +83,14 @@ def main() -> int:
         parse_timing_report(timing_file.read_text(encoding="utf-8"), expected_bag_sha256=original["bag_sha256"])
     except (OSError, ValueError, KeyError, TypeError) as exc:
         failures.append(f"recorded-timing evidence invalid: {exc}")
+
+    try:
+        sensor_file = root / "app/data/recorded_dingo_sensors_summary.json"
+        tf_file = root / "app/data/recorded_dingo_header_tf_summary.json"
+        original = parse_report(sensor_file.read_text(encoding="utf-8"))
+        parse_header_tf(tf_file.read_text(encoding="utf-8"), expected_sha=original["bag_sha256"])
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        failures.append(f"recorded-header-TF evidence invalid: {exc}")
 
     registry = load_contribution_registry()
     expected_ids = [f"C{i:02d}" for i in range(1, 27)]
