@@ -12,6 +12,7 @@ from dynnav_dashboard.recorded_sensor_evidence import parse_report
 from dynnav_dashboard.recorded_sensor_timing import parse_timing_report
 from dynnav_dashboard.recorded_header_tf_evidence import parse_header_tf
 from dynnav_dashboard.recorded_odom_bridge_evidence import parse_bridge_report
+from dynnav_dashboard.odom_projection_evidence import parse_projection_report
 
 st.set_page_config(page_title="DynNav | Real LiDAR & Odometry", page_icon="📡", layout="wide")
 st.title("📡 Recorded Robot Sensors | LiDAR & Odometry")
@@ -169,6 +170,39 @@ if bridge_source.exists():
             st.json(candidate)
 else:
     st.info("No validated candidate-frame report has been retained yet.")
+
+st.divider()
+st.subheader("Offline LiDAR endpoint projection into odom coordinates")
+st.caption(
+    "A bounded, model-dependent reconstruction from real scan ranges, odometry pose and "
+    "recorded scanner transforms. This is NOT map registration, deskew or a validated tf2 lookup."
+)
+projection_path = Path(__file__).resolve().parents[1] / "data" / "recorded_dingo_odom_projection.json"
+if projection_path.exists():
+    try:
+        projection = parse_projection_report(
+            projection_path.read_text(encoding="utf-8"), expected_sha=report["bag_sha256"]
+        )
+    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+        st.error(f"Invalid recorded projection evidence: {exc}")
+    else:
+        if projection["projection_status"] == "offline_odom_frame_sample_projection":
+            p1, p2 = st.columns(2)
+            p1.metric("Sampled recorded scans projected", projection["projected_scans"])
+            p2.metric("Real beam endpoints projected", projection["projected_points"])
+            st.info(
+                "Coordinates are in the Odometry frame using recorded transforms and nearest poses. "
+                "No physical map alignment, TF2 lookup, obstacle labels or autonomous control is validated."
+            )
+        else:
+            st.warning(
+                "Projection preflight blocked: " + projection["projection_status"].replace("_", " ")
+                + ". No beam endpoint coordinates were fabricated."
+            )
+        with st.expander("Projection assumptions and provenance"):
+            st.json(projection)
+else:
+    st.info("No verified projection report has been pinned yet.")
 
 with st.expander("Source provenance and strict claim boundary"):
     st.json(report)
