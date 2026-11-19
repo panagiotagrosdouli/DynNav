@@ -2,7 +2,7 @@
 
 The Streamlit application is an interactive research-software environment for exploring deterministic synthetic navigation, occupancy belief, uncertainty, risk-sensitive planning, dynamic obstacles, multi-robot coordination concepts, and the C01–C26 contribution demonstrations.
 
-> Synthetic interactive research environment. Results shown here do not establish physical-robot safety, ROS2 validation, Gazebo execution, deployment readiness, certified autonomy, or formal guarantees.
+> The interactive laboratories are synthetic. The separate Real Robot Data page reports measured LILocBench trajectory/map-alignment evidence, NOT DynNav physical planner efficacy, Gazebo execution, certified autonomy, or safety guarantees.
 
 ## Install
 
@@ -69,7 +69,7 @@ The Docker image contains the synthetic Streamlit laboratory only. It does not i
 | Results & Reports | Upload, filter, replay, compare, and export manifests |
 | Documentation | Browse curated repository Markdown safely |
 | System Status | Inspect runtime, dependencies, and available capabilities |
-| Publication Evidence | Browse pinned paper measurements, claim boundaries, and Gazebo integration evidence |
+| Publication Evidence | Browse pinned paper measurements, claim boundaries, and Gazebo integration evidence |\n| Real Robot Data | Inspect the measured LILocBench map/trajectory replay, provenance, and limitations |
 
 ## Contribution registry
 
@@ -181,3 +181,11 @@ Reduce grid sizes, episode counts, or sweep ranges. Contribution renderers are l
 **ROS2 or Gazebo unavailable**
 
 The Streamlit app does not require or claim ROS2/Gazebo execution. Those capabilities must be validated separately in a suitable robotics environment.
+
+## Streamlit as the primary website
+
+GitHub Pages hosts static content, **not** a Python Streamlit process. Deploy the Streamlit app to Streamlit Community Cloud or a Python host, using the repository `main` branch and entrypoint `app/dashboard.py`, with `.[dashboard]` installed. Verify that `/_stcore/health` returns success and that the Real Robot Data page loads before updating any public domain.
+
+The existing Next.js website remains a safe fallback. After the Streamlit URL is confirmed, configure `NEXT_PUBLIC_DYNNAV_STREAMLIT_URL` in the website build/deployment environment to make its main buttons lead to Streamlit. Do **not** use a made-up Streamlit domain or redirect users to an untested deployment. The original /researcher tool remains independently available.
+
+For measured evidence see `app/data/lilocbench_real_map_validation.json` (pinned GitHub Actions results). The UI never calls LILocBench live and never presents dataset replay as DynNav planner execution.
