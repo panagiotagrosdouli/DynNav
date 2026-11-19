@@ -9,6 +9,8 @@ on:
       - "scripts/analyze_recorded_sensor_timing.py"
       - "scripts/audit_recorded_dingo_header_tf.py"
       - "scripts/audit_dingo_odometry_frame_bridge.py"
+      - "scripts/project_dingo_lidar_odom_offline.py"
+      - "tests/test_dingo_lidar_odom_projection.py"
       - "tests/test_dingo_odometry_frame_bridge.py"
       - "tests/test_recorded_dingo_header_tf.py"
       - "tests/test_recorded_sensor_timing.py"
@@ -82,6 +84,11 @@ jobs:
             /tmp/dynnav-dingo-dynamics0.bag \
             --tolerance-ms 100 \
             --output results/real_data/recorded_sensors/odometry_frame_bridge.json
+      - name: Project sampled observed LaserScan points into odom frame under explicit assumptions
+        run: |
+          python scripts/project_dingo_lidar_odom_offline.py \
+            /tmp/dynnav-dingo-dynamics0.bag \
+            --output results/real_data/recorded_sensors/odom_projection_preflight.json
       - name: Retain only aggregate sensor report
         if: always()
         uses: actions/upload-artifact@v4
@@ -92,5 +99,6 @@ jobs:
             results/real_data/recorded_sensors/timing_summary.json
             results/real_data/recorded_sensors/header_tf_summary.json
             results/real_data/recorded_sensors/odometry_frame_bridge.json
+            results/real_data/recorded_sensors/odom_projection_preflight.json
           if-no-files-found: warn
           retention-days: 30
