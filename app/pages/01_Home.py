@@ -27,7 +27,11 @@ st.markdown(
 c1, c2, c3 = st.columns(3)
 c1.metric("Interactive contributions", "26")
 c2.metric("Closed-loop planners", "2")
-c3.metric("Measured dataset", "LILocBench")\n\nst.subheader("Start with measured real-robot evidence")\nst.write("Explore the official LILocBench trajectory replay, occupancy-map diagnostics, and reproducible input hashes.")\nst.page_link("pages/15_Real_Robot_Data.py", label="View Real Robot Data", icon="🛰️")
+c3.metric("Measured dataset", "LILocBench")
+
+st.subheader("Start with measured real-robot evidence")
+st.write("Explore the official LILocBench trajectory replay, occupancy-map diagnostics, and reproducible input hashes.")
+st.page_link("pages/15_Real_Robot_Data.py", label="View Real Robot Data", icon="🛰️")
 
 st.subheader("Start an experiment")
 left, middle, right = st.columns(3)
