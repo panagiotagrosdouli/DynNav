@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
-      - "app/**"
+      - "app/**"\n      - "src/dynnav_dashboard/real_data_evidence.py"
       - "src/dynnav_dashboard/**"
       - "scripts/validate_streamlit_app.py"
-      - "tests/test_streamlit_lab_smoke.py"
+      - "tests/test_streamlit_lab_smoke.py"\n      - "tests/test_real_data_streamlit_evidence.py"
       - "pyproject.toml"
       - ".streamlit/**"
       - ".github/workflows/streamlit-dashboard.yml"
@@ -61,7 +61,7 @@ jobs:
           PY
 
       - name: Dashboard smoke tests
-        run: pytest -q tests/test_streamlit_lab_smoke.py --maxfail=1
+        run: pytest -q tests/test_streamlit_lab_smoke.py tests/test_real_data_streamlit_evidence.py --maxfail=1
 
       - name: Headless startup smoke test
         run: |
