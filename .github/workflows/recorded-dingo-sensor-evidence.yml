@@ -7,7 +7,9 @@ on:
     paths:
       - "scripts/combine_recorded_dingo_sensors.py"
       - "scripts/analyze_recorded_sensor_timing.py"
-      - "tests/test_recorded_sensor_timing.py"
+      - "scripts/audit_recorded_dingo_header_tf.py"
+      - "tests/test_recorded_dingo_header_tf.py"
+      - "tests/test_recorded_sensor_timing.py tests/test_recorded_dingo_header_tf.py"
       - "app/pages/17_Recorded_Sensors.py"
       - "src/dynnav_dashboard/recorded_sensor_evidence.py"
       - "tests/test_recorded_sensor_evidence.py"
@@ -67,6 +69,11 @@ jobs:
             /tmp/dynnav-dingo-dynamics0.bag \
             --tolerance-ms 100 \
             --output results/real_data/recorded_sensors/timing_summary.json
+      - name: Audit original sensor header stamps and TF frame graph
+        run: |
+          python scripts/audit_recorded_dingo_header_tf.py \
+            /tmp/dynnav-dingo-dynamics0.bag \
+            --output results/real_data/recorded_sensors/header_tf_summary.json
       - name: Retain only aggregate sensor report
         if: always()
         uses: actions/upload-artifact@v4
@@ -75,5 +82,6 @@ jobs:
           path: |
             results/real_data/recorded_sensors/combined_summary.json
             results/real_data/recorded_sensors/timing_summary.json
+            results/real_data/recorded_sensors/header_tf_summary.json
           if-no-files-found: warn
           retention-days: 30
