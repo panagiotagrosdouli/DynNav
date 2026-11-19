@@ -11,6 +11,7 @@ import streamlit as st
 from dynnav_dashboard.recorded_sensor_evidence import parse_report
 from dynnav_dashboard.recorded_sensor_timing import parse_timing_report
 from dynnav_dashboard.recorded_header_tf_evidence import parse_header_tf
+from dynnav_dashboard.recorded_odom_bridge_evidence import parse_bridge_report
 
 st.set_page_config(page_title="DynNav | Real LiDAR & Odometry", page_icon="📡", layout="wide")
 st.title("📡 Recorded Robot Sensors | LiDAR & Odometry")
@@ -134,6 +135,40 @@ else:
         )
         with st.expander("Full header/TF recorded-data evidence"):
             st.json(tf_report)
+
+st.divider()
+st.subheader("Odometry pose as a possible missing frame bridge")
+st.caption(
+    "Analyzes actual Odometry parent/child frame names and nearest LiDAR header timestamps. "
+    "No odometry pose is silently inserted into TF."
+)
+bridge_source = Path(__file__).resolve().parents[1] / "data" / "recorded_dingo_odom_bridge_summary.json"
+if bridge_source.exists():
+    try:
+        candidate = parse_bridge_report(
+            bridge_source.read_text(encoding="utf-8"), source_sha=report["bag_sha256"]
+        )
+    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+        st.error(f"Candidate odometry bridge invalid: {exc}")
+    else:
+        match = candidate["header_match"]
+        a, b, c = st.columns(3)
+        a.metric("LiDAR header matches", match["nearest_header_within_tolerance"])
+        b.metric("Unmatched headers", match["nearest_header_outside_tolerance"])
+        c.metric("Median header difference", f'{match["absolute_header_difference_median_ms"]:.2f} ms')
+        st.write(
+            "Observed odometry pose frame convention: "
+            f'`{candidate["candidate_odometry_pose_parent"]}` → '
+            f'`{candidate["candidate_odometry_pose_child"]}`.'
+        )
+        if candidate["odometry_pose_could_supply_missing_parent_child_relation"]:
+            st.info("Candidate bridge is topologically plausible, but NOT a verified tf2 lookup.")
+        else:
+            st.warning("No complete candidate frame bridge is supported by the observed source.")
+        with st.expander("Recorded candidate-frame provenance"):
+            st.json(candidate)
+else:
+    st.info("No validated candidate-frame report has been retained yet.")
 
 with st.expander("Source provenance and strict claim boundary"):
     st.json(report)
