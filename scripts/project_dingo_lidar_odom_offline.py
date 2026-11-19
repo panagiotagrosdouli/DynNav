@@ -103,15 +103,16 @@ def analyze_bag(path: Path, *, max_scans: int = 120, scan_stride: int = 20,
     with AnyReader([path]) as reader:
         laser = sorted((c for c in reader.connections if "LaserScan" in c.msgtype), key=lambda c: c.topic)
         odom = sorted((c for c in reader.connections if "Odometry" in c.msgtype), key=lambda c: c.topic)
-        static = [c for c in reader.connections if c.topic == "/tf_static" and c.msgtype.endswith("/TFMessage")]
+        tf_connections = [c for c in reader.connections if c.msgtype.endswith("/TFMessage")]
         if not laser or not odom:
             raise ValueError("Recorded laser and odometry are both required")
         selected_laser, selected_odom = laser[0], odom[0]
         scans = []
         poses = []
-        extrinsics = []
+        static_extrinsics = []
+        dynamic_extrinsics = []
         count = 0
-        for connection, _bag_stamp, raw in reader.messages(connections=[selected_laser, selected_odom, *static]):
+        for connection, _bag_stamp, raw in reader.messages(connections=[selected_laser, selected_odom, *tf_connections]):
             msg = reader.deserialize(raw, connection.msgtype)
             if connection.id == selected_laser.id:
                 count += 1
@@ -135,25 +136,41 @@ def analyze_bag(path: Path, *, max_scans: int = 120, scan_stride: int = 20,
                     parent = str(tf.header.frame_id).strip().lstrip("/")
                     child = str(tf.child_frame_id).strip().lstrip("/")
                     if (parent, child) == ("base_link", "scan_front_link"):
-                        extrinsics.append((xyz_of(tf.transform.translation), quat_of(tf.transform.rotation)))
+                        candidate = (xyz_of(tf.transform.translation), quat_of(tf.transform.rotation))
+                        if connection.topic == "/tf_static":
+                            static_extrinsics.append(candidate)
+                        else:
+                            tf_stamp = stamp_ns(tf.header.stamp)
+                            if tf_stamp is not None:
+                                dynamic_extrinsics.append((tf_stamp, candidate))
     if not scans or not poses:
         raise ValueError("Missing stamped samples to project")
-    if not extrinsics:
+    if static_extrinsics:
+        extrinsic = static_extrinsics[0]
+        if any(
+            max(abs(a - b) for a, b in zip(t[0] + t[1], extrinsic[0] + extrinsic[1])) > 1e-5
+            for t in static_extrinsics[1:]
+        ):
+            raise ValueError("Conflicting recorded scanner static extrinsics")
+        tf_source = "/tf_static"
+    elif dynamic_extrinsics:
+        extrinsic = None
+        tf_source = "/tf (time-nearest header transform)"
+    else:
         return {
             "evidence_class": "recorded_odometry_lidar_projection_preflight",
             "dataset": "LILocBench", "sequence": "dynamics_0",
             "bag_sha256": EXPECTED_BAG_SHA256,
-            "projection_status": "blocked_missing_direct_recorded_static_lidar_extrinsic",
+            "projection_status": "blocked_missing_direct_recorded_tf_lidar_extrinsic",
             "selected_scans": len(scans),
             "recorded_static_transform_found": False,
+            "recorded_dynamic_transform_found": False,
             "projected_points": 0,
             "time_indexed_tf2_lookup_validated": False,
             "physical_dynnav_robot_trials": 0,
         }
-    extrinsic = extrinsics[0]
-    if any(max(abs(a - b) for a, b in zip(transform[0] + transform[1], extrinsic[0] + extrinsic[1])) > 1e-5
-           for transform in extrinsics[1:]):
-        raise ValueError("Conflicting recorded scanner static extrinsics")
+    dynamic_extrinsics.sort(key=lambda row: row[0])
+    tf_stamps = [stamp for stamp, _ in dynamic_extrinsics]
     poses.sort(key=lambda entry: entry[0])
     times = [stamp for stamp, _ in poses]
     total_points = 0
@@ -161,6 +178,8 @@ def analyze_bag(path: Path, *, max_scans: int = 120, scan_stride: int = 20,
     rejected_time = 0
     bounds = [math.inf, math.inf, -math.inf, -math.inf]
     max_abs_gap_ms = 0.0
+    max_tf_gap_ms = 0.0
+    rejected_tf = 0
     for stamp, scan in scans:
         # Reject extrapolation outside observed odometry headers.
         if stamp < times[0] or stamp > times[-1]:
@@ -174,7 +193,22 @@ def analyze_bag(path: Path, *, max_scans: int = 120, scan_stride: int = 20,
             rejected_time += 1
             continue
         max_abs_gap_ms = max(max_abs_gap_ms, gap_ms)
-        pts = project_sample(scan, poses[nearest][1], extrinsic, beam_stride=beam_stride)
+        if tf_source == "/tf_static":
+            selected_extrinsic = extrinsic
+        else:
+            if stamp < tf_stamps[0] or stamp > tf_stamps[-1]:
+                rejected_tf += 1
+                continue
+            tf_index = bisect.bisect_left(tf_stamps, stamp)
+            tf_candidates = [max(tf_index - 1, 0), min(tf_index, len(tf_stamps) - 1)]
+            nearest_tf = min(tf_candidates, key=lambda j: (abs(tf_stamps[j] - stamp), j))
+            tf_gap_ms = abs(tf_stamps[nearest_tf] - stamp) / 1e6
+            if tf_gap_ms > tolerance_ms:
+                rejected_tf += 1
+                continue
+            max_tf_gap_ms = max(max_tf_gap_ms, tf_gap_ms)
+            selected_extrinsic = dynamic_extrinsics[nearest_tf][1]
+        pts = project_sample(scan, poses[nearest][1], selected_extrinsic, beam_stride=beam_stride)
         if not pts:
             continue
         accepted_scans += 1
@@ -197,10 +231,13 @@ def analyze_bag(path: Path, *, max_scans: int = 120, scan_stride: int = 20,
         "nearest_header_tolerance_ms": tolerance_ms,
         "max_accepted_header_gap_ms": max_abs_gap_ms,
         "odom_frame_xy_bounds_m": bounds if total_points else None,
-        "recorded_static_transform_found": True,
-        "recorded_static_transform_count": len(extrinsics),
-        "static_base_to_laser_translation_m": extrinsic[0],
-        "static_base_to_laser_quaternion_xyzw": extrinsic[1],
+        "recorded_static_transform_found": bool(static_extrinsics),
+        "recorded_dynamic_transform_found": bool(dynamic_extrinsics),
+        "recorded_static_transform_count": len(static_extrinsics),
+        "recorded_dynamic_transform_count": len(dynamic_extrinsics),
+        "tf_extrinsic_source": tf_source,
+        "rejected_scans_for_tf_coverage_or_tolerance": rejected_tf,
+        "max_accepted_tf_header_gap_ms": max_tf_gap_ms if tf_source != "/tf_static" else None,
         "odometry_pose_used_as_frame_transform_assumption": True,
         "scan_motion_deskew_performed": False,
         "time_indexed_tf2_lookup_validated": False,
@@ -208,8 +245,8 @@ def analyze_bag(path: Path, *, max_scans: int = 120, scan_stride: int = 20,
         "physical_dynnav_robot_trials": 0,
         "limitations": (
             "Model-dependent transformation of sampled real LiDAR endpoints into odom using "
-            "nearest Odometry pose and recorded direct /tf_static scanner extrinsics. "
-            "No interpolation, laser scan deskew, time-indexed tf2 lookup, map registration, "
+            "nearest Odometry pose and recorded direct scanner TF transformations. "
+            "A /tf transform is sampled by nearest header stamp, not interpolated. No laser deskew, tf2 lookup, map registration, "
             "uncertainty quantification, independent target ground truth or planner trial."
         ),
     }
