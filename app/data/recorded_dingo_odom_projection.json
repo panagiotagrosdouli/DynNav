@@ -1,0 +1,14 @@
+{
+  "bag_sha256": "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58",
+  "dataset": "LILocBench",
+  "evidence_class": "recorded_odometry_lidar_projection_preflight",
+  "physical_dynnav_robot_trials": 0,
+  "projected_points": 0,
+  "projection_status": "blocked_missing_direct_recorded_static_lidar_extrinsic",
+  "recorded_static_transform_found": false,
+  "selected_scans": 120,
+  "sequence": "dynamics_0",
+  "time_indexed_tf2_lookup_validated": false,
+  "github_actions_run_id": 44507024401,
+  "report_origin": "Official SHA-256-pinned LILocBench Dingo bag, bounded sampled LiDAR to odom coordinate model"
+}
