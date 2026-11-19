@@ -7,14 +7,17 @@ from __future__ import annotations
 
 import argparse
 import json
+from hashlib import sha256
 from pathlib import Path
 
 import yaml
 
 
 def build_inventory(root: Path) -> dict:
-    registry = yaml.safe_load((root / "configs/contributions/registry.yaml").read_text(encoding="utf-8"))
-    suite = yaml.safe_load((root / "configs/contributions/experiments.yaml").read_text(encoding="utf-8"))
+    registry_path = root / "configs/contributions/registry.yaml"
+    suite_path = root / "configs/contributions/experiments.yaml"
+    registry = yaml.safe_load(registry_path.read_text(encoding="utf-8"))
+    suite = yaml.safe_load(suite_path.read_text(encoding="utf-8"))
     entries = registry["contributions"]
     experiments = suite["experiments"]
     expected = {f"C{i:02d}" for i in range(1, 27)}
@@ -66,6 +69,10 @@ def build_inventory(root: Path) -> dict:
         })
     return {
         "schema_version": 1,
+        "source_sha256": {
+            "configs/contributions/registry.yaml": sha256(registry_path.read_bytes()).hexdigest(),
+            "configs/contributions/experiments.yaml": sha256(suite_path.read_bytes()).hexdigest(),
+        },
         "source_of_truth": [
             "configs/contributions/registry.yaml",
             "configs/contributions/experiments.yaml",
