@@ -67,3 +67,23 @@ python scripts/audit_recorded_dingo_header_tf.py /path/to/dynamics_0.bag \
 ```
 
 **Next gate:** verify intended `odom → base_link` relationship from the robot TF/odometry configuration or independent transform source, then perform timestamp-indexed TF lookup with explicit extrapolation diagnostics. Do not fabricate the missing frame relation from odometry pose without declaring the transform construction assumptions.
+
+## Candidate Odometry frame bridge — recorded-data observation
+
+A subsequent check of the **same genuine ROS 1 bag**, recorded in [Actions run 44505837211](https://github.com/panagiotagrosdouli/DynNav/actions/runs/44505837211), found:
+
+| Recorded observation | Value |
+|---|---|
+| Odometry header parent `frame_id` | `odom` (2,328 messages) |
+| Odometry `child_frame_id` | `base_link` (2,328 messages) |
+| LaserScan header frame | `scan_front_link` (2,400 messages) |
+| TF edge connectivity from `base_link` to `scan_front_link` | Yes, frame names only |
+| Nearest Odometry header at most 100 ms from LiDAR header | 2,400 / 2,400 |
+| Median absolute header mismatch | 17.1284865 ms |
+| Maximum absolute header mismatch | 65.238591 ms |
+| Time-indexed TF lookup | **Not performed** |
+| Derived Odometry pose installed as `odom → base_link` TF | **No** |
+
+The finding narrows the engineering gap: the Odometry message **declares** a pose of `base_link` in `odom`, which could supply the missing link when combined carefully with the scanner's extrinsics. However, odometry poses were **not** emitted as TF transformations in the inspected bag. The recorded TF frame-name graph alone remains incomplete.
+
+The next scientific gate is to explicitly reconstruct and verify SE(3) transforms using validated orientation quaternions, actual scan acquisition times, documented interpolation/extrapolation limits, and uncertainty. Only then can we attempt spatially registered LiDAR measurements on the real map. A header-time nearest-neighbor join is **not** that verification.
