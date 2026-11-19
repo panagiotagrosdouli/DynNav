@@ -51,7 +51,7 @@ jobs:
           summary, rows = replay(candidates[0], root / 'gt_poses.txt')
           out = Path('results/real_data/lilocbench_replay')
           out.mkdir(parents=True, exist_ok=True)
-          (out / 'real_map_validation.json').write_text(json.dumps(summary, indent=2, sort_keys=True) + '\\n', encoding='utf-8')
+          (out / 'real_map_validation.json').write_text(json.dumps(summary, indent=2, sort_keys=True), encoding='utf-8')
           with (out / 'trajectory_replay.csv').open('w', newline='', encoding='utf-8') as stream:
               writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
               writer.writeheader()
@@ -65,6 +65,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: lilocbench-map-replay-results
-          path: results/real_data/lilocbench_replay/
+          path: results/real_data/lilocbench_replay/real_map_validation.json
           if-no-files-found: warn
           retention-days: 30
