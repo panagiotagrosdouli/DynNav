@@ -28,6 +28,7 @@ REQUIRED_PAGES = {
     "app/pages/14_Publication_Evidence.py",
     "app/pages/15_Real_Robot_Data.py",
     "app/pages/16_Complete_Project.py",
+    "app/pages/17_Recorded_Sensors.py",
 }
 
 REQUIRED_APP_ASSETS = {
@@ -40,6 +41,7 @@ REQUIRED_APP_ASSETS = {
     "tests/test_streamlit_lab_smoke.py",
     "app/data/lilocbench_real_map_validation.json",
     "src/dynnav_dashboard/project_atlas.py",
+    "src/dynnav_dashboard/recorded_sensor_evidence.py",
 }
 
 
