@@ -9,6 +9,7 @@ from dynnav_dashboard.contributions import RENDERERS
 from dynnav_dashboard.registry import load_contribution_registry
 from dynnav_dashboard.real_data_evidence import load_lilocbench_evidence
 from dynnav_dashboard.recorded_sensor_evidence import parse_report
+from dynnav_dashboard.recorded_sensor_timing import parse_timing_report
 
 
 REQUIRED_PAGES = {
@@ -44,6 +45,8 @@ REQUIRED_APP_ASSETS = {
     "src/dynnav_dashboard/project_atlas.py",
     "src/dynnav_dashboard/recorded_sensor_evidence.py",
     "app/data/recorded_dingo_sensors_summary.json",
+    "app/data/recorded_dingo_timing_summary.json",
+    "src/dynnav_dashboard/recorded_sensor_timing.py",
 }
 
 
@@ -69,6 +72,14 @@ def main() -> int:
         parse_report(sensor_file.read_text(encoding="utf-8"))
     except (OSError, ValueError, KeyError, TypeError) as exc:
         failures.append(f"recorded-sensor evidence invalid: {exc}")
+
+    try:
+        sensor_file = root / "app/data/recorded_dingo_sensors_summary.json"
+        timing_file = root / "app/data/recorded_dingo_timing_summary.json"
+        original = parse_report(sensor_file.read_text(encoding="utf-8"))
+        parse_timing_report(timing_file.read_text(encoding="utf-8"), expected_bag_sha256=original["bag_sha256"])
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        failures.append(f"recorded-timing evidence invalid: {exc}")
 
     registry = load_contribution_registry()
     expected_ids = [f"C{i:02d}" for i in range(1, 27)]
