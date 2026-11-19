@@ -87,3 +87,33 @@ A subsequent check of the **same genuine ROS 1 bag**, recorded in [Actions run 4
 The finding narrows the engineering gap: the Odometry message **declares** a pose of `base_link` in `odom`, which could supply the missing link when combined carefully with the scanner's extrinsics. However, odometry poses were **not** emitted as TF transformations in the inspected bag. The recorded TF frame-name graph alone remains incomplete.
 
 The next scientific gate is to explicitly reconstruct and verify SE(3) transforms using validated orientation quaternions, actual scan acquisition times, documented interpolation/extrapolation limits, and uncertainty. Only then can we attempt spatially registered LiDAR measurements on the real map. A header-time nearest-neighbor join is **not** that verification.
+
+## Sampled real LiDAR endpoint reconstruction in `odom` — 19 November 2026
+
+The original dataset contains the direct scanner relation `base_link → scan_front_link` in **dynamic `/tf`** (1,598 matching recorded transforms), not as a direct `/tf_static` record. Our initial static-only projection deliberately returned a **blocked result with zero projected points**. We corrected the analysis to use **recorded dynamic transforms**, selected with bounded header-stamp nearest-neighbor matching, rather than injecting a fabricated static extrinsic.
+
+The explicit offline model composes: recorded scanner ray → sampled recorded scanner-to-base transform → nearest recorded Odometry pose for `base_link` in `odom`. Quaternion validity is checked; no extrapolation beyond observed Odometry or TF time coverage is accepted; scan motion is not deskewed. The code is `scripts/project_dingo_lidar_odom_offline.py` with geometry regression tests.
+
+| Metric | Verified recorded-data result |
+|---|---:|
+| Source ROS bag | Original LILocBench `dynamics_0` (same pinned SHA-256) |
+| Selected LaserScan messages | 120 (stride 20) |
+| Selected scans projected | 119 |
+| Scans rejected for odometry time coverage | 1 |
+| Scans rejected for dynamic TF coverage/tolerance | 0 |
+| Valid observed laser endpoints sampled and transformed | 4,838 (beam stride 20) |
+| Matching dynamic scanner TF transform records | 1,598 |
+| Maximum accepted Odometry header difference | 35.967196 ms |
+| Maximum accepted TF header difference | 49.619095 ms |
+| Sampled endpoint bounds in `odom` XY coordinates | x=[145.452, 167.121] m, y=[-29.001, -2.328] m |
+
+Source execution: [GitHub Actions run 44507387642](https://github.com/panagiotagrosdouli/DynNav/actions/runs/44507387642). Full pinned report: `app/data/recorded_dingo_odom_projection.json`.
+
+**What this does not establish:** validated scan-time `tf2` lookups, per-beam motion correction, calibration quality, uncertainty bounds, `map ↔ odom` alignment, occupancy agreement, dynamic obstacle truth, collision probability or controlled comparison of DynNav planners. The numeric coordinates are in the *recorded odometry frame* and must not be superimposed on a ROS `map` without separate frame validation. The results are observed data plus a declared geometric model, not observed physical robot actions by DynNav.
+
+To reproduce:
+```bash
+python scripts/project_dingo_lidar_odom_offline.py /path/to/dynamics_0.bag \
+  --max-scans 120 --scan-stride 20 --beam-stride 20 --tolerance-ms 100 \
+  --output results/real_data/odom_projection_preflight.json
+```
