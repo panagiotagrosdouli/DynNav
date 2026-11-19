@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 
 from dynnav_dashboard.contributions import RENDERERS
-from dynnav_dashboard.registry import load_contribution_registry\nfrom dynnav_dashboard.real_data_evidence import load_lilocbench_evidence
+from dynnav_dashboard.registry import load_contribution_registry
+from dynnav_dashboard.real_data_evidence import load_lilocbench_evidence
 
 
 REQUIRED_PAGES = {
@@ -24,7 +25,8 @@ REQUIRED_PAGES = {
     "app/pages/11_Results_Reports.py",
     "app/pages/12_Documentation.py",
     "app/pages/13_System_Status.py",
-    "app/pages/14_Publication_Evidence.py",\n    "app/pages/15_Real_Robot_Data.py",
+    "app/pages/14_Publication_Evidence.py",
+    "app/pages/15_Real_Robot_Data.py",
 }
 
 REQUIRED_APP_ASSETS = {
@@ -34,7 +36,8 @@ REQUIRED_APP_ASSETS = {
     "src/dynnav_dashboard/contribution_registry.yaml",
     "Dockerfile",
     ".dockerignore",
-    "tests/test_streamlit_lab_smoke.py",\n    "app/data/lilocbench_real_map_validation.json",
+    "tests/test_streamlit_lab_smoke.py",
+    "app/data/lilocbench_real_map_validation.json",
 }
 
 
@@ -50,7 +53,12 @@ def main() -> int:
         if not (root / path).is_file():
             failures.append(f"missing application asset: {path}")
 
-    try:\n        load_lilocbench_evidence()\n    except (OSError, ValueError, KeyError, TypeError) as exc:\n        failures.append(f"real-data evidence invalid: {exc}")\n\n    registry = load_contribution_registry()
+    try:
+        load_lilocbench_evidence()
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        failures.append(f"real-data evidence invalid: {exc}")
+
+    registry = load_contribution_registry()
     expected_ids = [f"C{i:02d}" for i in range(1, 27)]
     if [item.id for item in registry] != expected_ids:
         failures.append("contribution registry is incomplete or out of order")
@@ -79,7 +87,8 @@ def main() -> int:
     }
     report_path = root / "results/manifests/streamlit_validation.json"
     report_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    report_path.write_text(json.dumps(report, indent=2) + "
+", encoding="utf-8")
 
     for failure in failures:
         print(f"ERROR {failure}")
