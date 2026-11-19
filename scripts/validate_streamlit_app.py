@@ -13,6 +13,7 @@ from dynnav_dashboard.recorded_sensor_timing import parse_timing_report
 from dynnav_dashboard.recorded_header_tf_evidence import parse_header_tf
 from dynnav_dashboard.recorded_odom_bridge_evidence import parse_bridge_report
 from dynnav_dashboard.odom_projection_evidence import parse_projection_report
+from dynnav_dashboard.real_trajectory_alignment import parse_candidate_alignment
 
 
 REQUIRED_PAGES = {
@@ -56,6 +57,8 @@ REQUIRED_APP_ASSETS = {
     "src/dynnav_dashboard/recorded_odom_bridge_evidence.py",
     "src/dynnav_dashboard/odom_projection_evidence.py",
     "app/data/recorded_dingo_odom_projection.json",
+    "src/dynnav_dashboard/real_trajectory_alignment.py",
+    "app/data/dingo_candidate_odom_gt_alignment.json",
 }
 
 
@@ -115,6 +118,15 @@ def main() -> int:
         )
     except (OSError, ValueError, KeyError, TypeError) as exc:
         failures.append(f'odom-frame LiDAR projection evidence invalid: {exc}')
+
+    try:
+        sensor = parse_report((root / 'app/data/recorded_dingo_sensors_summary.json').read_text(encoding='utf-8'))
+        parse_candidate_alignment(
+            (root / 'app/data/dingo_candidate_odom_gt_alignment.json').read_text(encoding='utf-8'),
+            expected_bag_sha256=sensor['bag_sha256'],
+        )
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        failures.append(f'held-out GT alignment evidence invalid: {exc}')
 
     registry = load_contribution_registry()
     expected_ids = [f"C{i:02d}" for i in range(1, 27)]

@@ -10,6 +10,8 @@ on:
       - "scripts/audit_recorded_dingo_header_tf.py"
       - "scripts/audit_dingo_odometry_frame_bridge.py"
       - "scripts/project_dingo_lidar_odom_offline.py"
+      - "scripts/fit_dingo_odometry_to_ground_truth.py"
+      - "tests/test_dingo_odometry_gt_alignment.py"
       - "tests/test_dingo_lidar_odom_projection.py"
       - "tests/test_dingo_odometry_frame_bridge.py"
       - "tests/test_recorded_dingo_header_tf.py"
@@ -89,6 +91,24 @@ jobs:
           python scripts/project_dingo_lidar_odom_offline.py \
             /tmp/dynnav-dingo-dynamics0.bag \
             --output results/real_data/recorded_sensors/odom_projection_preflight.json
+      - name: Retrieve original LILocBench ground-truth trajectory
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import urllib.request, hashlib
+          path = Path("/tmp/dynnav-dingo-dynamics0-gt.txt")
+          url = "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/gt_poses_public/dynamics_0/gt_poses.txt"
+          with urllib.request.urlopen(url, timeout=180) as response:
+              path.write_bytes(response.read())
+          assert hashlib.sha256(path.read_bytes()).hexdigest() == "606f9392c1a992c9acdb5e680a9108ef7647ba8943d747435c90dfa56feaa38f"
+          PY
+      - name: Fit candidate odometry-to-GT XY alignment with held-out evaluation
+        run: |
+          python scripts/fit_dingo_odometry_to_ground_truth.py \
+            /tmp/dynnav-dingo-dynamics0.bag \
+            /tmp/dynnav-dingo-dynamics0-gt.txt \
+            --tolerance-s 0.1 \
+            --output results/real_data/recorded_sensors/odom_gt_alignment.json
       - name: Retain only aggregate sensor report
         if: always()
         uses: actions/upload-artifact@v4
@@ -100,5 +120,6 @@ jobs:
             results/real_data/recorded_sensors/header_tf_summary.json
             results/real_data/recorded_sensors/odometry_frame_bridge.json
             results/real_data/recorded_sensors/odom_projection_preflight.json
+            results/real_data/recorded_sensors/odom_gt_alignment.json
           if-no-files-found: warn
           retention-days: 30

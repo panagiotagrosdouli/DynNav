@@ -13,6 +13,7 @@ from dynnav_dashboard.recorded_sensor_timing import parse_timing_report
 from dynnav_dashboard.recorded_header_tf_evidence import parse_header_tf
 from dynnav_dashboard.recorded_odom_bridge_evidence import parse_bridge_report
 from dynnav_dashboard.odom_projection_evidence import parse_projection_report
+from dynnav_dashboard.real_trajectory_alignment import parse_candidate_alignment
 
 st.set_page_config(page_title="DynNav | Real LiDAR & Odometry", page_icon="📡", layout="wide")
 st.title("📡 Recorded Robot Sensors | LiDAR & Odometry")
@@ -203,6 +204,40 @@ if projection_path.exists():
             st.json(projection)
 else:
     st.info("No verified projection report has been pinned yet.")
+
+st.divider()
+st.subheader("Real Odometry ↔ Ground Truth — candidate planar alignment")
+st.caption(
+    "Held-out validation of a rigid SE(2) fit between real recorded odometry XY and "
+    "official LILocBench ground-truth XY. This does not certify a map-to-odom TF."
+)
+alignment_file = Path(__file__).resolve().parents[1] / "data" / "dingo_candidate_odom_gt_alignment.json"
+if alignment_file.exists():
+    try:
+        alignment = parse_candidate_alignment(
+            alignment_file.read_text(encoding="utf-8"),
+            expected_bag_sha256=report["bag_sha256"],
+        )
+    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+        st.error(f"Invalid candidate trajectory alignment: {exc}")
+    else:
+        a, b, c = st.columns(3)
+        a.metric("Paired real pose observations", alignment["matched_unique_ground_truth_pairs"])
+        b.metric("Training RMSE", f'{alignment["training"]["rmse_m"]:.3f} m')
+        c.metric("Held-out RMSE", f'{alignment["held_out_contiguous_later_30_percent"]["rmse_m"]:.3f} m')
+        st.bar_chart({
+            "First 70% (train)": alignment["training"]["rmse_m"],
+            "Last 30% (held out)": alignment["held_out_contiguous_later_30_percent"]["rmse_m"],
+        })
+        st.warning(
+            "This is a fitted XY trajectory relationship, NOT a certified map↔odom TF. "
+            "Ground truth may be a different rigid-body origin, and the frame extrinsic "
+            "and shared-clock assumptions are not independently validated."
+        )
+        with st.expander("Ground-truth fit provenance and withheld validation"):
+            st.json(alignment)
+else:
+    st.info("No source-verified ground-truth trajectory alignment has been pinned yet.")
 
 with st.expander("Source provenance and strict claim boundary"):
     st.json(report)
