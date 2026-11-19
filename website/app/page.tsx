@@ -16,6 +16,8 @@ const pipeline = [
   ["04", "Audit", "Metrics, CSV/JSON artifacts, provenance and SHA-256 digests"],
 ] as const;
 
+// Set NEXT_PUBLIC_DYNNAV_STREAMLIT_URL only after the hosted Streamlit app passes its health check.
+const streamlitHref = process.env.NEXT_PUBLIC_DYNNAV_STREAMLIT_URL || "";
 const researcherHref = `${process.env.DYNNAV_SITE_BASE_PATH ?? ""}/researcher`;
 const mappingLabHref = "https://github.com/panagiotagrosdouli/DynNav/blob/main/app/pages/05_Belief_Mapping_Lab.py";
 
@@ -33,7 +35,7 @@ export default function Home() {
           <a href="#contributions">Contributions</a>
           <a href="#evidence">Evidence</a>
         </div>
-        <a className="nav-cta" href={researcherHref}>Open Researcher</a>
+        <a className="nav-cta" href={streamlitHref || researcherHref}>{streamlitHref ? "Open Streamlit Lab" : "Open Researcher"}</a>
       </nav>
 
       <section className="hero" id="top">
@@ -46,7 +48,7 @@ export default function Home() {
             invalidates the route ahead.
           </p>
           <div className="hero-actions">
-            <a className="button button-primary" href="#contributions">Explore 26 contributions</a>
+            <a className="button button-primary" href={streamlitHref || "#contributions"}>{streamlitHref ? "Launch Interactive Streamlit Lab" : "Explore 26 contributions"}</a>
             <a className="button button-secondary" href="https://github.com/panagiotagrosdouli/DynNav">Inspect the source</a>
           </div>
           <div className="hero-meta" aria-label="Project scope">
