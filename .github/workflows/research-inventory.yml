@@ -1,0 +1,53 @@
+name: Research inventory evidence boundary
+
+on:
+  pull_request:
+    paths:
+      - "configs/contributions/**"
+      - "contributions/**"
+      - "scripts/build_research_inventory.py"
+      - "tests/test_research_inventory.py"
+      - ".github/workflows/research-inventory.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install inventory test dependencies
+        run: python -m pip install "PyYAML>=6,<7" "pytest>=8,<10"
+      - name: Run isolated inventory contract tests
+        run: python -m pytest -q tests/test_research_inventory.py
+      - name: Generate inventory from actual checked-out repository
+        run: |
+          python scripts/build_research_inventory.py --root . --output research_inventory.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path("research_inventory.json").read_text(encoding="utf-8"))
+          assert data["contribution_count"] == 26
+          assert {entry["id"] for entry in data["contributions"]} == {f"C{i:02d}" for i in range(1, 27)}
+          assert not data["theory_track"]["registered_executable"]
+          assert all(entry["source_files"] for entry in data["contributions"])
+          assert all(entry["runner"] for entry in data["contributions"])
+          assert all(entry["evidence_verified_by_this_audit"] is False for entry in data["contributions"])
+          assert all(entry["real_data_verified_by_this_audit"] is False for entry in data["contributions"])
+          assert all(entry["physical_robot_verified_by_this_audit"] is False for entry in data["contributions"])
+          print("26 canonical contributions inventoried; evidence claims remain unverified")
+          PY
+      - name: Retain auditable structural inventory
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c01-c26-structural-inventory
+          path: research_inventory.json
+          if-no-files-found: warn
