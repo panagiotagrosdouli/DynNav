@@ -7,6 +7,7 @@ from pathlib import Path
 
 from dynnav_dashboard.contributions import RENDERERS
 from dynnav_dashboard.registry import load_contribution_registry
+from dynnav_dashboard.real_data_evidence import load_lilocbench_evidence
 
 
 REQUIRED_PAGES = {
@@ -25,6 +26,8 @@ REQUIRED_PAGES = {
     "app/pages/12_Documentation.py",
     "app/pages/13_System_Status.py",
     "app/pages/14_Publication_Evidence.py",
+    "app/pages/15_Real_Robot_Data.py",
+    "app/pages/16_Complete_Project.py",
 }
 
 REQUIRED_APP_ASSETS = {
@@ -35,6 +38,8 @@ REQUIRED_APP_ASSETS = {
     "Dockerfile",
     ".dockerignore",
     "tests/test_streamlit_lab_smoke.py",
+    "app/data/lilocbench_real_map_validation.json",
+    "src/dynnav_dashboard/project_atlas.py",
 }
 
 
@@ -49,6 +54,11 @@ def main() -> int:
     for path in sorted(REQUIRED_APP_ASSETS):
         if not (root / path).is_file():
             failures.append(f"missing application asset: {path}")
+
+    try:
+        load_lilocbench_evidence()
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        failures.append(f"real-data evidence invalid: {exc}")
 
     registry = load_contribution_registry()
     expected_ids = [f"C{i:02d}" for i in range(1, 27)]
