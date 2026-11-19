@@ -42,3 +42,28 @@ python -m pytest -q tests/test_recorded_sensor_timing.py tests/test_recorded_sen
 The observed **zero unmatched scans under 100 ms** supports a bag-time proximity statement *for this recording and this threshold*. It does not prove that every laser beam corresponds to a synchronous odometry pose: acquisition time within a scan, sensor header time, network or bagging latency and frame transforms were not audited. The physical Dingo did not run DynNav. This study does not estimate collision probability, dynamic obstacle trajectories, tracking uncertainty, or action-triggered safe-return success. A physical navigation effectiveness comparison requires a separate controlled design.
 
 Dataset citation: Trekel et al., LILocBench, IROS 2025, CC BY-NC-SA 4.0. Raw dataset is not redistributed.
+
+## Header timestamp and TF-frame audit — 19 November 2026
+
+A separate decoder examined the same SHA-256-pinned original ROS bag. [Original execution](https://github.com/panagiotagrosdouli/DynNav/actions/runs/44497897814).
+
+| Measurement | Recorded result |
+|---|---:|
+| Valid LaserScan header stamps | 2,400 / 2,400 |
+| Valid Odometry header stamps | 2,328 / 2,328 |
+| Median bag minus LaserScan header timestamp | 0.147629 ms |
+| Median bag minus Odometry header timestamp | 0.438025 ms |
+| TF transform records decoded | 18,931 |
+| Distinct TF frame edges | 32 |
+| Undirected recorded `scan_front_link`–`odom` TF graph connection | **Not found** |
+
+**Critical interpretation:** The recorded TF graph does not provide an observed complete frame-name chain from front scan frame to `odom`. This prevents asserting a verified spatial join based on this bag alone. A frame-name path, even if present, would not prove each time-varying transform lookup succeeds. In addition, bag-minus-header differences are not a clock synchronization calibration. This is a missing-evidence boundary rather than evidence that any robot sensor was physically faulty.
+
+The new read-only Streamlit inventory and pinned `app/data/recorded_dingo_header_tf_summary.json` retain the full measured graph and hashes. To reproduce, run:
+
+```bash
+python scripts/audit_recorded_dingo_header_tf.py /path/to/dynamics_0.bag \
+  --output results/real_data/header_tf_summary.json
+```
+
+**Next gate:** verify intended `odom → base_link` relationship from the robot TF/odometry configuration or independent transform source, then perform timestamp-indexed TF lookup with explicit extrapolation diagnostics. Do not fabricate the missing frame relation from odometry pose without declaring the transform construction assumptions.
