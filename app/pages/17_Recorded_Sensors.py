@@ -179,6 +179,7 @@ st.download_button(
     mime="application/json",
 )
 st.info(
-    "Next research gate: sensor header clock audit and TF frame alignment, "
-    "recorded obstacle tracks, then pre-registered planner comparisons on real maps."
+    "Next research gate: verify odometry-to-LiDAR SE(3) composition with real scan-time "
+    "transforms and bounded interpolation; only then attempt real-map sensor projection "
+    "and pre-registered planner comparisons."
 )
