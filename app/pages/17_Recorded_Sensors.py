@@ -9,6 +9,7 @@ import pandas as pd
 import streamlit as st
 
 from dynnav_dashboard.recorded_sensor_evidence import parse_report
+from dynnav_dashboard.recorded_sensor_timing import parse_timing_report
 
 st.set_page_config(page_title="DynNav | Real LiDAR & Odometry", page_icon="📡", layout="wide")
 st.title("📡 Recorded Robot Sensors | LiDAR & Odometry")
@@ -62,6 +63,45 @@ st.caption(
     "RSSI/SNR, or radio connectivity data were measured."
 )
 
+st.divider()
+st.subheader("Recorded-data timing audit — LiDAR ↔ Odometry")
+st.caption(
+    "Nearest ROS bag-record timestamps only; this does not verify sensor header clocks, "
+    "TF transforms, extrinsics or a fused robot pose."
+)
+timing_upload = st.file_uploader("Optional timing_summary.json", type=["json"], key="timing_upload")
+if timing_upload is None:
+    timing_path = Path(__file__).resolve().parents[1] / "data" / "recorded_dingo_timing_summary.json"
+    timing_raw = timing_path.read_text(encoding="utf-8")
+    st.caption("Pinned aggregate timing results from the official original Dingo recording.")
+else:
+    timing_raw = timing_upload.getvalue().decode("utf-8")
+try:
+    timing = parse_timing_report(timing_raw, expected_bag_sha256=report["bag_sha256"])
+except (OSError, UnicodeError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+    st.error(f"Cannot validate timing audit: {exc}")
+else:
+    t1, t2, t3 = st.columns(3)
+    t1.metric("Recorded LaserScan messages", timing["laser_scans_total"])
+    t2.metric("Matched within 100 ms", timing["matched_scans_within_tolerance"])
+    t3.metric("Median bag-time offset", f'{timing["nearest_odometry_abs_bag_time_ms_median"]:.2f} ms')
+    st.write(
+        f'95th-percentile nearest-record offset: '
+        f'**{timing["nearest_odometry_abs_bag_time_ms_p95"]:.2f} ms**. '
+        f'Unmatched recorded scans: **{timing["unmatched_scans"]}**.'
+    )
+    st.caption(
+        "Matched recorded timestamps are not a calibrated sensor-clock offset or a claim "
+        "that the ROS TF chain is valid."
+    )
+    with st.expander("Timing audit evidence and GitHub run"):
+        st.json(timing)
+        if timing.get("github_actions_run_id"):
+            st.markdown(
+                f'[Verified workflow run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/'
+                f'{timing["github_actions_run_id"]})'
+            )
+
 with st.expander("Source provenance and strict claim boundary"):
     st.json(report)
 st.download_button(
@@ -71,6 +111,6 @@ st.download_button(
     mime="application/json",
 )
 st.info(
-    "Next research gate: timestamp and TF alignment across LiDAR/odometry, "
+    "Next research gate: sensor header clock audit and TF frame alignment, "
     "recorded obstacle tracks, then pre-registered planner comparisons on real maps."
 )
