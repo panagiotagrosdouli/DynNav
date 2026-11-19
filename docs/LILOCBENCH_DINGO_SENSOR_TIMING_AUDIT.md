@@ -117,3 +117,30 @@ python scripts/project_dingo_lidar_odom_offline.py /path/to/dynamics_0.bag \
   --max-scans 120 --scan-stride 20 --beam-stride 20 --tolerance-ms 100 \
   --output results/real_data/odom_projection_preflight.json
 ```
+
+## Candidate Odometry–Ground Truth SE(2) alignment (held-out)
+
+On 19 November 2026, the real-data workflow [run 44513002840](https://github.com/panagiotagrosdouli/DynNav/actions/runs/44513002840) paired **2,328** timestamped Odometry XY observations with unique, monotonically indexed official TUM ground-truth XY samples. The recorded original ROS bag and original GT text both passed pinned SHA-256 validation.
+
+A **single unscaled planar rigid fit** was estimated using the first 70% of paired observations. The final 30% was **not used to fit** the transform and served as a chronological held-out check.
+
+| Metric | Fitting 70% | Held-out later 30% |
+|---|---:|---:|
+| Paired samples | 1,629 | 699 |
+| Position RMSE | 0.144877 m | 0.407258 m |
+| Median positional error | 0.084405 m | 0.370052 m |
+| 95th percentile error | 0.296202 m | 0.570777 m |
+| Maximum positional error | 0.369286 m | 0.595493 m |
+
+Median absolute pairing time difference: 0.012500 s. Maximum: 0.042703 s, both under the declared 0.1 s limit. Candidate fitted planar rotation: -0.980575 rad; candidate XY translation: [-71.6191, 134.9332] m. These values belong to the *fitted trajectory-to-trajectory mapping* and **must not be published as a certified `map→odom` ROS TF**.
+
+The held-out RMSE is substantially higher than the fitting RMSE. Interpretation must account for possible odometry drift, scene/time variation, and, crucially, the fact that the ground-truth pose origin may not be `base_link`. Header matching is not independent clock synchronization validation. Ground-truth poses falling in free occupancy-map cells do not close the frame/extrinsic validation gap.
+
+Reproduce:
+```bash
+python scripts/fit_dingo_odometry_to_ground_truth.py \
+  /path/to/dynamics_0.bag /path/to/gt_poses.txt \
+  --tolerance-s 0.1 --output results/real_data/odom_gt_alignment.json
+```
+
+This is a descriptive, held-out geometric diagnostic. Do not claim online localization accuracy, `map→odom` transform validity, registered LiDAR measurements, planner success or physical DynNav robot trials.
