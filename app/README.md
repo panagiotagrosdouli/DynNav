@@ -198,3 +198,7 @@ The Recorded Sensors page now includes a pinned official ROS bag-record timestam
 ### Recorded sensor headers and TF graph
 
 The Recorded Sensors page also shows the pinned official header timestamp/TF inventory. All 2,400 LaserScan and 2,328 Odometry messages had valid headers in the audited original bag. The published frame graph contains 32 distinct edges among 18,931 TF transform records. The requested undirected `scan_front_link` → `odom` path **was not observed** in the recorded TF edge graph; this is a frame-connectivity gap for spatial fusion, not proof that an external TF publisher cannot provide the missing transform. The observed bag-header medians were 0.148 ms (LiDAR) and 0.438 ms (Odometry), but these differences alone are NOT a clock synchronization certificate.
+
+### Odometry-as-frame candidate bridge (recorded evidence)
+
+The original `dynamics_0.bag` contains 2,328 Odometry messages with `header.frame_id=odom` and `child_frame_id=base_link`. The recorded TF graph connects `base_link` to `scan_front_link`, but the bag's recorded TF graph does not itself provide the complete `odom` chain. The separate candidate audit joins 2,400 LaserScan header timestamps against Odometry headers (2,400 within 100 ms; median 17.1285 ms) and records the prospective relation without creating or validating a TF transform. Full SE(3) composition and time-indexed transform checks remain unverified.
