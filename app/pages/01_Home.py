@@ -33,6 +33,8 @@ st.subheader("Start with measured real-robot evidence")
 st.write("Explore the official LILocBench trajectory replay, occupancy-map diagnostics, and reproducible input hashes.")
 st.page_link("pages/15_Real_Robot_Data.py", label="View Real Robot Data", icon="🛰️")
 
+st.page_link("pages/16_Complete_Project.py", label="🗂️ Explore the entire DynNav project")
+
 st.subheader("Start an experiment")
 left, middle, right = st.columns(3)
 with left:
