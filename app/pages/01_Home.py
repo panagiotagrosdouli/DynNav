@@ -6,7 +6,7 @@ from dynnav_dashboard.registry import load_contribution_registry
 
 st.set_page_config(page_title="DynNav Robotics Lab", page_icon="🧭", layout="wide")
 
-st.title("DynNav Interactive Robotics Lab")
+st.title("DynNav | Interactive Robotics Research")
 st.caption(
     "Interactive research software designed to the usability, reproducibility, and scientific communication "
     "standards expected of leading robotics laboratories."
@@ -27,7 +27,7 @@ st.markdown(
 c1, c2, c3 = st.columns(3)
 c1.metric("Interactive contributions", "26")
 c2.metric("Closed-loop planners", "2")
-c3.metric("Evidence type", "Synthetic")
+c3.metric("Measured dataset", "LILocBench")\n\nst.subheader("Start with measured real-robot evidence")\nst.write("Explore the official LILocBench trajectory replay, occupancy-map diagnostics, and reproducible input hashes.")\nst.page_link("pages/15_Real_Robot_Data.py", label="View Real Robot Data", icon="🛰️")
 
 st.subheader("Start an experiment")
 left, middle, right = st.columns(3)
