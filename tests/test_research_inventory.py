@@ -38,6 +38,8 @@ def test_inventory_is_conservative(tmp_path: Path) -> None:
     make_fixture(tmp_path)
     inventory = build_inventory(tmp_path)
     assert inventory["contribution_count"] == 26
+    assert all(len(value) == 64 for value in inventory["source_sha256"].values())
+    assert inventory == build_inventory(tmp_path)
     assert inventory["theory_track"]["registered_executable"] is False
     assert all(not item["evidence_verified_by_this_audit"] for item in inventory["contributions"])
     assert all(item["test_files"] for item in inventory["contributions"])
