@@ -8,6 +8,7 @@ from pathlib import Path
 from dynnav_dashboard.contributions import RENDERERS
 from dynnav_dashboard.registry import load_contribution_registry
 from dynnav_dashboard.real_data_evidence import load_lilocbench_evidence
+from dynnav_dashboard.recorded_sensor_evidence import parse_report
 
 
 REQUIRED_PAGES = {
@@ -28,6 +29,7 @@ REQUIRED_PAGES = {
     "app/pages/14_Publication_Evidence.py",
     "app/pages/15_Real_Robot_Data.py",
     "app/pages/16_Complete_Project.py",
+    "app/pages/17_Recorded_Sensors.py",
 }
 
 REQUIRED_APP_ASSETS = {
@@ -40,6 +42,8 @@ REQUIRED_APP_ASSETS = {
     "tests/test_streamlit_lab_smoke.py",
     "app/data/lilocbench_real_map_validation.json",
     "src/dynnav_dashboard/project_atlas.py",
+    "src/dynnav_dashboard/recorded_sensor_evidence.py",
+    "app/data/recorded_dingo_sensors_summary.json",
 }
 
 
@@ -59,6 +63,12 @@ def main() -> int:
         load_lilocbench_evidence()
     except (OSError, ValueError, KeyError, TypeError) as exc:
         failures.append(f"real-data evidence invalid: {exc}")
+
+    try:
+        sensor_file = root / "app/data/recorded_dingo_sensors_summary.json"
+        parse_report(sensor_file.read_text(encoding="utf-8"))
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        failures.append(f"recorded-sensor evidence invalid: {exc}")
 
     registry = load_contribution_registry()
     expected_ids = [f"C{i:02d}" for i in range(1, 27)]

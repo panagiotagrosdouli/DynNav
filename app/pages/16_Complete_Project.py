@@ -31,6 +31,7 @@ for name, target in (
     ("📊 Results & Reports", "pages/11_Results_Reports.py"),
     ("📑 Publication Evidence", "pages/14_Publication_Evidence.py"),
     ("🛰️ Real Robot Data", "pages/15_Real_Robot_Data.py"),
+    ("📡 Real Recorded LiDAR & Odometry", "pages/17_Recorded_Sensors.py"),
 ):
     st.page_link(target, label=name)
 

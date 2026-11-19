@@ -70,6 +70,7 @@ The Docker image contains the synthetic Streamlit laboratory only. It does not i
 | Documentation | Browse curated repository Markdown safely |
 | System Status | Inspect runtime, dependencies, and available capabilities |
 | Publication Evidence | Browse pinned paper measurements, claim boundaries, and Gazebo integration evidence |\n| Real Robot Data | Inspect the measured LILocBench map/trajectory replay, provenance, and limitations |
+| Recorded Sensors | Validate and inspect offline LILocBench real LiDAR + odometry summary artifacts (C05/C06) |
 
 ## Contribution registry
 
