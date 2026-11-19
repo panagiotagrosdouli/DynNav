@@ -190,3 +190,7 @@ GitHub Pages hosts static content, **not** a Python Streamlit process. Deploy th
 The existing Next.js website remains a safe fallback. After the Streamlit URL is confirmed, configure `NEXT_PUBLIC_DYNNAV_STREAMLIT_URL` in the website build/deployment environment to make its main buttons lead to Streamlit. Do **not** use a made-up Streamlit domain or redirect users to an untested deployment. The original /researcher tool remains independently available.
 
 For measured evidence see `app/data/lilocbench_real_map_validation.json` (pinned GitHub Actions results). The UI never calls LILocBench live and never presents dataset replay as DynNav planner execution.
+
+### Recorded sensor timestamp audit
+
+The Recorded Sensors page now includes a pinned official ROS bag-record timestamp nearest-neighbor audit (LaserScan to Odometry), with median/95th-percentile mismatch and a fixed 100 ms acceptance threshold. The audit uses *bag record time* rather than sensor header clocks and cannot validate TF transforms, sensor calibration or fused localization. The report can be reproduced with `python scripts/analyze_recorded_sensor_timing.py /path/to/dynamics_0.bag --output results/real_data/timing_summary.json`.
