@@ -9,6 +9,10 @@ import pandas as pd
 import streamlit as st
 
 from dynnav_dashboard.recorded_sensor_evidence import parse_report
+from dynnav_dashboard.recorded_sensor_timing import parse_timing_report
+from dynnav_dashboard.recorded_header_tf_evidence import parse_header_tf
+from dynnav_dashboard.recorded_odom_bridge_evidence import parse_bridge_report
+from dynnav_dashboard.odom_projection_evidence import parse_projection_report
 
 st.set_page_config(page_title="DynNav | Real LiDAR & Odometry", page_icon="📡", layout="wide")
 st.title("📡 Recorded Robot Sensors | LiDAR & Odometry")
@@ -62,6 +66,144 @@ st.caption(
     "RSSI/SNR, or radio connectivity data were measured."
 )
 
+st.divider()
+st.subheader("Recorded-data timing audit — LiDAR ↔ Odometry")
+st.caption(
+    "Nearest ROS bag-record timestamps only; this does not verify sensor header clocks, "
+    "TF transforms, extrinsics or a fused robot pose."
+)
+timing_upload = st.file_uploader("Optional timing_summary.json", type=["json"], key="timing_upload")
+if timing_upload is None:
+    timing_path = Path(__file__).resolve().parents[1] / "data" / "recorded_dingo_timing_summary.json"
+    timing_raw = timing_path.read_text(encoding="utf-8")
+    st.caption("Pinned aggregate timing results from the official original Dingo recording.")
+else:
+    timing_raw = timing_upload.getvalue().decode("utf-8")
+try:
+    timing = parse_timing_report(timing_raw, expected_bag_sha256=report["bag_sha256"])
+except (OSError, UnicodeError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+    st.error(f"Cannot validate timing audit: {exc}")
+else:
+    t1, t2, t3 = st.columns(3)
+    t1.metric("Recorded LaserScan messages", timing["laser_scans_total"])
+    t2.metric("Matched within 100 ms", timing["matched_scans_within_tolerance"])
+    t3.metric("Median bag-time offset", f'{timing["nearest_odometry_abs_bag_time_ms_median"]:.2f} ms')
+    st.write(
+        f'95th-percentile nearest-record offset: '
+        f'**{timing["nearest_odometry_abs_bag_time_ms_p95"]:.2f} ms**. '
+        f'Unmatched recorded scans: **{timing["unmatched_scans"]}**.'
+    )
+    st.caption(
+        "Matched recorded timestamps are not a calibrated sensor-clock offset or a claim "
+        "that the ROS TF chain is valid."
+    )
+    with st.expander("Timing audit evidence and GitHub run"):
+        st.json(timing)
+        if timing.get("github_actions_run_id"):
+            st.markdown(
+                f'[Verified workflow run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/'
+                f'{timing["github_actions_run_id"]})'
+            )
+
+st.divider()
+st.subheader("Recorded message header stamps and TF inventory")
+st.caption(
+    "ROS message header timestamps and recorded TF frame edges. "
+    "Frame graph connectivity does NOT establish transform availability at the time of each scan."
+)
+tf_upload = st.file_uploader("Optional header_tf_summary.json", type=["json"], key="header_tf_upload")
+header_file = Path(__file__).resolve().parents[1] / "data" / "recorded_dingo_header_tf_summary.json"
+if tf_upload is None and not header_file.exists():
+    st.info("The header/TF inventory has not yet been pinned; no unverified results are shown.")
+else:
+    tf_text = tf_upload.getvalue().decode("utf-8") if tf_upload else header_file.read_text(encoding="utf-8")
+    try:
+        tf_report = parse_header_tf(tf_text, expected_sha=report["bag_sha256"])
+    except (OSError, UnicodeError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+        st.error(f"Invalid header/TF inventory: {exc}")
+    else:
+        left, right = st.columns(2)
+        left.metric("LiDAR messages with header stamps", tf_report["lidar"]["valid_header_stamps"])
+        right.metric("Odometry messages with header stamps", tf_report["odometry"]["valid_header_stamps"])
+        graph = tf_report["frame_graph"]
+        st.write(
+            "Recorded frame-name graph has an undirected connection between the selected "
+            f"LiDAR and Odometry frames: **{graph['undirected_frame_graph_path_exists']}**."
+        )
+        st.warning(
+            "Observed TF edges do not verify time-indexed transforms, acquisition-time "
+            "correction, extrinsic calibration or safe robot control."
+        )
+        with st.expander("Full header/TF recorded-data evidence"):
+            st.json(tf_report)
+
+st.divider()
+st.subheader("Odometry pose as a possible missing frame bridge")
+st.caption(
+    "Analyzes actual Odometry parent/child frame names and nearest LiDAR header timestamps. "
+    "No odometry pose is silently inserted into TF."
+)
+bridge_source = Path(__file__).resolve().parents[1] / "data" / "recorded_dingo_odom_bridge_summary.json"
+if bridge_source.exists():
+    try:
+        candidate = parse_bridge_report(
+            bridge_source.read_text(encoding="utf-8"), source_sha=report["bag_sha256"]
+        )
+    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+        st.error(f"Candidate odometry bridge invalid: {exc}")
+    else:
+        match = candidate["header_match"]
+        a, b, c = st.columns(3)
+        a.metric("LiDAR header matches", match["nearest_header_within_tolerance"])
+        b.metric("Unmatched headers", match["nearest_header_outside_tolerance"])
+        c.metric("Median header difference", f'{match["absolute_header_difference_median_ms"]:.2f} ms')
+        st.write(
+            "Observed odometry pose frame convention: "
+            f'`{candidate["candidate_odometry_pose_parent"]}` → '
+            f'`{candidate["candidate_odometry_pose_child"]}`.'
+        )
+        if candidate["odometry_pose_could_supply_missing_parent_child_relation"]:
+            st.info("Candidate bridge is topologically plausible, but NOT a verified tf2 lookup.")
+        else:
+            st.warning("No complete candidate frame bridge is supported by the observed source.")
+        with st.expander("Recorded candidate-frame provenance"):
+            st.json(candidate)
+else:
+    st.info("No validated candidate-frame report has been retained yet.")
+
+st.divider()
+st.subheader("Offline LiDAR endpoint projection into odom coordinates")
+st.caption(
+    "A bounded, model-dependent reconstruction from real scan ranges, odometry pose and "
+    "recorded scanner transforms. This is NOT map registration, deskew or a validated tf2 lookup."
+)
+projection_path = Path(__file__).resolve().parents[1] / "data" / "recorded_dingo_odom_projection.json"
+if projection_path.exists():
+    try:
+        projection = parse_projection_report(
+            projection_path.read_text(encoding="utf-8"), expected_sha=report["bag_sha256"]
+        )
+    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+        st.error(f"Invalid recorded projection evidence: {exc}")
+    else:
+        if projection["projection_status"] == "offline_odom_frame_sample_projection":
+            p1, p2 = st.columns(2)
+            p1.metric("Sampled recorded scans projected", projection["projected_scans"])
+            p2.metric("Real beam endpoints projected", projection["projected_points"])
+            st.info(
+                "Coordinates are in the Odometry frame using recorded transforms and nearest poses. "
+                "No physical map alignment, TF2 lookup, obstacle labels or autonomous control is validated."
+            )
+        else:
+            st.warning(
+                "Projection preflight blocked: " + projection["projection_status"].replace("_", " ")
+                + ". No beam endpoint coordinates were fabricated."
+            )
+        with st.expander("Projection assumptions and provenance"):
+            st.json(projection)
+else:
+    st.info("No verified projection report has been pinned yet.")
+
 with st.expander("Source provenance and strict claim boundary"):
     st.json(report)
 st.download_button(
@@ -71,6 +213,7 @@ st.download_button(
     mime="application/json",
 )
 st.info(
-    "Next research gate: timestamp and TF alignment across LiDAR/odometry, "
-    "recorded obstacle tracks, then pre-registered planner comparisons on real maps."
+    "Next research gate: verify odometry-to-LiDAR SE(3) composition with real scan-time "
+    "transforms and bounded interpolation; only then attempt real-map sensor projection "
+    "and pre-registered planner comparisons."
 )
