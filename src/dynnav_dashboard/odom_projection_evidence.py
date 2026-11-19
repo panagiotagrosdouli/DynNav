@@ -7,6 +7,7 @@ import math
 
 ALLOWED_STATUS = {
     "blocked_missing_direct_recorded_static_lidar_extrinsic",
+    "blocked_missing_direct_recorded_tf_lidar_extrinsic",
     "blocked_no_projectable_scans",
     "offline_odom_frame_sample_projection",
 }
