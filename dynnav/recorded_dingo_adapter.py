@@ -5,11 +5,15 @@ synchronization, TF, extrinsic, localization or planner efficacy is inferred.
 """
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable
 
 from dynnav.recorded_dataset import (
-    DatasetProvenance, ObservationStamp, PoseObservation, RecordedDataset, SensorObservation,
+    DatasetProvenance,
+    ObservationStamp,
+    PoseObservation,
+    RecordedDataset,
+    SensorObservation,
 )
 
 DINGO_SHA256 = "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58"
