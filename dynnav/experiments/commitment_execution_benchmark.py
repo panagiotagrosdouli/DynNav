@@ -70,6 +70,7 @@ def _realize_after_commitment(
     with the same seed see the same latent outcome for each shared event. This
     preserves common-random-numbers pairing when active event subsets differ.
     """
+    model.require_independent_hazards("independent closure execution simulator")
     rng = random.Random(seed)
     draws = [rng.random() for _ in model.closures]
     obstacles = set(grid.obstacles)
