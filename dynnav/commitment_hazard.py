@@ -73,6 +73,118 @@ class CommitmentHazardModel:
         event_cells = frozenset(closure.closure_cell for closure in self.closures)
         return JointTopologyHazardBelief(event_cells, self.joint_realization_probability)
 
+    def to_dict(self) -> dict[str, object]:
+        """Return a deterministic JSON/YAML-safe model representation.
+
+        Joint realization keys are encoded as lists of grid cells rather than
+        mapping keys, since JSON cannot represent frozenset keys.
+        """
+
+        closures = []
+        for closure in self.closures:
+            source, target = closure.trigger
+            closures.append(
+                {
+                    "source": list(source),
+                    "target": list(target),
+                    "closure_cell": list(closure.closure_cell),
+                    "closure_probability": closure.closure_probability,
+                }
+            )
+        joint = None
+        if self.joint_realization_probability is not None:
+            joint = [
+                {
+                    "realized_cells": [list(cell) for cell in sorted(realized_cells)],
+                    "probability": float(probability),
+                }
+                for realized_cells, probability in sorted(
+                    self.joint_realization_probability.items(),
+                    key=lambda item: tuple(sorted(item[0])),
+                )
+            ]
+        return {
+            "closures": closures,
+            "joint_realization_probability": joint,
+        }
+
+    @classmethod
+    def from_dict(cls, payload: Mapping[str, object]) -> CommitmentHazardModel:
+        """Load the explicit JSON/YAML-safe representation and validate it."""
+
+        if not isinstance(payload, Mapping):
+            raise ValueError("hazard model configuration must be a mapping")
+
+        def cell(value: object, label: str) -> GridCell:
+            if (
+                not isinstance(value, (list, tuple))
+                or len(value) != 2
+                or any(not isinstance(part, int) or isinstance(part, bool) for part in value)
+            ):
+                raise ValueError(f"{label} must be a pair of integer grid coordinates")
+            return (value[0], value[1])
+
+        raw_closures = payload.get("closures")
+        if not isinstance(raw_closures, list):
+            raise ValueError("closures must be a list")
+        closures = []
+        for row in raw_closures:
+            if not isinstance(row, Mapping):
+                raise ValueError("closure entries must be mappings")
+            closures.append(
+                CommitmentClosure(
+                    (
+                        cell(row.get("source"), "trigger source"),
+                        cell(row.get("target"), "trigger target"),
+                    ),
+                    cell(row.get("closure_cell"), "closure_cell"),
+                    row.get("closure_probability"),
+                )
+            )
+
+        raw_joint = payload.get("joint_realization_probability")
+        joint: dict[frozenset[GridCell], float] | None = None
+        if raw_joint is not None:
+            if not isinstance(raw_joint, list):
+                raise ValueError("joint_realization_probability must be a list")
+            joint = {}
+            for row in raw_joint:
+                if not isinstance(row, Mapping):
+                    raise ValueError("joint realization entries must be mappings")
+                raw_cells = row.get("realized_cells")
+                if not isinstance(raw_cells, list):
+                    raise ValueError("realized_cells must be a list")
+                realized_cells = frozenset(
+                    cell(item, "realized closure cell") for item in raw_cells
+                )
+                if realized_cells in joint:
+                    raise ValueError("duplicate realized closure set in configuration")
+                probability = row.get("probability")
+                if isinstance(probability, bool) or not isinstance(probability, (int, float)):
+                    raise ValueError("realization probabilities must be real numbers")
+                joint[realized_cells] = float(probability)
+
+        model = cls(tuple(closures), joint)
+        if joint is not None:
+            raw_belief = model._full_joint_belief()
+            raw_belief.validate_distribution()
+            probabilities_by_cell = {
+                closure.closure_cell: closure.closure_probability
+                for closure in model.closures
+            }
+            for closure_cell, closure_probability in probabilities_by_cell.items():
+                if not math.isclose(
+                    raw_belief.marginals()[closure_cell],
+                    closure_probability,
+                    rel_tol=0.0,
+                    abs_tol=1e-12,
+                ):
+                    raise ValueError(
+                        "joint closure marginals must match closure_probability "
+                        f"for closure cell {closure_cell}"
+                    )
+        return model
+
     def require_independent_hazards(self, consumer: str) -> None:
         """Reject use by consumers that only implement independent closures."""
 
