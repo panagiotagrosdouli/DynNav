@@ -16,10 +16,13 @@ import yaml
 def build_inventory(root: Path) -> dict:
     registry_path = root / "configs/contributions/registry.yaml"
     suite_path = root / "configs/contributions/experiments.yaml"
+    matrix_path = root / "configs/contributions/real_validation_matrix.yaml"
     registry = yaml.safe_load(registry_path.read_text(encoding="utf-8"))
     suite = yaml.safe_load(suite_path.read_text(encoding="utf-8"))
+    matrix = yaml.safe_load(matrix_path.read_text(encoding="utf-8"))
     entries = registry["contributions"]
     experiments = suite["experiments"]
+    real_validation = matrix["next_real_validation"]
     expected = {f"C{i:02d}" for i in range(1, 27)}
     ids = [entry["id"] for entry in entries]
     experiment_ids = [experiment["contribution_id"] for experiment in experiments]
@@ -27,7 +30,11 @@ def build_inventory(root: Path) -> dict:
         raise ValueError("canonical registry must contain exactly C01–C26 once")
     if len(experiment_ids) != 26 or set(experiment_ids) != expected or len(set(experiment_ids)) != 26:
         raise ValueError("canonical experiment suite must contain exactly one experiment per C01–C26")
+    validation_ids = [item["id"] for item in real_validation]
+    if len(validation_ids) != 26 or set(validation_ids) != expected or len(set(validation_ids)) != 26:
+        raise ValueError("real validation matrix must contain exactly one action per C01–C26")
     by_id = {experiment["contribution_id"]: experiment for experiment in experiments}
+    real_validation_by_id = {item["id"]: item for item in real_validation}
     records = []
     for entry in entries:
         cid = entry["id"]
@@ -53,6 +60,11 @@ def build_inventory(root: Path) -> dict:
             "test_files": test_files,
             "runner": runner,
             "experiment_id": exp["experiment_id"],
+            "smoke_arguments": exp["smoke_arguments"],
+            "output_argument": exp["output_argument"],
+            "artifact": exp["artifact"],
+            "next_real_validation": real_validation_by_id[cid]["action"],
+            "required_real_data_or_environment": real_validation_by_id[cid]["required_data"],
             "declared_evidence_level": exp["evidence_level"],
             "hypothesis": exp["hypothesis"],
             "baselines": exp["baselines"],
@@ -62,22 +74,21 @@ def build_inventory(root: Path) -> dict:
             "evidence_verified_by_this_audit": False,
             "real_data_verified_by_this_audit": False,
             "physical_robot_verified_by_this_audit": False,
-            "next_validation": (
-                "Execute registered runner, retain artifacts and provenance, "
-                "and independently review the scientific claim."
-            ),
+            "next_validation": "Execute the registered synthetic smoke, then complete the contribution-specific real validation action above.",
         })
     return {
         "schema_version": 1,
         "source_sha256": {
             "configs/contributions/registry.yaml": sha256(registry_path.read_bytes()).hexdigest(),
             "configs/contributions/experiments.yaml": sha256(suite_path.read_bytes()).hexdigest(),
+            "configs/contributions/real_validation_matrix.yaml": sha256(matrix_path.read_bytes()).hexdigest(),
         },
         "source_of_truth": [
             "configs/contributions/registry.yaml",
             "configs/contributions/experiments.yaml",
+            "configs/contributions/real_validation_matrix.yaml",
         ],
-        "scope": "Static registry and file discovery; no experiments executed",
+        "scope": "Executable synthetic smoke definitions and contribution-specific next real-validation gates; no experiments executed by this report",
         "contribution_count": len(records),
         "theory_track": {"id": "C27", "registered_executable": False},
         "limitations": [
