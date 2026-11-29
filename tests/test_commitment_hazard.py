@@ -115,7 +115,7 @@ def test_joint_history_oracle_distinguishes_equal_marginals_with_dependence() ->
     bottom = (1, 2)
     closures = (
         CommitmentClosure(((2, 0), (1, 0)), top, 0.5),
-        CommitmentClosure(((2, 2), (1, 2)), bottom, 0.5),
+        CommitmentClosure(((1, 2), (2, 2)), bottom, 0.5),
     )
     path = (
         (2, 1),
