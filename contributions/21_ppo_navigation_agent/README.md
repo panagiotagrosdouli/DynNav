@@ -191,11 +191,10 @@ policy_input = {
 
 ## Limitations
 
-- The PPO implementation is a lightweight numpy skeleton.
-- The actor is not truly optimized by gradient descent in the stub update.
+- The PPO update uses CPU PyTorch autograd with a small NumPy-backed network; it is not a production RL stack.
 - The environment is synthetic and low-dimensional.
 - The shielded benchmark uses a lightweight correction rule, not a certified CBF/QP solver.
-- Real deployment requires PyTorch PPO, vectorized environments, ROS 2 bridge, and safety validation.
+- ROS 2 integration, real-data training, vectorized training, and safety validation remain unverified.
 
 ---
 
@@ -236,8 +235,11 @@ python contributions/21_ppo_navigation_agent/experiments/train_ppo_cpu.py \
   --updates 20 --eval-seeds 16 --output work/c21_training
 ```
 
-This retains loss curves, an actual NPZ checkpoint, seed/config/source hashes,
-and paired held-out outcomes against initial and greedy policies. It does not
-replace the historical negative smoke results. Actual parameter learning is not
-evidence of navigation superiority, arbitrary-map generalization or ROS/robot
-closed-loop validation. The environment is the retained toy simulator, not Gazebo.
+This retains optimizer losses, an actual NPZ checkpoint, seed/config/source
+hashes, and paired held-out outcomes against initial and greedy policies. When a
+rollout contains no completed episode, completed-episode means are recorded as
+null and the partial-rollout reward and length are stored separately; a missing
+episode is not encoded as zero reward. It does not replace the historical
+negative smoke results. Actual parameter learning is not evidence of navigation
+superiority, arbitrary-map generalization or ROS/robot closed-loop validation.
+The environment is the retained toy simulator, not Gazebo.
