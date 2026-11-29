@@ -285,9 +285,14 @@ class PPOAgent:
             last_val, self.cfg.gamma, self.cfg.gae_lambda
         )
         return {
-            "mean_ep_reward": float(np.mean(ep_rewards)) if ep_rewards else 0.0,
-            "mean_ep_length": float(np.mean(ep_lengths)) if ep_lengths else 0.0,
+            # Null completed-episode means distinguish missing full episodes from
+            # an actual measured mean reward of zero.
+            "mean_ep_reward": float(np.mean(ep_rewards)) if ep_rewards else None,
+            "mean_ep_length": float(np.mean(ep_lengths)) if ep_lengths else None,
             "n_episodes": len(ep_rewards),
+            "partial_rollout_reward": float(ep_r) if ep_len else None,
+            "partial_rollout_length": ep_len,
+            "rollout_ended_mid_episode": bool(ep_len),
             "advantages_mean": float(advantages.mean()),
             "returns_mean": float(returns.mean()),
         }
@@ -381,9 +386,15 @@ class PPOAgent:
             record = {"update": update + 1, **stats, **loss_stats}
             self.training_log.append(record)
             if (update + 1) % 10 == 0:
+                completed_reward = stats["mean_ep_reward"]
+                completed_length = stats["mean_ep_length"]
                 logger.info(
-                    "Update %3d | ep_r=%.2f | ep_len=%.1f | v_loss=%.4f",
-                    update + 1, stats["mean_ep_reward"],
-                    stats["mean_ep_length"], loss_stats["value_loss"]
+                    "Update %3d | complete_ep_r=%s | complete_ep_len=%s "
+                    "| partial_steps=%d | v_loss=%.4f",
+                    update + 1,
+                    "n/a" if completed_reward is None else f"{completed_reward:.2f}",
+                    "n/a" if completed_length is None else f"{completed_length:.1f}",
+                    stats["partial_rollout_length"],
+                    loss_stats["value_loss"],
                 )
         return self.training_log
