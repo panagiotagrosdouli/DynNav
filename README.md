@@ -2,6 +2,60 @@
 
 **Author:** Panagiota Grosdouli
 
+**Integrated Research Framework for Autonomous, Adaptive, Risk-Aware and Recoverability-Aware Robotics**
+
+DynNav is an active robotics research programme investigating how autonomous systems can perceive, reason, plan, learn, act and recover in dynamic, uncertain and partially observed environments. Its canonical publication focuses on history-conditioned safe-return planning; its broader programme comprises 26 registered research directions at different levels of maturity.
+
+> Plan with uncertainty. Act with awareness. Preserve the ability to recover.
+
+## Implementation and release status — 2026-11-29
+
+**Merged on `main`:** the canonical history-conditioned recoverability core, the ROS 2/Nav2 integration on the release line, and the C01–C26 independent smoke-execution and fresh-artifact validation workflow (main at `f3b8229d80a7fcf7fd95f10a8cf48e2905313366`). Synthetic smoke success is implementation evidence only.
+
+**Open draft pull requests; not merged:**
+
+| PR | Proposed work | Evidence boundary |
+|---|---|---|
+| [#252](https://github.com/panagiotagrosdouli/DynNav/pull/252) | C01–C26 inventory, executable smoke metadata, and contribution-specific real-validation gates | C01 CPU training/inference is a small synthetic smoke; remaining real validation gates are pending. |
+| [#256](https://github.com/panagiotagrosdouli/DynNav/pull/256) | Typed observations and hash-pinned Dingo bag adapter/header-time audit | Offline recorded-data decoding ran; calibration, valid TF, independent clock synchronization, map registration, and physical trials remain unverified. [Execution manifest](https://github.com/panagiotagrosdouli/DynNav/blob/research/typed-dingo-header-time-audit-20261120/evidence/recorded_dingo_validation_2026-11-29.json). |
+| [#257](https://github.com/panagiotagrosdouli/DynNav/pull/257) | Finite correlated-closure oracle and Python history-planner integration | Focused local tests pass; GitHub Actions is unresolved. The versioned benchmark protocol is preregistered and not executed. |
+
+**Future research objectives:** connect recorded scans to a registered navigation map; evaluate learned planners on held-out real maps; validate uncertainty against independent labels; execute ROS 2 and distributed-process studies; and run the preregistered correlated-hazard comparison. These are objectives until traceable artifacts and release gates pass.
+
+This status separates merged functionality, pending proposals, and future research. Pending pull requests are not part of the current release.
+
+### Research-to-Reality programme
+
+The goal is to connect real recorded observations, calibrated perception, planning, learned models, runtime supervision and distributed robotics through reproducible experiments. This is a development objective, not a claim that every component is already integrated or physically validated.
+
+| Research area | Registered directions |
+|---|---|
+| Planning and resources | C01 Learned A*; C03 Belief and Risk Planning; C04 Irreversibility and Returnability; C06 Energy and Connectivity |
+| Perception and mapping | C02 Uncertainty Calibration; C07 Next-Best View; C12 Diffusion Occupancy; C15 Neuromorphic Sensing; C17 Topological Semantic Maps; C23 Gaussian Splatting Mapper; C24 NeRF Uncertainty |
+| Learning and reasoning | C11 VLM Navigation Agent; C13 Latent World Model; C14 Causal Risk Attribution; C19 LLM Mission Planner; C20 Multimodal Failure Explainer; C21 PPO Navigation Agent; C22 Curriculum RL |
+| Safety and human interaction | C05 Safe-Mode Navigation; C08 Security IDS; C10 Human, Language, and Ethics; C18 Formal Safety Shields; C25 Adversarial Attack Simulator |
+| Distributed robotics | C09 Multi-Robot Navigation; C16 Federated Navigation Learning; C26 Swarm Consensus |
+
+See the [canonical contribution registry](configs/contributions/registry.yaml), [execution matrix](docs/C02_C26_EXECUTION_MATRIX_2026-11-09.md), and [integration ledger](docs/REAL_INTEGRATION_LEDGER.md). The existing Python navigation core, ROS 2 packages, Streamlit laboratory, FastAPI service and Next.js workspace are the starting point for this programme.
+
+```mermaid
+flowchart TD
+    A[Recorded or live observations] --> B[Provenance and calibration]
+    B --> C[Localization, mapping and belief]
+    C --> D[Risk, resources and recoverability]
+    E[Validated mission proposal] --> F[Path planning]
+    D --> F
+    F --> G[Runtime safety supervision]
+    G --> H[Authorized controller or simulation]
+    H --> I[Executed transition observations]
+    I --> D
+    I --> J[Evidence and experiment artifacts]
+```
+
+This diagram describes the target integration architecture, not an assertion of complete end-to-end implementation. Real recorded-data analysis, genuine model training, ROS software integration, physics simulation and physical robot execution are distinct forms of evidence. Synthetic fixtures remain useful for verification but must never be presented as physical measurements. The project does not claim safety certification or physical-robot efficacy.
+
+## Canonical publication focus
+
 **History-Conditioned Safe-Return Planning for Autonomous Robots under Action-Triggered Topology Hazards**
 
 > **Same place does not always mean the same planning state.**
