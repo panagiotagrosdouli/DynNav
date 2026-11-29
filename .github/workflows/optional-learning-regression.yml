@@ -37,6 +37,19 @@ jobs:
           python -m pytest -q contributions/21_ppo_navigation_agent/tests contributions/20_multimodal_failure_explainer/tests contributions/22_curriculum_rl/tests
           python contributions/21_ppo_navigation_agent/experiments/train_ppo_cpu.py \
             --updates 20 --eval-seeds 16 --output results/c21_actual_training_ci
+      - name: Compare actual PPO curriculum and fixed-target training
+        run: |
+          python contributions/22_curriculum_rl/experiments/compare_actual_ppo.py \
+            --step-budget 1024 \
+            --training-seeds 41 42 43 \
+            --eval-seeds 1000 1001 1002 1003 1004 1005 1006 1007 \
+            --output results/c22_matched_actual_ppo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c22-matched-actual-ppo
+          path: results/c22_matched_actual_ppo
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         if: always()
         with:
