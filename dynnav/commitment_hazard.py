@@ -12,6 +12,7 @@ import math
 from collections import defaultdict
 from collections.abc import Mapping
 from dataclasses import dataclass
+from types import MappingProxyType
 
 from dynnav.planners.grid_map import GridCell, GridMap
 from dynnav.recoverability_belief import (
@@ -46,18 +47,50 @@ class CommitmentClosure:
 
 @dataclass(frozen=True)
 class CommitmentHazardModel:
+    """Directed activations with optional shared closure-event distribution.
+
+    Triggers that name the same closure cell activate one shared event. Their
+    declared marginal probabilities must agree; they are not repeated draws.
+    """
+
     closures: tuple[CommitmentClosure, ...]
     joint_realization_probability: Mapping[frozenset[GridCell], float] | None = None
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "closures", tuple(self.closures))
+        if self.joint_realization_probability is not None:
+            if not isinstance(self.joint_realization_probability, Mapping):
+                raise ValueError("joint_realization_probability must be a mapping")
+            object.__setattr__(
+                self,
+                "joint_realization_probability",
+                MappingProxyType(dict(self.joint_realization_probability)),
+            )
+
+    def _full_joint_belief(self) -> JointTopologyHazardBelief:
+        if self.joint_realization_probability is None:
+            raise ValueError("joint realization distribution is not configured")
+        event_cells = frozenset(closure.closure_cell for closure in self.closures)
+        return JointTopologyHazardBelief(event_cells, self.joint_realization_probability)
+
+    def require_independent_hazards(self, consumer: str) -> None:
+        """Reject use by consumers that only implement independent closures."""
+
+        if self.joint_realization_probability is not None:
+            raise ValueError(f"{consumer} does not support correlated joint closure distributions")
 
     def joint_belief_for_active_closures(
         self,
         active: frozenset[int],
     ) -> JointTopologyHazardBelief:
-        if self.joint_realization_probability is None:
-            raise ValueError("joint realization distribution is not configured")
+        invalid = sorted(index for index in active if index < 0 or index >= len(self.closures))
+        if invalid:
+            raise ValueError(f"active hazard indices are out of range: {invalid}")
+        raw_joint = self._full_joint_belief()
+        raw_joint.validate_distribution()
         active_cells = frozenset(self.closures[index].closure_cell for index in active)
         projected: dict[frozenset[GridCell], float] = defaultdict(float)
-        for realized_cells, probability in self.joint_realization_probability.items():
+        for realized_cells, probability in raw_joint.realization_probability.items():
             projected[frozenset(realized_cells & active_cells)] += float(probability)
         return JointTopologyHazardBelief(active_cells, dict(projected))
 
@@ -78,11 +111,9 @@ class CommitmentHazardModel:
             cell_probabilities[closure.closure_cell] = closure.closure_probability
 
         if self.joint_realization_probability is not None:
-            joint = self.joint_belief_for_active_closures(
-                frozenset(range(len(self.closures)))
-            )
-            joint.validate(grid)
-            marginals = joint.marginals()
+            raw_joint = self._full_joint_belief()
+            raw_joint.validate(grid)
+            marginals = raw_joint.marginals()
             for cell, probability in cell_probabilities.items():
                 if not math.isclose(
                     marginals[cell],
