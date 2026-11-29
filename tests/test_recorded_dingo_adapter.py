@@ -23,7 +23,8 @@ def _fixture(tmp_path: Path, *, odom_frame="odom", scan_frame="scan_front_link",
     )
     odom = NS(id=1, topic=ODOM_TOPIC, msgtype="nav_msgs/msg/Odometry")
     scan = NS(id=2, topic=SCAN_TOPIC, msgtype="sensor_msgs/msg/LaserScan")
-    stamp = lambda pair: NS(sec=pair[0], nanosec=pair[1])
+    def stamp(pair):
+        return NS(sec=pair[0], nanosec=pair[1])
     pose = NS(
         header=NS(stamp=stamp(odom_time), frame_id=odom_frame),
         child_frame_id="base_link",
