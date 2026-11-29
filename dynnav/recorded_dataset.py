@@ -52,12 +52,19 @@ class ObservationStamp:
     time_ns: int
     clock_basis: ClockBasis
     frame_id: str
+    bag_record_time_ns: int | None = None
 
     def __post_init__(self) -> None:
         if isinstance(self.time_ns, bool) or not isinstance(self.time_ns, int) or self.time_ns < 0:
             raise ValueError("time_ns must be a nonnegative integer")
         if self.clock_basis not in ("bag_record", "sensor_header", "hardware", "ground_truth"):
             raise ValueError("clock basis must be explicit")
+        if self.bag_record_time_ns is not None and (
+            isinstance(self.bag_record_time_ns, bool)
+            or not isinstance(self.bag_record_time_ns, int)
+            or self.bag_record_time_ns < 0
+        ):
+            raise ValueError("bag_record_time_ns must be a nonnegative integer")
         _frame(self.frame_id)
 
 
@@ -90,6 +97,39 @@ class SensorObservation:
             raise ValueError("unsupported modality")
         if not self.source_topic.strip():
             raise ValueError("source_topic must be nonempty")
+
+
+@dataclass(frozen=True)
+class LaserScanObservation(SensorObservation):
+    """Recorded LaserScan payload and acquisition metadata, without calibration."""
+
+    ranges_m: tuple[float, ...]
+    angle_min_rad: float
+    angle_increment_rad: float
+    range_min_m: float
+    range_max_m: float
+    time_increment_s: float
+    scan_time_s: float
+    intensities: tuple[float, ...] = ()
+
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        if self.modality != "laser_scan":
+            raise ValueError("LaserScanObservation requires laser_scan modality")
+        if not self.ranges_m:
+            raise ValueError("LaserScan ranges cannot be empty")
+        metadata = (
+            self.angle_min_rad, self.angle_increment_rad, self.range_min_m,
+            self.range_max_m, self.time_increment_s, self.scan_time_s,
+        )
+        if not all(math.isfinite(value) for value in metadata):
+            raise ValueError("LaserScan metadata must be finite")
+        if self.range_min_m < 0 or self.range_max_m < self.range_min_m:
+            raise ValueError("LaserScan range limits are invalid")
+        if self.time_increment_s < 0 or self.scan_time_s < 0:
+            raise ValueError("LaserScan timing values must be nonnegative")
+        if self.intensities and len(self.intensities) != len(self.ranges_m):
+            raise ValueError("LaserScan intensities must be empty or match ranges")
 
 
 @dataclass(frozen=True)
