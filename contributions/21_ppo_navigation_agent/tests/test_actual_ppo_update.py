@@ -74,3 +74,16 @@ def test_one_step_policy_gradient_matches_analytic_gaussian_bias_derivative():
         agent.buffer.add(np.array([0.0]), np.array([action]), old_log, 0.0, 0.0, 1.0)
     agent.update(np.array([1.0, -1.0]), np.zeros(2))
     assert agent.actor.out.b[0] == pytest.approx(0.1, abs=1e-8)
+
+
+def test_incomplete_rollout_reports_partial_metrics_not_zero_episode_mean():
+    cfg = module.PPOConfig(obs_dim=13, rollout_len=1)
+    agent = module.PPOAgent(cfg)
+    stats = agent.collect_rollout(module.NavEnv(cfg, seed=19))
+
+    assert stats["n_episodes"] == 0
+    assert stats["mean_ep_reward"] is None
+    assert stats["mean_ep_length"] is None
+    assert stats["partial_rollout_length"] == 1
+    assert stats["partial_rollout_reward"] is not None
+    assert stats["rollout_ended_mid_episode"] is True
