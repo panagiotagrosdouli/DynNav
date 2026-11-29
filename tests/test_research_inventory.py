@@ -25,12 +25,19 @@ def make_fixture(root: Path) -> None:
             "evidence_level": "synthetic", "hypothesis": "testable claim",
             "baselines": ["baseline"], "primary_metrics": ["success"],
             "optional_dependencies": [], "limitation": "synthetic",
+            "smoke_arguments": [], "output_argument": "--out", "artifact": "fixture.csv",
         })
     (root / "configs/contributions/registry.yaml").write_text(
         yaml.safe_dump({"contributions": contributions})
     )
     (root / "configs/contributions/experiments.yaml").write_text(
         yaml.safe_dump({"experiments": experiments})
+    )
+    (root / "configs/contributions/real_validation_matrix.yaml").write_text(
+        yaml.safe_dump({"next_real_validation": [
+            {"id": f"C{number:02d}", "required_data": "real labeled data", "action": "run a real-data comparison"}
+            for number in range(1, 27)
+        ]})
     )
 
 
@@ -43,6 +50,8 @@ def test_inventory_is_conservative(tmp_path: Path) -> None:
     assert inventory["theory_track"]["registered_executable"] is False
     assert all(not item["evidence_verified_by_this_audit"] for item in inventory["contributions"])
     assert all(item["test_files"] for item in inventory["contributions"])
+    assert all(item["output_argument"] and item["artifact"] for item in inventory["contributions"])
+    assert all(item["next_real_validation"] and item["required_real_data_or_environment"] for item in inventory["contributions"])
 
 
 def test_duplicate_experiment_refused(tmp_path: Path) -> None:
