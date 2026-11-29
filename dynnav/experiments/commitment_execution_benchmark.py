@@ -93,6 +93,7 @@ def _realize_after_commitment(
 
 def _state_only_marginal_hazard(model: CommitmentHazardModel) -> TopologyHazardBelief:
     """Drop trigger history while preserving each closure cell's marginal p."""
+    model.require_independent_hazards("state-only marginal baseline")
     return TopologyHazardBelief(
         {
             closure.closure_cell: closure.closure_probability
