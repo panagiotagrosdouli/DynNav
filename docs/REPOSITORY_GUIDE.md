@@ -10,7 +10,7 @@ These are the files and directories that directly support the current history-co
 |---|---|---|
 | Hazard model | `dynnav/commitment_hazard.py` | action-triggered stochastic closure model and history semantics |
 | Exact recoverability | `dynnav/recoverability_belief.py` | exact future-closure safe-return probability oracle |
-| Approximation | `dynnav/recoverability_cut.py` | critical-return-cut estimator and documented approximation boundary |
+| Correlated hazard reference | dynnav/recoverability_joint.py | explicit finite joint distribution and exact safe-return oracle; small-instance reference, not yet integrated into the planner |\n| Approximation | `dynnav/recoverability_cut.py` | critical-return-cut estimator and documented approximation boundary |
 | Exact planner | `dynnav/planners/commitment_aware_astar.py` | augmented-state history-aware planner |
 | Cut planner | `dynnav/planners/commitment_cut_astar.py` | scalable critical-cut approximation |
 | Hard baseline | `dynnav/planners/commitment_safe_return_astar.py` | probability-threshold safe-return baseline |

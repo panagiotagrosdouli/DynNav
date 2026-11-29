@@ -50,3 +50,8 @@ Verified from the inspected core files and publication documentation:
 - Repository metadata, default branch, latest commit, recursive tree, core modules, selected tests, manuscript evidence manifest, and selected research/readiness documents were read through the authenticated GitHub connector.
 - Local Git status, executable environment, Python tests, C++/ROS builds, benchmarks, and manuscript compilation: **not available / not executed**.
 - No empirical results or passing tests are claimed by this audit.
+
+
+## Follow-up implementation update — 2026-11-29
+
+A standalone explicit finite-joint reference oracle was added at dynnav/recoverability_joint.py, with known-answer and validation tests in tests/test_recoverability_joint.py. The extension preserves dependence by summing complete closure-set outcomes; it conditions on the occupied cell being open and renormalizes the remaining joint mass. This changes no independent-model behavior and is not yet integrated into the action-trigger planner. CI validation is pending. The update is implementation evidence only; no experiment or efficacy claim is made.
