@@ -67,7 +67,7 @@ The original C22 implementation includes:
 Run the matched-step training comparison:
 
 ```bash
-python contributions/22_curriculum_rl/experiments/compare_actual_ppo.py --step-budget 1024 --training-seeds 41 42 43 --eval-seeds 1000 1001 1002 1003 1004 1005 1006 1007 --output results/c22_matched_actual_ppo
+python contributions/22_curriculum_rl/experiments/compare_actual_ppo.py --step-budget 4096 --training-seeds 41 42 43 --eval-seeds 1000 1001 1002 1003 1004 1005 1006 1007 --output results/c22_matched_actual_ppo
 ```
 
 Each strategy receives the same environment-step budget and training seeds. Evaluation uses disjoint environment seeds at the hardest registered synthetic stage. The run retains checkpoints, per-episode logs, held-out rows, source hashes and configurations. It is exploratory and does not presume curriculum benefit.
@@ -111,7 +111,7 @@ Run an actual matched-budget CPU PPO comparison:
 
 ```bash
 python contributions/22_curriculum_rl/experiments/compare_actual_ppo.py \
-  --step-budget 1024 --training-seeds 41 42 43 \
+  --step-budget 4096 --training-seeds 41 42 43 \
   --eval-seeds 1000 1001 1002 1003 1004 1005 1006 1007 \
   --output results/c22_matched_actual_ppo
 ```
