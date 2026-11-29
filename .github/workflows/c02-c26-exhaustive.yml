@@ -7,9 +7,12 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+permissions:
+  contents: read
+
 jobs:
   audit-all-files-and-execute-each-contribution:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ fromJSON(vars.DYNNAV_SELF_HOSTED == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && '["self-hosted","linux","x64","dynnav"]' || '["ubuntu-24.04"]') }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
