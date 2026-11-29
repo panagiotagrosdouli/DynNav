@@ -43,9 +43,9 @@ def assess_typed_dingo_header_proximity(
         raise ValueError("Unexpected scan coordinate frame")
     odom = [p.stamp.time_ns for p in dataset.poses]
     lidar = [s.stamp.time_ns for s in scans]
-    if any(b < a for a, b in zip(odom, odom[1:])):
+    if any(b < a for a, b in zip(odom, odom[1:], strict=False)):
         raise ValueError("Odometry headers not monotonic")
-    if any(b < a for a, b in zip(lidar, lidar[1:])):
+    if any(b < a for a, b in zip(lidar, lidar[1:], strict=False)):
         raise ValueError("LaserScan headers not monotonic")
     gaps_ms: list[float] = []
     for timestamp in lidar:
