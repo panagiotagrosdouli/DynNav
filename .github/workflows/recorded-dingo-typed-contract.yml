@@ -54,6 +54,9 @@ jobs:
           assert data.available_modalities == {"laser_scan"}
           assert all(p.stamp.clock_basis == "sensor_header" for p in data.poses)
           assert all(s.stamp.clock_basis == "sensor_header" for s in data.sensors)
+          assert all(p.stamp.bag_record_time_ns is not None for p in data.poses)
+          assert all(s.stamp.bag_record_time_ns is not None for s in data.sensors)
+          assert all(bool(s.ranges_m) for s in data.sensors)
           header_proximity = assess_typed_dingo_header_proximity(data, tolerance_ms=100.0)
           report = {
               "header_proximity": header_proximity,
@@ -61,6 +64,15 @@ jobs:
               "sha256": data.provenance.sha256,
               "odom_observations": len(data.poses),
               "laser_observations": len(data.sensors),
+              "bag_record_timestamp_coverage": {
+                  "odometry": sum(p.stamp.bag_record_time_ns is not None for p in data.poses),
+                  "laser_scan": sum(s.stamp.bag_record_time_ns is not None for s in data.sensors),
+              },
+              "laser_measurements": sum(len(s.ranges_m) for s in data.sensors),
+              "laser_beams_per_scan": {
+                  "min": min(len(s.ranges_m) for s in data.sensors),
+                  "max": max(len(s.ranges_m) for s in data.sensors),
+              },
               "available_modalities": sorted(data.available_modalities),
               "timestamp_basis": "sensor_header_unverified_clock_alignment",
               "map_to_odom_tf_validated": False,
