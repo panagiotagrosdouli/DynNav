@@ -42,13 +42,13 @@ class JointTopologyHazardBelief:
     realization_probability: Mapping[frozenset[GridCell], float]
 
     def __post_init__(self) -> None:
+        if not isinstance(self.realization_probability, Mapping):
+            raise ValueError("realization_probability must be a mapping")
         try:
             cells = frozenset(self.closure_cells)
             copied_probability = dict(self.realization_probability)
         except (TypeError, ValueError) as error:
             raise ValueError("joint hazard cells and probabilities must be iterable") from error
-        if not isinstance(self.realization_probability, Mapping):
-            raise ValueError("realization_probability must be a mapping")
         object.__setattr__(self, "closure_cells", cells)
         object.__setattr__(
             self,
