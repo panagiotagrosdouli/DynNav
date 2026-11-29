@@ -76,3 +76,11 @@ def test_dynnav_yaml_config_rejects_unsupported_correlated_hazard_keys(tmp_path)
 
     with pytest.raises(ValueError, match="not supported by DynNavConfig"):
         DynNavConfig.from_yaml(config_path)
+
+
+
+def test_dynnav_yaml_config_allows_unrelated_joint_state_keys(tmp_path) -> None:
+    config_path = tmp_path / "joint_state.yaml"
+    config_path.write_text("joint_state_topic: /robot/joint_states\nseed: 4\n", encoding="utf-8")
+
+    assert DynNavConfig.from_yaml(config_path).seed == 4
