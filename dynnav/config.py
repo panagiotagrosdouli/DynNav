@@ -28,6 +28,19 @@ class DynNavConfig:
     def from_yaml(cls, path: str | Path) -> DynNavConfig:
         """Load configuration from a YAML file."""
         data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+        if not isinstance(data, dict):
+            raise ValueError("configuration root must be a mapping")
+        unsupported_hazard_keys = [
+            key
+            for key in data
+            if isinstance(key, str)
+            and ("correlated" in key.lower() or "joint" in key.lower())
+        ]
+        if unsupported_hazard_keys:
+            raise ValueError(
+                "correlated hazard configuration is not supported by DynNavConfig: "
+                f"{sorted(unsupported_hazard_keys)}"
+            )
         return cls(
             **{key: value for key, value in data.items() if key in cls.__annotations__}
         )
