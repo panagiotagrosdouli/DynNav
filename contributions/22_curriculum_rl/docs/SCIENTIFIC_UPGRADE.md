@@ -44,7 +44,7 @@ experiments/eval_curriculum_strategies.py
 
 The synthetic scheduler proxy compares adaptive and fixed schedules using hand-specified success probabilities. It is not a learned-policy experiment. Reverse curriculum is not included because its goal-expansion semantics are not implemented.
 
-A separate actual-PPO script now compares adaptive curriculum with a fixed hardest-stage baseline under identical environment-step budgets. It runs on CPU, retains checkpoints and episode logs, and evaluates on disjoint environment seeds. The initial workflow uses three training seeds, 1,024 environment steps per condition, and eight held-out seeds per policy.
+A separate actual-PPO script now compares adaptive curriculum with a fixed hardest-stage baseline under identical environment-step budgets. It runs on CPU, retains checkpoints and episode logs, and evaluates on disjoint environment seeds. The initial workflow uses three training seeds, 4,096 environment steps per condition, and eight held-out seeds per policy.
 
 It reports:
 
@@ -68,7 +68,7 @@ python contributions/22_curriculum_rl/experiments/eval_curriculum_strategies.py
 Run actual matched-budget PPO training:
 
 ```bash
-python contributions/22_curriculum_rl/experiments/compare_actual_ppo.py --step-budget 1024 --training-seeds 41 42 43 --eval-seeds 1000 1001 1002 1003 1004 1005 1006 1007 --output results/c22_matched_actual_ppo
+python contributions/22_curriculum_rl/experiments/compare_actual_ppo.py --step-budget 4096 --training-seeds 41 42 43 --eval-seeds 1000 1001 1002 1003 1004 1005 1006 1007 --output results/c22_matched_actual_ppo
 ```
 
 Output of the proxy:
