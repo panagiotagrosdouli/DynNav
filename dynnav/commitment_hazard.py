@@ -93,6 +93,40 @@ class CommitmentHazardModel:
             )
         joint = None
         if self.joint_realization_probability is not None:
+            raw_belief = self._full_joint_belief()
+            raw_belief.validate_distribution()
+            marginals = raw_belief.marginals()
+            seen_triggers: set[DirectedTransition] = set()
+            cell_probabilities: dict[GridCell, float] = {}
+            for closure in self.closures:
+                if closure.trigger in seen_triggers:
+                    raise ValueError(f"duplicate trigger: {closure.trigger}")
+                seen_triggers.add(closure.trigger)
+                probability = closure.closure_probability
+                if (
+                    isinstance(probability, bool)
+                    or not isinstance(probability, (int, float))
+                    or not math.isfinite(float(probability))
+                    or not 0.0 <= float(probability) <= 1.0
+                ):
+                    raise ValueError("closure_probability must be finite and in [0, 1]")
+                existing = cell_probabilities.get(closure.closure_cell)
+                if existing is not None and existing != probability:
+                    raise ValueError(
+                        "triggers mapped to the same closure cell must use one probability: "
+                        f"{closure.closure_cell}"
+                    )
+                cell_probabilities[closure.closure_cell] = float(probability)
+                if not math.isclose(
+                    marginals[closure.closure_cell],
+                    float(probability),
+                    rel_tol=0.0,
+                    abs_tol=1e-12,
+                ):
+                    raise ValueError(
+                        "joint closure marginals must match closure_probability "
+                        f"for closure cell {closure.closure_cell}"
+                    )
             joint = [
                 {
                     "realized_cells": [list(cell) for cell in sorted(realized_cells)],
