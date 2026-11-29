@@ -108,6 +108,7 @@ def commitment_safe_return_astar(
     safe = set(safe_cells or {start})
     model = hazard_model or CommitmentHazardModel(())
     model.validate(grid)
+    model.require_independent_hazards("commitment_safe_return_astar")
 
     if not grid.in_bounds(start) or not grid.in_bounds(goal):
         raise ValueError("start and goal must be inside the grid")
