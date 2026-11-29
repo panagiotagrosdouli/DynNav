@@ -111,3 +111,7 @@ No fresh model training, full repository test run, ROS/Gazebo run, distributed m
 ## Current blockers
 
 At this update, the full checkout remains blocked by private-repository authentication in the local runtime. PR #256/#257/#258 workflow failures show no runner or executed steps, so their infrastructure root cause remains unverified; PR #240 has the separate code-level C22 REVERSE strategy failure described above. This ledger records recovered CI evidence but does not substitute for a fresh local full-suite run, matched C22 evaluation, new data acquisition, or hardware efficacy evidence. Physical testing requires available equipment, commissioning and operator approval. No paid compute or external services are authorized by this ledger.
+
+## Local CPU training evidence — 2026-11-29
+
+The [independent C21/C22 evidence report](C21_C22_LOCAL_TRAINING_EVIDENCE_2026-11-29.md) records two actual exploratory training runs outside a repository checkout, including verified local source and artifact hashes. The second run achieved 34/96 fixed PPO and 16/96 curriculum PPO goal successes; no curriculum advantage is established. Original archive bytes, raw CSVs and checkpoints remain pending transfer to the repository. Do not treat the report as CI reproduction or physical validation.
