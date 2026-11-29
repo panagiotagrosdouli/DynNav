@@ -34,3 +34,12 @@ This log records decisions for the development track. It is not evidence that th
 - Source changes: none.
 - Tests/benchmarks/builds: none executed.
 - Next session: use an executable checkout; confirm branch and clean status, run canonical targeted tests for the oracle/planner/model, then fix any reproduced exact-core issue. Reassess whether the provisional noisy-trigger observation study or a narrowly specified correlated baseline is the highest-value extension. Keep raw results and their provenance attached to frozen protocols.
+
+
+## 2026-11-29 — D5: implement a bounded correlated reference model
+
+**Decision:** Add an explicit finite joint distribution over closure-cell sets, validate normalization and declared marginals against the hazard declarations, and connect the exact oracle to the Python path evaluator and history-aware A* planner.
+
+**Reason:** The requested extension is narrowly testable as a reference calculation. Two joint distributions with identical per-cell marginals can yield different return-connectivity probabilities. This does not establish a novel planning method or justify temporal, partially observed, ROS/C++ or real-world claims. The earlier deferral of a general correlated-hazard research contribution remains in force.
+
+**Validation state:** Python compilation and direct smoke assertions passed. The repository PR workflows reported immediate failures with empty step lists and no runner names; no code-level CI result could be recovered.

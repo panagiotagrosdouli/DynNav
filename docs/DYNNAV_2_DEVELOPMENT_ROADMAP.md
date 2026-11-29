@@ -43,4 +43,4 @@
 
 ## Immediate continuation
 
-The current environment provided authenticated repository APIs but no local checkout or Python/ROS runtime. Therefore this audit branch contains research-state documentation only; no source change or test result is claimed. The next implementation session should begin in an executable checkout, run the baseline Python reference suite, and investigate any independently reproducible exact-core defect before considering a new probabilistic model.
+The authenticated repository APIs permitted a bounded implementation. The finite joint exact oracle and Python history-planner integration now exist on the development branch. The runtime has Python but no pytest; compile and direct smoke checks passed. The next session should run the targeted pytest files in a full checkout, inspect CI runner availability, then validate Python/C++ semantic parity before promoting any broader claim.

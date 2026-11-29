@@ -9,6 +9,7 @@ from dynnav.commitment_hazard import (
 )
 from dynnav.planners.grid_map import GridMap
 from dynnav.recoverability_belief import TopologyHazardBelief, exact_safe_return_probability
+from dynnav.recoverability_joint import JointTopologyHazardBelief
 
 
 def test_same_geometric_state_can_have_different_recoverability_after_commitment() -> None:
@@ -104,4 +105,67 @@ def test_same_closure_cell_rejects_conflicting_probabilities() -> None:
     )
 
     with pytest.raises(ValueError, match="same closure cell"):
+        model.validate(grid)
+
+
+
+def test_joint_history_oracle_distinguishes_equal_marginals_with_dependence() -> None:
+    grid = GridMap.from_obstacles(3, 3, obstacles={(1, 1)})
+    top = (1, 0)
+    bottom = (1, 2)
+    closures = (
+        CommitmentClosure(((2, 0), (1, 0)), top, 0.5),
+        CommitmentClosure(((2, 2), (1, 2)), bottom, 0.5),
+    )
+    path = (
+        (2, 1),
+        (2, 0),
+        top,
+        (0, 0),
+        (0, 1),
+        (0, 2),
+        bottom,
+        (2, 2),
+        (2, 1),
+    )
+    positively_dependent = CommitmentHazardModel(
+        closures,
+        {
+            frozenset(): 0.5,
+            frozenset({top, bottom}): 0.5,
+        },
+    )
+    negatively_dependent = CommitmentHazardModel(
+        closures,
+        {
+            frozenset({top}): 0.5,
+            frozenset({bottom}): 0.5,
+        },
+    )
+
+    positive_probability = exact_history_conditioned_return_probability(
+        grid, path, {(0, 1)}, positively_dependent
+    )
+    negative_probability = exact_history_conditioned_return_probability(
+        grid, path, {(0, 1)}, negatively_dependent
+    )
+
+    assert positive_probability == pytest.approx(0.5)
+    assert negative_probability == pytest.approx(1.0)
+
+
+def test_joint_model_rejects_marginals_inconsistent_with_closure_declarations() -> None:
+    grid = GridMap.from_obstacles(3, 3, obstacles={(1, 1)})
+    model = CommitmentHazardModel(
+        (
+            CommitmentClosure(((2, 0), (1, 0)), (1, 0), 0.4),
+            CommitmentClosure(((2, 2), (1, 2)), (1, 2), 0.5),
+        ),
+        {
+            frozenset(): 0.5,
+            frozenset({(1, 0), (1, 2)}): 0.5,
+        },
+    )
+
+    with pytest.raises(ValueError, match="marginals must match"):
         model.validate(grid)

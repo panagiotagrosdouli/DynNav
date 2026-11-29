@@ -8,12 +8,19 @@ arrived at the same geometric state.
 
 from __future__ import annotations
 
+import math
+from collections import defaultdict
+from collections.abc import Mapping
 from dataclasses import dataclass
 
 from dynnav.planners.grid_map import GridCell, GridMap
 from dynnav.recoverability_belief import (
     TopologyHazardBelief,
     exact_safe_return_probability,
+)
+from dynnav.recoverability_joint import (
+    JointTopologyHazardBelief,
+    exact_joint_safe_return_probability,
 )
 
 DirectedTransition = tuple[GridCell, GridCell]
@@ -40,6 +47,19 @@ class CommitmentClosure:
 @dataclass(frozen=True)
 class CommitmentHazardModel:
     closures: tuple[CommitmentClosure, ...]
+    joint_realization_probability: Mapping[frozenset[GridCell], float] | None = None
+
+    def joint_belief_for_active_closures(
+        self,
+        active: frozenset[int],
+    ) -> JointTopologyHazardBelief:
+        if self.joint_realization_probability is None:
+            raise ValueError("joint realization distribution is not configured")
+        active_cells = frozenset(self.closures[index].closure_cell for index in active)
+        projected: dict[frozenset[GridCell], float] = defaultdict(float)
+        for realized_cells, probability in self.joint_realization_probability.items():
+            projected[frozenset(realized_cells & active_cells)] += float(probability)
+        return JointTopologyHazardBelief(active_cells, dict(projected))
 
     def validate(self, grid: GridMap) -> None:
         seen: set[DirectedTransition] = set()
@@ -57,11 +77,29 @@ class CommitmentHazardModel:
                 )
             cell_probabilities[closure.closure_cell] = closure.closure_probability
 
+        if self.joint_realization_probability is not None:
+            joint = self.joint_belief_for_active_closures(
+                frozenset(range(len(self.closures)))
+            )
+            joint.validate(grid)
+            marginals = joint.marginals()
+            for cell, probability in cell_probabilities.items():
+                if not math.isclose(
+                    marginals[cell],
+                    probability,
+                    rel_tol=0.0,
+                    abs_tol=1e-12,
+                ):
+                    raise ValueError(
+                        "joint closure marginals must match closure_probability "
+                        f"for closure cell {cell}: {marginals[cell]} != {probability}"
+                    )
+
     def activated_hazard_for_path(
         self,
         grid: GridMap,
         path: tuple[GridCell, ...] | list[GridCell],
-    ) -> TopologyHazardBelief:
+    ) -> TopologyHazardBelief | JointTopologyHazardBelief:
         """Return the hazard belief activated by the transitions in ``path``."""
 
         self.validate(grid)
@@ -75,6 +113,12 @@ class CommitmentHazardModel:
                 raise ValueError(f"path contains non-traversable transition: {(source, target)}")
 
         traversed = set(zip(path, path[1:], strict=False))
+        if self.joint_realization_probability is not None:
+            active = frozenset(
+                index for index, closure in enumerate(self.closures) if closure.trigger in traversed
+            )
+            return self.joint_belief_for_active_closures(active)
+
         probabilities: dict[GridCell, float] = {}
         for closure in self.closures:
             if closure.trigger not in traversed:
@@ -111,6 +155,15 @@ def exact_history_conditioned_return_probability(
     # If a trigger activates a future closure at the robot's current cell, that
     # closure cannot have occurred before the robot occupies the cell. Condition
     # the current cell usable and retain all other activated hazards.
+    if isinstance(hazard, JointTopologyHazardBelief):
+        return exact_joint_safe_return_probability(
+            grid,
+            current,
+            safe_cells,
+            hazard,
+            max_hazard_cells=max_hazard_cells,
+        )
+
     conditioned = TopologyHazardBelief(
         {
             cell: probability
