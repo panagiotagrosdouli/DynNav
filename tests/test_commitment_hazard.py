@@ -169,3 +169,92 @@ def test_joint_model_rejects_marginals_inconsistent_with_closure_declarations() 
 
     with pytest.raises(ValueError, match="marginals must match"):
         model.validate(grid)
+
+
+
+def test_raw_joint_undeclared_cells_are_rejected_before_active_projection() -> None:
+    top = (1, 0)
+    bottom = (1, 2)
+    undeclared = (0, 0)
+    model = CommitmentHazardModel(
+        (
+            CommitmentClosure(((2, 0), (1, 0)), top, 0.5),
+            CommitmentClosure(((1, 2), (2, 2)), bottom, 0.5),
+        ),
+        {
+            frozenset(): 0.5,
+            frozenset({top, undeclared}): 0.5,
+        },
+    )
+
+    with pytest.raises(ValueError, match="undeclared hazard cells"):
+        model.joint_belief_for_active_closures(frozenset({0}))
+
+
+def test_raw_negative_joint_mass_cannot_become_valid_after_projection() -> None:
+    top = (1, 0)
+    bottom = (1, 2)
+    model = CommitmentHazardModel(
+        (
+            CommitmentClosure(((2, 0), (1, 0)), top, 1.0),
+            CommitmentClosure(((1, 2), (2, 2)), bottom, 1.0),
+        ),
+        {
+            frozenset({top}): -0.1,
+            frozenset({top, bottom}): 1.1,
+        },
+    )
+
+    with pytest.raises(ValueError, match="finite and non-negative"):
+        model.joint_belief_for_active_closures(frozenset({0}))
+
+
+def test_malformed_realization_key_is_rejected_before_projection() -> None:
+    top = (1, 0)
+    model = CommitmentHazardModel(
+        (CommitmentClosure(((2, 0), (1, 0)), top, 1.0),),
+        {(top,): 1.0},
+    )
+
+    with pytest.raises(ValueError, match="must be frozensets"):
+        model.joint_belief_for_active_closures(frozenset({0}))
+
+
+def test_joint_model_defensively_copies_probability_mappings() -> None:
+    top = (1, 0)
+    source = {frozenset(): 0.5, frozenset({top}): 0.5}
+    belief = JointTopologyHazardBelief(frozenset({top}), source)
+    model = CommitmentHazardModel(
+        (CommitmentClosure(((2, 0), (1, 0)), top, 0.5),),
+        source,
+    )
+    source[frozenset()] = 0.0
+    source[frozenset({top})] = 1.0
+
+    assert belief.marginals() == {top: 0.5}
+    assert model.joint_belief_for_active_closures(frozenset({0})).marginals() == {top: 0.5}
+    with pytest.raises(TypeError):
+        belief.realization_probability[frozenset()] = 1.0
+    with pytest.raises(TypeError):
+        model.joint_realization_probability[frozenset()] = 1.0
+
+
+def test_duplicate_triggers_for_one_cell_share_one_joint_event() -> None:
+    grid = GridMap.from_obstacles(3, 2)
+    shared_cell = (1, 0)
+    model = CommitmentHazardModel(
+        (
+            CommitmentClosure(((0, 0), (1, 0)), shared_cell, 0.5),
+            CommitmentClosure(((2, 0), (1, 0)), shared_cell, 0.5),
+        ),
+        {
+            frozenset(): 0.5,
+            frozenset({shared_cell}): 0.5,
+        },
+    )
+
+    model.validate(grid)
+    hazard = model.joint_belief_for_active_closures(frozenset({0, 1}))
+
+    assert hazard.closure_cells == frozenset({shared_cell})
+    assert hazard.marginals() == {shared_cell: 0.5}
