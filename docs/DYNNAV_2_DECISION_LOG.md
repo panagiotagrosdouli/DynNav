@@ -42,4 +42,4 @@ This log records decisions for the development track. It is not evidence that th
 
 **Reason:** The requested extension is narrowly testable as a reference calculation. Two joint distributions with identical per-cell marginals can yield different return-connectivity probabilities. This does not establish a novel planning method or justify temporal, partially observed, ROS/C++ or real-world claims. The earlier deferral of a general correlated-hazard research contribution remains in force.
 
-**Validation state:** Python compilation and direct smoke assertions passed. The repository PR workflows reported immediate failures with empty step lists and no runner names; no code-level CI result could be recovered.
+**Validation state:** Python compileall and 21 focused repository test functions passed using a local pytest-compatibility shim; one existing monkeypatch-fixture test was skipped. Native pytest is unavailable. PR workflows failed immediately with empty step lists and no runner names; this is an infrastructure result, not a passing CI check.
