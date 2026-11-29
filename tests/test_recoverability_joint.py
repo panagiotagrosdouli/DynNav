@@ -106,3 +106,41 @@ def test_joint_oracle_enforces_exact_enumeration_limit():
             hazard,
             max_hazard_cells=2,
         )
+
+
+
+def test_joint_oracle_handles_empty_hazards_and_probability_endpoints():
+    grid = GridMap.from_obstacles(5, 1)
+    empty = JointTopologyHazardBelief(
+        closure_cells=frozenset(),
+        realization_probability={frozenset(): 1.0},
+    )
+    assert exact_joint_safe_return_probability(grid, (4, 0), {(0, 0)}, empty) == pytest.approx(1.0)
+
+    closure = (2, 0)
+    never_closes = JointTopologyHazardBelief(
+        closure_cells=frozenset({closure}),
+        realization_probability={frozenset(): 1.0, frozenset({closure}): 0.0},
+    )
+    always_closes = JointTopologyHazardBelief(
+        closure_cells=frozenset({closure}),
+        realization_probability={frozenset(): 0.0, frozenset({closure}): 1.0},
+    )
+
+    assert exact_joint_safe_return_probability(grid, (4, 0), {(0, 0)}, never_closes) == pytest.approx(1.0)
+    assert exact_joint_safe_return_probability(grid, (4, 0), {(0, 0)}, always_closes) == pytest.approx(0.0)
+
+
+def test_joint_oracle_rejects_negative_and_nonfinite_probability_mass():
+    grid = GridMap.from_obstacles(3, 1)
+    cell = (1, 0)
+    for invalid_mass in (-0.1, float("nan"), float("inf")):
+        hazard = JointTopologyHazardBelief(
+            closure_cells=frozenset({cell}),
+            realization_probability={
+                frozenset(): 1.0 - invalid_mass,
+                frozenset({cell}): invalid_mass,
+            },
+        )
+        with pytest.raises(ValueError, match="finite and non-negative"):
+            exact_joint_safe_return_probability(grid, (2, 0), {(0, 0)}, hazard)
