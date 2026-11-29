@@ -1,4 +1,4 @@
-"""Fail-closed offline adapter for the original LILocBench Dingo ROS1 recording.
+"Fail-closed offline adapter for the original LILocBench Dingo ROS1 recording.
 
 Observations retain sensor *header* timestamps and frames; no clock
 synchronization, TF, extrinsic, localization or planner efficacy is inferred.
@@ -31,7 +31,7 @@ def dingo_provenance() -> DatasetProvenance:
         dataset_id="LILocBench",
         sequence_id="dynamics_0",
         sha256=DINGO_SHA256,
-        license_id="source-license-not-verified",
+        license_id="CC-BY-NC-SA (version unspecified by official dataset page)",
         original_source=DINGO_SOURCE,
     )
 
