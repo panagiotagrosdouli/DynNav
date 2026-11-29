@@ -131,6 +131,14 @@ class CommitmentHazardModel:
         for row in raw_closures:
             if not isinstance(row, Mapping):
                 raise ValueError("closure entries must be mappings")
+            closure_probability = row.get("closure_probability")
+            if (
+                isinstance(closure_probability, bool)
+                or not isinstance(closure_probability, (int, float))
+                or not math.isfinite(float(closure_probability))
+                or not 0.0 <= float(closure_probability) <= 1.0
+            ):
+                raise ValueError("closure_probability must be finite and in [0, 1]")
             closures.append(
                 CommitmentClosure(
                     (
@@ -138,9 +146,23 @@ class CommitmentHazardModel:
                         cell(row.get("target"), "trigger target"),
                     ),
                     cell(row.get("closure_cell"), "closure_cell"),
-                    row.get("closure_probability"),
+                    float(closure_probability),
                 )
             )
+
+        seen_triggers: set[DirectedTransition] = set()
+        cell_probabilities: dict[GridCell, float] = {}
+        for closure in closures:
+            if closure.trigger in seen_triggers:
+                raise ValueError(f"duplicate trigger: {closure.trigger}")
+            seen_triggers.add(closure.trigger)
+            existing = cell_probabilities.get(closure.closure_cell)
+            if existing is not None and existing != closure.closure_probability:
+                raise ValueError(
+                    "triggers mapped to the same closure cell must use one probability: "
+                    f"{closure.closure_cell}"
+                )
+            cell_probabilities[closure.closure_cell] = closure.closure_probability
 
         raw_joint = payload.get("joint_realization_probability")
         joint: dict[frozenset[GridCell], float] | None = None
@@ -168,11 +190,9 @@ class CommitmentHazardModel:
         if joint is not None:
             raw_belief = model._full_joint_belief()
             raw_belief.validate_distribution()
-            probabilities_by_cell = {
-                closure.closure_cell: closure.closure_probability
-                for closure in model.closures
-            }
-            for closure_cell, closure_probability in probabilities_by_cell.items():
+            for closure in model.closures:
+                closure_cell = closure.closure_cell
+                closure_probability = closure.closure_probability
                 if not math.isclose(
                     raw_belief.marginals()[closure_cell],
                     closure_probability,
