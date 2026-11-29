@@ -110,13 +110,13 @@ Each strategy receives the same environment-step budget and training seeds. Eval
 Run an actual matched-budget CPU PPO comparison:
 
 ```bash
-python -c "
-from contributions.22_curriculum_rl.curriculum_rl import run_curriculum_training
-run_curriculum_training(n_episodes=500, out_csv='contributions/22_curriculum_rl/results/curriculum.csv')
-"
+python contributions/22_curriculum_rl/experiments/compare_actual_ppo.py \
+  --step-budget 1024 --training-seeds 41 42 43 \
+  --eval-seeds 1000 1001 1002 1003 1004 1005 1006 1007 \
+  --output results/c22_matched_actual_ppo
 ```
 
-Run the new curriculum strategy benchmark:
+Run the separate synthetic scheduler proxy:
 
 ```bash
 python contributions/22_curriculum_rl/experiments/eval_curriculum_strategies.py
