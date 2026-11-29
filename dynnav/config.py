@@ -35,6 +35,7 @@ class DynNavConfig:
             for key in data
             if isinstance(key, str)
             and ("correlated" in key.lower() or "joint" in key.lower())
+            and ("hazard" in key.lower() or "closure" in key.lower())
         ]
         if unsupported_hazard_keys:
             raise ValueError(
