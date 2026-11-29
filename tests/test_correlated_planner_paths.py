@@ -33,6 +33,48 @@ def _matched_marginal_scenario():
     return grid, (0, 0), (4, 1), {(0, 0)}, positive, negative
 
 
+def _reference_return_probability(grid, start, safe, model, active):
+    """Independent tiny-instance oracle using direct enumeration and BFS."""
+
+    active_cells = frozenset(model.closures[index].closure_cell for index in active)
+    outcome_mass = {}
+    for realized_cells, mass in model.joint_realization_probability.items():
+        active_outcome = frozenset(realized_cells & active_cells)
+        if start in active_outcome:
+            continue
+        outcome_mass[active_outcome] = outcome_mass.get(active_outcome, 0.0) + float(mass)
+
+    normalization = sum(outcome_mass.values())
+    if normalization <= 0.0:
+        raise ValueError("reference current-cell conditioning event has zero mass")
+
+    probability = 0.0
+    for closed_cells, mass in outcome_mass.items():
+        blocked = set(grid.obstacles) | set(closed_cells)
+        frontier = [start]
+        visited = {start}
+        reached = False
+        while frontier:
+            cell = frontier.pop()
+            if cell in safe:
+                reached = True
+                break
+            x, y = cell
+            for neighbor in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                nx, ny = neighbor
+                if (
+                    0 <= nx < grid.width
+                    and 0 <= ny < grid.height
+                    and neighbor not in blocked
+                    and neighbor not in visited
+                ):
+                    visited.add(neighbor)
+                    frontier.append(neighbor)
+        if reached:
+            probability += mass / normalization
+    return probability
+
+
 def _dijkstra_reference(grid, start, goal, safe, model, config):
     initial = (start, frozenset())
     best = {initial: 0.0}
@@ -50,15 +92,11 @@ def _dijkstra_reference(grid, start, goal, safe, model, config):
                 for index, closure in enumerate(model.closures)
                 if closure.trigger == (cell, neighbor)
             )
-            probability = exact_joint_safe_return_probability(
-                grid,
-                neighbor,
-                safe,
-                model.joint_belief_for_active_closures(next_active),
-                max_hazard_cells=config.max_hazard_cells,
+            return_probability = _reference_return_probability(
+                grid, neighbor, safe, model, next_active
             )
             next_cost = cost + config.step_cost + config.recoverability_weight * (
-                1.0 - probability
+                1.0 - return_probability
             )
             next_state = (neighbor, next_active)
             if next_cost < best.get(next_state, float("inf")):
