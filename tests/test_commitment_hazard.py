@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import pytest
 
 from dynnav.commitment_hazard import (
@@ -258,3 +259,50 @@ def test_duplicate_triggers_for_one_cell_share_one_joint_event() -> None:
 
     assert hazard.closure_cells == frozenset({shared_cell})
     assert hazard.marginals() == {shared_cell: 0.5}
+
+
+def test_joint_model_has_explicit_json_safe_serialization() -> None:
+    top = (1, 0)
+    bottom = (1, 2)
+    model = CommitmentHazardModel(
+        (
+            CommitmentClosure(((0, 0), (1, 0)), top, 0.5),
+            CommitmentClosure(((0, 2), (1, 2)), bottom, 0.5),
+        ),
+        {
+            frozenset(): 0.5,
+            frozenset({top, bottom}): 0.5,
+        },
+    )
+
+    payload = model.to_dict()
+    encoded = json.dumps(payload, sort_keys=True)
+    restored = CommitmentHazardModel.from_dict(json.loads(encoded))
+
+    assert restored.joint_belief_for_active_closures(frozenset({0, 1})).marginals() == {
+        top: 0.5,
+        bottom: 0.5,
+    }
+    assert restored.joint_belief_for_active_closures(frozenset({0, 1})).realization_probability == (
+        model.joint_belief_for_active_closures(frozenset({0, 1})).realization_probability
+    )
+
+
+def test_joint_model_serialization_rejects_invalid_mass() -> None:
+    payload = {
+        "closures": [
+            {
+                "source": [0, 0],
+                "target": [1, 0],
+                "closure_cell": [1, 0],
+                "closure_probability": 0.5,
+            }
+        ],
+        "joint_realization_probability": [
+            {"realized_cells": [], "probability": -0.1},
+            {"realized_cells": [[1, 0]], "probability": 1.1},
+        ],
+    }
+
+    with pytest.raises(ValueError, match="finite and non-negative"):
+        CommitmentHazardModel.from_dict(payload)
