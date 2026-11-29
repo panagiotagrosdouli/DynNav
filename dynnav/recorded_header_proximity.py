@@ -72,6 +72,10 @@ def assess_typed_dingo_header_proximity(
         "matching_tolerance_ms": tolerance_ms,
         "matching_method": "nearest odometry header stamp, no interpolation; odometry reuse permitted",
         "clock_basis": "sensor_header",
+        "bag_record_timestamp_coverage": {
+            "odometry": sum(p.stamp.bag_record_time_ns is not None for p in dataset.poses),
+            "laser_scan": sum(s.stamp.bag_record_time_ns is not None for s in scans),
+        },
         "independent_clock_synchronization_validated": False,
         "tf_at_scan_time_validated": False,
         "sensor_extrinsics_validated": False,
