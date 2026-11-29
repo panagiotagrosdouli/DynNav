@@ -10,7 +10,7 @@ from dynnav.planners.commitment_aware_astar import (
     CommitmentPlannerMode,
     commitment_aware_astar,
 )
-from dynnav.planners.grid_map import GridCell, GridMap
+from dynnav.planners.grid_map import GridMap
 from dynnav.recoverability_joint import exact_joint_safe_return_probability
 
 
