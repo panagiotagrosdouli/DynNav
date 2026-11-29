@@ -51,7 +51,7 @@ All 25 open PRs at snapshot are listed here to prevent redundant development. Re
 | #243, #208, #199 | CI, dependency and documentation changes; verify against current main |
 | #172, #176, #177, #180 | Historical evidence and Gazebo changes; check whether superseded |
 
-PR #240 includes a CPU PPO training entry point and gradient tests. Code presence is verified from its diff; successful training and scientific performance are not verified here. PR #187 and #189 include earlier dependence-related work that must be reconciled before adding duplicate correlated-hazard infrastructure.
+PR #240's CPU PPO entry point has an actual retained 20-update CI run and held-out artifact; its synthetic policy did not reach the goal in 0/16 held-out trials. PR #187 and #189 contain earlier dependence-related work, including a four-topology route-selection benchmark, and must be reused before extending PR #257's joint-law oracle.
 
 ## Acceptance and execution order
 
@@ -66,6 +66,47 @@ PR #240 includes a CPU PPO training entry point and gradient tests. Code presenc
 
 Every run must record Git SHA, exact command, configuration, source checksums, environment, seeds, exit status, metrics and artifact hashes. Record failures and unavailable resources explicitly. Existing synthetic studies remain valuable and must stay labeled synthetic.
 
+## Verified continuation progress (2026-11-29)
+
+This section records evidence inspected after the initial ledger snapshot. It updates implementation status without changing the maturity of unvalidated contributions.
+
+### Environment and checkout
+
+- A complete local checkout was attempted with `git clone --filter=blob:none --depth=1`. It failed because this runtime could not authenticate to the private GitHub repository (`could not read Username for 'https://github.com'`). GitHub API access remains available for source and artifact review.
+- Available locally: Python 3.12.14, NumPy, SciPy, Pydantic, g++. Missing: pytest, Ruff, PyTorch, torchvision, Gymnasium, CMake, colcon, ROS 2, Gazebo/GZ, and NVIDIA tooling. No full local pytest, Ruff, ROS, Gazebo, or GPU validation was possible. CPU capacity is 9 reported CPUs; memory is about 9.7 GiB with 7.3 GiB free disk at inspection.
+- This is an observed tool/runtime inventory, not a claim that project dependencies were installed or tests passed. The local environment did not permit a full dependency installation and checkout in this session.
+
+### C21 PPO evidence recovered from PR #240
+
+- The GitHub Actions CPU-learning job for run `43419353058` executed `experiments/train_ppo_cpu.py --updates 20 --eval-seeds 16` on CPU with PyTorch `2.15.0+cpu`; it uploaded artifact `14033043558` (`c21-actual-gradient-training`, SHA-256 `8811270b366e7ab668e3fde46532a84a9d796dee4dd47c323462be307dfdeca6`).
+- The artifact manifest identifies source revision `15beeb1706919978fbb23697b9248941097950a1`, training seed 42, held-out evaluation seeds 1000–1015, 20 optimizer updates, checkpoint SHA-256 `b36918df0d37fa548157360416739ef9037726e889fbb38c12804dbe4f94ba04`, and PPO source SHA-256 `5036ca5761737d55fec0e40b43ac84c91cb45d6824f5b878ef819d65b5619abe`.
+- In the synthetic 2D toy environment, initial and trained policies each reached the goal in 0/16 held-out episodes. Mean return changed from 0.3700 to 0.4998. The separately reported greedy baseline reached the goal in 16/16 episodes but accumulated 46 collision steps and mean return -8.8074. These results show executed gradient updates and a retained evaluation, but no demonstrated PPO navigation efficacy; the reward/goal/collision outcomes need investigation.
+- The 20-row training log records optimizer losses, but each 128-step rollout ended before the environment's 200-step episode limit. Consequently the per-update episode reward/length/count fields are zero and are not useful learning-curve statistics. Preserve the raw log; improve rollout accounting before interpreting learning trends.
+- This is CI-run synthetic training, not real-map, ROS, Gazebo, or physical-robot evidence.
+
+### C22 curriculum status and failure
+
+- PR #240's actual PPO-backed curriculum unit test executes a small two-episode run, checks policy updates and deterministic repeatability. It is a regression check, not the requested matched-budget curriculum-versus-conventional held-out experiment.
+- The C22 evaluator CI run fails because its strategy list invokes `REVERSE`, for which `CurriculumScheduler` explicitly raises `NotImplementedError`. The accompanying evaluator computes skill from a hand-specified logistic probability, so those values are not learned-agent results. Do not use them as training curves.
+- No matched environment-step-budget comparison or multiple-seed C22 evaluation has been recovered or executed.
+
+### Real-data adapter and joint returnability reconciliation
+
+- PR #256's Dingo timestamp/provenance work was continued on its branch through head `97a6ec04ab3d75529bab432f3a1eb770644e6a54`: the two Ruff B905 findings were fixed with explicit `strict=False`, and license metadata now records CC-BY-NC-SA while leaving the unspecified version explicit. A local syntax compile and focused smoke check passed for those files; no full dataset replay or test suite ran in this environment.
+- Recent PR #256, #257 and #258 workflow jobs returned failure states with no runner name, no executed steps, and no logs. This indicates the failure occurred before any observed test step; its infrastructure cause is not established. It is separate from the content-specific C22 failure above.
+- PR #189 already supplies a frozen synthetic G1 V2 benchmark with four topology families, including `fork_serial_vs_parallel`, a short serial-risk route and longer route with hazards on alternate return branches. Its comparison includes shortest, independence-assuming, dependence-robust and true-joint-oracle planners, with matched latent outcomes and a mandatory serial sign-reversal control. Reuse and reconcile this work; do not create a second topology/dependence benchmark.
+- PR #257 adds immutable joint distributions and validates the original full distribution before active-hazard projection. Its planner integration test uses start=goal and does not establish a nontrivial route-choice change. The #189 fork is the existing route-selection comparison candidate; inspect and cite its retained output before making an empirical route-choice claim. The oracle receives the true joint law and remains an upper-information reference, not an implementable unknown-dependence planner.
+
+### Other recovered PR evidence
+
+- PR #215 reports a negative C01 result on a real occupancy map: across eight map-valid A* queries and five paired tasks, the saved learned heuristic expanded more nodes than Manhattan (mean 14,740.8 / 15,082.2 versus 12,648.8); reported planning times were about 976 / 1,010 ms versus 59 ms. Treat it as a real-map evaluation and a negative result, not evidence for learned-heuristic benefit.
+- PR #214 contains LILocBench source-data audits for original bag topics, clocks, TF, ground truth and static path/map resources. This is recorded-data provenance work, not live robot execution. Continue to pin source bytes and license terms before adapter expansion.
+- PR #240's C01–C26 workflow artifacts report 24 contribution smoke checks passed, C01 skipped for an optional dependency, and C22 failed; the exhaustive C02–C26 suite also failed at C22. These are bounded software checks, not evidence that all 26 directions are experimentally complete.
+
+### Current execution state
+
+No fresh model training, full repository test run, ROS/Gazebo run, distributed multi-process run, or hardware experiment was executed in this session. No changes were merged to `main`. Retain the historical C21 artifact and its limitations; next feasible work requires an authenticated full checkout or equivalent reproducible runner, then repair C22 evaluator semantics before a matched-budget experiment.
+
 ## Current blockers
 
-At the inspected snapshot, PR #252 had successful PR-triggered workflows; #256 and #257 had failed workflows with no returned execution steps in the prior inspection. Root cause remains unverified. This ledger does not resolve CI, execute training, acquire data, or demonstrate hardware efficacy. Physical testing requires available equipment, commissioning and operator approval. No paid compute or external services are authorized by this ledger.
+At this update, the full checkout remains blocked by private-repository authentication in the local runtime. PR #256/#257/#258 workflow failures show no runner or executed steps, so their infrastructure root cause remains unverified; PR #240 has the separate code-level C22 REVERSE strategy failure described above. This ledger records recovered CI evidence but does not substitute for a fresh local full-suite run, matched C22 evaluation, new data acquisition, or hardware efficacy evidence. Physical testing requires available equipment, commissioning and operator approval. No paid compute or external services are authorized by this ledger.
