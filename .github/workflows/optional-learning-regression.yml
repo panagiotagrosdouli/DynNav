@@ -40,7 +40,7 @@ jobs:
       - name: Compare actual PPO curriculum and fixed-target training
         run: |
           python contributions/22_curriculum_rl/experiments/compare_actual_ppo.py \
-            --step-budget 1024 \
+            --step-budget 4096 \
             --training-seeds 41 42 43 \
             --eval-seeds 1000 1001 1002 1003 1004 1005 1006 1007 \
             --output results/c22_matched_actual_ppo
