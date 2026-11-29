@@ -1,8 +1,7 @@
 """Exact safe-return oracle for explicitly correlated topology closures.
 
-This reference model is deliberately separate from the independent Bernoulli
-oracle. A finite joint distribution assigns probability mass to complete
-closure realizations, preserving correlations during connectivity evaluation.
+The joint distribution is over future event realizations. It is independent of
+the independent-Bernoulli reference oracle and preserves dependence exactly.
 """
 
 from __future__ import annotations
@@ -11,11 +10,22 @@ import math
 from collections import defaultdict
 from collections.abc import Mapping
 from dataclasses import dataclass
+from numbers import Integral, Real
+from types import MappingProxyType
 
 from dynnav.planners.grid_map import GridCell, GridMap
 from dynnav.recoverability_belief import _can_reach_safe_region
 
 _NORMALIZATION_TOLERANCE = 1e-12
+
+
+def _validate_cell_shape(cell: object, label: str) -> None:
+    if (
+        not isinstance(cell, tuple)
+        or len(cell) != 2
+        or any(not isinstance(coordinate, Integral) or isinstance(coordinate, bool) for coordinate in cell)
+    ):
+        raise ValueError(f"{label} must be a pair of integer grid coordinates")
 
 
 @dataclass(frozen=True)
@@ -24,21 +34,33 @@ class JointTopologyHazardBelief:
 
     realization_probability maps each realized closure set to its mass.
     Omitted realizations have probability zero. closure_cells defines the
-    model's complete event universe, including cells that have zero marginal
-    probability in a particular distribution.
+    complete event universe, including cells with zero marginal probability.
+    The supplied mapping is defensively copied and exposed read-only.
     """
 
     closure_cells: frozenset[GridCell]
     realization_probability: Mapping[frozenset[GridCell], float]
 
-    def validate(self, grid: GridMap) -> None:
-        """Raise ValueError when the event universe or distribution is invalid."""
+    def __post_init__(self) -> None:
+        try:
+            cells = frozenset(self.closure_cells)
+            copied_probability = dict(self.realization_probability)
+        except (TypeError, ValueError) as error:
+            raise ValueError("joint hazard cells and probabilities must be iterable") from error
+        if not isinstance(self.realization_probability, Mapping):
+            raise ValueError("realization_probability must be a mapping")
+        object.__setattr__(self, "closure_cells", cells)
+        object.__setattr__(
+            self,
+            "realization_probability",
+            MappingProxyType(copied_probability),
+        )
+
+    def validate_distribution(self) -> None:
+        """Validate raw support and probability mass before any projection."""
 
         for cell in self.closure_cells:
-            if not grid.in_bounds(cell):
-                raise ValueError(f"hazard cell outside grid: {cell}")
-            if cell in grid.obstacles:
-                raise ValueError(f"hazard cell is already a known obstacle: {cell}")
+            _validate_cell_shape(cell, "declared hazard cell")
 
         if not self.realization_probability:
             raise ValueError("joint realization distribution cannot be empty")
@@ -47,17 +69,22 @@ class JointTopologyHazardBelief:
         for realized_cells, probability in self.realization_probability.items():
             if not isinstance(realized_cells, frozenset):
                 raise ValueError("realized closure sets must be frozensets")
+            for cell in realized_cells:
+                _validate_cell_shape(cell, "realized closure cell")
             unknown_cells = realized_cells - self.closure_cells
             if unknown_cells:
                 raise ValueError(
-                    f"realization contains undeclared hazard cells: {sorted(unknown_cells)}"
+                    "realization contains undeclared hazard cells: "
+                    f"{sorted(unknown_cells)}"
                 )
+            if isinstance(probability, bool) or not isinstance(probability, Real):
+                raise ValueError("realization probabilities must be real numbers")
             mass = float(probability)
             if not math.isfinite(mass) or mass < 0.0:
                 raise ValueError("realization probabilities must be finite and non-negative")
             total_probability += mass
 
-        if not math.isclose(
+        if not math.isfinite(total_probability) or not math.isclose(
             total_probability,
             1.0,
             rel_tol=0.0,
@@ -68,9 +95,21 @@ class JointTopologyHazardBelief:
                 f"(got {total_probability!r})"
             )
 
+    def validate(self, grid: GridMap) -> None:
+        """Validate raw distribution support and its cells against the grid."""
+
+        grid.validate()
+        self.validate_distribution()
+        for cell in self.closure_cells:
+            if not grid.in_bounds(cell):
+                raise ValueError(f"hazard cell outside grid: {cell}")
+            if cell in grid.obstacles:
+                raise ValueError(f"hazard cell is already a known obstacle: {cell}")
+
     def marginals(self) -> dict[GridCell, float]:
         """Return the closure probability of every declared event cell."""
 
+        self.validate_distribution()
         return {
             cell: sum(
                 float(probability)
@@ -91,10 +130,14 @@ def exact_joint_safe_return_probability(
 ) -> float:
     """Return exact safe-return probability while retaining closure dependence.
 
-    The current robot cell is conditioned open at the evaluation instant. For a
-    correlated model this means conditioning the joint distribution on the
-    current-cell event being open, then renormalizing the remaining outcomes.
-    A zero-probability conditioning event is rejected as a model/state conflict.
+    The current cell is conditioned open because the robot observes it as
+    traversable at the query time. In a correlated model this observation
+    updates the distribution over the other future events. A zero-probability
+    open observation is rejected as a model/state contradiction.
+
+    This function does not accept observations of other closure events. If
+    such evidence exists, the caller must supply the corresponding posterior
+    joint distribution; an activated-event set alone is then insufficient.
     """
 
     grid.validate()
