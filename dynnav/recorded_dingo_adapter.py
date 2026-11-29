@@ -1,4 +1,4 @@
-"Fail-closed offline adapter for the original LILocBench Dingo ROS1 recording.
+"""Fail-closed offline adapter for the original LILocBench Dingo ROS1 recording.
 
 Observations retain sensor *header* timestamps and frames; no clock
 synchronization, TF, extrinsic, localization or planner efficacy is inferred.
