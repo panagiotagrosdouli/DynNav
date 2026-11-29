@@ -3,6 +3,7 @@ from __future__ import annotations
 import pytest
 
 from dynnav.planners.grid_map import GridMap
+from dynnav.recoverability_belief import TopologyHazardBelief, exact_safe_return_probability
 from dynnav.recoverability_joint import (
     JointTopologyHazardBelief,
     exact_joint_safe_return_probability,
@@ -144,3 +145,50 @@ def test_joint_oracle_rejects_negative_and_nonfinite_probability_mass():
         )
         with pytest.raises(ValueError, match="finite and non-negative"):
             exact_joint_safe_return_probability(grid, (2, 0), {(0, 0)}, hazard)
+
+
+
+def test_independent_joint_distribution_matches_independent_oracle():
+    grid = GridMap.from_obstacles(3, 3, obstacles={(1, 1)})
+    top = (1, 0)
+    bottom = (1, 2)
+    p_top = 0.2
+    p_bottom = 0.3
+    joint = JointTopologyHazardBelief(
+        closure_cells=frozenset({top, bottom}),
+        realization_probability={
+            frozenset(): (1.0 - p_top) * (1.0 - p_bottom),
+            frozenset({top}): p_top * (1.0 - p_bottom),
+            frozenset({bottom}): (1.0 - p_top) * p_bottom,
+            frozenset({top, bottom}): p_top * p_bottom,
+        },
+    )
+
+    joint_probability = exact_joint_safe_return_probability(
+        grid, (2, 1), {(0, 1)}, joint
+    )
+    independent_probability = exact_safe_return_probability(
+        grid,
+        (2, 1),
+        {(0, 1)},
+        TopologyHazardBelief({top: p_top, bottom: p_bottom}),
+    )
+
+    assert joint_probability == pytest.approx(independent_probability)
+
+
+def test_joint_oracle_accepts_multiple_safe_targets():
+    grid = GridMap.from_obstacles(3, 3, obstacles={(1, 1)})
+    top = (1, 0)
+    bottom = (1, 2)
+    hazard = JointTopologyHazardBelief(
+        closure_cells=frozenset({top, bottom}),
+        realization_probability={
+            frozenset(): 0.5,
+            frozenset({top, bottom}): 0.5,
+        },
+    )
+
+    assert exact_joint_safe_return_probability(
+        grid, (2, 1), {(0, 0), (0, 2)}, hazard
+    ) == pytest.approx(0.5)
