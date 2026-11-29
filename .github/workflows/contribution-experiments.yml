@@ -12,16 +12,29 @@ on:
       - "scripts/run_contribution_suite.py"
       - "scripts/validate_contribution_registry.py"
       - ".github/workflows/contribution-experiments.yml"
-
+  push:
+    branches: [main]
+    paths:
+      - 'configs/contributions/**'
+      - 'contributions/**'
+      - 'dynnav/**'
+      - 'pyproject.toml'
+      - 'scripts/run_contribution_suite.py'
+      - 'scripts/validate_contribution_registry.py'
+      - 'tests/test_contribution_experiment_suite.py'
+      - '.github/workflows/contribution-experiments.yml'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+permissions:
+  contents: read
+
 jobs:
   controlled-smoke-suite:
     name: Controlled C01-C26 smoke experiments
-    runs-on: ubuntu-24.04
+    runs-on: ${{ fromJSON(vars.DYNNAV_SELF_HOSTED == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && '["self-hosted","linux","x64","dynnav"]' || '["ubuntu-24.04"]') }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4

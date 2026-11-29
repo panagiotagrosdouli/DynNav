@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   contract:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ fromJSON(vars.DYNNAV_SELF_HOSTED == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && '["self-hosted","linux","x64","dynnav"]' || '["ubuntu-24.04"]') }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -25,7 +25,7 @@ jobs:
       - run: python -m pytest -q tests/test_contribution_experiment_suite.py
 
   contribution:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ fromJSON(vars.DYNNAV_SELF_HOSTED == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && '["self-hosted","linux","x64","dynnav"]' || '["ubuntu-24.04"]') }}
     timeout-minutes: 15
     strategy:
       fail-fast: false

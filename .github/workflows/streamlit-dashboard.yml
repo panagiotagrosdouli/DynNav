@@ -4,10 +4,12 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
-      - "app/**"\n      - "src/dynnav_dashboard/real_data_evidence.py"
+      - "app/**"
+      - "src/dynnav_dashboard/real_data_evidence.py"
       - "src/dynnav_dashboard/**"
       - "scripts/validate_streamlit_app.py"
-      - "tests/test_streamlit_lab_smoke.py"\n      - "tests/test_real_data_streamlit_evidence.py"
+      - "tests/test_streamlit_lab_smoke.py"
+      - "tests/test_real_data_streamlit_evidence.py"
       - "pyproject.toml"
       - ".streamlit/**"
       - ".github/workflows/streamlit-dashboard.yml"
@@ -27,7 +29,7 @@ permissions:
 
 jobs:
   dashboard:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.DYNNAV_SELF_HOSTED == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && '["self-hosted","linux","x64","dynnav"]' || '["ubuntu-latest"]') }}
     timeout-minutes: 15
     env:
       PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/src
