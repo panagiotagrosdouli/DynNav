@@ -31,7 +31,7 @@ def dingo_provenance() -> DatasetProvenance:
         dataset_id="LILocBench",
         sequence_id="dynamics_0",
         sha256=DINGO_SHA256,
-        license_id="CC-BY-NC-SA (version unspecified by official dataset page)",
+        license_id="CC-BY-NC-SA-4.0",
         original_source=DINGO_SOURCE,
     )
 
