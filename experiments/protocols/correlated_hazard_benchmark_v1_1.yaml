@@ -1,0 +1,99 @@
+protocol_id: DYNNAV-CORRELATED-HAZARD-BENCHMARK
+protocol_version: 1.1.0
+parent_protocol: experiments/protocols/correlated_hazard_benchmark_v1.yaml
+status: frozen_before_execution
+frozen_date: 2026-12-09
+scope: controlled synthetic endpoint-return experiment; not physical execution or held-out topology generalization
+scenarios:
+  - id: parallel_corridors_5x3
+    width: 5
+    height: 3
+    obstacles: [[1,1],[2,1],[3,1]]
+    start: [0,0]
+    goal: [4,1]
+    safe_cells: [[0,0]]
+    triggers: [[[1,0],[2,0]],[[2,0],[3,0]]]
+    closure_cells: [[2,0],[2,2]]
+    expected_shortest_steps: 5
+    expected_detour_steps: 7
+    expected_state_only_cost: 11
+  - id: alternative_route_small
+    width: 6
+    height: 3
+    obstacles: [[1,1],[2,1],[3,1],[4,1]]
+    start: [0,0]
+    goal: [5,1]
+    safe_cells: [[0,0],[0,2]]
+    triggers: [[[1,0],[2,0]],[[2,0],[3,0]]]
+    closure_cells: [[2,0],[2,2]]
+    expected_shortest_steps: 6
+    expected_detour_steps: 8
+    expected_state_only_cost: 14
+joint_conditions:
+  independent: [0.25, 0.25, 0.25, 0.25]
+  positive_dependence: [0.5, 0.0, 0.0, 0.5]
+  negative_dependence: [0.0, 0.5, 0.5, 0.0]
+outcome_order: [empty, top_only, bottom_only, both]
+master_seeds: [20261129,20261130,20261201,20261202,20261203]
+missions_per_seed_condition_scenario: 200
+sampler: numpy.random.Generator(PCG64), one uniform per mission, inverse CDF in declared outcome order
+weight: 8.0
+hard_floor: 0.9
+heuristic_weight: 1.0
+bootstrap_resamples: 5000
+bootstrap_seed: 20261209
+methods:
+  - shortest_path
+  - state_only_marginal_risk
+  - independent_history_aware
+  - correlated_history_aware
+  - hard_safe_return_independent_model
+  - perfect_information_topology_oracle
+known_answers:
+  shortest_path: shortest_steps in all conditions
+  state_only_marginal_risk: expected_state_only_cost; shortest_steps
+  independent_history_aware: detour_steps in all conditions
+  correlated_history_aware: detour_steps for independent and positive; shortest_steps for negative
+  hard_safe_return_independent_model: detour_steps in all conditions
+  perfect_information_topology_oracle: detour_steps for both closed, shortest_steps otherwise
+  endpoint_return_probability_on_direct_route: [0.75,0.5,1.0]
+  endpoint_return_probability_on_detour: 1.0
+execution_semantics: >
+  A mission is one hypothetical open-grid outbound path, followed by realization
+  of activated future closures at the endpoint. All methods use the identical
+  latent outcome; a closure is applied only if its trigger was traversed.
+  Mission success means reaching the goal AND retaining graph connectivity to
+  a designated safe cell. Goal arrival is reported separately. This does not
+  simulate closure timing, actual return motion, sensor observation updates,
+  collisions or controller execution. Path length is outbound grid steps only.
+  The registered goal is never a closure cell, so no endpoint conditioning
+  discrepancy arises in sampled outcomes.
+oracle_semantics: >
+  Perfect information knows the latent outcome and selects shortest outbound
+  path with feasible endpoint return using augmented BFS. It is an upper-
+  information reference, not a fair competitor or a prefix hard constraint.
+estimation: >
+  Report endpoint absolute error against direct enumeration under the true
+  joint law and actual activated set. Shortest has no risk estimator; oracle
+  uses realized 0/1 knowledge and is excluded from estimation comparisons.
+  State-only estimate applies both marginals regardless of activation.
+measurement: >
+  Deterministic planners execute once per scenario, condition, seed and method;
+  perfect-information BFS executes once per possible outcome per seed. Missions
+  reference these measured plans without re-running identical searches.
+  Record wall-clock end-to-end planner time and tracemalloc peak in each plan;
+  report across five seed batches, not as independent per-mission timing samples.
+  Trace memory includes Python allocations only. No timing superiority claim.
+reporting: >
+  Preserve every mission and every method using a compact lossless mission table
+  with seed, mission index, latent outcome, per-method plan ID and success;
+  plan table carries paths, estimates, lengths, timing and node expansions.
+  Report paired success and estimation-error differences with percentile bootstrap
+  over five seed-level means, not over duplicated deterministic plans.
+  Preserve ties and failures. Both registered maps belong to one corridor family.
+  The separate G1 V2 topology-dependence study in PR 189 is not replaced.
+retention:
+  commit_compact_raw_rows: true
+  exact_protocol_copy_and_sha256: true
+  source_commit_and_environment: true
+  no_raw_robot_data: true
