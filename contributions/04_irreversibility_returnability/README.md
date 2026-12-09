@@ -6,7 +6,7 @@
 
 **Research objective:** Assess reachability to a reference base under changing observed topology.
 
-**Evidence status:** PR #287 first recorded cross-sequence run: 934 scans, 76,025 beams; 245 prior-free cells later labeled occupied, 2,563 unknown/ambiguous. Pinned-source rerun pending at snapshot; not action-triggered causality. · [CI run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/48430870784)
+**Evidence status:** Verified offline: 934 scans, 76,025 beams; 245 prior-free cells later labeled occupied, 2,563 unknown/ambiguous. Independent pinned-source rerun reproduced the exact archive SHA-256; PR #287 merged. Not action-triggered causality or physical return. · [CI run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/48431360452) · [Evidence](../../evidence/c04_real_recorded_changes_2026-12-10.json)
 
 **Next scientific gate:** Compare verified recorded changes, independent map truth and controlled physical interventions; measure actual return success.
 

@@ -1,6 +1,6 @@
 {
   "snapshot": "2026-12-10",
-  "base_commit": "e42288908d1c3db1f18750a3b5125e7537051028",
+  "base_commit": "31e9658e71d6cd0a49b2956fa8e08e9c7ba2e20c",
   "scope": "authentic-data audit; no maturity upgrade or physical efficacy claim",
   "contributions": [
     {
@@ -55,13 +55,13 @@
       "title_gr": "Μη αναστρεψιμότητα και επιστροφή",
       "purpose_en": "Assess reachability to a reference base under changing observed topology.",
       "purpose_gr": "Αξιολόγηση προσπελασιμότητας προς βάση αναφοράς υπό μεταβολές παρατηρούμενης τοπολογίας.",
-      "evidence_en": "PR #287 first recorded cross-sequence run: 934 scans, 76,025 beams; 245 prior-free cells later labeled occupied, 2,563 unknown/ambiguous. Pinned-source rerun pending at snapshot; not action-triggered causality.",
-      "evidence_gr": "Πρώτη εκτέλεση PR #287: 934 σαρώσεις, 76.025 ακτίνες· 245 αρχικά ελεύθερα κελιά με μεταγενέστερη ένδειξη κατάληψης, 2.563 άγνωστα/αμφίβολα. Εκκρεμεί επανέλεγχος παγιωμένων πηγών· όχι αιτιώδης ενεργοποίηση.",
+      "evidence_en": "Verified offline: 934 scans, 76,025 beams; 245 prior-free cells later labeled occupied, 2,563 unknown/ambiguous. Independent pinned-source rerun reproduced the exact archive SHA-256; PR #287 merged. Not action-triggered causality or physical return.",
+      "evidence_gr": "Επαληθευμένα offline: 934 σαρώσεις, 76.025 ακτίνες· 245 αρχικά ελεύθερα κελιά με μεταγενέστερη ένδειξη κατάληψης, 2.563 άγνωστα/αμφίβολα. Ο επανέλεγχος παγιωμένων πηγών αναπαρήγαγε το ίδιο SHA-256 του archive· το PR #287 συγχωνεύθηκε. Όχι αιτιώδης ενεργοποίηση ή φυσική επιστροφή.",
       "next_en": "Compare verified recorded changes, independent map truth and controlled physical interventions; measure actual return success.",
       "next_gr": "Σύγκριση επαληθευμένων μεταβολών, ανεξάρτητου χάρτη αναφοράς και ελεγχόμενων φυσικών παρεμβάσεων· μέτρηση πραγματικής επιστροφής.",
-      "status": "pending_pr",
-      "run": 48430870784,
-      "evidence_path": null
+      "status": "verified_offline",
+      "run": 48431360452,
+      "evidence_path": "evidence/c04_real_recorded_changes_2026-12-10.json"
     },
     {
       "id": "C05",
