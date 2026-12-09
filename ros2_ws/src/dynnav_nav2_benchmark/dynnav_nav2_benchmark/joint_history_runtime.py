@@ -8,6 +8,7 @@ from pathlib import Path
 
 import yaml
 
+from dynnav_nav2_benchmark.analysis import Pose2D
 from dynnav_nav2_benchmark.configuration import planner_parameter_overrides
 from dynnav_nav2_benchmark.history_execution import (
     classify_observed_cells,
@@ -15,7 +16,6 @@ from dynnav_nav2_benchmark.history_execution import (
     transition_text,
     world_to_cell,
 )
-from dynnav_nav2_benchmark.analysis import Pose2D
 
 
 @dataclass(frozen=True)
@@ -110,7 +110,9 @@ def inject_parameters(payload, events, outcomes, safe, weight):
         return f"{c[0]}:{c[1]}"
     history = {**base,"allow_unknown":False,"history_aware":True,
                "history_safe_cells":fmt(safe),"history_recoverability_weight":weight,
-               "history_hazards":";".join(f"{fmt(e.trigger[0])}>{fmt(e.trigger[1])}@{fmt(e.closure)}@{e.marginal:.17g}" for e in events)}
+               "history_hazards":";".join(
+                   f"{fmt(e.trigger[0])}>{fmt(e.trigger[1])}@{fmt(e.closure)}@{e.marginal:.17g}"
+                   for e in events)}
     params["DynNavIndependent"] = dict(history)
     by_name = {e.name:e for e in events}
     encoded = ";".join(

@@ -1,17 +1,24 @@
 """Launch the exploratory joint two-event Gazebo pilot."""
-from pathlib import Path
 import json
+from pathlib import Path
 
 import yaml
-from PIL import Image
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, EmitEvent, IncludeLaunchDescription, OpaqueFunction, RegisterEventHandler, TimerAction
+from launch.actions import (
+    DeclareLaunchArgument,
+    EmitEvent,
+    IncludeLaunchDescription,
+    OpaqueFunction,
+    RegisterEventHandler,
+    TimerAction,
+)
 from launch.event_handlers import OnProcessExit
 from launch.events import Shutdown
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+from PIL import Image
 
 from dynnav_nav2_benchmark.analysis import resolve_map_image
 from dynnav_nav2_benchmark.joint_history_runtime import compile_model, inject_parameters, load_pilot
@@ -47,6 +54,7 @@ def setup(context):
                            f"/world/{p['world_name']}/set_pose@ros_gz_interfaces/srv/SetEntityPose"])
     runner=Node(package="dynnav_nav2_benchmark",executable="joint_history_gazebo_pilot",
                 name="dynnav_joint_gazebo_runner",output="screen",
+                parameters=[{"use_sim_time":True}],
                 arguments=["--scenario",str(scenario),"--blocker-sdf",arg("blocker_sdf"),
                            "--output",arg("output_dir"),"--geometry",json.dumps(geometry)])
     return [simulation,bridge,TimerAction(period=10.,actions=[runner]),
@@ -60,7 +68,8 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument("base_params_file",default_value=str(nav2/"params"/"nav2_params.yaml")),
         DeclareLaunchArgument("generated_params_file",default_value="/tmp/dynnav_joint_params.yaml"),
-        DeclareLaunchArgument("scenario_file",default_value=str(benchmark/"config"/"sandbox_correlated_two_event_pilot.yaml")),
+        DeclareLaunchArgument("scenario_file",
+                              default_value=str(benchmark/"config"/"sandbox_correlated_two_event_pilot.yaml")),
         DeclareLaunchArgument("map_file",default_value=str(nav2/"maps"/"tb3_sandbox.yaml")),
         DeclareLaunchArgument("blocker_sdf",default_value=str(benchmark/"models"/"dynamic_blocker.sdf")),
         DeclareLaunchArgument("output_dir",default_value="/tmp/dynnav_joint_pilot"),

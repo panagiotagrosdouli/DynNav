@@ -11,6 +11,7 @@ from types import SimpleNamespace
 
 import rclpy
 from nav2_simple_commander.robot_navigator import BasicNavigator
+from rclpy.duration import Duration
 from rclpy.time import Time
 from ros_gz_interfaces.srv import SetEntityPose, SpawnEntity
 from std_msgs.msg import String
@@ -18,16 +19,29 @@ from tf2_ros import Buffer, TransformException, TransformListener
 
 from dynnav_nav2_benchmark.analysis import Pose2D, balanced_trial_order
 from dynnav_nav2_benchmark.dynamic_analysis import (
-    BoxSize, Pose3D, SafeRegion, assess_recovery_reachability,
+    BoxSize,
+    Pose3D,
+    SafeRegion,
+    assess_recovery_reachability,
     count_costs_in_oriented_box,
 )
 from dynnav_nav2_benchmark.dynamic_runner import (
-    _atomic_json, _pose_message, _result_details, _set_entity_pose,
-    _spawn_blocker, _wait_after_cancel, _wait_for_service, _write_behavior_trees,
+    _atomic_json,
+    _pose_message,
+    _result_details,
+    _set_entity_pose,
+    _spawn_blocker,
+    _wait_after_cancel,
+    _wait_for_service,
+    _write_behavior_trees,
 )
 from dynnav_nav2_benchmark.history_execution import world_to_cell
 from dynnav_nav2_benchmark.joint_history_runtime import (
-    JointRuntime, compile_model, load_pilot, paired_draw, sample_outcome,
+    JointRuntime,
+    compile_model,
+    load_pilot,
+    paired_draw,
+    sample_outcome,
 )
 
 
@@ -43,6 +57,14 @@ def geometry(costmap):
     md=costmap.metadata
     return (float(md.origin.position.x),float(md.origin.position.y),
             float(md.resolution),int(md.size_x),int(md.size_y))
+
+
+def same_geometry(actual,expected):
+    # Costmap resolution is serialized as float32; do not mistake normal
+    # representation rounding for changed map geometry.
+    return actual[3:]==expected[3:] and all(
+        math.isclose(a,b,rel_tol=0.,abs_tol=1e-8)
+        for a,b in zip(actual[:3],expected[:3],strict=True))
 
 
 def observation(buffer,p):
@@ -74,7 +96,7 @@ def observe_reset(nav,buffer,p,deadline):
 
 
 def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent):
-    events,outcomes,safe=compile_model(p,*expected_geometry)
+    events,outcomes,_=compile_model(p,*expected_geometry)
     if latent!=sample_outcome(events,outcomes,draw):
         raise ValueError("latent law mismatch")
     raw={e["id"]:e for e in p["events"]}
@@ -91,7 +113,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent):
     time.sleep(p["observation_settle_s"])
     current,stamp=observe_reset(nav,buffer,p,time.monotonic()+15.)
     baseline=nav.getGlobalCostmap()
-    if geometry(baseline)!=expected_geometry:
+    if not same_geometry(geometry(baseline),expected_geometry):
         raise RuntimeError("costmap geometry differs from frozen launch geometry")
     counts={e.name:footprint_count(baseline,pose3(raw[e.name]["closure"]),size) for e in events}
     post_counts={}
@@ -117,7 +139,6 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent):
         if reset.get_subscription_count()<2 or publisher.get_subscription_count()<2:
             raise RuntimeError("history subscribers unavailable")
         reset.publish(String(data=f"paired pilot {rep} {planner}"))
-        from rclpy.duration import Duration
         if not reset.wait_for_all_acked(Duration(seconds=3.)):
             raise RuntimeError("reset DDS acknowledgement missing")
         time.sleep(.5)
@@ -151,7 +172,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent):
                 publisher.publish(String(data=transition))
             # The pose used for injection must be freshly accepted, not a
             # stale transform cached by TF. Check clearance independently.
-            if fresh:
+            if fresh and 0 <= nav.get_clock().now().nanoseconds-stamp <= 250_000_000:
                 for e in events:
                     if e.name not in state.pending:
                         continue
@@ -188,7 +209,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent):
     # This is not a measured physical return drive.
     time.sleep(p["observation_settle_s"])
     final=nav.getGlobalCostmap()
-    if geometry(final)!=expected_geometry:
+    if not same_geometry(geometry(final),expected_geometry):
         failure=failure or "final_costmap_geometry_changed"
     else:
         for e in events:
