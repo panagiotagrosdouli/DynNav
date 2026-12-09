@@ -493,3 +493,9 @@ Citation metadata is provided in [`CITATION.cff`](CITATION.cff). Please use that
 ## Policies and supporting documents
 
 [Repository guide](docs/REPOSITORY_GUIDE.md) · [Real-data validation](docs/REAL_DATA_VALIDATION.md) · [Claims](CLAIM_EVIDENCE_MATRIX.md) · [Current protocol](EXPERIMENT_PROTOCOL_V3.md) · [Failure cases](FAILURE_CASES.md) · [Research archive](docs/archive/README.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff) · [Security](SECURITY.md) · [License](LICENSE)
+
+## Recorded-data integration and DynNav 2.0 development — 2026-12-09
+
+The typed Dingo observation adapter, causal LiDAR–odometry pairing, ROS 2 recorded scan replay and exploratory occupancy-grid mapping/planning have been merged. The recorded-map history-planner experiment retained five equal-length routes under one synthetic closure per query; no comparative advantage was established. See the [integration ledger](docs/REAL_INTEGRATION_LEDGER.md) and [recorded-map experiment evidence](evidence/recorded_dingo_history_planner_2026-12-09.json).
+
+The correlated closure extension adds a finite joint-distribution oracle and Python augmented-state planner integration. The [versioned synthetic benchmark protocol](experiments/protocols/correlated_hazard_benchmark_v1.yaml) is not yet executed in full; the second scenario and mission-level study remain pending. The current manuscript and independent-only consumers, including the hard constraint and cut planner, must not be interpreted as supporting correlated hazards. No physical-robot efficacy is claimed.
