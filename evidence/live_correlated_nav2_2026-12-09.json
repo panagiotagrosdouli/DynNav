@@ -1,0 +1,426 @@
+{
+  "closed_loop_motion": false,
+  "evidence_class": "live_ros2_nav2_action_fixed_synthetic_costmap",
+  "expected_no_valid_path": 2,
+  "physical_robot_trials": 0,
+  "requests": 11,
+  "source_commit": "92702af80a894eaa613b806ce0409a71d0d65f47",
+  "succeeded": 9,
+  "transition_stimuli": "synthetic ROS String messages",
+  "source": "Actual GitHub Actions log JSON records",
+  "run_id": 48408655767,
+  "job_id": 148677859629,
+  "artifact_upload": "failed: GitHub Actions artifact storage quota",
+  "first_run": {
+    "source_commit": "544d361ff7dd717947a6b1abc09080d964bb310a",
+    "run_id": 48407681486,
+    "job_id": 148674339520,
+    "all_eleven_action_rows_identical": true,
+    "post_action_failure": "git rev-parse refused dubious checkout ownership; report generation failed after successful action assertions and lifecycle cleanup"
+  },
+  "rows": [
+    {
+      "action_status": 4,
+      "case": "positive_soft_detour",
+      "error_code": 0,
+      "error_msg": "",
+      "expected_steps": 7,
+      "goal": [
+        4,
+        1
+      ],
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "planner": "PositiveSoft",
+      "start": [
+        0,
+        0
+      ],
+      "steps": 7
+    },
+    {
+      "action_status": 4,
+      "case": "positive_hard_detour",
+      "error_code": 0,
+      "error_msg": "",
+      "expected_steps": 7,
+      "goal": [
+        4,
+        1
+      ],
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "planner": "PositiveHard",
+      "start": [
+        0,
+        0
+      ],
+      "steps": 7
+    },
+    {
+      "action_status": 4,
+      "case": "negative_hard_direct",
+      "error_code": 0,
+      "error_msg": "",
+      "expected_steps": 5,
+      "goal": [
+        4,
+        1
+      ],
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "planner": "NegativeHard",
+      "start": [
+        0,
+        0
+      ],
+      "steps": 5
+    },
+    {
+      "action_status": 4,
+      "case": "planned_trigger_only",
+      "error_code": 0,
+      "error_msg": "",
+      "expected_steps": 2,
+      "goal": [
+        2,
+        0
+      ],
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "planner": "PositiveHard",
+      "start": [
+        0,
+        0
+      ],
+      "steps": 2
+    },
+    {
+      "action_status": 4,
+      "case": "planned_path_does_not_activate",
+      "error_code": 0,
+      "error_msg": "",
+      "expected_steps": 3,
+      "goal": [
+        4,
+        1
+      ],
+      "path": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "planner": "PositiveHard",
+      "start": [
+        2,
+        0
+      ],
+      "steps": 3
+    },
+    {
+      "action_status": 4,
+      "case": "reverse_does_not_activate",
+      "error_code": 0,
+      "error_msg": "",
+      "expected_steps": 3,
+      "goal": [
+        4,
+        1
+      ],
+      "path": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "planner": "PositiveHard",
+      "start": [
+        2,
+        0
+      ],
+      "steps": 3
+    },
+    {
+      "action_status": 4,
+      "case": "first_observed_trigger_detour",
+      "error_code": 0,
+      "error_msg": "",
+      "expected_steps": 9,
+      "goal": [
+        4,
+        1
+      ],
+      "path": [
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "planner": "PositiveHard",
+      "start": [
+        2,
+        0
+      ],
+      "steps": 9
+    },
+    {
+      "action_status": 6,
+      "case": "positive_history_rejects",
+      "error_code": 208,
+      "error_msg": "",
+      "expected_steps": null,
+      "goal": [
+        4,
+        1
+      ],
+      "path": [],
+      "planner": "PositiveHard",
+      "start": [
+        3,
+        0
+      ],
+      "steps": null
+    },
+    {
+      "action_status": 6,
+      "case": "positive_history_still_rejects",
+      "error_code": 208,
+      "error_msg": "",
+      "expected_steps": null,
+      "goal": [
+        4,
+        1
+      ],
+      "path": [],
+      "planner": "PositiveHard",
+      "start": [
+        3,
+        0
+      ],
+      "steps": null
+    },
+    {
+      "action_status": 4,
+      "case": "negative_history_accepts",
+      "error_code": 0,
+      "error_msg": "",
+      "expected_steps": 2,
+      "goal": [
+        4,
+        1
+      ],
+      "path": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "planner": "NegativeHard",
+      "start": [
+        3,
+        0
+      ],
+      "steps": 2
+    },
+    {
+      "action_status": 4,
+      "case": "explicit_reset_restores_feasibility",
+      "error_code": 0,
+      "error_msg": "",
+      "expected_steps": 2,
+      "goal": [
+        4,
+        1
+      ],
+      "path": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "planner": "PositiveHard",
+      "start": [
+        3,
+        0
+      ],
+      "steps": 2
+    }
+  ]
+}
