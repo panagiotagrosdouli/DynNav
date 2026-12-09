@@ -137,7 +137,7 @@ def plan_to_past_pose(belief: OccupancyBeliefGrid, current, previous) -> dict:
             "length_m": reference * belief.metadata.resolution, "path": result.path}
 
 
-def run_mapping(dataset: RecordedDataset, transforms: tuple[RecordedTF, ...], *, tf_bag_tolerance_ms=100.0) -> dict:
+def run_mapping(dataset: RecordedDataset, transforms: tuple[RecordedTF, ...], *, tf_bag_tolerance_ms=100.0, query_observer=None) -> dict:
     """Fixed protocol: scan stride 20, beam stride 10, 0.2 m cells, 40 m square.
 
     Every 20 accepted scans request a route to the pose 10 accepted scans earlier.
@@ -198,8 +198,11 @@ def run_mapping(dataset: RecordedDataset, transforms: tuple[RecordedTF, ...], *,
         if len(poses) % 20 == 0:
             previous, prior_index = poses[-11]
             current, current_index = poses[-1]
-            queries.append({"current_scan_index": current_index, "past_scan_index": prior_index,
-                            **plan_to_past_pose(belief, current, previous)})
+            row = {"current_scan_index": current_index, "past_scan_index": prior_index,
+                   **plan_to_past_pose(belief, current, previous)}
+            queries.append(row)
+            if query_observer is not None:
+                query_observer(belief, row)
     if belief is None or not counts["mapped"]:
         diagnostics = {"scan_counts": dict(counts), "direct_dynamic_tf_records": len(transforms),
                        "scanner_normal_z_min": min(scanner_normal_z) if scanner_normal_z else None,
