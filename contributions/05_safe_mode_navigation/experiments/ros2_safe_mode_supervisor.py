@@ -24,6 +24,7 @@ def main():
         parser.error("timeout-seconds must be finite and positive")
 
     import rclpy
+    from rclpy.clock import Clock, ClockType
     from rclpy.node import Node
     from rclpy.qos import DurabilityPolicy, QoSProfile
     from std_msgs.msg import Float64, String
@@ -33,11 +34,11 @@ def main():
             super().__init__("c05_safe_mode_ros2_diagnostics_only")
             self.watchdog = RiskFeedWatchdog(args.timeout_seconds)
             # Retain the latest diagnostic for late-joining subscribers.
-            qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+            qos = QoSProfile(depth=10, durability=DurabilityPolicy.TRANSIENT_LOCAL)
             self.pub = self.create_publisher(String, "/c05/mode_diagnostics", qos)
             self.topic = self.create_subscription(Float64, "/c05/risk_proxy", self.on_risk, 10)
             self.on_watchdog()
-            self.timer = self.create_timer(0.1, self.on_watchdog)
+            self.timer = self.create_timer(0.1, self.on_watchdog, clock=Clock(clock_type=ClockType.STEADY_TIME))
 
         def publish_output(self, diagnostic):
             msg = String()
