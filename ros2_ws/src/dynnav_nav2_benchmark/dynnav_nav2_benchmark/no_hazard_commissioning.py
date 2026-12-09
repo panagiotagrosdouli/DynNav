@@ -119,7 +119,8 @@ def trial(nav, buffer, set_pose, p, query, planner, repetition, bt):
             raise RuntimeError("navigation action did not terminate")
         running = False
         success,code,message = _result_details(nav)
-        row.update(action_success=success,navigation_error_code=code,navigation_error_message=message,
+        row.update(action_success=success,action_status=int(nav.result_future.result().status),
+                   navigation_error_code=code,navigation_error_message=message,
                    wall_duration_s=time.monotonic()-t0)
         # Fresh terminal pose, independent of action success. No interpolation.
         deadline = time.monotonic()+5.

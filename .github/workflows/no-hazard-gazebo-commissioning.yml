@@ -32,7 +32,7 @@ jobs:
           source /opt/ros/jazzy/setup.bash
           colcon build --base-paths ros2_ws/src/dynnav_nav2_cpp ros2_ws/src/dynnav_nav2_benchmark --build-base /tmp/dynnav_commissioning_build/build --install-base /tmp/dynnav_commissioning_build/install --packages-select dynnav_nav2_cpp dynnav_nav2_benchmark
           source /tmp/dynnav_commissioning_build/install/setup.bash
-          python3 -m pytest -q ros2_ws/src/dynnav_nav2_benchmark/test/test_reset_settling.py
+          python3 -m pytest -q ros2_ws/src/dynnav_nav2_benchmark/test/test_reset_settling.py ros2_ws/src/dynnav_nav2_benchmark/test/test_navigation_result.py
       - name: Actual no-hazard navigation
         run: |
           set -o pipefail
