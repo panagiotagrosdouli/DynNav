@@ -80,9 +80,15 @@ jobs:
           wait "$SERVER_PID"
           trap - EXIT
       - name: Upload actual ROS2 risk and diagnostic evidence
+        id: upload_evidence
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: c05-jazzy-actual-safe-mode-hysteresis-and-estop
           path: results/c05_ros2/
-          if-no-files-found: warn
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain verified complete evidence if artifact mirror fails
+        if: ${{ always() && steps.upload_evidence.outcome == 'failure' }}
+        run: python3 scripts/archive_ci_evidence.py --label c05-ros2 results/c05_ros2

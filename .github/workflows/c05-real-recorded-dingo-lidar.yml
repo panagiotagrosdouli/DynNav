@@ -63,9 +63,15 @@ jobs:
           print("C05 state summary:",report["c05_safety_statistics"])
           PY
       - name: Upload recorded-world C05 decisions, not copyrighted raw bag
+        id: upload_evidence
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: c05-genuine-dingo-lidar-offline-safe-mode-decisions
           path: results/c05_real_dingo_lidar/
-          if-no-files-found: warn
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain verified complete evidence if artifact mirror fails
+        if: ${{ always() && steps.upload_evidence.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label c05-recorded-lidar results/c05_real_dingo_lidar
