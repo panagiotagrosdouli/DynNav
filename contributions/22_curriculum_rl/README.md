@@ -12,7 +12,7 @@ Curriculum learning starts with easier tasks and gradually increases difficulty:
 easy → medium → hard → expert → extreme
 ```
 
-Contribution 22 implements adaptive difficulty scheduling for RL navigation. The upgraded version adds a strategy benchmark that compares adaptive, fixed, and reverse curriculum schedules.
+Contribution 22 connects adaptive difficulty scheduling to C21 PPO updates. Its actual comparison trains adaptive curriculum and fixed-target PPO policies with matched environment-step budgets. A separate synthetic scheduler proxy remains, and its values are not actual policy-training results.
 
 The key idea is:
 
@@ -62,15 +62,19 @@ The original C22 implementation includes:
 
 ---
 
-## New Upgrade Added
+## Actual PPO Comparison
 
-C22 now includes:
+Run the matched-step training comparison:
 
-```text
-curriculum_evaluator.py
+```bash
+python contributions/22_curriculum_rl/experiments/compare_actual_ppo.py --step-budget 4096 --training-seeds 41 42 43 --eval-seeds 1000 1001 1002 1003 1004 1005 1006 1007 --output results/c22_matched_actual_ppo
 ```
 
-This evaluator compares curriculum strategies using:
+Each strategy receives the same environment-step budget and training seeds. Evaluation uses disjoint environment seeds at the hardest registered synthetic stage. The run retains checkpoints, per-episode logs, held-out rows, source hashes and configurations. It is exploratory and does not presume curriculum benefit.
+
+## Synthetic Scheduler Proxy
+
+`curriculum_evaluator.py` uses hand-specified success probabilities. It is not PPO training or learned-policy evidence. Its progression, stability and transfer fields are synthetic proxy metrics.
 
 - final stage reached,
 - number of stage transitions,
@@ -93,7 +97,8 @@ This evaluator compares curriculum strategies using:
 ├── docs/
 │   └── SCIENTIFIC_UPGRADE.md
 ├── experiments/
-│   └── eval_curriculum_strategies.py
+│   ├── compare_actual_ppo.py
+│   └── eval_curriculum_strategies.py  # synthetic scheduler proxy
 └── results/
     └── c22_curriculum_strategies.csv
 ```
@@ -102,16 +107,16 @@ This evaluator compares curriculum strategies using:
 
 ## Quick Start
 
-Run the original curriculum training stub:
+Run an actual matched-budget CPU PPO comparison:
 
 ```bash
-python -c "
-from contributions.22_curriculum_rl.curriculum_rl import run_curriculum_training
-run_curriculum_training(n_episodes=500, out_csv='contributions/22_curriculum_rl/results/curriculum.csv')
-"
+python contributions/22_curriculum_rl/experiments/compare_actual_ppo.py \
+  --step-budget 4096 --training-seeds 41 42 43 \
+  --eval-seeds 1000 1001 1002 1003 1004 1005 1006 1007 \
+  --output results/c22_matched_actual_ppo
 ```
 
-Run the new curriculum strategy benchmark:
+Run the separate synthetic scheduler proxy:
 
 ```bash
 python contributions/22_curriculum_rl/experiments/eval_curriculum_strategies.py
@@ -131,11 +136,11 @@ contributions/22_curriculum_rl/results/c22_curriculum_strategies.csv
 |---|---|
 | `adaptive` | Advance when rolling success rate crosses the stage threshold |
 | `fixed` | Advance after a fixed number of episodes |
-| `reverse` | Represents reverse-curriculum style training from easier start states |
+| `reverse` | Unsupported; raises `NotImplementedError` until goal-expansion semantics are implemented |
 
 ---
 
-## Strategy Evaluation Metrics
+## Synthetic Proxy Metrics
 
 | Metric | Meaning |
 |---|---|
@@ -188,10 +193,11 @@ curriculum_state = {
 
 ## Limitations
 
-- The benchmark uses a synthetic learning-curve simulator for reproducibility.
-- It does not replace full PPO training with vectorized environments.
-- Reverse curriculum is represented as a strategy label, not a full start-state generator.
-- Real evaluation should use multiple random seeds, held-out maps, and actual PPO learning curves.
+- Training and evaluation use a synthetic point-navigation environment, not ROS, Gazebo, or a physical robot.
+- The initial matched-step run uses small budgets and three training seeds; it is exploratory, not confirmatory.
+- Held-out seeds use the same environment generator and target stage.
+- The synthetic scheduler proxy is not policy learning.
+- Reverse curriculum is unsupported until a goal-expansion start-state generator is implemented.
 
 ---
 
@@ -214,3 +220,18 @@ This would ensure the agent progresses only when it is both successful and safe.
 Contribution 22 establishes the curriculum-learning layer of DynNav.
 
 The upgraded version makes the module stronger by comparing curriculum strategies through measurable progression, stability, and transfer metrics.
+
+## Actual curriculum learning path
+
+`run_curriculum_training` now collects actions from C21's policy and applies real
+PPO gradient updates after each episode. Environment and policy sampling are
+seeded, loss values and parameter-update norms are retained, and the episode's
+starting stage is recorded before any scheduler transition. Time-limit endings
+bootstrap the critic; goal success is terminal. CPU PyTorch is required, with no
+silent random-policy fallback.
+
+The original synthetic strategy-evaluator artifacts remain separate and are not
+upgraded into learned-policy evidence. No curriculum benefit is established by
+the update regression tests. The `REVERSE` strategy now explicitly raises
+`NotImplementedError`; its goal-expansion semantics are still unsupported rather
+than silently doing nothing.
