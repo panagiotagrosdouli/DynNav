@@ -6,9 +6,11 @@ on:
       - "dynnav/recorded_dataset.py"
       - "dynnav/recorded_dingo_adapter.py"
       - "dynnav/recorded_header_proximity.py"
+      - "dynnav/recorded_causal_pairing.py"
       - "tests/test_recorded_dataset_contract.py"
       - "tests/test_recorded_dingo_adapter.py"
       - "tests/test_recorded_header_proximity.py"
+      - "tests/test_recorded_causal_pairing.py"
       - ".github/workflows/recorded-dingo-typed-contract.yml"
   workflow_dispatch:
 
@@ -27,7 +29,7 @@ jobs:
       - name: Install package and ROS1 bag reader
         run: python -m pip install -e ".[dev]" "rosbags>=0.10,<0.11"
       - name: Offline synthetic regression contracts
-        run: python -m pytest -q tests/test_recorded_dataset_contract.py tests/test_recorded_dingo_adapter.py tests/test_recorded_header_proximity.py
+        run: python -m pytest -q tests/test_recorded_dataset_contract.py tests/test_recorded_dingo_adapter.py tests/test_recorded_header_proximity.py tests/test_recorded_causal_pairing.py
       - name: Download original Dingo source (never redistribute raw bytes)
         run: |
           python - <<'PY'
@@ -48,6 +50,7 @@ jobs:
           from pathlib import Path
           from dynnav.recorded_dingo_adapter import load_dingo_recorded_dataset
           from dynnav.recorded_header_proximity import assess_typed_dingo_header_proximity
+          from dynnav.recorded_causal_pairing import summarize_causal_pairs
           data = load_dingo_recorded_dataset(Path("/tmp/dynnav-dingo-typed.bag"))
           assert len(data.poses) == 2328, f"Unexpected Odometry count: {len(data.poses)}"
           assert len(data.sensors) == 2400, f"Unexpected LaserScan count: {len(data.sensors)}"
@@ -58,7 +61,12 @@ jobs:
           assert all(s.stamp.bag_record_time_ns is not None for s in data.sensors)
           assert all(bool(s.ranges_m) for s in data.sensors)
           header_proximity = assess_typed_dingo_header_proximity(data, tolerance_ms=100.0)
+          causal = summarize_causal_pairs(data, tolerance_ms=100.0)
+          assert causal["total_scans"] == 2400
+          assert sum(causal["status_counts"].values()) == 2400
+          assert causal["matched_scans"] <= header_proximity["matched_scans_within_tolerance"]
           report = {
+              "causal_pairing": causal,
               "header_proximity": header_proximity,
               "evidence_class": "verified_original_ros1_offline_typed_observation_ingestion",
               "sha256": data.provenance.sha256,
