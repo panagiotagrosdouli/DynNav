@@ -38,6 +38,7 @@ from dynnav_nav2_benchmark.dynamic_runner import (
 from dynnav_nav2_benchmark.history_execution import world_to_cell
 from dynnav_nav2_benchmark.joint_pilot_config import compile_model, load_pilot
 from dynnav_nav2_benchmark.multi_hazard_runtime import MultiHazardRuntime, paired_uniform
+from dynnav_nav2_benchmark.reset_settling import ResetSettlingGate
 
 
 def pose2(raw):
@@ -77,15 +78,16 @@ def footprint_count(cm, center, size):
                                        origin_x=ox,origin_y=oy,center=center,size=size)
 
 
-def observe_reset(nav,buffer,p,deadline):
+def observe_reset(nav,buffer,p,deadline,earliest_stamp):
     start=pose2(p["start"])
+    gate=ResetSettlingGate(start.x,start.y,p["reset_pose_tolerance_m"],earliest_stamp)
     while time.monotonic()<deadline:
         rclpy.spin_once(nav,timeout_sec=.05)
         try:
             actual,stamp=observation(buffer,p)
         except TransformException:
             continue
-        if stamp>0 and math.hypot(actual.x-start.x,actual.y-start.y)<=p["reset_pose_tolerance_m"]:
+        if gate.observe(actual.x,actual.y,stamp,nav.get_clock().now().nanoseconds):
             return actual,stamp
     raise RuntimeError("reset pose not observed")
 
@@ -98,7 +100,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent):
     raw={names[e["id"]]:e for e in p["events"]}
     labels={cell:name for name,cell in names.items()}
     events=model.events
-    accepted_samples=1
+    accepted_samples=0
     stale_samples=0
     trace=[]
     start=pose2(p["start"])
@@ -108,10 +110,11 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent):
     for e in events:
         _set_entity_pose(nav,set_pose,e.entity,pose3(raw[e.cell]["parking"]))
     _set_entity_pose(nav,set_pose,p["robot_entity"],Pose3D(start.x,start.y,.01,start.yaw))
+    reset_stamp=nav.get_clock().now().nanoseconds
     nav.setInitialPose(_pose_message(nav,start,p["frame_id"]))
     nav.clearAllCostmaps()
     time.sleep(p["observation_settle_s"])
-    current,stamp=observe_reset(nav,buffer,p,time.monotonic()+15.)
+    current,stamp=observe_reset(nav,buffer,p,time.monotonic()+15.,reset_stamp)
     baseline=nav.getGlobalCostmap()
     if not same_geometry(geometry(baseline),expected_geometry):
         raise RuntimeError("costmap geometry differs from frozen launch geometry")
@@ -122,8 +125,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent):
                                origin_y=expected_geometry[1],resolution=expected_geometry[2])
     if not (0<=initial_cell[0]<expected_geometry[3] and 0<=initial_cell[1]<expected_geometry[4]):
         raise RuntimeError("reset cell outside map")
-    state.observe(initial_cell,stamp)
-    trace.append({"stamp_ns":stamp,"cell":initial_cell,"kind":"initial"})
+    # Establish the history origin only after setup and reset acknowledgements.
     publisher=nav.create_publisher(String,"dynnav/executed_transition",50)
     reset=nav.create_publisher(String,"dynnav/reset_history",10)
     failure=None
@@ -142,7 +144,16 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent):
         reset.publish(String(data=f"paired pilot {rep} {planner}"))
         if not reset.wait_for_all_acked(Duration(seconds=3.)):
             raise RuntimeError("reset DDS acknowledgement missing")
-        time.sleep(.5)
+        # Costmap service calls and discovery may consume time. Revalidate
+        # the stationary pose immediately before sending the navigation goal.
+        current,stamp=observe_reset(nav,buffer,p,time.monotonic()+15.,reset_stamp)
+        initial_cell=world_to_cell(current,origin_x=expected_geometry[0],
+                                   origin_y=expected_geometry[1],resolution=expected_geometry[2])
+        if not (0<=initial_cell[0]<expected_geometry[3] and 0<=initial_cell[1]<expected_geometry[4]):
+            raise RuntimeError("settled initial cell outside map")
+        state.observe(initial_cell,stamp)
+        accepted_samples=1
+        trace.append({"stamp_ns":stamp,"cell":initial_cell,"kind":"initial"})
         nav.feedback=None
         accepted=nav.goToPose(_pose_message(nav,goal,p["frame_id"]),behavior_tree=str(bt))
         if not accepted:
@@ -169,6 +180,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent):
             accepted_samples+=int(fresh)
             stale_samples+=int(not fresh)
             if state.failures:
+                trace.append({"stamp_ns":stamp,"cell":cell,"kind":"invalid","failures":list(state.failures)})
                 failure=";".join(state.failures)
                 break
             if transition is not None:
