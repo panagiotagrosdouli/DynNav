@@ -1,0 +1,47 @@
+name: Live correlated Nav2 action requests
+on:
+  pull_request:
+    paths:
+      - "ros2_ws/src/dynnav_nav2_cpp/**"
+      - "experiments/ros2_correlated_nav2_action_probe.py"
+      - "experiments/config/correlated_nav2_action_probe.yaml"
+      - ".github/workflows/live-correlated-nav2.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      ROS_DOMAIN_ID: 47
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install real ROS 2 and Nav2 dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-rosdep ros-jazzy-nav2-planner ros-jazzy-tf2-ros
+          rosdep init 2>/dev/null || true
+          rosdep update
+          rosdep install --from-paths ros2_ws/src/dynnav_nav2_cpp --ignore-src --rosdistro jazzy -r -y
+      - name: Build production planner plugin
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --base-paths ros2_ws/src/dynnav_nav2_cpp --build-base /tmp/live-nav2/build --install-base /tmp/live-nav2/install --packages-select dynnav_nav2_cpp --event-handlers console_direct+
+      - name: Execute actual lifecycle and ComputePathToPose actions
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source /tmp/live-nav2/install/setup.bash
+          python3 experiments/ros2_correlated_nav2_action_probe.py --params experiments/config/correlated_nav2_action_probe.yaml --output /tmp/live-nav2/results/results.json
+      - name: Upload action evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-correlated-nav2
+          path: /tmp/live-nav2/results
