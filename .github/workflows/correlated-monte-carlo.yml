@@ -26,8 +26,14 @@ jobs:
       - name: Execute full frozen protocol
         run: python -m scripts.run_correlated_monte_carlo --output results/correlated_monte_carlo_v1_1.json
       - name: Upload full result
+        id: upload_evidence
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: correlated-monte-carlo-v1-1
           path: results/correlated_monte_carlo_v1_1.json
-          retention-days: 30
+          retention-days: 7
+          if-no-files-found: error
+      - name: Retain verified complete evidence if artifact mirror fails
+        if: ${{ always() && steps.upload_evidence.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label correlated-monte-carlo results/correlated_monte_carlo_v1_1.json

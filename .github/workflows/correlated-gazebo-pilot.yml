@@ -92,8 +92,20 @@ jobs:
           assert all(r["valid_trial"] for r in rows), [(r["planner"],r.get("invalid_reason")) for r in rows]
           PY
       - name: Upload complete evidence
+        id: upload_joint_pilot
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: correlated-gazebo-pilot
           path: /tmp/dynnav_joint_pilot
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain complete pilot bundle if artifact mirror fails
+        if: ${{ always() && steps.upload_joint_pilot.outcome == 'failure' }}
+        run: |
+          test -s /tmp/dynnav_joint_pilot/results.json
+          test -s /tmp/dynnav_joint_pilot/launch.log
+          mkdir -p results/ci_joint_pilot
+          cp -a /tmp/dynnav_joint_pilot/. results/ci_joint_pilot/
+          python3 scripts/archive_ci_evidence.py --label correlated-gazebo-pilot results/ci_joint_pilot
