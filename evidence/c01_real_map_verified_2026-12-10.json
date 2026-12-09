@@ -1,0 +1,117 @@
+{
+  "contribution": "C01",
+  "source": "actual GitHub Actions job log; archive roundtrip verified by producing job, not independently rehashed here",
+  "run_id": 48428153192,
+  "job_id": 148747246013,
+  "pr_head": "653407b8d40769862debe23f9097b2b1d7adcd35",
+  "checkout_sha": "0a536e1379e209aa5b0afb5bd918092874b573bd",
+  "archive": {
+    "bytes": 3562,
+    "chunks": 1,
+    "files": 5,
+    "label": "c01-real-map",
+    "sha256": "0b458fb4dacd2a7d95433f5d3a138ec7c47b8ffd9dc9a7f53b27b8507a17f52e"
+  },
+  "archive_base64_chunks": [
+    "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"
+  ],
+  "reports": [
+    {
+      "dataset": "ROS occupancy map supplied by operator; attribute based on actual map source",
+      "evidence_type": "real_map_offline_generated_queries",
+      "map_image_sha256": "8a9ff6aa0d954e7743ed7dd1801d9df2a44a4d023cfda8de6ef12daa39cd57bf",
+      "map_resolution_m": 0.05,
+      "map_size_cells": [
+        1000,
+        1000
+      ],
+      "map_yaml_sha256": "6e61ed85520c2e4638684734c738daf63c17de830a535cd8458cee14cd1fb11e",
+      "methods": {
+        "astar_manhattan": {
+          "mean_expansions": 13348.375,
+          "mean_path_cost_cells": 292.5,
+          "mean_runtime_ms_warm": 62.4818806249996,
+          "n": 8,
+          "suboptimal_task_count": 0
+        },
+        "dijkstra_h0": {
+          "mean_expansions": 37990.5,
+          "mean_path_cost_cells": 292.5,
+          "mean_runtime_ms_warm": 177.77709649999895,
+          "n": 8,
+          "suboptimal_task_count": 0
+        }
+      },
+      "min_manhattan_distance": 8,
+      "model_initialization_ms": null,
+      "model_sha256": null,
+      "neural_model_loaded": false,
+      "not_evidence_of": [
+        "executed robot route",
+        "closed-loop success",
+        "robot action-triggered hazard efficacy",
+        "real-world neural training or domain generalization"
+      ],
+      "number_free_components": 243,
+      "number_tasks": 8,
+      "random_seed": 17,
+      "unknown_policy": "blocked"
+    },
+    {
+      "dataset": "ROS occupancy map supplied by operator; attribute based on actual map source",
+      "evidence_type": "real_map_offline_generated_queries",
+      "map_image_sha256": "8a9ff6aa0d954e7743ed7dd1801d9df2a44a4d023cfda8de6ef12daa39cd57bf",
+      "map_resolution_m": 0.05,
+      "map_size_cells": [
+        1000,
+        1000
+      ],
+      "map_yaml_sha256": "6e61ed85520c2e4638684734c738daf63c17de830a535cd8458cee14cd1fb11e",
+      "methods": {
+        "astar_manhattan": {
+          "mean_expansions": 12648.8,
+          "mean_path_cost_cells": 286.2,
+          "mean_runtime_ms_warm": 61.44006880000177,
+          "n": 5,
+          "suboptimal_task_count": 0
+        },
+        "dijkstra_h0": {
+          "mean_expansions": 33726,
+          "mean_path_cost_cells": 286.2,
+          "mean_runtime_ms_warm": 160.1882431999968,
+          "n": 5,
+          "suboptimal_task_count": 0
+        },
+        "learned_manhattan_clipped": {
+          "mean_expansions": 15082.2,
+          "mean_path_cost_cells": 286.2,
+          "mean_runtime_ms_warm": 1517.1089043999955,
+          "n": 5,
+          "suboptimal_task_count": 0
+        },
+        "learned_raw": {
+          "mean_expansions": 14740.8,
+          "mean_path_cost_cells": 286.2,
+          "mean_runtime_ms_warm": 1467.8127047999992,
+          "n": 5,
+          "suboptimal_task_count": 0
+        }
+      },
+      "min_manhattan_distance": 8,
+      "model_initialization_ms": 5.192251000011083,
+      "model_sha256": "640ec68fcf1a04b3fc3abbc146ff5aaaee58a5a170ec5770c39459cce972b19a",
+      "neural_model_loaded": true,
+      "not_evidence_of": [
+        "executed robot route",
+        "closed-loop success",
+        "robot action-triggered hazard efficacy",
+        "real-world neural training or domain generalization"
+      ],
+      "number_free_components": 243,
+      "number_tasks": 5,
+      "random_seed": 17,
+      "unknown_policy": "blocked"
+    }
+  ],
+  "claim_boundary": "Real map, generated queries and saved checkpoint; not real robot control or independent real-data training."
+}
