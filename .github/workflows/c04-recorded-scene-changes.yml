@@ -1,0 +1,86 @@
+name: C04 authentic recorded environment changes
+
+on:
+  pull_request:
+    paths:
+      - "contributions/04_irreversibility_returnability/**"
+      - ".github/workflows/c04-recorded-scene-changes.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  recorded-change:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev]" "rosbags>=0.10,<0.11"
+      - name: Verify distinction between observed blockage and unknown
+        run: python -m pytest -q contributions/04_irreversibility_returnability/tests/test_recorded_scene_returnability.py
+      - name: Acquire original public recording pairs (first acquisition)
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from urllib.request import urlopen
+          from shutil import copyfileobj
+          import hashlib,json
+          root=Path("/tmp/c04-original")
+          root.mkdir()
+          base="https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/"
+          items={}
+          for seq in ("mapping","lt_changes_0"):
+              for kind,url in [("bag",base+"bagfiles_no_cams/"+seq+".bag"),("gt",base+"gt_poses_public/"+seq+"/gt_poses.txt")]:
+                  p=root/(seq+"."+kind)
+                  with urlopen(url,timeout=240) as src,p.open("wb") as dst:
+                      if not src.geturl().startswith("https://www.ipb.uni-bonn.de/"):
+                          raise ValueError("Unexpected source redirect")
+                      copyfileobj(src,dst)
+                  if p.stat().st_size < (10_000_000 if kind=="bag" else 100_000):
+                      raise ValueError("Incomplete source")
+                  items[seq+"_"+kind]={"uri":url,"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
+          out=Path("results/c04_recorded_changes")
+          out.mkdir(parents=True,exist_ok=True)
+          (out/"source.json").write_text(json.dumps(items,indent=2,sort_keys=True)+"\n")
+          print(json.dumps(items,indent=2,sort_keys=True))
+          PY
+      - name: Compare original mapping to recorded rearranged environment
+        run: |
+          python contributions/04_irreversibility_returnability/experiments/eval_recorded_scene_returnability.py \
+            /tmp/c04-original/mapping.bag /tmp/c04-original/mapping.gt \
+            /tmp/c04-original/lt_changes_0.bag /tmp/c04-original/lt_changes_0.gt \
+            --output results/c04_recorded_changes/report.json
+      - name: Verify observation accounting and source hashes
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("results/c04_recorded_changes")
+          a=json.loads((p/"report.json").read_text())
+          s=json.loads((p/"source.json").read_text())
+          for key,value in a["source_hashes_first_acquisition"].items():
+              actual=s[key.replace("changed_","lt_changes_0_")]
+              assert value["sha256"]==actual["sha256"] and value["bytes"]==actual["bytes"]
+          assert a["prior_free_cells"]==sum(a[k] for k in ("prior_free_later_occupied_cells","prior_free_later_free_cells","prior_free_later_unknown_or_ambiguous_cells"))
+          assert len(a["anchors"])==5
+          assert a["physical_robot_trials"]==0 and not a["action_triggered_change_observed"]
+          PY
+      - name: Upload derived reports only
+        id: upload
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: c04-recorded-scene-changes
+          path: results/c04_recorded_changes/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain complete reports if quota exhausted
+        if: ${{ always() && steps.upload.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label c04-recorded-changes results/c04_recorded_changes
