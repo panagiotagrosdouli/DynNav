@@ -105,7 +105,7 @@ class CommitmentHazardModel:
                 probability = closure.closure_probability
                 if (
                     isinstance(probability, bool)
-                    or not isinstance(probability, (int, float))
+                    or not isinstance(probability, int | float)
                     or not math.isfinite(float(probability))
                     or not 0.0 <= float(probability) <= 1.0
                 ):
@@ -151,7 +151,7 @@ class CommitmentHazardModel:
 
         def cell(value: object, label: str) -> GridCell:
             if (
-                not isinstance(value, (list, tuple))
+                not isinstance(value, list | tuple)
                 or len(value) != 2
                 or any(not isinstance(part, int) or isinstance(part, bool) for part in value)
             ):
@@ -168,7 +168,7 @@ class CommitmentHazardModel:
             closure_probability = row.get("closure_probability")
             if (
                 isinstance(closure_probability, bool)
-                or not isinstance(closure_probability, (int, float))
+                or not isinstance(closure_probability, int | float)
                 or not math.isfinite(float(closure_probability))
                 or not 0.0 <= float(closure_probability) <= 1.0
             ):
@@ -216,7 +216,7 @@ class CommitmentHazardModel:
                 if realized_cells in joint:
                     raise ValueError("duplicate realized closure set in configuration")
                 probability = row.get("probability")
-                if isinstance(probability, bool) or not isinstance(probability, (int, float)):
+                if isinstance(probability, bool) or not isinstance(probability, int | float):
                     raise ValueError("realization probabilities must be real numbers")
                 joint[realized_cells] = float(probability)
 
