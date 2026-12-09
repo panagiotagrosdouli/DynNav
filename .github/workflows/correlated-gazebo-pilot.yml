@@ -2,7 +2,7 @@ name: Exploratory correlated Gazebo pilot
 on:
   pull_request:
     paths:
-      - "ros2_ws/src/dynnav_nav2_benchmark/**joint**"
+      - "ros2_ws/src/dynnav_nav2_benchmark/**"
       - "ros2_ws/src/dynnav_nav2_benchmark/config/sandbox_correlated_two_event_pilot.yaml"
       - "ros2_ws/src/dynnav_nav2_cpp/**"
       - ".github/workflows/correlated-gazebo-pilot.yml"

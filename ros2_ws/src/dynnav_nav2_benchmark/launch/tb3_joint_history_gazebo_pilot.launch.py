@@ -4,6 +4,11 @@ from pathlib import Path
 
 import yaml
 from ament_index_python.packages import get_package_share_directory
+from launch_ros.actions import Node
+from PIL import Image
+
+from dynnav_nav2_benchmark.analysis import resolve_map_image
+from dynnav_nav2_benchmark.joint_history_runtime import compile_model, inject_parameters, load_pilot
 from launch import LaunchDescription
 from launch.actions import (
     DeclareLaunchArgument,
@@ -17,11 +22,6 @@ from launch.event_handlers import OnProcessExit
 from launch.events import Shutdown
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
-from launch_ros.actions import Node
-from PIL import Image
-
-from dynnav_nav2_benchmark.analysis import resolve_map_image
-from dynnav_nav2_benchmark.joint_history_runtime import compile_model, inject_parameters, load_pilot
 
 
 def setup(context):
