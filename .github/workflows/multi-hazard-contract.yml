@@ -23,5 +23,5 @@ jobs:
         env:
           PYTHONPATH: ros2_ws/src/dynnav_nav2_benchmark
         run: |
-          ruff check ros2_ws/src/dynnav_nav2_benchmark/dynnav_nav2_benchmark/multi_hazard_runtime.py ros2_ws/src/dynnav_nav2_benchmark/dynnav_nav2_benchmark/multi_hazard_configuration.py
+          ruff check ros2_ws/src/dynnav_nav2_benchmark
           python -m pytest -q ros2_ws/src/dynnav_nav2_benchmark/test/test_multi_hazard_runtime.py ros2_ws/src/dynnav_nav2_benchmark/test/test_benchmark_contracts.py

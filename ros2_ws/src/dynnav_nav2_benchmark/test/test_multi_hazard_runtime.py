@@ -139,7 +139,9 @@ def test_invalid_joint_contracts():
 
 def test_nav2_configuration_isolates_dependence():
     base={"planner_server":{"ros__parameters":{"planner_plugins":["GridBased"],"GridBased":{},"x":1}}}
-    cfg=inject_multi_hazard_parameters(base, model=model(), safe_cells=((0,0),), recoverability_weight=8., hard_floor=.9)
+    cfg = inject_multi_hazard_parameters(
+        base, model=model(), safe_cells=((0, 0),), recoverability_weight=8., hard_floor=.9
+    )
     p=cfg["planner_server"]["ros__parameters"]
     a,b=p["DynNavIndependent"],p["DynNavCorrelated"]
     assert a["history_hazards"] == "1:0>2:0@2:0@0.5;2:0>3:0@2:2@0.5;3:0>4:0@2:0@0.5"
