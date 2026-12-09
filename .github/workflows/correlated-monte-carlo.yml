@@ -1,0 +1,33 @@
+name: Correlated Monte Carlo frozen v1.1
+on:
+  pull_request:
+    paths:
+      - "scripts/run_correlated_monte_carlo.py"
+      - "tests/test_correlated_monte_carlo.py"
+      - "experiments/protocols/correlated_hazard_benchmark_v1_1.yaml"
+      - ".github/workflows/correlated-monte-carlo.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -e ".[dev]"
+      - name: Known answers and coupling checks
+        run: python -m pytest -q tests/test_correlated_monte_carlo.py tests/test_correlated_planner_paths.py tests/test_correlated_hazard_contracts.py tests/test_recoverability_joint.py
+      - name: Execute full frozen protocol
+        run: python -m scripts.run_correlated_monte_carlo --output results/correlated_monte_carlo_v1_1.json
+      - name: Upload full result
+        uses: actions/upload-artifact@v4
+        with:
+          name: correlated-monte-carlo-v1-1
+          path: results/correlated_monte_carlo_v1_1.json
+          retention-days: 30
