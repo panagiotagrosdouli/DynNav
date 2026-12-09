@@ -54,9 +54,15 @@ jobs:
             --output-dir results/research_gap_program/g1_v2_heldout
 
       - name: Upload G1 V2 artifact
+        id: upload_evidence
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: g1-v2-heldout-evidence
           path: results/research_gap_program/g1_v2_heldout
           if-no-files-found: error
+          retention-days: 7
+      - name: Retain verified full held-out study if artifact mirror fails
+        if: ${{ always() && steps.upload_evidence.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label g1-v2-heldout results/research_gap_program/g1_v2_heldout
