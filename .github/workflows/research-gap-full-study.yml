@@ -49,6 +49,8 @@ jobs:
         run: python scripts/analyze_research_gap_full_study.py --input results/research_gap_program/full_study.json --output results/research_gap_program/full_study_summary.json
 
       - name: Upload full-study artifact
+        id: upload_evidence
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -57,3 +59,7 @@ jobs:
             results/research_gap_program/full_study.json
             results/research_gap_program/full_study_summary.json
           if-no-files-found: error
+          retention-days: 7
+      - name: Retain verified complete evidence if artifact mirror fails
+        if: ${{ always() && steps.upload_evidence.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label g1-g5-full-study results/research_gap_program/full_study.json results/research_gap_program/full_study_summary.json

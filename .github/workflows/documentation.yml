@@ -61,6 +61,8 @@ jobs:
           cmp "${snapshot}/results/manifests/documented_commands.json" results/manifests/documented_commands.json
 
       - name: Upload documentation manifests
+        id: upload_evidence
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -73,3 +75,7 @@ jobs:
             results/manifests/markdown_inventory.csv
             results/manifests/markdown_link_graph.json
             results/manifests/documented_commands.json
+          retention-days: 7
+      - name: Retain verified complete evidence if artifact mirror fails
+        if: ${{ always() && steps.upload_evidence.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label documentation-manifests docs/MARKDOWN_INVENTORY.md docs/DOCUMENTATION_MAP.md results/manifests/markdown_inventory.json results/manifests/markdown_inventory.csv results/manifests/markdown_link_graph.json results/manifests/documented_commands.json

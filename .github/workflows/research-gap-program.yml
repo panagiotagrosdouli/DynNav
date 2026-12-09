@@ -53,6 +53,8 @@ jobs:
         run: python scripts/run_g4_causal_graph_stress.py --repetitions 10 --seed 20260926 --output results/research_gap_program/g4_causal_graph_stress.json
 
       - name: Upload G1-G5 evidence artifact
+        id: upload_evidence
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -63,4 +65,8 @@ jobs:
             results/research_gap_program/risk_budget_replication.json
             results/research_gap_program/g3_side_information_replication.json
             results/research_gap_program/g4_causal_graph_stress.json
-          if-no-files-found: warn
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain verified complete evidence if artifact mirror fails
+        if: ${{ always() && steps.upload_evidence.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label g1-g5-program results/research_gap_program/ci_summary.json results/research_gap_program/post_full_study_diagnostics.json results/research_gap_program/risk_budget_replication.json results/research_gap_program/g3_side_information_replication.json results/research_gap_program/g4_causal_graph_stress.json
