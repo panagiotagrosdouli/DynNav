@@ -193,16 +193,28 @@ jobs:
       - name: Inventory tracked folders and static Python dependencies
         run: python scripts/audit_repository_dependencies.py --output results/repository_dependency_audit.json
       - name: Upload repository dependency audit
+        id: upload_dependency_audit
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: repository-dependency-audit
           path: results/repository_dependency_audit.json
           if-no-files-found: error
+          retention-days: 7
+      - name: Verify and retain complete dependency-audit in logs if artifact mirror fails
+        if: ${{ always() && steps.upload_dependency_audit.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label dependency-audit results/repository_dependency_audit.json
       - name: Upload Markdown audit
+        id: upload_markdown_audit
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: markdown-audit
           path: results/markdown_audit.json
           if-no-files-found: error
+          retention-days: 7
+      - name: Verify and retain complete markdown-audit in logs if artifact mirror fails
+        if: ${{ always() && steps.upload_markdown_audit.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label markdown-audit results/markdown_audit.json

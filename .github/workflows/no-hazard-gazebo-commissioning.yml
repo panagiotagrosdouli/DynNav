@@ -76,8 +76,20 @@ jobs:
           assert all(r["valid_trial"] and r["navigation_success"] for r in rows), [(r["query"],r["planner"],r["terminal_reason"],r["invalid_reason"]) for r in rows]
           PY
       - name: Upload evidence
+        id: upload_commissioning
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: no-hazard-commissioning
           path: /tmp/dynnav_commissioning
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain complete commissioning bundle if artifact mirror fails
+        if: ${{ always() && steps.upload_commissioning.outcome == 'failure' }}
+        run: |
+          test -s /tmp/dynnav_commissioning/results.json
+          test -s /tmp/dynnav_commissioning/launch.log
+          mkdir -p results/ci_commissioning
+          cp -a /tmp/dynnav_commissioning/. results/ci_commissioning/
+          python3 scripts/archive_ci_evidence.py --label no-hazard-commissioning results/ci_commissioning
