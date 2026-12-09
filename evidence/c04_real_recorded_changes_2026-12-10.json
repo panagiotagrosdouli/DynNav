@@ -1,0 +1,228 @@
+{
+  "run_id": 48430870784,
+  "job_id": 148756817575,
+  "checkout_sha": "e0fdcb8a3c7b5894a4a29ebcbf12130646e18fb2",
+  "pr_head": "e2a3c4bb0bd605f80dc90dcd1f43327565309fde",
+  "source": "actual successful job logs; producing job verified archive roundtrip",
+  "archive": {
+    "bytes": 1885,
+    "chunks": 1,
+    "files": 2,
+    "label": "c04-recorded-changes",
+    "sha256": "3a4a405f35845668689399ad7073cf8daf7772d1135b01d0cc3252735ca01298"
+  },
+  "archive_base64_chunks": [
+    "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"
+  ],
+  "source_manifest": {
+    "lt_changes_0_bag": {
+      "bytes": 103773946,
+      "sha256": "638f9ee912302bb252a32aeb146fb96337fb5ac7c09556e58aa462b7cb5ca830",
+      "uri": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/bagfiles_no_cams/lt_changes_0.bag"
+    },
+    "lt_changes_0_gt": {
+      "bytes": 1409530,
+      "sha256": "32c1f451eced24dbd4891771c113aaf2dccfb9d67abf54036c3a2b0f42bcb461",
+      "uri": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/gt_poses_public/lt_changes_0/gt_poses.txt"
+    },
+    "mapping_bag": {
+      "bytes": 192163277,
+      "sha256": "ce1b4c3e35c18c98e5260fde093ff12b131cb3407fb46852e903fec3523e876d",
+      "uri": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/bagfiles_no_cams/mapping.bag"
+    },
+    "mapping_gt": {
+      "bytes": 2626926,
+      "sha256": "dfc8b3c4abf717abdd9826ba3ca67978cc00c8986ef038390cc1ac3ad73efd2a",
+      "uri": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/gt_poses_public/mapping/gt_poses.txt"
+    }
+  },
+  "report": {
+    "action_triggered_change_observed": false,
+    "anchors": [
+      {
+        "base": [
+          171,
+          87
+        ],
+        "graphs": {
+          "common_free_only": {
+            "base_admissible": true,
+            "prior_reachable_cells_now_unreachable": 2813,
+            "reachable_cells": 3454
+          },
+          "observed_block_only": {
+            "base_admissible": true,
+            "prior_reachable_cells_now_unreachable": 1916,
+            "reachable_cells": 4351
+          },
+          "prior": {
+            "base_admissible": true,
+            "prior_reachable_cells_now_unreachable": 0,
+            "reachable_cells": 6267
+          }
+        },
+        "status": "evaluated"
+      },
+      {
+        "base": [
+          136,
+          90
+        ],
+        "graphs": {
+          "common_free_only": {
+            "base_admissible": true,
+            "prior_reachable_cells_now_unreachable": 2813,
+            "reachable_cells": 3454
+          },
+          "observed_block_only": {
+            "base_admissible": true,
+            "prior_reachable_cells_now_unreachable": 1916,
+            "reachable_cells": 4351
+          },
+          "prior": {
+            "base_admissible": true,
+            "prior_reachable_cells_now_unreachable": 0,
+            "reachable_cells": 6267
+          }
+        },
+        "status": "evaluated"
+      },
+      {
+        "base": [
+          80,
+          101
+        ],
+        "graphs": {
+          "common_free_only": {
+            "base_admissible": true,
+            "prior_reachable_cells_now_unreachable": 2813,
+            "reachable_cells": 3454
+          },
+          "observed_block_only": {
+            "base_admissible": true,
+            "prior_reachable_cells_now_unreachable": 1916,
+            "reachable_cells": 4351
+          },
+          "prior": {
+            "base_admissible": true,
+            "prior_reachable_cells_now_unreachable": 0,
+            "reachable_cells": 6267
+          }
+        },
+        "status": "evaluated"
+      },
+      {
+        "base": [
+          79,
+          77
+        ],
+        "graphs": {
+          "common_free_only": {
+            "base_admissible": true,
+            "prior_reachable_cells_now_unreachable": 6243,
+            "reachable_cells": 24
+          },
+          "observed_block_only": {
+            "base_admissible": true,
+            "prior_reachable_cells_now_unreachable": 5831,
+            "reachable_cells": 436
+          },
+          "prior": {
+            "base_admissible": true,
+            "prior_reachable_cells_now_unreachable": 0,
+            "reachable_cells": 6267
+          }
+        },
+        "status": "evaluated"
+      },
+      {
+        "base": [
+          56,
+          61
+        ],
+        "graphs": {
+          "common_free_only": {
+            "base_admissible": false,
+            "reachable_cells": null
+          },
+          "observed_block_only": {
+            "base_admissible": true,
+            "prior_reachable_cells_now_unreachable": 5646,
+            "reachable_cells": 621
+          },
+          "prior": {
+            "base_admissible": true,
+            "prior_reachable_cells_now_unreachable": 0,
+            "reachable_cells": 6267
+          }
+        },
+        "status": "evaluated"
+      }
+    ],
+    "beam_stride": 10,
+    "clock_sync_validated": false,
+    "contribution": "C04",
+    "dataset": "LILocBench",
+    "deskew_performed": false,
+    "evidence_class": "real_recorded_cross_sequence_topology_diagnostic",
+    "extrinsics_validated": false,
+    "later_free_cells": 4036,
+    "limitations": "Observed scan-derived labels, model-dependent occupancy; unknown is distinct from blocked. No causal or physical return inference.",
+    "map_shape": [
+      165,
+      225
+    ],
+    "nearest_numeric_header_tolerance_ms": 100,
+    "origin_xy_m": [
+      -24,
+      -21
+    ],
+    "physical_robot_trials": 0,
+    "prior_free_cells": 6437,
+    "prior_free_later_free_cells": 3629,
+    "prior_free_later_occupied_cells": 245,
+    "prior_free_later_unknown_or_ambiguous_cells": 2563,
+    "public_ground_truth_frame": "base_link poses in common global frame per dataset authors",
+    "resolution_m": 0.2,
+    "scan_counts": {
+      "lt_changes_0": {
+        "all_scans": 6540,
+        "mapped": 326,
+        "processed_beams": 26633,
+        "selected": 327,
+        "unmatched_pose_or_tf": 1
+      },
+      "mapping": {
+        "all_scans": 12180,
+        "mapped": 608,
+        "processed_beams": 49392,
+        "selected": 609,
+        "unmatched_pose_or_tf": 1
+      }
+    },
+    "scan_stride": 20,
+    "sequences": [
+      "mapping",
+      "lt_changes_0"
+    ],
+    "source_hashes_first_acquisition": {
+      "changed_bag": {
+        "bytes": 103773946,
+        "sha256": "638f9ee912302bb252a32aeb146fb96337fb5ac7c09556e58aa462b7cb5ca830"
+      },
+      "changed_gt": {
+        "bytes": 1409530,
+        "sha256": "32c1f451eced24dbd4891771c113aaf2dccfb9d67abf54036c3a2b0f42bcb461"
+      },
+      "mapping_bag": {
+        "bytes": 192163277,
+        "sha256": "ce1b4c3e35c18c98e5260fde093ff12b131cb3407fb46852e903fec3523e876d"
+      },
+      "mapping_gt": {
+        "bytes": 2626926,
+        "sha256": "dfc8b3c4abf717abdd9826ba3ca67978cc00c8986ef038390cc1ac3ad73efd2a"
+      }
+    },
+    "source_license": "CC-BY-NC-SA-4.0"
+  }
+}
