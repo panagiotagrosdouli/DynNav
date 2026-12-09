@@ -20,11 +20,9 @@ from std_msgs.msg import String, UInt64
 from tf2_ros import TransformBroadcaster
 
 from dynnav_nav2_benchmark.history_execution import HISTORY_RESET_COMMAND
-from dynnav_nav2_benchmark.planar_alignment import (
-    PlanarPose as PlanarPose,
-    apply_planar_transform as apply_planar_transform,
-    map_to_odom_alignment as map_to_odom_alignment,
-)
+from dynnav_nav2_benchmark.planar_alignment import PlanarPose as PlanarPose
+from dynnav_nav2_benchmark.planar_alignment import apply_planar_transform as apply_planar_transform
+from dynnav_nav2_benchmark.planar_alignment import map_to_odom_alignment as map_to_odom_alignment
 
 
 def _yaw_from_odometry(message: Odometry) -> float:
