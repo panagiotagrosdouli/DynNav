@@ -1,0 +1,76 @@
+name: C03 authentic recorded LiDAR belief-risk evaluation
+
+on:
+  pull_request:
+    paths:
+      - "contributions/03_belief_risk_planning/**"
+      - ".github/workflows/c03-recorded-lidar-risk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  recorded-risk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev]" scipy "rosbags>=0.10,<0.11"
+      - name: Test held-out observation accounting
+        run: python -m pytest -q contributions/03_belief_risk_planning/tests/test_recorded_lidar_risk.py
+      - name: Retrieve and hash verify original Dingo recording
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from shutil import copyfileobj
+          from urllib.request import urlopen
+          from dynnav.recorded_dingo_adapter import DINGO_SOURCE, dingo_provenance
+          path = Path("/tmp/c03-recorded.bag")
+          with urlopen(DINGO_SOURCE, timeout=180) as source, path.open("wb") as target:
+              copyfileobj(source, target)
+          dingo_provenance().verify_source(path)
+          PY
+      - name: Execute disjoint recorded-scan evaluation
+        run: python contributions/03_belief_risk_planning/experiments/eval_recorded_lidar_risk.py /tmp/c03-recorded.bag --output results/c03_recorded_lidar/report.json
+      - name: Verify measured-data split and honest accounting
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path("results/c03_recorded_lidar/report.json").read_text())
+          for name, tolerance in [("strict",100),("exploratory",200)]:
+              r=a[name]
+              assert r["source_sha256"]=="df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58"
+              assert r["tf_bag_tolerance_ms"]==tolerance
+              assert not r["physical_robot_trials"] and not r["collision_probability_calibrated"]
+              prior,later=(r["accepted_scan_indices"][key] for key in ("prior","later"))
+              assert all(x<r["scan_cutoff_index"] for x in prior)
+              assert all(x>=r["scan_cutoff_index"] for x in later)
+              assert len(prior)==len(set(prior)) and len(later)==len(set(later))
+              for row in r["routes"]:
+                  for method in row.get("methods",{}).values():
+                      if method["status"]=="planned":
+                          assert method["later_free_cells"]+method["later_occupied_cells"]+method["later_unknown_or_ambiguous_cells"]==method["route_cells"]
+          assert a["exploratory"]["comparable_cells"]>0
+          PY
+      - name: Upload derived diagnostics, never the raw bag
+        id: upload
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: c03-recorded-lidar-belief-risk
+          path: results/c03_recorded_lidar/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain complete report if artifact quota exhausted
+        if: ${{ always() && steps.upload.outcome == 'failure' }}
+        run: |
+          test -s results/c03_recorded_lidar/report.json
+          python scripts/archive_ci_evidence.py --label c03-recorded-lidar results/c03_recorded_lidar
