@@ -15,3 +15,7 @@ cells. Compare reachability after observed blocks only and after requiring
 common observed free cells. Check C04 Dijkstra against independent BFS.
 These are model-dependent graph comparisons, not evidence that the robot
 triggered a closure or executed a safe return. No synthetic blockage is injected.
+
+## First actual execution
+
+Run 48430870784, job 148756817575, completed with 2 tests passed, 934 mapped scans and 76,025 processed beams. The complete original reports and verified log ZIP are retained in `evidence/c04_real_recorded_changes_2026-12-10.json`. All four source byte counts and hashes are now frozen in the workflow. A new independent execution is required to verify these pinned sources.

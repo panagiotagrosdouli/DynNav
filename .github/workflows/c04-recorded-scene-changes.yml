@@ -24,7 +24,7 @@ jobs:
       - run: python -m pip install -e ".[dev]" "rosbags>=0.10,<0.11"
       - name: Verify distinction between observed blockage and unknown
         run: python -m pytest -q contributions/04_irreversibility_returnability/tests/test_recorded_scene_returnability.py
-      - name: Acquire original public recording pairs (first acquisition)
+      - name: Acquire and verify pinned original public recording pairs
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -34,6 +34,7 @@ jobs:
           root=Path("/tmp/c04-original")
           root.mkdir()
           base="https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/"
+          expected={"lt_changes_0_bag":[103773946,"638f9ee912302bb252a32aeb146fb96337fb5ac7c09556e58aa462b7cb5ca830"],"lt_changes_0_gt":[1409530,"32c1f451eced24dbd4891771c113aaf2dccfb9d67abf54036c3a2b0f42bcb461"],"mapping_bag":[192163277,"ce1b4c3e35c18c98e5260fde093ff12b131cb3407fb46852e903fec3523e876d"],"mapping_gt":[2626926,"dfc8b3c4abf717abdd9826ba3ca67978cc00c8986ef038390cc1ac3ad73efd2a"]}
           items={}
           for seq in ("mapping","lt_changes_0"):
               for kind,url in [("bag",base+"bagfiles_no_cams/"+seq+".bag"),("gt",base+"gt_poses_public/"+seq+"/gt_poses.txt")]:
@@ -44,7 +45,11 @@ jobs:
                       copyfileobj(src,dst)
                   if p.stat().st_size < (10_000_000 if kind=="bag" else 100_000):
                       raise ValueError("Incomplete source")
-                  items[seq+"_"+kind]={"uri":url,"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
+                  key=seq+"_"+kind
+                  digest=hashlib.sha256(p.read_bytes()).hexdigest()
+                  if [p.stat().st_size,digest]!=expected[key]:
+                      raise ValueError("Original source differs from first acquisition: "+key)
+                  items[key]={"uri":url,"bytes":p.stat().st_size,"sha256":digest}
           out=Path("results/c04_recorded_changes")
           out.mkdir(parents=True,exist_ok=True)
           (out/"source.json").write_text(json.dumps(items,indent=2,sort_keys=True)+"\n")
