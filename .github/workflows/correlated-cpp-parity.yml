@@ -34,7 +34,14 @@ jobs:
       - name: Execute Python and C++ parity comparison
         run: python -m scripts.check_correlated_cpp_parity /tmp/correlated_parity --output results/correlated_cpp_parity.json
       - name: Upload parity evidence
+        id: upload_evidence
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: correlated-cpp-parity
           path: results/correlated_cpp_parity.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain verified complete evidence if artifact mirror fails
+        if: ${{ always() && steps.upload_evidence.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label cpp-parity results/correlated_cpp_parity.json

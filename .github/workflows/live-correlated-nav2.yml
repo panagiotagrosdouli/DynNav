@@ -41,8 +41,20 @@ jobs:
           source /tmp/live-nav2/install/setup.bash
           python3 experiments/ros2_correlated_nav2_action_probe.py --params experiments/config/correlated_nav2_action_probe.yaml --output /tmp/live-nav2/results/results.json
       - name: Upload action evidence
+        id: upload_evidence
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: live-correlated-nav2
           path: /tmp/live-nav2/results
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain verified complete evidence if artifact mirror fails
+        if: ${{ always() && steps.upload_evidence.outcome == 'failure' }}
+        run: |
+          test -s /tmp/live-nav2/results/results.json
+          test -s /tmp/live-nav2/results/planner_server.log
+          mkdir -p results/live_nav2
+          cp -a /tmp/live-nav2/results/. results/live_nav2/
+          python3 scripts/archive_ci_evidence.py --label live-nav2 results/live_nav2
