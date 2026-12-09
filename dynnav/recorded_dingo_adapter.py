@@ -75,7 +75,7 @@ def load_dingo_recorded_dataset(
         from rosbags.highlevel import AnyReader
         reader_factory = AnyReader
     poses: list[PoseObservation] = []
-    sensors: list[SensorObservation] = []
+    sensors: list[LaserScanObservation] = []
     with reader_factory([path]) as reader:
         odom = [c for c in reader.connections
                 if c.topic == ODOM_TOPIC and c.msgtype.endswith("/Odometry")]
