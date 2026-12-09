@@ -340,7 +340,7 @@ def _plan_set(
         "dependence_robust_history": robust,
         "true_joint_oracle": oracle,
     }
-    if any(not getattr(result, "success") for result in results.values()):
+    if any(not result.success for result in results.values()):
         raise RuntimeError(
             f"planner failure in {scenario.name}/{dependence.value}/lambda={weight}"
         )
@@ -349,16 +349,16 @@ def _plan_set(
 
 def _predicted_return(planner: str, result: object) -> float:
     if planner == "dependence_robust_history":
-        return float(getattr(result, "final_worst_case_return_probability"))
-    return float(getattr(result, "final_return_probability"))
+        return float(result.final_worst_case_return_probability)
+    return float(result.final_return_probability)
 
 
 def _activated_count(planner: str, result: object) -> int:
     if planner == "dependence_robust_history":
-        return int(getattr(result, "activated_hazard_count"))
+        return int(result.activated_hazard_count)
     if planner == "true_joint_oracle":
-        return int(getattr(result, "activated_hazard_count"))
-    return int(getattr(result, "activated_closure_count"))
+        return int(result.activated_hazard_count)
+    return int(result.activated_closure_count)
 
 
 def run_g1_v2_heldout_benchmark(
@@ -387,7 +387,7 @@ def run_g1_v2_heldout_benchmark(
                 plans = _plan_set(scenario, dependence, weight)
                 plan_metadata: dict[str, tuple[frozenset[int], float]] = {}
                 for planner, result in plans.items():
-                    path = tuple(getattr(result, "path"))
+                    path = tuple(result.path)
                     active = _activated_indices(scenario.model, path)
                     true_return = _true_return_probability(
                         scenario,
@@ -446,7 +446,7 @@ def run_g1_v2_heldout_benchmark(
                                 seed=condition_seed,
                                 trials=trials_per_condition,
                                 path_length=int(
-                                    getattr(result, "geometric_length")
+                                    result.geometric_length
                                 ),
                                 activated_hazard_count=len(active),
                                 predicted_return_probability=predicted,
@@ -466,10 +466,10 @@ def run_g1_v2_heldout_benchmark(
                                     failure_rate if safe_090 else 0.0
                                 ),
                                 nodes_expanded=int(
-                                    getattr(result, "nodes_expanded")
+                                    result.nodes_expanded
                                 ),
                                 planning_time_ms=float(
-                                    getattr(result, "planning_time_ms")
+                                    result.planning_time_ms
                                 ),
                             )
                         )
