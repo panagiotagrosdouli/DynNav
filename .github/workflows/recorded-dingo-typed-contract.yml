@@ -7,10 +7,16 @@ on:
       - "dynnav/recorded_dingo_adapter.py"
       - "dynnav/recorded_header_proximity.py"
       - "dynnav/recorded_causal_pairing.py"
+      - "scripts/recorded_dingo_mapping_planner.py"
+      - "scripts/project_dingo_lidar_odom_offline.py"
+      - "dynnav/mapping/occupancy_grid.py"
+      - "dynnav/planners/astar.py"
+      - "dynnav/planners/grid_map.py"
       - "tests/test_recorded_dataset_contract.py"
       - "tests/test_recorded_dingo_adapter.py"
       - "tests/test_recorded_header_proximity.py"
       - "tests/test_recorded_causal_pairing.py"
+      - "tests/test_recorded_dingo_mapping_planner.py"
       - ".github/workflows/recorded-dingo-typed-contract.yml"
   workflow_dispatch:
 
@@ -29,7 +35,7 @@ jobs:
       - name: Install package and ROS1 bag reader
         run: python -m pip install -e ".[dev]" "rosbags>=0.10,<0.11"
       - name: Offline synthetic regression contracts
-        run: python -m pytest -q tests/test_recorded_dataset_contract.py tests/test_recorded_dingo_adapter.py tests/test_recorded_header_proximity.py tests/test_recorded_causal_pairing.py
+        run: python -m pytest -q tests/test_recorded_dataset_contract.py tests/test_recorded_dingo_adapter.py tests/test_recorded_header_proximity.py tests/test_recorded_causal_pairing.py tests/test_recorded_dingo_mapping_planner.py
       - name: Download original Dingo source (never redistribute raw bytes)
         run: |
           python - <<'PY'
@@ -91,11 +97,20 @@ jobs:
           target.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
           print(target.read_text())
           PY
+      - name: Retain original strict mapping protocol including blocked outcome
+        run: |
+          python -m scripts.recorded_dingo_mapping_planner /tmp/dynnav-dingo-typed.bag --report-only --output recorded_dingo_mapping_strict.json
+      - name: Execute separately labeled post-outcome TF bag-window exploration
+        run: |
+          python -m scripts.recorded_dingo_mapping_planner /tmp/dynnav-dingo-typed.bag --tf-bag-tolerance-ms 200 --output recorded_dingo_mapping_planner.json
       - name: Upload aggregate evidence only
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: dingo-typed-observations-summary
-          path: typed_dingo_aggregate.json
+          path: |
+            typed_dingo_aggregate.json
+            recorded_dingo_mapping_strict.json
+            recorded_dingo_mapping_planner.json
           if-no-files-found: warn
           retention-days: 30
