@@ -53,3 +53,12 @@ def test_unknown_blocked_and_real_astar_matches_reference():
     assert plan["status"] == "planned" and plan["steps"] == 2
     assert plan_to_past_pose(belief, (3.5, 1.5), (.5, 1.5))["status"] == "blocked_endpoint"
     assert plan_to_past_pose(belief, (3.5, 1.5), (3.5, 1.5))["status"] == "same_cell"
+
+
+def test_wider_bag_window_never_allows_future_header_or_bag():
+    observation = scan(header=300, bag=300)
+    eligible = tf(150, 275)
+    records = (eligible, tf(290, 301), tf(301, 299))
+    assert select_prior_tf(records, observation) is None
+    assert select_prior_tf(records, observation, bag_tolerance_ms=200.) == eligible
+    assert select_prior_tf((tf(150, 199),), observation, bag_tolerance_ms=200.) is None

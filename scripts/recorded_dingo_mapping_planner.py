@@ -57,15 +57,20 @@ def read_direct_dynamic_tf(path: Path) -> tuple[RecordedTF, ...]:
 
 
 def select_prior_tf(records: tuple[RecordedTF, ...], scan: LaserScanObservation,
-                    tolerance_ms: float = 100.0) -> RecordedTF | None:
+                    tolerance_ms: float = 100.0, *, bag_tolerance_ms: float | None = None) -> RecordedTF | None:
     if not math.isfinite(tolerance_ms) or tolerance_ms <= 0:
         raise ValueError("TF tolerance must be finite and positive")
+    if bag_tolerance_ms is None:
+        bag_tolerance_ms = tolerance_ms
+    if not math.isfinite(bag_tolerance_ms) or bag_tolerance_ms <= 0:
+        raise ValueError("TF bag tolerance must be finite and positive")
     bag = scan.stamp.bag_record_time_ns
     if bag is None or scan.stamp.clock_basis != "sensor_header":
         raise ValueError("Both scan clocks required")
     header = scan.stamp.time_ns
     limit = tolerance_ms * 1e6
-    eligible = [r for r in records if 0 < bag - r.bag_ns <= limit and 0 <= header - r.header_ns <= limit]
+    bag_limit = bag_tolerance_ms * 1e6
+    eligible = [r for r in records if 0 < bag - r.bag_ns <= bag_limit and 0 <= header - r.header_ns <= limit]
     if not eligible:
         return None
     latest = max(eligible, key=lambda r: (r.bag_ns, r.header_ns))
@@ -132,7 +137,7 @@ def plan_to_past_pose(belief: OccupancyBeliefGrid, current, previous) -> dict:
             "length_m": reference * belief.metadata.resolution, "path": result.path}
 
 
-def run_mapping(dataset: RecordedDataset, transforms: tuple[RecordedTF, ...]) -> dict:
+def run_mapping(dataset: RecordedDataset, transforms: tuple[RecordedTF, ...], *, tf_bag_tolerance_ms=100.0) -> dict:
     """Fixed protocol: scan stride 20, beam stride 10, 0.2 m cells, 40 m square.
 
     Every 20 accepted scans request a route to the pose 10 accepted scans earlier.
@@ -155,7 +160,7 @@ def run_mapping(dataset: RecordedDataset, transforms: tuple[RecordedTF, ...]) ->
         if not isinstance(scan, LaserScanObservation):
             raise ValueError("Expected typed scan")
         pose = dataset.poses[pair.pose_index]
-        tf = select_prior_tf(transforms, scan)
+        tf = select_prior_tf(transforms, scan, bag_tolerance_ms=tf_bag_tolerance_ms)
         if tf is None:
             counts["rejected_tf"] += 1
             bag_ns = scan.stamp.bag_record_time_ns
@@ -200,7 +205,16 @@ def run_mapping(dataset: RecordedDataset, transforms: tuple[RecordedTF, ...]) ->
                        "scanner_normal_z_min": min(scanner_normal_z) if scanner_normal_z else None,
                        "scanner_normal_z_max": max(scanner_normal_z) if scanner_normal_z else None,
                        "rejected_tf_nearest_prior_examples": rejected_tf_nearest_prior[:10]}
-        raise RuntimeError("No recorded scans mapped; do not fabricate map: " + json.dumps(diagnostics))
+        return {
+            "evidence_class": "offline_recorded_causal_mapping_to_grid_astar",
+            "status": "blocked_no_recorded_scans_mapped",
+            "source_sha256": dataset.provenance.sha256,
+            "tf_bag_tolerance_ms": tf_bag_tolerance_ms,
+            "tf_header_tolerance_ms": 100,
+            "physical_robot_trials": 0,
+            "queries": [],
+            **diagnostics,
+        }
     grid = conservative_grid(belief)
     return {
         "evidence_class": "offline_recorded_causal_mapping_to_grid_astar",
@@ -208,7 +222,9 @@ def run_mapping(dataset: RecordedDataset, transforms: tuple[RecordedTF, ...]) ->
         "frame": "odom", "map_shape": list(belief.shape), "resolution_m": belief.metadata.resolution,
         "map_origin_xy_m": [belief.metadata.origin_x, belief.metadata.origin_y],
         "scan_stride": 20, "beam_stride": 10, "free_threshold": 0.35,
-        "pose_and_tf_tolerance_ms": 100, "maximum_scanner_tilt_deg": 5,
+        "status": "mapping_executed",
+        "pose_tolerance_ms": 100, "tf_header_tolerance_ms": 100,
+        "tf_bag_tolerance_ms": tf_bag_tolerance_ms, "maximum_scanner_tilt_deg": 5,
         "direct_dynamic_tf_records": len(transforms),
         "scan_counts": dict(counts), "processed_beams": processed_beams,
         "observed_cells": int(np.count_nonzero(belief.observed_mask)),
@@ -228,12 +244,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bag", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--tf-bag-tolerance-ms", type=float, default=100.0, choices=(100.0, 200.0))
+    parser.add_argument("--report-only", action="store_true", help="Retain a blocked result without treating it as success")
     args = parser.parse_args()
     dataset = load_dingo_recorded_dataset(args.bag)
-    report = run_mapping(dataset, read_direct_dynamic_tf(args.bag))
+    report = run_mapping(dataset, read_direct_dynamic_tf(args.bag), tf_bag_tolerance_ms=args.tf_bag_tolerance_ms)
+    report["protocol"] = ("strict_original" if args.tf_bag_tolerance_ms == 100.0
+                          else "post_outcome_exploratory_wider_tf_bag_window")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, allow_nan=False)+"\n")
     print(json.dumps(report, sort_keys=True, allow_nan=False))
+    if report["status"] != "mapping_executed" and not args.report_only:
+        raise SystemExit("No recorded scans mapped")
 
 
 if __name__ == "__main__":

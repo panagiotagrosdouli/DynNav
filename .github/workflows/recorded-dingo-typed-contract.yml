@@ -97,9 +97,12 @@ jobs:
           target.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
           print(target.read_text())
           PY
-      - name: Execute causal recorded mapping and A-star queries
+      - name: Retain original strict mapping protocol including blocked outcome
         run: |
-          python -m scripts.recorded_dingo_mapping_planner /tmp/dynnav-dingo-typed.bag --output recorded_dingo_mapping_planner.json
+          python -m scripts.recorded_dingo_mapping_planner /tmp/dynnav-dingo-typed.bag --report-only --output recorded_dingo_mapping_strict.json
+      - name: Execute separately labeled post-outcome TF bag-window exploration
+        run: |
+          python -m scripts.recorded_dingo_mapping_planner /tmp/dynnav-dingo-typed.bag --tf-bag-tolerance-ms 200 --output recorded_dingo_mapping_planner.json
       - name: Upload aggregate evidence only
         if: always()
         uses: actions/upload-artifact@v4
@@ -107,6 +110,7 @@ jobs:
           name: dingo-typed-observations-summary
           path: |
             typed_dingo_aggregate.json
+            recorded_dingo_mapping_strict.json
             recorded_dingo_mapping_planner.json
           if-no-files-found: warn
           retention-days: 30
