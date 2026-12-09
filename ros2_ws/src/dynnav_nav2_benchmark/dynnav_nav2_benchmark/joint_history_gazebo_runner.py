@@ -228,15 +228,17 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent,tf_
     except Exception as exc:
         failure=f"{type(exc).__name__}:{exc}"
     finally:
-        _atomic_json(tf_trace_path,{"schema_version":1,"planner":planner,"repetition":rep,
-                                    "geometry":expected_geometry,"samples":tf_samples,
-                                    "tf_lookup_failures":transform_failures,
-                                    "accepted_samples":accepted_samples,"stale_samples":stale_samples})
-        if running:
-            nav.cancelTask()
-            _wait_after_cancel(nav)
-        nav.destroy_publisher(publisher)
-        nav.destroy_publisher(reset)
+        try:
+            if running:
+                nav.cancelTask()
+                _wait_after_cancel(nav)
+            nav.destroy_publisher(publisher)
+            nav.destroy_publisher(reset)
+        finally:
+            _atomic_json(tf_trace_path,{"schema_version":1,"planner":planner,"repetition":rep,
+                                        "geometry":expected_geometry,"samples":tf_samples,
+                                        "tf_lookup_failures":transform_failures,
+                                        "accepted_samples":accepted_samples,"stale_samples":stale_samples})
     # Confirm actual costmap response independently of service acknowledgement.
     # This is not a measured physical return drive.
     time.sleep(p["observation_settle_s"])
