@@ -2,6 +2,9 @@ name: C01-C26 independent smoke execution
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/c01-c26-independent.yml"
 
 permissions:
   contents: read
@@ -48,9 +51,20 @@ jobs:
         run: |
           python scripts/run_contribution_suite.py --only "$CONTRIBUTION" --fail-on-skip --timeout 120 --output-dir "results/independent/$CONTRIBUTION"
       - name: Retain generated evidence including failures
+        id: upload_independent
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: smoke-${{ matrix.contribution }}
           path: results/independent/${{ matrix.contribution }}/
-          if-no-files-found: warn
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain complete independent result if artifact mirror fails
+        if: ${{ always() && steps.upload_independent.outcome == 'failure' }}
+        env:
+          CONTRIBUTION: ${{ matrix.contribution }}
+        run: |
+          test -s "results/independent/$CONTRIBUTION/manifest.json"
+          test -s "results/independent/$CONTRIBUTION/summary.md"
+          python scripts/archive_ci_evidence.py --label "smoke-$CONTRIBUTION" "results/independent/$CONTRIBUTION"
