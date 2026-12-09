@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import gc
 import tracemalloc
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable, TypeVar
+from typing import TypeVar
 
 from dynnav.experiments.history_compression_state_space import (
     diamond_chain_problem,
@@ -74,10 +75,10 @@ def run_history_compression_memory_scaling(
         goal = (2 * modules, 1)
 
         raw_states, raw_state_peak = _peak_memory(
-            lambda: enumerate_raw_reachable_states(grid, start, model)
+            lambda grid=grid, start=start, model=model: enumerate_raw_reachable_states(grid, start, model)
         )
         compressed_states, compressed_state_peak = _peak_memory(
-            lambda: enumerate_compressed_reachable_states(
+            lambda grid=grid, start=start, model=model: enumerate_compressed_reachable_states(
                 grid,
                 start,
                 model,
@@ -85,7 +86,7 @@ def run_history_compression_memory_scaling(
         )
 
         raw, raw_planner_peak = _peak_memory(
-            lambda: commitment_aware_astar(
+            lambda grid=grid, start=start, goal=goal, model=model: commitment_aware_astar(
                 grid,
                 start,
                 goal,
@@ -99,7 +100,7 @@ def run_history_compression_memory_scaling(
             )
         )
         compressed, compressed_planner_peak = _peak_memory(
-            lambda: compressed_commitment_astar(
+            lambda grid=grid, start=start, goal=goal, model=model: compressed_commitment_astar(
                 grid,
                 start,
                 goal,
