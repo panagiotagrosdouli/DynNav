@@ -142,8 +142,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Resolve patched website dependency graph
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
       - name: Install website dependencies
         run: npm ci --no-audit --no-fund
       - name: Audit website dependencies
@@ -164,8 +162,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Resolve patched researcher dependency graph
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
       - name: Install researcher web dependencies
         run: npm ci --no-audit --no-fund
       - name: Audit researcher dependencies
@@ -187,9 +183,15 @@ jobs:
       - name: Audit every Markdown file
         run: python scripts/audit_markdown.py --root . --json-out results/markdown_audit.json
       - name: Upload Markdown audit
+        id: upload_evidence
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: markdown-audit
           path: results/markdown_audit.json
           if-no-files-found: error
+          retention-days: 7
+      - name: Retain verified complete evidence if artifact mirror fails
+        if: ${{ always() && steps.upload_evidence.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label markdown-audit results/markdown_audit.json
