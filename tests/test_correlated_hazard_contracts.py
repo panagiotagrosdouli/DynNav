@@ -25,16 +25,14 @@ def _correlated_model() -> CommitmentHazardModel:
     )
 
 
-def test_hard_safe_return_planner_rejects_correlated_model() -> None:
+def test_hard_safe_return_planner_accepts_valid_joint_model() -> None:
     grid = GridMap.from_obstacles(3, 1)
-    with pytest.raises(ValueError, match="does not support correlated"):
-        commitment_safe_return_astar(
-            grid,
-            (2, 0),
-            (0, 0),
-            safe_cells={(0, 0)},
-            hazard_model=_correlated_model(),
-        )
+    result = commitment_safe_return_astar(
+        grid, (2, 0), (0, 0), safe_cells={(0, 0)}, hazard_model=_correlated_model()
+    )
+    assert result.success
+    assert result.geometric_length == 2
+    assert result.minimum_return_probability == 1.0
 
 
 def test_critical_cut_planner_rejects_correlated_model() -> None:

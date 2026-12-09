@@ -1,0 +1,141 @@
+{
+  "source": "Actual GitHub Actions job log JSON (artifact upload unavailable)",
+  "run_id": 48401886320,
+  "job_id": 148653546523,
+  "source_commit": "98cfb0fc647aa10536a687d70c7d1346a44d1134",
+  "focused_planner_tests_passed": 46,
+  "recorded_data_regression_tests_passed": 39,
+  "artifact_upload": "failed: GitHub Actions artifact storage quota",
+  "report": {
+    "evidence_class": "synthetic_correlated_hard_known_answer",
+    "floor": 0.9,
+    "per_cell_closure_marginals": 0.5,
+    "physical_robot_trials": 0,
+    "rows": [
+      {
+        "activated_closures": 0,
+        "dependence": "independent",
+        "minimum_modeled_return": 1,
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "steps": 7,
+        "success": true
+      },
+      {
+        "activated_closures": 0,
+        "dependence": "positive",
+        "minimum_modeled_return": 1,
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "steps": 7,
+        "success": true
+      },
+      {
+        "activated_closures": 2,
+        "dependence": "negative",
+        "minimum_modeled_return": 1,
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "steps": 5,
+        "success": true
+      }
+    ]
+  },
+  "recorded_data_pipeline_summary": {
+    "scan_counts": {
+      "mapped": 119,
+      "rejected_pose": 1,
+      "selected": 120
+    },
+    "queries": 5,
+    "all_queries_compared_and_both_planners_successful": true
+  }
+}
