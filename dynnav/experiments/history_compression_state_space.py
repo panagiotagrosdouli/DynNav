@@ -10,9 +10,9 @@ The quotient remains exact; timing is descriptive and machine-dependent.
 
 from __future__ import annotations
 
+import time
 from collections import deque
 from dataclasses import dataclass
-import time
 
 from dynnav.commitment_hazard import CommitmentClosure, CommitmentHazardModel
 from dynnav.history_compression import build_hazard_event_quotient

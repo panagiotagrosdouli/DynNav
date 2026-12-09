@@ -20,7 +20,6 @@ from dynnav.causal_trigger_discovery import (
     estimate_ipw_trigger_effect,
 )
 
-
 _BASE_EFFECTS = {
     ("t0", "c0"): 0.45,
     ("t1", "c2"): 0.30,
