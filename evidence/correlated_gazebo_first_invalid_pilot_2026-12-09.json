@@ -1,0 +1,600 @@
+{
+  "rows": 3,
+  "valid": 0,
+  "invalid": 3,
+  "source_commit": "55bd9460d320b6f388502e90713318e3354e70f6",
+  "source": "Actual runner log rows",
+  "run_id": 48411242090,
+  "job_id": 148687602665,
+  "pr_head": "6faa7868e077bf6864c46bb965fe52d46ec32650",
+  "artifact_upload": "failed: storage quota",
+  "physical_robot_trials": 0,
+  "interpretation": "Three attempted closed-loop simulated navigation trials were invalid due to sampling gaps; no events activated or applied, no efficacy comparison. Two gaps immediately followed reset; third occurred during motion. Reset instability is a plausible contributor, not proven cause.",
+  "trials": [
+    {
+      "accepted_samples": 2,
+      "activated": [],
+      "applied": [],
+      "baseline_lethal_counts": {
+        "return_anchor": 53,
+        "return_gate": 219
+      },
+      "costmap_confirmed": [],
+      "final_lethal_counts": {
+        "return_anchor": 53,
+        "return_gate": 219
+      },
+      "injection": {},
+      "invalid_reason": "sampling_gap",
+      "latent_draw": 0.578961485767029,
+      "latent_events": [
+        "return_anchor",
+        "return_gate"
+      ],
+      "navigation_error_code": 0,
+      "navigation_error_message": "",
+      "navigation_success": false,
+      "observed_transition_trace": [
+        {
+          "cell": [
+            161,
+            190
+          ],
+          "kind": "initial",
+          "stamp_ns": 18792000000
+        }
+      ],
+      "planner": "DynNavShortest",
+      "recovery_assessment": {
+        "expanded_cells": 0,
+        "path_length_m": 0,
+        "reachable": true,
+        "reason": "already_safe",
+        "safe_cell_count": 16,
+        "within_budget": true
+      },
+      "repetition": 0,
+      "runtime_audit": {
+        "accepted_transitions": [],
+        "active_cells": [],
+        "active_mask": 0,
+        "applied": [],
+        "commanded": [],
+        "failures": [
+          "sampling_gap"
+        ],
+        "latent_cells": [
+          [
+            160,
+            190
+          ],
+          [
+            181,
+            191
+          ]
+        ],
+        "latent_uniform": 0.578961485767029,
+        "missing_blockers": [],
+        "observed_blockers": [],
+        "required_blockers": [],
+        "sampling_gaps": [
+          [
+            [
+              161,
+              190
+            ],
+            [
+              159,
+              190
+            ]
+          ]
+        ],
+        "unobserved_blockers": [],
+        "valid_trial": false
+      },
+      "sampling_gaps": [
+        [
+          [
+            161,
+            190
+          ],
+          [
+            159,
+            190
+          ]
+        ]
+      ],
+      "stale_samples": 0,
+      "tf_lookup_failures": 0,
+      "valid_trial": false,
+      "wall_duration_s": 2.759502683999983
+    },
+    {
+      "accepted_samples": 898,
+      "activated": [],
+      "applied": [],
+      "baseline_lethal_counts": {
+        "return_anchor": 53,
+        "return_gate": 213
+      },
+      "costmap_confirmed": [],
+      "final_lethal_counts": {
+        "return_anchor": 53,
+        "return_gate": 219
+      },
+      "injection": {},
+      "invalid_reason": "sampling_gap",
+      "latent_draw": 0.578961485767029,
+      "latent_events": [
+        "return_anchor",
+        "return_gate"
+      ],
+      "navigation_error_code": 0,
+      "navigation_error_message": "",
+      "navigation_success": false,
+      "observed_transition_trace": [
+        {
+          "cell": [
+            159,
+            190
+          ],
+          "kind": "initial",
+          "stamp_ns": 21204000000
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            160,
+            190
+          ],
+          "stamp_ns": 23940000000,
+          "transition": "159:190>160:190"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            159,
+            190
+          ],
+          "stamp_ns": 23976000000,
+          "transition": "160:190>159:190"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            160,
+            190
+          ],
+          "stamp_ns": 52704000000,
+          "transition": "159:190>160:190"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            161,
+            190
+          ],
+          "stamp_ns": 53100000000,
+          "transition": "160:190>161:190"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            162,
+            190
+          ],
+          "stamp_ns": 53352000000,
+          "transition": "161:190>162:190"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            163,
+            190
+          ],
+          "stamp_ns": 53568000000,
+          "transition": "162:190>163:190"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            164,
+            190
+          ],
+          "stamp_ns": 53748000000,
+          "transition": "163:190>164:190"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            165,
+            190
+          ],
+          "stamp_ns": 53892000000,
+          "transition": "164:190>165:190"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            166,
+            190
+          ],
+          "stamp_ns": 54036000000,
+          "transition": "165:190>166:190"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            166,
+            189
+          ],
+          "stamp_ns": 54072000000,
+          "transition": "166:190>166:189"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            167,
+            189
+          ],
+          "stamp_ns": 54180000000,
+          "transition": "166:189>167:189"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            168,
+            189
+          ],
+          "stamp_ns": 54288000000,
+          "transition": "167:189>168:189"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            169,
+            189
+          ],
+          "stamp_ns": 54432000000,
+          "transition": "168:189>169:189"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            170,
+            189
+          ],
+          "stamp_ns": 54540000000,
+          "transition": "169:189>170:189"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            171,
+            189
+          ],
+          "stamp_ns": 54648000000,
+          "transition": "170:189>171:189"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            172,
+            189
+          ],
+          "stamp_ns": 54756000000,
+          "transition": "171:189>172:189"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            173,
+            189
+          ],
+          "stamp_ns": 54864000000,
+          "transition": "172:189>173:189"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            174,
+            189
+          ],
+          "stamp_ns": 54936000000,
+          "transition": "173:189>174:189"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            174,
+            190
+          ],
+          "stamp_ns": 54972000000,
+          "transition": "174:189>174:190"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            175,
+            190
+          ],
+          "stamp_ns": 55044000000,
+          "transition": "174:190>175:190"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            176,
+            190
+          ],
+          "stamp_ns": 55152000000,
+          "transition": "175:190>176:190"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            177,
+            190
+          ],
+          "stamp_ns": 55260000000,
+          "transition": "176:190>177:190"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            178,
+            190
+          ],
+          "stamp_ns": 55368000000,
+          "transition": "177:190>178:190"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            179,
+            190
+          ],
+          "stamp_ns": 55476000000,
+          "transition": "178:190>179:190"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            179,
+            189
+          ],
+          "stamp_ns": 55512000000,
+          "transition": "179:190>179:189"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            180,
+            189
+          ],
+          "stamp_ns": 55620000000,
+          "transition": "179:189>180:189"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            181,
+            189
+          ],
+          "stamp_ns": 55728000000,
+          "transition": "180:189>181:189"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            182,
+            189
+          ],
+          "stamp_ns": 55836000000,
+          "transition": "181:189>182:189"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            183,
+            189
+          ],
+          "stamp_ns": 55944000000,
+          "transition": "182:189>183:189"
+        }
+      ],
+      "planner": "DynNavCorrelated",
+      "recovery_assessment": {
+        "expanded_cells": 745,
+        "path_length_m": 1.1500000171363354,
+        "reachable": true,
+        "reason": "reachable_within_budget",
+        "safe_cell_count": 16,
+        "within_budget": true
+      },
+      "repetition": 0,
+      "runtime_audit": {
+        "accepted_transitions": [
+          "159:190>160:190",
+          "160:190>159:190",
+          "159:190>160:190",
+          "160:190>161:190",
+          "161:190>162:190",
+          "162:190>163:190",
+          "163:190>164:190",
+          "164:190>165:190",
+          "165:190>166:190",
+          "166:190>166:189",
+          "166:189>167:189",
+          "167:189>168:189",
+          "168:189>169:189",
+          "169:189>170:189",
+          "170:189>171:189",
+          "171:189>172:189",
+          "172:189>173:189",
+          "173:189>174:189",
+          "174:189>174:190",
+          "174:190>175:190",
+          "175:190>176:190",
+          "176:190>177:190",
+          "177:190>178:190",
+          "178:190>179:190",
+          "179:190>179:189",
+          "179:189>180:189",
+          "180:189>181:189",
+          "181:189>182:189",
+          "182:189>183:189"
+        ],
+        "active_cells": [],
+        "active_mask": 0,
+        "applied": [],
+        "commanded": [],
+        "failures": [
+          "sampling_gap"
+        ],
+        "latent_cells": [
+          [
+            160,
+            190
+          ],
+          [
+            181,
+            191
+          ]
+        ],
+        "latent_uniform": 0.578961485767029,
+        "missing_blockers": [],
+        "observed_blockers": [],
+        "required_blockers": [],
+        "sampling_gaps": [
+          [
+            [
+              183,
+              189
+            ],
+            [
+              184,
+              190
+            ]
+          ]
+        ],
+        "unobserved_blockers": [],
+        "valid_trial": false
+      },
+      "sampling_gaps": [
+        [
+          [
+            183,
+            189
+          ],
+          [
+            184,
+            190
+          ]
+        ]
+      ],
+      "stale_samples": 10231,
+      "tf_lookup_failures": 0,
+      "valid_trial": false,
+      "wall_duration_s": 33.017106806000015
+    },
+    {
+      "accepted_samples": 2,
+      "activated": [],
+      "applied": [],
+      "baseline_lethal_counts": {
+        "return_anchor": 53,
+        "return_gate": 218
+      },
+      "costmap_confirmed": [],
+      "final_lethal_counts": {
+        "return_anchor": 53,
+        "return_gate": 213
+      },
+      "injection": {},
+      "invalid_reason": "sampling_gap",
+      "latent_draw": 0.578961485767029,
+      "latent_events": [
+        "return_anchor",
+        "return_gate"
+      ],
+      "navigation_error_code": 0,
+      "navigation_error_message": "",
+      "navigation_success": false,
+      "observed_transition_trace": [
+        {
+          "cell": [
+            164,
+            189
+          ],
+          "kind": "initial",
+          "stamp_ns": 59364000000
+        }
+      ],
+      "planner": "DynNavIndependent",
+      "recovery_assessment": {
+        "expanded_cells": 0,
+        "path_length_m": 0,
+        "reachable": true,
+        "reason": "already_safe",
+        "safe_cell_count": 16,
+        "within_budget": true
+      },
+      "repetition": 0,
+      "runtime_audit": {
+        "accepted_transitions": [],
+        "active_cells": [],
+        "active_mask": 0,
+        "applied": [],
+        "commanded": [],
+        "failures": [
+          "sampling_gap"
+        ],
+        "latent_cells": [
+          [
+            160,
+            190
+          ],
+          [
+            181,
+            191
+          ]
+        ],
+        "latent_uniform": 0.578961485767029,
+        "missing_blockers": [],
+        "observed_blockers": [],
+        "required_blockers": [],
+        "sampling_gaps": [
+          [
+            [
+              164,
+              189
+            ],
+            [
+              160,
+              189
+            ]
+          ]
+        ],
+        "unobserved_blockers": [],
+        "valid_trial": false
+      },
+      "sampling_gaps": [
+        [
+          [
+            164,
+            189
+          ],
+          [
+            160,
+            189
+          ]
+        ]
+      ],
+      "stale_samples": 0,
+      "tf_lookup_failures": 0,
+      "valid_trial": false,
+      "wall_duration_s": 2.6405621949999727
+    }
+  ]
+}
