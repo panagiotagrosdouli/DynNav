@@ -27,6 +27,7 @@ setup(
             "static_planner_benchmark = dynnav_nav2_benchmark.benchmark_runner:main",
             "dynamic_execution_benchmark = dynnav_nav2_benchmark.dynamic_runner:main",
             "history_dynamic_execution_benchmark = dynnav_nav2_benchmark.history_dynamic_runner:main",
+            "joint_history_gazebo_pilot = dynnav_nav2_benchmark.joint_history_gazebo_runner:main",
         ],
     },
 )
