@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from dynnav_nav2_benchmark.resettable_odom_localizer import (
+from dynnav_nav2_benchmark.planar_alignment import (
     PlanarPose,
     apply_planar_transform,
     map_to_odom_alignment,
