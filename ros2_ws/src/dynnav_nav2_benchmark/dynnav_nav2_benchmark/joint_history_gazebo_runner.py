@@ -36,13 +36,8 @@ from dynnav_nav2_benchmark.dynamic_runner import (
     _write_behavior_trees,
 )
 from dynnav_nav2_benchmark.history_execution import world_to_cell
-from dynnav_nav2_benchmark.joint_history_runtime import (
-    JointRuntime,
-    compile_model,
-    load_pilot,
-    paired_draw,
-    sample_outcome,
-)
+from dynnav_nav2_benchmark.joint_pilot_config import compile_model, load_pilot
+from dynnav_nav2_benchmark.multi_hazard_runtime import MultiHazardRuntime, paired_uniform
 
 
 def pose2(raw):
@@ -96,17 +91,22 @@ def observe_reset(nav,buffer,p,deadline):
 
 
 def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent):
-    events,outcomes,_=compile_model(p,*expected_geometry)
-    if latent!=sample_outcome(events,outcomes,draw):
+    model,names,_=compile_model(p,*expected_geometry)
+    state=MultiHazardRuntime(model,draw)
+    if latent!=state.latent_cells:
         raise ValueError("latent law mismatch")
-    raw={e["id"]:e for e in p["events"]}
-    state=JointRuntime(events,latent)
+    raw={names[e["id"]]:e for e in p["events"]}
+    labels={cell:name for name,cell in names.items()}
+    events=model.events
+    accepted_samples=1
+    stale_samples=0
+    trace=[]
     start=pose2(p["start"])
     goal=pose2(p["goal"])
     size=BoxSize(**{k:float(v)+2*p["observation_margin_m"] if k in ("x","y") else float(v)
                    for k,v in p["blocker_size"].items()})
     for e in events:
-        _set_entity_pose(nav,set_pose,e.entity,pose3(raw[e.name]["parking"]))
+        _set_entity_pose(nav,set_pose,e.entity,pose3(raw[e.cell]["parking"]))
     _set_entity_pose(nav,set_pose,p["robot_entity"],Pose3D(start.x,start.y,.01,start.yaw))
     nav.setInitialPose(_pose_message(nav,start,p["frame_id"]))
     nav.clearAllCostmaps()
@@ -115,7 +115,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent):
     baseline=nav.getGlobalCostmap()
     if not same_geometry(geometry(baseline),expected_geometry):
         raise RuntimeError("costmap geometry differs from frozen launch geometry")
-    counts={e.name:footprint_count(baseline,pose3(raw[e.name]["closure"]),size) for e in events}
+    counts={labels[e.cell]:footprint_count(baseline,pose3(raw[e.cell]["closure"]),size) for e in events}
     post_counts={}
     injection={}
     initial_cell=world_to_cell(current,origin_x=expected_geometry[0],
@@ -123,6 +123,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent):
     if not (0<=initial_cell[0]<expected_geometry[3] and 0<=initial_cell[1]<expected_geometry[4]):
         raise RuntimeError("reset cell outside map")
     state.observe(initial_cell,stamp)
+    trace.append({"stamp_ns":stamp,"cell":initial_cell,"kind":"initial"})
     publisher=nav.create_publisher(String,"dynnav/executed_transition",50)
     reset=nav.create_publisher(String,"dynnav/reset_history",10)
     failure=None
@@ -163,26 +164,32 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent):
             if not (0<=cell[0]<expected_geometry[3] and 0<=cell[1]<expected_geometry[4]):
                 failure="observed_cell_outside_map"
                 break
-            fresh=state.last_stamp_ns is None or stamp>state.last_stamp_ns
+            fresh=state.previous_stamp_ns is None or stamp>state.previous_stamp_ns
             transition=state.observe(cell,stamp)
-            if state.gaps:
-                failure="nonadjacent_observation_gap"
+            accepted_samples+=int(fresh)
+            stale_samples+=int(not fresh)
+            if state.failures:
+                failure=";".join(state.failures)
                 break
             if transition is not None:
                 publisher.publish(String(data=transition))
+                trace.append({"stamp_ns":stamp,"cell":cell,"transition":transition,"active_mask":state.active_mask})
             # The pose used for injection must be freshly accepted, not a
             # stale transform cached by TF. Check clearance independently.
             if fresh and 0 <= nav.get_clock().now().nanoseconds-stamp <= 250_000_000:
-                for e in events:
-                    if e.name not in state.pending:
-                        continue
-                    target=pose3(raw[e.name]["closure"])
-                    clearance=math.hypot(current.x-target.x,current.y-target.y)
-                    if clearance>=p["minimum_injection_clearance_m"]:
-                        _set_entity_pose(nav,set_pose,e.entity,target)
-                        state.acknowledge(e.name)
-                        injection[e.name]={"stamp_ns":stamp,"clearance_m":clearance}
-                        break  # reacquire pose before any second injection
+                clearances={e.cell:math.hypot(current.x-float(raw[e.cell]["closure"]["x"]),
+                    current.y-float(raw[e.cell]["closure"]["y"])) for e in events}
+                for e in state.ready(clearances):
+                    clearance=clearances[e.cell]
+                    state.begin_command(e.cell,clearance)
+                    try:
+                        _set_entity_pose(nav,set_pose,e.entity,pose3(raw[e.cell]["closure"]))
+                    except Exception:
+                        state.acknowledge_command(e.cell,False)
+                        raise
+                    state.acknowledge_command(e.cell,True)
+                    injection[labels[e.cell]]={"stamp_ns":stamp,"clearance_m":clearance}
+                    break  # reacquire pose before any second injection
             feedback=nav.getFeedback()
             if feedback is not None:
                 elapsed=feedback.navigation_time.sec+feedback.navigation_time.nanosec/1e9
@@ -213,9 +220,10 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent):
         failure=failure or "final_costmap_geometry_changed"
     else:
         for e in events:
-            post_counts[e.name]=footprint_count(final,pose3(raw[e.name]["closure"]),size)
-            if e.name in state.applied and post_counts[e.name]-counts[e.name]>=p["minimum_lethal_cell_increase"]:
-                state.confirm_costmap(e.name)
+            name=labels[e.cell]
+            post_counts[name]=footprint_count(final,pose3(raw[e.cell]["closure"]),size)
+            if e.cell in state.applied:
+                state.acknowledge_observation(e.cell,post_counts[name]-counts[name],p["minimum_lethal_cell_increase"])
     try:
         current,_=observation(buffer,p)
         ox,oy,res,w,h=geometry(final)
@@ -226,20 +234,21 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent):
     except TransformException:
         recovery=None
         failure=failure or "terminal_pose_unavailable"
-    if state.accepted_samples<2:
+    if accepted_samples<2:
         failure=failure or "insufficient_fresh_tf_samples"
-    if state.pending:
-        failure=failure or "required_closure_not_applied"
-    if state.applied!=state.observed:
-        failure=failure or "applied_closure_not_observed"
-    valid=failure is None and state.valid and recovery is not None
+    audit=state.report()
+    if not audit["valid_trial"]:
+        failure=failure or "runtime_contract_failed"
+    valid=failure is None and audit["valid_trial"] and recovery is not None
     return {"planner":planner,"repetition":rep,"latent_draw":draw,
-            "latent_events":sorted(latent),"activated":sorted(state.activated),
-            "applied":sorted(state.applied),"costmap_confirmed":sorted(state.observed),
+            "latent_events":sorted(labels[c] for c in latent),"activated":sorted(labels[c] for c in state.active_cells),
+            "applied":sorted(labels[c] for c in state.applied),
+            "costmap_confirmed":sorted(labels[c] for c in state.observed_blockers),
+            "runtime_audit":audit,
             "injection":injection,"baseline_lethal_counts":counts,"final_lethal_counts":post_counts,
-            "accepted_samples":state.accepted_samples,"stale_samples":state.stale_count,
+            "accepted_samples":accepted_samples,"stale_samples":stale_samples,
             "sampling_gaps":state.gaps,"tf_lookup_failures":transform_failures,
-            "observed_transition_trace":state.trace,"navigation_success":success,
+            "observed_transition_trace":trace,"navigation_success":success,
             "navigation_error_code":code,"navigation_error_message":message,
             "valid_trial":valid,"invalid_reason":failure,"recovery_assessment":recovery,
             "wall_duration_s":time.monotonic()-t0}
@@ -255,7 +264,8 @@ def main(argv=None):
     p=load_pilot(args.scenario)
     values=json.loads(args.geometry)
     expected_geometry=tuple(values)
-    events,outcomes,_=compile_model(p,*expected_geometry)
+    model,names,_=compile_model(p,*expected_geometry)
+    labels={cell:name for name,cell in names.items()}
     args.output.mkdir(parents=True,exist_ok=True)
     rclpy.init(args=ros_args)
     nav=BasicNavigator(node_name="dynnav_correlated_gazebo_pilot")
@@ -276,14 +286,14 @@ def main(argv=None):
         nav.waitUntilNav2Active()
         bts=_write_behavior_trees(args.output,tuple(p["planners"]))
         for rep,order in enumerate(balanced_trial_order(tuple(p["planners"]),p["repetitions"],p["seed"])):
-            draw=paired_draw(p["seed"],rep)
-            latent=sample_outcome(events,outcomes,draw)
+            draw=paired_uniform(p["seed"],"sandbox_correlated_two_event_pilot",rep)
+            latent=model.sample(draw).closed_cells
             for planner in order:
                 try:
                     row=trial(nav,buffer,set_pose,p,planner,rep,bts[planner],expected_geometry,draw,latent)
                 except Exception as exc:
                     row={"planner":planner,"repetition":rep,"latent_draw":draw,
-                         "latent_events":sorted(latent),"valid_trial":False,
+                         "latent_events":sorted(labels[c] for c in latent),"valid_trial":False,
                          "invalid_reason":f"{type(exc).__name__}:{exc}"}
                 trials.append(row)
                 _atomic_json(args.output/"results.json",payload)

@@ -21,7 +21,7 @@ jobs:
       - name: Lint and test multi-event contracts
         run: |
           ruff check ros2_ws/src/dynnav_nav2_benchmark
-          PYTHONPATH=ros2_ws/src/dynnav_nav2_benchmark python -m pytest -q ros2_ws/src/dynnav_nav2_benchmark/test/test_joint_history_runtime.py
+          PYTHONPATH=ros2_ws/src/dynnav_nav2_benchmark python -m pytest -q ros2_ws/src/dynnav_nav2_benchmark/test/test_joint_pilot_config.py ros2_ws/src/dynnav_nav2_benchmark/test/test_multi_hazard_runtime.py
   gazebo:
     needs: contracts
     runs-on: ubuntu-24.04

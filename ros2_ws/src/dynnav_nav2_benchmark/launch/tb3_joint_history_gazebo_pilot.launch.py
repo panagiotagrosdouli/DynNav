@@ -8,7 +8,7 @@ from launch_ros.actions import Node
 from PIL import Image
 
 from dynnav_nav2_benchmark.analysis import resolve_map_image
-from dynnav_nav2_benchmark.joint_history_runtime import compile_model, inject_parameters, load_pilot
+from dynnav_nav2_benchmark.joint_pilot_config import compile_model, inject_parameters, load_pilot
 from launch import LaunchDescription
 from launch.actions import (
     DeclareLaunchArgument,
@@ -36,9 +36,9 @@ def setup(context):
     if raw["origin"][2]!=0:
         raise ValueError("rotated map origin unsupported")
     geometry=(float(raw["origin"][0]),float(raw["origin"][1]),float(raw["resolution"]),width,height)
-    events,outcomes,safe=compile_model(p,*geometry)
+    model,_,safe=compile_model(p,*geometry)
     params=inject_parameters(yaml.safe_load(Path(arg("base_params_file")).read_text()),
-                             events,outcomes,safe,p["recoverability_weight"])
+                             model,safe,p["recoverability_weight"])
     generated=Path(arg("generated_params_file"))
     generated.parent.mkdir(parents=True,exist_ok=True)
     generated.write_text(yaml.safe_dump(params,sort_keys=False))
