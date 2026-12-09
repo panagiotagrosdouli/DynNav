@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <functional>
+#include <string>
 #include <vector>
 
 namespace dynnav_nav2_cpp
@@ -17,6 +18,18 @@ struct HistoryHazard
   double closure_probability{0.0};
 };
 
+// One complete latent realization, keyed by unique closure cell indices.
+struct HistoryJointOutcome
+{
+  std::vector<std::size_t> closed_indices;
+  double probability{0.0};
+};
+
+// Empty string selects the legacy independent model. Nonempty strings must
+// encode an explicit distribution: none@0.5;2:0,2:2@0.5.
+std::vector<HistoryJointOutcome> parseHistoryJointOutcomes(
+  const std::string & raw, std::size_t width, std::size_t height);
+
 struct HistorySearchConfig
 {
   bool allow_unknown{true};
@@ -26,6 +39,9 @@ struct HistorySearchConfig
   double recoverability_weight{4.0};
   std::size_t max_hazard_cells{16};
   std::size_t max_iterations{0};
+  std::vector<HistoryJointOutcome> joint_outcomes;
+  // -1 preserves the soft additive objective. [0,1] selects hard constraint.
+  double minimum_return_probability{-1.0};
 };
 
 struct HistorySearchResult

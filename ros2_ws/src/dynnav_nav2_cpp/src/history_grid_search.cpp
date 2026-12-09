@@ -4,6 +4,8 @@
 #include <cmath>
 #include <limits>
 #include <queue>
+#include <set>
+#include <string>
 #include <stdexcept>
 #include <unordered_map>
 #include <unordered_set>
@@ -80,6 +82,7 @@ bool reachesSafe(
   const std::unordered_set<std::size_t> & closed,
   const HistorySearchConfig & config)
 {
+  if (!traversable(costs[current], config) || closed.count(current) > 0U) {return false;}
   if (safe.count(current) > 0U) {
     return true;
   }
@@ -163,7 +166,7 @@ struct GreaterPriority
 {
   bool operator()(const QueueEntry & left, const QueueEntry & right) const
   {
-    if (std::abs(left.priority - right.priority) > kEpsilon) {
+    if (left.priority != right.priority) {
       return left.priority > right.priority;
     }
     return left.order > right.order;
@@ -171,6 +174,64 @@ struct GreaterPriority
 };
 
 }  // namespace
+
+std::vector<HistoryJointOutcome> parseHistoryJointOutcomes(
+  const std::string & raw, const std::size_t width, const std::size_t height)
+{
+  if (raw.empty()) {return {};}
+  if (width == 0U || height == 0U || width > std::numeric_limits<std::size_t>::max() / height) {
+    throw std::invalid_argument("invalid joint grid dimensions");
+  }
+  // Reject empty fields, trailing separators and partially parsed numbers.
+  const auto splitStrict = [](const std::string & value, char delimiter) {
+      std::vector<std::string> fields;
+      std::size_t begin = 0U;
+      while (true) {
+        const auto end = value.find(delimiter, begin);
+        const auto field = value.substr(begin, end - begin);
+        if (field.empty()) {throw std::invalid_argument("empty joint outcome field");}
+        fields.push_back(field);
+        if (end == std::string::npos) {break;}
+        begin = end + 1U;
+      }
+      return fields;
+    };
+  const auto coordinate = [](const std::string & value) {
+      if (value.empty() || value.find_first_not_of("0123456789") != std::string::npos) {
+        throw std::invalid_argument("joint cell coordinate must be an unsigned integer");
+      }
+      const auto number = std::stoull(value);
+      if (number > std::numeric_limits<std::size_t>::max()) {
+        throw std::out_of_range("joint cell coordinate overflow");
+      }
+      return static_cast<std::size_t>(number);
+    };
+  std::vector<HistoryJointOutcome> outcomes;
+  for (const auto & row : splitStrict(raw, ';')) {
+    const auto fields = splitStrict(row, '@');
+    if (fields.size() != 2U) {throw std::invalid_argument("joint outcome must be cells@mass");}
+    HistoryJointOutcome outcome;
+    std::size_t consumed = 0U;
+    outcome.probability = std::stod(fields[1], &consumed);
+    if (consumed != fields[1].size() || !std::isfinite(outcome.probability) ||
+      outcome.probability < 0.0)
+    {
+      throw std::invalid_argument("invalid joint outcome mass");
+    }
+    if (fields[0] != "none") {
+      for (const auto & cell : splitStrict(fields[0], ',')) {
+        const auto xy = splitStrict(cell, ':');
+        if (xy.size() != 2U) {throw std::invalid_argument("joint cell must be x:y");}
+        const auto x = coordinate(xy[0]);
+        const auto y = coordinate(xy[1]);
+        if (x >= width || y >= height) {throw std::out_of_range("joint cell outside grid");}
+        outcome.closed_indices.push_back(y * width + x);
+      }
+    }
+    outcomes.push_back(std::move(outcome));
+  }
+  return outcomes;
+}
 
 void validateHistorySearchInputs(
   const std::size_t width,
@@ -180,7 +241,9 @@ void validateHistorySearchInputs(
   const std::vector<HistoryHazard> & hazards,
   const HistorySearchConfig & config)
 {
-  if (width == 0 || height == 0 || costs.size() != width * height) {
+  if (width == 0 || height == 0 || width > std::numeric_limits<std::size_t>::max() / height ||
+    costs.size() != width * height || costs.size() > std::numeric_limits<std::uint32_t>::max())
+  {
     throw std::invalid_argument("grid dimensions do not match the cost array");
   }
   if (config.lethal_cost_threshold == 0 || config.lethal_cost_threshold >= config.unknown_cost) {
@@ -191,6 +254,12 @@ void validateHistorySearchInputs(
   }
   if (!std::isfinite(config.recoverability_weight) || config.recoverability_weight < 0.0) {
     throw std::invalid_argument("recoverability_weight must be finite and non-negative");
+  }
+  if (!std::isfinite(config.minimum_return_probability) ||
+    (config.minimum_return_probability != -1.0 &&
+    (config.minimum_return_probability < 0.0 || config.minimum_return_probability > 1.0)))
+  {
+    throw std::invalid_argument("minimum_return_probability must be -1 or in [0,1]");
   }
   if (hazards.size() > config.max_hazard_cells || hazards.size() > 31U) {
     throw std::invalid_argument("history hazard count exceeds configured exact-search limit");
@@ -232,6 +301,39 @@ void validateHistorySearchInputs(
     }
     closure_probabilities[hazard.closure_index] = hazard.closure_probability;
   }
+  if (!config.joint_outcomes.empty()) {
+    // Validate the full latent law before projecting onto activated cells.
+    std::set<std::vector<std::size_t>> seen;
+    std::unordered_map<std::size_t, double> marginals;
+    double mass = 0.0;
+    for (const auto & outcome : config.joint_outcomes) {
+      if (!std::isfinite(outcome.probability) || outcome.probability < 0.0) {
+        throw std::invalid_argument("joint masses must be finite and nonnegative");
+      }
+      auto cells = outcome.closed_indices;
+      std::sort(cells.begin(), cells.end());
+      if (std::adjacent_find(cells.begin(), cells.end()) != cells.end() ||
+        !seen.insert(cells).second)
+      {
+        throw std::invalid_argument("duplicate cell or joint realization");
+      }
+      mass += outcome.probability;
+      for (const auto cell : cells) {
+        if (closure_probabilities.count(cell) == 0U) {
+          throw std::invalid_argument("joint realization contains undeclared closure cell");
+        }
+        marginals[cell] += outcome.probability;
+      }
+    }
+    if (!std::isfinite(mass) || std::abs(mass - 1.0) > kEpsilon) {
+      throw std::invalid_argument("joint masses must sum to one");
+    }
+    for (const auto & entry : closure_probabilities) {
+      if (std::abs(marginals[entry.first] - entry.second) > kEpsilon) {
+        throw std::invalid_argument("joint marginal disagrees with declared closure probability");
+      }
+    }
+  }
 }
 
 double exactHistoryReturnProbability(
@@ -264,6 +366,28 @@ double exactHistoryReturnProbability(
   std::sort(active_events.begin(), active_events.end());
 
   std::unordered_set<std::size_t> safe(safe_indices.begin(), safe_indices.end());
+  if (!config.joint_outcomes.empty()) {
+    double mass_open = 0.0;
+    double mass_return = 0.0;
+    for (const auto & outcome : config.joint_outcomes) {
+      if (outcome.probability == 0.0) {continue;}
+      std::unordered_set<std::size_t> closed;
+      for (const auto cell : outcome.closed_indices) {
+        if (active_events_by_cell.count(cell) > 0U) {closed.insert(cell);}
+      }
+      // Only an activated event at the occupied cell is observed open.
+      // Unlike independent omission, correlated conditioning changes other masses.
+      if (closed.count(current_index) > 0U) {continue;}
+      mass_open += outcome.probability;
+      if (reachesSafe(width, height, costs, current_index, safe, closed, config)) {
+        mass_return += outcome.probability;
+      }
+    }
+    if (mass_open <= 0.0) {
+      throw std::invalid_argument("cannot condition current cell open: zero probability");
+    }
+    return std::clamp(mass_return / mass_open, 0.0, 1.0);
+  }
   if (active_events.empty()) {
     return reachesSafe(width, height, costs, current_index, safe, {}, config) ? 1.0 : 0.0;
   }
@@ -285,7 +409,7 @@ double exactHistoryReturnProbability(
       probability += mass;
     }
   }
-  return probability;
+  return std::clamp(probability, 0.0, 1.0);
 }
 
 HistorySearchResult planHistoryGridPath(
@@ -343,7 +467,10 @@ HistorySearchResult planHistoryGridPath(
       }
 
       double probability = 0.0;
-      if (mask == 0U) {
+      if (!config.joint_outcomes.empty()) {
+        probability = exactHistoryReturnProbability(
+          width, height, costs, cell, safe_indices, hazards, mask, config);
+      } else if (mask == 0U) {
         probability = base_reachable[cell] ? 1.0 : 0.0;
       } else if ((mask & (mask - 1U)) == 0U) {
         std::size_t hazard_index = 0U;
@@ -368,6 +495,14 @@ HistorySearchResult planHistoryGridPath(
       return_probability_cache.emplace(state_key, probability);
       return probability;
     };
+
+  const bool hard_constraint = config.minimum_return_probability >= 0.0;
+  if (hard_constraint &&
+    returnProbability(start_index, initial_active_mask) < config.minimum_return_probability)
+  {
+    result.final_active_mask = initial_active_mask;
+    return result;
+  }
 
   std::unordered_map<std::uint64_t, double> cost_so_far{{initial_key, 0.0}};
   std::unordered_map<std::uint64_t, std::uint64_t> parent;
@@ -416,13 +551,16 @@ HistorySearchResult planHistoryGridPath(
       return result;
     }
 
+    // Inserting successors may rehash cost_so_far; copy the cost before insertion.
+    const double current_cost = known->second;
     for (const auto next : neighbours4(cell, width, height)) {
       if (!traversable(costs[next], config)) {continue;}
       const auto next_mask = activatedAfter(cell, next, hazards, mask);
       const double return_probability = returnProbability(next, next_mask);
-      const double transition_cost =
-        config.neutral_cost + config.recoverability_weight * (1.0 - return_probability);
-      const double candidate = known->second + transition_cost;
+      if (hard_constraint && return_probability < config.minimum_return_probability) {continue;}
+      const double transition_cost = config.neutral_cost +
+        (hard_constraint ? 0.0 : config.recoverability_weight * (1.0 - return_probability));
+      const double candidate = current_cost + transition_cost;
       const auto next_key = key(next, next_mask);
       const auto next_known = cost_so_far.find(next_key);
       if (next_known == cost_so_far.end() || candidate + kEpsilon < next_known->second) {
