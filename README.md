@@ -2,6 +2,44 @@
 
 **Author:** Panagiota Grosdouli
 
+**Integrated Research Framework for Autonomous, Adaptive, Risk-Aware and Recoverability-Aware Robotics**
+
+DynNav is an active robotics research programme investigating how autonomous systems can perceive, reason, plan, learn, act and recover in dynamic, uncertain and partially observed environments. Its canonical publication focuses on history-conditioned safe-return planning; its broader programme comprises 26 registered research directions at different levels of maturity.
+
+> Plan with uncertainty. Act with awareness. Preserve the ability to recover.
+
+### Research-to-Reality programme
+
+The goal is to connect real recorded observations, calibrated perception, planning, learned models, runtime supervision and distributed robotics through reproducible experiments. This is a development objective, not a claim that every component is already integrated or physically validated.
+
+| Research area | Registered directions |
+|---|---|
+| Planning and resources | C01 Learned A*; C03 Belief and Risk Planning; C04 Irreversibility and Returnability; C06 Energy and Connectivity |
+| Perception and mapping | C02 Uncertainty Calibration; C07 Next-Best View; C12 Diffusion Occupancy; C15 Neuromorphic Sensing; C17 Topological Semantic Maps; C23 Gaussian Splatting Mapper; C24 NeRF Uncertainty |
+| Learning and reasoning | C11 VLM Navigation Agent; C13 Latent World Model; C14 Causal Risk Attribution; C19 LLM Mission Planner; C20 Multimodal Failure Explainer; C21 PPO Navigation Agent; C22 Curriculum RL |
+| Safety and human interaction | C05 Safe-Mode Navigation; C08 Security IDS; C10 Human, Language, and Ethics; C18 Formal Safety Shields; C25 Adversarial Attack Simulator |
+| Distributed robotics | C09 Multi-Robot Navigation; C16 Federated Navigation Learning; C26 Swarm Consensus |
+
+See the [canonical contribution registry](configs/contributions/registry.yaml), [execution matrix](docs/C02_C26_EXECUTION_MATRIX_2026-11-09.md), and [integration ledger](docs/REAL_INTEGRATION_LEDGER.md). The existing Python navigation core, ROS 2 packages, Streamlit laboratory, FastAPI service and Next.js workspace are the starting point for this programme.
+
+```mermaid
+flowchart TD
+    A[Recorded or live observations] --> B[Provenance and calibration]
+    B --> C[Localization, mapping and belief]
+    C --> D[Risk, resources and recoverability]
+    E[Validated mission proposal] --> F[Path planning]
+    D --> F
+    F --> G[Runtime safety supervision]
+    G --> H[Authorized controller or simulation]
+    H --> I[Executed transition observations]
+    I --> D
+    I --> J[Evidence and experiment artifacts]
+```
+
+This diagram describes the target integration architecture, not an assertion of complete end-to-end implementation. Real recorded-data analysis, genuine model training, ROS software integration, physics simulation and physical robot execution are distinct forms of evidence. Synthetic fixtures remain useful for verification but must never be presented as physical measurements. The project does not claim safety certification or physical-robot efficacy.
+
+## Canonical publication focus
+
 **History-Conditioned Safe-Return Planning for Autonomous Robots under Action-Triggered Topology Hazards**
 
 > **Same place does not always mean the same planning state.**
@@ -455,3 +493,11 @@ Citation metadata is provided in [`CITATION.cff`](CITATION.cff). Please use that
 ## Policies and supporting documents
 
 [Repository guide](docs/REPOSITORY_GUIDE.md) · [Real-data validation](docs/REAL_DATA_VALIDATION.md) · [Claims](CLAIM_EVIDENCE_MATRIX.md) · [Current protocol](EXPERIMENT_PROTOCOL_V3.md) · [Failure cases](FAILURE_CASES.md) · [Research archive](docs/archive/README.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff) · [Security](SECURITY.md) · [License](LICENSE)
+
+## Recorded-data integration and DynNav 2.0 development — 2026-12-09
+
+The typed Dingo observation adapter, causal LiDAR–odometry pairing, ROS 2 recorded scan replay and exploratory occupancy-grid mapping/planning have been merged. The recorded-map history-planner experiment retained five equal-length routes under one synthetic closure per query; no comparative advantage was established. See the [integration ledger](docs/REAL_INTEGRATION_LEDGER.md) and [recorded-map experiment evidence](evidence/recorded_dingo_history_planner_2026-12-09.json).
+
+The correlated closure extension adds a finite joint-distribution oracle and Python augmented-state planner integration. The [frozen synthetic benchmark v1.1](experiments/protocols/correlated_hazard_benchmark_v1_1.yaml) was executed with 6,000 paired latent outcomes and 36,000 method evaluations; see its [retained evidence](evidence/correlated_monte_carlo_v1_1_2026-12-09/manifest.json). The two maps share a topology family; correlated and independent history-aware success tied, with shorter correlated routes under negative dependence. The current manuscript and independent-only consumers, including the cut planner and existing execution simulator, must not be interpreted as supporting correlated hazards. The Python hard-return planner now accepts explicit finite joint distributions and retains prior executed activation indices at replanning; this is a model-conditional constraint, not a physical safety guarantee. No physical-robot efficacy is claimed.
+
+The C++ Nav2 history search now accepts explicit joint distributions and a hard return floor. [Cross-language parity evidence](evidence/correlated_cpp_parity_2026-12-09/manifest.json) records 992 passing fixed-model comparisons and a successful Jazzy build/plugin discovery. [Live Nav2 action evidence](evidence/live_correlated_nav2_2026-12-09.json) records 11 expected actual Jazzy planner-server responses (nine successful paths, two expected NO_VALID_PATH rejections) on a synthetic fixed costmap and injected transition-message stimuli. Correlated closed-loop Gazebo execution and physical validation remain separate milestones.

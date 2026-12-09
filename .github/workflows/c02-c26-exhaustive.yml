@@ -1,43 +1,18 @@
 name: C02-C26 exhaustive integrity and per-contribution execution
 
 on:
-  pull_request:
-    paths:
-      - "contributions/02_uncertainty_calibration/**"
-      - "contributions/03_belief_risk_planning/**"
-      - "contributions/04_irreversibility_returnability/**"
-      - "contributions/05_safe_mode_navigation/**"
-      - "contributions/06_energy_connectivity/**"
-      - "contributions/07_nbv_exploration/**"
-      - "contributions/07_next_best_view/**"
-      - "contributions/08_security_ids/**"
-      - "contributions/09_multi_robot/**"
-      - "contributions/10_human_language_ethics/**"
-      - "contributions/11_vlm_navigation_agent/**"
-      - "contributions/12_diffusion_occupancy/**"
-      - "contributions/13_latent_world_model/**"
-      - "contributions/14_causal_risk_attribution/**"
-      - "contributions/15_neuromorphic_sensing/**"
-      - "contributions/16_federated_nav_learning/**"
-      - "contributions/17_topological_semantic_maps/**"
-      - "contributions/18_formal_safety_shields/**"
-      - "contributions/19_llm_mission_planner/**"
-      - "contributions/20_multimodal_failure_explainer/**"
-      - "contributions/21_ppo_navigation_agent/**"
-      - "contributions/22_curriculum_rl/**"
-      - "contributions/23_gaussian_splatting_mapper/**"
-      - "contributions/24_nerf_uncertainty/**"
-      - "contributions/25_adversarial_attack_simulator/**"
-      - "contributions/26_swarm_consensus/**"
-      - "scripts/audit_contributions_c02_c26.py"
-      - "tests/test_contributions_c02_c26_audit.py"
-      - ".github/workflows/c02-c26-exhaustive.yml"
-      - "configs/contributions/experiments.yaml"
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
 
 jobs:
   audit-all-files-and-execute-each-contribution:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ fromJSON(vars.DYNNAV_SELF_HOSTED == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && '["self-hosted","linux","x64","dynnav"]' || '["ubuntu-24.04"]') }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4

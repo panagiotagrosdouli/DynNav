@@ -23,3 +23,8 @@ Assessment date: 2026-10-04. Status terms are `READY`, `PARTIAL`, and `NOT READY
 ## Decision
 
 **No-go for submission from the current moving `main` branch.** The narrow representation result is defensible, and action-triggered Gazebo execution/integration has retained protocol-valid evidence, but the repository should be released only from a tagged commit after the full-main validation set, paper build, final bibliography audit, and number-to-manifest verification. Gazebo comparative efficacy must remain unsupported unless a broader predeclared study establishes it.
+
+
+## DynNav 2.0 development update — 2026-11-29
+
+The development branch adds an explicit finite joint closure distribution and wires its exact connectivity oracle into the Python history evaluator and A* planner. Matched-marginal known-answer regression functions were executed locally through a pytest-compatibility shim (23 functions passed across the focused joint-oracle, hazard-model, and planner files; one existing fixture-based latency test was skipped). Native pytest is absent from the available runtime. Pull-request Actions runs returned failures with no runner names or steps and no retrievable logs, so CI remains unverified. This development extension is not included in the current manuscript's independent-Bernoulli model, and no correlated empirical or efficacy claim is made.

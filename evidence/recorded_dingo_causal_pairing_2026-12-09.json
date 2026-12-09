@@ -1,0 +1,77 @@
+{
+  "recorded_from": "GitHub Actions job log JSON, not downloaded artifact",
+  "run_id": 48390627174,
+  "job_id": 148613152996,
+  "source_commit": "183c54e7478c049752f1bbecd372abcbb4963d2a",
+  "merged_commit": "d1ecefacea2287753e0fc3c8284feeb85b872e9c",
+  "regression_tests_passed": 30,
+  "artifact_upload": "failed: GitHub Actions artifact storage quota",
+  "report": {
+    "available_modalities": [
+      "laser_scan"
+    ],
+    "bag_record_timestamp_coverage": {
+      "laser_scan": 2400,
+      "odometry": 2328
+    },
+    "causal_pairing": {
+      "evidence_class": "offline_recorded_availability_audit_not_sensor_fusion",
+      "header_clock_synchronization_validated": false,
+      "matched_scans": 2398,
+      "matching_rule": "strictly earlier bag record and nonfuture numeric header; latest eligible pose",
+      "max_bag_gap_ms": 73.892368,
+      "max_header_gap_ms": 73.924496,
+      "median_bag_gap_ms": 34.3252655,
+      "median_header_gap_ms": 34.5091795,
+      "physical_robot_trials": 0,
+      "source_sha256": "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58",
+      "status_counts": {
+        "bag_gap_exceeded": 0,
+        "header_gap_exceeded": 1,
+        "matched": 2398,
+        "no_prior_pose": 1
+      },
+      "tolerance_ms_for_each_clock": 100,
+      "total_scans": 2400,
+      "unique_matched_poses": 2315
+    },
+    "evidence_class": "verified_original_ros1_offline_typed_observation_ingestion",
+    "extrinsic_calibration_validated": false,
+    "header_proximity": {
+      "bag_record_timestamp_coverage": {
+        "laser_scan": 2400,
+        "odometry": 2328
+      },
+      "clock_basis": "sensor_header",
+      "evidence_class": "offline_typed_sensor_header_timestamp_proximity",
+      "independent_clock_synchronization_validated": false,
+      "laser_scans_total": 2400,
+      "map_to_odom_validated": false,
+      "matched_scans_within_tolerance": 2400,
+      "matching_method": "nearest odometry header stamp, no interpolation; odometry reuse permitted",
+      "matching_tolerance_ms": 100,
+      "max_abs_header_difference_ms": 65.238591,
+      "median_abs_header_difference_ms": 17.1284865,
+      "odometry_messages_total": 2328,
+      "p95_abs_header_difference_ms": 32.63471254999999,
+      "physical_dynnav_robot_trials": 0,
+      "sensor_extrinsics_validated": false,
+      "source_dataset_id": "LILocBench",
+      "source_sequence_id": "dynamics_0",
+      "source_sha256": "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58",
+      "tf_at_scan_time_validated": false,
+      "unmatched_scans": 0
+    },
+    "laser_beams_per_scan": {
+      "max": 811,
+      "min": 811
+    },
+    "laser_measurements": 1946400,
+    "laser_observations": 2400,
+    "map_to_odom_tf_validated": false,
+    "odom_observations": 2328,
+    "physical_dynnav_robot_trials": 0,
+    "sha256": "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58",
+    "timestamp_basis": "sensor_header_unverified_clock_alignment"
+  }
+}

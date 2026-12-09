@@ -1,14 +1,22 @@
 name: CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
 jobs:
   python:
     name: Python ${{ matrix.python-version }}
-    runs-on: ubuntu-24.04
+    runs-on: ${{ fromJSON(vars.DYNNAV_SELF_HOSTED == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && '["self-hosted","linux","x64","dynnav"]' || '["ubuntu-24.04"]') }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -74,7 +82,7 @@ jobs:
 
   ros2-jazzy:
     name: ROS 2 Jazzy / Nav2 plugin
-    runs-on: ubuntu-24.04
+    runs-on: ${{ fromJSON(vars.DYNNAV_SELF_HOSTED == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && '["self-hosted","linux","x64","dynnav"]' || '["ubuntu-24.04"]') }}
     timeout-minutes: 30
     container: ros:jazzy-ros-base-noble
     defaults:
@@ -129,7 +137,7 @@ jobs:
 
   website:
     name: Website build
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.DYNNAV_SELF_HOSTED == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && '["self-hosted","linux","x64","dynnav"]' || '["ubuntu-latest"]') }}
     defaults:
       run:
         working-directory: website
@@ -138,6 +146,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
       - name: Install website dependencies
         run: npm ci --no-audit --no-fund
       - name: Audit website dependencies
@@ -149,7 +159,7 @@ jobs:
 
   researcher-web:
     name: Researcher web build
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.DYNNAV_SELF_HOSTED == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && '["self-hosted","linux","x64","dynnav"]' || '["ubuntu-latest"]') }}
     defaults:
       run:
         working-directory: apps/web
@@ -158,6 +168,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
       - name: Install researcher web dependencies
         run: npm ci --no-audit --no-fund
       - name: Audit researcher dependencies
@@ -169,7 +181,7 @@ jobs:
 
   markdown:
     name: Markdown inventory and local links
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.DYNNAV_SELF_HOSTED == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && '["self-hosted","linux","x64","dynnav"]' || '["ubuntu-latest"]') }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -181,16 +193,28 @@ jobs:
       - name: Inventory tracked folders and static Python dependencies
         run: python scripts/audit_repository_dependencies.py --output results/repository_dependency_audit.json
       - name: Upload repository dependency audit
+        id: upload_dependency_audit
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: repository-dependency-audit
           path: results/repository_dependency_audit.json
           if-no-files-found: error
+          retention-days: 7
+      - name: Verify and retain complete dependency-audit in logs if artifact mirror fails
+        if: ${{ always() && steps.upload_dependency_audit.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label dependency-audit results/repository_dependency_audit.json
       - name: Upload Markdown audit
+        id: upload_markdown_audit
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: markdown-audit
           path: results/markdown_audit.json
           if-no-files-found: error
+          retention-days: 7
+      - name: Verify and retain complete markdown-audit in logs if artifact mirror fails
+        if: ${{ always() && steps.upload_markdown_audit.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label markdown-audit results/markdown_audit.json

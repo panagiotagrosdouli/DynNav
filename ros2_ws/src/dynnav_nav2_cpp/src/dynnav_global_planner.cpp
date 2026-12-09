@@ -145,6 +145,11 @@ void DynNavGlobalPlanner::configure(
   nav2_util::declare_parameter_if_not_declared(
     node, name_ + ".history_max_hazard_cells", rclcpp::ParameterValue(16));
 
+  nav2_util::declare_parameter_if_not_declared(
+    node, name_ + ".history_joint_outcomes", rclcpp::ParameterValue(std::string("")));
+  nav2_util::declare_parameter_if_not_declared(
+    node, name_ + ".history_minimum_return_probability", rclcpp::ParameterValue(-1.0));
+
   int lethal_cost_threshold = 253;
   int max_iterations = 0;
   node->get_parameter(name_ + ".allow_unknown", search_config_.allow_unknown);
@@ -166,6 +171,13 @@ void DynNavGlobalPlanner::configure(
   validateGridSearchConfig(search_config_);
 
   node->get_parameter(name_ + ".history_aware", history_aware_);
+  std::string joint_raw;
+  node->get_parameter(name_ + ".history_joint_outcomes", joint_raw);
+  node->get_parameter(
+    name_ + ".history_minimum_return_probability", history_config_.minimum_return_probability);
+  if (!history_aware_ && (!joint_raw.empty() || history_config_.minimum_return_probability != -1.0)) {
+    throw nav2_core::PlannerException("joint outcomes or hard constraint require history_aware");
+  }
   if (history_aware_) {
     std::string safe_cells_raw;
     std::string hazards_raw;
@@ -192,6 +204,12 @@ void DynNavGlobalPlanner::configure(
       }
       const auto width = static_cast<std::size_t>(costmap_->getSizeInCellsX());
       const auto height = static_cast<std::size_t>(costmap_->getSizeInCellsY());
+      history_config_.joint_outcomes = parseHistoryJointOutcomes(joint_raw, width, height);
+      history_width_ = width;
+      history_height_ = height;
+      history_origin_x_ = costmap_->getOriginX();
+      history_origin_y_ = costmap_->getOriginY();
+      history_resolution_ = costmap_->getResolution();
       std::vector<std::uint8_t> empty_costs(width * height, 0U);
       validateHistorySearchInputs(
         width, height, empty_costs, history_safe_indices_, history_hazards_, history_config_);
@@ -322,6 +340,14 @@ nav_msgs::msg::Path DynNavGlobalPlanner::createPlan(
   std::vector<std::uint8_t> costs;
   {
     std::unique_lock<nav2_costmap_2d::Costmap2D::mutex_t> lock(*(costmap_->getMutex()));
+    if (!history_config_.joint_outcomes.empty() && history_aware_ &&
+      (width != history_width_ || height != history_height_ ||
+      costmap_->getSizeInCellsX() != history_width_ || costmap_->getSizeInCellsY() != history_height_ ||
+      costmap_->getOriginX() != history_origin_x_ || costmap_->getOriginY() != history_origin_y_ ||
+      costmap_->getResolution() != history_resolution_))
+    {
+      throw nav2_core::PlannerException("joint history model requires unchanged costmap geometry");
+    }
     const auto * char_map = costmap_->getCharMap();
     costs.assign(char_map, char_map + width * height);
   }
@@ -345,7 +371,9 @@ nav_msgs::msg::Path DynNavGlobalPlanner::createPlan(
       active_mask = active_history_mask_;
     }
 
-    const auto result = planHistoryGridPath(
+    HistorySearchResult result;
+    try {
+      result = planHistoryGridPath(
       width,
       height,
       costs,
@@ -356,6 +384,9 @@ nav_msgs::msg::Path DynNavGlobalPlanner::createPlan(
       active_mask,
       history_config_,
       cancel_checker);
+    } catch (const std::exception & exc) {
+      throw nav2_core::PlannerException(std::string("history search model error: ") + exc.what());
+    }
     if (result.cancelled) {
       throw nav2_core::PlannerCancelled("DynNav history-aware planning request was cancelled");
     }

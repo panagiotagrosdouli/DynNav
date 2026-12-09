@@ -22,10 +22,10 @@ jobs:
       - name: Install actual ROS2 message packages
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends ros-jazzy-std-msgs python3-pytest
+          apt-get install -y --no-install-recommends ros-jazzy-std-msgs ros-jazzy-sensor-msgs python3-pytest python3-numpy python3-venv
       - name: Execute non-ROS C05 safety regressions
         run: |
-          python3 -m pytest -q contributions/05_safe_mode_navigation/tests/test_safety_finite_state_machine.py
+          python3 -m pytest -q contributions/05_safe_mode_navigation/tests/test_safety_finite_state_machine.py contributions/05_safe_mode_navigation/tests/test_risk_feed_watchdog.py contributions/05_safe_mode_navigation/tests/test_recorded_lidar_proxy.py
       - name: Actually publish and subscribe to the real ROS2 C05 state machine
         run: |
           set -eo pipefail
@@ -36,8 +36,8 @@ jobs:
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           timeout 70 python3 contributions/05_safe_mode_navigation/experiments/ros2_safe_mode_roundtrip.py \
             --output results/c05_ros2/safe_mode_actual_pubsub.json
-          kill "$SERVER_PID" 2>/dev/null || true
-          wait "$SERVER_PID" 2>/dev/null || true
+          kill -TERM "$SERVER_PID"
+          wait "$SERVER_PID"
           trap - EXIT
       - name: Verify explicit safe-stop on invalid risk and no actuation
         run: |
@@ -46,18 +46,49 @@ jobs:
           from pathlib import Path
           p=Path("results/c05_ros2/safe_mode_actual_pubsub.json")
           data=json.loads(p.read_text())
-          assert data["messages_sent"]==11 and data["messages_received"]==12
-          assert data["watchdog_messages"]==1 and data["watchdog_emergency_stop"] is True
+          assert data["messages_sent"]==23 and data["messages_received"]==25
+          assert data["watchdog_messages"]==2 and data["watchdog_emergency_stop"] is True
+          assert data["startup_emergency_stop"] is True
           assert data["final_speed_scale"]==0
           assert data["actual_states"]==data["expected_states"]
           assert data["emergency_stop_on_nan"] is True
           assert data["physical_robot_trials"]==0
-          print("11 live ROS2 inputs and 12 responses including stale-feed emergency; all verified")
+          print("23 live ROS2 inputs and 25 responses including startup and stale-feed emergency; all verified")
           PY
+      - name: Install original ROS1 bag decoder and download pinned Dingo recording
+        run: |
+          python3 -m venv --system-site-packages /tmp/c05-bag-venv
+          /tmp/c05-bag-venv/bin/python -m pip install rosbags==0.10.11
+          /tmp/c05-bag-venv/bin/python - <<'PY'
+          import hashlib, pathlib, shutil, urllib.request
+          p = pathlib.Path("/tmp/c05-original-dingo-dynamics0.bag")
+          url = "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/bagfiles_no_cams/dynamics_0.bag"
+          with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "DynNav-C05-replay"}), timeout=180) as src, p.open("wb") as dst:
+              shutil.copyfileobj(src, dst)
+          assert hashlib.sha256(p.read_bytes()).hexdigest() == "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58"
+          PY
+      - name: Replay original Dingo LaserScan through actual ROS2 diagnostics
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          python3 contributions/05_safe_mode_navigation/experiments/ros2_safe_mode_supervisor.py --input scan --timeout-seconds 2 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          timeout 150 /tmp/c05-bag-venv/bin/python contributions/05_safe_mode_navigation/experiments/ros2_recorded_laserscan_replay.py \
+            /tmp/c05-original-dingo-dynamics0.bag --output results/c05_ros2/recorded_laserscan_replay.json
+          kill -TERM "$SERVER_PID"
+          wait "$SERVER_PID"
+          trap - EXIT
       - name: Upload actual ROS2 risk and diagnostic evidence
+        id: upload_evidence
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: c05-jazzy-actual-safe-mode-hysteresis-and-estop
           path: results/c05_ros2/
-          if-no-files-found: warn
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain verified complete evidence if artifact mirror fails
+        if: ${{ always() && steps.upload_evidence.outcome == 'failure' }}
+        run: python3 scripts/archive_ci_evidence.py --label c05-ros2 results/c05_ros2
