@@ -19,6 +19,7 @@ jobs:
         shell: bash
     env:
       ROS_DOMAIN_ID: 47
+      DYNNAV_EXPECTED_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - uses: actions/checkout@v4
         with:

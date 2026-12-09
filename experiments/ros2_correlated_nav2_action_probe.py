@@ -9,6 +9,7 @@ import argparse
 import json
 import math
 import os
+import re
 import subprocess
 import time
 from pathlib import Path
@@ -139,6 +140,18 @@ def main():
     parser.add_argument("--output",type=Path,required=True)
     args=parser.parse_args()
     args.output.parent.mkdir(parents=True,exist_ok=True)
+    # Check provenance before launching any ROS process. Trust only this explicit
+    # checkout path for Git inside the root-owned CI container, not all repos.
+    root = Path(__file__).resolve().parents[1]
+    revision = subprocess.check_output(
+        ["git", "-c", f"safe.directory={root}", "-C", str(root), "rev-parse", "HEAD"],
+        text=True,
+    ).strip()
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("invalid checkout revision")
+    expected = os.environ.get("DYNNAV_EXPECTED_REVISION")
+    if expected and revision != expected:
+        raise ValueError(f"checkout revision mismatch: {revision} != {expected}")
     rclpy.init()
     probe=Probe()
     rows=[]
@@ -176,7 +189,7 @@ def main():
                     "expected_no_valid_path":sum(r["expected_steps"] is None for r in rows),
                     "physical_robot_trials":0,"closed_loop_motion":False,
                     "transition_stimuli":"synthetic ROS String messages",
-                    "source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+                    "source_commit":revision,
                     "rows":rows}
             args.output.write_text(json.dumps(report,indent=2)+"\n")
             print("LIVE_NAV2_META "+json.dumps({k:v for k,v in report.items() if k!="rows"},sort_keys=True),flush=True)
