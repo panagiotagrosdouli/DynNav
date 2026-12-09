@@ -144,6 +144,8 @@ def run_mapping(dataset: RecordedDataset, transforms: tuple[RecordedTF, ...]) ->
     poses = []
     queries = []
     processed_beams = 0
+    scanner_normal_z = []
+    rejected_tf_nearest_prior = []
     for pair in pairs[::20]:
         counts["selected"] += 1
         if pair.pose_index is None:
@@ -156,7 +158,16 @@ def run_mapping(dataset: RecordedDataset, transforms: tuple[RecordedTF, ...]) ->
         tf = select_prior_tf(transforms, scan)
         if tf is None:
             counts["rejected_tf"] += 1
+            bag_ns = scan.stamp.bag_record_time_ns
+            prior = [r for r in transforms if r.bag_ns < bag_ns]
+            if prior:
+                latest = max(prior, key=lambda r: r.bag_ns)
+                rejected_tf_nearest_prior.append({
+                    "bag_gap_ms": (bag_ns-latest.bag_ns)/1e6,
+                    "header_gap_ms": (scan.stamp.time_ns-latest.header_ns)/1e6,
+                })
             continue
+        scanner_normal_z.append(rotate(rotate((0., 0., 1.), tf.quaternion), pose.orientation_xyzw)[2])
         geometry = planar_sensor_geometry(pose, tf)
         if geometry is None:
             counts["rejected_tilt"] += 1
@@ -185,7 +196,11 @@ def run_mapping(dataset: RecordedDataset, transforms: tuple[RecordedTF, ...]) ->
             queries.append({"current_scan_index": current_index, "past_scan_index": prior_index,
                             **plan_to_past_pose(belief, current, previous)})
     if belief is None or not counts["mapped"]:
-        raise RuntimeError("No recorded scans mapped; do not fabricate map")
+        diagnostics = {"scan_counts": dict(counts), "direct_dynamic_tf_records": len(transforms),
+                       "scanner_normal_z_min": min(scanner_normal_z) if scanner_normal_z else None,
+                       "scanner_normal_z_max": max(scanner_normal_z) if scanner_normal_z else None,
+                       "rejected_tf_nearest_prior_examples": rejected_tf_nearest_prior[:10]}
+        raise RuntimeError("No recorded scans mapped; do not fabricate map: " + json.dumps(diagnostics))
     grid = conservative_grid(belief)
     return {
         "evidence_class": "offline_recorded_causal_mapping_to_grid_astar",
