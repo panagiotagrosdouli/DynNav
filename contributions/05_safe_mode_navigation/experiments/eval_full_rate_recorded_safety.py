@@ -1,7 +1,7 @@
 """Full-rate C05 diagnostic replay on genuine front LiDAR with recorded timing.
 
-Compare original all-beam lower-decile proximity to a forward-sector minimum.
-Both are uncalibrated range scores, not collision probability or stop distance.
+Compare original lower-decile proximity, all-beam minimum and forward minimum.
+All are uncalibrated range scores, not collision probability or stop distance.
 No physical actuation or counterfactual braking outcome is inferred.
 """
 from __future__ import annotations
@@ -24,7 +24,22 @@ from lidar_proximity import proximity_proxy
 from risk_feed_watchdog import RiskFeedWatchdog
 
 
+def all_beam_minimum(scan):
+    lower, upper = scan.range_min_m, scan.range_max_m
+    if not (math.isfinite(lower) and math.isfinite(upper) and 0 <= lower < upper):
+        return 1., None, 0
+    ranges = np.asarray(scan.ranges_m, dtype=float)
+    valid = ranges[np.isfinite(ranges) & (ranges >= lower) & (ranges <= upper)]
+    if not len(valid):
+        return 1., None, 0
+    distance = float(valid.min())
+    return float(np.clip((2.-distance)/1.5, 0., 1.)), distance, int(len(valid))
+
+
 def forward_proximity(scan):
+    if not (math.isfinite(scan.range_min_m) and math.isfinite(scan.range_max_m)
+            and 0 <= scan.range_min_m < scan.range_max_m):
+        return 1., None, 0, 0
     ranges = np.asarray(scan.ranges_m, dtype=float)
     angles = scan.angle_min_rad + np.arange(len(ranges)) * scan.angle_increment_rad
     angles = np.arctan2(np.sin(angles), np.cos(angles))
@@ -51,7 +66,7 @@ def evaluate(dataset):
     pairs = pair_causal_dingo(dataset)
     if not pairs:
         raise ValueError("No recorded front scans")
-    controllers = {name: RiskFeedWatchdog(2.) for name in ("all_beam_q10", "forward_min")}
+    controllers = {name: RiskFeedWatchdog(2.) for name in ("all_beam_q10", "all_beam_min", "forward_min")}
     counts = {name: Counter() for name in controllers}
     rows = []
     first = dataset.sensors[0].stamp.bag_record_time_ns
@@ -71,14 +86,18 @@ def evaluate(dataset):
         previous = stamp
         risk, q10 = proximity_proxy(scan.ranges_m, scan.range_min_m, scan.range_max_m)
         forward, minimum, sector, valid = forward_proximity(scan)
+        all_min_score, all_min, all_valid = all_beam_minimum(scan)
         row = {
             "scan_index": pair.scan_index, "bag_time_ns": stamp, "sensor_time_ns":scan.stamp.time_ns,
             "arrival_gap_s":gap, "q10_m":q10, "forward_min_m":minimum,
             "forward_beams":sector, "forward_valid_beams":valid,
+            "all_beam_min_m":all_min, "all_valid_beams":all_valid,
+            "pose_index":pair.pose_index, "pose_header_gap_ms":pair.header_gap_ms,
+            "pose_bag_gap_ms":pair.bag_gap_ms,
             "odom_motion_estimate_mps":recorded_motion(dataset,pair.pose_index),
             "odom_pair_status":pair.status,
         }
-        for name, value in (("all_beam_q10",risk),("forward_min",forward)):
+        for name, value in (("all_beam_q10",risk),("all_beam_min",all_min_score),("forward_min",forward)):
             diagnostics = controllers[name].receive(value,now)
             for d in diagnostics:
                 counts[name][d.input_status] += 1
@@ -87,7 +106,8 @@ def evaluate(dataset):
                 raise AssertionError("Emergency diagnostic must have zero scale")
             counts[name][output.state.value] += 1
             row.update({name+"_score":value,name+"_state":output.state.value,
-                        name+"_speed_scale":output.speed_scale})
+                        name+"_speed_scale":output.speed_scale,
+                        name+"_diagnostic_statuses":";".join(d.input_status for d in diagnostics)})
         rows.append(row)
     report = {
         "contribution":"C05","evidence_class":"authentic_recorded_full_rate_front_lidar_diagnostic",
@@ -103,7 +123,15 @@ def evaluate(dataset):
             r["forward_min_m"] is not None and r["all_beam_q10_score"]>=.95
             and r["forward_min_score"]<.95 for r in rows),
         "state_disagreements":sum(r["all_beam_q10_state"]!=r["forward_min_state"] for r in rows),
+        "matched_prior_pose":sum(r["pose_index"] is not None for r in rows),
         "paired_odom_motion_estimates":sum(r["odom_motion_estimate_mps"] is not None for r in rows),
+        "all_min_critical_q10_not_critical":sum(
+            r["all_beam_min_m"] is not None and r["all_beam_min_score"]>=.95
+            and r["all_beam_q10_score"]<.95 for r in rows),
+        "all_min_critical_q10_not_critical_moving_context":sum(
+            r["all_beam_min_m"] is not None and r["all_beam_min_score"]>=.95
+            and r["all_beam_q10_score"]<.95 and r["odom_motion_estimate_mps"] is not None
+            and r["odom_motion_estimate_mps"]>.05 for r in rows),
         "physical_robot_trials":0,"hardware_motion_commanded":False,
         "collision_ground_truth":False,"physical_stop_latency_measured":False,
         "limitations":"Forward sector is in recorded scanner coordinates, not certified footprint clearance. Numeric odom motion is observational context only. Watchdog replay uses bag arrivals, not measured live DDS or braking latency. Neither policy was controlling the original robot."

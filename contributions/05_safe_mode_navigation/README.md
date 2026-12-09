@@ -227,3 +227,7 @@ They do not support unrestricted claims that the controller guarantees collision
 ## Citation and reporting
 
 Academic use should report the repository commit, controller configuration, risk-trace source, random seed, evaluation command, and hardware or simulation context. These details are necessary to distinguish software supervision results from formal or physical safety evidence.
+
+## Authentic recorded-data audit (2026-12-10)
+
+The [actual prior workflow](https://github.com/panagiotagrosdouli/DynNav/actions/runs/48420876479) evaluated 480 original recorded front LaserScan messages: 17 NORMAL, 9 SAFE_MODE, 454 EMERGENCY_STOP, 0 invalid frames; 20 regression tests passed. These are replay decisions, not 454 observed physical stops. The [complete retained evidence](../../evidence/c05_recorded_lidar_verified_2026-12-10.json) preserves the original aggregate and log ZIP. The [full-rate follow-up](FULL_RATE_RECORDED_PROTOCOL.md) is proposed in PR #289; its execution is blocked before runner steps, so no new measurements are claimed.
