@@ -85,9 +85,15 @@ jobs:
           print("Validated",len(rows),"paired REAL-MAP generated-route benchmark records")
           PY
       - name: Upload real-map risk route research evidence
+        id: upload_evidence
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: c03-lilocbench-real-office-proximity-risk-astar
           path: results/c03_real_map/
-          if-no-files-found: warn
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain complete evidence if artifact mirror fails
+        if: ${{ always() && steps.upload_evidence.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label c03-real-map results/c03_real_map
