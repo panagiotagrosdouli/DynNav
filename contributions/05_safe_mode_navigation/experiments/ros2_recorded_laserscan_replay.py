@@ -39,15 +39,17 @@ def main():
 
     # Decode before publishing, so bag IO does not masquerade as sensor timing.
     scans = []
+    front_count = 0
     with AnyReader([args.bag]) as reader:
         connections = [c for c in reader.connections if c.topic == TOPIC and c.msgtype.endswith("/LaserScan")]
         if not connections:
             raise RuntimeError("Pinned bag missing expected front LaserScan")
         for index, (conn, bag_stamp, raw) in enumerate(reader.messages(connections=connections)):
-            if index % 10 == 0:
+            front_count += 1
+            if index % 5 == 0:
                 scans.append((bag_stamp, reader.deserialize(raw, conn.msgtype)))
-    if len(scans) != 480:
-        raise AssertionError(f"Expected 480 stride-10 front scans, got {len(scans)}")
+    if front_count != 2400 or len(scans) != 480:
+        raise AssertionError(f"Expected 2400 front scans and 480 stride-5 samples, got {front_count}/{len(scans)}")
 
     rclpy.init()
     node = Node("c05_recorded_scan_replay")
@@ -110,6 +112,7 @@ def main():
             "evidence": "PRERECORDED_DINGO_LASERSCAN_ACTUAL_ROS2_REPLAY",
             "source_sha256": digest, "source_topic": TOPIC,
             "replay_timing": "accelerated_acknowledgement_paced_not_original_timing",
+            "source_front_scan_count": front_count, "front_scan_stride": 5,
             "scans_sent": len(scans), "diagnostics_received": len(diagnostics),
             "offline_policy_agreement": len(rows), "physical_robot_trials": 0,
             "actuation_commanded": False, "risk_proxy_not_probability": True,
