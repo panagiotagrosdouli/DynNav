@@ -1,5 +1,18 @@
 # Returnability-Aware Next-Best-View Exploration
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Choose informative observations while maintaining returnability.
+
+**Evidence status:** Real-office map workflow exists; generated viewpoints are not executed sensor acquisitions.
+
+**Next scientific gate:** Replay real partial scans and held-out observations; measure information gain, coverage and executed return.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/DynNav-Contribution%2007-6f42c1)](.)
 [![Topic](https://img.shields.io/badge/Topic-Active%20Exploration-0366d6)](.)
 [![Status](https://img.shields.io/badge/Status-Research%20Prototype-2ea44f)](.)

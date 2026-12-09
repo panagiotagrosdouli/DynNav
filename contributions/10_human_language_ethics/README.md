@@ -1,5 +1,18 @@
 # Contribution 10 — Human-Aware and Ethics-Guided Navigation
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Validate human instructions and human-aware navigation constraints.
+
+**Evidence status:** Guard tests do not establish real human-subject validation.
+
+**Next scientific gate:** Use licensed or consented human-motion/instruction data, independent annotations and appropriate approval.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-10-purple)](.) [![Type](https://img.shields.io/badge/Type-HRI%20%2F%20Ethics-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 
 > **C10 strict input and operator-approval verification:** [HUMAN_ETHICS_FAILCLOSED_REPORT.md](HUMAN_ETHICS_FAILCLOSED_REPORT.md) documents the correction of nonfinite human-distance handling, unknown zones and low-confidence cases that previously could permit motion while awaiting human confirmation. These are software-policy controls, **not proof of safe physical human-robot interaction**.
