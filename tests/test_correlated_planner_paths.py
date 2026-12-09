@@ -10,6 +10,10 @@ from dynnav.planners.commitment_aware_astar import (
     CommitmentPlannerMode,
     commitment_aware_astar,
 )
+from dynnav.planners.commitment_safe_return_astar import (
+    SafeReturnConstraintConfig,
+    commitment_safe_return_astar,
+)
 from dynnav.planners.grid_map import GridMap
 from dynnav.recoverability_joint import exact_joint_safe_return_probability
 
@@ -169,3 +173,127 @@ def test_replanning_carries_persistent_correlated_activation_history():
     assert without_history.final_return_probability == pytest.approx(1.0)
     assert with_history.activated_closure_count == 2
     assert with_history.final_return_probability == pytest.approx(0.5)
+
+
+def _hard_bfs_reference(grid, start, goal, safe, model, floor, initial=frozenset()):
+    """Unweighted augmented graph BFS independent of production search and oracle."""
+    from collections import deque
+
+    if _reference_return_probability(grid, start, safe, model, initial) < floor:
+        return None
+    queue = deque([(start, initial, 0)])
+    seen = {(start, initial)}
+    while queue:
+        cell, active, depth = queue.popleft()
+        if cell == goal:
+            return depth
+        x, y = cell
+        for neighbor in ((x+1, y), (x-1, y), (x, y+1), (x, y-1)):
+            if not (0 <= neighbor[0] < grid.width and 0 <= neighbor[1] < grid.height):
+                continue
+            if neighbor in grid.obstacles:
+                continue
+            next_active = active | frozenset(i for i, c in enumerate(model.closures)
+                                             if c.trigger == (cell, neighbor))
+            state = (neighbor, next_active)
+            if state in seen or _reference_return_probability(grid, neighbor, safe, model, next_active) < floor:
+                continue
+            seen.add(state)
+            queue.append((neighbor, next_active, depth+1))
+    return None
+
+
+@pytest.mark.parametrize("dependence", ["independent", "positive", "negative"])
+@pytest.mark.parametrize("floor", [0.0, 0.5, 0.75, 0.9, 1.0])
+def test_joint_hard_matches_independent_augmented_bfs(dependence, floor):
+    grid, start, goal, safe, positive, negative = _matched_marginal_scenario()
+    top, bottom = (2, 0), (2, 2)
+    product = CommitmentHazardModel(positive.closures, {
+        frozenset(): .25, frozenset({top}): .25,
+        frozenset({bottom}): .25, frozenset({top, bottom}): .25,
+    })
+    model = {"independent": product, "positive": positive, "negative": negative}[dependence]
+    expected = _hard_bfs_reference(grid, start, goal, safe, model, floor)
+    result = commitment_safe_return_astar(grid, start, goal, safe_cells=safe,
+        hazard_model=model, config=SafeReturnConstraintConfig(minimum_return_probability=floor))
+    assert result.success == (expected is not None)
+    if result.success:
+        assert result.geometric_length == expected
+        assert result.path[0] == start and result.path[-1] == goal
+        active = frozenset()
+        profile = [_reference_return_probability(grid, start, safe, model, active)]
+        for a, b in zip(result.path, result.path[1:], strict=False):
+            assert b in grid.neighbors4(a)
+            active |= frozenset(i for i, c in enumerate(model.closures) if c.trigger == (a, b))
+            profile.append(_reference_return_probability(grid, b, safe, model, active))
+        assert min(profile) >= floor
+        assert result.minimum_return_probability == pytest.approx(min(profile))
+        assert result.final_return_probability == pytest.approx(profile[-1])
+        assert result.activated_closure_count == len(active)
+    if dependence == "independent":
+        legacy = commitment_safe_return_astar(grid, start, goal, safe_cells=safe,
+            hazard_model=CommitmentHazardModel(model.closures),
+            config=SafeReturnConstraintConfig(minimum_return_probability=floor))
+        assert legacy.success == result.success
+        assert legacy.geometric_length == result.geometric_length
+        assert legacy.minimum_return_probability == pytest.approx(result.minimum_return_probability)
+
+
+def test_same_marginals_force_different_hard_routes():
+    grid, start, goal, safe, positive, negative = _matched_marginal_scenario()
+    cfg = SafeReturnConstraintConfig(minimum_return_probability=.9)
+    a = commitment_safe_return_astar(grid, start, goal, safe_cells=safe, hazard_model=positive, config=cfg)
+    b = commitment_safe_return_astar(grid, start, goal, safe_cells=safe, hazard_model=negative, config=cfg)
+    assert a.success and b.success
+    assert a.geometric_length == 7
+    assert b.geometric_length == 5
+    assert a.minimum_return_probability == b.minimum_return_probability == 1.
+
+
+def test_hard_replan_checks_initial_history_even_at_goal():
+    grid, _, goal, safe, positive, negative = _matched_marginal_scenario()
+    active = frozenset({0, 1})
+    cfg = SafeReturnConstraintConfig(minimum_return_probability=.9)
+    rejected = commitment_safe_return_astar(grid, goal, goal, safe_cells=safe,
+        hazard_model=positive, initial_activated_closures=active, config=cfg)
+    accepted = commitment_safe_return_astar(grid, goal, goal, safe_cells=safe,
+        hazard_model=negative, initial_activated_closures=active, config=cfg)
+    assert not rejected.success and rejected.activated_closure_count == 2
+    assert accepted.success and accepted.geometric_length == 0
+    assert accepted.minimum_return_probability == 1.
+    assert active == frozenset({0, 1})
+    with pytest.raises(ValueError, match="explicit safe_cells"):
+        commitment_safe_return_astar(grid, goal, goal, hazard_model=positive,
+            initial_activated_closures=active)
+    with pytest.raises(ValueError, match="indices"):
+        commitment_safe_return_astar(grid, goal, goal, safe_cells=safe, hazard_model=positive,
+            initial_activated_closures=frozenset({2}))
+    with pytest.raises(ValueError, match="safe_cells cannot be empty"):
+        commitment_safe_return_astar(grid, goal, goal, safe_cells=set(), hazard_model=positive)
+
+
+def test_hard_replan_uses_current_cell_open_joint_conditioning():
+    grid, _, goal, safe, positive, negative = _matched_marginal_scenario()
+    current = (2, 0)
+    active = frozenset({0, 1})
+    # Current top cell open makes the common-cause bottom cell open with certainty.
+    result = commitment_safe_return_astar(grid, current, current, safe_cells=safe,
+        hazard_model=positive, initial_activated_closures=active)
+    assert result.success and result.final_return_probability == 1.
+    result = commitment_safe_return_astar(grid, current, current, safe_cells=safe,
+        hazard_model=negative, initial_activated_closures=active)
+    assert result.success and result.final_return_probability == 1.
+    certain = CommitmentHazardModel(
+        (CommitmentClosure(((1, 0), (2, 0)), current, 1.),),
+        {frozenset({current}): 1.},
+    )
+    with pytest.raises(ValueError, match="zero probability"):
+        commitment_safe_return_astar(grid, current, goal, safe_cells=safe,
+            hazard_model=certain, initial_activated_closures=frozenset({0}))
+
+
+@pytest.mark.parametrize("kwargs", [{"step_cost": float("nan")}, {"step_cost": float("inf")},
+                                   {"heuristic_weight": float("nan")}, {"heuristic_weight": float("inf")}])
+def test_hard_rejects_nonfinite_search_parameters(kwargs):
+    with pytest.raises(ValueError):
+        SafeReturnConstraintConfig(**kwargs).validate()
