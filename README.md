@@ -494,18 +494,8 @@ Citation metadata is provided in [`CITATION.cff`](CITATION.cff). Please use that
 
 [Repository guide](docs/REPOSITORY_GUIDE.md) · [Real-data validation](docs/REAL_DATA_VALIDATION.md) · [Claims](CLAIM_EVIDENCE_MATRIX.md) · [Current protocol](EXPERIMENT_PROTOCOL_V3.md) · [Failure cases](FAILURE_CASES.md) · [Research archive](docs/archive/README.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff) · [Security](SECURITY.md) · [License](LICENSE)
 
-## Implementation and release status — 2026-11-29
+## Recorded-data integration and DynNav 2.0 development — 2026-12-09
 
-**Merged on `main`:** the canonical history-conditioned recoverability core, the ROS 2/Nav2 integration on the release line, and the C01–C26 independent smoke-execution and fresh-artifact validation workflow (main at `f3b8229d80a7fcf7fd95f10a8cf48e2905313366`). Synthetic smoke success is implementation evidence only.
+The typed Dingo observation adapter, causal LiDAR–odometry pairing, ROS 2 recorded scan replay and exploratory occupancy-grid mapping/planning have been merged. The recorded-map history-planner experiment retained five equal-length routes under one synthetic closure per query; no comparative advantage was established. See the [integration ledger](docs/REAL_INTEGRATION_LEDGER.md) and [recorded-map experiment evidence](evidence/recorded_dingo_history_planner_2026-12-09.json).
 
-**Open draft pull requests; not merged:**
-
-| PR | Proposed work | Evidence boundary |
-|---|---|---|
-| [#252](https://github.com/panagiotagrosdouli/DynNav/pull/252) | C01–C26 inventory, executable smoke metadata, and contribution-specific real-validation gates | C01 CPU training/inference is a small synthetic smoke; remaining real validation gates are pending. |
-| [#256](https://github.com/panagiotagrosdouli/DynNav/pull/256) | Typed observations and hash-pinned Dingo bag adapter/header-time audit | Offline recorded-data decoding ran; calibration, valid TF, independent clock synchronization, map registration, and physical trials remain unverified. [Execution manifest](https://github.com/panagiotagrosdouli/DynNav/blob/research/typed-dingo-header-time-audit-20261120/evidence/recorded_dingo_validation_2026-11-29.json). |
-| [#257](https://github.com/panagiotagrosdouli/DynNav/pull/257) | Finite correlated-closure oracle and Python history-planner integration | Focused local tests pass; GitHub Actions is unresolved. The versioned benchmark protocol is preregistered and not executed. |
-
-**Future research objectives:** connect recorded scans to a registered navigation map; evaluate learned planners on held-out real maps; validate uncertainty against independent labels; execute ROS 2 and distributed-process studies; and run the preregistered correlated-hazard comparison. These are objectives until traceable artifacts and release gates pass.
-
-This status separates merged functionality, pending proposals, and future research. Pending pull requests are not part of the current release.
+The correlated closure extension adds a finite joint-distribution oracle and Python augmented-state planner integration. The [versioned synthetic benchmark protocol](experiments/protocols/correlated_hazard_benchmark_v1.yaml) is not yet executed in full; the second scenario and mission-level study remain pending. The current manuscript and independent-only consumers, including the hard constraint and cut planner, must not be interpreted as supporting correlated hazards. No physical-robot efficacy is claimed.
