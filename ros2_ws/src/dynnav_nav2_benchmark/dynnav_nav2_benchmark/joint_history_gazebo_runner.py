@@ -92,7 +92,7 @@ def observe_reset(nav,buffer,p,deadline,earliest_stamp):
     raise RuntimeError("reset pose not observed")
 
 
-def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent):
+def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent,tf_trace_path):
     model,names,_=compile_model(p,*expected_geometry)
     state=MultiHazardRuntime(model,draw)
     if latent!=state.latent_cells:
@@ -103,6 +103,12 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent):
     accepted_samples=0
     stale_samples=0
     trace=[]
+    # Separate diagnostic evidence: retain observed metric poses, not inferred
+    # intermediate cells. Keep the existing transition/validity contract.
+    tf_samples=[]
+    def record_tf(pose,stamp,cell,kind):
+        tf_samples.append({"stamp_ns":stamp,"observed_at_ns":nav.get_clock().now().nanoseconds,
+                           "x_m":pose.x,"y_m":pose.y,"cell":cell,"kind":kind})
     start=pose2(p["start"])
     goal=pose2(p["goal"])
     size=BoxSize(**{k:float(v)+2*p["observation_margin_m"] if k in ("x","y") else float(v)
@@ -154,6 +160,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent):
         state.observe(initial_cell,stamp)
         accepted_samples=1
         trace.append({"stamp_ns":stamp,"cell":initial_cell,"kind":"initial"})
+        record_tf(current,stamp,initial_cell,"initial")
         nav.feedback=None
         accepted=nav.goToPose(_pose_message(nav,goal,p["frame_id"]),behavior_tree=str(bt))
         if not accepted:
@@ -176,6 +183,8 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent):
                 failure="observed_cell_outside_map"
                 break
             fresh=state.previous_stamp_ns is None or stamp>state.previous_stamp_ns
+            if fresh or stamp!=state.previous_stamp_ns or cell!=state.previous_cell:
+                record_tf(current,stamp,cell,"fresh" if fresh else "anomalous_stamp")
             transition=state.observe(cell,stamp)
             accepted_samples+=int(fresh)
             stale_samples+=int(not fresh)
@@ -219,6 +228,10 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent):
     except Exception as exc:
         failure=f"{type(exc).__name__}:{exc}"
     finally:
+        _atomic_json(tf_trace_path,{"schema_version":1,"planner":planner,"repetition":rep,
+                                    "geometry":expected_geometry,"samples":tf_samples,
+                                    "tf_lookup_failures":transform_failures,
+                                    "accepted_samples":accepted_samples,"stale_samples":stale_samples})
         if running:
             nav.cancelTask()
             _wait_after_cancel(nav)
@@ -260,7 +273,8 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent):
             "injection":injection,"baseline_lethal_counts":counts,"final_lethal_counts":post_counts,
             "accepted_samples":accepted_samples,"stale_samples":stale_samples,
             "sampling_gaps":state.gaps,"tf_lookup_failures":transform_failures,
-            "observed_transition_trace":trace,"navigation_success":success,
+            "observed_transition_trace":trace,"tf_diagnostic_file":tf_trace_path.name,
+            "navigation_success":success,
             "navigation_error_code":code,"navigation_error_message":message,
             "valid_trial":valid,"invalid_reason":failure,"recovery_assessment":recovery,
             "wall_duration_s":time.monotonic()-t0}
@@ -301,12 +315,15 @@ def main(argv=None):
             draw=paired_uniform(p["seed"],"sandbox_correlated_two_event_pilot",rep)
             latent=model.sample(draw).closed_cells
             for planner in order:
+                tf_trace_path=args.output/f"tf_observations_{rep}_{planner}.json"
                 try:
-                    row=trial(nav,buffer,set_pose,p,planner,rep,bts[planner],expected_geometry,draw,latent)
+                    row=trial(nav,buffer,set_pose,p,planner,rep,bts[planner],expected_geometry,draw,latent,tf_trace_path)
                 except Exception as exc:
                     row={"planner":planner,"repetition":rep,"latent_draw":draw,
                          "latent_events":sorted(labels[c] for c in latent),"valid_trial":False,
                          "invalid_reason":f"{type(exc).__name__}:{exc}"}
+                    if tf_trace_path.exists():
+                        row["tf_diagnostic_file"]=tf_trace_path.name
                 trials.append(row)
                 _atomic_json(args.output/"results.json",payload)
                 print("JOINT_GAZEBO_TRIAL "+json.dumps(row,sort_keys=True),flush=True)
