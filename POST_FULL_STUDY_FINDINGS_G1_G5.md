@@ -184,3 +184,138 @@ This does not make the risk-budget method a safety solution. It establishes the 
 The post-V1 exhaustive state-space diagnostic clarifies why the frozen early-goal A* timing result looked modest. At 6 duplicated-trigger modules, the raw augmented graph has 33,354 reachable position-history states, while the exact closure-event quotient has 126, a 264.7x ratio (99.62% reduction).
 
 This strengthens G5 as an exact representation/computation companion, but does not convert the result into a universal online speedup claim.
+
+
+## G1 V4 localization-controlled Nav2/Gazebo confirmatory evidence
+
+The post-V1 G1 programme has now passed a controlled execution gate.
+
+**Workflow:** `36176610216`  
+**Checked-out evidence revision:** `f1a2b04cb0cdb54dd58fa5673c0f27492ed56e53`  
+**Protocol:** `G1_CORRELATED_GAZEBO_V4_PROTOCOL.md`  
+**Retained manifest:** `results/research_gap_program/g1_gazebo_v4_confirmatory_evidence_manifest.json`
+
+The V4 study preserves the frozen canonical two-return-corridor topology and uses resettable simulator odometry instead of AMCL. This localization intervention was introduced only after the V3.1 confirmatory attempt failed its preregistered paired-valid gate because of localization jumps; the failed V3.1 artifacts remain retained.
+
+Each V4 dependence slice contains 10 paired repetitions x 3 planners = 30 valid trials. In every slice:
+
+- `DynNavShortest` and `DynNavHistory` select the 5.40 m direct plan and cross both action-trigger gates;
+- `DynNavRobustHistory` selects the 11.88 m trigger-free detour;
+- History↔Robust paired-valid count is 10/10.
+
+### Exposure mechanism
+
+For independent, common-cause and anti-correlated closure truth alike:
+
+- History both-trigger exposure = 10/10;
+- Robust both-trigger exposure = 0/10;
+- paired risk difference = **-1.0**;
+- bootstrap 95% interval = **[-1.0,-1.0]**;
+- exact McNemar p = **0.001953125**.
+
+This is the clean execution-level mechanism result: uncertainty about joint closure dependence changes the route selected before the dynamic events occur.
+
+### Realized safe-return feasibility
+
+The protocol records recovery feasibility on the realized post-execution topology. This outcome is more directly aligned with the safe-return claim than the older composite `mission_failure AND recovery_infeasible`, because a robot may successfully reach the outward goal after having destroyed its route home.
+
+History versus Robust:
+
+| Dependence truth | History return-infeasible | Robust return-infeasible | Paired risk difference | Bootstrap 95% interval | Exact McNemar p |
+|---|---:|---:|---:|---:|---:|
+| independent | 1/10 | 0/10 | -0.10 | [-0.30,0.00] | 1.0 |
+| common cause | 7/10 | 0/10 | **-0.70** | **[-1.00,-0.40]** | **0.015625** |
+| anti-correlated | 0/10 | 0/10 | 0.00 | [0.00,0.00] | 1.0 |
+
+The common-cause condition therefore supplies the retained execution consequence expected from the G1 mechanism. The anti-correlated condition remains the required no-benefit control.
+
+### Retained cost / harm boundary
+
+Robust planning is not universally preferable.
+
+Mean navigation-time difference, Robust minus History:
+
+- independent: **+37.42 s**, bootstrap 95% interval [32.91,43.80];
+- common cause: **+44.33 s**, interval [36.34,52.75];
+- anti-correlated: **+34.66 s**, interval [31.51,38.08].
+
+Navigation success in the common-cause slice was 10/10 for History and 7/10 for Robust, despite Robust preserving return feasibility. This is retained as a mission-completion/safety trade-off rather than hidden as an implementation nuisance.
+
+### G1 publication decision after V4
+
+G1 has now crossed the main mechanism-evidence gate:
+
+1. exact dependence ambiguity model;
+2. topology-dependent dependence interaction theory;
+3. held-out random-topology sign survey;
+4. finite-data ambiguity study;
+5. Python and C++/Nav2 robust planners;
+6. controlled 90-trial Gazebo confirmatory execution;
+7. explicit beneficial, null and harmful/cost regimes.
+
+The remaining G1 publication work is manuscript integration, literature/bibliography verification, final evidence-manifest reconciliation, and release freeze. Claims must remain scoped to the canonical controlled execution environment; V4 is not evidence of AMCL robustness or physical-robot safety.
+
+
+## G3/G4/G5 retained post-V1 stress evidence — 2026-09-26
+
+**Workflow:** `36223128961`  
+**Artifact:** `10899837124`  
+**Digest:** `sha256:b36c20614fbbc0b56f1cac4917acae91bb022ad9f8f4edd6dbea5ef5491428e4`  
+**Head SHA:** `41a5c25d185214bdf519c493c6641911e51b7d7a`
+
+### G3 — the deadlock can be broken, but the assumption used to break it matters
+
+The strict target-only credible gate remains in cold-start lockout across the frozen side-information grid: mean target exposures are zero and mean absolute probability error is 0.225.
+
+A safe sentinel with an exactly shared closure parameter changes the identifiability picture. Across the 12 target-probability / minimum-return conditions:
+
+- mean absolute target-probability error falls to **0.00938**;
+- across truly admissible target conditions, mean target exposures are **535.8 / 1000**;
+- the target is exposed in **76.7%** of safe condition × repetition cells on average;
+- across truly inadmissible target conditions, mean false-safe exposure is only **0.067 / 1000**, but is not mathematically zero because the Bayesian credible rule remains a finite-sample model quantity.
+
+The transfer assumption is the critical boundary. When the sentinel is artificially 0.4 safer than the target, the transferred posterior becomes badly optimistic: mean absolute error is **0.301** and truly unsafe conditions average **527.8 false-safe target exposures / 1000**. When the sentinel is 0.4 riskier, false-safe exposure disappears but safe-target exposure collapses to **21.8 / 1000** on average, effectively recreating conservative lockout.
+
+**Decision:** G3 is now a strong identifiability/assumption result, not a solved safe-learning algorithm. The scientific statement is that target-only conservative learning can be structurally locked; breaking the lockout requires either explicitly admitted exploration risk or side information whose transfer assumptions must themselves be justified and stress-tested.
+
+### G4 — randomized interventional validation has a measurable sample-support boundary
+
+The randomized graph-recovery stress grid varies per-pair samples `{100,250,500,1000}`, trigger propensities `{0.2,0.5,0.8}`, and effect scales `{0.5,1.0,1.5}` over 10 repetitions.
+
+At 100 samples per trigger/closure pair, the weakest retained conditions are unreliable:
+
+- minimum mean recall: **0.10**;
+- minimum mean precision: **0.30**.
+
+At 500 samples:
+
+- minimum mean recall: **0.833**;
+- minimum mean precision: **0.91**.
+
+At 1000 samples:
+
+- minimum mean recall: **0.933**;
+- minimum mean precision: **0.96**;
+- positive-edge mean absolute effect-estimation error ranges from about **0.0185 to 0.0455** across the frozen propensity/effect grid.
+
+The separate hidden-confounding negative control still stands and is not repaired by this randomized study.
+
+**Decision:** G4 is useful as a randomized trigger-attribution / validation primitive with explicit sample-support requirements. It is not currently a standalone general causal-discovery contribution.
+
+### G5 — exact quotienting removes large reachable history redundancy
+
+The exhaustive duplicated-trigger diamond benchmark now extends to 8 modules and records the complete reachable augmented-state graph rather than stopping A* at the first goal.
+
+At 8 modules:
+
+- raw trigger-history states: **398,583**;
+- exact quotient states: **207**;
+- state-count ratio: **1,925.5×**;
+- reduction: **99.948%**;
+- raw peak BFS frontier: **30,045**;
+- quotient peak frontier: **14**;
+- retained enumeration time: **5598 ms raw vs 1.61 ms quotient** on the workflow runner.
+
+The scaling is already strong at 6 modules (33,354 vs 126, 264.7×) and grows to 710.1× at 7 modules.
+
+**Decision:** G5 is promoted from a merely modest timing companion to a strong exact state-representation result. The early-goal A* benchmark remains an important negative/control result: exact quotienting does not imply that every online search will realize the full-state reduction. Timing remains machine-dependent and no universal real-time speedup is claimed.
