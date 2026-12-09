@@ -31,7 +31,9 @@ jobs:
               shutil.copyfileobj(src,dst)
           if p.stat().st_size!=38063988:
               raise RuntimeError(f"Official real Dingo bag changed size: {p.stat().st_size}")
-          print("Official real Dingo recording SHA256",hashlib.sha256(p.read_bytes()).hexdigest())
+          digest=hashlib.sha256(p.read_bytes()).hexdigest()
+          assert digest=="df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58"
+          print("Official real Dingo recording SHA256",digest)
           PY
       - name: Actually decode recorded LiDAR frames and run C05 state machine on observations
         run: |
@@ -48,7 +50,7 @@ jobs:
           report=json.loads((root/"summary.json").read_text())
           rows=list(csv.DictReader((root/"recorded_lidar_state_transitions.csv").open()))
           assert report["scans_evaluated"]==len(rows) and len(rows)>=50
-          assert len(report["bag_sha256"])==64
+          assert report["bag_sha256"]=="df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58"
           assert report["source_bag_size_bytes"]==38063988
           assert report["physical_robot_executed_c05"] is False
           assert report["physical_robot_trials"]==0
