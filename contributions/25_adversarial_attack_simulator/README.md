@@ -1,5 +1,14 @@
 # Contribution 25 — Adversarial Attack Simulator and Impact Evaluation
 
+## Latest authentic-data audit — 2026-12-10
+
+Synthetic fault tests are not actual measured security incidents. 
+
+Remaining gate: Acquire authorized isolated recordings and evaluate detection and safe recovery; no external attacks.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

@@ -1,5 +1,14 @@
 # Contribution 26 — Swarm Consensus Navigation and Resilience Evaluation
 
+## Latest authentic-data audit — 2026-12-10
+
+Actual physical multi-agent traces and communication measurements not verified here. 
+
+Remaining gate: Acquire real distributed message and robot traces; evaluate agreement, convergence and fault recovery.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

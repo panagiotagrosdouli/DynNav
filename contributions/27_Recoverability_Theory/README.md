@@ -1,5 +1,14 @@
 # Contribution 27 — Recoverability Theory for Autonomous Navigation
 
+## Latest authentic-data audit — 2026-12-10
+
+Mathematical theory and constructed examples are not physical measurements. Actual intervention and safe-return logs remain necessary for empirical claims. 
+
+Remaining gate: Retain proof and controlled falsification; acquire action-triggered closure and return outcomes.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 **Authentic-data boundary:** C27 is a theory proposal, not a registered experiment or independently proven theory. Actual recorded topology observations in C04 do not prove the general C27 claims. Formal results must declare assumptions, and empirical claims require genuine observations and independent evaluation.
