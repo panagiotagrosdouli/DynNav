@@ -17,6 +17,8 @@ Offline observations do not establish physical robot execution. Synthetic studie
 
 > **Critical corrected benchmarking evidence:** [TIME_ALIGNED_LATENCY_EVIDENCE.md](TIME_ALIGNED_LATENCY_EVIDENCE.md) reports the executed time-aligned six-scenario comparison. With equal frame input frequency, the existing randomly initialized SNN detected **0/6** obstacles while the frame baseline detected **6/6**. A neuromorphic latency advantage is **not demonstrated**. Both inputs were synthetic greyscale-derived events, not physical DVS sensor recordings.
 
+> **Native-event replay protocol:** [NATIVE_EVENT_AUDIT_PROTOCOL.md](NATIVE_EVENT_AUDIT_PROTOCOL.md) adds a bounded, source-pinned DAVIS event-stream audit. New local fixture tests passed; the actual native recording replay is pending. No new detection or latency claim.
+
 ## Plain-language summary
 
 Frame cameras observe the world in fixed snapshots.
