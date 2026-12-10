@@ -34,3 +34,10 @@ Candidate research sources, not a certificate of completion. Verify raw data lic
 ## Evidence
 
 New MR.CLAM results: [report](../evidence/authentic_mrclam_2026-12-10/report.json) and PR #307. C01 and C17 separate PRs #306 and #305. Dataset candidates listed above have not all been downloaded or evaluated. DSEC uses CC BY-SA 4.0; DAVIS noncommercial research terms; ScanNet and Matterport access/data terms apply. MR.CLAM mirror license not established and original archive not byte-compared. All other terms must be verified before use. Hardware testing and full CI remain distinct gates.
+
+## Additional acquisition routes (2026-12-10)
+
+- C17: [Robot@Home](https://zenodo.org/records/3901564), real mobile-robot RGB-D, LiDAR, geometric maps and room topology; archive not acquired here. [Matterport3D](https://github.com/peteanderson80/Matterport3DSimulator/tree/589d091b111333f9e9f9d6cfd021b2eb68435925/connectivity) 13 real building graphs evaluated in the new C17 report; geometry only.
+- C19: [TeamTalk](https://www.cs.cmu.edu/~robotnavcps/), real-world-only subset of human route instructions; archive and reference labels not acquired here.
+- C08/C25: [NAVBOT25](https://zenodo.org/records/18210878), recorded laboratory TurtleBot3 network data; GitHub author's repository contains report and README, not raw dataset. Acquisition and defensive evaluation pending.
+- C26: [Physical swarm experiment data](https://doi.org/10.5061/dryad.zcrjdfnj3), only reality subset eligible; not downloaded or evaluated here.

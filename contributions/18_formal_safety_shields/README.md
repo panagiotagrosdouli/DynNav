@@ -2,7 +2,7 @@
 
 ## Latest authentic-data audit — 2026-12-10
 
-Formal and numerical checks are separate from physical validity of model assumptions. 
+Executed on ten complete MR.CLAM reference-pose and odometry files, five physical robots, 7,351 nonoverlapping one-second nominal windows and five leave-one-robot-out folds. One held-out translation residual and one heading residual exceeded training sample maxima. Descriptive envelopes only, not verified shield assumptions or physical shield tests. [Evidence](MRCLAM_EMPIRICAL_ENVELOPE_EVIDENCE.md).
 
 Remaining gate: Measure dynamics, actuator bounds and disturbances; validate assumptions and feasibility in commissioned tests.
 

@@ -1,6 +1,6 @@
 # Repository-wide authentic-data audit — 2026-12-10
 
-Pinned main `1f5b6498ecbad8ad5037e2cf2a35f9d1458dbddf`. Inspected recursive repository tree (3060 entries, not truncated), all 26 registered contribution statuses and C27 theoretical track, recent merged PR descriptions. This is not a line-by-line code audit or a full execution of every module. Existing synthetic experiments remain explicitly historical controls. The 15 recent merged diagnostics are distinct from original module validation; CI and raw-data terms remain incomplete. C17 new cross-building experiment was executed in isolated JavaScript; standalone replay not independently run. C08 and C18–C26 still need authentic claim-specific acquisition/validation. C27 mathematical results retain their separate evidence category.
+Pinned main `1f5b6498ecbad8ad5037e2cf2a35f9d1458dbddf`. Inspected recursive repository tree (3060 entries, not truncated), all 26 registered contribution statuses and C27 theoretical track, recent merged PR descriptions. This is not a line-by-line code audit or a full execution of every module. Existing synthetic experiments remain explicitly historical controls. The 15 recent merged diagnostics are distinct from original module validation; CI and raw-data terms remain incomplete. C17 new cross-building experiment was executed in isolated JavaScript; standalone replay not independently run. C18 has a new executed MR.CLAM empirical motion-envelope diagnostic (7,351 windows; held-out violations of training sample maxima), but physical shield validation remains pending. C08 and C19–C26 still need authentic claim-specific acquisition/validation. C27 mathematical results retain their separate evidence category.
 
 | ID | Current authentic-data status | Evidence / next gate |
 |---|---|---|
@@ -21,7 +21,7 @@ Pinned main `1f5b6498ecbad8ad5037e2cf2a35f9d1458dbddf`. Inspected recursive repo
 | C15 | recorded_data_diagnostic_retained | [PR #322](https://github.com/panagiotagrosdouli/DynNav/pull/322); Acquire native events with timestamps and reference labels; measure latency and accuracy. |
 | C16 | recorded_data_diagnostic_retained | [PR #323](https://github.com/panagiotagrosdouli/DynNav/pull/323); Acquire distinct client recordings; measure actual training updates, communication and held-out generalization. |
 | C17 | new_recorded_geometry_diagnostic | [new geometry evidence](../contributions/17_topological_semantic_maps/MATTERPORT_CONNECTIVITY_EVIDENCE.md); Acquire RGB/depth, calibrated poses and independent semantic labels; evaluate graph edges and geometry. |
-| C18 | required_authentic_validation_not_established | Measure dynamics, actuator bounds and disturbances; validate assumptions and feasibility in commissioned tests. |
+| C18 | new_recorded_motion_envelope_diagnostic | [new motion evidence](../contributions/18_formal_safety_shields/MRCLAM_EMPIRICAL_ENVELOPE_EVIDENCE.md);  Measure dynamics, actuator bounds and disturbances; validate assumptions and feasibility in commissioned tests. |
 | C19 | required_authentic_validation_not_established | Use real operator commands with independently reviewed labels and identified model; no direct actuation. |
 | C20 | required_authentic_validation_not_established | Use recorded failure logs with independent cause review; evaluate factual attribution and abstention. |
 | C21 | required_authentic_validation_not_established | Acquire real observation/action/reward trajectories; offline or commissioned physical RL with held-out episodes. |
@@ -35,3 +35,7 @@ Pinned main `1f5b6498ecbad8ad5037e2cf2a35f9d1458dbddf`. Inspected recursive repo
 ## Evidence acceptance
 
 A dataset citation alone is not data acquisition. Store source revision, exact file identity, license and modality, sensor provenance, evaluation split, executable command and numerical report. Do not generate substitutes or present offline inference as physical intervention. Keep mathematical proof, simulated controls, recorded data and physical execution distinct. Native GitHub Actions remains blocked per [issue #298](https://github.com/panagiotagrosdouli/DynNav/issues/298); no test bypass or billing changes.
+
+## Documentation coverage
+
+Updated all 54 English/Greek READMEs for C01–C27, preserving earlier evidence. C17 geometry and C18 motion diagnostics were executed; no module-wide replacement or full CI run is claimed. Robot@Home, NAVBOT25 and Dryad swarm datasets are acquisition candidates, not newly executed here.
