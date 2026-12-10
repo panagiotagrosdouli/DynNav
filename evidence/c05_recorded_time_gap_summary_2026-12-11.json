@@ -1,0 +1,1061 @@
+{
+  "classification": "actual recorded timestamp replay on pinned preprocessed LiDAR inputs; JS state-machine transcription, not native ROS/Python or measured braking",
+  "protocol_commit": "f531d92349b21eba5a4e80c78d751662858b6d40",
+  "source_ref": "5a09426d33afbf64db3a18c85d98af24d18ae11c",
+  "mirror": "YoloPopo/SLAM-Scan-Matching",
+  "original_evaluator_blob": "ac522bb00ed81a973fc84bd42e0af7cc21b73c18",
+  "archive_blob": "9c945b1827cf0b3df0b8a2fa248c74aedd0acfa5",
+  "physical_trials": 0,
+  "sites": [
+    {
+      "site": "Intel Research Lab",
+      "path": "DataSet/intel.json",
+      "sha": "3017aff0d227860e611cff1370e3d43d3d2488be",
+      "bytes": 3738613,
+      "baseline_match": true,
+      "baseline": {
+        "scans": 910,
+        "totalBeams": 163800,
+        "invalidBeams": 0,
+        "censoredBeams": 11434,
+        "missingAll": 0,
+        "missingForward": 0,
+        "criticalForwardNotQ10": 7,
+        "criticalAllNotQ10": 54,
+        "forwardNotQ10Moving": 0,
+        "motionPairs": 281,
+        "maxGap": 13.781972050666809,
+        "disagreements": 699,
+        "metrics": {
+          "q10_instant": {
+            "NORMAL": 482,
+            "SAFE_MODE": 310,
+            "EMERGENCY_STOP": 118,
+            "transitions": 272,
+            "critical_input_steps": 118,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.6489010989011038
+          },
+          "q10_hysteresis": {
+            "NORMAL": 152,
+            "SAFE_MODE": 238,
+            "EMERGENCY_STOP": 520,
+            "transitions": 60,
+            "critical_input_steps": 118,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.2585714285714276
+          },
+          "all_min_instant": {
+            "NORMAL": 329,
+            "SAFE_MODE": 409,
+            "EMERGENCY_STOP": 172,
+            "transitions": 285,
+            "critical_input_steps": 172,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.5188461538461585
+          },
+          "all_min_hysteresis": {
+            "NORMAL": 34,
+            "SAFE_MODE": 119,
+            "EMERGENCY_STOP": 757,
+            "transitions": 25,
+            "critical_input_steps": 172,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.0831318681318681
+          },
+          "forward_min_instant": {
+            "NORMAL": 783,
+            "SAFE_MODE": 110,
+            "EMERGENCY_STOP": 17,
+            "transitions": 157,
+            "critical_input_steps": 17,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.9027472527472549
+          },
+          "forward_min_hysteresis": {
+            "NORMAL": 659,
+            "SAFE_MODE": 196,
+            "EMERGENCY_STOP": 55,
+            "transitions": 51,
+            "critical_input_steps": 17,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.7995604395604433
+          }
+        }
+      },
+      "span_s": 2650.858978033066,
+      "gaps": {
+        "1": 849,
+        "2": 620,
+        "0.5": 887
+      },
+      "variants": {
+        "q10_instant": {
+          "samples": {
+            "NORMAL": 482,
+            "SAFE_MODE": 310,
+            "EMERGENCY_STOP": 118
+          },
+          "held_seconds": {
+            "NORMAL": 1328.3551743030548,
+            "SAFE_MODE": 928.0269749164581,
+            "EMERGENCY_STOP": 394.47682881355286
+          },
+          "stop_sample_fraction": 0.12967032967032968,
+          "stop_time_fraction": 0.148810944709799,
+          "mean_held_speed_scale": 0.6236335577347315,
+          "transitions": 272,
+          "timeoutEvents": 0,
+          "startup": 0,
+          "critical": 118,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "q10_hysteresis": {
+          "samples": {
+            "NORMAL": 152,
+            "SAFE_MODE": 238,
+            "EMERGENCY_STOP": 520
+          },
+          "held_seconds": {
+            "NORMAL": 391.0712010860443,
+            "SAFE_MODE": 690.3282792568207,
+            "EMERGENCY_STOP": 1569.4594976902008
+          },
+          "stop_sample_fraction": 0.5714285714285714,
+          "stop_time_fraction": 0.5920569561398312,
+          "mean_held_speed_scale": 0.2386721074447287,
+          "transitions": 60,
+          "timeoutEvents": 0,
+          "startup": 0,
+          "critical": 118,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "q10_watchdog_0.5": {
+          "samples": {
+            "NORMAL": 0,
+            "SAFE_MODE": 0,
+            "EMERGENCY_STOP": 910
+          },
+          "held_seconds": {
+            "NORMAL": 0,
+            "SAFE_MODE": 0,
+            "EMERGENCY_STOP": 2650.858978033066
+          },
+          "stop_sample_fraction": 1,
+          "stop_time_fraction": 1,
+          "mean_held_speed_scale": 0,
+          "transitions": 1,
+          "timeoutEvents": 887,
+          "startup": 1,
+          "critical": 118,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "q10_watchdog_1": {
+          "samples": {
+            "NORMAL": 0,
+            "SAFE_MODE": 1,
+            "EMERGENCY_STOP": 909
+          },
+          "held_seconds": {
+            "NORMAL": 0,
+            "SAFE_MODE": 1,
+            "EMERGENCY_STOP": 2649.858978033066
+          },
+          "stop_sample_fraction": 0.9989010989010989,
+          "stop_time_fraction": 0.9996227637877809,
+          "mean_held_speed_scale": 0.00013203267427666014,
+          "transitions": 3,
+          "timeoutEvents": 849,
+          "startup": 1,
+          "critical": 118,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "q10_watchdog_2": {
+          "samples": {
+            "NORMAL": 8,
+            "SAFE_MODE": 42,
+            "EMERGENCY_STOP": 860
+          },
+          "held_seconds": {
+            "NORMAL": 12.626950979232788,
+            "SAFE_MODE": 64.34643816947937,
+            "EMERGENCY_STOP": 2573.8855888843536
+          },
+          "stop_sample_fraction": 0.945054945054945,
+          "stop_time_fraction": 0.9709628502358785,
+          "mean_held_speed_scale": 0.01325917547097526,
+          "transitions": 44,
+          "timeoutEvents": 620,
+          "startup": 1,
+          "critical": 118,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "all_min_instant": {
+          "samples": {
+            "NORMAL": 329,
+            "SAFE_MODE": 409,
+            "EMERGENCY_STOP": 172
+          },
+          "held_seconds": {
+            "NORMAL": 906.0923377275467,
+            "SAFE_MODE": 1197.9147897958755,
+            "EMERGENCY_STOP": 546.8518505096436
+          },
+          "stop_sample_fraction": 0.189010989010989,
+          "stop_time_fraction": 0.20629232073122464,
+          "mean_held_speed_scale": 0.49997473465733755,
+          "transitions": 285,
+          "timeoutEvents": 0,
+          "startup": 0,
+          "critical": 172,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "all_min_hysteresis": {
+          "samples": {
+            "NORMAL": 34,
+            "SAFE_MODE": 119,
+            "EMERGENCY_STOP": 757
+          },
+          "held_seconds": {
+            "NORMAL": 89.23655712604523,
+            "SAFE_MODE": 306.5349407196045,
+            "EMERGENCY_STOP": 2255.087480187416
+          },
+          "stop_sample_fraction": 0.8318681318681319,
+          "stop_time_fraction": 0.8507006592484555,
+          "mean_held_speed_scale": 0.07413588878414316,
+          "transitions": 25,
+          "timeoutEvents": 0,
+          "startup": 0,
+          "critical": 172,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "all_min_watchdog_0.5": {
+          "samples": {
+            "NORMAL": 0,
+            "SAFE_MODE": 0,
+            "EMERGENCY_STOP": 910
+          },
+          "held_seconds": {
+            "NORMAL": 0,
+            "SAFE_MODE": 0,
+            "EMERGENCY_STOP": 2650.858978033066
+          },
+          "stop_sample_fraction": 1,
+          "stop_time_fraction": 1,
+          "mean_held_speed_scale": 0,
+          "transitions": 1,
+          "timeoutEvents": 887,
+          "startup": 1,
+          "critical": 172,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "all_min_watchdog_1": {
+          "samples": {
+            "NORMAL": 0,
+            "SAFE_MODE": 0,
+            "EMERGENCY_STOP": 910
+          },
+          "held_seconds": {
+            "NORMAL": 0,
+            "SAFE_MODE": 0,
+            "EMERGENCY_STOP": 2650.858978033066
+          },
+          "stop_sample_fraction": 1,
+          "stop_time_fraction": 1,
+          "mean_held_speed_scale": 0,
+          "transitions": 1,
+          "timeoutEvents": 849,
+          "startup": 1,
+          "critical": 172,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "all_min_watchdog_2": {
+          "samples": {
+            "NORMAL": 1,
+            "SAFE_MODE": 13,
+            "EMERGENCY_STOP": 896
+          },
+          "held_seconds": {
+            "NORMAL": 2,
+            "SAFE_MODE": 20.95206618309021,
+            "EMERGENCY_STOP": 2627.9069118499756
+          },
+          "stop_sample_fraction": 0.9846153846153847,
+          "stop_time_fraction": 0.9913416494904905,
+          "mean_held_speed_scale": 0.003520829754213034,
+          "transitions": 16,
+          "timeoutEvents": 620,
+          "startup": 1,
+          "critical": 172,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "forward_min_instant": {
+          "samples": {
+            "NORMAL": 783,
+            "SAFE_MODE": 110,
+            "EMERGENCY_STOP": 17
+          },
+          "held_seconds": {
+            "NORMAL": 2377.5060695409775,
+            "SAFE_MODE": 249.8782024383545,
+            "EMERGENCY_STOP": 23.474706053733826
+          },
+          "stop_sample_fraction": 0.01868131868131868,
+          "stop_time_fraction": 0.00885550919466566,
+          "mean_held_speed_scale": 0.9298734715127703,
+          "transitions": 157,
+          "timeoutEvents": 0,
+          "startup": 0,
+          "critical": 17,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "forward_min_hysteresis": {
+          "samples": {
+            "NORMAL": 659,
+            "SAFE_MODE": 196,
+            "EMERGENCY_STOP": 55
+          },
+          "held_seconds": {
+            "NORMAL": 2016.3639038801193,
+            "SAFE_MODE": 499.73611307144165,
+            "EMERGENCY_STOP": 134.75896108150482
+          },
+          "stop_sample_fraction": 0.06043956043956044,
+          "stop_time_fraction": 0.050835960040958424,
+          "mean_held_speed_scale": 0.8266269769963563,
+          "transitions": 51,
+          "timeoutEvents": 0,
+          "startup": 0,
+          "critical": 17,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "forward_min_watchdog_0.5": {
+          "samples": {
+            "NORMAL": 0,
+            "SAFE_MODE": 1,
+            "EMERGENCY_STOP": 909
+          },
+          "held_seconds": {
+            "NORMAL": 0,
+            "SAFE_MODE": 0.5,
+            "EMERGENCY_STOP": 2650.358978033066
+          },
+          "stop_sample_fraction": 0.9989010989010989,
+          "stop_time_fraction": 0.9998113818938905,
+          "mean_held_speed_scale": 0.00006601633713833007,
+          "transitions": 3,
+          "timeoutEvents": 887,
+          "startup": 1,
+          "critical": 17,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "forward_min_watchdog_1": {
+          "samples": {
+            "NORMAL": 0,
+            "SAFE_MODE": 2,
+            "EMERGENCY_STOP": 908
+          },
+          "held_seconds": {
+            "NORMAL": 0,
+            "SAFE_MODE": 2,
+            "EMERGENCY_STOP": 2648.858978033066
+          },
+          "stop_sample_fraction": 0.9978021978021978,
+          "stop_time_fraction": 0.999245527575562,
+          "mean_held_speed_scale": 0.0002640653485533203,
+          "transitions": 5,
+          "timeoutEvents": 849,
+          "startup": 1,
+          "critical": 17,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "forward_min_watchdog_2": {
+          "samples": {
+            "NORMAL": 7,
+            "SAFE_MODE": 62,
+            "EMERGENCY_STOP": 841
+          },
+          "held_seconds": {
+            "NORMAL": 10.626950979232788,
+            "SAFE_MODE": 93.8638162612915,
+            "EMERGENCY_STOP": 2546.3682107925415
+          },
+          "stop_sample_fraction": 0.9241758241758242,
+          "stop_time_fraction": 0.9605822987543244,
+          "mean_held_speed_scale": 0.016401961413634456,
+          "transitions": 57,
+          "timeoutEvents": 620,
+          "startup": 1,
+          "critical": 17,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "q10_all_critical_instant": {
+          "samples": {
+            "NORMAL": 473,
+            "SAFE_MODE": 265,
+            "EMERGENCY_STOP": 172
+          },
+          "held_seconds": {
+            "NORMAL": 1306.8419283628464,
+            "SAFE_MODE": 797.1651991605759,
+            "EMERGENCY_STOP": 546.8518505096436
+          },
+          "stop_sample_fraction": 0.189010989010989,
+          "stop_time_fraction": 0.20629232073122464,
+          "mean_held_speed_scale": 0.5982399521100691,
+          "transitions": 274,
+          "timeoutEvents": 0,
+          "startup": 0,
+          "critical": 172,
+          "criticalMiss": 0,
+          "maskOverrides": 54,
+          "lateRecovery": 0
+        },
+        "q10_all_critical_hysteresis": {
+          "samples": {
+            "NORMAL": 138,
+            "SAFE_MODE": 152,
+            "EMERGENCY_STOP": 620
+          },
+          "held_seconds": {
+            "NORMAL": 350.395424246788,
+            "SAFE_MODE": 435.60707890987396,
+            "EMERGENCY_STOP": 1864.8564748764038
+          },
+          "stop_sample_fraction": 0.6813186813186813,
+          "stop_time_fraction": 0.7034913929145055,
+          "mean_held_speed_scale": 0.1896962101840528,
+          "transitions": 58,
+          "timeoutEvents": 0,
+          "startup": 0,
+          "critical": 172,
+          "criticalMiss": 0,
+          "maskOverrides": 54,
+          "lateRecovery": 0
+        },
+        "q10_all_critical_watchdog_0.5": {
+          "samples": {
+            "NORMAL": 0,
+            "SAFE_MODE": 0,
+            "EMERGENCY_STOP": 910
+          },
+          "held_seconds": {
+            "NORMAL": 0,
+            "SAFE_MODE": 0,
+            "EMERGENCY_STOP": 2650.858978033066
+          },
+          "stop_sample_fraction": 1,
+          "stop_time_fraction": 1,
+          "mean_held_speed_scale": 0,
+          "transitions": 1,
+          "timeoutEvents": 887,
+          "startup": 1,
+          "critical": 172,
+          "criticalMiss": 0,
+          "maskOverrides": 54,
+          "lateRecovery": 0
+        },
+        "q10_all_critical_watchdog_1": {
+          "samples": {
+            "NORMAL": 0,
+            "SAFE_MODE": 1,
+            "EMERGENCY_STOP": 909
+          },
+          "held_seconds": {
+            "NORMAL": 0,
+            "SAFE_MODE": 1,
+            "EMERGENCY_STOP": 2649.858978033066
+          },
+          "stop_sample_fraction": 0.9989010989010989,
+          "stop_time_fraction": 0.9996227637877809,
+          "mean_held_speed_scale": 0.00013203267427666014,
+          "transitions": 3,
+          "timeoutEvents": 849,
+          "startup": 1,
+          "critical": 172,
+          "criticalMiss": 0,
+          "maskOverrides": 54,
+          "lateRecovery": 0
+        },
+        "q10_all_critical_watchdog_2": {
+          "samples": {
+            "NORMAL": 8,
+            "SAFE_MODE": 42,
+            "EMERGENCY_STOP": 860
+          },
+          "held_seconds": {
+            "NORMAL": 12.626950979232788,
+            "SAFE_MODE": 64.34643816947937,
+            "EMERGENCY_STOP": 2573.8855888843536
+          },
+          "stop_sample_fraction": 0.945054945054945,
+          "stop_time_fraction": 0.9709628502358785,
+          "mean_held_speed_scale": 0.01325917547097526,
+          "transitions": 44,
+          "timeoutEvents": 620,
+          "startup": 1,
+          "critical": 172,
+          "criticalMiss": 0,
+          "maskOverrides": 54,
+          "lateRecovery": 0
+        }
+      }
+    },
+    {
+      "site": "MIT CSAIL",
+      "path": "DataSet/csail.json",
+      "sha": "70e4652a40b1f28e9f2f221b98655bdeafefc587",
+      "bytes": 3293303,
+      "baseline_match": true,
+      "baseline": {
+        "scans": 406,
+        "totalBeams": 146566,
+        "invalidBeams": 0,
+        "censoredBeams": 12882,
+        "missingAll": 0,
+        "missingForward": 0,
+        "criticalForwardNotQ10": 1,
+        "criticalAllNotQ10": 54,
+        "forwardNotQ10Moving": 0,
+        "motionPairs": 403,
+        "maxGap": 2.5600039958953857,
+        "disagreements": 368,
+        "metrics": {
+          "q10_instant": {
+            "NORMAL": 200,
+            "SAFE_MODE": 172,
+            "EMERGENCY_STOP": 34,
+            "transitions": 155,
+            "critical_input_steps": 34,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.6408866995073876
+          },
+          "q10_hysteresis": {
+            "NORMAL": 28,
+            "SAFE_MODE": 100,
+            "EMERGENCY_STOP": 278,
+            "transitions": 17,
+            "critical_input_steps": 34,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.15517241379310376
+          },
+          "all_min_instant": {
+            "NORMAL": 102,
+            "SAFE_MODE": 216,
+            "EMERGENCY_STOP": 88,
+            "transitions": 173,
+            "critical_input_steps": 88,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.4374384236453186
+          },
+          "all_min_hysteresis": {
+            "NORMAL": 5,
+            "SAFE_MODE": 10,
+            "EMERGENCY_STOP": 391,
+            "transitions": 4,
+            "critical_input_steps": 88,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.020935960591132997
+          },
+          "forward_min_instant": {
+            "NORMAL": 391,
+            "SAFE_MODE": 13,
+            "EMERGENCY_STOP": 2,
+            "transitions": 26,
+            "critical_input_steps": 2,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.9742610837438426
+          },
+          "forward_min_hysteresis": {
+            "NORMAL": 380,
+            "SAFE_MODE": 16,
+            "EMERGENCY_STOP": 10,
+            "transitions": 8,
+            "critical_input_steps": 2,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.949753694581281
+          }
+        }
+      },
+      "span_s": 395.8290009498596,
+      "gaps": {
+        "1": 200,
+        "2": 2,
+        "0.5": 382
+      },
+      "variants": {
+        "q10_instant": {
+          "samples": {
+            "NORMAL": 200,
+            "SAFE_MODE": 172,
+            "EMERGENCY_STOP": 34
+          },
+          "held_seconds": {
+            "NORMAL": 188.43433213233948,
+            "SAFE_MODE": 170.68818068504333,
+            "EMERGENCY_STOP": 36.70648813247681
+          },
+          "stop_sample_fraction": 0.08374384236453201,
+          "stop_time_fraction": 0.09273319550713387,
+          "mean_held_speed_scale": 0.6269757768545652,
+          "transitions": 155,
+          "timeoutEvents": 0,
+          "startup": 0,
+          "critical": 34,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "q10_hysteresis": {
+          "samples": {
+            "NORMAL": 28,
+            "SAFE_MODE": 100,
+            "EMERGENCY_STOP": 278
+          },
+          "held_seconds": {
+            "NORMAL": 25.811945915222168,
+            "SAFE_MODE": 95.61048173904419,
+            "EMERGENCY_STOP": 274.40657329559326
+          },
+          "stop_sample_fraction": 0.6847290640394089,
+          "stop_time_fraction": 0.6932452463996008,
+          "mean_held_speed_scale": 0.1497505599176554,
+          "transitions": 17,
+          "timeoutEvents": 0,
+          "startup": 0,
+          "critical": 34,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "q10_watchdog_0.5": {
+          "samples": {
+            "NORMAL": 0,
+            "SAFE_MODE": 2,
+            "EMERGENCY_STOP": 404
+          },
+          "held_seconds": {
+            "NORMAL": 0,
+            "SAFE_MODE": 0.9299969673156738,
+            "EMERGENCY_STOP": 394.89900398254395
+          },
+          "stop_sample_fraction": 0.9950738916256158,
+          "stop_time_fraction": 0.997650508262194,
+          "mean_held_speed_scale": 0.0008223221082320781,
+          "transitions": 3,
+          "timeoutEvents": 382,
+          "startup": 1,
+          "critical": 34,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "q10_watchdog_1": {
+          "samples": {
+            "NORMAL": 0,
+            "SAFE_MODE": 9,
+            "EMERGENCY_STOP": 397
+          },
+          "held_seconds": {
+            "NORMAL": 0,
+            "SAFE_MODE": 6.629994869232178,
+            "EMERGENCY_STOP": 389.19900608062744
+          },
+          "stop_sample_fraction": 0.9778325123152709,
+          "stop_time_fraction": 0.9832503559533982,
+          "mean_held_speed_scale": 0.0058623754163106495,
+          "transitions": 10,
+          "timeoutEvents": 200,
+          "startup": 1,
+          "critical": 34,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "q10_watchdog_2": {
+          "samples": {
+            "NORMAL": 16,
+            "SAFE_MODE": 110,
+            "EMERGENCY_STOP": 280
+          },
+          "held_seconds": {
+            "NORMAL": 13.864952802658081,
+            "SAFE_MODE": 106.27847480773926,
+            "EMERGENCY_STOP": 275.6855733394623
+          },
+          "stop_sample_fraction": 0.6896551724137931,
+          "stop_time_fraction": 0.6964764397704752,
+          "mean_held_speed_scale": 0.12900120724563835,
+          "transitions": 18,
+          "timeoutEvents": 2,
+          "startup": 1,
+          "critical": 34,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "all_min_instant": {
+          "samples": {
+            "NORMAL": 102,
+            "SAFE_MODE": 216,
+            "EMERGENCY_STOP": 88
+          },
+          "held_seconds": {
+            "NORMAL": 91.75546073913574,
+            "SAFE_MODE": 212.99666929244995,
+            "EMERGENCY_STOP": 91.07687091827393
+          },
+          "stop_sample_fraction": 0.21674876847290642,
+          "stop_time_fraction": 0.23009145540048695,
+          "mean_held_speed_scale": 0.4201417647327951,
+          "transitions": 173,
+          "timeoutEvents": 0,
+          "startup": 0,
+          "critical": 88,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "all_min_hysteresis": {
+          "samples": {
+            "NORMAL": 5,
+            "SAFE_MODE": 10,
+            "EMERGENCY_STOP": 391
+          },
+          "held_seconds": {
+            "NORMAL": 4.689000129699707,
+            "SAFE_MODE": 9.816987991333008,
+            "EMERGENCY_STOP": 381.3230128288269
+          },
+          "stop_sample_fraction": 0.9630541871921182,
+          "stop_time_fraction": 0.9633528920664653,
+          "mean_held_speed_scale": 0.02052640384400602,
+          "transitions": 4,
+          "timeoutEvents": 0,
+          "startup": 0,
+          "critical": 88,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "all_min_watchdog_0.5": {
+          "samples": {
+            "NORMAL": 0,
+            "SAFE_MODE": 0,
+            "EMERGENCY_STOP": 406
+          },
+          "held_seconds": {
+            "NORMAL": 0,
+            "SAFE_MODE": 0,
+            "EMERGENCY_STOP": 395.8290009498596
+          },
+          "stop_sample_fraction": 1,
+          "stop_time_fraction": 1,
+          "mean_held_speed_scale": 0,
+          "transitions": 1,
+          "timeoutEvents": 382,
+          "startup": 1,
+          "critical": 88,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "all_min_watchdog_1": {
+          "samples": {
+            "NORMAL": 0,
+            "SAFE_MODE": 5,
+            "EMERGENCY_STOP": 401
+          },
+          "held_seconds": {
+            "NORMAL": 0,
+            "SAFE_MODE": 4.199997901916504,
+            "EMERGENCY_STOP": 391.6290030479431
+          },
+          "stop_sample_fraction": 0.9876847290640394,
+          "stop_time_fraction": 0.9893893628515397,
+          "mean_held_speed_scale": 0.0037137230019611014,
+          "transitions": 5,
+          "timeoutEvents": 200,
+          "startup": 1,
+          "critical": 88,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "all_min_watchdog_2": {
+          "samples": {
+            "NORMAL": 0,
+            "SAFE_MODE": 13,
+            "EMERGENCY_STOP": 393
+          },
+          "held_seconds": {
+            "NORMAL": 0,
+            "SAFE_MODE": 13.226988077163696,
+            "EMERGENCY_STOP": 382.6020128726959
+          },
+          "stop_sample_fraction": 0.9679802955665024,
+          "stop_time_fraction": 0.9665840854373396,
+          "mean_held_speed_scale": 0.011695570096931108,
+          "transitions": 5,
+          "timeoutEvents": 2,
+          "startup": 1,
+          "critical": 88,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "forward_min_instant": {
+          "samples": {
+            "NORMAL": 391,
+            "SAFE_MODE": 13,
+            "EMERGENCY_STOP": 2
+          },
+          "held_seconds": {
+            "NORMAL": 383.8750123977661,
+            "SAFE_MODE": 10.675002336502075,
+            "EMERGENCY_STOP": 1.2789862155914307
+          },
+          "stop_sample_fraction": 0.0049261083743842365,
+          "stop_time_fraction": 0.003231158435896015,
+          "mean_held_speed_scale": 0.9792391721814271,
+          "transitions": 26,
+          "timeoutEvents": 0,
+          "startup": 0,
+          "critical": 2,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "forward_min_hysteresis": {
+          "samples": {
+            "NORMAL": 380,
+            "SAFE_MODE": 16,
+            "EMERGENCY_STOP": 10
+          },
+          "held_seconds": {
+            "NORMAL": 368.7241187095642,
+            "SAFE_MODE": 17.926900148391724,
+            "EMERGENCY_STOP": 9.177982091903687
+          },
+          "stop_sample_fraction": 0.024630541871921183,
+          "stop_time_fraction": 0.02318673485237197,
+          "mean_held_speed_scale": 0.9473750858618949,
+          "transitions": 8,
+          "timeoutEvents": 0,
+          "startup": 0,
+          "critical": 2,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "forward_min_watchdog_0.5": {
+          "samples": {
+            "NORMAL": 0,
+            "SAFE_MODE": 0,
+            "EMERGENCY_STOP": 406
+          },
+          "held_seconds": {
+            "NORMAL": 0,
+            "SAFE_MODE": 0,
+            "EMERGENCY_STOP": 395.8290009498596
+          },
+          "stop_sample_fraction": 1,
+          "stop_time_fraction": 1,
+          "mean_held_speed_scale": 0,
+          "transitions": 1,
+          "timeoutEvents": 382,
+          "startup": 1,
+          "critical": 2,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "forward_min_watchdog_1": {
+          "samples": {
+            "NORMAL": 38,
+            "SAFE_MODE": 65,
+            "EMERGENCY_STOP": 303
+          },
+          "held_seconds": {
+            "NORMAL": 34.48597311973572,
+            "SAFE_MODE": 54.73518109321594,
+            "EMERGENCY_STOP": 306.60784673690796
+          },
+          "stop_sample_fraction": 0.7463054187192119,
+          "stop_time_fraction": 0.7745967223249176,
+          "mean_held_speed_scale": 0.1355213649672839,
+          "transitions": 66,
+          "timeoutEvents": 200,
+          "startup": 1,
+          "critical": 2,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "forward_min_watchdog_2": {
+          "samples": {
+            "NORMAL": 366,
+            "SAFE_MODE": 23,
+            "EMERGENCY_STOP": 17
+          },
+          "held_seconds": {
+            "NORMAL": 353.65709257125854,
+            "SAFE_MODE": 24.205923318862915,
+            "EMERGENCY_STOP": 17.96598505973816
+          },
+          "stop_sample_fraction": 0.04187192118226601,
+          "stop_time_fraction": 0.04538824850282747,
+          "mean_held_speed_scale": 0.9148626423629129,
+          "transitions": 16,
+          "timeoutEvents": 2,
+          "startup": 1,
+          "critical": 2,
+          "criticalMiss": 0,
+          "maskOverrides": 0,
+          "lateRecovery": 0
+        },
+        "q10_all_critical_instant": {
+          "samples": {
+            "NORMAL": 188,
+            "SAFE_MODE": 130,
+            "EMERGENCY_STOP": 88
+          },
+          "held_seconds": {
+            "NORMAL": 176.26333737373352,
+            "SAFE_MODE": 128.48879265785217,
+            "EMERGENCY_STOP": 91.07687091827393
+          },
+          "stop_sample_fraction": 0.21674876847290642,
+          "stop_time_fraction": 0.23009145540048695,
+          "mean_held_speed_scale": 0.5589141125917804,
+          "transitions": 180,
+          "timeoutEvents": 0,
+          "startup": 0,
+          "critical": 88,
+          "criticalMiss": 0,
+          "maskOverrides": 54,
+          "lateRecovery": 0
+        },
+        "q10_all_critical_hysteresis": {
+          "samples": {
+            "NORMAL": 19,
+            "SAFE_MODE": 26,
+            "EMERGENCY_STOP": 361
+          },
+          "held_seconds": {
+            "NORMAL": 17.704983949661255,
+            "SAFE_MODE": 26.05897283554077,
+            "EMERGENCY_STOP": 352.0650441646576
+          },
+          "stop_sample_fraction": 0.8891625615763546,
+          "stop_time_fraction": 0.889437214857469,
+          "mean_held_speed_scale": 0.06777074033920667,
+          "transitions": 16,
+          "timeoutEvents": 0,
+          "startup": 0,
+          "critical": 88,
+          "criticalMiss": 0,
+          "maskOverrides": 54,
+          "lateRecovery": 0
+        },
+        "q10_all_critical_watchdog_0.5": {
+          "samples": {
+            "NORMAL": 0,
+            "SAFE_MODE": 2,
+            "EMERGENCY_STOP": 404
+          },
+          "held_seconds": {
+            "NORMAL": 0,
+            "SAFE_MODE": 0.9299969673156738,
+            "EMERGENCY_STOP": 394.89900398254395
+          },
+          "stop_sample_fraction": 0.9950738916256158,
+          "stop_time_fraction": 0.997650508262194,
+          "mean_held_speed_scale": 0.0008223221082320781,
+          "transitions": 3,
+          "timeoutEvents": 382,
+          "startup": 1,
+          "critical": 88,
+          "criticalMiss": 0,
+          "maskOverrides": 54,
+          "lateRecovery": 0
+        },
+        "q10_all_critical_watchdog_1": {
+          "samples": {
+            "NORMAL": 0,
+            "SAFE_MODE": 9,
+            "EMERGENCY_STOP": 397
+          },
+          "held_seconds": {
+            "NORMAL": 0,
+            "SAFE_MODE": 6.629994869232178,
+            "EMERGENCY_STOP": 389.19900608062744
+          },
+          "stop_sample_fraction": 0.9778325123152709,
+          "stop_time_fraction": 0.9832503559533982,
+          "mean_held_speed_scale": 0.0058623754163106495,
+          "transitions": 10,
+          "timeoutEvents": 200,
+          "startup": 1,
+          "critical": 88,
+          "criticalMiss": 0,
+          "maskOverrides": 54,
+          "lateRecovery": 0
+        },
+        "q10_all_critical_watchdog_2": {
+          "samples": {
+            "NORMAL": 7,
+            "SAFE_MODE": 36,
+            "EMERGENCY_STOP": 363
+          },
+          "held_seconds": {
+            "NORMAL": 5.757990837097168,
+            "SAFE_MODE": 36.72696590423584,
+            "EMERGENCY_STOP": 353.3440442085266
+          },
+          "stop_sample_fraction": 0.8940886699507389,
+          "stop_time_fraction": 0.8926684082283434,
+          "mean_held_speed_scale": 0.04702138766718961,
+          "transitions": 18,
+          "timeoutEvents": 2,
+          "startup": 1,
+          "critical": 88,
+          "criticalMiss": 0,
+          "maskOverrides": 54,
+          "lateRecovery": 0
+        }
+      }
+    }
+  ]
+}
