@@ -2,7 +2,7 @@
 
 ## Planner-contract follow-up — 2026-12-11
 
-Exact score-breakpoint relaxation replaces grid rounding; finite-domain, bounds and cost contracts are tightened. See [mathematical assumptions and remaining validation gates](C04_CONTRACT_AND_EVIDENCE_2026-12-11.md). New regressions require execution; no new physical return is claimed.
+Exact score-breakpoint relaxation replaces grid rounding; finite-domain, bounds and cost contracts are tightened. See [mathematical assumptions and remaining validation gates](C04_CONTRACT_AND_EVIDENCE_2026-12-11.md). 21 focused Python tests passed on hash-identical source; actual two-site raw replay matched 60 archived anchor rows. A new 180-pair exploratory analysis lowered the mean peak score but did not reduce later observed occupied-path counts (Intel 38/38, MIT 35/40). See the linked report. No new physical return is claimed.
 
 ## Latest authentic-data audit — 2026-12-10
 
