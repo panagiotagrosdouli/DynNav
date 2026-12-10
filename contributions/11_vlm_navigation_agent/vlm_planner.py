@@ -101,6 +101,12 @@ class VLMNavigationPlanner:
             raise ValueError("C11 RGB frame must be finite")
         if depth_frame is not None and (depth_frame.ndim != 2 or depth_frame.shape != rgb_frame.shape[:2]):
             raise ValueError("Depth shape must match RGB height and width")
+        if not rgb_frame.shape[0] or not rgb_frame.shape[1]:
+            raise ValueError("RGB dimensions must be positive")
+        if len(current_pose) != 3 or not all(math.isfinite(x) for x in current_pose):
+            raise ValueError("Pose must contain three finite values")
+        if not math.isfinite(self.depth_scale) or self.depth_scale <= 0:
+            raise ValueError("Depth scale must be finite and positive")
         encoded = self._encode_frame(rgb_frame)
         raw = self._query_vlm(encoded)
         if raw is None:
@@ -113,16 +119,23 @@ class VLMNavigationPlanner:
 
         if goal.pixel_hint is not None:
             u, v = goal.pixel_hint
-            if not (0 <= u < rgb_frame.shape[1] and 0 <= v < rgb_frame.shape[0]):
-                logger.warning("C11 rejected out-of-frame VLM pixel")
+            sent_w, sent_h = self.cfg.image_resize
+            if not (0 <= u < sent_w and 0 <= v < sent_h):
+                logger.warning("C11 rejected pixel outside transmitted image")
                 return None
+            # Pixel centers in the transmitted image map to the native RGB/depth grid.
+            h, w = rgb_frame.shape[:2]
+            goal.pixel_hint = (
+                min(w - 1, (2*u + 1)*w // (2*sent_w)),
+                min(h - 1, (2*v + 1)*h // (2*sent_h)),
+            )
         if depth_frame is not None and goal.pixel_hint is not None:
             goal.metric_waypoint = self._pixel_to_metric(
                 goal.pixel_hint, depth_frame, current_pose
             )
             if goal.metric_waypoint is None:
                 return None
-        from vlm_goal_validator import GoalDecision, validate_vlm_goal
+        from dynnav.researcher.vlm_goal_validator import GoalDecision, validate_vlm_goal
         report = validate_vlm_goal(
             description=goal.description, region_label=goal.region_label,
             confidence=goal.confidence, pixel_hint=goal.pixel_hint,
@@ -162,6 +175,9 @@ class VLMNavigationPlanner:
         try:
             from PIL import Image
             import io
+            if (len(self.cfg.image_resize) != 2 or
+                    any(type(x) is not int or x <= 0 for x in self.cfg.image_resize)):
+                raise ValueError("Transmitted image dimensions must be positive integers")
             img = Image.fromarray(frame).resize(self.cfg.image_resize)
             buf = io.BytesIO()
             img.save(buf, format="JPEG", quality=85)
@@ -176,18 +192,25 @@ class VLMNavigationPlanner:
         # Ollama /api/chat accepts separate image list; OpenAI-compatible
         # /chat/completions requires multimodal image_url content parts.
         is_openai_style = "/chat/completions" in self.cfg.api_endpoint
+        sent_w, sent_h = self.cfg.image_resize
+        prompt = (
+            self.cfg.prompt_template +
+            f" Pixel coordinates must be integer indices in the transmitted "
+            f"{sent_w} by {sent_h} image, origin top-left, "
+            f"0 <= pixel_u < {sent_w}, 0 <= pixel_v < {sent_h}."
+        )
         messages = [{"role": "system", "content": self.cfg.system_prompt}]
         if is_openai_style:
             messages.append({
                 "role": "user",
                 "content": [
-                    {"type": "text", "text": self.cfg.prompt_template},
+                    {"type": "text", "text": prompt},
                     {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64,"+encoded_image}},
                 ],
             })
         else:
             messages.append({
-                "role": "user", "content": self.cfg.prompt_template,
+                "role": "user", "content": prompt,
                 "images": [encoded_image],
             })
         data = json.dumps({
@@ -215,20 +238,31 @@ class VLMNavigationPlanner:
                         return result["message"]["content"]
                     if "choices" in result:
                         return result["choices"][0]["message"]["content"]
-            except (urllib.error.URLError, TimeoutError) as e:
+            except (urllib.error.URLError, TimeoutError, ValueError, KeyError,
+                    TypeError, IndexError, AttributeError) as e:
                 logger.warning("VLM attempt %d failed: %s", attempt + 1, e)
 
         return None
 
     def _parse_response(self, raw: str) -> Optional[SemanticGoal]:
         """Parse JSON from the VLM response."""
+        if not isinstance(raw, str):
+            logger.warning("C11 rejected non-text VLM response")
+            return None
         try:
             # Strip markdown fences if present
             text = raw.strip()
             match = re.fullmatch(r"```(?:json)?\s*([\s\S]*?)\s*```", text, flags=re.IGNORECASE)
             if match:
                 text = match.group(1)
-            data = json.loads(text)
+            def unique_object(pairs):
+                result = {}
+                for key, value in pairs:
+                    if key in result:
+                        raise ValueError("Duplicate JSON field")
+                    result[key] = value
+                return result
+            data = json.loads(text, object_pairs_hook=unique_object)
             if not isinstance(data, dict):
                 raise ValueError("VLM response must be JSON object")
             if not isinstance(data.get("goal"), str) or not data["goal"].strip():
