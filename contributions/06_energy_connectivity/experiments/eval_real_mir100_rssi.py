@@ -124,12 +124,13 @@ def main():
         )
     result = {radio: evaluate(data[(radio, "train")], data[(radio, "test")])
               for radio in ("BLE", "WiFi")}
+    # Never publish a successful replay flag before numerical verification.
+    assert_match(result, ref["results"])
     report = {**ref, "results": result, "independent_python_replay": True}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     encoded = json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n"
     args.output.write_text(encoded, encoding="utf-8")
     print(encoded)
-    assert_match(result, ref["results"])
 
 
 if __name__ == "__main__":
