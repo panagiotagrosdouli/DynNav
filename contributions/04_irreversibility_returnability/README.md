@@ -1,5 +1,18 @@
 # Irreversibility, Returnability, and Recoverability
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Assess reachability to a reference base under changing observed topology.
+
+**Evidence status:** Verified offline: 934 scans, 76,025 beams; 245 prior-free cells later labeled occupied, 2,563 unknown/ambiguous. Independent pinned-source rerun reproduced the exact archive SHA-256; PR #287 merged. Not action-triggered causality or physical return. · [CI run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/48431360452) · [Evidence](../../evidence/c04_real_recorded_changes_2026-12-10.json)
+
+**Next scientific gate:** Compare verified recorded changes, independent map truth and controlled physical interventions; measure actual return success.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/DynNav-Contribution%2004-6f42c1)](.)
 [![Topic](https://img.shields.io/badge/Topic-Recoverability--Aware%20Planning-0366d6)](.)
 [![Status](https://img.shields.io/badge/Status-Research%20Prototype-2ea44f)](.)

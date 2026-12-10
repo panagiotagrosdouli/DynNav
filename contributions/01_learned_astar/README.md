@@ -1,5 +1,18 @@
 # Learned Heuristics for A* Search
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Compare neural cost-to-go with Manhattan A* and Dijkstra.
+
+**Evidence status:** Verified offline: 36 generated-query method rows on the official real LILocBench map; checkpoint loaded; no learned efficiency advantage. Recorded Dingo ROS replay is separate. · [CI run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/48428153192) · [Evidence](../../evidence/c01_real_map_verified_2026-12-10.json)
+
+**Next scientific gate:** Train on independently sourced real maps; evaluate disjoint sites, cost optimality, expansions and latency.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/DynNav-Contribution%2001-6f42c1)](.)
 [![Topic](https://img.shields.io/badge/Topic-Learning--Augmented%20Planning-0366d6)](.)
 [![Status](https://img.shields.io/badge/Status-Research%20Prototype-2ea44f)](.)

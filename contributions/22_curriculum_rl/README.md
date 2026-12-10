@@ -1,5 +1,18 @@
 # Contribution 22 — Curriculum RL Training and Strategy Evaluation
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Compare adaptive and fixed curricula at matched budgets.
+
+**Evidence status:** Merged #282: 24,576 synthetic environment steps, 0/48 held-out successes; no curriculum advantage. · [CI run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/48426733884)
+
+**Next scientific gate:** Acquire real trajectories and task difficulty labels; compare matched training budgets and disjoint recordings.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-22-purple)](.) [![Type](https://img.shields.io/badge/Type-Reinforcement%20Learning-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 
 ## Plain-language summary
