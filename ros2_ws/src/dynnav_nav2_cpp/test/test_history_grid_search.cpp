@@ -346,4 +346,38 @@ TEST(HistoryGridSearch, AnyEdgeInTriggerGateActivatesSameHazard)
   EXPECT_EQ(middle_gate.final_active_mask, 1U);
 }
 
+TEST(HistoryGridSearch, SharedMultiCellFootprintRemainsOneLatentEvent)
+{
+  const std::vector<std::uint8_t> costs(6U, 0U);
+  HistoryHazard first{0U, 1U, 2U, 0.5};
+  first.closure_indices = {2U, 3U};
+  HistoryHazard second{4U, 5U, 3U, 0.5};
+  second.closure_indices = {3U, 2U};
+  const std::vector<HistoryHazard> hazards{first, second};
+  HistorySearchConfig config;
+  EXPECT_NEAR(exactHistoryReturnProbability(6U, 1U, costs, 5U, {0U}, hazards, 3U, config),
+    0.5, 1.0e-12);
+  config.robust_pairwise_dependence = true;
+  EXPECT_NEAR(robustPairwiseHistoryReturnProbability(6U, 1U, costs, 5U, {0U}, hazards, 3U, config),
+    0.5, 1.0e-12);
+  config.pairwise_joint_upper = 0.4;
+  EXPECT_THROW(robustPairwiseHistoryReturnProbability(6U, 1U, costs, 5U, {0U}, hazards, 3U, config),
+    std::invalid_argument);
+}
+
+TEST(HistoryGridSearch, JointLawWithAmbiguityOrMultiCellFootprintIsRejected)
+{
+  const std::vector<std::uint8_t> costs(4U, 0U);
+  HistoryHazard hazard{0U, 1U, 2U, 0.5};
+  HistorySearchConfig config;
+  config.joint_outcomes = {{{}, 0.5}, {{2U}, 0.5}};
+  config.robust_pairwise_dependence = true;
+  EXPECT_THROW(exactHistoryReturnProbability(4U, 1U, costs, 3U, {0U}, {hazard}, 1U, config),
+    std::invalid_argument);
+  config.robust_pairwise_dependence = false;
+  hazard.closure_indices = {2U, 3U};
+  EXPECT_THROW(exactHistoryReturnProbability(4U, 1U, costs, 3U, {0U}, {hazard}, 1U, config),
+    std::invalid_argument);
+}
+
 }  // namespace
