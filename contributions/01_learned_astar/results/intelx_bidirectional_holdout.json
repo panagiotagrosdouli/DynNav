@@ -1,0 +1,1879 @@
+{
+  "source_dimensions": [
+    3159,
+    2765
+  ],
+  "grid_dimensions": [
+    631,
+    553
+  ],
+  "stride": 5,
+  "component_sizes": [
+    30032,
+    22299
+  ],
+  "guard_cells": 4,
+  "folds": [
+    {
+      "train_side": "left",
+      "test_side": "right",
+      "seed": 90210,
+      "training_rows": 1536,
+      "test_goals": 16,
+      "weights": [
+        0.0054550308448002224,
+        -0.0138021075995402,
+        0.033996725666695544,
+        0.010385508969696484,
+        0.029391314950348704
+      ],
+      "queries": 64,
+      "mean_expansions": {
+        "fifo": 4025.234375,
+        "manhattan": 2866.828125,
+        "learned": 2905.671875
+      },
+      "learned_vs_manhattan_pct": 1.3549382211394345,
+      "wins": 33,
+      "losses": 9,
+      "ties": 22,
+      "all_optimal": true,
+      "trials": [
+        {
+          "start": [
+            386,
+            89
+          ],
+          "goal": [
+            343,
+            306
+          ],
+          "cost": 384,
+          "fifo": 6686,
+          "manhattan": 6063,
+          "learned": 6042
+        },
+        {
+          "start": [
+            323,
+            95
+          ],
+          "goal": [
+            343,
+            306
+          ],
+          "cost": 441,
+          "fifo": 6665,
+          "manhattan": 6043,
+          "learned": 6022
+        },
+        {
+          "start": [
+            519,
+            309
+          ],
+          "goal": [
+            343,
+            306
+          ],
+          "cost": 229,
+          "fifo": 2694,
+          "manhattan": 1040,
+          "learned": 969
+        },
+        {
+          "start": [
+            361,
+            100
+          ],
+          "goal": [
+            343,
+            306
+          ],
+          "cost": 398,
+          "fifo": 6621,
+          "manhattan": 5998,
+          "learned": 5977
+        },
+        {
+          "start": [
+            503,
+            93
+          ],
+          "goal": [
+            333,
+            115
+          ],
+          "cost": 192,
+          "fifo": 2265,
+          "manhattan": 193,
+          "learned": 875
+        },
+        {
+          "start": [
+            435,
+            327
+          ],
+          "goal": [
+            333,
+            115
+          ],
+          "cost": 370,
+          "fifo": 6410,
+          "manhattan": 6008,
+          "learned": 6008
+        },
+        {
+          "start": [
+            357,
+            310
+          ],
+          "goal": [
+            333,
+            115
+          ],
+          "cost": 423,
+          "fifo": 6719,
+          "manhattan": 6321,
+          "learned": 6321
+        },
+        {
+          "start": [
+            408,
+            514
+          ],
+          "goal": [
+            333,
+            115
+          ],
+          "cost": 632,
+          "fifo": 11408,
+          "manhattan": 11013,
+          "learned": 11013
+        },
+        {
+          "start": [
+            449,
+            483
+          ],
+          "goal": [
+            444,
+            89
+          ],
+          "cost": 475,
+          "fifo": 4732,
+          "manhattan": 3204,
+          "learned": 3189
+        },
+        {
+          "start": [
+            352,
+            406
+          ],
+          "goal": [
+            444,
+            89
+          ],
+          "cost": 409,
+          "fifo": 4246,
+          "manhattan": 833,
+          "learned": 788
+        },
+        {
+          "start": [
+            520,
+            339
+          ],
+          "goal": [
+            444,
+            89
+          ],
+          "cost": 352,
+          "fifo": 4773,
+          "manhattan": 3550,
+          "learned": 3550
+        },
+        {
+          "start": [
+            546,
+            101
+          ],
+          "goal": [
+            444,
+            89
+          ],
+          "cost": 114,
+          "fifo": 1066,
+          "manhattan": 130,
+          "learned": 115
+        },
+        {
+          "start": [
+            339,
+            117
+          ],
+          "goal": [
+            399,
+            333
+          ],
+          "cost": 370,
+          "fifo": 5151,
+          "manhattan": 3616,
+          "learned": 3578
+        },
+        {
+          "start": [
+            381,
+            507
+          ],
+          "goal": [
+            399,
+            333
+          ],
+          "cost": 252,
+          "fifo": 2086,
+          "manhattan": 860,
+          "learned": 865
+        },
+        {
+          "start": [
+            527,
+            95
+          ],
+          "goal": [
+            399,
+            333
+          ],
+          "cost": 366,
+          "fifo": 3599,
+          "manhattan": 934,
+          "learned": 829
+        },
+        {
+          "start": [
+            351,
+            403
+          ],
+          "goal": [
+            399,
+            333
+          ],
+          "cost": 118,
+          "fifo": 846,
+          "manhattan": 119,
+          "learned": 119
+        },
+        {
+          "start": [
+            423,
+            516
+          ],
+          "goal": [
+            462,
+            372
+          ],
+          "cost": 183,
+          "fifo": 1611,
+          "manhattan": 209,
+          "learned": 184
+        },
+        {
+          "start": [
+            508,
+            523
+          ],
+          "goal": [
+            462,
+            372
+          ],
+          "cost": 213,
+          "fifo": 1409,
+          "manhattan": 692,
+          "learned": 692
+        },
+        {
+          "start": [
+            455,
+            479
+          ],
+          "goal": [
+            462,
+            372
+          ],
+          "cost": 114,
+          "fifo": 696,
+          "manhattan": 115,
+          "learned": 115
+        },
+        {
+          "start": [
+            353,
+            417
+          ],
+          "goal": [
+            462,
+            372
+          ],
+          "cost": 228,
+          "fifo": 1826,
+          "manhattan": 1340,
+          "learned": 1374
+        },
+        {
+          "start": [
+            556,
+            488
+          ],
+          "goal": [
+            430,
+            125
+          ],
+          "cost": 535,
+          "fifo": 7476,
+          "manhattan": 6451,
+          "learned": 6447
+        },
+        {
+          "start": [
+            544,
+            341
+          ],
+          "goal": [
+            430,
+            125
+          ],
+          "cost": 358,
+          "fifo": 5623,
+          "manhattan": 4595,
+          "learned": 4591
+        },
+        {
+          "start": [
+            436,
+            329
+          ],
+          "goal": [
+            430,
+            125
+          ],
+          "cost": 238,
+          "fifo": 1562,
+          "manhattan": 547,
+          "learned": 543
+        },
+        {
+          "start": [
+            356,
+            92
+          ],
+          "goal": [
+            430,
+            125
+          ],
+          "cost": 107,
+          "fifo": 1142,
+          "manhattan": 108,
+          "learned": 340
+        },
+        {
+          "start": [
+            339,
+            125
+          ],
+          "goal": [
+            516,
+            97
+          ],
+          "cost": 205,
+          "fifo": 853,
+          "manhattan": 206,
+          "learned": 206
+        },
+        {
+          "start": [
+            470,
+            93
+          ],
+          "goal": [
+            516,
+            97
+          ],
+          "cost": 50,
+          "fifo": 234,
+          "manhattan": 51,
+          "learned": 51
+        },
+        {
+          "start": [
+            453,
+            506
+          ],
+          "goal": [
+            516,
+            97
+          ],
+          "cost": 506,
+          "fifo": 5956,
+          "manhattan": 5617,
+          "learned": 5622
+        },
+        {
+          "start": [
+            397,
+            87
+          ],
+          "goal": [
+            516,
+            97
+          ],
+          "cost": 129,
+          "fifo": 842,
+          "manhattan": 130,
+          "learned": 130
+        },
+        {
+          "start": [
+            454,
+            432
+          ],
+          "goal": [
+            326,
+            287
+          ],
+          "cost": 283,
+          "fifo": 3490,
+          "manhattan": 900,
+          "learned": 800
+        },
+        {
+          "start": [
+            411,
+            333
+          ],
+          "goal": [
+            326,
+            287
+          ],
+          "cost": 131,
+          "fifo": 1992,
+          "manhattan": 295,
+          "learned": 271
+        },
+        {
+          "start": [
+            440,
+            94
+          ],
+          "goal": [
+            326,
+            287
+          ],
+          "cost": 383,
+          "fifo": 7638,
+          "manhattan": 6482,
+          "learned": 6458
+        },
+        {
+          "start": [
+            425,
+            510
+          ],
+          "goal": [
+            326,
+            287
+          ],
+          "cost": 334,
+          "fifo": 2978,
+          "manhattan": 1977,
+          "learned": 1974
+        },
+        {
+          "start": [
+            362,
+            507
+          ],
+          "goal": [
+            555,
+            462
+          ],
+          "cost": 264,
+          "fifo": 2555,
+          "manhattan": 2171,
+          "learned": 2171
+        },
+        {
+          "start": [
+            499,
+            345
+          ],
+          "goal": [
+            555,
+            462
+          ],
+          "cost": 193,
+          "fifo": 1627,
+          "manhattan": 1033,
+          "learned": 1032
+        },
+        {
+          "start": [
+            350,
+            452
+          ],
+          "goal": [
+            555,
+            462
+          ],
+          "cost": 331,
+          "fifo": 3511,
+          "manhattan": 3172,
+          "learned": 3172
+        },
+        {
+          "start": [
+            426,
+            334
+          ],
+          "goal": [
+            555,
+            462
+          ],
+          "cost": 277,
+          "fifo": 4349,
+          "manhattan": 3755,
+          "learned": 3754
+        },
+        {
+          "start": [
+            565,
+            419
+          ],
+          "goal": [
+            458,
+            517
+          ],
+          "cost": 211,
+          "fifo": 1339,
+          "manhattan": 1121,
+          "learned": 1121
+        },
+        {
+          "start": [
+            423,
+            217
+          ],
+          "goal": [
+            458,
+            517
+          ],
+          "cost": 359,
+          "fifo": 3037,
+          "manhattan": 2754,
+          "learned": 2754
+        },
+        {
+          "start": [
+            555,
+            519
+          ],
+          "goal": [
+            458,
+            517
+          ],
+          "cost": 101,
+          "fifo": 335,
+          "manhattan": 121,
+          "learned": 121
+        },
+        {
+          "start": [
+            335,
+            96
+          ],
+          "goal": [
+            458,
+            517
+          ],
+          "cost": 580,
+          "fifo": 7830,
+          "manhattan": 7492,
+          "learned": 7492
+        },
+        {
+          "start": [
+            518,
+            522
+          ],
+          "goal": [
+            430,
+            106
+          ],
+          "cost": 542,
+          "fifo": 4933,
+          "manhattan": 3883,
+          "learned": 3879
+        },
+        {
+          "start": [
+            535,
+            520
+          ],
+          "goal": [
+            430,
+            106
+          ],
+          "cost": 557,
+          "fifo": 5303,
+          "manhattan": 4191,
+          "learned": 4187
+        },
+        {
+          "start": [
+            335,
+            88
+          ],
+          "goal": [
+            430,
+            106
+          ],
+          "cost": 113,
+          "fifo": 1577,
+          "manhattan": 114,
+          "learned": 341
+        },
+        {
+          "start": [
+            555,
+            509
+          ],
+          "goal": [
+            430,
+            106
+          ],
+          "cost": 576,
+          "fifo": 10874,
+          "manhattan": 9825,
+          "learned": 9821
+        },
+        {
+          "start": [
+            561,
+            98
+          ],
+          "goal": [
+            326,
+            295
+          ],
+          "cost": 492,
+          "fifo": 11247,
+          "manhattan": 10147,
+          "learned": 10123
+        },
+        {
+          "start": [
+            513,
+            351
+          ],
+          "goal": [
+            326,
+            295
+          ],
+          "cost": 243,
+          "fifo": 3763,
+          "manhattan": 623,
+          "learned": 486
+        },
+        {
+          "start": [
+            318,
+            89
+          ],
+          "goal": [
+            326,
+            295
+          ],
+          "cost": 480,
+          "fifo": 7314,
+          "manhattan": 6228,
+          "learned": 6204
+        },
+        {
+          "start": [
+            416,
+            260
+          ],
+          "goal": [
+            326,
+            295
+          ],
+          "cost": 185,
+          "fifo": 2172,
+          "manhattan": 1090,
+          "learned": 1066
+        },
+        {
+          "start": [
+            535,
+            341
+          ],
+          "goal": [
+            549,
+            505
+          ],
+          "cost": 210,
+          "fifo": 1701,
+          "manhattan": 785,
+          "learned": 784
+        },
+        {
+          "start": [
+            500,
+            99
+          ],
+          "goal": [
+            549,
+            505
+          ],
+          "cost": 505,
+          "fifo": 5687,
+          "manhattan": 4772,
+          "learned": 4771
+        },
+        {
+          "start": [
+            355,
+            367
+          ],
+          "goal": [
+            549,
+            505
+          ],
+          "cost": 370,
+          "fifo": 3258,
+          "manhattan": 3155,
+          "learned": 3155
+        },
+        {
+          "start": [
+            429,
+            146
+          ],
+          "goal": [
+            549,
+            505
+          ],
+          "cost": 537,
+          "fifo": 7892,
+          "manhattan": 6965,
+          "learned": 6964
+        },
+        {
+          "start": [
+            489,
+            520
+          ],
+          "goal": [
+            323,
+            318
+          ],
+          "cost": 378,
+          "fifo": 5691,
+          "manhattan": 3743,
+          "learned": 3720
+        },
+        {
+          "start": [
+            521,
+            264
+          ],
+          "goal": [
+            323,
+            318
+          ],
+          "cost": 284,
+          "fifo": 2816,
+          "manhattan": 1255,
+          "learned": 1225
+        },
+        {
+          "start": [
+            346,
+            494
+          ],
+          "goal": [
+            323,
+            318
+          ],
+          "cost": 221,
+          "fifo": 1683,
+          "manhattan": 1194,
+          "learned": 1194
+        },
+        {
+          "start": [
+            338,
+            119
+          ],
+          "goal": [
+            323,
+            318
+          ],
+          "cost": 448,
+          "fifo": 6230,
+          "manhattan": 5732,
+          "learned": 5728
+        },
+        {
+          "start": [
+            569,
+            383
+          ],
+          "goal": [
+            547,
+            108
+          ],
+          "cost": 343,
+          "fifo": 2687,
+          "manhattan": 1530,
+          "learned": 1530
+        },
+        {
+          "start": [
+            527,
+            231
+          ],
+          "goal": [
+            547,
+            108
+          ],
+          "cost": 143,
+          "fifo": 1069,
+          "manhattan": 144,
+          "learned": 144
+        },
+        {
+          "start": [
+            507,
+            338
+          ],
+          "goal": [
+            547,
+            108
+          ],
+          "cost": 270,
+          "fifo": 2615,
+          "manhattan": 271,
+          "learned": 271
+        },
+        {
+          "start": [
+            327,
+            294
+          ],
+          "goal": [
+            547,
+            108
+          ],
+          "cost": 486,
+          "fifo": 7837,
+          "manhattan": 5460,
+          "learned": 5460
+        },
+        {
+          "start": [
+            402,
+            94
+          ],
+          "goal": [
+            361,
+            387
+          ],
+          "cost": 388,
+          "fifo": 5366,
+          "manhattan": 3089,
+          "learned": 3166
+        },
+        {
+          "start": [
+            438,
+            96
+          ],
+          "goal": [
+            361,
+            387
+          ],
+          "cost": 368,
+          "fifo": 4033,
+          "manhattan": 1373,
+          "learned": 486
+        },
+        {
+          "start": [
+            519,
+            300
+          ],
+          "goal": [
+            361,
+            387
+          ],
+          "cost": 245,
+          "fifo": 2278,
+          "manhattan": 256,
+          "learned": 1732
+        },
+        {
+          "start": [
+            533,
+            177
+          ],
+          "goal": [
+            361,
+            387
+          ],
+          "cost": 382,
+          "fifo": 3711,
+          "manhattan": 393,
+          "learned": 1851
+        }
+      ]
+    },
+    {
+      "train_side": "right",
+      "test_side": "left",
+      "seed": 90211,
+      "training_rows": 1536,
+      "test_goals": 16,
+      "weights": [
+        0.023391007995594258,
+        -0.17026627793622492,
+        0.19711626548782088,
+        0.0025160486250968015,
+        0.06576580498039876
+      ],
+      "queries": 64,
+      "mean_expansions": {
+        "fifo": 4021.484375,
+        "manhattan": 2761.25,
+        "learned": 2790.765625
+      },
+      "learned_vs_manhattan_pct": 1.068922589406962,
+      "wins": 19,
+      "losses": 16,
+      "ties": 29,
+      "all_optimal": true,
+      "trials": [
+        {
+          "start": [
+            65,
+            403
+          ],
+          "goal": [
+            268,
+            102
+          ],
+          "cost": 514,
+          "fifo": 12167,
+          "manhattan": 11859,
+          "learned": 11867
+        },
+        {
+          "start": [
+            64,
+            177
+          ],
+          "goal": [
+            268,
+            102
+          ],
+          "cost": 307,
+          "fifo": 2412,
+          "manhattan": 1267,
+          "learned": 1416
+        },
+        {
+          "start": [
+            95,
+            486
+          ],
+          "goal": [
+            268,
+            102
+          ],
+          "cost": 599,
+          "fifo": 10799,
+          "manhattan": 10417,
+          "learned": 10425
+        },
+        {
+          "start": [
+            164,
+            292
+          ],
+          "goal": [
+            268,
+            102
+          ],
+          "cost": 312,
+          "fifo": 2500,
+          "manhattan": 2114,
+          "learned": 2186
+        },
+        {
+          "start": [
+            70,
+            378
+          ],
+          "goal": [
+            69,
+            95
+          ],
+          "cost": 284,
+          "fifo": 296,
+          "manhattan": 285,
+          "learned": 285
+        },
+        {
+          "start": [
+            64,
+            348
+          ],
+          "goal": [
+            69,
+            95
+          ],
+          "cost": 258,
+          "fifo": 1514,
+          "manhattan": 259,
+          "learned": 259
+        },
+        {
+          "start": [
+            221,
+            184
+          ],
+          "goal": [
+            69,
+            95
+          ],
+          "cost": 261,
+          "fifo": 1681,
+          "manhattan": 1415,
+          "learned": 1420
+        },
+        {
+          "start": [
+            177,
+            68
+          ],
+          "goal": [
+            69,
+            95
+          ],
+          "cost": 135,
+          "fifo": 2252,
+          "manhattan": 138,
+          "learned": 313
+        },
+        {
+          "start": [
+            305,
+            124
+          ],
+          "goal": [
+            246,
+            71
+          ],
+          "cost": 112,
+          "fifo": 1744,
+          "manhattan": 131,
+          "learned": 130
+        },
+        {
+          "start": [
+            122,
+            71
+          ],
+          "goal": [
+            246,
+            71
+          ],
+          "cost": 126,
+          "fifo": 289,
+          "manhattan": 128,
+          "learned": 127
+        },
+        {
+          "start": [
+            277,
+            298
+          ],
+          "goal": [
+            246,
+            71
+          ],
+          "cost": 318,
+          "fifo": 4551,
+          "manhattan": 2879,
+          "learned": 2879
+        },
+        {
+          "start": [
+            225,
+            231
+          ],
+          "goal": [
+            246,
+            71
+          ],
+          "cost": 181,
+          "fifo": 1458,
+          "manhattan": 182,
+          "learned": 182
+        },
+        {
+          "start": [
+            154,
+            307
+          ],
+          "goal": [
+            107,
+            483
+          ],
+          "cost": 299,
+          "fifo": 7797,
+          "manhattan": 6793,
+          "learned": 6781
+        },
+        {
+          "start": [
+            106,
+            327
+          ],
+          "goal": [
+            107,
+            483
+          ],
+          "cost": 241,
+          "fifo": 3724,
+          "manhattan": 2765,
+          "learned": 2719
+        },
+        {
+          "start": [
+            188,
+            306
+          ],
+          "goal": [
+            107,
+            483
+          ],
+          "cost": 320,
+          "fifo": 7382,
+          "manhattan": 7225,
+          "learned": 7225
+        },
+        {
+          "start": [
+            289,
+            323
+          ],
+          "goal": [
+            107,
+            483
+          ],
+          "cost": 406,
+          "fifo": 9880,
+          "manhattan": 9666,
+          "learned": 9666
+        },
+        {
+          "start": [
+            173,
+            502
+          ],
+          "goal": [
+            73,
+            88
+          ],
+          "cost": 520,
+          "fifo": 7258,
+          "manhattan": 6434,
+          "learned": 6465
+        },
+        {
+          "start": [
+            94,
+            464
+          ],
+          "goal": [
+            73,
+            88
+          ],
+          "cost": 405,
+          "fifo": 1375,
+          "manhattan": 672,
+          "learned": 672
+        },
+        {
+          "start": [
+            177,
+            321
+          ],
+          "goal": [
+            73,
+            88
+          ],
+          "cost": 341,
+          "fifo": 3901,
+          "manhattan": 3464,
+          "learned": 3464
+        },
+        {
+          "start": [
+            223,
+            149
+          ],
+          "goal": [
+            73,
+            88
+          ],
+          "cost": 213,
+          "fifo": 742,
+          "manhattan": 221,
+          "learned": 221
+        },
+        {
+          "start": [
+            219,
+            254
+          ],
+          "goal": [
+            250,
+            52
+          ],
+          "cost": 233,
+          "fifo": 2654,
+          "manhattan": 338,
+          "learned": 338
+        },
+        {
+          "start": [
+            170,
+            464
+          ],
+          "goal": [
+            250,
+            52
+          ],
+          "cost": 492,
+          "fifo": 8752,
+          "manhattan": 853,
+          "learned": 853
+        },
+        {
+          "start": [
+            186,
+            49
+          ],
+          "goal": [
+            250,
+            52
+          ],
+          "cost": 111,
+          "fifo": 1299,
+          "manhattan": 760,
+          "learned": 763
+        },
+        {
+          "start": [
+            152,
+            77
+          ],
+          "goal": [
+            250,
+            52
+          ],
+          "cost": 123,
+          "fifo": 1752,
+          "manhattan": 737,
+          "learned": 737
+        },
+        {
+          "start": [
+            105,
+            465
+          ],
+          "goal": [
+            217,
+            245
+          ],
+          "cost": 404,
+          "fifo": 5280,
+          "manhattan": 2809,
+          "learned": 2809
+        },
+        {
+          "start": [
+            69,
+            145
+          ],
+          "goal": [
+            217,
+            245
+          ],
+          "cost": 372,
+          "fifo": 6170,
+          "manhattan": 5914,
+          "learned": 5872
+        },
+        {
+          "start": [
+            175,
+            378
+          ],
+          "goal": [
+            217,
+            245
+          ],
+          "cost": 175,
+          "fifo": 1242,
+          "manhattan": 314,
+          "learned": 314
+        },
+        {
+          "start": [
+            70,
+            197
+          ],
+          "goal": [
+            217,
+            245
+          ],
+          "cost": 319,
+          "fifo": 2996,
+          "manhattan": 2844,
+          "learned": 2853
+        },
+        {
+          "start": [
+            224,
+            205
+          ],
+          "goal": [
+            292,
+            317
+          ],
+          "cost": 184,
+          "fifo": 1430,
+          "manhattan": 418,
+          "learned": 418
+        },
+        {
+          "start": [
+            247,
+            82
+          ],
+          "goal": [
+            292,
+            317
+          ],
+          "cost": 330,
+          "fifo": 5549,
+          "manhattan": 4433,
+          "learned": 4433
+        },
+        {
+          "start": [
+            115,
+            331
+          ],
+          "goal": [
+            292,
+            317
+          ],
+          "cost": 191,
+          "fifo": 1349,
+          "manhattan": 192,
+          "learned": 192
+        },
+        {
+          "start": [
+            183,
+            85
+          ],
+          "goal": [
+            292,
+            317
+          ],
+          "cost": 345,
+          "fifo": 4354,
+          "manhattan": 3097,
+          "learned": 3097
+        },
+        {
+          "start": [
+            175,
+            45
+          ],
+          "goal": [
+            259,
+            99
+          ],
+          "cost": 138,
+          "fifo": 2481,
+          "manhattan": 186,
+          "learned": 218
+        },
+        {
+          "start": [
+            179,
+            119
+          ],
+          "goal": [
+            259,
+            99
+          ],
+          "cost": 112,
+          "fifo": 587,
+          "manhattan": 311,
+          "learned": 341
+        },
+        {
+          "start": [
+            302,
+            291
+          ],
+          "goal": [
+            259,
+            99
+          ],
+          "cost": 339,
+          "fifo": 5137,
+          "manhattan": 4922,
+          "learned": 4922
+        },
+        {
+          "start": [
+            156,
+            306
+          ],
+          "goal": [
+            259,
+            99
+          ],
+          "cost": 316,
+          "fifo": 5008,
+          "manhattan": 4774,
+          "learned": 4774
+        },
+        {
+          "start": [
+            274,
+            79
+          ],
+          "goal": [
+            251,
+            320
+          ],
+          "cost": 322,
+          "fifo": 4761,
+          "manhattan": 4050,
+          "learned": 4050
+        },
+        {
+          "start": [
+            65,
+            226
+          ],
+          "goal": [
+            251,
+            320
+          ],
+          "cost": 280,
+          "fifo": 3117,
+          "manhattan": 293,
+          "learned": 286
+        },
+        {
+          "start": [
+            253,
+            286
+          ],
+          "goal": [
+            251,
+            320
+          ],
+          "cost": 36,
+          "fifo": 105,
+          "manhattan": 37,
+          "learned": 37
+        },
+        {
+          "start": [
+            226,
+            115
+          ],
+          "goal": [
+            251,
+            320
+          ],
+          "cost": 238,
+          "fifo": 1825,
+          "manhattan": 1187,
+          "learned": 1187
+        },
+        {
+          "start": [
+            269,
+            284
+          ],
+          "goal": [
+            68,
+            391
+          ],
+          "cost": 308,
+          "fifo": 6186,
+          "manhattan": 389,
+          "learned": 2415
+        },
+        {
+          "start": [
+            199,
+            313
+          ],
+          "goal": [
+            68,
+            391
+          ],
+          "cost": 209,
+          "fifo": 3480,
+          "manhattan": 210,
+          "learned": 2232
+        },
+        {
+          "start": [
+            170,
+            468
+          ],
+          "goal": [
+            68,
+            391
+          ],
+          "cost": 227,
+          "fifo": 2080,
+          "manhattan": 1383,
+          "learned": 1383
+        },
+        {
+          "start": [
+            273,
+            291
+          ],
+          "goal": [
+            68,
+            391
+          ],
+          "cost": 305,
+          "fifo": 6125,
+          "manhattan": 317,
+          "learned": 2412
+        },
+        {
+          "start": [
+            144,
+            317
+          ],
+          "goal": [
+            100,
+            485
+          ],
+          "cost": 274,
+          "fifo": 5594,
+          "manhattan": 4636,
+          "learned": 4629
+        },
+        {
+          "start": [
+            192,
+            75
+          ],
+          "goal": [
+            100,
+            485
+          ],
+          "cost": 546,
+          "fifo": 11937,
+          "manhattan": 11787,
+          "learned": 11787
+        },
+        {
+          "start": [
+            67,
+            317
+          ],
+          "goal": [
+            100,
+            485
+          ],
+          "cost": 201,
+          "fifo": 1558,
+          "manhattan": 415,
+          "learned": 202
+        },
+        {
+          "start": [
+            225,
+            169
+          ],
+          "goal": [
+            100,
+            485
+          ],
+          "cost": 485,
+          "fifo": 9214,
+          "manhattan": 9105,
+          "learned": 9105
+        },
+        {
+          "start": [
+            268,
+            320
+          ],
+          "goal": [
+            150,
+            498
+          ],
+          "cost": 296,
+          "fifo": 2341,
+          "manhattan": 643,
+          "learned": 460
+        },
+        {
+          "start": [
+            311,
+            308
+          ],
+          "goal": [
+            150,
+            498
+          ],
+          "cost": 351,
+          "fifo": 4390,
+          "manhattan": 898,
+          "learned": 764
+        },
+        {
+          "start": [
+            232,
+            302
+          ],
+          "goal": [
+            150,
+            498
+          ],
+          "cost": 278,
+          "fifo": 3276,
+          "manhattan": 885,
+          "learned": 322
+        },
+        {
+          "start": [
+            67,
+            414
+          ],
+          "goal": [
+            150,
+            498
+          ],
+          "cost": 167,
+          "fifo": 2234,
+          "manhattan": 1132,
+          "learned": 168
+        },
+        {
+          "start": [
+            176,
+            125
+          ],
+          "goal": [
+            172,
+            341
+          ],
+          "cost": 224,
+          "fifo": 1063,
+          "manhattan": 390,
+          "learned": 367
+        },
+        {
+          "start": [
+            126,
+            350
+          ],
+          "goal": [
+            172,
+            341
+          ],
+          "cost": 93,
+          "fifo": 1298,
+          "manhattan": 1076,
+          "learned": 1082
+        },
+        {
+          "start": [
+            62,
+            488
+          ],
+          "goal": [
+            172,
+            341
+          ],
+          "cost": 265,
+          "fifo": 3625,
+          "manhattan": 3300,
+          "learned": 3300
+        },
+        {
+          "start": [
+            228,
+            202
+          ],
+          "goal": [
+            172,
+            341
+          ],
+          "cost": 195,
+          "fifo": 1977,
+          "manhattan": 199,
+          "learned": 219
+        },
+        {
+          "start": [
+            238,
+            88
+          ],
+          "goal": [
+            83,
+            473
+          ],
+          "cost": 568,
+          "fifo": 15085,
+          "manhattan": 14321,
+          "learned": 14298
+        },
+        {
+          "start": [
+            39,
+            71
+          ],
+          "goal": [
+            83,
+            473
+          ],
+          "cost": 446,
+          "fifo": 3647,
+          "manhattan": 1458,
+          "learned": 449
+        },
+        {
+          "start": [
+            210,
+            85
+          ],
+          "goal": [
+            83,
+            473
+          ],
+          "cost": 543,
+          "fifo": 12502,
+          "manhattan": 11125,
+          "learned": 11102
+        },
+        {
+          "start": [
+            67,
+            179
+          ],
+          "goal": [
+            83,
+            473
+          ],
+          "cost": 310,
+          "fifo": 1608,
+          "manhattan": 756,
+          "learned": 311
+        },
+        {
+          "start": [
+            288,
+            98
+          ],
+          "goal": [
+            167,
+            288
+          ],
+          "cost": 321,
+          "fifo": 4370,
+          "manhattan": 3232,
+          "learned": 2719
+        },
+        {
+          "start": [
+            148,
+            349
+          ],
+          "goal": [
+            167,
+            288
+          ],
+          "cost": 94,
+          "fifo": 755,
+          "manhattan": 274,
+          "learned": 274
+        },
+        {
+          "start": [
+            267,
+            293
+          ],
+          "goal": [
+            167,
+            288
+          ],
+          "cost": 133,
+          "fifo": 1480,
+          "manhattan": 1177,
+          "learned": 1177
+        },
+        {
+          "start": [
+            196,
+            86
+          ],
+          "goal": [
+            167,
+            288
+          ],
+          "cost": 231,
+          "fifo": 1980,
+          "manhattan": 829,
+          "learned": 236
+        }
+      ]
+    }
+  ],
+  "physical_trials": 0,
+  "limitations": [
+    "single site, reverse folds overlap in roles; not independent maps",
+    "generated planning queries and computed BFS targets, not measured robot trajectories",
+    "linear residual tie-break only, not original C01 neural checkpoint",
+    "no timing claim, no physical footprint or collision certification"
+  ],
+  "source": {
+    "repo": "IRVLUTD/IntelX",
+    "path": "data/maps/real/ecss_corridor.pgm",
+    "commit": "a4ea8146328702782362e486c7f528e9c25fd8d7",
+    "git_blob": "805a9ccd53cb18b564509ee41b0320d8b87f9b65",
+    "bytes": 8734652,
+    "repository_license": "MIT; separate map rights not independently confirmed; raw map not redistributed"
+  }
+}
