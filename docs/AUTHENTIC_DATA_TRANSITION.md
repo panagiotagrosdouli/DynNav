@@ -1,5 +1,10 @@
 # Repository-wide authentic-data transition
 
+[Bilingual contribution status / Δίγλωσση κατάσταση C01–C26](AUTHENTIC_CONTRIBUTION_INDEX.md)
+
+The 2026-12-10 audit now documents every contribution's evidence and outstanding data acquisition in both languages; the individual READMEs and website research pages link to this status without changing the registered synthetic smoke evidence level.
+
+
 Policy proposed 2026-12-10. Scientific evaluation and training must use genuine
 recorded observations or newly collected physical measurements wherever data
 are required. Never generate substitute observations when the source is missing.

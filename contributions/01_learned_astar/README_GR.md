@@ -1,5 +1,18 @@
 # Μαθημένες Ευρετικές Συναρτήσεις για Αναζήτηση A*
 
+[English](README.md)
+
+## Πραγματικά δεδομένα — ενημέρωση 10/12/2026
+
+**Στόχος:** Σύγκριση νευρωνικής εκτίμησης υπολειπόμενου κόστους με Manhattan A* και Dijkstra.
+
+**Επαληθευμένη κατάσταση:** Επαληθευμένη offline αξιολόγηση: 36 γραμμές μεθόδων σε παραγόμενα ερωτήματα στον πραγματικό χάρτη LILocBench· φορτώθηκε checkpoint, χωρίς αποδεδειγμένο πλεονέκτημα αποδοτικότητας. Το ROS replay Dingo είναι χωριστός έλεγχος. · [CI run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/48428153192) · [Evidence](../../evidence/c01_real_map_verified_2026-12-10.json)
+
+**Επόμενη επιστημονική εργασία:** Εκπαίδευση σε ανεξάρτητους πραγματικούς χάρτες· αξιολόγηση σε διαφορετικούς χώρους, βέλτιστο κόστος, επεκτάσεις και χρόνο.
+
+Δεν τεκμηριώνεται φυσική εκτέλεση από offline δεδομένα. Τα συνθετικά πειράματα παραμένουν ιστορικοί έλεγχοι λογισμικού, όχι τελικά πραγματικά δεδομένα. [Κεντρικό σχέδιο](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/DynNav-Contribution%2001-6f42c1)](.)
 [![Topic](https://img.shields.io/badge/Topic-Learning--Augmented%20Planning-0366d6)](.)
 [![Status](https://img.shields.io/badge/Status-Research%20Prototype-2ea44f)](.)
