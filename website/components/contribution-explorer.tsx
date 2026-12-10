@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import contributionData from "../data/contributions.json";
+import authenticStatus from "../data/authentic-contributions.json";
 
 type Contribution = (typeof contributionData)[number];
 
@@ -26,7 +27,7 @@ function titleCase(value: string) {
 }
 
 export function ContributionExplorer() {
-  const [view, setView] = useState<(typeof views)[number]["id"]>("first-eleven");
+  const [view, setView] = useState<(typeof views)[number]["id"]>("all");
   const [maturity, setMaturity] = useState("All maturity levels");
   const [category, setCategory] = useState("All topics");
   const [query, setQuery] = useState("");
@@ -53,7 +54,8 @@ export function ContributionExplorer() {
       <div className="section-heading">
         <p className="eyebrow"><span /> Contribution registry</p>
         <h2>From the core idea to all 26 research tracks.</h2>
-        <p>Titles and maturity come from the canonical project registry. Open a research detail page for its hypothesis, experiment contract, limitations, and available repository evidence.</p>
+        <p>Titles and maturity come from the canonical project registry. Open a research detail page for its bilingual authentic-data status, experiment contract, limitations, and available repository evidence.</p>
+        <p><a href={`${repositoryBase}/blob/main/docs/AUTHENTIC_CONTRIBUTION_INDEX.md`}>Authentic-data status / Πραγματικά δεδομένα ↗</a></p>
       </div>
       <div className="explorer-controls" aria-label="Contribution filters">
         <div className="view-tabs" role="group" aria-label="Contribution range">
@@ -105,9 +107,11 @@ export function ContributionExplorer() {
             <p className="contribution-category">{titleCase(item.category)}</p>
             <h3>{item.title}</h3>
             <p className="contribution-summary">{item.experiment.hypothesis}</p>
+            <p className="contribution-summary">{authenticStatus.contributions.find((entry) => entry.id === item.id)?.evidence_en}</p>
             <div className="contribution-links">
               <Link href={`/contributions/${item.id}`}>Research details ↗</Link>
-              <a href={repositoryHref(item.readme)}>README ↗</a>
+              <a href={repositoryHref(item.readme)}>English README ↗</a>
+              <a href={repositoryHref(`${item.directory}/README_GR.md`)}>Ελληνικά ↗</a>
               <a href="https://github.com/panagiotagrosdouli/DynNav/actions/workflows/contribution-experiments.yml">C01–C26 smoke workflow ↗</a>
             </div>
           </article>

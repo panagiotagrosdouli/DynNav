@@ -142,9 +142,15 @@ jobs:
             --out results/c01_full_audit/benchmarks/historical_cross_contribution_timing.csv \
             --runs 2
       - name: Upload source/model/data/benchmark verification evidence
+        id: upload_c01_full_audit
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: c01-every-file-and-execution-matrix
           path: results/c01_full_audit/
-          if-no-files-found: warn
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain complete evidence if artifact mirror fails
+        if: ${{ always() && steps.upload_c01_full_audit.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label c01-full-audit results/c01_full_audit

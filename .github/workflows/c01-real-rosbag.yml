@@ -31,8 +31,8 @@ jobs:
               import shutil
               shutil.copyfileobj(stream, sink)
           print(f"downloaded bytes={out.stat().st_size}")
-          if not 10_000_000 < out.stat().st_size < 100_000_000:
-              raise RuntimeError("unexpected downloaded dataset size")
+          if out.stat().st_size != 38063988 or hashlib.sha256(out.read_bytes()).hexdigest() != "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58":
+              raise RuntimeError("Official Dingo source differs from frozen provenance")
           print("original ROS1 bag sha256=" + hashlib.sha256(out.read_bytes()).hexdigest())
           PY
       - name: Decode actual recorded LiDAR, odometry and TF messages
@@ -53,12 +53,18 @@ jobs:
           print("Real recorded sensor messages decoded. Original robot DID NOT run C01.")
           PY
       - name: Upload measured sensor inspection
+        id: upload_c01_rosbag
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: c01-real-dingo-recorded-rosbag-inspection
           path: results/c01_real_rosbag/
-          if-no-files-found: warn
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain complete evidence if artifact mirror fails
+        if: ${{ always() && steps.upload_c01_rosbag.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label c01-rosbag results/c01_real_rosbag
 
   ros2-jazzy-real-recording-replay:
     needs: real-recorded-rosbag
@@ -87,12 +93,13 @@ jobs:
           import pathlib
           import urllib.request
           import shutil
+          import hashlib
           url = "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/bagfiles_no_cams/dynamics_0.bag"
           out = pathlib.Path("/tmp/c01-dingo-dynamics_0.bag")
           with urllib.request.urlopen(url, timeout=180) as src, out.open("wb") as dst:
               shutil.copyfileobj(src, dst)
-          if out.stat().st_size != 38063988:
-              raise RuntimeError("Official Dingo bag file size unexpectedly changed")
+          if out.stat().st_size != 38063988 or hashlib.sha256(out.read_bytes()).hexdigest() != "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58":
+              raise RuntimeError("Official Dingo source differs from frozen provenance")
           PY
       - name: Convert actual ROS 1 sensor recording into ROS 2 bag
         run: |
@@ -160,6 +167,7 @@ jobs:
           from pathlib import Path
           import urllib.request
           import zipfile
+          import hashlib
           import yaml
           root = Path("/tmp/c01_official_map")
           root.mkdir(parents=True, exist_ok=True)
@@ -168,6 +176,8 @@ jobs:
           with urllib.request.urlopen(url, timeout=90) as src, archive.open("wb") as dst:
               import shutil
               shutil.copyfileobj(src,dst)
+          if hashlib.sha256(archive.read_bytes()).hexdigest() != "941f96bf90d7d89dddf76fb4864f45212318d39f2b4f1220318786e53f48f6b0":
+              raise RuntimeError("Official map archive differs from frozen provenance")
           with zipfile.ZipFile(archive) as z:
               for entry in z.infolist():
                   if not (root / entry.filename).resolve().is_relative_to(root.resolve()):
@@ -207,9 +217,15 @@ jobs:
           done
 
       - name: Upload ROS2 real-recording replay report (not raw bag)
+        id: upload_c01_ros2_replay
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: c01-ros2-jazzy-real-dingo-recording-replay
           path: results/c01_real_rosbag/
-          if-no-files-found: warn
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain complete evidence if artifact mirror fails
+        if: ${{ always() && steps.upload_c01_ros2_replay.outcome == 'failure' }}
+        run: python3 scripts/archive_ci_evidence.py --label c01-ros2-replay results/c01_real_rosbag

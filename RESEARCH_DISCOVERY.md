@@ -30,7 +30,7 @@ Other nearby contingency-planning and dynamic-topology papers reinforce that the
 |---|---|---|---|
 | A. Deterministic action-triggered closures require transition history | Show geometric-state-only returnability can alias two histories with different active hazards. | Markovization by augmenting the state with relevant history is standard; this is already the project's controlled substrate and has narrow scope alone. | Keep as motivating mechanism, not headline contribution. |
 | B. Noisy trigger execution and crossing observation distort safe-return decisions | Separate physical execution, sensor report, and future closure; quantify calibration and false-safe consequences; compare posterior and point-estimate baselines. | Generic POMDP/Bayes filtering and uncertain navigation are established; the exact intersection remains unverified. | **Select provisionally** as a falsifiable robustness benchmark. |
-| C. Correlated closure events and graph reliability | Extend exact return probability to correlated topology changes. | Correlated obstacle-field planning and Bayesian inference are already active; broad graph reliability also has mature literature. No clear algorithmic distinction yet. | Reject until a specific dependency model and advantage are shown. |
+| C. Correlated closure events and graph reliability | Extend exact return probability to correlated topology changes. | Correlated obstacle-field planning and Bayesian inference are established; broad graph reliability is mature. A finite explicit joint reference is now implemented, but it does not establish algorithmic novelty or empirical utility. | Keep broad research contribution deferred; use the bounded reference only for exact matched-marginal robustness checks. |
 | D. Exact history compression or bisimulation | Reduce the state space of history-conditioned hazards. | State aggregation/bisimulation are standard, and no scale result currently motivates the added theory. | Reject for this iteration. |
 | E. Multi-robot activation and recovery | Share observations and coordinate safe return. | Large scope expansion; current code has no multi-robot model or baselines. | Reject for this iteration. |
 
@@ -66,9 +66,9 @@ with report `y=0`, replace the numerator by `q_i(1-s)` and the denominator by `q
 
 - Trigger crossings are Bernoulli and activate their associated hazards monotonically.
 - Sensor detections are conditionally independent given the crossing state and use one fixed sensitivity/specificity pair.
-- Future closures are independent conditional on the active hazards, matching the current exact closure oracle.
+- In this noisy-activation benchmark, future closures are independent conditional on active hazards, matching the benchmark oracle. The separate finite-joint reference is not used for these reported outcomes.
 - The benchmark uses one trigger and one later closure event per trial; the code's belief supports multiple trigger indices but has no state-space approximation.
-- Localization, detector delay, repeated crossings, unknown sensor parameters, correlated closures, and Nav2 execution uncertainty are not modeled.
+- Localization, detector delay, repeated crossings, unknown sensor parameters, and Nav2 execution uncertainty are not modeled in this benchmark. Correlated closures now have a finite exact reference implementation, but this benchmark and its reported outcomes remain independent-event.
 - The “oracle” baseline sees physical crossing. It is an upper-information reference, not an implementable sensor method.
 
 ## Implemented experiment

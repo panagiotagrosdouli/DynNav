@@ -1,5 +1,18 @@
 # Belief-Space and Risk-Aware Planning
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Compare distance and occupancy-weighted search on sensor-derived beliefs.
+
+**Evidence status:** Verified offline: 119 mapped scans, 9,672 beams, 2,458 comparable cells, Brier 0.1130 vs 0.25; two of three queries feasible, no planner advantage. Strict 100 ms TF protocol blocked; exploratory 200 ms bag window succeeded. · [CI run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/48429681423)
+
+**Next scientific gate:** Acquire independent occupancy and hazard labels, validate frame/time calibration and evaluate safety separately.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/DynNav-Contribution%2003-6f42c1)](.)
 [![Topic](https://img.shields.io/badge/Topic-Risk--Aware%20Planning-0366d6)](.)
 [![Status](https://img.shields.io/badge/Status-Research%20Prototype-2ea44f)](.)

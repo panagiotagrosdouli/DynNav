@@ -1,5 +1,18 @@
 # Contribution 21 — PPO Navigation Agent and Policy Safety Evaluation
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Learn a navigation policy with real parameter updates.
+
+**Evidence status:** Merged #282: 20 optimizer updates in synthetic environment, 0/16 held-out successes. Real training execution is not real-data learning. · [CI run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/48426733884)
+
+**Next scientific gate:** Acquire real observation/action/reward trajectories; offline or commissioned physical RL with held-out episodes.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-21-purple)](.) [![Type](https://img.shields.io/badge/Type-Reinforcement%20Learning-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 
 ## Plain-language summary
@@ -191,11 +204,10 @@ policy_input = {
 
 ## Limitations
 
-- The PPO implementation is a lightweight numpy skeleton.
-- The actor is not truly optimized by gradient descent in the stub update.
+- The PPO update uses CPU PyTorch autograd with a small NumPy-backed network; it is not a production RL stack.
 - The environment is synthetic and low-dimensional.
 - The shielded benchmark uses a lightweight correction rule, not a certified CBF/QP solver.
-- Real deployment requires PyTorch PPO, vectorized environments, ROS 2 bridge, and safety validation.
+- ROS 2 integration, real-data training, vectorized training, and safety validation remain unverified.
 
 ---
 
@@ -222,3 +234,25 @@ This would align training-time and deployment-time safety constraints.
 Contribution 21 establishes the reinforcement-learning navigation layer of DynNav.
 
 The upgraded version makes it stronger by adding policy-safety evaluation and baseline comparison rather than relying only on training reward.
+
+## Actual CPU policy update (integration revision)
+
+`PPOAgent.update` now differentiates the clipped Gaussian PPO surrogate, value
+MSE and entropy objective using CPU PyTorch, applies globally clipped SGD steps,
+and writes learned parameters back to the NumPy inference networks. Rollout
+truncations bootstrap the critic; terminal episodes do not. `NavEnv(seed=...)`
+permits repeatable toy training. Install CPU PyTorch to use the update path.
+
+```bash
+python contributions/21_ppo_navigation_agent/experiments/train_ppo_cpu.py \
+  --updates 20 --eval-seeds 16 --output work/c21_training
+```
+
+This retains optimizer losses, an actual NPZ checkpoint, seed/config/source
+hashes, and paired held-out outcomes against initial and greedy policies. When a
+rollout contains no completed episode, completed-episode means are recorded as
+null and the partial-rollout reward and length are stored separately; a missing
+episode is not encoded as zero reward. It does not replace the historical
+negative smoke results. Actual parameter learning is not evidence of navigation
+superiority, arbitrary-map generalization or ROS/robot closed-loop validation.
+The environment is the retained toy simulator, not Gazebo.

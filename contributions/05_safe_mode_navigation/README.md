@@ -1,5 +1,18 @@
 # Safe-Mode Navigation
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Reject unsafe/stale observations and supervise stop decisions.
+
+**Evidence status:** Recorded Dingo LiDAR workflow exists; earlier verified 20 tests / 480 scans (PR #280). Offline decisions are not measured braking.
+
+**Next scientific gate:** Measure actual supervisor command/odometry stop latency with calibrated sensors and commissioned hardware.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/DynNav-Contribution%2005-6f42c1)](.)
 [![Topic](https://img.shields.io/badge/Topic-Runtime%20Safety%20Supervision-0366d6)](.)
 [![Status](https://img.shields.io/badge/Status-Research%20Prototype-2ea44f)](.)
@@ -227,3 +240,7 @@ They do not support unrestricted claims that the controller guarantees collision
 ## Citation and reporting
 
 Academic use should report the repository commit, controller configuration, risk-trace source, random seed, evaluation command, and hardware or simulation context. These details are necessary to distinguish software supervision results from formal or physical safety evidence.
+
+## Authentic recorded-data audit (2026-12-10)
+
+The [actual prior workflow](https://github.com/panagiotagrosdouli/DynNav/actions/runs/48420876479) evaluated 480 original recorded front LaserScan messages: 17 NORMAL, 9 SAFE_MODE, 454 EMERGENCY_STOP, 0 invalid frames; 20 regression tests passed. These are replay decisions, not 454 observed physical stops. The [complete retained evidence](../../evidence/c05_recorded_lidar_verified_2026-12-10.json) preserves the original aggregate and log ZIP. The [full-rate follow-up](FULL_RATE_RECORDED_PROTOCOL.md) is proposed in PR #289; its execution is blocked before runner steps, so no new measurements are claimed.

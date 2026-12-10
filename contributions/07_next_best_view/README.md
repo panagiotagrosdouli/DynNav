@@ -1,5 +1,18 @@
 # Returnability-Aware Next-Best-View Exploration
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Choose informative observations while maintaining returnability.
+
+**Evidence status:** Real-office map workflow exists; generated viewpoints are not executed sensor acquisitions.
+
+**Next scientific gate:** Replay real partial scans and held-out observations; measure information gain, coverage and executed return.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/DynNav-Contribution%2007-6f42c1)](.)
 [![Topic](https://img.shields.io/badge/Topic-Active%20Exploration-0366d6)](.)
 [![Status](https://img.shields.io/badge/Status-Research%20Prototype-2ea44f)](.)
@@ -193,3 +206,9 @@ C07 consumes uncertainty and map information, route risk from C03, recoverabilit
 ## Citation and reproducibility
 
 When using this module academically, report the exact commit, candidate set, scoring weights, definitions of information gain, risk, returnability and connectivity, benchmark command, and random seed.
+
+## Recorded LiDAR novelty — 2026-12-10
+
+[Protocol](RECORDED_SCAN_NOVELTY_PROTOCOL.md) · [Ελληνικά](RECORDED_SCAN_NOVELTY_PROTOCOL_GR.md) · [All measured-derived evaluation rows](../../evidence/c07_intel_recorded_novelty_2026-12-10.json).
+
+Actual offline first calculation: 910 recorded Intel Research Lab FLASER scans; 455 initial, 455 sequential evaluation. 27,300 sampled valid beams in evaluation, 1,896 newly observed grid cells. MAE (cells) 17.466 for optimistic ray novelty prediction, 4.804 for preceding-scan gain, 16.478 for initial-prefix mean. Negative result: optimistic prediction is inferior to both baselines. Four original timestamp inversions retained in provenance and stable timestamp sorting used. Corrected scan poses, processed public mirror, single recorded trajectory; no measured Shannon entropy, independent ground truth, physical action, returnability benefit or alternative-view outcome. No generated observation data. Independent Python replay pending; original source bytes are not redistributed.

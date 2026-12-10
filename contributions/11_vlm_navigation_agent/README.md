@@ -1,5 +1,18 @@
 # Contribution 11 — VLM Navigation Agent with Goal Validation
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Ground vision-language goals in safe navigable observations.
+
+**Evidence status:** Interface/goal checks are not proof of actual model inference on real images.
+
+**Next scientific gate:** Acquire licensed RGB and goal labels; run identified VLM and report grounding and rejection accuracy.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-11-purple)](.) [![Type](https://img.shields.io/badge/Type-Perception%20%2F%20VLM-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 
 > **Executed C11 integration verification:** [VLM_TRANSPORT_VALIDATION_EVIDENCE.md](VLM_TRANSPORT_VALIDATION_EVIDENCE.md) reports 21 passed tests, actual local HTTP/JPEG request transport (Ollama and OpenAI-compatible schemas), strict live semantic goal gating, and source-level repairs. The HTTP server used deterministic **mock replies**, not a trained VLM. No C11 physical robot motion is claimed.

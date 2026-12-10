@@ -1,5 +1,18 @@
 # Contribution 25 — Adversarial Attack Simulator and Impact Evaluation
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Assess defensive resilience under authorized isolated fault conditions.
+
+**Evidence status:** Synthetic fault tests are not actual measured security incidents.
+
+**Next scientific gate:** Acquire authorized isolated recordings and evaluate detection and safe recovery; no external attacks.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-25-purple)](.) [![Type](https://img.shields.io/badge/Type-Cybersecurity%20%2F%20Robustness-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 
 ## Plain-language summary

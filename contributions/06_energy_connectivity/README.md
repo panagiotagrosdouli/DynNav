@@ -1,5 +1,18 @@
 # Energy and Connectivity-Aware Planning
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Plan under energy and communication constraints.
+
+**Evidence status:** Recorded Dingo odometry evaluation exists; motion-derived resource proxies are not measured energy or radio performance.
+
+**Next scientific gate:** Acquire synchronized current, voltage and wireless telemetry; compare joules and link availability.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/DynNav-Contribution%2006-6f42c1)](.)
 [![Topic](https://img.shields.io/badge/Topic-Resource--Aware%20Planning-0366d6)](.)
 [![Status](https://img.shields.io/badge/Status-Research%20Prototype-2ea44f)](.)
@@ -193,3 +206,9 @@ C06 provides resource constraints to risk-aware planning, safe-mode supervision,
 ## Citation and reproducibility
 
 When using this module academically, report the exact commit, route definitions, battery budget, reserve requirement, energy coefficient, connectivity threshold, support assumptions, and benchmark command.
+
+## Authentic recorded RSSI — 2026-12-10
+
+[Greek summary](REAL_MIR100_RSSI_PROTOCOL_GR.md) · [Full protocol](REAL_MIR100_RSSI_PROTOCOL.md) · [Retained actual results](../../evidence/c06_mir100_rssi_holdout_2026-12-10.json).
+
+Four original MiR100 CSV recordings were retrieved and evaluated without generated measurements. Fit on June 26, 2024 and evaluate on July 5, 2024, in the same laboratory. 12,246 source packets, 11,820 accepted (7,333 fit, 4,487 held out); 426 WiFi values outside [-150, 0] dBm excluded and counted without sign correction. BLE MAE: 4.962 baseline, 4.425 spatial; WiFi MAE: 6.505 baseline, 5.595 spatial (dB). This is an exploratory cross-day prediction comparison, not measured link availability, physical route selection or an energy-aware mission. Original raw-file license not established; raw recordings are not redistributed. The independent Python rerun is pending CI. The measured electrical-energy track remains blocked on source acquisition.
