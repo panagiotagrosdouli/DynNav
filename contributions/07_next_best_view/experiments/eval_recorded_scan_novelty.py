@@ -145,15 +145,16 @@ def main():
     raw = args.source_file.read_bytes()
     scans, inversions = parse(raw, src)
     result, rows = evaluate(scans)
+    # Never publish a successful replay flag before all verification checks.
+    compare(inversions, ref["protocol"]["timestamp_inversions"])
+    compare(result, ref["results"])
+    compare(rows, ref["evaluation_rows"])
     report = {**ref, "source_sha256": hashlib.sha256(raw).hexdigest(),
               "results": result, "evaluation_rows": rows,
               "independent_python_replay": True}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
-    compare(inversions, ref["protocol"]["timestamp_inversions"])
-    compare(result, ref["results"])
-    compare(rows, ref["evaluation_rows"])
 
 
 if __name__ == "__main__":
