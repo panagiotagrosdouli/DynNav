@@ -1,5 +1,9 @@
 # Safe-Mode Navigation
 
+## Recorded timestamp watchdog follow-up — 2026-12-11
+
+[Executed 20-variant replay](RECORDED_TIME_GAP_EVIDENCE_2026-12-11.md) on 1,316 real LiDAR scans; prior site summaries reproduced exactly. Recorded sampling gaps strongly affect watchdog stop-time diagnostics. No native ROS watchdog or physical braking validation.
+
 ## Latest authentic-data audit — 2026-12-10
 
 Executed on all 1,316 scans from pinned Intel Research Lab and MIT CSAIL preprocessed mirrors. Compares q10, all-beam minimum and assumed forward-sector minimum with instantaneous thresholds and standalone transcription of C05 default hysteresis. Archives site-specific state counts, critical input invariants, score disagreements and pose-derived motion context. Reproduction script checks Git blob hashes and optionally exports every scan trace. No independent collision ground truth, sensor calibration verification, original Python/ROS watchdog execution, or physical braking validation. Original dataset terms and CLI/CI pending; no raw data redistributed. [PR #313](https://github.com/panagiotagrosdouli/DynNav/pull/313)
