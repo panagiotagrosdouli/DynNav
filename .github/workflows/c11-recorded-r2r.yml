@@ -1,0 +1,33 @@
+name: C11 recorded R2R annotation context replay
+on:
+  pull_request:
+    paths:
+      - "contributions/11_vlm_navigation_agent/**"
+      - "evidence/c11_r2r_annotation_context_2026-12-10.json"
+      - ".github/workflows/c11-recorded-r2r.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  annotation-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay real annotations and verify every result
+        run: python contributions/11_vlm_navigation_agent/experiments/eval_recorded_r2r.py --download --data-dir /tmp/c11-r2r --output results/c11_r2r/report.json
+      - name: Retain verified derived report
+        id: upload
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: c11-recorded-r2r
+          path: results/c11_r2r/report.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain verified evidence if artifact mirror fails
+        if: ${{ steps.upload.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label c11-recorded-r2r results/c11_r2r
