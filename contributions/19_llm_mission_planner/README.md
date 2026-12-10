@@ -1,5 +1,18 @@
 # Contribution 19 — LLM Mission Planner and Mission-Plan Validation
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Validate structured mission proposals before planning.
+
+**Evidence status:** Merged #239 hardens rejection of untrusted inputs; real LLM inference and operator-grounded accuracy remain unverified here.
+
+**Next scientific gate:** Use real operator commands with independently reviewed labels and identified model; no direct actuation.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-19-purple)](.) [![Type](https://img.shields.io/badge/Type-LLM%20%2F%20NLP-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 
 ## Plain-language summary

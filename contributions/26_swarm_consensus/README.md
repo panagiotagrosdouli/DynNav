@@ -1,5 +1,18 @@
 # Contribution 26 — Swarm Consensus Navigation and Resilience Evaluation
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Evaluate distributed agreement and convergence.
+
+**Evidence status:** Actual physical multi-agent traces and communication measurements not verified here.
+
+**Next scientific gate:** Acquire real distributed message and robot traces; evaluate agreement, convergence and fault recovery.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-26-purple)](.) [![Type](https://img.shields.io/badge/Type-Multi--Robot%20%2F%20Distributed-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 
 ## Plain-language summary

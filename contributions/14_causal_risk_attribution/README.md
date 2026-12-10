@@ -1,5 +1,18 @@
 # Contribution 14 — Causal Risk Attribution and Root-Cause Evaluation
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Distinguish causal intervention effects from associations.
+
+**Evidence status:** Controlled mathematical studies are not observed physical interventions.
+
+**Next scientific gate:** Acquire documented interventions and independent outcome labels; state identification assumptions and test confounding.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-14-purple)](.) [![Type](https://img.shields.io/badge/Type-Causal%20AI-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 
 > **Reproducible paired intervention benchmark:** [PAIRED_CAUSAL_VALIDATION_REPORT.md](PAIRED_CAUSAL_VALIDATION_REPORT.md) records the actually executed 250 injected episodes, same-noise factual/counterfactual tests, overall **62.8%** top-1 accuracy and important failures on localization/map-accuracy causes. All are hand-specified synthetic SCM interventions, **not actual causal robot experiments**.
