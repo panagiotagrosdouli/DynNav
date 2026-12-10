@@ -1,5 +1,18 @@
 # Learned Heuristics for A* Search
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Compare neural cost-to-go with Manhattan A* and Dijkstra.
+
+**Evidence status:** Verified offline: 36 generated-query method rows on the official real LILocBench map; checkpoint loaded; no learned efficiency advantage. Recorded Dingo ROS replay is separate. · [CI run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/48428153192) · [Evidence](../../evidence/c01_real_map_verified_2026-12-10.json)
+
+**Next scientific gate:** Train on independently sourced real maps; evaluate disjoint sites, cost optimality, expansions and latency.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/DynNav-Contribution%2001-6f42c1)](.)
 [![Topic](https://img.shields.io/badge/Topic-Learning--Augmented%20Planning-0366d6)](.)
 [![Status](https://img.shields.io/badge/Status-Research%20Prototype-2ea44f)](.)
@@ -9,6 +22,14 @@
 </p>
 
 <p align="center"><em>Conceptual overview of Contribution 01. The figure is explanatory and does not constitute experimental evidence, a proof of optimality, or a runtime guarantee.</em></p>
+
+> **Evidence update (9 November 2026):** The original C01 measurements below are synthetic/controlled. A separate **official LILocBench real-occupancy-map offline pilot** was successfully executed, but it found **no learned-search efficiency advantage** on five paired generated queries. **No actual physical robot execution of C01 has been verified.** See [Detailed C01 Real-Robot Worklog](REAL_ROBOT_README.md), [Real-map experimental protocol and measured outcomes](REAL_DATA_PROTOCOL.md), and [Physical robot study protocol](PHYSICAL_ROBOT_PROTOCOL.md), and [ROS 2 planning-only interface](ROS2_PLANNING_INTERFACE.md), and [C01 scientific and reproducibility review](SCIENTIFIC_REVIEW_2026-11-09.md). Physical-robot evidence must not be inferred from the source dataset being recorded by a real Dingo.
+
+**Recorded physical-world ROS data update:** [REAL_ROS2_EXECUTION_REPORT.md](REAL_ROS2_EXECUTION_REPORT.md) documents **25,920 decoded original Clearpath Dingo LiDAR/odometry/TF/command messages** (official LILocBench, [successful CI](https://github.com/panagiotagrosdouli/DynNav/actions/runs/42687499291)) and successful actual ROS 2 Jazzy converted-bag playback via subscribers ([run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/42687940440)). These are genuine recorded sensor observations and actual ROS 2 middleware execution. **They are not physical robot navigation trials controlled by C01.** The separate ROS 2 `GetPlan` experiment has its own integration check and synthetic map fixture. See [ROS2_PLANNING_INTERFACE.md](ROS2_PLANNING_INTERFACE.md) for its status.
+
+> **New executed ROS 2 closed-loop evidence:** [ROS2_CLOSED_LOOP_EVIDENCE.md](ROS2_CLOSED_LOOP_EVIDENCE.md) documents a successfully executed `rclpy` C01 `GetPlan` → ROS2 Twist → simulated differential-drive robot → ROS2 Odometry → goal feedback experiment, with actual CI traces for Manhattan, raw learned and clipped learned A*. All three **completed navigation in an isolated kinematic simulation**, with zero grid-cell collisions in this one test. **This was NOT a physical Dingo, NOT Nav2 controller execution, and NOT Gazebo physics.** The original Dingo recording cannot retroactively show C01 control, and 0 physically executed C01 trials are verified.
+
+> **Complete C01 source/model/artifact audit:** [FULL_EXECUTION_AUDIT.md](FULL_EXECUTION_AUDIT.md) records an actual GitHub Actions run checking every C01 file, loading saved checkpoints, executing legacy search/training/ERGO/admissibility experiments, and running all C01 tests. The matrix distinguishes source compilation from actual execution, model structure from efficacy, and ROS2 simulation from physical robot trials. The historical script fixes leave the original trained checkpoint unchanged.
 
 This contribution investigates **learning-augmented heuristic search** for grid-based navigation. The central question is whether a neural estimate of cost-to-go can reduce the number of states expanded by A* without obscuring the conditions under which classical optimality guarantees hold.
 

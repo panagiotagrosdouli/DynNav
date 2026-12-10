@@ -1,5 +1,18 @@
 # Contribution 20 — Multimodal Failure Explainer and Report Quality Evaluation
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Generate explanations grounded in actual execution evidence.
+
+**Evidence status:** Historical demonstrations are not validated explanations of real failures.
+
+**Next scientific gate:** Use recorded failure logs with independent cause review; evaluate factual attribution and abstention.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-20-purple)](.) [![Type](https://img.shields.io/badge/Type-XAI%20%2F%20Diagnostics-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 
 ## Plain-language summary

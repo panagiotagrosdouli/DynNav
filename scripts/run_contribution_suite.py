@@ -76,6 +76,9 @@ def run_experiment(
         "claim_boundary": experiment["limitation"],
         "missing_dependencies": missing,
     }
+    # Never accept an artifact left by a previous invocation.
+    if artifact.exists() or artifact.is_symlink():
+        artifact.unlink()
     if missing:
         result["status"] = "skipped_optional_dependency"
         result["duration_seconds"] = 0.0
@@ -111,8 +114,14 @@ def run_experiment(
     )
     if artifact.is_file():
         result["artifact_sha256"] = sha256_file(artifact)
-        result["artifact_rows"] = csv_rows(artifact)
         result["artifact_bytes"] = artifact.stat().st_size
+        try:
+            result["artifact_rows"] = csv_rows(artifact)
+        except (OSError, UnicodeError, csv.Error) as exc:
+            result.update(status="invalid_artifact", artifact_error=str(exc))
+        else:
+            if result["status"] == "passed" and result["artifact_rows"] == 0:
+                result["status"] = "empty_artifact"
     elif process.returncode == 0:
         result["status"] = "missing_artifact"
     return result
@@ -170,7 +179,13 @@ def main() -> int:
     output_dir = args.output_dir if args.output_dir.is_absolute() else ROOT / args.output_dir
     output_dir.mkdir(parents=True, exist_ok=True)
     results = [run_experiment(item, output_dir, args.timeout) for item in experiments]
+    try:
+        revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    except (OSError, subprocess.CalledProcessError):
+        revision = None
     payload = {
+        "source_revision": revision,
+        "registry_sha256": sha256_file(args.registry.resolve()),
         "schema_version": 1,
         "python": platform.python_version(),
         "platform": platform.platform(),

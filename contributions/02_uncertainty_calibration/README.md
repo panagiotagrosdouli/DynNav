@@ -1,5 +1,18 @@
 # Contribution 02 — Uncertainty Estimation and Calibration
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Estimate empirical uncertainty and evaluate coverage against reference poses.
+
+**Evidence status:** Verified offline: 2,328 matched Dingo/ground-truth pairs, 699 held out; 95% nominal interval covered 39.77%, test RMSE 0.535 m. Candidate XY alignment only. · [CI run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/48428861308) · [Evidence](../../evidence/c02_real_dingo_intervals_2026-12-10.json)
+
+**Next scientific gate:** Validate clocks and extrinsics, obtain independent sequences and covariance outputs; assess coverage and sharpness.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-02-purple)](.) [![Type](https://img.shields.io/badge/Type-Probabilistic%20Sensing-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 
 <p align="center">
@@ -7,6 +20,8 @@
 </p>
 
 <p align="center"><em>Conceptual overview of Contribution 02. The diagram explains the processing pipeline; it is not experimental evidence, a probabilistic guarantee, or a safety certification.</em></p>
+
+> **Executed deep C02 validation (2026-11-09):** [DEEP_VALIDATION_REPORT.md](DEEP_VALIDATION_REPORT.md) documents the actually executed 10-seed map-instance-disjoint fit/calibration/held-out experiments, a reproducible two-epoch PyTorch drift uncertainty retraining with training-only normalization, regression tests, real GitHub Actions results and the remaining physical-robot evidence gaps. The data are original *generated grid-world* records, **not a physical robot localization dataset**.
 
 ## Plain-language summary
 

@@ -10,6 +10,7 @@ from enum import Enum
 from dynnav.commitment_hazard import CommitmentHazardModel
 from dynnav.planners.grid_map import GridCell, GridMap, manhattan
 from dynnav.recoverability_belief import TopologyHazardBelief, exact_safe_return_probability
+from dynnav.recoverability_joint import JointTopologyHazardBelief, exact_joint_safe_return_probability
 
 AugmentedState = tuple[GridCell, frozenset[int]]
 
@@ -70,7 +71,10 @@ def _hazard_from_active(
     model: CommitmentHazardModel,
     active: frozenset[int],
     current: GridCell,
-) -> TopologyHazardBelief:
+) -> TopologyHazardBelief | JointTopologyHazardBelief:
+    if model.joint_realization_probability is not None:
+        return model.joint_belief_for_active_closures(active)
+
     probabilities: dict[GridCell, float] = {}
     for index in active:
         closure = model.closures[index]
@@ -95,6 +99,14 @@ def _return_probability(
     max_hazard_cells: int,
 ) -> float:
     hazard = _hazard_from_active(model, active, cell)
+    if isinstance(hazard, JointTopologyHazardBelief):
+        return exact_joint_safe_return_probability(
+            grid,
+            cell,
+            safe_cells,
+            hazard,
+            max_hazard_cells=max_hazard_cells,
+        )
     return exact_safe_return_probability(
         grid,
         cell,
@@ -169,6 +181,21 @@ def commitment_aware_astar(
     frontier: list[tuple[float, int, AugmentedState]] = [(0.0, 0, initial)]
     costs: dict[AugmentedState, float] = {initial: 0.0}
     parents: dict[AugmentedState, AugmentedState] = {}
+    return_cache: dict[AugmentedState, float] = {}
+
+    def return_probability(cell: GridCell, active: frozenset[int]) -> float:
+        state = (cell, active)
+        if state not in return_cache:
+            return_cache[state] = _return_probability(
+                grid,
+                cell,
+                safe,
+                model,
+                active,
+                cfg.max_hazard_cells,
+            )
+        return return_cache[state]
+
     counter = 0
     nodes_expanded = 0
 
@@ -181,14 +208,7 @@ def commitment_aware_astar(
             states = _reconstruct_states(parents, state)
             path = tuple(item[0] for item in states)
             return_probabilities = [
-                _return_probability(
-                    grid,
-                    item_cell,
-                    safe,
-                    model,
-                    item_active,
-                    cfg.max_hazard_cells,
-                )
+                return_probability(item_cell, item_active)
                 for item_cell, item_active in states
             ]
             return CommitmentAwareAStarResult(
@@ -212,14 +232,7 @@ def commitment_aware_astar(
             next_state: AugmentedState = (neighbor, next_active)
             transition = cfg.step_cost
             if mode is CommitmentPlannerMode.HISTORY_AWARE:
-                probability = _return_probability(
-                    grid,
-                    neighbor,
-                    safe,
-                    model,
-                    next_active,
-                    cfg.max_hazard_cells,
-                )
+                probability = return_probability(neighbor, next_active)
                 transition += cfg.recoverability_weight * (1.0 - probability)
             new_cost = costs[state] + transition
             if new_cost < costs.get(next_state, float("inf")):

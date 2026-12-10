@@ -1,6 +1,21 @@
 # Contribution 13 — Latent World Model and Imagined Rollout Audit
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Predict future states conditioned on observed actions.
+
+**Evidence status:** Recorded Dingo dynamics workflow exists; independent sequence transfer and learned latent-model efficacy not established here.
+
+**Next scientific gate:** Train on recorded command-motion pairs and evaluate held-out sequences and rollout error by horizon.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-13-purple)](.) [![Type](https://img.shields.io/badge/Type-Model--Based%20RL-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
+
+> **Actual model training from physically recorded robot data:** [REAL_DINGO_TRAINED_DYNAMICS_EVIDENCE.md](REAL_DINGO_TRAINED_DYNAMICS_EVIDENCE.md) reports the successful training and independent chronological testing of an action-conditioned PyTorch GRU on genuine Dingo `Odometry` and `cmd_vel`. The GRU improved heading prediction, but was worse than a persistence baseline for one-step translation. This is **offline learned dynamics**, not a fully trained DreamerV3/RSSM, not validated multi-step imagination, and not C13-controlled physical motion.
 
 ## Plain-language summary
 

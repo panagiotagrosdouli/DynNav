@@ -1,5 +1,18 @@
 # Safe-Mode Navigation
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Reject unsafe/stale observations and supervise stop decisions.
+
+**Evidence status:** Recorded Dingo LiDAR workflow exists; earlier verified 20 tests / 480 scans (PR #280). Offline decisions are not measured braking.
+
+**Next scientific gate:** Measure actual supervisor command/odometry stop latency with calibrated sensors and commissioned hardware.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/DynNav-Contribution%2005-6f42c1)](.)
 [![Topic](https://img.shields.io/badge/Topic-Runtime%20Safety%20Supervision-0366d6)](.)
 [![Status](https://img.shields.io/badge/Status-Research%20Prototype-2ea44f)](.)
@@ -11,6 +24,8 @@
 </p>
 
 <p align="center"><em>Conceptual overview. The figure is not experimental evidence, a formal safety proof, or a certified emergency-stop implementation.</em></p>
+
+> **C05 executed real recorded Dingo LiDAR and real ROS2 Jazzy supervision:** [REAL_RECORDED_LIDAR_AND_ROS2_EVIDENCE.md](REAL_RECORDED_LIDAR_AND_ROS2_EVIDENCE.md) documents 480 actual recorded LaserScan-derived risk observations, finite-state decisions, actual ROS2 hysteresis and stale-feed watchdog, reproducible CI artifacts and clear evidence boundaries. Physical robot C05 control was **not** performed.
 
 ## Overview
 

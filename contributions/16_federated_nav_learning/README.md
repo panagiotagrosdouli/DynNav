@@ -1,6 +1,21 @@
 # Contribution 16 — Federated Navigation Learning
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Aggregate learning updates across clients while preserving local data.
+
+**Evidence status:** Recorded Dingo FedAvg workflow exists; partitions of one recording are not independent physical clients.
+
+**Next scientific gate:** Acquire distinct client recordings; measure actual training updates, communication and held-out generalization.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-16-purple)](.) [![Type](https://img.shields.io/badge/Type-Federated%20Learning-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
+
+> **Executed actual recorded-data evidence:** [REAL_DINGO_PSEUDO_FEDAVG_EVIDENCE.md](REAL_DINGO_PSEUDO_FEDAVG_EVIDENCE.md) documents a genuine 2,305-step Dingo odometry/command dataset, actual FedAvg supervised fitting on six chronological **pseudo-clients from ONE robot**, chronological held-out centralized baselines, weights, tests and clear physical/privacy limitations. **This is not a real fleet or verified differential privacy.**
 
 ## Plain-language summary
 

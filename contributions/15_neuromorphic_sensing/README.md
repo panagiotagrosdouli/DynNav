@@ -1,6 +1,21 @@
 # Contribution 15 — Neuromorphic Sensing for Low-Latency Obstacle Detection
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Process native event-camera measurements for navigation.
+
+**Evidence status:** Synthetic event generation or latency tests are not native sensor data.
+
+**Next scientific gate:** Acquire native events with timestamps and reference labels; measure latency and accuracy.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-15-purple)](.) [![Type](https://img.shields.io/badge/Type-Neuromorphic%20%2F%20Bio--inspired-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
+
+> **Critical corrected benchmarking evidence:** [TIME_ALIGNED_LATENCY_EVIDENCE.md](TIME_ALIGNED_LATENCY_EVIDENCE.md) reports the executed time-aligned six-scenario comparison. With equal frame input frequency, the existing randomly initialized SNN detected **0/6** obstacles while the frame baseline detected **6/6**. A neuromorphic latency advantage is **not demonstrated**. Both inputs were synthetic greyscale-derived events, not physical DVS sensor recordings.
 
 ## Plain-language summary
 

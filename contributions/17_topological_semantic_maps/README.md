@@ -1,6 +1,21 @@
 # Contribution 17 — Topological Semantic Maps
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Construct semantic navigation graphs from observations.
+
+**Evidence status:** Semantic software integrity is not calibrated real mapping.
+
+**Next scientific gate:** Acquire RGB/depth, calibrated poses and independent semantic labels; evaluate graph edges and geometry.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-17-purple)](.) [![Type](https://img.shields.io/badge/Type-Mapping%20%2F%20Grounding-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
+
+> **Executable semantic graph integrity upgrade:** [GRAPH_INTEGRITY_REPORT.md](GRAPH_INTEGRITY_REPORT.md) documents deterministic cross-process stub embeddings, preserved semantic embeddings and exact graph topology during JSON persistence, fail-closed malformed inputs, actual tests and honest scientific limitations. The model remains an untrained random label stub, **not CLIP or a physically validated robot map**.
 
 ## Plain-language summary
 

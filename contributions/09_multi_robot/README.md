@@ -1,6 +1,21 @@
 # Contribution 09 — Multi-Robot Coordination under Uncertainty
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Coordinate paths and avoid conflicts among robots.
+
+**Evidence status:** Real multi-robot trajectories and transport evidence not established by this audit; software collision checks are separate.
+
+**Next scientific gate:** Acquire synchronized multi-robot poses and messages; evaluate collisions, deadlocks and coordination latency.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-09-purple)](.) [![Type](https://img.shields.io/badge/Type-Multi--Robot%20Systems-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
+
+> **Executed C09 collision counterexamples:** [DISCRETE_COLLISION_VALIDATION.md](DISCRETE_COLLISION_VALIDATION.md) documents successful actual CI regression tests and the fixed scheduler: a head-on swap in a 1×2 corridor is safely refused (but deadlocks); two agents on separate synthetic routes reach their goals. This proves only discrete in-process simulator properties, **not ROS2 fleet deployment or physical robot safety**.
 
 ## Plain-language summary
 

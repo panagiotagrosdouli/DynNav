@@ -1,6 +1,23 @@
 # Contribution 08 — Security, Intrusion Detection, and Trust-Aware Response
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Detect anomalous observations and evaluate defensive responses.
+
+**Evidence status:** Recorded Dingo IDS workflow exists; normal recordings or injected test faults do not establish detection of actual attacks.
+
+**Next scientific gate:** Acquire authorized isolated labeled fault traces; measure false alarms, detection delay and recovery.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-08-purple)](.) [![Type](https://img.shields.io/badge/Type-Cybersecurity%20%2F%20IDS-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
+
+> **Executed genuine source-data IDS test:** [REAL_DINGO_OFFLINE_IDS_EVIDENCE.md](REAL_DINGO_OFFLINE_IDS_EVIDENCE.md) records actual ROS1 Dingo odometry input, separate artificial offline speed-bias injection and a **poor 521-sample detection delay**. The original bag has no verified real attack labels, and this is **not physical C08 robot control or live intrusion detection**.
+
+> **Verified original Dingo odometry IDS and measured delay:** [REAL_DINGO_IDS_EVIDENCE.md](REAL_DINGO_IDS_EVIDENCE.md) reports the actual source-bag analysis and a counterfactual **in-memory synthetic velocity spoofing** experiment. The +0.35 m/s injection was detected after **521 samples**, which is NOT real-time physical safety evidence. The source Dingo was never controlled or attacked by C08.
 
 ## Plain-language summary
 
