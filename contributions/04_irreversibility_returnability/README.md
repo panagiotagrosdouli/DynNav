@@ -1,5 +1,9 @@
 # Irreversibility, Returnability, and Recoverability
 
+## Planner-contract follow-up — 2026-12-11
+
+Exact score-breakpoint relaxation replaces grid rounding; finite-domain, bounds and cost contracts are tightened. See [mathematical assumptions and remaining validation gates](C04_CONTRACT_AND_EVIDENCE_2026-12-11.md). New regressions require execution; no new physical return is claimed.
+
 ## Latest authentic-data audit — 2026-12-10
 
 Executed on the same pinned Intel Research Lab and MIT CSAIL mirror LiDAR files as C03. Compares prior reachable space, observed-block-only and common-free-only graphs using earlier robot pose anchors and three occupancy thresholds. Checks graph inclusion and cell partition. Report and standalone hash-checking script included. Offline connectivity diagnostic only: no independently calibrated map truth, no measured physical return outcome, no causal intervention or original module integration. CLI/CI and data terms pending. [PR #312](https://github.com/panagiotagrosdouli/DynNav/pull/312)
