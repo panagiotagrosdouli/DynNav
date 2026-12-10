@@ -14,6 +14,8 @@ setup(
         (f"share/{package_name}/config", glob("config/*.yaml")),
         (f"share/{package_name}/launch", glob("launch/*.launch.py")),
         (f"share/{package_name}/models", glob("models/*.sdf")),
+        (f"share/{package_name}/maps", glob("maps/*")),
+        (f"share/{package_name}/worlds", glob("worlds/*")),
     ],
     install_requires=["setuptools", "PyYAML"],
     zip_safe=True,
@@ -28,6 +30,14 @@ setup(
             "dynamic_execution_benchmark = dynnav_nav2_benchmark.dynamic_runner:main",
             "history_dynamic_execution_benchmark = dynnav_nav2_benchmark.history_dynamic_runner:main",
             "no_hazard_commissioning = dynnav_nav2_benchmark.no_hazard_commissioning:main",
+            (
+                "correlated_history_dynamic_execution_benchmark = "
+                "dynnav_nav2_benchmark.correlated_history_dynamic_runner:main"
+            ),
+            (
+                "resettable_odom_localizer = "
+                "dynnav_nav2_benchmark.resettable_odom_localizer:main"
+            ),
         ],
     },
 )

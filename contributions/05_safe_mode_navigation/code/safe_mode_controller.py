@@ -120,8 +120,11 @@ class SafeModeController:
         self.cooldown_remaining = 0
         self.step_index = 0
 
-    def update(self, risk: float) -> SafeModeOutput:
-        risk = float(risk)
+    def update(self, risk: float | None) -> SafeModeOutput:
+        try:
+            risk = float(risk) if risk is not None else math.nan
+        except (TypeError, ValueError, OverflowError):
+            risk = math.nan
         prev_state = self.state
         transition = "none"
         # Invalid, missing, NaN, infinite or out-of-range risk MUST NOT

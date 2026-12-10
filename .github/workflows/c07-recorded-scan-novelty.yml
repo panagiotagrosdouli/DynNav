@@ -1,0 +1,42 @@
+name: C07 authentic recorded LiDAR novelty evaluation
+
+on:
+  pull_request:
+    paths:
+      - "contributions/07_next_best_view/**"
+      - "evidence/c07_intel_recorded_novelty_2026-12-10.json"
+      - ".github/workflows/c07-recorded-scan-novelty.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  recorded-novelty:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reproduce actual recorded scan novelty outcomes
+        run: |
+          python contributions/07_next_best_view/experiments/eval_recorded_scan_novelty.py \
+            --download --source-file /tmp/c07-intel.gfs.log \
+            --output results/c07_recorded_novelty/report.json
+      - name: Upload derived evidence only
+        id: upload
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: c07-recorded-scan-novelty
+          path: results/c07_recorded_novelty/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain verified full result if quota exhausted
+        if: ${{ always() && steps.upload.outcome == 'failure' }}
+        run: |
+          test -s results/c07_recorded_novelty/report.json
+          python scripts/archive_ci_evidence.py --label c07-recorded-novelty results/c07_recorded_novelty

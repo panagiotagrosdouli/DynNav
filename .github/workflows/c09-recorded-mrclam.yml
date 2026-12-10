@@ -1,0 +1,85 @@
+name: C09 authentic MR.CLAM range replay
+
+on:
+  pull_request:
+    paths:
+      - "contributions/09_multi_robot/**"
+      - "evidence/c09_mrclam_recorded_ranges_2026-12-10.json"
+      - ".github/workflows/c09-recorded-mrclam.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  recorded-ranges:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch pinned recordings and verify original Git blobs
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          from urllib.request import urlopen
+          from urllib.parse import quote
+          source = json.loads(Path("evidence/c09_mrclam_recorded_ranges_2026-12-10.json").read_text())["source"]
+          root = Path("/tmp/c09-mrclam")
+          root.mkdir()
+          for f in source["files"]:
+              url = "https://raw.githubusercontent.com/" + source["mirror"] + "/" + source["commit"] + "/MRCLAM_Dataset1/" + quote(f["path"])
+              with urlopen(url, timeout=120) as response:
+                  raw = response.read(f["ascii_length"] + 1)
+              assert len(raw) == f["ascii_length"], f["path"]
+              assert hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() == f["git_blob"], f["path"]
+              (root / f["path"]).write_bytes(raw)
+          PY
+      - name: Replay real measurements and compare every retained result
+        run: |
+          mkdir -p results/c09_recorded
+          node contributions/09_multi_robot/experiments/eval_mrclam_ranges.cjs /tmp/c09-mrclam > /tmp/c09-replay.json
+          python - <<'PY'
+          import json, math
+          from pathlib import Path
+          actual = json.loads(Path("/tmp/c09-replay.json").read_text())
+          expected = json.loads(Path("evidence/c09_mrclam_recorded_ranges_2026-12-10.json").read_text())
+          def compare(a, b):
+              if isinstance(b, dict):
+                  assert isinstance(a, dict) and a.keys() == b.keys()
+                  for k in b:
+                      compare(a[k], b[k])
+              elif isinstance(b, list):
+                  assert isinstance(a, list) and len(a) == len(b)
+                  for x, y in zip(a, b, strict=True):
+                      compare(x, y)
+              elif isinstance(b, float):
+                  assert isinstance(a, (int, float)) and math.isclose(a, b, rel_tol=1e-12, abs_tol=1e-12), (a, b)
+              else:
+                  assert a == b, (a, b)
+          metadata = {"status", "source", "method"}
+          assert set(actual) == set(expected) - metadata
+          compare(actual, {k: v for k, v in expected.items() if k not in metadata})
+          assert actual["total_rows"] == 33947 and actual["inter_robot_rows"] == 6453
+          assert sum(x["rows"] for x in actual["per_robot"]) == actual["total_rows"]
+          assert sum(x["scored"] for x in actual["per_pair"].values()) == actual["scored_rows"]
+          Path("results/c09_recorded/report.json").write_text(json.dumps({**expected, "independent_node_replay": True}, indent=2, allow_nan=False) + "\n")
+          PY
+      - name: Upload verified derived report
+        id: upload
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: c09-authentic-mrclam-replay
+          path: results/c09_recorded/report.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain verified report if artifact mirror fails
+        if: ${{ steps.upload.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label c09-authentic-mrclam results/c09_recorded
