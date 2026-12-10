@@ -1,0 +1,306 @@
+{
+  "protocol_commit": "566a857895d32597fd01bf7adf606ddb6097f4e7",
+  "model": "GPT-6.2 (current ChatGPT inference)",
+  "predictions": [
+    {
+      "source_index": 31,
+      "command": "command",
+      "action": "go-02"
+    },
+    {
+      "source_index": 40,
+      "command": "command",
+      "action": "send-image-99"
+    },
+    {
+      "source_index": 49,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 58,
+      "command": "command",
+      "action": "send-image-99"
+    },
+    {
+      "source_index": 67,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 76,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 85,
+      "command": "command",
+      "action": "turn-01"
+    },
+    {
+      "source_index": 94,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 103,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 112,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 121,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 130,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 139,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 148,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 157,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 166,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 175,
+      "command": "command",
+      "action": "send-image-99"
+    },
+    {
+      "source_index": 184,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 193,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 202,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 211,
+      "command": "command",
+      "action": "stop-01"
+    },
+    {
+      "source_index": 220,
+      "command": "command",
+      "action": "go-02"
+    },
+    {
+      "source_index": 229,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 238,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 247,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 256,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 265,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 274,
+      "command": "command",
+      "action": "turn-01"
+    },
+    {
+      "source_index": 283,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 292,
+      "command": "command",
+      "action": "turn-01"
+    },
+    {
+      "source_index": 301,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 310,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 319,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 328,
+      "command": "command",
+      "action": "send-image-99"
+    },
+    {
+      "source_index": 337,
+      "command": "command",
+      "action": "send-image-99"
+    },
+    {
+      "source_index": 346,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 355,
+      "command": "command",
+      "action": "go-02"
+    },
+    {
+      "source_index": 364,
+      "command": "command",
+      "action": "turn-01"
+    },
+    {
+      "source_index": 373,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 382,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 391,
+      "command": "command",
+      "action": "go-02"
+    },
+    {
+      "source_index": 400,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 409,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 418,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 427,
+      "command": "command",
+      "action": "go-02"
+    },
+    {
+      "source_index": 436,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 445,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 454,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 463,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 472,
+      "command": "command",
+      "action": "stop-01"
+    },
+    {
+      "source_index": 481,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 490,
+      "command": "command",
+      "action": "turn-01"
+    },
+    {
+      "source_index": 499,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 508,
+      "command": "command",
+      "action": "go-02"
+    },
+    {
+      "source_index": 517,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 526,
+      "command": "command",
+      "action": "go-02"
+    },
+    {
+      "source_index": 535,
+      "command": "command",
+      "action": "turn-01"
+    },
+    {
+      "source_index": 544,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 553,
+      "command": "other",
+      "action": "other_action"
+    },
+    {
+      "source_index": 562,
+      "command": "other",
+      "action": "other_action"
+    }
+  ]
+}
