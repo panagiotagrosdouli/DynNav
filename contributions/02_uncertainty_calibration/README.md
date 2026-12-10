@@ -1,5 +1,10 @@
 # Contribution 02 — Uncertainty Estimation and Calibration
 
+## Three-way physical-robot uncertainty calibration
+
+New executed [MR.CLAM evidence](MRCLAM_THREE_WAY_UNCERTAINTY_EVIDENCE.md): 7,351 one-second and 2,428 three-second held-out windows, five cyclic three-train/one-calibration/one-test robot folds. Calibrated conditional 95% pooled coverage 95.17% / 94.52%, mean radii 0.03890 / 0.12971 m. Fixed calibrated coverage 94.72% / 94.15%, radii 0.06727 / 0.19798 m. Some individual robots fall below nominal coverage; horizons/folds share the recording. Independent log-linear model, not original PyTorch or validated sensor covariance.
+
+
 ## Latest authentic-data audit — 2026-12-10
 
 Actually fetched and processed ten pinned real MR.CLAM files; 20 ordered calibration/test robot pairs; five nominal levels, global vs turn-conditioned residual radii. Fixed nominal one-second horizon and causal odometry cutoff. Repeated folds reuse observations, one session; no finite-sample guarantee, neural uncertainty integration or physical testing. Script and complete results included. CLI and full CI not independently run. No raw-data redistribution; mirror license/original FTP equality pending. [PR #310](https://github.com/panagiotagrosdouli/DynNav/pull/310)
