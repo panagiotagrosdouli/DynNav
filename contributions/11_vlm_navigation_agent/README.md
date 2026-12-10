@@ -1,5 +1,14 @@
 # Contribution 11 — VLM Navigation Agent with Goal Validation
 
+## Latest authentic-data audit — 2026-12-10
+
+Two complete pinned author Touchdown JSONL splits (CC BY 4.0). Fit ridge predictors on dev, score on test: route transitions and normalized spatial target click. No route-ID overlap, explicit panorama overlap subsets, source blob checks and per-route numerical results. No real images consumed, no VLM inference, C11 goal validator, physical navigation or official VLN success metrics. Standalone CLI/CI pending. Raw instructions not redistributed. [PR #318](https://github.com/panagiotagrosdouli/DynNav/pull/318)
+
+Remaining gate: Acquire licensed RGB and goal labels; run identified VLM and report grounding and rejection accuracy.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

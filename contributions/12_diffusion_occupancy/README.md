@@ -1,5 +1,14 @@
 # Contribution 12 — Diffusion Occupancy Maps and Probabilistic Risk Evaluation
 
+## Latest authentic-data audit — 2026-12-10
+
+Fit a small linear conditional noise estimator per timestep using real measured/annotated person displacement residuals. 20 DDPM steps and 64 samples, chronological 60/40 split with no overlapping training targets/test history. Compare persistence, constant velocity and fitted Gaussian residual baseline on held-out participant-center occupancy at 1/2 s. Source identity check, full learned weights and metrics. Same scene as C10, not whole-map occupancy, no original C12 network or physical deployment. Single seed, exploratory settings, license/calibration and CLI/CI pending. [PR #319](https://github.com/panagiotagrosdouli/DynNav/pull/319)
+
+Remaining gate: Train actual diffusion model using recorded scans and independent later targets; retain checkpoints and calibration metrics.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

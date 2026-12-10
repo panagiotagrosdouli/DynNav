@@ -1,5 +1,14 @@
 # Contribution 10 — Human-Aware and Ethics-Guided Navigation
 
+## Latest authentic-data audit — 2026-12-10
+
+Author-provided pinned NavWareSet tutorial scene 13 CSV: physical Toyota HSR and five annotated participants in circular crossing, non-social experiment condition. Compare current nearest distance and relative-velocity prediction of minimum sampled distance across 1 and 2 s windows. Aggregate and per-origin metrics, source identity checks. One scene only, no comfort or ethical labels, no language or original C10 execution, no hardware intervention. Original terms, calibration and CLI/CI pending. [PR #317](https://github.com/panagiotagrosdouli/DynNav/pull/317)
+
+Remaining gate: Use licensed or consented human-motion/instruction data, independent annotations and appropriate approval.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
