@@ -1,0 +1,42 @@
+name: C06 authentic MiR100 cross-day RSSI prediction
+
+on:
+  pull_request:
+    paths:
+      - "contributions/06_energy_connectivity/**"
+      - "evidence/c06_mir100_rssi_holdout_2026-12-10.json"
+      - ".github/workflows/c06-real-mir100-rssi.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  recorded-rssi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Independently reproduce four original recorded files
+        run: |
+          python contributions/06_energy_connectivity/experiments/eval_real_mir100_rssi.py \
+            --download --data-dir /tmp/c06-mir100-source \
+            --output results/c06_real_rssi/report.json
+      - name: Retain derived reports, not raw source files
+        id: upload
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: c06-real-rssi-cross-day
+          path: results/c06_real_rssi/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain complete evidence if artifact quota exhausted
+        if: ${{ always() && steps.upload.outcome == 'failure' }}
+        run: |
+          test -s results/c06_real_rssi/report.json
+          python scripts/archive_ci_evidence.py --label c06-real-rssi results/c06_real_rssi

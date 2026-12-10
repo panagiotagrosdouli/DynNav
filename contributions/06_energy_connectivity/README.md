@@ -193,3 +193,9 @@ C06 provides resource constraints to risk-aware planning, safe-mode supervision,
 ## Citation and reproducibility
 
 When using this module academically, report the exact commit, route definitions, battery budget, reserve requirement, energy coefficient, connectivity threshold, support assumptions, and benchmark command.
+
+## Authentic recorded RSSI — 2026-12-10
+
+[Greek summary](REAL_MIR100_RSSI_PROTOCOL_GR.md) · [Full protocol](REAL_MIR100_RSSI_PROTOCOL.md) · [Retained actual results](../../evidence/c06_mir100_rssi_holdout_2026-12-10.json).
+
+Four original MiR100 CSV recordings were retrieved and evaluated without generated measurements. Fit on June 26, 2024 and evaluate on July 5, 2024, in the same laboratory. 12,246 source packets, 11,820 accepted (7,333 fit, 4,487 held out); 426 WiFi values outside [-150, 0] dBm excluded and counted without sign correction. BLE MAE: 4.962 baseline, 4.425 spatial; WiFi MAE: 6.505 baseline, 5.595 spatial (dB). This is an exploratory cross-day prediction comparison, not measured link availability, physical route selection or an energy-aware mission. Original raw-file license not established; raw recordings are not redistributed. The independent Python rerun is pending CI. The measured electrical-energy track remains blocked on source acquisition.
