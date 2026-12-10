@@ -17,6 +17,8 @@ Offline observations do not establish physical robot execution. Synthetic studie
 
 > **Executed actual recorded-data evidence:** [REAL_DINGO_PSEUDO_FEDAVG_EVIDENCE.md](REAL_DINGO_PSEUDO_FEDAVG_EVIDENCE.md) documents a genuine 2,305-step Dingo odometry/command dataset, actual FedAvg supervised fitting on six chronological **pseudo-clients from ONE robot**, chronological held-out centralized baselines, weights, tests and clear physical/privacy limitations. **This is not a real fleet or verified differential privacy.**
 
+> **Cross-session extension:** [CROSS_SESSION_FEDAVG_PROTOCOL.md](CROSS_SESSION_FEDAVG_PROTOCOL.md) preregisters three whole-session pseudo-clients and an entirely held-out fourth LILocBench session, with new locally tested split/hash contracts. Real replay pending; no new RMSE or fleet/privacy claim.
+
 ## Plain-language summary
 
 A robot fleet can learn from many environments, but raw maps and trajectories may be private or sensitive.
