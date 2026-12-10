@@ -1,5 +1,18 @@
 # Contribution 21 — PPO Navigation Agent and Policy Safety Evaluation
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Learn a navigation policy with real parameter updates.
+
+**Evidence status:** Merged #282: 20 optimizer updates in synthetic environment, 0/16 held-out successes. Real training execution is not real-data learning. · [CI run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/48426733884)
+
+**Next scientific gate:** Acquire real observation/action/reward trajectories; offline or commissioned physical RL with held-out episodes.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-21-purple)](.) [![Type](https://img.shields.io/badge/Type-Reinforcement%20Learning-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 
 ## Plain-language summary

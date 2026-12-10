@@ -1,5 +1,18 @@
 # Contribution 23 — Gaussian Splatting Mapper and Navigation-Map Evaluation
 
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Reconstruct scene geometry and appearance from calibrated views.
+
+**Evidence status:** Actual 3DGS training on real calibrated images not verified by this audit.
+
+**Next scientific gate:** Acquire licensed multiview RGB and poses; train actual 3DGS, retain checkpoint and evaluate held-out rendering/geometry.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-23-purple)](.) [![Type](https://img.shields.io/badge/Type-3D%20Mapping-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 
 ## Plain-language summary
