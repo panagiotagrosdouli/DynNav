@@ -10,10 +10,11 @@ Execution (on a connected machine):
 ```bash
 python experiments/lilocbench_source_gate.py acquire --root /tmp/lilocbench-a --manifest /tmp/candidate-a.json
 python experiments/lilocbench_source_gate.py acquire --root /tmp/lilocbench-b --manifest /tmp/candidate-b.json
-# Independently review and compare both candidate manifests, then freeze reviewed manifest.
+# Independently review provenance, license and acquisition manifests, then freeze:
+python experiments/lilocbench_source_gate.py freeze --root /tmp/lilocbench-a --other-root /tmp/lilocbench-b --candidate-a /tmp/candidate-a.json --candidate-b /tmp/candidate-b.json --manifest /tmp/reviewed.json --review-note 'ACTUAL reviewer and review findings'
 python experiments/lilocbench_source_gate.py verify --root /tmp/lilocbench-b --manifest /tmp/reviewed.json
 python -m pip install -e ".[dev]" "rosbags>=0.10,<0.11" torch scipy
-python -m pytest -q experiments/test_lilocbench_common_core.py
+python -m pytest -q experiments/test_lilocbench_common_core.py experiments/test_lilocbench_source_gate.py
 python experiments/eval_lilocbench_native_integration.py --root /tmp/lilocbench-b --manifest /tmp/reviewed.json --out results/lilocbench_native_integration --footprint-radius-m 0
 ```
-The report contains separate session coverage, selected full paths, observation counts, blocked trials, model hashes and source manifest hash. A result below nominal coverage is a calibration failure, not a guarantee. New data/results remain blocked here by DNS and missing rosbags; core software controls 7 passed on identical blobs. Runner has not been executed end-to-end. Full CI and physical commissioning remain open; do not merge on a local smoke test.
+The report contains separate session coverage, selected full paths, observation counts, blocked trials, model hashes and source manifest hash. A result below nominal coverage is a calibration failure, not a guarantee. New data/results remain blocked here by DNS and missing rosbags; core and acquisition software controls 12 passed on identical blobs. Runner has not been executed end-to-end. Full CI and physical commissioning remain open; do not merge on a local smoke test.
