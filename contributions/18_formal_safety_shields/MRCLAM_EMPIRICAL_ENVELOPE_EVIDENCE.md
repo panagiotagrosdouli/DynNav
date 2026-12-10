@@ -1,0 +1,5 @@
+# C18 — empirical motion and model-residual envelope audit
+
+Actual calculation on ten complete pinned MR.CLAM reference-pose and odometry files from five recorded physical robots. 7351 accepted nonoverlapping nominal one-second windows; five leave-one-robot-out folds. Training-set 99th-percentile and maximum envelopes for speed, yaw rate, and constant-twist translation and heading residuals; count test violations. 1 held-out translation residuals exceeded their four-training-robot sample maximum. Results include all four metrics and folds, including violations. These are descriptive empirical bounds, not actuator or disturbance guarantees; one recording session, correlated samples, no physical shield execution, independent clock/extrinsic verification or formal safety certificate. Mirror data terms and original byte equality pending. Standalone CLI and full CI not independently run.
+
+Replay: `node contributions/18_formal_safety_shields/experiments/eval_mrclam_empirical_envelopes.mjs contributions/18_formal_safety_shields/results/mrclam_empirical_envelopes.json /path/to/UTIAS-practice`.
