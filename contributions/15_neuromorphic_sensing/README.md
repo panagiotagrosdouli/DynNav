@@ -1,5 +1,14 @@
 # Contribution 15 — Neuromorphic Sensing for Low-Latency Obstacle Detection
 
+## Latest authentic-data audit — 2026-12-10
+
+Executed a temporal holdout analysis on 50,000 real DAVIS events from the pinned events_viz excerpt of UZH slider_depth. Compare spatial prior, persistence, and per-cell Markov forecast at 1/2/5/10 ms. Full metrics and source identity check in replay CLI. One 170 ms excerpt, no depth/obstacle truth, no SNN or physical safety validation; original archive identity/license and standalone CLI/CI pending. [PR #322](https://github.com/panagiotagrosdouli/DynNav/pull/322)
+
+Remaining gate: Acquire native events with timestamps and reference labels; measure latency and accuracy.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

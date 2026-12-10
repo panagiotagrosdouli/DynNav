@@ -1,5 +1,14 @@
 # Contribution 13 — Latent World Model and Imagined Rollout Audit
 
+## Latest authentic-data audit — 2026-12-10
+
+Ten complete pinned real pose/velocity files, five leave-one-robot-out folds, learned instantaneous and history-conditioned residual transition regressors. Recursive 1/3/5 s rollout under frozen initial observed odometry velocity, no future measurements. Compare constant twist and last motion; archive fold weights and metrics. Oracle pose history, common session, no original RSSM/GRU, uncertainty calibration, real planner or physical actuation. Source license/CLI/CI pending. [PR #320](https://github.com/panagiotagrosdouli/DynNav/pull/320)
+
+Remaining gate: Train on recorded command-motion pairs and evaluate held-out sequences and rollout error by horizon.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

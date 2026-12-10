@@ -1,5 +1,14 @@
 # Contribution 14 — Causal Risk Attribution and Root-Cause Evaluation
 
+## Latest authentic-data audit — 2026-12-10
+
+Exploratory audit of 65 real robot demonstrations / 71 annotated failure events transcribed from the complete public JSON rendering (CC BY 4.0, pinned source). Source card reports 70/76; laundry annotations absent in this file. Seven leave-one-day-out folds compare Laplace-smoothed global and task priors for annotation presence, with unseen-task fallback. Computed in JS; archived code and results; optional CLI verification against downloaded JSON. Raw download DNS blocked; no byte hash, standalone CLI/CI pending. No causal effect, no exposure-normalized failure rate, no original C14 SCM validation. [PR #321](https://github.com/panagiotagrosdouli/DynNav/pull/321)
+
+Remaining gate: Acquire documented interventions and independent outcome labels; state identification assumptions and test confounding.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

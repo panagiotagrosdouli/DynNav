@@ -1,5 +1,14 @@
 # Contribution 16 — Federated Navigation Learning
 
+## Latest authentic-data audit — 2026-12-10
+
+Executed 5 leave-one-robot-out folds on ten complete pinned MR.CLAM pose/odometry streams; 4 training clients, 60 rounds, 1/5/20 local steps, central vs weighted/uniform FedAvg and constant twist. Archived all fold metrics, model weights, source manifest and replay CLI. Single-process emulation, common session, no real network/privacy guarantee, original C16 not executed, license and CLI/CI pending. [PR #323](https://github.com/panagiotagrosdouli/DynNav/pull/323)
+
+Remaining gate: Acquire distinct client recordings; measure actual training updates, communication and held-out generalization.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

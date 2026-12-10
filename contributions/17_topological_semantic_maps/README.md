@@ -1,5 +1,14 @@
 # Contribution 17 — Topological Semantic Maps
 
+## Latest authentic-data audit — 2026-12-10
+
+Executed a new independent distance-only graph baseline on 13 real Matterport3D buildings, 6/7 disjoint building split, 1,226 included viewpoints, 67,953 unordered pairs; held-out macro F1 0.60430 after radius calibration; 28,047 held-out reachability errors. Not semantic recognition, original C17 execution, or physical robot navigation. [Matterport3D evidence](MATTERPORT_CONNECTIVITY_EVIDENCE.md)
+
+Remaining gate: Acquire RGB/depth, calibrated poses and independent semantic labels; evaluate graph edges and geometry.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

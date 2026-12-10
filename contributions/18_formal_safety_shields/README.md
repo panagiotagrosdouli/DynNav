@@ -1,5 +1,14 @@
 # Contribution 18 — Formal Safety Shields
 
+## Latest authentic-data audit — 2026-12-10
+
+Formal and numerical checks are separate from physical validity of model assumptions. 
+
+Remaining gate: Measure dynamics, actuator bounds and disturbances; validate assumptions and feasibility in commissioned tests.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
