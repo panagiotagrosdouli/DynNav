@@ -53,12 +53,16 @@ class HistoryScenarioSpec:
     reset_pose_tolerance_m: float
     execution_timeout_s: float
     wall_timeout_s: float
+    observation_frame: str
+    observation_poll_period_s: float
     recoverability_weight: float = 4.0
     frame_id: str = "map"
 
     def validate(self) -> None:
-        if not self.name or not self.frame_id:
-            raise ValueError("scenario name and frame must be non-empty")
+        if not self.name or not self.frame_id or not self.observation_frame:
+            raise ValueError(
+                "scenario name, map frame, and observation frame must be non-empty"
+            )
         self.start.validate()
         self.goal.validate()
         self.safe_region.validate()
@@ -72,6 +76,7 @@ class HistoryScenarioSpec:
             self.reset_pose_tolerance_m,
             self.execution_timeout_s,
             self.wall_timeout_s,
+            self.observation_poll_period_s,
             self.recoverability_weight,
         ):
             if not math.isfinite(value) or value < 0.0:
@@ -80,6 +85,8 @@ class HistoryScenarioSpec:
             raise ValueError("minimum_lethal_cell_increase must be positive")
         if self.execution_timeout_s <= 0.0 or self.wall_timeout_s < self.execution_timeout_s:
             raise ValueError("invalid execution/wall timeout")
+        if self.observation_poll_period_s <= 0.0:
+            raise ValueError("observation_poll_period_s must be positive")
 
 
 @dataclass(frozen=True, slots=True)
@@ -181,6 +188,8 @@ def load_history_execution_suite(path: str | Path) -> HistoryExecutionSuite:
             reset_pose_tolerance_m=float(item["reset_pose_tolerance_m"]),
             execution_timeout_s=float(item["execution_timeout_s"]),
             wall_timeout_s=float(item["wall_timeout_s"]),
+            observation_frame=str(item["observation_frame"]),
+            observation_poll_period_s=float(item["observation_poll_period_s"]),
             recoverability_weight=float(item.get("recoverability_weight", 4.0)),
         ),
     )
@@ -213,6 +222,36 @@ def classify_observed_cells(source: GridCell, target: GridCell) -> ObservedTrans
     if dx + dy == 1:
         return ObservedTransition(source, target, "adjacent_transition")
     return ObservedTransition(source, target, "sampling_gap")
+
+
+def sampling_gap_can_hide_transition(
+    source: GridCell,
+    target: GridCell,
+    trigger: DirectedTransition,
+) -> bool:
+    """Return whether a sampling gap can conceal the configured trigger.
+
+    No missing transition is reconstructed.  The test only asks whether the
+    directed trigger lies on at least one minimum-length 4-connected path
+    between the two observed endpoint cells.  Gaps elsewhere remain recorded
+    but do not make the single-hazard activation label ambiguous.
+    """
+
+    observed = classify_observed_cells(source, target)
+    if observed.kind != "sampling_gap":
+        return False
+
+    def manhattan(left: GridCell, right: GridCell) -> int:
+        return abs(left[0] - right[0]) + abs(left[1] - right[1])
+
+    trigger_source, trigger_target = trigger
+    observed_distance = manhattan(source, target)
+    through_trigger = (
+        manhattan(source, trigger_source)
+        + 1
+        + manhattan(trigger_target, target)
+    )
+    return through_trigger == observed_distance
 
 
 def trigger_decision(
