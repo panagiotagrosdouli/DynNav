@@ -1,5 +1,9 @@
 # Learned Heuristics for A* Search
 
+## Native PyTorch cross-site evaluation — 2026-12-10
+
+[Executed native model report](NATIVE_PYTORCH_CROSS_SITE_2026-12-10.md): original 11–64–64–1 HeuristicNet trained twice on derived real LiDAR grids with 96 cross-site queries and exact BFS costs. Neural tie-break retained 96/96 optimal costs, but was slower in both folds with full-grid batched inference. Independent raw-source replay, current full CI and physical navigation remain pending. The older evidence below concerns a different JavaScript network.
+
 ## Cross-site neural training on authentic LiDAR
 
 New executed [cross-site evidence](CROSS_SITE_NEURAL_EVIDENCE.md): 1,316 recorded scans across Intel and MIT CSAIL, 2,560 computed training labels, 96 held-out generated queries. The independent 11–16–16–1 neural primary heuristic was suboptimal on 32/96; Manhattan-primary neural tie-breaking matched all 96 BFS costs. The original PyTorch network was not executed. No measured latency, physical robot trials or verified footprint clearance.

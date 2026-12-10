@@ -24,3 +24,5 @@ python contributions/01_learned_astar/experiments/eval_native_cross_site.py --so
 ```
 
 This produces checkpoints and a per-query JSON report. Full repository CI, independent raw-source replay and physical operator-approved navigation remain release gates. Existing synthetic controls and historical negative results are preserved.
+
+Per-query observations (timing rounded to six decimal places): [native_cross_site_trials.csv](results/native_cross_site_trials.csv). Fold 0 is Intel → MIT; fold 1 is MIT → Intel. Start and goal are row-major cell indices. Seven focused software control tests passed locally; full CI is not established. The mirror repository advertises MIT licensing, but the upstream dataset rights have not been independently established.
