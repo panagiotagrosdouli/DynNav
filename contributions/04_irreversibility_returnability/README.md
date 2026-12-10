@@ -1,5 +1,9 @@
 # Irreversibility, Returnability, and Recoverability
 
+## Shared C01–C04 exploratory integration — 2026-12-11
+
+[Executed offline integration and cross-site transfer results](../../docs/C01_C04_INTEGRATED_OFFLINE_RESULTS_2026-12-11.md): 180 paired queries × 8 methods per study. Combined proxy reduces geometric peak but does not reduce paths touching later-observed occupied cells. C02-inspired occupancy recalibration is not native pose calibration; final-quarter coverage fails. Full synchronized native integration remains open.
+
 ## Planner-contract follow-up — 2026-12-11
 
 Exact score-breakpoint relaxation replaces grid rounding; finite-domain, bounds and cost contracts are tightened. See [mathematical assumptions and remaining validation gates](C04_CONTRACT_AND_EVIDENCE_2026-12-11.md). 21 focused Python tests passed on hash-identical source; actual two-site raw replay matched 60 archived anchor rows. A new 180-pair exploratory analysis lowered the mean peak score but did not reduce later observed occupied-path counts (Intel 38/38, MIT 35/40). See the linked report. No new physical return is claimed.
