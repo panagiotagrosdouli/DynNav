@@ -17,6 +17,8 @@ Offline observations do not establish physical robot execution. Synthetic studie
 
 > **Reproducible paired intervention benchmark:** [PAIRED_CAUSAL_VALIDATION_REPORT.md](PAIRED_CAUSAL_VALIDATION_REPORT.md) records the actually executed 250 injected episodes, same-noise factual/counterfactual tests, overall **62.8%** top-1 accuracy and important failures on localization/map-accuracy causes. All are hand-specified synthetic SCM interventions, **not actual causal robot experiments**.
 
+> **Restored historical source diagnostic:** [REAL_DINGO_PAIRED_SCM_AUDIT.md](REAL_DINGO_PAIRED_SCM_AUDIT.md) retains the source-bound Dingo odometry proxy and the previous paired-noise SCM regression evidence from PR #233. The real speed changes are not confirmed sensor faults. The historical workflow results apply to the historical revisions, not to the reconciled December branch. Both the 250-case study and the original five-case study remain distinct.
+
 ## Plain-language summary
 
 When a robot fails, it is not enough to say:
@@ -91,7 +93,7 @@ Interpretation:
 - sensor noise can reduce map accuracy,
 - localization error and sensor noise can degrade obstacle detection,
 - poor map accuracy and poor obstacle detection increase path risk,
-- path risk and localization error increase collision probability.
+- path risk and localization error increase the hand-defined collision index (not a calibrated probability).
 
 ---
 
@@ -102,7 +104,7 @@ Interpretation:
 | `observational_query(noise)` | Forward evaluation through the causal graph |
 | `counterfactual_query(noise, intervention)` | Intervention-style query using the same episode noise |
 | `average_causal_effect(X, Y, ...)` | Monte-Carlo ACE estimation |
-| `root_cause_ranking(noise)` | Shapley-inspired ablation ranking |
+| `root_cause_ranking(noise)` | Paired zero-intervention effect ranking (not Shapley values) |
 
 ---
 
