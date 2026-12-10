@@ -76,6 +76,26 @@ class TestRecordedIDS(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ev.evaluate(ev.read_groups(m, root))
 
+    def test_reject_duplicate_bytes_under_other_id(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            m = self.manifest(root)
+            a, b = m["captures"][:2]
+            (root / b["path"]).write_bytes((root / a["path"]).read_bytes())
+            b["sha256"] = a["sha256"]
+            with self.assertRaises(ValueError):
+                ev.read_groups(m, root)
+
+    def test_mixed_capture_is_not_a_benign_holdout(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            m = self.manifest(root)
+            groups = ev.read_groups(m, root)
+            values, _ = groups[2]["rows"][0]
+            groups[2]["rows"][0] = (values, True)
+            with self.assertRaises(ValueError):
+                ev.evaluate(groups)
+
     def test_quantile_tie(self):
         self.assertEqual(ev.threshold(list(range(20))), 18)
         self.assertFalse(18 > ev.threshold(list(range(20))))
