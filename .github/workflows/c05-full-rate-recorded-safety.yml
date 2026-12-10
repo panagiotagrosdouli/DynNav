@@ -5,6 +5,10 @@ on:
     paths:
       - "contributions/05_safe_mode_navigation/experiments/eval_full_rate_recorded_safety.py"
       - "contributions/05_safe_mode_navigation/tests/test_full_rate_recorded_safety.py"
+      - "contributions/05_safe_mode_navigation/code/safe_mode_controller.py"
+      - "contributions/05_safe_mode_navigation/tests/test_safety_finite_state_machine.py"
+      - "dynnav/recorded_dingo_adapter.py"
+      - "evidence/c05_recorded_lidar_verified_2026-12-10.json"
       - ".github/workflows/c05-full-rate-recorded-safety.yml"
   workflow_dispatch:
 
