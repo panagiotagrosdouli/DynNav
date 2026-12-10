@@ -1,0 +1,1528 @@
+{
+  "source_repo": "1988kramer/UTIAS-practice",
+  "source_commit": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+  "official_source": "https://asrl.utias.utoronto.ca/datasets/mrclam/",
+  "source_files": [
+    {
+      "path": "MRCLAM_Dataset1/Robot1_Groundtruth.dat",
+      "git_blob": "637aaf3a208a87d7825ed56aa8ee67bd058e52ab",
+      "ascii_bytes": 4582218
+    },
+    {
+      "path": "MRCLAM_Dataset1/Robot1_Odometry.dat",
+      "git_blob": "b81761b0665cd7ffc19e8fb2b925d8a3ff7711bd",
+      "ascii_bytes": 3328485
+    },
+    {
+      "path": "MRCLAM_Dataset1/Robot2_Groundtruth.dat",
+      "git_blob": "9df50a46074d8dc541148fa4e40c8e4385a56bff",
+      "ascii_bytes": 4877839
+    },
+    {
+      "path": "MRCLAM_Dataset1/Robot2_Odometry.dat",
+      "git_blob": "825c939aed1c6bc7a7860ea0775e4f2f5d4301db",
+      "ascii_bytes": 3224309
+    },
+    {
+      "path": "MRCLAM_Dataset1/Robot3_Groundtruth.dat",
+      "git_blob": "f4ac198ed36495f26f5902ced5731d104eba4317",
+      "ascii_bytes": 5000487
+    },
+    {
+      "path": "MRCLAM_Dataset1/Robot3_Odometry.dat",
+      "git_blob": "3bcd4bffdba80f19ba60188bfe069af70fef58ce",
+      "ascii_bytes": 3310159
+    },
+    {
+      "path": "MRCLAM_Dataset1/Robot4_Groundtruth.dat",
+      "git_blob": "20777318eae36b45b5dce5fb9c2bc0c0878b47c8",
+      "ascii_bytes": 5126974
+    },
+    {
+      "path": "MRCLAM_Dataset1/Robot4_Odometry.dat",
+      "git_blob": "f4453a1b6ff821856461b6d0ad49862792dcc7c5",
+      "ascii_bytes": 3400633
+    },
+    {
+      "path": "MRCLAM_Dataset1/Robot5_Groundtruth.dat",
+      "git_blob": "105db567b2a40a6dfaadca537e02cf42915edee0",
+      "ascii_bytes": 4801688
+    },
+    {
+      "path": "MRCLAM_Dataset1/Robot5_Odometry.dat",
+      "git_blob": "b9e1822a8632dab15c8b1a004a1fa9e01b39e305",
+      "ascii_bytes": 3424909
+    }
+  ],
+  "license": "Mirror data terms and equality to original archive not independently verified; no raw redistribution.",
+  "protocol": "1 and 3 s nonoverlapping nominal windows; nearest reference poses <=50 ms; causal preceding odometry <=100 ms; initial reference pose assumed known; constant twist predicts future pose. Train 3 robots, next robot calibration, current robot test (five cyclic folds). Fit fixed isotropic Gaussian sigma and log-linear conditional sigma using training-only velocity features and Gaussian 2D radial NLL. Calibrate normalized radial scores with order statistic ceil((n+1)*q). Report raw Rayleigh and calibrated empirical coverage/sharpness on disjoint test robot. Same session and reused folds/horizons, no exchangeability guarantee, not existing C02 PyTorch model or sensor covariance.",
+  "results": [
+    {
+      "horizon_s": 1,
+      "robot_windows": [
+        1471,
+        1484,
+        1481,
+        1433,
+        1482
+      ],
+      "folds": [
+        {
+          "train_robots": [
+            3,
+            4,
+            5
+          ],
+          "cal_robot": 2,
+          "test_robot": 1,
+          "training_rows": 4396,
+          "calibration_rows": 1484,
+          "test_rows": 1471,
+          "constant_sigma_m": 0.018128530965896606,
+          "normalization": {
+            "mu": [
+              0.04367970882620588,
+              0.0685780254777069,
+              0.004135567788898999
+            ],
+            "sd": [
+              0.032511232153084275,
+              0.1403908834111519,
+              0.010214683473098837
+            ]
+          },
+          "learned_log_sigma_weights": [
+            -4.467835634419861,
+            -0.7853354772881248,
+            0.04102634440703852,
+            0.5269737795496431
+          ],
+          "training_nll_without_constant": [
+            -7.020536570606468,
+            -7.946666009202701
+          ],
+          "methods": {
+            "fixed": {
+              "test_nll": -4.556250049558708,
+              "levels": {
+                "0.9": {
+                  "raw_multiplier": 2.145966026289347,
+                  "calibrated_multiplier": 3.3666361897429784,
+                  "uncalibrated": {
+                    "covered": 1123,
+                    "coverage": 0.7634262406526172,
+                    "mean_radius_m": 0.038903211559349254
+                  },
+                  "calibrated": {
+                    "covered": 1233,
+                    "coverage": 0.8382053025152957,
+                    "mean_radius_m": 0.0610321684166633
+                  }
+                },
+                "0.95": {
+                  "raw_multiplier": 2.447746830680816,
+                  "calibrated_multiplier": 3.7262739814284394,
+                  "uncalibrated": {
+                    "covered": 1151,
+                    "coverage": 0.7824609109449354,
+                    "mean_radius_m": 0.04437405421667364
+                  },
+                  "calibrated": {
+                    "covered": 1374,
+                    "coverage": 0.9340584636301835,
+                    "mean_radius_m": 0.06755187325974162
+                  }
+                },
+                "0.99": {
+                  "raw_multiplier": 3.0348542587702925,
+                  "calibrated_multiplier": 3.980992177041017,
+                  "uncalibrated": {
+                    "covered": 1196,
+                    "coverage": 0.8130523453433038,
+                    "mean_radius_m": 0.05501744940710182
+                  },
+                  "calibrated": {
+                    "covered": 1452,
+                    "coverage": 0.9870836165873556,
+                    "mean_radius_m": 0.07216953995647979
+                  }
+                }
+              }
+            },
+            "learned": {
+              "test_nll": -6.0033986045786545,
+              "levels": {
+                "0.9": {
+                  "raw_multiplier": 2.145966026289347,
+                  "calibrated_multiplier": 2.5174907129220507,
+                  "uncalibrated": {
+                    "covered": 1148,
+                    "coverage": 0.7804214819850442,
+                    "mean_radius_m": 0.029336243675339314
+                  },
+                  "calibrated": {
+                    "covered": 1282,
+                    "coverage": 0.8715159755268524,
+                    "mean_radius_m": 0.0344151398950093
+                  }
+                },
+                "0.95": {
+                  "raw_multiplier": 2.447746830680816,
+                  "calibrated_multiplier": 2.7390003514493033,
+                  "uncalibrated": {
+                    "covered": 1237,
+                    "coverage": 0.840924541128484,
+                    "mean_radius_m": 0.03346171216165871
+                  },
+                  "calibrated": {
+                    "covered": 1415,
+                    "coverage": 0.9619306594153637,
+                    "mean_radius_m": 0.037443268324195145
+                  }
+                },
+                "0.99": {
+                  "raw_multiplier": 3.0348542587702925,
+                  "calibrated_multiplier": 5.085175613173684,
+                  "uncalibrated": {
+                    "covered": 1448,
+                    "coverage": 0.9843643779741672,
+                    "mean_radius_m": 0.04148771367474725
+                  },
+                  "calibrated": {
+                    "covered": 1465,
+                    "coverage": 0.9959211420802175,
+                    "mean_radius_m": 0.06951645510339743
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "train_robots": [
+            1,
+            4,
+            5
+          ],
+          "cal_robot": 3,
+          "test_robot": 2,
+          "training_rows": 4386,
+          "calibration_rows": 1481,
+          "test_rows": 1484,
+          "constant_sigma_m": 0.019607625182292785,
+          "normalization": {
+            "mu": [
+              0.044660054719562615,
+              0.06876288189694471,
+              0.004185283629730957
+            ],
+            "sd": [
+              0.03249362118321791,
+              0.139382539575863,
+              0.010165290421712863
+            ]
+          },
+          "learned_log_sigma_weights": [
+            -4.436812678700929,
+            -0.8313118607479487,
+            0.04388895746568985,
+            0.5178778906861851
+          ],
+          "training_nll_without_constant": [
+            -6.863673496978361,
+            -7.885051428928401
+          ],
+          "methods": {
+            "fixed": {
+              "test_nll": -4.896315380300532,
+              "levels": {
+                "0.9": {
+                  "raw_multiplier": 2.145966026289347,
+                  "calibrated_multiplier": 3.128618327024052,
+                  "uncalibrated": {
+                    "covered": 1227,
+                    "coverage": 0.8268194070080862,
+                    "mean_radius_m": 0.04207729749741463
+                  },
+                  "calibrated": {
+                    "covered": 1341,
+                    "coverage": 0.9036388140161725,
+                    "mean_radius_m": 0.0613447754947409
+                  }
+                },
+                "0.95": {
+                  "raw_multiplier": 2.447746830680816,
+                  "calibrated_multiplier": 3.4658929386380324,
+                  "uncalibrated": {
+                    "covered": 1254,
+                    "coverage": 0.8450134770889488,
+                    "mean_radius_m": 0.04799450239713269
+                  },
+                  "calibrated": {
+                    "covered": 1416,
+                    "coverage": 0.954177897574124,
+                    "mean_radius_m": 0.06795792966276877
+                  }
+                },
+                "0.99": {
+                  "raw_multiplier": 3.0348542587702925,
+                  "calibrated_multiplier": 3.675880184051525,
+                  "uncalibrated": {
+                    "covered": 1327,
+                    "coverage": 0.8942048517520216,
+                    "mean_radius_m": 0.05950628478885279
+                  },
+                  "calibrated": {
+                    "covered": 1469,
+                    "coverage": 0.9898921832884097,
+                    "mean_radius_m": 0.0720752808638992
+                  }
+                }
+              }
+            },
+            "learned": {
+              "test_nll": -5.765226030938843,
+              "levels": {
+                "0.9": {
+                  "raw_multiplier": 2.145966026289347,
+                  "calibrated_multiplier": 2.2329659905994648,
+                  "uncalibrated": {
+                    "covered": 1283,
+                    "coverage": 0.8645552560646901,
+                    "mean_radius_m": 0.03547684282989758
+                  },
+                  "calibrated": {
+                    "covered": 1318,
+                    "coverage": 0.8881401617250674,
+                    "mean_radius_m": 0.03691511539443252
+                  }
+                },
+                "0.95": {
+                  "raw_multiplier": 2.447746830680816,
+                  "calibrated_multiplier": 2.414589423637105,
+                  "uncalibrated": {
+                    "covered": 1408,
+                    "coverage": 0.9487870619946092,
+                    "mean_radius_m": 0.040465845468019214
+                  },
+                  "calibrated": {
+                    "covered": 1390,
+                    "coverage": 0.9366576819407008,
+                    "mean_radius_m": 0.0399176913481839
+                  }
+                },
+                "0.99": {
+                  "raw_multiplier": 3.0348542587702925,
+                  "calibrated_multiplier": 3.4962397626808555,
+                  "uncalibrated": {
+                    "covered": 1448,
+                    "coverage": 0.9757412398921833,
+                    "mean_radius_m": 0.050171832280219354
+                  },
+                  "calibrated": {
+                    "covered": 1453,
+                    "coverage": 0.97911051212938,
+                    "mean_radius_m": 0.05779939991442378
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "train_robots": [
+            1,
+            2,
+            5
+          ],
+          "cal_robot": 4,
+          "test_robot": 3,
+          "training_rows": 4437,
+          "calibration_rows": 1433,
+          "test_rows": 1481,
+          "constant_sigma_m": 0.020292875386142394,
+          "normalization": {
+            "mu": [
+              0.04403020058598215,
+              0.07277304485012412,
+              0.0043935012395762835
+            ],
+            "sd": [
+              0.032165211733628865,
+              0.14177493333898245,
+              0.01029480443686727
+            ]
+          },
+          "learned_log_sigma_weights": [
+            -4.430870011698557,
+            -0.8744075481616048,
+            0.06356385841983045,
+            0.5551805113014778
+          ],
+          "training_nll_without_constant": [
+            -6.794970841474661,
+            -7.875102087446705
+          ],
+          "methods": {
+            "fixed": {
+              "test_nll": -5.06389181648185,
+              "levels": {
+                "0.9": {
+                  "raw_multiplier": 2.145966026289347,
+                  "calibrated_multiplier": 2.7812277321854735,
+                  "uncalibrated": {
+                    "covered": 1273,
+                    "coverage": 0.8595543551654288,
+                    "mean_radius_m": 0.04354782115438422
+                  },
+                  "calibrated": {
+                    "covered": 1322,
+                    "coverage": 0.8926401080351114,
+                    "mean_radius_m": 0.05643910778972397
+                  }
+                },
+                "0.95": {
+                  "raw_multiplier": 2.447746830680816,
+                  "calibrated_multiplier": 3.3221293670238405,
+                  "uncalibrated": {
+                    "covered": 1295,
+                    "coverage": 0.8744091829844699,
+                    "mean_radius_m": 0.049671821411829915
+                  },
+                  "calibrated": {
+                    "covered": 1403,
+                    "coverage": 0.9473328831870358,
+                    "mean_radius_m": 0.06741555726165781
+                  }
+                },
+                "0.99": {
+                  "raw_multiplier": 3.0348542587702925,
+                  "calibrated_multiplier": 3.5395291443935846,
+                  "uncalibrated": {
+                    "covered": 1335,
+                    "coverage": 0.9014179608372721,
+                    "mean_radius_m": 0.06158591928832964
+                  },
+                  "calibrated": {
+                    "covered": 1461,
+                    "coverage": 0.986495611073599,
+                    "mean_radius_m": 0.07182722385279652
+                  }
+                }
+              }
+            },
+            "learned": {
+              "test_nll": -6.248772468410219,
+              "levels": {
+                "0.9": {
+                  "raw_multiplier": 2.145966026289347,
+                  "calibrated_multiplier": 2.2317008054409206,
+                  "uncalibrated": {
+                    "covered": 1320,
+                    "coverage": 0.8912896691424713,
+                    "mean_radius_m": 0.033449771415358494
+                  },
+                  "calibrated": {
+                    "covered": 1357,
+                    "coverage": 0.9162727886563133,
+                    "mean_radius_m": 0.0347861433475486
+                  }
+                },
+                "0.95": {
+                  "raw_multiplier": 2.447746830680816,
+                  "calibrated_multiplier": 2.4048069060516877,
+                  "uncalibrated": {
+                    "covered": 1454,
+                    "coverage": 0.9817690749493585,
+                    "mean_radius_m": 0.03815371304387154
+                  },
+                  "calibrated": {
+                    "covered": 1441,
+                    "coverage": 0.9729912221471978,
+                    "mean_radius_m": 0.037484396453654964
+                  }
+                },
+                "0.99": {
+                  "raw_multiplier": 3.0348542587702925,
+                  "calibrated_multiplier": 7.092100125125661,
+                  "uncalibrated": {
+                    "covered": 1462,
+                    "coverage": 0.9871708305199189,
+                    "mean_radius_m": 0.0473051203938804
+                  },
+                  "calibrated": {
+                    "covered": 1478,
+                    "coverage": 0.9979743416610398,
+                    "mean_radius_m": 0.11054654413634288
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "train_robots": [
+            1,
+            2,
+            3
+          ],
+          "cal_robot": 5,
+          "test_robot": 4,
+          "training_rows": 4436,
+          "calibration_rows": 1482,
+          "test_rows": 1433,
+          "constant_sigma_m": 0.021102486522016416,
+          "normalization": {
+            "mu": [
+              0.044768259693418105,
+              0.0666821460775469,
+              0.0046597802073940296
+            ],
+            "sd": [
+              0.03191520328697095,
+              0.134991121026828,
+              0.010568801342792715
+            ]
+          },
+          "learned_log_sigma_weights": [
+            -4.42816565519418,
+            -0.9175699283171922,
+            0.21782404714948894,
+            0.4635086856724297
+          ],
+          "training_nll_without_constant": [
+            -6.716728801595848,
+            -7.864912510022194
+          ],
+          "methods": {
+            "fixed": {
+              "test_nll": -5.089854535127922,
+              "levels": {
+                "0.9": {
+                  "raw_multiplier": 2.145966026289347,
+                  "calibrated_multiplier": 2.055291265619148,
+                  "uncalibrated": {
+                    "covered": 1252,
+                    "coverage": 0.8736915561758548,
+                    "mean_radius_m": 0.045285219146477124
+                  },
+                  "calibrated": {
+                    "covered": 1243,
+                    "coverage": 0.8674110258199581,
+                    "mean_radius_m": 0.043371756231545135
+                  }
+                },
+                "0.95": {
+                  "raw_multiplier": 2.447746830680816,
+                  "calibrated_multiplier": 3.070934246678935,
+                  "uncalibrated": {
+                    "covered": 1276,
+                    "coverage": 0.8904396371249128,
+                    "mean_radius_m": 0.051653544503750475
+                  },
+                  "calibrated": {
+                    "covered": 1327,
+                    "coverage": 0.9260293091416608,
+                    "mean_radius_m": 0.06480434855053928
+                  }
+                },
+                "0.99": {
+                  "raw_multiplier": 3.0348542587702925,
+                  "calibrated_multiplier": 3.410568142413823,
+                  "uncalibrated": {
+                    "covered": 1318,
+                    "coverage": 0.9197487787857641,
+                    "mean_radius_m": 0.06404297109198301
+                  },
+                  "calibrated": {
+                    "covered": 1421,
+                    "coverage": 0.9916259595254711,
+                    "mean_radius_m": 0.07197146825770477
+                  }
+                }
+              }
+            },
+            "learned": {
+              "test_nll": -5.683524537666894,
+              "levels": {
+                "0.9": {
+                  "raw_multiplier": 2.145966026289347,
+                  "calibrated_multiplier": 1.8562091856479528,
+                  "uncalibrated": {
+                    "covered": 1312,
+                    "coverage": 0.9155617585484996,
+                    "mean_radius_m": 0.03797177956992534
+                  },
+                  "calibrated": {
+                    "covered": 1219,
+                    "coverage": 0.8506629448709002,
+                    "mean_radius_m": 0.032844679351690394
+                  }
+                },
+                "0.95": {
+                  "raw_multiplier": 2.447746830680816,
+                  "calibrated_multiplier": 2.1558711259844476,
+                  "uncalibrated": {
+                    "covered": 1369,
+                    "coverage": 0.9553384508025122,
+                    "mean_radius_m": 0.04331163772350563
+                  },
+                  "calibrated": {
+                    "covered": 1318,
+                    "coverage": 0.9197487787857641,
+                    "mean_radius_m": 0.03814704528132663
+                  }
+                },
+                "0.99": {
+                  "raw_multiplier": 3.0348542587702925,
+                  "calibrated_multiplier": 4.844053674656884,
+                  "uncalibrated": {
+                    "covered": 1380,
+                    "coverage": 0.9630146545708305,
+                    "mean_radius_m": 0.05370020565522976
+                  },
+                  "calibrated": {
+                    "covered": 1403,
+                    "coverage": 0.9790648988136776,
+                    "mean_radius_m": 0.08571307099255718
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "train_robots": [
+            2,
+            3,
+            4
+          ],
+          "cal_robot": 1,
+          "test_robot": 5,
+          "training_rows": 4398,
+          "calibration_rows": 1471,
+          "test_rows": 1482,
+          "constant_sigma_m": 0.01961800914685832,
+          "normalization": {
+            "mu": [
+              0.043494315597999635,
+              0.06896589358799422,
+              0.004457857435197803
+            ],
+            "sd": [
+              0.03236117148939342,
+              0.13891735030099953,
+              0.010535120762722373
+            ]
+          },
+          "learned_log_sigma_weights": [
+            -4.377906292133576,
+            -0.7898240822778394,
+            0.10366739831405015,
+            0.48665314643388524
+          ],
+          "training_nll_without_constant": [
+            -6.862614601183726,
+            -7.7642656601071565
+          ],
+          "methods": {
+            "fixed": {
+              "test_nll": -5.32960090016792,
+              "levels": {
+                "0.9": {
+                  "raw_multiplier": 2.145966026289347,
+                  "calibrated_multiplier": 3.365833617472076,
+                  "uncalibrated": {
+                    "covered": 1324,
+                    "coverage": 0.893387314439946,
+                    "mean_radius_m": 0.04209958113259089
+                  },
+                  "calibrated": {
+                    "covered": 1417,
+                    "coverage": 0.956140350877193,
+                    "mean_radius_m": 0.06603095469436959
+                  }
+                },
+                "0.95": {
+                  "raw_multiplier": 2.447746830680816,
+                  "calibrated_multiplier": 3.494520490919157,
+                  "uncalibrated": {
+                    "covered": 1348,
+                    "coverage": 0.9095816464237517,
+                    "mean_radius_m": 0.048019919713490136
+                  },
+                  "calibrated": {
+                    "covered": 1443,
+                    "coverage": 0.9736842105263158,
+                    "mean_radius_m": 0.06855553495473657
+                  }
+                },
+                "0.99": {
+                  "raw_multiplier": 3.0348542587702925,
+                  "calibrated_multiplier": 3.7066907477965025,
+                  "uncalibrated": {
+                    "covered": 1382,
+                    "coverage": 0.9325236167341431,
+                    "mean_radius_m": 0.05953779860793546
+                  },
+                  "calibrated": {
+                    "covered": 1475,
+                    "coverage": 0.99527665317139,
+                    "mean_radius_m": 0.07271789299484589
+                  }
+                }
+              }
+            },
+            "learned": {
+              "test_nll": -6.2231449784803345,
+              "levels": {
+                "0.9": {
+                  "raw_multiplier": 2.145966026289347,
+                  "calibrated_multiplier": 2.391619852460215,
+                  "uncalibrated": {
+                    "covered": 1357,
+                    "coverage": 0.9156545209176788,
+                    "mean_radius_m": 0.03525750202158108
+                  },
+                  "calibrated": {
+                    "covered": 1406,
+                    "coverage": 0.9487179487179487,
+                    "mean_radius_m": 0.03929351198945735
+                  }
+                },
+                "0.95": {
+                  "raw_multiplier": 2.447746830680816,
+                  "calibrated_multiplier": 2.5232333869957375,
+                  "uncalibrated": {
+                    "covered": 1421,
+                    "coverage": 0.9588394062078273,
+                    "mean_radius_m": 0.040215659415761364
+                  },
+                  "calibrated": {
+                    "covered": 1432,
+                    "coverage": 0.9662618083670715,
+                    "mean_radius_m": 0.04145587821665166
+                  }
+                },
+                "0.99": {
+                  "raw_multiplier": 3.0348542587702925,
+                  "calibrated_multiplier": 4.11758450365681,
+                  "uncalibrated": {
+                    "covered": 1465,
+                    "coverage": 0.9885290148448043,
+                    "mean_radius_m": 0.049861637534316196
+                  },
+                  "calibrated": {
+                    "covered": 1469,
+                    "coverage": 0.9912280701754386,
+                    "mean_radius_m": 0.06765053229325291
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "summary": {
+        "fixed": {
+          "0.9": {
+            "uncalibrated": {
+              "coverage": 0.8432866276697047,
+              "mean_radius_m": 0.04236824310910223
+            },
+            "calibrated": {
+              "coverage": 0.8918514487824786,
+              "mean_radius_m": 0.057734986634274024
+            }
+          },
+          "0.95": {
+            "uncalibrated": {
+              "coverage": 0.8602911168548497,
+              "mean_radius_m": 0.04832636282278041
+            },
+            "calibrated": {
+              "coverage": 0.9472180655693103,
+              "mean_radius_m": 0.06727312580124968
+            }
+          },
+          "0.99": {
+            "uncalibrated": {
+              "coverage": 0.8921235206094409,
+              "mean_radius_m": 0.05991774401881275
+            },
+            "calibrated": {
+              "coverage": 0.9900693783158754,
+              "mean_radius_m": 0.07215348388459425
+            }
+          }
+        },
+        "learned": {
+          "0.9": {
+            "uncalibrated": {
+              "coverage": 0.8733505645490409,
+              "mean_radius_m": 0.034281803671857465
+            },
+            "calibrated": {
+              "coverage": 0.8953883825329887,
+              "mean_radius_m": 0.03567193451339466
+            }
+          },
+          "0.95": {
+            "uncalibrated": {
+              "coverage": 0.9371514079717045,
+              "mean_radius_m": 0.039102751516019066
+            },
+            "calibrated": {
+              "coverage": 0.9517072507141885,
+              "mean_radius_m": 0.038897241221422636
+            }
+          },
+          "0.99": {
+            "uncalibrated": {
+              "coverage": 0.9798666848047884,
+              "mean_radius_m": 0.04848179169535253
+            },
+            "calibrated": {
+              "coverage": 0.9887090191810638,
+              "mean_radius_m": 0.078198526239554
+            }
+          }
+        }
+      }
+    },
+    {
+      "horizon_s": 3,
+      "robot_windows": [
+        484,
+        492,
+        491,
+        470,
+        491
+      ],
+      "folds": [
+        {
+          "train_robots": [
+            3,
+            4,
+            5
+          ],
+          "cal_robot": 2,
+          "test_robot": 1,
+          "training_rows": 1452,
+          "calibration_rows": 492,
+          "test_rows": 484,
+          "constant_sigma_m": 0.05652887508787572,
+          "normalization": {
+            "mu": [
+              0.043973140495867716,
+              0.06605578512396694,
+              0.003904222451790627
+            ],
+            "sd": [
+              0.03224443865260456,
+              0.1390810168828433,
+              0.009901023471080966
+            ]
+          },
+          "learned_log_sigma_weights": [
+            -3.2491013186417455,
+            -0.676372641270401,
+            0.014223056935972912,
+            0.4912379222373879
+          ],
+          "training_nll_without_constant": [
+            -4.7460074157519925,
+            -5.507004806487678
+          ],
+          "methods": {
+            "fixed": {
+              "test_nll": -2.3097660130292343,
+              "levels": {
+                "0.9": {
+                  "raw_multiplier": 2.145966026289347,
+                  "calibrated_multiplier": 3.189803555880114,
+                  "uncalibrated": {
+                    "covered": 363,
+                    "coverage": 0.75,
+                    "mean_radius_m": 0.12130904544293497
+                  },
+                  "calibrated": {
+                    "covered": 408,
+                    "coverage": 0.8429752066115702,
+                    "mean_radius_m": 0.18031600676520976
+                  }
+                },
+                "0.95": {
+                  "raw_multiplier": 2.447746830680816,
+                  "calibrated_multiplier": 3.4762243858076523,
+                  "uncalibrated": {
+                    "covered": 371,
+                    "coverage": 0.7665289256198347,
+                    "mean_radius_m": 0.13836837483830003
+                  },
+                  "calibrated": {
+                    "covered": 436,
+                    "coverage": 0.9008264462809917,
+                    "mean_radius_m": 0.1965070540827477
+                  }
+                },
+                "0.99": {
+                  "raw_multiplier": 3.0348542587702925,
+                  "calibrated_multiplier": 3.8201132780331357,
+                  "uncalibrated": {
+                    "covered": 398,
+                    "coverage": 0.8223140495867769,
+                    "mean_radius_m": 0.17155689730393378
+                  },
+                  "calibrated": {
+                    "covered": 476,
+                    "coverage": 0.9834710743801653,
+                    "mean_radius_m": 0.215946706315468
+                  }
+                }
+              }
+            },
+            "learned": {
+              "test_nll": -3.467699114834728,
+              "levels": {
+                "0.9": {
+                  "raw_multiplier": 2.145966026289347,
+                  "calibrated_multiplier": 2.4707090443881023,
+                  "uncalibrated": {
+                    "covered": 376,
+                    "coverage": 0.7768595041322314,
+                    "mean_radius_m": 0.0960097137857029
+                  },
+                  "calibrated": {
+                    "covered": 422,
+                    "coverage": 0.871900826446281,
+                    "mean_radius_m": 0.1105385944108449
+                  }
+                },
+                "0.95": {
+                  "raw_multiplier": 2.447746830680816,
+                  "calibrated_multiplier": 2.701244844990247,
+                  "uncalibrated": {
+                    "covered": 419,
+                    "coverage": 0.8657024793388429,
+                    "mean_radius_m": 0.10951127359638851
+                  },
+                  "calibrated": {
+                    "covered": 461,
+                    "coverage": 0.9524793388429752,
+                    "mean_radius_m": 0.1208526795184457
+                  }
+                },
+                "0.99": {
+                  "raw_multiplier": 3.0348542587702925,
+                  "calibrated_multiplier": 4.917314834001845,
+                  "uncalibrated": {
+                    "covered": 472,
+                    "coverage": 0.9752066115702479,
+                    "mean_radius_m": 0.1357782393553002
+                  },
+                  "calibrated": {
+                    "covered": 483,
+                    "coverage": 0.9979338842975206,
+                    "mean_radius_m": 0.21999881825857706
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "train_robots": [
+            1,
+            4,
+            5
+          ],
+          "cal_robot": 3,
+          "test_robot": 2,
+          "training_rows": 1445,
+          "calibration_rows": 491,
+          "test_rows": 492,
+          "constant_sigma_m": 0.061362423004970884,
+          "normalization": {
+            "mu": [
+              0.045208996539792275,
+              0.06752318339100345,
+              0.004040148096885806
+            ],
+            "sd": [
+              0.032125326414885684,
+              0.1391223018083527,
+              0.009958417647623565
+            ]
+          },
+          "learned_log_sigma_weights": [
+            -3.1975282264351867,
+            -0.7062244119883261,
+            0.01456075444152931,
+            0.48555796216407426
+          ],
+          "training_nll_without_constant": [
+            -4.581915268711592,
+            -5.404101339689398
+          ],
+          "methods": {
+            "fixed": {
+              "test_nll": -2.5861721313538633,
+              "levels": {
+                "0.9": {
+                  "raw_multiplier": 2.145966026289347,
+                  "calibrated_multiplier": 2.8605059946043228,
+                  "uncalibrated": {
+                    "covered": 400,
+                    "coverage": 0.8130081300813008,
+                    "mean_radius_m": 0.13168167505946263
+                  },
+                  "calibrated": {
+                    "covered": 440,
+                    "coverage": 0.8943089430894309,
+                    "mean_radius_m": 0.17552757884916592
+                  }
+                },
+                "0.95": {
+                  "raw_multiplier": 2.447746830680816,
+                  "calibrated_multiplier": 3.248941974946215,
+                  "uncalibrated": {
+                    "covered": 414,
+                    "coverage": 0.8414634146341463,
+                    "mean_radius_m": 0.15019967643331242
+                  },
+                  "calibrated": {
+                    "covered": 472,
+                    "coverage": 0.959349593495935,
+                    "mean_radius_m": 0.19936295178525668
+                  }
+                },
+                "0.99": {
+                  "raw_multiplier": 3.0348542587702925,
+                  "calibrated_multiplier": 3.500834179257135,
+                  "uncalibrated": {
+                    "covered": 447,
+                    "coverage": 0.9085365853658537,
+                    "mean_radius_m": 0.186226010785101
+                  },
+                  "calibrated": {
+                    "covered": 486,
+                    "coverage": 0.9878048780487805,
+                    "mean_radius_m": 0.214819667777835
+                  }
+                }
+              }
+            },
+            "learned": {
+              "test_nll": -3.2537130352859136,
+              "levels": {
+                "0.9": {
+                  "raw_multiplier": 2.145966026289347,
+                  "calibrated_multiplier": 2.126634761514176,
+                  "uncalibrated": {
+                    "covered": 431,
+                    "coverage": 0.8760162601626016,
+                    "mean_radius_m": 0.11833305684713566
+                  },
+                  "calibrated": {
+                    "covered": 423,
+                    "coverage": 0.8597560975609756,
+                    "mean_radius_m": 0.11726709045925035
+                  }
+                },
+                "0.95": {
+                  "raw_multiplier": 2.447746830680816,
+                  "calibrated_multiplier": 2.254914401450222,
+                  "uncalibrated": {
+                    "covered": 468,
+                    "coverage": 0.9512195121951219,
+                    "mean_radius_m": 0.13497388183874934
+                  },
+                  "calibrated": {
+                    "covered": 444,
+                    "coverage": 0.9024390243902439,
+                    "mean_radius_m": 0.12434069821395052
+                  }
+                },
+                "0.99": {
+                  "raw_multiplier": 3.0348542587702925,
+                  "calibrated_multiplier": 3.2404823957397073,
+                  "uncalibrated": {
+                    "covered": 482,
+                    "coverage": 0.9796747967479674,
+                    "mean_radius_m": 0.16734821387028564
+                  },
+                  "calibrated": {
+                    "covered": 484,
+                    "coverage": 0.983739837398374,
+                    "mean_radius_m": 0.17868697959317342
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "train_robots": [
+            1,
+            2,
+            5
+          ],
+          "cal_robot": 4,
+          "test_robot": 3,
+          "training_rows": 1467,
+          "calibration_rows": 470,
+          "test_rows": 491,
+          "constant_sigma_m": 0.06386077465886655,
+          "normalization": {
+            "mu": [
+              0.044017041581458645,
+              0.0721581458759373,
+              0.004358869802317645
+            ],
+            "sd": [
+              0.032202479866999034,
+              0.14168731308748225,
+              0.01022384913962502
+            ]
+          },
+          "learned_log_sigma_weights": [
+            -3.1585281958753573,
+            -0.7300174656435388,
+            0.01938525674103627,
+            0.5050425903493804
+          ],
+          "training_nll_without_constant": [
+            -4.502099922377286,
+            -5.327048085766813
+          ],
+          "methods": {
+            "fixed": {
+              "test_nll": -2.8297045801600165,
+              "levels": {
+                "0.9": {
+                  "raw_multiplier": 2.145966026289347,
+                  "calibrated_multiplier": 2.7025997192776554,
+                  "uncalibrated": {
+                    "covered": 421,
+                    "coverage": 0.8574338085539714,
+                    "mean_radius_m": 0.13704305283044824
+                  },
+                  "calibrated": {
+                    "covered": 437,
+                    "coverage": 0.890020366598778,
+                    "mean_radius_m": 0.17259011166590732
+                  }
+                },
+                "0.95": {
+                  "raw_multiplier": 2.447746830680816,
+                  "calibrated_multiplier": 3.0630221058906875,
+                  "uncalibrated": {
+                    "covered": 432,
+                    "coverage": 0.879837067209776,
+                    "mean_radius_m": 0.15631500877606194
+                  },
+                  "calibrated": {
+                    "covered": 461,
+                    "coverage": 0.9389002036659878,
+                    "mean_radius_m": 0.19560696447941078
+                  }
+                },
+                "0.99": {
+                  "raw_multiplier": 3.0348542587702925,
+                  "calibrated_multiplier": 3.379443795526029,
+                  "uncalibrated": {
+                    "covered": 460,
+                    "coverage": 0.9368635437881874,
+                    "mean_radius_m": 0.19380814394183238
+                  },
+                  "calibrated": {
+                    "covered": 488,
+                    "coverage": 0.9938900203665988,
+                    "mean_radius_m": 0.21581389869839
+                  }
+                }
+              }
+            },
+            "learned": {
+              "test_nll": -3.7993658666585315,
+              "levels": {
+                "0.9": {
+                  "raw_multiplier": 2.145966026289347,
+                  "calibrated_multiplier": 2.211318184331493,
+                  "uncalibrated": {
+                    "covered": 450,
+                    "coverage": 0.9164969450101833,
+                    "mean_radius_m": 0.11055052961706406
+                  },
+                  "calibrated": {
+                    "covered": 467,
+                    "coverage": 0.9511201629327902,
+                    "mean_radius_m": 0.11391717922599083
+                  }
+                },
+                "0.95": {
+                  "raw_multiplier": 2.447746830680816,
+                  "calibrated_multiplier": 2.8635119786449508,
+                  "uncalibrated": {
+                    "covered": 484,
+                    "coverage": 0.9857433808553971,
+                    "mean_radius_m": 0.12609692100678613
+                  },
+                  "calibrated": {
+                    "covered": 484,
+                    "coverage": 0.9857433808553971,
+                    "mean_radius_m": 0.14751527373962395
+                  }
+                },
+                "0.99": {
+                  "raw_multiplier": 3.0348542587702925,
+                  "calibrated_multiplier": 5.140171185557701,
+                  "uncalibrated": {
+                    "covered": 487,
+                    "coverage": 0.9918533604887984,
+                    "mean_radius_m": 0.15634205831198159
+                  },
+                  "calibrated": {
+                    "covered": 491,
+                    "coverage": 1,
+                    "mean_radius_m": 0.26479852892561984
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "train_robots": [
+            1,
+            2,
+            3
+          ],
+          "cal_robot": 5,
+          "test_robot": 4,
+          "training_rows": 1467,
+          "calibration_rows": 491,
+          "test_rows": 470,
+          "constant_sigma_m": 0.0654704400487781,
+          "normalization": {
+            "mu": [
+              0.04441581458759358,
+              0.06435991820040902,
+              0.0045056987048398035
+            ],
+            "sd": [
+              0.03204166460547158,
+              0.13288491046607767,
+              0.010392905235054768
+            ]
+          },
+          "learned_log_sigma_weights": [
+            -3.1788992728071657,
+            -0.7915132186749106,
+            0.1652440206326594,
+            0.417212495169649
+          ],
+          "training_nll_without_constant": [
+            -4.452313070342546,
+            -5.363339870306453
+          ],
+          "methods": {
+            "fixed": {
+              "test_nll": -2.8186371526148624,
+              "levels": {
+                "0.9": {
+                  "raw_multiplier": 2.145966026289347,
+                  "calibrated_multiplier": 2.3672991281209588,
+                  "uncalibrated": {
+                    "covered": 405,
+                    "coverage": 0.8617021276595744,
+                    "mean_radius_m": 0.14049734007089235
+                  },
+                  "calibrated": {
+                    "covered": 413,
+                    "coverage": 0.8787234042553191,
+                    "mean_radius_m": 0.1549881156451676
+                  }
+                },
+                "0.95": {
+                  "raw_multiplier": 2.447746830680816,
+                  "calibrated_multiplier": 2.9501293136150784,
+                  "uncalibrated": {
+                    "covered": 415,
+                    "coverage": 0.8829787234042553,
+                    "mean_radius_m": 0.1602550621326759
+                  },
+                  "calibrated": {
+                    "covered": 438,
+                    "coverage": 0.9319148936170213,
+                    "mean_radius_m": 0.19314626436317892
+                  }
+                },
+                "0.99": {
+                  "raw_multiplier": 3.0348542587702925,
+                  "calibrated_multiplier": 3.287259836435676,
+                  "uncalibrated": {
+                    "covered": 453,
+                    "coverage": 0.9638297872340426,
+                    "mean_radius_m": 0.19869324380559786
+                  },
+                  "calibrated": {
+                    "covered": 466,
+                    "coverage": 0.9914893617021276,
+                    "mean_radius_m": 0.21521834804611845
+                  }
+                }
+              }
+            },
+            "learned": {
+              "test_nll": -3.39777859407726,
+              "levels": {
+                "0.9": {
+                  "raw_multiplier": 2.145966026289347,
+                  "calibrated_multiplier": 2.027753530586285,
+                  "uncalibrated": {
+                    "covered": 419,
+                    "coverage": 0.8914893617021277,
+                    "mean_radius_m": 0.11599059131629995
+                  },
+                  "calibrated": {
+                    "covered": 399,
+                    "coverage": 0.8489361702127659,
+                    "mean_radius_m": 0.10960114380892996
+                  }
+                },
+                "0.95": {
+                  "raw_multiplier": 2.447746830680816,
+                  "calibrated_multiplier": 2.3201118485357943,
+                  "uncalibrated": {
+                    "covered": 437,
+                    "coverage": 0.9297872340425531,
+                    "mean_radius_m": 0.13230200236403233
+                  },
+                  "calibrated": {
+                    "covered": 431,
+                    "coverage": 0.9170212765957447,
+                    "mean_radius_m": 0.12540326451343992
+                  }
+                },
+                "0.99": {
+                  "raw_multiplier": 3.0348542587702925,
+                  "calibrated_multiplier": 4.4437117169591955,
+                  "uncalibrated": {
+                    "covered": 447,
+                    "coverage": 0.951063829787234,
+                    "mean_radius_m": 0.16403546734718571
+                  },
+                  "calibrated": {
+                    "covered": 462,
+                    "coverage": 0.9829787234042553,
+                    "mean_radius_m": 0.24018495324481326
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "train_robots": [
+            2,
+            3,
+            4
+          ],
+          "cal_robot": 1,
+          "test_robot": 5,
+          "training_rows": 1453,
+          "calibration_rows": 484,
+          "test_rows": 491,
+          "constant_sigma_m": 0.06107128014067093,
+          "normalization": {
+            "mu": [
+              0.04356228492773567,
+              0.06728217481073641,
+              0.004330054370268399
+            ],
+            "sd": [
+              0.03234449390179558,
+              0.13830150568632757,
+              0.010400062681421466
+            ]
+          },
+          "learned_log_sigma_weights": [
+            -3.1659655406318428,
+            -0.6939340089371979,
+            0.07609793875552683,
+            0.456312626332013
+          ],
+          "training_nll_without_constant": [
+            -4.591427140217484,
+            -5.338768742806126
+          ],
+          "methods": {
+            "fixed": {
+              "test_nll": -3.0078240673418195,
+              "levels": {
+                "0.9": {
+                  "raw_multiplier": 2.145966026289347,
+                  "calibrated_multiplier": 3.2277280834936346,
+                  "uncalibrated": {
+                    "covered": 432,
+                    "coverage": 0.879837067209776,
+                    "mean_radius_m": 0.1310568923638796
+                  },
+                  "calibrated": {
+                    "covered": 472,
+                    "coverage": 0.9613034623217923,
+                    "mean_radius_m": 0.19712148600494953
+                  }
+                },
+                "0.95": {
+                  "raw_multiplier": 2.447746830680816,
+                  "calibrated_multiplier": 3.357294828319506,
+                  "uncalibrated": {
+                    "covered": 439,
+                    "coverage": 0.8940936863543788,
+                    "mean_radius_m": 0.14948703240994932
+                  },
+                  "calibrated": {
+                    "covered": 479,
+                    "coverage": 0.9755600814663951,
+                    "mean_radius_m": 0.20503429297512724
+                  }
+                },
+                "0.99": {
+                  "raw_multiplier": 3.0348542587702925,
+                  "calibrated_multiplier": 3.540319831004035,
+                  "uncalibrated": {
+                    "covered": 461,
+                    "coverage": 0.9389002036659878,
+                    "mean_radius_m": 0.1853424346234685
+                  },
+                  "calibrated": {
+                    "covered": 491,
+                    "coverage": 1,
+                    "mean_radius_m": 0.21621186418681845
+                  }
+                }
+              }
+            },
+            "learned": {
+              "test_nll": -3.673603934605699,
+              "levels": {
+                "0.9": {
+                  "raw_multiplier": 2.145966026289347,
+                  "calibrated_multiplier": 2.374677095958645,
+                  "uncalibrated": {
+                    "covered": 440,
+                    "coverage": 0.8961303462321792,
+                    "mean_radius_m": 0.11083377162610941
+                  },
+                  "calibrated": {
+                    "covered": 461,
+                    "coverage": 0.9389002036659878,
+                    "mean_radius_m": 0.12264612566785613
+                  }
+                },
+                "0.95": {
+                  "raw_multiplier": 2.447746830680816,
+                  "calibrated_multiplier": 2.520002632202825,
+                  "uncalibrated": {
+                    "covered": 466,
+                    "coverage": 0.9490835030549898,
+                    "mean_radius_m": 0.12641999449511868
+                  },
+                  "calibrated": {
+                    "covered": 475,
+                    "coverage": 0.9674134419551935,
+                    "mean_radius_m": 0.13015182571073142
+                  }
+                },
+                "0.99": {
+                  "raw_multiplier": 3.0348542587702925,
+                  "calibrated_multiplier": 3.9870791189725905,
+                  "uncalibrated": {
+                    "covered": 481,
+                    "coverage": 0.9796334012219959,
+                    "mean_radius_m": 0.15674262300260672
+                  },
+                  "calibrated": {
+                    "covered": 486,
+                    "coverage": 0.9898167006109979,
+                    "mean_radius_m": 0.205922652602076
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "summary": {
+        "fixed": {
+          "0.9": {
+            "uncalibrated": {
+              "coverage": 0.8323723228995058,
+              "mean_radius_m": 0.13227832992066332
+            },
+            "calibrated": {
+              "coverage": 0.8937397034596376,
+              "mean_radius_m": 0.17627896411769797
+            }
+          },
+          "0.95": {
+            "uncalibrated": {
+              "coverage": 0.8529654036243822,
+              "mean_radius_m": 0.150880237088804
+            },
+            "calibrated": {
+              "coverage": 0.9415156507413509,
+              "mean_radius_m": 0.19797758983330663
+            }
+          },
+          "0.99": {
+            "uncalibrated": {
+              "coverage": 0.9139209225700164,
+              "mean_radius_m": 0.18706980818186467
+            },
+            "calibrated": {
+              "coverage": 0.9913509060955519,
+              "mean_radius_m": 0.21560410031371263
+            }
+          }
+        },
+        "learned": {
+          "0.9": {
+            "uncalibrated": {
+              "coverage": 0.871499176276771,
+              "mean_radius_m": 0.1103393061244358
+            },
+            "calibrated": {
+              "coverage": 0.8945634266886326,
+              "mean_radius_m": 0.1148522275510198
+            }
+          },
+          "0.95": {
+            "uncalibrated": {
+              "coverage": 0.9365733113673805,
+              "mean_radius_m": 0.12585599378412157
+            },
+            "calibrated": {
+              "coverage": 0.9452224052718287,
+              "mean_radius_m": 0.1297126855682177
+            }
+          },
+          "0.99": {
+            "uncalibrated": {
+              "coverage": 0.9757001647446458,
+              "mean_radius_m": 0.156043343184014
+            },
+            "calibrated": {
+              "coverage": 0.9909390444810544,
+              "mean_radius_m": 0.22174812609232025
+            }
+          }
+        }
+      }
+    }
+  ],
+  "physical_trials": 0
+}
