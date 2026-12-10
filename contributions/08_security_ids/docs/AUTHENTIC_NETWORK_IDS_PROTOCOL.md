@@ -17,3 +17,16 @@ Status (2026-12-10): **protocol only; no new dataset bytes or DynNav scores obta
 ## Ελληνικά
 Η παρούσα έκδοση είναι προεγγραφή μεθοδολογίας, όχι εκτελεσμένο πείραμα. Το NAVBOT25 περιλαμβάνει δικτυακές καταγραφές φυσικού TurtleBot3 και το ROSPaCe διαφορετικό περιβάλλον ROS 2. Η πρόσβαση στο Zenodo απέτυχε. Δεν επαληθεύτηκαν άδεια, hashes ή πραγματικά όρια επαναλήψεων.
 Η εκπαίδευση, βαθμονόμηση και αξιολόγηση θα διαχωρίζονται ανά πραγματική καταγραφή. Θα αφαιρούνται αναγνωριστικά και χρονικές στήλες από τα χαρακτηριστικά, θα παγώνουν τα κατώφλια πριν από το test και θα δημοσιεύονται όλα τα αποτελέσματα ανά καταγραφή. Χωρίς τεκμηριωμένο χρονισμό συμβάντων δεν αναφέρεται καθυστέρηση ανίχνευσης. Δεν τεκμηριώνεται φυσική ασφαλής αντίδραση ούτε ανίχνευση αλλοίωσης οδομετρίας μέσω δικτυακών χαρακτηριστικών.
+
+## Offline evaluator contract (2026-12-10, before dataset access)
+
+Implementation: [eval_navbot25_recorded.py](../experiments/eval_navbot25_recorded.py). The five allowlisted features follow Table 3 of the source article (https://pmc.ncbi.nlm.nih.gov/articles/PMC13080677/): Flow Duration, Tot Fwd Pkts, Tot Bwd Pkts, Fwd Pkt Len Mean, Bwd Pkt Len Mean. The baseline uses absolute median deviation divided by development MAD for duration; the multivariate score is the maximum of the standardized absolute deviations. Zero-MAD features are excluded; zero-MAD duration or fewer than two active features blocks evaluation. Empirical 95th percentile of benign calibration scores is fixed before scoring the holdout; ties are classified normal. Minimum calibration size is 20 valid flows. This is descriptive calibration, not a row-IID false-positive guarantee.
+
+The JSON manifest requires dataset_doi, version, license, source_url, boundary_evidence, partition_unit (original_complete_capture), explicit Boolean label_map (true = anomalous scenario), and captures with capture_id, relative path, sha256, split (development/calibration/evaluation), boundary_reference and whole_capture=true. Only independently documented complete captures are supported. Manifest declarations do not establish true independence by themselves; verify original capture boundaries and source permissions manually. No random row splits, merged CSV partitions, or assumed seven-minute repetition reconstruction.
+
+Run locally after acquisition and provenance review:
+`python contributions/08_security_ids/experiments/eval_navbot25_recorded.py --manifest /path/to/manifest.json --data-dir /path/to/captures --output /path/to/new_report.json`
+
+Local Python 3.13.5 executed seven native unittest contract checks successfully on byte-identical Git source files. These use small artificial fixtures exclusively to test software, never to estimate detector performance. No dataset observations were acquired or scored. GitHub CI remains unavailable. Source article describes scenario-level labels and provides inconsistent timeout descriptions in different sections; actual extraction settings must be verified before an event-level analysis.
+
+Ελληνικά: Ο αξιολογητής είναι έτοιμος για ελεγμένες, πλήρεις καταγραφές. Πέρασαν επτά τοπικές δοκιμές λογισμικού, όχι πείραμα ανίχνευσης. Δεν υπάρχουν νέα πραγματικά αποτελέσματα C08. Η βαθμονόμηση στο εμπειρικό 95ο εκατοστημόριο δεν αποτελεί εγγύηση ψευδών συναγερμών σε ανεξάρτητο περιβάλλον.
