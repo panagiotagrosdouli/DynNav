@@ -1,5 +1,10 @@
 # Learned Heuristics for A* Search
 
+## Cross-site neural training on authentic LiDAR
+
+New executed [cross-site evidence](CROSS_SITE_NEURAL_EVIDENCE.md): 1,316 recorded scans across Intel and MIT CSAIL, 2,560 computed training labels, 96 held-out generated queries. The independent 11–16–16–1 neural primary heuristic was suboptimal on 32/96; Manhattan-primary neural tie-breaking matched all 96 BFS costs. The original PyTorch network was not executed. No measured latency, physical robot trials or verified footprint clearance.
+
+
 ## Latest authentic-data audit — 2026-12-10
 
 Executed 2 spatial folds on the complete pinned real IntelX map bytes retrieved via GitHub. 128 generated reachable queries, 384 search runs, all checked against exact BFS costs. Compares FIFO, strong Manhattan tie-break, and linear learned secondary key; preserves Manhattan primary key. Report and standalone Node reproduction script. Single site; no original neural checkpoint, no physical deployment, no wall-clock claims. Node CLI and full CI not independently run. Prior #306 remains separate. No raw third-party map redistributed. [PR #309](https://github.com/panagiotagrosdouli/DynNav/pull/309)
