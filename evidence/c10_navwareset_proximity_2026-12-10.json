@@ -1,0 +1,4149 @@
+{
+  "contribution": "C10",
+  "date": "2026-12-10",
+  "evidence_class": "authentic_recorded_human_robot_proximity_diagnostic",
+  "source": {
+    "repository": "anr-navware/NavWareSet-Tutorials",
+    "ref": "9d00becfdd5cdc3c7eb2ad0f2ddf94d102b33ea6",
+    "path": "13_poses/13_robot_and_participants.csv",
+    "sha": "e8d926084402a79d64569c998d4cc579c5706e4c",
+    "bytes": 325721,
+    "doi": "10.1177/02783649261447305",
+    "scene": 13,
+    "platform": "Toyota HSR",
+    "scenario": "Circular Crossing",
+    "robot_behavior": "Non-social (author experiment condition)"
+  },
+  "parameters": {
+    "velocity_lookback_frames": 5,
+    "origin_stride_frames": 10,
+    "horizons_s": [
+      1,
+      2
+    ],
+    "thresholds_m": [
+      0.5,
+      0.75,
+      1
+    ]
+  },
+  "limitations": [
+    "Only author tutorial scene 13, non-social circular crossing, no matched social comparison or separate site. Human labels manually annotated and robot poses SLAM-derived per source; calibration and license not independently verified.",
+    "Prediction uses observed human and robot positions, not an actual perception pipeline. Current-distance baseline and constant relative velocity forecast predict minimum center separation, not footprint clearance; future truth sampled, not continuous.",
+    "Thresholds are exploratory geometric proxies, not ethical judgments, consent, comfort, collision labels, or social acceptability. No language interpretation or original C10 planner execution. Observations correlated; no independent-sample confidence intervals. No source raw data redistributed; report contains only relative distance metrics and time offsets. CLI and CI pending."
+  ],
+  "physical_robot_trials": 0,
+  "total_frames": 2498,
+  "valid_frames": 2498,
+  "duration_s": 249.69757312,
+  "people_tracks": 5,
+  "minimum_observed_center_distance_m": 0.44569531024425,
+  "median_nearest_person_distance_m": 2.4097734069657477,
+  "frames_below_threshold": {
+    "1": 439,
+    "0.5": 22,
+    "0.75": 185
+  },
+  "accepted_origins": 248,
+  "skipped_origins": 0,
+  "aggregate": {
+    "1": {
+      "current_distance": {
+        "n": 248,
+        "mae_m": 0.17035714342927707,
+        "rmse_m": 0.2696361917411765,
+        "thresholds": {
+          "1": {
+            "tp": 46,
+            "fp": 0,
+            "tn": 186,
+            "fn": 16,
+            "recall": 0.7419354838709677,
+            "precision": 1
+          },
+          "0.5": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 242,
+            "fn": 6,
+            "recall": 0,
+            "precision": null
+          },
+          "0.75": {
+            "tp": 19,
+            "fp": 0,
+            "tn": 214,
+            "fn": 15,
+            "recall": 0.5588235294117647,
+            "precision": 1
+          }
+        }
+      },
+      "linear_relative_motion": {
+        "n": 248,
+        "mae_m": 0.03481688006160315,
+        "rmse_m": 0.0611782690749693,
+        "thresholds": {
+          "1": {
+            "tp": 60,
+            "fp": 0,
+            "tn": 186,
+            "fn": 2,
+            "recall": 0.967741935483871,
+            "precision": 1
+          },
+          "0.5": {
+            "tp": 5,
+            "fp": 0,
+            "tn": 242,
+            "fn": 1,
+            "recall": 0.8333333333333334,
+            "precision": 1
+          },
+          "0.75": {
+            "tp": 29,
+            "fp": 0,
+            "tn": 214,
+            "fn": 5,
+            "recall": 0.8529411764705882,
+            "precision": 1
+          }
+        }
+      }
+    },
+    "2": {
+      "current_distance": {
+        "n": 248,
+        "mae_m": 0.32533182855435133,
+        "rmse_m": 0.4893907120048091,
+        "thresholds": {
+          "1": {
+            "tp": 46,
+            "fp": 0,
+            "tn": 174,
+            "fn": 28,
+            "recall": 0.6216216216216216,
+            "precision": 1
+          },
+          "0.5": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 236,
+            "fn": 12,
+            "recall": 0,
+            "precision": null
+          },
+          "0.75": {
+            "tp": 19,
+            "fp": 0,
+            "tn": 202,
+            "fn": 27,
+            "recall": 0.41304347826086957,
+            "precision": 1
+          }
+        }
+      },
+      "linear_relative_motion": {
+        "n": 248,
+        "mae_m": 0.1001588062000465,
+        "rmse_m": 0.17700843885356768,
+        "thresholds": {
+          "1": {
+            "tp": 70,
+            "fp": 0,
+            "tn": 174,
+            "fn": 4,
+            "recall": 0.9459459459459459,
+            "precision": 1
+          },
+          "0.5": {
+            "tp": 8,
+            "fp": 0,
+            "tn": 236,
+            "fn": 4,
+            "recall": 0.6666666666666666,
+            "precision": 1
+          },
+          "0.75": {
+            "tp": 36,
+            "fp": 1,
+            "tn": 201,
+            "fn": 10,
+            "recall": 0.782608695652174,
+            "precision": 0.972972972972973
+          }
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "origin_index": 5,
+      "time_s": 0.499950336,
+      "horizon_s": 1,
+      "observed_min_m": 2.501838168204846,
+      "current_distance_m": 2.5295883968685997,
+      "linear_relative_motion_m": 2.527622064054042
+    },
+    {
+      "origin_index": 5,
+      "time_s": 0.499950336,
+      "horizon_s": 2,
+      "observed_min_m": 2.468021073291618,
+      "current_distance_m": 2.5295883968685997,
+      "linear_relative_motion_m": 2.525655910804306
+    },
+    {
+      "origin_index": 15,
+      "time_s": 1.499971072,
+      "horizon_s": 1,
+      "observed_min_m": 2.468021073291618,
+      "current_distance_m": 2.501592549502798,
+      "linear_relative_motion_m": 2.4709604335935804
+    },
+    {
+      "origin_index": 15,
+      "time_s": 1.499971072,
+      "horizon_s": 2,
+      "observed_min_m": 2.295254625493111,
+      "current_distance_m": 2.501592549502798,
+      "linear_relative_motion_m": 2.440334264132865
+    },
+    {
+      "origin_index": 25,
+      "time_s": 2.499995904,
+      "horizon_s": 1,
+      "observed_min_m": 2.295254625493111,
+      "current_distance_m": 2.4631987722875897,
+      "linear_relative_motion_m": 2.3904680496920045
+    },
+    {
+      "origin_index": 25,
+      "time_s": 2.499995904,
+      "horizon_s": 2,
+      "observed_min_m": 1.8817619542302313,
+      "current_distance_m": 2.4631987722875897,
+      "linear_relative_motion_m": 2.3215698923423465
+    },
+    {
+      "origin_index": 35,
+      "time_s": 3.499930112,
+      "horizon_s": 1,
+      "observed_min_m": 1.8817619542302313,
+      "current_distance_m": 2.295254625493111,
+      "linear_relative_motion_m": 1.9597470950143692
+    },
+    {
+      "origin_index": 35,
+      "time_s": 3.499930112,
+      "horizon_s": 2,
+      "observed_min_m": 1.3282393794795504,
+      "current_distance_m": 2.295254625493111,
+      "linear_relative_motion_m": 1.624375993109446
+    },
+    {
+      "origin_index": 45,
+      "time_s": 4.499796992,
+      "horizon_s": 1,
+      "observed_min_m": 1.3282393794795504,
+      "current_distance_m": 1.8817619542302313,
+      "linear_relative_motion_m": 1.3832568226103208
+    },
+    {
+      "origin_index": 45,
+      "time_s": 4.499796992,
+      "horizon_s": 2,
+      "observed_min_m": 0.8120750716415497,
+      "current_distance_m": 1.8817619542302313,
+      "linear_relative_motion_m": 0.9055887417539766
+    },
+    {
+      "origin_index": 55,
+      "time_s": 5.499739136,
+      "horizon_s": 1,
+      "observed_min_m": 0.8120750716415497,
+      "current_distance_m": 1.3282393794795504,
+      "linear_relative_motion_m": 0.8726525600349906
+    },
+    {
+      "origin_index": 55,
+      "time_s": 5.499739136,
+      "horizon_s": 2,
+      "observed_min_m": 0.7607973186187067,
+      "current_distance_m": 1.3282393794795504,
+      "linear_relative_motion_m": 0.8059136931846608
+    },
+    {
+      "origin_index": 65,
+      "time_s": 6.49983232,
+      "horizon_s": 1,
+      "observed_min_m": 0.7607973186187067,
+      "current_distance_m": 0.7768603383787476,
+      "linear_relative_motion_m": 0.7571883189621669
+    },
+    {
+      "origin_index": 65,
+      "time_s": 6.49983232,
+      "horizon_s": 2,
+      "observed_min_m": 0.7337699880755453,
+      "current_distance_m": 0.7768603383787476,
+      "linear_relative_motion_m": 0.7571883189621669
+    },
+    {
+      "origin_index": 75,
+      "time_s": 7.49975936,
+      "horizon_s": 1,
+      "observed_min_m": 0.7337699880755453,
+      "current_distance_m": 0.9003989334555943,
+      "linear_relative_motion_m": 0.7777670768827539
+    },
+    {
+      "origin_index": 75,
+      "time_s": 7.49975936,
+      "horizon_s": 2,
+      "observed_min_m": 0.7337699880755453,
+      "current_distance_m": 0.9003989334555943,
+      "linear_relative_motion_m": 0.7777670768827539
+    },
+    {
+      "origin_index": 85,
+      "time_s": 8.499828224,
+      "horizon_s": 1,
+      "observed_min_m": 0.7749153786686025,
+      "current_distance_m": 0.7749153786686025,
+      "linear_relative_motion_m": 0.7749153786686025
+    },
+    {
+      "origin_index": 85,
+      "time_s": 8.499828224,
+      "horizon_s": 2,
+      "observed_min_m": 0.7749153786686025,
+      "current_distance_m": 0.7749153786686025,
+      "linear_relative_motion_m": 0.7749153786686025
+    },
+    {
+      "origin_index": 95,
+      "time_s": 9.499848192,
+      "horizon_s": 1,
+      "observed_min_m": 0.8243793051059418,
+      "current_distance_m": 0.8243793051059418,
+      "linear_relative_motion_m": 0.8243793051059418
+    },
+    {
+      "origin_index": 95,
+      "time_s": 9.499848192,
+      "horizon_s": 2,
+      "observed_min_m": 0.5533896734387925,
+      "current_distance_m": 0.8243793051059418,
+      "linear_relative_motion_m": 0.7959106375818612
+    },
+    {
+      "origin_index": 105,
+      "time_s": 10.499911168,
+      "horizon_s": 1,
+      "observed_min_m": 0.5533896734387925,
+      "current_distance_m": 1.0343598040120114,
+      "linear_relative_motion_m": 0.7483320118782785
+    },
+    {
+      "origin_index": 105,
+      "time_s": 10.499911168,
+      "horizon_s": 2,
+      "observed_min_m": 0.5330164955252172,
+      "current_distance_m": 1.0343598040120114,
+      "linear_relative_motion_m": 0.7483320118782785
+    },
+    {
+      "origin_index": 115,
+      "time_s": 11.499965184,
+      "horizon_s": 1,
+      "observed_min_m": 0.5330164955252172,
+      "current_distance_m": 0.5330164955252172,
+      "linear_relative_motion_m": 0.5329948315403471
+    },
+    {
+      "origin_index": 115,
+      "time_s": 11.499965184,
+      "horizon_s": 2,
+      "observed_min_m": 0.5330164955252172,
+      "current_distance_m": 0.5330164955252172,
+      "linear_relative_motion_m": 0.5329948315403471
+    },
+    {
+      "origin_index": 125,
+      "time_s": 12.499846144,
+      "horizon_s": 1,
+      "observed_min_m": 1.1914488295583268,
+      "current_distance_m": 1.1914488295583268,
+      "linear_relative_motion_m": 1.1914488295583268
+    },
+    {
+      "origin_index": 125,
+      "time_s": 12.499846144,
+      "horizon_s": 2,
+      "observed_min_m": 1.1914488295583268,
+      "current_distance_m": 1.1914488295583268,
+      "linear_relative_motion_m": 1.1914488295583268
+    },
+    {
+      "origin_index": 135,
+      "time_s": 13.499862272,
+      "horizon_s": 1,
+      "observed_min_m": 2.287915643167447,
+      "current_distance_m": 2.287915643167447,
+      "linear_relative_motion_m": 2.287915643167447
+    },
+    {
+      "origin_index": 135,
+      "time_s": 13.499862272,
+      "horizon_s": 2,
+      "observed_min_m": 2.287915643167447,
+      "current_distance_m": 2.287915643167447,
+      "linear_relative_motion_m": 2.287915643167447
+    },
+    {
+      "origin_index": 145,
+      "time_s": 14.499743232,
+      "horizon_s": 1,
+      "observed_min_m": 3.362930032233921,
+      "current_distance_m": 3.362930032233921,
+      "linear_relative_motion_m": 3.362930032233921
+    },
+    {
+      "origin_index": 145,
+      "time_s": 14.499743232,
+      "horizon_s": 2,
+      "observed_min_m": 3.362930032233921,
+      "current_distance_m": 3.362930032233921,
+      "linear_relative_motion_m": 3.362930032233921
+    },
+    {
+      "origin_index": 155,
+      "time_s": 15.4998592,
+      "horizon_s": 1,
+      "observed_min_m": 3.815542603176046,
+      "current_distance_m": 3.815542603176046,
+      "linear_relative_motion_m": 3.815542603176046
+    },
+    {
+      "origin_index": 155,
+      "time_s": 15.4998592,
+      "horizon_s": 2,
+      "observed_min_m": 3.815542603176046,
+      "current_distance_m": 3.815542603176046,
+      "linear_relative_motion_m": 3.815542603176046
+    },
+    {
+      "origin_index": 165,
+      "time_s": 16.499795968,
+      "horizon_s": 1,
+      "observed_min_m": 3.953846773071204,
+      "current_distance_m": 3.953846773071204,
+      "linear_relative_motion_m": 3.953846773071204
+    },
+    {
+      "origin_index": 165,
+      "time_s": 16.499795968,
+      "horizon_s": 2,
+      "observed_min_m": 3.953846773071204,
+      "current_distance_m": 3.953846773071204,
+      "linear_relative_motion_m": 3.953846773071204
+    },
+    {
+      "origin_index": 175,
+      "time_s": 17.499631104,
+      "horizon_s": 1,
+      "observed_min_m": 4.01495001719469,
+      "current_distance_m": 4.142530793686316,
+      "linear_relative_motion_m": 4.022614457119753
+    },
+    {
+      "origin_index": 175,
+      "time_s": 17.499631104,
+      "horizon_s": 2,
+      "observed_min_m": 3.7833952647369706,
+      "current_distance_m": 4.142530793686316,
+      "linear_relative_motion_m": 3.845654065105464
+    },
+    {
+      "origin_index": 185,
+      "time_s": 18.499715072,
+      "horizon_s": 1,
+      "observed_min_m": 3.7589975683885455,
+      "current_distance_m": 3.9940884325014756,
+      "linear_relative_motion_m": 3.7612148358513298
+    },
+    {
+      "origin_index": 185,
+      "time_s": 18.499715072,
+      "horizon_s": 2,
+      "observed_min_m": 3.570646819823374,
+      "current_distance_m": 3.9940884325014756,
+      "linear_relative_motion_m": 3.5446403732782743
+    },
+    {
+      "origin_index": 195,
+      "time_s": 19.4996672,
+      "horizon_s": 1,
+      "observed_min_m": 3.570646819823374,
+      "current_distance_m": 3.7589975683885455,
+      "linear_relative_motion_m": 3.537964870175488
+    },
+    {
+      "origin_index": 195,
+      "time_s": 19.4996672,
+      "horizon_s": 2,
+      "observed_min_m": 3.2715669866396255,
+      "current_distance_m": 3.7589975683885455,
+      "linear_relative_motion_m": 3.3384792742139586
+    },
+    {
+      "origin_index": 205,
+      "time_s": 20.499798016,
+      "horizon_s": 1,
+      "observed_min_m": 3.231279672933851,
+      "current_distance_m": 3.548582483734365,
+      "linear_relative_motion_m": 3.3470478499189085
+    },
+    {
+      "origin_index": 205,
+      "time_s": 20.499798016,
+      "horizon_s": 2,
+      "observed_min_m": 2.876280710680822,
+      "current_distance_m": 3.548582483734365,
+      "linear_relative_motion_m": 3.1718180622863215
+    },
+    {
+      "origin_index": 215,
+      "time_s": 21.499730176,
+      "horizon_s": 1,
+      "observed_min_m": 2.876280710680822,
+      "current_distance_m": 3.231279672933851,
+      "linear_relative_motion_m": 2.841394209714802
+    },
+    {
+      "origin_index": 215,
+      "time_s": 21.499730176,
+      "horizon_s": 2,
+      "observed_min_m": 2.7042104324051364,
+      "current_distance_m": 3.231279672933851,
+      "linear_relative_motion_m": 2.5079063535039925
+    },
+    {
+      "origin_index": 225,
+      "time_s": 22.49951232,
+      "horizon_s": 1,
+      "observed_min_m": 2.7042104324051364,
+      "current_distance_m": 2.876280710680822,
+      "linear_relative_motion_m": 2.5862031493197626
+    },
+    {
+      "origin_index": 225,
+      "time_s": 22.49951232,
+      "horizon_s": 2,
+      "observed_min_m": 2.6798874117009133,
+      "current_distance_m": 2.876280710680822,
+      "linear_relative_motion_m": 2.296299354327376
+    },
+    {
+      "origin_index": 235,
+      "time_s": 23.499467008,
+      "horizon_s": 1,
+      "observed_min_m": 2.6798874117009133,
+      "current_distance_m": 2.7042104324051364,
+      "linear_relative_motion_m": 2.6954692096433006
+    },
+    {
+      "origin_index": 235,
+      "time_s": 23.499467008,
+      "horizon_s": 2,
+      "observed_min_m": 2.6798874117009133,
+      "current_distance_m": 2.7042104324051364,
+      "linear_relative_motion_m": 2.6954692096433006
+    },
+    {
+      "origin_index": 245,
+      "time_s": 24.499633152,
+      "horizon_s": 1,
+      "observed_min_m": 2.704298109769462,
+      "current_distance_m": 2.704298109769462,
+      "linear_relative_motion_m": 2.704298109769462
+    },
+    {
+      "origin_index": 245,
+      "time_s": 24.499633152,
+      "horizon_s": 2,
+      "observed_min_m": 2.704298109769462,
+      "current_distance_m": 2.704298109769462,
+      "linear_relative_motion_m": 2.704298109769462
+    },
+    {
+      "origin_index": 255,
+      "time_s": 25.499642112,
+      "horizon_s": 1,
+      "observed_min_m": 2.7553398253831225,
+      "current_distance_m": 2.7741415820181676,
+      "linear_relative_motion_m": 2.7741415820181676
+    },
+    {
+      "origin_index": 255,
+      "time_s": 25.499642112,
+      "horizon_s": 2,
+      "observed_min_m": 2.6865760678950616,
+      "current_distance_m": 2.7741415820181676,
+      "linear_relative_motion_m": 2.7741415820181676
+    },
+    {
+      "origin_index": 265,
+      "time_s": 26.499798016,
+      "horizon_s": 1,
+      "observed_min_m": 2.681574984529575,
+      "current_distance_m": 2.7474405183627466,
+      "linear_relative_motion_m": 2.697419015826667
+    },
+    {
+      "origin_index": 265,
+      "time_s": 26.499798016,
+      "horizon_s": 2,
+      "observed_min_m": 2.299930882129608,
+      "current_distance_m": 2.7474405183627466,
+      "linear_relative_motion_m": 2.6504768053510444
+    },
+    {
+      "origin_index": 275,
+      "time_s": 27.499734016,
+      "horizon_s": 1,
+      "observed_min_m": 2.299930882129608,
+      "current_distance_m": 2.681574984529575,
+      "linear_relative_motion_m": 2.6130833802007287
+    },
+    {
+      "origin_index": 275,
+      "time_s": 27.499734016,
+      "horizon_s": 2,
+      "observed_min_m": 1.82627105611717,
+      "current_distance_m": 2.681574984529575,
+      "linear_relative_motion_m": 2.5457806150361524
+    },
+    {
+      "origin_index": 285,
+      "time_s": 28.499717376,
+      "horizon_s": 1,
+      "observed_min_m": 1.82627105611717,
+      "current_distance_m": 2.299930882129608,
+      "linear_relative_motion_m": 1.8053166788582224
+    },
+    {
+      "origin_index": 285,
+      "time_s": 28.499717376,
+      "horizon_s": 2,
+      "observed_min_m": 1.4914398498293688,
+      "current_distance_m": 2.299930882129608,
+      "linear_relative_motion_m": 1.7425965255582792
+    },
+    {
+      "origin_index": 295,
+      "time_s": 29.499815168,
+      "horizon_s": 1,
+      "observed_min_m": 1.4914398498293688,
+      "current_distance_m": 1.795742263363451,
+      "linear_relative_motion_m": 1.7111702405634313
+    },
+    {
+      "origin_index": 295,
+      "time_s": 29.499815168,
+      "horizon_s": 2,
+      "observed_min_m": 1.4784094538999883,
+      "current_distance_m": 1.795742263363451,
+      "linear_relative_motion_m": 1.7111702405634313
+    },
+    {
+      "origin_index": 305,
+      "time_s": 30.499661056,
+      "horizon_s": 1,
+      "observed_min_m": 1.4784094538999883,
+      "current_distance_m": 1.4914398498293688,
+      "linear_relative_motion_m": 1.4719047605324334
+    },
+    {
+      "origin_index": 305,
+      "time_s": 30.499661056,
+      "horizon_s": 2,
+      "observed_min_m": 1.4784094538999883,
+      "current_distance_m": 1.4914398498293688,
+      "linear_relative_motion_m": 1.4719047605324334
+    },
+    {
+      "origin_index": 315,
+      "time_s": 31.499748096,
+      "horizon_s": 1,
+      "observed_min_m": 1.7266965780715358,
+      "current_distance_m": 1.7266965780715358,
+      "linear_relative_motion_m": 1.7266965780715358
+    },
+    {
+      "origin_index": 315,
+      "time_s": 31.499748096,
+      "horizon_s": 2,
+      "observed_min_m": 1.7143299800774574,
+      "current_distance_m": 1.7266965780715358,
+      "linear_relative_motion_m": 1.7266965780715358
+    },
+    {
+      "origin_index": 325,
+      "time_s": 32.499600128,
+      "horizon_s": 1,
+      "observed_min_m": 1.822505895306401,
+      "current_distance_m": 2.4647022664594878,
+      "linear_relative_motion_m": 1.708657900175008
+    },
+    {
+      "origin_index": 325,
+      "time_s": 32.499600128,
+      "horizon_s": 2,
+      "observed_min_m": 0.7568590499411403,
+      "current_distance_m": 2.4647022664594878,
+      "linear_relative_motion_m": 0.592187996362346
+    },
+    {
+      "origin_index": 335,
+      "time_s": 33.49968128,
+      "horizon_s": 1,
+      "observed_min_m": 0.7568590499411403,
+      "current_distance_m": 1.7143299800774574,
+      "linear_relative_motion_m": 0.8273695592093435
+    },
+    {
+      "origin_index": 335,
+      "time_s": 33.49968128,
+      "horizon_s": 2,
+      "observed_min_m": 0.44569531024425,
+      "current_distance_m": 1.7143299800774574,
+      "linear_relative_motion_m": 0.7851046945431512
+    },
+    {
+      "origin_index": 345,
+      "time_s": 34.499692032,
+      "horizon_s": 1,
+      "observed_min_m": 0.44569531024425,
+      "current_distance_m": 0.6570458030441036,
+      "linear_relative_motion_m": 0.4325721407107826
+    },
+    {
+      "origin_index": 345,
+      "time_s": 34.499692032,
+      "horizon_s": 2,
+      "observed_min_m": 0.44569531024425,
+      "current_distance_m": 0.6570458030441036,
+      "linear_relative_motion_m": 0.4325721407107826
+    },
+    {
+      "origin_index": 355,
+      "time_s": 35.499623168,
+      "horizon_s": 1,
+      "observed_min_m": 0.6723263913088118,
+      "current_distance_m": 0.6723263913088118,
+      "linear_relative_motion_m": 0.6723263913088118
+    },
+    {
+      "origin_index": 355,
+      "time_s": 35.499623168,
+      "horizon_s": 2,
+      "observed_min_m": 0.6723263913088118,
+      "current_distance_m": 0.6723263913088118,
+      "linear_relative_motion_m": 0.6723263913088118
+    },
+    {
+      "origin_index": 365,
+      "time_s": 36.499554048,
+      "horizon_s": 1,
+      "observed_min_m": 0.7452953609169902,
+      "current_distance_m": 0.7870120016867492,
+      "linear_relative_motion_m": 0.7509428702861899
+    },
+    {
+      "origin_index": 365,
+      "time_s": 36.499554048,
+      "horizon_s": 2,
+      "observed_min_m": 0.7452953609169902,
+      "current_distance_m": 0.7870120016867492,
+      "linear_relative_motion_m": 0.7509428702861899
+    },
+    {
+      "origin_index": 375,
+      "time_s": 37.49954816,
+      "horizon_s": 1,
+      "observed_min_m": 1.0508345609238505,
+      "current_distance_m": 1.0508345609238505,
+      "linear_relative_motion_m": 1.0508345609238505
+    },
+    {
+      "origin_index": 375,
+      "time_s": 37.49954816,
+      "horizon_s": 2,
+      "observed_min_m": 1.0508345609238505,
+      "current_distance_m": 1.0508345609238505,
+      "linear_relative_motion_m": 1.0508345609238505
+    },
+    {
+      "origin_index": 385,
+      "time_s": 38.499561216,
+      "horizon_s": 1,
+      "observed_min_m": 1.9716257370293746,
+      "current_distance_m": 1.9716257370293746,
+      "linear_relative_motion_m": 1.9716257370293746
+    },
+    {
+      "origin_index": 385,
+      "time_s": 38.499561216,
+      "horizon_s": 2,
+      "observed_min_m": 1.9716257370293746,
+      "current_distance_m": 1.9716257370293746,
+      "linear_relative_motion_m": 1.9716257370293746
+    },
+    {
+      "origin_index": 395,
+      "time_s": 39.499514112,
+      "horizon_s": 1,
+      "observed_min_m": 3.0200169259692053,
+      "current_distance_m": 3.0200169259692053,
+      "linear_relative_motion_m": 3.0200169259692053
+    },
+    {
+      "origin_index": 395,
+      "time_s": 39.499514112,
+      "horizon_s": 2,
+      "observed_min_m": 3.0200169259692053,
+      "current_distance_m": 3.0200169259692053,
+      "linear_relative_motion_m": 3.0200169259692053
+    },
+    {
+      "origin_index": 405,
+      "time_s": 40.499459072,
+      "horizon_s": 1,
+      "observed_min_m": 3.7732637037496493,
+      "current_distance_m": 3.9468481410475817,
+      "linear_relative_motion_m": 3.7617640183198864
+    },
+    {
+      "origin_index": 405,
+      "time_s": 40.499459072,
+      "horizon_s": 2,
+      "observed_min_m": 3.599008753835572,
+      "current_distance_m": 3.9468481410475817,
+      "linear_relative_motion_m": 3.600988585659962
+    },
+    {
+      "origin_index": 415,
+      "time_s": 41.49942912,
+      "horizon_s": 1,
+      "observed_min_m": 3.6244080071566795,
+      "current_distance_m": 3.7732637037496493,
+      "linear_relative_motion_m": 3.620665875966019
+    },
+    {
+      "origin_index": 415,
+      "time_s": 41.49942912,
+      "horizon_s": 2,
+      "observed_min_m": 3.434681741765129,
+      "current_distance_m": 3.7732637037496493,
+      "linear_relative_motion_m": 3.474251267322933
+    },
+    {
+      "origin_index": 425,
+      "time_s": 42.49945728,
+      "horizon_s": 1,
+      "observed_min_m": 3.434681741765129,
+      "current_distance_m": 3.599008753835572,
+      "linear_relative_motion_m": 3.402771753359319
+    },
+    {
+      "origin_index": 425,
+      "time_s": 42.49945728,
+      "horizon_s": 2,
+      "observed_min_m": 3.255327003972496,
+      "current_distance_m": 3.599008753835572,
+      "linear_relative_motion_m": 3.2328857849356316
+    },
+    {
+      "origin_index": 435,
+      "time_s": 43.499481088,
+      "horizon_s": 1,
+      "observed_min_m": 3.255327003972496,
+      "current_distance_m": 3.422976873818261,
+      "linear_relative_motion_m": 3.2652978712832175
+    },
+    {
+      "origin_index": 435,
+      "time_s": 43.499481088,
+      "horizon_s": 2,
+      "observed_min_m": 3.054720980806801,
+      "current_distance_m": 3.422976873818261,
+      "linear_relative_motion_m": 3.1324777640534562
+    },
+    {
+      "origin_index": 445,
+      "time_s": 44.499420928,
+      "horizon_s": 1,
+      "observed_min_m": 3.079102647752122,
+      "current_distance_m": 3.255327003972496,
+      "linear_relative_motion_m": 3.1011557476344693
+    },
+    {
+      "origin_index": 445,
+      "time_s": 44.499420928,
+      "horizon_s": 2,
+      "observed_min_m": 2.8616206746219666,
+      "current_distance_m": 3.255327003972496,
+      "linear_relative_motion_m": 2.9739622861775357
+    },
+    {
+      "origin_index": 455,
+      "time_s": 45.499460096,
+      "horizon_s": 1,
+      "observed_min_m": 2.8616206746219666,
+      "current_distance_m": 3.054720980806801,
+      "linear_relative_motion_m": 2.836439699326496
+    },
+    {
+      "origin_index": 455,
+      "time_s": 45.499460096,
+      "horizon_s": 2,
+      "observed_min_m": 2.769268520073044,
+      "current_distance_m": 3.054720980806801,
+      "linear_relative_motion_m": 2.638173890261053
+    },
+    {
+      "origin_index": 465,
+      "time_s": 46.499528192,
+      "horizon_s": 1,
+      "observed_min_m": 2.769268520073044,
+      "current_distance_m": 2.8456911177923763,
+      "linear_relative_motion_m": 2.68964475019204
+    },
+    {
+      "origin_index": 465,
+      "time_s": 46.499528192,
+      "horizon_s": 2,
+      "observed_min_m": 2.760055277107475,
+      "current_distance_m": 2.8456911177923763,
+      "linear_relative_motion_m": 2.5660661019262547
+    },
+    {
+      "origin_index": 475,
+      "time_s": 47.499407104,
+      "horizon_s": 1,
+      "observed_min_m": 2.760055277107475,
+      "current_distance_m": 2.769268520073044,
+      "linear_relative_motion_m": 2.7454184545382945
+    },
+    {
+      "origin_index": 475,
+      "time_s": 47.499407104,
+      "horizon_s": 2,
+      "observed_min_m": 2.756737299534185,
+      "current_distance_m": 2.769268520073044,
+      "linear_relative_motion_m": 2.721580134722119
+    },
+    {
+      "origin_index": 485,
+      "time_s": 48.499444992,
+      "horizon_s": 1,
+      "observed_min_m": 2.756737299534185,
+      "current_distance_m": 2.764958586816264,
+      "linear_relative_motion_m": 2.764958586816264
+    },
+    {
+      "origin_index": 485,
+      "time_s": 48.499444992,
+      "horizon_s": 2,
+      "observed_min_m": 2.633705406017686,
+      "current_distance_m": 2.764958586816264,
+      "linear_relative_motion_m": 2.764958586816264
+    },
+    {
+      "origin_index": 495,
+      "time_s": 49.49953024,
+      "horizon_s": 1,
+      "observed_min_m": 2.633705406017686,
+      "current_distance_m": 2.763414515526772,
+      "linear_relative_motion_m": 2.763414515526772
+    },
+    {
+      "origin_index": 495,
+      "time_s": 49.49953024,
+      "horizon_s": 2,
+      "observed_min_m": 2.187997116981001,
+      "current_distance_m": 2.763414515526772,
+      "linear_relative_motion_m": 2.763414515526772
+    },
+    {
+      "origin_index": 505,
+      "time_s": 50.499346176,
+      "horizon_s": 1,
+      "observed_min_m": 2.251963201643179,
+      "current_distance_m": 2.633705406017686,
+      "linear_relative_motion_m": 2.3678997570045706
+    },
+    {
+      "origin_index": 505,
+      "time_s": 50.499346176,
+      "horizon_s": 2,
+      "observed_min_m": 1.5696398968920249,
+      "current_distance_m": 2.633705406017686,
+      "linear_relative_motion_m": 2.1026416333936226
+    },
+    {
+      "origin_index": 515,
+      "time_s": 51.499480064,
+      "horizon_s": 1,
+      "observed_min_m": 1.4920511696444756,
+      "current_distance_m": 2.187997116981001,
+      "linear_relative_motion_m": 1.550684440938214
+    },
+    {
+      "origin_index": 515,
+      "time_s": 51.499480064,
+      "horizon_s": 2,
+      "observed_min_m": 0.8320363243198813,
+      "current_distance_m": 2.187997116981001,
+      "linear_relative_motion_m": 0.913500576797883
+    },
+    {
+      "origin_index": 525,
+      "time_s": 52.499421184,
+      "horizon_s": 1,
+      "observed_min_m": 0.8320363243198813,
+      "current_distance_m": 1.4920511696444756,
+      "linear_relative_motion_m": 0.8306205998031053
+    },
+    {
+      "origin_index": 525,
+      "time_s": 52.499421184,
+      "horizon_s": 2,
+      "observed_min_m": 0.6479594260913476,
+      "current_distance_m": 1.4920511696444756,
+      "linear_relative_motion_m": 0.6310323351410788
+    },
+    {
+      "origin_index": 535,
+      "time_s": 53.499289088,
+      "horizon_s": 1,
+      "observed_min_m": 0.6479594260913476,
+      "current_distance_m": 0.8320363243198813,
+      "linear_relative_motion_m": 0.7669513935019613
+    },
+    {
+      "origin_index": 535,
+      "time_s": 53.499289088,
+      "horizon_s": 2,
+      "observed_min_m": 0.6479594260913476,
+      "current_distance_m": 0.8320363243198813,
+      "linear_relative_motion_m": 0.7669513935019613
+    },
+    {
+      "origin_index": 545,
+      "time_s": 54.499320064,
+      "horizon_s": 1,
+      "observed_min_m": 0.6515662627303074,
+      "current_distance_m": 0.6515662627303074,
+      "linear_relative_motion_m": 0.6515662627303074
+    },
+    {
+      "origin_index": 545,
+      "time_s": 54.499320064,
+      "horizon_s": 2,
+      "observed_min_m": 0.6515662627303074,
+      "current_distance_m": 0.6515662627303074,
+      "linear_relative_motion_m": 0.6515662627303074
+    },
+    {
+      "origin_index": 555,
+      "time_s": 55.499303168,
+      "horizon_s": 1,
+      "observed_min_m": 0.7614671710477374,
+      "current_distance_m": 1.1805862655175936,
+      "linear_relative_motion_m": 0.7686144620231709
+    },
+    {
+      "origin_index": 555,
+      "time_s": 55.499303168,
+      "horizon_s": 2,
+      "observed_min_m": 0.5715715134545418,
+      "current_distance_m": 1.1805862655175936,
+      "linear_relative_motion_m": 0.6527415319594175
+    },
+    {
+      "origin_index": 565,
+      "time_s": 56.49931904,
+      "horizon_s": 1,
+      "observed_min_m": 0.5715715134545418,
+      "current_distance_m": 0.6914575416207657,
+      "linear_relative_motion_m": 0.5686134849625532
+    },
+    {
+      "origin_index": 565,
+      "time_s": 56.49931904,
+      "horizon_s": 2,
+      "observed_min_m": 0.5715715134545418,
+      "current_distance_m": 0.6914575416207657,
+      "linear_relative_motion_m": 0.5686134849625532
+    },
+    {
+      "origin_index": 575,
+      "time_s": 57.499244032,
+      "horizon_s": 1,
+      "observed_min_m": 0.6526252969909673,
+      "current_distance_m": 0.6758691156824107,
+      "linear_relative_motion_m": 0.6641102807130719
+    },
+    {
+      "origin_index": 575,
+      "time_s": 57.499244032,
+      "horizon_s": 2,
+      "observed_min_m": 0.5852655143699255,
+      "current_distance_m": 0.6758691156824107,
+      "linear_relative_motion_m": 0.6398061033841669
+    },
+    {
+      "origin_index": 585,
+      "time_s": 58.499353344,
+      "horizon_s": 1,
+      "observed_min_m": 0.5852655143699255,
+      "current_distance_m": 0.604400548564284,
+      "linear_relative_motion_m": 0.5825326838772725
+    },
+    {
+      "origin_index": 585,
+      "time_s": 58.499353344,
+      "horizon_s": 2,
+      "observed_min_m": 0.5852655143699255,
+      "current_distance_m": 0.604400548564284,
+      "linear_relative_motion_m": 0.5825326838772725
+    },
+    {
+      "origin_index": 595,
+      "time_s": 59.499483136,
+      "horizon_s": 1,
+      "observed_min_m": 1.1128103912829326,
+      "current_distance_m": 1.1128103912829326,
+      "linear_relative_motion_m": 1.1128103912829326
+    },
+    {
+      "origin_index": 595,
+      "time_s": 59.499483136,
+      "horizon_s": 2,
+      "observed_min_m": 1.1128103912829326,
+      "current_distance_m": 1.1128103912829326,
+      "linear_relative_motion_m": 1.1128103912829326
+    },
+    {
+      "origin_index": 605,
+      "time_s": 60.499393024,
+      "horizon_s": 1,
+      "observed_min_m": 2.1342856681262172,
+      "current_distance_m": 2.1342856681262172,
+      "linear_relative_motion_m": 2.1342856681262172
+    },
+    {
+      "origin_index": 605,
+      "time_s": 60.499393024,
+      "horizon_s": 2,
+      "observed_min_m": 2.1342856681262172,
+      "current_distance_m": 2.1342856681262172,
+      "linear_relative_motion_m": 2.1342856681262172
+    },
+    {
+      "origin_index": 615,
+      "time_s": 61.499459072,
+      "horizon_s": 1,
+      "observed_min_m": 3.216028532985052,
+      "current_distance_m": 3.216028532985052,
+      "linear_relative_motion_m": 3.216028532985052
+    },
+    {
+      "origin_index": 615,
+      "time_s": 61.499459072,
+      "horizon_s": 2,
+      "observed_min_m": 3.216028532985052,
+      "current_distance_m": 3.216028532985052,
+      "linear_relative_motion_m": 3.216028532985052
+    },
+    {
+      "origin_index": 625,
+      "time_s": 62.499392,
+      "horizon_s": 1,
+      "observed_min_m": 3.8391118327310667,
+      "current_distance_m": 3.8391118327310667,
+      "linear_relative_motion_m": 3.8391118327310667
+    },
+    {
+      "origin_index": 625,
+      "time_s": 62.499392,
+      "horizon_s": 2,
+      "observed_min_m": 3.8391118327310667,
+      "current_distance_m": 3.8391118327310667,
+      "linear_relative_motion_m": 3.8391118327310667
+    },
+    {
+      "origin_index": 635,
+      "time_s": 63.499302912,
+      "horizon_s": 1,
+      "observed_min_m": 3.9151599060028057,
+      "current_distance_m": 4.0288514115498595,
+      "linear_relative_motion_m": 3.945074386143354
+    },
+    {
+      "origin_index": 635,
+      "time_s": 63.499302912,
+      "horizon_s": 2,
+      "observed_min_m": 3.666489974117033,
+      "current_distance_m": 4.0288514115498595,
+      "linear_relative_motion_m": 3.7666695747132435
+    },
+    {
+      "origin_index": 645,
+      "time_s": 64.499348224,
+      "horizon_s": 1,
+      "observed_min_m": 3.6440793004091576,
+      "current_distance_m": 3.886956309521683,
+      "linear_relative_motion_m": 3.6387275052709347
+    },
+    {
+      "origin_index": 645,
+      "time_s": 64.499348224,
+      "horizon_s": 2,
+      "observed_min_m": 3.4219534061172103,
+      "current_distance_m": 3.886956309521683,
+      "linear_relative_motion_m": 3.412797125778553
+    },
+    {
+      "origin_index": 655,
+      "time_s": 65.499336448,
+      "horizon_s": 1,
+      "observed_min_m": 3.4219534061172103,
+      "current_distance_m": 3.6440793004091576,
+      "linear_relative_motion_m": 3.4339431724534437
+    },
+    {
+      "origin_index": 655,
+      "time_s": 65.499336448,
+      "horizon_s": 2,
+      "observed_min_m": 3.2360345079342108,
+      "current_distance_m": 3.6440793004091576,
+      "linear_relative_motion_m": 3.24825378637827
+    },
+    {
+      "origin_index": 665,
+      "time_s": 66.499287296,
+      "horizon_s": 1,
+      "observed_min_m": 3.250226841570956,
+      "current_distance_m": 3.4219534061172103,
+      "linear_relative_motion_m": 3.209206768920916
+    },
+    {
+      "origin_index": 665,
+      "time_s": 66.499287296,
+      "horizon_s": 2,
+      "observed_min_m": 3.076432961246954,
+      "current_distance_m": 3.4219534061172103,
+      "linear_relative_motion_m": 3.0228904256483853
+    },
+    {
+      "origin_index": 675,
+      "time_s": 67.499322112,
+      "horizon_s": 1,
+      "observed_min_m": 3.0644632808318,
+      "current_distance_m": 3.2360345079342108,
+      "linear_relative_motion_m": 3.0766507529533906
+    },
+    {
+      "origin_index": 675,
+      "time_s": 67.499322112,
+      "horizon_s": 2,
+      "observed_min_m": 2.929731447168097,
+      "current_distance_m": 3.2360345079342108,
+      "linear_relative_motion_m": 2.9475086005111724
+    },
+    {
+      "origin_index": 685,
+      "time_s": 68.499305216,
+      "horizon_s": 1,
+      "observed_min_m": 2.929731447168097,
+      "current_distance_m": 3.0644632808318,
+      "linear_relative_motion_m": 2.931819012800027
+    },
+    {
+      "origin_index": 685,
+      "time_s": 68.499305216,
+      "horizon_s": 2,
+      "observed_min_m": 2.8563712608984333,
+      "current_distance_m": 3.0644632808318,
+      "linear_relative_motion_m": 2.83586157134067
+    },
+    {
+      "origin_index": 695,
+      "time_s": 69.49926016,
+      "horizon_s": 1,
+      "observed_min_m": 2.8563712608984333,
+      "current_distance_m": 2.929731447168097,
+      "linear_relative_motion_m": 2.849475579291115
+    },
+    {
+      "origin_index": 695,
+      "time_s": 69.49926016,
+      "horizon_s": 2,
+      "observed_min_m": 2.821763752836832,
+      "current_distance_m": 2.929731447168097,
+      "linear_relative_motion_m": 2.80718476261036
+    },
+    {
+      "origin_index": 705,
+      "time_s": 70.499335168,
+      "horizon_s": 1,
+      "observed_min_m": 2.821763752836832,
+      "current_distance_m": 2.835603889799473,
+      "linear_relative_motion_m": 2.7693916398709564
+    },
+    {
+      "origin_index": 705,
+      "time_s": 70.499335168,
+      "horizon_s": 2,
+      "observed_min_m": 2.768534004347891,
+      "current_distance_m": 2.835603889799473,
+      "linear_relative_motion_m": 2.7480994731224873
+    },
+    {
+      "origin_index": 715,
+      "time_s": 71.499252224,
+      "horizon_s": 1,
+      "observed_min_m": 2.768534004347891,
+      "current_distance_m": 2.8222720525051277,
+      "linear_relative_motion_m": 2.7930252553926254
+    },
+    {
+      "origin_index": 715,
+      "time_s": 71.499252224,
+      "horizon_s": 2,
+      "observed_min_m": 2.688536566294976,
+      "current_distance_m": 2.8222720525051277,
+      "linear_relative_motion_m": 2.7637873803962227
+    },
+    {
+      "origin_index": 725,
+      "time_s": 72.499137024,
+      "horizon_s": 1,
+      "observed_min_m": 2.6938390190415578,
+      "current_distance_m": 2.768534004347891,
+      "linear_relative_motion_m": 2.705122696646402
+    },
+    {
+      "origin_index": 725,
+      "time_s": 72.499137024,
+      "horizon_s": 2,
+      "observed_min_m": 2.5364552592827407,
+      "current_distance_m": 2.768534004347891,
+      "linear_relative_motion_m": 2.6420565471220034
+    },
+    {
+      "origin_index": 735,
+      "time_s": 73.49924608,
+      "horizon_s": 1,
+      "observed_min_m": 2.5364552592827407,
+      "current_distance_m": 2.688536566294976,
+      "linear_relative_motion_m": 2.5916016222220013
+    },
+    {
+      "origin_index": 735,
+      "time_s": 73.49924608,
+      "horizon_s": 2,
+      "observed_min_m": 2.194685867385255,
+      "current_distance_m": 2.688536566294976,
+      "linear_relative_motion_m": 2.497536809066945
+    },
+    {
+      "origin_index": 745,
+      "time_s": 74.499250176,
+      "horizon_s": 1,
+      "observed_min_m": 2.194685867385255,
+      "current_distance_m": 2.5104174901748477,
+      "linear_relative_motion_m": 2.3008129554020993
+    },
+    {
+      "origin_index": 745,
+      "time_s": 74.499250176,
+      "horizon_s": 2,
+      "observed_min_m": 1.9278094382333764,
+      "current_distance_m": 2.5104174901748477,
+      "linear_relative_motion_m": 2.2017275505031297
+    },
+    {
+      "origin_index": 755,
+      "time_s": 75.499156992,
+      "horizon_s": 1,
+      "observed_min_m": 1.9278094382333764,
+      "current_distance_m": 2.194685867385255,
+      "linear_relative_motion_m": 2.018233788317213
+    },
+    {
+      "origin_index": 755,
+      "time_s": 75.499156992,
+      "horizon_s": 2,
+      "observed_min_m": 1.8416767641436373,
+      "current_distance_m": 2.194685867385255,
+      "linear_relative_motion_m": 2.018125322240912
+    },
+    {
+      "origin_index": 765,
+      "time_s": 76.499264,
+      "horizon_s": 1,
+      "observed_min_m": 1.8416767641436373,
+      "current_distance_m": 1.9011344048180714,
+      "linear_relative_motion_m": 1.8626191466893398
+    },
+    {
+      "origin_index": 765,
+      "time_s": 76.499264,
+      "horizon_s": 2,
+      "observed_min_m": 1.8416767641436373,
+      "current_distance_m": 1.9011344048180714,
+      "linear_relative_motion_m": 1.8626191466893398
+    },
+    {
+      "origin_index": 775,
+      "time_s": 77.499248128,
+      "horizon_s": 1,
+      "observed_min_m": 1.894513543926119,
+      "current_distance_m": 1.894513543926119,
+      "linear_relative_motion_m": 1.894513543926119
+    },
+    {
+      "origin_index": 775,
+      "time_s": 77.499248128,
+      "horizon_s": 2,
+      "observed_min_m": 1.894513543926119,
+      "current_distance_m": 1.894513543926119,
+      "linear_relative_motion_m": 1.894513543926119
+    },
+    {
+      "origin_index": 785,
+      "time_s": 78.499263232,
+      "horizon_s": 1,
+      "observed_min_m": 2.3371431575758543,
+      "current_distance_m": 2.3371431575758543,
+      "linear_relative_motion_m": 2.3371431575758543
+    },
+    {
+      "origin_index": 785,
+      "time_s": 78.499263232,
+      "horizon_s": 2,
+      "observed_min_m": 1.2826850001905357,
+      "current_distance_m": 2.3371431575758543,
+      "linear_relative_motion_m": 1.686706337066497
+    },
+    {
+      "origin_index": 795,
+      "time_s": 79.49930112,
+      "horizon_s": 1,
+      "observed_min_m": 1.2826850001905357,
+      "current_distance_m": 2.3581653860897673,
+      "linear_relative_motion_m": 1.28159761577648
+    },
+    {
+      "origin_index": 795,
+      "time_s": 79.49930112,
+      "horizon_s": 2,
+      "observed_min_m": 0.5553922650627595,
+      "current_distance_m": 2.3581653860897673,
+      "linear_relative_motion_m": 0.6839704309594592
+    },
+    {
+      "origin_index": 805,
+      "time_s": 80.499107072,
+      "horizon_s": 1,
+      "observed_min_m": 0.5553922650627595,
+      "current_distance_m": 1.2826850001905357,
+      "linear_relative_motion_m": 0.7331554767077704
+    },
+    {
+      "origin_index": 805,
+      "time_s": 80.499107072,
+      "horizon_s": 2,
+      "observed_min_m": 0.504280840535495,
+      "current_distance_m": 1.2826850001905357,
+      "linear_relative_motion_m": 0.7331554767077704
+    },
+    {
+      "origin_index": 815,
+      "time_s": 81.499315968,
+      "horizon_s": 1,
+      "observed_min_m": 0.504280840535495,
+      "current_distance_m": 0.5211643497456202,
+      "linear_relative_motion_m": 0.5087288791956259
+    },
+    {
+      "origin_index": 815,
+      "time_s": 81.499315968,
+      "horizon_s": 2,
+      "observed_min_m": 0.504280840535495,
+      "current_distance_m": 0.5211643497456202,
+      "linear_relative_motion_m": 0.5087288791956259
+    },
+    {
+      "origin_index": 825,
+      "time_s": 82.499131136,
+      "horizon_s": 1,
+      "observed_min_m": 0.5643306961775877,
+      "current_distance_m": 1.0049685992144513,
+      "linear_relative_motion_m": 0.5384431036443442
+    },
+    {
+      "origin_index": 825,
+      "time_s": 82.499131136,
+      "horizon_s": 2,
+      "observed_min_m": 0.45619140916178597,
+      "current_distance_m": 1.0049685992144513,
+      "linear_relative_motion_m": 0.5064870862741013
+    },
+    {
+      "origin_index": 835,
+      "time_s": 83.499189248,
+      "horizon_s": 1,
+      "observed_min_m": 0.45619140916178597,
+      "current_distance_m": 0.5070800700912296,
+      "linear_relative_motion_m": 0.4626990274695458
+    },
+    {
+      "origin_index": 835,
+      "time_s": 83.499189248,
+      "horizon_s": 2,
+      "observed_min_m": 0.45619140916178597,
+      "current_distance_m": 0.5070800700912296,
+      "linear_relative_motion_m": 0.4626990274695458
+    },
+    {
+      "origin_index": 845,
+      "time_s": 84.499160064,
+      "horizon_s": 1,
+      "observed_min_m": 0.9218728449429677,
+      "current_distance_m": 0.9218728449429677,
+      "linear_relative_motion_m": 0.9218728449429677
+    },
+    {
+      "origin_index": 845,
+      "time_s": 84.499160064,
+      "horizon_s": 2,
+      "observed_min_m": 0.9218728449429677,
+      "current_distance_m": 0.9218728449429677,
+      "linear_relative_motion_m": 0.9218728449429677
+    },
+    {
+      "origin_index": 855,
+      "time_s": 85.49927808,
+      "horizon_s": 1,
+      "observed_min_m": 1.9457334409778713,
+      "current_distance_m": 1.9457334409778713,
+      "linear_relative_motion_m": 1.9457334409778713
+    },
+    {
+      "origin_index": 855,
+      "time_s": 85.49927808,
+      "horizon_s": 2,
+      "observed_min_m": 1.9457334409778713,
+      "current_distance_m": 1.9457334409778713,
+      "linear_relative_motion_m": 1.9457334409778713
+    },
+    {
+      "origin_index": 865,
+      "time_s": 86.499254016,
+      "horizon_s": 1,
+      "observed_min_m": 3.067053786717258,
+      "current_distance_m": 3.067053786717258,
+      "linear_relative_motion_m": 3.067053786717258
+    },
+    {
+      "origin_index": 865,
+      "time_s": 86.499254016,
+      "horizon_s": 2,
+      "observed_min_m": 3.067053786717258,
+      "current_distance_m": 3.067053786717258,
+      "linear_relative_motion_m": 3.067053786717258
+    },
+    {
+      "origin_index": 875,
+      "time_s": 87.499115008,
+      "horizon_s": 1,
+      "observed_min_m": 3.539022333885735,
+      "current_distance_m": 3.7251741190176655,
+      "linear_relative_motion_m": 3.5001550212875365
+    },
+    {
+      "origin_index": 875,
+      "time_s": 87.499115008,
+      "horizon_s": 2,
+      "observed_min_m": 3.3515158459892245,
+      "current_distance_m": 3.7251741190176655,
+      "linear_relative_motion_m": 3.294725280361618
+    },
+    {
+      "origin_index": 885,
+      "time_s": 88.499104,
+      "horizon_s": 1,
+      "observed_min_m": 3.3515158459892245,
+      "current_distance_m": 3.539022333885735,
+      "linear_relative_motion_m": 3.376075655419391
+    },
+    {
+      "origin_index": 885,
+      "time_s": 88.499104,
+      "horizon_s": 2,
+      "observed_min_m": 3.281487842860872,
+      "current_distance_m": 3.539022333885735,
+      "linear_relative_motion_m": 3.2440704086109347
+    },
+    {
+      "origin_index": 895,
+      "time_s": 89.499102208,
+      "horizon_s": 1,
+      "observed_min_m": 3.281487842860872,
+      "current_distance_m": 3.3515158459892245,
+      "linear_relative_motion_m": 3.1686881336486477
+    },
+    {
+      "origin_index": 895,
+      "time_s": 89.499102208,
+      "horizon_s": 2,
+      "observed_min_m": 3.2212002206591572,
+      "current_distance_m": 3.3515158459892245,
+      "linear_relative_motion_m": 3.012081012234426
+    },
+    {
+      "origin_index": 905,
+      "time_s": 90.4989952,
+      "horizon_s": 1,
+      "observed_min_m": 3.2443619203138887,
+      "current_distance_m": 3.2819408514853534,
+      "linear_relative_motion_m": 3.2346754558356685
+    },
+    {
+      "origin_index": 905,
+      "time_s": 90.4989952,
+      "horizon_s": 2,
+      "observed_min_m": 3.032512742092075,
+      "current_distance_m": 3.2819408514853534,
+      "linear_relative_motion_m": 3.037669808368189
+    },
+    {
+      "origin_index": 915,
+      "time_s": 91.499013888,
+      "horizon_s": 1,
+      "observed_min_m": 3.032512742092075,
+      "current_distance_m": 3.2212002206591572,
+      "linear_relative_motion_m": 2.9918293329539516
+    },
+    {
+      "origin_index": 915,
+      "time_s": 91.499013888,
+      "horizon_s": 2,
+      "observed_min_m": 2.7796639624959947,
+      "current_distance_m": 3.2212002206591572,
+      "linear_relative_motion_m": 2.7905050686267914
+    },
+    {
+      "origin_index": 925,
+      "time_s": 92.49905408,
+      "horizon_s": 1,
+      "observed_min_m": 2.7796639624959947,
+      "current_distance_m": 2.995686397882527,
+      "linear_relative_motion_m": 2.78338865894376
+    },
+    {
+      "origin_index": 925,
+      "time_s": 92.49905408,
+      "horizon_s": 2,
+      "observed_min_m": 2.539923491647344,
+      "current_distance_m": 2.995686397882527,
+      "linear_relative_motion_m": 2.6017804032320537
+    },
+    {
+      "origin_index": 935,
+      "time_s": 93.498980096,
+      "horizon_s": 1,
+      "observed_min_m": 2.5582004911359943,
+      "current_distance_m": 2.7796639624959947,
+      "linear_relative_motion_m": 2.5685204539845152
+    },
+    {
+      "origin_index": 935,
+      "time_s": 93.498980096,
+      "horizon_s": 2,
+      "observed_min_m": 2.4000771664787415,
+      "current_distance_m": 2.7796639624959947,
+      "linear_relative_motion_m": 2.3765569296897677
+    },
+    {
+      "origin_index": 945,
+      "time_s": 94.498989312,
+      "horizon_s": 1,
+      "observed_min_m": 2.4000771664787415,
+      "current_distance_m": 2.539923491647344,
+      "linear_relative_motion_m": 2.3355576198300065
+    },
+    {
+      "origin_index": 945,
+      "time_s": 94.498989312,
+      "horizon_s": 2,
+      "observed_min_m": 2.4000771664787415,
+      "current_distance_m": 2.539923491647344,
+      "linear_relative_motion_m": 2.161656952630688
+    },
+    {
+      "origin_index": 955,
+      "time_s": 95.499038208,
+      "horizon_s": 1,
+      "observed_min_m": 2.4105848412272124,
+      "current_distance_m": 2.415897798784523,
+      "linear_relative_motion_m": 2.3883799616183965
+    },
+    {
+      "origin_index": 955,
+      "time_s": 95.499038208,
+      "horizon_s": 2,
+      "observed_min_m": 2.4097734069657477,
+      "current_distance_m": 2.415897798784523,
+      "linear_relative_motion_m": 2.3633199994551384
+    },
+    {
+      "origin_index": 965,
+      "time_s": 96.499014144,
+      "horizon_s": 1,
+      "observed_min_m": 2.4097734069657477,
+      "current_distance_m": 2.4105848412272124,
+      "linear_relative_motion_m": 2.398311363246753
+    },
+    {
+      "origin_index": 965,
+      "time_s": 96.499014144,
+      "horizon_s": 2,
+      "observed_min_m": 2.405897352136652,
+      "current_distance_m": 2.4105848412272124,
+      "linear_relative_motion_m": 2.3862377602905744
+    },
+    {
+      "origin_index": 975,
+      "time_s": 97.498998016,
+      "horizon_s": 1,
+      "observed_min_m": 2.4105916708651804,
+      "current_distance_m": 2.432003206787709,
+      "linear_relative_motion_m": 2.432003206787709
+    },
+    {
+      "origin_index": 975,
+      "time_s": 97.498998016,
+      "horizon_s": 2,
+      "observed_min_m": 2.176103695962134,
+      "current_distance_m": 2.432003206787709,
+      "linear_relative_motion_m": 2.432003206787709
+    },
+    {
+      "origin_index": 985,
+      "time_s": 98.49900928,
+      "horizon_s": 1,
+      "observed_min_m": 2.176103695962134,
+      "current_distance_m": 2.405897352136652,
+      "linear_relative_motion_m": 2.3263632090565793
+    },
+    {
+      "origin_index": 985,
+      "time_s": 98.49900928,
+      "horizon_s": 2,
+      "observed_min_m": 1.6206651164332944,
+      "current_distance_m": 2.405897352136652,
+      "linear_relative_motion_m": 2.246891705859895
+    },
+    {
+      "origin_index": 995,
+      "time_s": 99.499030272,
+      "horizon_s": 1,
+      "observed_min_m": 1.6206651164332944,
+      "current_distance_m": 2.1319910951167316,
+      "linear_relative_motion_m": 1.6598747940137113
+    },
+    {
+      "origin_index": 995,
+      "time_s": 99.499030272,
+      "horizon_s": 2,
+      "observed_min_m": 1.0299476056116832,
+      "current_distance_m": 2.1319910951167316,
+      "linear_relative_motion_m": 1.1999745526405203
+    },
+    {
+      "origin_index": 1005,
+      "time_s": 100.499040256,
+      "horizon_s": 1,
+      "observed_min_m": 1.0299476056116832,
+      "current_distance_m": 1.5536012468250584,
+      "linear_relative_motion_m": 1.0758555759099977
+    },
+    {
+      "origin_index": 1005,
+      "time_s": 100.499040256,
+      "horizon_s": 2,
+      "observed_min_m": 0.7875488764201214,
+      "current_distance_m": 1.5536012468250584,
+      "linear_relative_motion_m": 1.0177816740298646
+    },
+    {
+      "origin_index": 1015,
+      "time_s": 101.49915392,
+      "horizon_s": 1,
+      "observed_min_m": 0.7875488764201214,
+      "current_distance_m": 0.9721639484127506,
+      "linear_relative_motion_m": 0.8181889162839286
+    },
+    {
+      "origin_index": 1015,
+      "time_s": 101.49915392,
+      "horizon_s": 2,
+      "observed_min_m": 0.7875488764201214,
+      "current_distance_m": 0.9721639484127506,
+      "linear_relative_motion_m": 0.8181889162839286
+    },
+    {
+      "origin_index": 1025,
+      "time_s": 102.499027968,
+      "horizon_s": 1,
+      "observed_min_m": 0.8142128124169157,
+      "current_distance_m": 0.8142128124169157,
+      "linear_relative_motion_m": 0.8142128124169157
+    },
+    {
+      "origin_index": 1025,
+      "time_s": 102.499027968,
+      "horizon_s": 2,
+      "observed_min_m": 0.8142128124169157,
+      "current_distance_m": 0.8142128124169157,
+      "linear_relative_motion_m": 0.8142128124169157
+    },
+    {
+      "origin_index": 1035,
+      "time_s": 103.499064064,
+      "horizon_s": 1,
+      "observed_min_m": 1.4367359019975476,
+      "current_distance_m": 1.4367359019975476,
+      "linear_relative_motion_m": 1.4367359019975476
+    },
+    {
+      "origin_index": 1035,
+      "time_s": 103.499064064,
+      "horizon_s": 2,
+      "observed_min_m": 1.4133617430490628,
+      "current_distance_m": 1.4367359019975476,
+      "linear_relative_motion_m": 1.3491093802487455
+    },
+    {
+      "origin_index": 1045,
+      "time_s": 104.49903104,
+      "horizon_s": 1,
+      "observed_min_m": 1.4133617430490628,
+      "current_distance_m": 1.9558489124355003,
+      "linear_relative_motion_m": 1.4691653551263928
+    },
+    {
+      "origin_index": 1045,
+      "time_s": 104.49903104,
+      "horizon_s": 2,
+      "observed_min_m": 0.8554398079240466,
+      "current_distance_m": 1.9558489124355003,
+      "linear_relative_motion_m": 0.8560670490931503
+    },
+    {
+      "origin_index": 1055,
+      "time_s": 105.498927104,
+      "horizon_s": 1,
+      "observed_min_m": 0.8554398079240466,
+      "current_distance_m": 1.4133617430490628,
+      "linear_relative_motion_m": 0.8863017292869758
+    },
+    {
+      "origin_index": 1055,
+      "time_s": 105.498927104,
+      "horizon_s": 2,
+      "observed_min_m": 0.47713149534768007,
+      "current_distance_m": 1.4133617430490628,
+      "linear_relative_motion_m": 0.29471348353528887
+    },
+    {
+      "origin_index": 1065,
+      "time_s": 106.49905408,
+      "horizon_s": 1,
+      "observed_min_m": 0.47713149534768007,
+      "current_distance_m": 0.7772177110954358,
+      "linear_relative_motion_m": 0.5513175954304458
+    },
+    {
+      "origin_index": 1065,
+      "time_s": 106.49905408,
+      "horizon_s": 2,
+      "observed_min_m": 0.47713149534768007,
+      "current_distance_m": 0.7772177110954358,
+      "linear_relative_motion_m": 0.5513175954304458
+    },
+    {
+      "origin_index": 1075,
+      "time_s": 107.498930176,
+      "horizon_s": 1,
+      "observed_min_m": 0.5085577200386658,
+      "current_distance_m": 0.5085577200386658,
+      "linear_relative_motion_m": 0.5085577200386658
+    },
+    {
+      "origin_index": 1075,
+      "time_s": 107.498930176,
+      "horizon_s": 2,
+      "observed_min_m": 0.4661541979729653,
+      "current_distance_m": 0.5085577200386658,
+      "linear_relative_motion_m": 0.5085577200386658
+    },
+    {
+      "origin_index": 1085,
+      "time_s": 108.498898944,
+      "horizon_s": 1,
+      "observed_min_m": 0.4661541979729653,
+      "current_distance_m": 0.528591130057344,
+      "linear_relative_motion_m": 0.4659493123469108
+    },
+    {
+      "origin_index": 1085,
+      "time_s": 108.498898944,
+      "horizon_s": 2,
+      "observed_min_m": 0.4661541979729653,
+      "current_distance_m": 0.528591130057344,
+      "linear_relative_motion_m": 0.4659493123469108
+    },
+    {
+      "origin_index": 1095,
+      "time_s": 109.498943232,
+      "horizon_s": 1,
+      "observed_min_m": 0.8892529016880534,
+      "current_distance_m": 0.8892529016880534,
+      "linear_relative_motion_m": 0.8892529016880534
+    },
+    {
+      "origin_index": 1095,
+      "time_s": 109.498943232,
+      "horizon_s": 2,
+      "observed_min_m": 0.8892529016880534,
+      "current_distance_m": 0.8892529016880534,
+      "linear_relative_motion_m": 0.8892529016880534
+    },
+    {
+      "origin_index": 1105,
+      "time_s": 110.49896704,
+      "horizon_s": 1,
+      "observed_min_m": 1.91659358553311,
+      "current_distance_m": 1.91659358553311,
+      "linear_relative_motion_m": 1.91659358553311
+    },
+    {
+      "origin_index": 1105,
+      "time_s": 110.49896704,
+      "horizon_s": 2,
+      "observed_min_m": 1.91659358553311,
+      "current_distance_m": 1.91659358553311,
+      "linear_relative_motion_m": 1.91659358553311
+    },
+    {
+      "origin_index": 1115,
+      "time_s": 111.49876224,
+      "horizon_s": 1,
+      "observed_min_m": 3.1190517699244116,
+      "current_distance_m": 3.1190517699244116,
+      "linear_relative_motion_m": 3.1190517699244116
+    },
+    {
+      "origin_index": 1115,
+      "time_s": 111.49876224,
+      "horizon_s": 2,
+      "observed_min_m": 3.1190517699244116,
+      "current_distance_m": 3.1190517699244116,
+      "linear_relative_motion_m": 3.1190517699244116
+    },
+    {
+      "origin_index": 1125,
+      "time_s": 112.498925056,
+      "horizon_s": 1,
+      "observed_min_m": 3.879915420187996,
+      "current_distance_m": 4.042703960927183,
+      "linear_relative_motion_m": 3.880344445407587
+    },
+    {
+      "origin_index": 1125,
+      "time_s": 112.498925056,
+      "horizon_s": 2,
+      "observed_min_m": 3.677193494586355,
+      "current_distance_m": 4.042703960927183,
+      "linear_relative_motion_m": 3.7471425490518686
+    },
+    {
+      "origin_index": 1135,
+      "time_s": 113.499084032,
+      "horizon_s": 1,
+      "observed_min_m": 3.677193494586355,
+      "current_distance_m": 3.862213823837136,
+      "linear_relative_motion_m": 3.668821406528306
+    },
+    {
+      "origin_index": 1135,
+      "time_s": 113.499084032,
+      "horizon_s": 2,
+      "observed_min_m": 3.519629167836295,
+      "current_distance_m": 3.862213823837136,
+      "linear_relative_motion_m": 3.4842784206151514
+    },
+    {
+      "origin_index": 1145,
+      "time_s": 114.498764032,
+      "horizon_s": 1,
+      "observed_min_m": 3.5264022174734104,
+      "current_distance_m": 3.677193494586355,
+      "linear_relative_motion_m": 3.531006820278464
+    },
+    {
+      "origin_index": 1145,
+      "time_s": 114.498764032,
+      "horizon_s": 2,
+      "observed_min_m": 3.355777688844587,
+      "current_distance_m": 3.677193494586355,
+      "linear_relative_motion_m": 3.4158492895645134
+    },
+    {
+      "origin_index": 1155,
+      "time_s": 115.498866176,
+      "horizon_s": 1,
+      "observed_min_m": 3.355777688844587,
+      "current_distance_m": 3.519629167836295,
+      "linear_relative_motion_m": 3.4017223090554247
+    },
+    {
+      "origin_index": 1155,
+      "time_s": 115.498866176,
+      "horizon_s": 2,
+      "observed_min_m": 3.160757113927056,
+      "current_distance_m": 3.519629167836295,
+      "linear_relative_motion_m": 3.3112808611852698
+    },
+    {
+      "origin_index": 1165,
+      "time_s": 116.49900928,
+      "horizon_s": 1,
+      "observed_min_m": 3.134089629910085,
+      "current_distance_m": 3.3399596192603824,
+      "linear_relative_motion_m": 3.18345431936419
+    },
+    {
+      "origin_index": 1165,
+      "time_s": 116.49900928,
+      "horizon_s": 2,
+      "observed_min_m": 2.9268840216322958,
+      "current_distance_m": 3.3399596192603824,
+      "linear_relative_motion_m": 3.0544852398484967
+    },
+    {
+      "origin_index": 1175,
+      "time_s": 117.49888512,
+      "horizon_s": 1,
+      "observed_min_m": 2.938600697900093,
+      "current_distance_m": 3.134089629910085,
+      "linear_relative_motion_m": 2.93457967704472
+    },
+    {
+      "origin_index": 1175,
+      "time_s": 117.49888512,
+      "horizon_s": 2,
+      "observed_min_m": 2.742408738935218,
+      "current_distance_m": 3.134089629910085,
+      "linear_relative_motion_m": 2.767218370913651
+    },
+    {
+      "origin_index": 1185,
+      "time_s": 118.498980096,
+      "horizon_s": 1,
+      "observed_min_m": 2.742408738935218,
+      "current_distance_m": 2.9268840216322958,
+      "linear_relative_motion_m": 2.753041410252776
+    },
+    {
+      "origin_index": 1185,
+      "time_s": 118.498980096,
+      "horizon_s": 2,
+      "observed_min_m": 2.6687908505325995,
+      "current_distance_m": 2.9268840216322958,
+      "linear_relative_motion_m": 2.618217058221861
+    },
+    {
+      "origin_index": 1195,
+      "time_s": 119.49886208,
+      "horizon_s": 1,
+      "observed_min_m": 2.6897411653210543,
+      "current_distance_m": 2.742408738935218,
+      "linear_relative_motion_m": 2.603980742978231
+    },
+    {
+      "origin_index": 1195,
+      "time_s": 119.49886208,
+      "horizon_s": 2,
+      "observed_min_m": 2.6333621818148947,
+      "current_distance_m": 2.742408738935218,
+      "linear_relative_motion_m": 2.5008381230781107
+    },
+    {
+      "origin_index": 1205,
+      "time_s": 120.49890304,
+      "horizon_s": 1,
+      "observed_min_m": 2.6333621818148947,
+      "current_distance_m": 2.6687908505325995,
+      "linear_relative_motion_m": 2.542791740220388
+    },
+    {
+      "origin_index": 1205,
+      "time_s": 120.49890304,
+      "horizon_s": 2,
+      "observed_min_m": 2.6333621818148947,
+      "current_distance_m": 2.6687908505325995,
+      "linear_relative_motion_m": 2.417326496000552
+    },
+    {
+      "origin_index": 1215,
+      "time_s": 121.498799104,
+      "horizon_s": 1,
+      "observed_min_m": 2.636750444158053,
+      "current_distance_m": 2.636750444158053,
+      "linear_relative_motion_m": 2.633212017180845
+    },
+    {
+      "origin_index": 1215,
+      "time_s": 121.498799104,
+      "horizon_s": 2,
+      "observed_min_m": 2.392465650923525,
+      "current_distance_m": 2.636750444158053,
+      "linear_relative_motion_m": 2.6296791216113093
+    },
+    {
+      "origin_index": 1225,
+      "time_s": 122.498777088,
+      "horizon_s": 1,
+      "observed_min_m": 2.392465650923525,
+      "current_distance_m": 2.647069696630677,
+      "linear_relative_motion_m": 2.647069696630677
+    },
+    {
+      "origin_index": 1225,
+      "time_s": 122.498777088,
+      "horizon_s": 2,
+      "observed_min_m": 1.7833134288013217,
+      "current_distance_m": 2.647069696630677,
+      "linear_relative_motion_m": 2.647069696630677
+    },
+    {
+      "origin_index": 1235,
+      "time_s": 123.498742016,
+      "horizon_s": 1,
+      "observed_min_m": 1.7833134288013217,
+      "current_distance_m": 2.392465650923525,
+      "linear_relative_motion_m": 1.9549616561631709
+    },
+    {
+      "origin_index": 1235,
+      "time_s": 123.498742016,
+      "horizon_s": 2,
+      "observed_min_m": 1.3136935406858585,
+      "current_distance_m": 2.392465650923525,
+      "linear_relative_motion_m": 1.6391653413912655
+    },
+    {
+      "origin_index": 1245,
+      "time_s": 124.498831104,
+      "horizon_s": 1,
+      "observed_min_m": 1.3136935406858585,
+      "current_distance_m": 1.702830306151947,
+      "linear_relative_motion_m": 1.325790801158862
+    },
+    {
+      "origin_index": 1245,
+      "time_s": 124.498831104,
+      "horizon_s": 2,
+      "observed_min_m": 1.2849773917557732,
+      "current_distance_m": 1.702830306151947,
+      "linear_relative_motion_m": 1.325790801158862
+    },
+    {
+      "origin_index": 1255,
+      "time_s": 125.49886336,
+      "horizon_s": 1,
+      "observed_min_m": 1.2849773917557732,
+      "current_distance_m": 1.2970103005042994,
+      "linear_relative_motion_m": 1.294361082761045
+    },
+    {
+      "origin_index": 1255,
+      "time_s": 125.49886336,
+      "horizon_s": 2,
+      "observed_min_m": 1.2849773917557732,
+      "current_distance_m": 1.2970103005042994,
+      "linear_relative_motion_m": 1.294361082761045
+    },
+    {
+      "origin_index": 1265,
+      "time_s": 126.498696192,
+      "horizon_s": 1,
+      "observed_min_m": 1.5143696710196903,
+      "current_distance_m": 1.5143696710196903,
+      "linear_relative_motion_m": 1.5143696710196903
+    },
+    {
+      "origin_index": 1265,
+      "time_s": 126.498696192,
+      "horizon_s": 2,
+      "observed_min_m": 1.5143696710196903,
+      "current_distance_m": 1.5143696710196903,
+      "linear_relative_motion_m": 1.5143696710196903
+    },
+    {
+      "origin_index": 1275,
+      "time_s": 127.498705152,
+      "horizon_s": 1,
+      "observed_min_m": 2.1035241984587074,
+      "current_distance_m": 2.1035241984587074,
+      "linear_relative_motion_m": 1.987005876623259
+    },
+    {
+      "origin_index": 1275,
+      "time_s": 127.498705152,
+      "horizon_s": 2,
+      "observed_min_m": 1.4834915397419048,
+      "current_distance_m": 2.1035241984587074,
+      "linear_relative_motion_m": 1.2400560852757434
+    },
+    {
+      "origin_index": 1285,
+      "time_s": 128.498896128,
+      "horizon_s": 1,
+      "observed_min_m": 1.4834915397419048,
+      "current_distance_m": 2.1334223073445298,
+      "linear_relative_motion_m": 1.5699971279884202
+    },
+    {
+      "origin_index": 1285,
+      "time_s": 128.498896128,
+      "horizon_s": 2,
+      "observed_min_m": 0.7099694715224831,
+      "current_distance_m": 2.1334223073445298,
+      "linear_relative_motion_m": 0.9282240353579851
+    },
+    {
+      "origin_index": 1295,
+      "time_s": 129.49863808,
+      "horizon_s": 1,
+      "observed_min_m": 0.7099694715224831,
+      "current_distance_m": 1.4834915397419048,
+      "linear_relative_motion_m": 0.7232810399545325
+    },
+    {
+      "origin_index": 1295,
+      "time_s": 129.49863808,
+      "horizon_s": 2,
+      "observed_min_m": 0.6115031138912203,
+      "current_distance_m": 1.4834915397419048,
+      "linear_relative_motion_m": 0.7141783023638307
+    },
+    {
+      "origin_index": 1305,
+      "time_s": 130.498955008,
+      "horizon_s": 1,
+      "observed_min_m": 0.6115031138912203,
+      "current_distance_m": 0.6548462492865587,
+      "linear_relative_motion_m": 0.6010320400465515
+    },
+    {
+      "origin_index": 1305,
+      "time_s": 130.498955008,
+      "horizon_s": 2,
+      "observed_min_m": 0.5640314575631477,
+      "current_distance_m": 0.6548462492865587,
+      "linear_relative_motion_m": 0.6010320400465515
+    },
+    {
+      "origin_index": 1315,
+      "time_s": 131.499010048,
+      "horizon_s": 1,
+      "observed_min_m": 0.5640314575631477,
+      "current_distance_m": 0.937439872588373,
+      "linear_relative_motion_m": 0.6433151145621713
+    },
+    {
+      "origin_index": 1315,
+      "time_s": 131.499010048,
+      "horizon_s": 2,
+      "observed_min_m": 0.5431768670803798,
+      "current_distance_m": 0.937439872588373,
+      "linear_relative_motion_m": 0.6433151145621713
+    },
+    {
+      "origin_index": 1325,
+      "time_s": 132.498879232,
+      "horizon_s": 1,
+      "observed_min_m": 0.5431768670803798,
+      "current_distance_m": 0.5640314575631477,
+      "linear_relative_motion_m": 0.5475581624894557
+    },
+    {
+      "origin_index": 1325,
+      "time_s": 132.498879232,
+      "horizon_s": 2,
+      "observed_min_m": 0.5431768670803798,
+      "current_distance_m": 0.5640314575631477,
+      "linear_relative_motion_m": 0.5475581624894557
+    },
+    {
+      "origin_index": 1335,
+      "time_s": 133.498857216,
+      "horizon_s": 1,
+      "observed_min_m": 0.913039661874259,
+      "current_distance_m": 0.913039661874259,
+      "linear_relative_motion_m": 0.913039661874259
+    },
+    {
+      "origin_index": 1335,
+      "time_s": 133.498857216,
+      "horizon_s": 2,
+      "observed_min_m": 0.913039661874259,
+      "current_distance_m": 0.913039661874259,
+      "linear_relative_motion_m": 0.913039661874259
+    },
+    {
+      "origin_index": 1345,
+      "time_s": 134.498768128,
+      "horizon_s": 1,
+      "observed_min_m": 1.853992091194058,
+      "current_distance_m": 1.853992091194058,
+      "linear_relative_motion_m": 1.853992091194058
+    },
+    {
+      "origin_index": 1345,
+      "time_s": 134.498768128,
+      "horizon_s": 2,
+      "observed_min_m": 1.853992091194058,
+      "current_distance_m": 1.853992091194058,
+      "linear_relative_motion_m": 1.853992091194058
+    },
+    {
+      "origin_index": 1355,
+      "time_s": 135.498739968,
+      "horizon_s": 1,
+      "observed_min_m": 2.8817567504867245,
+      "current_distance_m": 2.8817567504867245,
+      "linear_relative_motion_m": 2.8817567504867245
+    },
+    {
+      "origin_index": 1355,
+      "time_s": 135.498739968,
+      "horizon_s": 2,
+      "observed_min_m": 2.8817567504867245,
+      "current_distance_m": 2.8817567504867245,
+      "linear_relative_motion_m": 2.8817567504867245
+    },
+    {
+      "origin_index": 1365,
+      "time_s": 136.4988352,
+      "horizon_s": 1,
+      "observed_min_m": 3.1476311222176974,
+      "current_distance_m": 3.4544374396741113,
+      "linear_relative_motion_m": 3.189631992126711
+    },
+    {
+      "origin_index": 1365,
+      "time_s": 136.4988352,
+      "horizon_s": 2,
+      "observed_min_m": 2.8524203449642083,
+      "current_distance_m": 3.4544374396741113,
+      "linear_relative_motion_m": 2.9329425186685927
+    },
+    {
+      "origin_index": 1375,
+      "time_s": 137.498775296,
+      "horizon_s": 1,
+      "observed_min_m": 2.8524203449642083,
+      "current_distance_m": 3.1476311222176974,
+      "linear_relative_motion_m": 2.8383661486205227
+    },
+    {
+      "origin_index": 1375,
+      "time_s": 137.498775296,
+      "horizon_s": 2,
+      "observed_min_m": 2.6015451936201,
+      "current_distance_m": 3.1476311222176974,
+      "linear_relative_motion_m": 2.539579803581973
+    },
+    {
+      "origin_index": 1385,
+      "time_s": 138.49861632,
+      "horizon_s": 1,
+      "observed_min_m": 2.6015451936201,
+      "current_distance_m": 2.8524203449642083,
+      "linear_relative_motion_m": 2.5524382799456116
+    },
+    {
+      "origin_index": 1385,
+      "time_s": 138.49861632,
+      "horizon_s": 2,
+      "observed_min_m": 2.429554861935775,
+      "current_distance_m": 2.8524203449642083,
+      "linear_relative_motion_m": 2.2681887589330505
+    },
+    {
+      "origin_index": 1395,
+      "time_s": 139.498521088,
+      "horizon_s": 1,
+      "observed_min_m": 2.429554861935775,
+      "current_distance_m": 2.6015451936201,
+      "linear_relative_motion_m": 2.381034366155559
+    },
+    {
+      "origin_index": 1395,
+      "time_s": 139.498521088,
+      "horizon_s": 2,
+      "observed_min_m": 2.332544922273055,
+      "current_distance_m": 2.6015451936201,
+      "linear_relative_motion_m": 2.182111044105483
+    },
+    {
+      "origin_index": 1405,
+      "time_s": 140.498487296,
+      "horizon_s": 1,
+      "observed_min_m": 2.332544922273055,
+      "current_distance_m": 2.429554861935775,
+      "linear_relative_motion_m": 2.3025466109110297
+    },
+    {
+      "origin_index": 1405,
+      "time_s": 140.498487296,
+      "horizon_s": 2,
+      "observed_min_m": 2.2792737597901263,
+      "current_distance_m": 2.429554861935775,
+      "linear_relative_motion_m": 2.2058797889332693
+    },
+    {
+      "origin_index": 1415,
+      "time_s": 141.498539008,
+      "horizon_s": 1,
+      "observed_min_m": 2.2792737597901263,
+      "current_distance_m": 2.327495188771157,
+      "linear_relative_motion_m": 2.288952837338084
+    },
+    {
+      "origin_index": 1415,
+      "time_s": 141.498539008,
+      "horizon_s": 2,
+      "observed_min_m": 2.2780417352562625,
+      "current_distance_m": 2.327495188771157,
+      "linear_relative_motion_m": 2.282973148349501
+    },
+    {
+      "origin_index": 1425,
+      "time_s": 142.498461184,
+      "horizon_s": 1,
+      "observed_min_m": 2.2780417352562625,
+      "current_distance_m": 2.2792737597901263,
+      "linear_relative_motion_m": 2.275013705922437
+    },
+    {
+      "origin_index": 1425,
+      "time_s": 142.498461184,
+      "horizon_s": 2,
+      "observed_min_m": 2.2780417352562625,
+      "current_distance_m": 2.2792737597901263,
+      "linear_relative_motion_m": 2.275013705922437
+    },
+    {
+      "origin_index": 1435,
+      "time_s": 143.498465024,
+      "horizon_s": 1,
+      "observed_min_m": 2.2791813993797465,
+      "current_distance_m": 2.2834536161908336,
+      "linear_relative_motion_m": 2.2834536161908336
+    },
+    {
+      "origin_index": 1435,
+      "time_s": 143.498465024,
+      "horizon_s": 2,
+      "observed_min_m": 2.2791813993797465,
+      "current_distance_m": 2.2834536161908336,
+      "linear_relative_motion_m": 2.2834536161908336
+    },
+    {
+      "origin_index": 1445,
+      "time_s": 144.498617344,
+      "horizon_s": 1,
+      "observed_min_m": 2.2968018207552388,
+      "current_distance_m": 2.2968018207552388,
+      "linear_relative_motion_m": 2.2968018207552388
+    },
+    {
+      "origin_index": 1445,
+      "time_s": 144.498617344,
+      "horizon_s": 2,
+      "observed_min_m": 2.1917471142688774,
+      "current_distance_m": 2.2968018207552388,
+      "linear_relative_motion_m": 2.2968018207552388
+    },
+    {
+      "origin_index": 1455,
+      "time_s": 145.4985472,
+      "horizon_s": 1,
+      "observed_min_m": 2.1917471142688774,
+      "current_distance_m": 2.3583412013286935,
+      "linear_relative_motion_m": 2.3583412013286935
+    },
+    {
+      "origin_index": 1455,
+      "time_s": 145.4985472,
+      "horizon_s": 2,
+      "observed_min_m": 1.7971174240314876,
+      "current_distance_m": 2.3583412013286935,
+      "linear_relative_motion_m": 2.3583412013286935
+    },
+    {
+      "origin_index": 1465,
+      "time_s": 146.498499328,
+      "horizon_s": 1,
+      "observed_min_m": 1.7971174240314876,
+      "current_distance_m": 2.1917471142688774,
+      "linear_relative_motion_m": 1.812259961869177
+    },
+    {
+      "origin_index": 1465,
+      "time_s": 146.498499328,
+      "horizon_s": 2,
+      "observed_min_m": 1.3015683226607768,
+      "current_distance_m": 2.1917471142688774,
+      "linear_relative_motion_m": 1.4749633134727342
+    },
+    {
+      "origin_index": 1475,
+      "time_s": 147.498631168,
+      "horizon_s": 1,
+      "observed_min_m": 1.3015683226607768,
+      "current_distance_m": 1.7426398242989578,
+      "linear_relative_motion_m": 1.2853194420451497
+    },
+    {
+      "origin_index": 1475,
+      "time_s": 147.498631168,
+      "horizon_s": 2,
+      "observed_min_m": 0.9464213363510888,
+      "current_distance_m": 1.7426398242989578,
+      "linear_relative_motion_m": 1.101163384446591
+    },
+    {
+      "origin_index": 1485,
+      "time_s": 148.498650112,
+      "horizon_s": 1,
+      "observed_min_m": 0.9464213363510888,
+      "current_distance_m": 1.2534333244727776,
+      "linear_relative_motion_m": 1.0310935566013908
+    },
+    {
+      "origin_index": 1485,
+      "time_s": 148.498650112,
+      "horizon_s": 2,
+      "observed_min_m": 0.9242692499015658,
+      "current_distance_m": 1.2534333244727776,
+      "linear_relative_motion_m": 1.0310935566013908
+    },
+    {
+      "origin_index": 1495,
+      "time_s": 149.498711296,
+      "horizon_s": 1,
+      "observed_min_m": 0.9242692499015658,
+      "current_distance_m": 0.9350068825064667,
+      "linear_relative_motion_m": 0.9253047434309649
+    },
+    {
+      "origin_index": 1495,
+      "time_s": 149.498711296,
+      "horizon_s": 2,
+      "observed_min_m": 0.9242692499015658,
+      "current_distance_m": 0.9350068825064667,
+      "linear_relative_motion_m": 0.9253047434309649
+    },
+    {
+      "origin_index": 1505,
+      "time_s": 150.498636032,
+      "horizon_s": 1,
+      "observed_min_m": 1.097933831527299,
+      "current_distance_m": 1.097933831527299,
+      "linear_relative_motion_m": 1.097933831527299
+    },
+    {
+      "origin_index": 1505,
+      "time_s": 150.498636032,
+      "horizon_s": 2,
+      "observed_min_m": 0.8412020885571553,
+      "current_distance_m": 1.097933831527299,
+      "linear_relative_motion_m": 0.9324610683348243
+    },
+    {
+      "origin_index": 1515,
+      "time_s": 151.49851008,
+      "horizon_s": 1,
+      "observed_min_m": 0.9045399490960648,
+      "current_distance_m": 1.5890581353021194,
+      "linear_relative_motion_m": 0.8657216781673555
+    },
+    {
+      "origin_index": 1515,
+      "time_s": 151.49851008,
+      "horizon_s": 2,
+      "observed_min_m": 0.7512491400640798,
+      "current_distance_m": 1.5890581353021194,
+      "linear_relative_motion_m": 0.7755594538951716
+    },
+    {
+      "origin_index": 1525,
+      "time_s": 152.498604032,
+      "horizon_s": 1,
+      "observed_min_m": 0.7512491400640798,
+      "current_distance_m": 0.8412020885571553,
+      "linear_relative_motion_m": 0.7524574463058237
+    },
+    {
+      "origin_index": 1525,
+      "time_s": 152.498604032,
+      "horizon_s": 2,
+      "observed_min_m": 0.7512491400640798,
+      "current_distance_m": 0.8412020885571553,
+      "linear_relative_motion_m": 0.7524574463058237
+    },
+    {
+      "origin_index": 1535,
+      "time_s": 153.498525184,
+      "horizon_s": 1,
+      "observed_min_m": 0.9235913208531845,
+      "current_distance_m": 0.9670577092388687,
+      "linear_relative_motion_m": 0.9670577092388687
+    },
+    {
+      "origin_index": 1535,
+      "time_s": 153.498525184,
+      "horizon_s": 2,
+      "observed_min_m": 0.7811874369227413,
+      "current_distance_m": 0.9670577092388687,
+      "linear_relative_motion_m": 0.8338632295824729
+    },
+    {
+      "origin_index": 1545,
+      "time_s": 154.498432256,
+      "horizon_s": 1,
+      "observed_min_m": 0.7811874369227413,
+      "current_distance_m": 0.9235913208531845,
+      "linear_relative_motion_m": 0.8061658123529271
+    },
+    {
+      "origin_index": 1545,
+      "time_s": 154.498432256,
+      "horizon_s": 2,
+      "observed_min_m": 0.7811874369227413,
+      "current_distance_m": 0.9235913208531845,
+      "linear_relative_motion_m": 0.8061658123529271
+    },
+    {
+      "origin_index": 1555,
+      "time_s": 155.498443264,
+      "horizon_s": 1,
+      "observed_min_m": 0.8052945010822488,
+      "current_distance_m": 0.93745666064675,
+      "linear_relative_motion_m": 0.8593282469542115
+    },
+    {
+      "origin_index": 1555,
+      "time_s": 155.498443264,
+      "horizon_s": 2,
+      "observed_min_m": 0.8052945010822488,
+      "current_distance_m": 0.93745666064675,
+      "linear_relative_motion_m": 0.8593282469542115
+    },
+    {
+      "origin_index": 1565,
+      "time_s": 156.498362112,
+      "horizon_s": 1,
+      "observed_min_m": 0.8393515854831807,
+      "current_distance_m": 0.8393515854831807,
+      "linear_relative_motion_m": 0.8393515854831807
+    },
+    {
+      "origin_index": 1565,
+      "time_s": 156.498362112,
+      "horizon_s": 2,
+      "observed_min_m": 0.8393515854831807,
+      "current_distance_m": 0.8393515854831807,
+      "linear_relative_motion_m": 0.8393515854831807
+    },
+    {
+      "origin_index": 1575,
+      "time_s": 157.498356224,
+      "horizon_s": 1,
+      "observed_min_m": 1.6338558009138198,
+      "current_distance_m": 1.6338558009138198,
+      "linear_relative_motion_m": 1.6338558009138198
+    },
+    {
+      "origin_index": 1575,
+      "time_s": 157.498356224,
+      "horizon_s": 2,
+      "observed_min_m": 1.6338558009138198,
+      "current_distance_m": 1.6338558009138198,
+      "linear_relative_motion_m": 1.6338558009138198
+    },
+    {
+      "origin_index": 1585,
+      "time_s": 158.498536192,
+      "horizon_s": 1,
+      "observed_min_m": 2.6792133655800163,
+      "current_distance_m": 2.6792133655800163,
+      "linear_relative_motion_m": 2.6792133655800163
+    },
+    {
+      "origin_index": 1585,
+      "time_s": 158.498536192,
+      "horizon_s": 2,
+      "observed_min_m": 2.6792133655800163,
+      "current_distance_m": 2.6792133655800163,
+      "linear_relative_motion_m": 2.6792133655800163
+    },
+    {
+      "origin_index": 1595,
+      "time_s": 159.498467072,
+      "horizon_s": 1,
+      "observed_min_m": 3.6814598031107404,
+      "current_distance_m": 3.6814598031107404,
+      "linear_relative_motion_m": 3.6814598031107404
+    },
+    {
+      "origin_index": 1595,
+      "time_s": 159.498467072,
+      "horizon_s": 2,
+      "observed_min_m": 3.6814598031107404,
+      "current_distance_m": 3.6814598031107404,
+      "linear_relative_motion_m": 3.6814598031107404
+    },
+    {
+      "origin_index": 1605,
+      "time_s": 160.498485248,
+      "horizon_s": 1,
+      "observed_min_m": 3.840428156064412,
+      "current_distance_m": 3.840428156064412,
+      "linear_relative_motion_m": 3.840428156064412
+    },
+    {
+      "origin_index": 1605,
+      "time_s": 160.498485248,
+      "horizon_s": 2,
+      "observed_min_m": 3.7112065927501665,
+      "current_distance_m": 3.840428156064412,
+      "linear_relative_motion_m": 3.7436592405343254
+    },
+    {
+      "origin_index": 1615,
+      "time_s": 161.498522112,
+      "horizon_s": 1,
+      "observed_min_m": 3.7112065927501665,
+      "current_distance_m": 3.929882516429627,
+      "linear_relative_motion_m": 3.7038373620591996
+    },
+    {
+      "origin_index": 1615,
+      "time_s": 161.498522112,
+      "horizon_s": 2,
+      "observed_min_m": 3.4559019822586943,
+      "current_distance_m": 3.929882516429627,
+      "linear_relative_motion_m": 3.4954876018567225
+    },
+    {
+      "origin_index": 1625,
+      "time_s": 162.498598144,
+      "horizon_s": 1,
+      "observed_min_m": 3.4559019822586943,
+      "current_distance_m": 3.6863134133970115,
+      "linear_relative_motion_m": 3.4566631520297793
+    },
+    {
+      "origin_index": 1625,
+      "time_s": 162.498598144,
+      "horizon_s": 2,
+      "observed_min_m": 3.177114653668672,
+      "current_distance_m": 3.6863134133970115,
+      "linear_relative_motion_m": 3.252774329649712
+    },
+    {
+      "origin_index": 1635,
+      "time_s": 163.498615296,
+      "horizon_s": 1,
+      "observed_min_m": 3.177114653668672,
+      "current_distance_m": 3.434669570798311,
+      "linear_relative_motion_m": 3.1914051514634454
+    },
+    {
+      "origin_index": 1635,
+      "time_s": 163.498615296,
+      "horizon_s": 2,
+      "observed_min_m": 2.989181476197674,
+      "current_distance_m": 3.434669570798311,
+      "linear_relative_motion_m": 2.965959512099663
+    },
+    {
+      "origin_index": 1645,
+      "time_s": 164.498503168,
+      "horizon_s": 1,
+      "observed_min_m": 3.006672425201137,
+      "current_distance_m": 3.177114653668672,
+      "linear_relative_motion_m": 2.9395240979450272
+    },
+    {
+      "origin_index": 1645,
+      "time_s": 164.498503168,
+      "horizon_s": 2,
+      "observed_min_m": 2.81878405258037,
+      "current_distance_m": 3.177114653668672,
+      "linear_relative_motion_m": 2.7303170777134436
+    },
+    {
+      "origin_index": 1655,
+      "time_s": 165.498558208,
+      "horizon_s": 1,
+      "observed_min_m": 2.81878405258037,
+      "current_distance_m": 2.989181476197674,
+      "linear_relative_motion_m": 2.8234604567057873
+    },
+    {
+      "origin_index": 1655,
+      "time_s": 165.498558208,
+      "horizon_s": 2,
+      "observed_min_m": 2.6913289272704026,
+      "current_distance_m": 2.989181476197674,
+      "linear_relative_motion_m": 2.691255541709949
+    },
+    {
+      "origin_index": 1665,
+      "time_s": 166.498371328,
+      "horizon_s": 1,
+      "observed_min_m": 2.7022463987664636,
+      "current_distance_m": 2.81878405258037,
+      "linear_relative_motion_m": 2.6742958265634997
+    },
+    {
+      "origin_index": 1665,
+      "time_s": 166.498371328,
+      "horizon_s": 2,
+      "observed_min_m": 2.612578910124757,
+      "current_distance_m": 2.81878405258037,
+      "linear_relative_motion_m": 2.5783202352378356
+    },
+    {
+      "origin_index": 1675,
+      "time_s": 167.49837312,
+      "horizon_s": 1,
+      "observed_min_m": 2.612578910124757,
+      "current_distance_m": 2.6913289272704026,
+      "linear_relative_motion_m": 2.600321319578743
+    },
+    {
+      "origin_index": 1675,
+      "time_s": 167.49837312,
+      "horizon_s": 2,
+      "observed_min_m": 2.612578910124757,
+      "current_distance_m": 2.6913289272704026,
+      "linear_relative_motion_m": 2.554062721290914
+    },
+    {
+      "origin_index": 1685,
+      "time_s": 168.498317056,
+      "horizon_s": 1,
+      "observed_min_m": 2.6183026821301123,
+      "current_distance_m": 2.619535921969456,
+      "linear_relative_motion_m": 2.5980100226403944
+    },
+    {
+      "origin_index": 1685,
+      "time_s": 168.498317056,
+      "horizon_s": 2,
+      "observed_min_m": 2.553165930540551,
+      "current_distance_m": 2.619535921969456,
+      "linear_relative_motion_m": 2.5848209056813913
+    },
+    {
+      "origin_index": 1695,
+      "time_s": 169.49840128,
+      "horizon_s": 1,
+      "observed_min_m": 2.553165930540551,
+      "current_distance_m": 2.623841961003518,
+      "linear_relative_motion_m": 2.6229158889583037
+    },
+    {
+      "origin_index": 1695,
+      "time_s": 169.49840128,
+      "horizon_s": 2,
+      "observed_min_m": 2.243987676315606,
+      "current_distance_m": 2.623841961003518,
+      "linear_relative_motion_m": 2.622278983143514
+    },
+    {
+      "origin_index": 1705,
+      "time_s": 170.498447872,
+      "horizon_s": 1,
+      "observed_min_m": 2.243987676315606,
+      "current_distance_m": 2.5355072042545883,
+      "linear_relative_motion_m": 2.400054539502006
+    },
+    {
+      "origin_index": 1705,
+      "time_s": 170.498447872,
+      "horizon_s": 2,
+      "observed_min_m": 1.8473371739362157,
+      "current_distance_m": 2.5355072042545883,
+      "linear_relative_motion_m": 2.285826171852926
+    },
+    {
+      "origin_index": 1715,
+      "time_s": 171.498351104,
+      "horizon_s": 1,
+      "observed_min_m": 1.8473371739362157,
+      "current_distance_m": 2.243987676315606,
+      "linear_relative_motion_m": 1.827396531194557
+    },
+    {
+      "origin_index": 1715,
+      "time_s": 171.498351104,
+      "horizon_s": 2,
+      "observed_min_m": 1.5810729565117658,
+      "current_distance_m": 2.243987676315606,
+      "linear_relative_motion_m": 1.487337368527214
+    },
+    {
+      "origin_index": 1725,
+      "time_s": 172.498242048,
+      "horizon_s": 1,
+      "observed_min_m": 1.5810729565117658,
+      "current_distance_m": 1.8473371739362157,
+      "linear_relative_motion_m": 1.6607203690693697
+    },
+    {
+      "origin_index": 1725,
+      "time_s": 172.498242048,
+      "horizon_s": 2,
+      "observed_min_m": 1.5295078938284112,
+      "current_distance_m": 1.8473371739362157,
+      "linear_relative_motion_m": 1.656331681502634
+    },
+    {
+      "origin_index": 1735,
+      "time_s": 173.49824,
+      "horizon_s": 1,
+      "observed_min_m": 1.5295078938284112,
+      "current_distance_m": 1.5810729565117658,
+      "linear_relative_motion_m": 1.5565877053586987
+    },
+    {
+      "origin_index": 1735,
+      "time_s": 173.49824,
+      "horizon_s": 2,
+      "observed_min_m": 1.5295078938284112,
+      "current_distance_m": 1.5810729565117658,
+      "linear_relative_motion_m": 1.5565877053586987
+    },
+    {
+      "origin_index": 1745,
+      "time_s": 174.498223104,
+      "horizon_s": 1,
+      "observed_min_m": 1.650964598006332,
+      "current_distance_m": 1.650964598006332,
+      "linear_relative_motion_m": 1.650964598006332
+    },
+    {
+      "origin_index": 1745,
+      "time_s": 174.498223104,
+      "horizon_s": 2,
+      "observed_min_m": 1.650964598006332,
+      "current_distance_m": 1.650964598006332,
+      "linear_relative_motion_m": 1.650964598006332
+    },
+    {
+      "origin_index": 1755,
+      "time_s": 175.498281216,
+      "horizon_s": 1,
+      "observed_min_m": 2.1451882084286478,
+      "current_distance_m": 2.1451882084286478,
+      "linear_relative_motion_m": 2.1451882084286478
+    },
+    {
+      "origin_index": 1755,
+      "time_s": 175.498281216,
+      "horizon_s": 2,
+      "observed_min_m": 1.4606999687456355,
+      "current_distance_m": 2.1451882084286478,
+      "linear_relative_motion_m": 1.372928725612461
+    },
+    {
+      "origin_index": 1765,
+      "time_s": 176.498189312,
+      "horizon_s": 1,
+      "observed_min_m": 1.4606999687456355,
+      "current_distance_m": 2.4191203223096966,
+      "linear_relative_motion_m": 1.3264943467638226
+    },
+    {
+      "origin_index": 1765,
+      "time_s": 176.498189312,
+      "horizon_s": 2,
+      "observed_min_m": 0.6324601791072676,
+      "current_distance_m": 2.4191203223096966,
+      "linear_relative_motion_m": 0.6426220057732795
+    },
+    {
+      "origin_index": 1775,
+      "time_s": 177.498291968,
+      "horizon_s": 1,
+      "observed_min_m": 0.6324601791072676,
+      "current_distance_m": 1.3653655053973917,
+      "linear_relative_motion_m": 0.663884177696887
+    },
+    {
+      "origin_index": 1775,
+      "time_s": 177.498291968,
+      "horizon_s": 2,
+      "observed_min_m": 0.5804077524634077,
+      "current_distance_m": 1.3653655053973917,
+      "linear_relative_motion_m": 0.6320105809716952
+    },
+    {
+      "origin_index": 1785,
+      "time_s": 178.498294272,
+      "horizon_s": 1,
+      "observed_min_m": 0.5804077524634077,
+      "current_distance_m": 0.5917464135754265,
+      "linear_relative_motion_m": 0.5767634457805538
+    },
+    {
+      "origin_index": 1785,
+      "time_s": 178.498294272,
+      "horizon_s": 2,
+      "observed_min_m": 0.4611362160769015,
+      "current_distance_m": 0.5917464135754265,
+      "linear_relative_motion_m": 0.44121297384585306
+    },
+    {
+      "origin_index": 1795,
+      "time_s": 179.498306048,
+      "horizon_s": 1,
+      "observed_min_m": 0.4611362160769015,
+      "current_distance_m": 0.8128177755928829,
+      "linear_relative_motion_m": 0.47341422082107704
+    },
+    {
+      "origin_index": 1795,
+      "time_s": 179.498306048,
+      "horizon_s": 2,
+      "observed_min_m": 0.4611362160769015,
+      "current_distance_m": 0.8128177755928829,
+      "linear_relative_motion_m": 0.47341422082107704
+    },
+    {
+      "origin_index": 1805,
+      "time_s": 180.498260992,
+      "horizon_s": 1,
+      "observed_min_m": 0.5922156138104333,
+      "current_distance_m": 0.5922156138104333,
+      "linear_relative_motion_m": 0.5922156138104333
+    },
+    {
+      "origin_index": 1805,
+      "time_s": 180.498260992,
+      "horizon_s": 2,
+      "observed_min_m": 0.5922156138104333,
+      "current_distance_m": 0.5922156138104333,
+      "linear_relative_motion_m": 0.5922156138104333
+    },
+    {
+      "origin_index": 1815,
+      "time_s": 181.498301952,
+      "horizon_s": 1,
+      "observed_min_m": 1.4530680561983607,
+      "current_distance_m": 1.4530680561983607,
+      "linear_relative_motion_m": 1.4530680561983607
+    },
+    {
+      "origin_index": 1815,
+      "time_s": 181.498301952,
+      "horizon_s": 2,
+      "observed_min_m": 1.4530680561983607,
+      "current_distance_m": 1.4530680561983607,
+      "linear_relative_motion_m": 1.4530680561983607
+    },
+    {
+      "origin_index": 1825,
+      "time_s": 182.498221312,
+      "horizon_s": 1,
+      "observed_min_m": 2.4537650502155,
+      "current_distance_m": 2.4537650502155,
+      "linear_relative_motion_m": 2.4537650502155
+    },
+    {
+      "origin_index": 1825,
+      "time_s": 182.498221312,
+      "horizon_s": 2,
+      "observed_min_m": 2.4537650502155,
+      "current_distance_m": 2.4537650502155,
+      "linear_relative_motion_m": 2.4537650502155
+    },
+    {
+      "origin_index": 1835,
+      "time_s": 183.498169856,
+      "horizon_s": 1,
+      "observed_min_m": 3.4887772894787425,
+      "current_distance_m": 3.4887772894787425,
+      "linear_relative_motion_m": 3.4887772894787425
+    },
+    {
+      "origin_index": 1835,
+      "time_s": 183.498169856,
+      "horizon_s": 2,
+      "observed_min_m": 3.4887772894787425,
+      "current_distance_m": 3.4887772894787425,
+      "linear_relative_motion_m": 3.4887772894787425
+    },
+    {
+      "origin_index": 1845,
+      "time_s": 184.498347264,
+      "horizon_s": 1,
+      "observed_min_m": 3.565017156838652,
+      "current_distance_m": 3.7871674790611585,
+      "linear_relative_motion_m": 3.5959435225616154
+    },
+    {
+      "origin_index": 1845,
+      "time_s": 184.498347264,
+      "horizon_s": 2,
+      "observed_min_m": 3.356875261240424,
+      "current_distance_m": 3.7871674790611585,
+      "linear_relative_motion_m": 3.398671039211157
+    },
+    {
+      "origin_index": 1855,
+      "time_s": 185.498265344,
+      "horizon_s": 1,
+      "observed_min_m": 3.356875261240424,
+      "current_distance_m": 3.5801269069240407,
+      "linear_relative_motion_m": 3.378162925263981
+    },
+    {
+      "origin_index": 1855,
+      "time_s": 185.498265344,
+      "horizon_s": 2,
+      "observed_min_m": 3.143938873714838,
+      "current_distance_m": 3.5801269069240407,
+      "linear_relative_motion_m": 3.196340228640469
+    },
+    {
+      "origin_index": 1865,
+      "time_s": 186.498231296,
+      "horizon_s": 1,
+      "observed_min_m": 3.143938873714838,
+      "current_distance_m": 3.356875261240424,
+      "linear_relative_motion_m": 3.1562075583914244
+    },
+    {
+      "origin_index": 1865,
+      "time_s": 186.498231296,
+      "horizon_s": 2,
+      "observed_min_m": 2.9863884756824537,
+      "current_distance_m": 3.356875261240424,
+      "linear_relative_motion_m": 2.9769110433189634
+    },
+    {
+      "origin_index": 1875,
+      "time_s": 187.49822208,
+      "horizon_s": 1,
+      "observed_min_m": 2.9863884756824537,
+      "current_distance_m": 3.143938873714838,
+      "linear_relative_motion_m": 2.9516066002262127
+    },
+    {
+      "origin_index": 1875,
+      "time_s": 187.49822208,
+      "horizon_s": 2,
+      "observed_min_m": 2.8723020426548476,
+      "current_distance_m": 3.143938873714838,
+      "linear_relative_motion_m": 2.7866508790451943
+    },
+    {
+      "origin_index": 1885,
+      "time_s": 188.498351104,
+      "horizon_s": 1,
+      "observed_min_m": 2.8615250538096166,
+      "current_distance_m": 2.9716729444643293,
+      "linear_relative_motion_m": 2.8421767278144183
+    },
+    {
+      "origin_index": 1885,
+      "time_s": 188.498351104,
+      "horizon_s": 2,
+      "observed_min_m": 2.803970687686404,
+      "current_distance_m": 2.9716729444643293,
+      "linear_relative_motion_m": 2.7396461342881686
+    },
+    {
+      "origin_index": 1895,
+      "time_s": 189.498237184,
+      "horizon_s": 1,
+      "observed_min_m": 2.803970687686404,
+      "current_distance_m": 2.8615250538096166,
+      "linear_relative_motion_m": 2.7794430981283242
+    },
+    {
+      "origin_index": 1895,
+      "time_s": 189.498237184,
+      "horizon_s": 2,
+      "observed_min_m": 2.788124424057314,
+      "current_distance_m": 2.8615250538096166,
+      "linear_relative_motion_m": 2.7296748188381024
+    },
+    {
+      "origin_index": 1905,
+      "time_s": 190.498158336,
+      "horizon_s": 1,
+      "observed_min_m": 2.788124424057314,
+      "current_distance_m": 2.803970687686404,
+      "linear_relative_motion_m": 2.7739893428490725
+    },
+    {
+      "origin_index": 1905,
+      "time_s": 190.498158336,
+      "horizon_s": 2,
+      "observed_min_m": 2.7729220890541257,
+      "current_distance_m": 2.803970687686404,
+      "linear_relative_motion_m": 2.7713256941591733
+    },
+    {
+      "origin_index": 1915,
+      "time_s": 191.498270208,
+      "horizon_s": 1,
+      "observed_min_m": 2.7729220890541257,
+      "current_distance_m": 2.790668653529791,
+      "linear_relative_motion_m": 2.790668653529791
+    },
+    {
+      "origin_index": 1915,
+      "time_s": 191.498270208,
+      "horizon_s": 2,
+      "observed_min_m": 2.768088716957767,
+      "current_distance_m": 2.790668653529791,
+      "linear_relative_motion_m": 2.790668653529791
+    },
+    {
+      "origin_index": 1925,
+      "time_s": 192.498176256,
+      "horizon_s": 1,
+      "observed_min_m": 2.768088716957767,
+      "current_distance_m": 2.774169371791264,
+      "linear_relative_motion_m": 2.757673491186666
+    },
+    {
+      "origin_index": 1925,
+      "time_s": 192.498176256,
+      "horizon_s": 2,
+      "observed_min_m": 2.6109669651705616,
+      "current_distance_m": 2.774169371791264,
+      "linear_relative_motion_m": 2.741523337430685
+    },
+    {
+      "origin_index": 1935,
+      "time_s": 193.498106112,
+      "horizon_s": 1,
+      "observed_min_m": 2.6109669651705616,
+      "current_distance_m": 2.772246644343888,
+      "linear_relative_motion_m": 2.7639239361855994
+    },
+    {
+      "origin_index": 1935,
+      "time_s": 193.498106112,
+      "horizon_s": 2,
+      "observed_min_m": 2.1730862191465246,
+      "current_distance_m": 2.772246644343888,
+      "linear_relative_motion_m": 2.757209847010979
+    },
+    {
+      "origin_index": 1945,
+      "time_s": 194.49809024,
+      "horizon_s": 1,
+      "observed_min_m": 2.1730862191465246,
+      "current_distance_m": 2.6109669651705616,
+      "linear_relative_motion_m": 2.3092943098838314
+    },
+    {
+      "origin_index": 1945,
+      "time_s": 194.49809024,
+      "horizon_s": 2,
+      "observed_min_m": 1.539353220896307,
+      "current_distance_m": 2.6109669651705616,
+      "linear_relative_motion_m": 2.016252504119544
+    },
+    {
+      "origin_index": 1955,
+      "time_s": 195.497931008,
+      "horizon_s": 1,
+      "observed_min_m": 1.6085235779254528,
+      "current_distance_m": 2.1730862191465246,
+      "linear_relative_motion_m": 1.6561819669786761
+    },
+    {
+      "origin_index": 1955,
+      "time_s": 195.497931008,
+      "horizon_s": 2,
+      "observed_min_m": 1.0205528811818572,
+      "current_distance_m": 2.1730862191465246,
+      "linear_relative_motion_m": 1.2350173998993885
+    },
+    {
+      "origin_index": 1965,
+      "time_s": 196.498064384,
+      "horizon_s": 1,
+      "observed_min_m": 0.9676367685765094,
+      "current_distance_m": 1.539353220896307,
+      "linear_relative_motion_m": 1.1365293157974372
+    },
+    {
+      "origin_index": 1965,
+      "time_s": 196.498064384,
+      "horizon_s": 2,
+      "observed_min_m": 0.8336701806015676,
+      "current_distance_m": 1.539353220896307,
+      "linear_relative_motion_m": 1.135878547488969
+    },
+    {
+      "origin_index": 1975,
+      "time_s": 197.497976064,
+      "horizon_s": 1,
+      "observed_min_m": 0.8336701806015676,
+      "current_distance_m": 0.9676367685765094,
+      "linear_relative_motion_m": 0.8617587231537965
+    },
+    {
+      "origin_index": 1975,
+      "time_s": 197.497976064,
+      "horizon_s": 2,
+      "observed_min_m": 0.8336701806015676,
+      "current_distance_m": 0.9676367685765094,
+      "linear_relative_motion_m": 0.8617587231537965
+    },
+    {
+      "origin_index": 1985,
+      "time_s": 198.49807104,
+      "horizon_s": 1,
+      "observed_min_m": 0.8785472990665186,
+      "current_distance_m": 0.8785472990665186,
+      "linear_relative_motion_m": 0.8785472990665186
+    },
+    {
+      "origin_index": 1985,
+      "time_s": 198.49807104,
+      "horizon_s": 2,
+      "observed_min_m": 0.8784452080147148,
+      "current_distance_m": 0.8785472990665186,
+      "linear_relative_motion_m": 0.8785472990665186
+    },
+    {
+      "origin_index": 1995,
+      "time_s": 199.498047232,
+      "horizon_s": 1,
+      "observed_min_m": 0.8784452080147148,
+      "current_distance_m": 1.1734112095583253,
+      "linear_relative_motion_m": 0.9445264670382094
+    },
+    {
+      "origin_index": 1995,
+      "time_s": 199.498047232,
+      "horizon_s": 2,
+      "observed_min_m": 0.616079566768781,
+      "current_distance_m": 1.1734112095583253,
+      "linear_relative_motion_m": 0.6564290553242591
+    },
+    {
+      "origin_index": 2005,
+      "time_s": 200.497919232,
+      "horizon_s": 1,
+      "observed_min_m": 0.6858917514841266,
+      "current_distance_m": 0.9015953408896465,
+      "linear_relative_motion_m": 0.5718547956529044
+    },
+    {
+      "origin_index": 2005,
+      "time_s": 200.497919232,
+      "horizon_s": 2,
+      "observed_min_m": 0.4848389165326128,
+      "current_distance_m": 0.9015953408896465,
+      "linear_relative_motion_m": 0.4642310682998185
+    },
+    {
+      "origin_index": 2015,
+      "time_s": 201.497995008,
+      "horizon_s": 1,
+      "observed_min_m": 0.4848389165326128,
+      "current_distance_m": 0.616079566768781,
+      "linear_relative_motion_m": 0.4797533783358851
+    },
+    {
+      "origin_index": 2015,
+      "time_s": 201.497995008,
+      "horizon_s": 2,
+      "observed_min_m": 0.4848389165326128,
+      "current_distance_m": 0.616079566768781,
+      "linear_relative_motion_m": 0.4797533783358851
+    },
+    {
+      "origin_index": 2025,
+      "time_s": 202.497936128,
+      "horizon_s": 1,
+      "observed_min_m": 0.5470082184742484,
+      "current_distance_m": 0.5470082184742484,
+      "linear_relative_motion_m": 0.5470082184742484
+    },
+    {
+      "origin_index": 2025,
+      "time_s": 202.497936128,
+      "horizon_s": 2,
+      "observed_min_m": 0.5470082184742484,
+      "current_distance_m": 0.5470082184742484,
+      "linear_relative_motion_m": 0.5470082184742484
+    },
+    {
+      "origin_index": 2035,
+      "time_s": 203.497938176,
+      "horizon_s": 1,
+      "observed_min_m": 0.8895663689678067,
+      "current_distance_m": 0.8895663689678067,
+      "linear_relative_motion_m": 0.8895663689678067
+    },
+    {
+      "origin_index": 2035,
+      "time_s": 203.497938176,
+      "horizon_s": 2,
+      "observed_min_m": 0.8895663689678067,
+      "current_distance_m": 0.8895663689678067,
+      "linear_relative_motion_m": 0.8895663689678067
+    },
+    {
+      "origin_index": 2045,
+      "time_s": 204.498009088,
+      "horizon_s": 1,
+      "observed_min_m": 1.385991369903858,
+      "current_distance_m": 1.385991369903858,
+      "linear_relative_motion_m": 1.385991369903858
+    },
+    {
+      "origin_index": 2045,
+      "time_s": 204.498009088,
+      "horizon_s": 2,
+      "observed_min_m": 1.385991369903858,
+      "current_distance_m": 1.385991369903858,
+      "linear_relative_motion_m": 1.385991369903858
+    },
+    {
+      "origin_index": 2055,
+      "time_s": 205.49795712,
+      "horizon_s": 1,
+      "observed_min_m": 2.2288374399171245,
+      "current_distance_m": 2.2288374399171245,
+      "linear_relative_motion_m": 2.2288374399171245
+    },
+    {
+      "origin_index": 2055,
+      "time_s": 205.49795712,
+      "horizon_s": 2,
+      "observed_min_m": 2.2288374399171245,
+      "current_distance_m": 2.2288374399171245,
+      "linear_relative_motion_m": 2.2288374399171245
+    },
+    {
+      "origin_index": 2065,
+      "time_s": 206.49791232,
+      "horizon_s": 1,
+      "observed_min_m": 3.2526670241596527,
+      "current_distance_m": 3.2526670241596527,
+      "linear_relative_motion_m": 3.2526670241596527
+    },
+    {
+      "origin_index": 2065,
+      "time_s": 206.49791232,
+      "horizon_s": 2,
+      "observed_min_m": 3.2526670241596527,
+      "current_distance_m": 3.2526670241596527,
+      "linear_relative_motion_m": 3.2526670241596527
+    },
+    {
+      "origin_index": 2075,
+      "time_s": 207.497872128,
+      "horizon_s": 1,
+      "observed_min_m": 3.4311046368099434,
+      "current_distance_m": 3.4311046368099434,
+      "linear_relative_motion_m": 3.4311046368099434
+    },
+    {
+      "origin_index": 2075,
+      "time_s": 207.497872128,
+      "horizon_s": 2,
+      "observed_min_m": 3.4311046368099434,
+      "current_distance_m": 3.4311046368099434,
+      "linear_relative_motion_m": 3.4311046368099434
+    },
+    {
+      "origin_index": 2085,
+      "time_s": 208.498016256,
+      "horizon_s": 1,
+      "observed_min_m": 3.6820092470693044,
+      "current_distance_m": 3.6820092470693044,
+      "linear_relative_motion_m": 3.6820092470693044
+    },
+    {
+      "origin_index": 2085,
+      "time_s": 208.498016256,
+      "horizon_s": 2,
+      "observed_min_m": 3.6820092470693044,
+      "current_distance_m": 3.6820092470693044,
+      "linear_relative_motion_m": 3.610655551404656
+    },
+    {
+      "origin_index": 2095,
+      "time_s": 209.498101248,
+      "horizon_s": 1,
+      "observed_min_m": 3.7736923440586274,
+      "current_distance_m": 3.9333165589432935,
+      "linear_relative_motion_m": 3.7721774810368256
+    },
+    {
+      "origin_index": 2095,
+      "time_s": 209.498101248,
+      "horizon_s": 2,
+      "observed_min_m": 3.544799508284909,
+      "current_distance_m": 3.9333165589432935,
+      "linear_relative_motion_m": 3.5884565197633864
+    },
+    {
+      "origin_index": 2105,
+      "time_s": 210.497992192,
+      "horizon_s": 1,
+      "observed_min_m": 3.544799508284909,
+      "current_distance_m": 3.7736923440586274,
+      "linear_relative_motion_m": 3.592535701188568
+    },
+    {
+      "origin_index": 2105,
+      "time_s": 210.497992192,
+      "horizon_s": 2,
+      "observed_min_m": 3.3361064561808287,
+      "current_distance_m": 3.7736923440586274,
+      "linear_relative_motion_m": 3.4317722155363866
+    },
+    {
+      "origin_index": 2115,
+      "time_s": 211.49787136,
+      "horizon_s": 1,
+      "observed_min_m": 3.3509073578501374,
+      "current_distance_m": 3.544799508284909,
+      "linear_relative_motion_m": 3.3280898286479776
+    },
+    {
+      "origin_index": 2115,
+      "time_s": 211.49787136,
+      "horizon_s": 2,
+      "observed_min_m": 3.1506527548587138,
+      "current_distance_m": 3.544799508284909,
+      "linear_relative_motion_m": 3.1342347021795716
+    },
+    {
+      "origin_index": 2125,
+      "time_s": 212.497929216,
+      "horizon_s": 1,
+      "observed_min_m": 3.1506527548587138,
+      "current_distance_m": 3.3361064561808287,
+      "linear_relative_motion_m": 3.1483468179358094
+    },
+    {
+      "origin_index": 2125,
+      "time_s": 212.497929216,
+      "horizon_s": 2,
+      "observed_min_m": 3.008477773279834,
+      "current_distance_m": 3.3361064561808287,
+      "linear_relative_motion_m": 2.9802415329786247
+    },
+    {
+      "origin_index": 2135,
+      "time_s": 213.497843968,
+      "horizon_s": 1,
+      "observed_min_m": 3.008477773279834,
+      "current_distance_m": 3.1506527548587138,
+      "linear_relative_motion_m": 2.9823455070917477
+    },
+    {
+      "origin_index": 2135,
+      "time_s": 213.497843968,
+      "horizon_s": 2,
+      "observed_min_m": 2.8270945872240194,
+      "current_distance_m": 3.1506527548587138,
+      "linear_relative_motion_m": 2.8449381038908594
+    },
+    {
+      "origin_index": 2145,
+      "time_s": 214.497959168,
+      "horizon_s": 1,
+      "observed_min_m": 2.8270945872240194,
+      "current_distance_m": 2.9893652941607276,
+      "linear_relative_motion_m": 2.8264392557543525
+    },
+    {
+      "origin_index": 2145,
+      "time_s": 214.497959168,
+      "horizon_s": 2,
+      "observed_min_m": 2.725779812969949,
+      "current_distance_m": 2.9893652941607276,
+      "linear_relative_motion_m": 2.687200243091721
+    },
+    {
+      "origin_index": 2155,
+      "time_s": 215.497995264,
+      "horizon_s": 1,
+      "observed_min_m": 2.725779812969949,
+      "current_distance_m": 2.8097894854927903,
+      "linear_relative_motion_m": 2.6591847323475446
+    },
+    {
+      "origin_index": 2155,
+      "time_s": 215.497995264,
+      "horizon_s": 2,
+      "observed_min_m": 2.725779812969949,
+      "current_distance_m": 2.8097894854927903,
+      "linear_relative_motion_m": 2.5410645656488526
+    },
+    {
+      "origin_index": 2165,
+      "time_s": 216.497937152,
+      "horizon_s": 1,
+      "observed_min_m": 2.7325176362417847,
+      "current_distance_m": 2.7325176362417847,
+      "linear_relative_motion_m": 2.707085358942063
+    },
+    {
+      "origin_index": 2165,
+      "time_s": 216.497937152,
+      "horizon_s": 2,
+      "observed_min_m": 2.7325176362417847,
+      "current_distance_m": 2.7325176362417847,
+      "linear_relative_motion_m": 2.6837103128394344
+    },
+    {
+      "origin_index": 2175,
+      "time_s": 217.49791616,
+      "horizon_s": 1,
+      "observed_min_m": 2.7345782458304035,
+      "current_distance_m": 2.7393287352784617,
+      "linear_relative_motion_m": 2.737330080850823
+    },
+    {
+      "origin_index": 2175,
+      "time_s": 217.49791616,
+      "horizon_s": 2,
+      "observed_min_m": 2.69047578320524,
+      "current_distance_m": 2.7393287352784617,
+      "linear_relative_motion_m": 2.7359122605829693
+    },
+    {
+      "origin_index": 2185,
+      "time_s": 218.497949184,
+      "horizon_s": 1,
+      "observed_min_m": 2.69047578320524,
+      "current_distance_m": 2.74287092673653,
+      "linear_relative_motion_m": 2.74287092673653
+    },
+    {
+      "origin_index": 2185,
+      "time_s": 218.497949184,
+      "horizon_s": 2,
+      "observed_min_m": 2.3067627415615872,
+      "current_distance_m": 2.74287092673653,
+      "linear_relative_motion_m": 2.74287092673653
+    },
+    {
+      "origin_index": 2195,
+      "time_s": 219.497794304,
+      "horizon_s": 1,
+      "observed_min_m": 2.356878720716084,
+      "current_distance_m": 2.69047578320524,
+      "linear_relative_motion_m": 2.5752575614691913
+    },
+    {
+      "origin_index": 2195,
+      "time_s": 219.497794304,
+      "horizon_s": 2,
+      "observed_min_m": 1.7885627590304511,
+      "current_distance_m": 2.69047578320524,
+      "linear_relative_motion_m": 2.4666416027132785
+    },
+    {
+      "origin_index": 2205,
+      "time_s": 220.497892096,
+      "horizon_s": 1,
+      "observed_min_m": 1.7885627590304511,
+      "current_distance_m": 2.3067627415615872,
+      "linear_relative_motion_m": 1.7749420484682354
+    },
+    {
+      "origin_index": 2205,
+      "time_s": 220.497892096,
+      "horizon_s": 2,
+      "observed_min_m": 1.4628065512408888,
+      "current_distance_m": 2.3067627415615872,
+      "linear_relative_motion_m": 1.4004499860696402
+    },
+    {
+      "origin_index": 2215,
+      "time_s": 221.49794816,
+      "horizon_s": 1,
+      "observed_min_m": 1.4628065512408888,
+      "current_distance_m": 1.7416778538615165,
+      "linear_relative_motion_m": 1.482136457316918
+    },
+    {
+      "origin_index": 2215,
+      "time_s": 221.49794816,
+      "horizon_s": 2,
+      "observed_min_m": 1.4330855098007171,
+      "current_distance_m": 1.7416778538615165,
+      "linear_relative_motion_m": 1.481674400126414
+    },
+    {
+      "origin_index": 2225,
+      "time_s": 222.49783936,
+      "horizon_s": 1,
+      "observed_min_m": 1.4330855098007171,
+      "current_distance_m": 1.4628065512408888,
+      "linear_relative_motion_m": 1.4487700016755403
+    },
+    {
+      "origin_index": 2225,
+      "time_s": 222.49783936,
+      "horizon_s": 2,
+      "observed_min_m": 1.4330855098007171,
+      "current_distance_m": 1.4628065512408888,
+      "linear_relative_motion_m": 1.4487700016755403
+    },
+    {
+      "origin_index": 2235,
+      "time_s": 223.497815808,
+      "horizon_s": 1,
+      "observed_min_m": 1.5284388830854936,
+      "current_distance_m": 1.5284388830854936,
+      "linear_relative_motion_m": 1.5284388830854936
+    },
+    {
+      "origin_index": 2235,
+      "time_s": 223.497815808,
+      "horizon_s": 2,
+      "observed_min_m": 1.5284388830854936,
+      "current_distance_m": 1.5284388830854936,
+      "linear_relative_motion_m": 1.5284388830854936
+    },
+    {
+      "origin_index": 2245,
+      "time_s": 224.497798144,
+      "horizon_s": 1,
+      "observed_min_m": 2.0028322142549686,
+      "current_distance_m": 2.0028322142549686,
+      "linear_relative_motion_m": 1.9382764821092857
+    },
+    {
+      "origin_index": 2245,
+      "time_s": 224.497798144,
+      "horizon_s": 2,
+      "observed_min_m": 1.3845497683368242,
+      "current_distance_m": 2.0028322142549686,
+      "linear_relative_motion_m": 1.2931535181287417
+    },
+    {
+      "origin_index": 2255,
+      "time_s": 225.497848064,
+      "horizon_s": 1,
+      "observed_min_m": 1.3845497683368242,
+      "current_distance_m": 2.0870573442425004,
+      "linear_relative_motion_m": 1.4141776657525795
+    },
+    {
+      "origin_index": 2255,
+      "time_s": 225.497848064,
+      "horizon_s": 2,
+      "observed_min_m": 0.5557070323424522,
+      "current_distance_m": 2.0870573442425004,
+      "linear_relative_motion_m": 0.6248994529126346
+    },
+    {
+      "origin_index": 2265,
+      "time_s": 226.497744128,
+      "horizon_s": 1,
+      "observed_min_m": 0.6121598241195398,
+      "current_distance_m": 1.3845497683368242,
+      "linear_relative_motion_m": 0.6521004849449036
+    },
+    {
+      "origin_index": 2265,
+      "time_s": 226.497744128,
+      "horizon_s": 2,
+      "observed_min_m": 0.5010525425745957,
+      "current_distance_m": 1.3845497683368242,
+      "linear_relative_motion_m": 0.637803985138587
+    },
+    {
+      "origin_index": 2275,
+      "time_s": 227.497764096,
+      "horizon_s": 1,
+      "observed_min_m": 0.5010525425745957,
+      "current_distance_m": 0.5557070323424522,
+      "linear_relative_motion_m": 0.5076162362824236
+    },
+    {
+      "origin_index": 2275,
+      "time_s": 227.497764096,
+      "horizon_s": 2,
+      "observed_min_m": 0.5010525425745957,
+      "current_distance_m": 0.5557070323424522,
+      "linear_relative_motion_m": 0.5076162362824236
+    },
+    {
+      "origin_index": 2285,
+      "time_s": 228.497899264,
+      "horizon_s": 1,
+      "observed_min_m": 0.7419416717936573,
+      "current_distance_m": 0.894021223956761,
+      "linear_relative_motion_m": 0.8560402407850296
+    },
+    {
+      "origin_index": 2285,
+      "time_s": 228.497899264,
+      "horizon_s": 2,
+      "observed_min_m": 0.7419416717936573,
+      "current_distance_m": 0.894021223956761,
+      "linear_relative_motion_m": 0.8560402407850296
+    },
+    {
+      "origin_index": 2295,
+      "time_s": 229.497773056,
+      "horizon_s": 1,
+      "observed_min_m": 0.7595578477080985,
+      "current_distance_m": 0.7595578477080985,
+      "linear_relative_motion_m": 0.7595578477080985
+    },
+    {
+      "origin_index": 2295,
+      "time_s": 229.497773056,
+      "horizon_s": 2,
+      "observed_min_m": 0.7595578477080985,
+      "current_distance_m": 0.7595578477080985,
+      "linear_relative_motion_m": 0.7595578477080985
+    },
+    {
+      "origin_index": 2305,
+      "time_s": 230.49786624,
+      "horizon_s": 1,
+      "observed_min_m": 1.4343134751496391,
+      "current_distance_m": 1.4343134751496391,
+      "linear_relative_motion_m": 1.4343134751496391
+    },
+    {
+      "origin_index": 2305,
+      "time_s": 230.49786624,
+      "horizon_s": 2,
+      "observed_min_m": 1.4343134751496391,
+      "current_distance_m": 1.4343134751496391,
+      "linear_relative_motion_m": 1.4343134751496391
+    },
+    {
+      "origin_index": 2315,
+      "time_s": 231.49778816,
+      "horizon_s": 1,
+      "observed_min_m": 2.4898120916561153,
+      "current_distance_m": 2.4898120916561153,
+      "linear_relative_motion_m": 2.4898120916561153
+    },
+    {
+      "origin_index": 2315,
+      "time_s": 231.49778816,
+      "horizon_s": 2,
+      "observed_min_m": 2.4898120916561153,
+      "current_distance_m": 2.4898120916561153,
+      "linear_relative_motion_m": 2.4898120916561153
+    },
+    {
+      "origin_index": 2325,
+      "time_s": 232.497784064,
+      "horizon_s": 1,
+      "observed_min_m": 3.6107506706757135,
+      "current_distance_m": 3.6107506706757135,
+      "linear_relative_motion_m": 3.6107506706757135
+    },
+    {
+      "origin_index": 2325,
+      "time_s": 232.497784064,
+      "horizon_s": 2,
+      "observed_min_m": 3.6107506706757135,
+      "current_distance_m": 3.6107506706757135,
+      "linear_relative_motion_m": 3.53845030829057
+    },
+    {
+      "origin_index": 2335,
+      "time_s": 233.497752064,
+      "horizon_s": 1,
+      "observed_min_m": 3.7221381196960395,
+      "current_distance_m": 3.770693931146225,
+      "linear_relative_motion_m": 3.688935221713496
+    },
+    {
+      "origin_index": 2335,
+      "time_s": 233.497752064,
+      "horizon_s": 2,
+      "observed_min_m": 3.4896833670394396,
+      "current_distance_m": 3.770693931146225,
+      "linear_relative_motion_m": 3.622876667079862
+    },
+    {
+      "origin_index": 2345,
+      "time_s": 234.49783936,
+      "horizon_s": 1,
+      "observed_min_m": 3.4896833670394396,
+      "current_distance_m": 3.704129109626529,
+      "linear_relative_motion_m": 3.608935805515948
+    },
+    {
+      "origin_index": 2345,
+      "time_s": 234.49783936,
+      "horizon_s": 2,
+      "observed_min_m": 3.2062746003168923,
+      "current_distance_m": 3.704129109626529,
+      "linear_relative_motion_m": 3.524827856592184
+    },
+    {
+      "origin_index": 2355,
+      "time_s": 235.4976192,
+      "horizon_s": 1,
+      "observed_min_m": 3.2062746003168923,
+      "current_distance_m": 3.4896833670394396,
+      "linear_relative_motion_m": 3.183704944624757
+    },
+    {
+      "origin_index": 2355,
+      "time_s": 235.4976192,
+      "horizon_s": 2,
+      "observed_min_m": 2.9654357350644003,
+      "current_distance_m": 3.4896833670394396,
+      "linear_relative_motion_m": 2.8899013112928644
+    },
+    {
+      "origin_index": 2365,
+      "time_s": 236.497603328,
+      "horizon_s": 1,
+      "observed_min_m": 2.9654357350644003,
+      "current_distance_m": 3.2062746003168923,
+      "linear_relative_motion_m": 2.934601280588184
+    },
+    {
+      "origin_index": 2365,
+      "time_s": 236.497603328,
+      "horizon_s": 2,
+      "observed_min_m": 2.7025593901997476,
+      "current_distance_m": 3.2062746003168923,
+      "linear_relative_motion_m": 2.676646075081386
+    },
+    {
+      "origin_index": 2375,
+      "time_s": 237.497789184,
+      "horizon_s": 1,
+      "observed_min_m": 2.6675342595532343,
+      "current_distance_m": 2.9381116820286155,
+      "linear_relative_motion_m": 2.6818730382319065
+    },
+    {
+      "origin_index": 2375,
+      "time_s": 237.497789184,
+      "horizon_s": 2,
+      "observed_min_m": 2.4064378818665513,
+      "current_distance_m": 2.9381116820286155,
+      "linear_relative_motion_m": 2.4415676931937824
+    },
+    {
+      "origin_index": 2385,
+      "time_s": 238.497759232,
+      "horizon_s": 1,
+      "observed_min_m": 2.4064378818665513,
+      "current_distance_m": 2.6675342595532343,
+      "linear_relative_motion_m": 2.4157744491579543
+    },
+    {
+      "origin_index": 2385,
+      "time_s": 238.497759232,
+      "horizon_s": 2,
+      "observed_min_m": 2.240632467315204,
+      "current_distance_m": 2.6675342595532343,
+      "linear_relative_motion_m": 2.182345058406891
+    },
+    {
+      "origin_index": 2395,
+      "time_s": 239.49764224,
+      "horizon_s": 1,
+      "observed_min_m": 2.240632467315204,
+      "current_distance_m": 2.4064378818665513,
+      "linear_relative_motion_m": 2.175068631105325
+    },
+    {
+      "origin_index": 2395,
+      "time_s": 239.49764224,
+      "horizon_s": 2,
+      "observed_min_m": 2.2362977061794296,
+      "current_distance_m": 2.4064378818665513,
+      "linear_relative_motion_m": 1.96845364355366
+    },
+    {
+      "origin_index": 2405,
+      "time_s": 240.497629184,
+      "horizon_s": 1,
+      "observed_min_m": 2.2362977061794296,
+      "current_distance_m": 2.2438398246172824,
+      "linear_relative_motion_m": 2.1385565937712196
+    },
+    {
+      "origin_index": 2405,
+      "time_s": 240.497629184,
+      "horizon_s": 2,
+      "observed_min_m": 2.2279737959349553,
+      "current_distance_m": 2.2438398246172824,
+      "linear_relative_motion_m": 2.0391451685243465
+    },
+    {
+      "origin_index": 2415,
+      "time_s": 241.497767168,
+      "horizon_s": 1,
+      "observed_min_m": 2.2279737959349553,
+      "current_distance_m": 2.233298506184412,
+      "linear_relative_motion_m": 2.2247015659531653
+    },
+    {
+      "origin_index": 2415,
+      "time_s": 241.497767168,
+      "horizon_s": 2,
+      "observed_min_m": 2.144174486581067,
+      "current_distance_m": 2.233298506184412,
+      "linear_relative_motion_m": 2.2169615562975116
+    },
+    {
+      "origin_index": 2425,
+      "time_s": 242.497681152,
+      "horizon_s": 1,
+      "observed_min_m": 2.182660063269132,
+      "current_distance_m": 2.2585802773144175,
+      "linear_relative_motion_m": 2.2585802773144175
+    },
+    {
+      "origin_index": 2425,
+      "time_s": 242.497681152,
+      "horizon_s": 2,
+      "observed_min_m": 1.7147017173763777,
+      "current_distance_m": 2.2585802773144175,
+      "linear_relative_motion_m": 2.2585802773144175
+    },
+    {
+      "origin_index": 2435,
+      "time_s": 243.497688064,
+      "horizon_s": 1,
+      "observed_min_m": 1.7147017173763777,
+      "current_distance_m": 2.144174486581067,
+      "linear_relative_motion_m": 1.8309691140291515
+    },
+    {
+      "origin_index": 2435,
+      "time_s": 243.497688064,
+      "horizon_s": 2,
+      "observed_min_m": 1.1206304844724384,
+      "current_distance_m": 2.144174486581067,
+      "linear_relative_motion_m": 1.5177768308983925
+    },
+    {
+      "origin_index": 2445,
+      "time_s": 244.497658112,
+      "horizon_s": 1,
+      "observed_min_m": 1.1206304844724384,
+      "current_distance_m": 1.7147017173763777,
+      "linear_relative_motion_m": 1.2198699620116742
+    },
+    {
+      "origin_index": 2445,
+      "time_s": 244.497658112,
+      "horizon_s": 2,
+      "observed_min_m": 0.7167339246071655,
+      "current_distance_m": 1.7147017173763777,
+      "linear_relative_motion_m": 0.8516898769714949
+    },
+    {
+      "origin_index": 2455,
+      "time_s": 245.497607936,
+      "horizon_s": 1,
+      "observed_min_m": 0.7167339246071655,
+      "current_distance_m": 1.1206304844724384,
+      "linear_relative_motion_m": 0.7742658054654612
+    },
+    {
+      "origin_index": 2455,
+      "time_s": 245.497607936,
+      "horizon_s": 2,
+      "observed_min_m": 0.6792293937083436,
+      "current_distance_m": 1.1206304844724384,
+      "linear_relative_motion_m": 0.7742658054654612
+    },
+    {
+      "origin_index": 2465,
+      "time_s": 246.49776512,
+      "horizon_s": 1,
+      "observed_min_m": 0.6792293937083436,
+      "current_distance_m": 0.6900573057999033,
+      "linear_relative_motion_m": 0.6754815088211308
+    },
+    {
+      "origin_index": 2465,
+      "time_s": 246.49776512,
+      "horizon_s": 2,
+      "observed_min_m": 0.6792293937083436,
+      "current_distance_m": 0.6900573057999033,
+      "linear_relative_motion_m": 0.6754815088211308
+    },
+    {
+      "origin_index": 2475,
+      "time_s": 247.497634304,
+      "horizon_s": 1,
+      "observed_min_m": 0.8124811430104796,
+      "current_distance_m": 0.8124811430104796,
+      "linear_relative_motion_m": 0.8124811430104796
+    },
+    {
+      "origin_index": 2475,
+      "time_s": 247.497634304,
+      "horizon_s": 2,
+      "observed_min_m": 0.8124811430104796,
+      "current_distance_m": 0.8124811430104796,
+      "linear_relative_motion_m": 0.8124811430104796
+    }
+  ]
+}
