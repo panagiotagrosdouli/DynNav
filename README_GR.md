@@ -1,5 +1,7 @@
 # DynNav
 
+[Latest repository-wide authentic-data audit / Νεότερος συνολικός έλεγχος](docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md) — new recorded-data evidence and unresolved acquisition gates; original evidence history below is preserved.
+
 ## Ερευνητικό πρόγραμμα πραγματικών δεδομένων (10/12/2026)
 
 Κάθε C01–C26 έχει αγγλικό και ελληνικό README με την τεκμηρίωση, τα αρνητικά αποτελέσματα και τις επόμενες απαιτήσεις δεδομένων. Ο [δίγλωσσος κατάλογος](docs/AUTHENTIC_CONTRIBUTION_INDEX.md) διακρίνει επαληθευμένες offline αξιολογήσεις, μερική χρήση καταγραφών, εκκρεμή PR και αναγκαία συλλογή δεδομένων. [Πολιτική μετάβασης](docs/AUTHENTIC_DATA_TRANSITION.md). Οι συνθετικοί έλεγχοι λογισμικού παραμένουν χωριστοί· δεν αποτελούν φυσική επικύρωση.

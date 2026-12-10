@@ -1,5 +1,7 @@
 # Authentic-data contribution index / Κατάλογος πραγματικών δεδομένων
 
+[Latest repository-wide authentic-data audit / Νεότερος συνολικός έλεγχος](AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md) — new recorded-data evidence and unresolved acquisition gates; original evidence history below is preserved.
+
 Snapshot 2026-12-10. This is a scoped evidence audit, not a certificate of physical validation. / Πρόκειται για αποτύπωση τεκμηρίωσης, όχι πιστοποίηση φυσικής επικύρωσης.
 
 [Policy / Πολιτική](AUTHENTIC_DATA_TRANSITION.md) · [Machine-readable status](authentic_contribution_status.json)
