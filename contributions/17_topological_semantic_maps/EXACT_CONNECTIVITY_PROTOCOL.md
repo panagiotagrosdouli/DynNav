@@ -8,9 +8,9 @@ The dedicated workflow reuses the official LILocBench archive URL and historical
 
 ## Local validation
 
-Nine synthetic fixture tests actually passed using Python pytest with NumPy 2.3.5 and SciPy 1.17.0. Tested script Git blob ade6dfc459884edcd575017c40aed252b58b8f1a and fixture test blob c5ee8826fddb602f63a3b5cbab1fc49909fb136c. Run from repository root with PYTHONPATH=contributions/17_topological_semantic_maps/experiments python -m pytest -q contributions/17_topological_semantic_maps/tests/test_audit_topology.py.
+Nine synthetic fixture tests actually passed using Python pytest with NumPy 2.3.5 and SciPy 1.17.0. Tested script Git blob ade6dfc459884edcd575017c40aed252b58b8f1a and fixture test blob 89bd016882980aef50487d6a5b688dcd04f2791d. Run from repository root with python -m pytest -q contributions/17_topological_semantic_maps/tests/test_audit_topology.py.
 
-The local environment could not resolve external GitHub hosts; a full checkout and new authentic map replay have not been performed. The prior successful real-map result is preserved, not reclassified. New workflow results remain to be verified. No new authentic map numerical measurements are claimed.
+The new fixture tests use the same optional SciPy dependency policy as the existing geometry tests; the dedicated workflow installs SciPy explicitly. The local environment could not resolve external GitHub hosts; a full checkout and new authentic map replay have not been performed. The prior successful real-map result is preserved, not reclassified. New workflow results remain to be verified. No new authentic map numerical measurements are claimed.
 
 ## Boundaries
 
