@@ -16,7 +16,14 @@
       "next_gr": "Εκπαίδευση σε ανεξάρτητους πραγματικούς χάρτες· αξιολόγηση σε διαφορετικούς χώρους, βέλτιστο κόστος, επεκτάσεις και χρόνο.",
       "status": "verified_offline",
       "run": 48428153192,
-      "evidence_path": "evidence/c01_real_map_verified_2026-12-10.json"
+      "evidence_path": "evidence/c01_real_map_verified_2026-12-10.json",
+      "latest_authentic_phase": "recorded_data_diagnostic_retained",
+      "latest_authentic_en": "Executed 2 spatial folds on the complete pinned real IntelX map bytes retrieved via GitHub. 128 generated reachable queries, 384 search runs, all checked against exact BFS costs. Compares FIFO, strong Manhattan tie-break, and linear learned secondary key; preserves Manhattan primary key. Report and standalone Node reproduction script. Single site; no original neural checkpoint, no physical deployment, no wall-clock claims. Node CLI and full CI not independently run. Prior #306 remains separate. No raw third-party map redistributed.",
+      "latest_authentic_gr": "Πραγματικός χάρτης IntelX, 128 παραγόμενα ερωτήματα, 384 εκτελέσεις αναζήτησης· όχι εκπαίδευση του αρχικού νευρωνικού μοντέλου.",
+      "latest_pr": 309,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C02",
@@ -31,7 +38,14 @@
       "next_gr": "Επικύρωση ρολογιών και εξωτερικών παραμέτρων, ανεξάρτητες καταγραφές και συνδιακυμάνσεις· έλεγχος κάλυψης και εύρους.",
       "status": "verified_offline",
       "run": 48428861308,
-      "evidence_path": "evidence/c02_real_dingo_intervals_2026-12-10.json"
+      "evidence_path": "evidence/c02_real_dingo_intervals_2026-12-10.json",
+      "latest_authentic_phase": "recorded_data_diagnostic_retained",
+      "latest_authentic_en": "Actually fetched and processed ten pinned real MR.CLAM files; 20 ordered calibration/test robot pairs; five nominal levels, global vs turn-conditioned residual radii. Fixed nominal one-second horizon and causal odometry cutoff. Repeated folds reuse observations, one session; no finite-sample guarantee, neural uncertainty integration or physical testing. Script and complete results included. CLI and full CI not independently run. No raw-data redistribution; mirror license/original FTP equality pending.",
+      "latest_authentic_gr": "Πέντε πραγματικά MR.CLAM ρομπότ, 20 ζεύγη βαθμονόμησης/αξιολόγησης· όχι εγγύηση κάλυψης.",
+      "latest_pr": 310,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C03",
@@ -46,7 +60,14 @@
       "next_gr": "Ανεξάρτητες ετικέτες κατάληψης και κινδύνου, επικύρωση πλαισίων/χρόνου και χωριστή αξιολόγηση ασφάλειας.",
       "status": "verified_offline",
       "run": 48429681423,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "recorded_data_diagnostic_retained",
+      "latest_authentic_en": "Executed on complete pinned mirror JSON files from real Intel Research Lab and MIT CSAIL datasets, using chronological splits. Paired distance and additive occupancy-weighted path planning; later scans used only for evaluation. Includes complete results and standalone hash-checking Node script. Preprocessed mirrors, pose provenance and original license not independently verified. Later scan labels are not independent ground truth or collision probabilities. No original C03 integration, physical trials, or independent CLI/CI validation.",
+      "latest_authentic_gr": "Χρονικά διαχωρισμένες σαρώσεις Intel/MIT CSAIL· όχι ανεξάρτητες ετικέτες κινδύνου.",
+      "latest_pr": 311,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C04",
@@ -61,7 +82,14 @@
       "next_gr": "Σύγκριση επαληθευμένων μεταβολών, ανεξάρτητου χάρτη αναφοράς και ελεγχόμενων φυσικών παρεμβάσεων· μέτρηση πραγματικής επιστροφής.",
       "status": "verified_offline",
       "run": 48431360452,
-      "evidence_path": "evidence/c04_real_recorded_changes_2026-12-10.json"
+      "evidence_path": "evidence/c04_real_recorded_changes_2026-12-10.json",
+      "latest_authentic_phase": "recorded_data_diagnostic_retained",
+      "latest_authentic_en": "Executed on the same pinned Intel Research Lab and MIT CSAIL mirror LiDAR files as C03. Compares prior reachable space, observed-block-only and common-free-only graphs using earlier robot pose anchors and three occupancy thresholds. Checks graph inclusion and cell partition. Report and standalone hash-checking script included. Offline connectivity diagnostic only: no independently calibrated map truth, no measured physical return outcome, no causal intervention or original module integration. CLI/CI and data terms pending.",
+      "latest_authentic_gr": "Πραγματικές σαρώσεις δύο χώρων, offline έλεγχος επιστροφής· όχι πραγματική αιτιώδης ενεργοποίηση ή επιστροφή.",
+      "latest_pr": 312,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C05",
@@ -76,7 +104,14 @@
       "next_gr": "Μέτρηση πραγματικής καθυστέρησης εντολής/ακινητοποίησης με βαθμονομημένους αισθητήρες και ελεγμένο εξοπλισμό.",
       "status": "recorded_partial",
       "run": null,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "recorded_data_diagnostic_retained",
+      "latest_authentic_en": "Executed on all 1,316 scans from pinned Intel Research Lab and MIT CSAIL preprocessed mirrors. Compares q10, all-beam minimum and assumed forward-sector minimum with instantaneous thresholds and standalone transcription of C05 default hysteresis. Archives site-specific state counts, critical input invariants, score disagreements and pose-derived motion context. Reproduction script checks Git blob hashes and optionally exports every scan trace. No independent collision ground truth, sensor calibration verification, original Python/ROS watchdog execution, or physical braking validation. Original dataset terms and CLI/CI pending; no raw data redistributed.",
+      "latest_authentic_gr": "1.316 πραγματικές σαρώσεις LiDAR· όχι μετρημένη πέδηση.",
+      "latest_pr": 313,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C06",
@@ -91,7 +126,14 @@
       "next_gr": "Συγχρονισμένες μετρήσεις ρεύματος, τάσης και ασύρματης επικοινωνίας· σύγκριση joules και διαθεσιμότητας ζεύξης.",
       "status": "recorded_partial",
       "run": null,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "recorded_data_diagnostic_retained",
+      "latest_authentic_en": "Processed ten pinned original BLE and WiFi CSV files from four dates. Eight leave-one-date-out folds, separate radio models, anchor median vs 1 m spatial cell median, test MAE/RMSE and observed weak-signal classifications per trajectory. Includes exclusions and exact source Git blob identities. Retrospective within-site evaluation, no packet transmission denominator, electrical measurements, planner execution or physical intervention. Source data terms and standalone CLI/CI pending.",
+      "latest_authentic_gr": "Δέκα αρχεία RSSI, τέσσερις ημερομηνίες MiR100· όχι μετρημένη ενέργεια ή αξιοπιστία παράδοσης.",
+      "latest_pr": 314,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C07",
@@ -106,7 +148,14 @@
       "next_gr": "Επανεκτέλεση πραγματικών μερικών σαρώσεων και ανεξάρτητων παρατηρήσεων· μέτρηση πληροφορίας, κάλυψης και επιστροφής.",
       "status": "recorded_partial",
       "run": null,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "recorded_data_diagnostic_retained",
+      "latest_authentic_en": "Executed 1,316 authentic preprocessed scans across Intel Research Lab and MIT CSAIL. Initial 50% per site fits nonnegative-slope linear calibration; later 50% sequential replay compares optimistic ray score, preceding novelty, prefix mean, rolling 10-scan median, within-site and cross-site calibration. Same 60 sampled beams per scan; prior map only for novelty predictor. Full per-scan evidence and source blob check. No counterfactual views, measured entropy, deployed NBV/returnability, verified sensor calibration or physical trials. Source terms and standalone CLI/CI pending.",
+      "latest_authentic_gr": "1.316 πραγματικές σαρώσεις LiDAR, χρονική και διατοπική αξιολόγηση· όχι εκτελεσμένη NBV πολιτική.",
+      "latest_pr": 315,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C08",
@@ -121,7 +170,14 @@
       "next_gr": "Συλλογή επισημασμένων εξουσιοδοτημένων απομονωμένων καταγραφών σφαλμάτων· ψευδείς συναγερμοί, καθυστέρηση και ανάκαμψη.",
       "status": "recorded_partial",
       "run": null,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "acquisition_required",
+      "latest_authentic_en": "Recorded Dingo IDS workflow exists; normal recordings or injected test faults do not establish detection of actual attacks.",
+      "latest_authentic_gr": "Υπάρχει workflow IDS με Dingo· κανονικές καταγραφές ή εισαγόμενα σφάλματα δοκιμών δεν αποδεικνύουν ανίχνευση πραγματικών επιθέσεων.",
+      "latest_pr": null,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C09",
@@ -136,7 +192,14 @@
       "next_gr": "Συγχρονισμένες θέσεις και μηνύματα πολλών ρομπότ· αξιολόγηση συγκρούσεων, αδιεξόδων και καθυστέρησης συντονισμού.",
       "status": "acquisition_required",
       "run": null,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "recorded_data_diagnostic_retained",
+      "latest_authentic_en": "Ten complete pinned MR.CLAM pose and odometry files. Compares persistence, constant twist and recent pose velocity for all ten pairs at horizons 1/2/3 s. Causal initial observations, nearest target pose alignment, common eligible timestamps and descriptive center-distance thresholds 0.5/0.75/1 m. Per-pair and pooled metrics, optional replay trace and source blob verification. Oracle initial groundtruth, correlated observations, one session; no actual collision labels, coordination intervention, on-robot controller, or independent CLI/CI. Data terms pending.",
+      "latest_authentic_gr": "Πέντε πραγματικά MR.CLAM ρομπότ και δέκα ζεύγη· όχι εκτελεσμένος συντονισμός.",
+      "latest_pr": 316,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C10",
@@ -151,7 +214,14 @@
       "next_gr": "Χρήση αδειοδοτημένων ή συναινετικών δεδομένων κίνησης/εντολών, ανεξάρτητων επισημάνσεων και κατάλληλης έγκρισης.",
       "status": "acquisition_required",
       "run": null,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "recorded_data_diagnostic_retained",
+      "latest_authentic_en": "Author-provided pinned NavWareSet tutorial scene 13 CSV: physical Toyota HSR and five annotated participants in circular crossing, non-social experiment condition. Compare current nearest distance and relative-velocity prediction of minimum sampled distance across 1 and 2 s windows. Aggregate and per-origin metrics, source identity checks. One scene only, no comfort or ethical labels, no language or original C10 execution, no hardware intervention. Original terms, calibration and CLI/CI pending.",
+      "latest_authentic_gr": "Πραγματική σκηνή NavWareSet, Toyota HSR και πέντε συμμετέχοντες· όχι ανεξάρτητες ηθικές ετικέτες.",
+      "latest_pr": 317,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C11",
@@ -166,7 +236,14 @@
       "next_gr": "Αδειοδοτημένες RGB εικόνες και στόχοι· εκτέλεση συγκεκριμένου VLM και μέτρηση ορθότητας θεμελίωσης/απόρριψης.",
       "status": "acquisition_required",
       "run": null,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "recorded_data_diagnostic_retained",
+      "latest_authentic_en": "Two complete pinned author Touchdown JSONL splits (CC BY 4.0). Fit ridge predictors on dev, score on test: route transitions and normalized spatial target click. No route-ID overlap, explicit panorama overlap subsets, source blob checks and per-route numerical results. No real images consumed, no VLM inference, C11 goal validator, physical navigation or official VLN success metrics. Standalone CLI/CI pending. Raw instructions not redistributed.",
+      "latest_authentic_gr": "Πραγματικές ανθρώπινες οδηγίες Touchdown, κειμενικά μοντέλα· όχι εικόνες ή VLM.",
+      "latest_pr": 318,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C12",
@@ -181,7 +258,14 @@
       "next_gr": "Εκπαίδευση πραγματικού μοντέλου διάχυσης από καταγεγραμμένες σαρώσεις και ανεξάρτητους στόχους· checkpoints και μετρικές βαθμονόμησης.",
       "status": "recorded_partial",
       "run": null,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "recorded_data_diagnostic_retained",
+      "latest_authentic_en": "Fit a small linear conditional noise estimator per timestep using real measured/annotated person displacement residuals. 20 DDPM steps and 64 samples, chronological 60/40 split with no overlapping training targets/test history. Compare persistence, constant velocity and fitted Gaussian residual baseline on held-out participant-center occupancy at 1/2 s. Source identity check, full learned weights and metrics. Same scene as C10, not whole-map occupancy, no original C12 network or physical deployment. Single seed, exploratory settings, license/calibration and CLI/CI pending.",
+      "latest_authentic_gr": "Μικρός ανεξάρτητος diffusion predictor σε πραγματικές μετατοπίσεις ανθρώπων· όχι αρχικό C12 δίκτυο ή πλήρης κατάληψη.",
+      "latest_pr": 319,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C13",
@@ -196,7 +280,14 @@
       "next_gr": "Εκπαίδευση σε καταγεγραμμένα ζεύγη εντολών-κίνησης και αξιολόγηση ανεξάρτητων ακολουθιών ανά ορίζοντα πρόβλεψης.",
       "status": "recorded_partial",
       "run": null,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "recorded_data_diagnostic_retained",
+      "latest_authentic_en": "Ten complete pinned real pose/velocity files, five leave-one-robot-out folds, learned instantaneous and history-conditioned residual transition regressors. Recursive 1/3/5 s rollout under frozen initial observed odometry velocity, no future measurements. Compare constant twist and last motion; archive fold weights and metrics. Oracle pose history, common session, no original RSSM/GRU, uncertainty calibration, real planner or physical actuation. Source license/CLI/CI pending.",
+      "latest_authentic_gr": "Πέντε MR.CLAM ρομπότ, offline προβλέψεις 1/3/5 s· όχι αρχικό RSSM/GRU.",
+      "latest_pr": 320,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C14",
@@ -211,7 +302,14 @@
       "next_gr": "Καταγεγραμμένες παρεμβάσεις και ανεξάρτητες εκβάσεις· δήλωση υποθέσεων ταυτοποίησης και έλεγχος συγχυτικών παραγόντων.",
       "status": "acquisition_required",
       "run": null,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "recorded_data_diagnostic_retained",
+      "latest_authentic_en": "Exploratory audit of 65 real robot demonstrations / 71 annotated failure events transcribed from the complete public JSON rendering (CC BY 4.0, pinned source). Source card reports 70/76; laundry annotations absent in this file. Seven leave-one-day-out folds compare Laplace-smoothed global and task priors for annotation presence, with unseen-task fallback. Computed in JS; archived code and results; optional CLI verification against downloaded JSON. Raw download DNS blocked; no byte hash, standalone CLI/CI pending. No causal effect, no exposure-normalized failure rate, no original C14 SCM validation.",
+      "latest_authentic_gr": "65 πραγματικές επιδείξεις και 71 επισημασμένα συμβάντα RoboNar από δημόσια απεικόνιση JSON· όχι αναγνωρισμένη αιτιότητα ή επαληθευμένα αρχικά bytes.",
+      "latest_pr": 321,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C15",
@@ -226,7 +324,14 @@
       "next_gr": "Εγγενή γεγονότα με χρονικές σημάνσεις και ετικέτες αναφοράς· μέτρηση καθυστέρησης και ακρίβειας.",
       "status": "acquisition_required",
       "run": null,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "recorded_data_diagnostic_retained",
+      "latest_authentic_en": "Executed a temporal holdout analysis on 50,000 real DAVIS events from the pinned events_viz excerpt of UZH slider_depth. Compare spatial prior, persistence, and per-cell Markov forecast at 1/2/5/10 ms. Full metrics and source identity check in replay CLI. One 170 ms excerpt, no depth/obstacle truth, no SNN or physical safety validation; original archive identity/license and standalone CLI/CI pending.",
+      "latest_authentic_gr": "50.000 πραγματικά γεγονότα DAVIS σε ένα απόσπασμα· όχι SNN ή ανεξάρτητη αλήθεια εμποδίων.",
+      "latest_pr": 322,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C16",
@@ -241,7 +346,14 @@
       "next_gr": "Διακριτές καταγραφές πελατών· μέτρηση πραγματικών ενημερώσεων, επικοινωνίας και γενίκευσης.",
       "status": "recorded_partial",
       "run": null,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "recorded_data_diagnostic_retained",
+      "latest_authentic_en": "Executed 5 leave-one-robot-out folds on ten complete pinned MR.CLAM pose/odometry streams; 4 training clients, 60 rounds, 1/5/20 local steps, central vs weighted/uniform FedAvg and constant twist. Archived all fold metrics, model weights, source manifest and replay CLI. Single-process emulation, common session, no real network/privacy guarantee, original C16 not executed, license and CLI/CI pending.",
+      "latest_authentic_gr": "Πέντε πραγματικοί πελάτες MR.CLAM, offline FedAvg σε μία διεργασία· όχι πραγματική μεταφορά μηνυμάτων ή εγγύηση ιδιωτικότητας.",
+      "latest_pr": 323,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C17",
@@ -256,7 +368,14 @@
       "next_gr": "RGB/depth, βαθμονομημένες θέσεις και ανεξάρτητες σημασιολογικές ετικέτες· αξιολόγηση ακμών και γεωμετρίας.",
       "status": "acquisition_required",
       "run": null,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "new_recorded_geometry_diagnostic",
+      "latest_authentic_en": "Executed a new independent distance-only graph baseline on 13 real Matterport3D buildings, 6/7 disjoint building split, 1,226 included viewpoints, 67,953 unordered pairs; held-out macro F1 0.60430 after radius calibration; 28,047 held-out reachability errors. Not semantic recognition, original C17 execution, or physical robot navigation.",
+      "latest_authentic_gr": "Νέα γεωμετρική αξιολόγηση Matterport3D: 13 κτίρια, 1.226 θέσεις, 67.953 ζεύγη, F1 0,6043 σε 7 κτίρια αξιολόγησης· όχι σημασιολογική αναγνώριση.",
+      "latest_pr": null,
+      "latest_evidence_path": "contributions/17_topological_semantic_maps/results/matterport_connectivity.json",
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C18",
@@ -271,7 +390,14 @@
       "next_gr": "Μετρήσεις δυναμικής, ορίων ενεργοποιητών και διαταραχών· επικύρωση υποθέσεων και εφικτότητας σε ελεγμένες δοκιμές.",
       "status": "acquisition_required",
       "run": null,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "required_authentic_validation_not_established",
+      "latest_authentic_en": "Formal and numerical checks are separate from physical validity of model assumptions.",
+      "latest_authentic_gr": "Οι τυπικοί και αριθμητικοί έλεγχοι διαφέρουν από τη φυσική εγκυρότητα των υποθέσεων.",
+      "latest_pr": null,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C19",
@@ -286,7 +412,14 @@
       "next_gr": "Πραγματικές εντολές χειριστή, ανεξάρτητα ελεγμένες ετικέτες και συγκεκριμένο μοντέλο· χωρίς άμεση ενεργοποίηση κίνησης.",
       "status": "acquisition_required",
       "run": null,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "required_authentic_validation_not_established",
+      "latest_authentic_en": "Merged #239 hardens rejection of untrusted inputs; real LLM inference and operator-grounded accuracy remain unverified here.",
+      "latest_authentic_gr": "Το συγχωνευμένο #239 ενισχύει την απόρριψη μη έγκυρων εισόδων· η πραγματική συμπερασματολογία LLM και η ακρίβεια ως προς τον χειριστή δεν επαληθεύτηκαν εδώ.",
+      "latest_pr": null,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C20",
@@ -301,7 +434,14 @@
       "next_gr": "Καταγραφές αποτυχιών με ανεξάρτητο έλεγχο αιτιών· αξιολόγηση ορθότητας απόδοσης και αποχής.",
       "status": "acquisition_required",
       "run": null,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "required_authentic_validation_not_established",
+      "latest_authentic_en": "Historical demonstrations are not validated explanations of real failures.",
+      "latest_authentic_gr": "Οι ιστορικές επιδείξεις δεν είναι επικυρωμένες εξηγήσεις πραγματικών αποτυχιών.",
+      "latest_pr": null,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C21",
@@ -316,7 +456,14 @@
       "next_gr": "Πραγματικές τροχιές παρατηρήσεων/ενεργειών/ανταμοιβών· offline ή ελεγμένη φυσική RL με ανεξάρτητα επεισόδια.",
       "status": "acquisition_required",
       "run": 48426733884,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "required_authentic_validation_not_established",
+      "latest_authentic_en": "Merged #282: 20 optimizer updates in synthetic environment, 0/16 held-out successes. Real training execution is not real-data learning.",
+      "latest_authentic_gr": "Συγχωνευμένο #282: 20 ενημερώσεις σε συνθετικό περιβάλλον, 0/16 επιτυχίες αξιολόγησης. Η πραγματική εκτέλεση εκπαίδευσης δεν είναι μάθηση από πραγματικά δεδομένα.",
+      "latest_pr": null,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C22",
@@ -331,7 +478,14 @@
       "next_gr": "Πραγματικές τροχιές και ετικέτες δυσκολίας· σύγκριση ίσων προϋπολογισμών και ανεξάρτητων καταγραφών.",
       "status": "acquisition_required",
       "run": 48426733884,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "required_authentic_validation_not_established",
+      "latest_authentic_en": "Merged #282: 24,576 synthetic environment steps, 0/48 held-out successes; no curriculum advantage.",
+      "latest_authentic_gr": "Συγχωνευμένο #282: 24.576 βήματα συνθετικού περιβάλλοντος, 0/48 επιτυχίες αξιολόγησης· χωρίς πλεονέκτημα curriculum.",
+      "latest_pr": null,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C23",
@@ -346,7 +500,14 @@
       "next_gr": "Αδειοδοτημένες πολυοπτικές RGB εικόνες και θέσεις· πραγματική εκπαίδευση 3DGS, checkpoint και ανεξάρτητη αξιολόγηση εικόνας/γεωμετρίας.",
       "status": "acquisition_required",
       "run": null,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "required_authentic_validation_not_established",
+      "latest_authentic_en": "Actual 3DGS training on real calibrated images not verified by this audit.",
+      "latest_authentic_gr": "Δεν επαληθεύτηκε εδώ πραγματική εκπαίδευση 3DGS σε βαθμονομημένες εικόνες.",
+      "latest_pr": null,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C24",
@@ -361,7 +522,14 @@
       "next_gr": "Βαθμονομημένες πολυοπτικές εικόνες· πραγματική εκπαίδευση NeRF και έλεγχος αβεβαιότητας έναντι σφάλματος σε ανεξάρτητες όψεις.",
       "status": "acquisition_required",
       "run": null,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "required_authentic_validation_not_established",
+      "latest_authentic_en": "Actual NeRF training and uncertainty calibration on real images not verified here.",
+      "latest_authentic_gr": "Δεν επαληθεύτηκε εδώ πραγματική εκπαίδευση NeRF και βαθμονόμηση αβεβαιότητας σε εικόνες.",
+      "latest_pr": null,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C25",
@@ -376,7 +544,14 @@
       "next_gr": "Εξουσιοδοτημένες απομονωμένες καταγραφές και αξιολόγηση ανίχνευσης/ασφαλούς ανάκαμψης· χωρίς εξωτερικές επιθέσεις.",
       "status": "acquisition_required",
       "run": null,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "required_authentic_validation_not_established",
+      "latest_authentic_en": "Synthetic fault tests are not actual measured security incidents.",
+      "latest_authentic_gr": "Οι συνθετικές δοκιμές σφαλμάτων δεν είναι πραγματικά μετρημένα περιστατικά ασφάλειας.",
+      "latest_pr": null,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     },
     {
       "id": "C26",
@@ -391,7 +566,28 @@
       "next_gr": "Πραγματικές κατανεμημένες καταγραφές μηνυμάτων και ρομπότ· αξιολόγηση συμφωνίας, σύγκλισης και ανάκαμψης.",
       "status": "acquisition_required",
       "run": null,
-      "evidence_path": null
+      "evidence_path": null,
+      "latest_authentic_phase": "required_authentic_validation_not_established",
+      "latest_authentic_en": "Actual physical multi-agent traces and communication measurements not verified here.",
+      "latest_authentic_gr": "Δεν επαληθεύτηκαν εδώ πραγματικές καταγραφές πολλών πρακτόρων και μετρήσεις επικοινωνίας.",
+      "latest_pr": null,
+      "latest_evidence_path": null,
+      "full_current_ci_verified": false,
+      "physical_validation_established_by_this_audit": false
     }
-  ]
+  ],
+  "latest_audit_base": "1f5b6498ecbad8ad5037e2cf2a35f9d1458dbddf",
+  "latest_audit_path": "docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md",
+  "theoretical_track": {
+    "id": "C27",
+    "directory": "contributions/27_Recoverability_Theory",
+    "title_en": "Recoverability Theory (outside executable registry)",
+    "title_gr": "Θεωρία ανακτησιμότητας (εκτός εκτελέσιμου μητρώου)",
+    "latest_authentic_phase": "theory_separate_from_empirical_validation",
+    "latest_authentic_en": "Mathematical theory and constructed examples are not physical measurements. Actual intervention and safe-return logs remain necessary for empirical claims.",
+    "latest_authentic_gr": "Η μαθηματική θεωρία και τα κατασκευασμένα παραδείγματα δεν αποτελούν φυσικές μετρήσεις. Απαιτούνται πραγματικές καταγραφές παρεμβάσεων και ασφαλούς επιστροφής.",
+    "latest_pr": null,
+    "next_en": "Retain proof and controlled falsification; acquire action-triggered closure and return outcomes.",
+    "next_gr": "Διατήρηση αποδείξεων και ελεγχόμενης διάψευσης· συλλογή πραγματικών μεταβολών και εκβάσεων επιστροφής."
+  }
 }

@@ -1,5 +1,14 @@
 # Energy and Connectivity-Aware Planning
 
+## Latest authentic-data audit — 2026-12-10
+
+Processed ten pinned original BLE and WiFi CSV files from four dates. Eight leave-one-date-out folds, separate radio models, anchor median vs 1 m spatial cell median, test MAE/RMSE and observed weak-signal classifications per trajectory. Includes exclusions and exact source Git blob identities. Retrospective within-site evaluation, no packet transmission denominator, electrical measurements, planner execution or physical intervention. Source data terms and standalone CLI/CI pending. [PR #314](https://github.com/panagiotagrosdouli/DynNav/pull/314)
+
+Remaining gate: Acquire synchronized current, voltage and wireless telemetry; compare joules and link availability.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

@@ -1,5 +1,14 @@
 # Contribution 08 — Security, Intrusion Detection, and Trust-Aware Response
 
+## Latest authentic-data audit — 2026-12-10
+
+Recorded Dingo IDS workflow exists; normal recordings or injected test faults do not establish detection of actual attacks. 
+
+Remaining gate: Acquire authorized isolated labeled fault traces; measure false alarms, detection delay and recovery.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

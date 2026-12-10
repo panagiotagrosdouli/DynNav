@@ -1,5 +1,14 @@
 # Safe-Mode Navigation
 
+## Latest authentic-data audit — 2026-12-10
+
+Executed on all 1,316 scans from pinned Intel Research Lab and MIT CSAIL preprocessed mirrors. Compares q10, all-beam minimum and assumed forward-sector minimum with instantaneous thresholds and standalone transcription of C05 default hysteresis. Archives site-specific state counts, critical input invariants, score disagreements and pose-derived motion context. Reproduction script checks Git blob hashes and optionally exports every scan trace. No independent collision ground truth, sensor calibration verification, original Python/ROS watchdog execution, or physical braking validation. Original dataset terms and CLI/CI pending; no raw data redistributed. [PR #313](https://github.com/panagiotagrosdouli/DynNav/pull/313)
+
+Remaining gate: Measure actual supervisor command/odometry stop latency with calibrated sensors and commissioned hardware.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

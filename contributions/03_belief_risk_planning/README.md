@@ -1,5 +1,14 @@
 # Belief-Space and Risk-Aware Planning
 
+## Latest authentic-data audit — 2026-12-10
+
+Executed on complete pinned mirror JSON files from real Intel Research Lab and MIT CSAIL datasets, using chronological splits. Paired distance and additive occupancy-weighted path planning; later scans used only for evaluation. Includes complete results and standalone hash-checking Node script. Preprocessed mirrors, pose provenance and original license not independently verified. Later scan labels are not independent ground truth or collision probabilities. No original C03 integration, physical trials, or independent CLI/CI validation. [PR #311](https://github.com/panagiotagrosdouli/DynNav/pull/311)
+
+Remaining gate: Acquire independent occupancy and hazard labels, validate frame/time calibration and evaluate safety separately.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

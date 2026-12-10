@@ -1,5 +1,14 @@
 # Learned Heuristics for A* Search
 
+## Latest authentic-data audit — 2026-12-10
+
+Executed 2 spatial folds on the complete pinned real IntelX map bytes retrieved via GitHub. 128 generated reachable queries, 384 search runs, all checked against exact BFS costs. Compares FIFO, strong Manhattan tie-break, and linear learned secondary key; preserves Manhattan primary key. Report and standalone Node reproduction script. Single site; no original neural checkpoint, no physical deployment, no wall-clock claims. Node CLI and full CI not independently run. Prior #306 remains separate. No raw third-party map redistributed. [PR #309](https://github.com/panagiotagrosdouli/DynNav/pull/309)
+
+Remaining gate: Train on independently sourced real maps; evaluate disjoint sites, cost optimality, expansions and latency.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

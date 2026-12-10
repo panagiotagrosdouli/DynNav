@@ -1,5 +1,14 @@
 # Contribution 09 — Multi-Robot Coordination under Uncertainty
 
+## Latest authentic-data audit — 2026-12-10
+
+Ten complete pinned MR.CLAM pose and odometry files. Compares persistence, constant twist and recent pose velocity for all ten pairs at horizons 1/2/3 s. Causal initial observations, nearest target pose alignment, common eligible timestamps and descriptive center-distance thresholds 0.5/0.75/1 m. Per-pair and pooled metrics, optional replay trace and source blob verification. Oracle initial groundtruth, correlated observations, one session; no actual collision labels, coordination intervention, on-robot controller, or independent CLI/CI. Data terms pending. [PR #316](https://github.com/panagiotagrosdouli/DynNav/pull/316)
+
+Remaining gate: Acquire synchronized multi-robot poses and messages; evaluate collisions, deadlocks and coordination latency.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

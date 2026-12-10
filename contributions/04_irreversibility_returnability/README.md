@@ -1,5 +1,14 @@
 # Irreversibility, Returnability, and Recoverability
 
+## Latest authentic-data audit — 2026-12-10
+
+Executed on the same pinned Intel Research Lab and MIT CSAIL mirror LiDAR files as C03. Compares prior reachable space, observed-block-only and common-free-only graphs using earlier robot pose anchors and three occupancy thresholds. Checks graph inclusion and cell partition. Report and standalone hash-checking script included. Offline connectivity diagnostic only: no independently calibrated map truth, no measured physical return outcome, no causal intervention or original module integration. CLI/CI and data terms pending. [PR #312](https://github.com/panagiotagrosdouli/DynNav/pull/312)
+
+Remaining gate: Compare verified recorded changes, independent map truth and controlled physical interventions; measure actual return success.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
