@@ -129,7 +129,7 @@ def evaluate(groups):
     development = [x for g in by_split["development"] for x, _ in g["rows"]]
     calibration = [x for g in by_split["calibration"] for x, _ in g["rows"]]
     held = by_split["evaluation"]
-    if not any(not y for g in held for _, y in g["rows"]):
+    if not any(all(not y for _, y in g["rows"]) for g in held):
         raise ValueError("Independent benign evaluation capture required")
     if not any(y for g in held for _, y in g["rows"]):
         raise ValueError("Anomalous scenario evaluation capture required")
@@ -172,9 +172,10 @@ def main():
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+    manifest_bytes = args.manifest.read_bytes()
+    manifest = json.loads(manifest_bytes.decode("utf-8"))
     report = evaluate(read_groups(manifest, args.data_dir))
-    report["manifest_sha256"] = hashlib.sha256(args.manifest.read_bytes()).hexdigest()
+    report["manifest_sha256"] = hashlib.sha256(manifest_bytes).hexdigest()
     report["provenance_review"] = "capture boundaries supplied by manifest; not independently certified"
     report["dataset_doi"] = manifest["dataset_doi"]
     # No success report until every validation step finishes.
