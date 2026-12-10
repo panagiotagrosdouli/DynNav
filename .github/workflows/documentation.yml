@@ -1,21 +1,22 @@
 name: Documentation integrity
 
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   documentation:
     name: Recursive documentation inventory and validation
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.DYNNAV_SELF_HOSTED == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && '["self-hosted","linux","x64","dynnav"]' || '["ubuntu-latest"]') }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -61,13 +62,14 @@ jobs:
           cmp "${snapshot}/results/manifests/documented_commands.json" results/manifests/documented_commands.json
 
       - name: Upload documentation manifests
-        id: upload_evidence
+        id: upload_documentation_manifests
         continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: documentation-manifests
           if-no-files-found: error
+          retention-days: 7
           path: |
             docs/MARKDOWN_INVENTORY.md
             docs/DOCUMENTATION_MAP.md
@@ -75,7 +77,6 @@ jobs:
             results/manifests/markdown_inventory.csv
             results/manifests/markdown_link_graph.json
             results/manifests/documented_commands.json
-          retention-days: 7
-      - name: Retain verified complete evidence if artifact mirror fails
-        if: ${{ always() && steps.upload_evidence.outcome == 'failure' }}
+      - name: Verify and retain complete documentation-manifests in logs if artifact mirror fails
+        if: ${{ always() && steps.upload_documentation_manifests.outcome == 'failure' }}
         run: python scripts/archive_ci_evidence.py --label documentation-manifests docs/MARKDOWN_INVENTORY.md docs/DOCUMENTATION_MAP.md results/manifests/markdown_inventory.json results/manifests/markdown_inventory.csv results/manifests/markdown_link_graph.json results/manifests/documented_commands.json
