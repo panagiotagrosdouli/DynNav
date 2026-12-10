@@ -1,0 +1,48 @@
+name: C01-C04 official LILocBench common-data acquisition
+on:
+  pull_request:
+    paths:
+      - "experiments/lilocbench_common_core.py"
+      - "experiments/test_lilocbench_common_core.py"
+      - "experiments/lilocbench_source_gate.py"
+      - "experiments/eval_lilocbench_native_integration.py"
+      - "docs/lilocbench_common_sources.json"
+      - ".github/workflows/c01-c04-lilocbench-acquisition.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy scipy pytest
+      - run: python -m pytest -q experiments/test_lilocbench_common_core.py
+      - run: python -m py_compile experiments/lilocbench_source_gate.py experiments/eval_lilocbench_native_integration.py
+      - run: node experiments/verify_prior_lilocbench_archives.mjs
+  acquisition:
+    needs: contracts
+    strategy:
+      fail-fast: false
+      matrix:
+        acquisition: [a, b]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: First-acquisition candidate manifest only (separate runner per matrix job)
+        run: python experiments/lilocbench_source_gate.py acquire --root /tmp/lilocbench --manifest results/lilocbench-acquisition/candidate.json
+      - name: Publish only candidate metadata, never raw data
+        uses: actions/upload-artifact@v4
+        with:
+          name: lilocbench-candidate-${{ matrix.acquisition }}
+          path: results/lilocbench-acquisition/candidate.json
+          if-no-files-found: error
+          retention-days: 7
