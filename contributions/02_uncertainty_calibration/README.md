@@ -1,5 +1,14 @@
 # Contribution 02 — Uncertainty Estimation and Calibration
 
+## Latest authentic-data audit — 2026-12-10
+
+Actually fetched and processed ten pinned real MR.CLAM files; 20 ordered calibration/test robot pairs; five nominal levels, global vs turn-conditioned residual radii. Fixed nominal one-second horizon and causal odometry cutoff. Repeated folds reuse observations, one session; no finite-sample guarantee, neural uncertainty integration or physical testing. Script and complete results included. CLI and full CI not independently run. No raw-data redistribution; mirror license/original FTP equality pending. [PR #310](https://github.com/panagiotagrosdouli/DynNav/pull/310)
+
+Remaining gate: Validate clocks and extrinsics, obtain independent sequences and covariance outputs; assess coverage and sharpness.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
