@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import json
 import math
 from pathlib import Path
@@ -52,7 +53,7 @@ def read_groups(manifest, root):
         ids.add(group)
         digests.add(digest)
         rows, invalid, total = [], 0, 0
-        with path.open(encoding="utf-8-sig", newline="") as stream:
+        with io.StringIO(raw.decode("utf-8-sig"), newline="") as stream:
             reader = csv.reader(stream)
             header = [x.strip() for x in next(reader)]
             if len(set(header)) != len(header):
