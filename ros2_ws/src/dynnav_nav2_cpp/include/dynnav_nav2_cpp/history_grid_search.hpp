@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <functional>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -20,6 +21,18 @@ struct HistoryHazard
   std::vector<std::pair<std::size_t, std::size_t>> trigger_edges{};
 };
 
+// One complete latent realization, keyed by unique closure cell indices.
+struct HistoryJointOutcome
+{
+  std::vector<std::size_t> closed_indices;
+  double probability{0.0};
+};
+
+// Empty string selects the legacy independent model. Nonempty strings must
+// encode an explicit distribution: none@0.5;2:0,2:2@0.5.
+std::vector<HistoryJointOutcome> parseHistoryJointOutcomes(
+  const std::string & raw, std::size_t width, std::size_t height);
+
 struct HistorySearchConfig
 {
   bool allow_unknown{true};
@@ -32,6 +45,9 @@ struct HistorySearchConfig
   double pairwise_joint_upper{1.0};
   std::size_t max_hazard_cells{16};
   std::size_t max_iterations{0};
+  std::vector<HistoryJointOutcome> joint_outcomes;
+  // -1 preserves the soft additive objective. [0,1] selects hard constraint.
+  double minimum_return_probability{-1.0};
 };
 
 struct HistorySearchResult
