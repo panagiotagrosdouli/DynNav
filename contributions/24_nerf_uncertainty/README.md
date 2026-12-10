@@ -1,5 +1,14 @@
 # Contribution 24 — NeRF Uncertainty Maps and Navigation Evaluation
 
+## Latest authentic-data audit — 2026-12-10
+
+Actual NeRF training and uncertainty calibration on real images not verified here. 
+
+Remaining gate: Acquire calibrated multiview imagery; train actual NeRF and evaluate held-out uncertainty versus error.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

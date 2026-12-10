@@ -1,5 +1,14 @@
 # Contribution 23 — Gaussian Splatting Mapper and Navigation-Map Evaluation
 
+## Latest authentic-data audit — 2026-12-10
+
+Actual 3DGS training on real calibrated images not verified by this audit. 
+
+Remaining gate: Acquire licensed multiview RGB and poses; train actual 3DGS, retain checkpoint and evaluate held-out rendering/geometry.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

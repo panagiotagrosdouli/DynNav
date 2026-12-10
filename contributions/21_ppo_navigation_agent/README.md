@@ -1,5 +1,14 @@
 # Contribution 21 — PPO Navigation Agent and Policy Safety Evaluation
 
+## Latest authentic-data audit — 2026-12-10
+
+Merged #282: 20 optimizer updates in synthetic environment, 0/16 held-out successes. Real training execution is not real-data learning. 
+
+Remaining gate: Acquire real observation/action/reward trajectories; offline or commissioned physical RL with held-out episodes.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

@@ -1,5 +1,14 @@
 # Contribution 20 — Multimodal Failure Explainer and Report Quality Evaluation
 
+## Latest authentic-data audit — 2026-12-10
+
+Historical demonstrations are not validated explanations of real failures. 
+
+Remaining gate: Use recorded failure logs with independent cause review; evaluate factual attribution and abstention.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

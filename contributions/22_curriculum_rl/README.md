@@ -1,5 +1,14 @@
 # Contribution 22 — Curriculum RL Training and Strategy Evaluation
 
+## Latest authentic-data audit — 2026-12-10
+
+Merged #282: 24,576 synthetic environment steps, 0/48 held-out successes; no curriculum advantage. 
+
+Remaining gate: Acquire real trajectories and task difficulty labels; compare matched training budgets and disjoint recordings.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

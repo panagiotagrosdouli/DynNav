@@ -1,5 +1,14 @@
 # Contribution 19 — LLM Mission Planner and Mission-Plan Validation
 
+## Latest authentic-data audit — 2026-12-10
+
+Merged #239 hardens rejection of untrusted inputs; real LLM inference and operator-grounded accuracy remain unverified here. 
+
+Remaining gate: Use real operator commands with independently reviewed labels and identified model; no direct actuation.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
