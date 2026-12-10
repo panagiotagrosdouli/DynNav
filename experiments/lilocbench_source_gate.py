@@ -22,6 +22,8 @@ def digest(path):
 def verified_files(root, manifest):
     expected=json.loads(REGISTRY.read_text())
     actual=json.loads(Path(manifest).read_text())
+    if actual.get('status')!='reviewed_frozen' or not actual.get('review_note'):
+        raise ValueError('independently reviewed frozen manifest required')
     if set(actual['files'])!=set(expected['files']):
         raise ValueError('incomplete source manifest')
     paths={}
