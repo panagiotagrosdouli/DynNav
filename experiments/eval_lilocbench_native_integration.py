@@ -73,17 +73,25 @@ def fit_c02(rows,out):
             loss=(model(X[ids])-Y[ids]).square().mean()
             if not torch.isfinite(loss): raise ValueError('nonfinite C02 loss')
             loss.backward();opt.step()
-    def predict(a):
+    def predict(a,seed_offset):
+        torch.manual_seed(20261211+seed_offset)
+        model.train()  # MC dropout as in the original C02 native experiments; no optimization.
+        with torch.no_grad():
+            draws=torch.stack([model(x(a)).flatten() for _ in range(32)])
         model.eval()
-        with torch.no_grad(): p=model(x(a)).flatten().numpy()*target_scale
-        if not np.isfinite(p).all(): raise ValueError('nonfinite prediction')
-        return np.maximum(p,0)
+        mu=np.maximum(0,draws.mean(0).numpy()*target_scale)
+        sd=np.maximum(.001,draws.std(0,unbiased=False).numpy()*target_scale)
+        if not np.isfinite(mu).all() or not np.isfinite(sd).all():
+            raise ValueError('nonfinite MC prediction')
+        return mu,sd
+    cm,cs=predict(cal,1000)
     fixed=upper_quantile(cal[:,4])
-    correction=upper_quantile(cal[:,4]-predict(cal))
+    correction=upper_quantile(cal[:,4]-cm)
+    normalized_q=upper_quantile((cal[:,4]-cm)/cs)
     checkpoint=out/'c02_static_model.pt'
     torch.save(model.state_dict(),checkpoint)
-    return predict,fixed,correction,{'train':len(train),'calibration':len(cal),'purged':len(rows)-len(train)-len(cal),
-        'fixed_m':fixed,'additive_correction_m':correction,'feature_center':center.tolist(),
+    return predict,fixed,correction,normalized_q,{'train':len(train),'calibration':len(cal),'purged':len(rows)-len(train)-len(cal),
+        'fixed_m':fixed,'additive_correction_m':correction,'normalized_q':normalized_q,'mc_draws':32,'feature_center':center.tolist(),
         'feature_scale':scale.tolist(),'target_scale_m':target_scale,
         'checkpoint_sha256':hashlib.sha256(checkpoint.read_bytes()).hexdigest()}
 
@@ -137,7 +145,7 @@ def astar(free,risk,s,g,pred=None,weight=0.):
     return None
 
 
-def route(mask,risk,s,g,pred,cap,cv,observed_free,observed_occupied,resolution):
+def route(mask,risk,s,g,pred,cap,cv,observed_free,observed_occupied,resolution,reference_I):
     if not mask[s] or not mask[g]: return {'status':'endpoint_blocked'}
     d=return_distances(mask,(s[1],s[0]))
     if d[g]<0: return {'status':'disconnected'}
@@ -166,7 +174,8 @@ def route(mask,risk,s,g,pred,cap,cv,observed_free,observed_occupied,resolution):
     if cap and not math.isclose(max(I[u] for u in p),tau,abs_tol=1e-12):
         raise AssertionError('minimax certificate mismatch')
     return {'status':'planned','steps':len(p)-1,'length_m':(len(p)-1)*resolution,
-        'peak_I_method_graph':float(max(I[u] for u in p)),'tau':tau,
+        'peak_I_method_graph':float(max(I[u] for u in p)),
+        'peak_I_reference_graph':float(max(reference_I[u] for u in p)),'tau':tau,
         'spatial_cvar':spatial_cvar([risk[u] for u in p[1:]]),
         'observed_occupied':sum(bool(observed_occupied[u]) for u in p),
         'unknown':sum(not(observed_free[u] or observed_occupied[u]) for u in p),
@@ -184,7 +193,7 @@ def main():
     args=parser.parse_args()
     if not math.isfinite(args.footprint_radius_m) or args.footprint_radius_m<0: parser.error('invalid footprint radius')
     files=verified_files(args.root,args.manifest)
-    args.out.mkdir(parents=True,exist_ok=True)
+    args.out.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(1);torch.use_deterministic_algorithms(True)
     sessions=['mapping','static_0','dynamics_0','lt_changes_0','lt_changes_dynamics_0']
     poses={s:read_poses(files[s+'_gt']) for s in sessions}
@@ -205,25 +214,30 @@ def main():
     if not goals: raise ValueError('no eligible mapping reference goals')
     neural,c01=fit_c01(free,goals,args.out)
     static,static_attempts=pose_rows(files['static_0_bag'],poses['static_0'])
-    predict,fixed,correction,c02=fit_c02(static,args.out)
+    predict,fixed,correction,normalized_q,c02=fit_c02(static,args.out)
     report={'classification':'oracle-start offline native model-family integration; not physical or absolute pose covariance',
         'source_manifest_sha256':hashlib.sha256(args.manifest.read_bytes()).hexdigest(),
         'footprint_radius_m':args.footprint_radius_m,'resolution_m':.2,'mapping_counts':pc,
         'mapping_goal_ids':goals,'c01':c01,'c02':{**c02,'static_attempts':static_attempts},
         'physical_robot_trials':0,'clock_alignment_validated':False,'extrinsics_validated':False,
         'sessions':{}}
-    for session in sessions[2:]:
+    for session_index,session in enumerate(sessions[2:]):
         data,attempted=pose_rows(files[session+'_bag'],poses[session])
         if not len(data):
             report['sessions'][session]={'status':'no_matched_windows','attempted':attempted}
             continue
-        radius=np.maximum(0,predict(data)+correction)
+        mu,sd=predict(data,2000+session_index)
+        additive_radius=np.maximum(0,mu+correction)
+        radius=np.maximum(0,mu+normalized_q*sd)
         later,counts=reconstruct(files[session+'_bag'],poses[session],meta)
         q=later.probability_grid()
         of=later.observed_mask & (q<=.35);oo=later.observed_mask & (q>=.65)
         result={'attempted_windows':attempted,'matched_windows':len(data),
             'fixed_coverage':coverage(data[:,4],np.full(len(data),fixed)),
-            'learned_coverage':coverage(data[:,4],radius),'later_map_counts':counts,
+            'learned_MC_coverage':coverage(data[:,4],radius),
+            'learned_additive_coverage':coverage(data[:,4],additive_radius),
+            'MC_empirical_nominal_met':bool(np.mean(data[:,4]<=radius)>=.95),
+            'deployment_certified':False,'later_map_counts':counts,
             'prior_free_later_free':int((free&of).sum()),'prior_free_later_occupied':int((free&oo).sum()),
             'prior_free_later_unknown':int((free&~of&~oo).sum()),'trials':[]}
         for j in np.unique(np.linspace(0,len(data)-1,min(12,len(data)),dtype=int)):
@@ -235,6 +249,9 @@ def main():
                 if cell is None or (cell[1],cell[0])==g:
                     row['status']='outside_map_or_same_cell';result['trials'].append(row);continue
                 s=(cell[1],cell[0])
+                if not free[s]:
+                    row['status']='prior_start_not_free';result['trials'].append(row);continue
+                reference_I,_=geometric_fragility((~free).astype(np.uint8),return_distances(free,(s[1],s[0])))
                 methods={
                     'manhattan':(base_mask,None,False,False),
                     'C01':(base_mask,neural[gi],False,False),
@@ -242,11 +259,12 @@ def main():
                     'C04':(base_mask,None,True,False),
                     'combined_no_C02':(base_mask,neural[gi],True,True),
                     'combined_fixed_C02':(conservative_mask(free,.2,args.footprint_radius_m+fixed),neural[gi],True,True),
+                    'combined_additive_C02':(conservative_mask(free,.2,args.footprint_radius_m+float(additive_radius[j])),neural[gi],True,True),
                     'combined_learned_C02':(conservative_mask(free,.2,args.footprint_radius_m+float(radius[j])),neural[gi],True,True),
                     'combined_no_C01':(conservative_mask(free,.2,args.footprint_radius_m+float(radius[j])),None,True,True),
                     'combined_no_C03':(conservative_mask(free,.2,args.footprint_radius_m+float(radius[j])),neural[gi],True,False),
                     'combined_no_C04':(conservative_mask(free,.2,args.footprint_radius_m+float(radius[j])),neural[gi],False,True)}
-                row['methods']={k:route(m,risk,s,g,p,c,v,of,oo,.2) for k,(m,p,c,v) in methods.items()}
+                row['methods']={k:route(m,risk,s,g,p,c,v,of,oo,.2,reference_I) for k,(m,p,c,v) in methods.items()}
                 result['trials'].append(row)
         report['sessions'][session]=result
     (args.out/'report.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
