@@ -1,0 +1,283 @@
+{
+  "date": "2026-12-11",
+  "source_head": "8974114a3249491c8ff01cc2062b110706e69bf8",
+  "scope": "C01-C27 (C27 exists in repository, earlier inventory stopped at C26)",
+  "completion_rule": "No full acceptance until contribution-specific evidence and applicable exact-head checks pass; offline data cannot certify actual robot control.",
+  "blockers": [
+    "Official Bonn, GitHub raw and Zenodo DNS unavailable in local environment; GitHub connector can read pinned UTF-8 repository files only",
+    "rosbags and rclpy unavailable; no physical robot or independent reviewer",
+    "Actions issue #298 unresolved; no CI success claim",
+    "Original mirror byte equivalence and some data rights unresolved"
+  ],
+  "candidate_sources": [
+    {
+      "contributions": [
+        "C08",
+        "C25"
+      ],
+      "url": "https://zenodo.org/records/18210878",
+      "status": "official labeled NAVBOT25 source identified; original complete capture bytes not acquired"
+    },
+    {
+      "contributions": [
+        "C21",
+        "C22"
+      ],
+      "url": "https://rail.eecs.berkeley.edu/datasets/recon-navigation/",
+      "status": "candidate physical robot trajectories; reward/action semantics, licensing and actual downloads need review; offline data alone cannot execute on-policy PPO"
+    },
+    {
+      "contributions": [
+        "C23",
+        "C24"
+      ],
+      "url": "https://github.com/google-research/sparf",
+      "status": "candidate documentation for DTU/LLFF real multiview datasets; raw files not acquired"
+    }
+  ],
+  "contributions": [
+    {
+      "id": "C01",
+      "directory": "contributions/01_learned_astar",
+      "current_evidence": "Actual real-map search and native model replay; shared native runner prepared",
+      "remaining_acceptance_gate": "Native independent LILocBench replay, source identity/terms, efficiency and synchronized integration",
+      "evidence": "docs/C01_C04_INTEGRATED_OFFLINE_RESULTS_2026-12-11.md",
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": false
+    },
+    {
+      "id": "C02",
+      "directory": "contributions/02_uncertainty_calibration",
+      "current_evidence": "MR.CLAM real pose data; Dingo nominal 95% coverage 39.77%",
+      "remaining_acceptance_gate": "Native independent pose coverage and validated frames/clocks; recalibration with true synchronized data",
+      "evidence": "docs/C01_C04_LILOCBENCH_NATIVE_PROTOCOL_2026-12-11.md",
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": false
+    },
+    {
+      "id": "C03",
+      "directory": "contributions/03_belief_risk_planning",
+      "current_evidence": "Actual real LiDAR map CVaR and exact finite graph certificates",
+      "remaining_acceptance_gate": "Independent risk/occupancy truth; native full shared-data replay and physical outcomes",
+      "evidence": "docs/C01_C04_INTEGRATED_OFFLINE_RESULTS_2026-12-11.md",
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": false
+    },
+    {
+      "id": "C04",
+      "directory": "contributions/04_irreversibility_returnability",
+      "current_evidence": "Official recorded scene changes, exact graph contract tests, integrated offline proxy",
+      "remaining_acceptance_gate": "Original common ROS bag replay; independently measured dynamic return and interventions",
+      "evidence": "docs/C01_C04_LILOCBENCH_NATIVE_PROTOCOL_2026-12-11.md",
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": false
+    },
+    {
+      "id": "C05",
+      "directory": "contributions/05_safe_mode_navigation",
+      "current_evidence": "1,316 scans and 26,320 recorded-time supervisor outputs; native historical Dingo replay",
+      "remaining_acceptance_gate": "Native full-rate sensor-clock/bag-clock replay; independently measured stop latency, braking and footprint",
+      "evidence": "evidence/c05_recorded_time_gap_summary_2026-12-11.json",
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": false
+    },
+    {
+      "id": "C06",
+      "directory": "contributions/06_energy_connectivity",
+      "current_evidence": "69,138 received packets; four chronological radio-date evaluation groups",
+      "remaining_acceptance_gate": "Measured synchronized electrical joules, radio TX/RX denominators, native resource planner",
+      "evidence": "evidence/c06_chronological_rssi_2026-12-11.json",
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": false
+    },
+    {
+      "id": "C07",
+      "directory": "contributions/07_next_best_view",
+      "current_evidence": "New 132 recorded candidate blocks, 630 eligible candidates on frozen prior graph",
+      "remaining_acceptance_gate": "Independent actual NBV acquisition with pose and footprint/return validation; entropy or coverage under deployed policy",
+      "evidence": "evidence/c07_recorded_view_ranking_2026-12-11.json",
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": true
+    },
+    {
+      "id": "C08",
+      "directory": "contributions/08_security_ids",
+      "current_evidence": "Historical benign Dingo and injected-fault software checks; NAVBOT25 parser prepared",
+      "remaining_acceptance_gate": "Official complete labeled capture bytes, capture-disjoint evaluation, native defensive detection/recovery",
+      "evidence": null,
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": false
+    },
+    {
+      "id": "C09",
+      "directory": "contributions/09_multi_robot",
+      "current_evidence": "New 1,488 eligible multi-robot timestamps, 14,880 pair comparisons",
+      "remaining_acceptance_gate": "Independent synchronized actual communications, deployed coordination, collision/deadlock outcomes",
+      "evidence": "evidence/c09_c18_c26_mrclam_geometry_2026-12-11.json",
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": true
+    },
+    {
+      "id": "C10",
+      "directory": "contributions/10_human_language_ethics",
+      "current_evidence": "Actual NavWareSet human/robot positions and geometric prediction",
+      "remaining_acceptance_gate": "Independent consented/licensed data with social comfort and instruction labels; original ethical/language planner",
+      "evidence": null,
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": false
+    },
+    {
+      "id": "C11",
+      "directory": "contributions/11_vlm_navigation_agent",
+      "current_evidence": "Actual Touchdown instruction and annotation data; no RGB inference",
+      "remaining_acceptance_gate": "Licensed matched images and labels, original VLM inference, grounded task success",
+      "evidence": null,
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": false
+    },
+    {
+      "id": "C12",
+      "directory": "contributions/12_diffusion_occupancy",
+      "current_evidence": "Actual human-center occupancy data, exploratory learned diffusion diagnostic",
+      "remaining_acceptance_gate": "Native occupancy diffusion training with independent map targets and calibrated uncertainty",
+      "evidence": null,
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": false
+    },
+    {
+      "id": "C13",
+      "directory": "contributions/13_latent_world_model",
+      "current_evidence": "Actual MR.CLAM and recorded Dingo motion; prior residual rollout diagnostic",
+      "remaining_acceptance_gate": "Native latent dynamics/RSSM, held-out independent sessions with commands and uncertainty",
+      "evidence": null,
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": false
+    },
+    {
+      "id": "C14",
+      "directory": "contributions/14_causal_risk_attribution",
+      "current_evidence": "Actual robot failure annotations; observational association only",
+      "remaining_acceptance_gate": "Identified interventions, verified causal assumptions and independent outcome labels",
+      "evidence": null,
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": false
+    },
+    {
+      "id": "C15",
+      "directory": "contributions/15_neuromorphic_sensing",
+      "current_evidence": "50,000 DAVIS events in a 170 ms excerpt, activity forecast only",
+      "remaining_acceptance_gate": "Native SNN, independent sequences with depth/obstacle truth and hardware timing",
+      "evidence": null,
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": false
+    },
+    {
+      "id": "C16",
+      "directory": "contributions/16_federated_nav_learning",
+      "current_evidence": "Real MR.CLAM pose/odometry; emulated FedAvg",
+      "remaining_acceptance_gate": "Distinct independent clients, native federated training and measured communications",
+      "evidence": null,
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": false
+    },
+    {
+      "id": "C17",
+      "directory": "contributions/17_topological_semantic_maps",
+      "current_evidence": "New 13 building reference graphs, 1,226 vertices, 2,582 edges, 274 articulation vertices, 206 bridges",
+      "remaining_acceptance_gate": "Independent calibrated RGB/depth and semantic labels; original mapper and navigation",
+      "evidence": "evidence/c17_c27_reference_graph_failures_2026-12-11.json",
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": true
+    },
+    {
+      "id": "C18",
+      "directory": "contributions/18_formal_safety_shields",
+      "current_evidence": "New real-pose CBF residual calculation; 1,343 negative residuals at r=1m",
+      "remaining_acceptance_gate": "Verified continuous dynamics, actuation bounds/disturbances, native shield intervention and safety outcomes",
+      "evidence": "evidence/c09_c18_c26_mrclam_geometry_2026-12-11.json",
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": true
+    },
+    {
+      "id": "C19",
+      "directory": "contributions/19_llm_mission_planner",
+      "current_evidence": "Hardened input rejection, no grounded live model evidence",
+      "remaining_acceptance_gate": "Actual operator instructions and independent labels, named model execution; no actuation",
+      "evidence": null,
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": false
+    },
+    {
+      "id": "C20",
+      "directory": "contributions/20_multimodal_failure_explainer",
+      "current_evidence": "Historical actual failure annotations available via C14, no validated multimodal attribution",
+      "remaining_acceptance_gate": "Original synchronized failure logs/video, independent reviewed causal labels, actual explainer with abstention",
+      "evidence": null,
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": false
+    },
+    {
+      "id": "C21",
+      "directory": "contributions/21_ppo_navigation_agent",
+      "current_evidence": "Synthetic PPO training only, no real task success",
+      "remaining_acceptance_gate": "Actual real navigation observation/action/reward episodes; use suitable offline RL comparator, actual PPO requires interactive on-policy environment",
+      "evidence": null,
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": false
+    },
+    {
+      "id": "C22",
+      "directory": "contributions/22_curriculum_rl",
+      "current_evidence": "Synthetic curriculum training only, no held-out success",
+      "remaining_acceptance_gate": "Real trajectories and difficulty labels, matched budgets, disjoint groups, actual curriculum evaluation",
+      "evidence": null,
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": false
+    },
+    {
+      "id": "C23",
+      "directory": "contributions/23_gaussian_splatting_mapper",
+      "current_evidence": "No verified real-image native 3DGS training",
+      "remaining_acceptance_gate": "Licensed calibrated multiview RGB, GPU/native training, checkpoints and held-out rendering/geometry",
+      "evidence": null,
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": false
+    },
+    {
+      "id": "C24",
+      "directory": "contributions/24_nerf_uncertainty",
+      "current_evidence": "No verified real-image native NeRF training",
+      "remaining_acceptance_gate": "Licensed calibrated RGB/poses, native training and independent uncertainty coverage",
+      "evidence": null,
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": false
+    },
+    {
+      "id": "C25",
+      "directory": "contributions/25_adversarial_attack_simulator",
+      "current_evidence": "Synthetic fault tests, no verified real incident replay",
+      "remaining_acceptance_gate": "Authorized isolated actual labeled captures, defensive analysis/recovery only; no external attacks",
+      "evidence": null,
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": false
+    },
+    {
+      "id": "C26",
+      "directory": "contributions/26_swarm_consensus",
+      "current_evidence": "New actual pose driven hypothetical Metropolis consensus; 1,488 timestamps",
+      "remaining_acceptance_gate": "Actual messages, network topology and distributed agent convergence/fault recovery",
+      "evidence": "evidence/c09_c18_c26_mrclam_geometry_2026-12-11.json",
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": true
+    },
+    {
+      "id": "C27",
+      "directory": "contributions/27_Recoverability_Theory",
+      "current_evidence": "New static reference graph deletion diagnostic, not history-conditioned recoverability proof",
+      "remaining_acceptance_gate": "Validate theorem assumptions, history-conditioned action-triggered changes and independent physical safe return",
+      "evidence": "evidence/c17_c27_reference_graph_failures_2026-12-11.json",
+      "full_acceptance_verified": false,
+      "new_execution_this_batch": true
+    }
+  ]
+}
