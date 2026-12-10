@@ -1,5 +1,9 @@
 # Contribution 15 — Neuromorphic Sensing for Low-Latency Obstacle Detection
 
+## Real event-driven LIF follow-up — 2026-12-11
+
+[Actual DAVIS replay](../../evidence/c15_davis_lif_2026-12-11.json): 50,000 events, four time windows, explicit spiking state and learned readout. Markov has lower Brier at every horizon. Not native trained SNN or hardware timing.
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

@@ -1,5 +1,9 @@
 # Contribution 20 — Multimodal Failure Explainer and Report Quality Evaluation
 
+## Real measured wrench diagnostic — 2026-12-11
+
+[UCI five-task replay](../../evidence/c20_wrench_diagnosis_2026-12-11.json): 463 measured examples, 251 unique signals; within-task duplicate grouping and two contradictory rows excluded. Force-only 3NN 55.32–97.44% accuracy across tasks. Not navigation failure explanation or causal attribution.
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

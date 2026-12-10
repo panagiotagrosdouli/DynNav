@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "source_head": "8974114a3249491c8ff01cc2062b110706e69bf8",
+  "source_head": "6f89f810b716a8c3e7517027aa71ee5cfce7c28e",
   "scope": "C01-C27 (C27 exists in repository, earlier inventory stopped at C26)",
   "completion_rule": "No full acceptance until contribution-specific evidence and applicable exact-head checks pass; offline data cannot certify actual robot control.",
   "blockers": [
@@ -165,11 +165,11 @@
     {
       "id": "C15",
       "directory": "contributions/15_neuromorphic_sensing",
-      "current_evidence": "50,000 DAVIS events in a 170 ms excerpt, activity forecast only",
-      "remaining_acceptance_gate": "Native SNN, independent sequences with depth/obstacle truth and hardware timing",
-      "evidence": null,
+      "current_evidence": "50,000 real DAVIS events; explicit event-driven LIF plus learned readout, four horizons; Markov Brier better at every horizon",
+      "remaining_acceptance_gate": "Native trained C15 SNN, independent event sequences with depth/obstacle truth and hardware timing",
+      "evidence": "evidence/c15_davis_lif_2026-12-11.json",
       "full_acceptance_verified": false,
-      "new_execution_this_batch": false
+      "new_execution_this_batch": true
     },
     {
       "id": "C16",
@@ -201,20 +201,20 @@
     {
       "id": "C19",
       "directory": "contributions/19_llm_mission_planner",
-      "current_evidence": "Hardened input rejection, no grounded live model evidence",
-      "remaining_acceptance_gate": "Actual operator instructions and independent labels, named model execution; no actuation",
-      "evidence": null,
+      "current_evidence": "569 SCOUT annotated dialogue utterances, 13 participant-ID prefix groups; NB 96.84% root-command accuracy and 95.77% oracle-gated simple action accuracy. One-pass GPT-6.2 blind-label subset 58/60 command and 19/20 simple action end-to-end",
+      "remaining_acceptance_gate": "Independent full ordered mission and waypoint grounding, real scene map constraints, actual C19 planner integration and identified reproducible model execution; no actuation",
+      "evidence": "evidence/c19_scout_gpt62_blind_results_2026-12-11.json",
       "full_acceptance_verified": false,
-      "new_execution_this_batch": false
+      "new_execution_this_batch": true
     },
     {
       "id": "C20",
       "directory": "contributions/20_multimodal_failure_explainer",
-      "current_evidence": "Historical actual failure annotations available via C14, no validated multimodal attribution",
-      "remaining_acceptance_gate": "Original synchronized failure logs/video, independent reviewed causal labels, actual explainer with abstention",
-      "evidence": null,
+      "current_evidence": "463 actual UCI robot wrench examples in five separate tasks; 251 unique sequences, 162 shared across tasks; 461 eligible, 2 conflicting labels excluded. Force-only 3NN accuracy 55.32–97.44%; selective abstention evaluated",
+      "remaining_acceptance_gate": "Independent synchronized navigation failure logs and reviewed cause labels; native multimodal explainer factual attribution and abstention; wrench classifier is not causal explanation",
+      "evidence": "evidence/c20_wrench_diagnosis_2026-12-11.json",
       "full_acceptance_verified": false,
-      "new_execution_this_batch": false
+      "new_execution_this_batch": true
     },
     {
       "id": "C21",
@@ -278,6 +278,31 @@
       "evidence": "evidence/c17_c27_reference_graph_failures_2026-12-11.json",
       "full_acceptance_verified": false,
       "new_execution_this_batch": true
+    }
+  ],
+  "additional_sources": [
+    {
+      "dataset": "ARL SCOUT",
+      "license": "CC0-1.0",
+      "repository": "USArmyResearchLab/ARL-SCOUT",
+      "ref": "fce9bb423379cc399d2631029f1ad843d85477e0",
+      "status": "executed; dialogue from mixed physical/simulated WoZ settings, not physical C19 navigation"
+    },
+    {
+      "dataset": "UCI Robot Execution Failures",
+      "doi": "10.24432/C5M89N",
+      "repository": "HongminWu/UCI-RobotExecutionFaliuresDataSet",
+      "ref": "02d958ea5fa3c1058157774f547cf48d23fcbf07",
+      "status": "executed pinned mirror, original-byte comparison and mirror terms unresolved"
+    },
+    {
+      "dataset": "NAVBOT25 mirror",
+      "repository": "Siong23/ros-security",
+      "ref": "3183880e6e8f974612c46819e57ccfc9c5ed7cfa",
+      "path": "dataset/existing/NavBot25.csv",
+      "bytes": 100616844,
+      "sha": "846fa67fd078bcf58bad46f0722ab78776bfaf4a",
+      "status": "located, not acquired; full capture boundaries and source permissions not established; no partial-row split substituted"
     }
   ]
 }

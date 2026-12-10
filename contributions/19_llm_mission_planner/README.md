@@ -1,5 +1,9 @@
 # Contribution 19 — LLM Mission Planner and Mission-Plan Validation
 
+## Real dialogue and blind-label GPT-6.2 follow-up — 2026-12-11
+
+[SCOUT baselines](../../evidence/c19_scout_dialogue_2026-12-11.json): 569 human-robot dialogue utterances, 13 participant-prefix groups; [GPT-6.2](../../evidence/c19_scout_gpt62_blind_results_2026-12-11.json) 58/60 command, 19/20 simple action end-to-end, one false command and one missed. Predictions frozen before gold scoring. Not native C19 integration, composite mission planning or actuation; model pretraining exposure unknown.
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
