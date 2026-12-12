@@ -1,0 +1,15 @@
+{
+  "status": "executed_oracle_free_exhaustive_contract",
+  "masks": 512,
+  "landmark_budgets": [
+    0,
+    1
+  ],
+  "cases": 82944,
+  "searches": 331776,
+  "reachable": 18192,
+  "unreachable": 4848,
+  "invalid": 59904,
+  "identity": 4608,
+  "scope": "All ordered endpoint pairs including blocked endpoints, all 3x3 masks, four search modes. Independent BFS and path certificate in test only."
+}

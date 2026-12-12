@@ -6,7 +6,15 @@
 
 ## Latest: anchored and lazy plateau ranking
 
-[Executed plateau ranking study](PLATEAU_RANKING_STUDY_2026-12-12.md): six trained pairwise MLPs, bounded classical-anchored ranking, lazy scoring, six cheap tertiary baselines and randomized warm wall-clock comparison. 16,416 repeated real-map searches on the same 144 exposed queries, plus 72,768 separate exhaustive synthetic controls. Every tested reachable path passed in-memory cost and adjacency checks. Lazy evaluation reduces model calls by 41–57% but remains slower than classical ALT in the isolated timing environment. Cheap deterministic tertiary preferences outperform learned anchored ranking in all six site-budget comparisons. No new independent site, production timing, physical trials or confirmed learned advantage.
+[Executed plateau ranking study](PLATEAU_RANKING_STUDY_2026-12-12.md): six trained pairwise MLPs, bounded classical-anchored ranking, lazy scoring, six cheap tertiary baselines and randomized warm wall-clock comparison. 16,416 repeated real-map searches on the same 144 exposed queries, plus 72,768 separate exhaustive synthetic controls. Every tested reachable path passed in-memory cost and adjacency checks. Lazy evaluation reduces model calls by 41–57% but remains slower than classical ALT in the isolated timing environment. Cheap deterministic tertiary preferences outperform learned anchored ranking in all six site-budget comparisons. No production timing, physical trials or confirmed learned advantage in that study.
+
+## New external-site pilot: Örebro
+
+[Örebro pilot and replay](docs/OREBRO_EXTERNAL_PILOT.md): 96 queries across 12 goals, 1,152 searches with frozen Intel/MIT rankers. All costs match BFS and paths pass validation. At ALT-16 the models reduce expansions by 7.01% and 8.72% versus classic ALT, but the Euclidean tertiary rule reduces them by 10.05%. One accessible external site is not confirmatory; timing, full source replay and independent site-level inference remain pending.
+
+## Oracle-free planner and selective learning
+
+[Static planner](docs/ORACLE_FREE_PLANNER.md) returns path certificates and explicit unreachable/invalid endpoint statuses without a reference optimum. Its 331,776 small-grid cases passed in isolated JS and an independent Node 22.16.0 replay (byte-identical report); 576 real-map replays matched retained results in isolated JS. [Query gate](docs/OREBRO_QUERY_GATE.md) trained on 144 development queries abstains on every exposed Örebro query; no learned benefit over Euclidean is established. See the [prospective protocol](docs/CONFIRMATORY_PROTOCOL_DRAFT.md), [official comparator audit](docs/NEURAL_ASTAR_COMPARATOR.md), and [manuscript draft](docs/MANUSCRIPT_DRAFT.md).
 
 ## Research question
 
