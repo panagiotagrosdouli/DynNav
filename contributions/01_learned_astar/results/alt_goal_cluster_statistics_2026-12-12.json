@@ -1,0 +1,191 @@
+{
+  "method": "10000 deterministic bootstrap resamples of 24 goal clusters per site; differences method minus baseline; exploratory conditional on two observed sites, no population/site generalization or multiplicity correction. Expansion break-even proxy counts BFS and A* expansions as equal and ignores per-node work, selection overhead and memory, not runtime.",
+  "folds": [
+    {
+      "site": "MIT CSAIL",
+      "goals": 24,
+      "queries": 72,
+      "pairs": [
+        {
+          "baseline": "manhattan",
+          "method": "alt4",
+          "mean_delta_expansions": -1470.4722222222224,
+          "goal_cluster_bootstrap_95": [
+            -2154.861111111111,
+            -901.2083333333334
+          ],
+          "wins": 60,
+          "losses": 0,
+          "ties": 12
+        },
+        {
+          "baseline": "manhattan",
+          "method": "alt8",
+          "mean_delta_expansions": -1782.583333333333,
+          "goal_cluster_bootstrap_95": [
+            -2521.8055555555557,
+            -1123.4444444444441
+          ],
+          "wins": 66,
+          "losses": 0,
+          "ties": 6
+        },
+        {
+          "baseline": "manhattan",
+          "method": "alt16",
+          "mean_delta_expansions": -1861.9999999999998,
+          "goal_cluster_bootstrap_95": [
+            -2628.763888888889,
+            -1178.3194444444446
+          ],
+          "wins": 66,
+          "losses": 0,
+          "ties": 6
+        },
+        {
+          "baseline": "alt8",
+          "method": "alt8_neural_tie",
+          "mean_delta_expansions": 77.66666666666669,
+          "goal_cluster_bootstrap_95": [
+            37.27777777777778,
+            119.30555555555556
+          ],
+          "wins": 22,
+          "losses": 43,
+          "ties": 7
+        },
+        {
+          "baseline": "alt8",
+          "method": "alt8_residual_ridge",
+          "mean_delta_expansions": 5.625,
+          "goal_cluster_bootstrap_95": [
+            -15.83333333333333,
+            30.347222222222225
+          ],
+          "wins": 27,
+          "losses": 26,
+          "ties": 19
+        }
+      ],
+      "budgets": [
+        {
+          "k": 1,
+          "preprocess_bfs_expansions": 15592,
+          "table_bytes": 191744,
+          "break_even_query_count_expansion_proxy": 31
+        },
+        {
+          "k": 4,
+          "preprocess_bfs_expansions": 62368,
+          "table_bytes": 766976,
+          "break_even_query_count_expansion_proxy": 43
+        },
+        {
+          "k": 8,
+          "preprocess_bfs_expansions": 124736,
+          "table_bytes": 1533952,
+          "break_even_query_count_expansion_proxy": 70
+        },
+        {
+          "k": 16,
+          "preprocess_bfs_expansions": 249472,
+          "table_bytes": 3067904,
+          "break_even_query_count_expansion_proxy": 134
+        }
+      ]
+    },
+    {
+      "site": "Intel Research Lab",
+      "goals": 24,
+      "queries": 72,
+      "pairs": [
+        {
+          "baseline": "manhattan",
+          "method": "alt4",
+          "mean_delta_expansions": -111.44444444444444,
+          "goal_cluster_bootstrap_95": [
+            -267.27777777777777,
+            -12.958333333333334
+          ],
+          "wins": 40,
+          "losses": 0,
+          "ties": 32
+        },
+        {
+          "baseline": "manhattan",
+          "method": "alt8",
+          "mean_delta_expansions": -120.1111111111111,
+          "goal_cluster_bootstrap_95": [
+            -273.83333333333337,
+            -21.333333333333332
+          ],
+          "wins": 44,
+          "losses": 0,
+          "ties": 28
+        },
+        {
+          "baseline": "manhattan",
+          "method": "alt16",
+          "mean_delta_expansions": -135.13888888888889,
+          "goal_cluster_bootstrap_95": [
+            -296.0694444444445,
+            -32.76388888888889
+          ],
+          "wins": 48,
+          "losses": 0,
+          "ties": 24
+        },
+        {
+          "baseline": "alt8",
+          "method": "alt8_neural_tie",
+          "mean_delta_expansions": 18.569444444444446,
+          "goal_cluster_bootstrap_95": [
+            -7.791666666666664,
+            38.97222222222222
+          ],
+          "wins": 13,
+          "losses": 53,
+          "ties": 6
+        },
+        {
+          "baseline": "alt8",
+          "method": "alt8_residual_ridge",
+          "mean_delta_expansions": -7.347222222222222,
+          "goal_cluster_bootstrap_95": [
+            -15.652777777777779,
+            0.5555555555555558
+          ],
+          "wins": 29,
+          "losses": 9,
+          "ties": 34
+        }
+      ],
+      "budgets": [
+        {
+          "k": 1,
+          "preprocess_bfs_expansions": 8017,
+          "table_bytes": 338520,
+          "break_even_query_count_expansion_proxy": 300
+        },
+        {
+          "k": 4,
+          "preprocess_bfs_expansions": 32068,
+          "table_bytes": 1354080,
+          "break_even_query_count_expansion_proxy": 288
+        },
+        {
+          "k": 8,
+          "preprocess_bfs_expansions": 64136,
+          "table_bytes": 2708160,
+          "break_even_query_count_expansion_proxy": 534
+        },
+        {
+          "k": 16,
+          "preprocess_bfs_expansions": 128272,
+          "table_bytes": 5416320,
+          "break_even_query_count_expansion_proxy": 950
+        }
+      ]
+    }
+  ]
+}
