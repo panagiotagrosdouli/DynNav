@@ -56,7 +56,7 @@ node experiments/eval_lazy_anchored_rank.mjs "$H" "$P" "$D" "$M" "$A" > /tmp/c01
 node experiments/benchmark_plateau_rank_warm.mjs "$H" "$P" "$D" "$M" "$L" > /tmp/c01-plateau-replay/timing.json
 ```
 
-Evaluation functions executed in isolated JavaScript; standalone Node CLI and full CI not independently executed. Timing is not expected to match byte-for-byte; report hardware, runtime version, repeat conditions, clock and cold/warm measurements in a clean environment.
+Evaluation functions executed in isolated JavaScript; the standalone Node exhaustive CLI was independently executed successfully after shared-core refactoring. Raw-source Node CLI and full CI not independently executed. Timing is not expected to match byte-for-byte; report hardware, runtime version, repeat conditions, clock and cold/warm measurements in a clean environment.
 
 ## Stronger tertiary controls and exhaustive synthetic verification
 
@@ -73,7 +73,7 @@ Evaluation functions executed in isolated JavaScript; standalone Node CLI and fu
 
 **No learned expansion advantage over the best observed cheap tertiary control in any of the six comparisons.** This is a descriptive post-hoc comparison, not an independently selected best classical policy. The earlier improvement over classical FIFO within equal f,h does not justify a learned advantage claim. Include cheap controls in all prospective protocols.
 
-[Exhaustive synthetic control](experiments/test_plateau_exhaustive_3x3.mjs) and [result](results/plateau_exhaustive_3x3_2026-12-12.json): all 512 binary obstacle masks of a 3x3 four-neighbor grid, 9,096 reachable ordered free endpoint pairs including 2,304 start=goal cases, 2,424 unreachable pairs identified by BFS and excluded from reachable-only search. Manhattan and one component landmark, 18,192 query-heuristic combinations, 72,768 search executions (classic/oracle/eager/lazy), all optimal valid paths and exact oracle floor, eager/lazy expansion and offer count equivalence. Deterministic synthetic rank only. This is finite implementation verification, not general proof or evidence from real robots. Copies the tested kernels; a future shared implementation would avoid duplication.
+[Exhaustive synthetic control](experiments/test_plateau_exhaustive_3x3.mjs) and [result](results/plateau_exhaustive_3x3_2026-12-12.json): all 512 binary obstacle masks of a 3x3 four-neighbor grid, 9,096 reachable ordered free endpoint pairs including 2,304 start=goal cases, 2,424 unreachable pairs identified by BFS and excluded from reachable-only search. Manhattan and one component landmark, 18,192 query-heuristic combinations, 72,768 search executions (classic/oracle/eager/lazy), all optimal valid paths and exact oracle floor, eager/lazy expansion and offer count equivalence. Deterministic synthetic rank only. This is finite implementation verification, not general proof or evidence from real robots. The six runners now import the same [shared core](experiments/plateau_search_core.mjs). Four deterministic real-map reports and the synthetic report were reexecuted after refactoring and matched exactly. An independent Node v22.16.0 Linux x86_64 run of the exhaustive test, with both exact source Git blobs verified and syntax checked, passed all 72,768 searches. See [regression evidence](results/plateau_shared_core_regression_2026-12-12.json). The raw-source Node replay remains blocked by DNS.
 
 Additional replay:
 ```bash
