@@ -64,3 +64,7 @@ Inventory snapshot at 28ccb12b79b71cf1bf22dbbcd31eb9f6aed4aa72: 107 files, inclu
 - [ ] Independent path validation, statistical audit, manuscript, release citation and tag.
 
 A green integrity check does not imply a green CI, positive learning result, physical validation or publication readiness.
+
+## External pilot and autonomous planner follow-up
+
+[Örebro](OREBRO_EXTERNAL_PILOT.md), [query gate](OREBRO_QUERY_GATE.md), [oracle-free planner](ORACLE_FREE_PLANNER.md), [official comparator source audit](NEURAL_ASTAR_COMPARATOR.md), [prospective protocol draft](CONFIRMATORY_PROTOCOL_DRAFT.md), and [manuscript draft](MANUSCRIPT_DRAFT.md). One additional exposed site; no learned advantage against Euclidean. Exact standalone synthetic planner test now independently replayed; full source and CI still pending.

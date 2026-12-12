@@ -12,6 +12,10 @@
 
 [Örebro pilot and replay](docs/OREBRO_EXTERNAL_PILOT.md): 96 queries across 12 goals, 1,152 searches with frozen Intel/MIT rankers. All costs match BFS and paths pass validation. At ALT-16 the models reduce expansions by 7.01% and 8.72% versus classic ALT, but the Euclidean tertiary rule reduces them by 10.05%. One accessible external site is not confirmatory; timing, full source replay and independent site-level inference remain pending.
 
+## Oracle-free planner and selective learning
+
+[Static planner](docs/ORACLE_FREE_PLANNER.md) returns path certificates and explicit unreachable/invalid endpoint statuses without a reference optimum. Its 331,776 small-grid cases passed in isolated JS and an independent Node 22.16.0 replay (byte-identical report); 576 real-map replays matched retained results in isolated JS. [Query gate](docs/OREBRO_QUERY_GATE.md) trained on 144 development queries abstains on every exposed Örebro query; no learned benefit over Euclidean is established. See the [prospective protocol](docs/CONFIRMATORY_PROTOCOL_DRAFT.md), [official comparator audit](docs/NEURAL_ASTAR_COMPARATOR.md), and [manuscript draft](docs/MANUSCRIPT_DRAFT.md).
+
 ## Research question
 
 When does learned tie-breaking provide enough additional benefit over strong classical A* heuristics to justify its computation, without sacrificing optimality on a fixed grid?

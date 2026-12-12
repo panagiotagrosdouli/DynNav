@@ -9,9 +9,13 @@ The primary priority is g+h with consistent Manhattan/landmark lower bounds. For
 - Exhaustive 3x3 masks: 331776 calls, 18192 reachable cases, 4848 disconnected cases, 59904 blocked endpoint cases (before four-mode multiplication), 4608 identity cases. Independent BFS and adjacency validator; eager/lazy path and expansion equality checked.
 - Örebro: 576 oracle-free searches, all costs, counts and neural calls match retained reference. Full returned paths retained and validated. 3970560 bytes of landmark distance arrays only, not process RSS or peak memory.
 
-Executed in isolated JS from the committed source functions; standalone Node CLI and full CI pending. No timing or physical claims.
+Executed in isolated JS from the committed source functions; the standalone exhaustive Node CLI independently passed; real-map CLI and full CI pending. No timing or physical claims.
 
 ```sh
 node tests/test_optimal_grid_planner.mjs
 node experiments/replay_oracle_free_orebro.mjs /path/to/orebro.gfs.log results/plateau_pairwise_mlp_2026-12-12.json results/orebro_external_pilot_2026-12-12.json
 ```
+
+## Independent native replay
+
+Node 22.16.0 on Linux x86_64, exact Git blob hashes for both planner and test, output byte-identical to retained report (331,776 calls). See [native evidence](../results/oracle_free_native_replay_2026-12-12.json). This is a materialized two-file replay, not a clean full checkout or independent real-data replay.

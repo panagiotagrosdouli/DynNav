@@ -30,6 +30,10 @@ jobs:
         run: |
           node contributions/01_learned_astar/experiments/audit_orebro_goal_clusters.mjs contributions/01_learned_astar/results/orebro_external_pilot_2026-12-12.json > results/c01_full_audit/orebro_goal_cluster_audit.json
           diff -u contributions/01_learned_astar/results/orebro_goal_cluster_audit_2026-12-12.json results/c01_full_audit/orebro_goal_cluster_audit.json
+      - name: Verify oracle-free planner on all endpoint pairs and small grids
+        run: |
+          node contributions/01_learned_astar/tests/test_optimal_grid_planner.mjs > results/c01_full_audit/oracle_free_exhaustive.json
+          diff -u contributions/01_learned_astar/results/oracle_free_exhaustive_2026-12-12.json results/c01_full_audit/oracle_free_exhaustive.json
       - name: Install actual PyTorch and research dependencies
         run: |
           python -m pip install -e ".[dev]"
