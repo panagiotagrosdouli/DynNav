@@ -34,3 +34,11 @@ The CLI validates the raw and model Git blob hashes. This pilot was executed in 
 | learned_MIT CSAIL_lazy | 162.18 | 8.72 |
 
 No claim of generalization or runtime improvement; one additional accessible site is insufficient for confirmatory inference. Prior literature establishes optimal tie-breaking strategies (Corrêa et al., IJCAI 2018, DOI 10.24963/ijcai.2018/655); Neural A* (Yonetani et al., ICML 2021) is a distinct differentiable search planner and remains an unexecuted comparator.
+
+## Goal-cluster audit
+
+The paired [audit](../results/orebro_goal_cluster_audit_2026-12-12.json) resamples the 12 goal clusters 20,000 times, preserving all eight starts per goal. Exploratory, unadjusted 95% percentile intervals for expansion savings vs classic ALT: Intel 0.61–13.45%, MIT −0.53–17.35%, Euclidean 2.83–17.91%. Relative to Euclidean: Intel −7.03 to −0.86%, MIT −7.38 to 1.56%. Aggregate oracle headroom recovered: Intel 37.59%, MIT 46.78%, Euclidean 53.92%. No site-population inference.
+
+```sh
+node experiments/audit_orebro_goal_clusters.mjs results/orebro_external_pilot_2026-12-12.json
+```
