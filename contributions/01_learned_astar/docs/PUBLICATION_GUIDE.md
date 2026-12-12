@@ -2,6 +2,10 @@
 
 **Status: exploratory research artifact; not ready for submission or validated deployment.** This guide narrows the paper scope, not the broader DynNav programme. Historical files remain in place to preserve reproducibility, external links and existing workflows.
 
+## Latest experimental update
+
+See [executed plateau study](../PLATEAU_RANKING_STUDY_2026-12-12.md). The planned pairwise ranker, anchored and lazy variants, six cheap deterministic tertiary baselines, exploratory warm timings and exhaustive small-grid controls have now been executed. Negative findings: best observed cheap controls dominate learned anchored expansion counts in all six site-budget comparisons, and classical ALT is faster than lazy rank at equal k. These are exploratory on exposed sites and unknown timing hardware, not confirmatory. The original inventory is a historical snapshot; it does not include subsequent new experiment files.
+
 ## One paper, three questions
 
 Candidate title: *When Is Learned Tie-Breaking Worth It? Oracle Headroom and Cross-Site Transfer in Optimal Robotic Grid Search.*
@@ -9,8 +13,8 @@ Candidate title: *When Is Learned Tie-Breaking Worth It? Oracle Headroom and Cro
 | Priority | Question | Required evidence | Present status |
 |---|---|---|---|
 | P0 | How much can tie-breaking improve a fixed consistent primary heuristic? | Scoped derivation, direct prior-art comparison, exhaustive small-graph checks, real-map oracle audit | Derivation and 576 query-budget checks retained; novelty not established |
-| P0 | Does learned plateau ranking beat strong classical tie-breaking across independent sites? | Classical ALT, FIFO, existing MLP, residual regression, at least one plateau-rank model and official Neural A* comparator where comparable; fixed training budgets and locked site splits | Two-site exploratory negative/mixed results; plateau-rank training and external confirmation not executed |
-| P0 | Does any improvement survive total compute cost? | Paired end-to-end CPU time including preprocessing/inference, memory and amortization at a fixed workload; confidence intervals and failures | Historical timing and expansion proxies exist; new methods' timing absent |
+| P0 | Does learned plateau ranking beat strong classical tie-breaking across independent sites? | Classical ALT, FIFO, existing MLP, residual regression, at least one plateau-rank model and official Neural A* comparator where comparable; fixed training budgets and locked site splits | Two-site exploratory plateau-rank training executed; cheap controls dominate; independent confirmation not executed |
+| P0 | Does any improvement survive total compute cost? | Paired end-to-end CPU time including preprocessing/inference, memory and amortization at a fixed workload; confidence intervals and failures | Exploratory warm wall-clock comparison executed; independent native CPU, memory, cold and amortized timing pending |
 
 P1 (only if needed): simple gating, alternative landmark selection and calibration as targeted ablations. P2 / out of scope for this static-grid paper: architecture zoo (CNN/GNN/Transformer without a specific hypothesis), dynamic replanning, C04 recoverability, physical actuation. These are worthwhile separate research tracks; do not make unsupported claims about them or make them blockers for a narrowly scoped offline paper.
 
@@ -56,7 +60,7 @@ Inventory snapshot at 28ccb12b79b71cf1bf22dbbcd31eb9f6aed4aa72: 107 files, inclu
 - [ ] Current native Python/ROS/website and documentation CI green; investigate [issue #298](https://github.com/panagiotagrosdouli/DynNav/issues/298), do not skip checks.
 - [ ] Prior-art full-text comparison and novelty determination.
 - [ ] Confirm data licenses and upstream calibration/provenance; independent external acquisitions.
-- [ ] Freeze confirmatory protocol, run plateau-rank comparison and timed benchmark.
+- [ ] Freeze confirmatory protocol, run prospective plateau-rank and cheap-control comparisons and controlled timed benchmark.
 - [ ] Independent path validation, statistical audit, manuscript, release citation and tag.
 
 A green integrity check does not imply a green CI, positive learning result, physical validation or publication readiness.
