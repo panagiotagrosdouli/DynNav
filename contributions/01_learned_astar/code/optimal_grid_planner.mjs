@@ -1,0 +1,48 @@
+
+function createPlanner(width,height,cells,{landmarkCount=16}={}){
+ if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||width*height>2147483646||cells.length!==width*height||!Number.isInteger(landmarkCount)||landmarkCount<0||landmarkCount>16)throw Error('invalid grid or landmark count');
+ if(Array.from(cells).some(v=>v!==0&&v!==1))throw Error('grid cells must be 0/1');
+ const n=width*height,g=Uint8Array.from(cells),free=[];
+ for(let u=0;u<n;u++)if(g[u])free.push(u);
+ function nb(u){let x=u%width;return [x?u-1:-1,x<width-1?u+1:-1,u>=width?u-width:-1,u+width<n?u+width:-1].filter(v=>v>=0&&g[v]);}
+ function bfs(s){let d=new Int32Array(n).fill(-1),q=[s];d[s]=0;for(let i=0;i<q.length;i++)for(let v of nb(q[i]))if(d[v]<0){d[v]=d[q[i]]+1;q.push(v);}return {d,q};}
+ let seen=new Uint8Array(n),largest=[];
+ for(let u of free)if(!seen[u]){let q=bfs(u).q;for(let v of q)seen[v]=1;if(q.length>largest.length)largest=q;}
+ let ds=[],ids=[],nearest=new Int32Array(n).fill(2147483647);
+ let candidate=largest.length?largest.reduce((a,b)=>Math.min(a,b)):-1;
+ for(let k=0;k<Math.min(landmarkCount,largest.length);k++){
+  ids.push(candidate);const d=bfs(candidate).d;ds.push(d);let max=-1,next=-1;
+  for(let u of largest){nearest[u]=Math.min(nearest[u],d[u]);if(nearest[u]>max||(nearest[u]===max&&u<next)){max=nearest[u];next=u;}}candidate=next;
+ }
+ const man=(u,t)=>Math.abs(u%width-t%width)+Math.abs(Math.floor(u/width)-Math.floor(t/width));
+ function heuristic(u,t){let h=man(u,t);for(let d of ds)if(d[u]>=0&&d[t]>=0)h=Math.max(h,Math.abs(d[u]-d[t]));return h;}
+ function features(u,t,c,h){let x=u%width,y=Math.floor(u/width),dx=t%width-x,dy=Math.floor(t/width)-y,degree=nb(u).length,occ=0,count=0;
+ for(let Y=Math.max(0,y-1);Y<=Math.min(height-1,y+1);Y++)for(let X=Math.max(0,x-1);X<=Math.min(width-1,x+1);X++){count++;occ+=1-g[Y*width+X];}
+ return [dx/100,dy/100,Math.hypot(dx,dy)/100,(Math.abs(dx)+Math.abs(dy))/100,Math.max(Math.abs(dx),Math.abs(dy))/100,degree/4,(4-degree)/4,occ/count,+(occ>0),h/100,c/100,(h-man(u,t))/100];}
+ function plan(s,t,{mode='classic',predict=null}={}){
+ if(!['classic','euclidean','lazy','eager'].includes(mode))throw Error('unknown mode');
+ if((mode==='lazy'||mode==='eager')&&typeof predict!=='function')throw Error('rank predictor required');
+ if(!Number.isInteger(s)||!Number.isInteger(t)||s<0||s>=n||t<0||t>=n||!g[s]||!g[t])return {status:'invalid_endpoint',cost:null,path:[],expanded:0,calls:0};
+ const d=new Int32Array(n).fill(2147483647),closed=new Uint8Array(n),parent=new Int32Array(n).fill(-1),heap=[],groups=new Map();
+ let serial=0,expanded=0,calls=0;
+ const less=(a,b)=>a.f<b.f||(a.f===b.f&&(a.sec<b.sec||(a.sec===b.sec&&a.id<b.id)));
+ function push(v){let i=heap.length;heap.push(v);while(i){let j=(i-1)>>1;if(!less(v,heap[j]))break;heap[i]=heap[j];i=j;}heap[i]=v;}
+ function pop(){let r=heap[0],v=heap.pop();if(heap.length){let i=0;while(2*i+1<heap.length){let j=2*i+1;if(j+1<heap.length&&less(heap[j+1],heap[j]))j++;if(!less(heap[j],v))break;heap[i]=heap[j];i=j;}heap[i]=v;}return r;}
+ function score(u,c,h){const r=predict(features(u,t,c,h));if(!Number.isFinite(r))throw Error('nonfinite neural rank');calls++;return h+.25*Math.tanh(r);}
+ function offer(u,c){let h=heuristic(u,t),f=c+h,id=serial++;
+ if(mode==='lazy'){let key=f+':'+h,b=groups.get(key);if(!b){b={f,sec:h,id,key,entries:[]};groups.set(key,b);push(b);}b.entries.push({u,c,id,score:null});}
+ else{let sec=mode==='eager'?score(u,c,h):mode==='euclidean'?h+.25*Math.hypot(u%width-t%width,Math.floor(u/width)-Math.floor(t/width))/Math.hypot(width,height):h;push({f,sec,id,u,c});}}
+ function take(){if(mode!=='lazy')return pop();while(heap.length){let b=heap[0];b.entries=b.entries.filter(e=>!closed[e.u]&&d[e.u]===e.c);if(!b.entries.length){pop();groups.delete(b.key);continue;}
+ let best=0;if(b.entries.length>1){for(let j=0;j<b.entries.length;j++){let e=b.entries[j];if(e.score===null)e.score=score(e.u,e.c,b.sec);let z=b.entries[best];if(e.score<z.score||(e.score===z.score&&e.id<z.id))best=j;}}
+ let e=b.entries.splice(best,1)[0];if(!b.entries.length){pop();groups.delete(b.key);}return e;}return null;}
+ d[s]=0;offer(s,0);
+ while(heap.length){let e=take();if(!e)break;const {u,c}=e;if(closed[u]||d[u]!==c)continue;closed[u]=1;expanded++;
+ if(u===t){let path=[u];while(path.at(-1)!==s){let q=parent[path.at(-1)];if(q<0||path.length>n)throw Error('parent chain');path.push(q);}path.reverse();return {status:'found',cost:c,path,expanded,calls};}
+ for(let v of nb(u))if(!closed[v]&&c+1<d[v]){d[v]=c+1;parent[v]=u;offer(v,c+1);}
+ }
+ return {status:'unreachable',cost:null,path:[],expanded,calls};
+ }
+ return {plan,heuristic,landmarkIds:[...ids],metadata:{width,height,freeCells:free.length,landmarks:ids.length,landmarkBytes:ds.reduce((s,d)=>s+d.byteLength,0)}};
+}
+
+export {createPlanner};
