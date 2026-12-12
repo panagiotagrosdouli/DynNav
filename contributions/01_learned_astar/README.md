@@ -1,5 +1,10 @@
 # Learned Heuristics for A* Search
 
+## Paper track — oracle tie-break headroom
+
+[Paper study, literature and RQ answers](PAPER_HEADROOM_STUDY_2026-12-12.md): 2,304 new search executions on 144 existing real-map queries, exact analytical expansion floor, eight cross-site policy models and negative results. No new independent site, runtime or physical claim; full CI blocked.
+
+
 ## 2026-12-12 — strong-baseline and residual-learning research
 
 [Research dossier and executed results](RESEARCH_DOSSIER_2026-12-12.md): 96 reanalysis queries and 144 new generated queries on two real LiDAR-derived maps, ALT landmark budgets, two new cross-site residual models (6,144 BFS labels), goal-cluster bootstrap and preprocessing/memory accounting. All tested exact searches match BFS costs; no established learned advantage over ALT. No new physical or timing evidence; CI and independent replay pending.
