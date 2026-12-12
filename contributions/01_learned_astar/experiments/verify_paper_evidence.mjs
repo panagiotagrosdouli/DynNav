@@ -35,6 +35,31 @@ function verify(head,policy,prior){
  }sites.push(site);}
  return {classification:"retained_report_internal_consistency_only",query_budget_combinations:count,search_records:searches,policy_records:policyRows,sites};
 }
+function selfTest(head,policy,prior){
+ const cases=[
+ ["altered search cost",h=>h.folds[0].trials[0].classic.cost++],
+ ["altered analytical floor",h=>h.folds[0].trials[0].lower++],
+ ["altered summary",h=>h.folds[0].summary[0].mean_oracle++],
+ ["duplicate query",h=>h.folds[0].trials[1]=h.folds[0].trials[0]]
+ ];
+ let rejected=[];
+ for(const [name,mutate] of cases){
+  const copy=JSON.parse(JSON.stringify(head));mutate(copy);
+  let failed=false;try{verify(copy,policy,prior);}catch{failed=true;}
+  if(!failed)throw Error("Accepted corrupted report: "+name);
+  rejected.push(name);
+ }
+ const copy=JSON.parse(JSON.stringify(policy));copy.folds[0].budgets[0].rows[0].selected++;
+ let failed=false;try{verify(head,copy,prior);}catch{failed=true;}
+ if(!failed)throw Error("Accepted corrupted policy selection");
+ rejected.push("altered policy selection");
+ return rejected;
+}
 const root=process.argv[2]??'results';
 const read=name=>JSON.parse(fs.readFileSync(path.join(root,name),'utf8'));
-console.log(JSON.stringify(verify(read('tiebreak_headroom_2026-12-12.json'),read('cross_site_tiebreak_policy_2026-12-12.json'),read('alt_residual_learning_2026-12-12.json')),null,2));
+const head=read('tiebreak_headroom_2026-12-12.json');
+const policy=read('cross_site_tiebreak_policy_2026-12-12.json');
+const prior=read('alt_residual_learning_2026-12-12.json');
+const result=verify(head,policy,prior);
+if(process.argv.includes('--self-test'))result.mutation_tests_rejected=selfTest(head,policy,prior);
+console.log(JSON.stringify(result,null,2));
