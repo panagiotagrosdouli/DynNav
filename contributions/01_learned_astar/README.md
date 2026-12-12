@@ -1,5 +1,10 @@
 # Learned Heuristics for A* Search
 
+## 2026-12-12 — strong-baseline and residual-learning research
+
+[Research dossier and executed results](RESEARCH_DOSSIER_2026-12-12.md): 96 reanalysis queries and 144 new generated queries on two real LiDAR-derived maps, ALT landmark budgets, two new cross-site residual models (6,144 BFS labels), goal-cluster bootstrap and preprocessing/memory accounting. All tested exact searches match BFS costs; no established learned advantage over ALT. No new physical or timing evidence; CI and independent replay pending.
+
+
 ## Native PyTorch cross-site evaluation — 2026-12-10
 
 [Executed native model report](NATIVE_PYTORCH_CROSS_SITE_2026-12-10.md): original 11–64–64–1 HeuristicNet trained twice on derived real LiDAR grids with 96 cross-site queries and exact BFS costs. Neural tie-break retained 96/96 optimal costs, but was slower in both folds with full-grid batched inference. Independent raw-source replay, current full CI and physical navigation remain pending. The older evidence below concerns a different JavaScript network.
