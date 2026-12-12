@@ -24,7 +24,7 @@ Full pinned mirror input reconstructions: Intel 910 scans and MIT 406, same 144 
 2. [Anchored rank](experiments/eval_anchored_plateau_rank.mjs): 2,160 searches, alpha=0,.25,1,4,16; same frozen networks. All paths and costs checked. Alpha=.25 investigated after negative raw-rank result, not a preregistered selection. [Results](results/anchored_plateau_rank_2026-12-12.json).
 3. [Goal-cluster bootstrap](experiments/audit_anchored_rank_clusters.mjs): 10,000 resamples per site-budget, 24 goal clusters/site; exploratory percentile intervals, no multiplicity correction or site-population inference. [Results](results/anchored_rank_clusters_2026-12-12.json).
 4. [Lazy rank](experiments/eval_lazy_anchored_rank.mjs): 432 searches, all costs and paths valid; eager/lazy expansion, below-optimum/plateau counts and offers match on every query. [Results](results/lazy_anchored_rank_2026-12-12.json).
-5. [Warm timing](experiments/benchmark_plateau_rank_warm.mjs): six randomized method orders per site-budget, one warmup per method, 72 queries per batch. 7,776 timed searches + 1,296 warmup searches. Total this study: 13,392 search executions including repeated controls/warmups (not independent tasks). All timed and warmup results checked for cost, path validity and expansion agreement. Date.now coarse milliseconds, isolated JS runtime with unknown hardware/load; no production CPU/p95, cold start or amortized claim. BFS oracle outside timing, path validation inside; preprocessing separate (both map reconstructions 1026 ms, 16-landmark builds MIT 207 ms and Intel 107 ms in this run only). [Timing results](results/plateau_rank_warm_timing_2026-12-12.json).
+5. [Warm timing](experiments/benchmark_plateau_rank_warm.mjs): six randomized method orders per site-budget, one warmup per method, 72 queries per batch. 7,776 timed searches + 1,296 warmup searches. Subtotal before cheap tertiary controls: 13,392 search executions including repeated controls/warmups (not independent tasks). All timed and warmup results checked for cost, path validity and expansion agreement. Date.now coarse milliseconds, isolated JS runtime with unknown hardware/load; no production CPU/p95, cold start or amortized claim. BFS oracle outside timing, path validation inside; preprocessing separate (both map reconstructions 1026 ms, 16-landmark builds MIT 207 ms and Intel 107 ms in this run only). [Timing results](results/plateau_rank_warm_timing_2026-12-12.json).
 
 | Site | k | Anchored expansion saving % | 95% within-site cluster CI | Lazy call saving % | Classical ms/query | Eager ms/query | Lazy ms/query |
 |---|---:|---:|---|---:|---:|---:|---:|
@@ -58,10 +58,35 @@ node experiments/benchmark_plateau_rank_warm.mjs "$H" "$P" "$D" "$M" "$L" > /tmp
 
 Evaluation functions executed in isolated JavaScript; standalone Node CLI and full CI not independently executed. Timing is not expected to match byte-for-byte; report hardware, runtime version, repeat conditions, clock and cold/warm measurements in a clean environment.
 
+## Stronger tertiary controls and exhaustive synthetic verification
+
+[Cheap tertiary baseline code](experiments/eval_cheap_tertiary_baselines.mjs) and [retained results](results/cheap_tertiary_baselines_2026-12-12.json): 3,024 additional searches (seven methods including classical on 432 query-budget combinations), all optimal with valid in-memory paths. Six bounded deterministic tertiary preferences (Euclidean, straight-line deviation, low/high local degree, low/high ALT-Manhattan gap) preserve the primary integer f,h ordering. Learned anchored outcomes were retained, not rerun here.
+
+| Site | k | Classical expansions | Learned anchored | Best observed simple control | Expansions |
+|---|---:|---:|---:|---|---:|
+| MIT | 4 | 607.44 | 638.33 | Euclidean | 587.31 |
+| MIT | 8 | 295.33 | 312.90 | Euclidean | 283.61 |
+| MIT | 16 | 215.92 | 207.01 | high degree | 205.11 |
+| Intel | 4 | 124.96 | 102.83 | Euclidean | 99.19 |
+| Intel | 8 | 116.29 | 93.86 | Euclidean | 92.13 |
+| Intel | 16 | 101.26 | 82.40 | Euclidean | 79.29 |
+
+**No learned expansion advantage over the best observed cheap tertiary control in any of the six comparisons.** This is a descriptive post-hoc comparison, not an independently selected best classical policy. The earlier improvement over classical FIFO within equal f,h does not justify a learned advantage claim. Include cheap controls in all prospective protocols.
+
+[Exhaustive synthetic control](experiments/test_plateau_exhaustive_3x3.mjs) and [result](results/plateau_exhaustive_3x3_2026-12-12.json): all 512 binary obstacle masks of a 3x3 four-neighbor grid, 9,096 reachable ordered free endpoint pairs including 2,304 start=goal cases, 2,424 unreachable pairs identified by BFS and excluded from reachable-only search. Manhattan and one component landmark, 18,192 query-heuristic combinations, 72,768 search executions (classic/oracle/eager/lazy), all optimal valid paths and exact oracle floor, eager/lazy expansion and offer count equivalence. Deterministic synthetic rank only. This is finite implementation verification, not general proof or evidence from real robots. Copies the tested kernels; a future shared implementation would avoid duplication.
+
+Additional replay:
+```bash
+node experiments/eval_cheap_tertiary_baselines.mjs "$H" "$P" "$D" "$A" > /tmp/c01-plateau-replay/cheap.json
+node experiments/test_plateau_exhaustive_3x3.mjs
+```
+
+Total real-map search executions in this round: **16,416**, including repeated baselines, timing and warmups; same 144 queries, no new independent sites. Additional synthetic executions: **72,768**, not included in real-map count. All reported conclusions are exploratory. Candidate paper direction is a carefully controlled negative/diagnostic study unless new independent experiments show meaningful improvement over strong nonlearned controls.
+
 ## Remaining publication gates
 
 1. New physical acquisition sites: [StachnissLab pre-2014 robotics datasets](https://www.ipb.uni-bonn.de/datasets/) includes Freiburg 079; [Radish](https://radish.sourceforge.net/) has recorded robot data; [COLD-Freiburg](https://www.cas.kth.se/COLD/cold-freiburg.html) provides synchronized range scans and odometry. Candidate sources only; no bytes acquired for these sites, no license or independence certification. Freeze site assignment and rights/provenance before acquisition/evaluation. Intel/MIT are development data.
-2. Official comparator reproduction and prior-art review; small-graph exhaustive control, unreachable tasks and independently retained path certificates. Consider cheap topology-only tertiary baselines and optimized lazy queue as higher priority than adding unrelated architectures.
+2. Official comparator reproduction and prior-art review; small-graph exhaustive control, unreachable tasks and independently retained path certificates. Cheap topology-only tertiary baselines are now executed and dominate the anchored rank in all six descriptive comparisons. Prioritize a shared optimized queue and prospective matched comparison over adding unrelated architectures.
 3. Prospective timing protocol: actual Node/native hardware, per-query p50/p95, cold/warm workload, memory, preprocessing amortization and inference overhead. No tuning on test sites.
 4. Full CI: issue #298 unresolved, no bypass. Physical/dynamic extensions remain separate from this scoped static-grid paper.
 
