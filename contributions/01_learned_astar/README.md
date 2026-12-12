@@ -28,7 +28,7 @@ Maximum aggregate tie-break headroom: 22.81% (MIT) and 23.72% (Intel). The old n
 From this directory, with Node.js available:
 
 ```bash
-node experiments/verify_paper_evidence.mjs results
+node experiments/verify_paper_evidence.mjs results --self-test
 ```
 
 This checks retained report arithmetic, matched records and cross-report agreement without downloading data. The verifier function was run in isolated JavaScript (2,304 search records, 576 policy records, five corrupted reports rejected); standalone CLI execution remains pending. [Integrity report](results/paper_evidence_integrity_2026-12-12.json).
