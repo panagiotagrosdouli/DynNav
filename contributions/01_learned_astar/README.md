@@ -4,6 +4,10 @@
 
 **Status:** exploratory research prototype. Offline results on real recorded LiDAR-derived maps; no verified physical C01 trials, new-method runtime advantage or clean current CI. Not a submission-ready release.
 
+## Latest: anchored and lazy plateau ranking
+
+[Executed plateau ranking study](PLATEAU_RANKING_STUDY_2026-12-12.md): six trained pairwise MLPs, bounded classical-anchored ranking, lazy scoring, six cheap tertiary baselines and randomized warm wall-clock comparison. 16,416 repeated real-map searches on the same 144 exposed queries, plus 72,768 separate exhaustive synthetic controls. Every tested reachable path passed in-memory cost and adjacency checks. Lazy evaluation reduces model calls by 41–57% but remains slower than classical ALT in the isolated timing environment. Cheap deterministic tertiary preferences outperform learned anchored ranking in all six site-budget comparisons. No new independent site, production timing, physical trials or confirmed learned advantage.
+
 ## Research question
 
 When does learned tie-breaking provide enough additional benefit over strong classical A* heuristics to justify its computation, without sacrificing optimality on a fixed grid?
