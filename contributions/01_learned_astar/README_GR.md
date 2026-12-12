@@ -28,7 +28,7 @@
 Από τον παρόντα φάκελο, με Node.js:
 
 ```bash
-node experiments/verify_paper_evidence.mjs results
+node experiments/verify_paper_evidence.mjs results --self-test
 ```
 
 Ο έλεγχος επαληθεύει τα αποθηκευμένα αποτελέσματα χωρίς λήψη δεδομένων. Η συνάρτηση εκτελέστηκε σε απομονωμένο περιβάλλον JavaScript: 2.304 εγγραφές αναζητήσεων, 576 εγγραφές πολιτικής και απόρριψη πέντε αλλοιωμένων αναφορών. Η ανεξάρτητη εκτέλεση του CLI εκκρεμεί. [Αναφορά ακεραιότητας](results/paper_evidence_integrity_2026-12-12.json).
