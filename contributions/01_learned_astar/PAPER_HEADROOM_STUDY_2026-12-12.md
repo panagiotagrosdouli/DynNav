@@ -14,7 +14,7 @@
 - Learning Admissible Heuristics for A*: Theory and Practice (ICLR 2026), https://proceedings.iclr.cc/paper_files/paper/2026/hash/7f3b25e39e0f0330435d1ffc1d6fa193-Abstract-Conference.html — constrained training and generalization analysis; compare rather than claim first admissible learning method.
 - Koenig, Likhachev and Furcy (2004), Lifelong Planning A*, https://publications.ri.cmu.edu/lifelong-planning-a; Koenig and Likhachev (2002), D* Lite, https://publications.ri.cmu.edu/d-lite — dynamic incremental baselines required for replanning claims.
 
-Publisher abstracts and bibliographic records checked; full-text theorem-level comparison and official baseline reproduction still required. Proposed distinctive empirical question: quantify oracle-achievable tie-break headroom, realized learned benefit and overhead jointly under strong landmark bounds, map/site shift and recorded-map workloads; not a first-ever claim.
+Publisher full text of Corrêa et al. (2018), Theorem 1 checked: with unit costs, h*epsilon=(1+epsilon)d, hence g+h*epsilon is order-equivalent to C01's (g+d,d) for sufficiently small epsilon. The diagnostic oracle is a specialization of prior art, not a new optimal-expansion strategy. See [prior-art audit](docs/PRIOR_ART_AUDIT.md). Full systematic review and official baseline reproduction still required. Proposed distinctive empirical question: quantify oracle-achievable tie-break headroom, realized learned benefit and overhead jointly under strong landmark bounds, map/site shift and recorded-map workloads; not a first-ever claim.
 
 ## Formal audit (fixed four-neighbor unit-cost undirected grid)
 

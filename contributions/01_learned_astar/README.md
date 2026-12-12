@@ -16,6 +16,10 @@
 
 [Static planner](docs/ORACLE_FREE_PLANNER.md) returns path certificates and explicit unreachable/invalid endpoint statuses without a reference optimum. Its 331,776 small-grid cases passed in isolated JS and an independent Node 22.16.0 replay (byte-identical report); 576 real-map replays matched retained results in isolated JS. [Query gate](docs/OREBRO_QUERY_GATE.md) trained on 144 development queries abstains on every exposed Örebro query; no learned benefit over Euclidean is established. See the [prospective protocol](docs/CONFIRMATORY_PROTOCOL_DRAFT.md), [official comparator audit](docs/NEURAL_ASTAR_COMPARATOR.md), and [manuscript draft](docs/MANUSCRIPT_DRAFT.md).
 
+## Freiburg and native timing follow-up
+
+[Recorded Freiburg 079 raw-pose pilot](docs/FREIBURG079_RAW_POSE.md): 96 tasks, 1,152 searches; all costs and paths checked. Euclidean reduces expansions 10.32% versus classic ALT-16; learned models 2.16% and 1.71%. Uncalibrated raw-pose reconstruction, not confirmation. [Native Örebro benchmark](docs/NATIVE_OREBRO_BENCHMARK.md): two real Node runs with exact planner, derived grid and frozen weights, both classical methods faster than eager/lazy learned methods. [Four-site synthesis](docs/FOUR_SITE_SYNTHESIS.md) and [prior-art audit](docs/PRIOR_ART_AUDIT.md). No validated release.
+
 ## Research question
 
 When does learned tie-breaking provide enough additional benefit over strong classical A* heuristics to justify its computation, without sacrificing optimality on a fixed grid?

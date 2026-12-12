@@ -68,3 +68,7 @@ A green integrity check does not imply a green CI, positive learning result, phy
 ## External pilot and autonomous planner follow-up
 
 [Örebro](OREBRO_EXTERNAL_PILOT.md), [query gate](OREBRO_QUERY_GATE.md), [oracle-free planner](ORACLE_FREE_PLANNER.md), [official comparator source audit](NEURAL_ASTAR_COMPARATOR.md), [prospective protocol draft](CONFIRMATORY_PROTOCOL_DRAFT.md), and [manuscript draft](MANUSCRIPT_DRAFT.md). One additional exposed site; no learned advantage against Euclidean. Exact standalone synthetic planner test now independently replayed; full source and CI still pending.
+
+## Follow-up: Freiburg and native performance
+
+[Raw-pose Freiburg sensitivity](FREIBURG079_RAW_POSE.md), [native Örebro timing and RSS](NATIVE_OREBRO_BENCHMARK.md), [four-site descriptive synthesis](FOUR_SITE_SYNTHESIS.md) and [prior-art equivalence audit](PRIOR_ART_AUDIT.md). Four exposed recorded sites, not confirmatory. Exact oracle ordering is an established unit-cost specialization of Corrêa et al. (2018) Theorem 1. The native benchmark uses a transferred derived map, not full raw-source replay. Full CI, corrected external acquisitions, official Neural A* and prospective testing remain open.
