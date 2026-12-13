@@ -4,8 +4,30 @@ from pathlib import Path
 import numpy as np
 import torch
 from torch import nn
-from eval_mrclam_pytorch_drift import MANIFEST, load_source, windows
+from eval_mrclam_pytorch_drift import MANIFEST, load_source
 CHECKSUMS=[537245533,555102708,171512391,355889970,736379666]
+
+def windows(g,o,h):
+    """Match the connector's chronological extraction; actual endpoint duration."""
+    for a,n in ((g,4),(o,3)):
+        if a.shape[1]!=n or len(a)<2 or not np.isfinite(a).all() or np.any(np.diff(a[:,0])<0):
+            raise ValueError("Invalid source rows")
+    rows=[]; gi=0; oi=-1
+    def near(t):
+        nonlocal gi
+        while gi+1<len(g) and abs(g[gi+1,0]-t)<=abs(g[gi,0]-t): gi+=1
+        return g[gi]
+    start=int(np.ceil(max(g[0,0],o[0,0]))); end=int(np.floor(min(g[-1,0],o[-1,0])))
+    a=near(start)
+    for t in range(start,end-h+1,h):
+        b=near(t+h)
+        while oi+1<len(o) and o[oi+1,0]<=a[0]: oi+=1
+        if oi>=0 and abs(a[0]-t)<=.05 and abs(b[0]-t-h)<=.05 and a[0]-o[oi,0]<=.1 and b[0]>a[0]:
+            _,v,w=o[oi]; dt=b[0]-a[0]; z=w*dt/2
+            dist=v*dt*(1 if z==0 else np.sin(z)/z); theta=a[3]+z
+            rows.append([abs(v),abs(w),np.hypot(b[1]-a[1]-dist*np.cos(theta),b[2]-a[2]-dist*np.sin(theta))])
+        a=b
+    return np.asarray(rows)
 
 def train_pilot(packed,out):
     packed=np.asarray(packed,dtype=np.int64).reshape(5,40,3)
