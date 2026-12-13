@@ -27,6 +27,7 @@ The strongest evidence to date is not a universal neural advantage. It is a comb
 | Graph-conditioned learning | Geodesic GNN beat the best prior matched-budget control on MIT-4 descriptively; not confirmed across conditions |
 | Joint subset optimization | Direct calibration search achieved 390.02 mean expansions on MIT-4, versus 498.39 for the prior geodesic GNN in the 24-candidate study |
 | NGCO | Top-4 fusion and classical gap both recovered the calibration winner of a 32-candidate pool in 4/4 site-budget conditions, 96 vs 768 A* calls |
+| Certified finite-pool selection | All 32 policy/condition runs reproduce the exhaustive calibration winner; capped fusion reduces calibration expansions 61.15–69.08% and calls 62.63–78.13% | 
 | Physical C01 trials | No newly verified own physical trials; RealSLAM pipeline exists but capture and native validation remain open |
 
 ## 2. Contents
@@ -140,6 +141,16 @@ S_selected = argmin_{S in Top_b(C)} J(S)
 
 The chosen exact tables preserve shortest-path optimality. Selection optimality is a separate question: no guarantee yet that the shortlist contains the globally best subset. The full comparator in #348 enumerates 32 sampled candidates, not all 1,820 four-element or 12,870 eight-element subsets of 16.
 
+### 4.7 Certified finite-pool combinatorial ALT
+
+For the reachable unit-cost queries in the scoped planner, every vertex on a returned shortest path is expanded, including the goal, so E(S,q) >= d(s_q,t_q)+1. One fully evaluated candidate supplies exact query costs and an incumbent U, without a deployment BFS oracle. For candidate i and incumbent index j, set threshold T=U-1 when i>j and T=U otherwise, preserving lower-index tie-breaking. With completed sum P and remaining queries R:
+
+```text
+LB = P + sum_{q in R}(d_q+1)
+```
+
+Prune only if LB>T. Cap the next query at T-P minus the sum of floors of subsequent queries. If an additional valid expansion would exceed that cap, the planner returns expansion_limit with no path or cost; the uncapped count must be at least cap+1. This yields a second valid pruning certificate. Induction over candidate order preserves the same minimum and tie winner as full evaluation of the supplied finite pool. This is not a guarantee of global optimality over all possible subsets or of net elapsed-time savings.
+
 ## 5. Algorithmic architecture
 
 ```mermaid
@@ -213,6 +224,8 @@ M2DGR-plus reference trajectory audit: 233 anomaly poses, 11,992 building poses 
 | [#346](https://github.com/panagiotagrosdouli/DynNav/pull/346) | Graph-conditioned landmarks | [Report](https://github.com/panagiotagrosdouli/DynNav/blob/e91489d3306fd37b7691b2be7cca199022194a92/contributions/01_learned_astar/docs/GRAPH_LANDMARK_BUDGET_2026-12-13.md); research chain |
 | [#347](https://github.com/panagiotagrosdouli/DynNav/pull/347) | Joint attention pooling | [Report](https://github.com/panagiotagrosdouli/DynNav/blob/e91489d3306fd37b7691b2be7cca199022194a92/contributions/01_learned_astar/docs/ATTENTION_SUBSET_BUDGET_2026-12-13.md); research chain |
 | [#348](https://github.com/panagiotagrosdouli/DynNav/pull/348) | Neural-guided combinatorial shortlist | [Report](https://github.com/panagiotagrosdouli/DynNav/blob/e91489d3306fd37b7691b2be7cca199022194a92/contributions/01_learned_astar/docs/NGCO_2026-12-13.md); research chain |
+
+The new certified-selection work is developed directly from main rather than stacked on the research chain. It reads the pinned #348 candidate report as an external replay input; it does not silently integrate the earlier stacked code.
 
 ## 8. Experiments and results
 
@@ -305,6 +318,19 @@ Gap and fusion recover the same calibration winner as full verification in 4/4 c
 
 These are standalone-policy work counts reconstructed from an audit cache; scoring, graph features, preprocessing and model overhead are not included. There is no established net speed benefit or universal selection guarantee. [NGCO raw report](https://github.com/panagiotagrosdouli/DynNav/blob/e91489d3306fd37b7691b2be7cca199022194a92/contributions/01_learned_astar/results/ngco_2026-12-13.json) · [Work analysis](https://github.com/panagiotagrosdouli/DynNav/blob/e91489d3306fd37b7691b2be7cca199022194a92/contributions/01_learned_astar/results/ngco_effects_2026-12-13.json).
 
+### 8.7 Certified finite-pool selection
+
+[Technical report](docs/CERTIFIED_COMBINATORIAL_ALT_2026-12-13.md) · [Per-candidate certificates and results](results/certified_combinatorial_alt_2026-12-13.json). Re-executed the exact same 32-candidate NGCO pools on both recorded-derived maps; each policy actually runs independently without shared search cache. Classical gap, fusion, frozen attention and random orders each use both whole-query pruning and expansion-capped pruning. All 32 policy/condition runs recover the identical exhaustive winner and objective, including deterministic ties.
+
+| Site / k | Full calls | Fusion capped calls | Full expansions | Fusion capped expansions | Work saved |
+|---|---:|---:|---:|---:|---:|
+| MIT third floor / 4 | 768 | 287 | 529774 | 205808 | 61.15% |
+| MIT third floor / 8 | 768 | 212 | 252666 | 88402 | 65.01% |
+| Orebro / 4 | 768 | 168 | 386091 | 119376 | 69.08% |
+| Orebro / 8 | 768 | 230 | 234769 | 83947 | 64.24% |
+
+Fusion is tied with classical gap in MIT-4 and Örebro-8, and requires fewer calibration expansions in MIT-8 and Örebro-4. The proof does not depend on learning or the ranking policy. In contrast with the empirical NGCO top-4 shortlist, this method resolves all candidates via evaluation or a valid certificate; the higher cost buys a stronger guarantee. It retains all 16 tables during this main-based replay. No new memory, latency, neural superiority or physical evidence is claimed.
+
 ## 9. Learning models and ablation design
 
 | Study | Model | Computed labels | Training design |
@@ -345,6 +371,8 @@ Correctness controls are not all statistically independent and must not be added
 | Joint attention | 4,800 BFS/path (960 training, 2,304 calibration, 1,536 test) |
 | NGCO | 3,072 calibration + 1,632 unique finalist test BFS/path |
 
+| Certified finite-pool selection | 3,072 full matrix + 7,043 completed policy path checks + 467 capped-prefix checks + 384 finalist checks; 61,088 cap semantics checks across 41,472 endpoint cases; 4,000 synthetic selector checks |
+
 BFS validates graph cost independently of learned scores; path endpoint, adjacency and free-cell validity are checked where specified. Equivalence tests compare implementations and are not an independent shortest-path oracle unless explicitly stated. No physical safety inference follows from these checks.
 
 ## 11. Reproduction and code map
@@ -360,6 +388,7 @@ node tests/test_fragmented_grid_planner.mjs
 node tests/test_landmark_subsets.mjs
 node tests/test_progressive_alt.mjs
 node tests/test_adaptive_storage.mjs
+node tests/test_certified_subset_selection.mjs
 ```
 
 The latest research chain is available at pinned commit `e91489d3306fd37b7691b2be7cca199022194a92`. Use a separate clone or worktree at that commit, rather than overwriting local work. Run the following **from the C01 directory of that checkout**, not from main unless integration is complete:
@@ -374,6 +403,12 @@ node experiments/eval_ngco.mjs /path/mit.log /path/orebro.log \
   results/attention_subset_budget_2026-12-13.json
 
 node experiments/audit_ngco.mjs results/ngco_2026-12-13.json
+```
+
+Certified replay from main-based checkout containing this change (use the pinned #348 NGCO JSON, not an arbitrary updated report):
+
+```bash
+node experiments/eval_certified_combinatorial_alt.mjs /path/mit.log /path/orebro.log /path/ngco_2026-12-13.json
 ```
 
 Full source replay requires the exact pinned, permitted raw source files; scripts check Git blob hashes. See individual study reports for each command. Native execution of the latest chain and full CI is still a gate, not implied by these instructions.
@@ -435,7 +470,8 @@ The candidate contribution is the scoped combination and evaluation of learned g
 
 ### Priority B — scientific advancement
 
-- [ ] Certified combinatorial ALT: derive a valid lower bound on calibration objective before pruning; benchmark against full enumeration or exact sampled-pool verification. Do not presume expansion monotonicity/submodularity.
+- [x] Certified finite-pool ALT: implement exact query floors and expansion-capped pruning; compare with exhaustive sampled-pool verification on exposed maps.
+- [ ] Extend certification to larger or globally enumerated subset spaces, stronger valid bounds, independent sites and native cost accounting. Do not presume expansion monotonicity/submodularity.
 - [ ] Adaptive verification budgets and learned marginal utility; compare strong cheap gap and direct calibration baselines under matched total compute.
 - [ ] Reproduce AAC, CDH, official Neural A* and relevant 2024–2026 methods under documented matched contracts; separate approximate and exact search.
 - [ ] Full CNN / Transformer or full-grid GNN only when tied to a specific testable hypothesis; avoid architecture-count claims.
