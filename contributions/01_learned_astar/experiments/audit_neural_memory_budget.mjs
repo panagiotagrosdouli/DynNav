@@ -1,0 +1,5 @@
+import fs from 'node:fs';
+const report=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+let seed=20261213;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+const effects=[];for(const s of report.sites){const groups=[...new Set(s.rows.map(q=>q.t))].map(t=>s.rows.filter(q=>q.t===t));const draws=Array.from({length:10000},()=>groups.map(()=>Math.floor(rand()*groups.length)));for(const k of [4,8])for(const base of ["fps","gap","search"]){const sums=groups.map(g=>g.reduce(([a,b],q)=>[a+q.expanded["neural"+k],b+q.expanded[base+k]],[0,0]));const totals=sums.reduce(([a,b],[x,y])=>[a+x,b+y],[0,0]);const bs=draws.map(draw=>{let a=0,b=0;for(const j of draw){a+=sums[j][0];b+=sums[j][1];}return 100*(1-a/b)}).sort((a,b)=>a-b);effects.push({site:s.site,k,baseline:base,saving_pct:100*(1-totals[0]/totals[1]),ci95:[bs[249],bs[9749]],goalClusters:groups.length});}}
+console.log(JSON.stringify({seed:20261213,resamples:10000,effects,limitations:'Exploratory within-site intervals, not independent-site inference; no multiple comparison correction.'},null,2));

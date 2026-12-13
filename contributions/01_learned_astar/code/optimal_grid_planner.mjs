@@ -1,5 +1,5 @@
 
-function createPlanner(width,height,cells,{landmarkCount=16,landmarkStorage='int32'}={}){
+function createPlanner(width,height,cells,{landmarkCount=16,landmarkStorage='int32',landmarkCells=null}={}){
  if(!['int32','adaptive'].includes(landmarkStorage))throw Error('invalid landmark storage');
  if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||width*height>2147483646||cells.length!==width*height||!Number.isInteger(landmarkCount)||landmarkCount<0||landmarkCount>16)throw Error('invalid grid or landmark count');
  if(Array.from(cells).some(v=>v!==0&&v!==1))throw Error('grid cells must be 0/1');
@@ -14,13 +14,16 @@ function createPlanner(width,height,cells,{landmarkCount=16,landmarkStorage='int
   for(let i=0;i<q.length;i++)for(let v of nb(q[i]))if(!seen[v]){seen[v]=1;q.push(v);}
   if(q.length>largest.length)largest=q;
  }
+ if(landmarkCells!==null){const component=new Set(largest);if(!Array.isArray(landmarkCells)||landmarkCells.length>16||new Set(landmarkCells).size!==landmarkCells.length||landmarkCells.some(u=>!component.has(u)))throw Error('invalid explicit landmarks');landmarkCells=[...landmarkCells];}
  let ds=[],ids=[],nearest=new Int32Array(n).fill(2147483647);
  let candidate=largest.length?largest.reduce((a,b)=>Math.min(a,b)):-1;
- for(let k=0;k<Math.min(landmarkCount,largest.length);k++){
+ for(let k=0;k<(landmarkCells===null?Math.min(landmarkCount,largest.length):landmarkCells.length);k++){
+  if(landmarkCells!==null)candidate=landmarkCells[k];
   ids.push(candidate);const d=bfs(candidate).d;
   // Lossless signed storage: -1 is unreachable, so no change to consumers.
   let maxDistance=0;for(const u of largest)maxDistance=Math.max(maxDistance,d[u]);
   ds.push(landmarkStorage==='adaptive'&&maxDistance<=127?Int8Array.from(d):landmarkStorage==='adaptive'&&maxDistance<=32767?Int16Array.from(d):d);let max=-1,next=-1;
+  if(landmarkCells!==null)continue;
   for(let u of largest){nearest[u]=Math.min(nearest[u],d[u]);if(nearest[u]>max||(nearest[u]===max&&u<next)){max=nearest[u];next=u;}}candidate=next;
  }
  const man=(u,t)=>Math.abs(u%width-t%width)+Math.abs(Math.floor(u/width)-Math.floor(t/width));
