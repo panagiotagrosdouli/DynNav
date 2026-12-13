@@ -7,7 +7,12 @@ function createPlanner(width,height,cells,{landmarkCount=16}={}){
  function nb(u){let x=u%width;return [x?u-1:-1,x<width-1?u+1:-1,u>=width?u-width:-1,u+width<n?u+width:-1].filter(v=>v>=0&&g[v]);}
  function bfs(s){let d=new Int32Array(n).fill(-1),q=[s];d[s]=0;for(let i=0;i<q.length;i++)for(let v of nb(q[i]))if(d[v]<0){d[v]=d[q[i]]+1;q.push(v);}return {d,q};}
  let seen=new Uint8Array(n),largest=[];
- for(let u of free)if(!seen[u]){let q=bfs(u).q;for(let v of q)seen[v]=1;if(q.length>largest.length)largest=q;}
+ // Discover components with a shared visited array; avoid an n-cell distance allocation per component.
+ for(let u of free)if(!seen[u]){
+  const q=[u];seen[u]=1;
+  for(let i=0;i<q.length;i++)for(let v of nb(q[i]))if(!seen[v]){seen[v]=1;q.push(v);}
+  if(q.length>largest.length)largest=q;
+ }
  let ds=[],ids=[],nearest=new Int32Array(n).fill(2147483647);
  let candidate=largest.length?largest.reduce((a,b)=>Math.min(a,b)):-1;
  for(let k=0;k<Math.min(landmarkCount,largest.length);k++){
