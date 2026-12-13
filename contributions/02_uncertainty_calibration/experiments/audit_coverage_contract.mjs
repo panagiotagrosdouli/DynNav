@@ -1,6 +1,6 @@
 // C02.6: exact finite combinatorial controls, not robotic data.
 function auditCoverageContract(){
- const levels=[90,95,99], assert=(ok,msg)=>{if(!ok)throw Error(msg);};
+ const levels=[50,60,75,90,95,99], assert=(ok,msg)=>{if(!ok)throw Error(msg);};
  const k=(n,q)=>Math.floor(((n+1)*q+99)/100);
  const quant=(a,q)=>{const j=k(a.length,q);return j>a.length?Infinity:[...a].sort((x,y)=>x-y)[j-1];};
  let rankChecks=0,distinctChecks=0,groupChecks=0,selectionChecks=0;
