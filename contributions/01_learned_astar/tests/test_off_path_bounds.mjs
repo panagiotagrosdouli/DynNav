@@ -19,4 +19,9 @@ function testOffPath(){
  }
  return {checks,strict,winners};
 }
-console.log(JSON.stringify(testOffPath()));
+function detourAudit(){
+ const w=7,h=7,g=Array.from({length:w*h},(_,i)=>+(i%w!==3||Math.floor(i/w)===6)),p=createPlanner(w,h,g,{landmarkCount:8}),cal=[{s:8,t:12}],b=makeCombinedBounds(w,h,g,p.landmarkIds,cal);
+ let strict=0;for(let m=0;m<256;m++){const r=p.plan(8,12,{mode:'euclidean',landmarkIndices:indices(m)}),x=b.lowerBound(m,0),y=b.original.lowerBound(m,0);if(x<y||x>r.expanded)throw Error('detour bound invalid');if(x>y)strict++;}
+ if(!strict)throw Error('detour fixture failed to exercise strict improvement');return {checks:256,strict};
+}
+console.log(JSON.stringify({standard:testOffPath(),detour:detourAudit()}));

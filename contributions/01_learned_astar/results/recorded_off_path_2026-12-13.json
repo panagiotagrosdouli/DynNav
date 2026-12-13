@@ -5797,6 +5797,10 @@
   "synthetic": {
     "checks": 15360,
     "strict": 0,
-    "winners": 40
+    "winners": 40,
+    "detour": {
+      "checks": 256,
+      "strict": 64
+    }
   }
 }

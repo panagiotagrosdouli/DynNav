@@ -658,3 +658,5 @@ Recorded certification result: 2/4 conditions complete at or below 1.2M expansio
 ## Off-shortest-path mandatory expansion bound — 2026-12-13
 
 Optional stronger bound based on mandatory expansions outside all shortest paths, combined with original bound. 15360 synthetic bound checks (0 strict improvements), 40 exact winner comparisons; recorded k=8 warm-start curves to 3M expansions and 1,536 BFS-validated method/condition routes, including previous certified k=4 masks. [Proof and protocol](docs/OFF_PATH_BOUNDS_2026-12-13.md), [implementation](code/off_path_bounds.mjs), [replay](experiments/eval_recorded_off_path.mjs), [results](results/recorded_off_path_2026-12-13.json). No native timing/RSS, independent-site, physical or green CI claim.
+
+Recorded update: MIT ALT-8 now fully certified, objective 4,519, at 2,132,954 new expansions; Örebro ALT-8 incomplete [4,018,4,861] at 3M. Total complete certificates 3/4. All 1,536 held-out method/condition routes valid; MIT ALT-8 calibration optimum worsens held-out expansions vs prior finite pool. Targeted detour regression 64/256 strict bound increases. No causal speedup attribution without equal-start ablation.
