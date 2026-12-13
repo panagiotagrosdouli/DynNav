@@ -62,6 +62,8 @@ jobs:
         run: node contributions/01_learned_astar/tests/test_cardinality_bound.mjs > results/c01_full_audit/cardinality_bound.json
       - name: Verify lossless certified bound storage and cache contracts
         run: node contributions/01_learned_astar/tests/test_bound_storage.mjs > results/c01_full_audit/bound_storage.json
+      - name: Verify native bound-storage benchmark digest equivalence
+        run: node contributions/01_learned_astar/experiments/benchmark_bound_storage_native.mjs 1 > results/c01_full_audit/native_bound_storage_smoke.json
       - name: Install actual PyTorch and research dependencies
         run: |
           python -m pip install -e ".[dev]"
