@@ -380,6 +380,50 @@ python contributions/02_uncertainty_calibration/experiments/eval_mrclam_neural_r
 
 Completion requires actual full native execution and reproducibility, independent sessions, prespecified empirical targets and justified statistical uncertainty, integration and timing validation, physical evidence where required, and successful CI. A failing scientific result remains a valid result, not a passed acceptance gate. Do not select or tune methods against final held-out data merely to reach the target.
 
+### 8.12 C02.1–C02.6 — full chronological delayed-feedback replay
+
+The full Dataset1 core re-read and SHA-1 verified all 10 pinned source blobs (925,919 parsed rows; 7,351 one-second and 2,428 three-second windows). Fixed max-group calibration, rolling fixed-residual calibration and selective rolling calibration were compared on the same recorded windows at 90/95/99% and simulated feedback delays 0/5/30 s. The rolling history includes only labels with endpoint + delay <= decision time; min/max history 32/128. Selective issuance additionally requires command age <= 50 ms and finite radius <= 0.10/0.25 m at 1/3 s. These caps and age limit are exploratory design choices, not validated physical clearance requirements. Fixed and rolling use no issuance cap. Seven software controls passed, including finite-quantile boundary, future label mutation, cold start, stale command gate and radius cap. This core is not the previous learned scale selective policy.
+
+Nominal 95%, delay 5 s:
+
+| Horizon | Policy | Pooled coverage | Worst robot | Issued / eligible | Mean radius (cm) |
+|---|---|---:|---:|---:|---:|
+| 1 s | Fixed max-group | 95.80% | 94.49% | 7351/7351 | 6.809 |
+| 1 s | Rolling | 95.16% | 94.68% | 7351/7351 | 6.575 |
+| 1 s | Selective | 95.07% | 94.53% | 7140/7351 | 6.569 |
+| 3 s | Fixed max-group | 95.43% | 91.94% | 2428/2428 | 20.085 |
+| 3 s | Rolling | 95.43% | 95.11% | 2428/2428 | 19.967 |
+| 3 s | Selective | 95.38% | 94.98% | 2250/2428 | 19.964 |
+
+At 30 s rolling worst-robot coverage at 3 s falls to 94.68%. Selective coverage is conditional on issuance; covered/all is separately retained. The rolling policy is a delayed rolling quantile, not a proof of online distribution-free validity. Window extraction still uses an oracle initial pose and retrospective endpoint availability. Source duplicate and gap counts are recorded; official archive identity and independent clock verification remain open.
+
+[Executed core](experiments/c02_full_delayed_replay.mjs) · [Full per-fold results](results/c02_full_delayed_replay_2026-12-13.json) · [Native Node entrypoint](experiments/replay_c02_full_delayed.mjs). Isolated JavaScript core executed; native Node CLI parity remains unexecuted.
+
+### 8.13 C02.8 — prospective frozen-policy holdout on mirror Dataset2/3
+
+[Protocol](results/c02_external_session_protocol_2026-12-13.json) was committed at 9829a167ca320fcf616f512f499607b9b7de1354 before reading these source contents. Two third-party mirrors have matching tree blob IDs and sizes for all 20 files; primary mirror bytes were re-read and SHA-1 checked 20/20. Dataset2: 1,134,998 source rows, 9,130/3,039 eligible 1/3 s windows. Dataset3: 1,253,088 rows, 8,403/2,806 windows. Total additional 23,378 eligible horizon-windows; horizons overlap and sessions are not independent sites. All 180 future-residual mutation checks passed; no retrieval/processing errors. All three methods, levels and feedback delays were retained. No retuning between sessions. Frozen radii come from same-robot-ID Dataset1 fold; rolling history resets per stream.
+
+At nominal 95%, 5 s simulated delay, frozen fixed coverage overall / worst robot: Dataset2 1 s 97.82/97.33%, 3 s 97.40/95.77%; Dataset3 1 s 98.32/97.20%, 3 s 98.18/96.73%. All four fixed descriptive targets passed. Rolling and selective failed at least one robot in every session/horizon condition. The selective issuance target >=90% per robot is a proposed engineering screen recorded before replay, not an accepted safety requirement.
+
+[Dataset2 full results](results/c02_external_dataset2_2026-12-13.json) · [Dataset3 full results](results/c02_external_dataset3_2026-12-13.json) · [Local replay and parity CLI](experiments/replay_c02_external.mjs). Source: [official MR.CLAM](https://asrl.utias.utoronto.ca/datasets/mrclam/); matching mirror IDs do not prove official archive equality or licensing. The default-branch exact-term search did not identify previous Dataset2/3 references, but cannot prove they were never inspected. These are additional recorded sessions at the same original site; no independent lab/platform or live actuation claim.
+
+C02.6: the conditional split-conformal propositions in section 4.2a still require justified exchangeability. Two external sessions are not enough to validate the proposed session-max contract: finite 95%/99% session calibration requires at least 19/99 suitable calibration sessions respectively, disjoint from training and final testing. Do not construct binomial intervals from dependent windows or count repeated policy outputs as observations. The new results are descriptive and not population-level guarantees.
+
+### 8.14 C02.7, C02.9 and C02.10 — native execution gates and candidate interface
+
+[Full native audit](experiments/audit_mrclam_full.py) checks ten folds, 48 model/policy/horizon/level summaries, checkpoints, 24 aggregate classical comparisons and exact report repeat; the classical per-fold reference is still absent. A [full replay workflow](../../.github/workflows/c02-full-native-validation.yml) now requests two full CPU PyTorch runs and captures process training wall time and peak RSS. Local Python still cannot resolve raw.githubusercontent.com or api.github.com; no full native neural report or new green CI claim.
+
+An experimental [C02–C03 candidate gate](../03_belief_risk_planning/code/c02_route_gate.py) calls C03's existing risk_tradeoff_analyzer. It rejects missing, stale, future, mismatched-horizon, invalid or over-cap radii and invalid candidate risk scores; no radius is substituted for abstention. Candidate selection requires supplied minimum clearance >= footprint + radius; this scalar screen is not a continuous-trajectory or physical safety certificate. Risk scores remain separate from radial error; HOLD is a software output, not a verified stop actuator. Twelve local Python software tests passed against an exact Git-blob-matched copy of the C03 analyzer. In 2,000 synthetic two-candidate calls (100 warmup), p50/p95/p99 latency 0.024527/0.052810/0.147641 ms, max 0.634751 ms; whole-process peak RSS 97,164 KiB on Linux x86_64/Python 3.13.5. This includes neither neural inference, planning search, sensor IO nor ROS2. [Measured artifact](results/c02_c03_route_gate_2026-12-13.json) · [Tests and benchmark](../03_belief_risk_planning/code/test_c02_route_gate.py). Physical and end-to-end gates remain open.
+
+Reproduce with local exact mirror checkouts and fresh output files:
+
+```bash
+node contributions/02_uncertainty_calibration/experiments/replay_c02_full_delayed.mjs /path/to/UTIAS-practice /tmp/c02-delayed.json
+node contributions/02_uncertainty_calibration/experiments/replay_c02_external.mjs /path/to/EKF_in_MRCLAM 2 /tmp/c02-dataset2.json
+node contributions/02_uncertainty_calibration/experiments/replay_c02_external.mjs /path/to/EKF_in_MRCLAM 3 /tmp/c02-dataset3.json
+python contributions/03_belief_risk_planning/code/test_c02_route_gate.py
+```
+
 ## 9. Learning models and ablation design
 
 - Historical scalar global scale and quantile-bin calibrators are not equivalent to the recorded-data radial forecasting model.
@@ -461,9 +505,9 @@ Six methodological stages have partial or exploratory recorded-data evidence (in
 | C02.5 data-quality / timestamp validation | Partial / exploratory | Official archive identity and clocks, independent sessions, controlled dropout and offset sensitivity |
 | C02.6 mathematical coverage guarantees | Partial — proofs and exact controls | Verify exchangeability/sampling assumptions or justify a dependence-aware alternative; confirm on untouched sessions |
 | C02.7 native neural training | Partial — two-horizon CPU pilot and matched 2/2/1 robust-group comparison | Full 9,779-window raw-source native replay and independent session validation |
-| C02.8 independent generalization | Open | Untouched sessions and sites with frozen protocol |
-| C02.9 C02–C03 integration | Open | Explicit abstention/fallback contract, paired planner evaluation |
-| C02.10 native latency and RAM | Open | Native replay, reproducibility, end-to-end timing and memory |
+| C02.8 independent generalization | Partial — two frozen-policy external mirror sessions | Verify official archive identity, independent sites, sufficient independent sessions and native neural generalization |
+| C02.9 C02–C03 integration | Partial — candidate gate, 12 native software tests | Paired real-map/trajectory evaluation and validated stop/fallback in ROS2 |
+| C02.10 native latency and RAM | Partial — candidate gate measured locally | Full trained neural inference, search, ROS2 end-to-end timing and robot hardware memory |
 
 Additional publication gates: reproducible CI, source reuse terms, prior-art audit, justified statistical intervals, independent confirmation and physical commissioning. The immediate next step is completing C02.7 full native raw-source training with matched baselines and robust-group ablation before C02.8 independent generalization; independent source/clock verification and scope-matched validation of the C02.6 contract remain open in parallel. Do not tune Dataset9 until it appears successful.
 
