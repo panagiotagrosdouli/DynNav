@@ -1,6 +1,6 @@
 import {createPlanner} from '../code/optimal_grid_planner.mjs';
 import {makeGridBranchBounds,selectGlobal,indices,popcount,choose} from '../code/global_certified_landmarks.mjs';
-import {landmarkInputs,classicalOrders,fitRanker,learnedOrders} from '../code/learned_global_order.mjs';
+import {rng,mean,landmarkInputs,classicalOrders,fitRanker,learnedOrders} from '../code/learned_global_order.mjs';
 import {pathToFileURL} from 'node:url';
 function runStudy(createPlanner,makeGridBranchBounds,selectGlobal,indices,popcount,choose,{small=false}={}){
  function fixture(seed,n,k){

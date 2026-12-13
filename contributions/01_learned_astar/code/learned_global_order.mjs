@@ -59,4 +59,4 @@ function rankPredict(model,x){
 
 function learnedOrders(X,models){return {linear:orderBy(X.map(x=>rankPredict(models.linear,x))),mlp:orderBy(X.map(x=>mean(models.mlp.map(m=>rankPredict(m,x)))))};}
 
-export {landmarkInputs,classicalOrders,fitRanker,rankPredict,learnedOrders};
+export {rng,mean,landmarkInputs,classicalOrders,fitRanker,rankPredict,learnedOrders};

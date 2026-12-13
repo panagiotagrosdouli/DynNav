@@ -26,4 +26,4 @@ Results concern A* expansions only; preprocessing (BFS and subset-zeta) and infe
 node contributions/01_learned_astar/experiments/eval_learned_global_order.mjs
 node contributions/01_learned_astar/tests/test_learned_global_order.mjs
 ```
-The report was computed by executing the same study function and pinned planner/selector in an isolated JS runtime. Native Node CLI/CI are still pending. The smoke study was executed once in that runtime; the native test additionally checks deterministic repeated execution. Do not equate these results with green GitHub checks.
+The report was computed by executing the same study function and pinned planner/selector in an isolated JS runtime. Native Node CLI/CI are still pending. The smoke regression, including deterministic repeated execution and invalid prediction input rejection, also passed in the isolated runtime with equivalent assertion functions. Do not equate these results with green GitHub checks.
