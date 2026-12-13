@@ -1,5 +1,6 @@
 
-function createPlanner(width,height,cells,{landmarkCount=16}={}){
+function createPlanner(width,height,cells,{landmarkCount=16,landmarkStorage='int32'}={}){
+ if(!['int32','adaptive'].includes(landmarkStorage))throw Error('invalid landmark storage');
  if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||width*height>2147483646||cells.length!==width*height||!Number.isInteger(landmarkCount)||landmarkCount<0||landmarkCount>16)throw Error('invalid grid or landmark count');
  if(Array.from(cells).some(v=>v!==0&&v!==1))throw Error('grid cells must be 0/1');
  const n=width*height,g=Uint8Array.from(cells),free=[];
@@ -16,7 +17,10 @@ function createPlanner(width,height,cells,{landmarkCount=16}={}){
  let ds=[],ids=[],nearest=new Int32Array(n).fill(2147483647);
  let candidate=largest.length?largest.reduce((a,b)=>Math.min(a,b)):-1;
  for(let k=0;k<Math.min(landmarkCount,largest.length);k++){
-  ids.push(candidate);const d=bfs(candidate).d;ds.push(d);let max=-1,next=-1;
+  ids.push(candidate);const d=bfs(candidate).d;
+  // Lossless signed storage: -1 is unreachable, so no change to consumers.
+  let maxDistance=0;for(const u of largest)maxDistance=Math.max(maxDistance,d[u]);
+  ds.push(landmarkStorage==='adaptive'&&maxDistance<=127?Int8Array.from(d):landmarkStorage==='adaptive'&&maxDistance<=32767?Int16Array.from(d):d);let max=-1,next=-1;
   for(let u of largest){nearest[u]=Math.min(nearest[u],d[u]);if(nearest[u]>max||(nearest[u]===max&&u<next)){max=nearest[u];next=u;}}candidate=next;
  }
  const man=(u,t)=>Math.abs(u%width-t%width)+Math.abs(Math.floor(u/width)-Math.floor(t/width));
@@ -86,7 +90,7 @@ function createPlanner(width,height,cells,{landmarkCount=16}={}){
   }
   return result('unreachable',null,[]);
  }
- return {plan,planProgressive,heuristic,landmarkFeatures,landmarkIds:[...ids],metadata:{width,height,freeCells:free.length,landmarks:ids.length,landmarkBytes:ds.reduce((s,d)=>s+d.byteLength,0)}};
+ return {plan,planProgressive,heuristic,landmarkFeatures,landmarkIds:[...ids],metadata:{width,height,freeCells:free.length,landmarks:ids.length,landmarkBytes:ds.reduce((s,d)=>s+d.byteLength,0),...(landmarkStorage==='adaptive'?{landmarkStorage,landmarkWidths:ds.map(d=>d.BYTES_PER_ELEMENT)}:{})}};
 }
 
 export {createPlanner};
