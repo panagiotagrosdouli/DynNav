@@ -18,6 +18,10 @@ The new createBudgetedCertifiedPlanner wrapper constructs the lossless adaptive 
 | 283 | 283 | 274 | 1 |
 | 795 | 777 | 768 | 3 |
 
+## Interpretation
+
+Across separate grid cases, minimum-cap mode retains 657 logical typed bytes; moderate 5,985; roomy 13,647 (sum of per-case peaks 14,737). All three produce identical 498,353 A* expansions and 25,586 calls. These cases are considerably more expensive than the previous synthetic cohort; cross-cohort work is not a controlled comparison. The cap saves bound payload, not A* work or measured time. Controlled three-query case: 27-byte cap admits no promotion, 283 admits one and reaches exactly 283 peak, 795 admits all three (777 peak). With 283 cap, 1,316 promotion requests are denied; this count is retry events, not distinct tables. The API returns independent copies of selected indices for planning, so caller mutation of the result metadata cannot alter subsequent route selection; regression tested. No end-to-end native runtime/RSS, hardware-trained policy, independent LiDAR or physical evidence.
+
 ## Reproduction
 ```sh
 node contributions/01_learned_astar/experiments/eval_budgeted_certified_planner.mjs
