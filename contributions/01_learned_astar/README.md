@@ -629,3 +629,8 @@ Native component study with 20 generated conditions, 12 training and 8 held-out,
 ## Online exact storage adaptation — 2026-12-13
 
 Optional online sparse-to-dense promotion based on observed cache-miss scan work and per-query typed-payload cap (including logical transition overlap). Constant floor and exact mask arithmetic preserved; original default unchanged. 412416 grid bound comparisons, 86400 controlled stream comparisons, 60 winner and 180 budget checks; all selector results identical to dense32. See [protocol](docs/ONLINE_STORAGE_2026-12-13.md), [implementation](code/global_certified_landmarks.mjs), [experiment](experiments/eval_online_storage.mjs), [results](results/online_storage_synthetic_2026-12-13.json), [test](tests/test_online_storage.mjs). No learned coefficients used online, no global RSS cap, native timing, real LiDAR, physical or green CI claim.
+
+
+## Shared-budget certified planner — 2026-12-13
+
+Optional aggregate typed payload cap across query tables, accounting for promotion overlap, plus integrated adaptive landmark planner, exact calibration subset selection and full-ALT fallback on incomplete certification. 1246248 bound comparisons, 36 exact winner checks, 108 budget checks and 540 independent BFS route audits on generated grids. See [protocol](docs/BUDGETED_CERTIFIED_PLANNER_2026-12-13.md), [wrapper](code/budgeted_certified_planner.mjs), [experiment](experiments/eval_budgeted_certified_planner.mjs), [results](results/budgeted_certified_planner_synthetic_2026-12-13.json), [test](tests/test_budgeted_certified_planner.mjs). No learned policy integrated, no global RSS cap, native timing, real LiDAR, physical or green CI claim.
