@@ -50,7 +50,43 @@ function createPlanner(width,height,cells,{landmarkCount=16}={}){
  }
  return {status:'unreachable',cost:null,path:[],expanded,calls};
  }
- return {plan,heuristic,landmarkFeatures,landmarkIds:[...ids],metadata:{width,height,freeCells:free.length,landmarks:ids.length,landmarkBytes:ds.reduce((s,d)=>s+d.byteLength,0)}};
+ // Exact full-ALT order with delayed landmark evaluation and optional triangle certificate.
+ function planProgressive(s,t,{order=ids.map((_,i)=>i),initial=order.length,batch=4,certify=false,trace=false}={}){
+  if(!Array.isArray(order)||order.length!==ds.length||new Set(order).size!==ds.length||order.some(i=>!Number.isInteger(i)||i<0||i>=ds.length)||!Number.isInteger(initial)||initial<0||initial>ds.length||!Number.isInteger(batch)||batch<1)throw Error('invalid progressive options');
+  order=[...order];
+  let terms=0,pushes=0,pops=0,requeues=0,certificates=0,expanded=0,serial=0;
+  const expansionOrder=[];
+  const result=(status,cost,path)=>({status,cost,path,expanded,terms,pushes,pops,requeues,certificates,...(trace?{expansionOrder}:{})});
+  if(!Number.isInteger(s)||!Number.isInteger(t)||s<0||s>=n||t<0||t>=n||!g[s]||!g[t])return result('invalid_endpoint',null,[]);
+  const d=new Int32Array(n).fill(2147483647),closed=new Uint8Array(n),parent=new Int32Array(n).fill(-1),heap=[];
+  const less=(a,b)=>a.f<b.f||(a.f===b.f&&(a.sec<b.sec||(a.sec===b.sec&&a.id<b.id)));
+  function push(v){pushes++;let i=heap.length;heap.push(v);while(i){let j=(i-1)>>1;if(!less(v,heap[j]))break;heap[i]=heap[j];i=j;}heap[i]=v;}
+  function pop(){pops++;let r=heap[0],v=heap.pop();if(heap.length){let i=0;while(2*i+1<heap.length){let j=2*i+1;if(j+1<heap.length&&less(heap[j+1],heap[j]))j++;if(!less(heap[j],v))break;heap[i]=heap[j];i=j;}heap[i]=v;}return r;}
+  function refine(e,limit){
+   if(certify&&e.u===t&&!e.done){e.done=true;certificates++;}
+   while(!e.done&&e.next<limit){
+    const l=ds[order[e.next++]],a=l[e.u],b=l[t];terms++;
+    if(a>=0&&b>=0){e.h=Math.max(e.h,Math.abs(a-b));if(certify)e.upper=Math.min(e.upper,a+b);}
+    if(certify&&e.h===e.upper){e.done=true;certificates++;}
+   }
+   if(e.next===order.length)e.done=true;
+   e.f=e.c+e.h;e.sec=e.h+e.tertiary;
+  }
+  function offer(u,c){const e={u,c,id:serial++,h:man(u,t),upper:Infinity,next:0,done:false,tertiary:.25*Math.hypot(u%width-t%width,Math.floor(u/width)-Math.floor(t/width))/Math.hypot(width,height)};refine(e,initial);push(e);}
+  d[s]=0;offer(s,0);
+  while(heap.length){
+   const e=pop(),{u,c}=e;if(closed[u]||d[u]!==c)continue;
+   const before=e.h;
+   while(!e.done&&e.h===before)refine(e,Math.min(order.length,e.next+batch));
+   if(e.h!==before){push(e);requeues++;continue;}
+   if(!e.done)throw Error('incomplete bound');
+   closed[u]=1;expanded++;if(trace)expansionOrder.push(u);
+   if(u===t){const path=[u];while(path.at(-1)!==s){const q=parent[path.at(-1)];if(q<0||path.length>n)throw Error('parent chain');path.push(q);}path.reverse();return result('found',c,path);}
+   for(const v of nb(u))if(!closed[v]&&c+1<d[v]){d[v]=c+1;parent[v]=u;offer(v,c+1);}
+  }
+  return result('unreachable',null,[]);
+ }
+ return {plan,planProgressive,heuristic,landmarkFeatures,landmarkIds:[...ids],metadata:{width,height,freeCells:free.length,landmarks:ids.length,landmarkBytes:ds.reduce((s,d)=>s+d.byteLength,0)}};
 }
 
 export {createPlanner};
