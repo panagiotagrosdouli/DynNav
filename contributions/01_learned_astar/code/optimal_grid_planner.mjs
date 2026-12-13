@@ -29,7 +29,7 @@ function createPlanner(width,height,cells,{landmarkCount=16,landmarkStorage='int
  function features(u,t,c,h){let x=u%width,y=Math.floor(u/width),dx=t%width-x,dy=Math.floor(t/width)-y,degree=nb(u).length,occ=0,count=0;
  for(let Y=Math.max(0,y-1);Y<=Math.min(height-1,y+1);Y++)for(let X=Math.max(0,x-1);X<=Math.min(width-1,x+1);X++){count++;occ+=1-g[Y*width+X];}
  return [dx/100,dy/100,Math.hypot(dx,dy)/100,(Math.abs(dx)+Math.abs(dy))/100,Math.max(Math.abs(dx),Math.abs(dy))/100,degree/4,(4-degree)/4,occ/count,+(occ>0),h/100,c/100,(h-man(u,t))/100];}
- function startPlan(s,t,{mode='classic',predict=null,landmarkIndices=null}={}){
+ function startPlan(s,t,{mode='classic',predict=null,landmarkIndices=null,checkpoint=null}={}){
  if(landmarkIndices!==null&&(!Array.isArray(landmarkIndices)||new Set(landmarkIndices).size!==landmarkIndices.length||landmarkIndices.some(i=>!Number.isInteger(i)||i<0||i>=ds.length)))throw Error('invalid landmark subset');
  const active=landmarkIndices===null?null:[...landmarkIndices];
  if(!['classic','euclidean','lazy','eager'].includes(mode))throw Error('unknown mode');
@@ -48,6 +48,14 @@ function createPlanner(width,height,cells,{landmarkCount=16,landmarkStorage='int
  let best=0;if(b.entries.length>1){for(let j=0;j<b.entries.length;j++){let e=b.entries[j];if(e.score===null)e.score=score(e.u,e.c,b.sec);let z=b.entries[best];if(e.score<z.score||(e.score===z.score&&e.id<z.id))best=j;}}
  let e=b.entries.splice(best,1)[0];if(!b.entries.length){pop();groups.delete(b.key);}return e;}return null;}
  d[s]=0;offer(s,0);let pending=null,finished=null,lastLimit=0;
+ function exportState(){if(!['classic','euclidean'].includes(mode))throw Error('checkpoint mode unsupported');return JSON.parse(JSON.stringify({version:1,s,t,mode,active,d:Array.from(d),closed:Array.from(closed),parent:Array.from(parent),heap,pending,finished,serial,expanded,calls,lastLimit:lastLimit===Infinity?null:lastLimit}));}
+ if(checkpoint!==null){
+  const c=checkpoint,integer=(v,min,max)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
+  if(!['classic','euclidean'].includes(mode)||c.version!==1||c.s!==s||c.t!==t||c.mode!==mode||JSON.stringify(c.active)!==JSON.stringify(active)||![c.d,c.closed,c.parent].every(v=>Array.isArray(v)&&v.length===n)||!c.d.every(v=>integer(v,0,2147483647))||!c.closed.every(v=>v===0||v===1)||!c.parent.every(v=>integer(v,-1,n-1))||!integer(c.expanded,0,n)||c.closed.reduce((x,y)=>x+y,0)!==c.expanded||!integer(c.serial,1,Number.MAX_SAFE_INTEGER)||c.calls!==0||!(c.lastLimit===null||integer(c.lastLimit,c.expanded,Number.MAX_SAFE_INTEGER))||!Array.isArray(c.heap))throw Error('invalid A-star checkpoint');
+  const entry=e=>e&&integer(e.u,0,n-1)&&g[e.u]&&integer(e.c,0,n)&&integer(e.id,0,c.serial-1)&&e.f===e.c+heuristic(e.u,t,active)&&e.sec===(mode==='classic'?heuristic(e.u,t,active):heuristic(e.u,t,active)+.25*Math.hypot(e.u%width-t%width,Math.floor(e.u/width)-Math.floor(t/width))/Math.hypot(width,height));
+  if(!c.heap.every(entry)||c.heap.some((e,i)=>i&&less(e,c.heap[(i-1)>>1]))||c.pending!==null&&!entry(c.pending)||c.finished!==null)throw Error('invalid active A-star checkpoint');
+  d.set(c.d);closed.set(c.closed);parent.set(c.parent);heap.splice(0,heap.length);for(const e of c.heap)heap.push({...e});pending=c.pending?{...c.pending}:null;serial=c.serial;expanded=c.expanded;calls=c.calls;lastLimit=c.lastLimit===null?Infinity:c.lastLimit;
+ }
  function advance(expansionLimit=Infinity){
  if(expansionLimit!==Infinity&&(!Number.isSafeInteger(expansionLimit)||expansionLimit<lastLimit))throw Error('invalid expansion limit');lastLimit=expansionLimit;
  if(finished)return {...finished,path:[...finished.path]};
@@ -59,7 +67,7 @@ function createPlanner(width,height,cells,{landmarkCount=16,landmarkStorage='int
  }
  finished={status:'unreachable',cost:null,path:[],expanded,calls};return {...finished,path:[]};
  }
- return {advance};
+ return {advance,exportState};
  }
  function plan(s,t,{expansionLimit=Infinity,...options}={}){if(expansionLimit!==Infinity&&(!Number.isSafeInteger(expansionLimit)||expansionLimit<0))throw Error('invalid expansion limit');return startPlan(s,t,options).advance(expansionLimit);}
  // Exact full-ALT order with delayed landmark evaluation and optional triangle certificate.
