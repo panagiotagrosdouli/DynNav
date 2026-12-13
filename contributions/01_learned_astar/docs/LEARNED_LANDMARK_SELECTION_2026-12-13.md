@@ -31,3 +31,12 @@ node tests/test_landmark_subsets.mjs
 ```
 
 Source identities: YoloPopo/SLAM-Scan-Matching @ 5a09426d33afbf64db3a18c85d98af24d18ae11c DataSet/intel.json blob 3017aff0d227860e611cff1370e3d43d3d2488be (3738613 bytes); YoloPopo/SLAM-Scan-Matching @ 5a09426d33afbf64db3a18c85d98af24d18ae11c DataSet/csail.json blob 70e4652a40b1f28e9f2f221b98655bdeafefc587 (3293303 bytes); xiaofeng419/SLAM-2D-LIDAR-SCAN @ d469252f5b33e574bd239ad2625779497ac1d4cc DataSet/RawData/mit-csail-3rd-floor-2005-12-17-run4.log blob e6dc6aaceb44eaca7b628e59cfff9646ef15205b (8305404 bytes); Swepz/occupancy-grid-lidar @ aa660985d01f4ec3ebb9405a328950db4f3ad533 data/input/orebro.gfs.log blob 377161a5cec7cdb59786646d859eb4b49c02c2fa (291105 bytes). Connector-reported IDs and text lengths checked, native byte-hash replay pending. No new physical capture. All sites previously exposed. No superiority or publication-readiness claim.
+
+## Direct 2026 prior art and novelty boundary
+
+- Classical query-specific active landmarks predate this work: Goldberg, Kaplan and Werneck, Reach for A*: Shortest Path Algorithms with Preprocessing (2006), https://davidbader.net/publication/2006-mbbc/2006-mbbc.pdf#page=129 ; source-target bound ranking is a genuine classical baseline, not a DynNav invention.
+- An T. Le and Vien Ngo, AAC: Admissible-by-Architecture Differentiable Landmark Compression for ALT, arXiv:2604.20744 (22 April 2026), https://arxiv.org/abs/2604.20744. AAC studies differentiable selection and matched-memory compression, including greedy comparators and road-network benchmarks. C01 currently retains all 16 tables and selects active bounds for each query using a ridge model fitted to single-landmark log expansion labels. It does not implement AAC or its matched-memory protocol. Their results are not directly comparable. Reproduce AAC and a greedy subset objective with matched graph, memory, query distribution and time accounting before making novelty or superiority claims. No numerical comparison to AAC executed.
+
+## Additional executed regression
+
+Re-ran the unchanged independent BFS exhaustive contract against the modified planner in isolated JS: 331776 calls, 82944 endpoint/budget cases, all passed. This is separate from the subset regression; native full CI remains required.
