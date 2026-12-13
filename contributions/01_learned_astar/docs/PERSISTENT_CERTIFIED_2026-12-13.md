@@ -24,3 +24,7 @@ Synthetic checks 360, restore round-trips 360, active A* restores 127, mismatche
 | Orebro | 8 | 1200000 | 4861 | 3927 | 11602 | false | 1128951 |
 
 Reproduce: `node contributions/01_learned_astar/tests/test_persistent_certified.mjs`; `node contributions/01_learned_astar/tests/test_checkpoint_file.mjs`; `node contributions/01_learned_astar/experiments/eval_recorded_persistent.mjs MIT.log orebro.log ngco.json`.
+
+## Interpretation
+
+Two of four recorded conditions now have complete global certificates over the fixed 16-landmark pool: MIT k=4 objective 6,394 (1,196,751 expansions), Örebro k=4 objective 6,107 (834,601 expansions), including the exact numeric-mask tie rule. Both k=8 conditions remain unresolved: MIT [3,741,4,677], Örebro [3,927,4,861]. Staged JSON restoration and uninterrupted execution match final certificate fields and cumulative work/calls in all four conditions. This is a genuine calibration-objective certificate, not a held-out speedup or a globally optimal choice outside the fixed pool. The four staged runs consume 4,431,352 expansions; independent uninterrupted controls consume the same. Prior anytime, global and exhaustive optimal planner regression suites passed on the saved implementation in isolated JS. Native disk cross-process test is supplied but not executed, and the checkpoint checksum is not authentication.

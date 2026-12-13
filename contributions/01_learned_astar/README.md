@@ -651,3 +651,5 @@ In-memory resumable A* and global selector, revalidated warm start, cumulative b
 ## Persistent certified navigation — 2026-12-13
 
 Trusted JSON checkpoints preserve active deterministic A* and selector state; exact problem comparison, SHA-256 file envelope and atomic rename helper. 360 synthetic restore round-trips; recorded MIT/Örebro replay to 1.2M expansions, fresh instance per stage, final certificate fields equal uninterrupted runs. [Protocol](docs/PERSISTENT_CERTIFIED_2026-12-13.md), [session](code/persistent_certified_session.mjs), [file helper](code/checkpoint_file.mjs), [results](results/recorded_persistent_2026-12-13.json). Isolated JS results; native cross-process/checksum test supplied but not executed; no adversarial-state validation, power-loss durability, timing/RSS or green CI claim.
+
+Recorded certification result: 2/4 conditions complete at or below 1.2M expansions (MIT k=4 objective 6,394; Örebro k=4 objective 6,107). Both k=8 remain incomplete. Staged restored and uninterrupted runs agree; no held-out speedup claim.
