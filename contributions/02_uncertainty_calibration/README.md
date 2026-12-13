@@ -167,7 +167,8 @@ Dataset4/9 mirror total: 320,943 source rows. Git blob IDs and full lengths matc
 | Frozen cross-session adaptation and selective policy | [#369](https://github.com/panagiotagrosdouli/DynNav/pull/369) | Merged; actual offline replay reported, CI unresolved |
 | Causal command-quality gates and cadence sensitivity | [#370](https://github.com/panagiotagrosdouli/DynNav/pull/370), [C02.5 results](results/mrclam_data_quality_2026-12-13.json) | Merged; executed exploratory mirror replay; official source verification open |
 | C02.6 mathematical coverage contract | [#371](https://github.com/panagiotagrosdouli/DynNav/pull/371), [Proofs](#42a-c026--finite-sample-coverage-contract-and-proof), [exact audit](results/coverage_contract_2026-12-13.json) | Merged; conditional mathematical results and combinatorial controls; all eight PR workflows failed; application assumptions remain unverified |
-| C02.7 native neural pilot | [Results](results/mrclam_neural_pilot_2026-12-13.json) | Five native CPU folds, derived real-data subset; full replay pending |
+| C02.7 native neural pilot | [#372](https://github.com/panagiotagrosdouli/DynNav/pull/372), [Results](results/mrclam_neural_pilot_2026-12-13.json) | Merged; five native CPU folds, derived real-data subset; all eight PR workflows failed |
+| C02.7 two-horizon extension | [Results](results/mrclam_neural_two_horizons_2026-12-13.json) | Ten native CPU folds, matched log-linear comparison; full replay pending |
 
 Merge status is not equivalent to scientific validation. The preceding C01 checkpoint is [#367](https://github.com/panagiotagrosdouli/DynNav/pull/367); C02 is a separate contribution.
 
@@ -302,6 +303,35 @@ At 95%, MC dropout mean radius is 36.46% smaller than the matched fixed baseline
 
 Two native runs on identical transferred triples produced byte-identical report and five checkpoints; all five checkpoint SHA-256 digests were independently rechecked locally. The JSON preserves exact per-fold counts, means, seeds and digests. Checkpoint binaries are available separately from the local run, not committed to this repository. The native training core was executed; the repository wrapper and source reconstruction remain to be tested end-to-end. No new independent session, physical trial or green CI claim. [Pilot code](experiments/eval_mrclam_neural_pilot.py) · [Numerical report](results/mrclam_neural_pilot_2026-12-13.json).
 
+### 8.9 C02.7 — two-horizon native pilot and matched log-linear comparison
+
+The ten pinned Dataset1 blobs were retrieved again by identifier and expected ASCII length; parsed row counts matched the previous 925,919-row audit. The chronological extractor from section 8.8 yields 484/492/491/470/491 eligible 3 s windows. The same 40-per-robot midpoint sampling and rounding protocol was applied at 3 s, producing 200 additional recorded-derived horizon-window observations; all five new transfer checksums matched. Native raw-source network access remained unavailable. The 1 s pilot was rerun on its existing transferred triples. There are now 400 horizon-window observations in the combined pilot, not 400 independent observations.
+
+Native CPU PyTorch 2.10.0+cpu, NumPy 2.3.5; ten models, 100 epochs each; 120/40/40 train/calibration/test rows per fold; seeds 2036–2040 and 2056–2060. The architecture and MC inference protocol are unchanged. A matched log-linear baseline fits standardized |v|, |w|, |v*w| features with 400 gradient steps, clipped log scale and gradient, and the previous radial Gaussian NLL objective using the exact same train/calibration/test subsets. The 1 s fixed, additive and MC results reproduced all 30 fold/level/method metric records exactly (counts and radii); all five 1 s model tensors and normalization values matched the earlier checkpoints exactly. All ten new checkpoint SHA-256 digests were checked locally. Checkpoints were supplied separately, not committed. The new executable script uses the transferred triples; direct Python raw-file reconstruction remains unexecuted.
+
+| Horizon | Nominal | Method | Covered / 200 | Worst robot | Mean radius (cm) |
+|---|---:|---|---:|---:|---:|
+| 1 s | 90% | Fixed | 180 | 82.5% | 6.131 |
+| 1 s | 90% | Log-linear | 184 | 87.5% | 3.911 |
+| 1 s | 90% | Neural additive | 179 | 85.0% | 4.292 |
+| 1 s | 90% | Neural MC dropout | 182 | 87.5% | 3.734 |
+| 1 s | 95% | Fixed | 191 | 92.5% | 6.943 |
+| 1 s | 95% | Log-linear | 192 | 90.0% | 4.468 |
+| 1 s | 95% | Neural additive | 192 | 92.5% | 4.976 |
+| 1 s | 95% | Neural MC dropout | 194 | 92.5% | 4.412 |
+| 3 s | 90% | Fixed | 182 | 85.0% | 18.687 |
+| 3 s | 90% | Log-linear | 180 | 80.0% | 12.104 |
+| 3 s | 90% | Neural additive | 181 | 82.5% | 13.479 |
+| 3 s | 90% | Neural MC dropout | 179 | 80.0% | 11.473 |
+| 3 s | 95% | Fixed | 192 | 92.5% | 20.756 |
+| 3 s | 95% | Log-linear | 188 | 85.0% | 13.817 |
+| 3 s | 95% | Neural additive | 192 | 92.5% | 14.903 |
+| 3 s | 95% | Neural MC dropout | 191 | 90.0% | 13.386 |
+
+At nominal 95%, MC dropout has smaller mean radius than fixed (about 36.5% and 35.5% at 1/3 s), but the improvement over the matched log-linear baseline is only about 1.2% and 3.1%, respectively. MC dropout at 3 s covers one fewer window than fixed or additive and has lower worst-robot coverage; at 90% it misses the pooled nominal target at 3 s. No method meets the 95% target in every robot at either horizon. These paired descriptive results do not establish superiority, independence, significance or the mathematical assumptions of section 4.2a. A max-group comparison needs a separate matched 2/2/1 protocol and is not included here. The full 9,779-window native run, 99% finite calibration, independent sessions, physical trials and current green CI remain pending.
+
+[Native two-horizon training code](experiments/eval_mrclam_neural_two_horizons.py) · [Per-fold results and checkpoint hashes](results/mrclam_neural_two_horizons_2026-12-13.json). Reproduce the executed core with the private checksum-matched integer triples for both horizons: `python contributions/02_uncertainty_calibration/experiments/eval_mrclam_neural_two_horizons.py packed1.csv packed3.csv /tmp/c02-two-horizons`. Do not redistribute raw recordings or derived individual rows until source terms are verified.
+
 ## 9. Learning models and ablation design
 
 - Historical scalar global scale and quantile-bin calibrators are not equivalent to the recorded-data radial forecasting model.
@@ -346,6 +376,7 @@ python contributions/02_uncertainty_calibration/experiments/eval_uncertainty_cal
 | [Data-quality replay](experiments/eval_mrclam_data_quality.mjs) | Causal command gate and matched thinning sensitivity |
 | [Coverage contract audit](experiments/audit_coverage_contract.mjs) | Exact combinatorial controls, not robotic data |
 | [Native neural pilot](experiments/eval_mrclam_neural_pilot.py) | CPU training on 200 recorded-derived windows; raw-source reconstruction pending |
+| [Two-horizon neural pilot](experiments/eval_mrclam_neural_two_horizons.py) | 400 horizon-window observations, matched log-linear baseline |
 | [Results](results/) | Retained numerical artifacts |
 | [Deep validation report](DEEP_VALIDATION_REPORT.md) | Historical commands, CI and generated-data controls |
 
@@ -380,7 +411,7 @@ Six methodological stages have partial or exploratory recorded-data evidence (in
 | C02.4 selective shift-aware calibration | Exploratory | Risk-coverage target, matched sharpness and independent validation |
 | C02.5 data-quality / timestamp validation | Partial / exploratory | Official archive identity and clocks, independent sessions, controlled dropout and offset sensitivity |
 | C02.6 mathematical coverage guarantees | Partial — proofs and exact controls | Verify exchangeability/sampling assumptions or justify a dependence-aware alternative; confirm on untouched sessions |
-| C02.7 native neural training | Partial — executed CPU pilot | Full 1/3 s raw-source native replay, retained checkpoints, matched log-linear comparison and independent session validation |
+| C02.7 native neural training | Partial — two-horizon CPU pilot and matched log-linear comparison | Full 9,779-window raw-source native replay, matched robust comparison and independent session validation |
 | C02.8 independent generalization | Open | Untouched sessions and sites with frozen protocol |
 | C02.9 C02–C03 integration | Open | Explicit abstention/fallback contract, paired planner evaluation |
 | C02.10 native latency and RAM | Open | Native replay, reproducibility, end-to-end timing and memory |
