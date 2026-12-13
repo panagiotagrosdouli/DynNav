@@ -29,7 +29,8 @@ function createPlanner(width,height,cells,{landmarkCount=16,landmarkStorage='int
  function features(u,t,c,h){let x=u%width,y=Math.floor(u/width),dx=t%width-x,dy=Math.floor(t/width)-y,degree=nb(u).length,occ=0,count=0;
  for(let Y=Math.max(0,y-1);Y<=Math.min(height-1,y+1);Y++)for(let X=Math.max(0,x-1);X<=Math.min(width-1,x+1);X++){count++;occ+=1-g[Y*width+X];}
  return [dx/100,dy/100,Math.hypot(dx,dy)/100,(Math.abs(dx)+Math.abs(dy))/100,Math.max(Math.abs(dx),Math.abs(dy))/100,degree/4,(4-degree)/4,occ/count,+(occ>0),h/100,c/100,(h-man(u,t))/100];}
- function plan(s,t,{mode='classic',predict=null,landmarkIndices=null}={}){
+ function plan(s,t,{mode='classic',predict=null,landmarkIndices=null,expansionLimit=Infinity}={}){
+ if(expansionLimit!==Infinity&&(!Number.isSafeInteger(expansionLimit)||expansionLimit<0))throw Error('invalid expansion limit');
  if(landmarkIndices!==null&&(!Array.isArray(landmarkIndices)||new Set(landmarkIndices).size!==landmarkIndices.length||landmarkIndices.some(i=>!Number.isInteger(i)||i<0||i>=ds.length)))throw Error('invalid landmark subset');
  const active=landmarkIndices===null?null:[...landmarkIndices];
  if(!['classic','euclidean','lazy','eager'].includes(mode))throw Error('unknown mode');
@@ -48,7 +49,9 @@ function createPlanner(width,height,cells,{landmarkCount=16,landmarkStorage='int
  let best=0;if(b.entries.length>1){for(let j=0;j<b.entries.length;j++){let e=b.entries[j];if(e.score===null)e.score=score(e.u,e.c,b.sec);let z=b.entries[best];if(e.score<z.score||(e.score===z.score&&e.id<z.id))best=j;}}
  let e=b.entries.splice(best,1)[0];if(!b.entries.length){pop();groups.delete(b.key);}return e;}return null;}
  d[s]=0;offer(s,0);
- while(heap.length){let e=take();if(!e)break;const {u,c}=e;if(closed[u]||d[u]!==c)continue;closed[u]=1;expanded++;
+ while(heap.length){let e=take();if(!e)break;const {u,c}=e;if(closed[u]||d[u]!==c)continue;
+ if(expanded===expansionLimit)return {status:'expansion_limit',cost:null,path:[],expanded,calls};
+ closed[u]=1;expanded++;
  if(u===t){let path=[u];while(path.at(-1)!==s){let q=parent[path.at(-1)];if(q<0||path.length>n)throw Error('parent chain');path.push(q);}path.reverse();return {status:'found',cost:c,path,expanded,calls};}
  for(let v of nb(u))if(!closed[v]&&c+1<d[v]){d[v]=c+1;parent[v]=u;offer(v,c+1);}
  }
