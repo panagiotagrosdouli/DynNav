@@ -29,13 +29,12 @@ function createPlanner(width,height,cells,{landmarkCount=16,landmarkStorage='int
  function features(u,t,c,h){let x=u%width,y=Math.floor(u/width),dx=t%width-x,dy=Math.floor(t/width)-y,degree=nb(u).length,occ=0,count=0;
  for(let Y=Math.max(0,y-1);Y<=Math.min(height-1,y+1);Y++)for(let X=Math.max(0,x-1);X<=Math.min(width-1,x+1);X++){count++;occ+=1-g[Y*width+X];}
  return [dx/100,dy/100,Math.hypot(dx,dy)/100,(Math.abs(dx)+Math.abs(dy))/100,Math.max(Math.abs(dx),Math.abs(dy))/100,degree/4,(4-degree)/4,occ/count,+(occ>0),h/100,c/100,(h-man(u,t))/100];}
- function plan(s,t,{mode='classic',predict=null,landmarkIndices=null,expansionLimit=Infinity}={}){
- if(expansionLimit!==Infinity&&(!Number.isSafeInteger(expansionLimit)||expansionLimit<0))throw Error('invalid expansion limit');
+ function startPlan(s,t,{mode='classic',predict=null,landmarkIndices=null}={}){
  if(landmarkIndices!==null&&(!Array.isArray(landmarkIndices)||new Set(landmarkIndices).size!==landmarkIndices.length||landmarkIndices.some(i=>!Number.isInteger(i)||i<0||i>=ds.length)))throw Error('invalid landmark subset');
  const active=landmarkIndices===null?null:[...landmarkIndices];
  if(!['classic','euclidean','lazy','eager'].includes(mode))throw Error('unknown mode');
  if((mode==='lazy'||mode==='eager')&&typeof predict!=='function')throw Error('rank predictor required');
- if(!Number.isInteger(s)||!Number.isInteger(t)||s<0||s>=n||t<0||t>=n||!g[s]||!g[t])return {status:'invalid_endpoint',cost:null,path:[],expanded:0,calls:0};
+ if(!Number.isInteger(s)||!Number.isInteger(t)||s<0||s>=n||t<0||t>=n||!g[s]||!g[t])return {advance(limit=Infinity){if(limit!==Infinity&&(!Number.isSafeInteger(limit)||limit<0))throw Error('invalid expansion limit');return {status:'invalid_endpoint',cost:null,path:[],expanded:0,calls:0};}};
  const d=new Int32Array(n).fill(2147483647),closed=new Uint8Array(n),parent=new Int32Array(n).fill(-1),heap=[],groups=new Map();
  let serial=0,expanded=0,calls=0;
  const less=(a,b)=>a.f<b.f||(a.f===b.f&&(a.sec<b.sec||(a.sec===b.sec&&a.id<b.id)));
@@ -48,15 +47,21 @@ function createPlanner(width,height,cells,{landmarkCount=16,landmarkStorage='int
  function take(){if(mode!=='lazy')return pop();while(heap.length){let b=heap[0];b.entries=b.entries.filter(e=>!closed[e.u]&&d[e.u]===e.c);if(!b.entries.length){pop();groups.delete(b.key);continue;}
  let best=0;if(b.entries.length>1){for(let j=0;j<b.entries.length;j++){let e=b.entries[j];if(e.score===null)e.score=score(e.u,e.c,b.sec);let z=b.entries[best];if(e.score<z.score||(e.score===z.score&&e.id<z.id))best=j;}}
  let e=b.entries.splice(best,1)[0];if(!b.entries.length){pop();groups.delete(b.key);}return e;}return null;}
- d[s]=0;offer(s,0);
- while(heap.length){let e=take();if(!e)break;const {u,c}=e;if(closed[u]||d[u]!==c)continue;
- if(expanded===expansionLimit)return {status:'expansion_limit',cost:null,path:[],expanded,calls};
+ d[s]=0;offer(s,0);let pending=null,finished=null,lastLimit=0;
+ function advance(expansionLimit=Infinity){
+ if(expansionLimit!==Infinity&&(!Number.isSafeInteger(expansionLimit)||expansionLimit<lastLimit))throw Error('invalid expansion limit');lastLimit=expansionLimit;
+ if(finished)return {...finished,path:[...finished.path]};
+ while(pending||heap.length){let e=pending??take();pending=null;if(!e)break;const {u,c}=e;if(closed[u]||d[u]!==c)continue;
+ if(expanded===expansionLimit){pending=e;return {status:'expansion_limit',cost:null,path:[],expanded,calls};}
  closed[u]=1;expanded++;
- if(u===t){let path=[u];while(path.at(-1)!==s){let q=parent[path.at(-1)];if(q<0||path.length>n)throw Error('parent chain');path.push(q);}path.reverse();return {status:'found',cost:c,path,expanded,calls};}
+ if(u===t){let path=[u];while(path.at(-1)!==s){let q=parent[path.at(-1)];if(q<0||path.length>n)throw Error('parent chain');path.push(q);}path.reverse();finished={status:'found',cost:c,path,expanded,calls};return {...finished,path:[...path]};}
  for(let v of nb(u))if(!closed[v]&&c+1<d[v]){d[v]=c+1;parent[v]=u;offer(v,c+1);}
  }
- return {status:'unreachable',cost:null,path:[],expanded,calls};
+ finished={status:'unreachable',cost:null,path:[],expanded,calls};return {...finished,path:[]};
  }
+ return {advance};
+ }
+ function plan(s,t,{expansionLimit=Infinity,...options}={}){if(expansionLimit!==Infinity&&(!Number.isSafeInteger(expansionLimit)||expansionLimit<0))throw Error('invalid expansion limit');return startPlan(s,t,options).advance(expansionLimit);}
  // Exact full-ALT order with delayed landmark evaluation and optional triangle certificate.
  function planProgressive(s,t,{order=ids.map((_,i)=>i),initial=order.length,batch=4,certify=false,trace=false}={}){
   if(!Array.isArray(order)||order.length!==ds.length||new Set(order).size!==ds.length||order.some(i=>!Number.isInteger(i)||i<0||i>=ds.length)||!Number.isInteger(initial)||initial<0||initial>ds.length||!Number.isInteger(batch)||batch<1)throw Error('invalid progressive options');
@@ -93,7 +98,7 @@ function createPlanner(width,height,cells,{landmarkCount=16,landmarkStorage='int
   }
   return result('unreachable',null,[]);
  }
- return {plan,planProgressive,heuristic,landmarkFeatures,landmarkIds:[...ids],metadata:{width,height,freeCells:free.length,landmarks:ids.length,landmarkBytes:ds.reduce((s,d)=>s+d.byteLength,0),...(landmarkStorage==='adaptive'?{landmarkStorage,landmarkWidths:ds.map(d=>d.BYTES_PER_ELEMENT)}:{})}};
+ return {plan,startPlan,planProgressive,heuristic,landmarkFeatures,landmarkIds:[...ids],metadata:{width,height,freeCells:free.length,landmarks:ids.length,landmarkBytes:ds.reduce((s,d)=>s+d.byteLength,0),...(landmarkStorage==='adaptive'?{landmarkStorage,landmarkWidths:ds.map(d=>d.BYTES_PER_ELEMENT)}:{})}};
 }
 
 export {createPlanner};
