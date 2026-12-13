@@ -114,11 +114,12 @@ function makeBudgetedRescueTables(k,records,maxBytes,cacheEntries=64){
  return {tables,snapshot};
 }
 
-function makeGridBranchBounds(width,height,cells,landmarkIds,queries,{storage='dense32',cacheEntries=64,onlineMaxBytesPerQuery=Infinity,sharedMaxBytes=null}={}){
+function makeGridBranchBounds(width,height,cells,landmarkIds,queries,{storage='dense32',cacheEntries=64,onlineMaxBytesPerQuery=Infinity,sharedMaxBytes=null,offPathBound=false}={}){
  const n=width*height,k=landmarkIds.length;
  if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||!Number.isSafeInteger(n)||n>2147483646||cells.length!==n||Array.from(cells).some(v=>v!==0&&v!==1)||k<1||k>16||new Set(landmarkIds).size!==k||!queries.length)throw Error('invalid grid or landmarks');
  if(!['dense32','adaptive','sparse','auto','online','budgeted'].includes(storage)||!Number.isInteger(cacheEntries)||cacheEntries<0||cacheEntries>65536||!(onlineMaxBytesPerQuery===Infinity||Number.isSafeInteger(onlineMaxBytesPerQuery)&&onlineMaxBytesPerQuery>=0))throw Error('invalid bound storage');
  if(storage==='budgeted'&&(!Number.isSafeInteger(sharedMaxBytes)||sharedMaxBytes<0))throw Error('invalid shared storage budget');
+ if(typeof offPathBound!=='boolean')throw Error('invalid off-path option');
  const valid=u=>Number.isInteger(u)&&u>=0&&u<n&&cells[u]===1;
  let bfsRuns=0,bfsVisits=0,landmarkTerms=0,zetaAdds=0;
  function bfs(s){
@@ -136,7 +137,10 @@ function makeGridBranchBounds(width,height,cells,landmarkIds,queries,{storage='d
   if(!valid(t))throw Error('invalid target');
   const {d,q}=bfs(s),C=d[t];if(C<0)throw Error('unreachable calibration query');
   costs.push(C);const hist=storage==='dense32'?new Uint32Array(1<<k):new Map();
+  const goal=offPathBound?bfs(t).d:null;
+  if(offPathBound){if(storage==='dense32')hist[0]=C+1;else hist.set(0,C+1);}
   for(const u of q){
+   if(offPathBound&&d[u]+goal[u]===C)continue;
    const man=Math.abs(u%width-t%width)+Math.abs(Math.floor(u/width)-Math.floor(t/width));
    if(d[u]+man>=C)continue;
    let rescued=0;

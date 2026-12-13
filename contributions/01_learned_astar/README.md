@@ -653,3 +653,8 @@ In-memory resumable A* and global selector, revalidated warm start, cumulative b
 Trusted JSON checkpoints preserve active deterministic A* and selector state; exact problem comparison, SHA-256 file envelope and atomic rename helper. 360 synthetic restore round-trips; recorded MIT/Örebro replay to 1.2M expansions, fresh instance per stage, final certificate fields equal uninterrupted runs. [Protocol](docs/PERSISTENT_CERTIFIED_2026-12-13.md), [session](code/persistent_certified_session.mjs), [file helper](code/checkpoint_file.mjs), [results](results/recorded_persistent_2026-12-13.json). Isolated JS results; native cross-process/checksum test supplied but not executed; no adversarial-state validation, power-loss durability, timing/RSS or green CI claim.
 
 Recorded certification result: 2/4 conditions complete at or below 1.2M expansions (MIT k=4 objective 6,394; Örebro k=4 objective 6,107). Both k=8 remain incomplete. Staged restored and uninterrupted runs agree; no held-out speedup claim.
+
+
+## Off-shortest-path mandatory expansion bound — 2026-12-13
+
+Optional stronger bound based on mandatory expansions outside all shortest paths, combined with original bound. 15360 synthetic bound checks (0 strict improvements), 40 exact winner comparisons; recorded k=8 warm-start curves to 3M expansions and 1,536 BFS-validated method/condition routes, including previous certified k=4 masks. [Proof and protocol](docs/OFF_PATH_BOUNDS_2026-12-13.md), [implementation](code/off_path_bounds.mjs), [replay](experiments/eval_recorded_off_path.mjs), [results](results/recorded_off_path_2026-12-13.json). No native timing/RSS, independent-site, physical or green CI claim.
