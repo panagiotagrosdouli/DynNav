@@ -4,9 +4,42 @@ function choose(n,k){let v=1;for(let i=1;i<=k;i++)v=v*(n-i+1)/i;return Math.roun
 
 function indices(mask){const a=[];for(let i=0;mask;mask>>>=1,i++)if(mask&1)a.push(i);return a;}
 
-function makeGridBranchBounds(width,height,cells,landmarkIds,queries){
+function makeRescueTable(k,hist,pathFloor,{storage='adaptive',cacheEntries=64}={}){
+ if(!Number.isInteger(k)||k<1||k>16||!(hist instanceof Map)||!Number.isSafeInteger(pathFloor)||pathFloor<1||!['adaptive','sparse','auto'].includes(storage)||!Number.isInteger(cacheEntries)||cacheEntries<0||cacheEntries>65536)throw Error('invalid rescue table');
+ const size=1<<k,all=size-1;
+ let total=0;
+ for(const [m,v] of hist){if(!Number.isInteger(m)||m<0||m>all||!Number.isSafeInteger(v)||v<1||v>2147483646||total+v>2147483646)throw Error('invalid rescue histogram');total+=v;}
+ const stats={mode:'constant',payloadBytes:0,cacheBytes:0,zetaAdds:0,lookups:0,scannedPairs:0,cacheHits:0,cacheMisses:0,nonzeroMasks:hist.size,rawCount:total};
+ const checked=m=>{if(!Number.isInteger(m)||m<0||m>all)throw Error('invalid mask');stats.lookups++;};
+ if(total<=pathFloor)return {stats,get(m){checked(m);return pathFloor;}};
+ const Type=total<=255?Uint8Array:total<=65535?Uint16Array:Uint32Array;
+ const denseBytes=size*Type.BYTES_PER_ELEMENT,sparseBytes=hist.size*(2+Type.BYTES_PER_ELEMENT)+cacheEntries*8;
+ const sparse=storage==='sparse'||storage==='auto'&&hist.size<=8&&sparseBytes<denseBytes;
+ if(!sparse){
+  const table=new Type(size);
+  for(const [m,v] of hist)table[m]=v;
+  for(let bit=1;bit<=all;bit<<=1)for(let m=0;m<=all;m++)if(m&bit){table[m]+=table[m^bit];stats.zetaAdds++;}
+  stats.mode='dense'+(Type.BYTES_PER_ELEMENT*8);stats.payloadBytes=table.byteLength;
+  return {stats,get(m){checked(m);return Math.max(pathFloor,table[all^m]);}};
+ }
+ const masks=new Uint16Array(hist.size),counts=new Type(hist.size);
+ let i=0;for(const [m,v] of hist){masks[i]=m;counts[i]=v;i++;}
+ const tags=new Uint32Array(cacheEntries),values=new Uint32Array(cacheEntries);
+ stats.mode='sparse';stats.payloadBytes=masks.byteLength+counts.byteLength;stats.cacheBytes=tags.byteLength+values.byteLength;
+ return {stats,get(m){
+  checked(m);const slot=cacheEntries?m%cacheEntries:0;
+  if(cacheEntries&&tags[slot]===m+1){stats.cacheHits++;return values[slot];}
+  stats.cacheMisses++;let sum=0;
+  for(let i=0;i<masks.length;i++){stats.scannedPairs++;if(!(m&masks[i]))sum+=counts[i];}
+  const value=Math.max(pathFloor,sum);
+  if(cacheEntries){tags[slot]=m+1;values[slot]=value;}return value;
+ }};
+}
+
+function makeGridBranchBounds(width,height,cells,landmarkIds,queries,{storage='dense32',cacheEntries=64}={}){
  const n=width*height,k=landmarkIds.length;
  if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||!Number.isSafeInteger(n)||n>2147483646||cells.length!==n||Array.from(cells).some(v=>v!==0&&v!==1)||k<1||k>16||new Set(landmarkIds).size!==k||!queries.length)throw Error('invalid grid or landmarks');
+ if(!['dense32','adaptive','sparse','auto'].includes(storage)||!Number.isInteger(cacheEntries)||cacheEntries<0||cacheEntries>65536)throw Error('invalid bound storage');
  const valid=u=>Number.isInteger(u)&&u>=0&&u<n&&cells[u]===1;
  let bfsRuns=0,bfsVisits=0,landmarkTerms=0,zetaAdds=0;
  function bfs(s){
@@ -23,7 +56,7 @@ function makeGridBranchBounds(width,height,cells,landmarkIds,queries){
  for(const {s,t} of queries){
   if(!valid(t))throw Error('invalid target');
   const {d,q}=bfs(s),C=d[t];if(C<0)throw Error('unreachable calibration query');
-  costs.push(C);const hist=new Uint32Array(1<<k);
+  costs.push(C);const hist=storage==='dense32'?new Uint32Array(1<<k):new Map();
   for(const u of q){
    const man=Math.abs(u%width-t%width)+Math.abs(Math.floor(u/width)-Math.floor(t/width));
    if(d[u]+man>=C)continue;
@@ -32,17 +65,22 @@ function makeGridBranchBounds(width,height,cells,landmarkIds,queries){
     const a=ds[l][u],b=ds[l][t];landmarkTerms++;
     if(a>=0&&b>=0&&d[u]+Math.abs(a-b)>=C)rescued|=1<<l;
    }
-   hist[rescued]++;
+   if(storage==='dense32')hist[rescued]++;else hist.set(rescued,(hist.get(rescued)??0)+1);
   }
+  if(storage!=='dense32'){const t=makeRescueTable(k,hist,C+1,{storage,cacheEntries});zetaAdds+=t.stats.zetaAdds;tables.push(t);continue;}
   // Subset zeta transform: hist[M] becomes sum over R subset M of the original histogram.
   for(let bit=1;bit<=all;bit<<=1)for(let mask=0;mask<=all;mask++)if(mask&bit){hist[mask]+=hist[mask^bit];zetaAdds++;}
   tables.push(hist);
  }
  function lowerBound(mask,q){
   if(!Number.isInteger(mask)||mask<0||mask>all||!Number.isInteger(q)||q<0||q>=costs.length)throw Error('invalid bound index');
-  return Math.max(costs[q]+1,tables[q][all^mask]);
+  return storage==='dense32'?Math.max(costs[q]+1,tables[q][all^mask]):tables[q].get(mask);
  }
- return {costs,lowerBound,stats:{bfsRuns,bfsVisits,landmarkTerms,zetaAdds,boundTableBytes:tables.reduce((a,t)=>a+t.byteLength,0),temporaryLandmarkBytes:ds.reduce((a,t)=>a+t.byteLength,0)}};
+ const boundTableBytes=tables.reduce((a,t)=>a+(storage==='dense32'?t.byteLength:t.stats.payloadBytes+t.stats.cacheBytes),0);
+ const stats={bfsRuns,bfsVisits,landmarkTerms,zetaAdds,boundTableBytes,temporaryLandmarkBytes:ds.reduce((a,t)=>a+t.byteLength,0)};
+ if(storage!=='dense32')stats.storage=storage;
+ function storageStats(){return {storage,boundTableBytes,queries:tables.map(t=>storage==='dense32'?{mode:'dense32',payloadBytes:t.byteLength,cacheBytes:0}:{...t.stats})};}
+ return {costs,lowerBound,stats,storageStats};
 }
 
 function cardinalityLowerBound(mask,remaining,need,qn,floor,unionFloors){
@@ -135,4 +173,4 @@ function selectGlobal({n,k,costs,lowerBound,evaluate,order=Array.from({length:n}
  return {certified,best,globalLowerBound,absoluteGap:best?best.objective-globalLowerBound:null,totalCandidates:total,completedCandidates:completed,prunedCandidates:pruned,branchPrunedCandidates:branchPruned,leafPrunedCandidates:leafPruned,unresolvedCandidates:unresolved,work,calls,visitedBranchNodes:visited,boundLookups,priorityCalls,choiceCalls,cardinalityCalls,cardinalityRaised,splitTrials,generatedNodes,tiePrunedCandidates:tiePruned};
 }
 
-export {makeGridBranchBounds,selectGlobal,indices,choose,popcount,cardinalityLowerBound};
+export {makeGridBranchBounds,selectGlobal,indices,choose,popcount,cardinalityLowerBound,makeRescueTable};

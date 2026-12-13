@@ -60,6 +60,8 @@ jobs:
         run: node contributions/01_learned_astar/tests/test_hybrid_certified_policy.mjs > results/c01_full_audit/hybrid_certified_policy.json
       - name: Verify cardinality-aware bounds and strong branching certificates
         run: node contributions/01_learned_astar/tests/test_cardinality_bound.mjs > results/c01_full_audit/cardinality_bound.json
+      - name: Verify lossless certified bound storage and cache contracts
+        run: node contributions/01_learned_astar/tests/test_bound_storage.mjs > results/c01_full_audit/bound_storage.json
       - name: Install actual PyTorch and research dependencies
         run: |
           python -m pip install -e ".[dev]"
