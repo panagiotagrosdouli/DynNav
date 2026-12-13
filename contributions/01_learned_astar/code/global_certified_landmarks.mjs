@@ -36,10 +36,59 @@ function makeRescueTable(k,hist,pathFloor,{storage='adaptive',cacheEntries=64}={
  }};
 }
 
-function makeGridBranchBounds(width,height,cells,landmarkIds,queries,{storage='dense32',cacheEntries=64}={}){
+function makeOnlineRescueTable(k,hist,pathFloor,{cacheEntries=64,maxBytes=Infinity}={}){
+ if(!Number.isInteger(k)||k<1||k>16||!(hist instanceof Map)||!Number.isSafeInteger(pathFloor)||pathFloor<1||!Number.isInteger(cacheEntries)||cacheEntries<0||cacheEntries>65536||!(maxBytes===Infinity||Number.isSafeInteger(maxBytes)&&maxBytes>=0))throw Error('invalid online storage');
+ const size=1<<k,all=size-1;
+ let total=0;
+ for(const [m,v] of hist){if(!Number.isInteger(m)||m<0||m>all||!Number.isSafeInteger(v)||v<1||v>2147483646||total+v>2147483646)throw Error('invalid rescue histogram');total+=v;}
+ const stats={mode:'constant',payloadBytes:0,cacheBytes:0,peakTypedBytes:0,zetaAdds:0,denseWrites:0,lookups:0,scannedPairs:0,cacheHits:0,cacheMisses:0,nonzeroMasks:hist.size,rawCount:total,promotions:0,promotedAt:null,cacheEntries:0,maxBytes:maxBytes===Infinity?null:maxBytes};
+ const checked=m=>{if(!Number.isInteger(m)||m<0||m>all)throw Error('invalid mask');stats.lookups++;};
+ if(total<=pathFloor)return {stats,get(m){checked(m);return pathFloor;}};
+ const Type=total<=255?Uint8Array:total<=65535?Uint16Array:Uint32Array,bytes=Type.BYTES_PER_ELEMENT;
+ const denseBytes=size*bytes,sparseBytes=hist.size*(2+bytes),buy=k*size/2+hist.size;
+ let dense=null,masks=null,counts=null,tags=null,values=null,slots=0;
+ function buildDense(entries,priorBytes){
+  if(priorBytes+denseBytes>maxBytes)throw Error('typed storage budget exceeded');
+  const t=new Type(size);
+  stats.peakTypedBytes=Math.max(stats.peakTypedBytes,priorBytes+denseBytes);
+  for(const [m,v] of entries){t[m]=v;stats.denseWrites++;}
+  for(let bit=1;bit<=all;bit<<=1)for(let m=0;m<=all;m++)if(m&bit){t[m]+=t[m^bit];stats.zetaAdds++;}
+  dense=t;stats.mode='dense'+bytes*8;stats.payloadBytes=denseBytes;stats.cacheBytes=0;stats.cacheEntries=0;
+ }
+ if(denseBytes<=maxBytes&&(denseBytes<=sparseBytes||sparseBytes>maxBytes)){buildDense(hist,0);}
+ else{
+  if(sparseBytes>maxBytes)throw Error('typed storage budget exceeded');
+  // Leave room for promotion if both representations can fit; trim cache rather than block it.
+  const room=sparseBytes+denseBytes<=maxBytes?maxBytes-sparseBytes-denseBytes:maxBytes-sparseBytes;
+  slots=Math.min(cacheEntries,Math.floor(room/8));
+  masks=new Uint16Array(hist.size);counts=new Type(hist.size);
+  let i=0;for(const [m,v] of hist){masks[i]=m;counts[i]=v;i++;}
+  tags=new Uint32Array(slots);values=new Uint32Array(slots);
+  stats.mode='sparse';stats.payloadBytes=sparseBytes;stats.cacheBytes=slots*8;stats.cacheEntries=slots;stats.peakTypedBytes=sparseBytes+slots*8;
+ }
+ return {stats,get(m){
+  checked(m);
+  if(dense)return Math.max(pathFloor,dense[all^m]);
+  const slot=slots?m%slots:0;
+  if(slots&&tags[slot]===m+1){stats.cacheHits++;return values[slot];}
+  stats.cacheMisses++;
+  // Rent on actual cache misses, buy before the next scan would reach the operation threshold.
+  if(stats.scannedPairs+masks.length>=buy&&stats.payloadBytes+stats.cacheBytes+denseBytes<=maxBytes){
+   const entries=(function*(){for(let i=0;i<masks.length;i++)yield [masks[i],counts[i]];})();
+   buildDense(entries,stats.payloadBytes+stats.cacheBytes);
+   masks=counts=tags=values=null;slots=0;stats.promotions++;stats.promotedAt=stats.lookups;
+   return Math.max(pathFloor,dense[all^m]);
+  }
+  let sum=0;for(let i=0;i<masks.length;i++){stats.scannedPairs++;if(!(m&masks[i]))sum+=counts[i];}
+  const value=Math.max(pathFloor,sum);
+  if(slots){tags[slot]=m+1;values[slot]=value;}return value;
+ }};
+}
+
+function makeGridBranchBounds(width,height,cells,landmarkIds,queries,{storage='dense32',cacheEntries=64,onlineMaxBytesPerQuery=Infinity}={}){
  const n=width*height,k=landmarkIds.length;
  if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||!Number.isSafeInteger(n)||n>2147483646||cells.length!==n||Array.from(cells).some(v=>v!==0&&v!==1)||k<1||k>16||new Set(landmarkIds).size!==k||!queries.length)throw Error('invalid grid or landmarks');
- if(!['dense32','adaptive','sparse','auto'].includes(storage)||!Number.isInteger(cacheEntries)||cacheEntries<0||cacheEntries>65536)throw Error('invalid bound storage');
+ if(!['dense32','adaptive','sparse','auto','online'].includes(storage)||!Number.isInteger(cacheEntries)||cacheEntries<0||cacheEntries>65536||!(onlineMaxBytesPerQuery===Infinity||Number.isSafeInteger(onlineMaxBytesPerQuery)&&onlineMaxBytesPerQuery>=0))throw Error('invalid bound storage');
  const valid=u=>Number.isInteger(u)&&u>=0&&u<n&&cells[u]===1;
  let bfsRuns=0,bfsVisits=0,landmarkTerms=0,zetaAdds=0;
  function bfs(s){
@@ -67,7 +116,7 @@ function makeGridBranchBounds(width,height,cells,landmarkIds,queries,{storage='d
    }
    if(storage==='dense32')hist[rescued]++;else hist.set(rescued,(hist.get(rescued)??0)+1);
   }
-  if(storage!=='dense32'){const t=makeRescueTable(k,hist,C+1,{storage,cacheEntries});zetaAdds+=t.stats.zetaAdds;tables.push(t);continue;}
+  if(storage!=='dense32'){const t=storage==='online'?makeOnlineRescueTable(k,hist,C+1,{cacheEntries,maxBytes:onlineMaxBytesPerQuery}):makeRescueTable(k,hist,C+1,{storage,cacheEntries});zetaAdds+=t.stats.zetaAdds;tables.push(t);continue;}
   // Subset zeta transform: hist[M] becomes sum over R subset M of the original histogram.
   for(let bit=1;bit<=all;bit<<=1)for(let mask=0;mask<=all;mask++)if(mask&bit){hist[mask]+=hist[mask^bit];zetaAdds++;}
   tables.push(hist);
@@ -79,7 +128,7 @@ function makeGridBranchBounds(width,height,cells,landmarkIds,queries,{storage='d
  const boundTableBytes=tables.reduce((a,t)=>a+(storage==='dense32'?t.byteLength:t.stats.payloadBytes+t.stats.cacheBytes),0);
  const stats={bfsRuns,bfsVisits,landmarkTerms,zetaAdds,boundTableBytes,temporaryLandmarkBytes:ds.reduce((a,t)=>a+t.byteLength,0)};
  if(storage!=='dense32')stats.storage=storage;
- function storageStats(){return {storage,boundTableBytes,queries:tables.map(t=>storage==='dense32'?{mode:'dense32',payloadBytes:t.byteLength,cacheBytes:0}:{...t.stats})};}
+ function storageStats(){const current=tables.reduce((a,t)=>a+(storage==='dense32'?t.byteLength:t.stats.payloadBytes+t.stats.cacheBytes),0);return {storage,boundTableBytes:current,queries:tables.map(t=>storage==='dense32'?{mode:'dense32',payloadBytes:t.byteLength,cacheBytes:0}:{...t.stats})};}
  return {costs,lowerBound,stats,storageStats};
 }
 
@@ -173,4 +222,4 @@ function selectGlobal({n,k,costs,lowerBound,evaluate,order=Array.from({length:n}
  return {certified,best,globalLowerBound,absoluteGap:best?best.objective-globalLowerBound:null,totalCandidates:total,completedCandidates:completed,prunedCandidates:pruned,branchPrunedCandidates:branchPruned,leafPrunedCandidates:leafPruned,unresolvedCandidates:unresolved,work,calls,visitedBranchNodes:visited,boundLookups,priorityCalls,choiceCalls,cardinalityCalls,cardinalityRaised,splitTrials,generatedNodes,tiePrunedCandidates:tiePruned};
 }
 
-export {makeGridBranchBounds,selectGlobal,indices,choose,popcount,cardinalityLowerBound,makeRescueTable};
+export {makeGridBranchBounds,selectGlobal,indices,choose,popcount,cardinalityLowerBound,makeRescueTable,makeOnlineRescueTable};
