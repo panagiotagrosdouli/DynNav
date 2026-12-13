@@ -646,3 +646,8 @@ The recorded replay yielded no complete global certificate at the fixed 150,000-
 ## Anytime certified navigation — 2026-12-13
 
 In-memory resumable A* and global selector, revalidated warm start, cumulative budgets. 1730 sliced A* comparisons and 360 staged selector checks passed. Recorded MIT/Örebro cold/warm budget curves at 150k/300k/600k; [protocol](docs/ANYTIME_CERTIFIED_2026-12-13.md), [selector](code/anytime_certified_selector.mjs), [replay](experiments/eval_recorded_anytime.mjs), [results](results/recorded_anytime_2026-12-13.json). No persistent checkpoint or native timing/RSS, new independent site, physical or green CI claim.
+
+
+## Persistent certified navigation — 2026-12-13
+
+Trusted JSON checkpoints preserve active deterministic A* and selector state; exact problem comparison, SHA-256 file envelope and atomic rename helper. 360 synthetic restore round-trips; recorded MIT/Örebro replay to 1.2M expansions, fresh instance per stage, final certificate fields equal uninterrupted runs. [Protocol](docs/PERSISTENT_CERTIFIED_2026-12-13.md), [session](code/persistent_certified_session.mjs), [file helper](code/checkpoint_file.mjs), [results](results/recorded_persistent_2026-12-13.json). Isolated JS results; native cross-process/checksum test supplied but not executed; no adversarial-state validation, power-loss durability, timing/RSS or green CI claim.
