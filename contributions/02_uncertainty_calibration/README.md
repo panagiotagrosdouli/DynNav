@@ -355,3 +355,12 @@ planner_input = {
 Contribution 02 establishes the uncertainty layer of DynNav.
 
 The upgraded version makes the contribution more rigorous by distinguishing raw uncertainty from calibrated uncertainty. This is essential because downstream navigation modules should not use uncertainty as a safety signal unless its reliability has been measured.
+
+---
+
+## 2026-12-13 — Selective shift-aware replay (exploratory)
+
+[Evidence and protocol](MRCLAM_SELECTIVE_SHIFT_EVIDENCE_2026-12-13.md) | [Experiment](experiments/eval_mrclam_selective_shift.mjs) | [Results](results/mrclam_selective_shift_2026-12-13.json)
+
+Fresh replay of 320,943 pinned mirror source rows; 3,347 forecast windows, 16 conditions, 32 future-residual mutation checks passed. Delayed shadow-model monitoring, bounded-radius selection and abstention. Dataset9 1 s (5 s feedback, 0.25 m cap) conditional coverage 94.05%, acceptance 79.70%, covered/all 74.96%; 3 s (0.75 m cap) conditional coverage 84.35%, acceptance 31.00%, covered/all 26.15%. No 95% guarantee, independently held-out validation, native CLI or live safety claim. Same mirror attribution and retrospective eligibility limitations as prior replay. Full negative results retained.
+
