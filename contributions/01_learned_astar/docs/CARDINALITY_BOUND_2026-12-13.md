@@ -16,6 +16,10 @@ Strong branching tries every available split variable, evaluates both children, 
 
 Exhaustive work 892931, calls 48168. 562 independent random internal-branch checks, 1 strict increases; 60 full winner checks and 180 budget checks. No elapsed time, memory, or LiDAR/physical evidence; bound counters are operation proxies, not runtime. Isolated JS deterministic smoke and analytic disjoint-rescue test passed; native CLI and GitHub CI not verified.
 
+## Interpretation
+
+Only 1/562 sampled branches exhibits a strict cardinality-bound improvement. Fixed ordering raises no encountered branch bound and produces the same 19,644 expansions and 2,952 tree visits while increasing bound lookups from 8,856 to 42,234. Strong cardinality branching with low-bound-first sibling order reduces visits to 2,860 (3.12%) but does not reduce expansions; it generates 15,396 trial nodes and performs 266,001 bound lookups (30.04x baseline). Strong branching without low-first ordering increases expansions to 19,849. These results do not demonstrate a total performance improvement. Keep both options experimental/off by default. The cardinalityBound option requires the submodular improvement property proved for the existing rescue-count lower bound; monotonicity alone is insufficient for arbitrary external callbacks. No claim of novel prior-art status or real-map benefit is made.
+
 ## Reproduce
 ```sh
 node contributions/01_learned_astar/experiments/eval_cardinality_bound.mjs
