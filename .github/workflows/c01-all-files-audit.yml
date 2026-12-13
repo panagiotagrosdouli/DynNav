@@ -44,6 +44,8 @@ jobs:
         run: node contributions/01_learned_astar/tests/test_adaptive_storage.mjs > results/c01_full_audit/adaptive_storage_regression.json
       - name: Verify fixed explicit landmark subsets
         run: node contributions/01_learned_astar/tests/test_explicit_landmarks.mjs > results/c01_full_audit/explicit_landmark_regression.json
+      - name: Verify graph landmark aggregation invariants
+        run: node contributions/01_learned_astar/experiments/eval_graph_landmark_budget.mjs --self-test > results/c01_full_audit/graph_landmark_regression.json
       - name: Install actual PyTorch and research dependencies
         run: |
           python -m pip install -e ".[dev]"
