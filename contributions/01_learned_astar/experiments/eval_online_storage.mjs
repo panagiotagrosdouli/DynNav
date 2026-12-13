@@ -67,7 +67,7 @@ function runOnlineStudy(createPlanner,makeGridBranchBounds,selectGlobal,indices,
   }
   tests.push({seed:f.seed,n,k,family,full:{objective:e.win.J,mask:e.win.mask,calls:e.calls,work:e.work,candidates:e.all.length},runs});
  }
- const summary={};for(const mode of Object.keys(tests[0].runs)){const rows=tests.map(t=>t.runs[mode]),qs=rows.flatMap(r=>r.storage.queries);summary[mode]={bytes:rows.reduce((s,r)=>s+r.storage.boundTableBytes,0),work:rows.reduce((s,r)=>s+r.r.work,0),calls:rows.reduce((s,r)=>s+r.r.calls,0),promotions:qs.reduce((s,q)=>s+(q.promotions??0),0),scanPairs:qs.reduce((s,q)=>s+(q.scannedPairs??0),0),zetaAdds:qs.reduce((s,q)=>s+(q.zetaAdds??0),0)};}
+ const summary={};for(const mode of Object.keys(tests[0].runs)){const rows=tests.map(t=>t.runs[mode]),qs=rows.flatMap(r=>r.storage.queries);summary[mode]={bytes:rows.reduce((s,r)=>s+r.storage.boundTableBytes,0),work:rows.reduce((s,r)=>s+r.r.work,0),calls:rows.reduce((s,r)=>s+r.r.calls,0),promotions:qs.reduce((s,q)=>s+(q.promotions??0),0),scanPairs:qs.reduce((s,q)=>s+(q.scannedPairs??0),0),zetaAdds:mode==='dense32'?rows.reduce((s,r)=>s+r.preprocessing.zetaAdds,0):qs.reduce((s,q)=>s+(q.zetaAdds??0),0)};}
  // Separate controlled component workloads: long/short streams, locality and tight cap.
  const components=[];let componentChecks=0;
  for(const [k,count,lookups,hot] of [[12,64,128,false],[12,64,4096,false],[12,64,4096,true],[12,512,4096,false],[16,128,8192,false],[16,2048,8192,false]]){
@@ -77,7 +77,7 @@ function runOnlineStudy(createPlanner,makeGridBranchBounds,selectGlobal,indices,
   const variants={sparse:makeRescueTable(k,h,1,{storage:'sparse'}),online:makeOnlineRescueTable(k,h,1),tight:makeOnlineRescueTable(k,h,1,{maxBytes:tight})};
   for(const m of stream){const v=reference.get(m);for(const t of Object.values(variants)){if(t.get(m)!==v)throw Error('component mismatch');componentChecks++;}}
   for(const [name,t] of Object.entries(variants))if(name==='tight'&&t.stats.peakTypedBytes>tight)throw Error('tight cap exceeded');
-  components.push({k,count,lookups,hot,tight,adaptive:{...reference.stats},...Object.fromEntries(Object.entries(variants).map(([m,t])=>[m,{...t.stats}]))});
+  components.push({k,count,lookups,hot,tightMaxBytes:tight,adaptive:{...reference.stats},...Object.fromEntries(Object.entries(variants).map(([m,t])=>[m,{...t.stats}]))});
  }
  return {status:'synthetic_online_storage_study',small,tests,summary,components,boundChecks,componentChecks,exactChecks,budgetChecks};
 }

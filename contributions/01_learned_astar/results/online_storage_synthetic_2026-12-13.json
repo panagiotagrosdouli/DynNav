@@ -20203,7 +20203,7 @@
       "calls": 824,
       "promotions": 0,
       "scanPairs": 0,
-      "zetaAdds": 0
+      "zetaAdds": 3237888
     },
     "adaptive": {
       "bytes": 139008,
@@ -20244,24 +20244,7 @@
       "count": 64,
       "lookups": 128,
       "hot": false,
-      "tight": {
-        "mode": "sparse",
-        "payloadBytes": 256,
-        "cacheBytes": 512,
-        "peakTypedBytes": 768,
-        "zetaAdds": 0,
-        "denseWrites": 0,
-        "lookups": 128,
-        "scannedPairs": 8192,
-        "cacheHits": 0,
-        "cacheMisses": 128,
-        "nonzeroMasks": 64,
-        "rawCount": 1011,
-        "promotions": 0,
-        "promotedAt": null,
-        "cacheEntries": 64,
-        "maxBytes": 768
-      },
+      "tightMaxBytes": 768,
       "adaptive": {
         "mode": "dense16",
         "payloadBytes": 8192,
@@ -20303,13 +20286,7 @@
         "promotedAt": null,
         "cacheEntries": 64,
         "maxBytes": null
-      }
-    },
-    {
-      "k": 12,
-      "count": 64,
-      "lookups": 4096,
-      "hot": false,
+      },
       "tight": {
         "mode": "sparse",
         "payloadBytes": 256,
@@ -20317,17 +20294,24 @@
         "peakTypedBytes": 768,
         "zetaAdds": 0,
         "denseWrites": 0,
-        "lookups": 4096,
-        "scannedPairs": 258816,
-        "cacheHits": 52,
-        "cacheMisses": 4044,
+        "lookups": 128,
+        "scannedPairs": 8192,
+        "cacheHits": 0,
+        "cacheMisses": 128,
         "nonzeroMasks": 64,
         "rawCount": 1011,
         "promotions": 0,
         "promotedAt": null,
         "cacheEntries": 64,
         "maxBytes": 768
-      },
+      }
+    },
+    {
+      "k": 12,
+      "count": 64,
+      "lookups": 4096,
+      "hot": false,
+      "tightMaxBytes": 768,
       "adaptive": {
         "mode": "dense16",
         "payloadBytes": 8192,
@@ -20369,13 +20353,7 @@
         "promotedAt": 389,
         "cacheEntries": 0,
         "maxBytes": null
-      }
-    },
-    {
-      "k": 12,
-      "count": 64,
-      "lookups": 4096,
-      "hot": true,
+      },
       "tight": {
         "mode": "sparse",
         "payloadBytes": 256,
@@ -20384,16 +20362,23 @@
         "zetaAdds": 0,
         "denseWrites": 0,
         "lookups": 4096,
-        "scannedPairs": 512,
-        "cacheHits": 4088,
-        "cacheMisses": 8,
+        "scannedPairs": 258816,
+        "cacheHits": 52,
+        "cacheMisses": 4044,
         "nonzeroMasks": 64,
         "rawCount": 1011,
         "promotions": 0,
         "promotedAt": null,
         "cacheEntries": 64,
         "maxBytes": 768
-      },
+      }
+    },
+    {
+      "k": 12,
+      "count": 64,
+      "lookups": 4096,
+      "hot": true,
+      "tightMaxBytes": 768,
       "adaptive": {
         "mode": "dense16",
         "payloadBytes": 8192,
@@ -20435,6 +20420,24 @@
         "promotedAt": null,
         "cacheEntries": 64,
         "maxBytes": null
+      },
+      "tight": {
+        "mode": "sparse",
+        "payloadBytes": 256,
+        "cacheBytes": 512,
+        "peakTypedBytes": 768,
+        "zetaAdds": 0,
+        "denseWrites": 0,
+        "lookups": 4096,
+        "scannedPairs": 512,
+        "cacheHits": 4088,
+        "cacheMisses": 8,
+        "nonzeroMasks": 64,
+        "rawCount": 1011,
+        "promotions": 0,
+        "promotedAt": null,
+        "cacheEntries": 64,
+        "maxBytes": 768
       }
     },
     {
@@ -20442,24 +20445,7 @@
       "count": 512,
       "lookups": 4096,
       "hot": false,
-      "tight": {
-        "mode": "sparse",
-        "payloadBytes": 2048,
-        "cacheBytes": 512,
-        "peakTypedBytes": 2560,
-        "zetaAdds": 0,
-        "denseWrites": 0,
-        "lookups": 4096,
-        "scannedPairs": 2056192,
-        "cacheHits": 80,
-        "cacheMisses": 4016,
-        "nonzeroMasks": 512,
-        "rawCount": 7654,
-        "promotions": 0,
-        "promotedAt": null,
-        "cacheEntries": 64,
-        "maxBytes": 2560
-      },
+      "tightMaxBytes": 2560,
       "adaptive": {
         "mode": "dense16",
         "payloadBytes": 8192,
@@ -20501,6 +20487,24 @@
         "promotedAt": 49,
         "cacheEntries": 0,
         "maxBytes": null
+      },
+      "tight": {
+        "mode": "sparse",
+        "payloadBytes": 2048,
+        "cacheBytes": 512,
+        "peakTypedBytes": 2560,
+        "zetaAdds": 0,
+        "denseWrites": 0,
+        "lookups": 4096,
+        "scannedPairs": 2056192,
+        "cacheHits": 80,
+        "cacheMisses": 4016,
+        "nonzeroMasks": 512,
+        "rawCount": 7654,
+        "promotions": 0,
+        "promotedAt": null,
+        "cacheEntries": 64,
+        "maxBytes": 2560
       }
     },
     {
@@ -20508,24 +20512,7 @@
       "count": 128,
       "lookups": 8192,
       "hot": false,
-      "tight": {
-        "mode": "sparse",
-        "payloadBytes": 512,
-        "cacheBytes": 512,
-        "peakTypedBytes": 1024,
-        "zetaAdds": 0,
-        "denseWrites": 0,
-        "lookups": 8192,
-        "scannedPairs": 1047808,
-        "cacheHits": 6,
-        "cacheMisses": 8186,
-        "nonzeroMasks": 128,
-        "rawCount": 2016,
-        "promotions": 0,
-        "promotedAt": null,
-        "cacheEntries": 64,
-        "maxBytes": 1024
-      },
+      "tightMaxBytes": 1024,
       "adaptive": {
         "mode": "dense16",
         "payloadBytes": 131072,
@@ -20567,6 +20554,24 @@
         "promotedAt": 4100,
         "cacheEntries": 0,
         "maxBytes": null
+      },
+      "tight": {
+        "mode": "sparse",
+        "payloadBytes": 512,
+        "cacheBytes": 512,
+        "peakTypedBytes": 1024,
+        "zetaAdds": 0,
+        "denseWrites": 0,
+        "lookups": 8192,
+        "scannedPairs": 1047808,
+        "cacheHits": 6,
+        "cacheMisses": 8186,
+        "nonzeroMasks": 128,
+        "rawCount": 2016,
+        "promotions": 0,
+        "promotedAt": null,
+        "cacheEntries": 64,
+        "maxBytes": 1024
       }
     },
     {
@@ -20574,24 +20579,7 @@
       "count": 2048,
       "lookups": 8192,
       "hot": false,
-      "tight": {
-        "mode": "sparse",
-        "payloadBytes": 8192,
-        "cacheBytes": 512,
-        "peakTypedBytes": 8704,
-        "zetaAdds": 0,
-        "denseWrites": 0,
-        "lookups": 8192,
-        "scannedPairs": 16758784,
-        "cacheHits": 9,
-        "cacheMisses": 8183,
-        "nonzeroMasks": 2048,
-        "rawCount": 31647,
-        "promotions": 0,
-        "promotedAt": null,
-        "cacheEntries": 64,
-        "maxBytes": 8704
-      },
+      "tightMaxBytes": 8704,
       "adaptive": {
         "mode": "dense16",
         "payloadBytes": 131072,
@@ -20633,6 +20621,24 @@
         "promotedAt": 257,
         "cacheEntries": 0,
         "maxBytes": null
+      },
+      "tight": {
+        "mode": "sparse",
+        "payloadBytes": 8192,
+        "cacheBytes": 512,
+        "peakTypedBytes": 8704,
+        "zetaAdds": 0,
+        "denseWrites": 0,
+        "lookups": 8192,
+        "scannedPairs": 16758784,
+        "cacheHits": 9,
+        "cacheMisses": 8183,
+        "nonzeroMasks": 2048,
+        "rawCount": 31647,
+        "promotions": 0,
+        "promotedAt": null,
+        "cacheEntries": 64,
+        "maxBytes": 8704
       }
     }
   ],

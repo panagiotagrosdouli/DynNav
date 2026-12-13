@@ -25,6 +25,10 @@ Ignoring setup and cache/lookup overhead, with the transition feasible and start
 
 Deterministic replay, cap boundary, cache collision, constant case, integer width thresholds and invalid mask tests executed in isolated JS. No native timing, RSS, real LiDAR or physical run in this stage. No claim that operation counts predict end-to-end latency. The previous trained model remains an offline research result. Default dense32 unchanged.
 
+## Interpretation
+
+Online retains 9,621 typed bytes across 12 separate grid cases, versus 1,649,664 dense32 (99.42% smaller), with identical 12,505 expansions and 824 calls. No grid selection triggers promotion; online equals sparse on this particular workload. In the 16-landmark, 2,048-mask, 8,192-lookup cold component stream, online promotes at lookup 257 and performs 524,288 sparse scans, 524,288 zeta additions and 2,048 dense writes versus 16,758,784 sparse scans. That is a 93.73% reduction in the combined operation-count proxy relative to sparse scans alone, not a time improvement claim. The hot 64-mask stream incurs only eight misses and never promotes. All six tight-cap streams remain sparse. The full dense backend performs 3237888 zeta additions across the separate grid cases; dense32 count taken from its preprocessing statistics rather than per-query storage statistics. No learned online latency model, dynamic cache resizing after initialization, global memory cap, real map replay or native runtime improvement established.
+
 ## Reproduction
 ```sh
 node contributions/01_learned_astar/experiments/eval_online_storage.mjs
