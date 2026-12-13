@@ -19,6 +19,10 @@ Training and calibration expansions total 295464 and 126873, respectively; infer
 
 Calibration margin: 64.558050. Gated selection switches 0/12, ungated 6/12. The retrospective oracle is a ceiling on realized savings among these five policies; no learned benefit is established by oracle gains alone. Model weights, features, paired labels, calibration residuals and per-map results retained. No actual LiDAR, physical experiment, wall time, RAM, independent-site generalization or native CI verification. Smoke replay twice and gate/fallback contract passed in isolated JS.
 
+## Interpretation
+
+The default greedy completion is already best or tied in 10/12 evaluation maps. The retrospective best-of-five oracle saves only 162 expansions (0.282% of aggregate default work). The ungated model switches in 6 maps, worsens 3 and improves none, using 3.87% more expansions. The empirical envelope is very wide (64.558 gain units), driven by large relative-loss labels when the baseline is cheap; it vetoes every proposed switch. Thus gated performance equals the default in counted A* work by abstention, not by learned acceleration; its actual feature/inference overhead is additional. No evidence that this calibration margin is a useful confidence estimate, and no advantage of adding the selector in deployment. Future work should prioritize stronger exact bounds, representative real-map replay and measured total runtime; a robust log-ratio target or alternative calibration scheme would require fresh independent evaluation.
+
 ## Reproduce
 ```sh
 node contributions/01_learned_astar/experiments/eval_hybrid_certified_policy.mjs
