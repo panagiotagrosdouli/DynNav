@@ -52,7 +52,7 @@ C02 asks whether uncertainty estimates reliably describe forecast error and can 
 | RQ5 | Does frozen calibration transfer across sessions? | Severe failure on mirror Dataset9; source quality confounds attribution. |
 | RQ6 | Can delayed adaptation recover coverage? | Partially, at substantial radius cost. |
 | RQ7 | Can abstention prevent excessively broad issued predictions? | Yes by construction; coverage and availability remain tradeoffs. |
-| RQ8 | Can causal data-quality gates distinguish source problems from shift? | Open. |
+| RQ8 | Can causal data-quality gates distinguish source problems from shift? | Dense gate detects cadence difference but rejects all Dataset9; matched thinning does not reproduce its collapse. Attribution remains open. |
 | RQ9 | Can native uncertainty learning generalize to independent sessions? | Open; existing real-data PyTorch evaluation code is not sufficient evidence. |
 | RQ10 | Can calibrated uncertainty safely influence C03 and physical control? | Open; explicit fallback, runtime and physical validation required. |
 
@@ -126,7 +126,7 @@ flowchart TD
  K --> L[Proposed C03 interface and fallback validation]
 ```
 
-This diagram summarizes the recorded-data research and proposed interface. An operational data-quality gate and tested physical fallback are still open.
+This diagram summarizes the recorded-data research and proposed interface. An exploratory command-quality gate is now evaluated offline (section 8.6); operational source validation and tested physical fallback remain open.
 
 ## 6. Real data and provenance
 
@@ -150,7 +150,8 @@ Dataset4/9 mirror total: 320,943 source rows. Git blob IDs and full lengths matc
 | Three-way MR.CLAM calibration and replay | [#328](https://github.com/panagiotagrosdouli/DynNav/pull/328) | Merged; 770 exact numerical comparisons in separate JS execution |
 | Existing PyTorch drift network real replay | [#329](https://github.com/panagiotagrosdouli/DynNav/pull/329) | Merged code; PR explicitly reports real training/replay not executed |
 | Robot-stratified audit and robust group ablation | [#368](https://github.com/panagiotagrosdouli/DynNav/pull/368) | Merged; actual offline replay, no green CI claim |
-| Frozen cross-session adaptation and selective policy | [#369](https://github.com/panagiotagrosdouli/DynNav/pull/369) | Draft at pre-documentation snapshot; actual offline replay reported, CI unresolved |
+| Frozen cross-session adaptation and selective policy | [#369](https://github.com/panagiotagrosdouli/DynNav/pull/369) | Merged; actual offline replay reported, CI unresolved |
+| Causal command-quality gates and cadence sensitivity | [C02.5 results](results/mrclam_data_quality_2026-12-13.json) | Executed exploratory mirror replay; official source verification open |
 
 Merge status is not equivalent to scientific validation. The preceding C01 checkpoint is [#367](https://github.com/panagiotagrosdouli/DynNav/pull/367); C02 is a separate contribution.
 
@@ -216,6 +217,39 @@ Same four mirror files and 3,347 evaluable windows; not new independent evidence
 
 At strict caps Dataset9 issued/covered/abstained counts are 907/853/231 (1 s), 115/97/256 (3 s). With 30 s and 0.75 m at 3 s, conditional coverage drops to 76.70% and acceptance to 27.76%. Radius reduction is partly mechanical because large predictions are rejected; compare matched accepted subsets for sharpness claims. First alarm elapsed times from first evaluable window are not known shift-onset detection delays. No setting achieves nominal 95% conditional coverage in Dataset9 at 5 s. [Full evidence](MRCLAM_SELECTIVE_SHIFT_EVIDENCE_2026-12-13.md) · [JSON](results/mrclam_selective_shift_2026-12-13.json).
 
+### 8.6 Causal command-quality gating and controlled cadence sensitivity (C02.5)
+
+Fresh re-fetch of all four pinned mirror blobs, 320,943 source rows, 3,347 prior-matched evaluable horizon-window observations. The new gate uses only the most recent command at or before decision time and the trailing 32 timestamp gaps (33 commands required). It computes command age, median gap and maximum gap. Two exploratory fixed profiles:
+
+| Profile | Maximum age | Maximum median gap | Maximum single gap |
+|---|---:|---:|---:|
+| Dense | 50 ms | 25 ms | 150 ms |
+| Sparse-tolerant | 100 ms | 150 ms | 350 ms |
+
+A gate failure suppresses the issued radius, including during cold start; the underlying frozen/adaptive/selected shadow predictions and delayed residual history are unchanged. This isolates output gating rather than introducing a new fitted conformal quantile. The combined gate preserves the selective radius cap. The gate is causal relative to the replay decision timestamp, not proof of causal online availability of the oracle initial reference pose. The same retrospectively eligible windows and label assumptions remain.
+
+For 5 s feedback, nominal 95%, caps 0.25/0.75 m at 1/3 s:
+
+| Mirror / horizon | Selective baseline acceptance / coverage | Dense quality pass | Dense combined acceptance / coverage / covered-all | Sparse-tolerant combined acceptance / coverage / covered-all |
+|---|---:|---:|---:|---:|
+| Dataset4 / 1 s | 97.31% / 97.16% | 93.97% | 92.15% / 97.56% / 89.90% | 96.95% / 97.15% / 94.19% |
+| Dataset4 / 3 s | 92.64% / 96.96% | 93.94% | 87.45% / 97.28% / 85.06% | 92.64% / 96.96% / 89.83% |
+| Dataset9 / 1 s | 79.70% / 94.05% | 0% | 0% / undefined / 0% | 79.44% / 94.03% / 74.69% |
+| Dataset9 / 3 s | 31.00% / 84.35% | 0% | 0% / undefined / 0% | 31.00% / 84.35% / 26.15% |
+
+The strict gate rejects all Dataset9 windows: conditional coverage is undefined, not 100%. The tolerant gate leaves the prior failure essentially unchanged. Dense gating also removes useful Dataset4 predictions. Thus simple cadence thresholds detect a recording difference but do not solve the calibration problem. Denominators are the retrospective evaluable windows, not all nominal windows or time spent navigating.
+
+**Controlled cadence sensitivity, not new independent observations.** Within Dataset4 only, greedily retain the first command and subsequent commands at least 120 ms after the last retained command. This reduces 95,818 commands to 10,901. Compare original and thinned streams on identical surviving initial reference timestamps, same reference endpoints and frozen model; recompute forecast residuals and adaptive histories on each matched subset separately.
+
+| Horizon | Matched windows | Mean error original / thinned (cm) | Frozen coverage original / thinned | Adaptive 5 s original / thinned |
+|---|---:|---:|---:|---:|
+| 1 s | 1,069 | 1.358 / 1.007 | 96.82% / 96.26% | 95.23% / 95.51% |
+| 3 s | 365 | 5.006 / 3.881 | 96.16% / 95.62% | 95.89% / 95.89% |
+
+Simple thinning does not reproduce the catastrophic Dataset9 frozen coverage of 7.82% / 7.55% on these matched subsets. It is not proof that cadence has no effect: thinning changes eligibility, command age and sampled command values, and the matched subset excludes rejected windows. Lower error on surviving windows must not be interpreted as a benefit of missing data. Source identity, synchronization, command semantics, distribution and selection effects remain possible confounders. The official Dataset9 archive was not downloaded or matched.
+
+Verification: 16 prefix-truncation checks for quality features, 16 future-residual mutation checks for prior-policy radii, 32 prior-baseline metric comparisons (counts and radii at numerical tolerance), all passed in isolated JavaScript. No native CLI execution, independent replication, current green CI or new physical trial. The native script validates Git blob hashes and row counts. [Replay code](experiments/eval_mrclam_data_quality.mjs) · [Complete numerical results](results/mrclam_data_quality_2026-12-13.json).
+
 ## 9. Learning models and ablation design
 
 - Historical scalar global scale and quantile-bin calibrators are not equivalent to the recorded-data radial forecasting model.
@@ -242,6 +276,7 @@ node contributions/02_uncertainty_calibration/experiments/audit_mrclam_robot_cov
 node contributions/02_uncertainty_calibration/experiments/eval_mrclam_robust_group.mjs /path/to/UTIAS-practice /tmp/c02-robust-results.json
 node contributions/02_uncertainty_calibration/experiments/eval_mrclam_cross_session_adaptive.mjs /path/to/pinned/mirror
 node contributions/02_uncertainty_calibration/experiments/eval_mrclam_selective_shift.mjs /path/to/pinned/mirror
+node contributions/02_uncertainty_calibration/experiments/eval_mrclam_data_quality.mjs /path/to/pinned/mirror
 python contributions/02_uncertainty_calibration/experiments/eval_uncertainty_calibration.py
 ```
 
@@ -254,6 +289,7 @@ python contributions/02_uncertainty_calibration/experiments/eval_uncertainty_cal
 | [Robust group replay](experiments/eval_mrclam_robust_group.mjs) | Matched 2x2 ablation |
 | [Cross-session replay](experiments/eval_mrclam_cross_session_adaptive.mjs) | Frozen model and delayed feedback |
 | [Selective replay](experiments/eval_mrclam_selective_shift.mjs) | Bounded radius and abstention |
+| [Data-quality replay](experiments/eval_mrclam_data_quality.mjs) | Causal command gate and matched thinning sensitivity |
 | [Results](results/) | Retained numerical artifacts |
 | [Deep validation report](DEEP_VALIDATION_REPORT.md) | Historical commands, CI and generated-data controls |
 
@@ -278,7 +314,7 @@ The research uses established concepts: uncertainty calibration, heteroscedastic
 
 ## 14. Roadmap and publication gates
 
-The four initial methodological stages have exploratory evidence, not final certification.
+Five methodological stages now have partial or exploratory evidence, not final certification.
 
 | Gate | State | Acceptance evidence needed |
 |---|---|---|
@@ -286,14 +322,14 @@ The four initial methodological stages have exploratory evidence, not final cert
 | C02.2 robust group calibration | Exploratory | Prespecified group metrics on untouched sessions |
 | C02.3 delayed online calibration | Exploratory | Real label availability and independent time-series replay |
 | C02.4 selective shift-aware calibration | Exploratory | Risk-coverage target, matched sharpness and independent validation |
-| C02.5 data-quality / timestamp validation | Open | Official archives, causal gates, cadence and dropout sensitivity |
+| C02.5 data-quality / timestamp validation | Partial / exploratory | Official archive identity and clocks, independent sessions, controlled dropout and offset sensitivity |
 | C02.6 mathematical coverage guarantees | Open | Explicit assumptions, proof and scope-matched experiments |
 | C02.7 native neural training | Open | Successful real-data PyTorch runs and retained artifacts |
 | C02.8 independent generalization | Open | Untouched sessions and sites with frozen protocol |
 | C02.9 C02–C03 integration | Open | Explicit abstention/fallback contract, paired planner evaluation |
 | C02.10 native latency and RAM | Open | Native replay, reproducibility, end-to-end timing and memory |
 
-Additional publication gates: reproducible CI, source reuse terms, prior-art audit, justified statistical intervals, independent confirmation and physical commissioning. The immediate priority is distinguishing timestamp/source quality problems from genuine distribution shift, not tuning Dataset9 until it appears successful.
+Additional publication gates: reproducible CI, source reuse terms, prior-art audit, justified statistical intervals, independent confirmation and physical commissioning. The immediate priority is independent source/clock verification and a predeclared coverage contract under explicit assumptions, not tuning Dataset9 until it appears successful.
 
 ## 15. Living documentation policy
 
@@ -307,4 +343,4 @@ This README is the central narrative and status record for C02, following the C0
 - [Ordered robot-pair audit](https://github.com/panagiotagrosdouli/DynNav/pull/310)
 - [Repository-wide authentic-data audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md)
 
-The detailed evidence files retain all previously recorded conditions, including 90/99% levels and negative results. No result file or experimental implementation is changed by this README consolidation.
+The detailed evidence files retain all previously recorded conditions, including 90/99% levels and negative results. Historical results and experimental implementations remain intact; C02.5 adds a separate replay and numerical artifact.
