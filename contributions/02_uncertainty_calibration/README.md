@@ -166,7 +166,8 @@ Dataset4/9 mirror total: 320,943 source rows. Git blob IDs and full lengths matc
 | Robot-stratified audit and robust group ablation | [#368](https://github.com/panagiotagrosdouli/DynNav/pull/368) | Merged; actual offline replay, no green CI claim |
 | Frozen cross-session adaptation and selective policy | [#369](https://github.com/panagiotagrosdouli/DynNav/pull/369) | Merged; actual offline replay reported, CI unresolved |
 | Causal command-quality gates and cadence sensitivity | [#370](https://github.com/panagiotagrosdouli/DynNav/pull/370), [C02.5 results](results/mrclam_data_quality_2026-12-13.json) | Merged; executed exploratory mirror replay; official source verification open |
-| C02.6 mathematical coverage contract | [Proofs](#42a-c026--finite-sample-coverage-contract-and-proof), [exact audit](results/coverage_contract_2026-12-13.json) | Conditional mathematical results and combinatorial controls; application assumptions remain unverified |
+| C02.6 mathematical coverage contract | [#371](https://github.com/panagiotagrosdouli/DynNav/pull/371), [Proofs](#42a-c026--finite-sample-coverage-contract-and-proof), [exact audit](results/coverage_contract_2026-12-13.json) | Merged; conditional mathematical results and combinatorial controls; all eight PR workflows failed; application assumptions remain unverified |
+| C02.7 native neural pilot | [Results](results/mrclam_neural_pilot_2026-12-13.json) | Five native CPU folds, derived real-data subset; full replay pending |
 
 Merge status is not equivalent to scientific validation. The preceding C01 checkpoint is [#367](https://github.com/panagiotagrosdouli/DynNav/pull/367); C02 is a separate contribution.
 
@@ -280,6 +281,27 @@ The independent audit enumerates finite score vectors, possible held-out indices
 
 The isolated JavaScript execution checked all categories; the rank checks were extended to lower levels and re-executed to include nontrivial tied-score finite quantiles. The selection-count audit is an algebraic consistency check rather than evidence of probabilistic assumptions. The counterexample has 95% unselected coverage, 5% acceptance, and 0% issued coverage; the rolling shift example misses the next positive score after 32 zero scores. The checks complement, not replace, the mathematical proofs. No new raw-data replay, native CLI run, independent experiment, physical trial or green CI is claimed. [Audit script](experiments/audit_coverage_contract.mjs) · [Results](results/coverage_contract_2026-12-13.json).
 
+### 8.8 C02.7 — native PyTorch recorded-data pilot
+
+A native CPU execution (PyTorch 2.10.0+cpu, NumPy 2.3.5) trained five separate 2→64→64→1 MLPs with ReLU and 0.1 dropout, matching the existing drift-network architecture. The locally executed pilot uses an equivalent Sequential implementation rather than importing the existing class. No GPU or ROS execution is claimed.
+
+**Data and sampling.** The ten pinned Dataset1 blobs (925,919 parsed rows, retrieved by GitHub blob identifiers with expected ASCII lengths) were processed in an isolated JavaScript connector. Chronological nearest-reference endpoints and preceding commands used the 50 ms nominal timestamp and 100 ms command-age rules; integration used actual endpoint duration. The five 1 s eligible counts were 1,471/1,484/1,481/1,433/1,482, matching the earlier counts. Select 40 rows per robot at indices floor((j+0.5)*N/40), j=0..39, and transfer only absolute linear/angular commands and radial errors as rounded integer triples at 1e-7 resolution. Five deterministic modular transfer checksums matched; they are not cryptographic source verification. Local direct raw-source retrieval was unavailable. The new Python source-reconstruction path verifies Git blob SHA-1 and lengths, but has not yet been executed against all raw files; the native run used the transferred derived triples.
+
+**Protocol.** Five cyclic 3/1/1 robot train/calibration/test folds (120/40/40 rows); training-only feature means, standard deviations and target scale; seeds 2036–2040, 100 epochs, Adam 1e-3, batch size 128, single CPU thread and deterministic algorithms. MC inference uses 32 dropout passes with fixed per-split seeds and scale floor 1 mm. Compare fixed radial quantile, additive residual calibration and normalized residual calibration of MC mean/standard deviation on exactly the same 200 test windows. Nominal 99% is not evaluated: 40 calibration scores cannot produce a finite conformal order statistic at 99%. The sample and hyperparameters are exploratory, not a held-out session protocol.
+
+| Nominal | Method | Covered / 200 | Pooled coverage | Worst robot | Mean radius (cm) |
+|---|---|---:|---:|---:|---:|
+| 90% | Fixed | 180 | 90.0% | 82.5% | 6.131 |
+| 90% | Neural additive | 179 | 89.5% | 85.0% | 4.292 |
+| 90% | Neural MC dropout | 182 | 91.0% | 87.5% | 3.734 |
+| 95% | Fixed | 191 | 95.5% | 92.5% | 6.943 |
+| 95% | Neural additive | 192 | 96.0% | 92.5% | 4.976 |
+| 95% | Neural MC dropout | 194 | 97.0% | 92.5% | 4.412 |
+
+At 95%, MC dropout mean radius is 36.46% smaller than the matched fixed baseline, descriptively. All methods miss nominal coverage for at least one robot. No superiority or statistical significance is inferred. The dropout dispersion is not a validated physical covariance or a complete aleatoric uncertainty estimate. There is no comparison against the older log-linear model on this exact subset, and the 3 s horizon remains unexecuted in this pilot.
+
+Two native runs on identical transferred triples produced byte-identical report and five checkpoints; all five checkpoint SHA-256 digests were independently rechecked locally. The JSON preserves exact per-fold counts, means, seeds and digests. Checkpoint binaries are available separately from the local run, not committed to this repository. The native training core was executed; the repository wrapper and source reconstruction remain to be tested end-to-end. No new independent session, physical trial or green CI claim. [Pilot code](experiments/eval_mrclam_neural_pilot.py) · [Numerical report](results/mrclam_neural_pilot_2026-12-13.json).
+
 ## 9. Learning models and ablation design
 
 - Historical scalar global scale and quantile-bin calibrators are not equivalent to the recorded-data radial forecasting model.
@@ -308,6 +330,7 @@ node contributions/02_uncertainty_calibration/experiments/eval_mrclam_cross_sess
 node contributions/02_uncertainty_calibration/experiments/eval_mrclam_selective_shift.mjs /path/to/pinned/mirror
 node contributions/02_uncertainty_calibration/experiments/eval_mrclam_data_quality.mjs /path/to/pinned/mirror
 node contributions/02_uncertainty_calibration/experiments/audit_coverage_contract.mjs
+python contributions/02_uncertainty_calibration/experiments/eval_mrclam_neural_pilot.py --data-root /path/to/UTIAS-practice --out /tmp/c02-neural-pilot
 python contributions/02_uncertainty_calibration/experiments/eval_uncertainty_calibration.py
 ```
 
@@ -322,6 +345,7 @@ python contributions/02_uncertainty_calibration/experiments/eval_uncertainty_cal
 | [Selective replay](experiments/eval_mrclam_selective_shift.mjs) | Bounded radius and abstention |
 | [Data-quality replay](experiments/eval_mrclam_data_quality.mjs) | Causal command gate and matched thinning sensitivity |
 | [Coverage contract audit](experiments/audit_coverage_contract.mjs) | Exact combinatorial controls, not robotic data |
+| [Native neural pilot](experiments/eval_mrclam_neural_pilot.py) | CPU training on 200 recorded-derived windows; raw-source reconstruction pending |
 | [Results](results/) | Retained numerical artifacts |
 | [Deep validation report](DEEP_VALIDATION_REPORT.md) | Historical commands, CI and generated-data controls |
 
@@ -346,7 +370,7 @@ The research uses established concepts: uncertainty calibration, heteroscedastic
 
 ## 14. Roadmap and publication gates
 
-Five methodological stages have partial or exploratory recorded-data evidence; C02.6 adds a formal contract and exact software controls, with application validation still open. No stage is certified by a merge.
+Six methodological stages have partial or exploratory recorded-data evidence (including C02.7); C02.6 adds a formal contract and exact software controls, with application validation still open. No stage is certified by a merge.
 
 | Gate | State | Acceptance evidence needed |
 |---|---|---|
@@ -356,12 +380,12 @@ Five methodological stages have partial or exploratory recorded-data evidence; C
 | C02.4 selective shift-aware calibration | Exploratory | Risk-coverage target, matched sharpness and independent validation |
 | C02.5 data-quality / timestamp validation | Partial / exploratory | Official archive identity and clocks, independent sessions, controlled dropout and offset sensitivity |
 | C02.6 mathematical coverage guarantees | Partial — proofs and exact controls | Verify exchangeability/sampling assumptions or justify a dependence-aware alternative; confirm on untouched sessions |
-| C02.7 native neural training | Open | Successful real-data PyTorch runs and retained artifacts |
+| C02.7 native neural training | Partial — executed CPU pilot | Full 1/3 s raw-source native replay, retained checkpoints, matched log-linear comparison and independent session validation |
 | C02.8 independent generalization | Open | Untouched sessions and sites with frozen protocol |
 | C02.9 C02–C03 integration | Open | Explicit abstention/fallback contract, paired planner evaluation |
 | C02.10 native latency and RAM | Open | Native replay, reproducibility, end-to-end timing and memory |
 
-Additional publication gates: reproducible CI, source reuse terms, prior-art audit, justified statistical intervals, independent confirmation and physical commissioning. The next implementation stage is C02.7 native neural training with a frozen train/calibration/test protocol; independent source/clock verification and scope-matched validation of the C02.6 contract remain open in parallel. Do not tune Dataset9 until it appears successful.
+Additional publication gates: reproducible CI, source reuse terms, prior-art audit, justified statistical intervals, independent confirmation and physical commissioning. The immediate next step is completing C02.7 full native raw-source training and matched baselines before C02.8 independent generalization; independent source/clock verification and scope-matched validation of the C02.6 contract remain open in parallel. Do not tune Dataset9 until it appears successful.
 
 ## 15. Living documentation policy
 
@@ -375,4 +399,4 @@ This README is the central narrative and status record for C02, following the C0
 - [Ordered robot-pair audit](https://github.com/panagiotagrosdouli/DynNav/pull/310)
 - [Repository-wide authentic-data audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md)
 
-The detailed evidence files retain all previously recorded conditions, including 90/99% levels and negative results. Historical results and experimental implementations remain intact; C02.5 adds a separate replay and numerical artifact; C02.6 adds proofs, counterexamples and exact combinatorial checks without changing the existing replay algorithm.
+The detailed evidence files retain all previously recorded conditions, including 90/99% levels and negative results. Historical results and experimental implementations remain intact; C02.5 adds a separate replay and numerical artifact; C02.6 adds proofs, counterexamples and exact combinatorial checks without changing the existing replay algorithm; C02.7 adds a separate native pilot and report.
