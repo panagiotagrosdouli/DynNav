@@ -20,11 +20,14 @@ function createPlanner(width,height,cells,{landmarkCount=16}={}){
   for(let u of largest){nearest[u]=Math.min(nearest[u],d[u]);if(nearest[u]>max||(nearest[u]===max&&u<next)){max=nearest[u];next=u;}}candidate=next;
  }
  const man=(u,t)=>Math.abs(u%width-t%width)+Math.abs(Math.floor(u/width)-Math.floor(t/width));
- function heuristic(u,t){let h=man(u,t);for(let d of ds)if(d[u]>=0&&d[t]>=0)h=Math.max(h,Math.abs(d[u]-d[t]));return h;}
+ function heuristic(u,t,indices=null){let h=man(u,t);for(let i=0;i<(indices===null?ds.length:indices.length);i++){const d=ds[indices===null?i:indices[i]];if(d[u]>=0&&d[t]>=0)h=Math.max(h,Math.abs(d[u]-d[t]));}return h;}
+ function landmarkFeatures(s,t){if(!Number.isInteger(s)||!Number.isInteger(t)||s<0||s>=n||t<0||t>=n||!g[s]||!g[t])throw Error('invalid endpoints');const m=man(s,t),scale=Math.max(1,m);return ds.map((d,i)=>{if(d[s]<0||d[t]<0)return null;const a=d[s],b=d[t],gap=Math.abs(a-b),l=ids[i];return [gap/scale,Math.min(a,b)/scale,Math.max(a,b)/scale,(a+b)/scale,man(l,s)/scale,man(l,t)/scale,i/16,m/100];});}
  function features(u,t,c,h){let x=u%width,y=Math.floor(u/width),dx=t%width-x,dy=Math.floor(t/width)-y,degree=nb(u).length,occ=0,count=0;
  for(let Y=Math.max(0,y-1);Y<=Math.min(height-1,y+1);Y++)for(let X=Math.max(0,x-1);X<=Math.min(width-1,x+1);X++){count++;occ+=1-g[Y*width+X];}
  return [dx/100,dy/100,Math.hypot(dx,dy)/100,(Math.abs(dx)+Math.abs(dy))/100,Math.max(Math.abs(dx),Math.abs(dy))/100,degree/4,(4-degree)/4,occ/count,+(occ>0),h/100,c/100,(h-man(u,t))/100];}
- function plan(s,t,{mode='classic',predict=null}={}){
+ function plan(s,t,{mode='classic',predict=null,landmarkIndices=null}={}){
+ if(landmarkIndices!==null&&(!Array.isArray(landmarkIndices)||new Set(landmarkIndices).size!==landmarkIndices.length||landmarkIndices.some(i=>!Number.isInteger(i)||i<0||i>=ds.length)))throw Error('invalid landmark subset');
+ const active=landmarkIndices===null?null:[...landmarkIndices];
  if(!['classic','euclidean','lazy','eager'].includes(mode))throw Error('unknown mode');
  if((mode==='lazy'||mode==='eager')&&typeof predict!=='function')throw Error('rank predictor required');
  if(!Number.isInteger(s)||!Number.isInteger(t)||s<0||s>=n||t<0||t>=n||!g[s]||!g[t])return {status:'invalid_endpoint',cost:null,path:[],expanded:0,calls:0};
@@ -34,7 +37,7 @@ function createPlanner(width,height,cells,{landmarkCount=16}={}){
  function push(v){let i=heap.length;heap.push(v);while(i){let j=(i-1)>>1;if(!less(v,heap[j]))break;heap[i]=heap[j];i=j;}heap[i]=v;}
  function pop(){let r=heap[0],v=heap.pop();if(heap.length){let i=0;while(2*i+1<heap.length){let j=2*i+1;if(j+1<heap.length&&less(heap[j+1],heap[j]))j++;if(!less(heap[j],v))break;heap[i]=heap[j];i=j;}heap[i]=v;}return r;}
  function score(u,c,h){const r=predict(features(u,t,c,h));if(!Number.isFinite(r))throw Error('nonfinite neural rank');calls++;return h+.25*Math.tanh(r);}
- function offer(u,c){let h=heuristic(u,t),f=c+h,id=serial++;
+ function offer(u,c){let h=heuristic(u,t,active),f=c+h,id=serial++;
  if(mode==='lazy'){let key=f+':'+h,b=groups.get(key);if(!b){b={f,sec:h,id,key,entries:[]};groups.set(key,b);push(b);}b.entries.push({u,c,id,score:null});}
  else{let sec=mode==='eager'?score(u,c,h):mode==='euclidean'?h+.25*Math.hypot(u%width-t%width,Math.floor(u/width)-Math.floor(t/width))/Math.hypot(width,height):h;push({f,sec,id,u,c});}}
  function take(){if(mode!=='lazy')return pop();while(heap.length){let b=heap[0];b.entries=b.entries.filter(e=>!closed[e.u]&&d[e.u]===e.c);if(!b.entries.length){pop();groups.delete(b.key);continue;}
@@ -47,7 +50,7 @@ function createPlanner(width,height,cells,{landmarkCount=16}={}){
  }
  return {status:'unreachable',cost:null,path:[],expanded,calls};
  }
- return {plan,heuristic,landmarkIds:[...ids],metadata:{width,height,freeCells:free.length,landmarks:ids.length,landmarkBytes:ds.reduce((s,d)=>s+d.byteLength,0)}};
+ return {plan,heuristic,landmarkFeatures,landmarkIds:[...ids],metadata:{width,height,freeCells:free.length,landmarks:ids.length,landmarkBytes:ds.reduce((s,d)=>s+d.byteLength,0)}};
 }
 
 export {createPlanner};
