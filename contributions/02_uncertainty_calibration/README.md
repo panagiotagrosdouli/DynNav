@@ -1,5 +1,9 @@
 # Contribution 02 — Uncertainty Estimation and Calibration
 
+## New controlled real-data robust group calibration — 2026-12-13
+
+Fresh raw-file execution on 925,919 recorded MR.CLAM reference-pose/velocity-command rows across five robots. Two-train/two-calibration/one-test cyclic folds, 7,349 and 2,427 forecast windows at 1 and 3 s. Fixed vs learned scale, pooled vs maximum calibration-group quantile under matched conditions. Learned max-group nominal 95% pooled coverage 95.93% / 96.21%, worst-robot 93.93% / 92.98%, mean radius 3.96 / 14.13 cm. Still not a group coverage guarantee or independent session evaluation. [Executed evidence and reproducibility](MRCLAM_ROBUST_GROUP_EVIDENCE_2026-12-13.md).
+
 ## Three-way physical-robot uncertainty calibration
 
 New executed [MR.CLAM evidence](MRCLAM_THREE_WAY_UNCERTAINTY_EVIDENCE.md): 7,351 one-second and 2,428 three-second held-out windows, five cyclic three-train/one-calibration/one-test robot folds. Calibrated conditional 95% pooled coverage 95.17% / 94.52%, mean radii 0.03890 / 0.12971 m. Fixed calibrated coverage 94.72% / 94.15%, radii 0.06727 / 0.19798 m. Some individual robots fall below nominal coverage; horizons/folds share the recording. Independent log-linear model, not original PyTorch or validated sensor covariance.
