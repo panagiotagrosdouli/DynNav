@@ -50,6 +50,8 @@ jobs:
         run: node contributions/01_learned_astar/tests/test_learned_global_order.mjs > results/c01_full_audit/learned_global_order.json
       - name: Verify adaptive sibling policy and tie certificates
         run: node contributions/01_learned_astar/tests/test_adaptive_branch_policy.mjs > results/c01_full_audit/adaptive_branch_policy.json
+      - name: Verify RL branch ordering and exact certificate invariance
+        run: node contributions/01_learned_astar/tests/test_rl_branch_policy.mjs > results/c01_full_audit/rl_branch_policy.json
       - name: Install actual PyTorch and research dependencies
         run: |
           python -m pip install -e ".[dev]"
