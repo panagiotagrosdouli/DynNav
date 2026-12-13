@@ -69,7 +69,7 @@ function selectGlobal({n,k,costs,lowerBound,evaluate,order=Array.from({length:n}
    if(a.need>0)children.push(node(a.mask|bit,rest,a.need-1));
    if(branchChoice&&children.length>1){
     const snapshots=children.map(c=>Object.freeze({mask:c.mask,remaining:c.remaining,need:c.need,lb:c.lb,count:c.count,minMask:c.minMask}));
-    choiceCalls++;const pick=branchChoice(Object.freeze(snapshots),best?Object.freeze({...best,indices:Object.freeze([...best.indices])}):null);
+    choiceCalls++;const pick=branchChoice(Object.freeze(snapshots),best?Object.freeze({...best,indices:Object.freeze([...best.indices])}):null,Object.freeze({work,visitedBranchNodes:visited,choiceCalls}));
     if(pick!==0&&pick!==1)throw Error('invalid branch choice');
     stack.push(children[1-pick],children[pick]);
    }else if(branchPriority&&children.length>1){
