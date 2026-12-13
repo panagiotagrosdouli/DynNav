@@ -54,6 +54,8 @@ jobs:
         run: node contributions/01_learned_astar/tests/test_rl_branch_policy.mjs > results/c01_full_audit/rl_branch_policy.json
       - name: Verify graph actor-critic and matched no-edge ablation
         run: node contributions/01_learned_astar/tests/test_graph_actor_critic.mjs > results/c01_full_audit/graph_actor_critic.json
+      - name: Verify anti-collapse graph policy and read-only search telemetry
+        run: node contributions/01_learned_astar/tests/test_anti_collapse_policy.mjs > results/c01_full_audit/anti_collapse_policy.json
       - name: Install actual PyTorch and research dependencies
         run: |
           python -m pip install -e ".[dev]"
