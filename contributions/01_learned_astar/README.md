@@ -567,3 +567,15 @@ For full source replay, acquire the exact pinned mirror data subject to rights a
 
 Publication gates: external sites, prior-art comparison, prospective locked protocol, plateau ranking and matched strong baselines, measured amortized runtime and independent replay, manuscript audit and clean CI ([issue #298](https://github.com/panagiotagrosdouli/DynNav/issues/298)). No files deleted. See the [publication guide](docs/PUBLICATION_GUIDE.md) for what is necessary versus optional.
 
+
+
+## Global certified landmark optimization — 2026-12-13 (synthetic pilot)
+
+Extends #350 from a 32-subset pool to all fixed-cardinality subsets of the candidate landmarks via include/exclude branch-and-bound, a strict-f mandatory expansion bound and a subset-zeta transform. Optional A* expansion budgets preserve explicit unresolved candidates and an objective certificate gap. Ties use the smallest numeric subset mask. See [proof and reproduction](docs/GLOBAL_CERTIFIED_LANDMARKS_2026-12-13.md), [implementation](code/global_certified_landmarks.mjs), [regression](tests/test_global_certified_landmarks.mjs), [synthetic evidence](results/global_certified_landmarks_synthetic_2026-12-13.json) and [LiDAR replay CLI](experiments/eval_global_certified_landmarks.mjs).
+
+Executed in isolated JS on 40 synthetic grids: 30720 bound/route checks, 80 exhaustive-winner checks and 400 budget checks. No MIT/Örebro full-space run, new training, independent site, total RAM or native timing result. Calibration BFS and bound-table memory are additional costs. Neural ordering remains an extension point. This does not close the global real-map publication gate.
+
+
+## Learned global certified ordering — 2026-12-13 (synthetic pilot)
+
+Adds train-only standardized linear and 10-8-1 MLP ensemble scores as optional landmark permutations for the unchanged certified selector. 192 labels from 24 generated training maps; 14 seed-disjoint synthetic evaluation maps, including full 16-landmark spaces at k=4 and k=8. All 84 policy/condition runs recovered the exhaustive calibration winner; 168 budget audits passed. Total A* expansions by method: index 133650; gap 332212; bound_singleton 211391; bound_greedy 332212; linear 297634; mlp 319614. See [protocol and limitations](docs/LEARNED_GLOBAL_ORDER_2026-12-13.md), [implementation](code/learned_global_order.mjs), [experiment](experiments/eval_learned_global_order.mjs), [result/weights](results/learned_global_order_synthetic_2026-12-13.json) and [regression](tests/test_learned_global_order.mjs). No new real-data, physical, timing or RSS claim; CI remains blocked and no merge has occurred.

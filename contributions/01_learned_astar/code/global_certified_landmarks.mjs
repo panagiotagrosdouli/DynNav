@@ -1,0 +1,104 @@
+function popcount(m){let n=0;while(m){m&=m-1;n++;}return n;}
+
+function choose(n,k){let v=1;for(let i=1;i<=k;i++)v=v*(n-i+1)/i;return Math.round(v);}
+
+function indices(mask){const a=[];for(let i=0;mask;mask>>>=1,i++)if(mask&1)a.push(i);return a;}
+
+function makeGridBranchBounds(width,height,cells,landmarkIds,queries){
+ const n=width*height,k=landmarkIds.length;
+ if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||!Number.isSafeInteger(n)||n>2147483646||cells.length!==n||Array.from(cells).some(v=>v!==0&&v!==1)||k<1||k>16||new Set(landmarkIds).size!==k||!queries.length)throw Error('invalid grid or landmarks');
+ const valid=u=>Number.isInteger(u)&&u>=0&&u<n&&cells[u]===1;
+ let bfsRuns=0,bfsVisits=0,landmarkTerms=0,zetaAdds=0;
+ function bfs(s){
+  if(!valid(s))throw Error('invalid endpoint');
+  const d=new Int32Array(n).fill(-1),q=[s];d[s]=0;bfsRuns++;
+  for(let i=0;i<q.length;i++){
+   const u=q[i],x=u%width;
+   for(const v of [x?u-1:-1,x<width-1?u+1:-1,u>=width?u-width:-1,u+width<n?u+width:-1])if(v>=0&&cells[v]&&d[v]<0){d[v]=d[u]+1;q.push(v);}
+  }
+  bfsVisits+=q.length;return {d,q};
+ }
+ const ds=landmarkIds.map(l=>bfs(l).d),all=(1<<k)-1;
+ const costs=[],tables=[];
+ for(const {s,t} of queries){
+  if(!valid(t))throw Error('invalid target');
+  const {d,q}=bfs(s),C=d[t];if(C<0)throw Error('unreachable calibration query');
+  costs.push(C);const hist=new Uint32Array(1<<k);
+  for(const u of q){
+   const man=Math.abs(u%width-t%width)+Math.abs(Math.floor(u/width)-Math.floor(t/width));
+   if(d[u]+man>=C)continue;
+   let rescued=0;
+   for(let l=0;l<k;l++){
+    const a=ds[l][u],b=ds[l][t];landmarkTerms++;
+    if(a>=0&&b>=0&&d[u]+Math.abs(a-b)>=C)rescued|=1<<l;
+   }
+   hist[rescued]++;
+  }
+  // Subset zeta transform: hist[M] becomes sum over R subset M of the original histogram.
+  for(let bit=1;bit<=all;bit<<=1)for(let mask=0;mask<=all;mask++)if(mask&bit){hist[mask]+=hist[mask^bit];zetaAdds++;}
+  tables.push(hist);
+ }
+ function lowerBound(mask,q){
+  if(!Number.isInteger(mask)||mask<0||mask>all||!Number.isInteger(q)||q<0||q>=costs.length)throw Error('invalid bound index');
+  return Math.max(costs[q]+1,tables[q][all^mask]);
+ }
+ return {costs,lowerBound,stats:{bfsRuns,bfsVisits,landmarkTerms,zetaAdds,boundTableBytes:tables.reduce((a,t)=>a+t.byteLength,0),temporaryLandmarkBytes:ds.reduce((a,t)=>a+t.byteLength,0)}};
+}
+
+function selectGlobal({n,k,costs,lowerBound,evaluate,order=Array.from({length:n},(_,i)=>i),expansionBudget=Infinity}){
+ if(!Number.isInteger(n)||n<1||n>16||!Number.isInteger(k)||k<1||k>n||!Array.isArray(costs)||!costs.length||costs.some(c=>!Number.isSafeInteger(c)||c<0)||typeof lowerBound!=='function'||typeof evaluate!=='function'||!Array.isArray(order)||order.length!==n||new Set(order).size!==n||order.some(i=>!Number.isInteger(i)||i<0||i>=n)||!(expansionBudget===Infinity||Number.isSafeInteger(expansionBudget)&&expansionBudget>=0))throw Error('invalid selection input');
+ const safe=v=>{if(!Number.isSafeInteger(v))throw Error('integer overflow');return v;};
+ const qn=costs.length,total=choose(n,k);let best=null,work=0,calls=0,completed=0,pruned=0,branchPruned=0,leafPruned=0,visited=0,boundLookups=0;
+ function floor(mask,q){const x=lowerBound(mask,q);boundLookups++;if(!Number.isSafeInteger(x)||x<costs[q]+1)throw Error('invalid lower bound');return x;}
+ function node(mask,remaining,need){
+  if(need===0)remaining=0;
+  else if(need===popcount(remaining)){mask|=remaining;remaining=0;need=0;}
+  const floors=costs.map((_,q)=>floor(mask|remaining,q));
+  return {mask,remaining,need,floors,lb:safe(floors.reduce((a,b)=>a+b,0)),count:choose(popcount(remaining),need)};
+ }
+ const stack=[node(0,(1<<n)-1,k)];let interrupted=null;
+ while(stack.length){
+  const a=stack.pop();visited++;
+  if(best&&a.lb>best.objective){pruned+=a.count;branchPruned+=a.count;continue;}
+  if(a.remaining){
+   const i=order.find(i=>a.remaining&(1<<i)),bit=1<<i,rest=a.remaining^bit;
+   if(a.need<=popcount(rest))stack.push(node(a.mask,rest,a.need));
+   if(a.need>0)stack.push(node(a.mask|bit,rest,a.need-1));
+   continue;
+  }
+  const qs=Array.from({length:qn},(_,i)=>i).sort((i,j)=>a.floors[j]-a.floors[i]||i-j);
+  const suffix=Array(qn+1).fill(0);for(let z=qn-1;z>=0;z--)suffix[z]=safe(suffix[z+1]+a.floors[qs[z]]);
+  const threshold=best?best.objective-(a.mask>best.mask?1:0):Infinity;
+  let partial=0,discard=false;
+  for(let z=0;z<qn;z++){
+   const q=qs[z],lb=safe(partial+suffix[z]);
+   if(lb>threshold){discard=true;break;}
+   if(work===expansionBudget){interrupted={...a,lb:Math.max(a.lb,lb)};break;}
+   const proofLimit=threshold-partial-suffix[z+1],budgetLimit=expansionBudget-work,limit=Math.min(proofLimit,budgetLimit);
+   const r=evaluate(a.mask,q,limit);calls++;
+   if(!r||!Number.isSafeInteger(r.expanded)||r.expanded<0||r.expanded>limit)throw Error('invalid expansion result');
+   work=safe(work+r.expanded);
+   if(r.status==='expansion_limit'){
+    if(limit===Infinity||r.expanded!==limit||r.cost!==null||!Array.isArray(r.path)||r.path.length)throw Error('invalid capped search');
+    const proved=safe(partial+Math.max(a.floors[q],r.expanded+1)+suffix[z+1]);
+    if(proved>threshold){discard=true;break;}
+    interrupted={...a,lb:Math.max(a.lb,proved)};break;
+   }
+   if(r.status!=='found'||r.cost!==costs[q]||r.expanded<a.floors[q])throw Error('incompatible planner or bound');
+   partial=safe(partial+r.expanded);
+  }
+  if(interrupted)break;
+  if(discard){pruned++;leafPruned++;continue;}
+  completed++;
+  if(!best||partial<best.objective||partial===best.objective&&a.mask<best.mask)best={mask:a.mask,indices:indices(a.mask),objective:partial};
+ }
+ const pending=interrupted?[...stack,interrupted]:stack;
+ const unresolved=pending.reduce((s,a)=>s+a.count,0);
+ if(completed+pruned+unresolved!==total)throw Error('candidate accounting mismatch');
+ const certified=unresolved===0;
+ if(certified&&!best)throw Error('missing incumbent');
+ const globalLowerBound=Math.min(best?.objective??Infinity,...pending.map(a=>a.lb));
+ return {certified,best,globalLowerBound,absoluteGap:best?best.objective-globalLowerBound:null,totalCandidates:total,completedCandidates:completed,prunedCandidates:pruned,branchPrunedCandidates:branchPruned,leafPrunedCandidates:leafPruned,unresolvedCandidates:unresolved,work,calls,visitedBranchNodes:visited,boundLookups};
+}
+
+export {makeGridBranchBounds,selectGlobal,indices,choose,popcount};
