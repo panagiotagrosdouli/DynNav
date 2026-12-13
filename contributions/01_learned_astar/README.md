@@ -634,3 +634,8 @@ Optional online sparse-to-dense promotion based on observed cache-miss scan work
 ## Shared-budget certified planner — 2026-12-13
 
 Optional aggregate typed payload cap across query tables, accounting for promotion overlap, plus integrated adaptive landmark planner, exact calibration subset selection and full-ALT fallback on incomplete certification. 1246248 bound comparisons, 36 exact winner checks, 108 budget checks and 540 independent BFS route audits on generated grids. See [protocol](docs/BUDGETED_CERTIFIED_PLANNER_2026-12-13.md), [wrapper](code/budgeted_certified_planner.mjs), [experiment](experiments/eval_budgeted_certified_planner.mjs), [results](results/budgeted_certified_planner_synthetic_2026-12-13.json), [test](tests/test_budgeted_certified_planner.mjs). No learned policy integrated, no global RSS cap, native timing, real LiDAR, physical or green CI claim.
+
+
+## Recorded-grid shared-budget certified planner — 2026-12-13
+
+Replayed pinned MIT third-floor and Örebro raw logs from original mirrors on existing calibration/test split. 3145728 exact mask/query comparisons, four dense/shared selector matches at 150,000 expansion budget, and independent BFS validation of all reported held-out routes. Certified conditions: 0/4; incomplete selection explicitly falls back to full ALT. See [protocol](docs/RECORDED_BUDGETED_PLANNER_2026-12-13.md), [replay](experiments/eval_recorded_budgeted_planner.mjs), [results](results/recorded_budgeted_planner_2026-12-13.json). Isolated JS execution, previously exposed sites, no native timing/RSS, new physical runs or green CI claim.
