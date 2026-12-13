@@ -46,6 +46,8 @@ jobs:
         run: node contributions/01_learned_astar/tests/test_certified_subset_selection.mjs > results/c01_full_audit/certified_subset_regression.json
       - name: Verify global certified landmark search and budget gaps
         run: node contributions/01_learned_astar/tests/test_global_certified_landmarks.mjs > results/c01_full_audit/global_certified_landmarks.json
+      - name: Verify learned global ordering and deterministic budget certificates
+        run: node contributions/01_learned_astar/tests/test_learned_global_order.mjs > results/c01_full_audit/learned_global_order.json
       - name: Install actual PyTorch and research dependencies
         run: |
           python -m pip install -e ".[dev]"
