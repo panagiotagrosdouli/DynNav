@@ -359,6 +359,27 @@ python contributions/02_uncertainty_calibration/experiments/eval_mrclam_neural_r
 
 [Native matched ablation](experiments/eval_mrclam_neural_robust_group.py) · [Numerical report](results/mrclam_neural_robust_group_2026-12-13.json). Do not redistribute raw recordings or individual derived rows until source terms are verified.
 
+### 8.11 C02.7 — full-window classical comparison; neural completion gate remains open
+
+A separate isolated JavaScript replay retrieved all ten pinned blobs by identifier, checked ASCII lengths and recomputed Git blob SHA-1 (10/10; SHA-1 implementation checked against the standard abc test vector), and parsed 925,919 rows. Using the chronological actual-endpoint-duration extractor of section 8.10 without midpoint subsampling, the eligible counts are 7,351 (1 s) and 2,428 (3 s). Fixed and log-linear models were evaluated under the cyclic 2/2/1 split with pooled and max-group calibration at 90/95/99%. At 95%:
+
+| Horizon | Method | Pooled coverage | Max-group coverage | Worst robot pooled / max | Mean radius pooled / max (cm) |
+|---|---|---:|---:|---:|---:|
+| 1 s | Fixed | 94.93% | 95.80% | 93.32 / 94.49% | 6.74 / 6.81 |
+| 1 s | Log-linear | 94.99% | 95.96% | 93.23 / 93.86% | 3.93 / 3.97 |
+| 3 s | Fixed | 94.89% | 95.43% | 91.12 / 91.94% | 19.91 / 20.08 |
+| 3 s | Log-linear | 94.85% | 95.96% | 92.34 / 92.55% | 12.65 / 14.09 |
+
+All four max-group results miss the nominal worst-robot target, despite exceeding pooled nominal coverage. Full-window classical summary: [JSON](results/mrclam_full_matched_classical_2026-12-13.json). Per-fold classical records were not retained in this summary; native parity remains unverified. These are shared-session results, not independent generalization.
+
+The new [full native runner](experiments/eval_mrclam_neural_robust_full.py) uses the existing pinned raw-source loader and chronological extractor, checks all expected robot counts, handles unequal calibration group sizes and includes 99% finite order statistics. Local CPU software controls on deterministic synthetic arrays of 99–103 rows per group checked the 99% boundary, all 60 fold/method/level domination comparisons, exact repeat report and five checkpoint hashes. These are software controls only, not robotic observations. The raw-source CLI and full neural training are unexecuted because the local runtime cannot resolve raw.githubusercontent.com. No full neural coverage or latency/RAM claim is made.
+
+```bash
+python contributions/02_uncertainty_calibration/experiments/eval_mrclam_neural_robust_full.py --data-root /path/to/UTIAS-practice --out /tmp/c02-full-native
+```
+
+Completion requires actual full native execution and reproducibility, independent sessions, prespecified empirical targets and justified statistical uncertainty, integration and timing validation, physical evidence where required, and successful CI. A failing scientific result remains a valid result, not a passed acceptance gate. Do not select or tune methods against final held-out data merely to reach the target.
+
 ## 9. Learning models and ablation design
 
 - Historical scalar global scale and quantile-bin calibrators are not equivalent to the recorded-data radial forecasting model.
