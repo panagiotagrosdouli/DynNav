@@ -1,366 +1,310 @@
-# Contribution 02 — Uncertainty Estimation and Calibration
+# DynNav C02 — Uncertainty Estimation and Calibration
 
-## Cross-session delayed-feedback calibration — 2026-12-13
+**Author:** Panagiota Grosdouli  
+**Research programme:** DynNav — Integrated Research Framework for Autonomous, Adaptive, Risk-Aware and Recoverability-Aware Robotics  
+**Living research dossier · Evidence snapshot: 13 December 2026**
 
-New executed replay on four pinned MR.CLAM Dataset4/9 mirror files (320,943 reference/velocity rows; 3,347 accepted forecast windows). Frozen Dataset1 model, five policies, 90/95/99% levels, 24 future-label mutation checks. Nominal 95% Dataset9 frozen learned robust coverage only 7.82% / 7.55% at 1/3 s; 5s delayed rolling adaptation reaches 91.48% / 90.30% but mean radii grow to 50.71 / 207.65 cm. Dataset4 remains near nominal. Dataset9 mirror is incomplete compared with official duration and has 120 ms odometry cadence, so failure attribution remains unresolved. [Evidence, protocol and limitations](MRCLAM_CROSS_SESSION_ADAPTIVE_EVIDENCE_2026-12-13.md).
+[Ελληνικά (historical summary)](README_GR.md) · [C01 dossier](../01_learned_astar/README.md) · [Historical C02 README](https://github.com/panagiotagrosdouli/DynNav/blob/dd1822465edd0d3f0940d5527b82e4c4b3993c02/contributions/02_uncertainty_calibration/README.md)
 
-## New controlled real-data robust group calibration — 2026-12-13
+> **Research status:** exploratory offline calibration on recorded observations and historical generated-data software controls. No general 95% coverage guarantee, independent untouched-session confirmation, calibrated live pose covariance, physical safety or current green CI claim. The selective policy has a deterministic radius cap, not a safety certificate.
 
-Fresh raw-file execution on 925,919 recorded MR.CLAM reference-pose/velocity-command rows across five robots. Two-train/two-calibration/one-test cyclic folds, 7,349 and 2,427 forecast windows at 1 and 3 s. Fixed vs learned scale, pooled vs maximum calibration-group quantile under matched conditions. Learned max-group nominal 95% pooled coverage 95.93% / 96.21%, worst-robot 93.93% / 92.98%, mean radius 3.96 / 14.13 cm. Still not a group coverage guarantee or independent session evaluation. [Executed evidence and reproducibility](MRCLAM_ROBUST_GROUP_EVIDENCE_2026-12-13.md).
+## 1. Executive summary
 
-## Three-way physical-robot uncertainty calibration
+C02 asks whether uncertainty estimates reliably describe forecast error and can be passed to risk-aware planners. The programme progresses from uncertainty/error diagnostics to disjoint calibration, real recorded Dingo and MR.CLAM replays, learned heteroscedastic scales, robust robot-group calibration, delayed cross-session adaptation and selective prediction. The central result is that pooled coverage can conceal individual robot failures, cross-session shifts can invalidate frozen calibration, and restoring coverage can produce unusably broad radii. Selective prediction limits radius by abstaining, but does not restore nominal coverage on all evaluated sessions.
 
-New executed [MR.CLAM evidence](MRCLAM_THREE_WAY_UNCERTAINTY_EVIDENCE.md): 7,351 one-second and 2,428 three-second held-out windows, five cyclic three-train/one-calibration/one-test robot folds. Calibrated conditional 95% pooled coverage 95.17% / 94.52%, mean radii 0.03890 / 0.12971 m. Fixed calibrated coverage 94.72% / 94.15%, radii 0.06727 / 0.19798 m. Some individual robots fall below nominal coverage; horizons/folds share the recording. Independent log-linear model, not original PyTorch or validated sensor covariance.
+**Ελληνική περίληψη:** Η C02 εξετάζει την αξιοπιστία της αβεβαιότητας στη ρομποτική πλοήγηση. Τα πραγματικά καταγεγραμμένα δεδομένα δείχνουν ότι η καλή συνολική κάλυψη δεν συνεπάγεται καλή κάλυψη ανά ρομπότ ή συνεδρία. Η προσαρμοστική βαθμονόμηση βελτιώνει την κάλυψη αλλά μπορεί να αυξήσει υπερβολικά την ακτίνα. Η επιλεκτική μέθοδος περιορίζει την ακτίνα με αποχή από προβλέψεις, χωρίς να εξασφαλίζει κάλυψη 95%. Το README είναι ενιαίο ερευνητικό αρχείο, όχι δήλωση πλήρους ολοκλήρωσης.
 
-
-## Latest authentic-data audit — 2026-12-10
-
-Actually fetched and processed ten pinned real MR.CLAM files; 20 ordered calibration/test robot pairs; five nominal levels, global vs turn-conditioned residual radii. Fixed nominal one-second horizon and causal odometry cutoff. Repeated folds reuse observations, one session; no finite-sample guarantee, neural uncertainty integration or physical testing. Script and complete results included. CLI and full CI not independently run. No raw-data redistribution; mirror license/original FTP equality pending. [PR #310](https://github.com/panagiotagrosdouli/DynNav/pull/310)
-
-Remaining gate: Validate clocks and extrinsics, obtain independent sequences and covariance outputs; assess coverage and sharpness.
-
-Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
-
-
-[Ελληνικά](README_GR.md)
-
-## Authentic data — 2026-12-10 update
-
-**Research objective:** Estimate empirical uncertainty and evaluate coverage against reference poses.
-
-**Evidence status:** Verified offline: 2,328 matched Dingo/ground-truth pairs, 699 held out; 95% nominal interval covered 39.77%, test RMSE 0.535 m. Candidate XY alignment only. · [CI run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/48428861308) · [Evidence](../../evidence/c02_real_dingo_intervals_2026-12-10.json)
-
-**Next scientific gate:** Validate clocks and extrinsics, obtain independent sequences and covariance outputs; assess coverage and sharpness.
-
-Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
-
-
-[![Module](https://img.shields.io/badge/Module-02-purple)](.) [![Type](https://img.shields.io/badge/Type-Probabilistic%20Sensing-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
-
-<p align="center">
-  <img src="assets/uncertainty_calibration_pipeline.svg" alt="Conceptual uncertainty estimation and calibration pipeline" width="100%" />
-</p>
-
-<p align="center"><em>Conceptual overview of Contribution 02. The diagram explains the processing pipeline; it is not experimental evidence, a probabilistic guarantee, or a safety certification.</em></p>
-
-> **Executed deep C02 validation (2026-11-09):** [DEEP_VALIDATION_REPORT.md](DEEP_VALIDATION_REPORT.md) documents the actually executed 10-seed map-instance-disjoint fit/calibration/held-out experiments, a reproducible two-epoch PyTorch drift uncertainty retraining with training-only normalization, regression tests, real GitHub Actions results and the remaining physical-robot evidence gaps. The data are original *generated grid-world* records, **not a physical robot localization dataset**.
-
-## Plain-language summary
-
-A robot should not only estimate where it is. It should also know how uncertain that estimate is.
-
-Contribution 02 studies this problem. It asks whether uncertainty estimates produced by a navigation model are actually useful and whether they can be trusted as probabilistic confidence values.
-
-The key finding is important:
-
-> The uncertainty signal is informative, but not automatically calibrated.
-
-That means high uncertainty often indicates higher error, but the numerical uncertainty value should not be blindly interpreted as a reliable confidence interval before calibration.
-
----
-
-## Research Question
-
-> **RQ2:** How can uncertainty be estimated, audited, calibrated, and safely passed into downstream navigation planners?
-
-This contribution separates three concepts that are often confused:
-
-1. **Uncertainty estimation** — the model outputs a sigma-like uncertainty value.
-2. **Uncertainty informativeness** — larger uncertainty tends to correspond to larger prediction error.
-3. **Uncertainty calibration** — the numerical uncertainty value has a reliable probabilistic meaning.
-
-A navigation system needs all three if uncertainty is going to influence safety-critical planning.
-
----
-
-## Motivation
-
-Risk-aware planning depends on uncertainty. If a robot enters an unknown corridor, explores a frontier, or navigates under sensor drift, it should increase caution when its state estimate becomes unreliable.
-
-However, raw uncertainty values can be misleading.
-
-A model may say:
-
-```text
-sigma = 0.5
-```
-
-but the actual prediction error may behave like:
-
-```text
-error ≈ 2.0
-```
-
-In that case, the planner is underestimating danger. Contribution 02 therefore treats uncertainty as a quantity that must be measured, audited, and calibrated before being used by planning modules.
-
----
-
-## Conceptual Pipeline
-
-```text
-sensor/model output
-      ↓
-prediction + raw uncertainty
-      ↓
-uncertainty-error audit
-      ↓
-calibration layer
-      ↓
-calibrated uncertainty
-      ↓
-risk map / belief-space planner / safe-mode trigger
-```
-
-The upgraded version of C02 adds the calibration layer explicitly.
-
----
-
-## How It Works
-
-### 1. Estimate uncertainty
-
-The system produces a prediction and an uncertainty estimate.
-
-```text
-prediction: y_hat
-uncertainty: sigma_raw
-```
-
-### 2. Compare uncertainty with real error
-
-When ground truth or delayed feedback is available, compute:
-
-```text
-absolute_error = |y_hat - y_true|
-```
-
-Then evaluate whether `sigma_raw` is related to the observed error.
-
-### 3. Measure calibration
-
-C02 evaluates:
-
-- MAE,
-- Pearson correlation between sigma and absolute error,
-- Spearman correlation between sigma and absolute error,
-- ECE-style calibration error,
-- coverage at 1σ, 2σ, and 3σ.
-
-### 4. Calibrate uncertainty
-
-The upgraded module provides two calibration methods:
-
-| Method | Purpose |
+| Retained finding | Scope |
 |---|---|
-| Global scale calibration | Correct systematic over/under-confidence with one multiplier |
-| Quantile-bin calibration | Correct different uncertainty ranges separately |
+| Dingo 95% nominal coverage 39.77%, RMSE 0.535 m | Recorded residual diagnostic; alignment and clocks unresolved |
+| Dataset1 learned three-way calibration 95.17% / 94.52% | 1/3 s pooled coverage; worst robot 91.97% / 90.24% |
+| Dataset1 robust learned max-group 95.93% / 96.21% | Different matched 2/2/1 folds and timestamp eligibility; worst robot 93.93% / 92.98% |
+| Dataset9 frozen learned robust 7.82% / 7.55% | Severe failure on incompletely verified mirror |
+| Dataset9 rolling adaptation 91.48% / 90.30% | 5 s feedback; mean radius 50.71 / 207.65 cm |
+| Dataset9 selective coverage 94.05% / 84.35% | Conditional on 79.70% / 31.00% acceptance |
+| Physical trials | No verified new own physical uncertainty-control trials |
 
-### 5. Send calibrated uncertainty to planners
+## 2. Contents
 
-Downstream modules should prefer:
+- [Research questions](#3-research-questions-and-scope)
+- [Mathematical formulation](#4-mathematical-formulation)
+- [Architecture](#5-algorithmic-architecture)
+- [Real data and provenance](#6-real-data-and-provenance)
+- [Chronology](#7-research-chronology-and-integration)
+- [Results](#8-experiments-and-results)
+- [Learning and ablations](#9-learning-models-and-ablation-design)
+- [Correctness and statistics](#10-statistical-analysis-and-correctness)
+- [Reproduction](#11-reproduction-and-code-map)
+- [ROS 2 and planner integration](#12-ros-2-and-physical-robotics)
+- [Literature](#13-literature-and-novelty-boundary)
+- [Roadmap](#14-roadmap-and-publication-gates)
+- [Documentation policy](#15-living-documentation-policy)
+- [Earlier evidence](#16-retained-earlier-evidence)
+
+## 3. Research questions and scope
+
+| ID | Question | Current answer |
+|---|---|---|
+| RQ1 | Does predicted uncertainty track error? | Sometimes; ranking, calibration and accuracy are distinct. |
+| RQ2 | Does calibration generalize across disjoint groups? | Pooled performance improves in some conditions; worst groups can fail. |
+| RQ3 | Does learned scale improve sharpness? | At nominal 95% on Dataset1, yes descriptively; not uniformly at 99%. |
+| RQ4 | Does maximum-group calibration improve robustness? | Pooled coverage improves relative to learned pooled calibration; no unseen-group guarantee. |
+| RQ5 | Does frozen calibration transfer across sessions? | Severe failure on mirror Dataset9; source quality confounds attribution. |
+| RQ6 | Can delayed adaptation recover coverage? | Partially, at substantial radius cost. |
+| RQ7 | Can abstention prevent excessively broad issued predictions? | Yes by construction; coverage and availability remain tradeoffs. |
+| RQ8 | Can causal data-quality gates distinguish source problems from shift? | Open. |
+| RQ9 | Can native uncertainty learning generalize to independent sessions? | Open; existing real-data PyTorch evaluation code is not sufficient evidence. |
+| RQ10 | Can calibrated uncertainty safely influence C03 and physical control? | Open; explicit fallback, runtime and physical validation required. |
+
+The primary MR.CLAM contract is offline planar constant-twist forecasting from a known initial reference pose and a recorded velocity command. It is not live localization, full pose covariance, collision probability or safe return.
+
+## 4. Mathematical formulation
+
+### 4.1 Forecast and residual
+
+For initial planar pose (x,y,theta), command (v,w) and nominal horizon h, the constant-twist displacement for nonzero w is:
 
 ```text
-calibrated_sigma
+dx = (v/w) * [sin(theta+w*h)-sin(theta)]
+dy = (v/w) * [cos(theta)-cos(theta+w*h)]
+e = || p_reference(endpoint) - (p_initial + [dx,dy]) ||_2
 ```
 
-instead of raw uncertainty values.
+For near-zero w the straight-line limit is used. The residual is a radial distance in meters, not an axiswise Gaussian confidence interval.
 
----
+### 4.2 Learned scale and calibration
 
-## Files
+The log-linear baseline uses features |v|, |w| and |v*w|, standardized on training data with bounded inputs and exponent. Let sigma(x)>0 be the fitted radial scale; calibration scores are s_i=e_i/sigma(x_i). For nominal coverage q and n calibration scores, use order statistic k=ceil((n+1)*q), when finite and available.
 
 ```text
-02_uncertainty_calibration/
-├── README.md
-├── assets/
-│   └── uncertainty_calibration_pipeline.svg
-├── code/
-│   └── uncertainty_calibrator.py
-├── docs/
-│   └── SCIENTIFIC_UPGRADE.md
-├── experiments/
-│   └── eval_uncertainty_calibration.py
-└── results/
-    └── c02_calibration_benchmark.csv        # generated by the benchmark
+r(x) = Q_k(scores) * sigma(x)
+q_group = max_g Q_k(scores_g)
 ```
 
----
+At the same fitted scale, maximum group quantile cannot be less than the pooled quantile when finite. This does not imply conditional coverage for new robots or sessions. A split-conformal marginal coverage theorem requires appropriate exchangeability and quantile conventions; these conditions are not established for the dependent replays.
 
-## Quick Start
+### 4.3 Delayed adaptation
 
-Run the calibration benchmark:
+The frozen Dataset1 model, normalization and initial quantiles are retained. The rolling policy updates with the latest at most 128 normalized scores whose endpoint time plus feedback delay is no later than decision time. Before 32 available scores or if the order statistic is unavailable, the frozen robust multiplier is used.
+
+### 4.4 Selective shift-aware calibration
+
+Maintain shadow predictions for frozen learned robust, rolling learned adaptive and fixed robust, including windows where the selective policy abstains. For each model estimate the last-32 available miss fraction:
+
+```text
+miss_m(t) = (1/32) * sum_i 1[e_i > r_m(i)]
+eligible_m = (miss_m(t) <= 0.10) AND (r_m(t) <= R_max)
+```
+
+After 32 available outcomes, choose the first eligible policy in the order frozen, adaptive, fixed; otherwise abstain (including cold start). The code checks finite, nonnegative selected radii. With 32 observations the 10% threshold permits at most three misses. The deterministic contract is:
+
+```text
+issued(t) => 0 <= r(t) <= R_max
+acceptance = issued / evaluable_windows
+conditional_coverage = covered_issued / issued   (undefined if issued=0)
+covered_fraction_all = covered_issued / evaluable_windows
+                     = acceptance * conditional_coverage
+```
+
+The contract does not establish 95% conditional or marginal coverage, safe clearance, or statistical shift detection. The monitor assumes delayed reference feedback even for abstentions. Retrospective window eligibility uses reference endpoints and the initial pose is oracle-provided; future-residual mutation checks alone do not prove live pipeline causality.
+
+## 5. Algorithmic architecture
+
+```mermaid
+flowchart TD
+ A[Recorded reference and commands] --> B[Source identity and timestamp audit]
+ B --> C[Offline constant twist forecasts]
+ C --> D[Training only scale fitting]
+ D --> E[Independent calibration robot groups]
+ E --> F[Frozen fixed and learned radii]
+ F --> G[Delayed rolling scores and shadow miss monitor]
+ G --> H{Radius and reliability gates}
+ H -->|Pass| I[Issue bounded radius]
+ H -->|Fail| J[Abstain]
+ I --> K[Offline coverage and sharpness audit]
+ J --> K
+ K --> L[Proposed C03 interface and fallback validation]
+```
+
+This diagram summarizes the recorded-data research and proposed interface. An operational data-quality gate and tested physical fallback are still open.
+
+## 6. Real data and provenance
+
+| Source | Scope | Retained evidence |
+|---|---|---|
+| Dingo recorded trajectory | 2,328 matched pairs; 699 held out; chronological 40/30/30 split | [PR #284](https://github.com/panagiotagrosdouli/DynNav/pull/284), [JSON](../../evidence/c02_real_dingo_intervals_2026-12-10.json) |
+| MR.CLAM Dataset1 mirror | 5 robots; 435,114 reference and 490,805 command rows; 925,919 total | [Pinned mirror](https://github.com/1988kramer/UTIAS-practice/tree/ed9ec8192b803c90aa0335b6c77850f17e5e8f4c/MRCLAM_Dataset1) |
+| Mirror labeled Dataset4 Robot3 | 87,676 reference + 95,818 odometry rows | [Cross-session diagnostics](results/mrclam_cross_session_source_diagnostics.json) |
+| Mirror labeled Dataset9 Robot3 | 125,925 reference + 11,524 odometry rows | [Pinned third-party mirror](https://github.com/ChengeYang/Probabilistic-Robotics-Algorithms/tree/b597045a9dd86bbb93799607691d7cc3f4e7d8b8) |
+
+Dataset4/9 mirror total: 320,943 source rows. Git blob IDs and full lengths matched recorded manifests. Official dataset: [UTIAS MR.CLAM](https://asrl.utias.utoronto.ca/datasets/mrclam/), [DOI](https://doi.org/10.1177/0278364911398404). Mirror Dataset9 spans about 1,387 s versus official nominal 2,100 s, with median command cadence 120 ms versus 10 ms in Dataset4 and reference gaps up to 7.53 s. The mirror labels, archive equality, reuse terms and physical robot identity remain unverified independently. The source odometry values are velocity commands, not measured true velocity. Raw data are not redistributed. Counts from repeated replays must not be added as independent observations.
+
+## 7. Research chronology and integration
+
+| Stage | Evidence / PR | Status at documentation snapshot |
+|---|---|---|
+| Original scalar uncertainty diagnostics | Historical README and baseline | Generated-data controls |
+| Disjoint map calibration, training-only normalization, ROS 2 DDS | [#220](https://github.com/panagiotagrosdouli/DynNav/pull/220), [deep report](DEEP_VALIDATION_REPORT.md) | Historical executed CI on generated archive |
+| Dingo residual calibration | [#284](https://github.com/panagiotagrosdouli/DynNav/pull/284) | Merged; offline recorded diagnostic |
+| Ordered robot-pair MR.CLAM audit | [#310](https://github.com/panagiotagrosdouli/DynNav/pull/310) | Merged; executed offline |
+| Three-way MR.CLAM calibration and replay | [#328](https://github.com/panagiotagrosdouli/DynNav/pull/328) | Merged; 770 exact numerical comparisons in separate JS execution |
+| Existing PyTorch drift network real replay | [#329](https://github.com/panagiotagrosdouli/DynNav/pull/329) | Merged code; PR explicitly reports real training/replay not executed |
+| Robot-stratified audit and robust group ablation | [#368](https://github.com/panagiotagrosdouli/DynNav/pull/368) | Merged; actual offline replay, no green CI claim |
+| Frozen cross-session adaptation and selective policy | [#369](https://github.com/panagiotagrosdouli/DynNav/pull/369) | Draft at pre-documentation snapshot; actual offline replay reported, CI unresolved |
+
+Merge status is not equivalent to scientific validation. The preceding C01 checkpoint is [#367](https://github.com/panagiotagrosdouli/DynNav/pull/367); C02 is a separate contribution.
+
+## 8. Experiments and results
+
+### 8.1 Historical generated data and Dingo
+
+Original generated grid evaluation: 25,235 states, 30 tasks, MAE 0.8986, Pearson -0.0504, Spearman 0.4040, ECE-style 3.0011. Empirical 1/2/3 sigma coverage 86.84/88.73/89.53%; these are scalar historical benchmark quantities, not localization meters. In 10 disjoint map splits nominal 90% mean coverage was 91.410% raw-standardized versus 91.417% after global scaling, with equal mean half-width 15.603 units; global positive scaling cancels under re-estimated score quantiles. Minimum seed coverage 88.651%. Dingo nominal 95% empirical 39.77%, RMSE 0.535 m; candidate XY alignment and unvalidated clocks/extrinsics limit interpretation.
+
+### 8.2 Dataset1 three-way calibration
+
+Five cyclic 3-train/1-calibration/1-test robot splits, same recording. Mean radius in cm at nominal 95%:
+
+| Horizon | Windows | Fixed pooled coverage | Learned pooled coverage | Learned worst robot | Fixed / learned mean radius |
+|---|---:|---:|---:|---:|---:|
+| 1 s | 7,351 | 94.72% | 95.17% | 91.97% | 6.727 / 3.890 |
+| 3 s | 2,428 | 94.15% | 94.52% | 90.24% | 19.798 / 12.971 |
+
+Two of five learned test robots below nominal at both horizons. At 99%, learned average radius can exceed fixed. [Protocol](MRCLAM_THREE_WAY_UNCERTAINTY_EVIDENCE.md) · [Replay verification](MRCLAM_REPLAY_VERIFICATION_2026-12-10.md) · [Robot audit](ROBOT_COVERAGE_AUDIT_2026-12-13.md).
+
+### 8.3 Dataset1 robust group ablation
+
+Five cyclic 2-train/2-calibration/1-test robot folds per horizon; timestamp rule differs from section 8.2. Matched 2x2 comparison at nominal 95%:
+
+| Horizon | Policy | Pooled | Worst robot | Mean radius cm |
+|---|---|---:|---:|---:|
+| 1 s | Fixed pooled | 94.92% | 93.32% | 6.744 |
+| 1 s | Fixed max group | 95.80% | 94.49% | 6.809 |
+| 1 s | Learned pooled | 94.94% | 93.37% | 3.913 |
+| 1 s | Learned max group | 95.93% | 93.93% | 3.960 |
+| 3 s | Fixed pooled | 94.89% | 91.10% | 19.909 |
+| 3 s | Fixed max group | 95.43% | 91.93% | 20.085 |
+| 3 s | Learned pooled | 94.97% | 92.77% | 12.654 |
+| 3 s | Learned max group | 96.21% | 92.98% | 14.127 |
+
+7,349 and 2,427 windows; 10 fitted folds, 24 aggregate and 120 fold/level/method cells. Max-group learned radii are smaller than max-group fixed at 95%, but not uniformly at 99%. [Evidence](MRCLAM_ROBUST_GROUP_EVIDENCE_2026-12-13.md) · [Results](results/mrclam_robust_group_2026-12-13.json).
+
+### 8.4 Cross-session delayed-feedback calibration
+
+Frozen Dataset1 train robots 1/2, calibration robots 4/5, test robot 3 fold per horizon. 3,347 evaluable horizon-window observations, 60 aggregate conditions and 50,205 method/level/window evaluations, not independent samples. At nominal 95%:
+
+| Mirror / horizon | Windows | Fixed robust | Learned robust | Adaptive 5 s | Adaptive 30 s | Adaptive 5 s mean / P95 radius cm |
+|---|---:|---:|---:|---:|---:|---:|
+| Dataset4 / 1 s | 1,376 | 97.67% | 97.24% | 95.20% | 94.69% | 2.86 / 8.27 |
+| Dataset4 / 3 s | 462 | 96.75% | 96.75% | 96.32% | 96.32% | 11.43 / 28.66 |
+| Dataset9 / 1 s | 1,138 | 89.02% | 7.82% | 91.48% | 87.26% | 50.71 / 317.81 |
+| Dataset9 / 3 s | 371 | 66.58% | 7.55% | 90.30% | 87.33% | 207.65 / 978.00 |
+
+Dataset9 frozen learned robust fails even relative to fixed robust. Adaptation is insufficient at 95% and radii can be enormous. 24/24 tested future-residual mutation checks passed in reported isolated execution. [All 60 conditions and protocol](MRCLAM_CROSS_SESSION_ADAPTIVE_EVIDENCE_2026-12-13.md) · [JSON](results/mrclam_cross_session_adaptive_2026-12-13.json).
+
+### 8.5 Selective shift-aware calibration
+
+Same four mirror files and 3,347 evaluable windows; not new independent evidence. 16 conditions, 32/32 reported future-residual mutation checks. Nominal 95%, feedback delay 5 s:
+
+| Mirror / horizon | Cap m | Adaptive coverage (all) | Selective acceptance | Selective coverage (issued) | Covered / all | Issued mean radius cm |
+|---|---:|---:|---:|---:|---:|---:|
+| Dataset4 / 1 s | 0.25 | 95.20% | 97.31% | 97.16% | 94.55% | 3.02 |
+| Dataset4 / 3 s | 0.75 | 96.32% | 92.64% | 96.96% | 89.83% | 12.91 |
+| Dataset9 / 1 s | 0.25 | 91.48% | 79.70% | 94.05% | 74.96% | 5.82 |
+| Dataset9 / 1 s | 0.50 | 91.48% | 85.68% | 94.05% | 80.58% | 10.36 |
+| Dataset9 / 3 s | 0.75 | 90.30% | 31.00% | 84.35% | 26.15% | 18.29 |
+| Dataset9 / 3 s | 1.50 | 90.30% | 58.49% | 91.24% | 53.37% | 46.77 |
+
+At strict caps Dataset9 issued/covered/abstained counts are 907/853/231 (1 s), 115/97/256 (3 s). With 30 s and 0.75 m at 3 s, conditional coverage drops to 76.70% and acceptance to 27.76%. Radius reduction is partly mechanical because large predictions are rejected; compare matched accepted subsets for sharpness claims. First alarm elapsed times from first evaluable window are not known shift-onset detection delays. No setting achieves nominal 95% conditional coverage in Dataset9 at 5 s. [Full evidence](MRCLAM_SELECTIVE_SHIFT_EVIDENCE_2026-12-13.md) · [JSON](results/mrclam_selective_shift_2026-12-13.json).
+
+## 9. Learning models and ablation design
+
+- Historical scalar global scale and quantile-bin calibrators are not equivalent to the recorded-data radial forecasting model.
+- The recorded MR.CLAM log-linear scale uses 400 gradient steps, training-only features/normalization and disjoint robot fit/calibration/test roles within a shared session.
+- Robust ablation compares fixed/learned and pooled/max-group under identical forecast errors and splits; cross-session evaluation freezes the chosen Dataset1 fold.
+- The existing two-input SimpleDriftUncertaintyNet (2→64→64→1 with MC dropout) real-data evaluator is present, but [PR #329](https://github.com/panagiotagrosdouli/DynNav/pull/329) explicitly did not execute it; verify native training and artifacts before claims. The separate five-feature network is not evaluated by fabricating missing SLAM features.
+- Selective cap, last-32 monitor, 10% threshold and feedback delays are exploratory choices made after previous results were known. Final evaluation requires predeclared selection rules and untouched sessions.
+
+## 10. Statistical analysis and correctness
+
+Coverage, sharpness, NLL where available, worst-group coverage, acceptance, covered/all and mode counts must be reported separately. The same windows are evaluated by multiple methods; horizons overlap and robot folds share a session. No binomial independence of windows or confidence interval based on an inflated sample count is assumed. Use paired comparisons and session-level or justified block-based uncertainty estimates in confirmatory work; report counts and uncertainty by session. No new significance claim is made here.
+
+Source parsers check column counts, finite values and nondecreasing timestamps; forecast selection uses a preceding command within 100 ms and reference endpoint tolerance of 50 ms. Nearest initial/end reference and retrospective endpoint acceptance are not a live sensing contract. Reported 24 adaptive and 32 selective future-residual mutation tests check prefix decisions under specific mutations, not every possible source or timing failure. The code review confirms the selective policy explicitly checks the cap and delayed label availability.
+
+**CI status at pre-documentation commit** [dd182246](https://github.com/panagiotagrosdouli/DynNav/commit/dd1822465edd0d3f0940d5527b82e4c4b3993c02): all eight PR workflows failed. [CI run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49151003798), [documentation run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49151003900). The base main commit also had failed CI, documentation and experiment-suite push workflows. Job logs returned 404 BlobNotFound and step summaries were empty; the cause is unverified. No new execution of raw-data replay or native tests is claimed by this documentation consolidation.
+
+## 11. Reproduction and code map
+
+Run from the repository root with exact pinned source checkouts. These are retained commands, not a claim that the commands were executed during documentation consolidation.
 
 ```bash
+node contributions/02_uncertainty_calibration/experiments/eval_mrclam_three_way_uncertainty.mjs contributions/02_uncertainty_calibration/results/mrclam_three_way_uncertainty.json /path/to/UTIAS-practice
+node contributions/02_uncertainty_calibration/experiments/audit_mrclam_robot_coverage.mjs
+node contributions/02_uncertainty_calibration/experiments/eval_mrclam_robust_group.mjs /path/to/UTIAS-practice /tmp/c02-robust-results.json
+node contributions/02_uncertainty_calibration/experiments/eval_mrclam_cross_session_adaptive.mjs /path/to/pinned/mirror
+node contributions/02_uncertainty_calibration/experiments/eval_mrclam_selective_shift.mjs /path/to/pinned/mirror
 python contributions/02_uncertainty_calibration/experiments/eval_uncertainty_calibration.py
 ```
 
-This generates:
-
-```text
-contributions/02_uncertainty_calibration/results/c02_calibration_benchmark.csv
-```
-
-To evaluate an external dataset, provide a CSV with columns:
-
-```text
-prediction,target,sigma
-```
-
-Example:
-
-```bash
-python contributions/02_uncertainty_calibration/experiments/eval_uncertainty_calibration.py \
-  --input path/to/uncertainty_predictions.csv
-```
-
----
-
-## Original Experimental Results
-
-The original evaluation tested whether predicted uncertainty correlates with actual prediction error.
-
-Evaluation setting:
-
-- 25,235 navigation states,
-- 30 randomly generated grid-world planning tasks,
-- uncertainty-error benchmark dataset,
-- drift-aware navigation dataset.
-
-### Quantitative results
-
-| Metric | Value |
-|---|---:|
-| Total Samples | 25,235 |
-| Mean Absolute Error (MAE) | 0.8986 |
-| Pearson Correlation (σ, \|error\|) | -0.0504 |
-| Spearman Correlation (σ, \|error\|) | 0.4040 |
-| ECE-style Calibration Error | 3.0011 |
-| Coverage @ 1σ | 86.84% |
-| Coverage @ 2σ | 88.73% |
-| Coverage @ 3σ | 89.53% |
-
----
-
-## Interpretation of the Results
-
-### Prediction accuracy
-
-The model achieved MAE = 0.8986 across 25,235 evaluated states.
-
-### Uncertainty-error relationship
-
-The Pearson correlation was close to zero, which means the relationship between uncertainty and error was not strongly linear.
-
-The Spearman correlation was 0.4040, which means uncertainty still carried useful ranking information: larger uncertainty values tended to correspond to larger errors.
-
-### Calibration quality
-
-The coverage values were far from ideal Gaussian calibration:
-
-| Band | Ideal Gaussian Coverage | Observed Coverage |
-|---|---:|---:|
-| 1σ | 68.3% | 86.84% |
-| 2σ | 95.4% | 88.73% |
-| 3σ | 99.7% | 89.53% |
-
-This means the uncertainty estimate should not yet be treated as a perfectly calibrated probabilistic confidence interval.
-
----
-
-## New Upgrade Added
-
-C02 now includes a calibration module:
-
-```text
-code/uncertainty_calibrator.py
-```
-
-It provides:
-
-- uncertainty-error correlation metrics,
-- coverage analysis,
-- ECE-style calibration error,
-- global scale calibration,
-- quantile-bin calibration.
-
-The new benchmark:
-
-```text
-experiments/eval_uncertainty_calibration.py
-```
-
-compares:
-
-| Method | Meaning |
+| Artifact | Purpose |
 |---|---|
-| `raw_sigma` | original uncertainty estimate |
-| `global_scale` | one learned correction multiplier |
-| `quantile_bin_calibrated` | piecewise correction by uncertainty range |
+| [Python calibrator](code/uncertainty_calibrator.py) | Historical scalar calibration |
+| [Real PyTorch evaluator](experiments/eval_mrclam_pytorch_drift.py) | Native real-data training/replay gate |
+| [Three-way replay](experiments/eval_mrclam_three_way_uncertainty.mjs) | Recorded reference/command evaluation |
+| [Robot audit](experiments/audit_mrclam_robot_coverage.mjs) | Stratified archived summary audit |
+| [Robust group replay](experiments/eval_mrclam_robust_group.mjs) | Matched 2x2 ablation |
+| [Cross-session replay](experiments/eval_mrclam_cross_session_adaptive.mjs) | Frozen model and delayed feedback |
+| [Selective replay](experiments/eval_mrclam_selective_shift.mjs) | Bounded radius and abstention |
+| [Results](results/) | Retained numerical artifacts |
+| [Deep validation report](DEEP_VALIDATION_REPORT.md) | Historical commands, CI and generated-data controls |
 
----
+The native CLI source hash checks are implemented; reported JS core executions are distinct from native Node runs. Independent replay requires matching pinned source bytes, frozen model, exact result fields and documented environment. Use temporary outputs rather than overwriting retained evidence.
 
-## Scientific Contribution
+## 12. ROS 2 and physical robotics
 
-The upgraded C02 contribution is not simply:
+Historical [ROS 2 DDS run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/42706526701) transmitted all 120 archived generated-grid samples and computed 95% sample coverage with calibration from separate maps. This is actual software communication, not live physical localization or actuation. The recorded MR.CLAM experiments assume oracle initial poses and delayed reference feedback; they do not produce validated live pose covariance.
 
-> We estimate uncertainty.
-
-It is stronger:
-
-> We evaluate whether uncertainty is informative, measure whether it is calibrated, and provide a calibration layer so downstream planners receive a more trustworthy uncertainty signal.
-
-This makes C02 a foundation for:
-
-- risk-aware planning,
-- belief-space planning,
-- safe-mode switching,
-- trust-aware navigation,
-- dynamic rerouting under degraded sensing.
-
----
-
-## Limitations
-
-- Correlation does not imply reliable probabilistic calibration.
-- Calibration may change under distribution shift.
-- A calibration layer fitted on one map distribution may not generalize to another.
-- The synthetic benchmark is useful for reproducibility, but final scientific claims should use real navigation logs when available.
-- Calibrated uncertainty improves risk estimates but does not by itself guarantee safe control.
-
----
-
-## Integration
-
-- **Feeds into:** Contribution 03 — belief-space / risk-aware planning
-- **Supports:** safe-mode policies when uncertainty becomes unreliable
-- **Extended by:** Contribution 12 — diffusion maps for occupancy uncertainty
-- **Extended by:** Contribution 24 — NeRF uncertainty for exploration
-
-Recommended planner interface:
+Proposed C03 interface (not deployed or validated):
 
 ```text
-planner_input = {
-    prediction,
-    raw_sigma,
-    calibrated_sigma,
-    calibration_error,
-    reliability_score
-}
+prediction, horizon_s, radius_m_or_null, issued,
+policy_mode, feedback_age_s, data_quality_status
 ```
 
----
+A downstream consumer must treat abstention or unavailable feedback as a distinct unavailable-uncertainty state, not as zero risk. A tested fallback, timestamp/extrinsics audit, latency limits and controlled physical validation are required before physical control use.
 
-## Conclusion
+## 13. Literature and novelty boundary
 
-Contribution 02 establishes the uncertainty layer of DynNav.
+The research uses established concepts: uncertainty calibration, heteroscedastic regression, empirical/conformal quantiles, online adaptation and selective prediction. The official MR.CLAM reference is linked in section 6. The particular combination of delayed shadow monitoring, model selection and bounded radius is an exploratory DynNav design, not a claim of first publication or superiority over the existing literature. A systematic prior-art comparison against modern adaptive conformal and selective-risk baselines remains necessary. No distribution-free conditional coverage theorem is claimed.
 
-The upgraded version makes the contribution more rigorous by distinguishing raw uncertainty from calibrated uncertainty. This is essential because downstream navigation modules should not use uncertainty as a safety signal unless its reliability has been measured.
+## 14. Roadmap and publication gates
 
----
+The four initial methodological stages have exploratory evidence, not final certification.
 
-## 2026-12-13 — Selective shift-aware replay (exploratory)
+| Gate | State | Acceptance evidence needed |
+|---|---|---|
+| C02.1 recorded-data validation | Partial | Official source identity, clocks and independent reference |
+| C02.2 robust group calibration | Exploratory | Prespecified group metrics on untouched sessions |
+| C02.3 delayed online calibration | Exploratory | Real label availability and independent time-series replay |
+| C02.4 selective shift-aware calibration | Exploratory | Risk-coverage target, matched sharpness and independent validation |
+| C02.5 data-quality / timestamp validation | Open | Official archives, causal gates, cadence and dropout sensitivity |
+| C02.6 mathematical coverage guarantees | Open | Explicit assumptions, proof and scope-matched experiments |
+| C02.7 native neural training | Open | Successful real-data PyTorch runs and retained artifacts |
+| C02.8 independent generalization | Open | Untouched sessions and sites with frozen protocol |
+| C02.9 C02–C03 integration | Open | Explicit abstention/fallback contract, paired planner evaluation |
+| C02.10 native latency and RAM | Open | Native replay, reproducibility, end-to-end timing and memory |
 
-[Evidence and protocol](MRCLAM_SELECTIVE_SHIFT_EVIDENCE_2026-12-13.md) | [Experiment](experiments/eval_mrclam_selective_shift.mjs) | [Results](results/mrclam_selective_shift_2026-12-13.json)
+Additional publication gates: reproducible CI, source reuse terms, prior-art audit, justified statistical intervals, independent confirmation and physical commissioning. The immediate priority is distinguishing timestamp/source quality problems from genuine distribution shift, not tuning Dataset9 until it appears successful.
 
-Fresh replay of 320,943 pinned mirror source rows; 3,347 forecast windows, 16 conditions, 32 future-residual mutation checks passed. Delayed shadow-model monitoring, bounded-radius selection and abstention. Dataset9 1 s (5 s feedback, 0.25 m cap) conditional coverage 94.05%, acceptance 79.70%, covered/all 74.96%; 3 s (0.75 m cap) conditional coverage 84.35%, acceptance 31.00%, covered/all 26.15%. No 95% guarantee, independently held-out validation, native CLI or live safety claim. Same mirror attribution and retrospective eligibility limitations as prior replay. Full negative results retained.
+## 15. Living documentation policy
 
+This README is the central narrative and status record for C02, following the C01 dossier. Every new experiment should update the chronology, methods, actual results (including failures), reproduction links and open gates here in the same PR. Keep machine-readable results, source code and detailed protocols as supporting artifacts, not disconnected status narratives. Record exact commits and CI outcomes; never treat a merge as proof of coverage or physical efficacy. Keep historical results immutable and identify changes in protocol. The Greek README is an earlier summary; this file is the canonical current dossier.
+
+## 16. Retained earlier evidence
+
+- [Historical README at pre-consolidation commit](https://github.com/panagiotagrosdouli/DynNav/blob/dd1822465edd0d3f0940d5527b82e4c4b3993c02/contributions/02_uncertainty_calibration/README.md)
+- [Historical deep validation and training report](DEEP_VALIDATION_REPORT.md)
+- [Historical scientific upgrade](docs/SCIENTIFIC_UPGRADE.md)
+- [Ordered robot-pair audit](https://github.com/panagiotagrosdouli/DynNav/pull/310)
+- [Repository-wide authentic-data audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md)
+
+The detailed evidence files retain all previously recorded conditions, including 90/99% levels and negative results. No result file or experimental implementation is changed by this README consolidation.
