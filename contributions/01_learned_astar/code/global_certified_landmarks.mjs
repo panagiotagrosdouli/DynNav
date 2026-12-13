@@ -45,28 +45,50 @@ function makeGridBranchBounds(width,height,cells,landmarkIds,queries){
  return {costs,lowerBound,stats:{bfsRuns,bfsVisits,landmarkTerms,zetaAdds,boundTableBytes:tables.reduce((a,t)=>a+t.byteLength,0),temporaryLandmarkBytes:ds.reduce((a,t)=>a+t.byteLength,0)}};
 }
 
-function selectGlobal({n,k,costs,lowerBound,evaluate,order=Array.from({length:n},(_,i)=>i),expansionBudget=Infinity,branchPriority=null,tiePruning=false,branchChoice=null}){
+function cardinalityLowerBound(mask,remaining,need,qn,floor,unionFloors){
+ if(!Number.isInteger(need)||need<0||need>popcount(remaining)||(mask&remaining)||!Number.isInteger(qn)||qn<1||unionFloors.length!==qn)throw Error('invalid cardinality branch');
+ const sum=a=>a.reduce((s,v)=>{if(!Number.isSafeInteger(v)||v<0||!Number.isSafeInteger(s+v))throw Error('invalid bound arithmetic');return s+v;},0);
+ if(!need||need===popcount(remaining))return sum(unionFloors);
+ const top=a=>sum(a.slice().sort((x,y)=>y-x).slice(0,need));
+ const base=Array.from({length:qn},(_,q)=>floor(mask,q)),bits=indices(remaining).map(i=>1<<i);
+ const gains=bits.map(bit=>base.map((v,q)=>{const d=v-floor(mask|bit,q);if(!Number.isSafeInteger(d)||d<0)throw Error('nonmonotone bound');return d;}));
+ const perQuery=sum(base.map((v,q)=>Math.max(unionFloors[q],v-top(gains.map(g=>g[q])))));
+ const joint=sum(base)-top(gains.map(sum));
+ return Math.max(sum(unionFloors),perQuery,joint);
+}
+
+function selectGlobal({n,k,costs,lowerBound,evaluate,order=Array.from({length:n},(_,i)=>i),expansionBudget=Infinity,branchPriority=null,tiePruning=false,branchChoice=null,cardinalityBound=false,splitStrategy='fixed'}){
  if(!Number.isInteger(n)||n<1||n>16||!Number.isInteger(k)||k<1||k>n||!Array.isArray(costs)||!costs.length||costs.some(c=>!Number.isSafeInteger(c)||c<0)||typeof lowerBound!=='function'||typeof evaluate!=='function'||!Array.isArray(order)||order.length!==n||new Set(order).size!==n||order.some(i=>!Number.isInteger(i)||i<0||i>=n)||!(expansionBudget===Infinity||Number.isSafeInteger(expansionBudget)&&expansionBudget>=0))throw Error('invalid selection input');
  if(branchPriority!==null&&typeof branchPriority!=='function'||typeof tiePruning!=='boolean'||branchChoice!==null&&typeof branchChoice!=='function'||branchChoice!==null&&branchPriority!==null)throw Error('invalid branch policy');
+ if(typeof cardinalityBound!=='boolean'||!['fixed','strong'].includes(splitStrategy))throw Error('invalid bound strategy');
  const safe=v=>{if(!Number.isSafeInteger(v))throw Error('integer overflow');return v;};
- const qn=costs.length,total=choose(n,k);let best=null,work=0,calls=0,completed=0,pruned=0,branchPruned=0,leafPruned=0,visited=0,boundLookups=0,priorityCalls=0,tiePruned=0,choiceCalls=0;
+ const qn=costs.length,total=choose(n,k);let best=null,work=0,calls=0,completed=0,pruned=0,branchPruned=0,leafPruned=0,visited=0,boundLookups=0,priorityCalls=0,tiePruned=0,choiceCalls=0,cardinalityCalls=0,cardinalityRaised=0,splitTrials=0,generatedNodes=0;
  function floor(mask,q){const x=lowerBound(mask,q);boundLookups++;if(!Number.isSafeInteger(x)||x<costs[q]+1)throw Error('invalid lower bound');return x;}
  function node(mask,remaining,need){
+  generatedNodes++;
   if(need===0)remaining=0;
   else if(need===popcount(remaining)){mask|=remaining;remaining=0;need=0;}
   const floors=costs.map((_,q)=>floor(mask|remaining,q));
   const minMask=mask|indices(remaining).slice(0,need).reduce((m,i)=>m|(1<<i),0);
-  return {mask,remaining,need,floors,lb:safe(floors.reduce((a,b)=>a+b,0)),count:choose(popcount(remaining),need),minMask};
+  const union=safe(floors.reduce((a,b)=>a+b,0));let lb=union;
+  if(cardinalityBound&&remaining){cardinalityCalls++;lb=cardinalityLowerBound(mask,remaining,need,qn,floor,floors);if(lb>union)cardinalityRaised++;}
+  return {mask,remaining,need,floors,lb,count:choose(popcount(remaining),need),minMask};
  }
  const stack=[node(0,(1<<n)-1,k)];let interrupted=null;
  while(stack.length){
   const a=stack.pop();visited++;
   if(best&&(a.lb>best.objective||tiePruning&&a.lb===best.objective&&a.minMask>best.mask)){if(a.lb===best.objective)tiePruned+=a.count;pruned+=a.count;branchPruned+=a.count;continue;}
   if(a.remaining){
-   const i=order.find(i=>a.remaining&(1<<i)),bit=1<<i,rest=a.remaining^bit;
-   const children=[];
-   if(a.need<=popcount(rest))children.push(node(a.mask,rest,a.need));
-   if(a.need>0)children.push(node(a.mask|bit,rest,a.need-1));
+   function split(i){const bit=1<<i,rest=a.remaining^bit,children=[];splitTrials++;
+    if(a.need<=popcount(rest))children.push(node(a.mask,rest,a.need));
+    if(a.need>0)children.push(node(a.mask|bit,rest,a.need-1));return children;}
+   let children=split(order.find(i=>a.remaining&(1<<i)));
+   if(splitStrategy==='strong'){
+    const candidates=order.filter(i=>a.remaining&(1<<i));
+    const quality=c=>[Math.min(...c.map(x=>x.lb)),Math.max(...c.map(x=>x.lb))];
+    let q=quality(children);
+    for(const i of candidates.slice(1)){const c=split(i),z=quality(c);if(z[0]>q[0]||z[0]===q[0]&&z[1]>q[1]){children=c;q=z;}}
+   }
    if(branchChoice&&children.length>1){
     const snapshots=children.map(c=>Object.freeze({mask:c.mask,remaining:c.remaining,need:c.need,lb:c.lb,count:c.count,minMask:c.minMask}));
     choiceCalls++;const pick=branchChoice(Object.freeze(snapshots),best?Object.freeze({...best,indices:Object.freeze([...best.indices])}):null,Object.freeze({work,visitedBranchNodes:visited,choiceCalls}));
@@ -110,7 +132,7 @@ function selectGlobal({n,k,costs,lowerBound,evaluate,order=Array.from({length:n}
  const certified=unresolved===0;
  if(certified&&!best)throw Error('missing incumbent');
  const globalLowerBound=Math.min(best?.objective??Infinity,...pending.map(a=>a.lb));
- return {certified,best,globalLowerBound,absoluteGap:best?best.objective-globalLowerBound:null,totalCandidates:total,completedCandidates:completed,prunedCandidates:pruned,branchPrunedCandidates:branchPruned,leafPrunedCandidates:leafPruned,unresolvedCandidates:unresolved,work,calls,visitedBranchNodes:visited,boundLookups,priorityCalls,choiceCalls,tiePrunedCandidates:tiePruned};
+ return {certified,best,globalLowerBound,absoluteGap:best?best.objective-globalLowerBound:null,totalCandidates:total,completedCandidates:completed,prunedCandidates:pruned,branchPrunedCandidates:branchPruned,leafPrunedCandidates:leafPruned,unresolvedCandidates:unresolved,work,calls,visitedBranchNodes:visited,boundLookups,priorityCalls,choiceCalls,cardinalityCalls,cardinalityRaised,splitTrials,generatedNodes,tiePrunedCandidates:tiePruned};
 }
 
-export {makeGridBranchBounds,selectGlobal,indices,choose,popcount};
+export {makeGridBranchBounds,selectGlobal,indices,choose,popcount,cardinalityLowerBound};
