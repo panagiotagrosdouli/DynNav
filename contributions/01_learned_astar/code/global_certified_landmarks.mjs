@@ -36,8 +36,9 @@ function makeRescueTable(k,hist,pathFloor,{storage='adaptive',cacheEntries=64}={
  }};
 }
 
-function makeOnlineRescueTable(k,hist,pathFloor,{cacheEntries=64,maxBytes=Infinity}={}){
+function makeOnlineRescueTable(k,hist,pathFloor,{cacheEntries=64,maxBytes=Infinity,allowPromotion=null}={}){
  if(!Number.isInteger(k)||k<1||k>16||!(hist instanceof Map)||!Number.isSafeInteger(pathFloor)||pathFloor<1||!Number.isInteger(cacheEntries)||cacheEntries<0||cacheEntries>65536||!(maxBytes===Infinity||Number.isSafeInteger(maxBytes)&&maxBytes>=0))throw Error('invalid online storage');
+ if(allowPromotion!==null&&typeof allowPromotion!=='function')throw Error('invalid promotion guard');
  const size=1<<k,all=size-1;
  let total=0;
  for(const [m,v] of hist){if(!Number.isInteger(m)||m<0||m>all||!Number.isSafeInteger(v)||v<1||v>2147483646||total+v>2147483646)throw Error('invalid rescue histogram');total+=v;}
@@ -73,7 +74,7 @@ function makeOnlineRescueTable(k,hist,pathFloor,{cacheEntries=64,maxBytes=Infini
   if(slots&&tags[slot]===m+1){stats.cacheHits++;return values[slot];}
   stats.cacheMisses++;
   // Rent on actual cache misses, buy before the next scan would reach the operation threshold.
-  if(stats.scannedPairs+masks.length>=buy&&stats.payloadBytes+stats.cacheBytes+denseBytes<=maxBytes){
+  if(stats.scannedPairs+masks.length>=buy&&stats.payloadBytes+stats.cacheBytes+denseBytes<=maxBytes&&(!allowPromotion||allowPromotion(denseBytes))){
    const entries=(function*(){for(let i=0;i<masks.length;i++)yield [masks[i],counts[i]];})();
    buildDense(entries,stats.payloadBytes+stats.cacheBytes);
    masks=counts=tags=values=null;slots=0;stats.promotions++;stats.promotedAt=stats.lookups;
@@ -85,10 +86,39 @@ function makeOnlineRescueTable(k,hist,pathFloor,{cacheEntries=64,maxBytes=Infini
  }};
 }
 
-function makeGridBranchBounds(width,height,cells,landmarkIds,queries,{storage='dense32',cacheEntries=64,onlineMaxBytesPerQuery=Infinity}={}){
+function makeBudgetedRescueTables(k,records,maxBytes,cacheEntries=64){
+ if(!Number.isInteger(k)||k<1||k>16||!Array.isArray(records)||!records.length||!Number.isSafeInteger(maxBytes)||maxBytes<0||!Number.isInteger(cacheEntries)||cacheEntries<0||cacheEntries>65536)throw Error('invalid shared storage budget');
+ const shapes=records.map(({hist,pathFloor})=>{
+  if(!(hist instanceof Map)||!Number.isSafeInteger(pathFloor)||pathFloor<1)throw Error('invalid rescue record');
+  let total=0;for(const [m,v] of hist){if(!Number.isInteger(m)||m<0||m>=2**k||!Number.isSafeInteger(v)||v<1||total+v>2147483646)throw Error('invalid rescue histogram');total+=v;}
+  const width=total<=255?1:total<=65535?2:4,dense=2**k*width,sparse=hist.size*(2+width);
+  return total<=pathFloor?{min:0,sparse:false}:{min:Math.min(dense,sparse),sparse:sparse<dense};
+ });
+ const minimum=shapes.reduce((s,x)=>s+x.min,0);
+ if(!Number.isSafeInteger(minimum)||minimum>maxBytes)throw Error('shared typed storage budget infeasible');
+ const eligible=shapes.filter(x=>x.sparse).length;
+ // Allocate equal cache slots only after reserving every query's minimum representation.
+ const slots=eligible?Math.min(cacheEntries,Math.floor((maxBytes-minimum)/(8*eligible))):0;
+ const tables=[];let current=0,peak=0,denied=0;
+ const live=()=>tables.reduce((s,t)=>s+t.stats.payloadBytes+t.stats.cacheBytes,0);
+ for(let i=0;i<records.length;i++){
+  const {hist,pathFloor}=records[i];
+  const t=makeOnlineRescueTable(k,hist,pathFloor,{cacheEntries:shapes[i].sparse?slots:0,maxBytes,allowPromotion:extra=>{
+   const before=live();if(before+extra>maxBytes){denied++;return false;}
+   peak=Math.max(peak,before+extra);return true;
+  }});
+  tables.push(t);current=live();peak=Math.max(peak,current);
+  if(current>maxBytes)throw Error('shared budget invariant');
+ }
+ function snapshot(){return {maxBytes,minimumBytes:minimum,initialCacheSlots:slots,currentBytes:live(),peakTypedBytes:peak,deniedPromotions:denied};}
+ return {tables,snapshot};
+}
+
+function makeGridBranchBounds(width,height,cells,landmarkIds,queries,{storage='dense32',cacheEntries=64,onlineMaxBytesPerQuery=Infinity,sharedMaxBytes=null}={}){
  const n=width*height,k=landmarkIds.length;
  if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||!Number.isSafeInteger(n)||n>2147483646||cells.length!==n||Array.from(cells).some(v=>v!==0&&v!==1)||k<1||k>16||new Set(landmarkIds).size!==k||!queries.length)throw Error('invalid grid or landmarks');
- if(!['dense32','adaptive','sparse','auto','online'].includes(storage)||!Number.isInteger(cacheEntries)||cacheEntries<0||cacheEntries>65536||!(onlineMaxBytesPerQuery===Infinity||Number.isSafeInteger(onlineMaxBytesPerQuery)&&onlineMaxBytesPerQuery>=0))throw Error('invalid bound storage');
+ if(!['dense32','adaptive','sparse','auto','online','budgeted'].includes(storage)||!Number.isInteger(cacheEntries)||cacheEntries<0||cacheEntries>65536||!(onlineMaxBytesPerQuery===Infinity||Number.isSafeInteger(onlineMaxBytesPerQuery)&&onlineMaxBytesPerQuery>=0))throw Error('invalid bound storage');
+ if(storage==='budgeted'&&(!Number.isSafeInteger(sharedMaxBytes)||sharedMaxBytes<0))throw Error('invalid shared storage budget');
  const valid=u=>Number.isInteger(u)&&u>=0&&u<n&&cells[u]===1;
  let bfsRuns=0,bfsVisits=0,landmarkTerms=0,zetaAdds=0;
  function bfs(s){
@@ -101,7 +131,7 @@ function makeGridBranchBounds(width,height,cells,landmarkIds,queries,{storage='d
   bfsVisits+=q.length;return {d,q};
  }
  const ds=landmarkIds.map(l=>bfs(l).d),all=(1<<k)-1;
- const costs=[],tables=[];
+ const costs=[],tables=[],records=[];let shared=null;
  for(const {s,t} of queries){
   if(!valid(t))throw Error('invalid target');
   const {d,q}=bfs(s),C=d[t];if(C<0)throw Error('unreachable calibration query');
@@ -116,11 +146,13 @@ function makeGridBranchBounds(width,height,cells,landmarkIds,queries,{storage='d
    }
    if(storage==='dense32')hist[rescued]++;else hist.set(rescued,(hist.get(rescued)??0)+1);
   }
+  if(storage==='budgeted'){records.push({hist,pathFloor:C+1});continue;}
   if(storage!=='dense32'){const t=storage==='online'?makeOnlineRescueTable(k,hist,C+1,{cacheEntries,maxBytes:onlineMaxBytesPerQuery}):makeRescueTable(k,hist,C+1,{storage,cacheEntries});zetaAdds+=t.stats.zetaAdds;tables.push(t);continue;}
   // Subset zeta transform: hist[M] becomes sum over R subset M of the original histogram.
   for(let bit=1;bit<=all;bit<<=1)for(let mask=0;mask<=all;mask++)if(mask&bit){hist[mask]+=hist[mask^bit];zetaAdds++;}
   tables.push(hist);
  }
+ if(storage==='budgeted'){shared=makeBudgetedRescueTables(k,records,sharedMaxBytes,cacheEntries);tables.push(...shared.tables);records.length=0;zetaAdds=tables.reduce((s,t)=>s+t.stats.zetaAdds,0);}
  function lowerBound(mask,q){
   if(!Number.isInteger(mask)||mask<0||mask>all||!Number.isInteger(q)||q<0||q>=costs.length)throw Error('invalid bound index');
   return storage==='dense32'?Math.max(costs[q]+1,tables[q][all^mask]):tables[q].get(mask);
@@ -128,7 +160,7 @@ function makeGridBranchBounds(width,height,cells,landmarkIds,queries,{storage='d
  const boundTableBytes=tables.reduce((a,t)=>a+(storage==='dense32'?t.byteLength:t.stats.payloadBytes+t.stats.cacheBytes),0);
  const stats={bfsRuns,bfsVisits,landmarkTerms,zetaAdds,boundTableBytes,temporaryLandmarkBytes:ds.reduce((a,t)=>a+t.byteLength,0)};
  if(storage!=='dense32')stats.storage=storage;
- function storageStats(){const current=tables.reduce((a,t)=>a+(storage==='dense32'?t.byteLength:t.stats.payloadBytes+t.stats.cacheBytes),0);return {storage,boundTableBytes:current,queries:tables.map(t=>storage==='dense32'?{mode:'dense32',payloadBytes:t.byteLength,cacheBytes:0}:{...t.stats})};}
+ function storageStats(){const current=tables.reduce((a,t)=>a+(storage==='dense32'?t.byteLength:t.stats.payloadBytes+t.stats.cacheBytes),0);return {storage,boundTableBytes:current,...(shared?{shared:shared.snapshot()}:{}),queries:tables.map(t=>storage==='dense32'?{mode:'dense32',payloadBytes:t.byteLength,cacheBytes:0}:{...t.stats})};}
  return {costs,lowerBound,stats,storageStats};
 }
 
@@ -222,4 +254,4 @@ function selectGlobal({n,k,costs,lowerBound,evaluate,order=Array.from({length:n}
  return {certified,best,globalLowerBound,absoluteGap:best?best.objective-globalLowerBound:null,totalCandidates:total,completedCandidates:completed,prunedCandidates:pruned,branchPrunedCandidates:branchPruned,leafPrunedCandidates:leafPruned,unresolvedCandidates:unresolved,work,calls,visitedBranchNodes:visited,boundLookups,priorityCalls,choiceCalls,cardinalityCalls,cardinalityRaised,splitTrials,generatedNodes,tiePrunedCandidates:tiePruned};
 }
 
-export {makeGridBranchBounds,selectGlobal,indices,choose,popcount,cardinalityLowerBound,makeRescueTable,makeOnlineRescueTable};
+export {makeGridBranchBounds,selectGlobal,indices,choose,popcount,cardinalityLowerBound,makeRescueTable,makeOnlineRescueTable,makeBudgetedRescueTables};
