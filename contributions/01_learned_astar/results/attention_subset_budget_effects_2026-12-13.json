@@ -1,0 +1,583 @@
+{
+  "seed": 34127,
+  "resamples": 10000,
+  "effects": [
+    {
+      "site": "MIT third floor",
+      "k": 4,
+      "method": "attention",
+      "baseline": "fps",
+      "saving_pct": 10.049423393739698,
+      "ci95": [
+        -33.53231248377888,
+        34.12401638811211
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 4,
+      "method": "attention",
+      "baseline": "gap",
+      "saving_pct": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 4,
+      "method": "attention",
+      "baseline": "search",
+      "saving_pct": 2.699812884255548,
+      "ci95": [
+        -2.3962711391749547,
+        8.666440283302613
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 4,
+      "method": "attention",
+      "baseline": "geodesic",
+      "saving_pct": -14.118507681053405,
+      "ci95": [
+        -63.731612903225795,
+        13.784477796962857
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 4,
+      "method": "attention",
+      "baseline": "mean",
+      "saving_pct": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 4,
+      "method": "attention",
+      "baseline": "direct",
+      "saving_pct": -45.825543507291265,
+      "ci95": [
+        -101.77920624443999,
+        -9.672303306971862
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 4,
+      "method": "direct",
+      "baseline": "fps",
+      "saving_pct": 38.316309719934104,
+      "ci95": [
+        3.550456452010853,
+        60.777441918196295
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 4,
+      "method": "direct",
+      "baseline": "gap",
+      "saving_pct": 31.424908424908427,
+      "ci95": [
+        8.80565752089425,
+        50.4397585927725
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 4,
+      "method": "direct",
+      "baseline": "search",
+      "saving_pct": 33.27630758264279,
+      "ci95": [
+        9.987686685732445,
+        53.417834487083624
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 4,
+      "method": "direct",
+      "baseline": "geodesic",
+      "saving_pct": 21.74312885358972,
+      "ci95": [
+        -10.3426777882879,
+        45.17093289441323
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 4,
+      "method": "direct",
+      "baseline": "mean",
+      "saving_pct": 31.424908424908427,
+      "ci95": [
+        8.80565752089425,
+        50.4397585927725
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 4,
+      "method": "direct",
+      "baseline": "attention",
+      "saving_pct": 31.424908424908427,
+      "ci95": [
+        8.80565752089425,
+        50.4397585927725
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 8,
+      "method": "attention",
+      "baseline": "fps",
+      "saving_pct": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 8,
+      "method": "attention",
+      "baseline": "gap",
+      "saving_pct": 11.929069092316624,
+      "ci95": [
+        -16.0519284386617,
+        40.60461502321967
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 8,
+      "method": "attention",
+      "baseline": "search",
+      "saving_pct": -21.556646298707793,
+      "ci95": [
+        -55.675072849588084,
+        13.914177861663147
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 8,
+      "method": "attention",
+      "baseline": "geodesic",
+      "saving_pct": 9.051164185070448,
+      "ci95": [
+        -11.352750809061485,
+        23.17985825444814
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 8,
+      "method": "attention",
+      "baseline": "mean",
+      "saving_pct": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 8,
+      "method": "attention",
+      "baseline": "direct",
+      "saving_pct": -21.556646298707793,
+      "ci95": [
+        -55.675072849588084,
+        13.914177861663147
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 8,
+      "method": "direct",
+      "baseline": "fps",
+      "saving_pct": 17.733827770910594,
+      "ci95": [
+        -16.277775845880992,
+        35.75032571360891
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 8,
+      "method": "direct",
+      "baseline": "gap",
+      "saving_pct": 27.54741629572286,
+      "ci95": [
+        15.455930244773608,
+        36.78821951722715
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 8,
+      "method": "direct",
+      "baseline": "search",
+      "saving_pct": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 8,
+      "method": "direct",
+      "baseline": "geodesic",
+      "saving_pct": 25.1798740881383,
+      "ci95": [
+        -7.674226121503058,
+        40.17885196374622
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 8,
+      "method": "direct",
+      "baseline": "mean",
+      "saving_pct": 17.733827770910594,
+      "ci95": [
+        -16.277775845880992,
+        35.75032571360891
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "MIT third floor",
+      "k": 8,
+      "method": "direct",
+      "baseline": "attention",
+      "saving_pct": 17.733827770910594,
+      "ci95": [
+        -16.277775845880992,
+        35.75032571360891
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 4,
+      "method": "attention",
+      "baseline": "fps",
+      "saving_pct": 26.72189733593242,
+      "ci95": [
+        7.20124299128555,
+        40.67169987546699
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 4,
+      "method": "attention",
+      "baseline": "gap",
+      "saving_pct": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 4,
+      "method": "attention",
+      "baseline": "search",
+      "saving_pct": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 4,
+      "method": "attention",
+      "baseline": "geodesic",
+      "saving_pct": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 4,
+      "method": "attention",
+      "baseline": "mean",
+      "saving_pct": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 4,
+      "method": "attention",
+      "baseline": "direct",
+      "saving_pct": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 4,
+      "method": "direct",
+      "baseline": "fps",
+      "saving_pct": 26.72189733593242,
+      "ci95": [
+        7.20124299128555,
+        40.67169987546699
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 4,
+      "method": "direct",
+      "baseline": "gap",
+      "saving_pct": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 4,
+      "method": "direct",
+      "baseline": "search",
+      "saving_pct": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 4,
+      "method": "direct",
+      "baseline": "geodesic",
+      "saving_pct": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 4,
+      "method": "direct",
+      "baseline": "mean",
+      "saving_pct": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 4,
+      "method": "direct",
+      "baseline": "attention",
+      "saving_pct": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 8,
+      "method": "attention",
+      "baseline": "fps",
+      "saving_pct": 9.692556634304205,
+      "ci95": [
+        -1.820650003992652,
+        18.78453038674033
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 8,
+      "method": "attention",
+      "baseline": "gap",
+      "saving_pct": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 8,
+      "method": "attention",
+      "baseline": "search",
+      "saving_pct": -2.56049004594181,
+      "ci95": [
+        -4.700788619143337,
+        -0.6694424034615176
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 8,
+      "method": "attention",
+      "baseline": "geodesic",
+      "saving_pct": 11.201272871917267,
+      "ci95": [
+        -0.047755491881562584,
+        18.605139696099716
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 8,
+      "method": "attention",
+      "baseline": "mean",
+      "saving_pct": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 8,
+      "method": "attention",
+      "baseline": "direct",
+      "saving_pct": -2.56049004594181,
+      "ci95": [
+        -4.700788619143337,
+        -0.6694424034615176
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 8,
+      "method": "direct",
+      "baseline": "fps",
+      "saving_pct": 11.94714131607335,
+      "ci95": [
+        0.41526912633764734,
+        20.18784470048599
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 8,
+      "method": "direct",
+      "baseline": "gap",
+      "saving_pct": 2.496565728961353,
+      "ci95": [
+        0.6613436567465159,
+        4.486753745111061
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 8,
+      "method": "direct",
+      "baseline": "search",
+      "saving_pct": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 8,
+      "method": "direct",
+      "baseline": "geodesic",
+      "saving_pct": 13.418191461150887,
+      "ci95": [
+        3.122043519394513,
+        20.376249265138156
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 8,
+      "method": "direct",
+      "baseline": "mean",
+      "saving_pct": 2.496565728961353,
+      "ci95": [
+        0.6613436567465159,
+        4.486753745111061
+      ],
+      "goalClusters": 12
+    },
+    {
+      "site": "Orebro",
+      "k": 8,
+      "method": "direct",
+      "baseline": "attention",
+      "saving_pct": 2.496565728961353,
+      "ci95": [
+        0.6613436567465159,
+        4.486753745111061
+      ],
+      "goalClusters": 12
+    }
+  ],
+  "limitations": "Exploratory paired within-map cluster bootstrap, no multiplicity correction, not independent-site inference. Older baseline rows retained from #346."
+}
