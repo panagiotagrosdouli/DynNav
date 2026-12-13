@@ -32,3 +32,7 @@ Synthetic regression: 1730 sliced A* comparisons, 360 staged selector checks. Co
 | Orebro | 8 | warm | 600000 | 4861 | 3927 | 12299 | false |
 
 Reproduce with Node: `node contributions/01_learned_astar/tests/test_anytime_certified_selector.mjs` and `node contributions/01_learned_astar/experiments/eval_recorded_anytime.mjs MIT.log orebro.log ngco.json`. Executed isolated JS with connector-retrieved pinned logs; native hash-verifying CLI supplied but not executed.
+
+## Interpretation and compatibility
+
+At 600,000 cumulative expansions per condition, cold and warm runs have the same incumbent objectives (6,764; 4,852; 6,107; 4,861), and identical lower bounds within each condition. All remain uncertified. Warm start improves the 150k Örebro k=4 incumbent (6,550 vs 6,645) and reduces final total unresolved candidates from 26266 to 26239; total A* sessions 4577 cold vs 4541 warm. All warm re-evaluations are charged. No general warm-start advantage demonstrated. Staged search retains state within the same process, not durable checkpoints. Existing global, optimal planner, progressive ALT and adaptive storage regression tests passed in isolated JS; 2400 additional direct comparisons of the prior and revised one-shot planner (four modes, varied caps, invalid and identical endpoints) passed. This does not substitute for native CI or physical validation.
