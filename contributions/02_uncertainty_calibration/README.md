@@ -332,6 +332,33 @@ At nominal 95%, MC dropout has smaller mean radius than fixed (about 36.5% and 3
 
 [Native two-horizon training code](experiments/eval_mrclam_neural_two_horizons.py) · [Per-fold results and checkpoint hashes](results/mrclam_neural_two_horizons_2026-12-13.json). Reproduce the executed core with the private checksum-matched integer triples for both horizons: `python contributions/02_uncertainty_calibration/experiments/eval_mrclam_neural_two_horizons.py packed1.csv packed3.csv /tmp/c02-two-horizons`. Do not redistribute raw recordings or derived individual rows until source terms are verified.
 
+### 8.10 C02.7 — matched neural robust-group calibration
+
+The two-horizon pilot is extended with a cyclic **2/2/1** robot split: test robot i, calibration robots i+1 and i+2, training robots i+3 and i+4 (modulo five). This is a new fit, not a recalibration of the previous 3/1/1 models. All four models and both policies use the same test rows in each fold. The same ten pinned Dataset1 blobs were retrieved by identifier and ASCII length (925,919 parsed rows); the chronological actual-duration extractor yielded the original 7,351 one-second and 2,428 three-second eligible windows, and all ten midpoint-sample modular checksums matched the earlier 400 derived observations. The private rounded triples, not raw files, were used for native training; these are neither new independent observations nor cryptographic verification of source bytes.
+
+Native CPU PyTorch 2.10.0+cpu, NumPy 2.3.5, deterministic one-thread execution; 80 training, 40+40 calibration and 40 test rows per fold; ten fresh fits per run, 100 epochs each, seeds 2036–2040 and 2056–2060. Architecture, MC passes, log-linear objective and training-only normalization follow section 8.9. For each fixed/log-linear/additive/MC score, use the pooled finite split-conformal order statistic or the maximum of the two group-specific order statistics. At 95%, the ranks are 77 of 80 and 39 of 40, respectively. The same MC predictions are reused within each policy comparison, with positive scale and nonnegative radius clipping. At 99%, a 40-row group cannot yield a finite order statistic; it is not evaluated. All 80 fold/level/model domination assertions passed (max-group quantile and radius at least pooled). This is deterministic domination on these matched rows, not a guarantee of exchangeability or unseen-group coverage.
+
+| Horizon | Method | Pooled covered / 200 | Max-group covered / 200 | Worst robot pooled / max | Mean radius pooled / max (cm) |
+|---|---|---:|---:|---:|---:|
+| 1 s | Fixed | 191 | 193 | 95 / 95% | 6.8851 / 7.0442 |
+| 1 s | Log-linear | 190 | 195 | 90 / 95% | 4.2418 / 4.5695 |
+| 1 s | Neural additive | 189 | 191 | 90 / 92.5% | 4.8609 / 5.0251 |
+| 1 s | Neural MC dropout | 191 | 193 | 90 / 90% | 4.3265 / 4.6436 |
+| 3 s | Fixed | 188 | 197 | 87.5 / 95% | 20.4163 / 21.4906 |
+| 3 s | Log-linear | 191 | 193 | 92.5 / 92.5% | 14.1476 / 14.9658 |
+| 3 s | Neural additive | 190 | 195 | 85 / 95% | 15.2151 / 15.7559 |
+| 3 s | Neural MC dropout | 192 | 195 | 92.5 / 95% | 13.2124 / 13.7322 |
+
+At nominal 95%, MC max-group at 3 s covers at least 38/40 windows in every robot, with 36.1% smaller mean radius than matched fixed max-group and 8.2% smaller than matched log-linear max-group. It does not reach the 95% worst-robot target at 1 s; log-linear max-group does, at slightly lower mean radius. At 90% MC max-group has pooled 92% at both horizons but worst-robot coverage 87.5% / 82.5%. Max-group increases or preserves empirical coverage and radius relative to pooled by construction; it does not necessarily meet the nominal target. These exploratory shared-session comparisons do not support a superiority, independent generalization or significance claim. The previous pilot was already examined when designing this extension.
+
+Two independent invocations of the native script on the same transferred triples produced byte-identical report and ten checkpoints (20 total fits, 2,000 epochs across invocations). All ten first-run SHA-256 checkpoint digests were independently rechecked locally. The numerical report retains both nominal levels, per-fold quantiles, counts, mean radii, split identities and checkpoint hashes; binaries are supplied separately, not committed. Full native raw-source evaluation, independent sessions, physical trials and current green CI are still pending. The eight PR #373 workflows failed; no protection changes. Reproduction on the private checksum-matched triples:
+
+```bash
+python contributions/02_uncertainty_calibration/experiments/eval_mrclam_neural_robust_group.py packed1.csv packed3.csv /tmp/c02-neural-robust
+```
+
+[Native matched ablation](experiments/eval_mrclam_neural_robust_group.py) · [Numerical report](results/mrclam_neural_robust_group_2026-12-13.json). Do not redistribute raw recordings or individual derived rows until source terms are verified.
+
 ## 9. Learning models and ablation design
 
 - Historical scalar global scale and quantile-bin calibrators are not equivalent to the recorded-data radial forecasting model.
@@ -377,6 +404,7 @@ python contributions/02_uncertainty_calibration/experiments/eval_uncertainty_cal
 | [Coverage contract audit](experiments/audit_coverage_contract.mjs) | Exact combinatorial controls, not robotic data |
 | [Native neural pilot](experiments/eval_mrclam_neural_pilot.py) | CPU training on 200 recorded-derived windows; raw-source reconstruction pending |
 | [Two-horizon neural pilot](experiments/eval_mrclam_neural_two_horizons.py) | 400 horizon-window observations, matched log-linear baseline |
+| [Neural robust group pilot](experiments/eval_mrclam_neural_robust_group.py) | Matched 2/2/1 native pooled/max-group ablation |
 | [Results](results/) | Retained numerical artifacts |
 | [Deep validation report](DEEP_VALIDATION_REPORT.md) | Historical commands, CI and generated-data controls |
 
@@ -411,12 +439,12 @@ Six methodological stages have partial or exploratory recorded-data evidence (in
 | C02.4 selective shift-aware calibration | Exploratory | Risk-coverage target, matched sharpness and independent validation |
 | C02.5 data-quality / timestamp validation | Partial / exploratory | Official archive identity and clocks, independent sessions, controlled dropout and offset sensitivity |
 | C02.6 mathematical coverage guarantees | Partial — proofs and exact controls | Verify exchangeability/sampling assumptions or justify a dependence-aware alternative; confirm on untouched sessions |
-| C02.7 native neural training | Partial — two-horizon CPU pilot and matched log-linear comparison | Full 9,779-window raw-source native replay, matched robust comparison and independent session validation |
+| C02.7 native neural training | Partial — two-horizon CPU pilot and matched 2/2/1 robust-group comparison | Full 9,779-window raw-source native replay and independent session validation |
 | C02.8 independent generalization | Open | Untouched sessions and sites with frozen protocol |
 | C02.9 C02–C03 integration | Open | Explicit abstention/fallback contract, paired planner evaluation |
 | C02.10 native latency and RAM | Open | Native replay, reproducibility, end-to-end timing and memory |
 
-Additional publication gates: reproducible CI, source reuse terms, prior-art audit, justified statistical intervals, independent confirmation and physical commissioning. The immediate next step is completing C02.7 full native raw-source training and matched baselines before C02.8 independent generalization; independent source/clock verification and scope-matched validation of the C02.6 contract remain open in parallel. Do not tune Dataset9 until it appears successful.
+Additional publication gates: reproducible CI, source reuse terms, prior-art audit, justified statistical intervals, independent confirmation and physical commissioning. The immediate next step is completing C02.7 full native raw-source training with matched baselines and robust-group ablation before C02.8 independent generalization; independent source/clock verification and scope-matched validation of the C02.6 contract remain open in parallel. Do not tune Dataset9 until it appears successful.
 
 ## 15. Living documentation policy
 
@@ -430,4 +458,4 @@ This README is the central narrative and status record for C02, following the C0
 - [Ordered robot-pair audit](https://github.com/panagiotagrosdouli/DynNav/pull/310)
 - [Repository-wide authentic-data audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md)
 
-The detailed evidence files retain all previously recorded conditions, including 90/99% levels and negative results. Historical results and experimental implementations remain intact; C02.5 adds a separate replay and numerical artifact; C02.6 adds proofs, counterexamples and exact combinatorial checks without changing the existing replay algorithm; C02.7 adds a separate native pilot and report.
+The detailed evidence files retain all previously recorded conditions, including 90/99% levels and negative results. Historical results and experimental implementations remain intact; C02.5 adds a separate replay and numerical artifact; C02.6 adds proofs, counterexamples and exact combinatorial checks without changing the existing replay algorithm; C02.7 adds separate native pilots and reports, including the matched robust-group comparison.
