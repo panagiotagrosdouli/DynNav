@@ -6,7 +6,7 @@
 
 [Ελληνικά (historical summary)](README_GR.md) · [C01 dossier](../01_learned_astar/README.md) · [Historical C02 README](https://github.com/panagiotagrosdouli/DynNav/blob/dd1822465edd0d3f0940d5527b82e4c4b3993c02/contributions/02_uncertainty_calibration/README.md)
 
-> **Research status:** exploratory offline calibration on recorded observations and historical generated-data software controls. No general 95% coverage guarantee, independent untouched-session confirmation, calibrated live pose covariance, physical safety or current green CI claim. The selective policy has a deterministic radius cap, not a safety certificate.
+> **Research status:** exploratory offline calibration on recorded observations and historical generated-data software controls. No general 95% coverage guarantee, independent untouched-session confirmation, calibrated live pose covariance, physical safety or current green CI claim. The selective policy has a deterministic radius cap, not a safety certificate. C02.6 establishes explicit assumption-dependent mathematical contracts, not verified coverage of the current replays.
 
 ## 1. Executive summary
 
@@ -83,6 +83,20 @@ q_group = max_g Q_k(scores_g)
 
 At the same fitted scale, maximum group quantile cannot be less than the pooled quantile when finite. This does not imply conditional coverage for new robots or sessions. A split-conformal marginal coverage theorem requires appropriate exchangeability and quantile conventions; these conditions are not established for the dependent replays.
 
+### 4.2a C02.6 — finite-sample coverage contract and proof
+
+**Proposition 1 (split-conformal radial coverage).** Fix a trained predictor and strictly positive finite scale using data disjoint from calibration/test. Conditional on the training information, assume the n calibration scores and one test score are jointly exchangeable, computed with the same frozen score definition and sampling/eligibility protocol. Let q=1-alpha, k=ceil((n+1)*q), and Q be the kth smallest calibration score, with Q=+infinity when k=n+1. Issue the *uncapped*, unselected ball of radius Q*sigma(x). Then P(test error <= radius | training information) >= q. This is marginal over calibration and test, not conditional on the realized calibration sample or individual covariates.
+
+Proof: break ties by independent continuous random tie-breakers. The test rank among n+1 scores is uniform on 1,...,n+1 by exchangeability. A rank <= k implies the unrandomized test score is no greater than Q. Its probability is k/(n+1)>=q; with distinct scores the rank bound is exact. For k=n+1 the infinite ball covers every finite score. The minimum n for a finite order statistic at 90/95/99% is 9/19/99 respectively. The current replay's frozen fallback when history is insufficient is **not** this infinite-quantile convention and receives no theorem from it.
+
+**Proposition 2 (fixed groups).** For prespecified groups with exchangeable calibration and test scores within each group (conditional on training, group membership and calibration group count), a group-specific conformal threshold has the preceding marginal guarantee within that group. The maximum over group thresholds preserves it by set inclusion for represented groups satisfying the assumptions. At the same scale, the maximum group threshold also dominates the pooled threshold deterministically: if all thresholds are finite, at least sum_g ceil((n_g+1)*q) pooled scores are <= the maximum, and this sum is >= ceil((sum_g n_g+1)*q). If any threshold is infinite, domination is immediate. No claim follows for unseen groups, dependent calibration windows, or data-selected groups without additional justification.
+
+**Proposition 3 (selective risk bound).** Let C be the coverage event of a valid unselected predictor, A its issuance event, and p=P(A)>0. If issuance retains the same prediction set (rather than clipping or replacing it), P(C^c | A)=P(C^c intersect A)/p <= min(1,alpha/p). Hence a sufficient design target for conditional miss rate delta is a prespecified proven acceptance lower bound a>0 and unselected miscoverage alpha<=a*delta. Observed acceptance on a reused session is not such a population bound. A fixed quality stratum can instead be calibrated separately using Proposition 2 if eligibility is observable before prediction and exchangeability holds within that stratum. A gate chosen after calibration or dynamic selection among multiple models is not covered automatically. If M candidate predictors each have valid marginal error budgets alpha_m and the selected set equals one of them, a union bound gives issued miss probability <= sum_m alpha_m (and conditional miss <= min(1,sum_m alpha_m/p)); no independence is needed, but each candidate guarantee is essential. The current rolling/frozen/fixed policy has not established those assumptions.
+
+**Counterexample.** Randomly permute 20 paired feature/score observations: 19 have score 0 and gate=false, one has score 1 and gate=true; hold out one observation uniformly, calibrate on the other 19 at 95%. Unselected coverage is exactly 19/20, but the feature-only gate issues only for the high-score observation, where radius is 0 for unit scale and coverage is 0/1. Even a causal fixed gate and a radius cap cannot establish nominal conditional coverage. With zero issuance, conditional coverage is undefined. Separately, 32 past zero scores yield a zero rolling quantile before a positive next score; arbitrary shifts are not controlled by the rank theorem.
+
+**Proposed session-level alternative (not implemented on MR.CLAM).** Freeze forecast, scale, horizon set, eligibility and score aggregation in advance. Use one maximum normalized error per independently exchangeable session, computed across all prespecified eligible windows (and horizons, if desired); apply Proposition 1 across session maxima. Then the next exchangeable session has simultaneous coverage of its eligible windows with marginal probability >=q, provided its same maximum is well-defined. At 95%, at least 19 calibration sessions are needed for a finite threshold, not 19 windows from one session. Session exchangeability, comparable eligibility, missing labels and protocol equivalence must be verified; the existing Dataset1/4/9 evidence does not meet this contract. A finite radius cap can still force abstention; safety, all-time availability and coverage conditional on issuance are distinct.
+
 ### 4.3 Delayed adaptation
 
 The frozen Dataset1 model, normalization and initial quantiles are retained. The rolling policy updates with the latest at most 128 normalized scores whose endpoint time plus feedback delay is no later than decision time. Before 32 available scores or if the order statistic is unavailable, the frozen robust multiplier is used.
@@ -151,7 +165,8 @@ Dataset4/9 mirror total: 320,943 source rows. Git blob IDs and full lengths matc
 | Existing PyTorch drift network real replay | [#329](https://github.com/panagiotagrosdouli/DynNav/pull/329) | Merged code; PR explicitly reports real training/replay not executed |
 | Robot-stratified audit and robust group ablation | [#368](https://github.com/panagiotagrosdouli/DynNav/pull/368) | Merged; actual offline replay, no green CI claim |
 | Frozen cross-session adaptation and selective policy | [#369](https://github.com/panagiotagrosdouli/DynNav/pull/369) | Merged; actual offline replay reported, CI unresolved |
-| Causal command-quality gates and cadence sensitivity | [C02.5 results](results/mrclam_data_quality_2026-12-13.json) | Executed exploratory mirror replay; official source verification open |
+| Causal command-quality gates and cadence sensitivity | [#370](https://github.com/panagiotagrosdouli/DynNav/pull/370), [C02.5 results](results/mrclam_data_quality_2026-12-13.json) | Merged; executed exploratory mirror replay; official source verification open |
+| C02.6 mathematical coverage contract | [Proofs](#42a-c026--finite-sample-coverage-contract-and-proof), [exact audit](results/coverage_contract_2026-12-13.json) | Conditional mathematical results and combinatorial controls; application assumptions remain unverified |
 
 Merge status is not equivalent to scientific validation. The preceding C01 checkpoint is [#367](https://github.com/panagiotagrosdouli/DynNav/pull/367); C02 is a separate contribution.
 
@@ -250,6 +265,21 @@ Simple thinning does not reproduce the catastrophic Dataset9 frozen coverage of 
 
 Verification: 16 prefix-truncation checks for quality features, 16 future-residual mutation checks for prior-policy radii, 32 prior-baseline metric comparisons (counts and radii at numerical tolerance), all passed in isolated JavaScript. No native CLI execution, independent replication, current green CI or new physical trial. The native script validates Git blob hashes and row counts. [Replay code](experiments/eval_mrclam_data_quality.mjs) · [Complete numerical results](results/mrclam_data_quality_2026-12-13.json).
 
+### 8.7 C02.6 exact mathematical software controls
+
+The independent audit enumerates finite score vectors, possible held-out indices, two-group score vectors, and feasible acceptance/miss count combinations. These are exact combinatorial checks, not synthetic or recorded robot observations and not empirical coverage estimates for a robot.
+
+| Control | Passed |
+|---|---:|
+| Ternary score vectors, n+1=2..8, six levels (50/60/75/90/95/99%), including ties | 59,022 |
+| Distinct score rank equality, seven sample sizes and six levels | 42 |
+| Two-group quantile domination, group sizes 1..4 and six levels | 86,400 |
+| Feasible finite selection/miss count bound, totals 1..40 | 135,750 |
+| Counterexamples and finite-quantile threshold assertions | 3 |
+| Total assertion cases | 281,217 |
+
+The isolated JavaScript execution checked all categories; the rank checks were extended to lower levels and re-executed to include nontrivial tied-score finite quantiles. The selection-count audit is an algebraic consistency check rather than evidence of probabilistic assumptions. The counterexample has 95% unselected coverage, 5% acceptance, and 0% issued coverage; the rolling shift example misses the next positive score after 32 zero scores. The checks complement, not replace, the mathematical proofs. No new raw-data replay, native CLI run, independent experiment, physical trial or green CI is claimed. [Audit script](experiments/audit_coverage_contract.mjs) · [Results](results/coverage_contract_2026-12-13.json).
+
 ## 9. Learning models and ablation design
 
 - Historical scalar global scale and quantile-bin calibrators are not equivalent to the recorded-data radial forecasting model.
@@ -277,6 +307,7 @@ node contributions/02_uncertainty_calibration/experiments/eval_mrclam_robust_gro
 node contributions/02_uncertainty_calibration/experiments/eval_mrclam_cross_session_adaptive.mjs /path/to/pinned/mirror
 node contributions/02_uncertainty_calibration/experiments/eval_mrclam_selective_shift.mjs /path/to/pinned/mirror
 node contributions/02_uncertainty_calibration/experiments/eval_mrclam_data_quality.mjs /path/to/pinned/mirror
+node contributions/02_uncertainty_calibration/experiments/audit_coverage_contract.mjs
 python contributions/02_uncertainty_calibration/experiments/eval_uncertainty_calibration.py
 ```
 
@@ -290,6 +321,7 @@ python contributions/02_uncertainty_calibration/experiments/eval_uncertainty_cal
 | [Cross-session replay](experiments/eval_mrclam_cross_session_adaptive.mjs) | Frozen model and delayed feedback |
 | [Selective replay](experiments/eval_mrclam_selective_shift.mjs) | Bounded radius and abstention |
 | [Data-quality replay](experiments/eval_mrclam_data_quality.mjs) | Causal command gate and matched thinning sensitivity |
+| [Coverage contract audit](experiments/audit_coverage_contract.mjs) | Exact combinatorial controls, not robotic data |
 | [Results](results/) | Retained numerical artifacts |
 | [Deep validation report](DEEP_VALIDATION_REPORT.md) | Historical commands, CI and generated-data controls |
 
@@ -310,11 +342,11 @@ A downstream consumer must treat abstention or unavailable feedback as a distinc
 
 ## 13. Literature and novelty boundary
 
-The research uses established concepts: uncertainty calibration, heteroscedastic regression, empirical/conformal quantiles, online adaptation and selective prediction. The official MR.CLAM reference is linked in section 6. The particular combination of delayed shadow monitoring, model selection and bounded radius is an exploratory DynNav design, not a claim of first publication or superiority over the existing literature. A systematic prior-art comparison against modern adaptive conformal and selective-risk baselines remains necessary. No distribution-free conditional coverage theorem is claimed.
+The research uses established concepts: uncertainty calibration, heteroscedastic regression, empirical/conformal quantiles, online adaptation and selective prediction. The official MR.CLAM reference is linked in section 6. The particular combination of delayed shadow monitoring, model selection and bounded radius is an exploratory DynNav design, not a claim of first publication or superiority over the existing literature. A systematic prior-art comparison against modern adaptive conformal and selective-risk baselines remains necessary. No unrestricted distribution-free conditional coverage theorem is claimed. C02.6 applies the established split-conformal rank theorem and elementary selection/union bounds; the session-level proposal is a protocol, not a novel theorem or validated result. References: [Angelopoulos & Bates (2023), doi:10.1561/2200000101](https://doi.org/10.1561/2200000101); [Barber et al. (2021), doi:10.1093/imaiai/iaaa017](https://doi.org/10.1093/imaiai/iaaa017); [Gibbs & Candès (2021), Adaptive Conformal Inference Under Distribution Shift](https://arxiv.org/abs/2106.00170). The current rolling quantile is not the ACI algorithm and does not inherit its long-run frequency guarantee.
 
 ## 14. Roadmap and publication gates
 
-Five methodological stages now have partial or exploratory evidence, not final certification.
+Five methodological stages have partial or exploratory recorded-data evidence; C02.6 adds a formal contract and exact software controls, with application validation still open. No stage is certified by a merge.
 
 | Gate | State | Acceptance evidence needed |
 |---|---|---|
@@ -323,13 +355,13 @@ Five methodological stages now have partial or exploratory evidence, not final c
 | C02.3 delayed online calibration | Exploratory | Real label availability and independent time-series replay |
 | C02.4 selective shift-aware calibration | Exploratory | Risk-coverage target, matched sharpness and independent validation |
 | C02.5 data-quality / timestamp validation | Partial / exploratory | Official archive identity and clocks, independent sessions, controlled dropout and offset sensitivity |
-| C02.6 mathematical coverage guarantees | Open | Explicit assumptions, proof and scope-matched experiments |
+| C02.6 mathematical coverage guarantees | Partial — proofs and exact controls | Verify exchangeability/sampling assumptions or justify a dependence-aware alternative; confirm on untouched sessions |
 | C02.7 native neural training | Open | Successful real-data PyTorch runs and retained artifacts |
 | C02.8 independent generalization | Open | Untouched sessions and sites with frozen protocol |
 | C02.9 C02–C03 integration | Open | Explicit abstention/fallback contract, paired planner evaluation |
 | C02.10 native latency and RAM | Open | Native replay, reproducibility, end-to-end timing and memory |
 
-Additional publication gates: reproducible CI, source reuse terms, prior-art audit, justified statistical intervals, independent confirmation and physical commissioning. The immediate priority is independent source/clock verification and a predeclared coverage contract under explicit assumptions, not tuning Dataset9 until it appears successful.
+Additional publication gates: reproducible CI, source reuse terms, prior-art audit, justified statistical intervals, independent confirmation and physical commissioning. The next implementation stage is C02.7 native neural training with a frozen train/calibration/test protocol; independent source/clock verification and scope-matched validation of the C02.6 contract remain open in parallel. Do not tune Dataset9 until it appears successful.
 
 ## 15. Living documentation policy
 
@@ -343,4 +375,4 @@ This README is the central narrative and status record for C02, following the C0
 - [Ordered robot-pair audit](https://github.com/panagiotagrosdouli/DynNav/pull/310)
 - [Repository-wide authentic-data audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md)
 
-The detailed evidence files retain all previously recorded conditions, including 90/99% levels and negative results. Historical results and experimental implementations remain intact; C02.5 adds a separate replay and numerical artifact.
+The detailed evidence files retain all previously recorded conditions, including 90/99% levels and negative results. Historical results and experimental implementations remain intact; C02.5 adds a separate replay and numerical artifact; C02.6 adds proofs, counterexamples and exact combinatorial checks without changing the existing replay algorithm.
