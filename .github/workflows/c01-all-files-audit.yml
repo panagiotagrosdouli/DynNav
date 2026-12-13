@@ -66,6 +66,8 @@ jobs:
         run: node contributions/01_learned_astar/experiments/benchmark_bound_storage_native.mjs 1 > results/c01_full_audit/native_bound_storage_smoke.json
       - name: Verify native storage policy backend digest equivalence
         run: node contributions/01_learned_astar/experiments/benchmark_storage_policy_native.mjs 1 > results/c01_full_audit/native_storage_policy_smoke.json
+      - name: Verify online exact storage promotion and typed budget
+        run: node contributions/01_learned_astar/tests/test_online_storage.mjs > results/c01_full_audit/online_storage.json
       - name: Install actual PyTorch and research dependencies
         run: |
           python -m pip install -e ".[dev]"
