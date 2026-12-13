@@ -19,6 +19,10 @@ Evaluation compares classical index and greedy completion, one seeded random pol
 
 Exhaustive work 848342, calls 47598; 80 exact checks and 240 budget checks (0, 100, 500). Include rate and entropy are behavior diagnostics, not proof of useful decisions. Stochastic results are single fixed-seed trajectories per map, not a variance estimate. No new LiDAR, measured elapsed time, memory, or physical evidence. Smoke replay twice and telemetry/entropy invariants passed in isolated JS; native CLI and GitHub CI unverified.
 
+## Interpretation
+
+The prior frozen graph chooses inclusion 100% of the time on these maps. All three new deterministic ensembles choose exclusion 100% of the time, despite mean Bernoulli entropies near the maximum. A probability close to 0.5 does not imply diversity after deterministic thresholding. The step-entropy sampled ensemble chooses inclusion 47.84%, but uses 15,522 expansions versus 15,520 for the matched fixed-seed random baseline and 14,148 for classical greedy completion. Thus sampling restores action diversity without demonstrating a learned computational advantage; neither entropy nor the cost-to-go ablation resolves deterministic collapse. All six training runs have higher final than initial mean cost ratio. No stable learning improvement is established. Retain the classical policy as the practical baseline pending native timing and real-map evaluation.
+
 ## Reproduce
 ```sh
 node contributions/01_learned_astar/experiments/eval_anti_collapse_policy.mjs
