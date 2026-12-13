@@ -1,0 +1,513 @@
+{
+  "conditions": [
+    {
+      "site": "MIT third floor",
+      "k": 4,
+      "rows": [
+        {
+          "name": "mean4",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 91.28213162593862,
+          "calibration_regret_pct": 10.822108685555044,
+          "same_selected_subset": false,
+          "mean_test_expansions": 530.7916666666666
+        },
+        {
+          "name": "attention4",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 91.28213162593862,
+          "calibration_regret_pct": 10.822108685555044,
+          "same_selected_subset": false,
+          "mean_test_expansions": 530.7916666666666
+        },
+        {
+          "name": "gap4",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 91.6551208628585,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 544.7604166666666
+        },
+        {
+          "name": "fusion4",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 91.96506434819376,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 544.7604166666666
+        },
+        {
+          "name": "random04",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 89.64256456526746,
+          "calibration_regret_pct": 19.728286112401292,
+          "same_selected_subset": false,
+          "mean_test_expansions": 623.4270833333334
+        },
+        {
+          "name": "random14",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 89.20936097279217,
+          "calibration_regret_pct": 24.013005109150033,
+          "same_selected_subset": false,
+          "mean_test_expansions": 698.9270833333334
+        },
+        {
+          "name": "random24",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 84.87260605465727,
+          "calibration_regret_pct": 34.591267998142115,
+          "same_selected_subset": false,
+          "mean_test_expansions": 753.0520833333334
+        },
+        {
+          "name": "mean8",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 82.6618520350187,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 544.7604166666666
+        },
+        {
+          "name": "attention8",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 82.6618520350187,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 544.7604166666666
+        },
+        {
+          "name": "gap8",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 82.94178272244392,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 544.7604166666666
+        },
+        {
+          "name": "fusion8",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 83.03861646664427,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 544.7604166666666
+        },
+        {
+          "name": "random08",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 75.98560895778199,
+          "calibration_regret_pct": 19.728286112401292,
+          "same_selected_subset": false,
+          "mean_test_expansions": 623.4270833333334
+        },
+        {
+          "name": "random18",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 78.844186388913,
+          "calibration_regret_pct": 4.644681839294007,
+          "same_selected_subset": false,
+          "mean_test_expansions": 587.2083333333334
+        },
+        {
+          "name": "random28",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 72.2598693027593,
+          "calibration_regret_pct": 10.822108685555044,
+          "same_selected_subset": false,
+          "mean_test_expansions": 530.7916666666666
+        },
+        {
+          "name": "full",
+          "call_saving_pct": 0,
+          "calibration_work_saving_pct": 0,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 544.7604166666666
+        }
+      ],
+      "fusion_vs_gap_work_saving_pct": 3.7141758465470853
+    },
+    {
+      "site": "MIT third floor",
+      "k": 8,
+      "rows": [
+        {
+          "name": "mean4",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 90.20445964237372,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 284.4791666666667
+        },
+        {
+          "name": "attention4",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 90.20445964237372,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 284.4791666666667
+        },
+        {
+          "name": "gap4",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 90.76092549056858,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 284.4791666666667
+        },
+        {
+          "name": "fusion4",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 90.77200731400346,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 284.4791666666667
+        },
+        {
+          "name": "random04",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 88.77094662518898,
+          "calibration_regret_pct": 17.294649585531264,
+          "same_selected_subset": false,
+          "mean_test_expansions": 436.625
+        },
+        {
+          "name": "random14",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 87.52265837113026,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 284.4791666666667
+        },
+        {
+          "name": "random24",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 87.83453254494076,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 284.4791666666667
+        },
+        {
+          "name": "mean8",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 80.19559418362581,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 284.4791666666667
+        },
+        {
+          "name": "attention8",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 80.19559418362581,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 284.4791666666667
+        },
+        {
+          "name": "gap8",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 80.86485716321151,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 284.4791666666667
+        },
+        {
+          "name": "fusion8",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 80.98477832395336,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 284.4791666666667
+        },
+        {
+          "name": "random08",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 78.40825437534136,
+          "calibration_regret_pct": 10.55011303692539,
+          "same_selected_subset": false,
+          "mean_test_expansions": 281.1145833333333
+        },
+        {
+          "name": "random18",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 75.60296992868055,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 284.4791666666667
+        },
+        {
+          "name": "random28",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 77.6911020873406,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 284.4791666666667
+        },
+        {
+          "name": "full",
+          "call_saving_pct": 0,
+          "calibration_work_saving_pct": 0,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 284.4791666666667
+        }
+      ],
+      "fusion_vs_gap_work_saving_pct": 0.11994516792322996
+    },
+    {
+      "site": "Orebro",
+      "k": 4,
+      "rows": [
+        {
+          "name": "mean4",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 89.77132334087041,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 243.66666666666666
+        },
+        {
+          "name": "attention4",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 89.77132334087041,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 243.66666666666666
+        },
+        {
+          "name": "gap4",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 91.66491837416567,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 243.66666666666666
+        },
+        {
+          "name": "fusion4",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 91.66491837416567,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 243.66666666666666
+        },
+        {
+          "name": "random04",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 85.2721249653579,
+          "calibration_regret_pct": 79.23664122137404,
+          "same_selected_subset": false,
+          "mean_test_expansions": 342.1354166666667
+        },
+        {
+          "name": "random14",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 86.90256960146701,
+          "calibration_regret_pct": 31.67938931297709,
+          "same_selected_subset": false,
+          "mean_test_expansions": 244.26041666666666
+        },
+        {
+          "name": "random24",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 88.77440810586106,
+          "calibration_regret_pct": 39.70992366412214,
+          "same_selected_subset": false,
+          "mean_test_expansions": 228.30208333333334
+        },
+        {
+          "name": "mean8",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 79.17304469671657,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 243.66666666666666
+        },
+        {
+          "name": "attention8",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 79.17304469671657,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 243.66666666666666
+        },
+        {
+          "name": "gap8",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 81.77735300745161,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 243.66666666666666
+        },
+        {
+          "name": "fusion8",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 80.17410403246903,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 243.66666666666666
+        },
+        {
+          "name": "random08",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 73.61710063171635,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 243.66666666666666
+        },
+        {
+          "name": "random18",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 74.38609032585582,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 243.66666666666666
+        },
+        {
+          "name": "random28",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 77.42164412016857,
+          "calibration_regret_pct": 8.091603053435104,
+          "same_selected_subset": false,
+          "mean_test_expansions": 263.7916666666667
+        },
+        {
+          "name": "full",
+          "call_saving_pct": 0,
+          "calibration_work_saving_pct": 0,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 243.66666666666666
+        }
+      ],
+      "fusion_vs_gap_work_saving_pct": 0
+    },
+    {
+      "site": "Orebro",
+      "k": 8,
+      "rows": [
+        {
+          "name": "mean4",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 89.01899313793558,
+          "calibration_regret_pct": 0.38880248833592645,
+          "same_selected_subset": false,
+          "mean_test_expansions": 193.125
+        },
+        {
+          "name": "attention4",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 89.01899313793558,
+          "calibration_regret_pct": 0.38880248833592645,
+          "same_selected_subset": false,
+          "mean_test_expansions": 193.125
+        },
+        {
+          "name": "gap4",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 90.04766387385047,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 193.35416666666666
+        },
+        {
+          "name": "fusion4",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 91.13681959713591,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 193.35416666666666
+        },
+        {
+          "name": "random04",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 89.21067091481414,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 193.35416666666666
+        },
+        {
+          "name": "random14",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 88.70591943570064,
+          "calibration_regret_pct": 12.752721617418361,
+          "same_selected_subset": false,
+          "mean_test_expansions": 194.125
+        },
+        {
+          "name": "random24",
+          "call_saving_pct": 87.5,
+          "calibration_work_saving_pct": 88.18796348751326,
+          "calibration_regret_pct": 0.38880248833592645,
+          "same_selected_subset": false,
+          "mean_test_expansions": 193.125
+        },
+        {
+          "name": "mean8",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 78.44050960731612,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 193.35416666666666
+        },
+        {
+          "name": "attention8",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 78.44050960731612,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 193.35416666666666
+        },
+        {
+          "name": "gap8",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 79.17740417176033,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 193.35416666666666
+        },
+        {
+          "name": "fusion8",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 80.10342080939135,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 193.35416666666666
+        },
+        {
+          "name": "random08",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 74.802039451546,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 193.35416666666666
+        },
+        {
+          "name": "random18",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 74.60652811912986,
+          "calibration_regret_pct": 12.752721617418361,
+          "same_selected_subset": false,
+          "mean_test_expansions": 194.125
+        },
+        {
+          "name": "random28",
+          "call_saving_pct": 75,
+          "calibration_work_saving_pct": 76.15698835876968,
+          "calibration_regret_pct": 0.38880248833592645,
+          "same_selected_subset": false,
+          "mean_test_expansions": 193.125
+        },
+        {
+          "name": "full",
+          "call_saving_pct": 0,
+          "calibration_work_saving_pct": 0,
+          "calibration_regret_pct": 0,
+          "same_selected_subset": true,
+          "mean_test_expansions": 193.35416666666666
+        }
+      ],
+      "fusion_vs_gap_work_saving_pct": 10.943719238176763
+    }
+  ],
+  "limitations": "Work counts expanded nodes in calibration searches for each standalone policy, excluding feature extraction, model inference, preprocessing and shared cache. Not elapsed time. All four settings are reused, not independent-site replication."
+}
