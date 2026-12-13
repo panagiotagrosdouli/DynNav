@@ -50,7 +50,8 @@ for(let i=0;i<2;i++){
   const runs={};
   for(const [name,ord] of [['index',order],['gap',gapOrder]]){
    const r=selectGlobal({n,k:g.k,costs:b.costs,lowerBound:b.lowerBound,evaluate,order:ord,expansionBudget:budget});
-   if(r.certified&&r.best.objective>g.runs.full.objective&&Number.isFinite(g.runs.full.objective))throw Error('global worse than finite pool');
+   if(!Number.isSafeInteger(g.runs.full.expanded)||g.runs.full.expanded!==g.candidateCalibration[g.runs.full.index].expanded)throw Error('invalid pinned finite-pool reference');
+   if(r.certified&&r.best.objective>g.runs.full.expanded)throw Error('global worse than finite pool');
    if(r.best){
     const rows=g.testQueries.map(q=>{const a=pl.plan(q.s,q.t,{mode:'euclidean',landmarkIndices:r.best.indices});const d=m.bfs(q.t).d[q.s];if(a.status!=='found'||a.cost!==d||a.path.length!==d+1||a.path[0]!==q.s||a.path.at(-1)!==q.t||a.path.some((v,j)=>!m.g[v]||(j&&!m.nb(a.path[j-1]).includes(v))))throw Error('invalid held-out route');return a.expanded;});
     r.testMeanExpansions=rows.reduce((a,b)=>a+b,0)/rows.length;r.testExpansions=rows;
