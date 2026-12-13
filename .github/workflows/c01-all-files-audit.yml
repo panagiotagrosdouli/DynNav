@@ -70,6 +70,8 @@ jobs:
         run: node contributions/01_learned_astar/tests/test_online_storage.mjs > results/c01_full_audit/online_storage.json
       - name: Verify shared typed budget and integrated certified planner
         run: node contributions/01_learned_astar/tests/test_budgeted_certified_planner.mjs > results/c01_full_audit/budgeted_certified_planner.json
+      - name: Verify resumable A-star and anytime certificates
+        run: node contributions/01_learned_astar/tests/test_anytime_certified_selector.mjs > results/c01_full_audit/anytime_certified.json
       - name: Install actual PyTorch and research dependencies
         run: |
           python -m pip install -e ".[dev]"
