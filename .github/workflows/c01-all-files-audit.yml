@@ -76,6 +76,8 @@ jobs:
         run: |
           node contributions/01_learned_astar/tests/test_persistent_certified.mjs > results/c01_full_audit/persistent_certified.json
           node contributions/01_learned_astar/tests/test_checkpoint_file.mjs > results/c01_full_audit/checkpoint_file.json
+      - name: Verify off-shortest-path mandatory expansion bounds
+        run: node contributions/01_learned_astar/tests/test_off_path_bounds.mjs > results/c01_full_audit/off_path_bounds.json
       - name: Install actual PyTorch and research dependencies
         run: |
           python -m pip install -e ".[dev]"
