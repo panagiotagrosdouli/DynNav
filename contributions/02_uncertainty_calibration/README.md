@@ -1,5 +1,9 @@
 # Contribution 02 — Uncertainty Estimation and Calibration
 
+## Cross-session delayed-feedback calibration — 2026-12-13
+
+New executed replay on four pinned MR.CLAM Dataset4/9 mirror files (320,943 reference/velocity rows; 3,347 accepted forecast windows). Frozen Dataset1 model, five policies, 90/95/99% levels, 24 future-label mutation checks. Nominal 95% Dataset9 frozen learned robust coverage only 7.82% / 7.55% at 1/3 s; 5s delayed rolling adaptation reaches 91.48% / 90.30% but mean radii grow to 50.71 / 207.65 cm. Dataset4 remains near nominal. Dataset9 mirror is incomplete compared with official duration and has 120 ms odometry cadence, so failure attribution remains unresolved. [Evidence, protocol and limitations](MRCLAM_CROSS_SESSION_ADAPTIVE_EVIDENCE_2026-12-13.md).
+
 ## New controlled real-data robust group calibration — 2026-12-13
 
 Fresh raw-file execution on 925,919 recorded MR.CLAM reference-pose/velocity-command rows across five robots. Two-train/two-calibration/one-test cyclic folds, 7,349 and 2,427 forecast windows at 1 and 3 s. Fixed vs learned scale, pooled vs maximum calibration-group quantile under matched conditions. Learned max-group nominal 95% pooled coverage 95.93% / 96.21%, worst-robot 93.93% / 92.98%, mean radius 3.96 / 14.13 cm. Still not a group coverage guarantee or independent session evaluation. [Executed evidence and reproducibility](MRCLAM_ROBUST_GROUP_EVIDENCE_2026-12-13.md).
