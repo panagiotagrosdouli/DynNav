@@ -19,6 +19,10 @@ Original dense32 remains default and original histogram/transform path preserved
 
 Exhaustive work 796738, calls 48168. Byte sum across separate cases is not simultaneous memory. No real LiDAR, physical experiment, elapsed time or process memory claim. Native CLI/CI pending; deterministic smoke and storage contracts passed in isolated JS.
 
+## Interpretation
+
+Across the 12 separate test cases, adaptive reduces retained typed-byte sum by 95.34%, sparse by 99.42%, and auto by 95.49%, with identical A* work (24257) and calls (1357). 18/36 query tables are constant. In the 16-landmark k=4 map all three queries are constant; in the k=8 map sparse retains 566 bytes versus 786432 original typed bytes. Sparse incurs 14080 pair scans and 1779 cache misses; auto avoids some scans but retains more table bytes. These small synthetic grids favor low raw counts and sparse rescue masks; no extrapolation of these ratios to real LiDAR maps or total process memory is justified. Constant representation uses metadata and does not mean zero memory for the algorithm. Keep original default until native and real-map benchmarks.
+
 ## Reproduce
 ```sh
 node contributions/01_learned_astar/experiments/eval_bound_storage.mjs
