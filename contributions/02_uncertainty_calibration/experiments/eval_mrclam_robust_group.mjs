@@ -1,0 +1,24 @@
+// Run: node eval_mrclam_robust_group.mjs <dataset root> [output JSON]
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+function parse(raw,n){const out=[];for(const line of raw.split(/\r?\n/)){const t=line.trim();if(!t||t.startsWith("#"))continue;const a=t.split(/\s+/).map(Number);if(a.length!==n||!a.every(Number.isFinite)||out.length&&a[0]<out.at(-1)[0])throw Error("Invalid source row");out.push(a);}if(out.length<2)throw Error("Empty recording");return out;}
+function windows(g,o,h){let out=[],gi=0,oi=0;const start=Math.ceil(Math.max(g[0][0],o[0][0])),end=Math.floor(Math.min(g.at(-1)[0],o.at(-1)[0]));function nearest(t){while(gi+1<g.length&&Math.abs(g[gi+1][0]-t)<=Math.abs(g[gi][0]-t))gi++;return g[gi];}
+let a=nearest(start);for(let t=start;t+h<=end;t+=h){let b=nearest(t+h);while(oi+1<o.length&&o[oi+1][0]<=a[0])oi++;let u=o[oi];if(Math.abs(a[0]-t)<=.05&&Math.abs(b[0]-a[0]-h)<=.05&&b[0]>a[0]&&u[0]<=a[0]&&a[0]-u[0]<=.1){let v=u[1],w=u[2],th=a[3],dx,dy;if(Math.abs(w)<1e-8){dx=v*h*Math.cos(th);dy=v*h*Math.sin(th);}else{dx=v/w*(Math.sin(th+w*h)-Math.sin(th));dy=v/w*(Math.cos(th)-Math.cos(th+w*h));}out.push({v:Math.abs(v),w:Math.abs(w),err:Math.hypot(b[1]-a[1]-dx,b[2]-a[2]-dy)});}a=b;}return out;}
+function evaluate(groups){const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+function quant(a,q){const k=Math.ceil((a.length+1)*q);if(k>a.length||k<1)throw Error("Insufficient calibration");return [...a].sort((a,b)=>a-b)[k-1];}
+const results=[];
+for(const h of [1,3]){const rows=groups[h],folds=[];for(let i=0;i<5;i++){const calIds=[(i+1)%5,(i+2)%5],trainIds=[(i+3)%5,(i+4)%5],test=rows[i],train=trainIds.flatMap(j=>rows[j]),cals=calIds.map(j=>rows[j]);if(new Set([i,...calIds,...trainIds]).size!==5||[test,train,...cals].some(r=>!r.length))throw Error("Invalid partition");
+const f=r=>[r.v,r.w,r.v*r.w],mu=[0,1,2].map(k=>avg(train.map(r=>f(r)[k]))),sd=mu.map((v,k)=>Math.max(1e-6,Math.sqrt(avg(train.map(r=>(f(r)[k]-v)**2))))),features=r=>[1,...f(r).map((x,k)=>Math.max(-5,Math.min(5,(x-mu[k])/sd[k])))];
+const constant=Math.max(.001,Math.sqrt(avg(train.map(r=>r.err**2))/2));let beta=[Math.log(constant),0,0,0];
+const xtrain=train.map(r=>({x:features(r),err:r.err}));const raw=x=>x.reduce((s,v,k)=>s+v*beta[k],0),predict=r=>Math.exp(Math.max(-7,Math.min(2,raw(features(r)))));
+for(let e=0;e<400;e++){let grad=[0,0,0,0];for(const {x,err} of xtrain){let a=raw(x),sig=Math.exp(Math.max(-7,Math.min(2,a))),z=(err/sig)**2;if(a>-7&&a<2)for(let k=0;k<4;k++)grad[k]+=(2-z)*x[k]/train.length;}for(let k=0;k<4;k++)beta[k]-=.005*Math.max(-10,Math.min(10,grad[k]+(k?.02*beta[k]:0)));}
+const methods={};for(const [name,sigma] of [["fixed",()=>constant],["learned",predict]]){const scores=cals.map(c=>c.map(r=>r.err/sigma(r))),testSigma=test.map(sigma);for(const q of [.9,.95,.99]){const pooled=quant(scores.flat(),q),byRobot=scores.map(s=>quant(s,q)),robust=Math.max(...byRobot);for(const [policy,mult] of [["pooled",pooled],["max_group",robust]]){const radii=testSigma.map(s=>s*mult),covered=test.filter((r,j)=>r.err<=radii[j]).length;const key=name+"_"+policy;methods[key]??={};methods[key][String(q)]={multiplier:mult,group_multipliers:byRobot,covered,coverage:covered/test.length,mean_radius_m:avg(radii),p95_radius_m:[...radii].sort((a,b)=>a-b)[Math.ceil(.95*radii.length)-1]};}
+if(robust<pooled-1e-12)throw Error("Group max unexpectedly below pooled");
+}}
+folds.push({test_robot:i+1,train_robots:trainIds.map(j=>j+1),cal_robots:calIds.map(j=>j+1),n_train:train.length,n_cal:cals.map(c=>c.length),n_test:test.length,beta,mu,sd,constant_sigma_m:constant,methods});}
+const summary=[];for(const method of Object.keys(folds[0].methods))for(const q of ["0.9","0.95","0.99"]){const n=folds.reduce((s,f)=>s+f.n_test,0),cov=folds.map(f=>f.methods[method][q].coverage);summary.push({method,nominal:Number(q),n,coverage:folds.reduce((s,f)=>s+f.methods[method][q].covered,0)/n,worst_robot_coverage:Math.min(...cov),robots_below_nominal:cov.filter(x=>x<Number(q)).length,mean_radius_m:folds.reduce((s,f)=>s+f.n_test*f.methods[method][q].mean_radius_m,0)/n});}
+results.push({horizon_s:h,robot_windows:rows.map(r=>r.length),folds,summary});}return results;}
+const m=JSON.parse(fs.readFileSync(new URL('../results/mrclam_three_way_uncertainty.json',import.meta.url),'utf8'));
+const groups={1:[],3:[]};for(let i=0;i<5;i++){const arrays=m.source_files.slice(2*i,2*i+2).map((f,k)=>{const b=fs.readFileSync(path.join(process.argv[2],f.path));if(b.length!==f.ascii_bytes||crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')!==f.git_blob)throw Error('Source identity mismatch');return parse(b.toString('utf8'),k===0?4:3);});for(const h of [1,3])groups[h].push(windows(...arrays,h));}
+const result=JSON.stringify(evaluate(groups),null,2);if(process.argv[3])fs.writeFileSync(process.argv[3],result+'\n');else console.log(result);
