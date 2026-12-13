@@ -48,6 +48,8 @@ jobs:
         run: node contributions/01_learned_astar/experiments/eval_graph_landmark_budget.mjs --self-test > results/c01_full_audit/graph_landmark_regression.json
       - name: Verify attention subset aggregation invariants
         run: node contributions/01_learned_astar/experiments/eval_attention_subset_budget.mjs --self-test > results/c01_full_audit/attention_subset_regression.json
+      - name: Verify NGCO shortlist budget invariants
+        run: node contributions/01_learned_astar/experiments/eval_ngco.mjs --self-test > results/c01_full_audit/ngco_regression.json
       - name: Install actual PyTorch and research dependencies
         run: |
           python -m pip install -e ".[dev]"
