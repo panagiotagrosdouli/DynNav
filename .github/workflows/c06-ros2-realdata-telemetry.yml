@@ -9,6 +9,20 @@ on:
 permissions:
   contents: read
 jobs:
+  native-recorded-resource-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reproduce all pinned WiFi and measured power observations
+        run: |
+          python3 contributions/06_energy_connectivity/experiments/reproduce_recorded_resources.py --cache /tmp/c06-cache --output /tmp/c06-native-resources.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c06-native-recorded-resource-audit
+          path: /tmp/c06-native-resources.json
+          if-no-files-found: error
   recorded-rssi:
     runs-on: ubuntu-24.04
     container: ros:jazzy-ros-base-noble
