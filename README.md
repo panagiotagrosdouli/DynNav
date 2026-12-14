@@ -1,5 +1,7 @@
 # DynNav
 
+[Dataset execution programme C01–C27 — actual sources, replay jobs, results and open gates](docs/DATASET_EXECUTION_PROGRAM.md)
+
 ## ROS 2 Jazzy / Gazebo Harmonic — recorded demonstrations
 
 | Atlas (LiDAR) | Iris (RGB) | Splat (RGB-D) |

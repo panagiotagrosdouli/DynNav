@@ -1,5 +1,7 @@
 # DynNav
 
+[Πρόγραμμα datasets C01–C27 — πραγματικές πηγές, εκτελέσεις, αποτελέσματα και εκκρεμότητες](docs/DATASET_EXECUTION_PROGRAM.md)
+
 ## ROS 2 Jazzy / Gazebo Harmonic — πραγματικές καταγραφές
 
 | Atlas (LiDAR) | Iris (RGB) | Splat (RGB-D) |
