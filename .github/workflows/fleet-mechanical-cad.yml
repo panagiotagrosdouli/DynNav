@@ -1,0 +1,41 @@
+name: Fleet mechanical CAD export
+on:
+  pull_request:
+    paths:
+      - 'robots/mechanical/**'
+      - 'configs/contributions/robot_fleet.json'
+      - '.github/workflows/fleet-mechanical-cad.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r robots/mechanical/requirements.txt
+      - run: python robots/mechanical/build_cad.py --registry configs/contributions/robot_fleet.json --out results/mechanical_cad
+      - name: Verify all 26 exports
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('results/mechanical_cad')
+          rows=json.loads((root/'fleet_summary.json').read_text())
+          assert {r['id'] for r in rows} == {f'C{i:02}' for i in range(1,27)}
+          assert all(r['step_valid'] for r in rows)
+          for r in rows:
+              for f in ('assembly.step','base_plate.step','upper_deck.step','base_plate.stl','upper_deck.stl','BOM.csv','geometry.json'):
+                  assert (root/r['id']/f).stat().st_size>0
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: C01-C26-parametric-packaging-CAD
+          path: results/mechanical_cad/
+          if-no-files-found: error
