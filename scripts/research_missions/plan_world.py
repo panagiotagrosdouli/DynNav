@@ -89,9 +89,15 @@ def plans():
         path = p["path"]
         if not path or path[0] != START or any(grid[y,x] != 0 for x,y in path) or any(abs(a[0]-b[0])+abs(a[1]-b[1])!=1 for a,b in zip(path,path[1:])):
             raise RuntimeError("Invalid native plan for " + rid)
-        p["path"] = [list(c) for c in path]
-        p["points_m"] = [point(c) for c in path]
+        p["path"] = [[int(v) for v in c] for c in path]
+        p["points_m"] = [point(c) for c in p["path"]]
     return out
+
+
+def numpy_scalar(value):
+    if isinstance(value, np.generic):
+        return value.item()
+    raise TypeError(f"Cannot encode {type(value).__name__}")
 
 
 def build(out):
@@ -110,7 +116,7 @@ def build(out):
     out.mkdir(parents=True, exist_ok=True)
     (out / "world.sdf").write_text(ET.tostring(root, encoding="unicode")+"\n")
     (out / "bridge.yaml").write_text(json.dumps(bridge_config(robots), indent=2)+"\n")
-    (out / "plans.json").write_text(json.dumps(plan, indent=2, allow_nan=False)+"\n")
+    (out / "plans.json").write_text(json.dumps(plan, indent=2, allow_nan=False, default=numpy_scalar)+"\n")
 
 
 if __name__ == "__main__":
