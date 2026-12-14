@@ -4,6 +4,19 @@
 
 ![C15 Gazebo](robot/rendered.gif)
 
+### Τι υλοποιήθηκε και τι μετρήθηκε — Pulse
+
+| Στάδιο | Τεκμηρίωση |
+|---|---|
+| Μέθοδος | Μετατροπή αλλαγών RGB σε προσομοιωμένα συμβάντα, εκπαίδευση proxy βάθους σε C11/C24 και περιορισμένη ανάδραση. |
+| Εκτέλεση και αποτέλεσμα | MSE 0,308 έναντι 0,181 σταθερού baseline (χειρότερο)· σφάλμα κίνησης 0,04082 m. |
+| Περιορισμοί | Διαφορές καρέ, όχι εγγενής event camera· αισθητήρες με μετατόπιση. |
+
+**Αρχεία:** [κώδικας εκτέλεσης](../../scripts/rendered_fleet/perception.py) · [μετρήσεις](../../scripts/rendered_fleet/perception.json) · [run 49317507388](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/) · [tests](tests/).
+
+**Δεδομένα και αναπαραγωγή:** [c15_davis_event_activity_2026-12-10.json](../../evidence/c15_davis_event_activity_2026-12-10.json). [Οδηγίες εκτέλεσης του στόλου](../../robots/README.md#run-one-or-more-robots) · [επαλήθευση καταγραφών](../../scripts/rendered_fleet/extract_verified.py). Το GIF είναι πέντε αυθεντικά καρέ από τον έλεγχο κίνησης, όχι βίντεο της χωριστής αλγοριθμικής αποστολής. Η πλήρης επικύρωση παραμένει ανοικτή.
+
+
 Ανεξάρτητη επαλήθευση των 5 πρωτότυπων καρέ, των SHA-256 και των μηνυμάτων MCAP: [έκθεση επαλήθευσης στόλου](../../robots/rendered_verification_49300308130.json). Η καταγραφή δεν πιστοποιεί πλήρη ερευνητική αποστολή ή φυσικό ρομπότ.
 
 Μετρημένη δοκιμή περιορισμένου σκοπού: τελικό σφάλμα 0.04082 m ([εκτέλεση](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388/artifacts/16768972577)). Δεν αποτελεί πλήρη επιστημονική επικύρωση.

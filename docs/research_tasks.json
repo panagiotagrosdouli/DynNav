@@ -88,6 +88,12 @@
         "replay_workflow": ".github/workflows/c01-real-rosbag.yml",
         "remaining_gate": "C01 cross-site training rerun in new dataset-program workflow; two known sites, no external-site confirmation.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/01_learned_astar/README.md",
+        "greek": "contributions/01_learned_astar/README_GR.md",
+        "preview": "contributions/01_learned_astar/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -149,6 +155,12 @@
         "replay_workflow": ".github/workflows/c02-pytorch-real-replay.yml",
         "remaining_gate": "Clock/extrinsic alignment and independent covariance labels; simulator calibration worsened.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/02_uncertainty_calibration/README.md",
+        "greek": "contributions/02_uncertainty_calibration/README_GR.md",
+        "preview": "contributions/02_uncertainty_calibration/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -219,6 +231,12 @@
         "replay_workflow": ".github/workflows/c03-recorded-lidar-risk.yml",
         "remaining_gate": "Independent dynamic obstacle/hazard labels, safety ground truth absent.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/03_belief_risk_planning/README.md",
+        "greek": "contributions/03_belief_risk_planning/README_GR.md",
+        "preview": "contributions/03_belief_risk_planning/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -294,6 +312,12 @@
         "replay_workflow": ".github/workflows/c04-recorded-scene-changes.yml",
         "remaining_gate": "No controlled action-triggered closure labels or actual physical return trials.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/04_irreversibility_returnability/README.md",
+        "greek": "contributions/04_irreversibility_returnability/README_GR.md",
+        "preview": "contributions/04_irreversibility_returnability/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -367,6 +391,12 @@
         "replay_workflow": ".github/workflows/c05-full-rate-recorded-safety.yml",
         "remaining_gate": "Physical stop latency and interventions absent.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/05_safe_mode_navigation/README.md",
+        "greek": "contributions/05_safe_mode_navigation/README_GR.md",
+        "preview": "contributions/05_safe_mode_navigation/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -424,6 +454,12 @@
         "replay_workflow": ".github/workflows/c06-real-mir100-rssi.yml",
         "remaining_gate": "Energy and radio are not jointly measured; synchronized current/voltage needed.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/06_energy_connectivity/README.md",
+        "greek": "contributions/06_energy_connectivity/README_GR.md",
+        "preview": "contributions/06_energy_connectivity/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -492,6 +528,12 @@
         "replay_workflow": ".github/workflows/c07-recorded-scan-novelty.yml",
         "remaining_gate": "Executed NBV on live unknown map with return not established.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/07_next_best_view/README.md",
+        "greek": "contributions/07_next_best_view/README_GR.md",
+        "preview": "contributions/07_next_best_view/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -551,6 +593,12 @@
         "replay_workflow": ".github/workflows/c25-real-navbot.yml",
         "remaining_gate": "Capture/session-disjoint labels and live defensive recovery missing.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/08_security_ids/README.md",
+        "greek": "contributions/08_security_ids/README_GR.md",
+        "preview": "contributions/08_security_ids/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -609,6 +657,12 @@
         "replay_workflow": ".github/workflows/c09-recorded-mrclam.yml",
         "remaining_gate": "No deployed multi-robot coordination or collision ground truth.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/09_multi_robot/README.md",
+        "greek": "contributions/09_multi_robot/README_GR.md",
+        "preview": "contributions/09_multi_robot/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -676,6 +730,12 @@
         "replay_workflow": ".github/workflows/c10-recorded-ewap.yml",
         "remaining_gate": "Independent consented human-interaction policy and ethical annotations needed.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/10_human_language_ethics/README.md",
+        "greek": "contributions/10_human_language_ethics/README_GR.md",
+        "preview": "contributions/10_human_language_ethics/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -747,6 +807,12 @@
         "replay_workflow": ".github/workflows/c11-recorded-r2r.yml",
         "remaining_gate": "R2R text is not VLM input; licensed paired images and visual goal truth required.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/11_vlm_navigation_agent/README.md",
+        "greek": "contributions/11_vlm_navigation_agent/README_GR.md",
+        "preview": "contributions/11_vlm_navigation_agent/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -812,6 +878,12 @@
         "replay_workflow": ".github/workflows/c12-real-map-denoiser.yml",
         "remaining_gate": "Temporal dynamic occupancy targets and independent sessions missing; geometry-only training is limited.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/12_diffusion_occupancy/README.md",
+        "greek": "contributions/12_diffusion_occupancy/README_GR.md",
+        "preview": "contributions/12_diffusion_occupancy/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -868,6 +940,12 @@
         "replay_workflow": ".github/workflows/c13-real-dingo-dynamics.yml",
         "remaining_gate": "Independent longer-horizon stochastic world-model validation missing.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/13_latent_world_model/README.md",
+        "greek": "contributions/13_latent_world_model/README_GR.md",
+        "preview": "contributions/13_latent_world_model/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -926,6 +1004,12 @@
         "replay_workflow": ".github/workflows/c14-real-dingo-hypothetical-scm.yml",
         "remaining_gate": "Real interventions and independent causal labels absent.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/14_causal_risk_attribution/README.md",
+        "greek": "contributions/14_causal_risk_attribution/README_GR.md",
+        "preview": "contributions/14_causal_risk_attribution/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -990,6 +1074,12 @@
         "replay_workflow": ".github/workflows/c15-native-events.yml",
         "remaining_gate": "Native event-based control and labeled latency/accuracy still needed.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/15_neuromorphic_sensing/README.md",
+        "greek": "contributions/15_neuromorphic_sensing/README_GR.md",
+        "preview": "contributions/15_neuromorphic_sensing/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -1047,6 +1137,12 @@
         "replay_workflow": ".github/workflows/c16-cross-session-fedavg.yml",
         "remaining_gate": "Physical distributed client network/privacy and independent site absent.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/16_federated_nav_learning/README.md",
+        "greek": "contributions/16_federated_nav_learning/README_GR.md",
+        "preview": "contributions/16_federated_nav_learning/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -1103,6 +1199,12 @@
         "replay_workflow": ".github/workflows/c17-semantic-integrity.yml",
         "remaining_gate": "Calibrated RGB-D and independent semantic labels needed; stub labels not visual grounding.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/17_topological_semantic_maps/README.md",
+        "greek": "contributions/17_topological_semantic_maps/README_GR.md",
+        "preview": "contributions/17_topological_semantic_maps/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -1161,6 +1263,12 @@
         "replay_workflow": ".github/workflows/c18-ros2-cbf-gate.yml",
         "remaining_gate": "Physical dynamics, obstacle velocity and actuator bounds not established.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/18_formal_safety_shields/README.md",
+        "greek": "contributions/18_formal_safety_shields/README_GR.md",
+        "preview": "contributions/18_formal_safety_shields/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -1221,6 +1329,12 @@
         "replay_workflow": ".github/workflows/dataset-program.yml",
         "remaining_gate": "Text-only known catalog; no image/metric waypoint grounding or deployed LLM.",
         "status": "new_offline_diagnostic_executed"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/19_llm_mission_planner/README.md",
+        "greek": "contributions/19_llm_mission_planner/README_GR.md",
+        "preview": "contributions/19_llm_mission_planner/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -1288,6 +1402,12 @@
         "replay_workflow": ".github/workflows/c20-c25-authentic-dingo.yml",
         "remaining_gate": "No independently reviewed multimodal navigation causal labels; manipulation domain differs.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/20_multimodal_failure_explainer/README.md",
+        "greek": "contributions/20_multimodal_failure_explainer/README_GR.md",
+        "preview": "contributions/20_multimodal_failure_explainer/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -1340,6 +1460,12 @@
         "replay_workflow": ".github/workflows/c20-c25-authentic-dingo.yml",
         "remaining_gate": "Both prior live policies failed all three evaluation episodes; real offline RL/reward data needed.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/21_ppo_navigation_agent/README.md",
+        "greek": "contributions/21_ppo_navigation_agent/README_GR.md",
+        "preview": "contributions/21_ppo_navigation_agent/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -1397,6 +1523,12 @@
         "replay_workflow": ".github/workflows/c20-c25-authentic-dingo.yml",
         "remaining_gate": "No measured advantage; independent difficulty labels and resets needed.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/22_curriculum_rl/README.md",
+        "greek": "contributions/22_curriculum_rl/README_GR.md",
+        "preview": "contributions/22_curriculum_rl/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -1468,6 +1600,12 @@
         "replay_workflow": ".github/workflows/c23-c24-real-rgbd.yml",
         "remaining_gate": "Production differentiable multi-view 3DGS and independent scene tests not established.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/23_gaussian_splatting_mapper/README.md",
+        "greek": "contributions/23_gaussian_splatting_mapper/README_GR.md",
+        "preview": "contributions/23_gaussian_splatting_mapper/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -1533,6 +1671,12 @@
         "replay_workflow": ".github/workflows/c23-c24-real-rgbd.yml",
         "remaining_gate": "No calibration guarantee or online NeRF SLAM; independent scenes required.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/24_nerf_uncertainty/README.md",
+        "greek": "contributions/24_nerf_uncertainty/README_GR.md",
+        "preview": "contributions/24_nerf_uncertainty/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -1587,6 +1731,12 @@
         "replay_workflow": ".github/workflows/c25-real-navbot.yml",
         "remaining_gate": "Recall limited, capture split not independently documented, no live mitigation.",
         "status": "existing_scoped_evidence_replay_requested"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/25_adversarial_attack_simulator/README.md",
+        "greek": "contributions/25_adversarial_attack_simulator/README_GR.md",
+        "preview": "contributions/25_adversarial_attack_simulator/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -1639,6 +1789,12 @@
         "replay_workflow": ".github/workflows/dataset-program.yml",
         "remaining_gate": "Natural heterogeneity is not fault labels; network consensus and independently labeled faults absent.",
         "status": "new_offline_diagnostic_executed"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/26_swarm_consensus/README.md",
+        "greek": "contributions/26_swarm_consensus/README_GR.md",
+        "preview": "contributions/26_swarm_consensus/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     }
   ],

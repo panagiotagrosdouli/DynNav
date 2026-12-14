@@ -1,8 +1,26 @@
 # Μη Αναστρεψιμότητα, Δυνατότητα Επιστροφής και Ανακτησιμότητα
 
+## Πραγματικό πείραμα ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2
+
+[Νέο live πείραμα C04](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). Η έκβαση και η πραγματική καταγραφή δεν έχουν ακόμη επαληθευτεί. Η κοινή πλατφόρμα TurtleBot3 είναι διαφορετική από το μοντέλο του στόλου. [Μεθοδολογία](../../scripts/live_nav2/README.md) · [Τεκμήρια](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).
+
+
 ## Καταγεγραμμένη κίνηση στο Gazebo · C04
 
 ![C04 Gazebo](robot/rendered.gif)
+
+### Τι υλοποιήθηκε και τι μετρήθηκε — Odysseus
+
+| Στάδιο | Τεκμηρίωση |
+|---|---|
+| Μέθοδος | Εκτέλεση του planner μη αναστρεψιμότητας/επιστροφής με σκέλος μετάβασης και επιστροφής και ανεξάρτητο έλεγχο θέσης. |
+| Εκτέλεση και αποτέλεσμα | 10 σημεία, σφάλμα 0,0543 m. Η προηγούμενη επιστροφή απέτυχε με σφάλμα 0,6162 m. |
+| Περιορισμοί | Γνωστή ελεγχόμενη γεωμετρία, όχι φυσικές μεταβολές τοπολογίας. |
+
+**Αρχεία:** [κώδικας εκτέλεσης](../../scripts/research_missions/run_missions.py) · [μετρήσεις](../../robots/nine_run_49313398996.json) · [run 49313398996](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49313398996) · [SDF](robot/model.sdf) · [assets](assets/) · [code](code/) · [docs](docs/) · [experiments](experiments/) · [results](results/) · [tests](tests/).
+
+**Δεδομένα και αναπαραγωγή:** [c01_c04_offline_intel_trials_2026-12-11.json](../../evidence/c01_c04_offline_intel_trials_2026-12-11.json) · [c01_c04_offline_mit_trials_2026-12-11.json](../../evidence/c01_c04_offline_mit_trials_2026-12-11.json) · [c01_c04_offline_summary_2026-12-11.json](../../evidence/c01_c04_offline_summary_2026-12-11.json). [Οδηγίες εκτέλεσης του στόλου](../../robots/README.md#run-one-or-more-robots) · [επαλήθευση καταγραφών](../../scripts/rendered_fleet/extract_verified.py). Το GIF είναι πέντε αυθεντικά καρέ από τον έλεγχο κίνησης, όχι βίντεο της χωριστής αλγοριθμικής αποστολής. Η πλήρης επικύρωση παραμένει ανοικτή.
+
 
 Ανεξάρτητη επαλήθευση των 5 πρωτότυπων καρέ, των SHA-256 και των μηνυμάτων MCAP: [έκθεση επαλήθευσης στόλου](../../robots/rendered_verification_49300308130.json). Η καταγραφή δεν πιστοποιεί πλήρη ερευνητική αποστολή ή φυσικό ρομπότ.
 

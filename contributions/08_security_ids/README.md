@@ -4,6 +4,19 @@
 
 ![C08 Gazebo](robot/rendered.gif)
 
+### What was implemented and measured — Guardian
+
+| Stage | Evidence |
+|---|---|
+| Method | Feed measured heading disagreement into a bounded defensive control modification; evaluate NAVBOT25 separately offline. |
+| Execution and result | 131 nonzero linear commands modified in the fourteen-robot route execution; scoped gate passed. |
+| Limitations | Route response does not establish detection recall, false alarms or real attack recovery. |
+
+**Files:** [execution code](../../scripts/research_missions/feedback.py) · [measured report](../../robots/fourteen_run_49315459750.json) · [run 49315459750](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49315459750) · [SDF](robot/model.sdf) · [code](code/) · [docs](docs/) · [experiments](experiments/) · [results](results/) · [tests](tests/).
+
+**Data and reproduction:** [c08_c25_real_navbot25_2026-12-14.json](../../evidence/c08_c25_real_navbot25_2026-12-14.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 4096 messages. This simulation checks motion and sensors only.

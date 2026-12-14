@@ -4,6 +4,19 @@
 
 ![C12 Gazebo](robot/rendered.gif)
 
+### Τι υλοποιήθηκε και τι μετρήθηκε — Nimbus
+
+| Στάδιο | Τεκμηρίωση |
+|---|---|
+| Μέθοδος | Εκπαίδευση υπό συνθήκη γραμμικού προβλέπτη θορύβου ανά βήμα diffusion σε 136 ζεύγη σαρώσεων· περιορισμένη ανάδραση. |
+| Εκτέλεση και αποτέλεσμα | 34 ζεύγη test: MSE 0,000982 έναντι 0,001034· σφάλμα κίνησης 0,04011 m. |
+| Περιορισμοί | Αραιοί χάρτες hits, όχι πλήρης δυναμική αποφυγή εμποδίων. |
+
+**Αρχεία:** [κώδικας εκτέλεσης](../../scripts/rendered_fleet/perception.py) · [μετρήσεις](../../scripts/rendered_fleet/perception.json) · [run 49317507388](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/) · [tests](tests/).
+
+**Δεδομένα και αναπαραγωγή:** [c12_navwareset_conditional_diffusion_2026-12-10.json](../../evidence/c12_navwareset_conditional_diffusion_2026-12-10.json). [Οδηγίες εκτέλεσης του στόλου](../../robots/README.md#run-one-or-more-robots) · [επαλήθευση καταγραφών](../../scripts/rendered_fleet/extract_verified.py). Το GIF είναι πέντε αυθεντικά καρέ από τον έλεγχο κίνησης, όχι βίντεο της χωριστής αλγοριθμικής αποστολής. Η πλήρης επικύρωση παραμένει ανοικτή.
+
+
 Ανεξάρτητη επαλήθευση των 5 πρωτότυπων καρέ, των SHA-256 και των μηνυμάτων MCAP: [έκθεση επαλήθευσης στόλου](../../robots/rendered_verification_49300308130.json). Η καταγραφή δεν πιστοποιεί πλήρη ερευνητική αποστολή ή φυσικό ρομπότ.
 
 Μετρημένη δοκιμή περιορισμένου σκοπού: τελικό σφάλμα 0.04011 m ([εκτέλεση](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388/artifacts/16768972577)). Δεν αποτελεί πλήρη επιστημονική επικύρωση.

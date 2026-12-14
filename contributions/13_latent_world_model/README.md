@@ -4,6 +4,19 @@
 
 ![C13 Gazebo](robot/rendered.gif)
 
+### What was implemented and measured — Orion
+
+| Stage | Evidence |
+|---|---|
+| Method | Train a deterministic eight-state tanh transition on observed command/motion streams from C01/C03/C04/C06 and use prediction feedback. |
+| Execution and result | C13 held-out speed MSE 0.000120 vs 0.000579 persistence; 87 nonzero commands modified in route run. |
+| Limitations | Shared short commissioning profile; not a stochastic RSSM or long-horizon validation. |
+
+**Files:** [execution code](../../scripts/research_missions/train_transition.py) · [measured report](../../scripts/research_missions/transition.json) · [run 49315459750](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49315459750) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/) · [tests](tests/).
+
+**Data and reproduction:** [c09_c13_mrclam_alignment_excerpt_2026-12-14.json](../../evidence/c09_c13_mrclam_alignment_excerpt_2026-12-14.json) · [c13_mrclam_cross_robot_rollout_2026-12-10.json](../../evidence/c13_mrclam_cross_robot_rollout_2026-12-10.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 3961 messages. This simulation checks motion and sensors only.

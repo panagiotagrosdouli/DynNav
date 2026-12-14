@@ -4,6 +4,19 @@
 
 ![C20 Gazebo](robot/rendered.gif)
 
+### Τι υλοποιήθηκε και τι μετρήθηκε — Clarity
+
+| Στάδιο | Τεκμηρίωση |
+|---|---|
+| Μέθοδος | Εκπαίδευση ταξινομητή marker με CLIP και τηλεμετρία· χωριστό workflow αποτυχιών με συγχρονισμένη κάμερα, LiDAR και κίνηση. |
+| Εκτέλεση και αποτέλεσμα | 15/16 εμφανίσεις marker, Brier 0,0664, σφάλμα 0,04288 m. Το χωριστό workflow αποτυχιών δεν έχει ακόμη επαληθευτεί. |
+| Περιορισμοί | Η εμφάνιση marker δεν είναι αιτιακή εξήγηση· απαιτείται ανεξάρτητος έλεγχος. |
+
+**Αρχεία:** [υλοποίηση ή βάρη](../../scripts/rendered_fleet/failure_capture.py) · [μετρήσεις](../../scripts/rendered_fleet/visual_probe.json) · [run 49317507388](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/).
+
+**Δεδομένα και αναπαραγωγή:** [clarity.json](../../experiments/recorded_pilots/clarity.json) · [c20_c22_real_dingo_training_2026-12-14.json](../../evidence/c20_c22_real_dingo_training_2026-12-14.json) · [c20_uci_recorded_failure_2026-12-14.json](../../evidence/c20_uci_recorded_failure_2026-12-14.json). [Οδηγίες εκτέλεσης του στόλου](../../robots/README.md#run-one-or-more-robots) · [επαλήθευση καταγραφών](../../scripts/rendered_fleet/extract_verified.py). Το GIF είναι πέντε αυθεντικά καρέ από τον έλεγχο κίνησης, όχι βίντεο της χωριστής αλγοριθμικής αποστολής. Η πλήρης επικύρωση παραμένει ανοικτή.
+
+
 Ανεξάρτητη επαλήθευση των 5 πρωτότυπων καρέ, των SHA-256 και των μηνυμάτων MCAP: [έκθεση επαλήθευσης στόλου](../../robots/rendered_verification_49300308130.json). Η καταγραφή δεν πιστοποιεί πλήρη ερευνητική αποστολή ή φυσικό ρομπότ.
 
 Μετρημένη δοκιμή περιορισμένου σκοπού: τελικό σφάλμα 0.04288 m ([εκτέλεση](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388/artifacts/16768588170)). Δεν αποτελεί πλήρη επιστημονική επικύρωση.

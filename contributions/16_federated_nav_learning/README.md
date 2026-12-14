@@ -4,6 +4,19 @@
 
 ![C16 Gazebo](robot/rendered.gif)
 
+### What was implemented and measured — Federator
+
+| Stage | Evidence |
+|---|---|
+| Method | Run ten local SGD rounds over four client partitions from the nine-robot archive; use aggregated residual prediction in motion feedback. |
+| Execution and result | Held-out C02 yaw residual MSE 0.000824 rad² vs 0.0340 zero; 120 commands modified. |
+| Limitations | One-host client emulation, no physical communications or generalization claim. |
+
+**Files:** [execution code](../../scripts/research_missions/train_federated.py) · [measured report](../../scripts/research_missions/fed.json) · [run 49315459750](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49315459750) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/) · [tests](tests/).
+
+**Data and reproduction:** [c16_mrclam_fedavg_robot_holdout_2026-12-10.json](../../evidence/c16_mrclam_fedavg_robot_holdout_2026-12-10.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 3961 messages. This simulation checks motion and sensors only.

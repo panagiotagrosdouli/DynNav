@@ -4,6 +4,19 @@
 
 ![C11 Gazebo](robot/rendered.gif)
 
+### What was implemented and measured — Iris
+
+| Stage | Evidence |
+|---|---|
+| Method | Fit a logistic head on frozen CLIP ViT-B/32 image/prompt features and yaw/speed; use marker-related visual feedback. |
+| Execution and result | 16/16 held-out marker appearances classified; scoped motion error 0.04390 m. |
+| Limitations | Marker visibility, not open-world visual goal grounding; correlated frames. |
+
+**Files:** [execution code](../../scripts/rendered_fleet/visual_probe.py) · [measured report](../../scripts/rendered_fleet/visual_probe.json) · [run 49317507388](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/) · [results](results/) · [tests](tests/).
+
+**Data and reproduction:** [c11_r2r_annotation_context_2026-12-10.json](../../evidence/c11_r2r_annotation_context_2026-12-10.json) · [c11_touchdown_text_baseline_2026-12-10.json](../../evidence/c11_touchdown_text_baseline_2026-12-10.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Measured scoped feedback gate: terminal error 0.04390 m ([artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388/artifacts/16768588170)). Scope: Frozen CLIP marker visibility feedback; not general VLM navigation.

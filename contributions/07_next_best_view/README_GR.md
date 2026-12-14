@@ -1,8 +1,26 @@
 # Εξερεύνηση Next-Best-View με Επίγνωση Επιστρεψιμότητας
 
+## Πραγματικό πείραμα ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2
+
+[Νέο live πείραμα C07](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). Η έκβαση και η πραγματική καταγραφή δεν έχουν ακόμη επαληθευτεί. Η κοινή πλατφόρμα TurtleBot3 είναι διαφορετική από το μοντέλο του στόλου. [Μεθοδολογία](../../scripts/live_nav2/README.md) · [Τεκμήρια](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).
+
+
 ## Καταγεγραμμένη κίνηση στο Gazebo · C07
 
 ![C07 Gazebo](robot/rendered.gif)
+
+### Τι υλοποιήθηκε και τι μετρήθηκε — Scout
+
+| Στάδιο | Τεκμηρίωση |
+|---|---|
+| Μέθοδος | Βαθμολόγηση ασφαλών υποψήφιων οπτικών θέσεων, εκτέλεση διαδρομής σε γνωστό χάρτη και χωριστός έλεγχος νεότητας LiDAR. |
+| Εκτέλεση και αποτέλεσμα | 2 σημεία, σφάλμα 0,0609 m. |
+| Περιορισμοί | Η ορατότητα είναι proxy γνωστού χάρτη, όχι αυτόνομη εξερεύνηση αγνώστου χώρου. |
+
+**Αρχεία:** [κώδικας εκτέλεσης](../../scripts/research_missions/run_missions.py) · [μετρήσεις](../../robots/nine_run_49313398996.json) · [run 49313398996](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49313398996) · [SDF](robot/model.sdf) · [assets](assets/) · [code](code/) · [docs](docs/) · [experiments](experiments/) · [tests](tests/).
+
+**Δεδομένα και αναπαραγωγή:** [c07_intel_recorded_novelty_2026-12-10.json](../../evidence/c07_intel_recorded_novelty_2026-12-10.json) · [c07_two_site_recorded_novelty_2026-12-10.json](../../evidence/c07_two_site_recorded_novelty_2026-12-10.json). [Οδηγίες εκτέλεσης του στόλου](../../robots/README.md#run-one-or-more-robots) · [επαλήθευση καταγραφών](../../scripts/rendered_fleet/extract_verified.py). Το GIF είναι πέντε αυθεντικά καρέ από τον έλεγχο κίνησης, όχι βίντεο της χωριστής αλγοριθμικής αποστολής. Η πλήρης επικύρωση παραμένει ανοικτή.
+
 
 Ανεξάρτητη επαλήθευση των 5 πρωτότυπων καρέ, των SHA-256 και των μηνυμάτων MCAP: [έκθεση επαλήθευσης στόλου](../../robots/rendered_verification_49300308130.json). Η καταγραφή δεν πιστοποιεί πλήρη ερευνητική αποστολή ή φυσικό ρομπότ.
 

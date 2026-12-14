@@ -4,6 +4,19 @@
 
 ![C14 Gazebo](robot/rendered.gif)
 
+### What was implemented and measured — Socrates
+
+| Stage | Evidence |
+|---|---|
+| Method | Use a structural-model proxy to modify motion in response to measured heading disagreement; assess recorded annotations separately. |
+| Execution and result | 107 nonzero linear commands modified; scoped route gate passed. |
+| Limitations | Model counterfactuals are not independently identified physical causes. |
+
+**Files:** [execution code](../../scripts/research_missions/feedback.py) · [measured report](../../robots/fourteen_run_49315459750.json) · [run 49315459750](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49315459750) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/) · [tests](tests/).
+
+**Data and reproduction:** [c14_robonar_annotation_audit_2026-12-10.json](../../evidence/c14_robonar_annotation_audit_2026-12-10.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Five observed camera frames. Motion commissioning recorded scan × 28, rgb × 16. The shared batch MCAP contains 3961 messages. This simulation checks motion and sensors only.
