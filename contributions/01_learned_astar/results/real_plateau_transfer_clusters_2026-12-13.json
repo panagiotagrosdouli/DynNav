@@ -1,0 +1,40 @@
+{
+  "evidence": "exploratory_within_map_goal_cluster_bootstrap",
+  "draws": 20000,
+  "seed": 20261217,
+  "effects": [
+    {
+      "method": "classic",
+      "saving_pct": -10.782122905027936,
+      "percentile_95_ci": [
+        -18.886634074347384,
+        -2.916412446613781
+      ],
+      "wins": 3,
+      "ties": 56,
+      "losses": 37
+    },
+    {
+      "method": "linear",
+      "saving_pct": -8.537328593194516,
+      "percentile_95_ci": [
+        -15.334003472539525,
+        -1.5496399176954778
+      ],
+      "wins": 11,
+      "ties": 57,
+      "losses": 28
+    },
+    {
+      "method": "mlp8",
+      "saving_pct": -6.708989334687665,
+      "percentile_95_ci": [
+        -14.172079450249452,
+        -1.2520174108671123
+      ],
+      "wins": 11,
+      "ties": 55,
+      "losses": 30
+    }
+  ]
+}

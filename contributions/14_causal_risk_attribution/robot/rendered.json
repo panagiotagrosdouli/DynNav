@@ -1,0 +1,78 @@
+{
+  "run": 49300308130,
+  "revision": "f2bd868e22609e954b80ee30cb47f7026350839a",
+  "artifact": 16759252324,
+  "digest": "sha256:3ca93b0ab0ddaa750085419ff21dc7b36296857ced479f8f7b8a4959996b5b5d",
+  "frames": [
+    {
+      "path": "C14_scene_0.png",
+      "sim_time_s": 0.008,
+      "sha256": "fe57756b560f08486430eaf979c9844e09a210d51729d0b7fdce947f15e81f6e",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C14_scene_1.png",
+      "sim_time_s": 1.2,
+      "sha256": "e68250d00aedc41cd230037b6b08f165c5424ac2a38669239f434f604aa048f3",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C14_scene_2.png",
+      "sim_time_s": 2.2,
+      "sha256": "aeebc9a0dfa587d0ddefb9bbcd43a42692d18465bcc4a7182defae03410e3f83",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C14_scene_3.png",
+      "sim_time_s": 3.2,
+      "sha256": "cedb94d333d9f28930564c85e42ecd050ae3207774fed19717472d25bba2260c",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C14_scene_final.png",
+      "sim_time_s": 5.6,
+      "sha256": "2f47f1458ccdf499ad0026f6e85f0c1df8226f42a5a3a535af744f024fc25413",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    }
+  ],
+  "commissioning": {
+    "id": "C14",
+    "name": "Socrates",
+    "valid": true,
+    "world_pose_samples": 101,
+    "wheel_odometry_samples": 101,
+    "imu_samples": 111,
+    "sensor_counts": {
+      "scan": 28,
+      "rgb": 16
+    },
+    "displacement_m": 0.5083667620256561,
+    "yaw_change_rad": 0.6556432788585378,
+    "c05_states": [],
+    "c05_synthetic_risk_stop_max_speed_m_s": null,
+    "contribution_algorithm_wired": false,
+    "physical_robot_trials": 0
+  },
+  "bag_messages": 3961,
+  "mcap_sha256": "c29f411f7a081587ae5f56f76c23f395c28a220292c518f437ed2aef56b81e75",
+  "topics": {
+    "/model/c14/imu": 135,
+    "/model/c14/rgb": 21,
+    "/model/c14/scene_camera": 34,
+    "/model/c14/scan": 34,
+    "/model/c14/ground_truth": 129,
+    "/model/c14/odometry": 129,
+    "/model/c14/cmd_vel": 55
+  },
+  "duration_ns": 10050632143
+}

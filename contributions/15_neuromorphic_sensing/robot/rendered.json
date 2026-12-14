@@ -1,0 +1,76 @@
+{
+  "run": 49300308130,
+  "revision": "f2bd868e22609e954b80ee30cb47f7026350839a",
+  "artifact": 16759252324,
+  "digest": "sha256:3ca93b0ab0ddaa750085419ff21dc7b36296857ced479f8f7b8a4959996b5b5d",
+  "frames": [
+    {
+      "path": "C15_scene_0.png",
+      "sim_time_s": 0.008,
+      "sha256": "db491d76d877a9dd84901e31a72ab81e9ede8ca67fac63d5408886b96f838656",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C15_scene_1.png",
+      "sim_time_s": 1.2,
+      "sha256": "4bc79d6ba3e4362ec36de9a84b59619590ab077bdd25217d20edabfcd7c1a0f3",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C15_scene_2.png",
+      "sim_time_s": 2.2,
+      "sha256": "20070ac5d8244dc27ba85c3ab341c5ae188cc0a5615c9afedff077062d88480d",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C15_scene_3.png",
+      "sim_time_s": 3.2,
+      "sha256": "5dac211dd027e6cd7667de6c06218c34f0fbd9606f0abbd7be07fe08e4e0526f",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C15_scene_final.png",
+      "sim_time_s": 5.6,
+      "sha256": "f4244f0808f18d9652d964483332b355804ede212505273186c31b74e640efc6",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    }
+  ],
+  "commissioning": {
+    "id": "C15",
+    "name": "Pulse",
+    "valid": true,
+    "world_pose_samples": 101,
+    "wheel_odometry_samples": 101,
+    "imu_samples": 111,
+    "sensor_counts": {
+      "rgb": 17
+    },
+    "displacement_m": 0.5495986206635602,
+    "yaw_change_rad": 0.7108559729486679,
+    "c05_states": [],
+    "c05_synthetic_risk_stop_max_speed_m_s": null,
+    "contribution_algorithm_wired": false,
+    "physical_robot_trials": 0
+  },
+  "bag_messages": 3961,
+  "mcap_sha256": "c29f411f7a081587ae5f56f76c23f395c28a220292c518f437ed2aef56b81e75",
+  "topics": {
+    "/model/c15/imu": 135,
+    "/model/c15/rgb": 21,
+    "/model/c15/scene_camera": 34,
+    "/model/c15/ground_truth": 129,
+    "/model/c15/odometry": 129,
+    "/model/c15/cmd_vel": 55
+  },
+  "duration_ns": 10050632143
+}

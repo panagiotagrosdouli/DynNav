@@ -1,0 +1,27 @@
+name: Multi-hazard execution contracts
+on:
+  pull_request:
+    paths:
+      - "ros2_ws/src/dynnav_nav2_benchmark/**"
+      - ".github/workflows/multi-hazard-contract.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -e ".[dev]"
+      - name: Lint and execute runtime contracts
+        env:
+          PYTHONPATH: ros2_ws/src/dynnav_nav2_benchmark
+        run: |
+          ruff check ros2_ws/src/dynnav_nav2_benchmark
+          python -m pytest -q ros2_ws/src/dynnav_nav2_benchmark/test/test_multi_hazard_runtime.py ros2_ws/src/dynnav_nav2_benchmark/test/test_benchmark_contracts.py

@@ -10,10 +10,10 @@ from pathlib import Path
 
 from dynnav.recorded_dataset import (
     DatasetProvenance,
+    LaserScanObservation,
     ObservationStamp,
     PoseObservation,
     RecordedDataset,
-    SensorObservation,
 )
 
 DINGO_SHA256 = "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58"
@@ -31,7 +31,7 @@ def dingo_provenance() -> DatasetProvenance:
         dataset_id="LILocBench",
         sequence_id="dynamics_0",
         sha256=DINGO_SHA256,
-        license_id="source-license-not-verified",
+        license_id="CC-BY-NC-SA-4.0",
         original_source=DINGO_SOURCE,
     )
 
@@ -75,7 +75,7 @@ def load_dingo_recorded_dataset(
         from rosbags.highlevel import AnyReader
         reader_factory = AnyReader
     poses: list[PoseObservation] = []
-    sensors: list[SensorObservation] = []
+    sensors: list[LaserScanObservation] = []
     with reader_factory([path]) as reader:
         odom = [c for c in reader.connections
                 if c.topic == ODOM_TOPIC and c.msgtype.endswith("/Odometry")]
@@ -94,7 +94,10 @@ def load_dingo_recorded_dataset(
             message = reader.deserialize(raw, connection.msgtype)
             header = message.header
             frame = _frame(header.frame_id)
-            stamp = ObservationStamp(_stamp_ns(header.stamp), "sensor_header", frame)
+            stamp = ObservationStamp(
+                _stamp_ns(header.stamp), "sensor_header", frame,
+                bag_record_time_ns=bag_time,
+            )
             if connection.id == odom[0].id:
                 child = _frame(message.child_frame_id)
                 if frame != "odom" or child != "base_link":
@@ -109,7 +112,19 @@ def load_dingo_recorded_dataset(
             elif connection.id == scans[0].id:
                 if frame != "scan_front_link":
                     raise ValueError("Unexpected official Dingo LaserScan frame")
-                sensors.append(SensorObservation(stamp, "laser_scan", connection.topic))
+                sensors.append(LaserScanObservation(
+                    stamp=stamp,
+                    modality="laser_scan",
+                    source_topic=connection.topic,
+                    ranges_m=tuple(float(value) for value in message.ranges),
+                    angle_min_rad=float(message.angle_min),
+                    angle_increment_rad=float(message.angle_increment),
+                    range_min_m=float(message.range_min),
+                    range_max_m=float(message.range_max),
+                    time_increment_s=float(message.time_increment),
+                    scan_time_s=float(message.scan_time),
+                    intensities=tuple(float(value) for value in message.intensities),
+                ))
             else:
                 raise ValueError("Unrecognized connection")
     if not poses or not sensors:

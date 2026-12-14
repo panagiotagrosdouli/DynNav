@@ -47,9 +47,15 @@ jobs:
           print("Actual ROS2 DDS uncertainty stream passed with honest evidence labels")
           PY
       - name: Upload actual ROS2 DDS message receipt and calibration report
+        id: upload_evidence
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: c02-actual-ros2-archived-uncertainty-subscription
           path: results/c02_ros2/
-          if-no-files-found: warn
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain complete regression evidence if artifact mirror fails
+        if: ${{ always() && steps.upload_evidence.outcome == 'failure' }}
+        run: python3 scripts/archive_ci_evidence.py --label c02-archived-dds results/c02_ros2

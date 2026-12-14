@@ -62,9 +62,15 @@ jobs:
             echo "Experiment summary unavailable; inspect earlier failed steps." >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Upload experiment evidence bundle
+        id: upload_contribution_suite
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: dynnav-c01-c26-controlled-smoke
           path: results/contribution_suite
           if-no-files-found: error
+          retention-days: 7
+      - name: Verify and retain complete contribution-suite in logs if artifact mirror fails
+        if: ${{ always() && steps.upload_contribution_suite.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label contribution-suite results/contribution_suite

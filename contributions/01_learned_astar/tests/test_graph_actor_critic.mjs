@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {study} from '../experiments/eval_graph_actor_critic.mjs';
+import {graphContext,initGraphModel,graphDecision,updateGraph} from '../code/graph_actor_critic.mjs';
+const a=study({small:true}),b=study({small:true});
+assert.deepEqual(a,b);assert.equal(a.exactChecks,12);assert.equal(a.budgetChecks,24);
+const X=[[.4,0,0,0,0,0,.2],[.8,0,0,0,0,0,.3]],bounds={costs:[4],lowerBound:m=>m?5:6};
+const children=[{mask:1,remaining:0,need:0,minMask:1,lb:5},{mask:2,remaining:0,need:0,minMask:2,lb:5}];
+const g=graphContext(X,bounds,1,true),n=graphContext(X,bounds,1,false),model=initGraphModel(1);
+assert.notDeepEqual(g.describe(children[0]).z,n.describe(children[0]).z);
+const f=graphDecision(model,g,children,null),rev=graphDecision(model,g,children.slice().reverse(),null);
+assert.ok(Math.abs(f.diff.reduce((s,v,i)=>s+Math.abs(v+rev.diff[i]),0))<1e-9);
+const before=JSON.stringify(model);updateGraph(model,[{...f,action:1}],.5);assert.notEqual(before,JSON.stringify(model));
+console.log(JSON.stringify({status:'passed',exactChecks:a.exactChecks,budgetChecks:a.budgetChecks,deterministicReplay:true},null,2));

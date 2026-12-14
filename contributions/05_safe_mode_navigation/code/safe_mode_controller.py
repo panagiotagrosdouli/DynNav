@@ -44,6 +44,8 @@ class SafeModeConfig:
     safe_speed: float = 0.35
     normal_inflation_radius: float = 1.0
     safe_inflation_radius: float = 2.0
+    emergency_exit_risk: float | None = None
+    emergency_exit_count: int | None = None
 
     def __post_init__(self) -> None:
         values=(self.risk_off_threshold,self.risk_on_threshold,self.critical_threshold,
@@ -62,6 +64,14 @@ class SafeModeConfig:
             raise ValueError("critical_threshold should be >= risk_on_threshold.")
         if self.activation_steps_required < 1 or self.recovery_steps_required < 1:
             raise ValueError("activation/recovery step requirements must be >= 1.")
+        if self.emergency_exit_risk is not None and not (
+            math.isfinite(self.emergency_exit_risk) and 0 <= self.emergency_exit_risk < self.critical_threshold
+        ):
+            raise ValueError("Emergency exit risk must be finite and below critical threshold")
+        if self.emergency_exit_count is not None and (
+            type(self.emergency_exit_count) is not int or self.emergency_exit_count < 1
+        ):
+            raise ValueError("Emergency exit count must be a positive integer")
         if self.cooldown_steps < 0:
             raise ValueError("cooldown_steps must be >= 0.")
 
@@ -102,7 +112,8 @@ class SafeModeController:
         risk exceeds critical_threshold.
 
     EMERGENCY_STOP -> SAFE_MODE
-        risk remains below risk_off_threshold for recovery_steps_required steps.
+        risk remains at or below emergency_exit_risk for emergency_exit_count steps;
+        unset values inherit the ordinary recovery configuration.
     """
 
     def __init__(self, cfg: SafeModeConfig | None = None):
@@ -120,8 +131,11 @@ class SafeModeController:
         self.cooldown_remaining = 0
         self.step_index = 0
 
-    def update(self, risk: float) -> SafeModeOutput:
-        risk = float(risk)
+    def update(self, risk: float | None) -> SafeModeOutput:
+        try:
+            risk = float(risk) if risk is not None else math.nan
+        except (TypeError, ValueError, OverflowError):
+            risk = math.nan
         prev_state = self.state
         transition = "none"
         # Invalid, missing, NaN, infinite or out-of-range risk MUST NOT
@@ -166,12 +180,14 @@ class SafeModeController:
 
         elif self.state == SafeModeState.EMERGENCY_STOP:
             self.activation_counter = 0
-            if risk <= self.cfg.risk_off_threshold:
+            exit_risk = self.cfg.risk_off_threshold if self.cfg.emergency_exit_risk is None else self.cfg.emergency_exit_risk
+            exit_count = self.cfg.recovery_steps_required if self.cfg.emergency_exit_count is None else self.cfg.emergency_exit_count
+            if risk <= exit_risk:
                 self.recovery_counter += 1
             else:
                 self.recovery_counter = 0
 
-            if self.recovery_counter >= self.cfg.recovery_steps_required:
+            if self.recovery_counter >= exit_count:
                 self.state = SafeModeState.SAFE_MODE
                 self.recovery_counter = 0
                 transition = "EMERGENCY_STOP->SAFE_MODE"

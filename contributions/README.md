@@ -1,5 +1,12 @@
 # DynNav Contributions
 
+[Ελληνικά](README_GR.md) · [Bilingual authentic-data status for all 26 tracks](../docs/AUTHENTIC_CONTRIBUTION_INDEX.md)
+
+## Authentic-data research programme (2026-12-10)
+
+Every C01–C26 track now has an English and Greek README with its current evidence, negative outcomes and next data requirements. The [bilingual evidence index](../docs/AUTHENTIC_CONTRIBUTION_INDEX.md) distinguishes verified offline experiments, recorded-data prerequisites, pending PRs and acquisitions still needed. [Transition policy](../docs/AUTHENTIC_DATA_TRANSITION.md). The registered smoke suite remains a separate synthetic software control; no maturity or hardware claim is upgraded by this documentation.
+
+
 This directory contains DynNav's numbered research modules plus shared experimental infrastructure. The numbered folders are not all at the same maturity level and they should not be read as 27 equally validated scientific claims. Some are core research components, some are reproducible prototypes, some are exploratory integrations, and some are supporting research directions.
 
 The project-level publication claim is narrower than this directory. The current paper track is centered on history-conditioned recoverability under action-triggered topology hazards; the broader modules below are retained as independent research/engineering contributions and future experimental tracks.

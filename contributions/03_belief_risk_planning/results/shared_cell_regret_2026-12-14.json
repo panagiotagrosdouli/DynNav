@@ -1,0 +1,5750 @@
+{
+  "source": "contributions/03_belief_risk_planning/results/general_cvar_lidar_replay_2026-12-14.json",
+  "source_blob": "ac1fa7bbf22df20799d87d8d59b47ced5f7aaad1",
+  "source_revision": "2f3901eb3720b834dca4bad94d695b687b7cac54",
+  "scope": "Exact finite-candidate worst-case regret for shared static cell scores in full [0,1] box, simple nonzero grid paths, common uniform spatial CVaR, start excluded. Numerical evaluation. Secondary geometry-only stress test on archived LiDAR-derived paths; no calibrated score model, new scan replay, collision or ROS evidence.",
+  "tests": {
+    "pair_alpha_cases": 900,
+    "ternary_assignments_evaluated": 72900,
+    "max_absolute_oracle_error": 0,
+    "additional_checks": 3
+  },
+  "sites": [
+    {
+      "site": "Intel Research Lab",
+      "queries": 6,
+      "summary": [
+        {
+          "lambda": 10,
+          "alpha": 0,
+          "queries": 6,
+          "multiCandidate": 6,
+          "strictBoundTightenings": 6,
+          "strictDecisionImprovements": 1,
+          "meanIndependentOptimum": 9.666666666666666,
+          "meanSharedOptimum": 3.7254892852718946,
+          "meanDecisionImprovement": 0.06944444444444442
+        },
+        {
+          "lambda": 10,
+          "alpha": 0.5,
+          "queries": 6,
+          "multiCandidate": 6,
+          "strictBoundTightenings": 4,
+          "strictDecisionImprovements": 1,
+          "meanIndependentOptimum": 9.666666666666666,
+          "meanSharedOptimum": 6.906695156695157,
+          "meanDecisionImprovement": 0.13888888888888898
+        },
+        {
+          "lambda": 10,
+          "alpha": 0.9,
+          "queries": 6,
+          "multiCandidate": 6,
+          "strictBoundTightenings": 0,
+          "strictDecisionImprovements": 0,
+          "meanIndependentOptimum": 9.666666666666666,
+          "meanSharedOptimum": 9.666666666666666,
+          "meanDecisionImprovement": 0
+        },
+        {
+          "lambda": 40,
+          "alpha": 0.95,
+          "queries": 6,
+          "multiCandidate": 6,
+          "strictBoundTightenings": 0,
+          "strictDecisionImprovements": 0,
+          "meanIndependentOptimum": 39.666666666666664,
+          "meanSharedOptimum": 39.666666666666664,
+          "meanDecisionImprovement": 0
+        }
+      ],
+      "records": [
+        {
+          "start": "-4,-21",
+          "goal": "37,-14",
+          "lambda": 10,
+          "alpha": 0,
+          "uniqueCandidates": 3,
+          "sharedWinner": "sweep_4_0.5",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 1.6666666666666674,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 2.083333333333334,
+          "independentBoundTightening": 8.333333333333332,
+          "decisionImprovement": 0.4166666666666665,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 48,
+              "sharedRegret": 2.083333333333334,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.20833333333333337,
+                  "common": 38,
+                  "onlyA": 10,
+                  "witnessShared": 4,
+                  "objectiveGap": 2.083333333333334
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.16666666666666674,
+                  "common": 40,
+                  "onlyA": 8,
+                  "witnessShared": 26,
+                  "objectiveGap": 1.6666666666666674
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 48,
+              "sharedRegret": 2.083333333333334,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.20833333333333337,
+                  "common": 38,
+                  "onlyA": 10,
+                  "witnessShared": 4,
+                  "objectiveGap": 2.083333333333334
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.14583333333333337,
+                  "common": 41,
+                  "onlyA": 7,
+                  "witnessShared": 13,
+                  "objectiveGap": 1.4583333333333337
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 48,
+              "sharedRegret": 1.6666666666666674,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.16666666666666674,
+                  "common": 40,
+                  "onlyA": 8,
+                  "witnessShared": 26,
+                  "objectiveGap": 1.6666666666666674
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.14583333333333337,
+                  "common": 41,
+                  "onlyA": 7,
+                  "witnessShared": 13,
+                  "objectiveGap": 1.4583333333333337
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "-4,-21",
+          "goal": "37,-14",
+          "lambda": 10,
+          "alpha": 0.5,
+          "uniqueCandidates": 3,
+          "sharedWinner": "sweep_4_0.5",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 3.333333333333334,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 4.166666666666668,
+          "independentBoundTightening": 6.666666666666666,
+          "decisionImprovement": 0.8333333333333339,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 48,
+              "sharedRegret": 4.166666666666668,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.41666666666666674,
+                  "common": 38,
+                  "onlyA": 10,
+                  "witnessShared": 4,
+                  "objectiveGap": 4.166666666666668
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.33333333333333337,
+                  "common": 40,
+                  "onlyA": 8,
+                  "witnessShared": 2,
+                  "objectiveGap": 3.333333333333334
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 48,
+              "sharedRegret": 4.166666666666668,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.41666666666666674,
+                  "common": 38,
+                  "onlyA": 10,
+                  "witnessShared": 4,
+                  "objectiveGap": 4.166666666666668
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.29166666666666674,
+                  "common": 41,
+                  "onlyA": 7,
+                  "witnessShared": 13,
+                  "objectiveGap": 2.9166666666666674
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 48,
+              "sharedRegret": 3.333333333333334,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.33333333333333337,
+                  "common": 40,
+                  "onlyA": 8,
+                  "witnessShared": 2,
+                  "objectiveGap": 3.333333333333334
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.29166666666666674,
+                  "common": 41,
+                  "onlyA": 7,
+                  "witnessShared": 13,
+                  "objectiveGap": 2.9166666666666674
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "-4,-21",
+          "goal": "37,-14",
+          "lambda": 10,
+          "alpha": 0.9,
+          "uniqueCandidates": 3,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 10,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 10,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 48,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 38,
+                  "onlyA": 10,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 40,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 48,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 38,
+                  "onlyA": 10,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 41,
+                  "onlyA": 7,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 48,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 40,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 41,
+                  "onlyA": 7,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "-4,-21",
+          "goal": "37,-14",
+          "lambda": 40,
+          "alpha": 0.95,
+          "uniqueCandidates": 3,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 40,
+          "independentOptimum": 40,
+          "sharedRegretOfIndependentWinner": 40,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 48,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 38,
+                  "onlyA": 10,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 40,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 48,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 38,
+                  "onlyA": 10,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 41,
+                  "onlyA": 7,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 48,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 40,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 41,
+                  "onlyA": 7,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "15,-2",
+          "goal": "25,6",
+          "lambda": 10,
+          "alpha": 0,
+          "uniqueCandidates": 3,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 6.111111111111112,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 6.111111111111112,
+          "independentBoundTightening": 3.8888888888888884,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 18,
+              "sharedRegret": 6.111111111111112,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.6111111111111112,
+                  "common": 7,
+                  "onlyA": 11,
+                  "witnessShared": 0,
+                  "objectiveGap": 6.111111111111112
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.22222222222222227,
+                  "common": 14,
+                  "onlyA": 4,
+                  "witnessShared": 6,
+                  "objectiveGap": 2.2222222222222228
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 18,
+              "sharedRegret": 6.111111111111112,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.6111111111111112,
+                  "common": 7,
+                  "onlyA": 11,
+                  "witnessShared": 0,
+                  "objectiveGap": 6.111111111111112
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.6111111111111112,
+                  "common": 7,
+                  "onlyA": 11,
+                  "witnessShared": 0,
+                  "objectiveGap": 6.111111111111112
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 18,
+              "sharedRegret": 6.111111111111112,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.22222222222222227,
+                  "common": 14,
+                  "onlyA": 4,
+                  "witnessShared": 6,
+                  "objectiveGap": 2.2222222222222228
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.6111111111111112,
+                  "common": 7,
+                  "onlyA": 11,
+                  "witnessShared": 0,
+                  "objectiveGap": 6.111111111111112
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "15,-2",
+          "goal": "25,6",
+          "lambda": 10,
+          "alpha": 0.5,
+          "uniqueCandidates": 3,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 10,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 10,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 18,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 7,
+                  "onlyA": 11,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.4444444444444445,
+                  "common": 14,
+                  "onlyA": 4,
+                  "witnessShared": 1,
+                  "objectiveGap": 4.444444444444445
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 18,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 7,
+                  "onlyA": 11,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 7,
+                  "onlyA": 11,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 18,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.4444444444444445,
+                  "common": 14,
+                  "onlyA": 4,
+                  "witnessShared": 1,
+                  "objectiveGap": 4.444444444444445
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 7,
+                  "onlyA": 11,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "15,-2",
+          "goal": "25,6",
+          "lambda": 10,
+          "alpha": 0.9,
+          "uniqueCandidates": 3,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 10,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 10,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 18,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 7,
+                  "onlyA": 11,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 14,
+                  "onlyA": 4,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 18,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 7,
+                  "onlyA": 11,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 7,
+                  "onlyA": 11,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 18,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 14,
+                  "onlyA": 4,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 7,
+                  "onlyA": 11,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "15,-2",
+          "goal": "25,6",
+          "lambda": 40,
+          "alpha": 0.95,
+          "uniqueCandidates": 3,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 40,
+          "independentOptimum": 40,
+          "sharedRegretOfIndependentWinner": 40,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 18,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 7,
+                  "onlyA": 11,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 14,
+                  "onlyA": 4,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 18,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 7,
+                  "onlyA": 11,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 7,
+                  "onlyA": 11,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 18,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 14,
+                  "onlyA": 4,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 7,
+                  "onlyA": 11,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "7,-56",
+          "goal": "34,-5",
+          "lambda": 10,
+          "alpha": 0,
+          "uniqueCandidates": 4,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 4.3589743589743595,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 4.3589743589743595,
+          "independentBoundTightening": 5.6410256410256405,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 78,
+              "sharedRegret": 4.3589743589743595,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.43589743589743596,
+                  "common": 44,
+                  "onlyA": 34,
+                  "witnessShared": 16,
+                  "objectiveGap": 4.3589743589743595
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.41025641025641035,
+                  "common": 46,
+                  "onlyA": 32,
+                  "witnessShared": 40,
+                  "objectiveGap": 4.102564102564104
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.11538461538461542,
+                  "common": 69,
+                  "onlyA": 9,
+                  "witnessShared": 16,
+                  "objectiveGap": 1.1538461538461542
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 78,
+              "sharedRegret": 4.7435897435897445,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.43589743589743596,
+                  "common": 44,
+                  "onlyA": 34,
+                  "witnessShared": 16,
+                  "objectiveGap": 4.3589743589743595
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.02564102564102566,
+                  "common": 76,
+                  "onlyA": 2,
+                  "witnessShared": 10,
+                  "objectiveGap": 0.2564102564102566
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.47435897435897445,
+                  "common": 41,
+                  "onlyA": 37,
+                  "witnessShared": 13,
+                  "objectiveGap": 4.7435897435897445
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 78,
+              "sharedRegret": 4.487179487179488,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.41025641025641035,
+                  "common": 46,
+                  "onlyA": 32,
+                  "witnessShared": 40,
+                  "objectiveGap": 4.102564102564104
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.02564102564102566,
+                  "common": 76,
+                  "onlyA": 2,
+                  "witnessShared": 10,
+                  "objectiveGap": 0.2564102564102566
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.4487179487179488,
+                  "common": 43,
+                  "onlyA": 35,
+                  "witnessShared": 8,
+                  "objectiveGap": 4.487179487179488
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 78,
+              "sharedRegret": 4.7435897435897445,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.11538461538461542,
+                  "common": 69,
+                  "onlyA": 9,
+                  "witnessShared": 16,
+                  "objectiveGap": 1.1538461538461542
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.47435897435897445,
+                  "common": 41,
+                  "onlyA": 37,
+                  "witnessShared": 13,
+                  "objectiveGap": 4.7435897435897445
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.4487179487179488,
+                  "common": 43,
+                  "onlyA": 35,
+                  "witnessShared": 8,
+                  "objectiveGap": 4.487179487179488
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "7,-56",
+          "goal": "34,-5",
+          "lambda": 10,
+          "alpha": 0.5,
+          "uniqueCandidates": 4,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 8.717948717948719,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 8.717948717948719,
+          "independentBoundTightening": 1.282051282051281,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 78,
+              "sharedRegret": 8.717948717948719,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.8717948717948718,
+                  "common": 44,
+                  "onlyA": 34,
+                  "witnessShared": 0,
+                  "objectiveGap": 8.717948717948719
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.8205128205128206,
+                  "common": 46,
+                  "onlyA": 32,
+                  "witnessShared": 4,
+                  "objectiveGap": 8.205128205128206
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.23076923076923084,
+                  "common": 69,
+                  "onlyA": 9,
+                  "witnessShared": 16,
+                  "objectiveGap": 2.3076923076923084
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 78,
+              "sharedRegret": 9.487179487179487,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.8717948717948718,
+                  "common": 44,
+                  "onlyA": 34,
+                  "witnessShared": 0,
+                  "objectiveGap": 8.717948717948719
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.05128205128205132,
+                  "common": 76,
+                  "onlyA": 2,
+                  "witnessShared": 10,
+                  "objectiveGap": 0.5128205128205132
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.9487179487179487,
+                  "common": 41,
+                  "onlyA": 37,
+                  "witnessShared": 0,
+                  "objectiveGap": 9.487179487179487
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 78,
+              "sharedRegret": 8.974358974358974,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.8205128205128206,
+                  "common": 46,
+                  "onlyA": 32,
+                  "witnessShared": 4,
+                  "objectiveGap": 8.205128205128206
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.05128205128205132,
+                  "common": 76,
+                  "onlyA": 2,
+                  "witnessShared": 10,
+                  "objectiveGap": 0.5128205128205132
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.8974358974358975,
+                  "common": 43,
+                  "onlyA": 35,
+                  "witnessShared": 0,
+                  "objectiveGap": 8.974358974358974
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 78,
+              "sharedRegret": 9.487179487179487,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.23076923076923084,
+                  "common": 69,
+                  "onlyA": 9,
+                  "witnessShared": 16,
+                  "objectiveGap": 2.3076923076923084
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.9487179487179487,
+                  "common": 41,
+                  "onlyA": 37,
+                  "witnessShared": 0,
+                  "objectiveGap": 9.487179487179487
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.8974358974358975,
+                  "common": 43,
+                  "onlyA": 35,
+                  "witnessShared": 0,
+                  "objectiveGap": 8.974358974358974
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "7,-56",
+          "goal": "34,-5",
+          "lambda": 10,
+          "alpha": 0.9,
+          "uniqueCandidates": 4,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 10,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 10,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 78,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 44,
+                  "onlyA": 34,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 46,
+                  "onlyA": 32,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 69,
+                  "onlyA": 9,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 78,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 44,
+                  "onlyA": 34,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.2564102564102565,
+                  "common": 76,
+                  "onlyA": 2,
+                  "witnessShared": 0,
+                  "objectiveGap": 2.5641025641025648
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 41,
+                  "onlyA": 37,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 78,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 46,
+                  "onlyA": 32,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.2564102564102565,
+                  "common": 76,
+                  "onlyA": 2,
+                  "witnessShared": 0,
+                  "objectiveGap": 2.5641025641025648
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 43,
+                  "onlyA": 35,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 78,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 69,
+                  "onlyA": 9,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 41,
+                  "onlyA": 37,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 43,
+                  "onlyA": 35,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "7,-56",
+          "goal": "34,-5",
+          "lambda": 40,
+          "alpha": 0.95,
+          "uniqueCandidates": 4,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 40,
+          "independentOptimum": 40,
+          "sharedRegretOfIndependentWinner": 40,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 78,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 44,
+                  "onlyA": 34,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 46,
+                  "onlyA": 32,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 69,
+                  "onlyA": 9,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 78,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 44,
+                  "onlyA": 34,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.5128205128205123,
+                  "common": 76,
+                  "onlyA": 2,
+                  "witnessShared": 0,
+                  "objectiveGap": 20.512820512820493
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 41,
+                  "onlyA": 37,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 78,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 46,
+                  "onlyA": 32,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.5128205128205123,
+                  "common": 76,
+                  "onlyA": 2,
+                  "witnessShared": 0,
+                  "objectiveGap": 20.512820512820493
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 43,
+                  "onlyA": 35,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 78,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 69,
+                  "onlyA": 9,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 41,
+                  "onlyA": 37,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 43,
+                  "onlyA": 35,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "50,-4",
+          "goal": "-9,-9",
+          "lambda": 10,
+          "alpha": 0,
+          "uniqueCandidates": 3,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 1.25,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 1.25,
+          "independentBoundTightening": 8.75,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 64,
+              "sharedRegret": 1.25,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.125,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 1.25
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.125,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 1.25
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 64,
+              "sharedRegret": 1.25,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.125,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 1.25
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.125,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 1.25
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 64,
+              "sharedRegret": 1.25,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.125,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 1.25
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.125,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 1.25
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "50,-4",
+          "goal": "-9,-9",
+          "lambda": 10,
+          "alpha": 0.5,
+          "uniqueCandidates": 3,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 2.5,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 2.5,
+          "independentBoundTightening": 7.5,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 64,
+              "sharedRegret": 2.5,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.25,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 2.5
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.25,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 2.5
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 64,
+              "sharedRegret": 2.5,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.25,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 2.5
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.25,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 2.5
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 64,
+              "sharedRegret": 2.5,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.25,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 2.5
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.25,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 2.5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "50,-4",
+          "goal": "-9,-9",
+          "lambda": 10,
+          "alpha": 0.9,
+          "uniqueCandidates": 3,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 10,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 10,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 64,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 64,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 64,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "50,-4",
+          "goal": "-9,-9",
+          "lambda": 40,
+          "alpha": 0.95,
+          "uniqueCandidates": 3,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 40,
+          "independentOptimum": 40,
+          "sharedRegretOfIndependentWinner": 40,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 64,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 64,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 64,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 56,
+                  "onlyA": 8,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "15,-2",
+          "goal": "28,-25",
+          "lambda": 10,
+          "alpha": 0,
+          "uniqueCandidates": 3,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 4.4444444444444455,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 4.4444444444444455,
+          "independentBoundTightening": 5.5555555555555545,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 36,
+              "sharedRegret": 4.4444444444444455,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.44444444444444453,
+                  "common": 20,
+                  "onlyA": 16,
+                  "witnessShared": 6,
+                  "objectiveGap": 4.4444444444444455
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.44444444444444453,
+                  "common": 20,
+                  "onlyA": 16,
+                  "witnessShared": 6,
+                  "objectiveGap": 4.4444444444444455
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 36,
+              "sharedRegret": 4.4444444444444455,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.44444444444444453,
+                  "common": 20,
+                  "onlyA": 16,
+                  "witnessShared": 6,
+                  "objectiveGap": 4.4444444444444455
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.11111111111111116,
+                  "common": 32,
+                  "onlyA": 4,
+                  "witnessShared": 16,
+                  "objectiveGap": 1.1111111111111116
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 36,
+              "sharedRegret": 4.4444444444444455,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.44444444444444453,
+                  "common": 20,
+                  "onlyA": 16,
+                  "witnessShared": 6,
+                  "objectiveGap": 4.4444444444444455
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.11111111111111116,
+                  "common": 32,
+                  "onlyA": 4,
+                  "witnessShared": 16,
+                  "objectiveGap": 1.1111111111111116
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "15,-2",
+          "goal": "28,-25",
+          "lambda": 10,
+          "alpha": 0.5,
+          "uniqueCandidates": 3,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 8.88888888888889,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 8.88888888888889,
+          "independentBoundTightening": 1.1111111111111107,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 36,
+              "sharedRegret": 8.88888888888889,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.8888888888888888,
+                  "common": 20,
+                  "onlyA": 16,
+                  "witnessShared": 0,
+                  "objectiveGap": 8.88888888888889
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.8888888888888888,
+                  "common": 20,
+                  "onlyA": 16,
+                  "witnessShared": 0,
+                  "objectiveGap": 8.88888888888889
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 36,
+              "sharedRegret": 8.88888888888889,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.8888888888888888,
+                  "common": 20,
+                  "onlyA": 16,
+                  "witnessShared": 0,
+                  "objectiveGap": 8.88888888888889
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.22222222222222227,
+                  "common": 32,
+                  "onlyA": 4,
+                  "witnessShared": 6,
+                  "objectiveGap": 2.2222222222222228
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 36,
+              "sharedRegret": 8.88888888888889,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.8888888888888888,
+                  "common": 20,
+                  "onlyA": 16,
+                  "witnessShared": 0,
+                  "objectiveGap": 8.88888888888889
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.22222222222222227,
+                  "common": 32,
+                  "onlyA": 4,
+                  "witnessShared": 6,
+                  "objectiveGap": 2.2222222222222228
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "15,-2",
+          "goal": "28,-25",
+          "lambda": 10,
+          "alpha": 0.9,
+          "uniqueCandidates": 3,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 10,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 10,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 36,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 20,
+                  "onlyA": 16,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 20,
+                  "onlyA": 16,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 36,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 20,
+                  "onlyA": 16,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 32,
+                  "onlyA": 4,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 36,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 20,
+                  "onlyA": 16,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 32,
+                  "onlyA": 4,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "15,-2",
+          "goal": "28,-25",
+          "lambda": 40,
+          "alpha": 0.95,
+          "uniqueCandidates": 3,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 40,
+          "independentOptimum": 40,
+          "sharedRegretOfIndependentWinner": 40,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 36,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 20,
+                  "onlyA": 16,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 20,
+                  "onlyA": 16,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 36,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 20,
+                  "onlyA": 16,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 32,
+                  "onlyA": 4,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 36,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 20,
+                  "onlyA": 16,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 32,
+                  "onlyA": 4,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "45,-33",
+          "goal": "24,-33",
+          "lambda": 10,
+          "alpha": 0,
+          "uniqueCandidates": 2,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 4.521739130434783,
+          "independentOptimum": 8,
+          "sharedRegretOfIndependentWinner": 4.521739130434783,
+          "independentBoundTightening": 3.478260869565217,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 21,
+              "sharedRegret": 4.521739130434783,
+              "independentRegret": 8,
+              "pairs": [
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.6521739130434783,
+                  "common": 8,
+                  "onlyA": 13,
+                  "witnessShared": 8,
+                  "objectiveGap": 4.521739130434783
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 23,
+              "sharedRegret": 8.521739130434783,
+              "independentRegret": 12,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.6521739130434783,
+                  "common": 8,
+                  "onlyA": 15,
+                  "witnessShared": 0,
+                  "objectiveGap": 8.521739130434783
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "45,-33",
+          "goal": "24,-33",
+          "lambda": 10,
+          "alpha": 0.5,
+          "uniqueCandidates": 2,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 8,
+          "independentOptimum": 8,
+          "sharedRegretOfIndependentWinner": 8,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 21,
+              "sharedRegret": 8,
+              "independentRegret": 8,
+              "pairs": [
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 8,
+                  "onlyA": 13,
+                  "witnessShared": 0,
+                  "objectiveGap": 8
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 23,
+              "sharedRegret": 12,
+              "independentRegret": 12,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 8,
+                  "onlyA": 15,
+                  "witnessShared": 0,
+                  "objectiveGap": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "45,-33",
+          "goal": "24,-33",
+          "lambda": 10,
+          "alpha": 0.9,
+          "uniqueCandidates": 2,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 8,
+          "independentOptimum": 8,
+          "sharedRegretOfIndependentWinner": 8,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 21,
+              "sharedRegret": 8,
+              "independentRegret": 8,
+              "pairs": [
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 8,
+                  "onlyA": 13,
+                  "witnessShared": 0,
+                  "objectiveGap": 8
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 23,
+              "sharedRegret": 12,
+              "independentRegret": 12,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 8,
+                  "onlyA": 15,
+                  "witnessShared": 0,
+                  "objectiveGap": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "45,-33",
+          "goal": "24,-33",
+          "lambda": 40,
+          "alpha": 0.95,
+          "uniqueCandidates": 2,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 38,
+          "independentOptimum": 38,
+          "sharedRegretOfIndependentWinner": 38,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 21,
+              "sharedRegret": 38,
+              "independentRegret": 38,
+              "pairs": [
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 8,
+                  "onlyA": 13,
+                  "witnessShared": 0,
+                  "objectiveGap": 38
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 23,
+              "sharedRegret": 42,
+              "independentRegret": 42,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 8,
+                  "onlyA": 15,
+                  "witnessShared": 0,
+                  "objectiveGap": 42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": "MIT CSAIL",
+      "queries": 6,
+      "summary": [
+        {
+          "lambda": 10,
+          "alpha": 0,
+          "queries": 6,
+          "multiCandidate": 6,
+          "strictBoundTightenings": 6,
+          "strictDecisionImprovements": 4,
+          "meanIndependentOptimum": 10,
+          "meanSharedOptimum": 4.001114980449659,
+          "meanDecisionImprovement": 0.5856676645487127
+        },
+        {
+          "lambda": 10,
+          "alpha": 0.5,
+          "queries": 6,
+          "multiCandidate": 6,
+          "strictBoundTightenings": 5,
+          "strictDecisionImprovements": 4,
+          "meanIndependentOptimum": 10,
+          "meanSharedOptimum": 7.58556329423265,
+          "meanDecisionImprovement": 1.145293662430759
+        },
+        {
+          "lambda": 10,
+          "alpha": 0.9,
+          "queries": 6,
+          "multiCandidate": 6,
+          "strictBoundTightenings": 0,
+          "strictDecisionImprovements": 0,
+          "meanIndependentOptimum": 10,
+          "meanSharedOptimum": 10,
+          "meanDecisionImprovement": 0
+        },
+        {
+          "lambda": 40,
+          "alpha": 0.95,
+          "queries": 6,
+          "multiCandidate": 6,
+          "strictBoundTightenings": 0,
+          "strictDecisionImprovements": 0,
+          "meanIndependentOptimum": 40,
+          "meanSharedOptimum": 40,
+          "meanDecisionImprovement": 0
+        }
+      ],
+      "records": [
+        {
+          "start": "-45,22",
+          "goal": "-50,-53",
+          "lambda": 10,
+          "alpha": 0,
+          "uniqueCandidates": 4,
+          "sharedWinner": "sweep_4_0.5",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 4.35483870967742,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 5,
+          "independentBoundTightening": 5.64516129032258,
+          "decisionImprovement": 0.6451612903225801,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 124,
+              "sharedRegret": 5,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.5,
+                  "common": 62,
+                  "onlyA": 62,
+                  "witnessShared": 0,
+                  "objectiveGap": 5
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.32258064516129037,
+                  "common": 84,
+                  "onlyA": 40,
+                  "witnessShared": 3,
+                  "objectiveGap": 3.225806451612904
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.12096774193548393,
+                  "common": 109,
+                  "onlyA": 15,
+                  "witnessShared": 55,
+                  "objectiveGap": 1.2096774193548394
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 124,
+              "sharedRegret": 6.048387096774195,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.5,
+                  "common": 62,
+                  "onlyA": 62,
+                  "witnessShared": 0,
+                  "objectiveGap": 5
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.2016129032258065,
+                  "common": 99,
+                  "onlyA": 25,
+                  "witnessShared": 10,
+                  "objectiveGap": 2.016129032258065
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.6048387096774195,
+                  "common": 49,
+                  "onlyA": 75,
+                  "witnessShared": 42,
+                  "objectiveGap": 6.048387096774195
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 124,
+              "sharedRegret": 4.35483870967742,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.32258064516129037,
+                  "common": 84,
+                  "onlyA": 40,
+                  "witnessShared": 3,
+                  "objectiveGap": 3.225806451612904
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.2016129032258065,
+                  "common": 99,
+                  "onlyA": 25,
+                  "witnessShared": 10,
+                  "objectiveGap": 2.016129032258065
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.435483870967742,
+                  "common": 70,
+                  "onlyA": 54,
+                  "witnessShared": 16,
+                  "objectiveGap": 4.35483870967742
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 124,
+              "sharedRegret": 6.048387096774195,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.12096774193548393,
+                  "common": 109,
+                  "onlyA": 15,
+                  "witnessShared": 55,
+                  "objectiveGap": 1.2096774193548394
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.6048387096774195,
+                  "common": 49,
+                  "onlyA": 75,
+                  "witnessShared": 42,
+                  "objectiveGap": 6.048387096774195
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.435483870967742,
+                  "common": 70,
+                  "onlyA": 54,
+                  "witnessShared": 16,
+                  "objectiveGap": 4.35483870967742
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "-45,22",
+          "goal": "-50,-53",
+          "lambda": 10,
+          "alpha": 0.5,
+          "uniqueCandidates": 4,
+          "sharedWinner": "sweep_4_0.5",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 8.709677419354838,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 10,
+          "independentBoundTightening": 1.290322580645162,
+          "decisionImprovement": 1.290322580645162,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 124,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 62,
+                  "onlyA": 62,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.6451612903225807,
+                  "common": 84,
+                  "onlyA": 40,
+                  "witnessShared": 3,
+                  "objectiveGap": 6.451612903225808
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.2419354838709678,
+                  "common": 109,
+                  "onlyA": 15,
+                  "witnessShared": 20,
+                  "objectiveGap": 2.419354838709678
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 124,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 62,
+                  "onlyA": 62,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.403225806451613,
+                  "common": 99,
+                  "onlyA": 25,
+                  "witnessShared": 10,
+                  "objectiveGap": 4.03225806451613
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 49,
+                  "onlyA": 75,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 124,
+              "sharedRegret": 8.709677419354838,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.6451612903225807,
+                  "common": 84,
+                  "onlyA": 40,
+                  "witnessShared": 3,
+                  "objectiveGap": 6.451612903225808
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.403225806451613,
+                  "common": 99,
+                  "onlyA": 25,
+                  "witnessShared": 10,
+                  "objectiveGap": 4.03225806451613
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.8709677419354839,
+                  "common": 70,
+                  "onlyA": 54,
+                  "witnessShared": 0,
+                  "objectiveGap": 8.709677419354838
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 124,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.2419354838709678,
+                  "common": 109,
+                  "onlyA": 15,
+                  "witnessShared": 20,
+                  "objectiveGap": 2.419354838709678
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 49,
+                  "onlyA": 75,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.8709677419354839,
+                  "common": 70,
+                  "onlyA": 54,
+                  "witnessShared": 0,
+                  "objectiveGap": 8.709677419354838
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "-45,22",
+          "goal": "-50,-53",
+          "lambda": 10,
+          "alpha": 0.9,
+          "uniqueCandidates": 4,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 10,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 10,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 124,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 62,
+                  "onlyA": 62,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 84,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 109,
+                  "onlyA": 15,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 124,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 62,
+                  "onlyA": 62,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 99,
+                  "onlyA": 25,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 49,
+                  "onlyA": 75,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 124,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 84,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 99,
+                  "onlyA": 25,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 70,
+                  "onlyA": 54,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 124,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 109,
+                  "onlyA": 15,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 49,
+                  "onlyA": 75,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 70,
+                  "onlyA": 54,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "-45,22",
+          "goal": "-50,-53",
+          "lambda": 40,
+          "alpha": 0.95,
+          "uniqueCandidates": 4,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 40,
+          "independentOptimum": 40,
+          "sharedRegretOfIndependentWinner": 40,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 124,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 62,
+                  "onlyA": 62,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 84,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 109,
+                  "onlyA": 15,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 124,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 62,
+                  "onlyA": 62,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 99,
+                  "onlyA": 25,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 49,
+                  "onlyA": 75,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 124,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 84,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 99,
+                  "onlyA": 25,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 70,
+                  "onlyA": 54,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 124,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 109,
+                  "onlyA": 15,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 49,
+                  "onlyA": 75,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 70,
+                  "onlyA": 54,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "25,-50",
+          "goal": "62,-77",
+          "lambda": 10,
+          "alpha": 0,
+          "uniqueCandidates": 4,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 6.25,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 6.25,
+          "independentBoundTightening": 3.75,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 64,
+              "sharedRegret": 6.25,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.59375,
+                  "common": 26,
+                  "onlyA": 38,
+                  "witnessShared": 0,
+                  "objectiveGap": 5.9375
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.625,
+                  "common": 24,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 6.25
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.234375,
+                  "common": 49,
+                  "onlyA": 15,
+                  "witnessShared": 0,
+                  "objectiveGap": 2.34375
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 64,
+              "sharedRegret": 6.875,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.59375,
+                  "common": 26,
+                  "onlyA": 38,
+                  "witnessShared": 0,
+                  "objectiveGap": 5.9375
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.59375,
+                  "common": 26,
+                  "onlyA": 38,
+                  "witnessShared": 0,
+                  "objectiveGap": 5.9375
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.6875,
+                  "common": 20,
+                  "onlyA": 44,
+                  "witnessShared": 0,
+                  "objectiveGap": 6.875
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 64,
+              "sharedRegret": 6.25,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.625,
+                  "common": 24,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 6.25
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.59375,
+                  "common": 26,
+                  "onlyA": 38,
+                  "witnessShared": 0,
+                  "objectiveGap": 5.9375
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.625,
+                  "common": 24,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 6.25
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 64,
+              "sharedRegret": 6.875,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.234375,
+                  "common": 49,
+                  "onlyA": 15,
+                  "witnessShared": 0,
+                  "objectiveGap": 2.34375
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.6875,
+                  "common": 20,
+                  "onlyA": 44,
+                  "witnessShared": 0,
+                  "objectiveGap": 6.875
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.625,
+                  "common": 24,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 6.25
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "25,-50",
+          "goal": "62,-77",
+          "lambda": 10,
+          "alpha": 0.5,
+          "uniqueCandidates": 4,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 10,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 10,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 64,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 26,
+                  "onlyA": 38,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 24,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.46875,
+                  "common": 49,
+                  "onlyA": 15,
+                  "witnessShared": 0,
+                  "objectiveGap": 4.6875
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 64,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 26,
+                  "onlyA": 38,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 26,
+                  "onlyA": 38,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 20,
+                  "onlyA": 44,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 64,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 24,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 26,
+                  "onlyA": 38,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 24,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 64,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.46875,
+                  "common": 49,
+                  "onlyA": 15,
+                  "witnessShared": 0,
+                  "objectiveGap": 4.6875
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 20,
+                  "onlyA": 44,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 24,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "25,-50",
+          "goal": "62,-77",
+          "lambda": 10,
+          "alpha": 0.9,
+          "uniqueCandidates": 4,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 10,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 10,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 64,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 26,
+                  "onlyA": 38,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 24,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 49,
+                  "onlyA": 15,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 64,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 26,
+                  "onlyA": 38,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 26,
+                  "onlyA": 38,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 20,
+                  "onlyA": 44,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 64,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 24,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 26,
+                  "onlyA": 38,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 24,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 64,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 49,
+                  "onlyA": 15,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 20,
+                  "onlyA": 44,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 24,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "25,-50",
+          "goal": "62,-77",
+          "lambda": 40,
+          "alpha": 0.95,
+          "uniqueCandidates": 4,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 40,
+          "independentOptimum": 40,
+          "sharedRegretOfIndependentWinner": 40,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 64,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 26,
+                  "onlyA": 38,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 24,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 49,
+                  "onlyA": 15,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 64,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 26,
+                  "onlyA": 38,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 26,
+                  "onlyA": 38,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 20,
+                  "onlyA": 44,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 64,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 24,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 26,
+                  "onlyA": 38,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 24,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 64,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 49,
+                  "onlyA": 15,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 20,
+                  "onlyA": 44,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 24,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "-16,35",
+          "goal": "97,-72",
+          "lambda": 10,
+          "alpha": 0,
+          "uniqueCandidates": 4,
+          "sharedWinner": "sweep_4_0.5",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 3.9062500000000004,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 5.078125,
+          "independentBoundTightening": 6.09375,
+          "decisionImprovement": 1.1718749999999996,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 384,
+              "sharedRegret": 5.078125,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.5078125,
+                  "common": 189,
+                  "onlyA": 195,
+                  "witnessShared": 0,
+                  "objectiveGap": 5.078125
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.35156250000000006,
+                  "common": 249,
+                  "onlyA": 135,
+                  "witnessShared": 98,
+                  "objectiveGap": 3.5156250000000004
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.08072916666666674,
+                  "common": 353,
+                  "onlyA": 31,
+                  "witnessShared": 193,
+                  "objectiveGap": 0.8072916666666674
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 384,
+              "sharedRegret": 5.3125,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.5078125,
+                  "common": 189,
+                  "onlyA": 195,
+                  "witnessShared": 0,
+                  "objectiveGap": 5.078125
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.24479166666666674,
+                  "common": 290,
+                  "onlyA": 94,
+                  "witnessShared": 193,
+                  "objectiveGap": 2.4479166666666674
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.53125,
+                  "common": 180,
+                  "onlyA": 204,
+                  "witnessShared": 0,
+                  "objectiveGap": 5.3125
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 384,
+              "sharedRegret": 3.9062500000000004,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.35156250000000006,
+                  "common": 249,
+                  "onlyA": 135,
+                  "witnessShared": 98,
+                  "objectiveGap": 3.5156250000000004
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.24479166666666674,
+                  "common": 290,
+                  "onlyA": 94,
+                  "witnessShared": 193,
+                  "objectiveGap": 2.4479166666666674
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.39062500000000006,
+                  "common": 234,
+                  "onlyA": 150,
+                  "witnessShared": 44,
+                  "objectiveGap": 3.9062500000000004
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 384,
+              "sharedRegret": 5.3125,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.08072916666666674,
+                  "common": 353,
+                  "onlyA": 31,
+                  "witnessShared": 193,
+                  "objectiveGap": 0.8072916666666674
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.53125,
+                  "common": 180,
+                  "onlyA": 204,
+                  "witnessShared": 0,
+                  "objectiveGap": 5.3125
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.39062500000000006,
+                  "common": 234,
+                  "onlyA": 150,
+                  "witnessShared": 44,
+                  "objectiveGap": 3.9062500000000004
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "-16,35",
+          "goal": "97,-72",
+          "lambda": 10,
+          "alpha": 0.5,
+          "uniqueCandidates": 4,
+          "sharedWinner": "sweep_4_0.5",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 7.8125,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 10,
+          "independentBoundTightening": 2.1875,
+          "decisionImprovement": 2.1875,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 384,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 189,
+                  "onlyA": 195,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.703125,
+                  "common": 249,
+                  "onlyA": 135,
+                  "witnessShared": 0,
+                  "objectiveGap": 7.03125
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.16145833333333337,
+                  "common": 353,
+                  "onlyA": 31,
+                  "witnessShared": 19,
+                  "objectiveGap": 1.6145833333333337
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 384,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 189,
+                  "onlyA": 195,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.48958333333333337,
+                  "common": 290,
+                  "onlyA": 94,
+                  "witnessShared": 1,
+                  "objectiveGap": 4.895833333333334
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 180,
+                  "onlyA": 204,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 384,
+              "sharedRegret": 7.8125,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.703125,
+                  "common": 249,
+                  "onlyA": 135,
+                  "witnessShared": 0,
+                  "objectiveGap": 7.03125
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.48958333333333337,
+                  "common": 290,
+                  "onlyA": 94,
+                  "witnessShared": 1,
+                  "objectiveGap": 4.895833333333334
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.78125,
+                  "common": 234,
+                  "onlyA": 150,
+                  "witnessShared": 0,
+                  "objectiveGap": 7.8125
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 384,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.16145833333333337,
+                  "common": 353,
+                  "onlyA": 31,
+                  "witnessShared": 19,
+                  "objectiveGap": 1.6145833333333337
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 180,
+                  "onlyA": 204,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.78125,
+                  "common": 234,
+                  "onlyA": 150,
+                  "witnessShared": 0,
+                  "objectiveGap": 7.8125
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "-16,35",
+          "goal": "97,-72",
+          "lambda": 10,
+          "alpha": 0.9,
+          "uniqueCandidates": 4,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 10,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 10,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 384,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 189,
+                  "onlyA": 195,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 249,
+                  "onlyA": 135,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.8072916666666669,
+                  "common": 353,
+                  "onlyA": 31,
+                  "witnessShared": 0,
+                  "objectiveGap": 8.072916666666668
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 384,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 189,
+                  "onlyA": 195,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 290,
+                  "onlyA": 94,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 180,
+                  "onlyA": 204,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 384,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 249,
+                  "onlyA": 135,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 290,
+                  "onlyA": 94,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 234,
+                  "onlyA": 150,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 384,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.8072916666666669,
+                  "common": 353,
+                  "onlyA": 31,
+                  "witnessShared": 0,
+                  "objectiveGap": 8.072916666666668
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 180,
+                  "onlyA": 204,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 234,
+                  "onlyA": 150,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "-16,35",
+          "goal": "97,-72",
+          "lambda": 40,
+          "alpha": 0.95,
+          "uniqueCandidates": 4,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 40,
+          "independentOptimum": 40,
+          "sharedRegretOfIndependentWinner": 40,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 384,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 189,
+                  "onlyA": 195,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 249,
+                  "onlyA": 135,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 353,
+                  "onlyA": 31,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 384,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 189,
+                  "onlyA": 195,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 290,
+                  "onlyA": 94,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 180,
+                  "onlyA": 204,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 384,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 249,
+                  "onlyA": 135,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 290,
+                  "onlyA": 94,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 234,
+                  "onlyA": 150,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 384,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 353,
+                  "onlyA": 31,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 180,
+                  "onlyA": 204,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 234,
+                  "onlyA": 150,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "-57,-41",
+          "goal": "-49,14",
+          "lambda": 10,
+          "alpha": 0,
+          "uniqueCandidates": 4,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 3.010752688172044,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 3.010752688172044,
+          "independentBoundTightening": 6.989247311827956,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 93,
+              "sharedRegret": 3.010752688172044,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.30107526881720437,
+                  "common": 65,
+                  "onlyA": 28,
+                  "witnessShared": 25,
+                  "objectiveGap": 3.010752688172044
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.29032258064516137,
+                  "common": 66,
+                  "onlyA": 27,
+                  "witnessShared": 26,
+                  "objectiveGap": 2.903225806451614
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.12903225806451624,
+                  "common": 81,
+                  "onlyA": 12,
+                  "witnessShared": 52,
+                  "objectiveGap": 1.2903225806451624
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 93,
+              "sharedRegret": 3.978494623655915,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.30107526881720437,
+                  "common": 65,
+                  "onlyA": 28,
+                  "witnessShared": 25,
+                  "objectiveGap": 3.010752688172044
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.010752688172043112,
+                  "common": 92,
+                  "onlyA": 1,
+                  "witnessShared": 52,
+                  "objectiveGap": 0.10752688172043112
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.3978494623655915,
+                  "common": 56,
+                  "onlyA": 37,
+                  "witnessShared": 51,
+                  "objectiveGap": 3.978494623655915
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 93,
+              "sharedRegret": 3.870967741935485,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.29032258064516137,
+                  "common": 66,
+                  "onlyA": 27,
+                  "witnessShared": 26,
+                  "objectiveGap": 2.903225806451614
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.010752688172043112,
+                  "common": 92,
+                  "onlyA": 1,
+                  "witnessShared": 52,
+                  "objectiveGap": 0.10752688172043112
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.3870967741935485,
+                  "common": 57,
+                  "onlyA": 36,
+                  "witnessShared": 52,
+                  "objectiveGap": 3.870967741935485
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 93,
+              "sharedRegret": 3.978494623655915,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.12903225806451624,
+                  "common": 81,
+                  "onlyA": 12,
+                  "witnessShared": 52,
+                  "objectiveGap": 1.2903225806451624
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.3978494623655915,
+                  "common": 56,
+                  "onlyA": 37,
+                  "witnessShared": 51,
+                  "objectiveGap": 3.978494623655915
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.3870967741935485,
+                  "common": 57,
+                  "onlyA": 36,
+                  "witnessShared": 52,
+                  "objectiveGap": 3.870967741935485
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "-57,-41",
+          "goal": "-49,14",
+          "lambda": 10,
+          "alpha": 0.5,
+          "uniqueCandidates": 4,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 6.021505376344086,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 6.021505376344086,
+          "independentBoundTightening": 3.978494623655914,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 93,
+              "sharedRegret": 6.021505376344086,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.6021505376344086,
+                  "common": 65,
+                  "onlyA": 28,
+                  "witnessShared": 0,
+                  "objectiveGap": 6.021505376344086
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.5806451612903226,
+                  "common": 66,
+                  "onlyA": 27,
+                  "witnessShared": 0,
+                  "objectiveGap": 5.806451612903226
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.25806451612903236,
+                  "common": 81,
+                  "onlyA": 12,
+                  "witnessShared": 26,
+                  "objectiveGap": 2.580645161290324
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 93,
+              "sharedRegret": 7.956989247311829,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.6021505376344086,
+                  "common": 65,
+                  "onlyA": 28,
+                  "witnessShared": 0,
+                  "objectiveGap": 6.021505376344086
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.021505376344086113,
+                  "common": 92,
+                  "onlyA": 1,
+                  "witnessShared": 26,
+                  "objectiveGap": 0.21505376344086113
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.7956989247311829,
+                  "common": 56,
+                  "onlyA": 37,
+                  "witnessShared": 1,
+                  "objectiveGap": 7.956989247311829
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 93,
+              "sharedRegret": 7.741935483870969,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.5806451612903226,
+                  "common": 66,
+                  "onlyA": 27,
+                  "witnessShared": 0,
+                  "objectiveGap": 5.806451612903226
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.021505376344086113,
+                  "common": 92,
+                  "onlyA": 1,
+                  "witnessShared": 26,
+                  "objectiveGap": 0.21505376344086113
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.7741935483870969,
+                  "common": 57,
+                  "onlyA": 36,
+                  "witnessShared": 2,
+                  "objectiveGap": 7.741935483870969
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 93,
+              "sharedRegret": 7.956989247311829,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.25806451612903236,
+                  "common": 81,
+                  "onlyA": 12,
+                  "witnessShared": 26,
+                  "objectiveGap": 2.580645161290324
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.7956989247311829,
+                  "common": 56,
+                  "onlyA": 37,
+                  "witnessShared": 1,
+                  "objectiveGap": 7.956989247311829
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.7741935483870969,
+                  "common": 57,
+                  "onlyA": 36,
+                  "witnessShared": 2,
+                  "objectiveGap": 7.741935483870969
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "-57,-41",
+          "goal": "-49,14",
+          "lambda": 10,
+          "alpha": 0.9,
+          "uniqueCandidates": 4,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 10,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 10,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 93,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 65,
+                  "onlyA": 28,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 66,
+                  "onlyA": 27,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 81,
+                  "onlyA": 12,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 93,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 65,
+                  "onlyA": 28,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.10752688172043018,
+                  "common": 92,
+                  "onlyA": 1,
+                  "witnessShared": 4,
+                  "objectiveGap": 1.075268817204302
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 56,
+                  "onlyA": 37,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 93,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 66,
+                  "onlyA": 27,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.10752688172043018,
+                  "common": 92,
+                  "onlyA": 1,
+                  "witnessShared": 4,
+                  "objectiveGap": 1.075268817204302
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 57,
+                  "onlyA": 36,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 93,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 81,
+                  "onlyA": 12,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 56,
+                  "onlyA": 37,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 57,
+                  "onlyA": 36,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "-57,-41",
+          "goal": "-49,14",
+          "lambda": 40,
+          "alpha": 0.95,
+          "uniqueCandidates": 4,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 40,
+          "independentOptimum": 40,
+          "sharedRegretOfIndependentWinner": 40,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 93,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 65,
+                  "onlyA": 28,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 66,
+                  "onlyA": 27,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 81,
+                  "onlyA": 12,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 93,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 65,
+                  "onlyA": 28,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.21505376344086002,
+                  "common": 92,
+                  "onlyA": 1,
+                  "witnessShared": 0,
+                  "objectiveGap": 8.602150537634401
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 56,
+                  "onlyA": 37,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 93,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 66,
+                  "onlyA": 27,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.21505376344086002,
+                  "common": 92,
+                  "onlyA": 1,
+                  "witnessShared": 0,
+                  "objectiveGap": 8.602150537634401
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 57,
+                  "onlyA": 36,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 93,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 81,
+                  "onlyA": 12,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 56,
+                  "onlyA": 37,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 57,
+                  "onlyA": 36,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "25,-50",
+          "goal": "-5,44",
+          "lambda": 10,
+          "alpha": 0,
+          "uniqueCandidates": 4,
+          "sharedWinner": "sweep_4_0.5",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 3.5757575757575766,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 3.727272727272728,
+          "independentBoundTightening": 6.424242424242424,
+          "decisionImprovement": 0.15151515151515138,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 330,
+              "sharedRegret": 3.727272727272728,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.3727272727272728,
+                  "common": 207,
+                  "onlyA": 123,
+                  "witnessShared": 44,
+                  "objectiveGap": 3.727272727272728
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.28787878787878796,
+                  "common": 235,
+                  "onlyA": 95,
+                  "witnessShared": 72,
+                  "objectiveGap": 2.87878787878788
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.08484848484848495,
+                  "common": 302,
+                  "onlyA": 28,
+                  "witnessShared": 168,
+                  "objectiveGap": 0.8484848484848495
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 330,
+              "sharedRegret": 3.90909090909091,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.3727272727272728,
+                  "common": 207,
+                  "onlyA": 123,
+                  "witnessShared": 44,
+                  "objectiveGap": 3.727272727272728
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.12121212121212127,
+                  "common": 290,
+                  "onlyA": 40,
+                  "witnessShared": 127,
+                  "objectiveGap": 1.2121212121212128
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.390909090909091,
+                  "common": 201,
+                  "onlyA": 129,
+                  "witnessShared": 44,
+                  "objectiveGap": 3.90909090909091
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 330,
+              "sharedRegret": 3.5757575757575766,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.28787878787878796,
+                  "common": 235,
+                  "onlyA": 95,
+                  "witnessShared": 72,
+                  "objectiveGap": 2.87878787878788
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.12121212121212127,
+                  "common": 290,
+                  "onlyA": 40,
+                  "witnessShared": 127,
+                  "objectiveGap": 1.2121212121212128
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.35757575757575766,
+                  "common": 212,
+                  "onlyA": 118,
+                  "witnessShared": 55,
+                  "objectiveGap": 3.5757575757575766
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 330,
+              "sharedRegret": 3.90909090909091,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.08484848484848495,
+                  "common": 302,
+                  "onlyA": 28,
+                  "witnessShared": 168,
+                  "objectiveGap": 0.8484848484848495
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.390909090909091,
+                  "common": 201,
+                  "onlyA": 129,
+                  "witnessShared": 44,
+                  "objectiveGap": 3.90909090909091
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.35757575757575766,
+                  "common": 212,
+                  "onlyA": 118,
+                  "witnessShared": 55,
+                  "objectiveGap": 3.5757575757575766
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "25,-50",
+          "goal": "-5,44",
+          "lambda": 10,
+          "alpha": 0.5,
+          "uniqueCandidates": 4,
+          "sharedWinner": "sweep_4_0.5",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 7.151515151515152,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 7.454545454545455,
+          "independentBoundTightening": 2.8484848484848477,
+          "decisionImprovement": 0.30303030303030276,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 330,
+              "sharedRegret": 7.454545454545455,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.7454545454545455,
+                  "common": 207,
+                  "onlyA": 123,
+                  "witnessShared": 0,
+                  "objectiveGap": 7.454545454545455
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.5757575757575758,
+                  "common": 235,
+                  "onlyA": 95,
+                  "witnessShared": 0,
+                  "objectiveGap": 5.757575757575758
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.1696969696969698,
+                  "common": 302,
+                  "onlyA": 28,
+                  "witnessShared": 84,
+                  "objectiveGap": 1.696969696969698
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 330,
+              "sharedRegret": 7.818181818181818,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.7454545454545455,
+                  "common": 207,
+                  "onlyA": 123,
+                  "witnessShared": 0,
+                  "objectiveGap": 7.454545454545455
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.2424242424242425,
+                  "common": 290,
+                  "onlyA": 40,
+                  "witnessShared": 52,
+                  "objectiveGap": 2.4242424242424248
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.7818181818181819,
+                  "common": 201,
+                  "onlyA": 129,
+                  "witnessShared": 0,
+                  "objectiveGap": 7.818181818181818
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 330,
+              "sharedRegret": 7.151515151515152,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.5757575757575758,
+                  "common": 235,
+                  "onlyA": 95,
+                  "witnessShared": 0,
+                  "objectiveGap": 5.757575757575758
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.2424242424242425,
+                  "common": 290,
+                  "onlyA": 40,
+                  "witnessShared": 52,
+                  "objectiveGap": 2.4242424242424248
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.7151515151515152,
+                  "common": 212,
+                  "onlyA": 118,
+                  "witnessShared": 0,
+                  "objectiveGap": 7.151515151515152
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 330,
+              "sharedRegret": 7.818181818181818,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.1696969696969698,
+                  "common": 302,
+                  "onlyA": 28,
+                  "witnessShared": 84,
+                  "objectiveGap": 1.696969696969698
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.7818181818181819,
+                  "common": 201,
+                  "onlyA": 129,
+                  "witnessShared": 0,
+                  "objectiveGap": 7.818181818181818
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.7151515151515152,
+                  "common": 212,
+                  "onlyA": 118,
+                  "witnessShared": 0,
+                  "objectiveGap": 7.151515151515152
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "25,-50",
+          "goal": "-5,44",
+          "lambda": 10,
+          "alpha": 0.9,
+          "uniqueCandidates": 4,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 10,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 10,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 330,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 207,
+                  "onlyA": 123,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 235,
+                  "onlyA": 95,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.8484848484848487,
+                  "common": 302,
+                  "onlyA": 28,
+                  "witnessShared": 1,
+                  "objectiveGap": 8.484848484848488
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 330,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 207,
+                  "onlyA": 123,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 290,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 201,
+                  "onlyA": 129,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 330,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 235,
+                  "onlyA": 95,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 290,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 212,
+                  "onlyA": 118,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 330,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.8484848484848487,
+                  "common": 302,
+                  "onlyA": 28,
+                  "witnessShared": 1,
+                  "objectiveGap": 8.484848484848488
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 201,
+                  "onlyA": 129,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 212,
+                  "onlyA": 118,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "25,-50",
+          "goal": "-5,44",
+          "lambda": 40,
+          "alpha": 0.95,
+          "uniqueCandidates": 4,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 40,
+          "independentOptimum": 40,
+          "sharedRegretOfIndependentWinner": 40,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 330,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 207,
+                  "onlyA": 123,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 235,
+                  "onlyA": 95,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 302,
+                  "onlyA": 28,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 330,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 207,
+                  "onlyA": 123,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 290,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 201,
+                  "onlyA": 129,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 330,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 235,
+                  "onlyA": 95,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 290,
+                  "onlyA": 40,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 212,
+                  "onlyA": 118,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 330,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 302,
+                  "onlyA": 28,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 201,
+                  "onlyA": 129,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 212,
+                  "onlyA": 118,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "-74,49",
+          "goal": "-7,36",
+          "lambda": 10,
+          "alpha": 0,
+          "uniqueCandidates": 4,
+          "sharedWinner": "sweep_4_0.5",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 2.90909090909091,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 4.454545454545455,
+          "independentBoundTightening": 7.09090909090909,
+          "decisionImprovement": 1.545454545454545,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 110,
+              "sharedRegret": 4.454545454545455,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.44545454545454555,
+                  "common": 61,
+                  "onlyA": 49,
+                  "witnessShared": 24,
+                  "objectiveGap": 4.454545454545455
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.28181818181818186,
+                  "common": 79,
+                  "onlyA": 31,
+                  "witnessShared": 7,
+                  "objectiveGap": 2.8181818181818183
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.00909090909090915,
+                  "common": 109,
+                  "onlyA": 1,
+                  "witnessShared": 56,
+                  "objectiveGap": 0.0909090909090915
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 110,
+              "sharedRegret": 4.545454545454546,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.44545454545454555,
+                  "common": 61,
+                  "onlyA": 49,
+                  "witnessShared": 24,
+                  "objectiveGap": 4.454545454545455
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.290909090909091,
+                  "common": 78,
+                  "onlyA": 32,
+                  "witnessShared": 56,
+                  "objectiveGap": 2.90909090909091
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.4545454545454546,
+                  "common": 60,
+                  "onlyA": 50,
+                  "witnessShared": 7,
+                  "objectiveGap": 4.545454545454546
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 110,
+              "sharedRegret": 2.90909090909091,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.28181818181818186,
+                  "common": 79,
+                  "onlyA": 31,
+                  "witnessShared": 7,
+                  "objectiveGap": 2.8181818181818183
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.290909090909091,
+                  "common": 78,
+                  "onlyA": 32,
+                  "witnessShared": 56,
+                  "objectiveGap": 2.90909090909091
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.290909090909091,
+                  "common": 78,
+                  "onlyA": 32,
+                  "witnessShared": 56,
+                  "objectiveGap": 2.90909090909091
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 110,
+              "sharedRegret": 4.545454545454546,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.00909090909090915,
+                  "common": 109,
+                  "onlyA": 1,
+                  "witnessShared": 56,
+                  "objectiveGap": 0.0909090909090915
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.4545454545454546,
+                  "common": 60,
+                  "onlyA": 50,
+                  "witnessShared": 7,
+                  "objectiveGap": 4.545454545454546
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.290909090909091,
+                  "common": 78,
+                  "onlyA": 32,
+                  "witnessShared": 56,
+                  "objectiveGap": 2.90909090909091
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "-74,49",
+          "goal": "-7,36",
+          "lambda": 10,
+          "alpha": 0.5,
+          "uniqueCandidates": 4,
+          "sharedWinner": "sweep_4_0.5",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 5.818181818181819,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 8.909090909090908,
+          "independentBoundTightening": 4.181818181818181,
+          "decisionImprovement": 3.090909090909089,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 110,
+              "sharedRegret": 8.909090909090908,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.8909090909090909,
+                  "common": 61,
+                  "onlyA": 49,
+                  "witnessShared": 0,
+                  "objectiveGap": 8.909090909090908
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.5636363636363637,
+                  "common": 79,
+                  "onlyA": 31,
+                  "witnessShared": 7,
+                  "objectiveGap": 5.636363636363637
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.018181818181818188,
+                  "common": 109,
+                  "onlyA": 1,
+                  "witnessShared": 4,
+                  "objectiveGap": 0.18181818181818188
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 110,
+              "sharedRegret": 9.09090909090909,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.8909090909090909,
+                  "common": 61,
+                  "onlyA": 49,
+                  "witnessShared": 0,
+                  "objectiveGap": 8.909090909090908
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.5818181818181819,
+                  "common": 78,
+                  "onlyA": 32,
+                  "witnessShared": 12,
+                  "objectiveGap": 5.818181818181819
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.9090909090909091,
+                  "common": 60,
+                  "onlyA": 50,
+                  "witnessShared": 0,
+                  "objectiveGap": 9.09090909090909
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 110,
+              "sharedRegret": 5.818181818181819,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.5636363636363637,
+                  "common": 79,
+                  "onlyA": 31,
+                  "witnessShared": 7,
+                  "objectiveGap": 5.636363636363637
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.5818181818181819,
+                  "common": 78,
+                  "onlyA": 32,
+                  "witnessShared": 12,
+                  "objectiveGap": 5.818181818181819
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.5818181818181819,
+                  "common": 78,
+                  "onlyA": 32,
+                  "witnessShared": 12,
+                  "objectiveGap": 5.818181818181819
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 110,
+              "sharedRegret": 9.09090909090909,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.018181818181818188,
+                  "common": 109,
+                  "onlyA": 1,
+                  "witnessShared": 4,
+                  "objectiveGap": 0.18181818181818188
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 0.9090909090909091,
+                  "common": 60,
+                  "onlyA": 50,
+                  "witnessShared": 0,
+                  "objectiveGap": 9.09090909090909
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 0.5818181818181819,
+                  "common": 78,
+                  "onlyA": 32,
+                  "witnessShared": 12,
+                  "objectiveGap": 5.818181818181819
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "-74,49",
+          "goal": "-7,36",
+          "lambda": 10,
+          "alpha": 0.9,
+          "uniqueCandidates": 4,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 10,
+          "independentOptimum": 10,
+          "sharedRegretOfIndependentWinner": 10,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 110,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 61,
+                  "onlyA": 49,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 79,
+                  "onlyA": 31,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.09090909090909094,
+                  "common": 109,
+                  "onlyA": 1,
+                  "witnessShared": 3,
+                  "objectiveGap": 0.9090909090909094
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 110,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 61,
+                  "onlyA": 49,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 78,
+                  "onlyA": 32,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 60,
+                  "onlyA": 50,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 110,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 79,
+                  "onlyA": 31,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 78,
+                  "onlyA": 32,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 78,
+                  "onlyA": 32,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 110,
+              "sharedRegret": 10,
+              "independentRegret": 10,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.09090909090909094,
+                  "common": 109,
+                  "onlyA": 1,
+                  "witnessShared": 3,
+                  "objectiveGap": 0.9090909090909094
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 60,
+                  "onlyA": 50,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 78,
+                  "onlyA": 32,
+                  "witnessShared": 0,
+                  "objectiveGap": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "-74,49",
+          "goal": "-7,36",
+          "lambda": 40,
+          "alpha": 0.95,
+          "uniqueCandidates": 4,
+          "sharedWinner": "baseline_10_0.9",
+          "independentWinner": "baseline_10_0.9",
+          "sharedOptimum": 40,
+          "independentOptimum": 40,
+          "sharedRegretOfIndependentWinner": 40,
+          "independentBoundTightening": 0,
+          "decisionImprovement": 0,
+          "scores": [
+            {
+              "name": "baseline_10_0.9",
+              "steps": 110,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 61,
+                  "onlyA": 49,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 79,
+                  "onlyA": 31,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 0.1818181818181817,
+                  "common": 109,
+                  "onlyA": 1,
+                  "witnessShared": 2,
+                  "objectiveGap": 7.272727272727268
+                }
+              ]
+            },
+            {
+              "name": "sweep_1_0",
+              "steps": 110,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 61,
+                  "onlyA": 49,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 78,
+                  "onlyA": 32,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 60,
+                  "onlyA": 50,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_4_0.5",
+              "steps": 110,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 1,
+                  "common": 79,
+                  "onlyA": 31,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 78,
+                  "onlyA": 32,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_40_0.95",
+                  "riskGap": 1,
+                  "common": 78,
+                  "onlyA": 32,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            },
+            {
+              "name": "sweep_40_0.95",
+              "steps": 110,
+              "sharedRegret": 40,
+              "independentRegret": 40,
+              "pairs": [
+                {
+                  "other": "baseline_10_0.9",
+                  "riskGap": 0.1818181818181817,
+                  "common": 109,
+                  "onlyA": 1,
+                  "witnessShared": 2,
+                  "objectiveGap": 7.272727272727268
+                },
+                {
+                  "other": "sweep_1_0",
+                  "riskGap": 1,
+                  "common": 60,
+                  "onlyA": 50,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                },
+                {
+                  "other": "sweep_4_0.5",
+                  "riskGap": 1,
+                  "common": 78,
+                  "onlyA": 32,
+                  "witnessShared": 0,
+                  "objectiveGap": 40
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

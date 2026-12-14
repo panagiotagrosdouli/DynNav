@@ -1,5 +1,88 @@
 # Returnability-Aware Next-Best-View Exploration
 
+## Actual ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2 experiment
+
+[New C07 live experiment](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). Its outcome and actual recording have not yet been verified. This uses the shared TurtleBot3 platform, not the dedicated fleet SDF. [Method](../../scripts/live_nav2/README.md) · [Evidence](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).
+
+
+## Recorded Gazebo motion · C07
+
+![C07 Gazebo](robot/rendered.gif)
+
+### What was implemented and measured — Scout
+
+| Stage | Evidence |
+|---|---|
+| Method | Score candidate views under safe-view constraints and execute the chosen known-map route; compare recorded scan novelty separately. |
+| Execution and result | 2 waypoints; terminal error 0.0609 m. |
+| Limitations | Visibility uses a known-map proxy, not a closed-loop unknown-map exploration result. |
+
+**Files:** [execution code](../../scripts/research_missions/run_missions.py) · [measured report](../../robots/nine_run_49313398996.json) · [run 49313398996](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49313398996) · [SDF](robot/model.sdf) · [assets](assets/) · [code](code/) · [docs](docs/) · [experiments](experiments/) · [tests](tests/).
+
+**Data and reproduction:** [c07_intel_recorded_novelty_2026-12-10.json](../../evidence/c07_intel_recorded_novelty_2026-12-10.json) · [c07_two_site_recorded_novelty_2026-12-10.json](../../evidence/c07_two_site_recorded_novelty_2026-12-10.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
+Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
+
+Five observed camera frames. Motion commissioning recorded scan × 27, rgb × 16. The shared batch MCAP contains 4096 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757482660)
+
+### Executed native research mission in Gazebo — 2026-12-14
+
+![Observed Gazebo mission](robot/native_mission_wheel_imu.svg)
+
+**PASS** — 2/2 waypoints; independent final position error 0.061 m with unchanged 0.250 m gate. Wheel/IMU feedback and revised tracker; prior failure retained.
+
+[Observed evidence](robot/native_mission_wheel_imu.json) · [ROS 2/Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299735764)
+
+
+## Scout — dedicated C07 research robot
+
+![Scout robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Explore informative viewpoints. Sensors: imu, lidar, rgb. Dedicated Gazebo model and ROS 2 topics `/model/c07/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Scout trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.470 m, 101 world pose samples, 101 wheel odometry messages and 107 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753839005)
+
+![Native planned route and observed Gazebo trajectory](robot/native_mission_observed.svg)
+
+**Native mission: FAIL.** Wheel-odometry waypoints 2/2; independent final error 0.281 m (0.250 m acceptance threshold). [Observed evidence](robot/native_mission_observed.json).
+
+
+
+## Latest authentic-data audit — 2026-12-10
+
+Executed 1,316 authentic preprocessed scans across Intel Research Lab and MIT CSAIL. Initial 50% per site fits nonnegative-slope linear calibration; later 50% sequential replay compares optimistic ray score, preceding novelty, prefix mean, rolling 10-scan median, within-site and cross-site calibration. Same 60 sampled beams per scan; prior map only for novelty predictor. Full per-scan evidence and source blob check. No counterfactual views, measured entropy, deployed NBV/returnability, verified sensor calibration or physical trials. Source terms and standalone CLI/CI pending. [PR #315](https://github.com/panagiotagrosdouli/DynNav/pull/315)
+
+Remaining gate: Replay real partial scans and held-out observations; measure information gain, coverage and executed return.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Choose informative observations while maintaining returnability.
+
+**Evidence status:** Real-office map workflow exists; generated viewpoints are not executed sensor acquisitions.
+
+**Next scientific gate:** Replay real partial scans and held-out observations; measure information gain, coverage and executed return.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/DynNav-Contribution%2007-6f42c1)](.)
 [![Topic](https://img.shields.io/badge/Topic-Active%20Exploration-0366d6)](.)
 [![Status](https://img.shields.io/badge/Status-Research%20Prototype-2ea44f)](.)
@@ -193,3 +276,13 @@ C07 consumes uncertainty and map information, route risk from C03, recoverabilit
 ## Citation and reproducibility
 
 When using this module academically, report the exact commit, candidate set, scoring weights, definitions of information gain, risk, returnability and connectivity, benchmark command, and random seed.
+
+## Recorded LiDAR novelty — 2026-12-10
+
+[Protocol](RECORDED_SCAN_NOVELTY_PROTOCOL.md) · [Ελληνικά](RECORDED_SCAN_NOVELTY_PROTOCOL_GR.md) · [All measured-derived evaluation rows](../../evidence/c07_intel_recorded_novelty_2026-12-10.json).
+
+Actual offline first calculation: 910 recorded Intel Research Lab FLASER scans; 455 initial, 455 sequential evaluation. 27,300 sampled valid beams in evaluation, 1,896 newly observed grid cells. MAE (cells) 17.466 for optimistic ray novelty prediction, 4.804 for preceding-scan gain, 16.478 for initial-prefix mean. Negative result: optimistic prediction is inferior to both baselines. Four original timestamp inversions retained in provenance and stable timestamp sorting used. Corrected scan poses, processed public mirror, single recorded trajectory; no measured Shannon entropy, independent ground truth, physical action, returnability benefit or alternative-view outcome. No generated observation data. Independent Python replay pending; original source bytes are not redistributed.
+
+[C07 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c07)
+
+[Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)

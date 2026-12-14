@@ -1,0 +1,80 @@
+{
+  "run": 49300308130,
+  "revision": "f2bd868e22609e954b80ee30cb47f7026350839a",
+  "artifact": 16759187229,
+  "digest": "sha256:b17f7cca57ae97870f29d1eca83b463cecdd27d210366bf930a83def3a448f09",
+  "frames": [
+    {
+      "path": "C17_scene_0.png",
+      "sim_time_s": 0.008,
+      "sha256": "6510bcfa661dc67366c4cd869caf3a3a6334d11bb201d9d4fe5d006a811be44c",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C17_scene_1.png",
+      "sim_time_s": 1.2,
+      "sha256": "5bf943c28abc9721b540e9a7dc9bbed6824d8762051492ac591b84645a310ec7",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C17_scene_2.png",
+      "sim_time_s": 2.2,
+      "sha256": "1541bd5c85a7ecc3cb96ac5e41acaebc02e5c3f2c48a1f8442ab234235e0addf",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C17_scene_3.png",
+      "sim_time_s": 3.2,
+      "sha256": "66ce9d71fcc85217bca197be15baa77b220e2c297d708001f70d9eeabd3edcf9",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C17_scene_final.png",
+      "sim_time_s": 5.6,
+      "sha256": "405932d1ae81eb5bf4fcf9d9ab506be5230479207d514f7da935e93738a68c9b",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    }
+  ],
+  "commissioning": {
+    "id": "C17",
+    "name": "Cartographer",
+    "valid": true,
+    "world_pose_samples": 102,
+    "wheel_odometry_samples": 101,
+    "imu_samples": 107,
+    "sensor_counts": {
+      "scan": 27,
+      "rgb": 16,
+      "depth": 16
+    },
+    "displacement_m": 0.5912057358100857,
+    "yaw_change_rad": 0.5525305209415579,
+    "c05_states": [],
+    "c05_synthetic_risk_stop_max_speed_m_s": null,
+    "contribution_algorithm_wired": false,
+    "physical_robot_trials": 0
+  },
+  "bag_messages": 4015,
+  "mcap_sha256": "aa727cebcdec95e933a36360e178fba935308d81517a574056c09601178f3b36",
+  "topics": {
+    "/model/c17/imu": 135,
+    "/model/c17/rgb": 21,
+    "/model/c17/scene_camera": 34,
+    "/model/c17/depth": 21,
+    "/model/c17/scan": 34,
+    "/model/c17/odometry": 129,
+    "/model/c17/ground_truth": 129,
+    "/model/c17/cmd_vel": 55
+  },
+  "duration_ns": 9381082711
+}

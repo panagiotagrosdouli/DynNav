@@ -80,9 +80,15 @@ jobs:
           print("Verified 12 C04 real-map routed results and exact minimax thresholds")
           PY
       - name: Upload scientific actual-map C04 evidence
+        id: upload_evidence
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: c04-real-office-geometric-returnability-and-minimax-threshold
           path: results/c04_real_office/
-          if-no-files-found: warn
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain complete evidence if artifact mirror fails
+        if: ${{ always() && steps.upload_evidence.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label c04-real-map results/c04_real_office

@@ -1,0 +1,15 @@
+{
+  "status": "native_node_replay_passed",
+  "node": "v22.16.0",
+  "platform": "Linux x86_64",
+  "source_commit": "e35b09bb4a789aff4fbddd86931c477d5ca2d638",
+  "blobs": {
+    "code/optimal_grid_planner.mjs": "45e7f6a0b729487b2a5ff20d83e04f5f1b458b99",
+    "tests/test_optimal_grid_planner.mjs": "7b86973c5011596cde36d99f270e37869bd1c722",
+    "results/oracle_free_exhaustive_2026-12-12.json": "8d997931c9b72d322098afdb2241dafbd399b883"
+  },
+  "command": "node tests/test_optimal_grid_planner.mjs > exhaustive.json",
+  "output_git_blob": "8d997931c9b72d322098afdb2241dafbd399b883",
+  "searches": 331776,
+  "scope": "Exact source files independently materialized in a native Linux container, Git blob hashes verified, output byte-identical to retained report. Not a clean full clone, no raw real-map source replay or complete CI."
+}
