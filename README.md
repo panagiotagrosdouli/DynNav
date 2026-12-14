@@ -31,6 +31,8 @@ The C01 ERGO learned tie-break planner is now merged through [PR #424](https://g
 
 The synthetic action test starts only the planner server; no motion controller or physical robot is involved. No runtime advantage is claimed. The previous Atlas 8/8 waypoint result is a separate bounded Gazebo experiment. Full navigation and actual hardware trials remain distinct gates.
 
+[Executed paired benchmark](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49342205127/artifacts/16783918277): 128 paired queries on two distinct grids (the archived static and dynamic TurtleBot3 rasters are identical), 1,536 timed searches; all BFS cost/path checks passed. Median learned-minus-Manhattan latency was +4.5185 µs on TurtleBot3 and +9.1795 µs on G1, with zero median expansion difference on both. No speed advantage is demonstrated.
+
 ## Real ROS 2 Jazzy / Gazebo / RViz2 experiments
 
 **Actual simulator desktop recordings, not generated animations or overhead motion clips.** Each recording is retained with its run, algorithm report and available ROS data. A video alone does not establish successful navigation.
@@ -39,7 +41,8 @@ The synthetic action test starts only the planner server; no motion controller o
 |---|---|---|
 | C03 — Belief-space A* on a live SLAM map | 30 expansions, cost 12.6; 0.552 m odometry displacement, 0.113 m final map error. Nav2 aborted (status 6, error 105); strict gate failed. | [Actual Gazebo + RViz2 MP4, GIF, ROS bag and mission JSON](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324/artifacts/16776837270) |
 | Shared TurtleBot3 baseline SLAM | Live map 112 × 102 cells, 0.05 m resolution; all readiness checks passed. Nav2 action succeeded, but displacement 0.264 m was below the required 0.30 m. | [Actual Gazebo + RViz2 MP4, GIF, map and navigation report](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49323193286/artifacts/16772723540) |
-| C01 / C04 / C07 native planner integration | New experiment workflow; no success or video claimed before reviewing the individual artifacts. | [Live experiment run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324) |
+| C01 — Atlas ERGO checkpoint / FollowPath | Cost 10, 11 expansions, 0.543135 m displacement, 0.118683 m map error; status 6, error 105, strict gate FAILED. | [Actual MP4, GIF, ROS bag, JSON](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324/artifacts/16786100679) |
+| C04 / C07 | Separate pilots failed strict gates; detailed artifact review pending. | [Live experiment run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324) |
 
 The shared TurtleBot3 integration platform is distinct from the 26 dedicated SDF robot models. [Live experiment method and scope](scripts/live_nav2/README.md) · [Actual workflow](.github/workflows/live-nav2-contributions.yml) · [Earlier lifecycle failures](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49322112535).
 

@@ -10,9 +10,15 @@ This snapshot distinguishes actual desktop recordings from the separate observer
 - All readiness checks passed. Actual odometry displacement 0.551864 m and final map error 0.113221 m.
 - Nav2 FollowPath returned status 6 and error 105. The strict gate failed. No physical trial or successful navigation is claimed.
 
+## C01 — executed, strict gate failed
+
+[Actual C01 Gazebo/RViz2 recording and ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324/artifacts/16786100679): exact Dijkstra cost 10, 11 expansions, 0.543135 m odometry displacement, 0.118683 m final map error. Nav2 FollowPath aborted (status 6, error 105; controller log: Failed to make progress). Strict gate FAILED. This is the earlier Python Atlas checkpoint/FollowPath integration, not the new C++ GlobalPlanner closed-loop gate.
+
+Original source `1fb9515956b53f15bf1ecc9cdc0b138f1c6ff687`. Downloaded archive SHA-256 verified against GitHub: `a62793100ef4261d837f4eb9165e7be0b596decdbf93340c55ebc1d59eeb1b53`. ROS bag: 11,611 messages, 24.884908217 s, including one native research path and 335 velocity messages. All readiness checks passed. Retained controller config: movement radius 0.5 m, allowance 10 s; xy goal tolerance 0.10 m. Current source already proposes a short-path progress checker (0.10 m / 20 s), not tested by this old revision. The independent final pose, displacement and action-success gate must remain intact.
+
 ## Other live pilots
 
-C01, C04 and C07 are tracked in [the same workflow run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). Do not claim completion until the corresponding artifact and gate have been reviewed.
+C04 and C07 are tracked in [the same workflow run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). Do not claim completion until the corresponding artifact and gate have been reviewed.
 
 ## Shared baseline
 

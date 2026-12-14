@@ -27,3 +27,9 @@ python contributions/01_learned_astar/experiments/native_map_benchmark.py --bina
 [CI workflow](../../../.github/workflows/c01-native-map-benchmark.yml).
 The results must be taken from a completed run; no latency advantage or
 physical execution is asserted by adding this protocol.
+
+## Executed result — 2026-12-14
+
+[Executed paired benchmark](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49342205127/artifacts/16783918277): 128 paired queries on two distinct grids (the archived static and dynamic TurtleBot3 rasters are identical), 1,536 timed searches; all BFS cost/path checks passed. Median learned-minus-Manhattan latency was +4.5185 µs on TurtleBot3 and +9.1795 µs on G1, with zero median expansion difference on both. No speed advantage is demonstrated.
+
+Source `a444757ff1180834e6de7a4cf84297bf56f62fe3`, run 49342205127, artifact 16783918277. Downloaded ZIP SHA-256 verified against GitHub: `e341858b208cbc6e7126d6f902bd971ce0daefc36489204321217751ef8ba7b5`. All 128 draws reachable. On TurtleBot3, learned expansions were lower/equal/higher on 5/53/6 queries; on G1, 5/55/4. Learned latency was lower on 11/64 and 3/64 respectively, comparing within-query medians. These are descriptive offline timings, not ROS end-to-end or cross-site generalization.

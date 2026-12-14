@@ -28,6 +28,8 @@
 
 Η δοκιμή Nav2 αφορά μόνο planning χωρίς ελεγκτή κίνησης. Δεν τεκμηριώνει φυσική πλοήγηση, υπεροχή χρόνου ή πιστοποίηση ασφάλειας. Το προηγούμενο αποτέλεσμα Atlas 8/8 waypoints αποτελεί ξεχωριστή δοκιμή Gazebo.
 
+[Εκτελεσμένο συγκριτικό benchmark](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49342205127/artifacts/16783918277): 128 ζευγαρωμένα ερωτήματα σε δύο διαφορετικά πλέγματα (οι δύο αποθηκευμένοι χάρτες TurtleBot3 είναι ίδιοι), 1.536 χρονομετρημένες αναζητήσεις, όλες με επιτυχή έλεγχο BFS. Διάμεση διαφορά χρόνου learned−Manhattan +4,5185 μs στο TurtleBot3 και +9,1795 μs στο G1, μηδενική διάμεση διαφορά επεκτάσεων. Δεν τεκμηριώνεται πλεονέκτημα χρόνου.
+
 ## Πραγματικές προσομοιώσεις ROS 2 Jazzy / Gazebo / RViz2
 
 **Καταγραφές της πραγματικής οθόνης του προσομοιωτή, όχι τεχνητά animation ή γενικά βίντεο κίνησης.** Κάθε καταγραφή συνοδεύεται από το αντίστοιχο run, αποτέλεσμα αλγορίθμου και διαθέσιμα ROS δεδομένα. Το βίντεο δεν αποτελεί από μόνο του απόδειξη επιτυχούς πλοήγησης.
@@ -36,7 +38,8 @@
 |---|---|---|
 | C03 — Belief-space A* σε ζωντανό SLAM | 30 επεκτάσεις, κόστος 12,6· μετατόπιση οδομετρίας 0,552 m, τελικό σφάλμα χάρτη 0,113 m. Το Nav2 επέστρεψε αποτυχία (status 6, error 105). | [Πραγματικό MP4 Gazebo + RViz2, GIF, ROS bag, JSON](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324/artifacts/16776837270) |
 | Κοινό TurtleBot3 baseline SLAM | Χάρτης 112 × 102 κελιών, ανάλυση 0,05 m· επιτυχής ετοιμότητα. Η ενέργεια Nav2 ολοκληρώθηκε, αλλά η μετατόπιση 0,264 m ήταν μικρότερη από το όριο 0,30 m. | [Πραγματικό MP4 Gazebo + RViz2, GIF, χάρτης, αναφορά](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49323193286/artifacts/16772723540) |
-| C01 / C04 / C07 | Νέο workflow αλγοριθμικών αποστολών· δεν δηλώνεται επιτυχία ή διαθέσιμο βίντεο πριν από έλεγχο των artifacts. | [Εκτέλεση πειραμάτων](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324) |
+| C01 — Atlas ERGO checkpoint / FollowPath | Κόστος 10, 11 επεκτάσεις, μετατόπιση 0,543135 m, σφάλμα 0,118683 m· status 6, error 105, FAIL. | [Πραγματικό MP4, GIF, ROS bag, JSON](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324/artifacts/16786100679) |
+| C04 / C07 | Αποτυχία strict gate, εκκρεμεί λεπτομερής έλεγχος. | [Εκτέλεση πειραμάτων](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324) |
 
 Η κοινή πλατφόρμα TurtleBot3 διαφέρει από τα 26 ξεχωριστά μοντέλα SDF του στόλου. [Μεθοδολογία live Nav2](scripts/live_nav2/README.md) · [Workflow](.github/workflows/live-nav2-contributions.yml) · [Προηγούμενες αποτυχίες lifecycle](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49322112535).
 
@@ -65,7 +68,7 @@ flowchart TD
 
 | ID / ρομπότ | Ερευνητικό αντικείμενο | README | Προηγούμενη δοκιμή | Live SLAM + Nav2 |
 |---|---|---|---|---|
-| C01 · Atlas | Μαθησιακός A* | [EN](contributions/01_learned_astar/README.md) · [GR](contributions/01_learned_astar/README_GR.md) | Περιορισμένο PASS | [Νέα δοκιμή](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324) |
+| C01 · Atlas | Μαθησιακός A* | [EN](contributions/01_learned_astar/README.md) · [GR](contributions/01_learned_astar/README_GR.md) | Περιορισμένο PASS | [Executed — FAIL](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324/artifacts/16786100679) |
 | C02 · Sigma | Βαθμονόμηση αβεβαιότητας | [EN](contributions/02_uncertainty_calibration/README.md) · [GR](contributions/02_uncertainty_calibration/README_GR.md) | Περιορισμένο PASS | Δεν έχει επικυρωθεί |
 | C03 · Aegis | Σχεδιασμός πεποίθησης και κινδύνου | [EN](contributions/03_belief_risk_planning/README.md) · [GR](contributions/03_belief_risk_planning/README_GR.md) | Περιορισμένο PASS | [Εκτελέστηκε — FAIL](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324/artifacts/16776837270) |
 | C04 · Odysseus | Μη αναστρεψιμότητα και επιστροφή | [EN](contributions/04_irreversibility_returnability/README.md) · [GR](contributions/04_irreversibility_returnability/README_GR.md) | Περιορισμένο PASS | [Νέα δοκιμή](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324) |

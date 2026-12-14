@@ -20,7 +20,7 @@ The synthetic action test starts only the planner server; no motion controller o
 
 ## Native paired archived-map benchmark
 
-[Protocol and reproduction](docs/NATIVE_PAIRED_MAP_BENCHMARK.md) — a separate production C++ search-core comparison on retained Gazebo rasters, with independent BFS, 64 paired queries per unique grid and six timing repetitions per method. Results pending; no performance claim.
+[Protocol and reproduction](docs/NATIVE_PAIRED_MAP_BENCHMARK.md) — a separate production C++ search-core comparison on retained Gazebo rasters, with independent BFS, 64 paired queries per unique grid and six timing repetitions per method. [Executed paired benchmark](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49342205127/artifacts/16783918277): 128 paired queries on two distinct grids (the archived static and dynamic TurtleBot3 rasters are identical), 1,536 timed searches; all BFS cost/path checks passed. Median learned-minus-Manhattan latency was +4.5185 µs on TurtleBot3 and +9.1795 µs on G1, with zero median expansion difference on both. No speed advantage is demonstrated.
 
 ## Cross-site neural training on authentic LiDAR
 
@@ -32,7 +32,7 @@ New executed [cross-site evidence](CROSS_SITE_NEURAL_EVIDENCE.md): 1,316 recorde
 
 ## Actual ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2 experiment
 
-[New C01 live experiment](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). Its outcome and actual recording have not yet been verified. This uses the shared TurtleBot3 platform, not the dedicated fleet SDF. [Method](../../scripts/live_nav2/README.md) · [Evidence](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).
+[Actual C01 Gazebo/RViz2 recording and ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324/artifacts/16786100679): exact Dijkstra cost 10, 11 expansions, 0.543135 m odometry displacement, 0.118683 m final map error. Nav2 FollowPath aborted (status 6, error 105; controller log: Failed to make progress). Strict gate FAILED. This is the earlier Python Atlas checkpoint/FollowPath integration, not the new C++ GlobalPlanner closed-loop gate. This uses the shared TurtleBot3 platform, not the dedicated fleet SDF. [Method](../../scripts/live_nav2/README.md) · [Evidence](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).
 
 
 ## Recorded Gazebo motion · C01
