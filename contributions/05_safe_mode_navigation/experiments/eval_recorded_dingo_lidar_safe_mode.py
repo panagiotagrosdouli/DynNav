@@ -10,19 +10,10 @@ This experiment must never be described as a real physical C05 trial.
 from __future__ import annotations
 import argparse,csv,hashlib,json,math,sys
 from pathlib import Path
-import numpy as np
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"code"))
 from safe_mode_controller import SafeModeController,summarize_outputs
-
-def proximity_proxy(ranges,range_min,range_max):
-    valid=np.asarray(ranges,dtype=float)
-    valid=valid[np.isfinite(valid) & (valid>=range_min) & (valid<=range_max)]
-    if not len(valid):
-        return 1.0,None
-    q10=float(np.quantile(valid,.1))
-    risk=float(np.clip((2.-q10)/1.5,0.,1.))
-    return risk,q10
+from lidar_proximity import proximity_proxy
 
 def evaluate(path,max_scans=500,stride=10):
     from rosbags.highlevel import AnyReader

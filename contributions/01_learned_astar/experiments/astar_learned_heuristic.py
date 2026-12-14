@@ -104,7 +104,11 @@ def reconstruct_path(parent: dict[Node, Node | None], goal: Node) -> list[Node]:
 
 
 def astar_search(grid: Grid, start: Node, goal: Node, heuristic: Heuristic) -> tuple[PathLike, int]:
-    """Generic A* search for a 4-neighbour, unit-cost grid."""
+    """A* with reopening for admissible but potentially inconsistent heuristics.
+
+    Expansions count actual pops, including reopened nodes. A raw non-admissible
+    neural heuristic still has no optimality guarantee.
+    """
     if not is_free(grid, start):
         raise ValueError(f"Start node {start} is outside the grid or blocked.")
     if not is_free(grid, goal):
@@ -120,7 +124,7 @@ def astar_search(grid: Grid, start: Node, goal: Node, heuristic: Heuristic) -> t
 
     while open_pq:
         _, g_curr, curr = heapq.heappop(open_pq)
-        if curr in closed:
+        if curr in closed or g_curr != g_score[curr]:
             continue
         closed.add(curr)
         expansions += 1
@@ -138,6 +142,7 @@ def astar_search(grid: Grid, start: Node, goal: Node, heuristic: Heuristic) -> t
             if tentative_g < g_score.get(neigh, float("inf")):
                 g_score[neigh] = tentative_g
                 parent[neigh] = curr
+                closed.discard(neigh)  # a better g requires re-expansion
                 h_val = heuristic(neigh, goal, grid)
                 heapq.heappush(open_pq, (tentative_g + h_val, tentative_g, neigh))
 

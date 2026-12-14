@@ -69,3 +69,25 @@ def test_map_end_to_end_baseline(tmp_path):
     assert all(row["suboptimal_task_count"] == 0 for row in report["methods"].values())
     assert (tmp_path / "results" / "trials.csv").is_file()
     assert (tmp_path / "results" / "summary.json").is_file()
+
+
+def test_admissible_inconsistent_heuristic_reopens_nodes():
+    # Deterministic counterexample: the previous closed-list search returned
+    # a 16-step path, while Dijkstra finds 14. All h values are 0 or Manhattan.
+    grid = np.zeros((7, 7), dtype=np.uint8)
+    for x, y in [(0, 2), (0, 3), (1, 2), (1, 5), (2, 1), (3, 1),
+                 (3, 4), (4, 3), (5, 5), (6, 5)]:
+        grid[y, x] = 1
+    zero = {(0, 0), (0, 1), (0, 6), (1, 0), (1, 3), (1, 4),
+            (2, 4), (2, 5), (2, 6), (3, 0), (3, 3), (3, 5),
+            (4, 1), (4, 2), (4, 4), (4, 6), (5, 0), (5, 1),
+            (5, 4), (6, 2), (6, 3), (6, 4), (6, 6)}
+    start, goal = (0, 0), (6, 6)
+
+    def inconsistent(node, target, _grid):
+        return 0.0 if node in zero else abs(node[0] - target[0]) + abs(node[1] - target[1])
+
+    optimal, _ = module.astar_search(grid, start, goal, lambda *_: 0.0)
+    actual, _ = module.astar_search(grid, start, goal, inconsistent)
+    assert module.validate_path(grid, actual, start, goal)
+    assert len(optimal) - 1 == len(actual) - 1 == 14

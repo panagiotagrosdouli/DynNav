@@ -245,8 +245,9 @@ class NavigationSCM:
         n_samples: int = 200,
     ) -> list[tuple[str, float]]:
         """
-        Rank all upstream nodes by their counterfactual contribution to
-        the observed outcome (Shapley-inspired ablation).
+        Rank candidate nodes by absolute mean paired zero-intervention effect.
+        This legacy ranking is not a Shapley value or causal identification;
+        for domain-specific neutral repairs see eval_paired_counterfactuals.py.
         """
         if n_samples < 1:
             raise ValueError("C14 needs >=1 paired noise realization")

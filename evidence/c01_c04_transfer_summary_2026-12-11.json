@@ -1,0 +1,375 @@
+{
+  "protocol_commit": "ff2c985a8bf90f5040fccea958aa51431b3867ad",
+  "classification": "post-hoc cross-site transfer, C02-inspired occupancy calibration only, not independent confirmatory evidence",
+  "source_ref": "5a09426d33afbf64db3a18c85d98af24d18ae11c",
+  "mirror": "YoloPopo/SLAM-Scan-Matching",
+  "network_blob": "3848fddbbce56903a5899346b9ba36ad817c5e26",
+  "calibration_blob": "3152130e05f640b3ad6f584e3beb78c380e0222c",
+  "sites": [
+    {
+      "site": "Intel Research Lab",
+      "path": "DataSet/intel.json",
+      "sha": "3017aff0d227860e611cff1370e3d43d3d2488be",
+      "bytes": 3738613,
+      "calibration_source_site": "MIT CSAIL",
+      "scans": 910,
+      "scan_counts": [
+        455,
+        0,
+        455
+      ],
+      "beams": [
+        40950,
+        0,
+        40950
+      ],
+      "prior_free": 6666,
+      "calibration": {
+        "n": 1624,
+        "occupied": 91,
+        "bins": [
+          {
+            "n": 1152,
+            "occupied": 69,
+            "fitted": 0.059867302631718224
+          },
+          {
+            "n": 472,
+            "occupied": 22,
+            "fitted": 0.046817024186839376
+          },
+          {
+            "n": 0,
+            "occupied": 0,
+            "fitted": 0.056580565805658053
+          },
+          {
+            "n": 0,
+            "occupied": 0,
+            "fitted": 0.056580565805658053
+          },
+          {
+            "n": 0,
+            "occupied": 0,
+            "fitted": 0.056580565805658053
+          }
+        ],
+        "prevalence": 0.056580565805658053,
+        "test_n": 1921,
+        "test_occupied": 88,
+        "test_unknown": 4745,
+        "brier_raw": 0.054129483625991084,
+        "brier_constant": 0.04382698271642522,
+        "brier_calibrated": 0.04404694564094195
+      },
+      "query_count": 90,
+      "connected": 90,
+      "common_free_eligible": 12,
+      "summary": {
+        "manhattan": {
+          "mean_steps": 47.644444444444446,
+          "mean_peak_I": 0.21928220322915515,
+          "mean_raw_cvar": 0.2745470945964721,
+          "mean_cal_cvar": 0.05986730263171822,
+          "paths_observed_occupied": 36,
+          "paths_with_known_cells": 72,
+          "mean_known_fraction": 0.3570646154845008,
+          "mean_unknown_fraction": 0.6429353845154993,
+          "all_common_free": 0,
+          "mean_selected_expansions": 93.32222222222222,
+          "mean_total_search_expansions": 93.32222222222222,
+          "more_occupied_than_manhattan": 0,
+          "less_occupied_than_manhattan": 0
+        },
+        "neural_tie": {
+          "mean_steps": 47.644444444444446,
+          "mean_peak_I": 0.19036550367927735,
+          "mean_raw_cvar": 0.2595339147811712,
+          "mean_cal_cvar": 0.05986730263171822,
+          "paths_observed_occupied": 32,
+          "paths_with_known_cells": 73,
+          "mean_known_fraction": 0.3655827048060204,
+          "mean_unknown_fraction": 0.6344172951939796,
+          "all_common_free": 0,
+          "mean_selected_expansions": 110.58888888888889,
+          "mean_total_search_expansions": 110.58888888888889,
+          "more_occupied_than_manhattan": 14,
+          "less_occupied_than_manhattan": 19
+        },
+        "raw_cvar": {
+          "mean_steps": 47.644444444444446,
+          "mean_peak_I": 0.17083461937466848,
+          "mean_raw_cvar": 0.2084405487504066,
+          "mean_cal_cvar": 0.05986730263171822,
+          "paths_observed_occupied": 34,
+          "paths_with_known_cells": 74,
+          "mean_known_fraction": 0.3533872366589859,
+          "mean_unknown_fraction": 0.6466127633410144,
+          "all_common_free": 0,
+          "mean_selected_expansions": 441.06666666666666,
+          "mean_total_search_expansions": 5455.155555555555,
+          "more_occupied_than_manhattan": 10,
+          "less_occupied_than_manhattan": 19
+        },
+        "cal_cvar": {
+          "mean_steps": 47.644444444444446,
+          "mean_peak_I": 0.20893656298271174,
+          "mean_raw_cvar": 0.27339308190221245,
+          "mean_cal_cvar": 0.05986730263171822,
+          "paths_observed_occupied": 43,
+          "paths_with_known_cells": 72,
+          "mean_known_fraction": 0.3415818333202064,
+          "mean_unknown_fraction": 0.6584181666797934,
+          "all_common_free": 0,
+          "mean_selected_expansions": 147.25555555555556,
+          "mean_total_search_expansions": 5024.955555555555,
+          "more_occupied_than_manhattan": 14,
+          "less_occupied_than_manhattan": 5
+        },
+        "minimax": {
+          "mean_steps": 54.31111111111111,
+          "mean_peak_I": 0.13162380750100955,
+          "mean_raw_cvar": 0.24054942282911923,
+          "mean_cal_cvar": 0.05986730263171822,
+          "paths_observed_occupied": 36,
+          "paths_with_known_cells": 74,
+          "mean_known_fraction": 0.34932511178050824,
+          "mean_unknown_fraction": 0.6506748882194916,
+          "all_common_free": 1,
+          "mean_selected_expansions": 519.5555555555555,
+          "mean_total_search_expansions": 519.5555555555555,
+          "more_occupied_than_manhattan": 8,
+          "less_occupied_than_manhattan": 15
+        },
+        "combined": {
+          "mean_steps": 54.31111111111111,
+          "mean_peak_I": 0.13162380750100955,
+          "mean_raw_cvar": 0.2410362016597563,
+          "mean_cal_cvar": 0.05986730263171822,
+          "paths_observed_occupied": 38,
+          "paths_with_known_cells": 74,
+          "mean_known_fraction": 0.340237219871617,
+          "mean_unknown_fraction": 0.659762780128383,
+          "all_common_free": 1,
+          "mean_selected_expansions": 545.4888888888889,
+          "mean_total_search_expansions": 6731.855555555556,
+          "more_occupied_than_manhattan": 13,
+          "less_occupied_than_manhattan": 15
+        },
+        "combined_no_calibration": {
+          "mean_steps": 54.31111111111111,
+          "mean_peak_I": 0.13162380750100955,
+          "mean_raw_cvar": 0.18687678483404443,
+          "mean_cal_cvar": 0.05986730263171822,
+          "paths_observed_occupied": 33,
+          "paths_with_known_cells": 76,
+          "mean_known_fraction": 0.3457285237107754,
+          "mean_unknown_fraction": 0.6542714762892246,
+          "all_common_free": 0,
+          "mean_selected_expansions": 700.5,
+          "mean_total_search_expansions": 6926.322222222222,
+          "more_occupied_than_manhattan": 12,
+          "less_occupied_than_manhattan": 20
+        },
+        "combined_no_neural": {
+          "mean_steps": 54.31111111111111,
+          "mean_peak_I": 0.13162380750100955,
+          "mean_raw_cvar": 0.24530534190221462,
+          "mean_cal_cvar": 0.05986730263171822,
+          "paths_observed_occupied": 39,
+          "paths_with_known_cells": 74,
+          "mean_known_fraction": 0.3422895723804826,
+          "mean_unknown_fraction": 0.6577104276195173,
+          "all_common_free": 1,
+          "mean_selected_expansions": 559.2444444444444,
+          "mean_total_search_expansions": 3364.733333333333,
+          "more_occupied_than_manhattan": 12,
+          "less_occupied_than_manhattan": 16
+        }
+      }
+    },
+    {
+      "site": "MIT CSAIL",
+      "path": "DataSet/csail.json",
+      "sha": "70e4652a40b1f28e9f2f221b98655bdeafefc587",
+      "bytes": 3293303,
+      "calibration_source_site": "Intel Research Lab",
+      "scans": 406,
+      "scan_counts": [
+        203,
+        0,
+        203
+      ],
+      "beams": [
+        36743,
+        0,
+        36743
+      ],
+      "prior_free": 9786,
+      "calibration": {
+        "n": 1921,
+        "occupied": 88,
+        "bins": [
+          {
+            "n": 1512,
+            "occupied": 56,
+            "fitted": 0.037097778260670504
+          },
+          {
+            "n": 409,
+            "occupied": 32,
+            "fitted": 0.07747689382515635
+          },
+          {
+            "n": 0,
+            "occupied": 0,
+            "fitted": 0.04628185127405096
+          },
+          {
+            "n": 0,
+            "occupied": 0,
+            "fitted": 0.04628185127405096
+          },
+          {
+            "n": 0,
+            "occupied": 0,
+            "fitted": 0.04628185127405096
+          }
+        ],
+        "prevalence": 0.04628185127405096,
+        "test_n": 1644,
+        "test_occupied": 95,
+        "test_unknown": 8142,
+        "brier_raw": 0.06896926881318069,
+        "brier_constant": 0.05457902207969425,
+        "brier_calibrated": 0.05495388776314735
+      },
+      "query_count": 90,
+      "connected": 90,
+      "common_free_eligible": 0,
+      "summary": {
+        "manhattan": {
+          "mean_steps": 203.3111111111111,
+          "mean_peak_I": 0.42090841554859354,
+          "mean_raw_cvar": 0.3069155451592666,
+          "mean_cal_cvar": 0.07657958014594544,
+          "paths_observed_occupied": 56,
+          "paths_with_known_cells": 70,
+          "mean_known_fraction": 0.27037467793835296,
+          "mean_unknown_fraction": 0.7296253220616472,
+          "all_common_free": 0,
+          "mean_selected_expansions": 2732.5666666666666,
+          "mean_total_search_expansions": 2732.5666666666666,
+          "more_occupied_than_manhattan": 0,
+          "less_occupied_than_manhattan": 0
+        },
+        "neural_tie": {
+          "mean_steps": 203.3111111111111,
+          "mean_peak_I": 0.38689528500155396,
+          "mean_raw_cvar": 0.2854955927467648,
+          "mean_cal_cvar": 0.07638851840587634,
+          "paths_observed_occupied": 55,
+          "paths_with_known_cells": 71,
+          "mean_known_fraction": 0.2729635752790065,
+          "mean_unknown_fraction": 0.7270364247209936,
+          "all_common_free": 0,
+          "mean_selected_expansions": 2725.822222222222,
+          "mean_total_search_expansions": 2725.822222222222,
+          "more_occupied_than_manhattan": 11,
+          "less_occupied_than_manhattan": 5
+        },
+        "raw_cvar": {
+          "mean_steps": 203.3111111111111,
+          "mean_peak_I": 0.37155755221805775,
+          "mean_raw_cvar": 0.1909703291176173,
+          "mean_cal_cvar": 0.05478047092525746,
+          "paths_observed_occupied": 62,
+          "paths_with_known_cells": 74,
+          "mean_known_fraction": 0.2779943799087343,
+          "mean_unknown_fraction": 0.7220056200912656,
+          "all_common_free": 0,
+          "mean_selected_expansions": 3179.711111111111,
+          "mean_total_search_expansions": 29430.855555555554,
+          "more_occupied_than_manhattan": 56,
+          "less_occupied_than_manhattan": 0
+        },
+        "cal_cvar": {
+          "mean_steps": 203.3111111111111,
+          "mean_peak_I": 0.37201283448517675,
+          "mean_raw_cvar": 0.19849677981712788,
+          "mean_cal_cvar": 0.05448115558006616,
+          "paths_observed_occupied": 59,
+          "paths_with_known_cells": 73,
+          "mean_known_fraction": 0.2742928248771029,
+          "mean_unknown_fraction": 0.7257071751228972,
+          "all_common_free": 0,
+          "mean_selected_expansions": 3014.711111111111,
+          "mean_total_search_expansions": 27644.433333333334,
+          "more_occupied_than_manhattan": 48,
+          "less_occupied_than_manhattan": 5
+        },
+        "minimax": {
+          "mean_steps": 205.88888888888889,
+          "mean_peak_I": 0.3308163755487914,
+          "mean_raw_cvar": 0.2775327355584653,
+          "mean_cal_cvar": 0.07427895181239581,
+          "paths_observed_occupied": 56,
+          "paths_with_known_cells": 70,
+          "mean_known_fraction": 0.2711607559450469,
+          "mean_unknown_fraction": 0.728839244054953,
+          "all_common_free": 0,
+          "mean_selected_expansions": 2691.866666666667,
+          "mean_total_search_expansions": 2691.866666666667,
+          "more_occupied_than_manhattan": 5,
+          "less_occupied_than_manhattan": 0
+        },
+        "combined": {
+          "mean_steps": 205.88888888888889,
+          "mean_peak_I": 0.3308163755487914,
+          "mean_raw_cvar": 0.19380739610503583,
+          "mean_cal_cvar": 0.05347491631544939,
+          "paths_observed_occupied": 59,
+          "paths_with_known_cells": 72,
+          "mean_known_fraction": 0.2744158388913785,
+          "mean_unknown_fraction": 0.7255841611086212,
+          "all_common_free": 0,
+          "mean_selected_expansions": 2931.0333333333333,
+          "mean_total_search_expansions": 24207.344444444443,
+          "more_occupied_than_manhattan": 48,
+          "less_occupied_than_manhattan": 5
+        },
+        "combined_no_calibration": {
+          "mean_steps": 205.88888888888889,
+          "mean_peak_I": 0.3308163755487914,
+          "mean_raw_cvar": 0.18600276288425321,
+          "mean_cal_cvar": 0.053726608930498396,
+          "paths_observed_occupied": 58,
+          "paths_with_known_cells": 73,
+          "mean_known_fraction": 0.27831358151902325,
+          "mean_unknown_fraction": 0.7216864184809768,
+          "all_common_free": 0,
+          "mean_selected_expansions": 3072.1111111111113,
+          "mean_total_search_expansions": 25761.81111111111,
+          "more_occupied_than_manhattan": 54,
+          "less_occupied_than_manhattan": 2
+        },
+        "combined_no_neural": {
+          "mean_steps": 205.88888888888889,
+          "mean_peak_I": 0.3308163755487914,
+          "mean_raw_cvar": 0.19342050148792683,
+          "mean_cal_cvar": 0.05347491631544939,
+          "paths_observed_occupied": 56,
+          "paths_with_known_cells": 73,
+          "mean_known_fraction": 0.27710145282627835,
+          "mean_unknown_fraction": 0.7228985471737218,
+          "all_common_free": 0,
+          "mean_selected_expansions": 2931.722222222222,
+          "mean_total_search_expansions": 12106.755555555555,
+          "more_occupied_than_manhattan": 45,
+          "less_occupied_than_manhattan": 0
+        }
+      }
+    }
+  ],
+  "physical_robot_trials": 0
+}

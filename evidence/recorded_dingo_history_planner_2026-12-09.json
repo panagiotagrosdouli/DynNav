@@ -1,0 +1,1723 @@
+{
+  "source": "Actual GitHub Actions job log JSON (artifact upload unavailable)",
+  "run_id": 48394879719,
+  "job_id": 148628432997,
+  "source_commit": "6817facf697670a735e461be16a50bb89d497690",
+  "focused_tests_passed": 39,
+  "artifact_upload": "failed: GitHub Actions artifact storage quota",
+  "report": {
+    "closed_loop_execution": false,
+    "evidence_class": "recorded_map_synthetic_future_closure_mechanism_experiment",
+    "ground_truth_map_validated": false,
+    "hard_return_floor": 0.9,
+    "hazard_probability_calibrated": false,
+    "mapping_protocol": "previous_post_outcome_200ms_tf_bag_window",
+    "mapping_scan_counts": {
+      "mapped": 119,
+      "rejected_pose": 1,
+      "selected": 120
+    },
+    "observed_action_triggered_hazards": 0,
+    "physical_robot_trials": 0,
+    "point_robot_only": true,
+    "queries": [
+      {
+        "baseline_minimum_modeled_return": 1,
+        "baseline_profile": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "baseline_steps": 32,
+        "connected_free_cells": 1807,
+        "crop_origin_cell": [
+          58,
+          71
+        ],
+        "crop_shape": [
+          107,
+          68
+        ],
+        "current_scan_index": 400,
+        "goal_cell": [
+          85,
+          104
+        ],
+        "hard": {
+          "activated_closures": 1,
+          "final_modeled_return": 1,
+          "minimum_modeled_return": 1,
+          "nodes_expanded": 221,
+          "path": [
+            [
+              96,
+              125
+            ],
+            [
+              95,
+              125
+            ],
+            [
+              94,
+              125
+            ],
+            [
+              93,
+              125
+            ],
+            [
+              92,
+              125
+            ],
+            [
+              91,
+              125
+            ],
+            [
+              90,
+              125
+            ],
+            [
+              89,
+              125
+            ],
+            [
+              88,
+              125
+            ],
+            [
+              87,
+              125
+            ],
+            [
+              87,
+              124
+            ],
+            [
+              87,
+              123
+            ],
+            [
+              87,
+              122
+            ],
+            [
+              87,
+              121
+            ],
+            [
+              87,
+              120
+            ],
+            [
+              87,
+              119
+            ],
+            [
+              86,
+              119
+            ],
+            [
+              86,
+              118
+            ],
+            [
+              86,
+              117
+            ],
+            [
+              85,
+              117
+            ],
+            [
+              85,
+              116
+            ],
+            [
+              85,
+              115
+            ],
+            [
+              85,
+              114
+            ],
+            [
+              85,
+              113
+            ],
+            [
+              85,
+              112
+            ],
+            [
+              85,
+              111
+            ],
+            [
+              85,
+              110
+            ],
+            [
+              85,
+              109
+            ],
+            [
+              85,
+              108
+            ],
+            [
+              85,
+              107
+            ],
+            [
+              85,
+              106
+            ],
+            [
+              85,
+              105
+            ],
+            [
+              85,
+              104
+            ]
+          ],
+          "profile": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "steps": 32,
+          "success": true
+        },
+        "independent_reference_hard_steps": 32,
+        "independent_reference_soft_cost": 32,
+        "past_scan_index": 200,
+        "safe_anchor_cell": [
+          96,
+          125
+        ],
+        "soft": {
+          "activated_closures": 1,
+          "final_modeled_return": 1,
+          "minimum_modeled_return": 1,
+          "nodes_expanded": 221,
+          "path": [
+            [
+              96,
+              125
+            ],
+            [
+              95,
+              125
+            ],
+            [
+              94,
+              125
+            ],
+            [
+              93,
+              125
+            ],
+            [
+              92,
+              125
+            ],
+            [
+              91,
+              125
+            ],
+            [
+              90,
+              125
+            ],
+            [
+              89,
+              125
+            ],
+            [
+              88,
+              125
+            ],
+            [
+              87,
+              125
+            ],
+            [
+              87,
+              124
+            ],
+            [
+              87,
+              123
+            ],
+            [
+              87,
+              122
+            ],
+            [
+              87,
+              121
+            ],
+            [
+              87,
+              120
+            ],
+            [
+              87,
+              119
+            ],
+            [
+              86,
+              119
+            ],
+            [
+              86,
+              118
+            ],
+            [
+              86,
+              117
+            ],
+            [
+              85,
+              117
+            ],
+            [
+              85,
+              116
+            ],
+            [
+              85,
+              115
+            ],
+            [
+              85,
+              114
+            ],
+            [
+              85,
+              113
+            ],
+            [
+              85,
+              112
+            ],
+            [
+              85,
+              111
+            ],
+            [
+              85,
+              110
+            ],
+            [
+              85,
+              109
+            ],
+            [
+              85,
+              108
+            ],
+            [
+              85,
+              107
+            ],
+            [
+              85,
+              106
+            ],
+            [
+              85,
+              105
+            ],
+            [
+              85,
+              104
+            ]
+          ],
+          "profile": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "steps": 32,
+          "success": true
+        },
+        "status": "compared",
+        "synthetic_closure_cell": [
+          86,
+          119
+        ],
+        "synthetic_closure_probability": 0.5,
+        "synthetic_trigger": [
+          [
+            86,
+            119
+          ],
+          [
+            86,
+            118
+          ]
+        ],
+        "zero_hazard_control_steps": 32
+      },
+      {
+        "baseline_minimum_modeled_return": 1,
+        "baseline_profile": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "baseline_steps": 21,
+        "connected_free_cells": 2627,
+        "crop_origin_cell": [
+          58,
+          71
+        ],
+        "crop_shape": [
+          112,
+          85
+        ],
+        "current_scan_index": 800,
+        "goal_cell": [
+          110,
+          147
+        ],
+        "hard": {
+          "activated_closures": 1,
+          "final_modeled_return": 1,
+          "minimum_modeled_return": 1,
+          "nodes_expanded": 83,
+          "path": [
+            [
+              125,
+              141
+            ],
+            [
+              124,
+              141
+            ],
+            [
+              123,
+              141
+            ],
+            [
+              122,
+              141
+            ],
+            [
+              121,
+              141
+            ],
+            [
+              120,
+              141
+            ],
+            [
+              119,
+              141
+            ],
+            [
+              118,
+              141
+            ],
+            [
+              117,
+              141
+            ],
+            [
+              117,
+              142
+            ],
+            [
+              117,
+              143
+            ],
+            [
+              117,
+              144
+            ],
+            [
+              117,
+              145
+            ],
+            [
+              117,
+              146
+            ],
+            [
+              117,
+              147
+            ],
+            [
+              116,
+              147
+            ],
+            [
+              115,
+              147
+            ],
+            [
+              114,
+              147
+            ],
+            [
+              113,
+              147
+            ],
+            [
+              112,
+              147
+            ],
+            [
+              111,
+              147
+            ],
+            [
+              110,
+              147
+            ]
+          ],
+          "profile": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "steps": 21,
+          "success": true
+        },
+        "independent_reference_hard_steps": 21,
+        "independent_reference_soft_cost": 21,
+        "past_scan_index": 600,
+        "safe_anchor_cell": [
+          125,
+          141
+        ],
+        "soft": {
+          "activated_closures": 1,
+          "final_modeled_return": 1,
+          "minimum_modeled_return": 1,
+          "nodes_expanded": 83,
+          "path": [
+            [
+              125,
+              141
+            ],
+            [
+              124,
+              141
+            ],
+            [
+              123,
+              141
+            ],
+            [
+              122,
+              141
+            ],
+            [
+              121,
+              141
+            ],
+            [
+              120,
+              141
+            ],
+            [
+              119,
+              141
+            ],
+            [
+              118,
+              141
+            ],
+            [
+              117,
+              141
+            ],
+            [
+              117,
+              142
+            ],
+            [
+              117,
+              143
+            ],
+            [
+              117,
+              144
+            ],
+            [
+              117,
+              145
+            ],
+            [
+              117,
+              146
+            ],
+            [
+              117,
+              147
+            ],
+            [
+              116,
+              147
+            ],
+            [
+              115,
+              147
+            ],
+            [
+              114,
+              147
+            ],
+            [
+              113,
+              147
+            ],
+            [
+              112,
+              147
+            ],
+            [
+              111,
+              147
+            ],
+            [
+              110,
+              147
+            ]
+          ],
+          "profile": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "steps": 21,
+          "success": true
+        },
+        "status": "compared",
+        "synthetic_closure_cell": [
+          117,
+          144
+        ],
+        "synthetic_closure_probability": 0.5,
+        "synthetic_trigger": [
+          [
+            117,
+            144
+          ],
+          [
+            117,
+            145
+          ]
+        ],
+        "zero_hazard_control_steps": 21
+      },
+      {
+        "baseline_minimum_modeled_return": 1,
+        "baseline_profile": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "baseline_steps": 32,
+        "connected_free_cells": 2784,
+        "crop_origin_cell": [
+          57,
+          69
+        ],
+        "crop_shape": [
+          114,
+          86
+        ],
+        "current_scan_index": 1200,
+        "goal_cell": [
+          136,
+          136
+        ],
+        "hard": {
+          "activated_closures": 1,
+          "final_modeled_return": 1,
+          "minimum_modeled_return": 1,
+          "nodes_expanded": 250,
+          "path": [
+            [
+              117,
+              149
+            ],
+            [
+              118,
+              149
+            ],
+            [
+              119,
+              149
+            ],
+            [
+              119,
+              148
+            ],
+            [
+              120,
+              148
+            ],
+            [
+              121,
+              148
+            ],
+            [
+              121,
+              147
+            ],
+            [
+              122,
+              147
+            ],
+            [
+              123,
+              147
+            ],
+            [
+              124,
+              147
+            ],
+            [
+              125,
+              147
+            ],
+            [
+              125,
+              146
+            ],
+            [
+              126,
+              146
+            ],
+            [
+              127,
+              146
+            ],
+            [
+              127,
+              145
+            ],
+            [
+              128,
+              145
+            ],
+            [
+              128,
+              144
+            ],
+            [
+              129,
+              144
+            ],
+            [
+              130,
+              144
+            ],
+            [
+              130,
+              143
+            ],
+            [
+              130,
+              142
+            ],
+            [
+              131,
+              142
+            ],
+            [
+              132,
+              142
+            ],
+            [
+              133,
+              142
+            ],
+            [
+              133,
+              141
+            ],
+            [
+              133,
+              140
+            ],
+            [
+              134,
+              140
+            ],
+            [
+              135,
+              140
+            ],
+            [
+              136,
+              140
+            ],
+            [
+              136,
+              139
+            ],
+            [
+              136,
+              138
+            ],
+            [
+              136,
+              137
+            ],
+            [
+              136,
+              136
+            ]
+          ],
+          "profile": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "steps": 32,
+          "success": true
+        },
+        "independent_reference_hard_steps": 32,
+        "independent_reference_soft_cost": 32,
+        "past_scan_index": 1000,
+        "safe_anchor_cell": [
+          117,
+          149
+        ],
+        "soft": {
+          "activated_closures": 1,
+          "final_modeled_return": 1,
+          "minimum_modeled_return": 1,
+          "nodes_expanded": 250,
+          "path": [
+            [
+              117,
+              149
+            ],
+            [
+              118,
+              149
+            ],
+            [
+              119,
+              149
+            ],
+            [
+              119,
+              148
+            ],
+            [
+              120,
+              148
+            ],
+            [
+              121,
+              148
+            ],
+            [
+              121,
+              147
+            ],
+            [
+              122,
+              147
+            ],
+            [
+              123,
+              147
+            ],
+            [
+              124,
+              147
+            ],
+            [
+              125,
+              147
+            ],
+            [
+              125,
+              146
+            ],
+            [
+              126,
+              146
+            ],
+            [
+              127,
+              146
+            ],
+            [
+              127,
+              145
+            ],
+            [
+              128,
+              145
+            ],
+            [
+              128,
+              144
+            ],
+            [
+              129,
+              144
+            ],
+            [
+              130,
+              144
+            ],
+            [
+              130,
+              143
+            ],
+            [
+              130,
+              142
+            ],
+            [
+              131,
+              142
+            ],
+            [
+              132,
+              142
+            ],
+            [
+              133,
+              142
+            ],
+            [
+              133,
+              141
+            ],
+            [
+              133,
+              140
+            ],
+            [
+              134,
+              140
+            ],
+            [
+              135,
+              140
+            ],
+            [
+              136,
+              140
+            ],
+            [
+              136,
+              139
+            ],
+            [
+              136,
+              138
+            ],
+            [
+              136,
+              137
+            ],
+            [
+              136,
+              136
+            ]
+          ],
+          "profile": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "steps": 32,
+          "success": true
+        },
+        "status": "compared",
+        "synthetic_closure_cell": [
+          128,
+          144
+        ],
+        "synthetic_closure_probability": 0.5,
+        "synthetic_trigger": [
+          [
+            128,
+            144
+          ],
+          [
+            129,
+            144
+          ]
+        ],
+        "zero_hazard_control_steps": 32
+      },
+      {
+        "baseline_minimum_modeled_return": 1,
+        "baseline_profile": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "baseline_steps": 31,
+        "connected_free_cells": 3154,
+        "crop_origin_cell": [
+          42,
+          52
+        ],
+        "crop_shape": [
+          131,
+          101
+        ],
+        "current_scan_index": 1600,
+        "goal_cell": [
+          101,
+          137
+        ],
+        "hard": {
+          "activated_closures": 1,
+          "final_modeled_return": 1,
+          "minimum_modeled_return": 1,
+          "nodes_expanded": 216,
+          "path": [
+            [
+              89,
+              118
+            ],
+            [
+              90,
+              118
+            ],
+            [
+              91,
+              118
+            ],
+            [
+              92,
+              118
+            ],
+            [
+              93,
+              118
+            ],
+            [
+              94,
+              118
+            ],
+            [
+              94,
+              119
+            ],
+            [
+              95,
+              119
+            ],
+            [
+              95,
+              120
+            ],
+            [
+              96,
+              120
+            ],
+            [
+              96,
+              121
+            ],
+            [
+              96,
+              122
+            ],
+            [
+              97,
+              122
+            ],
+            [
+              97,
+              123
+            ],
+            [
+              98,
+              123
+            ],
+            [
+              98,
+              124
+            ],
+            [
+              98,
+              125
+            ],
+            [
+              99,
+              125
+            ],
+            [
+              99,
+              126
+            ],
+            [
+              100,
+              126
+            ],
+            [
+              100,
+              127
+            ],
+            [
+              100,
+              128
+            ],
+            [
+              101,
+              128
+            ],
+            [
+              101,
+              129
+            ],
+            [
+              101,
+              130
+            ],
+            [
+              101,
+              131
+            ],
+            [
+              101,
+              132
+            ],
+            [
+              101,
+              133
+            ],
+            [
+              101,
+              134
+            ],
+            [
+              101,
+              135
+            ],
+            [
+              101,
+              136
+            ],
+            [
+              101,
+              137
+            ]
+          ],
+          "profile": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "steps": 31,
+          "success": true
+        },
+        "independent_reference_hard_steps": 31,
+        "independent_reference_soft_cost": 31,
+        "past_scan_index": 1400,
+        "safe_anchor_cell": [
+          89,
+          118
+        ],
+        "soft": {
+          "activated_closures": 1,
+          "final_modeled_return": 1,
+          "minimum_modeled_return": 1,
+          "nodes_expanded": 216,
+          "path": [
+            [
+              89,
+              118
+            ],
+            [
+              90,
+              118
+            ],
+            [
+              91,
+              118
+            ],
+            [
+              92,
+              118
+            ],
+            [
+              93,
+              118
+            ],
+            [
+              94,
+              118
+            ],
+            [
+              94,
+              119
+            ],
+            [
+              95,
+              119
+            ],
+            [
+              95,
+              120
+            ],
+            [
+              96,
+              120
+            ],
+            [
+              96,
+              121
+            ],
+            [
+              96,
+              122
+            ],
+            [
+              97,
+              122
+            ],
+            [
+              97,
+              123
+            ],
+            [
+              98,
+              123
+            ],
+            [
+              98,
+              124
+            ],
+            [
+              98,
+              125
+            ],
+            [
+              99,
+              125
+            ],
+            [
+              99,
+              126
+            ],
+            [
+              100,
+              126
+            ],
+            [
+              100,
+              127
+            ],
+            [
+              100,
+              128
+            ],
+            [
+              101,
+              128
+            ],
+            [
+              101,
+              129
+            ],
+            [
+              101,
+              130
+            ],
+            [
+              101,
+              131
+            ],
+            [
+              101,
+              132
+            ],
+            [
+              101,
+              133
+            ],
+            [
+              101,
+              134
+            ],
+            [
+              101,
+              135
+            ],
+            [
+              101,
+              136
+            ],
+            [
+              101,
+              137
+            ]
+          ],
+          "profile": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "steps": 31,
+          "success": true
+        },
+        "status": "compared",
+        "synthetic_closure_cell": [
+          98,
+          125
+        ],
+        "synthetic_closure_probability": 0.5,
+        "synthetic_trigger": [
+          [
+            98,
+            125
+          ],
+          [
+            99,
+            125
+          ]
+        ],
+        "zero_hazard_control_steps": 31
+      },
+      {
+        "baseline_minimum_modeled_return": 1,
+        "baseline_profile": [
+          1,
+          1,
+          1
+        ],
+        "baseline_steps": 2,
+        "connected_free_cells": 3307,
+        "crop_origin_cell": [
+          42,
+          52
+        ],
+        "crop_shape": [
+          131,
+          101
+        ],
+        "current_scan_index": 2000,
+        "goal_cell": [
+          94,
+          101
+        ],
+        "hard": {
+          "activated_closures": 1,
+          "final_modeled_return": 1,
+          "minimum_modeled_return": 1,
+          "nodes_expanded": 3,
+          "path": [
+            [
+              94,
+              103
+            ],
+            [
+              94,
+              102
+            ],
+            [
+              94,
+              101
+            ]
+          ],
+          "profile": [
+            1,
+            1,
+            1
+          ],
+          "steps": 2,
+          "success": true
+        },
+        "independent_reference_hard_steps": 2,
+        "independent_reference_soft_cost": 2,
+        "past_scan_index": 1800,
+        "safe_anchor_cell": [
+          94,
+          103
+        ],
+        "soft": {
+          "activated_closures": 1,
+          "final_modeled_return": 1,
+          "minimum_modeled_return": 1,
+          "nodes_expanded": 3,
+          "path": [
+            [
+              94,
+              103
+            ],
+            [
+              94,
+              102
+            ],
+            [
+              94,
+              101
+            ]
+          ],
+          "profile": [
+            1,
+            1,
+            1
+          ],
+          "steps": 2,
+          "success": true
+        },
+        "status": "compared",
+        "synthetic_closure_cell": [
+          94,
+          102
+        ],
+        "synthetic_closure_probability": 0.5,
+        "synthetic_trigger": [
+          [
+            94,
+            102
+          ],
+          [
+            94,
+            101
+          ]
+        ],
+        "zero_hazard_control_steps": 2
+      }
+    ],
+    "safe_anchor_definition": "query start, not a certified physical safe location",
+    "selection_rule": "all prior mapping queries; midpoint departure of baseline A* path",
+    "soft_weight": 4,
+    "source_sha256": "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58"
+  }
+}

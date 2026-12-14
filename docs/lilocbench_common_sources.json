@@ -1,0 +1,78 @@
+{
+  "dataset": "LILocBench",
+  "source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+  "license": "CC-BY-NC-SA-4.0",
+  "citation": "Trekel et al., IROS 2025, Benchmark for Evaluating Long-Term Localization in Indoor Environments Under Substantial Static and Dynamic Scene Changes",
+  "files": {
+    "mapping_bag": {
+      "uri": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/bagfiles_no_cams/mapping.bag",
+      "local": "mapping.bag",
+      "bytes": 192163277,
+      "sha256": "ce1b4c3e35c18c98e5260fde093ff12b131cb3407fb46852e903fec3523e876d",
+      "role": "map_and_C01_training"
+    },
+    "mapping_gt": {
+      "uri": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/gt_poses_public/mapping/gt_poses.txt",
+      "local": "mapping_gt.txt",
+      "bytes": 2626926,
+      "sha256": "dfc8b3c4abf717abdd9826ba3ca67978cc00c8986ef038390cc1ac3ad73efd2a",
+      "role": "map_and_C01_training"
+    },
+    "static_0_bag": {
+      "uri": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/bagfiles_no_cams/static_0.bag",
+      "local": "static_0.bag",
+      "bytes": null,
+      "sha256": null,
+      "role": "C02_train_and_calibration"
+    },
+    "static_0_gt": {
+      "uri": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/gt_poses_public/static_0/gt_poses.txt",
+      "local": "static_0_gt.txt",
+      "bytes": null,
+      "sha256": null,
+      "role": "C02_train_and_calibration"
+    },
+    "dynamics_0_bag": {
+      "uri": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/bagfiles_no_cams/dynamics_0.bag",
+      "local": "dynamics_0.bag",
+      "bytes": 38063988,
+      "sha256": "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58",
+      "role": "previously_inspected_replay"
+    },
+    "dynamics_0_gt": {
+      "uri": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/gt_poses_public/dynamics_0/gt_poses.txt",
+      "local": "dynamics_0_gt.txt",
+      "bytes": null,
+      "sha256": "606f9392c1a992c9acdb5e680a9108ef7647ba8943d747435c90dfa56feaa38f",
+      "role": "previously_inspected_replay"
+    },
+    "lt_changes_0_bag": {
+      "uri": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/bagfiles_no_cams/lt_changes_0.bag",
+      "local": "lt_changes_0.bag",
+      "bytes": 103773946,
+      "sha256": "638f9ee912302bb252a32aeb146fb96337fb5ac7c09556e58aa462b7cb5ca830",
+      "role": "previously_inspected_replay"
+    },
+    "lt_changes_0_gt": {
+      "uri": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/gt_poses_public/lt_changes_0/gt_poses.txt",
+      "local": "lt_changes_0_gt.txt",
+      "bytes": 1409530,
+      "sha256": "32c1f451eced24dbd4891771c113aaf2dccfb9d67abf54036c3a2b0f42bcb461",
+      "role": "previously_inspected_replay"
+    },
+    "lt_changes_dynamics_0_bag": {
+      "uri": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/bagfiles_no_cams/lt_changes_dynamics_0.bag",
+      "local": "lt_changes_dynamics_0.bag",
+      "bytes": null,
+      "sha256": null,
+      "role": "new_session_evaluation_candidate"
+    },
+    "lt_changes_dynamics_0_gt": {
+      "uri": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/gt_poses_public/lt_changes_dynamics_0/gt_poses.txt",
+      "local": "lt_changes_dynamics_0_gt.txt",
+      "bytes": null,
+      "sha256": null,
+      "role": "new_session_evaluation_candidate"
+    }
+  }
+}

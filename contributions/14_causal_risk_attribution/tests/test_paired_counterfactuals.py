@@ -1,66 +1,42 @@
-"""C14 paired counterfactual and structural graph correctness tests.
-
-These are exact SCM mathematical contracts, NOT identification of causal
-effects in real physical robot data.
-"""
+"""C14 causal intervention pairing, numerical sign and fail-closed contracts."""
 import importlib.util
 import sys
 from pathlib import Path
-
-import numpy as np
 import pytest
 
-ROOT=Path(__file__).resolve().parents[1]
-spec=importlib.util.spec_from_file_location("c14_paired_scm",ROOT/"causal_risk.py")
+SCRIPT=Path(__file__).resolve().parents[1]/"experiments"/"eval_paired_counterfactuals.py"
+spec=importlib.util.spec_from_file_location("c14_paired_counterfactuals",SCRIPT)
 m=importlib.util.module_from_spec(spec)
 sys.modules[spec.name]=m
 spec.loader.exec_module(m)
 
-def test_unrelated_exogenous_node_has_exact_zero_paired_counterfactual_effect():
+def test_noise_is_identical_in_both_factual_and_intervention():
     scm=m.NavigationSCM()
-    scm.add_node(m.CausalNode("irrelevant_noise",m.NodeType.EXOGENOUS,
-                              structural_eq=lambda p,n: n))
-    ranking=dict(scm.root_cause_ranking({"sensor_noise":1.2},n_samples=150))
-    assert ranking["irrelevant_noise"]==pytest.approx(0.0,abs=1e-12)
-    assert ranking["sensor_noise"]>0
+    noise={"sensor_noise":1.3,"localization_error":.2,"path_risk":.4}
+    fact,ranked=m.paired_effects(scm,noise)
+    for cause,value in m.NEUTRAL.items():
+        actual=fact["collision"]-scm.counterfactual_query(noise,{cause:value})["collision"]
+        assert dict(ranked)[cause]==pytest.approx(actual,abs=1e-12)
 
-def test_full_noise_observation_makes_ranking_independent_of_monte_carlo_count():
-    scm=m.NavigationSCM()
-    noises={name:0.0 for name in scm.nodes}
-    noises["sensor_noise"]=1.6
-    noises["path_risk"]=.3
-    first=dict(scm.root_cause_ranking(noises,n_samples=1))
-    second=dict(scm.root_cause_ranking(noises,n_samples=100))
-    assert first==pytest.approx(second)
+def test_neutral_repairs_use_domain_valid_map_and_detection_baselines():
+    assert m.NEUTRAL["map_accuracy"]==1
+    assert m.NEUTRAL["obstacle_detection"]==1
+    assert m.NEUTRAL["localization_error"]==0
 
-def test_unknown_node_and_nonfinite_noise_fail_closed():
+def test_finite_input_and_unknown_variables_are_rejected():
     scm=m.NavigationSCM()
     with pytest.raises(ValueError):
-        scm.observational_query({"typo":.1})
+        m.paired_effects(scm,{"sensor_noise":float("nan")})
     with pytest.raises(ValueError):
-        scm.counterfactual_query({},{"unknown":0.})
+        m.paired_effects(scm,{"unknown":1})
     with pytest.raises(ValueError):
-        scm.counterfactual_query({"sensor_noise":np.nan},{"sensor_noise":0.})
-    with pytest.raises(ValueError):
-        scm.root_cause_ranking({},n_samples=0)
+        m.factorial_ground_truth(scm,0,10,root="unknown")
 
-def test_causal_graph_supports_new_nodes_and_detects_cycles():
-    scm=m.NavigationSCM()
-    scm.add_node(m.CausalNode("additional",m.NodeType.ENDOGENOUS,
-                              parents=["collision"],structural_eq=lambda p,n:p["collision"]+n))
-    values=scm.observational_query({"sensor_noise":.7})
-    assert values["additional"]==pytest.approx(values["collision"])
-    with pytest.raises(ValueError):
-        scm.add_node(m.CausalNode("additional"))
-    scm.add_node(m.CausalNode("loop_a",parents=["loop_b"]))
-    scm.add_node(m.CausalNode("loop_b",parents=["loop_a"]))
-    with pytest.raises(ValueError,match="cycle"):
-        scm.observational_query({})
-
-def test_intervention_keeps_same_noise_for_other_structural_equations():
-    scm=m.NavigationSCM()
-    noises={"sensor_noise":.9,"localization_error":.2,"path_risk":.1}
-    factual=scm.observational_query(noises)
-    counter=scm.counterfactual_query(noises,{"sensor_noise":0.})
-    assert counter["sensor_noise"]==0.
-    assert counter["localization_error"]!=pytest.approx(factual["localization_error"])
+def test_reproducible_injection_benchmark(tmp_path):
+    a=m.run(tmp_path/"first",2026,50)
+    b=m.run(tmp_path/"second",2026,50)
+    assert a==b
+    assert a["physical_robot_trials"]==0
+    assert 0<=a["overall_top1_accuracy"]<=1
+    assert sum(v["n"] for v in a["per_cause"].values())==50
+    assert (tmp_path/"first"/"counterfactual_trials.csv").is_file()

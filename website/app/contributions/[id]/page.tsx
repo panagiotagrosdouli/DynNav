@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import contributions from "../../../data/contributions.json";
+import authenticStatus from "../../../data/authentic-contributions.json";
 
 const repo = "https://github.com/panagiotagrosdouli/DynNav";
 
@@ -29,6 +30,7 @@ export default async function ContributionPage({ params }: { params: Promise<{ i
   if (!item) notFound();
 
   const experiment = item.experiment;
+  const authentic = authenticStatus.contributions.find((entry) => entry.id === item.id);
   const command = [
     "python",
     experiment.runner,
@@ -56,6 +58,28 @@ export default async function ContributionPage({ params }: { params: Promise<{ i
           <span><strong>Experiment evidence type</strong>{experiment.evidence_level}</span>
           <span><strong>Experiment ID</strong><code>{experiment.experiment_id}</code></span>
         </div>
+
+        {authentic && (
+          <section className="detail-panel">
+            <h2>Authentic-data status / Πραγματικά δεδομένα</h2>
+            <p><strong>{authentic.title_en} — {authenticStatus.snapshot}</strong></p>
+            <p>{authentic.purpose_en}</p>
+            <p>{authentic.evidence_en}</p>
+            <p><strong>Next scientific gate:</strong> {authentic.next_en}</p>
+            <div lang="el">
+              <h3>{authentic.title_gr}</h3>
+              <p>{authentic.purpose_gr}</p>
+              <p>{authentic.evidence_gr}</p>
+              <p><strong>Επόμενο βήμα:</strong> {authentic.next_gr}</p>
+            </div>
+            <ul className="resource-links">
+              <li><a href={`${repo}/blob/main/${item.directory}/README_GR.md`}>Ελληνικό README ↗</a></li>
+              {authentic.run && <li><a href={`${repo}/actions/runs/${authentic.run}`}>Recorded workflow ↗</a></li>}
+              {authentic.evidence_path && <li><a href={`${repo}/blob/main/${authentic.evidence_path}`}>Retained evidence ↗</a></li>}
+              <li><a href={`${repo}/blob/main/docs/AUTHENTIC_CONTRIBUTION_INDEX.md`}>All authentic-data research tracks ↗</a></li>
+            </ul>
+          </section>
+        )}
 
         <section className="detail-panel">
           <h2>Registered experiment</h2>

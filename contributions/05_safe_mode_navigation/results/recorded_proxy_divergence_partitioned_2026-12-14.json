@@ -1,0 +1,75 @@
+{
+  "scope": "JS offline proxy comparison, independently recomputed source Git blob hashes; not ROS or collision validation. Fixed existing threshold 0.95 and assumed 0.05–8 m. Freiburg first 2960 scans train, remaining holdout; other sites all evaluation. No retuning.",
+  "sites": {
+    "fr079": {
+      "sha": "623a2c6ded99c1fb4c0b1ef7697547bec08cf32d",
+      "partitions": {
+        "train": {
+          "n": 2960,
+          "min_critical": 811,
+          "q10_critical": 473,
+          "both_critical": 473,
+          "min_only_critical": 338,
+          "q10_only_critical": 0,
+          "neither_critical": 2149,
+          "coverage_faults": 0
+        },
+        "holdout": {
+          "n": 1974,
+          "min_critical": 708,
+          "q10_critical": 364,
+          "both_critical": 364,
+          "min_only_critical": 344,
+          "q10_only_critical": 0,
+          "neither_critical": 1266,
+          "coverage_faults": 0
+        }
+      }
+    },
+    "intel": {
+      "sha": "3017aff0d227860e611cff1370e3d43d3d2488be",
+      "partitions": {
+        "all": {
+          "n": 910,
+          "min_critical": 172,
+          "q10_critical": 120,
+          "both_critical": 120,
+          "min_only_critical": 52,
+          "q10_only_critical": 0,
+          "neither_critical": 738,
+          "coverage_faults": 0
+        }
+      }
+    },
+    "mit": {
+      "sha": "70e4652a40b1f28e9f2f221b98655bdeafefc587",
+      "partitions": {
+        "all": {
+          "n": 406,
+          "min_critical": 88,
+          "q10_critical": 37,
+          "both_critical": 37,
+          "min_only_critical": 51,
+          "q10_only_critical": 0,
+          "neither_critical": 318,
+          "coverage_faults": 0
+        }
+      }
+    },
+    "orebro": {
+      "sha": "377161a5cec7cdb59786646d859eb4b49c02c2fa",
+      "partitions": {
+        "all": {
+          "n": 237,
+          "min_critical": 14,
+          "q10_critical": 9,
+          "both_critical": 9,
+          "min_only_critical": 5,
+          "q10_only_critical": 0,
+          "neither_critical": 223,
+          "coverage_faults": 0
+        }
+      }
+    }
+  }
+}

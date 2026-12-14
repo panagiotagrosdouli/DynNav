@@ -82,9 +82,15 @@ jobs:
           print("C02 10 independent group partitions passed scientific provenance checks")
           PY
       - name: Upload independent C02 research evidence and archive hashes
+        id: upload_evidence
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: c02-three-way-map-calibration-and-all-source-validation
           path: results/c02_deep_validation/
-          if-no-files-found: warn
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain complete regression evidence if artifact mirror fails
+        if: ${{ always() && steps.upload_evidence.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label c02-historical-regression results/c02_deep_validation

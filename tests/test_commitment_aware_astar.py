@@ -160,3 +160,32 @@ def test_shortest_latency_excludes_posthoc_return_profile(monkeypatch: pytest.Mo
 
     assert diagnostic_calls == len(result.path)
     assert result.planning_time_ms == pytest.approx(0.0)
+
+
+
+def test_history_planner_uses_correlated_joint_oracle() -> None:
+    grid = GridMap.from_obstacles(3, 3, obstacles={(1, 1)})
+    top = (1, 0)
+    bottom = (1, 2)
+    model = CommitmentHazardModel(
+        (
+            CommitmentClosure(((2, 0), (1, 0)), top, 0.5),
+            CommitmentClosure(((2, 2), (1, 2)), bottom, 0.5),
+        ),
+        {
+            frozenset(): 0.5,
+            frozenset({top, bottom}): 0.5,
+        },
+    )
+
+    result = commitment_aware_astar(
+        grid,
+        (2, 1),
+        (2, 1),
+        safe_cells={(0, 1)},
+        hazard_model=model,
+        initial_activated_closures=frozenset({0, 1}),
+    )
+
+    assert result.success
+    assert result.final_return_probability == pytest.approx(0.5)

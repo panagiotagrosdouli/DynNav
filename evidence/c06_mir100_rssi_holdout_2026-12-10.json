@@ -1,0 +1,128 @@
+{
+  "contribution": "C06",
+  "evidence_class": "actual_public_recorded_received_signal_holdout",
+  "source_repo": "GiovanniPettorru/multimodal-RSSI-localization-dataset",
+  "source_commit": "561d4a80b710c77be59cc779a7fe53233394093e",
+  "manifest": [
+    {
+      "radio": "BLE",
+      "split": "train",
+      "path": "RSSI Dataset/June 26, 2024/26_06_BLE.csv",
+      "bytes": 478633,
+      "git_blob": "90b775200f2bcb1e2aaabd6f1d7431d023ed093b",
+      "sha256": "9309b451e86cba186eaa6bbd7ec9592aba3ffbe8acf40e3f5ae1e13cc5554011",
+      "raw_rows": 3345,
+      "accepted_rows": 3345,
+      "excluded_rssi_values": {}
+    },
+    {
+      "radio": "BLE",
+      "split": "test",
+      "path": "RSSI Dataset/July 05, 2024/05_07_BLE.csv",
+      "bytes": 262708,
+      "git_blob": "02b463a14e2f003829365a3d14abd536be18de91",
+      "sha256": "a0da1c8b6ce2b14663aee7c62c14ed93efadf53fcfb5f053961369adc4fd0430",
+      "raw_rows": 1850,
+      "accepted_rows": 1850,
+      "excluded_rssi_values": {}
+    },
+    {
+      "radio": "WiFi",
+      "split": "train",
+      "path": "RSSI Dataset/June 26, 2024/26_06_WiFi.csv",
+      "bytes": 603843,
+      "git_blob": "dfc793faf37a23dc3a3024e4c8b36dedd1363af7",
+      "sha256": "314c94cfbede746511464d388f1bf62e067bbe55fe8975822f6a04b24dd02804",
+      "raw_rows": 4233,
+      "accepted_rows": 3988,
+      "excluded_rssi_values": {
+        "17": 245
+      }
+    },
+    {
+      "radio": "WiFi",
+      "split": "test",
+      "path": "RSSI Dataset/July 05, 2024/05_07_WiFi.csv",
+      "bytes": 397648,
+      "git_blob": "9a9c60dfb52bbedf897ec2e9e878a9c51d211174",
+      "sha256": "55363c80f0addb084e4281f2bf158e7616185e105e612cf78150c27aa6244f70",
+      "raw_rows": 2818,
+      "accepted_rows": 2637,
+      "excluded_rssi_values": {
+        "9": 1,
+        "17": 180
+      }
+    }
+  ],
+  "protocol": {
+    "train_day": "2024-06-26",
+    "test_day": "2024-07-05",
+    "grid_m": 1,
+    "min_cell_training_packets": 5,
+    "descriptive_weak_threshold_dbm": -75,
+    "accepted_rssi_dbm": [
+      -150,
+      0
+    ]
+  },
+  "results": {
+    "BLE": {
+      "train_packets": 3345,
+      "test_packets": 1850,
+      "train_anchors": 16,
+      "cell_supported": 1272,
+      "unknown_anchor": 0,
+      "anchor_mae_db": 4.962162162162162,
+      "anchor_rmse_db": 6.546053071188074,
+      "spatial_mae_db": 4.425135135135135,
+      "spatial_rmse_db": 5.748360518325955,
+      "weak_packets": 19,
+      "route_observed_packet_counts": {
+        "Traj_A": {
+          "packets": 723,
+          "below_minus75": 12
+        },
+        "Traj_B": {
+          "packets": 560,
+          "below_minus75": 2
+        },
+        "Traj_C": {
+          "packets": 567,
+          "below_minus75": 5
+        }
+      }
+    },
+    "WiFi": {
+      "train_packets": 3988,
+      "test_packets": 2637,
+      "train_anchors": 14,
+      "cell_supported": 1534,
+      "unknown_anchor": 0,
+      "anchor_mae_db": 6.505119453924915,
+      "anchor_rmse_db": 8.627987548182306,
+      "spatial_mae_db": 5.595183921122488,
+      "spatial_rmse_db": 7.756576961425282,
+      "weak_packets": 12,
+      "route_observed_packet_counts": {
+        "Traj_A": {
+          "packets": 1160,
+          "below_minus75": 6
+        },
+        "Traj_B": {
+          "packets": 718,
+          "below_minus75": 5
+        },
+        "Traj_C": {
+          "packets": 759,
+          "below_minus75": 1
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Observed received packets only; no transmitted packet denominator, no packet delivery probability or link availability.",
+    "Same laboratory, different recording dates. No physical DynNav actuation; no energy telemetry or joint energy-radio claim.",
+    "Raw file license not established in source repository; retain aggregate results and acquisition references, not raw files.",
+    "RSSI outside declared interval excluded and counted without sign correction; positive RSSI meaning unresolved."
+  ]
+}

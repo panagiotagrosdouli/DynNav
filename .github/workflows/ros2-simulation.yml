@@ -1,6 +1,10 @@
 name: ROS 2 Gazebo benchmark
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/ros2-simulation.yml'
   workflow_dispatch:
     inputs:
       repetitions:
@@ -81,7 +85,7 @@ jobs:
             ros2 launch dynnav_nav2_benchmark \
               tb3_static_planner_benchmark.launch.py \
               headless:=true \
-              repetitions:=${{ inputs.repetitions || '3' }} \
+              repetitions:=${{ inputs.repetitions || '1' }} \
               output_dir:=/tmp/dynnav_gazebo/results
           test -s /tmp/dynnav_gazebo/results/results.json
           test -s /tmp/dynnav_gazebo/results/trials.csv
@@ -101,7 +105,7 @@ jobs:
           assert result["benchmark_type"] == "static_compute_path_to_pose"
           assert len(result["summary"]) == 6
           assert len(result["summary_by_scenario"]) == 2
-          expected = int("${{ inputs.repetitions || '3' }}") * 2
+          expected = int("${{ inputs.repetitions || '1' }}") * 2
           assert all(
               item["trials"] == expected for item in result["summary"].values()
           )

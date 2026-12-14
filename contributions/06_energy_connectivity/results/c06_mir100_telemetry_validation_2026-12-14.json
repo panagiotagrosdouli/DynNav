@@ -1,0 +1,29 @@
+{
+  "scope": "Actual retrieved recorded MiR100 WiFi histogram, C06 Python scalar validation; no ROS replay, time ordering, battery measurement or live robot",
+  "source_repo": "GiovanniPettorru/multimodal-RSSI-localization-dataset",
+  "source_commit": "561d4a80b710c77be59cc779a7fe53233394093e",
+  "source_path": "RSSI Dataset/July 05, 2024/05_07_WiFi.csv",
+  "source_git_blob": "9a9c60dfb52bbedf897ec2e9e878a9c51d211174",
+  "source_bytes": 397648,
+  "source_sha256_from_prior_manifest": "55363c80f0addb084e4281f2bf158e7616185e105e612cf78150c27aa6244f70",
+  "independently_verified_raw_sha256_this_run": false,
+  "method": "Retrieved full ASCII CSV through connector; matched blob identity and text length, checked header/date and row count, extracted RSSI histogram, expanded counts in local Python and applied exact committed valid_rssi function. No raw file or MAC identifiers committed.",
+  "total": 2818,
+  "accepted": 2637,
+  "rejected": 181,
+  "rejected_values": {
+    "9": 1,
+    "17": 180
+  },
+  "median_dbm": -53,
+  "min_dbm": -119,
+  "max_dbm": -28,
+  "weak_below_minus75": 12,
+  "unit_tests": {
+    "passed": 14,
+    "source_blob": "d81507ada82aa3c4e20df55b3f159edcc31bf90f",
+    "tests_blob": "668ebc89ca953f97383049511d2f2ced6c23f896"
+  },
+  "native_ros_run_verified": false,
+  "battery_measurement_available": false
+}
