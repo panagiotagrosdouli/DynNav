@@ -1,5 +1,7 @@
 # Contribution 14 — Causal Risk Attribution and Root-Cause Evaluation
 
+> **Executed C14 corrected SCM and real-recorded-data diagnostic:** [REAL_DINGO_PAIRED_SCM_AUDIT.md](REAL_DINGO_PAIRED_SCM_AUDIT.md) documents the paired-exogenous-noise counterfactual fix, DAG validation tests, negative 40% synthetic known-root top-1 accuracy, and actual Dingo odometry speed-change analysis with strictly **hypothetical** SCM interventions. No real causally identified robot hazard or physical C14-controlled navigation is claimed.
+
 ## Recorded Gazebo motion · C14
 
 ![C14 Gazebo](robot/rendered.gif)
