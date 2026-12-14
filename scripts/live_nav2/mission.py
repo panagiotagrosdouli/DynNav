@@ -30,6 +30,8 @@ from nav_msgs.msg import Path as NavPath
 from geometry_msgs.msg import PoseStamped
 from nav2_msgs.action import FollowPath
 from action_msgs.msg import GoalStatus
+from rcl_interfaces.msg import ParameterType
+from rcl_interfaces.srv import GetParameters
 
 
 def load(relative, name):
@@ -211,6 +213,35 @@ def main():
         if not wait(ready,180):
             raise RuntimeError('live map, TF or Nav2 lifecycle/action not ready')
         report['readiness']=node.snapshot()
+        # Verify the active controller, not merely the generated YAML. The
+        # previous archived run used the default 0.5 m / 10 s progress checker.
+        # This is a simulation-only commissioning configuration.
+        expected = {
+            'progress_checker.required_movement_radius': .10,
+            'progress_checker.movement_time_allowance': 20.,
+            'general_goal_checker.xy_goal_tolerance': .10,
+            'general_goal_checker.yaw_goal_tolerance': .25,
+        }
+        client = node.create_client(GetParameters, '/controller_server/get_parameters')
+        if not client.wait_for_service(timeout_sec=10.):
+            raise RuntimeError('controller parameter readback unavailable')
+        request = GetParameters.Request()
+        request.names = list(expected)
+        response = client.call_async(request)
+        if not wait(response.done, 10.):
+            raise RuntimeError('controller parameter readback timed out')
+        values = response.result().values
+        if len(values) != len(expected):
+            raise RuntimeError('controller parameter readback incomplete')
+        actual = {
+            name: value.double_value if value.type == ParameterType.PARAMETER_DOUBLE else None
+            for name, value in zip(expected, values)
+        }
+        report['controller_parameter_readback'] = actual
+        report['expected_controller_parameters'] = expected
+        if any(actual[name] is None or not math.isclose(actual[name], target, abs_tol=1e-9)
+               for name, target in expected.items()):
+            raise RuntimeError('active controller configuration differs from short-path protocol')
         from occupancy_export import save
         save(node.grid,args.out)
         base=node.xy()
