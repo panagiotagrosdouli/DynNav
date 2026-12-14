@@ -65,9 +65,13 @@ jobs:
           test -s "$out/map.pgm"
           cp /tmp/dynnav_sim_*/nav2_params.yaml "$out/nav2_params.yaml"
           (cd "$out"; sha256sum map.yaml map.pgm nav2_params.yaml readiness.json > sha256.txt)
-          python3 ros2_ws/src/dynnav_bringup/scripts/probe_navigation.py --simulation-only --out "$out/navigation.json" --timeout 90
+          navigation_rc=0
+          python3 ros2_ws/src/dynnav_bringup/scripts/probe_navigation.py --simulation-only --out "$out/navigation.json" --timeout 90 || navigation_rc=$?
+          if test -s "$out/navigation.json"; then
+            (cd "$out"; sha256sum navigation.json >> sha256.txt)
+          fi
+          test "$navigation_rc" -eq 0
           kill -0 "$pid"
-          (cd "$out"; sha256sum navigation.json >> sha256.txt)
       - name: Retain evidence or failure logs
         if: always()
         uses: actions/upload-artifact@v4
