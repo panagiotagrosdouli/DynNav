@@ -221,8 +221,7 @@
       "target_node": "multi_robot",
       "robot_profile": "Two or more differential-drive robots",
       "input_topics": [
-        "/robot1/odom",
-        "/robot2/odom"
+        "/dynnav/c09/aligned_poses"
       ],
       "output_topic": "/dynnav/c09/coordination",
       "mission": "Cooperative conflict avoidance and relative localization",
@@ -234,7 +233,9 @@
       ],
       "historical_ros_source": null,
       "historical_dataset_document": "contributions/09_multi_robot/docs/RECORDED_MRCLAM_RANGE_EVIDENCE.md",
-      "status": "commissioning_required"
+      "status": "passive_proximity_forecast_implemented_native_validation_pending",
+      "new_ros_package": "ros2_ws/src/dynnav_c09_multi_robot",
+      "new_dataset_result": "contributions/09_multi_robot/results/c09_mrclam_proximity_forecast_2026-12-14.json"
     },
     {
       "id": "C10",
