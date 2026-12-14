@@ -53,7 +53,7 @@ jobs:
           gzpid=$!
           ros2 run ros_gz_bridge parameter_bridge --ros-args -p config_file:="$out/bridge.yaml" > "$out/bridge.log" 2>&1 &
           bridgepid=$!
-          ros2 bag record -a -o "$out/bag" > "$out/bag.log" 2>&1 &
+          python3 -c 'import os,sys,signal; signal.signal(signal.SIGINT,signal.SIG_DFL); os.execvp("ros2",sys.argv[1:])' ros2 bag record -a -o "$out/bag" > "$out/bag.log" 2>&1 &
           bagpid=$!
           python3 scripts/rendered_fleet/capture_scene.py --ids "${{ matrix.ids }}" --out "$out" > "$out/scene_capture.log" 2>&1 &
           campid=$!
@@ -63,11 +63,27 @@ jobs:
           timeout --signal=INT --kill-after=10s 180s python3 scripts/research_fleet/commission.py --ids "${{ matrix.ids }}" --require-render-sensors --out "$out" || status=$?
           touch "$out/commission_finished"
           camstatus=0
+          # Bound both shutdown paths. A background shell process may inherit ignored SIGINT.
+          for i in $(seq 1 20); do
+            if ! kill -0 "$campid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if kill -0 "$campid" 2>/dev/null; then kill -TERM "$campid" || true; camstatus=124; fi
           wait "$campid" || camstatus=$?
           kill -INT "$bagpid" 2>/dev/null || true
+          for i in $(seq 1 15); do
+            if ! kill -0 "$bagpid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if kill -0 "$bagpid" 2>/dev/null; then kill -TERM "$bagpid" || true; fi
+          for i in $(seq 1 5); do
+            if ! kill -0 "$bagpid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if kill -0 "$bagpid" 2>/dev/null; then kill -KILL "$bagpid" || true; fi
           wait "$bagpid" || true
           cat "$out/scene_capture.log"
-          ros2 bag info "$out/bag" > "$out/bag_info.txt"
+          timeout 20s ros2 bag info "$out/bag" > "$out/bag_info.txt"
           cat "$out/bag_info.txt"
           test -s "$out/bag/metadata.yaml"
           test "$status" -eq 0
