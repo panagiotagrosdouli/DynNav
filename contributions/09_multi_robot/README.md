@@ -1,6 +1,73 @@
 # Contribution 09 — Multi-Robot Coordination under Uncertainty
 
+## Recorded Gazebo motion · C09
+
+![C09 Gazebo](robot/rendered.gif)
+
+### What was implemented and measured — Convoy
+
+| Stage | Evidence |
+|---|---|
+| Method | Decentralized scheduling produces a spatial path, then wheel/IMU feedback executes it with one virtual peer. |
+| Execution and result | 6 waypoints; terminal error 0.0585 m. |
+| Limitations | No live two-robot timing, deadlock or collision validation. |
+
+**Files:** [execution code](../../scripts/research_missions/run_missions.py) · [measured report](../../robots/nine_run_49313398996.json) · [run 49313398996](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49313398996) · [SDF](robot/model.sdf) · [code](code/) · [docs](docs/) · [experiments](experiments/) · [results](results/) · [tests](tests/).
+
+**Data and reproduction:** [c09_c13_mrclam_alignment_excerpt_2026-12-14.json](../../evidence/c09_c13_mrclam_alignment_excerpt_2026-12-14.json) · [c09_mrclam_proximity_forecast_2026-12-10.json](../../evidence/c09_mrclam_proximity_forecast_2026-12-10.json) · [c09_mrclam_recorded_ranges_2026-12-10.json](../../evidence/c09_mrclam_recorded_ranges_2026-12-10.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
+Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
+
+Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4147 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757622792)
+
+## Convoy — dedicated C09 research robot
+
+![Convoy robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Coordinate with a second mobile robot. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c09/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Convoy trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.554 m, 101 world pose samples, 101 wheel odometry messages and 107 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753534888)
+
+
+
+## Latest authentic-data audit — 2026-12-10
+
+Ten complete pinned MR.CLAM pose and odometry files. Compares persistence, constant twist and recent pose velocity for all ten pairs at horizons 1/2/3 s. Causal initial observations, nearest target pose alignment, common eligible timestamps and descriptive center-distance thresholds 0.5/0.75/1 m. Per-pair and pooled metrics, optional replay trace and source blob verification. Oracle initial groundtruth, correlated observations, one session; no actual collision labels, coordination intervention, on-robot controller, or independent CLI/CI. Data terms pending. [PR #316](https://github.com/panagiotagrosdouli/DynNav/pull/316)
+
+Remaining gate: Acquire synchronized multi-robot poses and messages; evaluate collisions, deadlocks and coordination latency.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Coordinate paths and avoid conflicts among robots.
+
+**Evidence status:** Real multi-robot trajectories and transport evidence not established by this audit; software collision checks are separate.
+
+**Next scientific gate:** Acquire synchronized multi-robot poses and messages; evaluate collisions, deadlocks and coordination latency.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-09-purple)](.) [![Type](https://img.shields.io/badge/Type-Multi--Robot%20Systems-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
+
+> **Executed C09 collision counterexamples:** [DISCRETE_COLLISION_VALIDATION.md](DISCRETE_COLLISION_VALIDATION.md) documents successful actual CI regression tests and the fixed scheduler: a head-on swap in a 1×2 corridor is safely refused (but deadlocks); two agents on separate synthetic routes reach their goals. This proves only discrete in-process simulator properties, **not ROS2 fleet deployment or physical robot safety**.
 
 ## Plain-language summary
 
@@ -204,3 +271,7 @@ This would turn C09 from a coordination evaluator into a decentralized multi-rob
 Contribution 09 establishes the multi-robot coordination layer of DynNav.
 
 The upgraded version makes coordination measurable by checking whether a team plan is conflict-free, risk-budget-feasible, and belief-consistent.
+
+[C09 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c09)
+
+[Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)

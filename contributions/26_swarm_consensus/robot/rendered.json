@@ -1,0 +1,76 @@
+{
+  "run": 49300308130,
+  "revision": "f2bd868e22609e954b80ee30cb47f7026350839a",
+  "artifact": 16760042933,
+  "digest": "sha256:96f613630b48f6e58ce52d233932f1faac0878301a57830c3ef76ff3ed947d43",
+  "frames": [
+    {
+      "path": "C26_scene_0.png",
+      "sim_time_s": 0.008,
+      "sha256": "e51cd7c64f50ee6c1d5027571acdcb9e0d7f6a5f4feea10d81d347942b1f2f7a",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C26_scene_1.png",
+      "sim_time_s": 1.2,
+      "sha256": "1bf77020b1bb755b166145c629a2b26df022d5daed033e3b206c197dfc4613cf",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C26_scene_2.png",
+      "sim_time_s": 2.2,
+      "sha256": "b4d572ac357ee9c8a6ccd5b3b80d720ade330f3cbdbd83db9d8e07df6b99d0e7",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C26_scene_3.png",
+      "sim_time_s": 3.2,
+      "sha256": "c9b169733e061e9f2bf8eacfeaf684126edc4eaccfd2d147517653491ebb9445",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C26_scene_final.png",
+      "sim_time_s": 5.6,
+      "sha256": "cd1ec61789c42ed79bc44634e30900b189d3b39730882770951d5bcdbb5e0ecc",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    }
+  ],
+  "commissioning": {
+    "id": "C26",
+    "name": "Harmonia",
+    "valid": true,
+    "world_pose_samples": 101,
+    "wheel_odometry_samples": 101,
+    "imu_samples": 109,
+    "sensor_counts": {
+      "scan": 27
+    },
+    "displacement_m": 0.4881907506640858,
+    "yaw_change_rad": 0.48927768624433554,
+    "c05_states": [],
+    "c05_synthetic_risk_stop_max_speed_m_s": null,
+    "contribution_algorithm_wired": false,
+    "physical_robot_trials": 0
+  },
+  "bag_messages": 2820,
+  "mcap_sha256": "dc562048ccd5902d4d5bf8854b6f218eb9dcc3e9a421414c6533cc186c66961c",
+  "topics": {
+    "/model/c26/imu": 135,
+    "/model/c26/scene_camera": 34,
+    "/model/c26/scan": 34,
+    "/model/c26/ground_truth": 129,
+    "/model/c26/odometry": 129,
+    "/model/c26/cmd_vel": 55
+  },
+  "duration_ns": 9374823051
+}

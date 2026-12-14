@@ -1,0 +1,6587 @@
+{
+  "status": "executed_raw_pose_site_sensitivity_pilot",
+  "site": "Freiburg Building 079",
+  "source_commit": "d469252f5b33e574bd239ad2625779497ac1d4cc",
+  "source_blob": "623a2c6ded99c1fb4c0b1ef7697547bec08cf32d",
+  "source_scans": 4934,
+  "used_scans": 987,
+  "scan_stride": 5,
+  "seed": 20261215,
+  "landmarks": 16,
+  "map": {
+    "scans": 987,
+    "beams": 177660,
+    "grid": [
+      253,
+      201
+    ],
+    "free_cells": 12328,
+    "largest_component": 11198,
+    "origin_cells": [
+      -67,
+      -130
+    ]
+  },
+  "landmark_bytes": 3254592,
+  "queries": 96,
+  "goal_clusters": 12,
+  "searches": 1152,
+  "certified": 1152,
+  "summary": [
+    {
+      "name": "classic",
+      "mean": 162.86458333333334,
+      "saving_pct": 0,
+      "calls": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    {
+      "name": "euclidean",
+      "mean": 146.0625,
+      "saving_pct": 10.316597377678283,
+      "calls": 0,
+      "wins": 30,
+      "losses": 13
+    },
+    {
+      "name": "learned_Intel Research Lab",
+      "mean": 159.34375,
+      "saving_pct": 2.161816437480013,
+      "calls": 33806,
+      "wins": 31,
+      "losses": 16
+    },
+    {
+      "name": "learned_Intel Research Lab_lazy",
+      "mean": 159.34375,
+      "saving_pct": 2.161816437480013,
+      "calls": 15652,
+      "wins": 31,
+      "losses": 16
+    },
+    {
+      "name": "learned_MIT CSAIL",
+      "mean": 160.08333333333334,
+      "saving_pct": 1.7077070674768158,
+      "calls": 34377,
+      "wins": 31,
+      "losses": 15
+    },
+    {
+      "name": "learned_MIT CSAIL_lazy",
+      "mean": 160.08333333333334,
+      "saving_pct": 1.7077070674768158,
+      "calls": 16180,
+      "wins": 31,
+      "losses": 15
+    },
+    {
+      "name": "straight_line",
+      "mean": 169.15625,
+      "saving_pct": -3.8631275983370683,
+      "calls": 0,
+      "wins": 21,
+      "losses": 29
+    },
+    {
+      "name": "low_degree",
+      "mean": 173.69791666666666,
+      "saving_pct": -6.6517428845538795,
+      "calls": 0,
+      "wins": 14,
+      "losses": 24
+    },
+    {
+      "name": "high_degree",
+      "mean": 163.86458333333334,
+      "saving_pct": -0.6140070354972771,
+      "calls": 0,
+      "wins": 28,
+      "losses": 11
+    },
+    {
+      "name": "low_alt_gap",
+      "mean": 175.625,
+      "saving_pct": -7.834985609210099,
+      "calls": 0,
+      "wins": 3,
+      "losses": 24
+    },
+    {
+      "name": "high_alt_gap",
+      "mean": 159.67708333333334,
+      "saving_pct": 1.9571474256475874,
+      "calls": 0,
+      "wins": 13,
+      "losses": 9
+    },
+    {
+      "name": "oracle",
+      "mean": 130.03125,
+      "saving_pct": 20.159897665494086,
+      "calls": 0,
+      "wins": 43,
+      "losses": 0
+    }
+  ],
+  "effects": [
+    {
+      "name": "euclidean",
+      "percentile_95_ci": [
+        4.291084474076179,
+        16.081301669211733
+      ]
+    },
+    {
+      "name": "learned_Intel Research Lab",
+      "percentile_95_ci": [
+        -8.601864181091878,
+        11.525525525525527
+      ]
+    },
+    {
+      "name": "learned_MIT CSAIL",
+      "percentile_95_ci": [
+        -8.811672105970425,
+        10.654152038403664
+      ]
+    }
+  ],
+  "bootstrap_draws": 20000,
+  "rows": [
+    {
+      "s": 14056,
+      "t": 22165,
+      "cost": 49,
+      "methods": {
+        "classic": {
+          "cost": 49,
+          "expanded": 171,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 49,
+          "expanded": 50,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 49,
+          "expanded": 134,
+          "calls": 262
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 49,
+          "expanded": 134,
+          "calls": 88
+        },
+        "learned_MIT CSAIL": {
+          "cost": 49,
+          "expanded": 150,
+          "calls": 293
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 49,
+          "expanded": 150,
+          "calls": 90
+        },
+        "straight_line": {
+          "cost": 49,
+          "expanded": 50,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 49,
+          "expanded": 171,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 49,
+          "expanded": 171,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 49,
+          "expanded": 171,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 49,
+          "expanded": 171,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 49,
+          "expanded": 50,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 18917,
+      "t": 22165,
+      "cost": 54,
+      "methods": {
+        "classic": {
+          "cost": 54,
+          "expanded": 66,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 54,
+          "expanded": 63,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 54,
+          "expanded": 59,
+          "calls": 150
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 54,
+          "expanded": 59,
+          "calls": 90
+        },
+        "learned_MIT CSAIL": {
+          "cost": 54,
+          "expanded": 61,
+          "calls": 158
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 54,
+          "expanded": 61,
+          "calls": 98
+        },
+        "straight_line": {
+          "cost": 54,
+          "expanded": 56,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 54,
+          "expanded": 66,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 54,
+          "expanded": 62,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 54,
+          "expanded": 66,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 54,
+          "expanded": 66,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 54,
+          "expanded": 55,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 43270,
+      "t": 22165,
+      "cost": 241,
+      "methods": {
+        "classic": {
+          "cost": 241,
+          "expanded": 242,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 241,
+          "expanded": 242,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 241,
+          "expanded": 245,
+          "calls": 608
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 241,
+          "expanded": 245,
+          "calls": 346
+        },
+        "learned_MIT CSAIL": {
+          "cost": 241,
+          "expanded": 245,
+          "calls": 633
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 241,
+          "expanded": 245,
+          "calls": 382
+        },
+        "straight_line": {
+          "cost": 241,
+          "expanded": 246,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 241,
+          "expanded": 242,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 241,
+          "expanded": 242,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 241,
+          "expanded": 242,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 241,
+          "expanded": 242,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 241,
+          "expanded": 242,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 9305,
+      "t": 22165,
+      "cost": 96,
+      "methods": {
+        "classic": {
+          "cost": 96,
+          "expanded": 212,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 96,
+          "expanded": 186,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 96,
+          "expanded": 199,
+          "calls": 402
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 96,
+          "expanded": 199,
+          "calls": 117
+        },
+        "learned_MIT CSAIL": {
+          "cost": 96,
+          "expanded": 192,
+          "calls": 396
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 96,
+          "expanded": 192,
+          "calls": 121
+        },
+        "straight_line": {
+          "cost": 96,
+          "expanded": 187,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 96,
+          "expanded": 246,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 96,
+          "expanded": 212,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 96,
+          "expanded": 223,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 96,
+          "expanded": 211,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 96,
+          "expanded": 178,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 12572,
+      "t": 22165,
+      "cost": 77,
+      "methods": {
+        "classic": {
+          "cost": 77,
+          "expanded": 238,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 77,
+          "expanded": 212,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 77,
+          "expanded": 225,
+          "calls": 350
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 77,
+          "expanded": 225,
+          "calls": 137
+        },
+        "learned_MIT CSAIL": {
+          "cost": 77,
+          "expanded": 218,
+          "calls": 344
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 77,
+          "expanded": 218,
+          "calls": 141
+        },
+        "straight_line": {
+          "cost": 77,
+          "expanded": 238,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 77,
+          "expanded": 246,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 77,
+          "expanded": 238,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 77,
+          "expanded": 249,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 77,
+          "expanded": 237,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 77,
+          "expanded": 206,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 11049,
+      "t": 22165,
+      "cost": 84,
+      "methods": {
+        "classic": {
+          "cost": 84,
+          "expanded": 216,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 84,
+          "expanded": 190,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 84,
+          "expanded": 203,
+          "calls": 309
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 84,
+          "expanded": 203,
+          "calls": 128
+        },
+        "learned_MIT CSAIL": {
+          "cost": 84,
+          "expanded": 196,
+          "calls": 294
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 84,
+          "expanded": 196,
+          "calls": 152
+        },
+        "straight_line": {
+          "cost": 84,
+          "expanded": 216,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 84,
+          "expanded": 224,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 84,
+          "expanded": 216,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 84,
+          "expanded": 227,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 84,
+          "expanded": 215,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 84,
+          "expanded": 184,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 17553,
+      "t": 22165,
+      "cost": 82,
+      "methods": {
+        "classic": {
+          "cost": 82,
+          "expanded": 83,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 82,
+          "expanded": 83,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 82,
+          "expanded": 83,
+          "calls": 197
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 82,
+          "expanded": 83,
+          "calls": 122
+        },
+        "learned_MIT CSAIL": {
+          "cost": 82,
+          "expanded": 83,
+          "calls": 194
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 82,
+          "expanded": 83,
+          "calls": 120
+        },
+        "straight_line": {
+          "cost": 82,
+          "expanded": 83,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 82,
+          "expanded": 83,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 82,
+          "expanded": 83,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 82,
+          "expanded": 83,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 82,
+          "expanded": 83,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 82,
+          "expanded": 83,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 24724,
+      "t": 22165,
+      "cost": 39,
+      "methods": {
+        "classic": {
+          "cost": 39,
+          "expanded": 43,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 39,
+          "expanded": 40,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 39,
+          "expanded": 40,
+          "calls": 97
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 39,
+          "expanded": 40,
+          "calls": 56
+        },
+        "learned_MIT CSAIL": {
+          "cost": 39,
+          "expanded": 40,
+          "calls": 103
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 39,
+          "expanded": 40,
+          "calls": 60
+        },
+        "straight_line": {
+          "cost": 39,
+          "expanded": 40,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 39,
+          "expanded": 40,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 39,
+          "expanded": 40,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 39,
+          "expanded": 43,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 39,
+          "expanded": 43,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 39,
+          "expanded": 40,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 21634,
+      "t": 29967,
+      "cost": 53,
+      "methods": {
+        "classic": {
+          "cost": 53,
+          "expanded": 54,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 53,
+          "expanded": 54,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 53,
+          "expanded": 54,
+          "calls": 134
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 53,
+          "expanded": 54,
+          "calls": 38
+        },
+        "learned_MIT CSAIL": {
+          "cost": 53,
+          "expanded": 54,
+          "calls": 141
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 53,
+          "expanded": 54,
+          "calls": 68
+        },
+        "straight_line": {
+          "cost": 53,
+          "expanded": 54,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 53,
+          "expanded": 54,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 53,
+          "expanded": 54,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 53,
+          "expanded": 54,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 53,
+          "expanded": 54,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 53,
+          "expanded": 54,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 24232,
+      "t": 29967,
+      "cost": 139,
+      "methods": {
+        "classic": {
+          "cost": 139,
+          "expanded": 140,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 139,
+          "expanded": 140,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 139,
+          "expanded": 140,
+          "calls": 362
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 139,
+          "expanded": 140,
+          "calls": 172
+        },
+        "learned_MIT CSAIL": {
+          "cost": 139,
+          "expanded": 140,
+          "calls": 363
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 139,
+          "expanded": 140,
+          "calls": 182
+        },
+        "straight_line": {
+          "cost": 139,
+          "expanded": 140,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 139,
+          "expanded": 140,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 139,
+          "expanded": 140,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 139,
+          "expanded": 140,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 139,
+          "expanded": 140,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 139,
+          "expanded": 140,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 10070,
+      "t": 29967,
+      "cost": 173,
+      "methods": {
+        "classic": {
+          "cost": 173,
+          "expanded": 174,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 173,
+          "expanded": 174,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 173,
+          "expanded": 174,
+          "calls": 463
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 173,
+          "expanded": 174,
+          "calls": 108
+        },
+        "learned_MIT CSAIL": {
+          "cost": 173,
+          "expanded": 174,
+          "calls": 473
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 173,
+          "expanded": 174,
+          "calls": 132
+        },
+        "straight_line": {
+          "cost": 173,
+          "expanded": 174,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 173,
+          "expanded": 174,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 173,
+          "expanded": 174,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 173,
+          "expanded": 174,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 173,
+          "expanded": 174,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 173,
+          "expanded": 174,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 13591,
+      "t": 29967,
+      "cost": 144,
+      "methods": {
+        "classic": {
+          "cost": 144,
+          "expanded": 145,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 144,
+          "expanded": 145,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 144,
+          "expanded": 145,
+          "calls": 372
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 144,
+          "expanded": 145,
+          "calls": 156
+        },
+        "learned_MIT CSAIL": {
+          "cost": 144,
+          "expanded": 145,
+          "calls": 375
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 144,
+          "expanded": 145,
+          "calls": 154
+        },
+        "straight_line": {
+          "cost": 144,
+          "expanded": 145,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 144,
+          "expanded": 145,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 144,
+          "expanded": 145,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 144,
+          "expanded": 145,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 144,
+          "expanded": 145,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 144,
+          "expanded": 145,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 21172,
+      "t": 29967,
+      "cost": 101,
+      "methods": {
+        "classic": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 272
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 100
+        },
+        "learned_MIT CSAIL": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 277
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 120
+        },
+        "straight_line": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 25768,
+      "t": 29967,
+      "cost": 163,
+      "methods": {
+        "classic": {
+          "cost": 163,
+          "expanded": 164,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 163,
+          "expanded": 164,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 163,
+          "expanded": 164,
+          "calls": 422
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 163,
+          "expanded": 164,
+          "calls": 192
+        },
+        "learned_MIT CSAIL": {
+          "cost": 163,
+          "expanded": 164,
+          "calls": 423
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 163,
+          "expanded": 164,
+          "calls": 196
+        },
+        "straight_line": {
+          "cost": 163,
+          "expanded": 164,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 163,
+          "expanded": 164,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 163,
+          "expanded": 164,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 163,
+          "expanded": 164,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 163,
+          "expanded": 164,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 163,
+          "expanded": 164,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 11066,
+      "t": 29967,
+      "cost": 161,
+      "methods": {
+        "classic": {
+          "cost": 161,
+          "expanded": 162,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 161,
+          "expanded": 162,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 161,
+          "expanded": 162,
+          "calls": 424
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 161,
+          "expanded": 162,
+          "calls": 156
+        },
+        "learned_MIT CSAIL": {
+          "cost": 161,
+          "expanded": 162,
+          "calls": 424
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 161,
+          "expanded": 162,
+          "calls": 158
+        },
+        "straight_line": {
+          "cost": 161,
+          "expanded": 162,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 161,
+          "expanded": 162,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 161,
+          "expanded": 162,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 161,
+          "expanded": 162,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 161,
+          "expanded": 162,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 161,
+          "expanded": 162,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 26473,
+      "t": 29967,
+      "cost": 110,
+      "methods": {
+        "classic": {
+          "cost": 110,
+          "expanded": 111,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 110,
+          "expanded": 111,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 110,
+          "expanded": 111,
+          "calls": 275
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 110,
+          "expanded": 111,
+          "calls": 112
+        },
+        "learned_MIT CSAIL": {
+          "cost": 110,
+          "expanded": 111,
+          "calls": 285
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 110,
+          "expanded": 111,
+          "calls": 138
+        },
+        "straight_line": {
+          "cost": 110,
+          "expanded": 111,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 110,
+          "expanded": 111,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 110,
+          "expanded": 111,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 110,
+          "expanded": 111,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 110,
+          "expanded": 111,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 110,
+          "expanded": 111,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 35511,
+      "t": 18098,
+      "cost": 113,
+      "methods": {
+        "classic": {
+          "cost": 113,
+          "expanded": 114,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 113,
+          "expanded": 114,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 113,
+          "expanded": 114,
+          "calls": 277
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 113,
+          "expanded": 114,
+          "calls": 196
+        },
+        "learned_MIT CSAIL": {
+          "cost": 113,
+          "expanded": 114,
+          "calls": 277
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 113,
+          "expanded": 114,
+          "calls": 194
+        },
+        "straight_line": {
+          "cost": 113,
+          "expanded": 114,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 113,
+          "expanded": 114,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 113,
+          "expanded": 114,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 113,
+          "expanded": 114,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 113,
+          "expanded": 114,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 113,
+          "expanded": 114,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 17555,
+      "t": 18098,
+      "cost": 45,
+      "methods": {
+        "classic": {
+          "cost": 45,
+          "expanded": 46,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 45,
+          "expanded": 46,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 45,
+          "expanded": 46,
+          "calls": 114
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 45,
+          "expanded": 46,
+          "calls": 56
+        },
+        "learned_MIT CSAIL": {
+          "cost": 45,
+          "expanded": 46,
+          "calls": 116
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 45,
+          "expanded": 46,
+          "calls": 58
+        },
+        "straight_line": {
+          "cost": 45,
+          "expanded": 46,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 45,
+          "expanded": 46,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 45,
+          "expanded": 46,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 45,
+          "expanded": 46,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 45,
+          "expanded": 46,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 45,
+          "expanded": 46,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 22720,
+      "t": 18098,
+      "cost": 90,
+      "methods": {
+        "classic": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 248
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 110
+        },
+        "learned_MIT CSAIL": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 244
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 110
+        },
+        "straight_line": {
+          "cost": 90,
+          "expanded": 100,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 21911,
+      "t": 18098,
+      "cost": 33,
+      "methods": {
+        "classic": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 68
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 44
+        },
+        "learned_MIT CSAIL": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 74
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 52
+        },
+        "straight_line": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 20399,
+      "t": 18098,
+      "cost": 33,
+      "methods": {
+        "classic": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 83
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 54
+        },
+        "learned_MIT CSAIL": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 84
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 58
+        },
+        "straight_line": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 33,
+          "expanded": 34,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 15619,
+      "t": 18098,
+      "cost": 75,
+      "methods": {
+        "classic": {
+          "cost": 75,
+          "expanded": 154,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 75,
+          "expanded": 149,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 75,
+          "expanded": 88,
+          "calls": 197
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 75,
+          "expanded": 88,
+          "calls": 97
+        },
+        "learned_MIT CSAIL": {
+          "cost": 75,
+          "expanded": 151,
+          "calls": 314
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 75,
+          "expanded": 151,
+          "calls": 106
+        },
+        "straight_line": {
+          "cost": 75,
+          "expanded": 217,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 75,
+          "expanded": 214,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 75,
+          "expanded": 135,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 75,
+          "expanded": 140,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 75,
+          "expanded": 149,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 75,
+          "expanded": 76,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 24503,
+      "t": 18098,
+      "cost": 111,
+      "methods": {
+        "classic": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 269
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 160
+        },
+        "learned_MIT CSAIL": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 273
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 166
+        },
+        "straight_line": {
+          "cost": 111,
+          "expanded": 121,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 20700,
+      "t": 18098,
+      "cost": 84,
+      "methods": {
+        "classic": {
+          "cost": 84,
+          "expanded": 85,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 84,
+          "expanded": 85,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 84,
+          "expanded": 85,
+          "calls": 231
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 84,
+          "expanded": 85,
+          "calls": 108
+        },
+        "learned_MIT CSAIL": {
+          "cost": 84,
+          "expanded": 85,
+          "calls": 232
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 84,
+          "expanded": 85,
+          "calls": 140
+        },
+        "straight_line": {
+          "cost": 84,
+          "expanded": 94,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 84,
+          "expanded": 85,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 84,
+          "expanded": 85,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 84,
+          "expanded": 85,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 84,
+          "expanded": 85,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 84,
+          "expanded": 85,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 19674,
+      "t": 15297,
+      "cost": 103,
+      "methods": {
+        "classic": {
+          "cost": 103,
+          "expanded": 104,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 103,
+          "expanded": 104,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 103,
+          "expanded": 104,
+          "calls": 259
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 103,
+          "expanded": 104,
+          "calls": 182
+        },
+        "learned_MIT CSAIL": {
+          "cost": 103,
+          "expanded": 104,
+          "calls": 262
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 103,
+          "expanded": 104,
+          "calls": 180
+        },
+        "straight_line": {
+          "cost": 103,
+          "expanded": 104,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 103,
+          "expanded": 104,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 103,
+          "expanded": 104,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 103,
+          "expanded": 104,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 103,
+          "expanded": 104,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 103,
+          "expanded": 104,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 21668,
+      "t": 15297,
+      "cost": 71,
+      "methods": {
+        "classic": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 157
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 136
+        },
+        "learned_MIT CSAIL": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 169
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 140
+        },
+        "straight_line": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 23997,
+      "t": 15297,
+      "cost": 142,
+      "methods": {
+        "classic": {
+          "cost": 142,
+          "expanded": 143,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 142,
+          "expanded": 143,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 142,
+          "expanded": 143,
+          "calls": 335
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 142,
+          "expanded": 143,
+          "calls": 228
+        },
+        "learned_MIT CSAIL": {
+          "cost": 142,
+          "expanded": 143,
+          "calls": 340
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 142,
+          "expanded": 143,
+          "calls": 228
+        },
+        "straight_line": {
+          "cost": 142,
+          "expanded": 143,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 142,
+          "expanded": 143,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 142,
+          "expanded": 143,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 142,
+          "expanded": 143,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 142,
+          "expanded": 143,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 142,
+          "expanded": 143,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 18949,
+      "t": 15297,
+      "cost": 140,
+      "methods": {
+        "classic": {
+          "cost": 140,
+          "expanded": 278,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 140,
+          "expanded": 278,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 140,
+          "expanded": 277,
+          "calls": 572
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 140,
+          "expanded": 277,
+          "calls": 294
+        },
+        "learned_MIT CSAIL": {
+          "cost": 140,
+          "expanded": 277,
+          "calls": 572
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 140,
+          "expanded": 277,
+          "calls": 294
+        },
+        "straight_line": {
+          "cost": 140,
+          "expanded": 279,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 140,
+          "expanded": 278,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 140,
+          "expanded": 277,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 140,
+          "expanded": 276,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 140,
+          "expanded": 279,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 140,
+          "expanded": 233,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 22747,
+      "t": 15297,
+      "cost": 150,
+      "methods": {
+        "classic": {
+          "cost": 150,
+          "expanded": 151,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 150,
+          "expanded": 151,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 150,
+          "expanded": 151,
+          "calls": 382
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 150,
+          "expanded": 151,
+          "calls": 218
+        },
+        "learned_MIT CSAIL": {
+          "cost": 150,
+          "expanded": 151,
+          "calls": 387
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 150,
+          "expanded": 151,
+          "calls": 260
+        },
+        "straight_line": {
+          "cost": 150,
+          "expanded": 151,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 150,
+          "expanded": 151,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 150,
+          "expanded": 151,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 150,
+          "expanded": 151,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 150,
+          "expanded": 151,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 150,
+          "expanded": 151,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 22091,
+      "t": 15297,
+      "cost": 70,
+      "methods": {
+        "classic": {
+          "cost": 70,
+          "expanded": 71,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 70,
+          "expanded": 118,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 70,
+          "expanded": 71,
+          "calls": 175
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 70,
+          "expanded": 71,
+          "calls": 50
+        },
+        "learned_MIT CSAIL": {
+          "cost": 70,
+          "expanded": 71,
+          "calls": 181
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 70,
+          "expanded": 71,
+          "calls": 66
+        },
+        "straight_line": {
+          "cost": 70,
+          "expanded": 118,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 70,
+          "expanded": 71,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 70,
+          "expanded": 71,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 70,
+          "expanded": 71,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 70,
+          "expanded": 71,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 70,
+          "expanded": 71,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 21687,
+      "t": 15297,
+      "cost": 90,
+      "methods": {
+        "classic": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 224
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 174
+        },
+        "learned_MIT CSAIL": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 227
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 178
+        },
+        "straight_line": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 47362,
+      "t": 15297,
+      "cost": 195,
+      "methods": {
+        "classic": {
+          "cost": 195,
+          "expanded": 332,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 195,
+          "expanded": 214,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 195,
+          "expanded": 264,
+          "calls": 609
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 195,
+          "expanded": 264,
+          "calls": 264
+        },
+        "learned_MIT CSAIL": {
+          "cost": 195,
+          "expanded": 300,
+          "calls": 670
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 195,
+          "expanded": 300,
+          "calls": 312
+        },
+        "straight_line": {
+          "cost": 195,
+          "expanded": 236,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 195,
+          "expanded": 404,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 195,
+          "expanded": 318,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 195,
+          "expanded": 434,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 195,
+          "expanded": 322,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 195,
+          "expanded": 196,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 15627,
+      "t": 22218,
+      "cost": 39,
+      "methods": {
+        "classic": {
+          "cost": 39,
+          "expanded": 40,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 39,
+          "expanded": 40,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 39,
+          "expanded": 40,
+          "calls": 97
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 39,
+          "expanded": 40,
+          "calls": 56
+        },
+        "learned_MIT CSAIL": {
+          "cost": 39,
+          "expanded": 40,
+          "calls": 110
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 39,
+          "expanded": 40,
+          "calls": 66
+        },
+        "straight_line": {
+          "cost": 39,
+          "expanded": 40,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 39,
+          "expanded": 40,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 39,
+          "expanded": 40,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 39,
+          "expanded": 40,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 39,
+          "expanded": 40,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 39,
+          "expanded": 40,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 14612,
+      "t": 22218,
+      "cost": 46,
+      "methods": {
+        "classic": {
+          "cost": 46,
+          "expanded": 48,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 46,
+          "expanded": 48,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 46,
+          "expanded": 47,
+          "calls": 117
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 46,
+          "expanded": 47,
+          "calls": 70
+        },
+        "learned_MIT CSAIL": {
+          "cost": 46,
+          "expanded": 47,
+          "calls": 131
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 46,
+          "expanded": 47,
+          "calls": 80
+        },
+        "straight_line": {
+          "cost": 46,
+          "expanded": 47,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 46,
+          "expanded": 48,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 46,
+          "expanded": 47,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 46,
+          "expanded": 48,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 46,
+          "expanded": 48,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 46,
+          "expanded": 47,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 14826,
+      "t": 22218,
+      "cost": 84,
+      "methods": {
+        "classic": {
+          "cost": 84,
+          "expanded": 113,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 84,
+          "expanded": 113,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 84,
+          "expanded": 115,
+          "calls": 285
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 84,
+          "expanded": 115,
+          "calls": 102
+        },
+        "learned_MIT CSAIL": {
+          "cost": 84,
+          "expanded": 113,
+          "calls": 284
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 84,
+          "expanded": 113,
+          "calls": 102
+        },
+        "straight_line": {
+          "cost": 84,
+          "expanded": 116,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 84,
+          "expanded": 102,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 84,
+          "expanded": 109,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 84,
+          "expanded": 113,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 84,
+          "expanded": 113,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 84,
+          "expanded": 85,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 27929,
+      "t": 22218,
+      "cost": 143,
+      "methods": {
+        "classic": {
+          "cost": 143,
+          "expanded": 297,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 143,
+          "expanded": 297,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 143,
+          "expanded": 335,
+          "calls": 650
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 143,
+          "expanded": 335,
+          "calls": 309
+        },
+        "learned_MIT CSAIL": {
+          "cost": 143,
+          "expanded": 361,
+          "calls": 710
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 143,
+          "expanded": 361,
+          "calls": 259
+        },
+        "straight_line": {
+          "cost": 143,
+          "expanded": 409,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 143,
+          "expanded": 409,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 143,
+          "expanded": 324,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 143,
+          "expanded": 299,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 143,
+          "expanded": 297,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 143,
+          "expanded": 297,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 42032,
+      "t": 22218,
+      "cost": 262,
+      "methods": {
+        "classic": {
+          "cost": 262,
+          "expanded": 328,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 262,
+          "expanded": 328,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 262,
+          "expanded": 560,
+          "calls": 1169
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 262,
+          "expanded": 560,
+          "calls": 428
+        },
+        "learned_MIT CSAIL": {
+          "cost": 262,
+          "expanded": 376,
+          "calls": 902
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 262,
+          "expanded": 376,
+          "calls": 418
+        },
+        "straight_line": {
+          "cost": 262,
+          "expanded": 677,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 262,
+          "expanded": 704,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 262,
+          "expanded": 351,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 262,
+          "expanded": 626,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 262,
+          "expanded": 328,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 262,
+          "expanded": 263,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 31740,
+      "t": 22218,
+      "cost": 148,
+      "methods": {
+        "classic": {
+          "cost": 148,
+          "expanded": 163,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 148,
+          "expanded": 157,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 148,
+          "expanded": 185,
+          "calls": 458
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 148,
+          "expanded": 185,
+          "calls": 258
+        },
+        "learned_MIT CSAIL": {
+          "cost": 148,
+          "expanded": 201,
+          "calls": 504
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 148,
+          "expanded": 201,
+          "calls": 212
+        },
+        "straight_line": {
+          "cost": 148,
+          "expanded": 306,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 148,
+          "expanded": 293,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 148,
+          "expanded": 187,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 148,
+          "expanded": 195,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 148,
+          "expanded": 157,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 148,
+          "expanded": 149,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 4488,
+      "t": 22218,
+      "cost": 100,
+      "methods": {
+        "classic": {
+          "cost": 100,
+          "expanded": 289,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 100,
+          "expanded": 120,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 100,
+          "expanded": 237,
+          "calls": 481
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 100,
+          "expanded": 237,
+          "calls": 203
+        },
+        "learned_MIT CSAIL": {
+          "cost": 100,
+          "expanded": 249,
+          "calls": 497
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 100,
+          "expanded": 249,
+          "calls": 204
+        },
+        "straight_line": {
+          "cost": 100,
+          "expanded": 134,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 100,
+          "expanded": 286,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 100,
+          "expanded": 280,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 100,
+          "expanded": 303,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 100,
+          "expanded": 267,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 100,
+          "expanded": 115,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 30702,
+      "t": 22218,
+      "cost": 162,
+      "methods": {
+        "classic": {
+          "cost": 162,
+          "expanded": 556,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 162,
+          "expanded": 556,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 162,
+          "expanded": 594,
+          "calls": 963
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 162,
+          "expanded": 594,
+          "calls": 460
+        },
+        "learned_MIT CSAIL": {
+          "cost": 162,
+          "expanded": 620,
+          "calls": 1025
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 162,
+          "expanded": 620,
+          "calls": 406
+        },
+        "straight_line": {
+          "cost": 162,
+          "expanded": 668,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 162,
+          "expanded": 668,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 162,
+          "expanded": 583,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 162,
+          "expanded": 558,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 162,
+          "expanded": 556,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 162,
+          "expanded": 556,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 12329,
+      "t": 16328,
+      "cost": 81,
+      "methods": {
+        "classic": {
+          "cost": 81,
+          "expanded": 84,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 81,
+          "expanded": 82,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 81,
+          "expanded": 82,
+          "calls": 184
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 81,
+          "expanded": 82,
+          "calls": 100
+        },
+        "learned_MIT CSAIL": {
+          "cost": 81,
+          "expanded": 98,
+          "calls": 217
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 81,
+          "expanded": 98,
+          "calls": 108
+        },
+        "straight_line": {
+          "cost": 81,
+          "expanded": 82,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 81,
+          "expanded": 84,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 81,
+          "expanded": 84,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 81,
+          "expanded": 84,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 81,
+          "expanded": 84,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 81,
+          "expanded": 82,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 20149,
+      "t": 16328,
+      "cost": 41,
+      "methods": {
+        "classic": {
+          "cost": 41,
+          "expanded": 42,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 41,
+          "expanded": 43,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 41,
+          "expanded": 46,
+          "calls": 103
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 41,
+          "expanded": 46,
+          "calls": 62
+        },
+        "learned_MIT CSAIL": {
+          "cost": 41,
+          "expanded": 42,
+          "calls": 107
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 41,
+          "expanded": 42,
+          "calls": 60
+        },
+        "straight_line": {
+          "cost": 41,
+          "expanded": 50,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 41,
+          "expanded": 42,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 41,
+          "expanded": 42,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 41,
+          "expanded": 42,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 41,
+          "expanded": 42,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 41,
+          "expanded": 42,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 24879,
+      "t": 16328,
+      "cost": 85,
+      "methods": {
+        "classic": {
+          "cost": 85,
+          "expanded": 86,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 85,
+          "expanded": 89,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 85,
+          "expanded": 86,
+          "calls": 200
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 85,
+          "expanded": 86,
+          "calls": 134
+        },
+        "learned_MIT CSAIL": {
+          "cost": 85,
+          "expanded": 86,
+          "calls": 203
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 85,
+          "expanded": 86,
+          "calls": 126
+        },
+        "straight_line": {
+          "cost": 85,
+          "expanded": 89,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 85,
+          "expanded": 86,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 85,
+          "expanded": 86,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 85,
+          "expanded": 86,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 85,
+          "expanded": 86,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 85,
+          "expanded": 86,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 2722,
+      "t": 16328,
+      "cost": 148,
+      "methods": {
+        "classic": {
+          "cost": 148,
+          "expanded": 384,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 148,
+          "expanded": 247,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 148,
+          "expanded": 320,
+          "calls": 612
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 148,
+          "expanded": 320,
+          "calls": 296
+        },
+        "learned_MIT CSAIL": {
+          "cost": 148,
+          "expanded": 331,
+          "calls": 626
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 148,
+          "expanded": 331,
+          "calls": 306
+        },
+        "straight_line": {
+          "cost": 148,
+          "expanded": 431,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 148,
+          "expanded": 413,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 148,
+          "expanded": 364,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 148,
+          "expanded": 388,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 148,
+          "expanded": 249,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 148,
+          "expanded": 149,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 16897,
+      "t": 16328,
+      "cost": 85,
+      "methods": {
+        "classic": {
+          "cost": 85,
+          "expanded": 142,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 85,
+          "expanded": 142,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 85,
+          "expanded": 101,
+          "calls": 242
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 85,
+          "expanded": 101,
+          "calls": 126
+        },
+        "learned_MIT CSAIL": {
+          "cost": 85,
+          "expanded": 101,
+          "calls": 247
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 85,
+          "expanded": 101,
+          "calls": 118
+        },
+        "straight_line": {
+          "cost": 85,
+          "expanded": 173,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 85,
+          "expanded": 152,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 85,
+          "expanded": 90,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 85,
+          "expanded": 149,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 85,
+          "expanded": 142,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 85,
+          "expanded": 86,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 34261,
+      "t": 16328,
+      "cost": 101,
+      "methods": {
+        "classic": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 101,
+          "expanded": 105,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 257
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 164
+        },
+        "learned_MIT CSAIL": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 262
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 152
+        },
+        "straight_line": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 101,
+          "expanded": 102,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 16159,
+      "t": 16328,
+      "cost": 109,
+      "methods": {
+        "classic": {
+          "cost": 109,
+          "expanded": 327,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 109,
+          "expanded": 166,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 109,
+          "expanded": 191,
+          "calls": 429
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 109,
+          "expanded": 191,
+          "calls": 131
+        },
+        "learned_MIT CSAIL": {
+          "cost": 109,
+          "expanded": 122,
+          "calls": 308
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 109,
+          "expanded": 122,
+          "calls": 162
+        },
+        "straight_line": {
+          "cost": 109,
+          "expanded": 203,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 109,
+          "expanded": 200,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 109,
+          "expanded": 114,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 109,
+          "expanded": 375,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 109,
+          "expanded": 166,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 109,
+          "expanded": 110,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 26505,
+      "t": 16328,
+      "cost": 97,
+      "methods": {
+        "classic": {
+          "cost": 97,
+          "expanded": 99,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 97,
+          "expanded": 100,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 97,
+          "expanded": 101,
+          "calls": 240
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 97,
+          "expanded": 101,
+          "calls": 138
+        },
+        "learned_MIT CSAIL": {
+          "cost": 97,
+          "expanded": 104,
+          "calls": 253
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 97,
+          "expanded": 104,
+          "calls": 164
+        },
+        "straight_line": {
+          "cost": 97,
+          "expanded": 104,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 97,
+          "expanded": 99,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 97,
+          "expanded": 101,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 97,
+          "expanded": 99,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 97,
+          "expanded": 99,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 97,
+          "expanded": 98,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 14569,
+      "t": 17869,
+      "cost": 24,
+      "methods": {
+        "classic": {
+          "cost": 24,
+          "expanded": 25,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 24,
+          "expanded": 25,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 24,
+          "expanded": 25,
+          "calls": 58
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 24,
+          "expanded": 25,
+          "calls": 34
+        },
+        "learned_MIT CSAIL": {
+          "cost": 24,
+          "expanded": 25,
+          "calls": 60
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 24,
+          "expanded": 25,
+          "calls": 46
+        },
+        "straight_line": {
+          "cost": 24,
+          "expanded": 25,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 24,
+          "expanded": 25,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 24,
+          "expanded": 25,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 24,
+          "expanded": 25,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 24,
+          "expanded": 25,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 24,
+          "expanded": 25,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 22138,
+      "t": 17869,
+      "cost": 49,
+      "methods": {
+        "classic": {
+          "cost": 49,
+          "expanded": 54,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 49,
+          "expanded": 52,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 49,
+          "expanded": 54,
+          "calls": 128
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 49,
+          "expanded": 54,
+          "calls": 80
+        },
+        "learned_MIT CSAIL": {
+          "cost": 49,
+          "expanded": 51,
+          "calls": 128
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 49,
+          "expanded": 51,
+          "calls": 82
+        },
+        "straight_line": {
+          "cost": 49,
+          "expanded": 50,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 49,
+          "expanded": 54,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 49,
+          "expanded": 52,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 49,
+          "expanded": 54,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 49,
+          "expanded": 54,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 49,
+          "expanded": 50,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 19190,
+      "t": 17869,
+      "cost": 71,
+      "methods": {
+        "classic": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 174
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 100
+        },
+        "learned_MIT CSAIL": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 184
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 89
+        },
+        "straight_line": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 71,
+          "expanded": 106,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 71,
+          "expanded": 113,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 10072,
+      "t": 17869,
+      "cost": 85,
+      "methods": {
+        "classic": {
+          "cost": 85,
+          "expanded": 212,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 85,
+          "expanded": 209,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 85,
+          "expanded": 203,
+          "calls": 362
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 85,
+          "expanded": 203,
+          "calls": 151
+        },
+        "learned_MIT CSAIL": {
+          "cost": 85,
+          "expanded": 203,
+          "calls": 366
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 85,
+          "expanded": 203,
+          "calls": 149
+        },
+        "straight_line": {
+          "cost": 85,
+          "expanded": 215,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 85,
+          "expanded": 212,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 85,
+          "expanded": 203,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 85,
+          "expanded": 216,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 85,
+          "expanded": 209,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 85,
+          "expanded": 203,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 24996,
+      "t": 17869,
+      "cost": 71,
+      "methods": {
+        "classic": {
+          "cost": 71,
+          "expanded": 116,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 71,
+          "expanded": 84,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 71,
+          "expanded": 82,
+          "calls": 185
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 71,
+          "expanded": 82,
+          "calls": 116
+        },
+        "learned_MIT CSAIL": {
+          "cost": 71,
+          "expanded": 104,
+          "calls": 228
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 71,
+          "expanded": 104,
+          "calls": 120
+        },
+        "straight_line": {
+          "cost": 71,
+          "expanded": 86,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 71,
+          "expanded": 113,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 71,
+          "expanded": 133,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 71,
+          "expanded": 116,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 71,
+          "expanded": 116,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 71,
+          "expanded": 72,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 17317,
+      "t": 17869,
+      "cost": 70,
+      "methods": {
+        "classic": {
+          "cost": 70,
+          "expanded": 249,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 70,
+          "expanded": 249,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 70,
+          "expanded": 248,
+          "calls": 410
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 70,
+          "expanded": 248,
+          "calls": 127
+        },
+        "learned_MIT CSAIL": {
+          "cost": 70,
+          "expanded": 248,
+          "calls": 419
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 70,
+          "expanded": 248,
+          "calls": 111
+        },
+        "straight_line": {
+          "cost": 70,
+          "expanded": 247,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 70,
+          "expanded": 247,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 70,
+          "expanded": 248,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 70,
+          "expanded": 249,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 70,
+          "expanded": 249,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 70,
+          "expanded": 247,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 16932,
+      "t": 17869,
+      "cost": 87,
+      "methods": {
+        "classic": {
+          "cost": 87,
+          "expanded": 97,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 87,
+          "expanded": 94,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 87,
+          "expanded": 88,
+          "calls": 235
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 87,
+          "expanded": 88,
+          "calls": 80
+        },
+        "learned_MIT CSAIL": {
+          "cost": 87,
+          "expanded": 88,
+          "calls": 237
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 87,
+          "expanded": 88,
+          "calls": 78
+        },
+        "straight_line": {
+          "cost": 87,
+          "expanded": 88,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 87,
+          "expanded": 88,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 87,
+          "expanded": 88,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 87,
+          "expanded": 100,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 87,
+          "expanded": 94,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 87,
+          "expanded": 88,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 16636,
+      "t": 17869,
+      "cost": 45,
+      "methods": {
+        "classic": {
+          "cost": 45,
+          "expanded": 55,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 45,
+          "expanded": 52,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 45,
+          "expanded": 46,
+          "calls": 113
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 45,
+          "expanded": 46,
+          "calls": 38
+        },
+        "learned_MIT CSAIL": {
+          "cost": 45,
+          "expanded": 46,
+          "calls": 112
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 45,
+          "expanded": 46,
+          "calls": 44
+        },
+        "straight_line": {
+          "cost": 45,
+          "expanded": 55,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 45,
+          "expanded": 55,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 45,
+          "expanded": 46,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 45,
+          "expanded": 58,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 45,
+          "expanded": 52,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 45,
+          "expanded": 46,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 19574,
+      "t": 30451,
+      "cost": 53,
+      "methods": {
+        "classic": {
+          "cost": 53,
+          "expanded": 182,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 53,
+          "expanded": 90,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 53,
+          "expanded": 125,
+          "calls": 215
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 53,
+          "expanded": 125,
+          "calls": 101
+        },
+        "learned_MIT CSAIL": {
+          "cost": 53,
+          "expanded": 155,
+          "calls": 266
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 53,
+          "expanded": 155,
+          "calls": 99
+        },
+        "straight_line": {
+          "cost": 53,
+          "expanded": 182,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 53,
+          "expanded": 182,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 53,
+          "expanded": 166,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 53,
+          "expanded": 182,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 53,
+          "expanded": 182,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 53,
+          "expanded": 90,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 14879,
+      "t": 30451,
+      "cost": 178,
+      "methods": {
+        "classic": {
+          "cost": 178,
+          "expanded": 348,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 178,
+          "expanded": 283,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 178,
+          "expanded": 244,
+          "calls": 584
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 178,
+          "expanded": 244,
+          "calls": 222
+        },
+        "learned_MIT CSAIL": {
+          "cost": 178,
+          "expanded": 244,
+          "calls": 594
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 178,
+          "expanded": 244,
+          "calls": 224
+        },
+        "straight_line": {
+          "cost": 178,
+          "expanded": 263,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 178,
+          "expanded": 322,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 178,
+          "expanded": 321,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 178,
+          "expanded": 348,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 178,
+          "expanded": 348,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 178,
+          "expanded": 179,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 19179,
+      "t": 30451,
+      "cost": 158,
+      "methods": {
+        "classic": {
+          "cost": 158,
+          "expanded": 255,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 158,
+          "expanded": 169,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 158,
+          "expanded": 159,
+          "calls": 414
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 158,
+          "expanded": 159,
+          "calls": 194
+        },
+        "learned_MIT CSAIL": {
+          "cost": 158,
+          "expanded": 159,
+          "calls": 423
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 158,
+          "expanded": 159,
+          "calls": 194
+        },
+        "straight_line": {
+          "cost": 158,
+          "expanded": 211,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 158,
+          "expanded": 229,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 158,
+          "expanded": 235,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 158,
+          "expanded": 255,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 158,
+          "expanded": 255,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 158,
+          "expanded": 159,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 13104,
+      "t": 30451,
+      "cost": 179,
+      "methods": {
+        "classic": {
+          "cost": 179,
+          "expanded": 410,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 179,
+          "expanded": 324,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 179,
+          "expanded": 313,
+          "calls": 723
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 179,
+          "expanded": 313,
+          "calls": 212
+        },
+        "learned_MIT CSAIL": {
+          "cost": 179,
+          "expanded": 313,
+          "calls": 732
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 179,
+          "expanded": 313,
+          "calls": 214
+        },
+        "straight_line": {
+          "cost": 179,
+          "expanded": 327,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 179,
+          "expanded": 384,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 179,
+          "expanded": 390,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 179,
+          "expanded": 410,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 179,
+          "expanded": 410,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 179,
+          "expanded": 180,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 5248,
+      "t": 30451,
+      "cost": 239,
+      "methods": {
+        "classic": {
+          "cost": 239,
+          "expanded": 756,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 239,
+          "expanded": 670,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 239,
+          "expanded": 644,
+          "calls": 1295
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 239,
+          "expanded": 644,
+          "calls": 363
+        },
+        "learned_MIT CSAIL": {
+          "cost": 239,
+          "expanded": 644,
+          "calls": 1303
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 239,
+          "expanded": 644,
+          "calls": 366
+        },
+        "straight_line": {
+          "cost": 239,
+          "expanded": 693,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 239,
+          "expanded": 753,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 239,
+          "expanded": 721,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 239,
+          "expanded": 756,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 239,
+          "expanded": 756,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 239,
+          "expanded": 278,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 38564,
+      "t": 30451,
+      "cost": 49,
+      "methods": {
+        "classic": {
+          "cost": 49,
+          "expanded": 50,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 49,
+          "expanded": 50,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 49,
+          "expanded": 50,
+          "calls": 125
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 49,
+          "expanded": 50,
+          "calls": 64
+        },
+        "learned_MIT CSAIL": {
+          "cost": 49,
+          "expanded": 50,
+          "calls": 126
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 49,
+          "expanded": 50,
+          "calls": 58
+        },
+        "straight_line": {
+          "cost": 49,
+          "expanded": 50,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 49,
+          "expanded": 50,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 49,
+          "expanded": 50,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 49,
+          "expanded": 50,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 49,
+          "expanded": 50,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 49,
+          "expanded": 50,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 40069,
+      "t": 30451,
+      "cost": 52,
+      "methods": {
+        "classic": {
+          "cost": 52,
+          "expanded": 53,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 52,
+          "expanded": 53,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 52,
+          "expanded": 53,
+          "calls": 136
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 52,
+          "expanded": 53,
+          "calls": 80
+        },
+        "learned_MIT CSAIL": {
+          "cost": 52,
+          "expanded": 53,
+          "calls": 143
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 52,
+          "expanded": 53,
+          "calls": 24
+        },
+        "straight_line": {
+          "cost": 52,
+          "expanded": 53,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 52,
+          "expanded": 53,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 52,
+          "expanded": 53,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 52,
+          "expanded": 53,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 52,
+          "expanded": 53,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 52,
+          "expanded": 53,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 41773,
+      "t": 30451,
+      "cost": 126,
+      "methods": {
+        "classic": {
+          "cost": 126,
+          "expanded": 127,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 126,
+          "expanded": 127,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 126,
+          "expanded": 127,
+          "calls": 311
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 126,
+          "expanded": 127,
+          "calls": 166
+        },
+        "learned_MIT CSAIL": {
+          "cost": 126,
+          "expanded": 127,
+          "calls": 313
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 126,
+          "expanded": 127,
+          "calls": 168
+        },
+        "straight_line": {
+          "cost": 126,
+          "expanded": 127,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 126,
+          "expanded": 127,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 126,
+          "expanded": 127,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 126,
+          "expanded": 127,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 126,
+          "expanded": 127,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 126,
+          "expanded": 127,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 32464,
+      "t": 14817,
+      "cost": 147,
+      "methods": {
+        "classic": {
+          "cost": 147,
+          "expanded": 148,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 147,
+          "expanded": 148,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 147,
+          "expanded": 148,
+          "calls": 365
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 147,
+          "expanded": 148,
+          "calls": 244
+        },
+        "learned_MIT CSAIL": {
+          "cost": 147,
+          "expanded": 148,
+          "calls": 362
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 147,
+          "expanded": 148,
+          "calls": 244
+        },
+        "straight_line": {
+          "cost": 147,
+          "expanded": 148,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 147,
+          "expanded": 149,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 147,
+          "expanded": 148,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 147,
+          "expanded": 148,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 147,
+          "expanded": 148,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 147,
+          "expanded": 148,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 15883,
+      "t": 14817,
+      "cost": 82,
+      "methods": {
+        "classic": {
+          "cost": 82,
+          "expanded": 281,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 82,
+          "expanded": 280,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 82,
+          "expanded": 221,
+          "calls": 431
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 82,
+          "expanded": 221,
+          "calls": 135
+        },
+        "learned_MIT CSAIL": {
+          "cost": 82,
+          "expanded": 222,
+          "calls": 444
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 82,
+          "expanded": 222,
+          "calls": 144
+        },
+        "straight_line": {
+          "cost": 82,
+          "expanded": 295,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 82,
+          "expanded": 289,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 82,
+          "expanded": 221,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 82,
+          "expanded": 225,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 82,
+          "expanded": 281,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 82,
+          "expanded": 210,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 24246,
+      "t": 14817,
+      "cost": 113,
+      "methods": {
+        "classic": {
+          "cost": 113,
+          "expanded": 151,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 113,
+          "expanded": 131,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 113,
+          "expanded": 177,
+          "calls": 366
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 113,
+          "expanded": 177,
+          "calls": 195
+        },
+        "learned_MIT CSAIL": {
+          "cost": 113,
+          "expanded": 189,
+          "calls": 395
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 113,
+          "expanded": 189,
+          "calls": 197
+        },
+        "straight_line": {
+          "cost": 113,
+          "expanded": 193,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 113,
+          "expanded": 148,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 113,
+          "expanded": 189,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 113,
+          "expanded": 151,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 113,
+          "expanded": 151,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 113,
+          "expanded": 130,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 37290,
+      "t": 14817,
+      "cost": 133,
+      "methods": {
+        "classic": {
+          "cost": 133,
+          "expanded": 134,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 133,
+          "expanded": 134,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 133,
+          "expanded": 134,
+          "calls": 337
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 133,
+          "expanded": 134,
+          "calls": 224
+        },
+        "learned_MIT CSAIL": {
+          "cost": 133,
+          "expanded": 134,
+          "calls": 338
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 133,
+          "expanded": 134,
+          "calls": 224
+        },
+        "straight_line": {
+          "cost": 133,
+          "expanded": 134,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 133,
+          "expanded": 135,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 133,
+          "expanded": 134,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 133,
+          "expanded": 134,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 133,
+          "expanded": 134,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 133,
+          "expanded": 134,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 38009,
+      "t": 14817,
+      "cost": 176,
+      "methods": {
+        "classic": {
+          "cost": 176,
+          "expanded": 177,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 176,
+          "expanded": 177,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 176,
+          "expanded": 177,
+          "calls": 442
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 176,
+          "expanded": 177,
+          "calls": 254
+        },
+        "learned_MIT CSAIL": {
+          "cost": 176,
+          "expanded": 177,
+          "calls": 437
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 176,
+          "expanded": 177,
+          "calls": 264
+        },
+        "straight_line": {
+          "cost": 176,
+          "expanded": 177,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 176,
+          "expanded": 178,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 176,
+          "expanded": 177,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 176,
+          "expanded": 177,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 176,
+          "expanded": 177,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 176,
+          "expanded": 177,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 36499,
+      "t": 14817,
+      "cost": 162,
+      "methods": {
+        "classic": {
+          "cost": 162,
+          "expanded": 163,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 162,
+          "expanded": 163,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 162,
+          "expanded": 163,
+          "calls": 404
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 162,
+          "expanded": 163,
+          "calls": 226
+        },
+        "learned_MIT CSAIL": {
+          "cost": 162,
+          "expanded": 163,
+          "calls": 402
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 162,
+          "expanded": 163,
+          "calls": 230
+        },
+        "straight_line": {
+          "cost": 162,
+          "expanded": 163,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 162,
+          "expanded": 164,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 162,
+          "expanded": 163,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 162,
+          "expanded": 163,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 162,
+          "expanded": 163,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 162,
+          "expanded": 163,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 22339,
+      "t": 14817,
+      "cost": 102,
+      "methods": {
+        "classic": {
+          "cost": 102,
+          "expanded": 103,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 102,
+          "expanded": 103,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 102,
+          "expanded": 103,
+          "calls": 251
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 102,
+          "expanded": 103,
+          "calls": 140
+        },
+        "learned_MIT CSAIL": {
+          "cost": 102,
+          "expanded": 103,
+          "calls": 253
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 102,
+          "expanded": 103,
+          "calls": 146
+        },
+        "straight_line": {
+          "cost": 102,
+          "expanded": 147,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 102,
+          "expanded": 104,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 102,
+          "expanded": 103,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 102,
+          "expanded": 103,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 102,
+          "expanded": 103,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 102,
+          "expanded": 103,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 16340,
+      "t": 14817,
+      "cost": 11,
+      "methods": {
+        "classic": {
+          "cost": 11,
+          "expanded": 12,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 11,
+          "expanded": 12,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 11,
+          "expanded": 12,
+          "calls": 27
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 11,
+          "expanded": 12,
+          "calls": 12
+        },
+        "learned_MIT CSAIL": {
+          "cost": 11,
+          "expanded": 12,
+          "calls": 32
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 11,
+          "expanded": 12,
+          "calls": 14
+        },
+        "straight_line": {
+          "cost": 11,
+          "expanded": 12,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 11,
+          "expanded": 12,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 11,
+          "expanded": 12,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 11,
+          "expanded": 12,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 11,
+          "expanded": 12,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 11,
+          "expanded": 12,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 23970,
+      "t": 36757,
+      "cost": 191,
+      "methods": {
+        "classic": {
+          "cost": 191,
+          "expanded": 192,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 191,
+          "expanded": 192,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 191,
+          "expanded": 192,
+          "calls": 486
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 191,
+          "expanded": 192,
+          "calls": 282
+        },
+        "learned_MIT CSAIL": {
+          "cost": 191,
+          "expanded": 192,
+          "calls": 485
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 191,
+          "expanded": 192,
+          "calls": 290
+        },
+        "straight_line": {
+          "cost": 191,
+          "expanded": 192,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 191,
+          "expanded": 192,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 191,
+          "expanded": 192,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 191,
+          "expanded": 192,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 191,
+          "expanded": 192,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 191,
+          "expanded": 192,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 19971,
+      "t": 36757,
+      "cost": 238,
+      "methods": {
+        "classic": {
+          "cost": 238,
+          "expanded": 239,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 238,
+          "expanded": 239,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 238,
+          "expanded": 239,
+          "calls": 630
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 238,
+          "expanded": 239,
+          "calls": 274
+        },
+        "learned_MIT CSAIL": {
+          "cost": 238,
+          "expanded": 239,
+          "calls": 632
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 238,
+          "expanded": 239,
+          "calls": 298
+        },
+        "straight_line": {
+          "cost": 238,
+          "expanded": 239,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 238,
+          "expanded": 239,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 238,
+          "expanded": 239,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 238,
+          "expanded": 239,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 238,
+          "expanded": 239,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 238,
+          "expanded": 239,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 33755,
+      "t": 36757,
+      "cost": 46,
+      "methods": {
+        "classic": {
+          "cost": 46,
+          "expanded": 47,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 46,
+          "expanded": 47,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 46,
+          "expanded": 47,
+          "calls": 109
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 46,
+          "expanded": 47,
+          "calls": 34
+        },
+        "learned_MIT CSAIL": {
+          "cost": 46,
+          "expanded": 47,
+          "calls": 122
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 46,
+          "expanded": 47,
+          "calls": 58
+        },
+        "straight_line": {
+          "cost": 46,
+          "expanded": 47,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 46,
+          "expanded": 47,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 46,
+          "expanded": 47,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 46,
+          "expanded": 47,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 46,
+          "expanded": 47,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 46,
+          "expanded": 47,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 18864,
+      "t": 36757,
+      "cost": 141,
+      "methods": {
+        "classic": {
+          "cost": 141,
+          "expanded": 142,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 141,
+          "expanded": 142,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 141,
+          "expanded": 142,
+          "calls": 344
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 141,
+          "expanded": 142,
+          "calls": 206
+        },
+        "learned_MIT CSAIL": {
+          "cost": 141,
+          "expanded": 142,
+          "calls": 346
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 141,
+          "expanded": 142,
+          "calls": 230
+        },
+        "straight_line": {
+          "cost": 141,
+          "expanded": 142,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 141,
+          "expanded": 142,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 141,
+          "expanded": 142,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 141,
+          "expanded": 142,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 141,
+          "expanded": 142,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 141,
+          "expanded": 142,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 17079,
+      "t": 36757,
+      "cost": 134,
+      "methods": {
+        "classic": {
+          "cost": 134,
+          "expanded": 135,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 134,
+          "expanded": 135,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 134,
+          "expanded": 135,
+          "calls": 339
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 134,
+          "expanded": 135,
+          "calls": 210
+        },
+        "learned_MIT CSAIL": {
+          "cost": 134,
+          "expanded": 135,
+          "calls": 348
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 134,
+          "expanded": 135,
+          "calls": 226
+        },
+        "straight_line": {
+          "cost": 134,
+          "expanded": 135,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 134,
+          "expanded": 135,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 134,
+          "expanded": 135,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 134,
+          "expanded": 135,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 134,
+          "expanded": 135,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 134,
+          "expanded": 135,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 15870,
+      "t": 36757,
+      "cost": 197,
+      "methods": {
+        "classic": {
+          "cost": 197,
+          "expanded": 198,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 197,
+          "expanded": 198,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 197,
+          "expanded": 198,
+          "calls": 496
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 197,
+          "expanded": 198,
+          "calls": 256
+        },
+        "learned_MIT CSAIL": {
+          "cost": 197,
+          "expanded": 198,
+          "calls": 499
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 197,
+          "expanded": 198,
+          "calls": 286
+        },
+        "straight_line": {
+          "cost": 197,
+          "expanded": 198,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 197,
+          "expanded": 198,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 197,
+          "expanded": 198,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 197,
+          "expanded": 198,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 197,
+          "expanded": 198,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 197,
+          "expanded": 198,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 20214,
+      "t": 36757,
+      "cost": 223,
+      "methods": {
+        "classic": {
+          "cost": 223,
+          "expanded": 224,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 223,
+          "expanded": 224,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 223,
+          "expanded": 224,
+          "calls": 597
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 223,
+          "expanded": 224,
+          "calls": 278
+        },
+        "learned_MIT CSAIL": {
+          "cost": 223,
+          "expanded": 224,
+          "calls": 594
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 223,
+          "expanded": 224,
+          "calls": 274
+        },
+        "straight_line": {
+          "cost": 223,
+          "expanded": 224,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 223,
+          "expanded": 224,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 223,
+          "expanded": 224,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 223,
+          "expanded": 224,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 223,
+          "expanded": 224,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 223,
+          "expanded": 224,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 20382,
+      "t": 36757,
+      "cost": 135,
+      "methods": {
+        "classic": {
+          "cost": 135,
+          "expanded": 136,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 135,
+          "expanded": 136,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 135,
+          "expanded": 136,
+          "calls": 336
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 135,
+          "expanded": 136,
+          "calls": 194
+        },
+        "learned_MIT CSAIL": {
+          "cost": 135,
+          "expanded": 136,
+          "calls": 340
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 135,
+          "expanded": 136,
+          "calls": 218
+        },
+        "straight_line": {
+          "cost": 135,
+          "expanded": 136,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 135,
+          "expanded": 136,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 135,
+          "expanded": 136,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 135,
+          "expanded": 136,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 135,
+          "expanded": 136,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 135,
+          "expanded": 136,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 13290,
+      "t": 26992,
+      "cost": 96,
+      "methods": {
+        "classic": {
+          "cost": 96,
+          "expanded": 170,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 96,
+          "expanded": 117,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 96,
+          "expanded": 113,
+          "calls": 252
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 96,
+          "expanded": 113,
+          "calls": 162
+        },
+        "learned_MIT CSAIL": {
+          "cost": 96,
+          "expanded": 113,
+          "calls": 254
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 96,
+          "expanded": 113,
+          "calls": 162
+        },
+        "straight_line": {
+          "cost": 96,
+          "expanded": 138,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 96,
+          "expanded": 170,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 96,
+          "expanded": 163,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 96,
+          "expanded": 170,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 96,
+          "expanded": 170,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 96,
+          "expanded": 108,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 20207,
+      "t": 26992,
+      "cost": 75,
+      "methods": {
+        "classic": {
+          "cost": 75,
+          "expanded": 116,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 75,
+          "expanded": 78,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 75,
+          "expanded": 79,
+          "calls": 185
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 75,
+          "expanded": 79,
+          "calls": 128
+        },
+        "learned_MIT CSAIL": {
+          "cost": 75,
+          "expanded": 78,
+          "calls": 186
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 75,
+          "expanded": 78,
+          "calls": 128
+        },
+        "straight_line": {
+          "cost": 75,
+          "expanded": 235,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 75,
+          "expanded": 116,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 75,
+          "expanded": 106,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 75,
+          "expanded": 116,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 75,
+          "expanded": 116,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 75,
+          "expanded": 76,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 36757,
+      "t": 26992,
+      "cost": 189,
+      "methods": {
+        "classic": {
+          "cost": 189,
+          "expanded": 265,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 189,
+          "expanded": 270,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 189,
+          "expanded": 295,
+          "calls": 674
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 189,
+          "expanded": 295,
+          "calls": 298
+        },
+        "learned_MIT CSAIL": {
+          "cost": 189,
+          "expanded": 300,
+          "calls": 675
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 189,
+          "expanded": 300,
+          "calls": 298
+        },
+        "straight_line": {
+          "cost": 189,
+          "expanded": 314,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 189,
+          "expanded": 262,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 189,
+          "expanded": 265,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 189,
+          "expanded": 627,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 189,
+          "expanded": 278,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 189,
+          "expanded": 190,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 21168,
+      "t": 26992,
+      "cost": 28,
+      "methods": {
+        "classic": {
+          "cost": 28,
+          "expanded": 41,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 28,
+          "expanded": 30,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 28,
+          "expanded": 29,
+          "calls": 77
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 28,
+          "expanded": 29,
+          "calls": 48
+        },
+        "learned_MIT CSAIL": {
+          "cost": 28,
+          "expanded": 29,
+          "calls": 79
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 28,
+          "expanded": 29,
+          "calls": 54
+        },
+        "straight_line": {
+          "cost": 28,
+          "expanded": 29,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 28,
+          "expanded": 41,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 28,
+          "expanded": 41,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 28,
+          "expanded": 41,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 28,
+          "expanded": 41,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 28,
+          "expanded": 29,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 10810,
+      "t": 26992,
+      "cost": 90,
+      "methods": {
+        "classic": {
+          "cost": 90,
+          "expanded": 415,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 90,
+          "expanded": 96,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 90,
+          "expanded": 366,
+          "calls": 689
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 90,
+          "expanded": 366,
+          "calls": 298
+        },
+        "learned_MIT CSAIL": {
+          "cost": 90,
+          "expanded": 378,
+          "calls": 702
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 90,
+          "expanded": 378,
+          "calls": 296
+        },
+        "straight_line": {
+          "cost": 90,
+          "expanded": 399,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 90,
+          "expanded": 410,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 90,
+          "expanded": 397,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 90,
+          "expanded": 452,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 90,
+          "expanded": 399,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 90,
+          "expanded": 91,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 24155,
+      "t": 26992,
+      "cost": 91,
+      "methods": {
+        "classic": {
+          "cost": 91,
+          "expanded": 107,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 91,
+          "expanded": 111,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 91,
+          "expanded": 109,
+          "calls": 262
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 91,
+          "expanded": 109,
+          "calls": 139
+        },
+        "learned_MIT CSAIL": {
+          "cost": 91,
+          "expanded": 115,
+          "calls": 272
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 91,
+          "expanded": 115,
+          "calls": 143
+        },
+        "straight_line": {
+          "cost": 91,
+          "expanded": 151,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 91,
+          "expanded": 113,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 91,
+          "expanded": 106,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 91,
+          "expanded": 114,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 91,
+          "expanded": 119,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 91,
+          "expanded": 92,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 20143,
+      "t": 26992,
+      "cost": 45,
+      "methods": {
+        "classic": {
+          "cost": 45,
+          "expanded": 64,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 45,
+          "expanded": 52,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 45,
+          "expanded": 47,
+          "calls": 108
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 45,
+          "expanded": 47,
+          "calls": 72
+        },
+        "learned_MIT CSAIL": {
+          "cost": 45,
+          "expanded": 48,
+          "calls": 123
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 45,
+          "expanded": 48,
+          "calls": 82
+        },
+        "straight_line": {
+          "cost": 45,
+          "expanded": 48,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 45,
+          "expanded": 64,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 45,
+          "expanded": 62,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 45,
+          "expanded": 64,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 45,
+          "expanded": 64,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 45,
+          "expanded": 46,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 26184,
+      "t": 26992,
+      "cost": 136,
+      "methods": {
+        "classic": {
+          "cost": 136,
+          "expanded": 179,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 136,
+          "expanded": 194,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 136,
+          "expanded": 183,
+          "calls": 408
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 136,
+          "expanded": 183,
+          "calls": 215
+        },
+        "learned_MIT CSAIL": {
+          "cost": 136,
+          "expanded": 203,
+          "calls": 438
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 136,
+          "expanded": 203,
+          "calls": 209
+        },
+        "straight_line": {
+          "cost": 136,
+          "expanded": 234,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 136,
+          "expanded": 192,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 136,
+          "expanded": 176,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 136,
+          "expanded": 204,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 136,
+          "expanded": 196,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 136,
+          "expanded": 162,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 22921,
+      "t": 18198,
+      "cost": 113,
+      "methods": {
+        "classic": {
+          "cost": 113,
+          "expanded": 160,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 113,
+          "expanded": 163,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 113,
+          "expanded": 190,
+          "calls": 397
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 113,
+          "expanded": 190,
+          "calls": 228
+        },
+        "learned_MIT CSAIL": {
+          "cost": 113,
+          "expanded": 191,
+          "calls": 398
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 113,
+          "expanded": 191,
+          "calls": 228
+        },
+        "straight_line": {
+          "cost": 113,
+          "expanded": 176,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 113,
+          "expanded": 202,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 113,
+          "expanded": 191,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 113,
+          "expanded": 203,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 113,
+          "expanded": 162,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 113,
+          "expanded": 154,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 1963,
+      "t": 18198,
+      "cost": 109,
+      "methods": {
+        "classic": {
+          "cost": 109,
+          "expanded": 110,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 109,
+          "expanded": 110,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 109,
+          "expanded": 110,
+          "calls": 286
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 109,
+          "expanded": 110,
+          "calls": 146
+        },
+        "learned_MIT CSAIL": {
+          "cost": 109,
+          "expanded": 110,
+          "calls": 288
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 109,
+          "expanded": 110,
+          "calls": 132
+        },
+        "straight_line": {
+          "cost": 109,
+          "expanded": 110,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 109,
+          "expanded": 110,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 109,
+          "expanded": 110,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 109,
+          "expanded": 110,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 109,
+          "expanded": 110,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 109,
+          "expanded": 110,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 1709,
+      "t": 18198,
+      "cost": 111,
+      "methods": {
+        "classic": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 297
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 158
+        },
+        "learned_MIT CSAIL": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 299
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 144
+        },
+        "straight_line": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 111,
+          "expanded": 112,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 36770,
+      "t": 18198,
+      "cost": 232,
+      "methods": {
+        "classic": {
+          "cost": 232,
+          "expanded": 443,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 232,
+          "expanded": 447,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 232,
+          "expanded": 673,
+          "calls": 1304
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 232,
+          "expanded": 673,
+          "calls": 401
+        },
+        "learned_MIT CSAIL": {
+          "cost": 232,
+          "expanded": 686,
+          "calls": 1356
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 232,
+          "expanded": 686,
+          "calls": 467
+        },
+        "straight_line": {
+          "cost": 232,
+          "expanded": 530,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 232,
+          "expanded": 549,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 232,
+          "expanded": 674,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 232,
+          "expanded": 548,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 232,
+          "expanded": 446,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 232,
+          "expanded": 382,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 25220,
+      "t": 18198,
+      "cost": 98,
+      "methods": {
+        "classic": {
+          "cost": 98,
+          "expanded": 330,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 98,
+          "expanded": 334,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 98,
+          "expanded": 361,
+          "calls": 614
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 98,
+          "expanded": 361,
+          "calls": 219
+        },
+        "learned_MIT CSAIL": {
+          "cost": 98,
+          "expanded": 361,
+          "calls": 614
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 98,
+          "expanded": 361,
+          "calls": 219
+        },
+        "straight_line": {
+          "cost": 98,
+          "expanded": 334,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 98,
+          "expanded": 349,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 98,
+          "expanded": 361,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 98,
+          "expanded": 350,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 98,
+          "expanded": 333,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 98,
+          "expanded": 330,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 17448,
+      "t": 18198,
+      "cost": 12,
+      "methods": {
+        "classic": {
+          "cost": 12,
+          "expanded": 13,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 12,
+          "expanded": 13,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 12,
+          "expanded": 13,
+          "calls": 34
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 12,
+          "expanded": 13,
+          "calls": 6
+        },
+        "learned_MIT CSAIL": {
+          "cost": 12,
+          "expanded": 13,
+          "calls": 33
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 12,
+          "expanded": 13,
+          "calls": 20
+        },
+        "straight_line": {
+          "cost": 12,
+          "expanded": 13,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 12,
+          "expanded": 13,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 12,
+          "expanded": 13,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 12,
+          "expanded": 13,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 12,
+          "expanded": 13,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 12,
+          "expanded": 13,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 24524,
+      "t": 18198,
+      "cost": 30,
+      "methods": {
+        "classic": {
+          "cost": 30,
+          "expanded": 47,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 30,
+          "expanded": 50,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 30,
+          "expanded": 47,
+          "calls": 104
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 30,
+          "expanded": 47,
+          "calls": 22
+        },
+        "learned_MIT CSAIL": {
+          "cost": 30,
+          "expanded": 47,
+          "calls": 101
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 30,
+          "expanded": 47,
+          "calls": 32
+        },
+        "straight_line": {
+          "cost": 30,
+          "expanded": 47,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 30,
+          "expanded": 47,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 30,
+          "expanded": 47,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 30,
+          "expanded": 47,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 30,
+          "expanded": 50,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 30,
+          "expanded": 47,
+          "calls": 0
+        }
+      }
+    },
+    {
+      "s": 27443,
+      "t": 18198,
+      "cost": 181,
+      "methods": {
+        "classic": {
+          "cost": 181,
+          "expanded": 185,
+          "calls": 0
+        },
+        "euclidean": {
+          "cost": 181,
+          "expanded": 194,
+          "calls": 0
+        },
+        "learned_Intel Research Lab": {
+          "cost": 181,
+          "expanded": 430,
+          "calls": 901
+        },
+        "learned_Intel Research Lab_lazy": {
+          "cost": 181,
+          "expanded": 430,
+          "calls": 294
+        },
+        "learned_MIT CSAIL": {
+          "cost": 181,
+          "expanded": 435,
+          "calls": 912
+        },
+        "learned_MIT CSAIL_lazy": {
+          "cost": 181,
+          "expanded": 435,
+          "calls": 360
+        },
+        "straight_line": {
+          "cost": 181,
+          "expanded": 290,
+          "calls": 0
+        },
+        "low_degree": {
+          "cost": 181,
+          "expanded": 291,
+          "calls": 0
+        },
+        "high_degree": {
+          "cost": 181,
+          "expanded": 419,
+          "calls": 0
+        },
+        "low_alt_gap": {
+          "cost": 181,
+          "expanded": 290,
+          "calls": 0
+        },
+        "high_alt_gap": {
+          "cost": 181,
+          "expanded": 192,
+          "calls": 0
+        },
+        "oracle": {
+          "cost": 181,
+          "expanded": 182,
+          "calls": 0
+        }
+      }
+    }
+  ],
+  "limitations": "Raw recorded first FLASER pose triplets, not corrected trajectory; nominal 180 degree FOV shared core approximation for 360 half-degree beams. Every fifth scan, then shared core every second beam. Map geometry is uncalibrated and subject to drift; not a new confirmatory site or physical trial. Conditional within-site intervals, no site-level generalization."
+}

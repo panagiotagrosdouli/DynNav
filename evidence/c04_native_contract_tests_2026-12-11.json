@@ -1,0 +1,25 @@
+{
+  "source_commit": "4b81c20a2703d76cb131e84e26ee86021403bcb1",
+  "runtime": "isolated native Python; manually copied source, all seven Git blob identities verified against GitHub",
+  "numpy": "2.3.5",
+  "pytest": "9.0.2",
+  "command": "python -m pytest -q tests",
+  "stdout": ".....................                                                    [100%]\n21 passed in 0.11s",
+  "passed": 21,
+  "failed": 0,
+  "source_files": {
+    "code/grid_contract.py": "fe233335133dea97ea47187f5ffd06ec1b5c39d3",
+    "code/irreversibility_planner.py": "5327b5328ae8832471e5ec71ae17ca59f57940b5",
+    "code/irreversibility_safe_mode.py": "341dd58199f0f20db3bd80d63c7d0d7707e88f5e",
+    "code/returnability_map.py": "c74288c398cc97196aae4310604560cd54aef6fb",
+    "code/returnability_planner.py": "c30c0b7ddd652acd9a8d11a63eb5f95a2311e483",
+    "tests/test_c04_planner_contract.py": "c208a2df0776c0c44e36567b8abd912adbb85459",
+    "tests/test_safe_mode_threshold_contract.py": "626870fd3d74cd199b75d72dbd06863aac2e05ed"
+  },
+  "limitations": [
+    "focused isolated tests only",
+    "no repository-wide test run or ROS/Gazebo",
+    "400 comparisons use repeated map seeds across step costs",
+    "no physical trials"
+  ]
+}

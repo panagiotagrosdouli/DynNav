@@ -1,0 +1,73 @@
+name: C06 independent ROS2 recorded resource telemetry
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "ros2_ws/src/dynnav_c06_resources/**"
+      - "contributions/06_energy_connectivity/**"
+      - ".github/workflows/c06-ros2-realdata-telemetry.yml"
+permissions:
+  contents: read
+jobs:
+  native-recorded-resource-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reproduce all pinned WiFi and measured power observations
+        run: |
+          python3 contributions/06_energy_connectivity/experiments/reproduce_recorded_resources.py --cache /tmp/c06-cache --output /tmp/c06-native-resources.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c06-native-recorded-resource-audit
+          path: /tmp/c06-native-resources.json
+          if-no-files-found: error
+  recorded-rssi:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    timeout-minutes: 20
+    env:
+      ROS_DOMAIN_ID: "164"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install native build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-pytest ros-jazzy-sensor-msgs ros-jazzy-std-msgs ros-jazzy-launch-ros
+      - name: Build and verify C06 telemetry
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --base-paths ros2_ws/src/dynnav_c06_resources --packages-select dynnav_c06_resources
+          source install/setup.bash
+          python3 -m pytest -q ros2_ws/src/dynnav_c06_resources/test/test_telemetry.py
+      - name: Download pinned original WiFi CSV and replay actual recorded measurements
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          mkdir -p results/c06_ros2_realdata
+          git rev-parse HEAD > results/c06_ros2_realdata/git_sha.txt
+          python3 - <<'PY'
+          from urllib.request import urlopen
+          from pathlib import Path
+          url = "https://raw.githubusercontent.com/GiovanniPettorru/multimodal-RSSI-localization-dataset/561d4a80b710c77be59cc779a7fe53233394093e/RSSI%20Dataset/July%2005%2C%202024/05_07_WiFi.csv"
+          with urlopen(url, timeout=90) as f:
+              raw = f.read(397649)
+          Path("/tmp/c06_mir100_wifi.csv").write_bytes(raw)
+          PY
+          python3 contributions/06_energy_connectivity/experiments/ros2_replay_mir100_rssi.py --csv /tmp/c06_mir100_wifi.csv --out results/c06_ros2_realdata/offline.json
+          ros2 launch dynnav_c06_resources resources.launch.py robot_id:=MiR100-recorded data_mode:=recorded_dataset > results/c06_ros2_realdata/node.log 2>&1 &
+          pid=$!
+          trap 'kill -TERM "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
+          timeout 150 python3 contributions/06_energy_connectivity/experiments/ros2_replay_mir100_rssi.py --csv /tmp/c06_mir100_wifi.csv --out results/c06_ros2_realdata/ros_replay.json --ros
+          kill -0 "$pid"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c06-native-realdata-rssi
+          path: results/c06_ros2_realdata/
+          if-no-files-found: warn

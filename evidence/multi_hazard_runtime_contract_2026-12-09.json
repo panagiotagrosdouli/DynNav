@@ -1,0 +1,22 @@
+{
+  "evidence_class": "synthetic_multi_hazard_execution_contract_tests",
+  "source_commit": "f91d34e3856df3820825db8c5f9397dc3ea57480",
+  "run_id": 48410207819,
+  "job_id": 148683398391,
+  "tests_passed": 29,
+  "lint": "entire ROS 2 benchmark package passed",
+  "verified_log_lines": [
+    "2026-12-09T21:32:32.7351827Z All checks passed!",
+    "2026-12-09T21:32:33.9759690Z 29 passed in 0.24s"
+  ],
+  "first_run": {
+    "run_id": 48409907883,
+    "job_id": 148682335230,
+    "tests_passed": 29,
+    "lint_scope": "two new runtime modules",
+    "full_ci_lint_failure": "E501 in new test file, 121 characters"
+  },
+  "actual_gazebo_motion": false,
+  "actual_blocker_service_calls": false,
+  "physical_robot_trials": 0
+}

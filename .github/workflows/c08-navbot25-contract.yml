@@ -1,0 +1,24 @@
+name: C08 NAVBOT25 offline evaluator contract
+
+on:
+  pull_request:
+    paths:
+      - "contributions/08_security_ids/experiments/eval_navbot25_recorded.py"
+      - "contributions/08_security_ids/tests/test_navbot25_recorded_contract.py"
+      - ".github/workflows/c08-navbot25-contract.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify offline evaluator contract (unit fixtures only)
+        run: python contributions/08_security_ids/tests/test_navbot25_recorded_contract.py

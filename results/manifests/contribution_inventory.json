@@ -33,7 +33,7 @@
         "C24"
       ],
       "readme": "contributions/02_uncertainty_calibration/README.md",
-      "readme_gr": null,
+      "readme_gr": "contributions/02_uncertainty_calibration/README_GR.md",
       "renderer": null,
       "directory_exists": true,
       "blockers": [],
@@ -138,7 +138,7 @@
         "C25"
       ],
       "readme": "contributions/08_security_ids/README.md",
-      "readme_gr": null,
+      "readme_gr": "contributions/08_security_ids/README_GR.md",
       "renderer": "src/dynnav_dashboard/contributions/c08_security_ids.py",
       "directory_exists": true,
       "blockers": [],
@@ -156,7 +156,7 @@
         "C26"
       ],
       "readme": "contributions/09_multi_robot/README.md",
-      "readme_gr": null,
+      "readme_gr": "contributions/09_multi_robot/README_GR.md",
       "renderer": null,
       "directory_exists": true,
       "blockers": [],
@@ -174,7 +174,7 @@
         "C20"
       ],
       "readme": "contributions/10_human_language_ethics/README.md",
-      "readme_gr": null,
+      "readme_gr": "contributions/10_human_language_ethics/README_GR.md",
       "renderer": null,
       "directory_exists": true,
       "blockers": [],
@@ -192,7 +192,7 @@
         "C20"
       ],
       "readme": "contributions/11_vlm_navigation_agent/README.md",
-      "readme_gr": null,
+      "readme_gr": "contributions/11_vlm_navigation_agent/README_GR.md",
       "renderer": null,
       "directory_exists": true,
       "blockers": [],
@@ -210,7 +210,7 @@
         "C03"
       ],
       "readme": "contributions/12_diffusion_occupancy/README.md",
-      "readme_gr": null,
+      "readme_gr": "contributions/12_diffusion_occupancy/README_GR.md",
       "renderer": "src/dynnav_dashboard/contributions/c12_diffusion_occupancy.py",
       "directory_exists": true,
       "blockers": [],
@@ -228,7 +228,7 @@
         "C21"
       ],
       "readme": "contributions/13_latent_world_model/README.md",
-      "readme_gr": null,
+      "readme_gr": "contributions/13_latent_world_model/README_GR.md",
       "renderer": null,
       "directory_exists": true,
       "blockers": [],
@@ -246,7 +246,7 @@
         "C20"
       ],
       "readme": "contributions/14_causal_risk_attribution/README.md",
-      "readme_gr": null,
+      "readme_gr": "contributions/14_causal_risk_attribution/README_GR.md",
       "renderer": null,
       "directory_exists": true,
       "blockers": [],
@@ -263,7 +263,7 @@
         "C02"
       ],
       "readme": "contributions/15_neuromorphic_sensing/README.md",
-      "readme_gr": null,
+      "readme_gr": "contributions/15_neuromorphic_sensing/README_GR.md",
       "renderer": null,
       "directory_exists": true,
       "blockers": [],
@@ -281,7 +281,7 @@
         "C26"
       ],
       "readme": "contributions/16_federated_nav_learning/README.md",
-      "readme_gr": null,
+      "readme_gr": "contributions/16_federated_nav_learning/README_GR.md",
       "renderer": null,
       "directory_exists": true,
       "blockers": [],
@@ -298,7 +298,7 @@
         "C19"
       ],
       "readme": "contributions/17_topological_semantic_maps/README.md",
-      "readme_gr": null,
+      "readme_gr": "contributions/17_topological_semantic_maps/README_GR.md",
       "renderer": null,
       "directory_exists": true,
       "blockers": [],
@@ -315,7 +315,7 @@
         "C05"
       ],
       "readme": "contributions/18_formal_safety_shields/README.md",
-      "readme_gr": null,
+      "readme_gr": "contributions/18_formal_safety_shields/README_GR.md",
       "renderer": null,
       "directory_exists": true,
       "blockers": [],
@@ -333,7 +333,7 @@
         "C20"
       ],
       "readme": "contributions/19_llm_mission_planner/README.md",
-      "readme_gr": null,
+      "readme_gr": "contributions/19_llm_mission_planner/README_GR.md",
       "renderer": null,
       "directory_exists": true,
       "blockers": [],
@@ -348,7 +348,7 @@
       "directory": "contributions/20_multimodal_failure_explainer",
       "integrates_with": [],
       "readme": "contributions/20_multimodal_failure_explainer/README.md",
-      "readme_gr": null,
+      "readme_gr": "contributions/20_multimodal_failure_explainer/README_GR.md",
       "renderer": null,
       "directory_exists": true,
       "blockers": [],
@@ -365,7 +365,7 @@
         "C22"
       ],
       "readme": "contributions/21_ppo_navigation_agent/README.md",
-      "readme_gr": null,
+      "readme_gr": "contributions/21_ppo_navigation_agent/README_GR.md",
       "renderer": null,
       "directory_exists": true,
       "blockers": [],
@@ -382,7 +382,7 @@
         "C21"
       ],
       "readme": "contributions/22_curriculum_rl/README.md",
-      "readme_gr": null,
+      "readme_gr": "contributions/22_curriculum_rl/README_GR.md",
       "renderer": "src/dynnav_dashboard/contributions/c22_curriculum_rl.py",
       "directory_exists": true,
       "blockers": [],
@@ -399,7 +399,7 @@
         "C03"
       ],
       "readme": "contributions/23_gaussian_splatting_mapper/README.md",
-      "readme_gr": null,
+      "readme_gr": "contributions/23_gaussian_splatting_mapper/README_GR.md",
       "renderer": null,
       "directory_exists": true,
       "blockers": [],
@@ -417,7 +417,7 @@
         "C03"
       ],
       "readme": "contributions/24_nerf_uncertainty/README.md",
-      "readme_gr": null,
+      "readme_gr": "contributions/24_nerf_uncertainty/README_GR.md",
       "renderer": "src/dynnav_dashboard/contributions/c24_nerf_uncertainty.py",
       "directory_exists": true,
       "blockers": [],
@@ -435,7 +435,7 @@
         "C05"
       ],
       "readme": "contributions/25_adversarial_attack_simulator/README.md",
-      "readme_gr": null,
+      "readme_gr": "contributions/25_adversarial_attack_simulator/README_GR.md",
       "renderer": null,
       "directory_exists": true,
       "blockers": [],
@@ -454,7 +454,7 @@
         "C05"
       ],
       "readme": "contributions/26_swarm_consensus/README.md",
-      "readme_gr": null,
+      "readme_gr": "contributions/26_swarm_consensus/README_GR.md",
       "renderer": null,
       "directory_exists": true,
       "blockers": [],

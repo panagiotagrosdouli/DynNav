@@ -1,0 +1,1426 @@
+{
+  "evidence_class": "controlled_synthetic_endpoint_return_monte_carlo",
+  "source_commit": "2563f3682d441eaa4a038dfde2db7e5ed0f8128a",
+  "protocol": "experiments/protocols/correlated_hazard_benchmark_v1_1.yaml",
+  "protocol_sha256": "0a739467654643ab8512d13238629b1bfb25d48557bfdbe84c2abf7afe455aa5",
+  "environment": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+  },
+  "master_seeds": [
+    20261129,
+    20261130,
+    20261201,
+    20261202,
+    20261203
+  ],
+  "latent_missions": 6000,
+  "method_evaluations": 36000,
+  "physical_robot_trials": 0,
+  "closed_loop_execution": false,
+  "mission_columns": [
+    "mission_index",
+    "latent_outcome",
+    "plan_indices_in_method_order",
+    "mission_success_in_method_order"
+  ],
+  "methods": [
+    "shortest_path",
+    "state_only_marginal_risk",
+    "independent_history_aware",
+    "correlated_history_aware",
+    "hard_safe_return_independent_model",
+    "perfect_information_topology_oracle"
+  ],
+  "run_id": 48403857043,
+  "job_id": 148660640993,
+  "focused_tests_passed": 45,
+  "source": "Lossless reconstruction from actual workflow EVIDENCE_PLAN, EVIDENCE_MISSIONS, EVIDENCE_SUMMARY and EVIDENCE_META log records",
+  "protocol_frozen_commit": "f1047050860a5563aecd8d110a1181c0a0c063c6",
+  "artifact_upload": "failed: storage quota",
+  "raw_group_files": [
+    {
+      "path": "parallel_corridors_5x3__independent.json",
+      "missions": 1000,
+      "method_evaluations": 6000,
+      "measured_plans": 45
+    },
+    {
+      "path": "parallel_corridors_5x3__positive_dependence.json",
+      "missions": 1000,
+      "method_evaluations": 6000,
+      "measured_plans": 45
+    },
+    {
+      "path": "parallel_corridors_5x3__negative_dependence.json",
+      "missions": 1000,
+      "method_evaluations": 6000,
+      "measured_plans": 45
+    },
+    {
+      "path": "alternative_route_small__independent.json",
+      "missions": 1000,
+      "method_evaluations": 6000,
+      "measured_plans": 45
+    },
+    {
+      "path": "alternative_route_small__positive_dependence.json",
+      "missions": 1000,
+      "method_evaluations": 6000,
+      "measured_plans": 45
+    },
+    {
+      "path": "alternative_route_small__negative_dependence.json",
+      "missions": 1000,
+      "method_evaluations": 6000,
+      "measured_plans": 45
+    }
+  ],
+  "summary": [
+    {
+      "scenario": "parallel_corridors_5x3",
+      "condition": "independent",
+      "methods": [
+        {
+          "method": "shortest_path",
+          "missions": 1000,
+          "successes": 753,
+          "success_rate": 0.753,
+          "success_seed_ci": {
+            "estimate": 0.753,
+            "lower": 0.741,
+            "upper": 0.768,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 5,
+          "mean_absolute_error": null,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 0.1073802,
+          "mean_peak_tracemalloc_bytes": 1268.8,
+          "mean_nodes_expanded": 7
+        },
+        {
+          "method": "state_only_marginal_risk",
+          "missions": 1000,
+          "successes": 753,
+          "success_rate": 0.753,
+          "success_seed_ci": {
+            "estimate": 0.753,
+            "lower": 0.741,
+            "upper": 0.768,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 5,
+          "mean_absolute_error": 0,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 3.1726791999999997,
+          "mean_peak_tracemalloc_bytes": 9086.4,
+          "mean_nodes_expanded": 11
+        },
+        {
+          "method": "independent_history_aware",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 7,
+          "mean_absolute_error": 0,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 2.01315,
+          "mean_peak_tracemalloc_bytes": 9276.8,
+          "mean_nodes_expanded": 12
+        },
+        {
+          "method": "correlated_history_aware",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 7,
+          "mean_absolute_error": 0,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 3.3095248,
+          "mean_peak_tracemalloc_bytes": 10304,
+          "mean_nodes_expanded": 12
+        },
+        {
+          "method": "hard_safe_return_independent_model",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 7,
+          "mean_absolute_error": 0,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 1.0397572,
+          "mean_peak_tracemalloc_bytes": 7776,
+          "mean_nodes_expanded": 11
+        },
+        {
+          "method": "perfect_information_topology_oracle",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 5.494,
+          "mean_absolute_error": null,
+          "timed_plan_count": 20,
+          "mean_runtime_ms": 0.10523025,
+          "mean_peak_tracemalloc_bytes": 3936,
+          "mean_nodes_expanded": 15.75
+        }
+      ],
+      "paired": [
+        {
+          "baseline": "independent_history_aware",
+          "candidate": "correlated_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "candidate_only_successes": 0,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "state_only_marginal_risk",
+          "candidate": "correlated_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0.247,
+            "lower": 0.23199999999999998,
+            "upper": 0.259,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "candidate_only_successes": 247,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "state_only_marginal_risk",
+          "success_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 0,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "independent_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0.247,
+            "lower": 0.23199999999999998,
+            "upper": 0.259,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 247,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "correlated_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0.247,
+            "lower": 0.23199999999999998,
+            "upper": 0.259,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 247,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "hard_safe_return_independent_model",
+          "success_difference_seed_ci": {
+            "estimate": 0.247,
+            "lower": 0.23199999999999998,
+            "upper": 0.259,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 247,
+          "baseline_only_successes": 0
+        }
+      ]
+    },
+    {
+      "scenario": "parallel_corridors_5x3",
+      "condition": "positive_dependence",
+      "methods": [
+        {
+          "method": "shortest_path",
+          "missions": 1000,
+          "successes": 501,
+          "success_rate": 0.501,
+          "success_seed_ci": {
+            "estimate": 0.501,
+            "lower": 0.495,
+            "upper": 0.506,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 5,
+          "mean_absolute_error": null,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 0.0888518,
+          "mean_peak_tracemalloc_bytes": 1131.2,
+          "mean_nodes_expanded": 7
+        },
+        {
+          "method": "state_only_marginal_risk",
+          "missions": 1000,
+          "successes": 501,
+          "success_rate": 0.501,
+          "success_seed_ci": {
+            "estimate": 0.501,
+            "lower": 0.495,
+            "upper": 0.506,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 5,
+          "mean_absolute_error": 0.25,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 3.3285416,
+          "mean_peak_tracemalloc_bytes": 7027.2,
+          "mean_nodes_expanded": 11
+        },
+        {
+          "method": "independent_history_aware",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 7,
+          "mean_absolute_error": 0,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 1.7599694,
+          "mean_peak_tracemalloc_bytes": 9008,
+          "mean_nodes_expanded": 12
+        },
+        {
+          "method": "correlated_history_aware",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 7,
+          "mean_absolute_error": 0,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 2.3440552,
+          "mean_peak_tracemalloc_bytes": 9760,
+          "mean_nodes_expanded": 11
+        },
+        {
+          "method": "hard_safe_return_independent_model",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 7,
+          "mean_absolute_error": 0,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 0.968849,
+          "mean_peak_tracemalloc_bytes": 7731.2,
+          "mean_nodes_expanded": 11
+        },
+        {
+          "method": "perfect_information_topology_oracle",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 5.998,
+          "mean_absolute_error": null,
+          "timed_plan_count": 20,
+          "mean_runtime_ms": 0.1013113,
+          "mean_peak_tracemalloc_bytes": 3978,
+          "mean_nodes_expanded": 15.75
+        }
+      ],
+      "paired": [
+        {
+          "baseline": "independent_history_aware",
+          "candidate": "correlated_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "candidate_only_successes": 0,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "state_only_marginal_risk",
+          "candidate": "correlated_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0.499,
+            "lower": 0.494,
+            "upper": 0.505,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": {
+            "estimate": -0.25,
+            "lower": -0.25,
+            "upper": -0.25,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "candidate_only_successes": 499,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "state_only_marginal_risk",
+          "success_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 0,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "independent_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0.499,
+            "lower": 0.494,
+            "upper": 0.505,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 499,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "correlated_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0.499,
+            "lower": 0.494,
+            "upper": 0.505,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 499,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "hard_safe_return_independent_model",
+          "success_difference_seed_ci": {
+            "estimate": 0.499,
+            "lower": 0.494,
+            "upper": 0.505,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 499,
+          "baseline_only_successes": 0
+        }
+      ]
+    },
+    {
+      "scenario": "parallel_corridors_5x3",
+      "condition": "negative_dependence",
+      "methods": [
+        {
+          "method": "shortest_path",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 5,
+          "mean_absolute_error": null,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 0.0890174,
+          "mean_peak_tracemalloc_bytes": 1088,
+          "mean_nodes_expanded": 7
+        },
+        {
+          "method": "state_only_marginal_risk",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 5,
+          "mean_absolute_error": 0.25,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 3.3298634000000003,
+          "mean_peak_tracemalloc_bytes": 6984,
+          "mean_nodes_expanded": 11
+        },
+        {
+          "method": "independent_history_aware",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 7,
+          "mean_absolute_error": 0,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 1.7663768,
+          "mean_peak_tracemalloc_bytes": 9008,
+          "mean_nodes_expanded": 12
+        },
+        {
+          "method": "correlated_history_aware",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 5,
+          "mean_absolute_error": 0,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 1.9789322,
+          "mean_peak_tracemalloc_bytes": 9568,
+          "mean_nodes_expanded": 7
+        },
+        {
+          "method": "hard_safe_return_independent_model",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 7,
+          "mean_absolute_error": 0,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 0.9578988,
+          "mean_peak_tracemalloc_bytes": 7688,
+          "mean_nodes_expanded": 11
+        },
+        {
+          "method": "perfect_information_topology_oracle",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 5,
+          "mean_absolute_error": null,
+          "timed_plan_count": 20,
+          "mean_runtime_ms": 0.0981657,
+          "mean_peak_tracemalloc_bytes": 3950,
+          "mean_nodes_expanded": 15.75
+        }
+      ],
+      "paired": [
+        {
+          "baseline": "independent_history_aware",
+          "candidate": "correlated_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "candidate_only_successes": 0,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "state_only_marginal_risk",
+          "candidate": "correlated_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": {
+            "estimate": -0.25,
+            "lower": -0.25,
+            "upper": -0.25,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "candidate_only_successes": 0,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "state_only_marginal_risk",
+          "success_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 0,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "independent_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 0,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "correlated_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 0,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "hard_safe_return_independent_model",
+          "success_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 0,
+          "baseline_only_successes": 0
+        }
+      ]
+    },
+    {
+      "scenario": "alternative_route_small",
+      "condition": "independent",
+      "methods": [
+        {
+          "method": "shortest_path",
+          "missions": 1000,
+          "successes": 753,
+          "success_rate": 0.753,
+          "success_seed_ci": {
+            "estimate": 0.753,
+            "lower": 0.741,
+            "upper": 0.768,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 6,
+          "mean_absolute_error": null,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 0.0993388,
+          "mean_peak_tracemalloc_bytes": 1056,
+          "mean_nodes_expanded": 8
+        },
+        {
+          "method": "state_only_marginal_risk",
+          "missions": 1000,
+          "successes": 753,
+          "success_rate": 0.753,
+          "success_seed_ci": {
+            "estimate": 0.753,
+            "lower": 0.741,
+            "upper": 0.768,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 6,
+          "mean_absolute_error": 0,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 3.9168895999999997,
+          "mean_peak_tracemalloc_bytes": 7185.6,
+          "mean_nodes_expanded": 13
+        },
+        {
+          "method": "independent_history_aware",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 8,
+          "mean_absolute_error": 0,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 1.6656008,
+          "mean_peak_tracemalloc_bytes": 9198.4,
+          "mean_nodes_expanded": 13
+        },
+        {
+          "method": "correlated_history_aware",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 8,
+          "mean_absolute_error": 0,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 3.0365062000000003,
+          "mean_peak_tracemalloc_bytes": 10408,
+          "mean_nodes_expanded": 13
+        },
+        {
+          "method": "hard_safe_return_independent_model",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 8,
+          "mean_absolute_error": 0,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 0.9767918,
+          "mean_peak_tracemalloc_bytes": 8136,
+          "mean_nodes_expanded": 12
+        },
+        {
+          "method": "perfect_information_topology_oracle",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 6.494,
+          "mean_absolute_error": null,
+          "timed_plan_count": 20,
+          "mean_runtime_ms": 0.1153072,
+          "mean_peak_tracemalloc_bytes": 3964,
+          "mean_nodes_expanded": 19.75
+        }
+      ],
+      "paired": [
+        {
+          "baseline": "independent_history_aware",
+          "candidate": "correlated_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "candidate_only_successes": 0,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "state_only_marginal_risk",
+          "candidate": "correlated_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0.247,
+            "lower": 0.23199999999999998,
+            "upper": 0.259,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "candidate_only_successes": 247,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "state_only_marginal_risk",
+          "success_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 0,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "independent_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0.247,
+            "lower": 0.23199999999999998,
+            "upper": 0.259,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 247,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "correlated_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0.247,
+            "lower": 0.23199999999999998,
+            "upper": 0.259,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 247,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "hard_safe_return_independent_model",
+          "success_difference_seed_ci": {
+            "estimate": 0.247,
+            "lower": 0.23199999999999998,
+            "upper": 0.259,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 247,
+          "baseline_only_successes": 0
+        }
+      ]
+    },
+    {
+      "scenario": "alternative_route_small",
+      "condition": "positive_dependence",
+      "methods": [
+        {
+          "method": "shortest_path",
+          "missions": 1000,
+          "successes": 501,
+          "success_rate": 0.501,
+          "success_seed_ci": {
+            "estimate": 0.501,
+            "lower": 0.495,
+            "upper": 0.506,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 6,
+          "mean_absolute_error": null,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 0.0999182,
+          "mean_peak_tracemalloc_bytes": 1056,
+          "mean_nodes_expanded": 8
+        },
+        {
+          "method": "state_only_marginal_risk",
+          "missions": 1000,
+          "successes": 501,
+          "success_rate": 0.501,
+          "success_seed_ci": {
+            "estimate": 0.501,
+            "lower": 0.495,
+            "upper": 0.506,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 6,
+          "mean_absolute_error": 0.25,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 3.9625361999999997,
+          "mean_peak_tracemalloc_bytes": 7132.8,
+          "mean_nodes_expanded": 13
+        },
+        {
+          "method": "independent_history_aware",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 8,
+          "mean_absolute_error": 0,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 1.4918722,
+          "mean_peak_tracemalloc_bytes": 9064,
+          "mean_nodes_expanded": 13
+        },
+        {
+          "method": "correlated_history_aware",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 8,
+          "mean_absolute_error": 0,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 2.4298205999999998,
+          "mean_peak_tracemalloc_bytes": 9976,
+          "mean_nodes_expanded": 12
+        },
+        {
+          "method": "hard_safe_return_independent_model",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 8,
+          "mean_absolute_error": 0,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 0.9837152,
+          "mean_peak_tracemalloc_bytes": 8092.8,
+          "mean_nodes_expanded": 12
+        },
+        {
+          "method": "perfect_information_topology_oracle",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 6.998,
+          "mean_absolute_error": null,
+          "timed_plan_count": 20,
+          "mean_runtime_ms": 0.11782825,
+          "mean_peak_tracemalloc_bytes": 4076,
+          "mean_nodes_expanded": 19.75
+        }
+      ],
+      "paired": [
+        {
+          "baseline": "independent_history_aware",
+          "candidate": "correlated_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "candidate_only_successes": 0,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "state_only_marginal_risk",
+          "candidate": "correlated_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0.499,
+            "lower": 0.494,
+            "upper": 0.505,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": {
+            "estimate": -0.25,
+            "lower": -0.25,
+            "upper": -0.25,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "candidate_only_successes": 499,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "state_only_marginal_risk",
+          "success_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 0,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "independent_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0.499,
+            "lower": 0.494,
+            "upper": 0.505,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 499,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "correlated_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0.499,
+            "lower": 0.494,
+            "upper": 0.505,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 499,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "hard_safe_return_independent_model",
+          "success_difference_seed_ci": {
+            "estimate": 0.499,
+            "lower": 0.494,
+            "upper": 0.505,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 499,
+          "baseline_only_successes": 0
+        }
+      ]
+    },
+    {
+      "scenario": "alternative_route_small",
+      "condition": "negative_dependence",
+      "methods": [
+        {
+          "method": "shortest_path",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 6,
+          "mean_absolute_error": null,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 0.097276,
+          "mean_peak_tracemalloc_bytes": 1056,
+          "mean_nodes_expanded": 8
+        },
+        {
+          "method": "state_only_marginal_risk",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 6,
+          "mean_absolute_error": 0.25,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 4.0602014,
+          "mean_peak_tracemalloc_bytes": 7112,
+          "mean_nodes_expanded": 13
+        },
+        {
+          "method": "independent_history_aware",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 8,
+          "mean_absolute_error": 0,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 1.5798622,
+          "mean_peak_tracemalloc_bytes": 9064,
+          "mean_nodes_expanded": 13
+        },
+        {
+          "method": "correlated_history_aware",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 6,
+          "mean_absolute_error": 0,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 2.2504978,
+          "mean_peak_tracemalloc_bytes": 10040,
+          "mean_nodes_expanded": 8
+        },
+        {
+          "method": "hard_safe_return_independent_model",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 8,
+          "mean_absolute_error": 0,
+          "timed_plan_count": 5,
+          "mean_runtime_ms": 0.987815,
+          "mean_peak_tracemalloc_bytes": 8072,
+          "mean_nodes_expanded": 12
+        },
+        {
+          "method": "perfect_information_topology_oracle",
+          "missions": 1000,
+          "successes": 1000,
+          "success_rate": 1,
+          "success_seed_ci": {
+            "estimate": 1,
+            "lower": 1,
+            "upper": 1,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "goal_arrivals": 1000,
+          "mean_outbound_steps": 6,
+          "mean_absolute_error": null,
+          "timed_plan_count": 20,
+          "mean_runtime_ms": 0.1185669,
+          "mean_peak_tracemalloc_bytes": 4020,
+          "mean_nodes_expanded": 19.75
+        }
+      ],
+      "paired": [
+        {
+          "baseline": "independent_history_aware",
+          "candidate": "correlated_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "candidate_only_successes": 0,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "state_only_marginal_risk",
+          "candidate": "correlated_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": {
+            "estimate": -0.25,
+            "lower": -0.25,
+            "upper": -0.25,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "candidate_only_successes": 0,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "state_only_marginal_risk",
+          "success_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 0,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "independent_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 0,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "correlated_history_aware",
+          "success_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 0,
+          "baseline_only_successes": 0
+        },
+        {
+          "baseline": "shortest_path",
+          "candidate": "hard_safe_return_independent_model",
+          "success_difference_seed_ci": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "confidence": 0.95,
+            "sample_size": 5
+          },
+          "absolute_error_difference_seed_ci": null,
+          "candidate_only_successes": 0,
+          "baseline_only_successes": 0
+        }
+      ]
+    }
+  ]
+}

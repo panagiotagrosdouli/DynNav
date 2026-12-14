@@ -1,0 +1,748 @@
+{
+  "sources": {
+    "mirror": "YoloPopo/SLAM-Scan-Matching",
+    "ref": "5a09426d33afbf64db3a18c85d98af24d18ae11c",
+    "original_catalog": "https://www.ipb.uni-bonn.de/datasets/",
+    "mirror_terms": "repository software license does not establish original dataset license; raw data not redistributed"
+  },
+  "sites": [
+    {
+      "site": "Intel Research Lab",
+      "path": "DataSet/intel.json",
+      "sha": "3017aff0d227860e611cff1370e3d43d3d2488be",
+      "bytes": 3738613,
+      "scans": 910,
+      "scan_counts": [
+        455,
+        455
+      ],
+      "beams": [
+        40950,
+        40950
+      ],
+      "resolution_m": 0.25,
+      "beam_stride": 2,
+      "max_range_m": 8,
+      "results": [
+        {
+          "threshold": 0.25,
+          "prior_free": 6051,
+          "later_status": {
+            "free": 1452,
+            "occupied": 44,
+            "unknown": 4555
+          },
+          "anchors": [
+            {
+              "anchor": "2,-1",
+              "prior": 5640,
+              "observed_block_only": 5597,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.00762411347517733,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "-22,-23",
+              "prior": 5640,
+              "observed_block_only": 5597,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.00762411347517733,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "12,-50",
+              "prior": 5640,
+              "observed_block_only": 5597,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.00762411347517733,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "26,7",
+              "prior": 5640,
+              "observed_block_only": 5597,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.00762411347517733,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "-9,-17",
+              "prior": 5640,
+              "observed_block_only": 5597,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.00762411347517733,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "37,-14",
+              "prior": 5640,
+              "observed_block_only": 5597,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.00762411347517733,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "6,-9",
+              "prior": 5640,
+              "observed_block_only": 5597,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.00762411347517733,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "29,4",
+              "prior": 5640,
+              "observed_block_only": 5597,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.00762411347517733,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "28,-43",
+              "prior": 5640,
+              "observed_block_only": 5597,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.00762411347517733,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "10,1",
+              "prior": 5640,
+              "observed_block_only": 5597,
+              "common_free_only": 550,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": true,
+              "observed_block_loss_fraction": 0.00762411347517733,
+              "common_free_loss_fraction": 0.9024822695035462
+            }
+          ],
+          "mean_observed_block_loss_fraction": 0.00762411347517733,
+          "mean_common_free_loss_fraction": 0.9902482269503545,
+          "anchors_with_observed_block_loss": 10,
+          "anchors_with_common_free_loss": 10
+        },
+        {
+          "threshold": 0.35,
+          "prior_free": 6666,
+          "later_status": {
+            "free": 1833,
+            "occupied": 88,
+            "unknown": 4745
+          },
+          "anchors": [
+            {
+              "anchor": "2,-1",
+              "prior": 6569,
+              "observed_block_only": 6468,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.01537524737402951,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "-29,-36",
+              "prior": 6569,
+              "observed_block_only": 6468,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.01537524737402951,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "23,-37",
+              "prior": 6569,
+              "observed_block_only": 6468,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.01537524737402951,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "18,8",
+              "prior": 6569,
+              "observed_block_only": 6468,
+              "common_free_only": 1687,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": true,
+              "observed_block_loss_fraction": 0.01537524737402951,
+              "common_free_loss_fraction": 0.7431876998021008
+            },
+            {
+              "anchor": "-4,-21",
+              "prior": 6569,
+              "observed_block_only": 6468,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.01537524737402951,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "44,-10",
+              "prior": 6569,
+              "observed_block_only": 6468,
+              "common_free_only": 1687,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": true,
+              "observed_block_loss_fraction": 0.01537524737402951,
+              "common_free_loss_fraction": 0.7431876998021008
+            },
+            {
+              "anchor": "8,-9",
+              "prior": 6569,
+              "observed_block_only": 6468,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.01537524737402951,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "29,4",
+              "prior": 6569,
+              "observed_block_only": 6468,
+              "common_free_only": 1687,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": true,
+              "observed_block_loss_fraction": 0.01537524737402951,
+              "common_free_loss_fraction": 0.7431876998021008
+            },
+            {
+              "anchor": "30,-46",
+              "prior": 6569,
+              "observed_block_only": 6468,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.01537524737402951,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "10,1",
+              "prior": 6569,
+              "observed_block_only": 6468,
+              "common_free_only": 1687,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": true,
+              "observed_block_loss_fraction": 0.01537524737402951,
+              "common_free_loss_fraction": 0.7431876998021008
+            }
+          ],
+          "mean_observed_block_loss_fraction": 0.01537524737402951,
+          "mean_common_free_loss_fraction": 0.8972750799208404,
+          "anchors_with_observed_block_loss": 10,
+          "anchors_with_common_free_loss": 10
+        },
+        {
+          "threshold": 0.45,
+          "prior_free": 7094,
+          "later_status": {
+            "free": 2114,
+            "occupied": 162,
+            "unknown": 4818
+          },
+          "anchors": [
+            {
+              "anchor": "2,-1",
+              "prior": 7045,
+              "observed_block_only": 6871,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.0246983676366217,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "-24,-39",
+              "prior": 7045,
+              "observed_block_only": 6871,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.0246983676366217,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "26,-29",
+              "prior": 7045,
+              "observed_block_only": 6871,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.0246983676366217,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "5,8",
+              "prior": 7045,
+              "observed_block_only": 6871,
+              "common_free_only": 2037,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": true,
+              "observed_block_loss_fraction": 0.0246983676366217,
+              "common_free_loss_fraction": 0.7108587650816182
+            },
+            {
+              "anchor": "3,-25",
+              "prior": 7045,
+              "observed_block_only": 6871,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.0246983676366217,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "50,-4",
+              "prior": 7045,
+              "observed_block_only": 6871,
+              "common_free_only": 2037,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": true,
+              "observed_block_loss_fraction": 0.0246983676366217,
+              "common_free_loss_fraction": 0.7108587650816182
+            },
+            {
+              "anchor": "8,-12",
+              "prior": 7045,
+              "observed_block_only": 6871,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.0246983676366217,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "25,6",
+              "prior": 7045,
+              "observed_block_only": 6871,
+              "common_free_only": 2037,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": true,
+              "observed_block_loss_fraction": 0.0246983676366217,
+              "common_free_loss_fraction": 0.7108587650816182
+            },
+            {
+              "anchor": "30,-46",
+              "prior": 7045,
+              "observed_block_only": 6871,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.0246983676366217,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "10,1",
+              "prior": 7045,
+              "observed_block_only": 6871,
+              "common_free_only": 2037,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": true,
+              "observed_block_loss_fraction": 0.0246983676366217,
+              "common_free_loss_fraction": 0.7108587650816182
+            }
+          ],
+          "mean_observed_block_loss_fraction": 0.0246983676366217,
+          "mean_common_free_loss_fraction": 0.8843435060326472,
+          "anchors_with_observed_block_loss": 10,
+          "anchors_with_common_free_loss": 10
+        }
+      ]
+    },
+    {
+      "site": "MIT CSAIL",
+      "path": "DataSet/csail.json",
+      "sha": "70e4652a40b1f28e9f2f221b98655bdeafefc587",
+      "bytes": 3293303,
+      "scans": 406,
+      "scan_counts": [
+        203,
+        203
+      ],
+      "beams": [
+        36743,
+        36743
+      ],
+      "resolution_m": 0.25,
+      "beam_stride": 2,
+      "max_range_m": 8,
+      "results": [
+        {
+          "threshold": 0.25,
+          "prior_free": 8929,
+          "later_status": {
+            "free": 1249,
+            "occupied": 51,
+            "unknown": 7629
+          },
+          "anchors": [
+            {
+              "anchor": "-8,46",
+              "prior": 7774,
+              "observed_block_only": 7666,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.013892462052997212,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "-12,73",
+              "prior": 7774,
+              "observed_block_only": 7666,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.013892462052997212,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "-7,36",
+              "prior": 7774,
+              "observed_block_only": 7666,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.013892462052997212,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "-32,26",
+              "prior": 7774,
+              "observed_block_only": 7666,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.013892462052997212,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "-48,29",
+              "prior": 53,
+              "observed_block_only": 53,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "-55,-45",
+              "prior": 7774,
+              "observed_block_only": 7666,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.013892462052997212,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "-2,-68",
+              "prior": 7774,
+              "observed_block_only": 7666,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.013892462052997212,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "67,-76",
+              "prior": 7774,
+              "observed_block_only": 7666,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.013892462052997212,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "80,-64",
+              "prior": 7774,
+              "observed_block_only": 7666,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.013892462052997212,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "8,-37",
+              "prior": 7774,
+              "observed_block_only": 7666,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.013892462052997212,
+              "common_free_loss_fraction": 1
+            }
+          ],
+          "mean_observed_block_loss_fraction": 0.01250321584769749,
+          "mean_common_free_loss_fraction": 1,
+          "anchors_with_observed_block_loss": 9,
+          "anchors_with_common_free_loss": 10
+        },
+        {
+          "threshold": 0.35,
+          "prior_free": 9786,
+          "later_status": {
+            "free": 1549,
+            "occupied": 95,
+            "unknown": 8142
+          },
+          "anchors": [
+            {
+              "anchor": "-8,46",
+              "prior": 8998,
+              "observed_block_only": 8846,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.016892642809513192,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "-10,77",
+              "prior": 8998,
+              "observed_block_only": 8846,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.016892642809513192,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "-7,36",
+              "prior": 8998,
+              "observed_block_only": 8846,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.016892642809513192,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "-32,26",
+              "prior": 8998,
+              "observed_block_only": 8846,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.016892642809513192,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "-45,27",
+              "prior": 8998,
+              "observed_block_only": 8846,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.016892642809513192,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "-55,-45",
+              "prior": 8998,
+              "observed_block_only": 8846,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.016892642809513192,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "-6,-71",
+              "prior": 8998,
+              "observed_block_only": 8846,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.016892642809513192,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "62,-77",
+              "prior": 8998,
+              "observed_block_only": 8846,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.016892642809513192,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "80,-64",
+              "prior": 8998,
+              "observed_block_only": 8846,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.016892642809513192,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "8,-37",
+              "prior": 8998,
+              "observed_block_only": 8846,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.016892642809513192,
+              "common_free_loss_fraction": 1
+            }
+          ],
+          "mean_observed_block_loss_fraction": 0.016892642809513192,
+          "mean_common_free_loss_fraction": 1,
+          "anchors_with_observed_block_loss": 10,
+          "anchors_with_common_free_loss": 10
+        },
+        {
+          "threshold": 0.45,
+          "prior_free": 10530,
+          "later_status": {
+            "free": 1797,
+            "occupied": 178,
+            "unknown": 8555
+          },
+          "anchors": [
+            {
+              "anchor": "-8,46",
+              "prior": 9998,
+              "observed_block_only": 9753,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.024504900980196087,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "-12,73",
+              "prior": 9998,
+              "observed_block_only": 9753,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.024504900980196087,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "-7,36",
+              "prior": 9998,
+              "observed_block_only": 9753,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.024504900980196087,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "-36,28",
+              "prior": 9998,
+              "observed_block_only": 9753,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.024504900980196087,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "-48,29",
+              "prior": 9998,
+              "observed_block_only": 9753,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.024504900980196087,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "-55,-45",
+              "prior": 9998,
+              "observed_block_only": 9753,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.024504900980196087,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "-6,-71",
+              "prior": 9998,
+              "observed_block_only": 9753,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.024504900980196087,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "62,-77",
+              "prior": 9998,
+              "observed_block_only": 9753,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.024504900980196087,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "84,-65",
+              "prior": 9998,
+              "observed_block_only": 9753,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.024504900980196087,
+              "common_free_loss_fraction": 1
+            },
+            {
+              "anchor": "8,-37",
+              "prior": 9998,
+              "observed_block_only": 9753,
+              "common_free_only": 0,
+              "observed_block_anchor_admissible": true,
+              "common_free_anchor_admissible": false,
+              "observed_block_loss_fraction": 0.024504900980196087,
+              "common_free_loss_fraction": 1
+            }
+          ],
+          "mean_observed_block_loss_fraction": 0.024504900980196087,
+          "mean_common_free_loss_fraction": 1,
+          "anchors_with_observed_block_loss": 10,
+          "anchors_with_common_free_loss": 10
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "same preprocessed mirror data as C03, not independent evidence across contributions; original logs and supplied pose provenance not independently verified",
+    "fixed exploratory ray and occupancy settings, sensitivity across 3 symmetric thresholds; unobserved and ambiguous distinct from occupied",
+    "connectivity loss is model-dependent, no measured physical return outcome or action-triggered change",
+    "anchor cells sampled from earlier observed poses; correlated anchors and grids; no inferential confidence intervals",
+    "point-cell model, no footprint or physical risk guarantee; original C04 integration and standalone CLI/CI pending"
+  ],
+  "physical_robot_trials": 0
+}

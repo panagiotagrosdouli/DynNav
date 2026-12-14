@@ -1,0 +1,76 @@
+{
+  "run": 49300308130,
+  "revision": "f2bd868e22609e954b80ee30cb47f7026350839a",
+  "artifact": 16759252324,
+  "digest": "sha256:3ca93b0ab0ddaa750085419ff21dc7b36296857ced479f8f7b8a4959996b5b5d",
+  "frames": [
+    {
+      "path": "C13_scene_0.png",
+      "sim_time_s": 0.008,
+      "sha256": "1805bc7c3a188a7ef6b2760c28903718d23193ba319854cf1b4af9ecc2194cb0",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C13_scene_1.png",
+      "sim_time_s": 1.2,
+      "sha256": "c6e7710125f3397f2e0763887efd8d67f09829eb8dcdd97868f7f91a64397ebe",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C13_scene_2.png",
+      "sim_time_s": 2.2,
+      "sha256": "03630bb796c4fd54d9342bfe8a1056686da4dd493d3c7b28753cf2bc86196401",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C13_scene_3.png",
+      "sim_time_s": 3.2,
+      "sha256": "fdce38e438452b01ff8dee1e70f3f2329f800867d0b58072d60b571de03aac65",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C13_scene_final.png",
+      "sim_time_s": 5.6,
+      "sha256": "7b80a62e8f78ed7bc36145f1428fb17590184c93fbb3995898c114f56cc8d734",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    }
+  ],
+  "commissioning": {
+    "id": "C13",
+    "name": "Orion",
+    "valid": true,
+    "world_pose_samples": 102,
+    "wheel_odometry_samples": 101,
+    "imu_samples": 111,
+    "sensor_counts": {
+      "scan": 28
+    },
+    "displacement_m": 0.4666637241294797,
+    "yaw_change_rad": 0.6000538530509874,
+    "c05_states": [],
+    "c05_synthetic_risk_stop_max_speed_m_s": null,
+    "contribution_algorithm_wired": false,
+    "physical_robot_trials": 0
+  },
+  "bag_messages": 3961,
+  "mcap_sha256": "c29f411f7a081587ae5f56f76c23f395c28a220292c518f437ed2aef56b81e75",
+  "topics": {
+    "/model/c13/imu": 135,
+    "/model/c13/scene_camera": 34,
+    "/model/c13/scan": 34,
+    "/model/c13/ground_truth": 129,
+    "/model/c13/odometry": 129,
+    "/model/c13/cmd_vel": 55
+  },
+  "duration_ns": 10050632143
+}

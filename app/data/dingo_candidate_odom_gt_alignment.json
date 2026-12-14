@@ -1,0 +1,50 @@
+{
+  "association": "unique monotonically indexed nearest ground truth timestamp",
+  "bag_sha256": "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58",
+  "dataset": "LILocBench",
+  "evidence_class": "candidate_offline_odometry_to_ground_truth_trajectory_fit",
+  "fit_method": "unscaled 2D rigid Procrustes; first 70% train, last 30% held out",
+  "geometric_transform_only_candidate": true,
+  "ground_truth_sha256": "606f9392c1a992c9acdb5e680a9108ef7647ba8943d747435c90dfa56feaa38f",
+  "gt_frame_and_base_link_extrinsic_validated": false,
+  "held_out_contiguous_later_30_percent": {
+    "max_error_m": 0.5954933847528427,
+    "median_error_m": 0.37005190705222335,
+    "p95_error_m": 0.570776758539733,
+    "pairs": 699,
+    "rmse_m": 0.4072584450702471
+  },
+  "limitations": "Rigid XY fit against GT pose positions with contiguous holdout. GT may represent a different sensor origin; timestamps alone do not guarantee shared clocks. Fit not certified as a ROS map->odom TF. No laser-to-map registration or planner performance claim.",
+  "map_to_odom_tf_validated": false,
+  "matched_unique_ground_truth_pairs": 2328,
+  "maximum_abs_header_to_gt_time_s": 0.04270291328430176,
+  "median_abs_header_to_gt_time_s": 0.01250004768371582,
+  "odometry_topic": "/dingo_velocity_controller/odom",
+  "physical_dynnav_robot_trials": 0,
+  "rotation_matrix_xy_row_vector": [
+    [
+      0.5565446512644007,
+      -0.8308177003103554
+    ],
+    [
+      0.8308177003103553,
+      0.5565446512644009
+    ]
+  ],
+  "sequence": "dynamics_0",
+  "time_tolerance_s": 0.1,
+  "training": {
+    "max_error_m": 0.3692856410371681,
+    "median_error_m": 0.08440534731888556,
+    "p95_error_m": 0.2962019316818316,
+    "pairs": 1629,
+    "rmse_m": 0.1448770476858572
+  },
+  "translation_xy_m": [
+    -71.61907136069522,
+    134.9332227907206
+  ],
+  "yaw_rad_candidate": -0.9805753219206087,
+  "github_actions_run_id": 44513002840,
+  "provenance": "Original LILocBench Dingo ROS1 odometry and official ground truth; bounded timestamps and held-out model"
+}

@@ -4,6 +4,11 @@ from typing import Tuple, Optional
 import numpy as np
 import heapq
 
+try:
+    from .grid_contract import grids, coord, unit, positive
+except ImportError:  # standalone historical scripts
+    from grid_contract import grids, coord, unit, positive
+
 Coord = Tuple[int, int]
 
 
@@ -46,7 +51,15 @@ def astar_soft_I_R(
 
     heuristic: Manhattan distance * step_cost (admissible for step_cost part)
     """
+    free_mask, I_grid, R_grid = grids(free_mask, I_grid, R_grid)
+    positive(step_cost, "step_cost")
+    positive(lam, "lam", allow_zero=True)
+    positive(mu, "mu", allow_zero=True)
+    if tau_cap is not None:
+        unit(tau_cap, "tau_cap")
     h, w = free_mask.shape
+    if not coord(start, free_mask.shape) or not coord(goal, free_mask.shape):
+        return PlanResult(False, np.inf, 0, "start/goal out of bounds or noninteger")
     sy, sx = start
     gy, gx = goal
 

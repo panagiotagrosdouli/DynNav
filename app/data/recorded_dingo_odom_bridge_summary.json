@@ -1,0 +1,38 @@
+{
+  "bag_sha256": "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58",
+  "candidate_odometry_pose_child": "base_link",
+  "candidate_odometry_pose_parent": "odom",
+  "dataset": "LILocBench",
+  "evidence_class": "recorded_odometry_pose_candidate_frame_chain",
+  "full_time_indexed_tf_lookup_validated": false,
+  "header_match": {
+    "absolute_header_difference_max_ms": 65.238591,
+    "absolute_header_difference_median_ms": 17.1284865,
+    "clock_synchronization_proven": false,
+    "laser_headers_evaluated": 2400,
+    "nearest_header_outside_tolerance": 0,
+    "nearest_header_within_tolerance": 2400,
+    "odometry_headers_available": 2328,
+    "tf_lookup_performed": false,
+    "tolerance_ms": 100
+  },
+  "laser_frame_counts": {
+    "scan_front_link": 2400
+  },
+  "laser_topic": "/laser_scan_front/scan",
+  "limitations": "Odometry child_frame_id and pose suggest a potential frame connection, but recorded TF graph is incomplete. This audit does not synthesize or validate a tf2 transform, perform SE(3) composition, or prove common clock synchronization. No robot actuation or planner trial.",
+  "odometry_child_frame_counts": {
+    "base_link": 2328
+  },
+  "odometry_parent_frame_counts": {
+    "odom": 2328
+  },
+  "odometry_pose_could_supply_missing_parent_child_relation": true,
+  "odometry_pose_used_as_tf": false,
+  "odometry_topic": "/dingo_velocity_controller/odom",
+  "physical_dynnav_robot_trials": 0,
+  "sequence": "dynamics_0",
+  "static_or_dynamic_recorded_tf_graph_connects_child_to_laser": true,
+  "github_actions_run_id": 44505837211,
+  "provenance": "Original verified LILocBench dynamics_0 ROS1 bag; offline odometry frame candidate audit"
+}

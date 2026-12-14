@@ -1,0 +1,975 @@
+{
+  "run": 49300150589,
+  "job": 151690016570,
+  "kind": "safety",
+  "source_revision": "bcd62c6e5b5d0151ded5881767703cf6f9f5f35a",
+  "feedback": "rendered_lidar",
+  "artifact": {
+    "id": 16759771206,
+    "name": "dynnav-lidar-safety-missions",
+    "digest": "sha256:1345f9d2301736705cc7dd4213e211249bb645e1c1856ae9e3d43ea26fa2facc"
+  },
+  "report": {
+    "id": "C05",
+    "valid": true,
+    "scan_messages": 167,
+    "commands": 166,
+    "world_pose_samples": 639,
+    "displacement_m": 1.6328304789881882,
+    "minimum_conservative_body_clearance_m": 0.3171695172732935,
+    "states": [
+      "EMERGENCY_STOP",
+      "NORMAL",
+      "SAFE_MODE"
+    ],
+    "emergency_stop_speed_m_s": 3.0647956015126867e-11,
+    "final_command_m_s": 0,
+    "cbf_corrections": 0,
+    "physical_robot_trials": 0
+  },
+  "trace": {
+    "id": "C05",
+    "world_pose": [
+      [
+        0.156,
+        6.237295402389265e-12,
+        -4.8495783597043695e-19,
+        6.042258883658482e-19,
+        4.349638213279561e-11
+      ],
+      [
+        0.78,
+        0.14585198837581298,
+        -1.4488035172517801e-15,
+        -1.9067261091005085e-14,
+        0.2499999923982284
+      ],
+      [
+        1.404,
+        0.3018519835665417,
+        -3.5048738713585405e-15,
+        -4.855266899856725e-15,
+        0.24999999233162723
+      ],
+      [
+        2.028,
+        0.45785197875723876,
+        -2.661173897834171e-15,
+        1.1063397476102112e-14,
+        0.24999999229540676
+      ],
+      [
+        2.652,
+        0.6138519739476489,
+        -2.3916108392568552e-15,
+        -1.2875738329312493e-14,
+        0.24999999229263148
+      ],
+      [
+        3.276,
+        0.7698519691380223,
+        -5.4317161601577806e-15,
+        -2.5104615031877308e-14,
+        0.24999999229227604
+      ],
+      [
+        3.9,
+        0.9258519643283792,
+        -7.413347789505099e-15,
+        -4.479043683026741e-15,
+        0.24999999229224965
+      ],
+      [
+        4.524,
+        1.0818519595187381,
+        -8.077216412059556e-15,
+        -1.2414555939325785e-14,
+        0.24999999229224096
+      ],
+      [
+        5.148,
+        1.2378519547090898,
+        -1.2091926660657246e-14,
+        -4.877490223719621e-14,
+        0.24999999229224418
+      ],
+      [
+        5.772,
+        1.3673566213992219,
+        -1.6871966293366574e-14,
+        -1.1165815509100914e-13,
+        0.08750010298745847
+      ],
+      [
+        6.396,
+        1.4219566138635489,
+        -2.220755669628777e-14,
+        -1.2011349745422306e-13,
+        0.08749999710773045
+      ],
+      [
+        7.02,
+        1.4765566089388882,
+        -2.803585940778249e-14,
+        -1.3292785202558931e-13,
+        0.08749999250512305
+      ],
+      [
+        7.644,
+        1.5311566041252944,
+        -3.4601567965658664e-14,
+        -1.5218915371712182e-13,
+        0.08749999230225655
+      ],
+      [
+        8.268,
+        1.5857565993157023,
+        -4.220021062655837e-14,
+        -1.7844933564839286e-13,
+        0.0874999922928376
+      ],
+      [
+        8.892,
+        1.6328304805160003,
+        -4.989174523361651e-14,
+        -2.0961575266525403e-13,
+        2.2543651695348067e-11
+      ],
+      [
+        9.516,
+        1.6328304790668615,
+        -4.989210632503396e-14,
+        -2.0962234936157776e-13,
+        1.576653927590511e-11
+      ],
+      [
+        10.14,
+        1.6328304789985846,
+        -4.98923454886298e-14,
+        -2.096233943626726e-13,
+        5.900606936586682e-12
+      ],
+      [
+        10.764,
+        1.632830478994701,
+        -4.9893032842091244e-14,
+        -2.0962312421529136e-13,
+        0
+      ],
+      [
+        11.388,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        12.012,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        12.636,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        13.26,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        13.884,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        14.508,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        15.132,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        15.756,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        16.38,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        17.004,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        17.628,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        18.252,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        18.876,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        19.5,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        20.124,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        20.748,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        21.372,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        21.996,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        22.62,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        23.244,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        23.868,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        24.492,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        25.116,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        25.74,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        26.364,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        26.988,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        27.612,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        28.236,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        28.86,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        29.484,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        30.108,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        30.732,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        31.356,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        31.98,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        32.604,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ],
+      [
+        33.228,
+        1.6328304789944255,
+        -4.9893156443922414e-14,
+        -2.0962351684798278e-13,
+        0
+      ]
+    ],
+    "commands": [
+      {
+        "t": -0.148,
+        "scan_stamp": 0.008,
+        "frontal_range_m": 2.24557404706058,
+        "risk": 0,
+        "state": "NORMAL",
+        "command_m_s": 0.25,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 0.44400000000000006,
+        "scan_stamp": 0.6000000000000001,
+        "frontal_range_m": 2.1449248170105673,
+        "risk": 0,
+        "state": "NORMAL",
+        "command_m_s": 0.25,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 1.044,
+        "scan_stamp": 1.2,
+        "frontal_range_m": 1.995226610636755,
+        "risk": 0.031920043627421034,
+        "state": "NORMAL",
+        "command_m_s": 0.25,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 1.6440000000000001,
+        "scan_stamp": 1.8,
+        "frontal_range_m": 1.8455284042629427,
+        "risk": 0.13207252820332846,
+        "state": "NORMAL",
+        "command_m_s": 0.25,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 2.2439999999999998,
+        "scan_stamp": 2.4,
+        "frontal_range_m": 1.6958303039625298,
+        "risk": 0.23222502072652182,
+        "state": "NORMAL",
+        "command_m_s": 0.25,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 2.844,
+        "scan_stamp": 3,
+        "frontal_range_m": 1.5461318854419184,
+        "risk": 0.33237743377685547,
+        "state": "NORMAL",
+        "command_m_s": 0.25,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 3.444,
+        "scan_stamp": 3.6,
+        "frontal_range_m": 1.396433679068106,
+        "risk": 0.4325300057729085,
+        "state": "NORMAL",
+        "command_m_s": 0.25,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 4.0440000000000005,
+        "scan_stamp": 4.2,
+        "frontal_range_m": 1.2467352605474948,
+        "risk": 0.5326825777689616,
+        "state": "NORMAL",
+        "command_m_s": 0.25,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 4.644,
+        "scan_stamp": 4.8,
+        "frontal_range_m": 1.0970370541736825,
+        "risk": 0.6328349908192953,
+        "state": "NORMAL",
+        "command_m_s": 0.25,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 5.244000000000001,
+        "scan_stamp": 5.4,
+        "frontal_range_m": 0.9473390599466689,
+        "risk": 0.7329873641331991,
+        "state": "NORMAL",
+        "command_m_s": 0.25,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 5.844,
+        "scan_stamp": 6,
+        "frontal_range_m": 0.8611184640502895,
+        "risk": 0.7906714677810669,
+        "state": "SAFE_MODE",
+        "command_m_s": 0.0875,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 6.444,
+        "scan_stamp": 6.6,
+        "frontal_range_m": 0.8086771543402198,
+        "risk": 0.8257562716801962,
+        "state": "SAFE_MODE",
+        "command_m_s": 0.0875,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 7.0440000000000005,
+        "scan_stamp": 7.2,
+        "frontal_range_m": 0.7562723338795444,
+        "risk": 0.860816478729248,
+        "state": "SAFE_MODE",
+        "command_m_s": 0.0875,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 7.644,
+        "scan_stamp": 7.8,
+        "frontal_range_m": 0.7038759462541214,
+        "risk": 0.8958712855974834,
+        "state": "SAFE_MODE",
+        "command_m_s": 0.0875,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 8.244,
+        "scan_stamp": 8.4,
+        "frontal_range_m": 0.651480884546191,
+        "risk": 0.9309250911076864,
+        "state": "SAFE_MODE",
+        "command_m_s": 0.0875,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 8.844,
+        "scan_stamp": 9,
+        "frontal_range_m": 0.6160870021108864,
+        "risk": 0.9546046654383341,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 9.443999999999999,
+        "scan_stamp": 9.6,
+        "frontal_range_m": 0.6160417618060415,
+        "risk": 0.9546349088350933,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 10.043999999999999,
+        "scan_stamp": 10.2,
+        "frontal_range_m": 0.6160314196495998,
+        "risk": 0.9546418190002441,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 10.644,
+        "scan_stamp": 10.8,
+        "frontal_range_m": 0.6160291921082124,
+        "risk": 0.9546433289845785,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 11.244,
+        "scan_stamp": 11.4,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 11.844,
+        "scan_stamp": 12,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 12.443999999999999,
+        "scan_stamp": 12.6,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 13.043999999999999,
+        "scan_stamp": 13.2,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 13.644,
+        "scan_stamp": 13.8,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 14.244,
+        "scan_stamp": 14.4,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 14.844,
+        "scan_stamp": 15,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 15.443999999999999,
+        "scan_stamp": 15.6,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 16.044,
+        "scan_stamp": 16.2,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 16.644000000000002,
+        "scan_stamp": 16.8,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 17.244,
+        "scan_stamp": 17.4,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 17.844,
+        "scan_stamp": 18,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 18.444000000000003,
+        "scan_stamp": 18.6,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 19.044,
+        "scan_stamp": 19.2,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 19.644000000000002,
+        "scan_stamp": 19.8,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 20.244,
+        "scan_stamp": 20.4,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 20.844,
+        "scan_stamp": 21,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 21.444000000000003,
+        "scan_stamp": 21.6,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 22.044,
+        "scan_stamp": 22.2,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 22.644000000000002,
+        "scan_stamp": 22.8,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 23.244,
+        "scan_stamp": 23.4,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 23.844,
+        "scan_stamp": 24,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 24.444000000000003,
+        "scan_stamp": 24.6,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 25.044,
+        "scan_stamp": 25.2,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 25.644000000000002,
+        "scan_stamp": 25.8,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 26.244,
+        "scan_stamp": 26.4,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 26.844,
+        "scan_stamp": 27,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 27.444000000000003,
+        "scan_stamp": 27.6,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 28.044,
+        "scan_stamp": 28.2,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 28.644000000000002,
+        "scan_stamp": 28.8,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 29.244,
+        "scan_stamp": 29.4,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 29.844,
+        "scan_stamp": 30,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 30.444000000000003,
+        "scan_stamp": 30.6,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 31.044,
+        "scan_stamp": 31.2,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 31.644000000000002,
+        "scan_stamp": 31.8,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 32.244,
+        "scan_stamp": 32.4,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      },
+      {
+        "t": 32.844,
+        "scan_stamp": 33,
+        "frontal_range_m": 0.6160286087045157,
+        "risk": 0.9546437660853068,
+        "state": "EMERGENCY_STOP",
+        "command_m_s": 0,
+        "cbf_margin": null,
+        "cbf_feasible": null
+      }
+    ]
+  }
+}
