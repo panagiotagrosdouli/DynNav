@@ -5,7 +5,6 @@ are treated as blocked, never as free. Cells use row/column coordinates.
 No actuation. The canonical C07 scorer is installed alongside this file.
 """
 from collections import deque
-from dataclasses import dataclass
 import math
 from numbers import Integral
 
@@ -96,6 +95,9 @@ def evaluate(grid, current, base, resolution, *, max_candidates=64,
     admissible=[r for r in rows if r["return_m"]<=max_return_m]
     # The canonical safe score is used only after explicit return-budget gating.
     safe=max(admissible,key=lambda a:a["safe_score"]) if admissible else None
+    for r in rows:
+        r["selected_by_safe_unconstrained"] = r["selected_by_safe"]
+        r["selected_by_safe"] = r is safe
     return {"status":"PROPOSAL" if safe else "HOLD",
             "reason":"ranked_static_frontiers" if safe else "return_budget_exhausted",
             "candidate_pool_size":len(rows), "classic":classic, "safe":safe,
