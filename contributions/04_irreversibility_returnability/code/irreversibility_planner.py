@@ -5,6 +5,11 @@ from typing import Dict, List, Optional, Tuple
 import heapq
 import numpy as np
 
+try:
+    from .grid_contract import grids, coord, unit, positive
+except ImportError:  # standalone historical scripts
+    from grid_contract import grids, coord, unit, positive
+
 @dataclass
 class PlannerResult:
     path: List[Tuple[int, int]]
@@ -35,19 +40,18 @@ def astar_irreversibility_constrained(
     A* with hard constraint:
       - only expand cells with I <= tau and free_mask True
     """
-    free_mask = free_mask.astype(bool)
-    I = np.asarray(irreversibility_grid, dtype=float)
+    free_mask, I = grids(free_mask, irreversibility_grid)
+    unit(tau, "tau")
+    positive(step_cost, "step_cost")
+    if use_8conn:
+        raise ValueError("hard planner supports four-connected motion only")
     h, w = free_mask.shape
 
+    if not coord(start, free_mask.shape) or not coord(goal, free_mask.shape):
+        return PlannerResult([], float("inf"), 0, False, "start/goal out of bounds or noninteger")
+    start, goal = tuple(start), tuple(goal)
     sy, sx = start
     gy, gx = goal
-
-    def in_bounds(p):
-        y, x = p
-        return 0 <= y < h and 0 <= x < w
-
-    if not in_bounds(start) or not in_bounds(goal):
-        return PlannerResult([], float("inf"), 0, False, "start/goal out of bounds")
 
     if (not free_mask[sy, sx]) or (not free_mask[gy, gx]):
         return PlannerResult([], float("inf"), 0, False, "start/goal is not free")
@@ -62,7 +66,7 @@ def astar_irreversibility_constrained(
     pq = []
     gscore: Dict[Tuple[int,int], float] = {start: 0.0}
     parent: Dict[Tuple[int,int], Tuple[int,int]] = {}
-    heapq.heappush(pq, (manhattan(start, goal), 0.0, start))
+    heapq.heappush(pq, (manhattan(start, goal) * step_cost, 0.0, start))
 
     expansions = 0
     visited = set()
@@ -95,7 +99,7 @@ def astar_irreversibility_constrained(
             if tentative_g < gscore.get(nb, float("inf")):
                 gscore[nb] = tentative_g
                 parent[nb] = cur
-                hval = manhattan(nb, goal)
+                hval = manhattan(nb, goal) * step_cost
                 heapq.heappush(pq, (tentative_g + hval, tentative_g, nb))
 
     return PlannerResult([], float("inf"), expansions, False, "no path under irreversibility constraint")

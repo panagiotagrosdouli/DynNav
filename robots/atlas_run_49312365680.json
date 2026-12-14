@@ -1,0 +1,226 @@
+{
+  "evidence": "actual native planner outputs executed by ROS2 feedback in Gazebo; independent simulated world-pose scoring; known synthetic maps",
+  "source_revision": "4ca9a2b6401d7330b38c349b74dd0a8d1577c453",
+  "feedback": "wheel_imu",
+  "failure": null,
+  "robots": [
+    {
+      "id": "C01",
+      "valid": true,
+      "waypoints_reached": 8,
+      "waypoints_required": 8,
+      "world_final_error_m": 0.057413465556988404,
+      "outbound_world_error_m": null,
+      "world_pose_samples": 874,
+      "planner_details": {
+        "method": "ERGO with LILocBench MLP tie scores",
+        "checkpoint_sha256": "0e76d26f6126359085bc7909a699710e08a87d40682c916413ba577a801d8b36",
+        "seed": 11,
+        "dijkstra_cost": 8,
+        "expansions": 12,
+        "inference_batches": 1,
+        "neural_cells": 76,
+        "score_lookups": 23
+      },
+      "waypoint_checks": [
+        {
+          "index": 1,
+          "world_error_m": 0.06032765070847881
+        },
+        {
+          "index": 2,
+          "world_error_m": 0.060751114479274095
+        },
+        {
+          "index": 3,
+          "world_error_m": 0.06531989539987024
+        },
+        {
+          "index": 4,
+          "world_error_m": 0.06701432385244488
+        },
+        {
+          "index": 5,
+          "world_error_m": 0.07526199687742809
+        },
+        {
+          "index": 6,
+          "world_error_m": 0.051301389571553974
+        },
+        {
+          "index": 7,
+          "world_error_m": 0.07711898872808005
+        },
+        {
+          "index": 8,
+          "world_error_m": 0.05768256429427759
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "valid": true,
+      "waypoints_reached": 7,
+      "waypoints_required": 7,
+      "world_final_error_m": 0.07621061326042022,
+      "outbound_world_error_m": null,
+      "world_pose_samples": 873,
+      "planner_details": {
+        "method": "original belief-space A* with declared synthetic additive covariance",
+        "cost": 8.4,
+        "expansions": 21,
+        "final_uncertainty": 0.16
+      },
+      "waypoint_checks": [
+        {
+          "index": 1,
+          "world_error_m": 0.06014957054073843
+        },
+        {
+          "index": 2,
+          "world_error_m": 0.06056951635301172
+        },
+        {
+          "index": 3,
+          "world_error_m": 0.06510902279339793
+        },
+        {
+          "index": 4,
+          "world_error_m": 0.06952592228329266
+        },
+        {
+          "index": 5,
+          "world_error_m": 0.0778139167164112
+        },
+        {
+          "index": 6,
+          "world_error_m": 0.0512196290520748
+        },
+        {
+          "index": 7,
+          "world_error_m": 0.076486784390774
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "valid": true,
+      "waypoints_reached": 10,
+      "waypoints_required": 10,
+      "world_final_error_m": 0.05421243275194466,
+      "outbound_world_error_m": 0.07741128978231199,
+      "world_pose_samples": 874,
+      "planner_details": {
+        "method": "original hard-capped returnability map and soft I/R A*",
+        "outward_cost": 6.249999999895833,
+        "return_cost": 5.833333333263889,
+        "return_map_cost": 5.0,
+        "max_I": 0.0
+      },
+      "waypoint_checks": [
+        {
+          "index": 1,
+          "world_error_m": 0.0629671266891416
+        },
+        {
+          "index": 2,
+          "world_error_m": 0.06037456339565438
+        },
+        {
+          "index": 3,
+          "world_error_m": 0.06479442205152633
+        },
+        {
+          "index": 4,
+          "world_error_m": 0.06924944980752053
+        },
+        {
+          "index": 5,
+          "world_error_m": 0.07741128978231199
+        },
+        {
+          "index": 6,
+          "world_error_m": 0.04684606250231392
+        },
+        {
+          "index": 7,
+          "world_error_m": 0.049352077018772665
+        },
+        {
+          "index": 8,
+          "world_error_m": 0.04968483964117356
+        },
+        {
+          "index": 9,
+          "world_error_m": 0.05477575768629425
+        },
+        {
+          "index": 10,
+          "world_error_m": 0.0573829491950689
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "valid": true,
+      "waypoints_reached": 2,
+      "waypoints_required": 2,
+      "world_final_error_m": 0.06106399416278583,
+      "outbound_world_error_m": null,
+      "world_pose_samples": 874,
+      "planner_details": {
+        "method": "original safe NBV scoring; known-map view proxy, not measured information gain",
+        "chosen": "west",
+        "scores": [
+          {
+            "name": "north",
+            "information_gain": 24.0,
+            "travel_cost": 3.0,
+            "path_risk": 0.1,
+            "returnability": 0.25,
+            "connectivity": 1.0,
+            "classic_score": 8.0,
+            "safe_score": 11.363636363636363,
+            "selected_by_classic": false,
+            "selected_by_safe": false
+          },
+          {
+            "name": "east",
+            "information_gain": 21.0,
+            "travel_cost": 5.0,
+            "path_risk": 0.25,
+            "returnability": 0.16666666666666666,
+            "connectivity": 1.0,
+            "classic_score": 4.2,
+            "safe_score": 4.9,
+            "selected_by_classic": false,
+            "selected_by_safe": false
+          },
+          {
+            "name": "west",
+            "information_gain": 19.0,
+            "travel_cost": 2.0,
+            "path_risk": 0.25,
+            "returnability": 0.3333333333333333,
+            "connectivity": 1.0,
+            "classic_score": 9.5,
+            "safe_score": 12.666666666666666,
+            "selected_by_classic": true,
+            "selected_by_safe": true
+          }
+        ]
+      },
+      "waypoint_checks": [
+        {
+          "index": 1,
+          "world_error_m": 0.06667807643358253
+        },
+        {
+          "index": 2,
+          "world_error_m": 0.06425003081190059
+        }
+      ]
+    }
+  ],
+  "physical_robot_trials": 0
+}

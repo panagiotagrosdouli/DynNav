@@ -24,7 +24,10 @@ import numpy as np
 
 try:
     import torch
-    from. uncertainty_heuristic_net import UncertaintyHeuristicNet
+    if __package__:
+        from .uncertainty_heuristic_net import UncertaintyHeuristicNet
+    else:
+        from uncertainty_heuristic_net import UncertaintyHeuristicNet
     _TORCH_AVAILABLE = True
 except ImportError:
     torch = None  # type: ignore

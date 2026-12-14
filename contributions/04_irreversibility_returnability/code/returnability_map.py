@@ -4,6 +4,11 @@ from typing import Tuple, Optional
 import numpy as np
 import heapq
 
+try:
+    from .grid_contract import grids, coord, unit, positive
+except ImportError:  # standalone historical scripts
+    from grid_contract import grids, coord, unit, positive
+
 Coord = Tuple[int, int]
 
 
@@ -38,7 +43,16 @@ def compute_return_cost_grid(
     if cfg is None:
         cfg = ReturnabilityConfig()
 
+    free_mask, I_grid = grids(free_mask, I_grid)
+    unit(cfg.tau, "tau")
+    positive(cfg.step_cost, "step_cost")
+    positive(cfg.unreachable_cost, "unreachable_cost")
     h, w = free_mask.shape
+    # Finite sentinel must not alias any possible finite shortest path.
+    if cfg.unreachable_cost <= (int(free_mask.sum()) - 1) * cfg.step_cost:
+        raise ValueError("unreachable_cost must exceed the maximum simple-path cost bound")
+    if not coord(base, free_mask.shape):
+        raise ValueError("base out of bounds or noninteger")
     dist = np.full((h, w), cfg.unreachable_cost, dtype=float)
 
     by, bx = base
@@ -72,10 +86,13 @@ def normalize_returnability(return_cost: np.ndarray, unreachable_cost: float = 1
     """
     Map return cost to [0,1] where:
       1 = easily returnable (low cost),
-      0 = unreachable / very high cost.
+      0 = unreachable or farthest reachable cell (not a reachability indicator).
     """
-    rc = return_cost.copy()
-    mask = rc < unreachable_cost * 0.5
+    rc = np.asarray(return_cost, dtype=float)
+    positive(unreachable_cost, "unreachable_cost")
+    if np.any(np.isnan(rc)) or np.any(rc < 0):
+        raise ValueError("return costs must be nonnegative and not NaN")
+    mask = np.isfinite(rc) & (rc < unreachable_cost)
     if not np.any(mask):
         return np.zeros_like(rc)
 

@@ -1,0 +1,200 @@
+{
+  "run": 49299634657,
+  "scope": "Four rendered pilots, actual ROS bags and SHA-256 verified final scene pixels",
+  "robots": [
+    {
+      "id": "C11",
+      "name": "Iris",
+      "directory": "contributions/11_vlm_navigation_agent",
+      "scope": "Actual final overhead Gazebo camera rendered pixels; not physical robot image, not contribution efficacy",
+      "run": 49299634657,
+      "job": 151688199168,
+      "source_revision": "87128ca470df9d4c3a8167d519c3f637b9aac4cc",
+      "scene": {
+        "id": "C11",
+        "bytes": 2355,
+        "chunks": 1,
+        "path": "C11_scene_final.png",
+        "sim_time_s": 6.6,
+        "sha256": "07dc708f5d16f51906fa1fe75d8c65842910f47cf6e2f8ef24203aa28cd3bd62",
+        "width": 320,
+        "height": 240,
+        "encoding": "rgb8"
+      },
+      "sha256_verified_against_decoded_bytes": true,
+      "rosbag": {
+        "storage": "mcap",
+        "batch_messages": 3235,
+        "artifact": {
+          "id": 16757656729,
+          "name": "rendered-fleet-C11-C23",
+          "digest": "sha256:17cb2ba6767badeaa4e5c046da090842e9c12b6e2d161f00c023d8649fdb6d30"
+        }
+      },
+      "robot": {
+        "id": "C11",
+        "name": "Iris",
+        "valid": true,
+        "world_pose_samples": 102,
+        "wheel_odometry_samples": 102,
+        "imu_samples": 109,
+        "sensor_counts": {
+          "rgb": 16,
+          "depth": 16
+        },
+        "displacement_m": 0.6364971442750874,
+        "yaw_change_rad": 0.48963713010059495,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      }
+    },
+    {
+      "id": "C23",
+      "name": "Splat",
+      "directory": "contributions/23_gaussian_splatting_mapper",
+      "scope": "Actual final overhead Gazebo camera rendered pixels; not physical robot image, not contribution efficacy",
+      "run": 49299634657,
+      "job": 151688199168,
+      "source_revision": "87128ca470df9d4c3a8167d519c3f637b9aac4cc",
+      "scene": {
+        "id": "C23",
+        "bytes": 2424,
+        "chunks": 1,
+        "path": "C23_scene_final.png",
+        "sim_time_s": 6.6,
+        "sha256": "d8f42ad3e9f6b333ff1a4ac57d6b02ff5ab731ef2e933a4110ce80db750dcbc5",
+        "width": 320,
+        "height": 240,
+        "encoding": "rgb8"
+      },
+      "sha256_verified_against_decoded_bytes": true,
+      "rosbag": {
+        "storage": "mcap",
+        "batch_messages": 3235,
+        "artifact": {
+          "id": 16757656729,
+          "name": "rendered-fleet-C11-C23",
+          "digest": "sha256:17cb2ba6767badeaa4e5c046da090842e9c12b6e2d161f00c023d8649fdb6d30"
+        }
+      },
+      "robot": {
+        "id": "C23",
+        "name": "Splat",
+        "valid": true,
+        "world_pose_samples": 102,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 109,
+        "sensor_counts": {
+          "rgb": 16,
+          "depth": 16
+        },
+        "displacement_m": 0.634135044912371,
+        "yaw_change_rad": 0.6042177303533156,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      }
+    },
+    {
+      "id": "C01",
+      "name": "Atlas",
+      "directory": "contributions/01_learned_astar",
+      "scope": "Actual final overhead Gazebo camera rendered pixels; not physical robot image, not contribution efficacy",
+      "run": 49299634657,
+      "job": 151688199579,
+      "source_revision": "87128ca470df9d4c3a8167d519c3f637b9aac4cc",
+      "scene": {
+        "id": "C01",
+        "bytes": 2136,
+        "chunks": 1,
+        "path": "C01_scene_final.png",
+        "sim_time_s": 5.4,
+        "sha256": "1d62f3d6b57350f5501fa399dec5b1a880904e6bd05d1446e2355b82bec8e001",
+        "width": 320,
+        "height": 240,
+        "encoding": "rgb8"
+      },
+      "sha256_verified_against_decoded_bytes": true,
+      "rosbag": {
+        "storage": "mcap",
+        "batch_messages": 2739,
+        "artifact": {
+          "id": 16759785742,
+          "name": "rendered-fleet-C01-C05",
+          "digest": "sha256:d1195f4c4796c213de71505198518151bd98291cd8db25e1fe475af1cf01b6b4"
+        }
+      },
+      "robot": {
+        "id": "C01",
+        "name": "Atlas",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 102,
+        "imu_samples": 107,
+        "sensor_counts": {
+          "scan": 27
+        },
+        "displacement_m": 0.4700958641697194,
+        "yaw_change_rad": 0.4959278232168377,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      }
+    },
+    {
+      "id": "C05",
+      "name": "Sentinel",
+      "directory": "contributions/05_safe_mode_navigation",
+      "scope": "Actual final overhead Gazebo camera rendered pixels; not physical robot image, not contribution efficacy",
+      "run": 49299634657,
+      "job": 151688199579,
+      "source_revision": "87128ca470df9d4c3a8167d519c3f637b9aac4cc",
+      "scene": {
+        "id": "C05",
+        "bytes": 2098,
+        "chunks": 1,
+        "path": "C05_scene_final.png",
+        "sim_time_s": 5.4,
+        "sha256": "35daa7b5ee51eff95c19e2de7ed8d6e62248e2d7e33884654b4546ee59d56550",
+        "width": 320,
+        "height": 240,
+        "encoding": "rgb8"
+      },
+      "sha256_verified_against_decoded_bytes": true,
+      "rosbag": {
+        "storage": "mcap",
+        "batch_messages": 2739,
+        "artifact": {
+          "id": 16759785742,
+          "name": "rendered-fleet-C01-C05",
+          "digest": "sha256:d1195f4c4796c213de71505198518151bd98291cd8db25e1fe475af1cf01b6b4"
+        }
+      },
+      "robot": {
+        "id": "C05",
+        "name": "Sentinel",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 102,
+        "imu_samples": 107,
+        "sensor_counts": {
+          "scan": 27
+        },
+        "displacement_m": 0.301972022078789,
+        "yaw_change_rad": 0.11498977711376553,
+        "c05_states": [
+          "EMERGENCY_STOP",
+          "NORMAL",
+          "SAFE_MODE"
+        ],
+        "c05_synthetic_risk_stop_max_speed_m_s": 6.029287578427272e-10,
+        "contribution_algorithm_wired": true,
+        "physical_robot_trials": 0
+      }
+    }
+  ]
+}

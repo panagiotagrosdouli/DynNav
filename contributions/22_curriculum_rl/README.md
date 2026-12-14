@@ -1,5 +1,66 @@
 # Contribution 22 — Curriculum RL Training and Strategy Evaluation
 
+## Recorded Gazebo motion · C22
+
+![C22 Gazebo](robot/rendered.gif)
+
+### What was implemented and measured — Mentor
+
+| Stage | Evidence |
+|---|---|
+| Method | Train PPO with a scheduled relative target radius, using the same bounded simulator protocol and independent world-pose evaluation. |
+| Execution and result | 144 on-policy transitions; 0/3 evaluation episodes within 8 cm; mean terminal error 0.376 m. |
+| Limitations | One seed and shared simulator state; no demonstrated curriculum advantage. |
+
+**Files:** [implementation or weights](../../robots/ppo/C22.npz) · [measured report](../../robots/ppo/training.json) · [run 49315460241](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49315460241) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/) · [tests](tests/).
+
+**Data and reproduction:** [c20_c22_real_dingo_training_2026-12-14.json](../../evidence/c20_c22_real_dingo_training_2026-12-14.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
+Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
+
+Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 4000 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759992743)
+
+## New executed authentic-data experiments — 2026-12-14
+
+Matched 480 gradient updates per model, 3 seeds, uniform vs curriculum. Curriculum did not outperform uniform; this is supervised command prediction.
+
+[Evidence 1](../../evidence/c20_c22_real_dingo_training_2026-12-14.json) · [C01–C26 evidence inventory](../../docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
+## Mentor — dedicated C22 research robot
+
+![Mentor robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Learn over progressively harder worlds. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c22/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Mentor trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.598 m, 101 world pose samples, 101 wheel odometry messages and 108 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16754710237)
+
+
+
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Compare adaptive and fixed curricula at matched budgets.
+
+**Evidence status:** Merged #282: 24,576 synthetic environment steps, 0/48 held-out successes; no curriculum advantage. · [CI run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/48426733884)
+
+**Next scientific gate:** Acquire real trajectories and task difficulty labels; compare matched training budgets and disjoint recordings.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-22-purple)](.) [![Type](https://img.shields.io/badge/Type-Reinforcement%20Learning-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 
 ## Plain-language summary
@@ -12,7 +73,7 @@ Curriculum learning starts with easier tasks and gradually increases difficulty:
 easy → medium → hard → expert → extreme
 ```
 
-Contribution 22 implements adaptive difficulty scheduling for RL navigation. The upgraded version adds a strategy benchmark that compares adaptive, fixed, and reverse curriculum schedules.
+Contribution 22 connects adaptive difficulty scheduling to C21 PPO updates. Its actual comparison trains adaptive curriculum and fixed-target PPO policies with matched environment-step budgets. A separate synthetic scheduler proxy remains, and its values are not actual policy-training results.
 
 The key idea is:
 
@@ -62,15 +123,19 @@ The original C22 implementation includes:
 
 ---
 
-## New Upgrade Added
+## Actual PPO Comparison
 
-C22 now includes:
+Run the matched-step training comparison:
 
-```text
-curriculum_evaluator.py
+```bash
+python contributions/22_curriculum_rl/experiments/compare_actual_ppo.py --step-budget 4096 --training-seeds 41 42 43 --eval-seeds 1000 1001 1002 1003 1004 1005 1006 1007 --output results/c22_matched_actual_ppo
 ```
 
-This evaluator compares curriculum strategies using:
+Each strategy receives the same environment-step budget and training seeds. Evaluation uses disjoint environment seeds at the hardest registered synthetic stage. The run retains checkpoints, per-episode logs, held-out rows, source hashes and configurations. It is exploratory and does not presume curriculum benefit.
+
+## Synthetic Scheduler Proxy
+
+`curriculum_evaluator.py` uses hand-specified success probabilities. It is not PPO training or learned-policy evidence. Its progression, stability and transfer fields are synthetic proxy metrics.
 
 - final stage reached,
 - number of stage transitions,
@@ -93,7 +158,8 @@ This evaluator compares curriculum strategies using:
 ├── docs/
 │   └── SCIENTIFIC_UPGRADE.md
 ├── experiments/
-│   └── eval_curriculum_strategies.py
+│   ├── compare_actual_ppo.py
+│   └── eval_curriculum_strategies.py  # synthetic scheduler proxy
 └── results/
     └── c22_curriculum_strategies.csv
 ```
@@ -102,16 +168,16 @@ This evaluator compares curriculum strategies using:
 
 ## Quick Start
 
-Run the original curriculum training stub:
+Run an actual matched-budget CPU PPO comparison:
 
 ```bash
-python -c "
-from contributions.22_curriculum_rl.curriculum_rl import run_curriculum_training
-run_curriculum_training(n_episodes=500, out_csv='contributions/22_curriculum_rl/results/curriculum.csv')
-"
+python contributions/22_curriculum_rl/experiments/compare_actual_ppo.py \
+  --step-budget 4096 --training-seeds 41 42 43 \
+  --eval-seeds 1000 1001 1002 1003 1004 1005 1006 1007 \
+  --output results/c22_matched_actual_ppo
 ```
 
-Run the new curriculum strategy benchmark:
+Run the separate synthetic scheduler proxy:
 
 ```bash
 python contributions/22_curriculum_rl/experiments/eval_curriculum_strategies.py
@@ -131,11 +197,11 @@ contributions/22_curriculum_rl/results/c22_curriculum_strategies.csv
 |---|---|
 | `adaptive` | Advance when rolling success rate crosses the stage threshold |
 | `fixed` | Advance after a fixed number of episodes |
-| `reverse` | Represents reverse-curriculum style training from easier start states |
+| `reverse` | Unsupported; raises `NotImplementedError` until goal-expansion semantics are implemented |
 
 ---
 
-## Strategy Evaluation Metrics
+## Synthetic Proxy Metrics
 
 | Metric | Meaning |
 |---|---|
@@ -188,10 +254,11 @@ curriculum_state = {
 
 ## Limitations
 
-- The benchmark uses a synthetic learning-curve simulator for reproducibility.
-- It does not replace full PPO training with vectorized environments.
-- Reverse curriculum is represented as a strategy label, not a full start-state generator.
-- Real evaluation should use multiple random seeds, held-out maps, and actual PPO learning curves.
+- Training and evaluation use a synthetic point-navigation environment, not ROS, Gazebo, or a physical robot.
+- The initial matched-step run uses small budgets and three training seeds; it is exploratory, not confirmatory.
+- Held-out seeds use the same environment generator and target stage.
+- The synthetic scheduler proxy is not policy learning.
+- Reverse curriculum is unsupported until a goal-expansion start-state generator is implemented.
 
 ---
 
@@ -214,3 +281,22 @@ This would ensure the agent progresses only when it is both successful and safe.
 Contribution 22 establishes the curriculum-learning layer of DynNav.
 
 The upgraded version makes the module stronger by comparing curriculum strategies through measurable progression, stability, and transfer metrics.
+
+## Actual curriculum learning path
+
+`run_curriculum_training` now collects actions from C21's policy and applies real
+PPO gradient updates after each episode. Environment and policy sampling are
+seeded, loss values and parameter-update norms are retained, and the episode's
+starting stage is recorded before any scheduler transition. Time-limit endings
+bootstrap the critic; goal success is terminal. CPU PyTorch is required, with no
+silent random-policy fallback.
+
+The original synthetic strategy-evaluator artifacts remain separate and are not
+upgraded into learned-policy evidence. No curriculum benefit is established by
+the update regression tests. The `REVERSE` strategy now explicitly raises
+`NotImplementedError`; its goal-expansion semantics are still unsupported rather
+than silently doing nothing.
+
+[C22 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c22)
+
+[Experimental results and limitations](../../docs/PHASE2_RESULTS.md)

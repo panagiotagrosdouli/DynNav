@@ -1,0 +1,95 @@
+{
+  "contribution": "C10",
+  "evidence_class": "actual_video_annotated_pedestrian_context",
+  "source": {
+    "repository": "crowdbotp/OpenTraj",
+    "commit": "97ec1d5e1b579f26febeaa9083705952deac338a",
+    "files": [
+      {
+        "scene": "ETH",
+        "path": "datasets/ETH/seq_eth/obsmat.txt",
+        "git_blob": "8939a150003affebc28aba84b195a7f483d2ae61",
+        "bytes": 1158040,
+        "step": 6
+      },
+      {
+        "scene": "Hotel",
+        "path": "datasets/ETH/seq_hotel/obsmat.txt",
+        "git_blob": "4e7555603565f4fe17b02c9d65af877d568f6260",
+        "bytes": 850720,
+        "step": 10
+      }
+    ]
+  },
+  "protocol_commit": "a068dfbf03d392231fad117669a314bed8357578",
+  "horizon_seconds": 0.4,
+  "threshold_m": 1,
+  "results": {
+    "ETH": {
+      "rows": 8908,
+      "unique_tracks": 360,
+      "frames": 1448,
+      "eligible_triples": 1414,
+      "scored_track_frames": 8188,
+      "neighbor_scored_track_frames": 8031,
+      "models": {
+        "stationary": {
+          "position_mae_m": 0.551932158690473,
+          "position_rmse_m": 0.5882938387560194,
+          "nearest_signed_error_m": 0.000002792633185832684,
+          "nearest_mae_m": 0.20624805716577851,
+          "tp": 3257,
+          "fp": 296,
+          "tn": 4184,
+          "fn": 294
+        },
+        "constant_velocity": {
+          "position_mae_m": 0.12285423477223953,
+          "position_rmse_m": 0.17033066734310687,
+          "nearest_signed_error_m": 0.0033313040917477793,
+          "nearest_mae_m": 0.10148615406610417,
+          "tp": 3206,
+          "fp": 238,
+          "tn": 4242,
+          "fn": 345
+        }
+      }
+    },
+    "Hotel": {
+      "rows": 6544,
+      "unique_tracks": 390,
+      "frames": 1168,
+      "eligible_triples": 1106,
+      "scored_track_frames": 5765,
+      "neighbor_scored_track_frames": 5670,
+      "models": {
+        "stationary": {
+          "position_mae_m": 0.41391086514552555,
+          "position_rmse_m": 0.4998473958022524,
+          "nearest_signed_error_m": 0.006123435836598184,
+          "nearest_mae_m": 0.2174664208040894,
+          "tp": 2175,
+          "fp": 201,
+          "tn": 3088,
+          "fn": 206
+        },
+        "constant_velocity": {
+          "position_mae_m": 0.08563873648511615,
+          "position_rmse_m": 0.1149851204783903,
+          "nearest_signed_error_m": 0.004223062405401782,
+          "nearest_mae_m": 0.08093090452152962,
+          "tp": 2207,
+          "fp": 99,
+          "tn": 3190,
+          "fn": 174
+        }
+      }
+    }
+  },
+  "limitations": [
+    "No physical robot, language, ethics, collision or user-preference outcome.",
+    "Only pedestrians observed at all three times; entering/leaving tracks excluded.",
+    "Original archive byte match and license not verified; raw data not redistributed.",
+    "Correlated track-frame observations; no inferential population claims."
+  ]
+}

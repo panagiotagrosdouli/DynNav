@@ -1,0 +1,8 @@
+{
+  "artifact": 16760042933,
+  "scans": 26,
+  "points": 267,
+  "icp_edges": 65,
+  "odometry_rmse_m": 0.012267661872960745,
+  "graph_rmse_m": 0.028925403373405757
+}

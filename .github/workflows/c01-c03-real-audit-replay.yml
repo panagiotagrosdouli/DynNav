@@ -1,0 +1,100 @@
+name: C01-C03 real-data audit replay
+on:
+  pull_request:
+    paths:
+      - 'contributions/01_learned_astar/**'
+      - 'contributions/02_uncertainty_calibration/**'
+      - 'contributions/03_belief_risk_planning/**'
+      - '.github/workflows/c01-c03-real-audit-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch pinned recordings and verify in evaluator
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/lidar" "$RUNNER_TEMP/mrclam/0.Dataset0" "$RUNNER_TEMP/mrclam/0.Dataset1"
+          base="https://raw.githubusercontent.com/YoloPopo/SLAM-Scan-Matching/5a09426d33afbf64db3a18c85d98af24d18ae11c/DataSet"
+          for file in intel.json csail.json; do
+            curl --fail --location --retry 2 "$base/$file" --output "$RUNNER_TEMP/lidar/$file"
+          done
+          base="https://raw.githubusercontent.com/ChengeYang/Probabilistic-Robotics-Algorithms/b597045a9dd86bbb93799607691d7cc3f4e7d8b8"
+          for dir in 0.Dataset0 0.Dataset1; do
+            for file in Groundtruth.dat Odometry.dat; do
+              curl --fail --location --retry 2 "$base/$dir/$file" --output "$RUNNER_TEMP/mrclam/$dir/$file"
+            done
+          done
+      - name: Run and compare numerical results
+        shell: bash
+        run: |
+          set -euo pipefail
+          c01=contributions/01_learned_astar
+          c02=contributions/02_uncertainty_calibration
+          c03=contributions/03_belief_risk_planning
+          for script in "$c01/experiments/audit_native_paired_timing.mjs" "$c02/experiments/eval_mrclam_external_sessions.mjs" "$c02/experiments/eval_mrclam_temporal_recalibration.mjs" "$c03/experiments/eval_real_lidar_exact_cvar.mjs" "$c02/experiments/eval_mrclam_prequential.mjs" "$c03/experiments/eval_layered_cvar_certificate.mjs"; do
+            node --check "$script"
+          done
+          node "$c01/experiments/audit_native_paired_timing.mjs" > "$RUNNER_TEMP/c01.json"
+          node "$c02/experiments/eval_mrclam_external_sessions.mjs" "$c02/results/mrclam_neural_upper_bound_real.json" "$RUNNER_TEMP/mrclam" > "$RUNNER_TEMP/c02-external.json"
+          node "$c02/experiments/eval_mrclam_temporal_recalibration.mjs" "$c02/results/mrclam_neural_upper_bound_real.json" "$RUNNER_TEMP/mrclam" > "$RUNNER_TEMP/c02-recal.json"
+          node "$c03/experiments/eval_real_lidar_exact_cvar.mjs" evidence/c03_two_site_lidar_risk_2026-12-10.json "$RUNNER_TEMP/lidar" > "$RUNNER_TEMP/c03.json"
+          node "$c02/experiments/eval_mrclam_prequential.mjs" "$c02/results/mrclam_neural_upper_bound_real.json" "$RUNNER_TEMP/mrclam" > "$RUNNER_TEMP/c02-prequential.json"
+          node "$c03/experiments/eval_layered_cvar_certificate.mjs" evidence/c03_two_site_lidar_risk_2026-12-10.json "$RUNNER_TEMP/lidar" > "$RUNNER_TEMP/c03-layered.json"
+          node --input-type=module - "$RUNNER_TEMP" <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const tmp=process.argv[2];
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          function compare(a,b,p='root'){
+            if(typeof a==='number' && typeof b==='number'){
+              assert.ok(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=1e-8*Math.max(1,Math.abs(b)),p);
+            } else if(a!==null&&b!==null&&typeof a==='object'&&typeof b==='object'){
+              const keys=x=>Object.keys(x).filter(k=>k!=='elapsed_ms').sort();
+              assert.deepEqual(keys(a),keys(b),p);
+              for(const k of keys(a)) compare(a[k],b[k],p+'.'+k);
+            } else assert.equal(a,b,p);
+          }
+          compare(read(tmp+'/c01.json'),read('contributions/01_learned_astar/results/native_paired_timing_audit_2026-12-10.json').results);
+          compare(read(tmp+'/c02-external.json'),read('contributions/02_uncertainty_calibration/results/mrclam_external_sessions_2026-12-10.json').results);
+          compare(read(tmp+'/c02-recal.json'),read('contributions/02_uncertainty_calibration/results/mrclam_temporal_recalibration_2026-12-10.json').results);
+          compare(read(tmp+'/c03.json'),read('contributions/03_belief_risk_planning/results/real_lidar_exact_cvar_2026-12-10.json').sites);
+          compare(read(tmp+'/c02-prequential.json'),read('contributions/02_uncertainty_calibration/results/mrclam_prequential_2026-12-10.json').results);
+          compare(read(tmp+'/c03-layered.json'),read('contributions/03_belief_risk_planning/results/layered_cvar_certificate_2026-12-10.json').sites);
+          console.log('All numerical replays matched; nondeterministic elapsed_ms excluded.');
+          JS
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Native PyTorch cache benchmark and archived query equivalence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          c01=contributions/01_learned_astar
+          python "$c01/experiments/eval_cached_goal.py" --source-dir "$RUNNER_TEMP/lidar" --out "$RUNNER_TEMP/c01-cache.json"
+          python - "$RUNNER_TEMP/c01-cache.json" "$c01/results/native_cross_site_trials.csv" <<'PY'
+          import csv, json, sys
+          report=json.load(open(sys.argv[1]))
+          with open(sys.argv[2]) as handle:
+              reference=list(csv.DictReader(handle))
+          rows=[r for f in report['folds'] for r in f['rows']]
+          assert len(rows)==len(reference)==96
+          for actual, expected in zip(rows, reference):
+              for key in ('fold','start','goal','oracle','manhattan_expansions','tie_expansions'):
+                  assert actual[key]==int(expected[key]), (key,actual,expected)
+          print('96 native query and expansion rows match; timing is not compared for equality.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c01-native-cache-report
+          path: ${{ runner.temp }}/c01-cache.json

@@ -1,0 +1,4151 @@
+{
+  "status": "executed_exploratory_reanalysis",
+  "scope": "Previously exposed 96 generated queries on two real LiDAR-derived grids. Retained independent 11-16-16-1 JS network, not the native PyTorch model. All unknown/occupied cells blocked, four-connected unit cost. ALT landmarks use test map geometry but no test queries or labels for selection; map-specific preprocessing counted separately. No fresh holdout, timing or physical claims.",
+  "maps": [
+    {
+      "scans": 910,
+      "beams": 81900,
+      "grid": [
+        310,
+        273
+      ],
+      "free_cells": 14500,
+      "largest_component": 8017,
+      "origin_cells": [
+        -230,
+        -168
+      ]
+    },
+    {
+      "scans": 406,
+      "beams": 73486,
+      "grid": [
+        224,
+        214
+      ],
+      "free_cells": 16514,
+      "largest_component": 15592,
+      "origin_cells": [
+        -105,
+        -110
+      ]
+    }
+  ],
+  "folds": [
+    {
+      "train": "Intel Research Lab",
+      "test": "MIT CSAIL",
+      "landmarks": [
+        545,
+        37181,
+        34273,
+        16450,
+        9853,
+        44702,
+        18846,
+        19639
+      ],
+      "queries": 48,
+      "summary": {
+        "manhattan": {
+          "mean_expansions": 4352.416666666667,
+          "reduction_vs_manhattan_pct": 0,
+          "optimal": 48,
+          "neural_calls": 0,
+          "preprocess_expansions": 0,
+          "distance_table_bytes": 0,
+          "better_than_manhattan": 0,
+          "worse_than_manhattan": 0
+        },
+        "neural_tie": {
+          "mean_expansions": 4337.291666666667,
+          "reduction_vs_manhattan_pct": 0.3475080893756366,
+          "optimal": 48,
+          "neural_calls": 259977,
+          "preprocess_expansions": 0,
+          "distance_table_bytes": 0,
+          "better_than_manhattan": 19,
+          "worse_than_manhattan": 19
+        },
+        "alt1": {
+          "mean_expansions": 3139.6041666666665,
+          "reduction_vs_manhattan_pct": 27.86526642286852,
+          "optimal": 48,
+          "neural_calls": 0,
+          "preprocess_expansions": 15592,
+          "distance_table_bytes": 191744,
+          "better_than_manhattan": 36,
+          "worse_than_manhattan": 0
+        },
+        "alt4": {
+          "mean_expansions": 1141.5833333333333,
+          "reduction_vs_manhattan_pct": 73.77127649390185,
+          "optimal": 48,
+          "neural_calls": 0,
+          "preprocess_expansions": 62368,
+          "distance_table_bytes": 766976,
+          "better_than_manhattan": 44,
+          "worse_than_manhattan": 0
+        },
+        "alt8": {
+          "mean_expansions": 454.875,
+          "reduction_vs_manhattan_pct": 89.54890960960387,
+          "optimal": 48,
+          "neural_calls": 0,
+          "preprocess_expansions": 124736,
+          "distance_table_bytes": 1533952,
+          "better_than_manhattan": 46,
+          "worse_than_manhattan": 0
+        },
+        "alt8_neural_tie": {
+          "mean_expansions": 534.4166666666666,
+          "reduction_vs_manhattan_pct": 87.72138084206092,
+          "optimal": 48,
+          "neural_calls": 43309,
+          "preprocess_expansions": 124736,
+          "distance_table_bytes": 1533952,
+          "better_than_manhattan": 47,
+          "worse_than_manhattan": 0
+        }
+      },
+      "trials": [
+        {
+          "start": [
+            15,
+            -7
+          ],
+          "goal": [
+            -2,
+            25
+          ],
+          "oracle": 77,
+          "manhattan": {
+            "cost": 77,
+            "expanded": 1348,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 77,
+            "expanded": 1349,
+            "neural_calls": 1777
+          },
+          "alt1": {
+            "cost": 77,
+            "expanded": 1348,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 77,
+            "expanded": 1131,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 77,
+            "expanded": 980,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 77,
+            "expanded": 1005,
+            "neural_calls": 1506
+          }
+        },
+        {
+          "start": [
+            53,
+            2
+          ],
+          "goal": [
+            -2,
+            25
+          ],
+          "oracle": 78,
+          "manhattan": {
+            "cost": 78,
+            "expanded": 157,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 78,
+            "expanded": 96,
+            "neural_calls": 236
+          },
+          "alt1": {
+            "cost": 78,
+            "expanded": 157,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 78,
+            "expanded": 79,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 78,
+            "expanded": 79,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 78,
+            "expanded": 80,
+            "neural_calls": 216
+          }
+        },
+        {
+          "start": [
+            27,
+            4
+          ],
+          "goal": [
+            -2,
+            25
+          ],
+          "oracle": 64,
+          "manhattan": {
+            "cost": 64,
+            "expanded": 819,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 64,
+            "expanded": 822,
+            "neural_calls": 1227
+          },
+          "alt1": {
+            "cost": 64,
+            "expanded": 819,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 64,
+            "expanded": 592,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 64,
+            "expanded": 279,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 64,
+            "expanded": 296,
+            "neural_calls": 476
+          }
+        },
+        {
+          "start": [
+            18,
+            -61
+          ],
+          "goal": [
+            -2,
+            25
+          ],
+          "oracle": 256,
+          "manhattan": {
+            "cost": 256,
+            "expanded": 4748,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 256,
+            "expanded": 4661,
+            "neural_calls": 5346
+          },
+          "alt1": {
+            "cost": 256,
+            "expanded": 4229,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 256,
+            "expanded": 911,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 256,
+            "expanded": 326,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 256,
+            "expanded": 614,
+            "neural_calls": 922
+          }
+        },
+        {
+          "start": [
+            81,
+            -71
+          ],
+          "goal": [
+            19,
+            0
+          ],
+          "oracle": 323,
+          "manhattan": {
+            "cost": 323,
+            "expanded": 5808,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 323,
+            "expanded": 5808,
+            "neural_calls": 7610
+          },
+          "alt1": {
+            "cost": 323,
+            "expanded": 4733,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 323,
+            "expanded": 1342,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 323,
+            "expanded": 568,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 323,
+            "expanded": 1071,
+            "neural_calls": 1710
+          }
+        },
+        {
+          "start": [
+            -26,
+            44
+          ],
+          "goal": [
+            19,
+            0
+          ],
+          "oracle": 109,
+          "manhattan": {
+            "cost": 109,
+            "expanded": 1103,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 109,
+            "expanded": 1098,
+            "neural_calls": 1705
+          },
+          "alt1": {
+            "cost": 109,
+            "expanded": 1103,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 109,
+            "expanded": 1021,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 109,
+            "expanded": 629,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 109,
+            "expanded": 628,
+            "neural_calls": 1038
+          }
+        },
+        {
+          "start": [
+            7,
+            30
+          ],
+          "goal": [
+            19,
+            0
+          ],
+          "oracle": 62,
+          "manhattan": {
+            "cost": 62,
+            "expanded": 355,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 62,
+            "expanded": 350,
+            "neural_calls": 469
+          },
+          "alt1": {
+            "cost": 62,
+            "expanded": 355,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 62,
+            "expanded": 282,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 62,
+            "expanded": 116,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 62,
+            "expanded": 70,
+            "neural_calls": 162
+          }
+        },
+        {
+          "start": [
+            1,
+            9
+          ],
+          "goal": [
+            19,
+            0
+          ],
+          "oracle": 27,
+          "manhattan": {
+            "cost": 27,
+            "expanded": 28,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 27,
+            "expanded": 28,
+            "neural_calls": 69
+          },
+          "alt1": {
+            "cost": 27,
+            "expanded": 28,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 27,
+            "expanded": 28,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 27,
+            "expanded": 28,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 27,
+            "expanded": 28,
+            "neural_calls": 69
+          }
+        },
+        {
+          "start": [
+            83,
+            -75
+          ],
+          "goal": [
+            47,
+            -86
+          ],
+          "oracle": 47,
+          "manhattan": {
+            "cost": 47,
+            "expanded": 89,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 47,
+            "expanded": 77,
+            "neural_calls": 179
+          },
+          "alt1": {
+            "cost": 47,
+            "expanded": 48,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 47,
+            "expanded": 48,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 47,
+            "expanded": 48,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 47,
+            "expanded": 48,
+            "neural_calls": 128
+          }
+        },
+        {
+          "start": [
+            20,
+            -2
+          ],
+          "goal": [
+            47,
+            -86
+          ],
+          "oracle": 327,
+          "manhattan": {
+            "cost": 327,
+            "expanded": 10528,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 327,
+            "expanded": 10529,
+            "neural_calls": 11614
+          },
+          "alt1": {
+            "cost": 327,
+            "expanded": 8568,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 327,
+            "expanded": 868,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 327,
+            "expanded": 840,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 327,
+            "expanded": 1181,
+            "neural_calls": 1882
+          }
+        },
+        {
+          "start": [
+            -65,
+            -6
+          ],
+          "goal": [
+            47,
+            -86
+          ],
+          "oracle": 248,
+          "manhattan": {
+            "cost": 248,
+            "expanded": 6859,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 248,
+            "expanded": 6860,
+            "neural_calls": 9177
+          },
+          "alt1": {
+            "cost": 248,
+            "expanded": 5276,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 248,
+            "expanded": 819,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 248,
+            "expanded": 289,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 248,
+            "expanded": 381,
+            "neural_calls": 767
+          }
+        },
+        {
+          "start": [
+            -2,
+            41
+          ],
+          "goal": [
+            47,
+            -86
+          ],
+          "oracle": 338,
+          "manhattan": {
+            "cost": 338,
+            "expanded": 11617,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 338,
+            "expanded": 11618,
+            "neural_calls": 13902
+          },
+          "alt1": {
+            "cost": 338,
+            "expanded": 9480,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 338,
+            "expanded": 2931,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 338,
+            "expanded": 904,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 338,
+            "expanded": 767,
+            "neural_calls": 1339
+          }
+        },
+        {
+          "start": [
+            -11,
+            42
+          ],
+          "goal": [
+            92,
+            -72
+          ],
+          "oracle": 339,
+          "manhattan": {
+            "cost": 339,
+            "expanded": 10255,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 339,
+            "expanded": 10255,
+            "neural_calls": 13139
+          },
+          "alt1": {
+            "cost": 339,
+            "expanded": 8747,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 339,
+            "expanded": 2785,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 339,
+            "expanded": 340,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 339,
+            "expanded": 484,
+            "neural_calls": 934
+          }
+        },
+        {
+          "start": [
+            -8,
+            -73
+          ],
+          "goal": [
+            92,
+            -72
+          ],
+          "oracle": 113,
+          "manhattan": {
+            "cost": 113,
+            "expanded": 402,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 113,
+            "expanded": 402,
+            "neural_calls": 716
+          },
+          "alt1": {
+            "cost": 113,
+            "expanded": 146,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 113,
+            "expanded": 123,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 113,
+            "expanded": 114,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 113,
+            "expanded": 114,
+            "neural_calls": 309
+          }
+        },
+        {
+          "start": [
+            36,
+            -7
+          ],
+          "goal": [
+            92,
+            -72
+          ],
+          "oracle": 383,
+          "manhattan": {
+            "cost": 383,
+            "expanded": 9734,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 383,
+            "expanded": 9734,
+            "neural_calls": 10935
+          },
+          "alt1": {
+            "cost": 383,
+            "expanded": 9397,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 383,
+            "expanded": 1367,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 383,
+            "expanded": 384,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 383,
+            "expanded": 866,
+            "neural_calls": 1455
+          }
+        },
+        {
+          "start": [
+            -52,
+            -22
+          ],
+          "goal": [
+            92,
+            -72
+          ],
+          "oracle": 236,
+          "manhattan": {
+            "cost": 236,
+            "expanded": 2072,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 236,
+            "expanded": 2072,
+            "neural_calls": 2860
+          },
+          "alt1": {
+            "cost": 236,
+            "expanded": 1776,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 236,
+            "expanded": 251,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 236,
+            "expanded": 237,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 236,
+            "expanded": 241,
+            "neural_calls": 560
+          }
+        },
+        {
+          "start": [
+            -34,
+            16
+          ],
+          "goal": [
+            -8,
+            -91
+          ],
+          "oracle": 175,
+          "manhattan": {
+            "cost": 175,
+            "expanded": 2954,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 175,
+            "expanded": 2956,
+            "neural_calls": 3633
+          },
+          "alt1": {
+            "cost": 175,
+            "expanded": 176,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 175,
+            "expanded": 176,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 175,
+            "expanded": 176,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 175,
+            "expanded": 221,
+            "neural_calls": 491
+          }
+        },
+        {
+          "start": [
+            13,
+            -37
+          ],
+          "goal": [
+            -8,
+            -91
+          ],
+          "oracle": 79,
+          "manhattan": {
+            "cost": 79,
+            "expanded": 421,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 79,
+            "expanded": 424,
+            "neural_calls": 749
+          },
+          "alt1": {
+            "cost": 79,
+            "expanded": 80,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 79,
+            "expanded": 80,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 79,
+            "expanded": 80,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 79,
+            "expanded": 83,
+            "neural_calls": 207
+          }
+        },
+        {
+          "start": [
+            -77,
+            71
+          ],
+          "goal": [
+            -8,
+            -91
+          ],
+          "oracle": 247,
+          "manhattan": {
+            "cost": 247,
+            "expanded": 3840,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 247,
+            "expanded": 3835,
+            "neural_calls": 6263
+          },
+          "alt1": {
+            "cost": 247,
+            "expanded": 248,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 247,
+            "expanded": 248,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 247,
+            "expanded": 248,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 247,
+            "expanded": 276,
+            "neural_calls": 638
+          }
+        },
+        {
+          "start": [
+            53,
+            5
+          ],
+          "goal": [
+            -8,
+            -91
+          ],
+          "oracle": 275,
+          "manhattan": {
+            "cost": 275,
+            "expanded": 6519,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 275,
+            "expanded": 6522,
+            "neural_calls": 7850
+          },
+          "alt1": {
+            "cost": 275,
+            "expanded": 276,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 275,
+            "expanded": 276,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 275,
+            "expanded": 276,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 275,
+            "expanded": 374,
+            "neural_calls": 776
+          }
+        },
+        {
+          "start": [
+            -71,
+            2
+          ],
+          "goal": [
+            -12,
+            55
+          ],
+          "oracle": 112,
+          "manhattan": {
+            "cost": 112,
+            "expanded": 367,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 112,
+            "expanded": 365,
+            "neural_calls": 718
+          },
+          "alt1": {
+            "cost": 112,
+            "expanded": 367,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 112,
+            "expanded": 367,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 112,
+            "expanded": 157,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 112,
+            "expanded": 155,
+            "neural_calls": 381
+          }
+        },
+        {
+          "start": [
+            37,
+            -38
+          ],
+          "goal": [
+            -12,
+            55
+          ],
+          "oracle": 320,
+          "manhattan": {
+            "cost": 320,
+            "expanded": 6031,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 320,
+            "expanded": 6030,
+            "neural_calls": 7559
+          },
+          "alt1": {
+            "cost": 320,
+            "expanded": 4499,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 320,
+            "expanded": 3694,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 320,
+            "expanded": 569,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 320,
+            "expanded": 1519,
+            "neural_calls": 2051
+          }
+        },
+        {
+          "start": [
+            41,
+            -75
+          ],
+          "goal": [
+            -12,
+            55
+          ],
+          "oracle": 303,
+          "manhattan": {
+            "cost": 303,
+            "expanded": 6139,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 303,
+            "expanded": 6138,
+            "neural_calls": 8695
+          },
+          "alt1": {
+            "cost": 303,
+            "expanded": 4607,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 303,
+            "expanded": 3671,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 303,
+            "expanded": 556,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 303,
+            "expanded": 667,
+            "neural_calls": 1102
+          }
+        },
+        {
+          "start": [
+            27,
+            -72
+          ],
+          "goal": [
+            -12,
+            55
+          ],
+          "oracle": 286,
+          "manhattan": {
+            "cost": 286,
+            "expanded": 5838,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 286,
+            "expanded": 5837,
+            "neural_calls": 7845
+          },
+          "alt1": {
+            "cost": 286,
+            "expanded": 4312,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 286,
+            "expanded": 3155,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 286,
+            "expanded": 491,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 286,
+            "expanded": 574,
+            "neural_calls": 983
+          }
+        },
+        {
+          "start": [
+            1,
+            -58
+          ],
+          "goal": [
+            10,
+            -20
+          ],
+          "oracle": 257,
+          "manhattan": {
+            "cost": 257,
+            "expanded": 6491,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 257,
+            "expanded": 6492,
+            "neural_calls": 7440
+          },
+          "alt1": {
+            "cost": 257,
+            "expanded": 5343,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 257,
+            "expanded": 1606,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 257,
+            "expanded": 1125,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 257,
+            "expanded": 894,
+            "neural_calls": 1474
+          }
+        },
+        {
+          "start": [
+            1,
+            67
+          ],
+          "goal": [
+            10,
+            -20
+          ],
+          "oracle": 132,
+          "manhattan": {
+            "cost": 132,
+            "expanded": 2368,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 132,
+            "expanded": 2369,
+            "neural_calls": 3345
+          },
+          "alt1": {
+            "cost": 132,
+            "expanded": 2362,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 132,
+            "expanded": 1926,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 132,
+            "expanded": 805,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 132,
+            "expanded": 558,
+            "neural_calls": 1116
+          }
+        },
+        {
+          "start": [
+            73,
+            -66
+          ],
+          "goal": [
+            10,
+            -20
+          ],
+          "oracle": 347,
+          "manhattan": {
+            "cost": 347,
+            "expanded": 6841,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 347,
+            "expanded": 6842,
+            "neural_calls": 8387
+          },
+          "alt1": {
+            "cost": 347,
+            "expanded": 5686,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 347,
+            "expanded": 3670,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 347,
+            "expanded": 1473,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 347,
+            "expanded": 1748,
+            "neural_calls": 2566
+          }
+        },
+        {
+          "start": [
+            78,
+            23
+          ],
+          "goal": [
+            10,
+            -20
+          ],
+          "oracle": 111,
+          "manhattan": {
+            "cost": 111,
+            "expanded": 138,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 111,
+            "expanded": 120,
+            "neural_calls": 285
+          },
+          "alt1": {
+            "cost": 111,
+            "expanded": 138,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 111,
+            "expanded": 112,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 111,
+            "expanded": 112,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 111,
+            "expanded": 113,
+            "neural_calls": 277
+          }
+        },
+        {
+          "start": [
+            -13,
+            52
+          ],
+          "goal": [
+            18,
+            28
+          ],
+          "oracle": 55,
+          "manhattan": {
+            "cost": 55,
+            "expanded": 72,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 55,
+            "expanded": 56,
+            "neural_calls": 134
+          },
+          "alt1": {
+            "cost": 55,
+            "expanded": 72,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 55,
+            "expanded": 72,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 55,
+            "expanded": 72,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 55,
+            "expanded": 56,
+            "neural_calls": 134
+          }
+        },
+        {
+          "start": [
+            -15,
+            8
+          ],
+          "goal": [
+            18,
+            28
+          ],
+          "oracle": 59,
+          "manhattan": {
+            "cost": 59,
+            "expanded": 759,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 59,
+            "expanded": 759,
+            "neural_calls": 1134
+          },
+          "alt1": {
+            "cost": 59,
+            "expanded": 552,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 59,
+            "expanded": 62,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 59,
+            "expanded": 62,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 59,
+            "expanded": 92,
+            "neural_calls": 199
+          }
+        },
+        {
+          "start": [
+            46,
+            -94
+          ],
+          "goal": [
+            18,
+            28
+          ],
+          "oracle": 358,
+          "manhattan": {
+            "cost": 358,
+            "expanded": 7182,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 358,
+            "expanded": 7181,
+            "neural_calls": 9956
+          },
+          "alt1": {
+            "cost": 358,
+            "expanded": 5428,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 358,
+            "expanded": 3252,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 358,
+            "expanded": 1165,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 358,
+            "expanded": 1639,
+            "neural_calls": 2388
+          }
+        },
+        {
+          "start": [
+            -37,
+            -18
+          ],
+          "goal": [
+            18,
+            28
+          ],
+          "oracle": 105,
+          "manhattan": {
+            "cost": 105,
+            "expanded": 1471,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 105,
+            "expanded": 1470,
+            "neural_calls": 2442
+          },
+          "alt1": {
+            "cost": 105,
+            "expanded": 840,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 105,
+            "expanded": 124,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 105,
+            "expanded": 124,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 105,
+            "expanded": 144,
+            "neural_calls": 322
+          }
+        },
+        {
+          "start": [
+            -93,
+            -13
+          ],
+          "goal": [
+            -12,
+            -47
+          ],
+          "oracle": 219,
+          "manhattan": {
+            "cost": 219,
+            "expanded": 5710,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 219,
+            "expanded": 5710,
+            "neural_calls": 6994
+          },
+          "alt1": {
+            "cost": 219,
+            "expanded": 3556,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 219,
+            "expanded": 954,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 219,
+            "expanded": 470,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 219,
+            "expanded": 444,
+            "neural_calls": 780
+          }
+        },
+        {
+          "start": [
+            -56,
+            57
+          ],
+          "goal": [
+            -12,
+            -47
+          ],
+          "oracle": 252,
+          "manhattan": {
+            "cost": 252,
+            "expanded": 8865,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 252,
+            "expanded": 8865,
+            "neural_calls": 10883
+          },
+          "alt1": {
+            "cost": 252,
+            "expanded": 5817,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 252,
+            "expanded": 1864,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 252,
+            "expanded": 727,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 252,
+            "expanded": 531,
+            "neural_calls": 1005
+          }
+        },
+        {
+          "start": [
+            -53,
+            34
+          ],
+          "goal": [
+            -12,
+            -47
+          ],
+          "oracle": 228,
+          "manhattan": {
+            "cost": 228,
+            "expanded": 8243,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 228,
+            "expanded": 8243,
+            "neural_calls": 9752
+          },
+          "alt1": {
+            "cost": 228,
+            "expanded": 5281,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 228,
+            "expanded": 680,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 228,
+            "expanded": 558,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 228,
+            "expanded": 593,
+            "neural_calls": 981
+          }
+        },
+        {
+          "start": [
+            41,
+            -49
+          ],
+          "goal": [
+            -12,
+            -47
+          ],
+          "oracle": 57,
+          "manhattan": {
+            "cost": 57,
+            "expanded": 90,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 57,
+            "expanded": 91,
+            "neural_calls": 193
+          },
+          "alt1": {
+            "cost": 57,
+            "expanded": 90,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 57,
+            "expanded": 90,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 57,
+            "expanded": 63,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 57,
+            "expanded": 66,
+            "neural_calls": 162
+          }
+        },
+        {
+          "start": [
+            -56,
+            45
+          ],
+          "goal": [
+            96,
+            11
+          ],
+          "oracle": 220,
+          "manhattan": {
+            "cost": 220,
+            "expanded": 4531,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 220,
+            "expanded": 4532,
+            "neural_calls": 5980
+          },
+          "alt1": {
+            "cost": 220,
+            "expanded": 2698,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 220,
+            "expanded": 1358,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 220,
+            "expanded": 1249,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 220,
+            "expanded": 1344,
+            "neural_calls": 2145
+          }
+        },
+        {
+          "start": [
+            -37,
+            -73
+          ],
+          "goal": [
+            96,
+            11
+          ],
+          "oracle": 287,
+          "manhattan": {
+            "cost": 287,
+            "expanded": 9245,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 287,
+            "expanded": 9246,
+            "neural_calls": 12318
+          },
+          "alt1": {
+            "cost": 287,
+            "expanded": 1573,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 287,
+            "expanded": 1374,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 287,
+            "expanded": 1019,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 287,
+            "expanded": 646,
+            "neural_calls": 1173
+          }
+        },
+        {
+          "start": [
+            97,
+            -17
+          ],
+          "goal": [
+            96,
+            11
+          ],
+          "oracle": 51,
+          "manhattan": {
+            "cost": 51,
+            "expanded": 191,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 51,
+            "expanded": 201,
+            "neural_calls": 252
+          },
+          "alt1": {
+            "cost": 51,
+            "expanded": 191,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 51,
+            "expanded": 187,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 51,
+            "expanded": 187,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 51,
+            "expanded": 188,
+            "neural_calls": 238
+          }
+        },
+        {
+          "start": [
+            18,
+            -30
+          ],
+          "goal": [
+            96,
+            11
+          ],
+          "oracle": 405,
+          "manhattan": {
+            "cost": 405,
+            "expanded": 9461,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 405,
+            "expanded": 9462,
+            "neural_calls": 11161
+          },
+          "alt1": {
+            "cost": 405,
+            "expanded": 5817,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 405,
+            "expanded": 3404,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 405,
+            "expanded": 1489,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 405,
+            "expanded": 1579,
+            "neural_calls": 2189
+          }
+        },
+        {
+          "start": [
+            84,
+            -84
+          ],
+          "goal": [
+            17,
+            -41
+          ],
+          "oracle": 110,
+          "manhattan": {
+            "cost": 110,
+            "expanded": 473,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 110,
+            "expanded": 132,
+            "neural_calls": 295
+          },
+          "alt1": {
+            "cost": 110,
+            "expanded": 434,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 110,
+            "expanded": 434,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 110,
+            "expanded": 434,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 110,
+            "expanded": 132,
+            "neural_calls": 295
+          }
+        },
+        {
+          "start": [
+            -5,
+            83
+          ],
+          "goal": [
+            17,
+            -41
+          ],
+          "oracle": 330,
+          "manhattan": {
+            "cost": 330,
+            "expanded": 10544,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 330,
+            "expanded": 10474,
+            "neural_calls": 12684
+          },
+          "alt1": {
+            "cost": 330,
+            "expanded": 8762,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 330,
+            "expanded": 2944,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 330,
+            "expanded": 331,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 330,
+            "expanded": 604,
+            "neural_calls": 1084
+          }
+        },
+        {
+          "start": [
+            75,
+            36
+          ],
+          "goal": [
+            17,
+            -41
+          ],
+          "oracle": 387,
+          "manhattan": {
+            "cost": 387,
+            "expanded": 10748,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 387,
+            "expanded": 10678,
+            "neural_calls": 11747
+          },
+          "alt1": {
+            "cost": 387,
+            "expanded": 10207,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 387,
+            "expanded": 1124,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 387,
+            "expanded": 388,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 387,
+            "expanded": 984,
+            "neural_calls": 1769
+          }
+        },
+        {
+          "start": [
+            40,
+            2
+          ],
+          "goal": [
+            17,
+            -41
+          ],
+          "oracle": 322,
+          "manhattan": {
+            "cost": 322,
+            "expanded": 10740,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 322,
+            "expanded": 10670,
+            "neural_calls": 11335
+          },
+          "alt1": {
+            "cost": 322,
+            "expanded": 9250,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 322,
+            "expanded": 1298,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 322,
+            "expanded": 323,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 322,
+            "expanded": 912,
+            "neural_calls": 1589
+          }
+        },
+        {
+          "start": [
+            -36,
+            -22
+          ],
+          "goal": [
+            -48,
+            -38
+          ],
+          "oracle": 34,
+          "manhattan": {
+            "cost": 34,
+            "expanded": 172,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 34,
+            "expanded": 176,
+            "neural_calls": 278
+          },
+          "alt1": {
+            "cost": 34,
+            "expanded": 172,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 34,
+            "expanded": 49,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 34,
+            "expanded": 49,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 34,
+            "expanded": 50,
+            "neural_calls": 105
+          }
+        },
+        {
+          "start": [
+            48,
+            -52
+          ],
+          "goal": [
+            -48,
+            -38
+          ],
+          "oracle": 186,
+          "manhattan": {
+            "cost": 186,
+            "expanded": 3583,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 186,
+            "expanded": 3580,
+            "neural_calls": 4044
+          },
+          "alt1": {
+            "cost": 186,
+            "expanded": 3251,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 186,
+            "expanded": 1031,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 186,
+            "expanded": 277,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 186,
+            "expanded": 263,
+            "neural_calls": 485
+          }
+        },
+        {
+          "start": [
+            -13,
+            64
+          ],
+          "goal": [
+            -48,
+            -38
+          ],
+          "oracle": 157,
+          "manhattan": {
+            "cost": 157,
+            "expanded": 2045,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 157,
+            "expanded": 2049,
+            "neural_calls": 3158
+          },
+          "alt1": {
+            "cost": 157,
+            "expanded": 1499,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 157,
+            "expanded": 749,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 157,
+            "expanded": 516,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 157,
+            "expanded": 231,
+            "neural_calls": 497
+          }
+        },
+        {
+          "start": [
+            -20,
+            13
+          ],
+          "goal": [
+            -48,
+            -38
+          ],
+          "oracle": 85,
+          "manhattan": {
+            "cost": 85,
+            "expanded": 922,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 85,
+            "expanded": 926,
+            "neural_calls": 1507
+          },
+          "alt1": {
+            "cost": 85,
+            "expanded": 907,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 85,
+            "expanded": 187,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 85,
+            "expanded": 102,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 85,
+            "expanded": 98,
+            "neural_calls": 234
+          }
+        }
+      ]
+    },
+    {
+      "train": "MIT CSAIL",
+      "test": "Intel Research Lab",
+      "landmarks": [
+        27506,
+        69334,
+        53627,
+        52280,
+        40575,
+        62873,
+        37097,
+        48306
+      ],
+      "queries": 48,
+      "summary": {
+        "manhattan": {
+          "mean_expansions": 410.0625,
+          "reduction_vs_manhattan_pct": 0,
+          "optimal": 48,
+          "neural_calls": 0,
+          "preprocess_expansions": 0,
+          "distance_table_bytes": 0,
+          "better_than_manhattan": 0,
+          "worse_than_manhattan": 0
+        },
+        "neural_tie": {
+          "mean_expansions": 328.5208333333333,
+          "reduction_vs_manhattan_pct": 19.88518010465884,
+          "optimal": 48,
+          "neural_calls": 28347,
+          "preprocess_expansions": 0,
+          "distance_table_bytes": 0,
+          "better_than_manhattan": 19,
+          "worse_than_manhattan": 29
+        },
+        "alt1": {
+          "mean_expansions": 196.35416666666666,
+          "reduction_vs_manhattan_pct": 52.11603922166337,
+          "optimal": 48,
+          "neural_calls": 0,
+          "preprocess_expansions": 8017,
+          "distance_table_bytes": 338520,
+          "better_than_manhattan": 18,
+          "worse_than_manhattan": 0
+        },
+        "alt4": {
+          "mean_expansions": 151.125,
+          "reduction_vs_manhattan_pct": 63.14586191129401,
+          "optimal": 48,
+          "neural_calls": 0,
+          "preprocess_expansions": 32068,
+          "distance_table_bytes": 1354080,
+          "better_than_manhattan": 31,
+          "worse_than_manhattan": 0
+        },
+        "alt8": {
+          "mean_expansions": 121.75,
+          "reduction_vs_manhattan_pct": 70.30940405426003,
+          "optimal": 48,
+          "neural_calls": 0,
+          "preprocess_expansions": 64136,
+          "distance_table_bytes": 2708160,
+          "better_than_manhattan": 34,
+          "worse_than_manhattan": 0
+        },
+        "alt8_neural_tie": {
+          "mean_expansions": 128.45833333333334,
+          "reduction_vs_manhattan_pct": 68.67347457196566,
+          "optimal": 48,
+          "neural_calls": 13372,
+          "preprocess_expansions": 64136,
+          "distance_table_bytes": 2708160,
+          "better_than_manhattan": 26,
+          "worse_than_manhattan": 20
+        }
+      },
+      "trials": [
+        {
+          "start": [
+            -13,
+            -21
+          ],
+          "goal": [
+            52,
+            0
+          ],
+          "oracle": 86,
+          "manhattan": {
+            "cost": 86,
+            "expanded": 130,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 86,
+            "expanded": 174,
+            "neural_calls": 425
+          },
+          "alt1": {
+            "cost": 86,
+            "expanded": 130,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 86,
+            "expanded": 129,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 86,
+            "expanded": 129,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 86,
+            "expanded": 174,
+            "neural_calls": 425
+          }
+        },
+        {
+          "start": [
+            -8,
+            11
+          ],
+          "goal": [
+            52,
+            0
+          ],
+          "oracle": 71,
+          "manhattan": {
+            "cost": 71,
+            "expanded": 72,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 71,
+            "expanded": 131,
+            "neural_calls": 263
+          },
+          "alt1": {
+            "cost": 71,
+            "expanded": 72,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 71,
+            "expanded": 72,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 71,
+            "expanded": 72,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 71,
+            "expanded": 131,
+            "neural_calls": 263
+          }
+        },
+        {
+          "start": [
+            13,
+            34
+          ],
+          "goal": [
+            52,
+            0
+          ],
+          "oracle": 73,
+          "manhattan": {
+            "cost": 73,
+            "expanded": 107,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 73,
+            "expanded": 135,
+            "neural_calls": 263
+          },
+          "alt1": {
+            "cost": 73,
+            "expanded": 107,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 73,
+            "expanded": 100,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 73,
+            "expanded": 100,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 73,
+            "expanded": 135,
+            "neural_calls": 263
+          }
+        },
+        {
+          "start": [
+            11,
+            -36
+          ],
+          "goal": [
+            52,
+            0
+          ],
+          "oracle": 77,
+          "manhattan": {
+            "cost": 77,
+            "expanded": 208,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 77,
+            "expanded": 103,
+            "neural_calls": 262
+          },
+          "alt1": {
+            "cost": 77,
+            "expanded": 208,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 77,
+            "expanded": 205,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 77,
+            "expanded": 205,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 77,
+            "expanded": 103,
+            "neural_calls": 262
+          }
+        },
+        {
+          "start": [
+            -1,
+            24
+          ],
+          "goal": [
+            19,
+            -21
+          ],
+          "oracle": 65,
+          "manhattan": {
+            "cost": 65,
+            "expanded": 144,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 65,
+            "expanded": 125,
+            "neural_calls": 235
+          },
+          "alt1": {
+            "cost": 65,
+            "expanded": 105,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 65,
+            "expanded": 105,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 65,
+            "expanded": 66,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 65,
+            "expanded": 119,
+            "neural_calls": 227
+          }
+        },
+        {
+          "start": [
+            52,
+            -33
+          ],
+          "goal": [
+            19,
+            -21
+          ],
+          "oracle": 45,
+          "manhattan": {
+            "cost": 45,
+            "expanded": 46,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 45,
+            "expanded": 63,
+            "neural_calls": 157
+          },
+          "alt1": {
+            "cost": 45,
+            "expanded": 46,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 45,
+            "expanded": 46,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 45,
+            "expanded": 46,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 45,
+            "expanded": 63,
+            "neural_calls": 157
+          }
+        },
+        {
+          "start": [
+            54,
+            -28
+          ],
+          "goal": [
+            19,
+            -21
+          ],
+          "oracle": 42,
+          "manhattan": {
+            "cost": 42,
+            "expanded": 48,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 42,
+            "expanded": 65,
+            "neural_calls": 160
+          },
+          "alt1": {
+            "cost": 42,
+            "expanded": 48,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 42,
+            "expanded": 43,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 42,
+            "expanded": 43,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 42,
+            "expanded": 65,
+            "neural_calls": 160
+          }
+        },
+        {
+          "start": [
+            10,
+            -48
+          ],
+          "goal": [
+            19,
+            -21
+          ],
+          "oracle": 40,
+          "manhattan": {
+            "cost": 40,
+            "expanded": 41,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 40,
+            "expanded": 43,
+            "neural_calls": 109
+          },
+          "alt1": {
+            "cost": 40,
+            "expanded": 41,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 40,
+            "expanded": 41,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 40,
+            "expanded": 41,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 40,
+            "expanded": 42,
+            "neural_calls": 110
+          }
+        },
+        {
+          "start": [
+            -14,
+            28
+          ],
+          "goal": [
+            -4,
+            -77
+          ],
+          "oracle": 127,
+          "manhattan": {
+            "cost": 127,
+            "expanded": 1413,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 127,
+            "expanded": 1417,
+            "neural_calls": 1785
+          },
+          "alt1": {
+            "cost": 127,
+            "expanded": 128,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 127,
+            "expanded": 128,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 127,
+            "expanded": 128,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 127,
+            "expanded": 187,
+            "neural_calls": 408
+          }
+        },
+        {
+          "start": [
+            27,
+            0
+          ],
+          "goal": [
+            -4,
+            -77
+          ],
+          "oracle": 110,
+          "manhattan": {
+            "cost": 110,
+            "expanded": 1198,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 110,
+            "expanded": 1187,
+            "neural_calls": 2147
+          },
+          "alt1": {
+            "cost": 110,
+            "expanded": 111,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 110,
+            "expanded": 111,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 110,
+            "expanded": 111,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 110,
+            "expanded": 128,
+            "neural_calls": 300
+          }
+        },
+        {
+          "start": [
+            34,
+            -27
+          ],
+          "goal": [
+            -4,
+            -77
+          ],
+          "oracle": 88,
+          "manhattan": {
+            "cost": 88,
+            "expanded": 464,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 88,
+            "expanded": 155,
+            "neural_calls": 301
+          },
+          "alt1": {
+            "cost": 88,
+            "expanded": 89,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 88,
+            "expanded": 89,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 88,
+            "expanded": 89,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 88,
+            "expanded": 109,
+            "neural_calls": 240
+          }
+        },
+        {
+          "start": [
+            59,
+            11
+          ],
+          "goal": [
+            -4,
+            -77
+          ],
+          "oracle": 151,
+          "manhattan": {
+            "cost": 151,
+            "expanded": 1721,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 151,
+            "expanded": 258,
+            "neural_calls": 522
+          },
+          "alt1": {
+            "cost": 151,
+            "expanded": 152,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 151,
+            "expanded": 152,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 151,
+            "expanded": 152,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 151,
+            "expanded": 180,
+            "neural_calls": 422
+          }
+        },
+        {
+          "start": [
+            21,
+            27
+          ],
+          "goal": [
+            47,
+            25
+          ],
+          "oracle": 48,
+          "manhattan": {
+            "cost": 48,
+            "expanded": 535,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 48,
+            "expanded": 545,
+            "neural_calls": 626
+          },
+          "alt1": {
+            "cost": 48,
+            "expanded": 456,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 48,
+            "expanded": 63,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 48,
+            "expanded": 63,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 48,
+            "expanded": 86,
+            "neural_calls": 164
+          }
+        },
+        {
+          "start": [
+            -13,
+            -43
+          ],
+          "goal": [
+            47,
+            25
+          ],
+          "oracle": 134,
+          "manhattan": {
+            "cost": 134,
+            "expanded": 3873,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 134,
+            "expanded": 3887,
+            "neural_calls": 6902
+          },
+          "alt1": {
+            "cost": 134,
+            "expanded": 2634,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 134,
+            "expanded": 1397,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 134,
+            "expanded": 241,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 134,
+            "expanded": 171,
+            "neural_calls": 432
+          }
+        },
+        {
+          "start": [
+            34,
+            34
+          ],
+          "goal": [
+            47,
+            25
+          ],
+          "oracle": 46,
+          "manhattan": {
+            "cost": 46,
+            "expanded": 407,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 46,
+            "expanded": 415,
+            "neural_calls": 485
+          },
+          "alt1": {
+            "cost": 46,
+            "expanded": 342,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 46,
+            "expanded": 143,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 46,
+            "expanded": 123,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 46,
+            "expanded": 157,
+            "neural_calls": 242
+          }
+        },
+        {
+          "start": [
+            35,
+            -55
+          ],
+          "goal": [
+            47,
+            25
+          ],
+          "oracle": 98,
+          "manhattan": {
+            "cost": 98,
+            "expanded": 1273,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 98,
+            "expanded": 1281,
+            "neural_calls": 2138
+          },
+          "alt1": {
+            "cost": 98,
+            "expanded": 338,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 98,
+            "expanded": 338,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 98,
+            "expanded": 329,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 98,
+            "expanded": 106,
+            "neural_calls": 284
+          }
+        },
+        {
+          "start": [
+            16,
+            -33
+          ],
+          "goal": [
+            7,
+            28
+          ],
+          "oracle": 70,
+          "manhattan": {
+            "cost": 70,
+            "expanded": 107,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 70,
+            "expanded": 100,
+            "neural_calls": 235
+          },
+          "alt1": {
+            "cost": 70,
+            "expanded": 107,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 70,
+            "expanded": 107,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 70,
+            "expanded": 107,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 70,
+            "expanded": 89,
+            "neural_calls": 222
+          }
+        },
+        {
+          "start": [
+            -33,
+            -24
+          ],
+          "goal": [
+            7,
+            28
+          ],
+          "oracle": 98,
+          "manhattan": {
+            "cost": 98,
+            "expanded": 153,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 98,
+            "expanded": 184,
+            "neural_calls": 361
+          },
+          "alt1": {
+            "cost": 98,
+            "expanded": 153,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 98,
+            "expanded": 142,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 98,
+            "expanded": 124,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 98,
+            "expanded": 146,
+            "neural_calls": 324
+          }
+        },
+        {
+          "start": [
+            13,
+            -50
+          ],
+          "goal": [
+            7,
+            28
+          ],
+          "oracle": 88,
+          "manhattan": {
+            "cost": 88,
+            "expanded": 169,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 88,
+            "expanded": 133,
+            "neural_calls": 300
+          },
+          "alt1": {
+            "cost": 88,
+            "expanded": 154,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 88,
+            "expanded": 135,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 88,
+            "expanded": 135,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 88,
+            "expanded": 108,
+            "neural_calls": 263
+          }
+        },
+        {
+          "start": [
+            28,
+            6
+          ],
+          "goal": [
+            7,
+            28
+          ],
+          "oracle": 43,
+          "manhattan": {
+            "cost": 43,
+            "expanded": 44,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 43,
+            "expanded": 62,
+            "neural_calls": 150
+          },
+          "alt1": {
+            "cost": 43,
+            "expanded": 44,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 43,
+            "expanded": 44,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 43,
+            "expanded": 44,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 43,
+            "expanded": 47,
+            "neural_calls": 124
+          }
+        },
+        {
+          "start": [
+            54,
+            1
+          ],
+          "goal": [
+            19,
+            27
+          ],
+          "oracle": 61,
+          "manhattan": {
+            "cost": 61,
+            "expanded": 62,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 61,
+            "expanded": 126,
+            "neural_calls": 250
+          },
+          "alt1": {
+            "cost": 61,
+            "expanded": 62,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 61,
+            "expanded": 62,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 61,
+            "expanded": 62,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 61,
+            "expanded": 62,
+            "neural_calls": 158
+          }
+        },
+        {
+          "start": [
+            21,
+            -44
+          ],
+          "goal": [
+            19,
+            27
+          ],
+          "oracle": 77,
+          "manhattan": {
+            "cost": 77,
+            "expanded": 177,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 77,
+            "expanded": 187,
+            "neural_calls": 355
+          },
+          "alt1": {
+            "cost": 77,
+            "expanded": 176,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 77,
+            "expanded": 176,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 77,
+            "expanded": 78,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 77,
+            "expanded": 88,
+            "neural_calls": 233
+          }
+        },
+        {
+          "start": [
+            -12,
+            -53
+          ],
+          "goal": [
+            19,
+            27
+          ],
+          "oracle": 111,
+          "manhattan": {
+            "cost": 111,
+            "expanded": 175,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 111,
+            "expanded": 120,
+            "neural_calls": 298
+          },
+          "alt1": {
+            "cost": 111,
+            "expanded": 140,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 111,
+            "expanded": 140,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 111,
+            "expanded": 112,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 111,
+            "expanded": 120,
+            "neural_calls": 298
+          }
+        },
+        {
+          "start": [
+            41,
+            -19
+          ],
+          "goal": [
+            19,
+            27
+          ],
+          "oracle": 68,
+          "manhattan": {
+            "cost": 68,
+            "expanded": 84,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 68,
+            "expanded": 71,
+            "neural_calls": 187
+          },
+          "alt1": {
+            "cost": 68,
+            "expanded": 84,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 68,
+            "expanded": 69,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 68,
+            "expanded": 69,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 68,
+            "expanded": 71,
+            "neural_calls": 187
+          }
+        },
+        {
+          "start": [
+            15,
+            21
+          ],
+          "goal": [
+            -15,
+            57
+          ],
+          "oracle": 66,
+          "manhattan": {
+            "cost": 66,
+            "expanded": 408,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 66,
+            "expanded": 124,
+            "neural_calls": 253
+          },
+          "alt1": {
+            "cost": 66,
+            "expanded": 96,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 66,
+            "expanded": 96,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 66,
+            "expanded": 96,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 66,
+            "expanded": 123,
+            "neural_calls": 251
+          }
+        },
+        {
+          "start": [
+            10,
+            -40
+          ],
+          "goal": [
+            -15,
+            57
+          ],
+          "oracle": 122,
+          "manhattan": {
+            "cost": 122,
+            "expanded": 1621,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 122,
+            "expanded": 1188,
+            "neural_calls": 2238
+          },
+          "alt1": {
+            "cost": 122,
+            "expanded": 258,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 122,
+            "expanded": 258,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 122,
+            "expanded": 258,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 122,
+            "expanded": 211,
+            "neural_calls": 469
+          }
+        },
+        {
+          "start": [
+            65,
+            5
+          ],
+          "goal": [
+            -15,
+            57
+          ],
+          "oracle": 132,
+          "manhattan": {
+            "cost": 132,
+            "expanded": 755,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 132,
+            "expanded": 355,
+            "neural_calls": 651
+          },
+          "alt1": {
+            "cost": 132,
+            "expanded": 178,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 132,
+            "expanded": 178,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 132,
+            "expanded": 178,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 132,
+            "expanded": 280,
+            "neural_calls": 544
+          }
+        },
+        {
+          "start": [
+            33,
+            -34
+          ],
+          "goal": [
+            -15,
+            57
+          ],
+          "oracle": 139,
+          "manhattan": {
+            "cost": 139,
+            "expanded": 1511,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 139,
+            "expanded": 213,
+            "neural_calls": 465
+          },
+          "alt1": {
+            "cost": 139,
+            "expanded": 257,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 139,
+            "expanded": 257,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 139,
+            "expanded": 257,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 139,
+            "expanded": 212,
+            "neural_calls": 463
+          }
+        },
+        {
+          "start": [
+            7,
+            30
+          ],
+          "goal": [
+            -3,
+            39
+          ],
+          "oracle": 19,
+          "manhattan": {
+            "cost": 19,
+            "expanded": 20,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 19,
+            "expanded": 63,
+            "neural_calls": 107
+          },
+          "alt1": {
+            "cost": 19,
+            "expanded": 20,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 19,
+            "expanded": 20,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 19,
+            "expanded": 20,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 19,
+            "expanded": 62,
+            "neural_calls": 107
+          }
+        },
+        {
+          "start": [
+            39,
+            -52
+          ],
+          "goal": [
+            -3,
+            39
+          ],
+          "oracle": 133,
+          "manhattan": {
+            "cost": 133,
+            "expanded": 158,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 133,
+            "expanded": 210,
+            "neural_calls": 460
+          },
+          "alt1": {
+            "cost": 133,
+            "expanded": 139,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 133,
+            "expanded": 139,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 133,
+            "expanded": 139,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 133,
+            "expanded": 209,
+            "neural_calls": 460
+          }
+        },
+        {
+          "start": [
+            20,
+            22
+          ],
+          "goal": [
+            -3,
+            39
+          ],
+          "oracle": 40,
+          "manhattan": {
+            "cost": 40,
+            "expanded": 41,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 40,
+            "expanded": 139,
+            "neural_calls": 280
+          },
+          "alt1": {
+            "cost": 40,
+            "expanded": 41,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 40,
+            "expanded": 41,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 40,
+            "expanded": 41,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 40,
+            "expanded": 138,
+            "neural_calls": 279
+          }
+        },
+        {
+          "start": [
+            69,
+            6
+          ],
+          "goal": [
+            -3,
+            39
+          ],
+          "oracle": 105,
+          "manhattan": {
+            "cost": 105,
+            "expanded": 106,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 105,
+            "expanded": 287,
+            "neural_calls": 552
+          },
+          "alt1": {
+            "cost": 105,
+            "expanded": 106,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 105,
+            "expanded": 106,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 105,
+            "expanded": 106,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 105,
+            "expanded": 253,
+            "neural_calls": 502
+          }
+        },
+        {
+          "start": [
+            52,
+            24
+          ],
+          "goal": [
+            -8,
+            -43
+          ],
+          "oracle": 127,
+          "manhattan": {
+            "cost": 127,
+            "expanded": 150,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 127,
+            "expanded": 219,
+            "neural_calls": 456
+          },
+          "alt1": {
+            "cost": 127,
+            "expanded": 150,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 127,
+            "expanded": 150,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 127,
+            "expanded": 141,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 127,
+            "expanded": 209,
+            "neural_calls": 445
+          }
+        },
+        {
+          "start": [
+            49,
+            26
+          ],
+          "goal": [
+            -8,
+            -43
+          ],
+          "oracle": 128,
+          "manhattan": {
+            "cost": 128,
+            "expanded": 149,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 128,
+            "expanded": 227,
+            "neural_calls": 462
+          },
+          "alt1": {
+            "cost": 128,
+            "expanded": 149,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 128,
+            "expanded": 149,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 128,
+            "expanded": 142,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 128,
+            "expanded": 209,
+            "neural_calls": 447
+          }
+        },
+        {
+          "start": [
+            -30,
+            -9
+          ],
+          "goal": [
+            -8,
+            -43
+          ],
+          "oracle": 56,
+          "manhattan": {
+            "cost": 56,
+            "expanded": 57,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 56,
+            "expanded": 94,
+            "neural_calls": 187
+          },
+          "alt1": {
+            "cost": 56,
+            "expanded": 57,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 56,
+            "expanded": 57,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 56,
+            "expanded": 57,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 56,
+            "expanded": 57,
+            "neural_calls": 131
+          }
+        },
+        {
+          "start": [
+            27,
+            36
+          ],
+          "goal": [
+            -8,
+            -43
+          ],
+          "oracle": 114,
+          "manhattan": {
+            "cost": 114,
+            "expanded": 147,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 114,
+            "expanded": 186,
+            "neural_calls": 378
+          },
+          "alt1": {
+            "cost": 114,
+            "expanded": 147,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 114,
+            "expanded": 147,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 114,
+            "expanded": 133,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 114,
+            "expanded": 184,
+            "neural_calls": 375
+          }
+        },
+        {
+          "start": [
+            -9,
+            54
+          ],
+          "goal": [
+            -34,
+            -30
+          ],
+          "oracle": 131,
+          "manhattan": {
+            "cost": 131,
+            "expanded": 459,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 131,
+            "expanded": 364,
+            "neural_calls": 561
+          },
+          "alt1": {
+            "cost": 131,
+            "expanded": 459,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 131,
+            "expanded": 296,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 131,
+            "expanded": 292,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 131,
+            "expanded": 255,
+            "neural_calls": 436
+          }
+        },
+        {
+          "start": [
+            -5,
+            15
+          ],
+          "goal": [
+            -34,
+            -30
+          ],
+          "oracle": 74,
+          "manhattan": {
+            "cost": 74,
+            "expanded": 189,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 74,
+            "expanded": 108,
+            "neural_calls": 213
+          },
+          "alt1": {
+            "cost": 74,
+            "expanded": 189,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 74,
+            "expanded": 159,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 74,
+            "expanded": 155,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 74,
+            "expanded": 108,
+            "neural_calls": 213
+          }
+        },
+        {
+          "start": [
+            23,
+            12
+          ],
+          "goal": [
+            -34,
+            -30
+          ],
+          "oracle": 99,
+          "manhattan": {
+            "cost": 99,
+            "expanded": 209,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 99,
+            "expanded": 133,
+            "neural_calls": 262
+          },
+          "alt1": {
+            "cost": 99,
+            "expanded": 209,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 99,
+            "expanded": 179,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 99,
+            "expanded": 175,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 99,
+            "expanded": 133,
+            "neural_calls": 262
+          }
+        },
+        {
+          "start": [
+            -22,
+            -15
+          ],
+          "goal": [
+            -34,
+            -30
+          ],
+          "oracle": 27,
+          "manhattan": {
+            "cost": 27,
+            "expanded": 35,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 27,
+            "expanded": 61,
+            "neural_calls": 98
+          },
+          "alt1": {
+            "cost": 27,
+            "expanded": 35,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 27,
+            "expanded": 35,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 27,
+            "expanded": 35,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 27,
+            "expanded": 61,
+            "neural_calls": 98
+          }
+        },
+        {
+          "start": [
+            18,
+            8
+          ],
+          "goal": [
+            9,
+            -13
+          ],
+          "oracle": 30,
+          "manhattan": {
+            "cost": 30,
+            "expanded": 31,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 30,
+            "expanded": 99,
+            "neural_calls": 161
+          },
+          "alt1": {
+            "cost": 30,
+            "expanded": 31,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 30,
+            "expanded": 31,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 30,
+            "expanded": 31,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 30,
+            "expanded": 96,
+            "neural_calls": 160
+          }
+        },
+        {
+          "start": [
+            11,
+            9
+          ],
+          "goal": [
+            9,
+            -13
+          ],
+          "oracle": 24,
+          "manhattan": {
+            "cost": 24,
+            "expanded": 25,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 24,
+            "expanded": 42,
+            "neural_calls": 86
+          },
+          "alt1": {
+            "cost": 24,
+            "expanded": 25,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 24,
+            "expanded": 25,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 24,
+            "expanded": 25,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 24,
+            "expanded": 42,
+            "neural_calls": 86
+          }
+        },
+        {
+          "start": [
+            -20,
+            -49
+          ],
+          "goal": [
+            9,
+            -13
+          ],
+          "oracle": 65,
+          "manhattan": {
+            "cost": 65,
+            "expanded": 80,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 65,
+            "expanded": 96,
+            "neural_calls": 205
+          },
+          "alt1": {
+            "cost": 65,
+            "expanded": 71,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 65,
+            "expanded": 66,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 65,
+            "expanded": 66,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 65,
+            "expanded": 83,
+            "neural_calls": 186
+          }
+        },
+        {
+          "start": [
+            -24,
+            -44
+          ],
+          "goal": [
+            9,
+            -13
+          ],
+          "oracle": 64,
+          "manhattan": {
+            "cost": 64,
+            "expanded": 70,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 64,
+            "expanded": 110,
+            "neural_calls": 233
+          },
+          "alt1": {
+            "cost": 64,
+            "expanded": 70,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 64,
+            "expanded": 65,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 64,
+            "expanded": 65,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 64,
+            "expanded": 80,
+            "neural_calls": 184
+          }
+        },
+        {
+          "start": [
+            -30,
+            -46
+          ],
+          "goal": [
+            51,
+            5
+          ],
+          "oracle": 132,
+          "manhattan": {
+            "cost": 132,
+            "expanded": 247,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 132,
+            "expanded": 175,
+            "neural_calls": 444
+          },
+          "alt1": {
+            "cost": 132,
+            "expanded": 247,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 132,
+            "expanded": 239,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 132,
+            "expanded": 239,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 132,
+            "expanded": 166,
+            "neural_calls": 429
+          }
+        },
+        {
+          "start": [
+            18,
+            -37
+          ],
+          "goal": [
+            51,
+            5
+          ],
+          "oracle": 75,
+          "manhattan": {
+            "cost": 75,
+            "expanded": 185,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 75,
+            "expanded": 107,
+            "neural_calls": 238
+          },
+          "alt1": {
+            "cost": 75,
+            "expanded": 185,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 75,
+            "expanded": 182,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 75,
+            "expanded": 182,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 75,
+            "expanded": 107,
+            "neural_calls": 238
+          }
+        },
+        {
+          "start": [
+            10,
+            -54
+          ],
+          "goal": [
+            51,
+            5
+          ],
+          "oracle": 100,
+          "manhattan": {
+            "cost": 100,
+            "expanded": 343,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 100,
+            "expanded": 136,
+            "neural_calls": 312
+          },
+          "alt1": {
+            "cost": 100,
+            "expanded": 343,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 100,
+            "expanded": 306,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 100,
+            "expanded": 306,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 100,
+            "expanded": 135,
+            "neural_calls": 310
+          }
+        },
+        {
+          "start": [
+            26,
+            -5
+          ],
+          "goal": [
+            51,
+            5
+          ],
+          "oracle": 35,
+          "manhattan": {
+            "cost": 35,
+            "expanded": 36,
+            "neural_calls": 0
+          },
+          "neural_tie": {
+            "cost": 35,
+            "expanded": 66,
+            "neural_calls": 129
+          },
+          "alt1": {
+            "cost": 35,
+            "expanded": 36,
+            "neural_calls": 0
+          },
+          "alt4": {
+            "cost": 35,
+            "expanded": 36,
+            "neural_calls": 0
+          },
+          "alt8": {
+            "cost": 35,
+            "expanded": 36,
+            "neural_calls": 0
+          },
+          "alt8_neural_tie": {
+            "cost": 35,
+            "expanded": 66,
+            "neural_calls": 129
+          }
+        }
+      ]
+    }
+  ],
+  "physical_trials": 0,
+  "source": {
+    "repo": "YoloPopo/SLAM-Scan-Matching",
+    "commit": "5a09426d33afbf64db3a18c85d98af24d18ae11c",
+    "files": [
+      {
+        "site": "Intel Research Lab",
+        "path": "DataSet/intel.json",
+        "sha": "3017aff0d227860e611cff1370e3d43d3d2488be",
+        "bytes": 3738613
+      },
+      {
+        "site": "MIT CSAIL",
+        "path": "DataSet/csail.json",
+        "sha": "70e4652a40b1f28e9f2f221b98655bdeafefc587",
+        "bytes": 3293303
+      }
+    ],
+    "historical_report_commit": "bdb61e2d96effa7d024c4455bfe0221173017d49",
+    "raw_redistributed": false
+  }
+}

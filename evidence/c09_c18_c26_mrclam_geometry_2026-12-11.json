@@ -1,0 +1,154 @@
+{
+  "classification": "C09 sampled center-distance prediction, C18 barrier residual diagnostic and C26 hypothetical graph consensus driven by actual recorded positions; no physical coordination, actual network or certified safety",
+  "protocol_commit": "1f6db98ab27a8aa75bd3aa0a17152a94013fa5a0",
+  "source": {
+    "repository": "1988kramer/UTIAS-practice",
+    "ref": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+    "original": "https://asrl.utias.utoronto.ca/datasets/mrclam/",
+    "manifest": [
+      {
+        "robot": 1,
+        "type": "Groundtruth",
+        "path": "MRCLAM_Dataset1/Robot1_Groundtruth.dat",
+        "sha": "637aaf3a208a87d7825ed56aa8ee67bd058e52ab",
+        "ascii_bytes": 4582218
+      },
+      {
+        "robot": 2,
+        "type": "Groundtruth",
+        "path": "MRCLAM_Dataset1/Robot2_Groundtruth.dat",
+        "sha": "9df50a46074d8dc541148fa4e40c8e4385a56bff",
+        "ascii_bytes": 4877839
+      },
+      {
+        "robot": 3,
+        "type": "Groundtruth",
+        "path": "MRCLAM_Dataset1/Robot3_Groundtruth.dat",
+        "sha": "f4ac198ed36495f26f5902ced5731d104eba4317",
+        "ascii_bytes": 5000487
+      },
+      {
+        "robot": 4,
+        "type": "Groundtruth",
+        "path": "MRCLAM_Dataset1/Robot4_Groundtruth.dat",
+        "sha": "20777318eae36b45b5dce5fb9c2bc0c0878b47c8",
+        "ascii_bytes": 5126974
+      },
+      {
+        "robot": 5,
+        "type": "Groundtruth",
+        "path": "MRCLAM_Dataset1/Robot5_Groundtruth.dat",
+        "sha": "105db567b2a40a6dfaadca537e02cf42915edee0",
+        "ascii_bytes": 4801688
+      }
+    ]
+  },
+  "source_rows": [
+    81877,
+    86988,
+    89106,
+    91537,
+    85606
+  ],
+  "eligible": 1488,
+  "skipped": 10,
+  "pair_samples": 14880,
+  "mae_current_m": 0.04132921813273661,
+  "mae_velocity_m": 0.008099834874690466,
+  "alert": {
+    "1": {
+      "current": {
+        "tp": 1282,
+        "tn": 13498,
+        "fp": 49,
+        "fn": 51
+      },
+      "velocity": {
+        "tp": 1327,
+        "tn": 13536,
+        "fp": 11,
+        "fn": 6
+      },
+      "negative_h": 1331,
+      "negative_barrier": 1343,
+      "negative_barrier_inside": 1287,
+      "negative_barrier_outside": 56
+    },
+    "0.5": {
+      "current": {
+        "tp": 264,
+        "tn": 14599,
+        "fp": 8,
+        "fn": 9
+      },
+      "velocity": {
+        "tp": 270,
+        "tn": 14601,
+        "fp": 6,
+        "fn": 3
+      },
+      "negative_h": 272,
+      "negative_barrier": 276,
+      "negative_barrier_inside": 268,
+      "negative_barrier_outside": 8
+    },
+    "0.75": {
+      "current": {
+        "tp": 706,
+        "tn": 14099,
+        "fp": 38,
+        "fn": 37
+      },
+      "velocity": {
+        "tp": 724,
+        "tn": 14122,
+        "fp": 15,
+        "fn": 19
+      },
+      "negative_h": 744,
+      "negative_barrier": 747,
+      "negative_barrier_inside": 712,
+      "negative_barrier_outside": 35
+    }
+  },
+  "cons": {
+    "1": {
+      "connected": 0,
+      "components": {
+        "2": 27,
+        "3": 284,
+        "4": 682,
+        "5": 495
+      },
+      "mean_initial_error": 2.8476523549722024,
+      "mean_final_error": 2.8266859830946762,
+      "max_component_mean_delta": 1.2560739669470201e-15,
+      "worse": 0
+    },
+    "2": {
+      "connected": 354,
+      "components": {
+        "1": 354,
+        "2": 494,
+        "3": 441,
+        "4": 199
+      },
+      "mean_initial_error": 2.8476523549722024,
+      "mean_final_error": 2.35185230986234,
+      "max_component_mean_delta": 1.3506446028928517e-15,
+      "worse": 0
+    },
+    "5": {
+      "connected": 1413,
+      "components": {
+        "1": 1413,
+        "2": 75
+      },
+      "mean_initial_error": 2.8476523549722024,
+      "mean_final_error": 0.2501957443947059,
+      "max_component_mean_delta": 9.155133597044475e-16,
+      "worse": 0
+    }
+  },
+  "physical_trials": 0
+}

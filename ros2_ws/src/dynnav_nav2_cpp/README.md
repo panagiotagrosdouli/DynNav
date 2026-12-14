@@ -85,3 +85,35 @@ triggered by Nav2, not by an internal background loop. The present
 irreversibility term is local, and the plugin does not yet ingest learned
 uncertainty, predicted obstacle trajectories, or a robot-specific dynamics
 model. Those capabilities require their own interfaces, ablations, and tests.
+
+
+## Explicit joint history model (experimental)
+
+The existing independent mode remains the default. In a fixed global costmap
+with the 5-by-3 corridor geometry, a two-event common-cause model is configured
+as follows (coordinates are **map cell indices**, not metres):
+
+```yaml
+DynNav:
+  history_aware: true
+  history_safe_cells: "0:0"
+  history_hazards: "1:0>2:0@2:0@0.5;2:0>3:0@2:2@0.5"
+  history_joint_outcomes: "none@0.5;2:0,2:2@0.5"
+  history_recoverability_weight: 8.0
+  history_minimum_return_probability: -1.0
+```
+
+Each semicolon-separated outcome declares its complete closed-cell set and
+probability mass. The full law is checked for duplicate outcomes/cells,
+undeclared cells, normalization and agreement with declared marginals.
+An empty string selects the existing independent model. A floor of -1 uses
+the soft additive history objective; a floor in [0,1] selects a hard
+per-state model-conditional constraint and shortest geometric search.
+Executed-transition observations retain activation bits across planning calls.
+Projected planned transitions do not modify that persistent mask.
+The current cell is conditioned open only for activated events; a zero-mass
+conditioning event fails explicitly. No observation of other realized closure
+events updates the joint law. A joint model requires unchanged costmap
+geometry; the plugin rejects geometry changes instead of remapping indices.
+This is a fixed-model grid connectivity calculation, not calibrated field
+risk, collision avoidance, a full belief-state controller or certified safety.

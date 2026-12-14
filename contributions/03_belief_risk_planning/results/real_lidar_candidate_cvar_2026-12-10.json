@@ -1,0 +1,3994 @@
+{
+  "method": "Real LiDAR prior-half grid, held-out later-half labels. Fixed candidate library (15 additive/tail-excess Dijkstra settings), minimize length in cells + lambda * empirical CVaR90 of prior occupancy scores along path among unique candidates, for lambda 10/40/100. Exact fractional empirical tail average. No held-out labels used for path selection. Archived endpoint pairs reused. Candidate optimum only, not global CVaR optimum or stochastic collision CVaR.",
+  "sources": {
+    "mirror": "YoloPopo/SLAM-Scan-Matching",
+    "ref": "5a09426d33afbf64db3a18c85d98af24d18ae11c",
+    "original_catalog": "https://www.ipb.uni-bonn.de/datasets/",
+    "mirror_terms": "repository software license does not establish original dataset license; raw data not redistributed"
+  },
+  "sites": [
+    {
+      "site": "Intel Research Lab",
+      "path": "DataSet/intel.json",
+      "sha": "3017aff0d227860e611cff1370e3d43d3d2488be",
+      "scans": 910,
+      "attempts": 40,
+      "reachable": 40,
+      "unique_candidates": 284,
+      "baseline_checks": 400,
+      "summary": {
+        "10": {
+          "steps": 41.5,
+          "prior_score": 4.303778545424959,
+          "cvar90": 0.21976264807470133,
+          "later_observed": 9.25,
+          "later_occupied": 0.625,
+          "later_unknown": 32.25,
+          "total_later_occupied": 25,
+          "total_later_observed": 370
+        },
+        "40": {
+          "steps": 41.65,
+          "prior_score": 4.301722344260531,
+          "cvar90": 0.21533787778572222,
+          "later_observed": 9.275,
+          "later_occupied": 0.65,
+          "later_unknown": 32.375,
+          "total_later_occupied": 26,
+          "total_later_observed": 371
+        },
+        "100": {
+          "steps": 43.05,
+          "prior_score": 4.10279459628739,
+          "cvar90": 0.19388826398586517,
+          "later_observed": 9.375,
+          "later_occupied": 0.5,
+          "later_unknown": 33.675,
+          "total_later_occupied": 20,
+          "total_later_observed": 375
+        },
+        "baseline": {
+          "steps": 41.5,
+          "prior_score": 5.498354846096229,
+          "cvar90": 0.2802173204180614,
+          "later_observed": 8.825,
+          "later_occupied": 0.55,
+          "later_unknown": 32.675,
+          "total_later_occupied": 22,
+          "total_later_observed": 353
+        },
+        "additive": {
+          "steps": 42.45,
+          "prior_score": 3.584780606132056,
+          "cvar90": 0.219835528938023,
+          "later_observed": 8.925,
+          "later_occupied": 0.275,
+          "later_unknown": 33.525,
+          "total_later_occupied": 11,
+          "total_later_observed": 357
+        }
+      },
+      "trials": [
+        {
+          "start": "-4,-21",
+          "goal": "37,-14",
+          "status": "reachable",
+          "candidate_count": 10,
+          "baseline": {
+            "steps": 48,
+            "prior_score": 6.364010079891715,
+            "cvar90": 0.2779815680364788,
+            "later_observed": 1,
+            "later_occupied": 0,
+            "later_unknown": 47
+          },
+          "additive": {
+            "steps": 50,
+            "prior_score": 4.567231422559395,
+            "cvar90": 0.24796002572071588,
+            "later_observed": 7,
+            "later_occupied": 0,
+            "later_unknown": 43
+          },
+          "selected": {
+            "10": {
+              "steps": 48,
+              "prior_score": 6.055032928371027,
+              "cvar90": 0.27315629250220286,
+              "later_observed": 7,
+              "later_occupied": 0,
+              "later_unknown": 41,
+              "objective": 50.731562925022025
+            },
+            "40": {
+              "steps": 48,
+              "prior_score": 6.055032928371027,
+              "cvar90": 0.27315629250220286,
+              "later_observed": 7,
+              "later_occupied": 0,
+              "later_unknown": 41,
+              "objective": 58.926251700088116
+            },
+            "100": {
+              "steps": 50,
+              "prior_score": 5.098802443634576,
+              "cvar90": 0.23848421926910296,
+              "later_observed": 3,
+              "later_occupied": 0,
+              "later_unknown": 47,
+              "objective": 73.84842192691029
+            }
+          }
+        },
+        {
+          "start": "15,-2",
+          "goal": "25,6",
+          "status": "reachable",
+          "candidate_count": 6,
+          "baseline": {
+            "steps": 18,
+            "prior_score": 2.5775641735651527,
+            "cvar90": 0.28586027499070976,
+            "later_observed": 15,
+            "later_occupied": 0,
+            "later_unknown": 3
+          },
+          "additive": {
+            "steps": 18,
+            "prior_score": 1.015415541738709,
+            "cvar90": 0.15223542727787212,
+            "later_observed": 16,
+            "later_occupied": 0,
+            "later_unknown": 2
+          },
+          "selected": {
+            "10": {
+              "steps": 18,
+              "prior_score": 1.015415541738709,
+              "cvar90": 0.15223542727787212,
+              "later_observed": 16,
+              "later_occupied": 0,
+              "later_unknown": 2,
+              "objective": 19.52235427277872
+            },
+            "40": {
+              "steps": 18,
+              "prior_score": 1.015415541738709,
+              "cvar90": 0.15223542727787212,
+              "later_observed": 16,
+              "later_occupied": 0,
+              "later_unknown": 2,
+              "objective": 24.089417091114885
+            },
+            "100": {
+              "steps": 20,
+              "prior_score": 0.915080275188314,
+              "cvar90": 0.11515151515151516,
+              "later_observed": 19,
+              "later_occupied": 0,
+              "later_unknown": 1,
+              "objective": 31.515151515151516
+            }
+          }
+        },
+        {
+          "start": "7,-56",
+          "goal": "34,-5",
+          "status": "reachable",
+          "candidate_count": 9,
+          "baseline": {
+            "steps": 78,
+            "prior_score": 12.478456864969141,
+            "cvar90": 0.3114395595420263,
+            "later_observed": 9,
+            "later_occupied": 1,
+            "later_unknown": 69
+          },
+          "additive": {
+            "steps": 78,
+            "prior_score": 7.042154951219809,
+            "cvar90": 0.20877946347637946,
+            "later_observed": 15,
+            "later_occupied": 0,
+            "later_unknown": 63
+          },
+          "selected": {
+            "10": {
+              "steps": 78,
+              "prior_score": 8.599153258423252,
+              "cvar90": 0.20315581854043394,
+              "later_observed": 14,
+              "later_occupied": 0,
+              "later_unknown": 64,
+              "objective": 80.03155818540434
+            },
+            "40": {
+              "steps": 78,
+              "prior_score": 8.599153258423252,
+              "cvar90": 0.20315581854043394,
+              "later_observed": 14,
+              "later_occupied": 0,
+              "later_unknown": 64,
+              "objective": 86.12623274161736
+            },
+            "100": {
+              "steps": 78,
+              "prior_score": 8.599153258423252,
+              "cvar90": 0.20315581854043394,
+              "later_observed": 14,
+              "later_occupied": 0,
+              "later_unknown": 64,
+              "objective": 98.31558185404339
+            }
+          }
+        },
+        {
+          "start": "50,-4",
+          "goal": "-9,-9",
+          "status": "reachable",
+          "candidate_count": 13,
+          "baseline": {
+            "steps": 64,
+            "prior_score": 8.346966361187162,
+            "cvar90": 0.28916013232050963,
+            "later_observed": 35,
+            "later_occupied": 3,
+            "later_unknown": 29
+          },
+          "additive": {
+            "steps": 70,
+            "prior_score": 6.48632136597968,
+            "cvar90": 0.23871604585890305,
+            "later_observed": 41,
+            "later_occupied": 0,
+            "later_unknown": 29
+          },
+          "selected": {
+            "10": {
+              "steps": 64,
+              "prior_score": 7.915667226099178,
+              "cvar90": 0.2669014954265506,
+              "later_observed": 37,
+              "later_occupied": 2,
+              "later_unknown": 27,
+              "objective": 66.6690149542655
+            },
+            "40": {
+              "steps": 64,
+              "prior_score": 7.915667226099178,
+              "cvar90": 0.2669014954265506,
+              "later_observed": 37,
+              "later_occupied": 2,
+              "later_unknown": 27,
+              "objective": 74.67605981706203
+            },
+            "100": {
+              "steps": 66,
+              "prior_score": 7.50726810251105,
+              "cvar90": 0.22829370257599924,
+              "later_observed": 37,
+              "later_occupied": 2,
+              "later_unknown": 29,
+              "objective": 88.82937025759992
+            }
+          }
+        },
+        {
+          "start": "15,-2",
+          "goal": "28,-25",
+          "status": "reachable",
+          "candidate_count": 7,
+          "baseline": {
+            "steps": 36,
+            "prior_score": 5.7224692011320775,
+            "cvar90": 0.30451801546877943,
+            "later_observed": 8,
+            "later_occupied": 1,
+            "later_unknown": 28
+          },
+          "additive": {
+            "steps": 36,
+            "prior_score": 4.740052230577974,
+            "cvar90": 0.30451801546877943,
+            "later_observed": 8,
+            "later_occupied": 1,
+            "later_unknown": 28
+          },
+          "selected": {
+            "10": {
+              "steps": 36,
+              "prior_score": 5.7224692011320775,
+              "cvar90": 0.30451801546877943,
+              "later_observed": 8,
+              "later_occupied": 1,
+              "later_unknown": 28,
+              "objective": 39.04518015468779
+            },
+            "40": {
+              "steps": 36,
+              "prior_score": 5.7224692011320775,
+              "cvar90": 0.30451801546877943,
+              "later_observed": 8,
+              "later_occupied": 1,
+              "later_unknown": 28,
+              "objective": 48.18072061875118
+            },
+            "100": {
+              "steps": 42,
+              "prior_score": 4.925148043428378,
+              "cvar90": 0.22367710154139517,
+              "later_observed": 10,
+              "later_occupied": 0,
+              "later_unknown": 32,
+              "objective": 64.36771015413952
+            }
+          }
+        },
+        {
+          "start": "45,-33",
+          "goal": "24,-33",
+          "status": "reachable",
+          "candidate_count": 4,
+          "baseline": {
+            "steps": 21,
+            "prior_score": 1.9685517893948588,
+            "cvar90": 0.2090802902824761,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 21
+          },
+          "additive": {
+            "steps": 21,
+            "prior_score": 1.9685517893948588,
+            "cvar90": 0.2090802902824761,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 21
+          },
+          "selected": {
+            "10": {
+              "steps": 21,
+              "prior_score": 1.9685517893948588,
+              "cvar90": 0.2090802902824761,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 21,
+              "objective": 23.090802902824763
+            },
+            "40": {
+              "steps": 21,
+              "prior_score": 1.9685517893948588,
+              "cvar90": 0.2090802902824761,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 21,
+              "objective": 29.363211611299043
+            },
+            "100": {
+              "steps": 25,
+              "prior_score": 1.47250109251509,
+              "cvar90": 0.12346777546777546,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 25,
+              "objective": 37.346777546777545
+            }
+          }
+        },
+        {
+          "start": "10,-18",
+          "goal": "-20,-40",
+          "status": "reachable",
+          "candidate_count": 8,
+          "baseline": {
+            "steps": 56,
+            "prior_score": 7.258294833116341,
+            "cvar90": 0.3136995869776482,
+            "later_observed": 1,
+            "later_occupied": 0,
+            "later_unknown": 55
+          },
+          "additive": {
+            "steps": 56,
+            "prior_score": 3.9909966258049825,
+            "cvar90": 0.16940374440374442,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 56
+          },
+          "selected": {
+            "10": {
+              "steps": 56,
+              "prior_score": 3.9909966258049825,
+              "cvar90": 0.16940374440374442,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 56,
+              "objective": 57.69403744403744
+            },
+            "40": {
+              "steps": 56,
+              "prior_score": 3.9909966258049825,
+              "cvar90": 0.16940374440374442,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 56,
+              "objective": 62.77614977614978
+            },
+            "100": {
+              "steps": 56,
+              "prior_score": 3.9909966258049825,
+              "cvar90": 0.16940374440374442,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 56,
+              "objective": 72.94037444037444
+            }
+          }
+        },
+        {
+          "start": "-1,-4",
+          "goal": "10,-18",
+          "status": "reachable",
+          "candidate_count": 5,
+          "baseline": {
+            "steps": 25,
+            "prior_score": 3.946909286596782,
+            "cvar90": 0.32321021431828545,
+            "later_observed": 1,
+            "later_occupied": 0,
+            "later_unknown": 24
+          },
+          "additive": {
+            "steps": 25,
+            "prior_score": 1.9297113334982579,
+            "cvar90": 0.1966560349169045,
+            "later_observed": 2,
+            "later_occupied": 0,
+            "later_unknown": 23
+          },
+          "selected": {
+            "10": {
+              "steps": 25,
+              "prior_score": 2.079152513824777,
+              "cvar90": 0.18472479123641916,
+              "later_observed": 2,
+              "later_occupied": 0,
+              "later_unknown": 23,
+              "objective": 26.847247912364193
+            },
+            "40": {
+              "steps": 25,
+              "prior_score": 2.079152513824777,
+              "cvar90": 0.18472479123641916,
+              "later_observed": 2,
+              "later_occupied": 0,
+              "later_unknown": 23,
+              "objective": 32.38899164945677
+            },
+            "100": {
+              "steps": 25,
+              "prior_score": 2.079152513824777,
+              "cvar90": 0.18472479123641916,
+              "later_observed": 2,
+              "later_occupied": 0,
+              "later_unknown": 23,
+              "objective": 43.47247912364192
+            }
+          }
+        },
+        {
+          "start": "-8,-9",
+          "goal": "10,1",
+          "status": "reachable",
+          "candidate_count": 5,
+          "baseline": {
+            "steps": 28,
+            "prior_score": 3.3031201641704055,
+            "cvar90": 0.24852495822890558,
+            "later_observed": 9,
+            "later_occupied": 1,
+            "later_unknown": 19
+          },
+          "additive": {
+            "steps": 28,
+            "prior_score": 2.0438515522197283,
+            "cvar90": 0.19111717635382422,
+            "later_observed": 6,
+            "later_occupied": 0,
+            "later_unknown": 22
+          },
+          "selected": {
+            "10": {
+              "steps": 28,
+              "prior_score": 2.0438515522197283,
+              "cvar90": 0.19111717635382422,
+              "later_observed": 6,
+              "later_occupied": 0,
+              "later_unknown": 22,
+              "objective": 29.911171763538242
+            },
+            "40": {
+              "steps": 28,
+              "prior_score": 2.0438515522197283,
+              "cvar90": 0.19111717635382422,
+              "later_observed": 6,
+              "later_occupied": 0,
+              "later_unknown": 22,
+              "objective": 35.64468705415297
+            },
+            "100": {
+              "steps": 30,
+              "prior_score": 2.1471818974419055,
+              "cvar90": 0.15909640136590492,
+              "later_observed": 7,
+              "later_occupied": 2,
+              "later_unknown": 23,
+              "objective": 45.90964013659049
+            }
+          }
+        },
+        {
+          "start": "30,-21",
+          "goal": "19,-13",
+          "status": "reachable",
+          "candidate_count": 6,
+          "baseline": {
+            "steps": 23,
+            "prior_score": 2.8046930543224424,
+            "cvar90": 0.23643632729090003,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 23
+          },
+          "additive": {
+            "steps": 23,
+            "prior_score": 2.6781271928681423,
+            "cvar90": 0.23333627303995058,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 23
+          },
+          "selected": {
+            "10": {
+              "steps": 23,
+              "prior_score": 2.6781271928681423,
+              "cvar90": 0.23333627303995058,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 23,
+              "objective": 25.333362730399507
+            },
+            "40": {
+              "steps": 23,
+              "prior_score": 2.6781271928681423,
+              "cvar90": 0.23333627303995058,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 23,
+              "objective": 32.33345092159802
+            },
+            "100": {
+              "steps": 23,
+              "prior_score": 2.6781271928681423,
+              "cvar90": 0.23333627303995058,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 23,
+              "objective": 46.33362730399506
+            }
+          }
+        },
+        {
+          "start": "43,12",
+          "goal": "37,1",
+          "status": "reachable",
+          "candidate_count": 3,
+          "baseline": {
+            "steps": 17,
+            "prior_score": 1.3861384885449266,
+            "cvar90": 0.16406447801502236,
+            "later_observed": 16,
+            "later_occupied": 0,
+            "later_unknown": 1
+          },
+          "additive": {
+            "steps": 17,
+            "prior_score": 1.2045928015095013,
+            "cvar90": 0.16406447801502236,
+            "later_observed": 16,
+            "later_occupied": 0,
+            "later_unknown": 1
+          },
+          "selected": {
+            "10": {
+              "steps": 17,
+              "prior_score": 1.3861384885449266,
+              "cvar90": 0.16406447801502236,
+              "later_observed": 16,
+              "later_occupied": 0,
+              "later_unknown": 1,
+              "objective": 18.640644780150225
+            },
+            "40": {
+              "steps": 17,
+              "prior_score": 1.3861384885449266,
+              "cvar90": 0.16406447801502236,
+              "later_observed": 16,
+              "later_occupied": 0,
+              "later_unknown": 1,
+              "objective": 23.562579120600894
+            },
+            "100": {
+              "steps": 19,
+              "prior_score": 1.4760632466712815,
+              "cvar90": 0.13345062514037584,
+              "later_observed": 17,
+              "later_occupied": 0,
+              "later_unknown": 2,
+              "objective": 32.345062514037586
+            }
+          }
+        },
+        {
+          "start": "21,-4",
+          "goal": "32,-18",
+          "status": "reachable",
+          "candidate_count": 5,
+          "baseline": {
+            "steps": 25,
+            "prior_score": 2.948679804490825,
+            "cvar90": 0.2873927958833619,
+            "later_observed": 23,
+            "later_occupied": 1,
+            "later_unknown": 2
+          },
+          "additive": {
+            "steps": 25,
+            "prior_score": 2.69992703655007,
+            "cvar90": 0.2873927958833619,
+            "later_observed": 22,
+            "later_occupied": 1,
+            "later_unknown": 3
+          },
+          "selected": {
+            "10": {
+              "steps": 25,
+              "prior_score": 2.948679804490825,
+              "cvar90": 0.2873927958833619,
+              "later_observed": 23,
+              "later_occupied": 1,
+              "later_unknown": 2,
+              "objective": 27.87392795883362
+            },
+            "40": {
+              "steps": 27,
+              "prior_score": 2.89747776831998,
+              "cvar90": 0.21770334928229668,
+              "later_observed": 24,
+              "later_occupied": 1,
+              "later_unknown": 3,
+              "objective": 35.708133971291865
+            },
+            "100": {
+              "steps": 27,
+              "prior_score": 2.89747776831998,
+              "cvar90": 0.21770334928229668,
+              "later_observed": 24,
+              "later_occupied": 1,
+              "later_unknown": 3,
+              "objective": 48.77033492822967
+            }
+          }
+        },
+        {
+          "start": "56,6",
+          "goal": "29,-42",
+          "status": "reachable",
+          "candidate_count": 7,
+          "baseline": {
+            "steps": 75,
+            "prior_score": 12.2877809902842,
+            "cvar90": 0.3183153235653236,
+            "later_observed": 38,
+            "later_occupied": 0,
+            "later_unknown": 37
+          },
+          "additive": {
+            "steps": 75,
+            "prior_score": 5.75874163008339,
+            "cvar90": 0.20075544794188863,
+            "later_observed": 21,
+            "later_occupied": 2,
+            "later_unknown": 54
+          },
+          "selected": {
+            "10": {
+              "steps": 75,
+              "prior_score": 7.722145529810215,
+              "cvar90": 0.19045307349655177,
+              "later_observed": 27,
+              "later_occupied": 1,
+              "later_unknown": 48,
+              "objective": 76.90453073496552
+            },
+            "40": {
+              "steps": 75,
+              "prior_score": 7.722145529810215,
+              "cvar90": 0.19045307349655177,
+              "later_observed": 27,
+              "later_occupied": 1,
+              "later_unknown": 48,
+              "objective": 82.61812293986208
+            },
+            "100": {
+              "steps": 77,
+              "prior_score": 6.172649748043085,
+              "cvar90": 0.16648782566484008,
+              "later_observed": 24,
+              "later_occupied": 1,
+              "later_unknown": 53,
+              "objective": 93.64878256648402
+            }
+          }
+        },
+        {
+          "start": "24,-30",
+          "goal": "7,-56",
+          "status": "reachable",
+          "candidate_count": 7,
+          "baseline": {
+            "steps": 43,
+            "prior_score": 5.334663823322994,
+            "cvar90": 0.25319696914381307,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 43
+          },
+          "additive": {
+            "steps": 43,
+            "prior_score": 3.658332143922402,
+            "cvar90": 0.20632523622556845,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 43
+          },
+          "selected": {
+            "10": {
+              "steps": 43,
+              "prior_score": 4.054032751257003,
+              "cvar90": 0.18266313653877955,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 43,
+              "objective": 44.8266313653878
+            },
+            "40": {
+              "steps": 43,
+              "prior_score": 4.054032751257003,
+              "cvar90": 0.18266313653877955,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 43,
+              "objective": 50.30652546155118
+            },
+            "100": {
+              "steps": 43,
+              "prior_score": 4.054032751257003,
+              "cvar90": 0.18266313653877955,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 43,
+              "objective": 61.26631365387796
+            }
+          }
+        },
+        {
+          "start": "33,-25",
+          "goal": "8,-9",
+          "status": "reachable",
+          "candidate_count": 9,
+          "baseline": {
+            "steps": 41,
+            "prior_score": 4.437948492930261,
+            "cvar90": 0.2837840758769162,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 41
+          },
+          "additive": {
+            "steps": 41,
+            "prior_score": 4.017312028199575,
+            "cvar90": 0.2792109051452088,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 41
+          },
+          "selected": {
+            "10": {
+              "steps": 41,
+              "prior_score": 4.830257189558403,
+              "cvar90": 0.23282430918150826,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 41,
+              "objective": 43.32824309181508
+            },
+            "40": {
+              "steps": 41,
+              "prior_score": 4.830257189558403,
+              "cvar90": 0.23282430918150826,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 41,
+              "objective": 50.31297236726033
+            },
+            "100": {
+              "steps": 41,
+              "prior_score": 4.830257189558403,
+              "cvar90": 0.23282430918150826,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 41,
+              "objective": 64.28243091815082
+            }
+          }
+        },
+        {
+          "start": "-7,-18",
+          "goal": "-2,-1",
+          "status": "reachable",
+          "candidate_count": 5,
+          "baseline": {
+            "steps": 22,
+            "prior_score": 2.5273998024029076,
+            "cvar90": 0.2812112351586036,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 22
+          },
+          "additive": {
+            "steps": 22,
+            "prior_score": 1.7197669292375517,
+            "cvar90": 0.1737409876944761,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 22
+          },
+          "selected": {
+            "10": {
+              "steps": 22,
+              "prior_score": 1.7197669292375517,
+              "cvar90": 0.1737409876944761,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 22,
+              "objective": 23.73740987694476
+            },
+            "40": {
+              "steps": 22,
+              "prior_score": 1.7197669292375517,
+              "cvar90": 0.1737409876944761,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 22,
+              "objective": 28.949639507779043
+            },
+            "100": {
+              "steps": 22,
+              "prior_score": 1.7197669292375517,
+              "cvar90": 0.1737409876944761,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 22,
+              "objective": 39.37409876944761
+            }
+          }
+        },
+        {
+          "start": "-11,-12",
+          "goal": "17,-12",
+          "status": "reachable",
+          "candidate_count": 9,
+          "baseline": {
+            "steps": 32,
+            "prior_score": 4.012344160340545,
+            "cvar90": 0.3220440792596108,
+            "later_observed": 2,
+            "later_occupied": 0,
+            "later_unknown": 30
+          },
+          "additive": {
+            "steps": 34,
+            "prior_score": 3.091963951100323,
+            "cvar90": 0.2188904413898379,
+            "later_observed": 2,
+            "later_occupied": 0,
+            "later_unknown": 32
+          },
+          "selected": {
+            "10": {
+              "steps": 32,
+              "prior_score": 4.1930061027552865,
+              "cvar90": 0.26304920472798377,
+              "later_observed": 2,
+              "later_occupied": 0,
+              "later_unknown": 30,
+              "objective": 34.63049204727984
+            },
+            "40": {
+              "steps": 32,
+              "prior_score": 4.1930061027552865,
+              "cvar90": 0.26304920472798377,
+              "later_observed": 2,
+              "later_occupied": 0,
+              "later_unknown": 30,
+              "objective": 42.52196818911935
+            },
+            "100": {
+              "steps": 34,
+              "prior_score": 3.091963951100323,
+              "cvar90": 0.2188904413898379,
+              "later_observed": 2,
+              "later_occupied": 0,
+              "later_unknown": 32,
+              "objective": 55.88904413898379
+            }
+          }
+        },
+        {
+          "start": "26,-29",
+          "goal": "24,-39",
+          "status": "reachable",
+          "candidate_count": 3,
+          "baseline": {
+            "steps": 12,
+            "prior_score": 0.7528767932958724,
+            "cvar90": 0.16928104575163402,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 12
+          },
+          "additive": {
+            "steps": 12,
+            "prior_score": 0.7014667516920484,
+            "cvar90": 0.16928104575163402,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 12
+          },
+          "selected": {
+            "10": {
+              "steps": 12,
+              "prior_score": 0.7528767932958724,
+              "cvar90": 0.16928104575163402,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 12,
+              "objective": 13.692810457516341
+            },
+            "40": {
+              "steps": 12,
+              "prior_score": 0.7528767932958724,
+              "cvar90": 0.16928104575163402,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 12,
+              "objective": 18.77124183006536
+            },
+            "100": {
+              "steps": 12,
+              "prior_score": 0.7528767932958724,
+              "cvar90": 0.16928104575163402,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 12,
+              "objective": 28.928104575163403
+            }
+          }
+        },
+        {
+          "start": "12,-18",
+          "goal": "32,-29",
+          "status": "reachable",
+          "candidate_count": 8,
+          "baseline": {
+            "steps": 33,
+            "prior_score": 5.333813038320349,
+            "cvar90": 0.2946253285203128,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 33
+          },
+          "additive": {
+            "steps": 37,
+            "prior_score": 2.480407605879651,
+            "cvar90": 0.22309102032604336,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 37
+          },
+          "selected": {
+            "10": {
+              "steps": 33,
+              "prior_score": 4.426137789093933,
+              "cvar90": 0.28553330861451,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 33,
+              "objective": 35.8553330861451
+            },
+            "40": {
+              "steps": 33,
+              "prior_score": 4.426137789093933,
+              "cvar90": 0.28553330861451,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 33,
+              "objective": 44.4213323445804
+            },
+            "100": {
+              "steps": 39,
+              "prior_score": 2.8963126747999657,
+              "cvar90": 0.20167773447579537,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 39,
+              "objective": 59.167773447579535
+            }
+          }
+        },
+        {
+          "start": "34,-5",
+          "goal": "-1,-4",
+          "status": "reachable",
+          "candidate_count": 9,
+          "baseline": {
+            "steps": 38,
+            "prior_score": 5.086187151701439,
+            "cvar90": 0.2796130549357958,
+            "later_observed": 26,
+            "later_occupied": 4,
+            "later_unknown": 12
+          },
+          "additive": {
+            "steps": 42,
+            "prior_score": 3.7041989368419617,
+            "cvar90": 0.2228659022137283,
+            "later_observed": 31,
+            "later_occupied": 0,
+            "later_unknown": 11
+          },
+          "selected": {
+            "10": {
+              "steps": 38,
+              "prior_score": 4.434379851472159,
+              "cvar90": 0.20211107391945643,
+              "later_observed": 27,
+              "later_occupied": 2,
+              "later_unknown": 11,
+              "objective": 40.02111073919456
+            },
+            "40": {
+              "steps": 38,
+              "prior_score": 4.434379851472159,
+              "cvar90": 0.20211107391945643,
+              "later_observed": 27,
+              "later_occupied": 2,
+              "later_unknown": 11,
+              "objective": 46.08444295677826
+            },
+            "100": {
+              "steps": 38,
+              "prior_score": 4.434379851472159,
+              "cvar90": 0.20211107391945643,
+              "later_observed": 27,
+              "later_occupied": 2,
+              "later_unknown": 11,
+              "objective": 58.211107391945646
+            }
+          }
+        },
+        {
+          "start": "-2,-5",
+          "goal": "17,-11",
+          "status": "reachable",
+          "candidate_count": 8,
+          "baseline": {
+            "steps": 27,
+            "prior_score": 4.465802623592875,
+            "cvar90": 0.3197764894071324,
+            "later_observed": 1,
+            "later_occupied": 0,
+            "later_unknown": 26
+          },
+          "additive": {
+            "steps": 27,
+            "prior_score": 3.319754090760956,
+            "cvar90": 0.2987792016031219,
+            "later_observed": 1,
+            "later_occupied": 0,
+            "later_unknown": 26
+          },
+          "selected": {
+            "10": {
+              "steps": 27,
+              "prior_score": 3.319754090760956,
+              "cvar90": 0.2987792016031219,
+              "later_observed": 1,
+              "later_occupied": 0,
+              "later_unknown": 26,
+              "objective": 29.987792016031218
+            },
+            "40": {
+              "steps": 27,
+              "prior_score": 3.319754090760956,
+              "cvar90": 0.2987792016031219,
+              "later_observed": 1,
+              "later_occupied": 0,
+              "later_unknown": 26,
+              "objective": 38.95116806412487
+            },
+            "100": {
+              "steps": 35,
+              "prior_score": 3.005703181037224,
+              "cvar90": 0.17996783623190227,
+              "later_observed": 2,
+              "later_occupied": 0,
+              "later_unknown": 33,
+              "objective": 52.996783623190225
+            }
+          }
+        },
+        {
+          "start": "31,-46",
+          "goal": "21,-37",
+          "status": "reachable",
+          "candidate_count": 5,
+          "baseline": {
+            "steps": 19,
+            "prior_score": 3.1994065948928325,
+            "cvar90": 0.32837528604118993,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 19
+          },
+          "additive": {
+            "steps": 19,
+            "prior_score": 1.4726286679074978,
+            "cvar90": 0.20488721804511278,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 19
+          },
+          "selected": {
+            "10": {
+              "steps": 19,
+              "prior_score": 1.4726286679074978,
+              "cvar90": 0.20488721804511278,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 19,
+              "objective": 21.048872180451127
+            },
+            "40": {
+              "steps": 19,
+              "prior_score": 1.4726286679074978,
+              "cvar90": 0.20488721804511278,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 19,
+              "objective": 27.195488721804512
+            },
+            "100": {
+              "steps": 19,
+              "prior_score": 1.4726286679074978,
+              "cvar90": 0.20488721804511278,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 19,
+              "objective": 39.48872180451128
+            }
+          }
+        },
+        {
+          "start": "-9,0",
+          "goal": "4,-45",
+          "status": "reachable",
+          "candidate_count": 7,
+          "baseline": {
+            "steps": 58,
+            "prior_score": 7.291719060755561,
+            "cvar90": 0.28450849463316685,
+            "later_observed": 3,
+            "later_occupied": 1,
+            "later_unknown": 55
+          },
+          "additive": {
+            "steps": 58,
+            "prior_score": 3.864488389531586,
+            "cvar90": 0.18417751607406782,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 58
+          },
+          "selected": {
+            "10": {
+              "steps": 58,
+              "prior_score": 4.1785904100622115,
+              "cvar90": 0.17878192084181196,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 58,
+              "objective": 59.78781920841812
+            },
+            "40": {
+              "steps": 58,
+              "prior_score": 4.1785904100622115,
+              "cvar90": 0.17878192084181196,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 58,
+              "objective": 65.15127683367248
+            },
+            "100": {
+              "steps": 58,
+              "prior_score": 4.1785904100622115,
+              "cvar90": 0.17878192084181196,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 58,
+              "objective": 75.8781920841812
+            }
+          }
+        },
+        {
+          "start": "-24,-26",
+          "goal": "28,-3",
+          "status": "reachable",
+          "candidate_count": 10,
+          "baseline": {
+            "steps": 75,
+            "prior_score": 10.644280424720014,
+            "cvar90": 0.29565375424395124,
+            "later_observed": 15,
+            "later_occupied": 3,
+            "later_unknown": 60
+          },
+          "additive": {
+            "steps": 79,
+            "prior_score": 5.495668915699838,
+            "cvar90": 0.18126101527802624,
+            "later_observed": 24,
+            "later_occupied": 0,
+            "later_unknown": 55
+          },
+          "selected": {
+            "10": {
+              "steps": 75,
+              "prior_score": 6.1965126997153295,
+              "cvar90": 0.199500840290314,
+              "later_observed": 20,
+              "later_occupied": 1,
+              "later_unknown": 55,
+              "objective": 76.99500840290314
+            },
+            "40": {
+              "steps": 75,
+              "prior_score": 6.1965126997153295,
+              "cvar90": 0.199500840290314,
+              "later_observed": 20,
+              "later_occupied": 1,
+              "later_unknown": 55,
+              "objective": 82.98003361161255
+            },
+            "100": {
+              "steps": 75,
+              "prior_score": 6.1965126997153295,
+              "cvar90": 0.199500840290314,
+              "later_observed": 20,
+              "later_occupied": 1,
+              "later_unknown": 55,
+              "objective": 94.9500840290314
+            }
+          }
+        },
+        {
+          "start": "29,-12",
+          "goal": "28,-37",
+          "status": "reachable",
+          "candidate_count": 11,
+          "baseline": {
+            "steps": 34,
+            "prior_score": 5.679118464162135,
+            "cvar90": 0.29398126805581165,
+            "later_observed": 5,
+            "later_occupied": 0,
+            "later_unknown": 29
+          },
+          "additive": {
+            "steps": 36,
+            "prior_score": 3.5041858485608786,
+            "cvar90": 0.25148467432950194,
+            "later_observed": 2,
+            "later_occupied": 0,
+            "later_unknown": 34
+          },
+          "selected": {
+            "10": {
+              "steps": 34,
+              "prior_score": 4.056056561858112,
+              "cvar90": 0.28739032091276606,
+              "later_observed": 5,
+              "later_occupied": 0,
+              "later_unknown": 29,
+              "objective": 36.87390320912766
+            },
+            "40": {
+              "steps": 34,
+              "prior_score": 4.056056561858112,
+              "cvar90": 0.28739032091276606,
+              "later_observed": 5,
+              "later_occupied": 0,
+              "later_unknown": 29,
+              "objective": 45.495612836510645
+            },
+            "100": {
+              "steps": 40,
+              "prior_score": 4.221298401338008,
+              "cvar90": 0.1985493925831202,
+              "later_observed": 5,
+              "later_occupied": 0,
+              "later_unknown": 35,
+              "objective": 59.85493925831202
+            }
+          }
+        },
+        {
+          "start": "22,-32",
+          "goal": "29,-4",
+          "status": "reachable",
+          "candidate_count": 8,
+          "baseline": {
+            "steps": 37,
+            "prior_score": 5.320468453365768,
+            "cvar90": 0.3077263120878835,
+            "later_observed": 12,
+            "later_occupied": 0,
+            "later_unknown": 25
+          },
+          "additive": {
+            "steps": 39,
+            "prior_score": 3.228095817663157,
+            "cvar90": 0.21114080295221738,
+            "later_observed": 12,
+            "later_occupied": 0,
+            "later_unknown": 27
+          },
+          "selected": {
+            "10": {
+              "steps": 37,
+              "prior_score": 3.867821661401188,
+              "cvar90": 0.2452003727865797,
+              "later_observed": 11,
+              "later_occupied": 0,
+              "later_unknown": 26,
+              "objective": 39.452003727865794
+            },
+            "40": {
+              "steps": 37,
+              "prior_score": 3.867821661401188,
+              "cvar90": 0.2452003727865797,
+              "later_observed": 11,
+              "later_occupied": 0,
+              "later_unknown": 26,
+              "objective": 46.80801491146319
+            },
+            "100": {
+              "steps": 39,
+              "prior_score": 3.228095817663157,
+              "cvar90": 0.21114080295221738,
+              "later_observed": 12,
+              "later_occupied": 0,
+              "later_unknown": 27,
+              "objective": 60.11408029522174
+            }
+          }
+        },
+        {
+          "start": "44,-10",
+          "goal": "-22,-23",
+          "status": "reachable",
+          "candidate_count": 11,
+          "baseline": {
+            "steps": 79,
+            "prior_score": 11.4974645730221,
+            "cvar90": 0.30872845056404163,
+            "later_observed": 15,
+            "later_occupied": 1,
+            "later_unknown": 64
+          },
+          "additive": {
+            "steps": 81,
+            "prior_score": 8.167118927142063,
+            "cvar90": 0.2756526601892071,
+            "later_observed": 9,
+            "later_occupied": 1,
+            "later_unknown": 72
+          },
+          "selected": {
+            "10": {
+              "steps": 79,
+              "prior_score": 9.388347950733944,
+              "cvar90": 0.2836943332378783,
+              "later_observed": 9,
+              "later_occupied": 1,
+              "later_unknown": 70,
+              "objective": 81.83694333237878
+            },
+            "40": {
+              "steps": 79,
+              "prior_score": 9.388347950733944,
+              "cvar90": 0.2836943332378783,
+              "later_observed": 9,
+              "later_occupied": 1,
+              "later_unknown": 70,
+              "objective": 90.34777332951514
+            },
+            "100": {
+              "steps": 81,
+              "prior_score": 9.651377387490708,
+              "cvar90": 0.2585482969041456,
+              "later_observed": 11,
+              "later_occupied": 1,
+              "later_unknown": 70,
+              "objective": 106.85482969041456
+            }
+          }
+        },
+        {
+          "start": "32,-29",
+          "goal": "51,-20",
+          "status": "reachable",
+          "candidate_count": 5,
+          "baseline": {
+            "steps": 28,
+            "prior_score": 4.777535322597109,
+            "cvar90": 0.3209216589861751,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 28
+          },
+          "additive": {
+            "steps": 28,
+            "prior_score": 1.9310525285930322,
+            "cvar90": 0.1413866930171278,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 28
+          },
+          "selected": {
+            "10": {
+              "steps": 28,
+              "prior_score": 1.9310525285930322,
+              "cvar90": 0.1413866930171278,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 28,
+              "objective": 29.413866930171277
+            },
+            "40": {
+              "steps": 28,
+              "prior_score": 1.9310525285930322,
+              "cvar90": 0.1413866930171278,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 28,
+              "objective": 33.65546772068511
+            },
+            "100": {
+              "steps": 28,
+              "prior_score": 1.9310525285930322,
+              "cvar90": 0.1413866930171278,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 28,
+              "objective": 42.13866930171278
+            }
+          }
+        },
+        {
+          "start": "37,9",
+          "goal": "29,-12",
+          "status": "reachable",
+          "candidate_count": 5,
+          "baseline": {
+            "steps": 29,
+            "prior_score": 3.366061184000181,
+            "cvar90": 0.30199781061850023,
+            "later_observed": 26,
+            "later_occupied": 0,
+            "later_unknown": 3
+          },
+          "additive": {
+            "steps": 29,
+            "prior_score": 2.7788916254355605,
+            "cvar90": 0.29602964085722705,
+            "later_observed": 22,
+            "later_occupied": 0,
+            "later_unknown": 7
+          },
+          "selected": {
+            "10": {
+              "steps": 29,
+              "prior_score": 3.7058371261022782,
+              "cvar90": 0.2608311229000884,
+              "later_observed": 27,
+              "later_occupied": 0,
+              "later_unknown": 2,
+              "objective": 31.608311229000883
+            },
+            "40": {
+              "steps": 29,
+              "prior_score": 3.7058371261022782,
+              "cvar90": 0.2608311229000884,
+              "later_observed": 27,
+              "later_occupied": 0,
+              "later_unknown": 2,
+              "objective": 39.43324491600354
+            },
+            "100": {
+              "steps": 29,
+              "prior_score": 3.7058371261022782,
+              "cvar90": 0.2608311229000884,
+              "later_observed": 27,
+              "later_occupied": 0,
+              "later_unknown": 2,
+              "objective": 55.08311229000884
+            }
+          }
+        },
+        {
+          "start": "3,0",
+          "goal": "4,-45",
+          "status": "reachable",
+          "candidate_count": 8,
+          "baseline": {
+            "steps": 48,
+            "prior_score": 6.119529070749348,
+            "cvar90": 0.2979364725688255,
+            "later_observed": 3,
+            "later_occupied": 1,
+            "later_unknown": 45
+          },
+          "additive": {
+            "steps": 52,
+            "prior_score": 4.304583786142674,
+            "cvar90": 0.22916540443900227,
+            "later_observed": 3,
+            "later_occupied": 1,
+            "later_unknown": 49
+          },
+          "selected": {
+            "10": {
+              "steps": 48,
+              "prior_score": 4.9829858473679725,
+              "cvar90": 0.27094032057267353,
+              "later_observed": 2,
+              "later_occupied": 0,
+              "later_unknown": 46,
+              "objective": 50.70940320572674
+            },
+            "40": {
+              "steps": 50,
+              "prior_score": 5.600634946216119,
+              "cvar90": 0.21979797979797983,
+              "later_observed": 2,
+              "later_occupied": 1,
+              "later_unknown": 48,
+              "objective": 58.79191919191919
+            },
+            "100": {
+              "steps": 50,
+              "prior_score": 5.600634946216119,
+              "cvar90": 0.21979797979797983,
+              "later_observed": 2,
+              "later_occupied": 1,
+              "later_unknown": 48,
+              "objective": 71.97979797979798
+            }
+          }
+        },
+        {
+          "start": "12,-18",
+          "goal": "47,-12",
+          "status": "reachable",
+          "candidate_count": 8,
+          "baseline": {
+            "steps": 45,
+            "prior_score": 5.535971348254042,
+            "cvar90": 0.2856463182550139,
+            "later_observed": 4,
+            "later_occupied": 1,
+            "later_unknown": 41
+          },
+          "additive": {
+            "steps": 51,
+            "prior_score": 4.132688665505472,
+            "cvar90": 0.2034911404414243,
+            "later_observed": 2,
+            "later_occupied": 1,
+            "later_unknown": 49
+          },
+          "selected": {
+            "10": {
+              "steps": 45,
+              "prior_score": 6.157258717851604,
+              "cvar90": 0.2580191145408537,
+              "later_observed": 5,
+              "later_occupied": 1,
+              "later_unknown": 40,
+              "objective": 47.580191145408534
+            },
+            "40": {
+              "steps": 45,
+              "prior_score": 6.157258717851604,
+              "cvar90": 0.2580191145408537,
+              "later_observed": 5,
+              "later_occupied": 1,
+              "later_unknown": 40,
+              "objective": 55.32076458163415
+            },
+            "100": {
+              "steps": 47,
+              "prior_score": 5.328365811373066,
+              "cvar90": 0.22011839396019217,
+              "later_observed": 9,
+              "later_occupied": 0,
+              "later_unknown": 38,
+              "objective": 69.01183939601921
+            }
+          }
+        },
+        {
+          "start": "-1,-9",
+          "goal": "-6,-40",
+          "status": "reachable",
+          "candidate_count": 5,
+          "baseline": {
+            "steps": 36,
+            "prior_score": 3.5368945981404774,
+            "cvar90": 0.24071439860913546,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 36
+          },
+          "additive": {
+            "steps": 36,
+            "prior_score": 2.6157762791749413,
+            "cvar90": 0.20192513942513945,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 36
+          },
+          "selected": {
+            "10": {
+              "steps": 36,
+              "prior_score": 3.3404184235394854,
+              "cvar90": 0.1943423202614379,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 36,
+              "objective": 37.943423202614376
+            },
+            "40": {
+              "steps": 38,
+              "prior_score": 2.691723314285104,
+              "cvar90": 0.13818329607803292,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 38,
+              "objective": 43.52733184312132
+            },
+            "100": {
+              "steps": 38,
+              "prior_score": 2.691723314285104,
+              "cvar90": 0.13818329607803292,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 38,
+              "objective": 51.81832960780329
+            }
+          }
+        },
+        {
+          "start": "45,-9",
+          "goal": "15,-2",
+          "status": "reachable",
+          "candidate_count": 8,
+          "baseline": {
+            "steps": 37,
+            "prior_score": 5.675493052545481,
+            "cvar90": 0.2955819068113651,
+            "later_observed": 31,
+            "later_occupied": 1,
+            "later_unknown": 6
+          },
+          "additive": {
+            "steps": 37,
+            "prior_score": 4.22949113151158,
+            "cvar90": 0.24898074898074904,
+            "later_observed": 29,
+            "later_occupied": 0,
+            "later_unknown": 8
+          },
+          "selected": {
+            "10": {
+              "steps": 37,
+              "prior_score": 4.9606453236813595,
+              "cvar90": 0.2330894804579015,
+              "later_observed": 30,
+              "later_occupied": 1,
+              "later_unknown": 7,
+              "objective": 39.33089480457902
+            },
+            "40": {
+              "steps": 37,
+              "prior_score": 4.9606453236813595,
+              "cvar90": 0.2330894804579015,
+              "later_observed": 30,
+              "later_occupied": 1,
+              "later_unknown": 7,
+              "objective": 46.32357921831606
+            },
+            "100": {
+              "steps": 37,
+              "prior_score": 4.9606453236813595,
+              "cvar90": 0.2330894804579015,
+              "later_observed": 30,
+              "later_occupied": 1,
+              "later_unknown": 7,
+              "objective": 60.308948045790146
+            }
+          }
+        },
+        {
+          "start": "2,-9",
+          "goal": "-3,5",
+          "status": "reachable",
+          "candidate_count": 4,
+          "baseline": {
+            "steps": 19,
+            "prior_score": 2.487639288274635,
+            "cvar90": 0.278393351800554,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 19
+          },
+          "additive": {
+            "steps": 19,
+            "prior_score": 1.9304840382999837,
+            "cvar90": 0.2609418282548477,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 19
+          },
+          "selected": {
+            "10": {
+              "steps": 19,
+              "prior_score": 2.1792922228537255,
+              "cvar90": 0.20994794679005205,
+              "later_observed": 5,
+              "later_occupied": 5,
+              "later_unknown": 14,
+              "objective": 21.099479467900522
+            },
+            "40": {
+              "steps": 19,
+              "prior_score": 2.1792922228537255,
+              "cvar90": 0.20994794679005205,
+              "later_observed": 5,
+              "later_occupied": 5,
+              "later_unknown": 14,
+              "objective": 27.397917871602083
+            },
+            "100": {
+              "steps": 23,
+              "prior_score": 2.0667485319413874,
+              "cvar90": 0.16977257628324288,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 23,
+              "objective": 39.97725762832429
+            }
+          }
+        },
+        {
+          "start": "-1,-9",
+          "goal": "16,-16",
+          "status": "reachable",
+          "candidate_count": 6,
+          "baseline": {
+            "steps": 24,
+            "prior_score": 3.382221258530798,
+            "cvar90": 0.2722582276153705,
+            "later_observed": 1,
+            "later_occupied": 0,
+            "later_unknown": 23
+          },
+          "additive": {
+            "steps": 24,
+            "prior_score": 1.8495120654106472,
+            "cvar90": 0.19372040024213938,
+            "later_observed": 2,
+            "later_occupied": 0,
+            "later_unknown": 22
+          },
+          "selected": {
+            "10": {
+              "steps": 24,
+              "prior_score": 1.8816096828410427,
+              "cvar90": 0.1812920214083005,
+              "later_observed": 2,
+              "later_occupied": 0,
+              "later_unknown": 22,
+              "objective": 25.812920214083004
+            },
+            "40": {
+              "steps": 24,
+              "prior_score": 1.8816096828410427,
+              "cvar90": 0.1812920214083005,
+              "later_observed": 2,
+              "later_occupied": 0,
+              "later_unknown": 22,
+              "objective": 31.25168085633202
+            },
+            "100": {
+              "steps": 24,
+              "prior_score": 1.8816096828410427,
+              "cvar90": 0.1812920214083005,
+              "later_observed": 2,
+              "later_occupied": 0,
+              "later_unknown": 22,
+              "objective": 42.129202140830046
+            }
+          }
+        },
+        {
+          "start": "45,11",
+          "goal": "-9,0",
+          "status": "reachable",
+          "candidate_count": 6,
+          "baseline": {
+            "steps": 65,
+            "prior_score": 6.347081607775965,
+            "cvar90": 0.23468304064981874,
+            "later_observed": 39,
+            "later_occupied": 2,
+            "later_unknown": 26
+          },
+          "additive": {
+            "steps": 65,
+            "prior_score": 3.940127260385532,
+            "cvar90": 0.1541299304637198,
+            "later_observed": 46,
+            "later_occupied": 2,
+            "later_unknown": 19
+          },
+          "selected": {
+            "10": {
+              "steps": 65,
+              "prior_score": 3.940127260385532,
+              "cvar90": 0.1541299304637198,
+              "later_observed": 46,
+              "later_occupied": 2,
+              "later_unknown": 19,
+              "objective": 66.54129930463719
+            },
+            "40": {
+              "steps": 65,
+              "prior_score": 3.940127260385532,
+              "cvar90": 0.1541299304637198,
+              "later_observed": 46,
+              "later_occupied": 2,
+              "later_unknown": 19,
+              "objective": 71.1651972185488
+            },
+            "100": {
+              "steps": 67,
+              "prior_score": 4.1954040899018334,
+              "cvar90": 0.13251078954910037,
+              "later_observed": 47,
+              "later_occupied": 1,
+              "later_unknown": 20,
+              "objective": 80.25107895491004
+            }
+          }
+        },
+        {
+          "start": "10,-53",
+          "goal": "40,-12",
+          "status": "reachable",
+          "candidate_count": 7,
+          "baseline": {
+            "steps": 71,
+            "prior_score": 8.769097206861737,
+            "cvar90": 0.28485397510239163,
+            "later_observed": 2,
+            "later_occupied": 0,
+            "later_unknown": 69
+          },
+          "additive": {
+            "steps": 71,
+            "prior_score": 5.786131405479774,
+            "cvar90": 0.21596443741815974,
+            "later_observed": 5,
+            "later_occupied": 0,
+            "later_unknown": 66
+          },
+          "selected": {
+            "10": {
+              "steps": 71,
+              "prior_score": 6.736515820909405,
+              "cvar90": 0.18224609663684013,
+              "later_observed": 4,
+              "later_occupied": 0,
+              "later_unknown": 67,
+              "objective": 72.8224609663684
+            },
+            "40": {
+              "steps": 71,
+              "prior_score": 6.736515820909405,
+              "cvar90": 0.18224609663684013,
+              "later_observed": 4,
+              "later_occupied": 0,
+              "later_unknown": 67,
+              "objective": 78.2898438654736
+            },
+            "100": {
+              "steps": 71,
+              "prior_score": 6.736515820909405,
+              "cvar90": 0.18224609663684013,
+              "later_observed": 4,
+              "later_occupied": 0,
+              "later_unknown": 67,
+              "objective": 89.22460966368402
+            }
+          }
+        },
+        {
+          "start": "-22,-23",
+          "goal": "31,-46",
+          "status": "reachable",
+          "candidate_count": 9,
+          "baseline": {
+            "steps": 80,
+            "prior_score": 10.32605273685273,
+            "cvar90": 0.27667316689416793,
+            "later_observed": 1,
+            "later_occupied": 0,
+            "later_unknown": 79
+          },
+          "additive": {
+            "steps": 80,
+            "prior_score": 6.418778613497871,
+            "cvar90": 0.26118823939018876,
+            "later_observed": 1,
+            "later_occupied": 0,
+            "later_unknown": 79
+          },
+          "selected": {
+            "10": {
+              "steps": 80,
+              "prior_score": 8.241482817293717,
+              "cvar90": 0.2364670868347339,
+              "later_observed": 1,
+              "later_occupied": 0,
+              "later_unknown": 79,
+              "objective": 82.36467086834733
+            },
+            "40": {
+              "steps": 80,
+              "prior_score": 8.241482817293717,
+              "cvar90": 0.2364670868347339,
+              "later_observed": 1,
+              "later_occupied": 0,
+              "later_unknown": 79,
+              "objective": 89.45868347338936
+            },
+            "100": {
+              "steps": 80,
+              "prior_score": 8.241482817293717,
+              "cvar90": 0.2364670868347339,
+              "later_observed": 1,
+              "later_occupied": 0,
+              "later_unknown": 79,
+              "objective": 103.64670868347339
+            }
+          }
+        },
+        {
+          "start": "30,-33",
+          "goal": "2,0",
+          "status": "reachable",
+          "candidate_count": 7,
+          "baseline": {
+            "steps": 61,
+            "prior_score": 6.504632179298915,
+            "cvar90": 0.25369815013016556,
+            "later_observed": 3,
+            "later_occupied": 1,
+            "later_unknown": 58
+          },
+          "additive": {
+            "steps": 61,
+            "prior_score": 3.8992449842228005,
+            "cvar90": 0.22069074579767198,
+            "later_observed": 4,
+            "later_occupied": 2,
+            "later_unknown": 57
+          },
+          "selected": {
+            "10": {
+              "steps": 61,
+              "prior_score": 7.179472050848707,
+              "cvar90": 0.20775255690584912,
+              "later_observed": 7,
+              "later_occupied": 6,
+              "later_unknown": 54,
+              "objective": 63.077525569058494
+            },
+            "40": {
+              "steps": 61,
+              "prior_score": 7.179472050848707,
+              "cvar90": 0.20775255690584912,
+              "later_observed": 7,
+              "later_occupied": 6,
+              "later_unknown": 54,
+              "objective": 69.31010227623396
+            },
+            "100": {
+              "steps": 61,
+              "prior_score": 7.179472050848707,
+              "cvar90": 0.20775255690584912,
+              "later_observed": 7,
+              "later_occupied": 6,
+              "later_unknown": 54,
+              "objective": 81.77525569058491
+            }
+          }
+        },
+        {
+          "start": "33,-50",
+          "goal": "45,-9",
+          "status": "reachable",
+          "candidate_count": 8,
+          "baseline": {
+            "steps": 53,
+            "prior_score": 6.128856441476036,
+            "cvar90": 0.27314497008067845,
+            "later_observed": 8,
+            "later_occupied": 0,
+            "later_unknown": 45
+          },
+          "additive": {
+            "steps": 53,
+            "prior_score": 5.023397383478408,
+            "cvar90": 0.26100296293594843,
+            "later_observed": 8,
+            "later_occupied": 0,
+            "later_unknown": 45
+          },
+          "selected": {
+            "10": {
+              "steps": 53,
+              "prior_score": 5.898892892898338,
+              "cvar90": 0.2230842861253516,
+              "later_observed": 10,
+              "later_occupied": 1,
+              "later_unknown": 43,
+              "objective": 55.230842861253514
+            },
+            "40": {
+              "steps": 53,
+              "prior_score": 5.898892892898338,
+              "cvar90": 0.2230842861253516,
+              "later_observed": 10,
+              "later_occupied": 1,
+              "later_unknown": 43,
+              "objective": 61.92337144501406
+            },
+            "100": {
+              "steps": 53,
+              "prior_score": 5.898892892898338,
+              "cvar90": 0.2230842861253516,
+              "later_observed": 10,
+              "later_occupied": 1,
+              "later_unknown": 43,
+              "objective": 75.30842861253515
+            }
+          }
+        }
+      ]
+    },
+    {
+      "site": "MIT CSAIL",
+      "path": "DataSet/csail.json",
+      "sha": "70e4652a40b1f28e9f2f221b98655bdeafefc587",
+      "scans": 406,
+      "attempts": 40,
+      "reachable": 35,
+      "unique_candidates": 270,
+      "baseline_checks": 350,
+      "summary": {
+        "10": {
+          "steps": 206.74285714285713,
+          "prior_score": 23.59113293790098,
+          "cvar90": 0.18468332539360613,
+          "later_observed": 71.37142857142857,
+          "later_occupied": 3.4,
+          "later_unknown": 135.37142857142857,
+          "total_later_occupied": 119,
+          "total_later_observed": 2498
+        },
+        "40": {
+          "steps": 206.74285714285713,
+          "prior_score": 23.59113293790098,
+          "cvar90": 0.18468332539360613,
+          "later_observed": 71.37142857142857,
+          "later_occupied": 3.4,
+          "later_unknown": 135.37142857142857,
+          "total_later_occupied": 119,
+          "total_later_observed": 2498
+        },
+        "100": {
+          "steps": 206.9142857142857,
+          "prior_score": 23.56636471617234,
+          "cvar90": 0.18176008984053021,
+          "later_observed": 71.42857142857143,
+          "later_occupied": 3.3714285714285714,
+          "later_unknown": 135.4857142857143,
+          "total_later_occupied": 118,
+          "total_later_observed": 2500
+        },
+        "baseline": {
+          "steps": 206.74285714285713,
+          "prior_score": 32.51310297398318,
+          "cvar90": 0.3057598858515202,
+          "later_observed": 66.31428571428572,
+          "later_occupied": 1.5142857142857142,
+          "later_unknown": 140.42857142857142,
+          "total_later_occupied": 53,
+          "total_later_observed": 2321
+        },
+        "additive": {
+          "steps": 207.0857142857143,
+          "prior_score": 23.423308442748972,
+          "cvar90": 0.18268673138880023,
+          "later_observed": 71.25714285714285,
+          "later_occupied": 3.342857142857143,
+          "later_unknown": 135.82857142857142,
+          "total_later_occupied": 117,
+          "total_later_observed": 2494
+        }
+      },
+      "trials": [
+        {
+          "start": "-45,22",
+          "goal": "-50,-53",
+          "status": "reachable",
+          "candidate_count": 6,
+          "baseline": {
+            "steps": 124,
+            "prior_score": 18.45059523809522,
+            "cvar90": 0.2970430107526882,
+            "later_observed": 85,
+            "later_occupied": 5,
+            "later_unknown": 39
+          },
+          "additive": {
+            "steps": 124,
+            "prior_score": 14.441865079365051,
+            "cvar90": 0.1576100870455709,
+            "later_observed": 82,
+            "later_occupied": 5,
+            "later_unknown": 42
+          },
+          "selected": {
+            "10": {
+              "steps": 124,
+              "prior_score": 14.441865079365051,
+              "cvar90": 0.1576100870455709,
+              "later_observed": 82,
+              "later_occupied": 5,
+              "later_unknown": 42,
+              "objective": 125.5761008704557
+            },
+            "40": {
+              "steps": 124,
+              "prior_score": 14.441865079365051,
+              "cvar90": 0.1576100870455709,
+              "later_observed": 82,
+              "later_occupied": 5,
+              "later_unknown": 42,
+              "objective": 130.30440348182285
+            },
+            "100": {
+              "steps": 124,
+              "prior_score": 14.441865079365051,
+              "cvar90": 0.1576100870455709,
+              "later_observed": 82,
+              "later_occupied": 5,
+              "later_unknown": 42,
+              "objective": 139.7610087045571
+            }
+          }
+        },
+        {
+          "start": "25,-50",
+          "goal": "62,-77",
+          "status": "reachable",
+          "candidate_count": 7,
+          "baseline": {
+            "steps": 64,
+            "prior_score": 9.903290844002916,
+            "cvar90": 0.3114697802197802,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 64
+          },
+          "additive": {
+            "steps": 64,
+            "prior_score": 6.242202688951917,
+            "cvar90": 0.19106934731934733,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 64
+          },
+          "selected": {
+            "10": {
+              "steps": 64,
+              "prior_score": 6.454809895986367,
+              "cvar90": 0.18205492424242423,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 64,
+              "objective": 65.82054924242425
+            },
+            "40": {
+              "steps": 64,
+              "prior_score": 6.454809895986367,
+              "cvar90": 0.18205492424242423,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 64,
+              "objective": 71.28219696969697
+            },
+            "100": {
+              "steps": 64,
+              "prior_score": 6.454809895986367,
+              "cvar90": 0.18205492424242423,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 64,
+              "objective": 82.20549242424242
+            }
+          }
+        },
+        {
+          "start": "-16,35",
+          "goal": "97,-72",
+          "status": "reachable",
+          "candidate_count": 11,
+          "baseline": {
+            "steps": 384,
+            "prior_score": 59.15609162079775,
+            "cvar90": 0.305876848845599,
+            "later_observed": 118,
+            "later_occupied": 5,
+            "later_unknown": 266
+          },
+          "additive": {
+            "steps": 388,
+            "prior_score": 44.011238026679415,
+            "cvar90": 0.18499273072120273,
+            "later_observed": 115,
+            "later_occupied": 5,
+            "later_unknown": 273
+          },
+          "selected": {
+            "10": {
+              "steps": 384,
+              "prior_score": 44.84321715865852,
+              "cvar90": 0.20107890092954447,
+              "later_observed": 115,
+              "later_occupied": 5,
+              "later_unknown": 269,
+              "objective": 386.0107890092954
+            },
+            "40": {
+              "steps": 384,
+              "prior_score": 44.84321715865852,
+              "cvar90": 0.20107890092954447,
+              "later_observed": 115,
+              "later_occupied": 5,
+              "later_unknown": 269,
+              "objective": 392.0431560371818
+            },
+            "100": {
+              "steps": 384,
+              "prior_score": 44.84321715865852,
+              "cvar90": 0.20107890092954447,
+              "later_observed": 115,
+              "later_occupied": 5,
+              "later_unknown": 269,
+              "objective": 404.10789009295445
+            }
+          }
+        },
+        {
+          "start": "-57,-41",
+          "goal": "-49,14",
+          "status": "reachable",
+          "candidate_count": 6,
+          "baseline": {
+            "steps": 93,
+            "prior_score": 15.78095238095238,
+            "cvar90": 0.31131592421914994,
+            "later_observed": 66,
+            "later_occupied": 0,
+            "later_unknown": 27
+          },
+          "additive": {
+            "steps": 93,
+            "prior_score": 11.093253968253958,
+            "cvar90": 0.165215907151391,
+            "later_observed": 79,
+            "later_occupied": 2,
+            "later_unknown": 14
+          },
+          "selected": {
+            "10": {
+              "steps": 93,
+              "prior_score": 11.093253968253958,
+              "cvar90": 0.165215907151391,
+              "later_observed": 79,
+              "later_occupied": 2,
+              "later_unknown": 14,
+              "objective": 94.6521590715139
+            },
+            "40": {
+              "steps": 93,
+              "prior_score": 11.093253968253958,
+              "cvar90": 0.165215907151391,
+              "later_observed": 79,
+              "later_occupied": 2,
+              "later_unknown": 14,
+              "objective": 99.60863628605564
+            },
+            "100": {
+              "steps": 93,
+              "prior_score": 11.093253968253958,
+              "cvar90": 0.165215907151391,
+              "later_observed": 79,
+              "later_occupied": 2,
+              "later_unknown": 14,
+              "objective": 109.5215907151391
+            }
+          }
+        },
+        {
+          "start": "25,-50",
+          "goal": "-5,44",
+          "status": "reachable",
+          "candidate_count": 8,
+          "baseline": {
+            "steps": 330,
+            "prior_score": 56.333660066284054,
+            "cvar90": 0.3250201595789831,
+            "later_observed": 99,
+            "later_occupied": 0,
+            "later_unknown": 231
+          },
+          "additive": {
+            "steps": 330,
+            "prior_score": 37.27679318016008,
+            "cvar90": 0.17938500398393456,
+            "later_observed": 115,
+            "later_occupied": 6,
+            "later_unknown": 215
+          },
+          "selected": {
+            "10": {
+              "steps": 330,
+              "prior_score": 37.27679318016008,
+              "cvar90": 0.17938500398393456,
+              "later_observed": 115,
+              "later_occupied": 6,
+              "later_unknown": 215,
+              "objective": 331.79385003983936
+            },
+            "40": {
+              "steps": 330,
+              "prior_score": 37.27679318016008,
+              "cvar90": 0.17938500398393456,
+              "later_observed": 115,
+              "later_occupied": 6,
+              "later_unknown": 215,
+              "objective": 337.17540015935737
+            },
+            "100": {
+              "steps": 330,
+              "prior_score": 37.27679318016008,
+              "cvar90": 0.17938500398393456,
+              "later_observed": 115,
+              "later_occupied": 6,
+              "later_unknown": 215,
+              "objective": 347.93850039839344
+            }
+          }
+        },
+        {
+          "start": "-74,49",
+          "goal": "-7,36",
+          "status": "reachable",
+          "candidate_count": 7,
+          "baseline": {
+            "steps": 110,
+            "prior_score": 16.68765388807957,
+            "cvar90": 0.30838964956612014,
+            "later_observed": 46,
+            "later_occupied": 2,
+            "later_unknown": 64
+          },
+          "additive": {
+            "steps": 110,
+            "prior_score": 11.439021595020032,
+            "cvar90": 0.20038621509209745,
+            "later_observed": 42,
+            "later_occupied": 0,
+            "later_unknown": 68
+          },
+          "selected": {
+            "10": {
+              "steps": 110,
+              "prior_score": 13.712905597154808,
+              "cvar90": 0.19533571004159242,
+              "later_observed": 48,
+              "later_occupied": 1,
+              "later_unknown": 62,
+              "objective": 111.95335710041593
+            },
+            "40": {
+              "steps": 110,
+              "prior_score": 13.712905597154808,
+              "cvar90": 0.19533571004159242,
+              "later_observed": 48,
+              "later_occupied": 1,
+              "later_unknown": 62,
+              "objective": 117.8134284016637
+            },
+            "100": {
+              "steps": 110,
+              "prior_score": 13.712905597154808,
+              "cvar90": 0.19533571004159242,
+              "later_observed": 48,
+              "later_occupied": 1,
+              "later_unknown": 62,
+              "objective": 129.53357100415923
+            }
+          }
+        },
+        {
+          "start": "-10,-78",
+          "goal": "-8,77",
+          "status": "reachable",
+          "candidate_count": 10,
+          "baseline": {
+            "steps": 301,
+            "prior_score": 47.180351605738714,
+            "cvar90": 0.3187065523883973,
+            "later_observed": 96,
+            "later_occupied": 0,
+            "later_unknown": 205
+          },
+          "additive": {
+            "steps": 301,
+            "prior_score": 34.3252817572864,
+            "cvar90": 0.1937458596235327,
+            "later_observed": 114,
+            "later_occupied": 6,
+            "later_unknown": 187
+          },
+          "selected": {
+            "10": {
+              "steps": 301,
+              "prior_score": 34.3252817572864,
+              "cvar90": 0.1937458596235327,
+              "later_observed": 114,
+              "later_occupied": 6,
+              "later_unknown": 187,
+              "objective": 302.93745859623533
+            },
+            "40": {
+              "steps": 301,
+              "prior_score": 34.3252817572864,
+              "cvar90": 0.1937458596235327,
+              "later_observed": 114,
+              "later_occupied": 6,
+              "later_unknown": 187,
+              "objective": 308.7498343849413
+            },
+            "100": {
+              "steps": 301,
+              "prior_score": 34.3252817572864,
+              "cvar90": 0.1937458596235327,
+              "later_observed": 114,
+              "later_occupied": 6,
+              "later_unknown": 187,
+              "objective": 320.37458596235325
+            }
+          }
+        },
+        {
+          "start": "-25,74",
+          "goal": "-10,-78",
+          "status": "blocked"
+        },
+        {
+          "start": "-25,71",
+          "goal": "8,-37",
+          "status": "blocked"
+        },
+        {
+          "start": "-5,44",
+          "goal": "31,-50",
+          "status": "reachable",
+          "candidate_count": 9,
+          "baseline": {
+            "steps": 336,
+            "prior_score": 51.171412797728756,
+            "cvar90": 0.30745940567369145,
+            "later_observed": 116,
+            "later_occupied": 5,
+            "later_unknown": 220
+          },
+          "additive": {
+            "steps": 336,
+            "prior_score": 37.72909796172192,
+            "cvar90": 0.17873272074952756,
+            "later_observed": 115,
+            "later_occupied": 6,
+            "later_unknown": 221
+          },
+          "selected": {
+            "10": {
+              "steps": 336,
+              "prior_score": 37.72909796172192,
+              "cvar90": 0.17873272074952756,
+              "later_observed": 115,
+              "later_occupied": 6,
+              "later_unknown": 221,
+              "objective": 337.78732720749525
+            },
+            "40": {
+              "steps": 336,
+              "prior_score": 37.72909796172192,
+              "cvar90": 0.17873272074952756,
+              "later_observed": 115,
+              "later_occupied": 6,
+              "later_unknown": 221,
+              "objective": 343.1493088299811
+            },
+            "100": {
+              "steps": 336,
+              "prior_score": 37.72909796172192,
+              "cvar90": 0.17873272074952756,
+              "later_observed": 115,
+              "later_occupied": 6,
+              "later_unknown": 221,
+              "objective": 353.87327207495275
+            }
+          }
+        },
+        {
+          "start": "79,-74",
+          "goal": "-46,34",
+          "status": "reachable",
+          "candidate_count": 9,
+          "baseline": {
+            "steps": 319,
+            "prior_score": 50.39046558017154,
+            "cvar90": 0.32213839237165814,
+            "later_observed": 67,
+            "later_occupied": 0,
+            "later_unknown": 252
+          },
+          "additive": {
+            "steps": 319,
+            "prior_score": 37.49991348520763,
+            "cvar90": 0.20546535286992618,
+            "later_observed": 83,
+            "later_occupied": 5,
+            "later_unknown": 236
+          },
+          "selected": {
+            "10": {
+              "steps": 319,
+              "prior_score": 37.49991348520763,
+              "cvar90": 0.20546535286992618,
+              "later_observed": 83,
+              "later_occupied": 5,
+              "later_unknown": 236,
+              "objective": 321.05465352869925
+            },
+            "40": {
+              "steps": 319,
+              "prior_score": 37.49991348520763,
+              "cvar90": 0.20546535286992618,
+              "later_observed": 83,
+              "later_occupied": 5,
+              "later_unknown": 236,
+              "objective": 327.21861411479705
+            },
+            "100": {
+              "steps": 319,
+              "prior_score": 37.49991348520763,
+              "cvar90": 0.20546535286992618,
+              "later_observed": 83,
+              "later_occupied": 5,
+              "later_unknown": 236,
+              "objective": 339.5465352869926
+            }
+          }
+        },
+        {
+          "start": "43,-68",
+          "goal": "-3,48",
+          "status": "reachable",
+          "candidate_count": 10,
+          "baseline": {
+            "steps": 338,
+            "prior_score": 53.082112529713285,
+            "cvar90": 0.3152141033928365,
+            "later_observed": 103,
+            "later_occupied": 0,
+            "later_unknown": 235
+          },
+          "additive": {
+            "steps": 338,
+            "prior_score": 38.69901270040593,
+            "cvar90": 0.18554682738462777,
+            "later_observed": 117,
+            "later_occupied": 5,
+            "later_unknown": 221
+          },
+          "selected": {
+            "10": {
+              "steps": 338,
+              "prior_score": 38.69901270040593,
+              "cvar90": 0.18554682738462777,
+              "later_observed": 117,
+              "later_occupied": 5,
+              "later_unknown": 221,
+              "objective": 339.85546827384627
+            },
+            "40": {
+              "steps": 338,
+              "prior_score": 38.69901270040593,
+              "cvar90": 0.18554682738462777,
+              "later_observed": 117,
+              "later_occupied": 5,
+              "later_unknown": 221,
+              "objective": 345.42187309538514
+            },
+            "100": {
+              "steps": 338,
+              "prior_score": 38.69901270040593,
+              "cvar90": 0.18554682738462777,
+              "later_observed": 117,
+              "later_occupied": 5,
+              "later_unknown": 221,
+              "objective": 356.55468273846276
+            }
+          }
+        },
+        {
+          "start": "-66,-31",
+          "goal": "56,-57",
+          "status": "reachable",
+          "candidate_count": 7,
+          "baseline": {
+            "steps": 208,
+            "prior_score": 32.1827996350055,
+            "cvar90": 0.30161024872563325,
+            "later_observed": 19,
+            "later_occupied": 1,
+            "later_unknown": 189
+          },
+          "additive": {
+            "steps": 208,
+            "prior_score": 22.943913357883925,
+            "cvar90": 0.17961960425195717,
+            "later_observed": 20,
+            "later_occupied": 2,
+            "later_unknown": 188
+          },
+          "selected": {
+            "10": {
+              "steps": 208,
+              "prior_score": 22.943913357883925,
+              "cvar90": 0.17961960425195717,
+              "later_observed": 20,
+              "later_occupied": 2,
+              "later_unknown": 188,
+              "objective": 209.79619604251957
+            },
+            "40": {
+              "steps": 208,
+              "prior_score": 22.943913357883925,
+              "cvar90": 0.17961960425195717,
+              "later_observed": 20,
+              "later_occupied": 2,
+              "later_unknown": 188,
+              "objective": 215.18478417007827
+            },
+            "100": {
+              "steps": 208,
+              "prior_score": 22.943913357883925,
+              "cvar90": 0.17961960425195717,
+              "later_observed": 20,
+              "later_occupied": 2,
+              "later_unknown": 188,
+              "objective": 225.9619604251957
+            }
+          }
+        },
+        {
+          "start": "36,-53",
+          "goal": "-21,37",
+          "status": "reachable",
+          "candidate_count": 8,
+          "baseline": {
+            "steps": 337,
+            "prior_score": 57.14967878698542,
+            "cvar90": 0.32015892410376623,
+            "later_observed": 107,
+            "later_occupied": 0,
+            "later_unknown": 230
+          },
+          "additive": {
+            "steps": 337,
+            "prior_score": 38.465166592952976,
+            "cvar90": 0.18372131834341654,
+            "later_observed": 123,
+            "later_occupied": 5,
+            "later_unknown": 214
+          },
+          "selected": {
+            "10": {
+              "steps": 337,
+              "prior_score": 38.465166592952976,
+              "cvar90": 0.18372131834341654,
+              "later_observed": 123,
+              "later_occupied": 5,
+              "later_unknown": 214,
+              "objective": 338.8372131834342
+            },
+            "40": {
+              "steps": 337,
+              "prior_score": 38.465166592952976,
+              "cvar90": 0.18372131834341654,
+              "later_observed": 123,
+              "later_occupied": 5,
+              "later_unknown": 214,
+              "objective": 344.34885273373663
+            },
+            "100": {
+              "steps": 337,
+              "prior_score": 38.465166592952976,
+              "cvar90": 0.18372131834341654,
+              "later_observed": 123,
+              "later_occupied": 5,
+              "later_unknown": 214,
+              "objective": 355.37213183434164
+            }
+          }
+        },
+        {
+          "start": "1,64",
+          "goal": "-6,-71",
+          "status": "reachable",
+          "candidate_count": 8,
+          "baseline": {
+            "steps": 304,
+            "prior_score": 46.265231006523656,
+            "cvar90": 0.30493544606837947,
+            "later_observed": 116,
+            "later_occupied": 5,
+            "later_unknown": 188
+          },
+          "additive": {
+            "steps": 304,
+            "prior_score": 33.75279218115911,
+            "cvar90": 0.18141260614170837,
+            "later_observed": 117,
+            "later_occupied": 5,
+            "later_unknown": 187
+          },
+          "selected": {
+            "10": {
+              "steps": 304,
+              "prior_score": 33.75279218115911,
+              "cvar90": 0.18141260614170837,
+              "later_observed": 117,
+              "later_occupied": 5,
+              "later_unknown": 187,
+              "objective": 305.8141260614171
+            },
+            "40": {
+              "steps": 304,
+              "prior_score": 33.75279218115911,
+              "cvar90": 0.18141260614170837,
+              "later_observed": 117,
+              "later_occupied": 5,
+              "later_unknown": 187,
+              "objective": 311.25650424566834
+            },
+            "100": {
+              "steps": 304,
+              "prior_score": 33.75279218115911,
+              "cvar90": 0.18141260614170837,
+              "later_observed": 117,
+              "later_occupied": 5,
+              "later_unknown": 187,
+              "objective": 322.14126061417085
+            }
+          }
+        },
+        {
+          "start": "-45,22",
+          "goal": "8,-62",
+          "status": "reachable",
+          "candidate_count": 7,
+          "baseline": {
+            "steps": 233,
+            "prior_score": 37.45975829725832,
+            "cvar90": 0.3107964996377013,
+            "later_observed": 85,
+            "later_occupied": 5,
+            "later_unknown": 148
+          },
+          "additive": {
+            "steps": 233,
+            "prior_score": 27.244282106782087,
+            "cvar90": 0.1670413515907078,
+            "later_observed": 83,
+            "later_occupied": 5,
+            "later_unknown": 150
+          },
+          "selected": {
+            "10": {
+              "steps": 233,
+              "prior_score": 27.244282106782087,
+              "cvar90": 0.1670413515907078,
+              "later_observed": 83,
+              "later_occupied": 5,
+              "later_unknown": 150,
+              "objective": 234.6704135159071
+            },
+            "40": {
+              "steps": 233,
+              "prior_score": 27.244282106782087,
+              "cvar90": 0.1670413515907078,
+              "later_observed": 83,
+              "later_occupied": 5,
+              "later_unknown": 150,
+              "objective": 239.68165406362832
+            },
+            "100": {
+              "steps": 233,
+              "prior_score": 27.244282106782087,
+              "cvar90": 0.1670413515907078,
+              "later_observed": 83,
+              "later_occupied": 5,
+              "later_unknown": 150,
+              "objective": 249.70413515907077
+            }
+          }
+        },
+        {
+          "start": "-25,70",
+          "goal": "-14,-94",
+          "status": "blocked"
+        },
+        {
+          "start": "-5,44",
+          "goal": "1,65",
+          "status": "reachable",
+          "candidate_count": 5,
+          "baseline": {
+            "steps": 27,
+            "prior_score": 4.465619317902599,
+            "cvar90": 0.32878492527615333,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 27
+          },
+          "additive": {
+            "steps": 27,
+            "prior_score": 1.854863261093911,
+            "cvar90": 0.14161220043572986,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 27
+          },
+          "selected": {
+            "10": {
+              "steps": 27,
+              "prior_score": 1.854863261093911,
+              "cvar90": 0.14161220043572986,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 27,
+              "objective": 28.416122004357298
+            },
+            "40": {
+              "steps": 27,
+              "prior_score": 1.854863261093911,
+              "cvar90": 0.14161220043572986,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 27,
+              "objective": 32.66448801742919
+            },
+            "100": {
+              "steps": 27,
+              "prior_score": 1.854863261093911,
+              "cvar90": 0.14161220043572986,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 27,
+              "objective": 41.16122004357298
+            }
+          }
+        },
+        {
+          "start": "-10,-78",
+          "goal": "1,64",
+          "status": "reachable",
+          "candidate_count": 8,
+          "baseline": {
+            "steps": 293,
+            "prior_score": 47.69994517866044,
+            "cvar90": 0.32131013892893245,
+            "later_observed": 104,
+            "later_occupied": 0,
+            "later_unknown": 189
+          },
+          "additive": {
+            "steps": 293,
+            "prior_score": 32.544949043904154,
+            "cvar90": 0.18286008087252822,
+            "later_observed": 116,
+            "later_occupied": 5,
+            "later_unknown": 177
+          },
+          "selected": {
+            "10": {
+              "steps": 293,
+              "prior_score": 32.544949043904154,
+              "cvar90": 0.18286008087252822,
+              "later_observed": 116,
+              "later_occupied": 5,
+              "later_unknown": 177,
+              "objective": 294.8286008087253
+            },
+            "40": {
+              "steps": 293,
+              "prior_score": 32.544949043904154,
+              "cvar90": 0.18286008087252822,
+              "later_observed": 116,
+              "later_occupied": 5,
+              "later_unknown": 177,
+              "objective": 300.31440323490114
+            },
+            "100": {
+              "steps": 293,
+              "prior_score": 32.544949043904154,
+              "cvar90": 0.18286008087252822,
+              "later_observed": 116,
+              "later_occupied": 5,
+              "later_unknown": 177,
+              "objective": 311.2860080872528
+            }
+          }
+        },
+        {
+          "start": "101,-72",
+          "goal": "-25,74",
+          "status": "blocked"
+        },
+        {
+          "start": "5,-64",
+          "goal": "-11,-92",
+          "status": "reachable",
+          "candidate_count": 5,
+          "baseline": {
+            "steps": 44,
+            "prior_score": 6.817171717171709,
+            "cvar90": 0.28778040141676503,
+            "later_observed": 1,
+            "later_occupied": 0,
+            "later_unknown": 43
+          },
+          "additive": {
+            "steps": 44,
+            "prior_score": 5.236111111111108,
+            "cvar90": 0.18831168831168832,
+            "later_observed": 1,
+            "later_occupied": 0,
+            "later_unknown": 43
+          },
+          "selected": {
+            "10": {
+              "steps": 44,
+              "prior_score": 5.236111111111108,
+              "cvar90": 0.18831168831168832,
+              "later_observed": 1,
+              "later_occupied": 0,
+              "later_unknown": 43,
+              "objective": 45.883116883116884
+            },
+            "40": {
+              "steps": 44,
+              "prior_score": 5.236111111111108,
+              "cvar90": 0.18831168831168832,
+              "later_observed": 1,
+              "later_occupied": 0,
+              "later_unknown": 43,
+              "objective": 51.532467532467535
+            },
+            "100": {
+              "steps": 46,
+              "prior_score": 5.343253968253965,
+              "cvar90": 0.15527950310559005,
+              "later_observed": 1,
+              "later_occupied": 0,
+              "later_unknown": 45,
+              "objective": 61.52795031055901
+            }
+          }
+        },
+        {
+          "start": "64,-60",
+          "goal": "48,-53",
+          "status": "reachable",
+          "candidate_count": 3,
+          "baseline": {
+            "steps": 23,
+            "prior_score": 3.011111111111112,
+            "cvar90": 0.2898550724637681,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 23
+          },
+          "additive": {
+            "steps": 23,
+            "prior_score": 2.322222222222223,
+            "cvar90": 0.10966183574879226,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 23
+          },
+          "selected": {
+            "10": {
+              "steps": 23,
+              "prior_score": 2.322222222222223,
+              "cvar90": 0.10966183574879226,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 23,
+              "objective": 24.096618357487923
+            },
+            "40": {
+              "steps": 23,
+              "prior_score": 2.322222222222223,
+              "cvar90": 0.10966183574879226,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 23,
+              "objective": 27.386473429951693
+            },
+            "100": {
+              "steps": 23,
+              "prior_score": 2.322222222222223,
+              "cvar90": 0.10966183574879226,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 23,
+              "objective": 33.966183574879224
+            }
+          }
+        },
+        {
+          "start": "-16,20",
+          "goal": "-4,73",
+          "status": "reachable",
+          "candidate_count": 10,
+          "baseline": {
+            "steps": 65,
+            "prior_score": 9.065905005726982,
+            "cvar90": 0.3118401206636501,
+            "later_observed": 21,
+            "later_occupied": 0,
+            "later_unknown": 44
+          },
+          "additive": {
+            "steps": 69,
+            "prior_score": 5.81136810386036,
+            "cvar90": 0.18541015439992425,
+            "later_observed": 27,
+            "later_occupied": 0,
+            "later_unknown": 42
+          },
+          "selected": {
+            "10": {
+              "steps": 65,
+              "prior_score": 6.906744944941537,
+              "cvar90": 0.24779770882712063,
+              "later_observed": 25,
+              "later_occupied": 1,
+              "later_unknown": 40,
+              "objective": 67.4779770882712
+            },
+            "40": {
+              "steps": 65,
+              "prior_score": 6.906744944941537,
+              "cvar90": 0.24779770882712063,
+              "later_observed": 25,
+              "later_occupied": 1,
+              "later_unknown": 40,
+              "objective": 74.91190835308483
+            },
+            "100": {
+              "steps": 67,
+              "prior_score": 6.075006757088797,
+              "cvar90": 0.20357769973661108,
+              "later_observed": 27,
+              "later_occupied": 0,
+              "later_unknown": 40,
+              "objective": 87.3577699736611
+            }
+          }
+        },
+        {
+          "start": "-16,70",
+          "goal": "54,-73",
+          "status": "reachable",
+          "candidate_count": 10,
+          "baseline": {
+            "steps": 383,
+            "prior_score": 59.357492919877025,
+            "cvar90": 0.30880649197728005,
+            "later_observed": 116,
+            "later_occupied": 5,
+            "later_unknown": 267
+          },
+          "additive": {
+            "steps": 383,
+            "prior_score": 43.81007955752558,
+            "cvar90": 0.1969479291389987,
+            "later_observed": 115,
+            "later_occupied": 6,
+            "later_unknown": 268
+          },
+          "selected": {
+            "10": {
+              "steps": 383,
+              "prior_score": 43.81007955752558,
+              "cvar90": 0.1969479291389987,
+              "later_observed": 115,
+              "later_occupied": 6,
+              "later_unknown": 268,
+              "objective": 384.96947929139
+            },
+            "40": {
+              "steps": 383,
+              "prior_score": 43.81007955752558,
+              "cvar90": 0.1969479291389987,
+              "later_observed": 115,
+              "later_occupied": 6,
+              "later_unknown": 268,
+              "objective": 390.87791716555995
+            },
+            "100": {
+              "steps": 383,
+              "prior_score": 43.81007955752558,
+              "cvar90": 0.1969479291389987,
+              "later_observed": 115,
+              "later_occupied": 6,
+              "later_unknown": 268,
+              "objective": 402.69479291389985
+            }
+          }
+        },
+        {
+          "start": "-3,52",
+          "goal": "84,-65",
+          "status": "reachable",
+          "candidate_count": 11,
+          "baseline": {
+            "steps": 400,
+            "prior_score": 60.64162216352645,
+            "cvar90": 0.3066465825840827,
+            "later_observed": 116,
+            "later_occupied": 5,
+            "later_unknown": 284
+          },
+          "additive": {
+            "steps": 402,
+            "prior_score": 45.576447602105716,
+            "cvar90": 0.19671145197923093,
+            "later_observed": 117,
+            "later_occupied": 5,
+            "later_unknown": 285
+          },
+          "selected": {
+            "10": {
+              "steps": 400,
+              "prior_score": 45.88710083775894,
+              "cvar90": 0.20374201778613563,
+              "later_observed": 117,
+              "later_occupied": 5,
+              "later_unknown": 283,
+              "objective": 402.03742017786135
+            },
+            "40": {
+              "steps": 400,
+              "prior_score": 45.88710083775894,
+              "cvar90": 0.20374201778613563,
+              "later_observed": 117,
+              "later_occupied": 5,
+              "later_unknown": 283,
+              "objective": 408.1496807114454
+            },
+            "100": {
+              "steps": 400,
+              "prior_score": 45.88710083775894,
+              "cvar90": 0.20374201778613563,
+              "later_observed": 117,
+              "later_occupied": 5,
+              "later_unknown": 283,
+              "objective": 420.37420177861355
+            }
+          }
+        },
+        {
+          "start": "41,-51",
+          "goal": "50,-72",
+          "status": "reachable",
+          "candidate_count": 7,
+          "baseline": {
+            "steps": 38,
+            "prior_score": 6.431297134238312,
+            "cvar90": 0.2877385772122614,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 38
+          },
+          "additive": {
+            "steps": 40,
+            "prior_score": 4.269642122583301,
+            "cvar90": 0.23574660633484165,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 40
+          },
+          "selected": {
+            "10": {
+              "steps": 38,
+              "prior_score": 5.225363362128069,
+              "cvar90": 0.23418803418803422,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 38,
+              "objective": 40.34188034188034
+            },
+            "40": {
+              "steps": 38,
+              "prior_score": 5.225363362128069,
+              "cvar90": 0.23418803418803422,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 38,
+              "objective": 47.36752136752137
+            },
+            "100": {
+              "steps": 40,
+              "prior_score": 5.083070932335638,
+              "cvar90": 0.20912698412698413,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 40,
+              "objective": 60.91269841269842
+            }
+          }
+        },
+        {
+          "start": "-53,-49",
+          "goal": "-16,70",
+          "status": "reachable",
+          "candidate_count": 10,
+          "baseline": {
+            "steps": 220,
+            "prior_score": 35.92371245885177,
+            "cvar90": 0.31475313901784485,
+            "later_observed": 96,
+            "later_occupied": 0,
+            "later_unknown": 124
+          },
+          "additive": {
+            "steps": 220,
+            "prior_score": 25.273116112473694,
+            "cvar90": 0.1996274707170429,
+            "later_observed": 114,
+            "later_occupied": 6,
+            "later_unknown": 106
+          },
+          "selected": {
+            "10": {
+              "steps": 220,
+              "prior_score": 25.273116112473694,
+              "cvar90": 0.1996274707170429,
+              "later_observed": 114,
+              "later_occupied": 6,
+              "later_unknown": 106,
+              "objective": 221.99627470717044
+            },
+            "40": {
+              "steps": 220,
+              "prior_score": 25.273116112473694,
+              "cvar90": 0.1996274707170429,
+              "later_observed": 114,
+              "later_occupied": 6,
+              "later_unknown": 106,
+              "objective": 227.9850988286817
+            },
+            "100": {
+              "steps": 220,
+              "prior_score": 25.273116112473694,
+              "cvar90": 0.1996274707170429,
+              "later_observed": 114,
+              "later_occupied": 6,
+              "later_unknown": 106,
+              "objective": 239.96274707170429
+            }
+          }
+        },
+        {
+          "start": "1,64",
+          "goal": "-65,45",
+          "status": "reachable",
+          "candidate_count": 7,
+          "baseline": {
+            "steps": 133,
+            "prior_score": 18.425441199667198,
+            "cvar90": 0.30864211713393486,
+            "later_observed": 42,
+            "later_occupied": 0,
+            "later_unknown": 91
+          },
+          "additive": {
+            "steps": 133,
+            "prior_score": 12.798322609622913,
+            "cvar90": 0.19455501498845149,
+            "later_observed": 43,
+            "later_occupied": 0,
+            "later_unknown": 90
+          },
+          "selected": {
+            "10": {
+              "steps": 133,
+              "prior_score": 12.798322609622913,
+              "cvar90": 0.19455501498845149,
+              "later_observed": 43,
+              "later_occupied": 0,
+              "later_unknown": 90,
+              "objective": 134.94555014988453
+            },
+            "40": {
+              "steps": 133,
+              "prior_score": 12.798322609622913,
+              "cvar90": 0.19455501498845149,
+              "later_observed": 43,
+              "later_occupied": 0,
+              "later_unknown": 90,
+              "objective": 140.78220059953807
+            },
+            "100": {
+              "steps": 133,
+              "prior_score": 12.798322609622913,
+              "cvar90": 0.19455501498845149,
+              "later_observed": 43,
+              "later_occupied": 0,
+              "later_unknown": 90,
+              "objective": 152.45550149884514
+            }
+          }
+        },
+        {
+          "start": "75,-74",
+          "goal": "-3,52",
+          "status": "reachable",
+          "candidate_count": 11,
+          "baseline": {
+            "steps": 380,
+            "prior_score": 58.671578619179385,
+            "cvar90": 0.316966128556686,
+            "later_observed": 103,
+            "later_occupied": 0,
+            "later_unknown": 277
+          },
+          "additive": {
+            "steps": 380,
+            "prior_score": 43.05798052996203,
+            "cvar90": 0.18955364381060993,
+            "later_observed": 117,
+            "later_occupied": 5,
+            "later_unknown": 263
+          },
+          "selected": {
+            "10": {
+              "steps": 380,
+              "prior_score": 43.05798052996203,
+              "cvar90": 0.18955364381060993,
+              "later_observed": 117,
+              "later_occupied": 5,
+              "later_unknown": 263,
+              "objective": 381.8955364381061
+            },
+            "40": {
+              "steps": 380,
+              "prior_score": 43.05798052996203,
+              "cvar90": 0.18955364381060993,
+              "later_observed": 117,
+              "later_occupied": 5,
+              "later_unknown": 263,
+              "objective": 387.5821457524244
+            },
+            "100": {
+              "steps": 380,
+              "prior_score": 43.05798052996203,
+              "cvar90": 0.18955364381060993,
+              "later_observed": 117,
+              "later_occupied": 5,
+              "later_unknown": 263,
+              "objective": 398.955364381061
+            }
+          }
+        },
+        {
+          "start": "-43,32",
+          "goal": "71,-75",
+          "status": "reachable",
+          "candidate_count": 8,
+          "baseline": {
+            "steps": 313,
+            "prior_score": 48.968245888098984,
+            "cvar90": 0.30860433496216244,
+            "later_observed": 85,
+            "later_occupied": 5,
+            "later_unknown": 228
+          },
+          "additive": {
+            "steps": 313,
+            "prior_score": 35.519490640078914,
+            "cvar90": 0.17555695990200793,
+            "later_observed": 83,
+            "later_occupied": 5,
+            "later_unknown": 230
+          },
+          "selected": {
+            "10": {
+              "steps": 313,
+              "prior_score": 35.519490640078914,
+              "cvar90": 0.17555695990200793,
+              "later_observed": 83,
+              "later_occupied": 5,
+              "later_unknown": 230,
+              "objective": 314.7555695990201
+            },
+            "40": {
+              "steps": 313,
+              "prior_score": 35.519490640078914,
+              "cvar90": 0.17555695990200793,
+              "later_observed": 83,
+              "later_occupied": 5,
+              "later_unknown": 230,
+              "objective": 320.0222783960803
+            },
+            "100": {
+              "steps": 313,
+              "prior_score": 35.519490640078914,
+              "cvar90": 0.17555695990200793,
+              "later_observed": 83,
+              "later_occupied": 5,
+              "later_unknown": 230,
+              "objective": 330.5556959902008
+            }
+          }
+        },
+        {
+          "start": "-8,45",
+          "goal": "-3,71",
+          "status": "reachable",
+          "candidate_count": 3,
+          "baseline": {
+            "steps": 31,
+            "prior_score": 2.7266726866185067,
+            "cvar90": 0.19088656968163611,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 31
+          },
+          "additive": {
+            "steps": 31,
+            "prior_score": 2.5330370137258686,
+            "cvar90": 0.19088656968163611,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 31
+          },
+          "selected": {
+            "10": {
+              "steps": 31,
+              "prior_score": 2.7266726866185067,
+              "cvar90": 0.19088656968163611,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 31,
+              "objective": 32.90886569681636
+            },
+            "40": {
+              "steps": 31,
+              "prior_score": 2.7266726866185067,
+              "cvar90": 0.19088656968163611,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 31,
+              "objective": 38.635462787265446
+            },
+            "100": {
+              "steps": 31,
+              "prior_score": 2.7266726866185067,
+              "cvar90": 0.19088656968163611,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 31,
+              "objective": 50.08865696816361
+            }
+          }
+        },
+        {
+          "start": "-10,-78",
+          "goal": "-58,40",
+          "status": "reachable",
+          "candidate_count": 8,
+          "baseline": {
+            "steps": 226,
+            "prior_score": 36.784748584748584,
+            "cvar90": 0.32137386949333846,
+            "later_observed": 72,
+            "later_occupied": 0,
+            "later_unknown": 154
+          },
+          "additive": {
+            "steps": 226,
+            "prior_score": 26.223270580468686,
+            "cvar90": 0.18644661486931133,
+            "later_observed": 84,
+            "later_occupied": 5,
+            "later_unknown": 142
+          },
+          "selected": {
+            "10": {
+              "steps": 226,
+              "prior_score": 26.223270580468686,
+              "cvar90": 0.18644661486931133,
+              "later_observed": 84,
+              "later_occupied": 5,
+              "later_unknown": 142,
+              "objective": 227.8644661486931
+            },
+            "40": {
+              "steps": 226,
+              "prior_score": 26.223270580468686,
+              "cvar90": 0.18644661486931133,
+              "later_observed": 84,
+              "later_occupied": 5,
+              "later_unknown": 142,
+              "objective": 233.45786459477245
+            },
+            "100": {
+              "steps": 226,
+              "prior_score": 26.223270580468686,
+              "cvar90": 0.18644661486931133,
+              "later_observed": 84,
+              "later_occupied": 5,
+              "later_unknown": 142,
+              "objective": 244.64466148693114
+            }
+          }
+        },
+        {
+          "start": "1,-66",
+          "goal": "-22,36",
+          "status": "reachable",
+          "candidate_count": 8,
+          "baseline": {
+            "steps": 291,
+            "prior_score": 48.74966621785514,
+            "cvar90": 0.31905820747543007,
+            "later_observed": 109,
+            "later_occupied": 0,
+            "later_unknown": 182
+          },
+          "additive": {
+            "steps": 291,
+            "prior_score": 34.34411950278821,
+            "cvar90": 0.18950750864031646,
+            "later_observed": 125,
+            "later_occupied": 5,
+            "later_unknown": 166
+          },
+          "selected": {
+            "10": {
+              "steps": 291,
+              "prior_score": 34.34411950278821,
+              "cvar90": 0.18950750864031646,
+              "later_observed": 125,
+              "later_occupied": 5,
+              "later_unknown": 166,
+              "objective": 292.89507508640315
+            },
+            "40": {
+              "steps": 291,
+              "prior_score": 34.34411950278821,
+              "cvar90": 0.18950750864031646,
+              "later_observed": 125,
+              "later_occupied": 5,
+              "later_unknown": 166,
+              "objective": 298.58030034561267
+            },
+            "100": {
+              "steps": 291,
+              "prior_score": 34.34411950278821,
+              "cvar90": 0.18950750864031646,
+              "later_observed": 125,
+              "later_occupied": 5,
+              "later_unknown": 166,
+              "objective": 309.95075086403165
+            }
+          }
+        },
+        {
+          "start": "-54,38",
+          "goal": "25,-50",
+          "status": "reachable",
+          "candidate_count": 9,
+          "baseline": {
+            "steps": 283,
+            "prior_score": 43.74694496679801,
+            "cvar90": 0.3073882830949969,
+            "later_observed": 85,
+            "later_occupied": 5,
+            "later_unknown": 198
+          },
+          "additive": {
+            "steps": 283,
+            "prior_score": 32.51511705099166,
+            "cvar90": 0.1852489412248299,
+            "later_observed": 83,
+            "later_occupied": 5,
+            "later_unknown": 200
+          },
+          "selected": {
+            "10": {
+              "steps": 283,
+              "prior_score": 32.51511705099166,
+              "cvar90": 0.1852489412248299,
+              "later_observed": 83,
+              "later_occupied": 5,
+              "later_unknown": 200,
+              "objective": 284.8524894122483
+            },
+            "40": {
+              "steps": 283,
+              "prior_score": 32.51511705099166,
+              "cvar90": 0.1852489412248299,
+              "later_observed": 83,
+              "later_occupied": 5,
+              "later_unknown": 200,
+              "objective": 290.4099576489932
+            },
+            "100": {
+              "steps": 283,
+              "prior_score": 32.51511705099166,
+              "cvar90": 0.1852489412248299,
+              "later_observed": 83,
+              "later_occupied": 5,
+              "later_unknown": 200,
+              "objective": 301.524894122483
+            }
+          }
+        },
+        {
+          "start": "-2,-68",
+          "goal": "-20,19",
+          "status": "reachable",
+          "candidate_count": 8,
+          "baseline": {
+            "steps": 249,
+            "prior_score": 41.19220779220783,
+            "cvar90": 0.32185886402753866,
+            "later_observed": 74,
+            "later_occupied": 0,
+            "later_unknown": 175
+          },
+          "additive": {
+            "steps": 249,
+            "prior_score": 29.357729770229728,
+            "cvar90": 0.17869814255356423,
+            "later_observed": 87,
+            "later_occupied": 5,
+            "later_unknown": 162
+          },
+          "selected": {
+            "10": {
+              "steps": 249,
+              "prior_score": 29.357729770229728,
+              "cvar90": 0.17869814255356423,
+              "later_observed": 87,
+              "later_occupied": 5,
+              "later_unknown": 162,
+              "objective": 250.78698142553563
+            },
+            "40": {
+              "steps": 249,
+              "prior_score": 29.357729770229728,
+              "cvar90": 0.17869814255356423,
+              "later_observed": 87,
+              "later_occupied": 5,
+              "later_unknown": 162,
+              "objective": 256.1479257021426
+            },
+            "100": {
+              "steps": 249,
+              "prior_score": 29.357729770229728,
+              "cvar90": 0.17869814255356423,
+              "later_observed": 87,
+              "later_occupied": 5,
+              "later_unknown": 162,
+              "objective": 266.8698142553564
+            }
+          }
+        },
+        {
+          "start": "1,-66",
+          "goal": "-9,-87",
+          "status": "reachable",
+          "candidate_count": 4,
+          "baseline": {
+            "steps": 31,
+            "prior_score": 4.571139971139971,
+            "cvar90": 0.2734604105571848,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 31
+          },
+          "additive": {
+            "steps": 31,
+            "prior_score": 3.600793650793652,
+            "cvar90": 0.1797235023041475,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 31
+          },
+          "selected": {
+            "10": {
+              "steps": 31,
+              "prior_score": 3.600793650793652,
+              "cvar90": 0.1797235023041475,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 31,
+              "objective": 32.79723502304147
+            },
+            "40": {
+              "steps": 31,
+              "prior_score": 3.600793650793652,
+              "cvar90": 0.1797235023041475,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 31,
+              "objective": 38.1889400921659
+            },
+            "100": {
+              "steps": 31,
+              "prior_score": 3.600793650793652,
+              "cvar90": 0.1797235023041475,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 31,
+              "objective": 48.97235023041475
+            }
+          }
+        },
+        {
+          "start": "-68,-27",
+          "goal": "-16,20",
+          "status": "reachable",
+          "candidate_count": 8,
+          "baseline": {
+            "steps": 115,
+            "prior_score": 18.44300144300144,
+            "cvar90": 0.30900621118012417,
+            "later_observed": 56,
+            "later_occupied": 0,
+            "later_unknown": 59
+          },
+          "additive": {
+            "steps": 115,
+            "prior_score": 14.421582584082566,
+            "cvar90": 0.20087159217594003,
+            "later_observed": 63,
+            "later_occupied": 3,
+            "later_unknown": 52
+          },
+          "selected": {
+            "10": {
+              "steps": 115,
+              "prior_score": 14.421582584082566,
+              "cvar90": 0.20087159217594003,
+              "later_observed": 63,
+              "later_occupied": 3,
+              "later_unknown": 52,
+              "objective": 117.0087159217594
+            },
+            "40": {
+              "steps": 115,
+              "prior_score": 14.421582584082566,
+              "cvar90": 0.20087159217594003,
+              "later_observed": 63,
+              "later_occupied": 3,
+              "later_unknown": 52,
+              "objective": 123.0348636870376
+            },
+            "100": {
+              "steps": 115,
+              "prior_score": 14.421582584082566,
+              "cvar90": 0.20087159217594003,
+              "later_observed": 63,
+              "later_occupied": 3,
+              "later_unknown": 52,
+              "objective": 135.087159217594
+            }
+          }
+        },
+        {
+          "start": "-16,35",
+          "goal": "-53,-49",
+          "status": "reachable",
+          "candidate_count": 8,
+          "baseline": {
+            "steps": 177,
+            "prior_score": 26.668384638237573,
+            "cvar90": 0.30111649179445793,
+            "later_observed": 118,
+            "later_occupied": 5,
+            "later_unknown": 59
+          },
+          "additive": {
+            "steps": 177,
+            "prior_score": 21.25284739770033,
+            "cvar90": 0.1928182365620052,
+            "later_observed": 114,
+            "later_occupied": 5,
+            "later_unknown": 63
+          },
+          "selected": {
+            "10": {
+              "steps": 177,
+              "prior_score": 21.25284739770033,
+              "cvar90": 0.1928182365620052,
+              "later_observed": 114,
+              "later_occupied": 5,
+              "later_unknown": 63,
+              "objective": 178.92818236562005
+            },
+            "40": {
+              "steps": 177,
+              "prior_score": 21.25284739770033,
+              "cvar90": 0.1928182365620052,
+              "later_observed": 114,
+              "later_occupied": 5,
+              "later_unknown": 63,
+              "objective": 184.7127294624802
+            },
+            "100": {
+              "steps": 177,
+              "prior_score": 21.25284739770033,
+              "cvar90": 0.1928182365620052,
+              "later_observed": 114,
+              "later_occupied": 5,
+              "later_unknown": 63,
+              "objective": 196.28182365620052
+            }
+          }
+        },
+        {
+          "start": "-20,71",
+          "goal": "64,-60",
+          "status": "blocked"
+        },
+        {
+          "start": "4,66",
+          "goal": "-8,45",
+          "status": "reachable",
+          "candidate_count": 6,
+          "baseline": {
+            "steps": 33,
+            "prior_score": 4.402640797455039,
+            "cvar90": 0.3055841217605924,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 33
+          },
+          "additive": {
+            "steps": 33,
+            "prior_score": 2.3288703470592016,
+            "cvar90": 0.13933452168746288,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 33
+          },
+          "selected": {
+            "10": {
+              "steps": 33,
+              "prior_score": 2.3288703470592016,
+              "cvar90": 0.13933452168746288,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 33,
+              "objective": 34.39334521687463
+            },
+            "40": {
+              "steps": 33,
+              "prior_score": 2.3288703470592016,
+              "cvar90": 0.13933452168746288,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 33,
+              "objective": 38.573380867498514
+            },
+            "100": {
+              "steps": 33,
+              "prior_score": 2.3288703470592016,
+              "cvar90": 0.13933452168746288,
+              "later_observed": 0,
+              "later_occupied": 0,
+              "later_unknown": 33,
+              "objective": 46.933452168746285
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No physical execution; route-cell visits correlated, unknown cells excluded from occupied labels.",
+    "Mirror metadata and ASCII byte lengths matched; no independent raw archive hash in this run.",
+    "Exploratory candidate settings; no independent site or calibrated occupancy truth."
+  ]
+}

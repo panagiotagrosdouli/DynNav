@@ -1,0 +1,4317 @@
+{
+  "status": "executed_exploratory_query_gate",
+  "training_sites": [
+    "MIT CSAIL",
+    "Intel Research Lab"
+  ],
+  "test_site": "Orebro (corrected CARMEN FLASER mirror)",
+  "parameters": {
+    "mean": [
+      0.47506944444444454,
+      0.39618055555555526,
+      0.87125,
+      0.2700486038468664
+    ],
+    "sd": [
+      0.38564519626165616,
+      0.32662839173681796,
+      0.5019598741710116,
+      0.13453475130381817
+    ],
+    "w": [
+      -0.022164247580638046,
+      0.011162345141868134,
+      -0.006665215016985083,
+      0.004238698013286411,
+      0.012953513974698915
+    ],
+    "threshold": 0.05,
+    "training_rows": 144,
+    "target": "clipped relative expansion savings over Euclidean; no time labels"
+  },
+  "queries": 96,
+  "searches": 576,
+  "summary": [
+    {
+      "name": "classic",
+      "mean": 177.66666666666666,
+      "saving_vs_euclidean_pct": -11.171946291226709,
+      "calls": 0,
+      "active_queries": 0,
+      "wins": 10,
+      "losses": 34
+    },
+    {
+      "name": "euclidean",
+      "mean": 159.8125,
+      "saving_vs_euclidean_pct": 0,
+      "calls": 0,
+      "active_queries": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    {
+      "name": "learned_Intel Research Lab_lazy",
+      "mean": 165.21875,
+      "saving_vs_euclidean_pct": -3.3828705514274526,
+      "calls": 17908,
+      "active_queries": 96,
+      "wins": 20,
+      "losses": 11
+    },
+    {
+      "name": "learned_Intel Research Lab_gate",
+      "mean": 159.8125,
+      "saving_vs_euclidean_pct": 0,
+      "calls": 0,
+      "active_queries": 0,
+      "wins": 0,
+      "losses": 0
+    },
+    {
+      "name": "learned_MIT CSAIL_lazy",
+      "mean": 162.17708333333334,
+      "saving_vs_euclidean_pct": -1.479598487811229,
+      "calls": 18913,
+      "active_queries": 96,
+      "wins": 23,
+      "losses": 9
+    },
+    {
+      "name": "learned_MIT CSAIL_gate",
+      "mean": 159.8125,
+      "saving_vs_euclidean_pct": 0,
+      "calls": 0,
+      "active_queries": 0,
+      "wins": 0,
+      "losses": 0
+    }
+  ],
+  "rows": [
+    {
+      "s": 15183,
+      "t": 28988,
+      "cost": 247,
+      "predicted_saving": 0.0019243708826826855,
+      "methods": {
+        "classic": {
+          "expanded": 248,
+          "calls": 0,
+          "active": false,
+          "cost": 247
+        },
+        "euclidean": {
+          "expanded": 248,
+          "calls": 0,
+          "active": false,
+          "cost": 247
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 248,
+          "calls": 236,
+          "active": true,
+          "cost": 247
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 248,
+          "calls": 0,
+          "active": false,
+          "cost": 247
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 248,
+          "calls": 258,
+          "active": true,
+          "cost": 247
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 248,
+          "calls": 0,
+          "active": false,
+          "cost": 247
+        }
+      }
+    },
+    {
+      "s": 29045,
+      "t": 28988,
+      "cost": 59,
+      "predicted_saving": -0.0398771605092934,
+      "methods": {
+        "classic": {
+          "expanded": 60,
+          "calls": 0,
+          "active": false,
+          "cost": 59
+        },
+        "euclidean": {
+          "expanded": 60,
+          "calls": 0,
+          "active": false,
+          "cost": 59
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 60,
+          "calls": 70,
+          "active": true,
+          "cost": 59
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 60,
+          "calls": 0,
+          "active": false,
+          "cost": 59
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 60,
+          "calls": 52,
+          "active": true,
+          "cost": 59
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 60,
+          "calls": 0,
+          "active": false,
+          "cost": 59
+        }
+      }
+    },
+    {
+      "s": 16141,
+      "t": 28988,
+      "cost": 133,
+      "predicted_saving": 0.0012121091408183824,
+      "methods": {
+        "classic": {
+          "expanded": 134,
+          "calls": 0,
+          "active": false,
+          "cost": 133
+        },
+        "euclidean": {
+          "expanded": 134,
+          "calls": 0,
+          "active": false,
+          "cost": 133
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 134,
+          "calls": 158,
+          "active": true,
+          "cost": 133
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 134,
+          "calls": 0,
+          "active": false,
+          "cost": 133
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 134,
+          "calls": 158,
+          "active": true,
+          "cost": 133
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 134,
+          "calls": 0,
+          "active": false,
+          "cost": 133
+        }
+      }
+    },
+    {
+      "s": 37496,
+      "t": 28988,
+      "cost": 94,
+      "predicted_saving": -0.0062839382047434784,
+      "methods": {
+        "classic": {
+          "expanded": 95,
+          "calls": 0,
+          "active": false,
+          "cost": 94
+        },
+        "euclidean": {
+          "expanded": 95,
+          "calls": 0,
+          "active": false,
+          "cost": 94
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 95,
+          "calls": 154,
+          "active": true,
+          "cost": 94
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 95,
+          "calls": 0,
+          "active": false,
+          "cost": 94
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 95,
+          "calls": 138,
+          "active": true,
+          "cost": 94
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 95,
+          "calls": 0,
+          "active": false,
+          "cost": 94
+        }
+      }
+    },
+    {
+      "s": 37956,
+      "t": 28988,
+      "cost": 106,
+      "predicted_saving": -0.003384651291261316,
+      "methods": {
+        "classic": {
+          "expanded": 107,
+          "calls": 0,
+          "active": false,
+          "cost": 106
+        },
+        "euclidean": {
+          "expanded": 107,
+          "calls": 0,
+          "active": false,
+          "cost": 106
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 107,
+          "calls": 150,
+          "active": true,
+          "cost": 106
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 107,
+          "calls": 0,
+          "active": false,
+          "cost": 106
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 107,
+          "calls": 152,
+          "active": true,
+          "cost": 106
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 107,
+          "calls": 0,
+          "active": false,
+          "cost": 106
+        }
+      }
+    },
+    {
+      "s": 5372,
+      "t": 28988,
+      "cost": 220,
+      "predicted_saving": 0.01542552866569816,
+      "methods": {
+        "classic": {
+          "expanded": 221,
+          "calls": 0,
+          "active": false,
+          "cost": 220
+        },
+        "euclidean": {
+          "expanded": 221,
+          "calls": 0,
+          "active": false,
+          "cost": 220
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 221,
+          "calls": 282,
+          "active": true,
+          "cost": 220
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 221,
+          "calls": 0,
+          "active": false,
+          "cost": 220
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 221,
+          "calls": 286,
+          "active": true,
+          "cost": 220
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 221,
+          "calls": 0,
+          "active": false,
+          "cost": 220
+        }
+      }
+    },
+    {
+      "s": 25558,
+      "t": 28988,
+      "cost": 110,
+      "predicted_saving": -0.01433404677559532,
+      "methods": {
+        "classic": {
+          "expanded": 111,
+          "calls": 0,
+          "active": false,
+          "cost": 110
+        },
+        "euclidean": {
+          "expanded": 111,
+          "calls": 0,
+          "active": false,
+          "cost": 110
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 111,
+          "calls": 206,
+          "active": true,
+          "cost": 110
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 111,
+          "calls": 0,
+          "active": false,
+          "cost": 110
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 111,
+          "calls": 206,
+          "active": true,
+          "cost": 110
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 111,
+          "calls": 0,
+          "active": false,
+          "cost": 110
+        }
+      }
+    },
+    {
+      "s": 57275,
+      "t": 28988,
+      "cost": 213,
+      "predicted_saving": -0.0025475742122975306,
+      "methods": {
+        "classic": {
+          "expanded": 214,
+          "calls": 0,
+          "active": false,
+          "cost": 213
+        },
+        "euclidean": {
+          "expanded": 214,
+          "calls": 0,
+          "active": false,
+          "cost": 213
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 214,
+          "calls": 292,
+          "active": true,
+          "cost": 213
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 214,
+          "calls": 0,
+          "active": false,
+          "cost": 213
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 214,
+          "calls": 288,
+          "active": true,
+          "cost": 213
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 214,
+          "calls": 0,
+          "active": false,
+          "cost": 213
+        }
+      }
+    },
+    {
+      "s": 26256,
+      "t": 28592,
+      "cost": 24,
+      "predicted_saving": -0.017032326138345304,
+      "methods": {
+        "classic": {
+          "expanded": 25,
+          "calls": 0,
+          "active": false,
+          "cost": 24
+        },
+        "euclidean": {
+          "expanded": 25,
+          "calls": 0,
+          "active": false,
+          "cost": 24
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 25,
+          "calls": 40,
+          "active": true,
+          "cost": 24
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 25,
+          "calls": 0,
+          "active": false,
+          "cost": 24
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 25,
+          "calls": 46,
+          "active": true,
+          "cost": 24
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 25,
+          "calls": 0,
+          "active": false,
+          "cost": 24
+        }
+      }
+    },
+    {
+      "s": 55637,
+      "t": 28592,
+      "cost": 135,
+      "predicted_saving": -0.0532028741639775,
+      "methods": {
+        "classic": {
+          "expanded": 136,
+          "calls": 0,
+          "active": false,
+          "cost": 135
+        },
+        "euclidean": {
+          "expanded": 136,
+          "calls": 0,
+          "active": false,
+          "cost": 135
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 136,
+          "calls": 254,
+          "active": true,
+          "cost": 135
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 136,
+          "calls": 0,
+          "active": false,
+          "cost": 135
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 136,
+          "calls": 260,
+          "active": true,
+          "cost": 135
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 136,
+          "calls": 0,
+          "active": false,
+          "cost": 135
+        }
+      }
+    },
+    {
+      "s": 5855,
+      "t": 28592,
+      "cost": 155,
+      "predicted_saving": -0.015077462909430557,
+      "methods": {
+        "classic": {
+          "expanded": 156,
+          "calls": 0,
+          "active": false,
+          "cost": 155
+        },
+        "euclidean": {
+          "expanded": 156,
+          "calls": 0,
+          "active": false,
+          "cost": 155
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 156,
+          "calls": 228,
+          "active": true,
+          "cost": 155
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 156,
+          "calls": 0,
+          "active": false,
+          "cost": 155
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 156,
+          "calls": 228,
+          "active": true,
+          "cost": 155
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 156,
+          "calls": 0,
+          "active": false,
+          "cost": 155
+        }
+      }
+    },
+    {
+      "s": 56515,
+      "t": 28592,
+      "cost": 165,
+      "predicted_saving": -0.0346025461780608,
+      "methods": {
+        "classic": {
+          "expanded": 166,
+          "calls": 0,
+          "active": false,
+          "cost": 165
+        },
+        "euclidean": {
+          "expanded": 166,
+          "calls": 0,
+          "active": false,
+          "cost": 165
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 166,
+          "calls": 146,
+          "active": true,
+          "cost": 165
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 166,
+          "calls": 0,
+          "active": false,
+          "cost": 165
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 166,
+          "calls": 150,
+          "active": true,
+          "cost": 165
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 166,
+          "calls": 0,
+          "active": false,
+          "cost": 165
+        }
+      }
+    },
+    {
+      "s": 8361,
+      "t": 28592,
+      "cost": 129,
+      "predicted_saving": -0.044727506414722534,
+      "methods": {
+        "classic": {
+          "expanded": 130,
+          "calls": 0,
+          "active": false,
+          "cost": 129
+        },
+        "euclidean": {
+          "expanded": 130,
+          "calls": 0,
+          "active": false,
+          "cost": 129
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 130,
+          "calls": 42,
+          "active": true,
+          "cost": 129
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 130,
+          "calls": 0,
+          "active": false,
+          "cost": 129
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 130,
+          "calls": 54,
+          "active": true,
+          "cost": 129
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 130,
+          "calls": 0,
+          "active": false,
+          "cost": 129
+        }
+      }
+    },
+    {
+      "s": 21049,
+      "t": 28592,
+      "cost": 55,
+      "predicted_saving": -0.016153040183041985,
+      "methods": {
+        "classic": {
+          "expanded": 56,
+          "calls": 0,
+          "active": false,
+          "cost": 55
+        },
+        "euclidean": {
+          "expanded": 56,
+          "calls": 0,
+          "active": false,
+          "cost": 55
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 56,
+          "calls": 100,
+          "active": true,
+          "cost": 55
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 56,
+          "calls": 0,
+          "active": false,
+          "cost": 55
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 56,
+          "calls": 102,
+          "active": true,
+          "cost": 55
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 56,
+          "calls": 0,
+          "active": false,
+          "cost": 55
+        }
+      }
+    },
+    {
+      "s": 17770,
+      "t": 28592,
+      "cost": 184,
+      "predicted_saving": -0.04228381596175012,
+      "methods": {
+        "classic": {
+          "expanded": 185,
+          "calls": 0,
+          "active": false,
+          "cost": 184
+        },
+        "euclidean": {
+          "expanded": 185,
+          "calls": 0,
+          "active": false,
+          "cost": 184
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 185,
+          "calls": 88,
+          "active": true,
+          "cost": 184
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 185,
+          "calls": 0,
+          "active": false,
+          "cost": 184
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 185,
+          "calls": 108,
+          "active": true,
+          "cost": 184
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 185,
+          "calls": 0,
+          "active": false,
+          "cost": 184
+        }
+      }
+    },
+    {
+      "s": 24573,
+      "t": 28592,
+      "cost": 41,
+      "predicted_saving": -0.014326462401199211,
+      "methods": {
+        "classic": {
+          "expanded": 42,
+          "calls": 0,
+          "active": false,
+          "cost": 41
+        },
+        "euclidean": {
+          "expanded": 42,
+          "calls": 0,
+          "active": false,
+          "cost": 41
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 42,
+          "calls": 30,
+          "active": true,
+          "cost": 41
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 42,
+          "calls": 0,
+          "active": false,
+          "cost": 41
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 42,
+          "calls": 74,
+          "active": true,
+          "cost": 41
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 42,
+          "calls": 0,
+          "active": false,
+          "cost": 41
+        }
+      }
+    },
+    {
+      "s": 25989,
+      "t": 17332,
+      "cost": 93,
+      "predicted_saving": -0.003906924998240108,
+      "methods": {
+        "classic": {
+          "expanded": 94,
+          "calls": 0,
+          "active": false,
+          "cost": 93
+        },
+        "euclidean": {
+          "expanded": 104,
+          "calls": 0,
+          "active": false,
+          "cost": 93
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 103,
+          "calls": 122,
+          "active": true,
+          "cost": 93
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 104,
+          "calls": 0,
+          "active": false,
+          "cost": 93
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 103,
+          "calls": 128,
+          "active": true,
+          "cost": 93
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 104,
+          "calls": 0,
+          "active": false,
+          "cost": 93
+        }
+      }
+    },
+    {
+      "s": 28122,
+      "t": 17332,
+      "cost": 70,
+      "predicted_saving": -0.03003658374851857,
+      "methods": {
+        "classic": {
+          "expanded": 71,
+          "calls": 0,
+          "active": false,
+          "cost": 70
+        },
+        "euclidean": {
+          "expanded": 71,
+          "calls": 0,
+          "active": false,
+          "cost": 70
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 71,
+          "calls": 106,
+          "active": true,
+          "cost": 70
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 71,
+          "calls": 0,
+          "active": false,
+          "cost": 70
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 71,
+          "calls": 114,
+          "active": true,
+          "cost": 70
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 71,
+          "calls": 0,
+          "active": false,
+          "cost": 70
+        }
+      }
+    },
+    {
+      "s": 45961,
+      "t": 17332,
+      "cost": 169,
+      "predicted_saving": -0.03623417782614541,
+      "methods": {
+        "classic": {
+          "expanded": 313,
+          "calls": 0,
+          "active": false,
+          "cost": 169
+        },
+        "euclidean": {
+          "expanded": 214,
+          "calls": 0,
+          "active": false,
+          "cost": 169
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 213,
+          "calls": 298,
+          "active": true,
+          "cost": 169
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 214,
+          "calls": 0,
+          "active": false,
+          "cost": 169
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 248,
+          "calls": 289,
+          "active": true,
+          "cost": 169
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 214,
+          "calls": 0,
+          "active": false,
+          "cost": 169
+        }
+      }
+    },
+    {
+      "s": 4891,
+      "t": 17332,
+      "cost": 71,
+      "predicted_saving": -0.04217514831417874,
+      "methods": {
+        "classic": {
+          "expanded": 227,
+          "calls": 0,
+          "active": false,
+          "cost": 71
+        },
+        "euclidean": {
+          "expanded": 217,
+          "calls": 0,
+          "active": false,
+          "cost": 71
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 217,
+          "calls": 73,
+          "active": true,
+          "cost": 71
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 217,
+          "calls": 0,
+          "active": false,
+          "cost": 71
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 221,
+          "calls": 67,
+          "active": true,
+          "cost": 71
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 217,
+          "calls": 0,
+          "active": false,
+          "cost": 71
+        }
+      }
+    },
+    {
+      "s": 29421,
+      "t": 17332,
+      "cost": 187,
+      "predicted_saving": 0.008929802718192055,
+      "methods": {
+        "classic": {
+          "expanded": 188,
+          "calls": 0,
+          "active": false,
+          "cost": 187
+        },
+        "euclidean": {
+          "expanded": 198,
+          "calls": 0,
+          "active": false,
+          "cost": 187
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 240,
+          "calls": 334,
+          "active": true,
+          "cost": 187
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 198,
+          "calls": 0,
+          "active": false,
+          "cost": 187
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 197,
+          "calls": 312,
+          "active": true,
+          "cost": 187
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 198,
+          "calls": 0,
+          "active": false,
+          "cost": 187
+        }
+      }
+    },
+    {
+      "s": 26242,
+      "t": 17332,
+      "cost": 76,
+      "predicted_saving": -0.02505523835157862,
+      "methods": {
+        "classic": {
+          "expanded": 87,
+          "calls": 0,
+          "active": false,
+          "cost": 76
+        },
+        "euclidean": {
+          "expanded": 87,
+          "calls": 0,
+          "active": false,
+          "cost": 76
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 87,
+          "calls": 106,
+          "active": true,
+          "cost": 76
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 87,
+          "calls": 0,
+          "active": false,
+          "cost": 76
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 87,
+          "calls": 114,
+          "active": true,
+          "cost": 76
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 87,
+          "calls": 0,
+          "active": false,
+          "cost": 76
+        }
+      }
+    },
+    {
+      "s": 26926,
+      "t": 17332,
+      "cost": 92,
+      "predicted_saving": -0.002621838874969862,
+      "methods": {
+        "classic": {
+          "expanded": 93,
+          "calls": 0,
+          "active": false,
+          "cost": 92
+        },
+        "euclidean": {
+          "expanded": 103,
+          "calls": 0,
+          "active": false,
+          "cost": 92
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 102,
+          "calls": 120,
+          "active": true,
+          "cost": 92
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 103,
+          "calls": 0,
+          "active": false,
+          "cost": 92
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 102,
+          "calls": 126,
+          "active": true,
+          "cost": 92
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 103,
+          "calls": 0,
+          "active": false,
+          "cost": 92
+        }
+      }
+    },
+    {
+      "s": 38211,
+      "t": 17332,
+      "cost": 129,
+      "predicted_saving": -0.030645114951468502,
+      "methods": {
+        "classic": {
+          "expanded": 158,
+          "calls": 0,
+          "active": false,
+          "cost": 129
+        },
+        "euclidean": {
+          "expanded": 140,
+          "calls": 0,
+          "active": false,
+          "cost": 129
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 161,
+          "calls": 154,
+          "active": true,
+          "cost": 129
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 140,
+          "calls": 0,
+          "active": false,
+          "cost": 129
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 139,
+          "calls": 172,
+          "active": true,
+          "cost": 129
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 140,
+          "calls": 0,
+          "active": false,
+          "cost": 129
+        }
+      }
+    },
+    {
+      "s": 48554,
+      "t": 7454,
+      "cost": 214,
+      "predicted_saving": -0.06073930890005729,
+      "methods": {
+        "classic": {
+          "expanded": 215,
+          "calls": 0,
+          "active": false,
+          "cost": 214
+        },
+        "euclidean": {
+          "expanded": 215,
+          "calls": 0,
+          "active": false,
+          "cost": 214
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 215,
+          "calls": 374,
+          "active": true,
+          "cost": 214
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 215,
+          "calls": 0,
+          "active": false,
+          "cost": 214
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 215,
+          "calls": 374,
+          "active": true,
+          "cost": 214
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 215,
+          "calls": 0,
+          "active": false,
+          "cost": 214
+        }
+      }
+    },
+    {
+      "s": 4390,
+      "t": 7454,
+      "cost": 22,
+      "predicted_saving": -0.019990047827615313,
+      "methods": {
+        "classic": {
+          "expanded": 23,
+          "calls": 0,
+          "active": false,
+          "cost": 22
+        },
+        "euclidean": {
+          "expanded": 23,
+          "calls": 0,
+          "active": false,
+          "cost": 22
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 23,
+          "calls": 42,
+          "active": true,
+          "cost": 22
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 23,
+          "calls": 0,
+          "active": false,
+          "cost": 22
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 23,
+          "calls": 42,
+          "active": true,
+          "cost": 22
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 23,
+          "calls": 0,
+          "active": false,
+          "cost": 22
+        }
+      }
+    },
+    {
+      "s": 53245,
+      "t": 7454,
+      "cost": 231,
+      "predicted_saving": -0.05750673536699559,
+      "methods": {
+        "classic": {
+          "expanded": 232,
+          "calls": 0,
+          "active": false,
+          "cost": 231
+        },
+        "euclidean": {
+          "expanded": 232,
+          "calls": 0,
+          "active": false,
+          "cost": 231
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 232,
+          "calls": 310,
+          "active": true,
+          "cost": 231
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 232,
+          "calls": 0,
+          "active": false,
+          "cost": 231
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 232,
+          "calls": 362,
+          "active": true,
+          "cost": 231
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 232,
+          "calls": 0,
+          "active": false,
+          "cost": 231
+        }
+      }
+    },
+    {
+      "s": 55620,
+      "t": 7454,
+      "cost": 230,
+      "predicted_saving": -0.07829623055945635,
+      "methods": {
+        "classic": {
+          "expanded": 231,
+          "calls": 0,
+          "active": false,
+          "cost": 230
+        },
+        "euclidean": {
+          "expanded": 231,
+          "calls": 0,
+          "active": false,
+          "cost": 230
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 231,
+          "calls": 56,
+          "active": true,
+          "cost": 230
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 231,
+          "calls": 0,
+          "active": false,
+          "cost": 230
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 231,
+          "calls": 332,
+          "active": true,
+          "cost": 230
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 231,
+          "calls": 0,
+          "active": false,
+          "cost": 230
+        }
+      }
+    },
+    {
+      "s": 20617,
+      "t": 7454,
+      "cost": 59,
+      "predicted_saving": -0.06186999400272121,
+      "methods": {
+        "classic": {
+          "expanded": 60,
+          "calls": 0,
+          "active": false,
+          "cost": 59
+        },
+        "euclidean": {
+          "expanded": 60,
+          "calls": 0,
+          "active": false,
+          "cost": 59
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 60,
+          "calls": 12,
+          "active": true,
+          "cost": 59
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 60,
+          "calls": 0,
+          "active": false,
+          "cost": 59
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 60,
+          "calls": 12,
+          "active": true,
+          "cost": 59
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 60,
+          "calls": 0,
+          "active": false,
+          "cost": 59
+        }
+      }
+    },
+    {
+      "s": 48816,
+      "t": 7454,
+      "cost": 178,
+      "predicted_saving": -0.08041200467363069,
+      "methods": {
+        "classic": {
+          "expanded": 179,
+          "calls": 0,
+          "active": false,
+          "cost": 178
+        },
+        "euclidean": {
+          "expanded": 179,
+          "calls": 0,
+          "active": false,
+          "cost": 178
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 179,
+          "calls": 250,
+          "active": true,
+          "cost": 178
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 179,
+          "calls": 0,
+          "active": false,
+          "cost": 178
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 179,
+          "calls": 250,
+          "active": true,
+          "cost": 178
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 179,
+          "calls": 0,
+          "active": false,
+          "cost": 178
+        }
+      }
+    },
+    {
+      "s": 47621,
+      "t": 7454,
+      "cost": 217,
+      "predicted_saving": -0.06574364755144929,
+      "methods": {
+        "classic": {
+          "expanded": 218,
+          "calls": 0,
+          "active": false,
+          "cost": 217
+        },
+        "euclidean": {
+          "expanded": 218,
+          "calls": 0,
+          "active": false,
+          "cost": 217
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 218,
+          "calls": 380,
+          "active": true,
+          "cost": 217
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 218,
+          "calls": 0,
+          "active": false,
+          "cost": 217
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 218,
+          "calls": 380,
+          "active": true,
+          "cost": 217
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 218,
+          "calls": 0,
+          "active": false,
+          "cost": 217
+        }
+      }
+    },
+    {
+      "s": 19431,
+      "t": 7454,
+      "cost": 59,
+      "predicted_saving": -0.05124281648096635,
+      "methods": {
+        "classic": {
+          "expanded": 60,
+          "calls": 0,
+          "active": false,
+          "cost": 59
+        },
+        "euclidean": {
+          "expanded": 60,
+          "calls": 0,
+          "active": false,
+          "cost": 59
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 60,
+          "calls": 114,
+          "active": true,
+          "cost": 59
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 60,
+          "calls": 0,
+          "active": false,
+          "cost": 59
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 60,
+          "calls": 116,
+          "active": true,
+          "cost": 59
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 60,
+          "calls": 0,
+          "active": false,
+          "cost": 59
+        }
+      }
+    },
+    {
+      "s": 26027,
+      "t": 29049,
+      "cost": 48,
+      "predicted_saving": -0.023194898382607465,
+      "methods": {
+        "classic": {
+          "expanded": 49,
+          "calls": 0,
+          "active": false,
+          "cost": 48
+        },
+        "euclidean": {
+          "expanded": 49,
+          "calls": 0,
+          "active": false,
+          "cost": 48
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 49,
+          "calls": 58,
+          "active": true,
+          "cost": 48
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 49,
+          "calls": 0,
+          "active": false,
+          "cost": 48
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 49,
+          "calls": 76,
+          "active": true,
+          "cost": 48
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 49,
+          "calls": 0,
+          "active": false,
+          "cost": 48
+        }
+      }
+    },
+    {
+      "s": 13057,
+      "t": 29049,
+      "cost": 168,
+      "predicted_saving": -0.05039362990503323,
+      "methods": {
+        "classic": {
+          "expanded": 169,
+          "calls": 0,
+          "active": false,
+          "cost": 168
+        },
+        "euclidean": {
+          "expanded": 169,
+          "calls": 0,
+          "active": false,
+          "cost": 168
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 169,
+          "calls": 84,
+          "active": true,
+          "cost": 168
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 169,
+          "calls": 0,
+          "active": false,
+          "cost": 168
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 169,
+          "calls": 106,
+          "active": true,
+          "cost": 168
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 169,
+          "calls": 0,
+          "active": false,
+          "cost": 168
+        }
+      }
+    },
+    {
+      "s": 3925,
+      "t": 29049,
+      "cost": 128,
+      "predicted_saving": -0.050339746207041874,
+      "methods": {
+        "classic": {
+          "expanded": 129,
+          "calls": 0,
+          "active": false,
+          "cost": 128
+        },
+        "euclidean": {
+          "expanded": 129,
+          "calls": 0,
+          "active": false,
+          "cost": 128
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 129,
+          "calls": 242,
+          "active": true,
+          "cost": 128
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 129,
+          "calls": 0,
+          "active": false,
+          "cost": 128
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 129,
+          "calls": 242,
+          "active": true,
+          "cost": 128
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 129,
+          "calls": 0,
+          "active": false,
+          "cost": 128
+        }
+      }
+    },
+    {
+      "s": 28702,
+      "t": 29049,
+      "cost": 115,
+      "predicted_saving": -0.018580817895426056,
+      "methods": {
+        "classic": {
+          "expanded": 117,
+          "calls": 0,
+          "active": false,
+          "cost": 115
+        },
+        "euclidean": {
+          "expanded": 116,
+          "calls": 0,
+          "active": false,
+          "cost": 115
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 116,
+          "calls": 46,
+          "active": true,
+          "cost": 115
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 116,
+          "calls": 0,
+          "active": false,
+          "cost": 115
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 116,
+          "calls": 74,
+          "active": true,
+          "cost": 115
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 116,
+          "calls": 0,
+          "active": false,
+          "cost": 115
+        }
+      }
+    },
+    {
+      "s": 5093,
+      "t": 29049,
+      "cost": 120,
+      "predicted_saving": -0.05653497943583096,
+      "methods": {
+        "classic": {
+          "expanded": 121,
+          "calls": 0,
+          "active": false,
+          "cost": 120
+        },
+        "euclidean": {
+          "expanded": 121,
+          "calls": 0,
+          "active": false,
+          "cost": 120
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 121,
+          "calls": 62,
+          "active": true,
+          "cost": 120
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 121,
+          "calls": 0,
+          "active": false,
+          "cost": 120
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 121,
+          "calls": 60,
+          "active": true,
+          "cost": 120
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 121,
+          "calls": 0,
+          "active": false,
+          "cost": 120
+        }
+      }
+    },
+    {
+      "s": 42670,
+      "t": 29049,
+      "cost": 67,
+      "predicted_saving": -0.05182804021122496,
+      "methods": {
+        "classic": {
+          "expanded": 68,
+          "calls": 0,
+          "active": false,
+          "cost": 67
+        },
+        "euclidean": {
+          "expanded": 68,
+          "calls": 0,
+          "active": false,
+          "cost": 67
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 68,
+          "calls": 122,
+          "active": true,
+          "cost": 67
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 68,
+          "calls": 0,
+          "active": false,
+          "cost": 67
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 68,
+          "calls": 118,
+          "active": true,
+          "cost": 67
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 68,
+          "calls": 0,
+          "active": false,
+          "cost": 67
+        }
+      }
+    },
+    {
+      "s": 27312,
+      "t": 29049,
+      "cost": 101,
+      "predicted_saving": -0.02082043061524402,
+      "methods": {
+        "classic": {
+          "expanded": 134,
+          "calls": 0,
+          "active": false,
+          "cost": 101
+        },
+        "euclidean": {
+          "expanded": 134,
+          "calls": 0,
+          "active": false,
+          "cost": 101
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 134,
+          "calls": 152,
+          "active": true,
+          "cost": 101
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 134,
+          "calls": 0,
+          "active": false,
+          "cost": 101
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 134,
+          "calls": 108,
+          "active": true,
+          "cost": 101
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 134,
+          "calls": 0,
+          "active": false,
+          "cost": 101
+        }
+      }
+    },
+    {
+      "s": 12383,
+      "t": 29049,
+      "cost": 90,
+      "predicted_saving": -0.04225125312595198,
+      "methods": {
+        "classic": {
+          "expanded": 91,
+          "calls": 0,
+          "active": false,
+          "cost": 90
+        },
+        "euclidean": {
+          "expanded": 91,
+          "calls": 0,
+          "active": false,
+          "cost": 90
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 91,
+          "calls": 166,
+          "active": true,
+          "cost": 90
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 91,
+          "calls": 0,
+          "active": false,
+          "cost": 90
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 91,
+          "calls": 166,
+          "active": true,
+          "cost": 90
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 91,
+          "calls": 0,
+          "active": false,
+          "cost": 90
+        }
+      }
+    },
+    {
+      "s": 57504,
+      "t": 3941,
+      "cost": 247,
+      "predicted_saving": -0.07542473878681363,
+      "methods": {
+        "classic": {
+          "expanded": 462,
+          "calls": 0,
+          "active": false,
+          "cost": 247
+        },
+        "euclidean": {
+          "expanded": 292,
+          "calls": 0,
+          "active": false,
+          "cost": 247
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 411,
+          "calls": 140,
+          "active": true,
+          "cost": 247
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 292,
+          "calls": 0,
+          "active": false,
+          "cost": 247
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 386,
+          "calls": 380,
+          "active": true,
+          "cost": 247
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 292,
+          "calls": 0,
+          "active": false,
+          "cost": 247
+        }
+      }
+    },
+    {
+      "s": 6728,
+      "t": 3941,
+      "cost": 45,
+      "predicted_saving": -0.024610239005406154,
+      "methods": {
+        "classic": {
+          "expanded": 61,
+          "calls": 0,
+          "active": false,
+          "cost": 45
+        },
+        "euclidean": {
+          "expanded": 46,
+          "calls": 0,
+          "active": false,
+          "cost": 45
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 46,
+          "calls": 76,
+          "active": true,
+          "cost": 45
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 46,
+          "calls": 0,
+          "active": false,
+          "cost": 45
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 46,
+          "calls": 76,
+          "active": true,
+          "cost": 45
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 46,
+          "calls": 0,
+          "active": false,
+          "cost": 45
+        }
+      }
+    },
+    {
+      "s": 16353,
+      "t": 3941,
+      "cost": 106,
+      "predicted_saving": -0.008324258696663492,
+      "methods": {
+        "classic": {
+          "expanded": 182,
+          "calls": 0,
+          "active": false,
+          "cost": 106
+        },
+        "euclidean": {
+          "expanded": 186,
+          "calls": 0,
+          "active": false,
+          "cost": 106
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 120,
+          "calls": 168,
+          "active": true,
+          "cost": 106
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 186,
+          "calls": 0,
+          "active": false,
+          "cost": 106
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 120,
+          "calls": 160,
+          "active": true,
+          "cost": 106
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 186,
+          "calls": 0,
+          "active": false,
+          "cost": 106
+        }
+      }
+    },
+    {
+      "s": 45954,
+      "t": 3941,
+      "cost": 231,
+      "predicted_saving": -0.04148398195344453,
+      "methods": {
+        "classic": {
+          "expanded": 345,
+          "calls": 0,
+          "active": false,
+          "cost": 231
+        },
+        "euclidean": {
+          "expanded": 248,
+          "calls": 0,
+          "active": false,
+          "cost": 231
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 247,
+          "calls": 406,
+          "active": true,
+          "cost": 231
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 248,
+          "calls": 0,
+          "active": false,
+          "cost": 231
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 247,
+          "calls": 406,
+          "active": true,
+          "cost": 231
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 248,
+          "calls": 0,
+          "active": false,
+          "cost": 231
+        }
+      }
+    },
+    {
+      "s": 23915,
+      "t": 3941,
+      "cost": 104,
+      "predicted_saving": -0.06986290437879343,
+      "methods": {
+        "classic": {
+          "expanded": 222,
+          "calls": 0,
+          "active": false,
+          "cost": 104
+        },
+        "euclidean": {
+          "expanded": 207,
+          "calls": 0,
+          "active": false,
+          "cost": 104
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 183,
+          "calls": 153,
+          "active": true,
+          "cost": 104
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 207,
+          "calls": 0,
+          "active": false,
+          "cost": 104
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 184,
+          "calls": 137,
+          "active": true,
+          "cost": 104
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 207,
+          "calls": 0,
+          "active": false,
+          "cost": 104
+        }
+      }
+    },
+    {
+      "s": 9070,
+      "t": 3941,
+      "cost": 63,
+      "predicted_saving": -0.014868076463598516,
+      "methods": {
+        "classic": {
+          "expanded": 99,
+          "calls": 0,
+          "active": false,
+          "cost": 63
+        },
+        "euclidean": {
+          "expanded": 84,
+          "calls": 0,
+          "active": false,
+          "cost": 63
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 77,
+          "calls": 106,
+          "active": true,
+          "cost": 63
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 84,
+          "calls": 0,
+          "active": false,
+          "cost": 63
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 77,
+          "calls": 106,
+          "active": true,
+          "cost": 63
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 84,
+          "calls": 0,
+          "active": false,
+          "cost": 63
+        }
+      }
+    },
+    {
+      "s": 20139,
+      "t": 3941,
+      "cost": 86,
+      "predicted_saving": -0.04405353023986598,
+      "methods": {
+        "classic": {
+          "expanded": 136,
+          "calls": 0,
+          "active": false,
+          "cost": 86
+        },
+        "euclidean": {
+          "expanded": 87,
+          "calls": 0,
+          "active": false,
+          "cost": 86
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 87,
+          "calls": 156,
+          "active": true,
+          "cost": 86
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 87,
+          "calls": 0,
+          "active": false,
+          "cost": 86
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 87,
+          "calls": 158,
+          "active": true,
+          "cost": 86
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 87,
+          "calls": 0,
+          "active": false,
+          "cost": 86
+        }
+      }
+    },
+    {
+      "s": 45024,
+      "t": 3941,
+      "cost": 221,
+      "predicted_saving": -0.047783099241239996,
+      "methods": {
+        "classic": {
+          "expanded": 469,
+          "calls": 0,
+          "active": false,
+          "cost": 221
+        },
+        "euclidean": {
+          "expanded": 373,
+          "calls": 0,
+          "active": false,
+          "cost": 221
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 372,
+          "calls": 390,
+          "active": true,
+          "cost": 221
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 373,
+          "calls": 0,
+          "active": false,
+          "cost": 221
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 372,
+          "calls": 390,
+          "active": true,
+          "cost": 221
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 373,
+          "calls": 0,
+          "active": false,
+          "cost": 221
+        }
+      }
+    },
+    {
+      "s": 16346,
+      "t": 5086,
+      "cost": 68,
+      "predicted_saving": -0.031133964204856278,
+      "methods": {
+        "classic": {
+          "expanded": 98,
+          "calls": 0,
+          "active": false,
+          "cost": 68
+        },
+        "euclidean": {
+          "expanded": 69,
+          "calls": 0,
+          "active": false,
+          "cost": 68
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 69,
+          "calls": 88,
+          "active": true,
+          "cost": 68
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 69,
+          "calls": 0,
+          "active": false,
+          "cost": 68
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 69,
+          "calls": 86,
+          "active": true,
+          "cost": 68
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 69,
+          "calls": 0,
+          "active": false,
+          "cost": 68
+        }
+      }
+    },
+    {
+      "s": 48588,
+      "t": 5086,
+      "cost": 212,
+      "predicted_saving": -0.06096062801993923,
+      "methods": {
+        "classic": {
+          "expanded": 339,
+          "calls": 0,
+          "active": false,
+          "cost": 212
+        },
+        "euclidean": {
+          "expanded": 218,
+          "calls": 0,
+          "active": false,
+          "cost": 212
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 213,
+          "calls": 406,
+          "active": true,
+          "cost": 212
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 218,
+          "calls": 0,
+          "active": false,
+          "cost": 212
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 213,
+          "calls": 418,
+          "active": true,
+          "cost": 212
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 218,
+          "calls": 0,
+          "active": false,
+          "cost": 212
+        }
+      }
+    },
+    {
+      "s": 23639,
+      "t": 5086,
+      "cost": 143,
+      "predicted_saving": -0.05345523417676445,
+      "methods": {
+        "classic": {
+          "expanded": 256,
+          "calls": 0,
+          "active": false,
+          "cost": 143
+        },
+        "euclidean": {
+          "expanded": 160,
+          "calls": 0,
+          "active": false,
+          "cost": 143
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 252,
+          "calls": 170,
+          "active": true,
+          "cost": 143
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 160,
+          "calls": 0,
+          "active": false,
+          "cost": 143
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 144,
+          "calls": 194,
+          "active": true,
+          "cost": 143
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 160,
+          "calls": 0,
+          "active": false,
+          "cost": 143
+        }
+      }
+    },
+    {
+      "s": 32597,
+      "t": 5086,
+      "cost": 133,
+      "predicted_saving": -0.057618918706794295,
+      "methods": {
+        "classic": {
+          "expanded": 245,
+          "calls": 0,
+          "active": false,
+          "cost": 133
+        },
+        "euclidean": {
+          "expanded": 134,
+          "calls": 0,
+          "active": false,
+          "cost": 133
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 134,
+          "calls": 260,
+          "active": true,
+          "cost": 133
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 134,
+          "calls": 0,
+          "active": false,
+          "cost": 133
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 134,
+          "calls": 260,
+          "active": true,
+          "cost": 133
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 134,
+          "calls": 0,
+          "active": false,
+          "cost": 133
+        }
+      }
+    },
+    {
+      "s": 37492,
+      "t": 5086,
+      "cost": 180,
+      "predicted_saving": -0.054458535578823825,
+      "methods": {
+        "classic": {
+          "expanded": 405,
+          "calls": 0,
+          "active": false,
+          "cost": 180
+        },
+        "euclidean": {
+          "expanded": 308,
+          "calls": 0,
+          "active": false,
+          "cost": 180
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 388,
+          "calls": 262,
+          "active": true,
+          "cost": 180
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 308,
+          "calls": 0,
+          "active": false,
+          "cost": 180
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 293,
+          "calls": 266,
+          "active": true,
+          "cost": 180
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 308,
+          "calls": 0,
+          "active": false,
+          "cost": 180
+        }
+      }
+    },
+    {
+      "s": 19674,
+      "t": 5086,
+      "cost": 80,
+      "predicted_saving": -0.0402113041426119,
+      "methods": {
+        "classic": {
+          "expanded": 167,
+          "calls": 0,
+          "active": false,
+          "cost": 80
+        },
+        "euclidean": {
+          "expanded": 81,
+          "calls": 0,
+          "active": false,
+          "cost": 80
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 81,
+          "calls": 152,
+          "active": true,
+          "cost": 80
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 81,
+          "calls": 0,
+          "active": false,
+          "cost": 80
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 81,
+          "calls": 154,
+          "active": true,
+          "cost": 80
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 81,
+          "calls": 0,
+          "active": false,
+          "cost": 80
+        }
+      }
+    },
+    {
+      "s": 7918,
+      "t": 5086,
+      "cost": 24,
+      "predicted_saving": -0.009995692232453928,
+      "methods": {
+        "classic": {
+          "expanded": 25,
+          "calls": 0,
+          "active": false,
+          "cost": 24
+        },
+        "euclidean": {
+          "expanded": 25,
+          "calls": 0,
+          "active": false,
+          "cost": 24
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 25,
+          "calls": 40,
+          "active": true,
+          "cost": 24
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 25,
+          "calls": 0,
+          "active": false,
+          "cost": 24
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 25,
+          "calls": 42,
+          "active": true,
+          "cost": 24
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 25,
+          "calls": 0,
+          "active": false,
+          "cost": 24
+        }
+      }
+    },
+    {
+      "s": 30957,
+      "t": 5086,
+      "cost": 131,
+      "predicted_saving": -0.05106035384032063,
+      "methods": {
+        "classic": {
+          "expanded": 243,
+          "calls": 0,
+          "active": false,
+          "cost": 131
+        },
+        "euclidean": {
+          "expanded": 132,
+          "calls": 0,
+          "active": false,
+          "cost": 131
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 132,
+          "calls": 256,
+          "active": true,
+          "cost": 131
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 132,
+          "calls": 0,
+          "active": false,
+          "cost": 131
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 132,
+          "calls": 256,
+          "active": true,
+          "cost": 131
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 132,
+          "calls": 0,
+          "active": false,
+          "cost": 131
+        }
+      }
+    },
+    {
+      "s": 6784,
+      "t": 4423,
+      "cost": 23,
+      "predicted_saving": -0.012422815776780338,
+      "methods": {
+        "classic": {
+          "expanded": 24,
+          "calls": 0,
+          "active": false,
+          "cost": 23
+        },
+        "euclidean": {
+          "expanded": 26,
+          "calls": 0,
+          "active": false,
+          "cost": 23
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 27,
+          "calls": 28,
+          "active": true,
+          "cost": 23
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 26,
+          "calls": 0,
+          "active": false,
+          "cost": 23
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 24,
+          "calls": 34,
+          "active": true,
+          "cost": 23
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 26,
+          "calls": 0,
+          "active": false,
+          "cost": 23
+        }
+      }
+    },
+    {
+      "s": 13275,
+      "t": 4423,
+      "cost": 116,
+      "predicted_saving": -0.005029744706446404,
+      "methods": {
+        "classic": {
+          "expanded": 177,
+          "calls": 0,
+          "active": false,
+          "cost": 116
+        },
+        "euclidean": {
+          "expanded": 177,
+          "calls": 0,
+          "active": false,
+          "cost": 116
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 130,
+          "calls": 212,
+          "active": true,
+          "cost": 116
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 177,
+          "calls": 0,
+          "active": false,
+          "cost": 116
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 130,
+          "calls": 210,
+          "active": true,
+          "cost": 116
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 177,
+          "calls": 0,
+          "active": false,
+          "cost": 116
+        }
+      }
+    },
+    {
+      "s": 22260,
+      "t": 4423,
+      "cost": 101,
+      "predicted_saving": -0.039311404897442774,
+      "methods": {
+        "classic": {
+          "expanded": 124,
+          "calls": 0,
+          "active": false,
+          "cost": 101
+        },
+        "euclidean": {
+          "expanded": 133,
+          "calls": 0,
+          "active": false,
+          "cost": 101
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 102,
+          "calls": 170,
+          "active": true,
+          "cost": 101
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 133,
+          "calls": 0,
+          "active": false,
+          "cost": 101
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 102,
+          "calls": 172,
+          "active": true,
+          "cost": 101
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 133,
+          "calls": 0,
+          "active": false,
+          "cost": 101
+        }
+      }
+    },
+    {
+      "s": 32125,
+      "t": 4423,
+      "cost": 146,
+      "predicted_saving": -0.0463694984015768,
+      "methods": {
+        "classic": {
+          "expanded": 223,
+          "calls": 0,
+          "active": false,
+          "cost": 146
+        },
+        "euclidean": {
+          "expanded": 147,
+          "calls": 0,
+          "active": false,
+          "cost": 146
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 147,
+          "calls": 288,
+          "active": true,
+          "cost": 146
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 147,
+          "calls": 0,
+          "active": false,
+          "cost": 146
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 147,
+          "calls": 288,
+          "active": true,
+          "cost": 146
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 147,
+          "calls": 0,
+          "active": false,
+          "cost": 146
+        }
+      }
+    },
+    {
+      "s": 57258,
+      "t": 4423,
+      "cost": 267,
+      "predicted_saving": -0.05861395350213405,
+      "methods": {
+        "classic": {
+          "expanded": 477,
+          "calls": 0,
+          "active": false,
+          "cost": 267
+        },
+        "euclidean": {
+          "expanded": 331,
+          "calls": 0,
+          "active": false,
+          "cost": 267
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 463,
+          "calls": 188,
+          "active": true,
+          "cost": 267
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 331,
+          "calls": 0,
+          "active": false,
+          "cost": 267
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 417,
+          "calls": 406,
+          "active": true,
+          "cost": 267
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 331,
+          "calls": 0,
+          "active": false,
+          "cost": 267
+        }
+      }
+    },
+    {
+      "s": 52586,
+      "t": 4423,
+      "cost": 239,
+      "predicted_saving": -0.07589943295529766,
+      "methods": {
+        "classic": {
+          "expanded": 406,
+          "calls": 0,
+          "active": false,
+          "cost": 239
+        },
+        "euclidean": {
+          "expanded": 314,
+          "calls": 0,
+          "active": false,
+          "cost": 239
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 376,
+          "calls": 213,
+          "active": true,
+          "cost": 239
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 314,
+          "calls": 0,
+          "active": false,
+          "cost": 239
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 357,
+          "calls": 395,
+          "active": true,
+          "cost": 239
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 314,
+          "calls": 0,
+          "active": false,
+          "cost": 239
+        }
+      }
+    },
+    {
+      "s": 7885,
+      "t": 4423,
+      "cost": 82,
+      "predicted_saving": -0.020911987990643522,
+      "methods": {
+        "classic": {
+          "expanded": 89,
+          "calls": 0,
+          "active": false,
+          "cost": 82
+        },
+        "euclidean": {
+          "expanded": 89,
+          "calls": 0,
+          "active": false,
+          "cost": 82
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 89,
+          "calls": 144,
+          "active": true,
+          "cost": 82
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 89,
+          "calls": 0,
+          "active": false,
+          "cost": 82
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 89,
+          "calls": 144,
+          "active": true,
+          "cost": 82
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 89,
+          "calls": 0,
+          "active": false,
+          "cost": 82
+        }
+      }
+    },
+    {
+      "s": 14728,
+      "t": 4423,
+      "cost": 79,
+      "predicted_saving": -0.010708545891621186,
+      "methods": {
+        "classic": {
+          "expanded": 102,
+          "calls": 0,
+          "active": false,
+          "cost": 79
+        },
+        "euclidean": {
+          "expanded": 80,
+          "calls": 0,
+          "active": false,
+          "cost": 79
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 80,
+          "calls": 152,
+          "active": true,
+          "cost": 79
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 80,
+          "calls": 0,
+          "active": false,
+          "cost": 79
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 80,
+          "calls": 154,
+          "active": true,
+          "cost": 79
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 80,
+          "calls": 0,
+          "active": false,
+          "cost": 79
+        }
+      }
+    },
+    {
+      "s": 24342,
+      "t": 37732,
+      "cost": 62,
+      "predicted_saving": -0.05837279880259057,
+      "methods": {
+        "classic": {
+          "expanded": 70,
+          "calls": 0,
+          "active": false,
+          "cost": 62
+        },
+        "euclidean": {
+          "expanded": 63,
+          "calls": 0,
+          "active": false,
+          "cost": 62
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 63,
+          "calls": 102,
+          "active": true,
+          "cost": 62
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 63,
+          "calls": 0,
+          "active": false,
+          "cost": 62
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 63,
+          "calls": 120,
+          "active": true,
+          "cost": 62
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 63,
+          "calls": 0,
+          "active": false,
+          "cost": 62
+        }
+      }
+    },
+    {
+      "s": 37061,
+      "t": 37732,
+      "cost": 109,
+      "predicted_saving": -0.04102866792360314,
+      "methods": {
+        "classic": {
+          "expanded": 114,
+          "calls": 0,
+          "active": false,
+          "cost": 109
+        },
+        "euclidean": {
+          "expanded": 113,
+          "calls": 0,
+          "active": false,
+          "cost": 109
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 110,
+          "calls": 180,
+          "active": true,
+          "cost": 109
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 113,
+          "calls": 0,
+          "active": false,
+          "cost": 109
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 110,
+          "calls": 190,
+          "active": true,
+          "cost": 109
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 113,
+          "calls": 0,
+          "active": false,
+          "cost": 109
+        }
+      }
+    },
+    {
+      "s": 30162,
+      "t": 37732,
+      "cost": 100,
+      "predicted_saving": -0.008748006735080442,
+      "methods": {
+        "classic": {
+          "expanded": 103,
+          "calls": 0,
+          "active": false,
+          "cost": 100
+        },
+        "euclidean": {
+          "expanded": 107,
+          "calls": 0,
+          "active": false,
+          "cost": 100
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 184,
+          "calls": 164,
+          "active": true,
+          "cost": 100
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 107,
+          "calls": 0,
+          "active": false,
+          "cost": 100
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 259,
+          "calls": 108,
+          "active": true,
+          "cost": 100
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 107,
+          "calls": 0,
+          "active": false,
+          "cost": 100
+        }
+      }
+    },
+    {
+      "s": 22977,
+      "t": 37732,
+      "cost": 113,
+      "predicted_saving": -0.007426884771673067,
+      "methods": {
+        "classic": {
+          "expanded": 121,
+          "calls": 0,
+          "active": false,
+          "cost": 113
+        },
+        "euclidean": {
+          "expanded": 115,
+          "calls": 0,
+          "active": false,
+          "cost": 113
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 114,
+          "calls": 176,
+          "active": true,
+          "cost": 113
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 115,
+          "calls": 0,
+          "active": false,
+          "cost": 113
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 114,
+          "calls": 180,
+          "active": true,
+          "cost": 113
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 115,
+          "calls": 0,
+          "active": false,
+          "cost": 113
+        }
+      }
+    },
+    {
+      "s": 30629,
+      "t": 37732,
+      "cost": 105,
+      "predicted_saving": -0.010159895318302152,
+      "methods": {
+        "classic": {
+          "expanded": 112,
+          "calls": 0,
+          "active": false,
+          "cost": 105
+        },
+        "euclidean": {
+          "expanded": 118,
+          "calls": 0,
+          "active": false,
+          "cost": 105
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 193,
+          "calls": 169,
+          "active": true,
+          "cost": 105
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 118,
+          "calls": 0,
+          "active": false,
+          "cost": 105
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 271,
+          "calls": 115,
+          "active": true,
+          "cost": 105
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 118,
+          "calls": 0,
+          "active": false,
+          "cost": 105
+        }
+      }
+    },
+    {
+      "s": 32605,
+      "t": 37732,
+      "cost": 99,
+      "predicted_saving": -0.015154849535380016,
+      "methods": {
+        "classic": {
+          "expanded": 101,
+          "calls": 0,
+          "active": false,
+          "cost": 99
+        },
+        "euclidean": {
+          "expanded": 100,
+          "calls": 0,
+          "active": false,
+          "cost": 99
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 100,
+          "calls": 142,
+          "active": true,
+          "cost": 99
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 100,
+          "calls": 0,
+          "active": false,
+          "cost": 99
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 100,
+          "calls": 140,
+          "active": true,
+          "cost": 99
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 100,
+          "calls": 0,
+          "active": false,
+          "cost": 99
+        }
+      }
+    },
+    {
+      "s": 9094,
+      "t": 37732,
+      "cost": 154,
+      "predicted_saving": -0.043810778475075474,
+      "methods": {
+        "classic": {
+          "expanded": 172,
+          "calls": 0,
+          "active": false,
+          "cost": 154
+        },
+        "euclidean": {
+          "expanded": 155,
+          "calls": 0,
+          "active": false,
+          "cost": 154
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 155,
+          "calls": 276,
+          "active": true,
+          "cost": 154
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 155,
+          "calls": 0,
+          "active": false,
+          "cost": 154
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 155,
+          "calls": 276,
+          "active": true,
+          "cost": 154
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 155,
+          "calls": 0,
+          "active": false,
+          "cost": 154
+        }
+      }
+    },
+    {
+      "s": 21758,
+      "t": 37732,
+      "cost": 74,
+      "predicted_saving": -0.059272737380964544,
+      "methods": {
+        "classic": {
+          "expanded": 82,
+          "calls": 0,
+          "active": false,
+          "cost": 74
+        },
+        "euclidean": {
+          "expanded": 75,
+          "calls": 0,
+          "active": false,
+          "cost": 74
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 75,
+          "calls": 146,
+          "active": true,
+          "cost": 74
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 75,
+          "calls": 0,
+          "active": false,
+          "cost": 74
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 75,
+          "calls": 144,
+          "active": true,
+          "cost": 74
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 75,
+          "calls": 0,
+          "active": false,
+          "cost": 74
+        }
+      }
+    },
+    {
+      "s": 26729,
+      "t": 38943,
+      "cost": 58,
+      "predicted_saving": -0.05520524916937875,
+      "methods": {
+        "classic": {
+          "expanded": 59,
+          "calls": 0,
+          "active": false,
+          "cost": 58
+        },
+        "euclidean": {
+          "expanded": 59,
+          "calls": 0,
+          "active": false,
+          "cost": 58
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 59,
+          "calls": 114,
+          "active": true,
+          "cost": 58
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 59,
+          "calls": 0,
+          "active": false,
+          "cost": 58
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 59,
+          "calls": 114,
+          "active": true,
+          "cost": 58
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 59,
+          "calls": 0,
+          "active": false,
+          "cost": 58
+        }
+      }
+    },
+    {
+      "s": 31105,
+      "t": 38943,
+      "cost": 146,
+      "predicted_saving": -0.0067123720873951,
+      "methods": {
+        "classic": {
+          "expanded": 147,
+          "calls": 0,
+          "active": false,
+          "cost": 146
+        },
+        "euclidean": {
+          "expanded": 147,
+          "calls": 0,
+          "active": false,
+          "cost": 146
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 147,
+          "calls": 246,
+          "active": true,
+          "cost": 146
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 147,
+          "calls": 0,
+          "active": false,
+          "cost": 146
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 147,
+          "calls": 180,
+          "active": true,
+          "cost": 146
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 147,
+          "calls": 0,
+          "active": false,
+          "cost": 146
+        }
+      }
+    },
+    {
+      "s": 29287,
+      "t": 38943,
+      "cost": 68,
+      "predicted_saving": -0.025629259188242354,
+      "methods": {
+        "classic": {
+          "expanded": 69,
+          "calls": 0,
+          "active": false,
+          "cost": 68
+        },
+        "euclidean": {
+          "expanded": 69,
+          "calls": 0,
+          "active": false,
+          "cost": 68
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 69,
+          "calls": 126,
+          "active": true,
+          "cost": 68
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 69,
+          "calls": 0,
+          "active": false,
+          "cost": 68
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 69,
+          "calls": 110,
+          "active": true,
+          "cost": 68
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 69,
+          "calls": 0,
+          "active": false,
+          "cost": 68
+        }
+      }
+    },
+    {
+      "s": 10479,
+      "t": 38943,
+      "cost": 184,
+      "predicted_saving": -0.046204982210971954,
+      "methods": {
+        "classic": {
+          "expanded": 185,
+          "calls": 0,
+          "active": false,
+          "cost": 184
+        },
+        "euclidean": {
+          "expanded": 185,
+          "calls": 0,
+          "active": false,
+          "cost": 184
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 185,
+          "calls": 326,
+          "active": true,
+          "cost": 184
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 185,
+          "calls": 0,
+          "active": false,
+          "cost": 184
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 185,
+          "calls": 326,
+          "active": true,
+          "cost": 184
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 185,
+          "calls": 0,
+          "active": false,
+          "cost": 184
+        }
+      }
+    },
+    {
+      "s": 28135,
+      "t": 38943,
+      "cost": 48,
+      "predicted_saving": -0.06193166278750222,
+      "methods": {
+        "classic": {
+          "expanded": 49,
+          "calls": 0,
+          "active": false,
+          "cost": 48
+        },
+        "euclidean": {
+          "expanded": 49,
+          "calls": 0,
+          "active": false,
+          "cost": 48
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 49,
+          "calls": 94,
+          "active": true,
+          "cost": 48
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 49,
+          "calls": 0,
+          "active": false,
+          "cost": 48
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 49,
+          "calls": 94,
+          "active": true,
+          "cost": 48
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 49,
+          "calls": 0,
+          "active": false,
+          "cost": 48
+        }
+      }
+    },
+    {
+      "s": 13794,
+      "t": 38943,
+      "cost": 111,
+      "predicted_saving": -0.06902272974711059,
+      "methods": {
+        "classic": {
+          "expanded": 112,
+          "calls": 0,
+          "active": false,
+          "cost": 111
+        },
+        "euclidean": {
+          "expanded": 112,
+          "calls": 0,
+          "active": false,
+          "cost": 111
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 112,
+          "calls": 220,
+          "active": true,
+          "cost": 111
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 112,
+          "calls": 0,
+          "active": false,
+          "cost": 111
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 112,
+          "calls": 220,
+          "active": true,
+          "cost": 111
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 112,
+          "calls": 0,
+          "active": false,
+          "cost": 111
+        }
+      }
+    },
+    {
+      "s": 41767,
+      "t": 38943,
+      "cost": 16,
+      "predicted_saving": -0.03705774800148986,
+      "methods": {
+        "classic": {
+          "expanded": 17,
+          "calls": 0,
+          "active": false,
+          "cost": 16
+        },
+        "euclidean": {
+          "expanded": 17,
+          "calls": 0,
+          "active": false,
+          "cost": 16
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 17,
+          "calls": 30,
+          "active": true,
+          "cost": 16
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 17,
+          "calls": 0,
+          "active": false,
+          "cost": 16
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 17,
+          "calls": 30,
+          "active": true,
+          "cost": 16
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 17,
+          "calls": 0,
+          "active": false,
+          "cost": 16
+        }
+      }
+    },
+    {
+      "s": 18455,
+      "t": 38943,
+      "cost": 232,
+      "predicted_saving": -0.023670672992617527,
+      "methods": {
+        "classic": {
+          "expanded": 233,
+          "calls": 0,
+          "active": false,
+          "cost": 232
+        },
+        "euclidean": {
+          "expanded": 233,
+          "calls": 0,
+          "active": false,
+          "cost": 232
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 233,
+          "calls": 358,
+          "active": true,
+          "cost": 232
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 233,
+          "calls": 0,
+          "active": false,
+          "cost": 232
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 233,
+          "calls": 358,
+          "active": true,
+          "cost": 232
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 233,
+          "calls": 0,
+          "active": false,
+          "cost": 232
+        }
+      }
+    },
+    {
+      "s": 55632,
+      "t": 20371,
+      "cost": 161,
+      "predicted_saving": -0.06844037806495554,
+      "methods": {
+        "classic": {
+          "expanded": 162,
+          "calls": 0,
+          "active": false,
+          "cost": 161
+        },
+        "euclidean": {
+          "expanded": 162,
+          "calls": 0,
+          "active": false,
+          "cost": 161
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 162,
+          "calls": 310,
+          "active": true,
+          "cost": 161
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 162,
+          "calls": 0,
+          "active": false,
+          "cost": 161
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 162,
+          "calls": 320,
+          "active": true,
+          "cost": 161
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 162,
+          "calls": 0,
+          "active": false,
+          "cost": 161
+        }
+      }
+    },
+    {
+      "s": 5384,
+      "t": 20371,
+      "cost": 117,
+      "predicted_saving": -0.005412549187008193,
+      "methods": {
+        "classic": {
+          "expanded": 118,
+          "calls": 0,
+          "active": false,
+          "cost": 117
+        },
+        "euclidean": {
+          "expanded": 118,
+          "calls": 0,
+          "active": false,
+          "cost": 117
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 118,
+          "calls": 148,
+          "active": true,
+          "cost": 117
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 118,
+          "calls": 0,
+          "active": false,
+          "cost": 117
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 118,
+          "calls": 168,
+          "active": true,
+          "cost": 117
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 118,
+          "calls": 0,
+          "active": false,
+          "cost": 117
+        }
+      }
+    },
+    {
+      "s": 12624,
+      "t": 20371,
+      "cost": 41,
+      "predicted_saving": -0.043358038942195906,
+      "methods": {
+        "classic": {
+          "expanded": 42,
+          "calls": 0,
+          "active": false,
+          "cost": 41
+        },
+        "euclidean": {
+          "expanded": 42,
+          "calls": 0,
+          "active": false,
+          "cost": 41
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 42,
+          "calls": 72,
+          "active": true,
+          "cost": 41
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 42,
+          "calls": 0,
+          "active": false,
+          "cost": 41
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 42,
+          "calls": 80,
+          "active": true,
+          "cost": 41
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 42,
+          "calls": 0,
+          "active": false,
+          "cost": 41
+        }
+      }
+    },
+    {
+      "s": 34924,
+      "t": 20371,
+      "cost": 85,
+      "predicted_saving": -0.041529749125643556,
+      "methods": {
+        "classic": {
+          "expanded": 86,
+          "calls": 0,
+          "active": false,
+          "cost": 85
+        },
+        "euclidean": {
+          "expanded": 86,
+          "calls": 0,
+          "active": false,
+          "cost": 85
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 86,
+          "calls": 22,
+          "active": true,
+          "cost": 85
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 86,
+          "calls": 0,
+          "active": false,
+          "cost": 85
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 86,
+          "calls": 22,
+          "active": true,
+          "cost": 85
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 86,
+          "calls": 0,
+          "active": false,
+          "cost": 85
+        }
+      }
+    },
+    {
+      "s": 40117,
+      "t": 20371,
+      "cost": 90,
+      "predicted_saving": -0.06257450186230401,
+      "methods": {
+        "classic": {
+          "expanded": 91,
+          "calls": 0,
+          "active": false,
+          "cost": 90
+        },
+        "euclidean": {
+          "expanded": 91,
+          "calls": 0,
+          "active": false,
+          "cost": 90
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 91,
+          "calls": 178,
+          "active": true,
+          "cost": 90
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 91,
+          "calls": 0,
+          "active": false,
+          "cost": 90
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 91,
+          "calls": 178,
+          "active": true,
+          "cost": 90
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 91,
+          "calls": 0,
+          "active": false,
+          "cost": 90
+        }
+      }
+    },
+    {
+      "s": 49507,
+      "t": 20371,
+      "cost": 168,
+      "predicted_saving": -0.07151705573189172,
+      "methods": {
+        "classic": {
+          "expanded": 169,
+          "calls": 0,
+          "active": false,
+          "cost": 168
+        },
+        "euclidean": {
+          "expanded": 169,
+          "calls": 0,
+          "active": false,
+          "cost": 168
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 169,
+          "calls": 216,
+          "active": true,
+          "cost": 168
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 169,
+          "calls": 0,
+          "active": false,
+          "cost": 168
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 169,
+          "calls": 212,
+          "active": true,
+          "cost": 168
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 169,
+          "calls": 0,
+          "active": false,
+          "cost": 168
+        }
+      }
+    },
+    {
+      "s": 52355,
+      "t": 20371,
+      "cost": 160,
+      "predicted_saving": -0.054040996010805455,
+      "methods": {
+        "classic": {
+          "expanded": 161,
+          "calls": 0,
+          "active": false,
+          "cost": 160
+        },
+        "euclidean": {
+          "expanded": 161,
+          "calls": 0,
+          "active": false,
+          "cost": 160
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 161,
+          "calls": 314,
+          "active": true,
+          "cost": 160
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 161,
+          "calls": 0,
+          "active": false,
+          "cost": 160
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 161,
+          "calls": 318,
+          "active": true,
+          "cost": 160
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 161,
+          "calls": 0,
+          "active": false,
+          "cost": 160
+        }
+      }
+    },
+    {
+      "s": 45735,
+      "t": 20371,
+      "cost": 140,
+      "predicted_saving": -0.055701653064726936,
+      "methods": {
+        "classic": {
+          "expanded": 141,
+          "calls": 0,
+          "active": false,
+          "cost": 140
+        },
+        "euclidean": {
+          "expanded": 141,
+          "calls": 0,
+          "active": false,
+          "cost": 140
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 141,
+          "calls": 166,
+          "active": true,
+          "cost": 140
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 141,
+          "calls": 0,
+          "active": false,
+          "cost": 140
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 141,
+          "calls": 166,
+          "active": true,
+          "cost": 140
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 141,
+          "calls": 0,
+          "active": false,
+          "cost": 140
+        }
+      }
+    },
+    {
+      "s": 26018,
+      "t": 17744,
+      "cost": 180,
+      "predicted_saving": -0.006936666560610823,
+      "methods": {
+        "classic": {
+          "expanded": 321,
+          "calls": 0,
+          "active": false,
+          "cost": 180
+        },
+        "euclidean": {
+          "expanded": 306,
+          "calls": 0,
+          "active": false,
+          "cost": 180
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 287,
+          "calls": 282,
+          "active": true,
+          "cost": 180
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 306,
+          "calls": 0,
+          "active": false,
+          "cost": 180
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 291,
+          "calls": 274,
+          "active": true,
+          "cost": 180
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 306,
+          "calls": 0,
+          "active": false,
+          "cost": 180
+        }
+      }
+    },
+    {
+      "s": 27869,
+      "t": 17744,
+      "cost": 201,
+      "predicted_saving": -0.028288353042725797,
+      "methods": {
+        "classic": {
+          "expanded": 342,
+          "calls": 0,
+          "active": false,
+          "cost": 201
+        },
+        "euclidean": {
+          "expanded": 346,
+          "calls": 0,
+          "active": false,
+          "cost": 201
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 324,
+          "calls": 258,
+          "active": true,
+          "cost": 201
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 346,
+          "calls": 0,
+          "active": false,
+          "cost": 201
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 330,
+          "calls": 256,
+          "active": true,
+          "cost": 201
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 346,
+          "calls": 0,
+          "active": false,
+          "cost": 201
+        }
+      }
+    },
+    {
+      "s": 45713,
+      "t": 17744,
+      "cost": 293,
+      "predicted_saving": -0.0707966533296461,
+      "methods": {
+        "classic": {
+          "expanded": 842,
+          "calls": 0,
+          "active": false,
+          "cost": 293
+        },
+        "euclidean": {
+          "expanded": 654,
+          "calls": 0,
+          "active": false,
+          "cost": 293
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 638,
+          "calls": 578,
+          "active": true,
+          "cost": 293
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 654,
+          "calls": 0,
+          "active": false,
+          "cost": 293
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 638,
+          "calls": 552,
+          "active": true,
+          "cost": 293
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 654,
+          "calls": 0,
+          "active": false,
+          "cost": 293
+        }
+      }
+    },
+    {
+      "s": 10236,
+      "t": 17744,
+      "cost": 46,
+      "predicted_saving": -0.03427073156729626,
+      "methods": {
+        "classic": {
+          "expanded": 65,
+          "calls": 0,
+          "active": false,
+          "cost": 46
+        },
+        "euclidean": {
+          "expanded": 57,
+          "calls": 0,
+          "active": false,
+          "cost": 46
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 210,
+          "calls": 92,
+          "active": true,
+          "cost": 46
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 57,
+          "calls": 0,
+          "active": false,
+          "cost": 46
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 65,
+          "calls": 38,
+          "active": true,
+          "cost": 46
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 57,
+          "calls": 0,
+          "active": false,
+          "cost": 46
+        }
+      }
+    },
+    {
+      "s": 5549,
+      "t": 17744,
+      "cost": 77,
+      "predicted_saving": -0.0268007834258941,
+      "methods": {
+        "classic": {
+          "expanded": 111,
+          "calls": 0,
+          "active": false,
+          "cost": 77
+        },
+        "euclidean": {
+          "expanded": 91,
+          "calls": 0,
+          "active": false,
+          "cost": 77
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 90,
+          "calls": 92,
+          "active": true,
+          "cost": 77
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 91,
+          "calls": 0,
+          "active": false,
+          "cost": 77
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 100,
+          "calls": 88,
+          "active": true,
+          "cost": 77
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 91,
+          "calls": 0,
+          "active": false,
+          "cost": 77
+        }
+      }
+    },
+    {
+      "s": 28246,
+      "t": 17744,
+      "cost": 302,
+      "predicted_saving": -0.0025593641654342303,
+      "methods": {
+        "classic": {
+          "expanded": 512,
+          "calls": 0,
+          "active": false,
+          "cost": 302
+        },
+        "euclidean": {
+          "expanded": 651,
+          "calls": 0,
+          "active": false,
+          "cost": 302
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 595,
+          "calls": 413,
+          "active": true,
+          "cost": 302
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 651,
+          "calls": 0,
+          "active": false,
+          "cost": 302
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 595,
+          "calls": 415,
+          "active": true,
+          "cost": 302
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 651,
+          "calls": 0,
+          "active": false,
+          "cost": 302
+        }
+      }
+    },
+    {
+      "s": 35896,
+      "t": 17744,
+      "cost": 230,
+      "predicted_saving": -0.008131225245643402,
+      "methods": {
+        "classic": {
+          "expanded": 377,
+          "calls": 0,
+          "active": false,
+          "cost": 230
+        },
+        "euclidean": {
+          "expanded": 362,
+          "calls": 0,
+          "active": false,
+          "cost": 230
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 345,
+          "calls": 312,
+          "active": true,
+          "cost": 230
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 362,
+          "calls": 0,
+          "active": false,
+          "cost": 230
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 347,
+          "calls": 316,
+          "active": true,
+          "cost": 230
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 362,
+          "calls": 0,
+          "active": false,
+          "cost": 230
+        }
+      }
+    },
+    {
+      "s": 57957,
+      "t": 17744,
+      "cost": 343,
+      "predicted_saving": -0.05762717552901554,
+      "methods": {
+        "classic": {
+          "expanded": 981,
+          "calls": 0,
+          "active": false,
+          "cost": 343
+        },
+        "euclidean": {
+          "expanded": 926,
+          "calls": 0,
+          "active": false,
+          "cost": 343
+        },
+        "learned_Intel Research Lab_lazy": {
+          "expanded": 911,
+          "calls": 703,
+          "active": true,
+          "cost": 343
+        },
+        "learned_Intel Research Lab_gate": {
+          "expanded": 926,
+          "calls": 0,
+          "active": false,
+          "cost": 343
+        },
+        "learned_MIT CSAIL_lazy": {
+          "expanded": 910,
+          "calls": 813,
+          "active": true,
+          "cost": 343
+        },
+        "learned_MIT CSAIL_gate": {
+          "expanded": 926,
+          "calls": 0,
+          "active": false,
+          "cost": 343
+        }
+      }
+    }
+  ],
+  "limitations": "Exposed Örebro pilot, gate specification post hoc, not prospective; no tuning on Örebro labels in fit. Geometry-only gate; training target is expansions rather than latency. BFS labels used only for validation. No physical or generalization claim."
+}

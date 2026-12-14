@@ -1,0 +1,58 @@
+name: Publish verified contribution scene videos
+on:
+  push:
+    branches:
+      - research/bilingual-contribution-portfolio
+    paths:
+      - '.github/workflows/portfolio-videos.yml'
+      - 'scripts/portfolio_video/**'
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'panagiotagrosdouli/DynNav' && github.ref == 'refs/heads/research/bilingual-contribution-portfolio'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install video encoder and image reader
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-pil
+      - name: Download original pinned ROS bag archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/archives"
+          for id in 16757482660 16757622792 16759187229 16759252324 16759591702 16759992743 16760042933; do
+            curl --fail --silent --show-error --location \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" \
+              -o "$RUNNER_TEMP/archives/$id.zip"
+          done
+      - name: Decode all original ROS image messages and verify videos
+        run: |
+          /usr/bin/python3 scripts/portfolio_video/export_scene_videos.py "$RUNNER_TEMP/archives" --manifest robots/rendered_archives.json --out "$RUNNER_TEMP/videos"
+          /usr/bin/python3 scripts/portfolio_video/install_videos.py "$RUNNER_TEMP/videos"
+      - name: Upload full recordings even if branch publication is blocked
+        uses: actions/upload-artifact@v4
+        with:
+          name: C01-C26-original-scene-videos
+          path: ${{ runner.temp }}/videos/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Commit only verified videos and documentation on the portfolio branch
+        run: |
+          set -euo pipefail
+          git fetch origin research/bilingual-contribution-portfolio
+          test "$(git rev-parse origin/research/bilingual-contribution-portfolio)" = "$GITHUB_SHA"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md README_GR.md docs/research_tasks.json docs/CONTRIBUTION_PORTFOLIO.md robots/simulation_video_manifest.json
+          git add contributions/*/README.md contributions/*/README_GR.md contributions/*/robot/README.md contributions/*/robot/simulation.gif contributions/*/robot/simulation.mp4 contributions/*/robot/simulation_video.json
+          git diff --cached --stat
+          git commit -m "Publish all 26 original Gazebo camera recordings and video links"
+          git push origin HEAD:refs/heads/research/bilingual-contribution-portfolio

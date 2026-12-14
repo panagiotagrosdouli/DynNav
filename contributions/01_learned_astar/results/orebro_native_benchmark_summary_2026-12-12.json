@@ -1,0 +1,197 @@
+{
+  "status": "two_native_derived_map_benchmark_runs",
+  "source_revision": "29a006e12d8deb45f121ab72af7437ac7cc3cf8d",
+  "planner_git_blob": "45e7f6a0b729487b2a5ff20d83e04f5f1b458b99",
+  "benchmark_git_blob": "728124bca65310d5894c9a76e1e1c3ccb04f731a",
+  "environment": {
+    "node": "v22.16.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpus": 5,
+    "available_parallelism": 4,
+    "total_memory_bytes": 6236819456
+  },
+  "fixture_sha256": {
+    "grid": "411cc2a8f1efbb8f15122f50773e7e8b33bd44bbc5e4d978ac1684c18ca58f3d",
+    "weights": "2bf535bfbf2c1ece837a54f5223002bc63b4c00f80f9f83073a8f49da4a783f2",
+    "tasks": "b1730dc9647be869fa763471e91f8ee8870b9ce169f8c1191e0def567f0e2875"
+  },
+  "queries": 96,
+  "per_run": {
+    "measured_searches": 4032,
+    "validation_and_warmup_searches": 1152,
+    "worker_searches": 582
+  },
+  "runs": [
+    {
+      "benchmark_git_blob": "913ebd4bd35a7c9862c9650318a0fd5713541bc3",
+      "full_report_sha256": "919553aec60975669ed17565c31691ab95c746d9c3834140691298ce4daddc91",
+      "summary": [
+        {
+          "method": "classic",
+          "median_batch_wall_ms": 15.62551700000131,
+          "wall_ms_per_query": 0.16276580208334698,
+          "p95_query_wall_ms": 0.4226049999999759,
+          "median_batch_cpu_ms": 16.05,
+          "amortized_ms_per_query_Q96": 1.0640231041666803,
+          "decode_ms": 8.228302000000006,
+          "landmark_ms": 78.292399,
+          "first_query_ms": 2.059326999999982,
+          "max_rss_kib": 75380,
+          "landmark_bytes": 3970560
+        },
+        {
+          "method": "euclidean",
+          "median_batch_wall_ms": 13.22770900000046,
+          "wall_ms_per_query": 0.13778863541667144,
+          "p95_query_wall_ms": 0.44088299999998526,
+          "median_batch_cpu_ms": 13.386,
+          "amortized_ms_per_query_Q96": 0.631345833333338,
+          "decode_ms": 4.973206999999999,
+          "landmark_ms": 42.408284,
+          "first_query_ms": 2.6435850000000016,
+          "max_rss_kib": 79156,
+          "landmark_bytes": 3970560
+        },
+        {
+          "method": "intel_eager",
+          "median_batch_wall_ms": 32.085067000000436,
+          "wall_ms_per_query": 0.3342194479166712,
+          "p95_query_wall_ms": 0.8244700000000194,
+          "median_batch_cpu_ms": 32.565,
+          "amortized_ms_per_query_Q96": 0.777094927083338,
+          "decode_ms": 5.452048000000001,
+          "landmark_ms": 37.063998000000005,
+          "first_query_ms": 6.452151000000001,
+          "max_rss_kib": 64736,
+          "landmark_bytes": 3970560
+        },
+        {
+          "method": "intel_lazy",
+          "median_batch_wall_ms": 26.014370999999528,
+          "wall_ms_per_query": 0.27098303124999507,
+          "p95_query_wall_ms": 0.6230669999999918,
+          "median_batch_cpu_ms": 26.468,
+          "amortized_ms_per_query_Q96": 0.7292549895833284,
+          "decode_ms": 4.909211000000003,
+          "landmark_ms": 39.084897,
+          "first_query_ms": 3.706783999999999,
+          "max_rss_kib": 79340,
+          "landmark_bytes": 3970560
+        },
+        {
+          "method": "mit_eager",
+          "median_batch_wall_ms": 31.2014470000006,
+          "wall_ms_per_query": 0.3250150729166729,
+          "p95_query_wall_ms": 0.8463030000000344,
+          "median_batch_cpu_ms": 31.479,
+          "amortized_ms_per_query_Q96": 0.8595422187500064,
+          "decode_ms": 5.481393000000004,
+          "landmark_ms": 45.83321300000001,
+          "first_query_ms": 5.240609000000006,
+          "max_rss_kib": 68464,
+          "landmark_bytes": 3970560
+        },
+        {
+          "method": "mit_lazy",
+          "median_batch_wall_ms": 26.077504000000317,
+          "wall_ms_per_query": 0.27164066666666997,
+          "p95_query_wall_ms": 0.7309300000000576,
+          "median_batch_cpu_ms": 26.533,
+          "amortized_ms_per_query_Q96": 0.7147689270833366,
+          "decode_ms": 5.08775,
+          "landmark_ms": 37.452563000000005,
+          "first_query_ms": 3.8106500000000096,
+          "max_rss_kib": 65980,
+          "landmark_bytes": 3970560
+        }
+      ]
+    },
+    {
+      "benchmark_git_blob": "728124bca65310d5894c9a76e1e1c3ccb04f731a",
+      "full_report_sha256": "44eb26bb8cd0c3b4348acfb85ddafaf4cd81fafd67546e660a389518aa3a8cce",
+      "summary": [
+        {
+          "method": "classic",
+          "median_batch_wall_ms": 13.592898999999989,
+          "wall_ms_per_query": 0.14159269791666654,
+          "p95_query_wall_ms": 0.42775399999982255,
+          "median_batch_cpu_ms": 13.777,
+          "amortized_ms_per_query_Q96": 1.4587542395833335,
+          "decode_ms": 7.092719000000002,
+          "landmark_ms": 119.35478900000001,
+          "first_query_ms": 4.237611000000015,
+          "max_rss_kib": 70276,
+          "landmark_bytes": 3970560
+        },
+        {
+          "method": "euclidean",
+          "median_batch_wall_ms": 17.876263999999992,
+          "wall_ms_per_query": 0.18621108333333325,
+          "p95_query_wall_ms": 0.6180589999999029,
+          "median_batch_cpu_ms": 23.434,
+          "amortized_ms_per_query_Q96": 0.97974359375,
+          "decode_ms": 6.084769000000001,
+          "landmark_ms": 70.094352,
+          "first_query_ms": 4.487057000000007,
+          "max_rss_kib": 70844,
+          "landmark_bytes": 3970560
+        },
+        {
+          "method": "intel_eager",
+          "median_batch_wall_ms": 33.6113949999999,
+          "wall_ms_per_query": 0.35011869791666567,
+          "p95_query_wall_ms": 0.8378000000000156,
+          "median_batch_cpu_ms": 33.931,
+          "amortized_ms_per_query_Q96": 2.0107380208333323,
+          "decode_ms": 6.066882,
+          "landmark_ms": 153.352573,
+          "first_query_ms": 7.135192999999987,
+          "max_rss_kib": 71744,
+          "landmark_bytes": 3970560
+        },
+        {
+          "method": "intel_lazy",
+          "median_batch_wall_ms": 30.912560000000212,
+          "wall_ms_per_query": 0.32200583333333554,
+          "p95_query_wall_ms": 0.9903989999999112,
+          "median_batch_cpu_ms": 34.596,
+          "amortized_ms_per_query_Q96": 0.8121954687500023,
+          "decode_ms": 5.10829,
+          "landmark_ms": 41.949915000000004,
+          "first_query_ms": 3.929788000000002,
+          "max_rss_kib": 70588,
+          "landmark_bytes": 3970560
+        },
+        {
+          "method": "mit_eager",
+          "median_batch_wall_ms": 32.33984499999997,
+          "wall_ms_per_query": 0.33687338541666634,
+          "p95_query_wall_ms": 0.8072339999998803,
+          "median_batch_cpu_ms": 32.691,
+          "amortized_ms_per_query_Q96": 0.9426113333333331,
+          "decode_ms": 4.858203999999997,
+          "landmark_ms": 53.292639,
+          "first_query_ms": 4.695530000000005,
+          "max_rss_kib": 68808,
+          "landmark_bytes": 3970560
+        },
+        {
+          "method": "mit_lazy",
+          "median_batch_wall_ms": 28.370717000000468,
+          "wall_ms_per_query": 0.2955283020833382,
+          "p95_query_wall_ms": 0.7159269999999651,
+          "median_batch_cpu_ms": 28.855,
+          "amortized_ms_per_query_Q96": 0.7872641770833382,
+          "decode_ms": 5.665509,
+          "landmark_ms": 41.541135,
+          "first_query_ms": 4.230069999999998,
+          "max_rss_kib": 70748,
+          "landmark_bytes": 3970560
+        }
+      ]
+    }
+  ],
+  "limits": "Summaries transcribed from two actual native reports; full per-query wall timings exported separately in session. Only import path differs between runs. Derived fixture transferred losslessly via RLE and binary64; FNV and native SHA-256 checked, independent BFS plus expansion/call checksums. Generator source provided, full-source native replay not executed due DNS. Shared hardware, no affinity/thermal control, whole-process peak RSS per one worker each, process startup excluded, raw-grid reconstruction excluded, not confirmatory."
+}

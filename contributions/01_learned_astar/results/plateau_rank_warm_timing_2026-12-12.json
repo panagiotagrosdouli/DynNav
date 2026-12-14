@@ -1,0 +1,921 @@
+{
+  "status": "executed_exploratory_warm_wall_clock_benchmark",
+  "scope": "Six randomized-order warm batches of 72 queries per method/site/budget, one warmup each. Date.now coarse wall-clock in isolated JS with unknown hardware/load; no CPU time, cold-start, p95 per query or amortized production claim. BFS oracle outside timed batches; path validation and consistency checks inside all methods; maps and 16 landmark tables prepared separately. Source CLI supports Node timing but was not run independently. Exposed development queries only.",
+  "clock": "Date.now milliseconds",
+  "reconstruction_ms": 1026,
+  "folds": [
+    {
+      "site": "MIT CSAIL",
+      "landmark16_preprocess_ms": 207,
+      "budgets": [
+        {
+          "k": 4,
+          "queries": 72,
+          "warmup_batches": 3,
+          "measured_rounds": 6,
+          "orders": [
+            [
+              "classic",
+              "lazy",
+              "eager"
+            ],
+            [
+              "eager",
+              "lazy",
+              "classic"
+            ],
+            [
+              "eager",
+              "lazy",
+              "classic"
+            ],
+            [
+              "classic",
+              "eager",
+              "lazy"
+            ],
+            [
+              "classic",
+              "eager",
+              "lazy"
+            ],
+            [
+              "eager",
+              "lazy",
+              "classic"
+            ]
+          ],
+          "runs": [
+            {
+              "classic": {
+                "batch_ms": 287,
+                "expansion_checksum": 43736
+              },
+              "lazy": {
+                "batch_ms": 514,
+                "expansion_checksum": 45960
+              },
+              "eager": {
+                "batch_ms": 1085,
+                "expansion_checksum": 45960
+              }
+            },
+            {
+              "eager": {
+                "batch_ms": 1065,
+                "expansion_checksum": 45960
+              },
+              "lazy": {
+                "batch_ms": 543,
+                "expansion_checksum": 45960
+              },
+              "classic": {
+                "batch_ms": 280,
+                "expansion_checksum": 43736
+              }
+            },
+            {
+              "eager": {
+                "batch_ms": 1095,
+                "expansion_checksum": 45960
+              },
+              "lazy": {
+                "batch_ms": 572,
+                "expansion_checksum": 45960
+              },
+              "classic": {
+                "batch_ms": 308,
+                "expansion_checksum": 43736
+              }
+            },
+            {
+              "classic": {
+                "batch_ms": 253,
+                "expansion_checksum": 43736
+              },
+              "eager": {
+                "batch_ms": 941,
+                "expansion_checksum": 45960
+              },
+              "lazy": {
+                "batch_ms": 517,
+                "expansion_checksum": 45960
+              }
+            },
+            {
+              "classic": {
+                "batch_ms": 266,
+                "expansion_checksum": 43736
+              },
+              "eager": {
+                "batch_ms": 1022,
+                "expansion_checksum": 45960
+              },
+              "lazy": {
+                "batch_ms": 508,
+                "expansion_checksum": 45960
+              }
+            },
+            {
+              "eager": {
+                "batch_ms": 929,
+                "expansion_checksum": 45960
+              },
+              "lazy": {
+                "batch_ms": 536,
+                "expansion_checksum": 45960
+              },
+              "classic": {
+                "batch_ms": 279,
+                "expansion_checksum": 43736
+              }
+            }
+          ],
+          "summary": {
+            "classic": {
+              "median_batch_ms": 279.5,
+              "median_ms_per_query": 3.8819444444444446,
+              "range_batch_ms": [
+                253,
+                308
+              ]
+            },
+            "eager": {
+              "median_batch_ms": 1043.5,
+              "median_ms_per_query": 14.493055555555555,
+              "range_batch_ms": [
+                929,
+                1095
+              ]
+            },
+            "lazy": {
+              "median_batch_ms": 526.5,
+              "median_ms_per_query": 7.3125,
+              "range_batch_ms": [
+                508,
+                572
+              ]
+            }
+          }
+        },
+        {
+          "k": 8,
+          "queries": 72,
+          "warmup_batches": 3,
+          "measured_rounds": 6,
+          "orders": [
+            [
+              "lazy",
+              "classic",
+              "eager"
+            ],
+            [
+              "eager",
+              "classic",
+              "lazy"
+            ],
+            [
+              "classic",
+              "eager",
+              "lazy"
+            ],
+            [
+              "lazy",
+              "classic",
+              "eager"
+            ],
+            [
+              "eager",
+              "classic",
+              "lazy"
+            ],
+            [
+              "classic",
+              "eager",
+              "lazy"
+            ]
+          ],
+          "runs": [
+            {
+              "lazy": {
+                "batch_ms": 318,
+                "expansion_checksum": 22529
+              },
+              "classic": {
+                "batch_ms": 179,
+                "expansion_checksum": 21264
+              },
+              "eager": {
+                "batch_ms": 652,
+                "expansion_checksum": 22529
+              }
+            },
+            {
+              "eager": {
+                "batch_ms": 658,
+                "expansion_checksum": 22529
+              },
+              "classic": {
+                "batch_ms": 178,
+                "expansion_checksum": 21264
+              },
+              "lazy": {
+                "batch_ms": 383,
+                "expansion_checksum": 22529
+              }
+            },
+            {
+              "classic": {
+                "batch_ms": 177,
+                "expansion_checksum": 21264
+              },
+              "eager": {
+                "batch_ms": 623,
+                "expansion_checksum": 22529
+              },
+              "lazy": {
+                "batch_ms": 347,
+                "expansion_checksum": 22529
+              }
+            },
+            {
+              "lazy": {
+                "batch_ms": 315,
+                "expansion_checksum": 22529
+              },
+              "classic": {
+                "batch_ms": 174,
+                "expansion_checksum": 21264
+              },
+              "eager": {
+                "batch_ms": 625,
+                "expansion_checksum": 22529
+              }
+            },
+            {
+              "eager": {
+                "batch_ms": 601,
+                "expansion_checksum": 22529
+              },
+              "classic": {
+                "batch_ms": 198,
+                "expansion_checksum": 21264
+              },
+              "lazy": {
+                "batch_ms": 342,
+                "expansion_checksum": 22529
+              }
+            },
+            {
+              "classic": {
+                "batch_ms": 184,
+                "expansion_checksum": 21264
+              },
+              "eager": {
+                "batch_ms": 643,
+                "expansion_checksum": 22529
+              },
+              "lazy": {
+                "batch_ms": 370,
+                "expansion_checksum": 22529
+              }
+            }
+          ],
+          "summary": {
+            "classic": {
+              "median_batch_ms": 178.5,
+              "median_ms_per_query": 2.4791666666666665,
+              "range_batch_ms": [
+                174,
+                198
+              ]
+            },
+            "eager": {
+              "median_batch_ms": 634,
+              "median_ms_per_query": 8.805555555555555,
+              "range_batch_ms": [
+                601,
+                658
+              ]
+            },
+            "lazy": {
+              "median_batch_ms": 344.5,
+              "median_ms_per_query": 4.784722222222222,
+              "range_batch_ms": [
+                315,
+                383
+              ]
+            }
+          }
+        },
+        {
+          "k": 16,
+          "queries": 72,
+          "warmup_batches": 3,
+          "measured_rounds": 6,
+          "orders": [
+            [
+              "classic",
+              "lazy",
+              "eager"
+            ],
+            [
+              "lazy",
+              "eager",
+              "classic"
+            ],
+            [
+              "lazy",
+              "eager",
+              "classic"
+            ],
+            [
+              "classic",
+              "eager",
+              "lazy"
+            ],
+            [
+              "classic",
+              "eager",
+              "lazy"
+            ],
+            [
+              "lazy",
+              "classic",
+              "eager"
+            ]
+          ],
+          "runs": [
+            {
+              "classic": {
+                "batch_ms": 209,
+                "expansion_checksum": 15546
+              },
+              "lazy": {
+                "batch_ms": 327,
+                "expansion_checksum": 14905
+              },
+              "eager": {
+                "batch_ms": 525,
+                "expansion_checksum": 14905
+              }
+            },
+            {
+              "lazy": {
+                "batch_ms": 321,
+                "expansion_checksum": 14905
+              },
+              "eager": {
+                "batch_ms": 515,
+                "expansion_checksum": 14905
+              },
+              "classic": {
+                "batch_ms": 184,
+                "expansion_checksum": 15546
+              }
+            },
+            {
+              "lazy": {
+                "batch_ms": 303,
+                "expansion_checksum": 14905
+              },
+              "eager": {
+                "batch_ms": 520,
+                "expansion_checksum": 14905
+              },
+              "classic": {
+                "batch_ms": 194,
+                "expansion_checksum": 15546
+              }
+            },
+            {
+              "classic": {
+                "batch_ms": 206,
+                "expansion_checksum": 15546
+              },
+              "eager": {
+                "batch_ms": 549,
+                "expansion_checksum": 14905
+              },
+              "lazy": {
+                "batch_ms": 318,
+                "expansion_checksum": 14905
+              }
+            },
+            {
+              "classic": {
+                "batch_ms": 213,
+                "expansion_checksum": 15546
+              },
+              "eager": {
+                "batch_ms": 552,
+                "expansion_checksum": 14905
+              },
+              "lazy": {
+                "batch_ms": 350,
+                "expansion_checksum": 14905
+              }
+            },
+            {
+              "lazy": {
+                "batch_ms": 366,
+                "expansion_checksum": 14905
+              },
+              "classic": {
+                "batch_ms": 192,
+                "expansion_checksum": 15546
+              },
+              "eager": {
+                "batch_ms": 508,
+                "expansion_checksum": 14905
+              }
+            }
+          ],
+          "summary": {
+            "classic": {
+              "median_batch_ms": 200,
+              "median_ms_per_query": 2.7777777777777777,
+              "range_batch_ms": [
+                184,
+                213
+              ]
+            },
+            "eager": {
+              "median_batch_ms": 522.5,
+              "median_ms_per_query": 7.256944444444445,
+              "range_batch_ms": [
+                508,
+                552
+              ]
+            },
+            "lazy": {
+              "median_batch_ms": 324,
+              "median_ms_per_query": 4.5,
+              "range_batch_ms": [
+                303,
+                366
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "site": "Intel Research Lab",
+      "landmark16_preprocess_ms": 107,
+      "budgets": [
+        {
+          "k": 4,
+          "queries": 72,
+          "warmup_batches": 3,
+          "measured_rounds": 6,
+          "orders": [
+            [
+              "classic",
+              "lazy",
+              "eager"
+            ],
+            [
+              "classic",
+              "lazy",
+              "eager"
+            ],
+            [
+              "classic",
+              "eager",
+              "lazy"
+            ],
+            [
+              "eager",
+              "classic",
+              "lazy"
+            ],
+            [
+              "classic",
+              "lazy",
+              "eager"
+            ],
+            [
+              "classic",
+              "lazy",
+              "eager"
+            ]
+          ],
+          "runs": [
+            {
+              "classic": {
+                "batch_ms": 98,
+                "expansion_checksum": 8997
+              },
+              "lazy": {
+                "batch_ms": 165,
+                "expansion_checksum": 7404
+              },
+              "eager": {
+                "batch_ms": 239,
+                "expansion_checksum": 7404
+              }
+            },
+            {
+              "classic": {
+                "batch_ms": 98,
+                "expansion_checksum": 8997
+              },
+              "lazy": {
+                "batch_ms": 170,
+                "expansion_checksum": 7404
+              },
+              "eager": {
+                "batch_ms": 240,
+                "expansion_checksum": 7404
+              }
+            },
+            {
+              "classic": {
+                "batch_ms": 109,
+                "expansion_checksum": 8997
+              },
+              "eager": {
+                "batch_ms": 256,
+                "expansion_checksum": 7404
+              },
+              "lazy": {
+                "batch_ms": 170,
+                "expansion_checksum": 7404
+              }
+            },
+            {
+              "eager": {
+                "batch_ms": 249,
+                "expansion_checksum": 7404
+              },
+              "classic": {
+                "batch_ms": 95,
+                "expansion_checksum": 8997
+              },
+              "lazy": {
+                "batch_ms": 169,
+                "expansion_checksum": 7404
+              }
+            },
+            {
+              "classic": {
+                "batch_ms": 102,
+                "expansion_checksum": 8997
+              },
+              "lazy": {
+                "batch_ms": 193,
+                "expansion_checksum": 7404
+              },
+              "eager": {
+                "batch_ms": 250,
+                "expansion_checksum": 7404
+              }
+            },
+            {
+              "classic": {
+                "batch_ms": 96,
+                "expansion_checksum": 8997
+              },
+              "lazy": {
+                "batch_ms": 152,
+                "expansion_checksum": 7404
+              },
+              "eager": {
+                "batch_ms": 247,
+                "expansion_checksum": 7404
+              }
+            }
+          ],
+          "summary": {
+            "classic": {
+              "median_batch_ms": 98,
+              "median_ms_per_query": 1.3611111111111112,
+              "range_batch_ms": [
+                95,
+                109
+              ]
+            },
+            "eager": {
+              "median_batch_ms": 248,
+              "median_ms_per_query": 3.4444444444444446,
+              "range_batch_ms": [
+                239,
+                256
+              ]
+            },
+            "lazy": {
+              "median_batch_ms": 169.5,
+              "median_ms_per_query": 2.3541666666666665,
+              "range_batch_ms": [
+                152,
+                193
+              ]
+            }
+          }
+        },
+        {
+          "k": 8,
+          "queries": 72,
+          "warmup_batches": 3,
+          "measured_rounds": 6,
+          "orders": [
+            [
+              "lazy",
+              "classic",
+              "eager"
+            ],
+            [
+              "eager",
+              "lazy",
+              "classic"
+            ],
+            [
+              "classic",
+              "lazy",
+              "eager"
+            ],
+            [
+              "classic",
+              "lazy",
+              "eager"
+            ],
+            [
+              "classic",
+              "lazy",
+              "eager"
+            ],
+            [
+              "lazy",
+              "classic",
+              "eager"
+            ]
+          ],
+          "runs": [
+            {
+              "lazy": {
+                "batch_ms": 175,
+                "expansion_checksum": 6758
+              },
+              "classic": {
+                "batch_ms": 106,
+                "expansion_checksum": 8373
+              },
+              "eager": {
+                "batch_ms": 232,
+                "expansion_checksum": 6758
+              }
+            },
+            {
+              "eager": {
+                "batch_ms": 233,
+                "expansion_checksum": 6758
+              },
+              "lazy": {
+                "batch_ms": 180,
+                "expansion_checksum": 6758
+              },
+              "classic": {
+                "batch_ms": 107,
+                "expansion_checksum": 8373
+              }
+            },
+            {
+              "classic": {
+                "batch_ms": 112,
+                "expansion_checksum": 8373
+              },
+              "lazy": {
+                "batch_ms": 148,
+                "expansion_checksum": 6758
+              },
+              "eager": {
+                "batch_ms": 245,
+                "expansion_checksum": 6758
+              }
+            },
+            {
+              "classic": {
+                "batch_ms": 112,
+                "expansion_checksum": 8373
+              },
+              "lazy": {
+                "batch_ms": 159,
+                "expansion_checksum": 6758
+              },
+              "eager": {
+                "batch_ms": 220,
+                "expansion_checksum": 6758
+              }
+            },
+            {
+              "classic": {
+                "batch_ms": 106,
+                "expansion_checksum": 8373
+              },
+              "lazy": {
+                "batch_ms": 161,
+                "expansion_checksum": 6758
+              },
+              "eager": {
+                "batch_ms": 209,
+                "expansion_checksum": 6758
+              }
+            },
+            {
+              "lazy": {
+                "batch_ms": 169,
+                "expansion_checksum": 6758
+              },
+              "classic": {
+                "batch_ms": 109,
+                "expansion_checksum": 8373
+              },
+              "eager": {
+                "batch_ms": 252,
+                "expansion_checksum": 6758
+              }
+            }
+          ],
+          "summary": {
+            "classic": {
+              "median_batch_ms": 108,
+              "median_ms_per_query": 1.5,
+              "range_batch_ms": [
+                106,
+                112
+              ]
+            },
+            "eager": {
+              "median_batch_ms": 232.5,
+              "median_ms_per_query": 3.2291666666666665,
+              "range_batch_ms": [
+                209,
+                252
+              ]
+            },
+            "lazy": {
+              "median_batch_ms": 165,
+              "median_ms_per_query": 2.2916666666666665,
+              "range_batch_ms": [
+                148,
+                180
+              ]
+            }
+          }
+        },
+        {
+          "k": 16,
+          "queries": 72,
+          "warmup_batches": 3,
+          "measured_rounds": 6,
+          "orders": [
+            [
+              "lazy",
+              "classic",
+              "eager"
+            ],
+            [
+              "eager",
+              "classic",
+              "lazy"
+            ],
+            [
+              "classic",
+              "eager",
+              "lazy"
+            ],
+            [
+              "eager",
+              "lazy",
+              "classic"
+            ],
+            [
+              "eager",
+              "classic",
+              "lazy"
+            ],
+            [
+              "classic",
+              "eager",
+              "lazy"
+            ]
+          ],
+          "runs": [
+            {
+              "lazy": {
+                "batch_ms": 193,
+                "expansion_checksum": 5933
+              },
+              "classic": {
+                "batch_ms": 148,
+                "expansion_checksum": 7291
+              },
+              "eager": {
+                "batch_ms": 254,
+                "expansion_checksum": 5933
+              }
+            },
+            {
+              "eager": {
+                "batch_ms": 271,
+                "expansion_checksum": 5933
+              },
+              "classic": {
+                "batch_ms": 124,
+                "expansion_checksum": 7291
+              },
+              "lazy": {
+                "batch_ms": 183,
+                "expansion_checksum": 5933
+              }
+            },
+            {
+              "classic": {
+                "batch_ms": 122,
+                "expansion_checksum": 7291
+              },
+              "eager": {
+                "batch_ms": 244,
+                "expansion_checksum": 5933
+              },
+              "lazy": {
+                "batch_ms": 178,
+                "expansion_checksum": 5933
+              }
+            },
+            {
+              "eager": {
+                "batch_ms": 281,
+                "expansion_checksum": 5933
+              },
+              "lazy": {
+                "batch_ms": 178,
+                "expansion_checksum": 5933
+              },
+              "classic": {
+                "batch_ms": 114,
+                "expansion_checksum": 7291
+              }
+            },
+            {
+              "eager": {
+                "batch_ms": 259,
+                "expansion_checksum": 5933
+              },
+              "classic": {
+                "batch_ms": 133,
+                "expansion_checksum": 7291
+              },
+              "lazy": {
+                "batch_ms": 181,
+                "expansion_checksum": 5933
+              }
+            },
+            {
+              "classic": {
+                "batch_ms": 118,
+                "expansion_checksum": 7291
+              },
+              "eager": {
+                "batch_ms": 246,
+                "expansion_checksum": 5933
+              },
+              "lazy": {
+                "batch_ms": 169,
+                "expansion_checksum": 5933
+              }
+            }
+          ],
+          "summary": {
+            "classic": {
+              "median_batch_ms": 123,
+              "median_ms_per_query": 1.7083333333333333,
+              "range_batch_ms": [
+                114,
+                148
+              ]
+            },
+            "eager": {
+              "median_batch_ms": 256.5,
+              "median_ms_per_query": 3.5625,
+              "range_batch_ms": [
+                244,
+                281
+              ]
+            },
+            "lazy": {
+              "median_batch_ms": 179.5,
+              "median_ms_per_query": 2.4930555555555554,
+              "range_batch_ms": [
+                169,
+                193
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "physical_trials": 0
+}
