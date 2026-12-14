@@ -26,11 +26,15 @@ class NBVNode(Node):
         self.declare_parameter("max_age_s", 2.0)
         self.declare_parameter("max_skew_s", 0.5)
         self.declare_parameter("max_return_m", 2.0)
+        self.declare_parameter("base_frame", "map")
+        self.base_frame = self.get_parameter("base_frame").value
         self.declare_parameter("base_x", float("nan"))
         self.declare_parameter("base_y", float("nan"))
         self.age = self.get_parameter("max_age_s").value
         self.skew = self.get_parameter("max_skew_s").value
         self.budget = self.get_parameter("max_return_m").value
+        if not self.base_frame.strip():
+            raise ValueError("nonempty base_frame required")
         self.base = (self.get_parameter("base_x").value, self.get_parameter("base_y").value)
         if not all(map(math.isfinite, (self.age,self.skew,self.budget,*self.base))) or self.age<=0 or min(self.skew,self.budget)<0:
             raise ValueError("finite map-frame base and timing parameters required")
@@ -57,7 +61,7 @@ class NBVNode(Node):
             if grid is None or pose is None:
                 raise ValueError("missing map or pose")
             times=(stamp(grid.header),stamp(pose.header))
-            if (not grid.header.frame_id or grid.header.frame_id != pose.header.frame_id
+            if (grid.header.frame_id != self.base_frame or grid.header.frame_id != pose.header.frame_id
                     or not all(0<=now-t<self.age and t>0 for t in times)
                     or abs(times[0]-times[1])>self.skew
                     or not all(0<=receipt-t<self.age for t in (self.map_receipt,self.pose_receipt))):
