@@ -9,6 +9,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /workspace
 
 COPY pyproject.toml README.md ./
+COPY dynnav ./dynnav
 COPY src ./src
 COPY app ./app
 COPY configs ./configs

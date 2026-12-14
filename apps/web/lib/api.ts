@@ -11,8 +11,15 @@ export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T
   if (!response.ok) {
     let detail = `${response.status} ${response.statusText}`;
     try {
-      const body = (await response.json()) as { detail?: string };
-      detail = body.detail ?? detail;
+      const body = (await response.json()) as { detail?: unknown };
+      if (typeof body.detail === "string") detail = body.detail;
+      else if (Array.isArray(body.detail)) {
+        const messages = body.detail.map((item) => {
+          if (item && typeof item === "object" && "msg" in item) return String(item.msg);
+          return "Invalid field";
+        });
+        if (messages.length) detail = messages.join("; ");
+      }
     } catch {
       // Keep the HTTP status when the response is not JSON.
     }

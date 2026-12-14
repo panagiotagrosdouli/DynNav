@@ -71,9 +71,19 @@ def create_app(service: ExperimentService | None = None) -> FastAPI:
         except ValueError as exc:
             raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)) from exc
 
+    @app.post("/v1/specifications/validate", response_model=ExperimentSpecification)
+    def validate_specification(specification: ExperimentSpecification) -> ExperimentSpecification:
+        if specification.evidence_status != "configured":
+            raise HTTPException(status_code=422, detail="only configured specifications may be submitted")
+        return specification
+
     @app.post("/v1/experiments", response_model=ExperimentStatus, status_code=status.HTTP_201_CREATED)
     def create_experiment(specification: ExperimentSpecification) -> ExperimentStatus:
-        return experiment_service.register(specification)
+        validate_specification(specification)
+        try:
+            return experiment_service.register(specification)
+        except ValueError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
 
     @app.post(
         "/v1/experiments/{experiment_id}/run", response_model=ExperimentStatus, status_code=status.HTTP_202_ACCEPTED

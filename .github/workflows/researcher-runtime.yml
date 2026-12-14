@@ -1,0 +1,79 @@
+name: Researcher browser API and dashboard runtime
+on:
+  pull_request:
+    paths:
+      - 'dynnav/**'
+      - 'apps/**'
+      - 'app/**'
+      - 'src/**'
+      - 'Dockerfile'
+      - 'pyproject.toml'
+      - 'scripts/test_researcher_browser.py'
+      - '.github/workflows/researcher-runtime.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: pip install -e '.[researcher,dev]' 'playwright>=1.50,<2'
+      - run: python -m playwright install --with-deps chromium
+      - run: npm --prefix apps/web ci --no-audit --no-fund
+      - run: npm --prefix apps/web run build
+        env:
+          NEXT_PUBLIC_DYNNAV_API_URL: http://127.0.0.1:8000
+      - name: Start actual API and static frontend, execute browser experiment
+        run: |
+          set -eo pipefail
+          mkdir -p results/researcher_browser
+          git rev-parse HEAD > results/researcher_browser/source_revision.txt
+          export DYNNAV_ARTIFACT_ROOT="$RUNNER_TEMP/dynnav-browser-artifacts"
+          python -m uvicorn apps.api.main:app --host 127.0.0.1 --port 8000 > results/researcher_browser/api.log 2>&1 &
+          api=$!
+          python -m http.server 3000 --bind 127.0.0.1 --directory apps/web/out > results/researcher_browser/web.log 2>&1 &
+          web=$!
+          trap 'kill "$api" "$web" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8000/health >/dev/null && curl -fsS http://127.0.0.1:3000/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8000/health
+          python scripts/test_researcher_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: researcher-browser-evidence
+          path: results/researcher_browser/
+          if-no-files-found: warn
+  dashboard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: docker build -t dynnav-dashboard:ci .
+      - name: Verify container import and real health endpoint
+        run: |
+          set -eo pipefail
+          docker run --rm dynnav-dashboard:ci python -c 'import dynnav, dynnav_dashboard; print(dynnav.__file__)'
+          docker run --rm -d --name dynnav-dashboard-ci -p 127.0.0.1:8501:8501 dynnav-dashboard:ci
+          trap 'docker logs dynnav-dashboard-ci; docker stop dynnav-dashboard-ci' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8501/_stcore/health; then exit 0; fi
+            sleep 1
+          done
+          exit 1
