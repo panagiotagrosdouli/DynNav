@@ -1,0 +1,58 @@
+name: Dedicated C01 C03 C04 C07 original planner robot missions
+on:
+  pull_request:
+    paths:
+      - 'scripts/research_missions/**'
+      - '.github/workflows/research-robot-missions.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  missions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container: ros:jazzy-ros-base-noble
+    defaults:
+      run:
+        shell: bash
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      QT_QPA_PLATFORM: offscreen
+      ROS_DOMAIN_ID: "44"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install real ROS2 Gazebo runtime
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ros-jazzy-ros-gz ros-jazzy-rclpy ros-jazzy-nav-msgs ros-jazzy-geometry-msgs ros-jazzy-sensor-msgs python3-numpy
+          source /opt/ros/jazzy/setup.bash
+          gz sim --versions
+      - name: Execute original planners and follow their routes in real Gazebo
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          set -u
+          out="$PWD/results/research_missions"
+          mkdir -p "$out"
+          python3 scripts/research_missions/plan_world.py --out "$out"
+          gz sim -r -s "$out/world.sdf" > "$out/gazebo.log" 2>&1 &
+          gzpid=$!
+          ros2 run ros_gz_bridge parameter_bridge --ros-args -p config_file:="$out/bridge.yaml" > "$out/bridge.log" 2>&1 &
+          bridgepid=$!
+          trap 'kill "$bridgepid" "$gzpid" 2>/dev/null || true' EXIT
+          timeout --signal=INT --kill-after=10s 320s python3 scripts/research_missions/run_missions.py --out "$out"
+      - name: Print diagnostics on failure
+        if: failure()
+        run: |
+          for f in results/research_missions/gazebo.log results/research_missions/bridge.log; do
+            if test -f "$f"; then tail -150 "$f"; fi
+          done
+      - name: Retain native plans and measured simulator paths
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dynnav-original-planner-missions
+          path: results/research_missions/
+          if-no-files-found: warn
