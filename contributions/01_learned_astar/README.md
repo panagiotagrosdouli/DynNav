@@ -18,6 +18,10 @@ The C01 ERGO learned tie-break planner is now merged through [PR #424](https://g
 
 The synthetic action test starts only the planner server; no motion controller or physical robot is involved. No runtime advantage is claimed. The previous Atlas 8/8 waypoint result is a separate bounded Gazebo experiment. Full navigation and actual hardware trials remain distinct gates.
 
+## Shadow planning with raw costmap evidence
+
+[Commissioning guide](NATIVE_NAV2_COMMISSIONING.md) — proposed external master-costmap capture, SHA-256 and independent BFS verification around both planning requests; no movement or internal snapshot identity claim. New live CI verification pending.
+
 ## Native paired archived-map benchmark
 
 [Protocol and reproduction](docs/NATIVE_PAIRED_MAP_BENCHMARK.md) — a separate production C++ search-core comparison on retained Gazebo rasters, with independent BFS, 64 paired queries per unique grid and six timing repetitions per method. [Executed paired benchmark](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49342205127/artifacts/16783918277): 128 paired queries on two distinct grids (the archived static and dynamic TurtleBot3 rasters are identical), 1,536 timed searches; all BFS cost/path checks passed. Median learned-minus-Manhattan latency was +4.5185 µs on TurtleBot3 and +9.1795 µs on G1, with zero median expansion difference on both. No speed advantage is demonstrated.

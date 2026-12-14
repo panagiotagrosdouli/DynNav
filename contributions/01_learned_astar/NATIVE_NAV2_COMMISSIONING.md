@@ -86,6 +86,11 @@ experiments/c01_shadow_probe.py; inspect --help. It sends ComputePathToPose only
 never FollowPath, NavigateToPose or velocity commands. The start and goal are
 operator-verified coordinates, not arbitrary examples. Preserve the two paths,
 action status and wall latency; inspect actual C01 log identity and map snapshots.
-The live costmap may change between calls; the client deliberately does not
-claim matched-map parity or physical execution. Do not run while another
+The shadow probe now requests the raw Nav2 master costmap before and after each
+planning request, retains geometry and uint8 data as base64 with SHA-256, and
+independently checks the returned path/cost against BFS on the external readback.
+All four readbacks must match for the shadow evidence gate to pass. Identical
+external snapshots cannot prove identical internal planner snapshots or exclude
+transient changes between reads; the internal-map identity flag remains false.
+The probe deliberately does not claim physical execution or hardware safety. Do not run while another
 navigation action is active. No hardware run is authorized by this code.

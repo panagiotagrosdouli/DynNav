@@ -142,13 +142,31 @@ def main():
                 for start,goal in (((0,0),(4,2)),((4,2),(0,0)),((0,0),(0,0)),((0,0),(2,1)),((0,0),(1,1))):
                     report["rows"].append(probe.request(planner,start,goal))
                     args.output.write_text(json.dumps(report,indent=2)+"\n")
+            # Exercise the actual onsite planning-only client in this isolated,
+            # fixed-grid ROS graph, with no controller or hardware.
+            shadow_output=args.output.parent/"shadow.json"
+            shadow=subprocess.run([
+                "python3",str(root/"contributions/01_learned_astar/experiments/c01_shadow_probe.py"),
+                "--start","0.5","0.5","0","--goal","4.5","2.5","0",
+                "--order","learned-first","--operator-approved-idle",
+                "--output",str(shadow_output)],timeout=120,check=False)
+            report["shadow_probe_returncode"]=shadow.returncode
+            shadow_report=json.loads(shadow_output.read_text())
+            report["shadow_readback_passed"]=(shadow.returncode==0
+                and shadow_report["passed"] is True
+                and shadow_report["identical_external_readbacks"] is True
+                and shadow_report["identical_costmap_verified"] is False
+                and len(shadow_report["rows"])==2
+                and all(r["observed_grid_check"]["bfs_cost"]==6
+                        for r in shadow_report["rows"]))
             probe.lifecycle(Transition.TRANSITION_DEACTIVATE,State.PRIMARY_STATE_INACTIVE)
             probe.lifecycle(Transition.TRANSITION_CLEANUP,State.PRIMARY_STATE_UNCONFIGURED)
             text=log_path.read_text()
             report["learned_trace_present"]="C01 planner=C01 learned=1" in text
             report["baseline_trace_present"]="C01 planner=C01Manhattan learned=0" in text
             report["passed"]=(len(report["rows"])==10 and all(r["passed"] for r in report["rows"])
-                and report["learned_trace_present"] and report["baseline_trace_present"])
+                and report["learned_trace_present"] and report["baseline_trace_present"]
+                and report["shadow_readback_passed"])
         except Exception as exc:
             report["failure"]=str(exc)
         finally:
