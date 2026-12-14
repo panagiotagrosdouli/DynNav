@@ -9,6 +9,7 @@ import rclpy
 from lifecycle_msgs.msg import State, Transition
 from lifecycle_msgs.srv import ChangeState, GetState
 from nav2_msgs.srv import ManageLifecycleNodes
+from std_srvs.srv import Trigger
 
 from probe_live_slam import Probe
 
@@ -59,6 +60,14 @@ def main():
             raise RuntimeError(f"{name} rejected transition {transition}")
 
     def startup(manager):
+        # The lifecycle manager advertises services before its internal
+        # service-client initialization and executor are ready.
+        # Require a read-only callback response, not discovery alone.
+        status=call(Trigger,f"/{manager}/is_active",Trigger.Request(),60.)
+        report["manager_initially_active"]=bool(status.success)
+        if status.success:
+            raise RuntimeError(f"{manager} unexpectedly active before startup")
+        report["stages"].append("navigation_manager_callback_ready")
         req = ManageLifecycleNodes.Request()
         req.command = ManageLifecycleNodes.Request.STARTUP
         if not call(ManageLifecycleNodes, f"/{manager}/manage_nodes", req, 75.).success:

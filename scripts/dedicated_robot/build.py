@@ -141,11 +141,18 @@ def parameters(r,m,nav2,slam):
         v=p["planner_server"]["ros__parameters"]
         v["planner_plugins"]=["GridBased"]
         v["GridBased"]={"plugin":"dynnav_nav2_cpp::C01ErgoPlanner","learned":True}
+    controller=p["controller_server"]["ros__parameters"]
+    checker=controller["general_goal_checker"]
+    checker.update(xy_goal_tolerance=.10,yaw_goal_tolerance=.25)
+    for name in controller.get("progress_checker_plugins",["progress_checker"]):
+        cfg=controller[name]
+        if cfg.get("plugin","").endswith("SimpleProgressChecker"):
+            cfg.update(required_movement_radius=.10,movement_time_allowance=20.)
     v=p["velocity_smoother"]["ros__parameters"]
     v["max_velocity"]=[.20,0.,.60]
     v["min_velocity"]=[-.15,0.,-.60]
     s=copy.deepcopy(slam)
-    s["slam_toolbox"]["ros__parameters"].update(base_frame="base_footprint",odom_frame="odom",map_frame="map",scan_topic="/scan",use_sim_time=True)
+    s["slam_toolbox"]["ros__parameters"].update(base_frame="base_footprint",odom_frame="odom",map_frame="map",scan_topic="/scan",use_sim_time=True,min_laser_range=.08,max_laser_range=8.)
     p.update(s)
     return p
 

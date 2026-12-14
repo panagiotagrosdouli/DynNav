@@ -35,7 +35,21 @@ python3 ros2_ws/src/dynnav_bringup/scripts/start_staged_simulation.py --simulati
 python3 ros2_ws/src/dynnav_bringup/scripts/probe_live_slam.py --out /tmp/atlas-readiness.json
 ```
 
-No automatic motion goal is sent. The PR workflow tests model generation for all
-26 IDs and attempts real ROS/Gazebo base-stack readiness for C01, C11, C26.
-Manual workflow dispatch defaults to all 26 independently. Static contracts
-do not imply runtime success. No new runtime or physical success is asserted.
+The launch itself sends no motion goal. The CI now attempts isolated readiness
+for all 26 models, followed by a strict native NavigateToPose mission on C01
+and actual contribution-native FollowPath missions on C03/C04/C07. Those use
+the actual dedicated SDF, its conservative bounding radius and base_footprint.
+Other IDs retain base-stack readiness only. Explicit Cyclone DDS and a
+read-only lifecycle manager response gate are proposed to address initialization
+timeouts; the old failures remain evidence. No physical deployment is authorized.
+
+## First dedicated runtime evidence
+
+All 26 generation contracts passed at source de817a41e4903a297df0389c5b440a904e98f368.
+[Dedicated C11 Iris](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49354609501/artifacts/16792531301)
+passed real Gazebo, scan/odometry/TF, live SLAM and Nav2 lifecycle readiness;
+no motion goal was sent, no VLM inference claim.
+[Dedicated C01 Atlas](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49354609501/artifacts/16791208869)
+passed sensors and live SLAM but timed out at navigation lifecycle startup;
+no motion or planner execution claim. These are first-attempt results,
+not evidence of the newly proposed changes.

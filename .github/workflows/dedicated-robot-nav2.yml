@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'scripts/dedicated_robot/**'
+      - 'scripts/live_nav2/mission.py'
+      - 'ros2_ws/src/dynnav_bringup/scripts/start_staged_simulation.py'
+      - 'ros2_ws/src/dynnav_bringup/scripts/probe_navigation.py'
       - 'contributions/*/robot/model.sdf'
       - 'configs/contributions/robot_fleet.json'
       - '.github/workflows/dedicated-robot-nav2.yml'
@@ -29,12 +32,14 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 4
       matrix:
-        id: ${{ fromJSON(inputs.robot_ids || '["C01","C11","C26"]') }}
+        id: ${{ fromJSON(inputs.robot_ids || '["C01","C02","C03","C04","C05","C06","C07","C08","C09","C10","C11","C12","C13","C14","C15","C16","C17","C18","C19","C20","C21","C22","C23","C24","C25","C26"]') }}
     env:
       ROS_DOMAIN_ID: '76'
       ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+      OPENBLAS_NUM_THREADS: '1'
       LIBGL_ALWAYS_SOFTWARE: '1'
       QT_QPA_PLATFORM: offscreen
     defaults:
@@ -47,7 +52,7 @@ jobs:
       - name: Install ROS 2 Jazzy and build native planner
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-rosdep python3-yaml ros-jazzy-ros-gz ros-jazzy-nav2-bringup ros-jazzy-slam-toolbox ros-jazzy-robot-state-publisher ros-jazzy-rviz2
+          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-rosdep python3-yaml python3-numpy python3-scipy ros-jazzy-rmw-cyclonedds-cpp ros-jazzy-ros-gz ros-jazzy-nav2-bringup ros-jazzy-slam-toolbox ros-jazzy-robot-state-publisher ros-jazzy-rviz2
           rosdep init 2>/dev/null || true
           rosdep update
           rosdep install --from-paths ros2_ws/src/dynnav_nav2_cpp --ignore-src --rosdistro jazzy -r -y
@@ -62,11 +67,25 @@ jobs:
           mkdir -p "$out"
           git -c safe.directory="$PWD" rev-parse HEAD > "$out/source_revision.txt"
           python3 scripts/dedicated_robot/build.py --id "${{ matrix.id }}" --out "$out/bundle" --nav2-params "$(ros2 pkg prefix nav2_bringup)/share/nav2_bringup/params/nav2_params.yaml" --slam-params "$(ros2 pkg prefix slam_toolbox)/share/slam_toolbox/config/mapper_params_online_sync.yaml"
-          timeout --signal=INT --kill-after=20s 8m ros2 launch "$PWD/scripts/dedicated_robot/dedicated.launch.py" bundle:="$out/bundle" > "$out/launch.log" 2>&1 &
+          timeout --signal=INT --kill-after=20s 15m ros2 launch "$PWD/scripts/dedicated_robot/dedicated.launch.py" bundle:="$out/bundle" > "$out/launch.log" 2>&1 &
           pid=$!
           trap 'kill -TERM "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
           python3 ros2_ws/src/dynnav_bringup/scripts/start_staged_simulation.py --simulation-only --out "$out/startup.json"
           python3 ros2_ws/src/dynnav_bringup/scripts/probe_live_slam.py --timeout 90 --out "$out/readiness.json"
+          kill -0 "$pid"
+          clearance=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["bounding_radius_m"])' "$out/bundle/manifest.json")
+          case "${{ matrix.id }}" in
+            C01)
+              python3 ros2_ws/src/dynnav_bringup/scripts/probe_navigation.py --simulation-only --require-zero-costmap --base-frame base_footprint --clearance "$clearance" --out "$out/navigation.json" --timeout 120
+              grep -E 'C01 planner=GridBased learned=1 .*neural_calls=[1-9][0-9]*' "$out/launch.log" > "$out/c01_planner_trace.log"
+              ;;
+            C03|C04|C07)
+              python3 scripts/live_nav2/mission.py --id "${{ matrix.id }}" --platform "dedicated ${{ matrix.id }} SDF" --base-frame base_footprint --clearance "$clearance" --out "$out/mission"
+              ;;
+            *)
+              echo "Base-stack readiness only; contribution-specific research mission not integrated."
+              ;;
+          esac
           kill -0 "$pid"
       - name: Retain evidence including failed runs
         if: always()
