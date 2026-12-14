@@ -17,9 +17,13 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Record actual manuscript source revision
+        run: git rev-parse HEAD > paper/dynnav_r/source_revision.txt
       - name: Validate paper provenance
         working-directory: paper/dynnav_r
         run: |
@@ -63,5 +67,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: dynnav-history-conditioned-paper-${{ github.sha }}
-          path: paper/dynnav_r/main.pdf
+          path: |
+            paper/dynnav_r/main.pdf
+            paper/dynnav_r/source_revision.txt
+            paper/dynnav_r/evidence_manifest.json
           if-no-files-found: error

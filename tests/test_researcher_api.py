@@ -63,3 +63,21 @@ def test_api_rejects_unknown_experiment_and_unsafe_artifact_path(tmp_path: Path)
         assert client.get("/v1/experiments/exp_missing/artifacts/config.json").status_code == 404
     finally:
         service.close()
+
+
+def test_specification_validation_never_registers_or_invents_evidence(tmp_path: Path) -> None:
+    service = ExperimentService(tmp_path)
+    client = TestClient(create_app(service))
+    try:
+        spec = client.post("/v1/protocols", json={"request": "Compare all four planners over one seed."}).json()[
+            "specification"
+        ]
+        assert client.post("/v1/specifications/validate", json=spec).status_code == 200
+        assert not list(tmp_path.iterdir())
+        assert client.post("/v1/specifications/validate", json={}).status_code == 422
+        spec["evidence_status"] = "completed"
+        assert client.post("/v1/specifications/validate", json=spec).status_code == 422
+        assert client.post("/v1/experiments", json=spec).status_code == 422
+        assert not list(tmp_path.iterdir())
+    finally:
+        service.close()

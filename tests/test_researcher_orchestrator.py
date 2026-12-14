@@ -103,3 +103,67 @@ def test_partial_run_failure_is_isolated_and_reported(tmp_path: Path) -> None:
         assert failed[0]["error"] == "RuntimeError: injected planner failure"
     finally:
         service.close()
+
+
+def test_cancel_before_start_is_terminal(tmp_path: Path) -> None:
+    import pytest
+
+    service = ExperimentService(tmp_path)
+    try:
+        spec = _specification(1)
+        configured = service.register(spec)
+        cancelled = service.cancel(configured.experiment_id)
+        assert cancelled.evidence_status == "cancelled"
+        assert cancelled.completed_runs == 0
+        assert cancelled.summary is None
+        with pytest.raises(ValueError, match="immutable"):
+            service.start(configured.experiment_id)
+        assert service.run_sync(spec).evidence_status == "cancelled"
+    finally:
+        service.close()
+
+
+def test_factory_failure_is_retained_and_terminal(tmp_path: Path) -> None:
+    import pytest
+
+    def broken_factory(_config):
+        raise RuntimeError("initialization failure")
+
+    service = ExperimentService(tmp_path, runner_factory=broken_factory)
+    try:
+        result = service.run_sync(_specification(1))
+        assert result.evidence_status == "failed"
+        assert "initialization failure" in result.message
+        assert result.summary is None
+        with pytest.raises(ValueError, match="immutable"):
+            service.start(result.experiment_id)
+    finally:
+        service.close()
+
+
+def test_concurrent_register_and_sync_run_do_not_duplicate_evidence(tmp_path: Path) -> None:
+    from concurrent.futures import ThreadPoolExecutor
+
+    service = ExperimentService(tmp_path)
+    spec = _specification(1)
+    try:
+        with ThreadPoolExecutor(max_workers=4) as executor:
+            statuses = list(executor.map(lambda _: service.run_sync(spec), range(4)))
+        assert all(r.evidence_status == "completed" and r.completed_runs == 4 for r in statuses)
+        assert len({r.experiment_id for r in statuses}) == 1
+        completed = statuses[0]
+        artifact = service.get_artifact_path(completed.experiment_id, "trials.csv")
+        digest = _sha256(artifact)
+        assert service.run_sync(spec).completed_runs == 4
+        assert _sha256(artifact) == digest
+    finally:
+        service.close()
+    import pytest
+
+    restarted = ExperimentService(tmp_path)
+    try:
+        with pytest.raises(ValueError, match="directory already exists"):
+            restarted.register(spec)
+        assert _sha256(artifact) == digest
+    finally:
+        restarted.close()

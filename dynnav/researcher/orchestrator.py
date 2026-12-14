@@ -8,11 +8,12 @@ import importlib.metadata
 import json
 import os
 import platform
+import shlex
 import subprocess
 import threading
 import zipfile
 from collections.abc import Callable, Mapping
-from concurrent.futures import Future, ThreadPoolExecutor
+from concurrent.futures import CancelledError, Future, ThreadPoolExecutor
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -126,6 +127,9 @@ class ExperimentService:
         self._executor.shutdown(wait=True, cancel_futures=True)
 
     def register(self, specification: ExperimentSpecification) -> ExperimentStatus:
+        if specification.evidence_status != "configured":
+            raise ValueError("only configured specifications may be registered")
+        specification = specification.model_copy(deep=True)
         experiment_id = specification.deterministic_id()
         with self._lock:
             existing = self._states.get(experiment_id)
@@ -134,46 +138,68 @@ class ExperimentService:
 
             matrix = build_execution_matrix(specification)
             state = _State(specification=specification, matrix=matrix)
+            experiment_dir = self._experiment_dir(experiment_id)
+            # Do not silently overwrite retained evidence after a process restart.
+            # A fresh artifact root is required until durable reload is implemented.
+            if experiment_dir.exists():
+                raise ValueError("experiment directory already exists; choose a fresh artifact root")
+            experiment_dir.mkdir(parents=True, exist_ok=False)
+            self._write_json(experiment_dir / "config.json", specification.model_dump(mode="json"))
+            self._write_text(
+                experiment_dir / "config.yaml",
+                yaml.safe_dump(specification.model_dump(mode="json"), sort_keys=False, allow_unicode=True),
+            )
+            self._write_json(experiment_dir / "execution_matrix.json", matrix.model_dump(mode="json"))
+            state.artifacts = self._artifacts_for(
+                experiment_id,
+                [
+                    ("configuration", "config.json", "application/json"),
+                    ("configuration", "config.yaml", "application/yaml"),
+                    ("configuration", "execution_matrix.json", "application/json"),
+                ],
+            )
+            self._event(state, "configured", "Created typed experiment configuration.")
+            self._persist_state(state)
+            # Publish the state only after its complete configuration is persisted.
             self._states[experiment_id] = state
-
-        experiment_dir = self._experiment_dir(experiment_id)
-        experiment_dir.mkdir(parents=True, exist_ok=True)
-        self._write_json(experiment_dir / "config.json", specification.model_dump(mode="json"))
-        self._write_text(
-            experiment_dir / "config.yaml",
-            yaml.safe_dump(specification.model_dump(mode="json"), sort_keys=False, allow_unicode=True),
-        )
-        self._write_json(experiment_dir / "execution_matrix.json", matrix.model_dump(mode="json"))
-        state.artifacts = self._artifacts_for(
-            experiment_id,
-            [
-                ("configuration", "config.json", "application/json"),
-                ("configuration", "config.yaml", "application/yaml"),
-                ("configuration", "execution_matrix.json", "application/json"),
-            ],
-        )
-        self._event(state, "configured", "Created typed experiment configuration.")
-        self._persist_state(state)
-        return self._snapshot(state)
+            return self._snapshot(state)
 
     def start(self, experiment_id: str) -> ExperimentStatus:
         state = self._require_state(experiment_id)
         with state.lock:
             if state.evidence_status in {"queued", "running"}:
                 return self._snapshot(state)
-            if state.evidence_status in {"completed", "partial"}:
-                raise ValueError("completed experiments are immutable; create a new specification version to rerun")
-            state.evidence_status = "queued"
-            state.message = "Experiment queued for execution."
-            self._event(state, "queued", state.message)
-            state.future = self._executor.submit(self._execute, state)
+            if state.evidence_status != "configured":
+                raise ValueError("terminal experiments are immutable; create a new specification to rerun")
+            return self._queue_locked(state)
+
+    def _queue_locked(self, state: _State) -> ExperimentStatus:
+        state.evidence_status = "queued"
+        state.message = "Experiment queued for execution."
+        self._event(state, "queued", state.message)
         self._persist_state(state)
+        try:
+            state.future = self._executor.submit(self._execute, state)
+        except RuntimeError as exc:
+            state.evidence_status = "failed"
+            state.finished_at = utcnow()
+            state.message = f"Execution could not be queued: {exc}"
+            self._event(state, "failed", state.message)
+            self._persist_state(state)
         return self._snapshot(state)
 
     def run_sync(self, specification: ExperimentSpecification) -> ExperimentStatus:
         status = self.register(specification)
         state = self._require_state(status.experiment_id)
-        self._execute(state)
+        with state.lock:
+            if state.evidence_status == "configured":
+                self._queue_locked(state)
+            future = state.future
+        if future is not None:
+            try:
+                future.result()
+            except CancelledError:
+                pass
         return self._snapshot(state)
 
     def cancel(self, experiment_id: str) -> ExperimentStatus:
@@ -181,14 +207,21 @@ class ExperimentService:
         with state.lock:
             if state.evidence_status not in {"configured", "queued", "running"}:
                 return self._snapshot(state)
+            if state.completed_runs + state.failed_runs >= state.matrix.total_runs:
+                # The matrix is already processed; do not interrupt artifact finalization.
+                return self._snapshot(state)
             state.cancel_requested = True
-            state.message = "Cancellation requested; the active planner call will finish before stopping."
-            if state.evidence_status in {"configured", "queued"} and state.future and state.future.cancel():
+            if state.evidence_status == "configured" or (
+                state.evidence_status == "queued" and state.future is not None and state.future.cancel()
+            ):
                 state.evidence_status = "cancelled"
                 state.finished_at = utcnow()
-                self._event(state, "cancelled", "Cancelled queued experiment.")
-        self._persist_state(state)
-        return self._snapshot(state)
+                state.message = "Experiment cancelled before execution."
+                self._event(state, "cancelled", state.message)
+            else:
+                state.message = "Cancellation requested; the active planner call will finish before stopping."
+            self._persist_state(state)
+            return self._snapshot(state)
 
     def get_status(self, experiment_id: str, *, after_sequence: int | None = None) -> ExperimentStatus:
         state = self._require_state(experiment_id)
@@ -235,16 +268,17 @@ class ExperimentService:
             risk_probability=params.risk_probability,
             maximum_risk=params.maximum_risk,
         )
-        runner = self.runner_factory(scenario_config)
         records: list[TrialRecord] = []
         run_index = 0
 
         try:
+            runner = self.runner_factory(scenario_config)
             for seed in spec.seeds:
                 for planner in spec.planners:
-                    if state.cancel_requested:
-                        self._finish_cancelled(state)
-                        return
+                    with state.lock:
+                        if state.cancel_requested:
+                            self._finish_cancelled(state)
+                            return
                     run_id = state.matrix.run_ids[run_index]
                     run_index += 1
                     started_at = utcnow()
@@ -316,6 +350,10 @@ class ExperimentService:
                     self._write_runs(state)
                     self._persist_state(state)
 
+            with state.lock:
+                if state.cancel_requested:
+                    self._finish_cancelled(state)
+                    return
             self._finalize_results(state, records)
         except Exception as exc:
             with state.lock:
@@ -381,9 +419,11 @@ class ExperimentService:
 
         git_commit, git_dirty = self._git_state()
         config_path = os.path.relpath(experiment_dir / "config.yaml", self.repository_root)
-        artifact_root = os.path.relpath(self.artifact_root, self.repository_root)
+        reproduction_root = self.artifact_root.with_name(self.artifact_root.name + "-reproduction")
+        artifact_root = os.path.relpath(reproduction_root, self.repository_root)
         execution_command = (
-            f"python -m dynnav.researcher.cli run " f"--config {config_path} " f"--artifact-root {artifact_root}"
+            f"python -m dynnav.researcher.cli run --config {shlex.quote(config_path)} "
+            f"--artifact-root {shlex.quote(artifact_root)}"
         )
         evidence_references = {
             "config.json": sha256_file(experiment_dir / "config.json"),
@@ -555,11 +595,12 @@ class ExperimentService:
         )
 
     def _persist_state(self, state: _State) -> None:
-        snapshot = self._snapshot(state)
-        self._write_json(
-            self._experiment_dir(state.matrix.experiment_id) / "state.json",
-            snapshot.model_dump(mode="json"),
-        )
+        with state.lock:
+            snapshot = self._snapshot(state)
+            self._write_json(
+                self._experiment_dir(state.matrix.experiment_id) / "state.json",
+                snapshot.model_dump(mode="json"),
+            )
 
     @staticmethod
     def _write_json(path: Path, payload: Any) -> None:

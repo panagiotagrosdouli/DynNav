@@ -23,8 +23,18 @@ def check():
         for group in re.findall(r"\\cite(?:\[[^\]]*\])*\{([^}]+)\}", tex)
         for key in group.split(",")
     }
-    require(cited == set(keys), "Cited/recorded BibTeX keys differ: missing=" +
-            repr(sorted(cited - set(keys))) + ", unused=" + repr(sorted(set(keys) - cited)))
+    extension = (ROOT / "g1_g5_extension_draft.tex").read_text(encoding="utf-8")
+    extension_cited = {
+        key.strip()
+        for group in re.findall(r"\\cite(?:\[[^\]]*\])*\{([^}]+)\}", extension)
+        for key in group.split(",")
+    }
+    missing = (cited | extension_cited) - set(keys)
+    unused = set(keys) - (cited | extension_cited)
+    require(not missing and not unused, "Shared bibliography mismatch: missing=" +
+            repr(sorted(missing)) + ", unused in both drafts=" + repr(sorted(unused)))
+    print("Extension-only bibliography entries (not cited by main): " +
+          repr(sorted(extension_cited - cited)))
     require(r"\bibliography{references}" in tex, "Unexpected bibliography")
     require(r"\documentclass[conference]{IEEEtran}" in tex, "IEEE format changed")
 
@@ -57,7 +67,7 @@ def check():
         require(claim in abstract, "Abstract claim differs from evidence manifest: " + claim)
     require("Anonymous Author" in tex, "Anonymized review block missing")
     require(not any(x in tex for x in ("TODO", "TBD", "FIXME")), "Manuscript placeholder remains")
-    print(f"PASS: {len(keys)} unique bibliography citations, abstract evidence claims match")
+    print(f"PASS: {len(cited)} main citations; {len(keys)} shared bibliography records; abstract claims match")
     print(f"PASS: V3 {m['scenario_count']} scenarios, {m['paired_execution_seeds_per_scenario']} paired seeds")
     print("NOTE: this check does not establish novelty, correctness of original data or acceptance")
 

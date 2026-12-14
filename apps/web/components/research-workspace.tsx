@@ -142,15 +142,45 @@ export function ResearchWorkspace() {
     }
   }
 
-  function applyJson() {
+  async function applyJson() {
+    setBusy("compile");
+    setError(null);
     try {
-      const parsed = JSON.parse(editorValue) as ExperimentSpecification;
-      replaceSpecification(parsed);
+      const parsed: unknown = JSON.parse(editorValue);
+      const validated = await apiRequest<ExperimentSpecification>("/v1/specifications/validate", {
+        method: "POST",
+        body: JSON.stringify(parsed),
+      });
+      setCompilation(null);
+      replaceSpecification(validated);
       setShowJson(false);
-      setError(null);
     } catch (cause) {
       setError(cause instanceof Error ? `Configuration JSON: ${cause.message}` : "Invalid configuration JSON.");
+    } finally {
+      setBusy(null);
     }
+  }
+
+  async function cancelExperiment() {
+    if (!status || !["queued", "running"].includes(status.evidence_status)) return;
+    try {
+      const next = await apiRequest<ExperimentStatus>(`/v1/experiments/${status.experiment_id}/cancel`, { method: "POST" });
+      setStatus(next);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Cancellation request failed.");
+    }
+  }
+
+  function newSession() {
+    if (busy) return;
+    if (pollTimer.current) clearTimeout(pollTimer.current);
+    setCompilation(null);
+    setSpecification(null);
+    setStatus(null);
+    setEditorValue("");
+    setShowJson(false);
+    setError(null);
+    setRequest(starterPrompts[0]);
   }
 
   async function pollExperiment(experimentId: string) {
@@ -230,7 +260,7 @@ export function ResearchWorkspace() {
 
       <nav className="primary-nav" aria-label="Primary navigation">
         {navigation.map(([label, Icon], index) => (
-          <button key={label} className={index === 0 ? "active" : ""} title={index === 0 ? label : `${label} · planned workspace module`}>
+          <button key={label} disabled={index !== 0} className={index === 0 ? "active" : ""} title={index === 0 ? label : `${label} · planned workspace module`}>
             <Icon size={15} /> {label}
           </button>
         ))}
@@ -238,27 +268,27 @@ export function ResearchWorkspace() {
 
       <div className="workspace-grid">
         <aside className="left-rail" aria-label="Research sessions">
-          <button className="new-session"><Plus size={16} /> New research session</button>
+          <button className="new-session" disabled={busy !== null} onClick={newSession}><Plus size={16} /> New research session</button>
           <section className="rail-section">
             <div className="section-label"><span>Saved sessions</span><ChevronRight size={14} /></div>
-            <button className="session-row active-session">
+            <button className="session-row active-session" disabled title="Current session only">
               <span className="session-icon"><Beaker size={14} /></span>
               <span><strong>Four-planner study</strong><small>{evidenceLabel(status?.evidence_status)}</small></span>
             </button>
           </section>
           <section className="rail-section compact-list">
             <div className="section-label"><span>Research assets</span></div>
-            <button><Clock3 size={14} /><span>Recent experiments</span><em>{status ? "1" : "0"}</em></button>
-            <button><Gauge size={14} /><span>Experiment status</span><em>{status?.completed_runs ?? 0}/{status?.total_runs ?? plannedRuns}</em></button>
-            <button><Grid3X3 size={14} /><span>Scenario library</span><em>1</em></button>
-            <button><Box size={14} /><span>Planner presets</span><em>4</em></button>
-            <button><FileBarChart size={14} /><span>Report history</span><em>{status?.artifacts.some((a) => a.kind === "report") ? "1" : "0"}</em></button>
+            <button disabled title="Overview only"><Clock3 size={14} /><span>Recent experiments</span><em>{status ? "1" : "0"}</em></button>
+            <button disabled title="Overview only"><Gauge size={14} /><span>Experiment status</span><em>{status?.completed_runs ?? 0}/{status?.total_runs ?? plannedRuns}</em></button>
+            <button disabled title="Overview only"><Grid3X3 size={14} /><span>Scenario library</span><em>1</em></button>
+            <button disabled title="Overview only"><Box size={14} /><span>Planner presets</span><em>4</em></button>
+            <button disabled title="Overview only"><FileBarChart size={14} /><span>Report history</span><em>{status?.artifacts.some((a) => a.kind === "report") ? "1" : "0"}</em></button>
           </section>
           <div className="rail-spacer" />
           <div className="rail-actions">
-            <button disabled={!specification}><Save size={14} /> Rename</button>
-            <button disabled={!specification}><Copy size={14} /> Duplicate</button>
-            <button disabled={!specification}><Archive size={14} /> Archive</button>
+            <button disabled title="Persistent session management is not implemented"><Save size={14} /> Rename</button>
+            <button disabled title="Persistent session management is not implemented"><Copy size={14} /> Duplicate</button>
+            <button disabled title="Persistent session management is not implemented"><Archive size={14} /> Archive</button>
           </div>
           <div className="boundary-note"><ShieldAlert size={15} /><p><strong>Evidence boundary</strong>Synthetic software experiments only. No hardware or safety claim.</p></div>
         </aside>
@@ -361,7 +391,7 @@ export function ResearchWorkspace() {
             <div className="inspector-scroll">
               <InspectorSection title="Execution matrix" icon={Gauge}>
                 <div className="inline-metrics"><div><strong>{plannedRuns}</strong><span>planned runs</span></div><div><strong>{specification.seeds.length}</strong><span>paired seeds</span></div></div>
-                <label>Seed count<input type="number" min={1} max={500} value={specification.seeds.length} onChange={(event) => setSeedCount(Number(event.target.value))} /></label>
+                <label>Seed count<input type="number" min={1} max={500} value={specification.seeds.length} disabled={busy !== null} onChange={(event) => setSeedCount(Number(event.target.value))} /></label>
               </InspectorSection>
               <InspectorSection title="Scenario" icon={Grid3X3}>
                 <div className="definition-row"><span>Family</span><code>{specification.scenario.family}</code></div>
@@ -370,7 +400,7 @@ export function ResearchWorkspace() {
                 <p className="field-note">Same generator and seed are used for every planner in a paired comparison.</p>
               </InspectorSection>
               <InspectorSection title="Objective weights" icon={Settings2}>
-                {specification.planners.map((planner) => <PlannerControls key={planner.planner_id} planner={planner} onWeight={setWeight} />)}
+                {specification.planners.map((planner) => <PlannerControls key={planner.planner_id} planner={planner} disabled={busy !== null} onWeight={setWeight} />)}
                 <div className="objective-formula"><span>J(path)</span><code>L + λ<sub>risk</sub>R + λ<sub>irr</sub>I</code></div>
               </InspectorSection>
               <InspectorSection title="Analysis" icon={FileBarChart}>
@@ -378,8 +408,8 @@ export function ResearchWorkspace() {
                 <div className="definition-row"><span>Bootstrap</span><code>{specification.analysis_plan.bootstrap_resamples}</code></div>
                 <div className="definition-row"><span>Design</span><code>paired / exploratory</code></div>
               </InspectorSection>
-              <button className="json-toggle" onClick={() => setShowJson((value) => !value)}><Braces size={14} /> {showJson ? "Close JSON editor" : "Edit protocol JSON"}<ChevronRight size={14} /></button>
-              {showJson && <div className="json-editor"><textarea aria-label="Experiment JSON" value={editorValue} onChange={(event) => setEditorValue(event.target.value)} spellCheck={false} /><button onClick={applyJson}><Check size={14} /> Apply configuration</button></div>}
+              <button className="json-toggle" disabled={busy !== null} onClick={() => setShowJson((value) => !value)}><Braces size={14} /> {showJson ? "Close JSON editor" : "Edit protocol JSON"}<ChevronRight size={14} /></button>
+              {showJson && <div className="json-editor"><textarea aria-label="Experiment JSON" value={editorValue} disabled={busy !== null} onChange={(event) => setEditorValue(event.target.value)} spellCheck={false} /><button disabled={busy !== null} onClick={() => void applyJson()}><Check size={14} /> Apply configuration</button></div>}
               {!!status?.artifacts.length && <InspectorSection title="Artifact provenance" icon={ShieldAlert}>
                 <div className="artifact-list">{status.artifacts.map((artifact) => <a key={artifact.artifact_id} href={`${API_URL}${artifact.download_url}`} target="_blank" rel="noreferrer"><span><strong>{artifact.filename}</strong><small>{artifact.kind} · {(artifact.bytes / 1024).toFixed(1)} KB</small></span><code>{artifact.sha256.slice(0, 10)}</code><Download size={13} /></a>)}</div>
               </InspectorSection>}
@@ -389,7 +419,10 @@ export function ResearchWorkspace() {
             <button className="button button-primary run-button" disabled={!specification || busy !== null || ["queued", "running"].includes(status?.evidence_status ?? "")} onClick={runExperiment}>
               {busy === "run" ? <LoaderCircle className="spin" size={15} /> : <Play size={15} />} Run {plannedRuns || ""} planner executions
             </button>
-            <p>Execution requires explicit confirmation. Completed experiments are immutable.</p>
+            {status && ["queued", "running"].includes(status.evidence_status) && (
+              <button className="button button-secondary" onClick={() => void cancelExperiment()}>Cancel experiment</button>
+            )}
+            <p>Execution requires explicit confirmation. Terminal experiments are immutable.</p>
           </div>
         </aside>
       </div>
@@ -401,17 +434,17 @@ function InspectorSection({ title, icon: Icon, children }: { title: string; icon
   return <section className="inspector-section"><h3><Icon size={14} /> {title}</h3>{children}</section>;
 }
 
-function PlannerControls({ planner, onWeight }: { planner: PlannerConfiguration; onWeight: (id: PlannerId, key: "risk_weight" | "irreversibility_weight", value: number) => void }) {
+function PlannerControls({ planner, disabled, onWeight }: { planner: PlannerConfiguration; disabled: boolean; onWeight: (id: PlannerId, key: "risk_weight" | "irreversibility_weight", value: number) => void }) {
   const riskEditable = planner.planner_id === "risk_aware" || planner.planner_id === "proposed";
   const irrEditable = planner.planner_id === "recoverability_aware" || planner.planner_id === "proposed";
-  return <div className="planner-control"><strong>{plannerNames[planner.planner_id]}</strong><div><label>λ risk<input aria-label={`${plannerNames[planner.planner_id]} risk weight`} type="number" min={0} step={0.5} disabled={!riskEditable} value={planner.risk_weight} onChange={(event) => onWeight(planner.planner_id, "risk_weight", Number(event.target.value))} /></label><label>λ irr<input aria-label={`${plannerNames[planner.planner_id]} irreversibility weight`} type="number" min={0} step={0.5} disabled={!irrEditable} value={planner.irreversibility_weight} onChange={(event) => onWeight(planner.planner_id, "irreversibility_weight", Number(event.target.value))} /></label></div></div>;
+  return <div className="planner-control"><strong>{plannerNames[planner.planner_id]}</strong><div><label>λ risk<input aria-label={`${plannerNames[planner.planner_id]} risk weight`} type="number" min={0} step={0.5} disabled={disabled || !riskEditable} value={planner.risk_weight} onChange={(event) => onWeight(planner.planner_id, "risk_weight", Number(event.target.value))} /></label><label>λ irr<input aria-label={`${plannerNames[planner.planner_id]} irreversibility weight`} type="number" min={0} step={0.5} disabled={disabled || !irrEditable} value={planner.irreversibility_weight} onChange={(event) => onWeight(planner.planner_id, "irreversibility_weight", Number(event.target.value))} /></label></div></div>;
 }
 
 function ResultsBlock({ summary, status }: { summary: Record<string, MetricSummary>; status: ExperimentStatus }) {
   const ordered = (["shortest", "risk_aware", "recoverability_aware", "proposed"] as PlannerId[]).filter((id) => summary[id]);
   return <article className="research-block results-block">
     <div className="block-kicker"><FileBarChart size={14} /> Results summary <span className={`evidence-tag ${status.evidence_status}`}>{evidenceLabel(status.evidence_status)}</span></div>
-    <div className="result-callouts"><div><span>Executed runs</span><strong>{status.completed_runs}</strong></div><div><span>Failed runs</span><strong>{status.failed_runs}</strong></div><div><span>Paired seeds</span><strong>{Math.min(...ordered.map((id) => summary[id].trials))}</strong></div><div><span>Artifacts</span><strong>{status.artifacts.length}</strong></div></div>
+    <div className="result-callouts"><div><span>Executed runs</span><strong>{status.completed_runs}</strong></div><div><span>Failed runs</span><strong>{status.failed_runs}</strong></div><div><span>Min. runs per planner</span><strong>{Math.min(...ordered.map((id) => summary[id].trials))}</strong></div><div><span>Artifacts</span><strong>{status.artifacts.length}</strong></div></div>
     <div className="table-scroll"><table><thead><tr><th>Planner</th><th>n</th><th>Success</th><th>Irrev. failure</th><th>Path length</th><th>Cumulative risk</th><th>Planning time</th></tr></thead><tbody>{ordered.map((id) => {
       const row = summary[id];
       return <tr key={id}><td><span className={`planner-swatch swatch-${id}`} />{plannerNames[id]}</td><td>{row.trials}</td><td>{formatNumber(row.success_rate * 100, 1)}%</td><td>{formatNumber(row.irreversible_failure_rate * 100, 1)}%</td><td>{formatNumber(row.path_length.summary.mean)}</td><td>{formatNumber(row.cumulative_risk.summary.mean)}</td><td>{formatNumber(row.planning_time_ms.summary.mean)} ms</td></tr>;
