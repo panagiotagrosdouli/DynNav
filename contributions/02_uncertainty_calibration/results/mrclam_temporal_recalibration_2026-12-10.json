@@ -1,0 +1,181 @@
+{
+  "method": "Exploratory follow-up after whole-session external undercoverage was observed: frozen Dataset1 MLP, recalibration on first chronological half of each external session, test on second half; crossing windows discarded. Same 95% nominal upper bound and 100ms causal gate. No model retraining or test fitting.",
+  "source_repo": "ChengeYang/Probabilistic-Robotics-Algorithms",
+  "source_commit": "b597045a9dd86bbb93799607691d7cc3f4e7d8b8",
+  "model_blob": "ee57eb4a9e21c9cbeda49383f530b92ec9e98b55",
+  "results": [
+    {
+      "session": "Dataset4 Robot3 (mirror attribution)",
+      "dir": "0.Dataset0",
+      "blobs": [
+        "0a58f51ae0b4dafbfaea747ea3563980993fec86",
+        "a06f50cb27783a9d6ee56de446a23662ff410c54"
+      ],
+      "bytes": [
+        4812695,
+        3275871
+      ],
+      "results": [
+        {
+          "horizon_s": 1,
+          "calibration_n": 687,
+          "test_n": 688,
+          "discarded_crossing": 1,
+          "cut_timestamp": 1248298249.774,
+          "recalibration_quantile": 1.6380762555450423,
+          "recalibrated_fixed_m": 0.06682550217731242,
+          "stats": {
+            "frozen_neural": {
+              "covered": 663,
+              "n": 688,
+              "coverage": 0.9636627906976745,
+              "mean_radius_m": 0.02473830336550976
+            },
+            "recalibrated_neural": {
+              "covered": 667,
+              "n": 688,
+              "coverage": 0.9694767441860465,
+              "mean_radius_m": 0.025822982893897492
+            },
+            "frozen_fixed": {
+              "covered": 682,
+              "n": 688,
+              "coverage": 0.9912790697674418,
+              "mean_radius_m": 0.0674155572616593
+            },
+            "recalibrated_fixed": {
+              "covered": 682,
+              "n": 688,
+              "coverage": 0.9912790697674418,
+              "mean_radius_m": 0.06682550217731165
+            }
+          }
+        },
+        {
+          "horizon_s": 3,
+          "calibration_n": 230,
+          "test_n": 231,
+          "discarded_crossing": 1,
+          "cut_timestamp": 1248298249.774,
+          "recalibration_quantile": 1.7581615314547123,
+          "recalibrated_fixed_m": 0.20106660403861182,
+          "stats": {
+            "frozen_neural": {
+              "covered": 226,
+              "n": 231,
+              "coverage": 0.9783549783549783,
+              "mean_radius_m": 0.10803560109321342
+            },
+            "recalibrated_neural": {
+              "covered": 225,
+              "n": 231,
+              "coverage": 0.974025974025974,
+              "mean_radius_m": 0.09901577037571287
+            },
+            "frozen_fixed": {
+              "covered": 229,
+              "n": 231,
+              "coverage": 0.9913419913419913,
+              "mean_radius_m": 0.19560696447941184
+            },
+            "recalibrated_fixed": {
+              "covered": 230,
+              "n": 231,
+              "coverage": 0.9956709956709957,
+              "mean_radius_m": 0.20106660403861087
+            }
+          }
+        }
+      ]
+    },
+    {
+      "session": "Dataset9 Robot3 (mirror attribution)",
+      "dir": "0.Dataset1",
+      "blobs": [
+        "a3fee36036087ce31443ea1b530150176835d379",
+        "cdd1e34d7eb20bd08037fa1464485f6d1417e80d"
+      ],
+      "bytes": [
+        7206122,
+        393408
+      ],
+      "results": [
+        {
+          "horizon_s": 1,
+          "calibration_n": 558,
+          "test_n": 579,
+          "discarded_crossing": 1,
+          "cut_timestamp": 1288972535.5514998,
+          "recalibration_quantile": 2.9238218570561614,
+          "recalibrated_fixed_m": 0.05474360298678126,
+          "stats": {
+            "frozen_neural": {
+              "covered": 305,
+              "n": 579,
+              "coverage": 0.5267702936096719,
+              "mean_radius_m": 0.034411663127545365
+            },
+            "recalibrated_neural": {
+              "covered": 452,
+              "n": 579,
+              "coverage": 0.7806563039723662,
+              "mean_radius_m": 0.04516934473281632
+            },
+            "frozen_fixed": {
+              "covered": 462,
+              "n": 579,
+              "coverage": 0.7979274611398963,
+              "mean_radius_m": 0.06741555726165893
+            },
+            "recalibrated_fixed": {
+              "covered": 450,
+              "n": 579,
+              "coverage": 0.7772020725388601,
+              "mean_radius_m": 0.05474360298678177
+            }
+          }
+        },
+        {
+          "horizon_s": 3,
+          "calibration_n": 176,
+          "test_n": 194,
+          "discarded_crossing": 1,
+          "cut_timestamp": 1288972535.5514998,
+          "recalibration_quantile": 35.5053966004831,
+          "recalibrated_fixed_m": 0.4556546756901355,
+          "stats": {
+            "frozen_neural": {
+              "covered": 9,
+              "n": 194,
+              "coverage": 0.04639175257731959,
+              "mean_radius_m": 0.05743190703700848
+            },
+            "recalibrated_neural": {
+              "covered": 160,
+              "n": 194,
+              "coverage": 0.8247422680412371,
+              "mean_radius_m": 0.7757281550672868
+            },
+            "frozen_fixed": {
+              "covered": 116,
+              "n": 194,
+              "coverage": 0.5979381443298969,
+              "mean_radius_m": 0.19560696447941223
+            },
+            "recalibrated_fixed": {
+              "covered": 159,
+              "n": 194,
+              "coverage": 0.8195876288659794,
+              "mean_radius_m": 0.45565467569013635
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "This is not a new independent confirmatory dataset: external whole-session results were already inspected.",
+    "Temporal dependence and single robot per session, no exchangeability guarantee.",
+    "Source mirror metadata and ASCII byte lengths matched, official archive comparison pending."
+  ]
+}

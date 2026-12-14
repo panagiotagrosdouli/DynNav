@@ -1,5 +1,10 @@
 # Hybrid Learned A* with Uncertainty-Aware Fallback
 
+## Relationship to the registered research portfolio
+
+This hybrid A* work is related to [C01 — Atlas](../01_learned_astar/README.md), where the actual Gazebo commissioning clip, measured neural A* mission, source and limitations are documented. This directory has no separately verified robot recording.
+
+
 [Back to the repository README](../../README.md)
 
 ## Purpose

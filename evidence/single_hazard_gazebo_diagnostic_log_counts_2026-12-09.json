@@ -1,0 +1,23 @@
+{
+  "evidence_class": "diagnostic_log_message_counts_not_trial_level_attribution",
+  "run_id": 48406934669,
+  "job_id": 148671716798,
+  "checkout": "1ba5ff1154f9646375275436bca38102cb4531e8",
+  "source": "actual workflow log lines filtered by WARN/ERROR, node name and literal message prefix",
+  "valid_trials": 24,
+  "goal_successes": 0,
+  "counts": {
+    "controller_failed_to_make_progress": 27,
+    "planner_action_aborted": 22,
+    "controller_action_aborted": 27,
+    "planner_rate_warning": 59,
+    "controller_rate_warning": 42,
+    "amcl_initial_pose_transform_warning": 34
+  },
+  "limitations": [
+    "Counts are messages, not unique trials; retries may produce multiple messages per trial.",
+    "Logs do not establish causal attribution of terminal failure.",
+    "Raw per-trial artifact unavailable; no trial-level joins or efficacy comparison.",
+    "Controller and localization commissioning should be evaluated with a no-hazard baseline before any comparative claims."
+  ]
+}

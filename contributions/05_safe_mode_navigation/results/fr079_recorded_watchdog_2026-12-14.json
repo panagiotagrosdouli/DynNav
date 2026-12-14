@@ -1,0 +1,116 @@
+{
+  "scope": "New C05 external-site replay of complete pinned Freiburg FR079 CARMEN FLASER mirror. Real recorded ranges and logger timestamps; diagnostic standalone state machine transcription, not native ROS actuation, calibrated risk or collision ground truth. Fixed thresholds and virtual deadline sensitivity; no actual arrival-time watchdog measurement.",
+  "source": {
+    "repo": "xiaofeng419/SLAM-2D-LIDAR-SCAN",
+    "ref": "d469252f5b33e574bd239ad2625779497ac1d4cc",
+    "path": "DataSet/RawData/fr079.clf",
+    "sha": "623a2c6ded99c1fb4c0b1ef7697547bec08cf32d",
+    "bytes": 10293242,
+    "catalog": "https://www.ipb.uni-bonn.de/datasets/",
+    "archive": "https://hdl.handle.net/1721.1/62290"
+  },
+  "source_revision": "3febc521a434e5cd475bcde4f36b8ecbbb561016",
+  "tests": {
+    "checks": 11003,
+    "repeated_trace_controls": 1000,
+    "distinct_control_types": 3
+  },
+  "summary": {
+    "scans": 4934,
+    "beams": 1776240,
+    "duration_s": 1061.488527,
+    "first_t": 0.015885,
+    "last_t": 1061.504412,
+    "gaps": {
+      "min": 0.044158000000038555,
+      "median": 0.23445700000002034,
+      "p95": 0.26385400000000914,
+      "max": 0.6949060000000031,
+      "counts": {
+        "1": 0,
+        "0.25": 459,
+        "0.5": 3
+      }
+    },
+    "invalid": 0,
+    "censored": 92182,
+    "coverageFaults": 0,
+    "refCritical": 1519,
+    "forwardCritical": 128,
+    "qCritical": 798,
+    "missQ": 721,
+    "missForward": 1391,
+    "metrics": {
+      "q10_instant": {
+        "NORMAL": 2575,
+        "SAFE_MODE": 1561,
+        "EMERGENCY_STOP": 798,
+        "scan_transitions": 403,
+        "reference_critical_not_stopped": 721,
+        "gap_events": 0,
+        "virtual_deadline_stops": 0,
+        "coverage_faults": 0
+      },
+      "q10_hysteresis": {
+        "NORMAL": 1495,
+        "SAFE_MODE": 1047,
+        "EMERGENCY_STOP": 2392,
+        "scan_transitions": 166,
+        "reference_critical_not_stopped": 229,
+        "gap_events": 0,
+        "virtual_deadline_stops": 0,
+        "coverage_faults": 0
+      },
+      "forward_hysteresis": {
+        "NORMAL": 3848,
+        "SAFE_MODE": 847,
+        "EMERGENCY_STOP": 239,
+        "scan_transitions": 159,
+        "reference_critical_not_stopped": 1302,
+        "gap_events": 0,
+        "virtual_deadline_stops": 0,
+        "coverage_faults": 0
+      },
+      "fused_hysteresis": {
+        "NORMAL": 309,
+        "SAFE_MODE": 535,
+        "EMERGENCY_STOP": 4090,
+        "scan_transitions": 33,
+        "reference_critical_not_stopped": 0,
+        "gap_events": 0,
+        "virtual_deadline_stops": 0,
+        "coverage_faults": 0
+      },
+      "fused_watchdog_0.25": {
+        "NORMAL": 38,
+        "SAFE_MODE": 149,
+        "EMERGENCY_STOP": 4747,
+        "scan_transitions": 36,
+        "reference_critical_not_stopped": 0,
+        "gap_events": 459,
+        "virtual_deadline_stops": 13,
+        "coverage_faults": 0
+      },
+      "fused_watchdog_0.5": {
+        "NORMAL": 309,
+        "SAFE_MODE": 535,
+        "EMERGENCY_STOP": 4090,
+        "scan_transitions": 33,
+        "reference_critical_not_stopped": 0,
+        "gap_events": 3,
+        "virtual_deadline_stops": 0,
+        "coverage_faults": 0
+      },
+      "fused_watchdog_1": {
+        "NORMAL": 309,
+        "SAFE_MODE": 535,
+        "EMERGENCY_STOP": 4090,
+        "scan_transitions": 33,
+        "reference_critical_not_stopped": 0,
+        "gap_events": 0,
+        "virtual_deadline_stops": 0,
+        "coverage_faults": 0
+      }
+    }
+  }
+}

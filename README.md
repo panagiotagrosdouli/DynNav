@@ -1,8 +1,123 @@
-# DynNav
+# DynNav — Autonomous Robotics & Recoverability Research
+
+[Start here — project map](docs/START_HERE.md) · [Five-minute project tour](docs/PROJECT_TOUR.md) · [Contributing](CONTRIBUTING.md)
+
+[Dataset execution programme C01–C27 — actual sources, replay jobs, results and open gates](docs/DATASET_EXECUTION_PROGRAM.md)
+
+**Panagiota Grosdouli** · [Ελληνικά](README_GR.md) · [IEEE manuscript](paper/dynnav_r/main.tex) · [Repository guide](docs/REPOSITORY_GUIDE.md)
+
+[![ROS 2](https://img.shields.io/badge/ROS_2-Jazzy-22314E)](ros2_ws/src/dynnav_bringup/README.md)
+[![CI](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/ci.yml/badge.svg)](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/ci.yml)
+[![Documentation](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/documentation.yml/badge.svg)](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/documentation.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-4C1.svg)](LICENSE)
+
+DynNav investigates autonomous navigation under uncertainty, dynamic topology and loss of recoverability. The research combines classical and learned planning, perception, safety supervision, mapping and distributed robotics, with 26 registered contribution tracks and one theory proposal. The central publication studies history-conditioned safe return under action-triggered topology hazards.
+
+## Real ROS 2 Jazzy / Gazebo / RViz2 experiments
+
+**Actual simulator desktop recordings, not generated animations or overhead motion clips.** Each recording is retained with its run, algorithm report and available ROS data. A video alone does not establish successful navigation.
+
+| Experiment | Recorded outcome | Video and evidence |
+|---|---|---|
+| C03 — Belief-space A* on a live SLAM map | 30 expansions, cost 12.6; 0.552 m odometry displacement, 0.113 m final map error. Nav2 aborted (status 6, error 105); strict gate failed. | [Actual Gazebo + RViz2 MP4, GIF, ROS bag and mission JSON](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324/artifacts/16776837270) |
+| Shared TurtleBot3 baseline SLAM | Live map 112 × 102 cells, 0.05 m resolution; all readiness checks passed. Nav2 action succeeded, but displacement 0.264 m was below the required 0.30 m. | [Actual Gazebo + RViz2 MP4, GIF, map and navigation report](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49323193286/artifacts/16772723540) |
+| C01 / C04 / C07 native planner integration | New experiment workflow; no success or video claimed before reviewing the individual artifacts. | [Live experiment run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324) |
+
+The shared TurtleBot3 integration platform is distinct from the 26 dedicated SDF robot models. [Live experiment method and scope](scripts/live_nav2/README.md) · [Actual workflow](.github/workflows/live-nav2-contributions.yml) · [Earlier lifecycle failures](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49322112535).
+
+## Robotics architecture
+
+The following is the implemented pilot pipeline, not a claim that all 26 tracks are fully integrated.
+
+```mermaid
+flowchart TD
+    G[Gazebo Harmonic: physics and sensors] --> R[ROS 2 Jazzy: scan, odom, clock, TF]
+    R --> S[SLAM Toolbox: live occupancy map]
+    S --> A[Contribution-native planning C01 C03 C04 C07]
+    A --> N[Nav2 FollowPath controller]
+    N --> G
+    S --> V[RViz2: live map and scan]
+    A --> V
+    R --> B[ROS bag and experiment report]
+    V --> D[Actual desktop recording]
+```
+
+The native path is submitted to Nav2 FollowPath; the baseline Nav2 bringup supplies the controller infrastructure. No fallback to a baseline path is allowed if the contribution planner fails. See [source](scripts/live_nav2/mission.py), [RViz configuration](scripts/live_nav2/research.rviz) and [recorder](scripts/live_nav2/record.sh).
+
+## Research contributions — C01–C26
+
+Each track has its own English and Greek README with implementation, datasets, experiments, results, limitations and a dedicated robot model. The bounded mission gate and the live SLAM/Nav2 integration gate are separate.
+
+| Track | Research direction | Documentation | Earlier scoped mission | Live SLAM + Nav2 |
+|---|---|---|---|---|
+| C01 · Atlas | Learned A* | [EN](contributions/01_learned_astar/README.md) · [GR](contributions/01_learned_astar/README_GR.md) | Scoped PASS | [New pilot](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324) |
+| C02 · Sigma | Uncertainty calibration | [EN](contributions/02_uncertainty_calibration/README.md) · [GR](contributions/02_uncertainty_calibration/README_GR.md) | Scoped PASS | Not validated |
+| C03 · Aegis | Belief and risk planning | [EN](contributions/03_belief_risk_planning/README.md) · [GR](contributions/03_belief_risk_planning/README_GR.md) | Scoped PASS | [Executed — FAIL](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324/artifacts/16776837270) |
+| C04 · Odysseus | Irreversibility and returnability | [EN](contributions/04_irreversibility_returnability/README.md) · [GR](contributions/04_irreversibility_returnability/README_GR.md) | Scoped PASS | [New pilot](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324) |
+| C05 · Sentinel | Safe-mode navigation | [EN](contributions/05_safe_mode_navigation/README.md) · [GR](contributions/05_safe_mode_navigation/README_GR.md) | Scoped PASS | Not validated |
+| C06 · Relay | Energy and connectivity | [EN](contributions/06_energy_connectivity/README.md) · [GR](contributions/06_energy_connectivity/README_GR.md) | Scoped PASS | Not validated |
+| C07 · Scout | Next-best view | [EN](contributions/07_next_best_view/README.md) · [GR](contributions/07_next_best_view/README_GR.md) | Scoped PASS | [New pilot](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324) |
+| C08 · Guardian | Security IDS | [EN](contributions/08_security_ids/README.md) · [GR](contributions/08_security_ids/README_GR.md) | Scoped PASS | Not validated |
+| C09 · Convoy | Multi-robot navigation | [EN](contributions/09_multi_robot/README.md) · [GR](contributions/09_multi_robot/README_GR.md) | Scoped PASS | Not validated |
+| C10 · Agora | Human-aware planning | [EN](contributions/10_human_language_ethics/README.md) · [GR](contributions/10_human_language_ethics/README_GR.md) | Scoped PASS | Not validated |
+| C11 · Iris | Vision-language navigation | [EN](contributions/11_vlm_navigation_agent/README.md) · [GR](contributions/11_vlm_navigation_agent/README_GR.md) | Scoped PASS | Not validated |
+| C12 · Nimbus | Diffusion occupancy | [EN](contributions/12_diffusion_occupancy/README.md) · [GR](contributions/12_diffusion_occupancy/README_GR.md) | Scoped PASS | Not validated |
+| C13 · Orion | Latent world model | [EN](contributions/13_latent_world_model/README.md) · [GR](contributions/13_latent_world_model/README_GR.md) | Scoped PASS | Not validated |
+| C14 · Socrates | Causal risk attribution | [EN](contributions/14_causal_risk_attribution/README.md) · [GR](contributions/14_causal_risk_attribution/README_GR.md) | Scoped PASS | Not validated |
+| C15 · Pulse | Neuromorphic sensing | [EN](contributions/15_neuromorphic_sensing/README.md) · [GR](contributions/15_neuromorphic_sensing/README_GR.md) | Scoped PASS | Not validated |
+| C16 · Federator | Federated learning | [EN](contributions/16_federated_nav_learning/README.md) · [GR](contributions/16_federated_nav_learning/README_GR.md) | Scoped PASS | Not validated |
+| C17 · Cartographer | Semantic topological maps | [EN](contributions/17_topological_semantic_maps/README.md) · [GR](contributions/17_topological_semantic_maps/README_GR.md) | Scoped PASS | Not validated |
+| C18 · Shield | Formal safety shields | [EN](contributions/18_formal_safety_shields/README.md) · [GR](contributions/18_formal_safety_shields/README_GR.md) | Scoped PASS | Not validated |
+| C19 · Hermes | LLM mission planning | [EN](contributions/19_llm_mission_planner/README.md) · [GR](contributions/19_llm_mission_planner/README_GR.md) | Scoped PASS | Not validated |
+| C20 · Clarity | Multimodal failure explanation | [EN](contributions/20_multimodal_failure_explainer/README.md) · [GR](contributions/20_multimodal_failure_explainer/README_GR.md) | Scoped PASS | Not validated |
+| C21 · Pioneer | PPO navigation | [EN](contributions/21_ppo_navigation_agent/README.md) · [GR](contributions/21_ppo_navigation_agent/README_GR.md) | Evaluation failed | Not validated |
+| C22 · Mentor | Curriculum RL | [EN](contributions/22_curriculum_rl/README.md) · [GR](contributions/22_curriculum_rl/README_GR.md) | Evaluation failed | Not validated |
+| C23 · Splat | Gaussian splatting | [EN](contributions/23_gaussian_splatting_mapper/README.md) · [GR](contributions/23_gaussian_splatting_mapper/README_GR.md) | Scoped PASS | Not validated |
+| C24 · Radiance | NeRF uncertainty | [EN](contributions/24_nerf_uncertainty/README.md) · [GR](contributions/24_nerf_uncertainty/README_GR.md) | Scoped PASS | Not validated |
+| C25 · Resilient | Adversarial robustness | [EN](contributions/25_adversarial_attack_simulator/README.md) · [GR](contributions/25_adversarial_attack_simulator/README_GR.md) | Scoped PASS | Not validated |
+| C26 · Harmonia | Swarm consensus | [EN](contributions/26_swarm_consensus/README.md) · [GR](contributions/26_swarm_consensus/README_GR.md) | Scoped PASS | Not validated |
+
+[C27 — Recoverability Theory](contributions/27_Recoverability_Theory/README.md) is a theory proposal without a dedicated registered robot experiment. [Hybrid A*](contributions/hybrid_learned_astar/README.md) belongs to the C01 research line.
+
+## Evidence and reproducibility
+
+| Evidence level | Retained result |
+|---|---|
+| Dedicated robot commissioning | 26/26 passed bounded motion and telemetry checks; [measured JSON](robots/MEASURED_COMMISSIONING_2026-12-14.json) |
+| Verified original observer-camera evidence | 130 original PNGs, 27,054 ROS messages across seven archives; [verification report](robots/rendered_verification_49300308130.json) |
+| Separate contribution-specific bounded gates | 24 passed; C21 and C22 policy evaluation failed; [research tracker](docs/research_tasks.json) |
+| Actual SLAM / Nav2 desktop experiments | See the run-specific results above; full contribution coverage is not yet demonstrated |
+| Physical robot deployment | No new physical robot trials or safety certification |
+
+Earlier motion clips are retained in the individual contributions as commissioning evidence, not presented as the main SLAM/Nav2 demonstrations. The original complete scene-camera streams are available separately in [the verified archive](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49326842119/artifacts/16774624397); that job's publication step failed, and the archive does not contain full algorithm-specific desktop sessions.
+
+[Phase 2 results](docs/PHASE2_RESULTS.md) · [Research progress](docs/RESEARCH_PROGRESS_MATRIX.md) · [Fleet and SDF models](robots/README.md) · [RGB-D reconstruction](robots/rgbd/README.md) · [LiDAR map](robots/lidar/map.pcd) · [Reproducibility](docs/REPRODUCIBILITY.md).
+
+## Run the robotics stack
+
+Ubuntu 24.04 with ROS 2 Jazzy, Gazebo Harmonic and Nav2. From the repository root:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+rosdep install --from-paths ros2_ws/src/dynnav_bringup ros2_ws/src/dynnav_nav2_cpp --ignore-src --rosdistro jazzy -r -y
+colcon build --base-paths ros2_ws/src/dynnav_bringup ros2_ws/src/dynnav_nav2_cpp --packages-select dynnav_bringup dynnav_nav2_cpp
+source install/setup.bash
+ros2 launch dynnav_bringup dynnav_turtlebot3.launch.py slam:=True headless:=False use_rviz:=True planner:=baseline
+```
+
+For the contribution-specific capture use the [live Nav2 workflow](.github/workflows/live-nav2-contributions.yml), which defines isolated ROS domain, dependencies, screen recording and original algorithm invocation. Do not equate the baseline launch with the native contribution experiment.
+
+## Scientific foundation and detailed documentation
+
+The canonical publication asks whether executed path history contains recoverability information that a state-only model discards. The augmented state is `(position, activated-hazard history)`, with history updated only from executed transitions. Controlled synthetic and geometric results establish the mechanism under stated assumptions; they do not prove universal planner superiority. The exact and approximation methods, counterexamples, ROS 2 contracts, experimental protocol and historical findings remain below.
+
+## Canonical publication focus
 
 **History-Conditioned Safe-Return Planning for Autonomous Robots under Action-Triggered Topology Hazards**
 
-DynNav is a research project about autonomous navigation in environments where **what the robot has already done can change what remains safely possible later**. The repository develops the idea from a formal planning question into exact and approximate algorithms, controlled experiments, falsification tests, a C++ ROS 2/Nav2 planner, and a frozen Gazebo validation protocol.
+> **Same place does not always mean the same planning state.**
+
+DynNav studies autonomous navigation in environments where a robot's **executed actions can change future topology**. Two trajectories can end at the same geometric location while leaving the robot with different safe-return options because one trajectory activated a future hazard and the other did not.
 
 [English](README.md) · [Ελληνικά](README_GR.md) · [Repository guide](docs/REPOSITORY_GUIDE.md) · [IEEE manuscript](paper/dynnav_r/main.tex)
 
@@ -12,245 +127,38 @@ DynNav is a research project about autonomous navigation in environments where *
 [![ROS 2](https://img.shields.io/badge/ROS_2-Jazzy-22314E)](ros2_ws/src/dynnav_nav2_cpp/README.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-4C1.svg)](LICENSE)
 
-> **Research status:** active research prototype. The strongest current evidence is controlled synthetic/geometric simulation, complemented by software and ROS 2/Nav2 integration evidence. DynNav does not claim safety certification, universal planner superiority, calibrated real-world hazard probabilities, arbitrary-map generalization, or demonstrated physical-robot efficacy.
+## The idea in 20 seconds
 
----
-
-## The research question
-
-This project asks:
-
-> **When robot actions can trigger future changes in environment topology, is the robot's current geometric state sufficient for recoverability-aware planning, or must the planner also represent relevant executed-action history?**
-
-The central observation is simple but consequential: **the same place is not always the same planning state**.
-
-Two trajectories can reach the same cell `x` but leave different future recovery options:
+Consider two histories that reach the same cell:
 
 ```text
 History A: start ── trigger ──► x     hazard activated
 History B: start ── detour  ──► x     hazard not activated
 ```
 
-Geometrically,
+Both robots are at the same geometric state `x`, but they do not necessarily have the same future:
 
 ```text
 x_A = x_B
+
+P(return | x, H_A) ≠ P(return | x, H_B)
 ```
 
-but the safe-return probabilities can differ:
+A planner that reasons only about position aliases these cases. DynNav instead plans over the augmented state
 
 ```text
-P(return | x, H_A) != P(return | x, H_B)
+(position, activated-hazard history) = (x, H)
 ```
 
-A state-only model assigns one future-risk description to `x` and therefore aliases these two cases. DynNav instead uses the augmented planning state
+so the consequences of **what the robot actually executed** remain part of the planning problem.
 
-```text
-(x, H)
-```
+## Why this matters
 
-where `x` is the current grid/costmap state and `H` records hazards activated by **executed** transitions.
+A shortest path can be attractive now while committing the robot to a future topology change that makes safe return impossible if a closure realizes. DynNav explicitly reasons about this commitment instead of treating future hazard probability as a state-only map.
 
-For two histories with true return probabilities `R1` and `R2` at the same geometric state, any single state-only estimate `g(x)` must have worst-case absolute error at least
+The project asks a narrow research question:
 
-```text
-|R1 - R2| / 2
-```
-
-when `R1 != R2`. This is a representational argument: it establishes an information gap, not universal superiority of a particular planner.
-
-This question is the mechanism behind the manuscript title **“When the Same Place Is Not the Same State.”**
-
----
-
-## What I built in this project
-
-DynNav was developed as an end-to-end research prototype rather than a single planner implementation. The work in this repository includes:
-
-1. **Action-triggered topology hazards.** A directed executed transition can activate a stochastic future closure elsewhere in the environment. Planned paths do not activate hazards.
-2. **Explicit safe-return reasoning.** For bounded hazard sets, the project computes future return-connectivity probabilities instead of relying only on local traversal-risk scores.
-3. **Exact history-aware A\*.** The reference search state is `(GridCell, activated-hazard history)`, so geometrically identical cells can remain distinct when their executed histories imply different futures.
-4. **Approximate online methods.** The repository implements most-reliable-return-path, hazard-disjoint-return-path, and critical-return-cut approximations for cheaper recoverability reasoning.
-5. **Controlled baselines.** Shortest-path, state-only future-risk, and hard safe-return planners provide comparison points for the history-conditioned method.
-6. **Same-state/different-history experiments.** These isolate the information lost when a planner compresses different histories into the same geometric state.
-7. **Paired stochastic evaluation.** Common random numbers (CRN) reuse the same latent hazard realizations across planners, enabling matched comparisons rather than unrelated Monte Carlo runs.
-8. **Held-out evaluations.** The project tests longer repeated-module horizons, held-out hazard probabilities, and hand-authored geometric worlds.
-9. **Falsification and negative tests.** Counterexamples and controls are retained even when they weaken the preferred method or expose approximation failures.
-10. **C++ ROS 2 Jazzy/Nav2 integration.** A `nav2_core::GlobalPlanner` implementation carries persistent executed-hazard history and supports controlled shortest/history-aware comparisons.
-11. **Action-triggered Gazebo validation infrastructure.** The benchmark observes actual robot transitions, injects paired stochastic blockers only after valid trigger execution, checks costmaps and recovery reachability, and retains validity/provenance data.
-12. **Research reproducibility infrastructure.** Deterministic seeds, statistical utilities, retained outputs, evidence manifests, claim/evidence matrices, CI checks, protocols, and regression tests connect the implementation to publication-facing claims.
-
-The canonical Python implementations include [`dynnav/commitment_hazard.py`](dynnav/commitment_hazard.py), [`dynnav/recoverability_belief.py`](dynnav/recoverability_belief.py), [`dynnav/recoverability_estimation.py`](dynnav/recoverability_estimation.py), [`dynnav/recoverability_cut.py`](dynnav/recoverability_cut.py), and [`dynnav/planners/commitment_aware_astar.py`](dynnav/planners/commitment_aware_astar.py).
-
----
-
-## What the project shows
-
-The strongest supported conclusion is deliberately narrower than “this planner is always better”:
-
-> **When executed actions can alter future topology, path history can contain recoverability-relevant information that cannot, in general, be represented by geometric state alone.**
-
-The same-state/different-history construction demonstrates this directly. The controlled execution experiments then test whether the representational difference can affect decisions.
-
-### Retained mechanism evidence
-
-| Study | State-only / shortest | Exact history-aware | Scope |
-|---|---:|---:|---|
-| 3-module execution, `p=0.8` | 0.992 failure | 0.000 | controlled mechanism |
-| Held-out 6 modules | 0.992 | 0.000 | repeated-module horizon extension |
-| Held-out 7 modules | 0.998 | 0.000 | repeated-module horizon extension |
-| Held-out 8 modules | 1.000 | 0.000 | repeated-module horizon extension |
-| Fork | 0.810 | 0.000 | frozen hand-authored topology |
-| L-room | 0.756 | 0.000 | frozen hand-authored topology |
-| Chamber | 0.890 | 0.000 | frozen hand-authored topology |
-
-The larger-module and geometric studies use **500 paired CRN seeds per reported scenario**. These results show the mechanism within the tested constructed families. They do not establish arbitrary-map or broad real-world generalization.
-
-The geometric cases also probe different reasons for selecting a safer route: a longer safe branch in the fork, trigger avoidance without a longer final path in the L-room, and a safe detour in the chamber environment.
-
-Authoritative publication-facing values and provenance are retained in [`paper/dynnav_r/evidence_manifest.json`](paper/dynnav_r/evidence_manifest.json).
-
----
-
-## What we learned when the preferred method did not win
-
-Negative results are part of the project rather than being removed from the evidence trail.
-
-A soft history-aware objective does **not** universally dominate a hard safe-return constraint. In tested cases, hard thresholds can select the same zero-hazard route and can sometimes have lower single-run planning latency. The contribution is therefore not universal dominance of one objective; it is the need to represent relevant history when history changes future recoverability.
-
-The critical-cut approximation is also **not exact**. A retained joint-cut counterexample contains two parallel return corridors. Neither closure is individually critical, but the two closures together eliminate safe return. With independent closure probability `p`, the exact return probability is
-
-```text
-P(safe return) = 1 - p^2
-```
-
-so for `p = 0.2, 0.5, 0.8` the exact values are `0.96, 0.75, 0.36`. A single-critical-cut approximation remains optimistic and disagrees with the exact calculation across the tested counterexample settings.
-
-These failures narrow the scientific claim and make the distinction between the **history-conditioned representation** and any particular approximation or objective explicit.
-
----
-
-## Core model
-
-### Action-triggered topology hazards
-
-The reference semantics are implemented in [`dynnav/commitment_hazard.py`](dynnav/commitment_hazard.py):
-
-```text
-(source -> target)  =>  activate hazard h
-```
-
-Planning, execution, activation, and realization are deliberately separate:
-
-```text
-transition planned
-      |
-transition executed
-      |
-hazard activated
-      |
-closure may or may not realize
-```
-
-**Planned paths never activate hazards.** Persistent history changes only when the corresponding transition is actually executed.
-
-### Exact safe-return probability
-
-For bounded hazard sets, DynNav enumerates future closure realizations and checks connectivity to a designated safe region. The target quantity is
-
-```text
-R(x, H) = P(safe return | x, H)
-```
-
-rather than a generic local risk score.
-
-### History-aware planning
-
-The exact reference planner [`dynnav/planners/commitment_aware_astar.py`](dynnav/planners/commitment_aware_astar.py) searches over
-
-```text
-(GridCell, frozenset[activated hazard indices])
-```
-
-and augments nominal transition cost with a recoverability term based on
-
-```text
-1 - P(safe return | next state, activated history)
-```
-
-| Planner | Role |
-|---|---|
-| Shortest path | geometric baseline |
-| State-only hazard/reliability planner | marginal future-risk baseline |
-| Exact history-aware planner | augmented-state reference method |
-| Critical-cut planner | faster approximation |
-| Hard safe-return planner | probability-threshold baseline |
-
----
-
-## Experimental methodology
-
-The evaluation is built around matched comparisons and retained evidence. It includes paired common-random-number comparisons, deterministic seed policies, exact McNemar tests for paired binary outcomes, paired bootstrap confidence intervals, equivalence/non-inferiority utilities where appropriate, operational mission/recovery/failure labels, timing and path metrics, frozen configurations, and machine-readable provenance.
-
-When planners share a generated world or latent event realization, analysis uses the paired denominator rather than treating rows as independent observations.
-
-The current experiment contract is [`EXPERIMENT_PROTOCOL_V3.md`](EXPERIMENT_PROTOCOL_V3.md). The historical J0-J3 protocol is retained in [`docs/archive/EXPERIMENT_PROTOCOL_V2_J0J3.md`](docs/archive/EXPERIMENT_PROTOCOL_V2_J0J3.md) as research history rather than the current paper claim.
-
-Publication-facing experiment families include same-state/different-history information-gap constructions, analytic commitment phase boundaries, stochastic commitment execution, critical-cut scaling, held-out probability/horizon tests, geometric held-out worlds (`fork`, `l_room`, `chamber_two_trigger`), the joint-cut adversarial counterexample, and soft-history versus hard-safe-return Pareto sweeps.
-
----
-
-## ROS 2 / Nav2 implementation
-
-The publication-facing C++ package is [`ros2_ws/src/dynnav_nav2_cpp`](ros2_ws/src/dynnav_nav2_cpp). It includes:
-
-- augmented `(costmap cell, activated-hazard bitmask)` search state;
-- exact small-hazard return-connectivity enumeration;
-- `initial_active_mask` support for replanning after previous triggers;
-- soft history-aware transition costs;
-- proactive trigger-avoidance tests;
-- same-cell/different-history reliability tests;
-- retained-history online replanning tests.
-
-The Nav2 plugin implements `nav2_core::GlobalPlanner` and exposes shortest/history modes through the same implementation.
-
-### Executed-history semantics
-
-Persistent state is updated from actual execution rather than planned geometry. The plugin subscribes to
-
-```text
-dynnav/executed_transition
-```
-
-with transitions encoded as
-
-```text
-sx:sy>tx:ty
-```
-
-This prevents a planned-but-never-executed route from incorrectly modifying the future environment state.
-
----
-
-## Action-triggered Gazebo protocol
-
-The benchmark package [`ros2_ws/src/dynnav_nav2_benchmark`](ros2_ws/src/dynnav_nav2_benchmark) provides Gazebo blocker injection, Nav2 execution, planner-path observation, global-costmap snapshots, blocker validation, independent recovery-reachability checks, failure/validity labels, retained traces, hashes, and balanced planner ordering.
-
-The frozen scenario is configured in [`sandbox_history_triggered_events.yaml`](ros2_ws/src/dynnav_nav2_benchmark/config/sandbox_history_triggered_events.yaml) and documented in [`ACTION_TRIGGER_PROTOCOL.md`](ros2_ws/src/dynnav_nav2_benchmark/ACTION_TRIGGER_PROTOCOL.md).
-
-The first frozen trigger is
-
-```text
-(174,189) -> (175,189)
-```
-
-with closure cell `(181,191)` and declared closure probability `p = 0.8`.
-
-Protocol rules require that trigger credit comes only from observed consecutive robot states; same-cell samples are ignored; observation gaps are reported rather than interpolated; the latent closure draw is paired across planners; the blocker moves only if the trigger was actually observed and the latent closure realizes; trigger avoidance is valid; and planned geometry never activates the hazard.
-
-This protocol is execution-level research infrastructure, not a claim of completed physical-robot validation.
-
----
+> **Does executed path history contain recoverability-relevant information that a state-only future-risk model discards when robot actions activate future topology hazards?**
 
 ## Falsification, scope, and limitations
 
@@ -282,32 +190,65 @@ DynNav does **not** currently establish:
 - exactness of the critical-cut approximation;
 - dominance of the soft objective over hard safe-return constraints.
 
-The strongest current empirical evidence is controlled synthetic/geometric simulation with retained reproducible artifacts, complemented by software and ROS 2/Nav2 integration evidence.
+For the canonical publication, the strongest empirical evidence remains the controlled mechanism studies. The newer robotics and dataset evidence above is reported separately with its own gates and limitations.
 
----
 
-## Research evolution
+## What is implemented
 
-DynNav began with the broader J0-J3 risk/recoverability-aware replanning framework:
+- **Exact history-aware A\*** over `(grid cell, activated hazards)`
+- **Exact safe-return probability** for bounded hazard sets
+- **State-only, shortest-path, hard safe-return, and approximation baselines**
+- **Critical-cut approximation** with retained counterexamples showing where it fails
+- **Paired stochastic and held-out geometric evaluation**
+- **C++ ROS 2 Jazzy / Nav2 global planner**
+- **Persistent executed-history tracking**: planned paths do not activate hazards
+- **Gazebo benchmark infrastructure** for action-triggered topology changes
+- **Reproducible evidence pipeline** with frozen protocols, statistical tests, negative results, and explicit limitations
 
-- **J0:** shortest path;
-- **J1:** path length + traversal risk;
-- **J2:** path length + structural recoverability penalty;
-- **J3:** path length + risk + recoverability.
+## Representative evidence
 
-That work established deterministic replanning, dynamic route invalidation, risk-aware scoring, operational recovery definitions, paired evaluation, artifact retention, and failure taxonomies.
+In the retained constructed evaluations, the exact history-aware planner avoids action-triggered closures that cause high irreversible-failure rates for shortest/state-only planning:
 
-The project then narrowed the publication-facing question: vague structural recoverability was replaced by explicit future-connectivity probability; action-triggered hazards were introduced; same-state/different-history aliasing was isolated; exact augmented-state planning and critical-cut approximations were implemented; counterexamples and held-out evaluations were added; and the mechanism was transferred to ROS 2/Nav2 with executed-history semantics.
+| Scenario | Shortest / state-only failure | Exact history-aware failure |
+|---|---:|---:|
+| 3-module execution, `p=0.8` | 0.992 | 0.000 |
+| Held-out 6 modules | 0.992 | 0.000 |
+| Fork topology | 0.810 | 0.000 |
+| L-room topology | 0.756 | 0.000 |
+| Chamber topology | 0.890 | 0.000 |
 
-Historical protocols and audits remain under [`docs/archive/`](docs/archive/) for provenance. They are research history, not the current paper claim.
+These are **mechanism-level results in controlled synthetic/geometric environments**, not evidence of universal planner superiority or real-world safety.
 
----
+An important negative result is retained as well: hard safe-return constraints can match the zero-hazard behavior of the soft history-aware objective in some tested environments. The main contribution is therefore the **history-conditioned state representation and action-triggered return-connectivity model**, not a claim that one objective always wins.
+
+## From research model to robotics stack
+
+```text
+Executed robot motion
+        │
+        ▼
+Directed trigger detection
+        │
+        ▼
+Activated hazard history H
+        │
+        ├──────────────► Safe-return model R(x, H)
+        │                         │
+        ▼                         ▼
+   Nominal cost ─────────► History-aware search
+                                  │
+                                  ▼
+                            ROS 2 / Nav2
+                                  │
+                                  ▼
+                         Gazebo validation
+```
+
+The ROS 2 implementation preserves hazard history from **executed transitions**, not from paths that were merely planned. This distinction is part of the core semantics of DynNav.
 
 ## Quick start
 
 ### Python
-
-DynNav requires Python 3.10 or newer.
 
 ```bash
 git clone https://github.com/panagiotagrosdouli/DynNav.git
@@ -316,13 +257,16 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -e ".[dev,researcher,dashboard]"
+
+dynnav-demo
+```
+
+Run the regression suite:
+
+```bash
 python -m pytest -q
 ruff check dynnav ros2_ws/src/dynnav_nav2_benchmark
 ```
-
-On Windows, activate with `.venv\Scripts\activate`.
-
-Available entry points include `dynnav-demo` and `dynnav-benchmark`.
 
 ### ROS 2 Jazzy / Nav2
 
@@ -333,6 +277,215 @@ colcon build --base-paths ros2_ws/src --packages-select dynnav_nav2_cpp dynnav_n
 source install/setup.bash
 colcon test --packages-select dynnav_nav2_cpp dynnav_nav2_benchmark
 ```
+
+> **Research status:** DynNav is an active research prototype. It does not claim safety certification, arbitrary-map generalization, calibrated real-world hazard probabilities, universal planner superiority, or demonstrated physical-robot efficacy.
+
+---
+
+## Core model
+
+### Action-triggered topology hazards
+
+The reference semantics are implemented in [`dynnav/commitment_hazard.py`](dynnav/commitment_hazard.py). A directed transition can activate a stochastic future closure elsewhere in the environment:
+
+```text
+(source -> target)  =>  activate hazard h
+```
+
+The semantics deliberately separate planning, execution, activation, and realization:
+
+```text
+transition planned
+      |
+transition executed
+      |
+hazard activated
+      |
+closure may or may not realize
+```
+
+**Planned paths never activate hazards.** Persistent hazard history changes only when the corresponding transition is actually executed.
+
+### Exact safe-return probability
+
+For bounded hazard sets, DynNav enumerates possible future closure realizations and checks connectivity to a designated safe region. The reference implementation is primarily in:
+
+- [`dynnav/recoverability_belief.py`](dynnav/recoverability_belief.py)
+- [`dynnav/recoverability_estimation.py`](dynnav/recoverability_estimation.py)
+- [`dynnav/recoverability_cut.py`](dynnav/recoverability_cut.py)
+
+The target quantity is
+
+```text
+R(x, H) = P(safe return | x, H)
+```
+
+rather than a generic local risk score.
+
+### History-aware planning
+
+The exact reference planner is [`dynnav/planners/commitment_aware_astar.py`](dynnav/planners/commitment_aware_astar.py). Its search state is
+
+```text
+(GridCell, frozenset[activated hazard indices])
+```
+
+and its soft objective augments nominal transition cost with a recoverability term based on
+
+```text
+1 - P(safe return | next state, activated history)
+```
+
+The main planner families are:
+
+| Planner | Role |
+|---|---|
+| Shortest path | geometric baseline |
+| State-only hazard/reliability planner | marginal future-risk baseline |
+| Exact history-aware planner | augmented-state reference method |
+| Critical-cut planner | faster approximation |
+| Hard safe-return planner | probability-threshold baseline |
+
+The soft history-aware objective is **not** assumed to dominate every alternative. Hard safe-return constraints can match or outperform it in some tested environments.
+
+---
+
+## Main contributions
+
+DynNav provides:
+
+1. an action-triggered topology-hazard model in which executed robot transitions can change the distribution of future connectivity;
+2. a constructive same-state/different-history example showing that equal geometric states can have different exact safe-return probabilities;
+3. an augmented-state history-aware planner;
+4. an exact future-connectivity oracle for bounded hazard sets;
+5. critical-cut and related online approximations;
+6. adversarial counterexamples that expose approximation failure boundaries;
+7. paired stochastic evaluation using common random numbers (CRN);
+8. held-out horizon/probability and hand-authored geometric evaluations;
+9. a C++ ROS 2 Jazzy/Nav2 implementation with persistent executed-history state;
+10. a frozen action-triggered Gazebo protocol and explicit validity rules;
+11. a claim-evidence/falsification pipeline linking publication-facing claims to retained artifacts and limitations.
+
+---
+
+## Key retained evidence
+
+| Study | State-only / shortest | Exact history-aware | Scope |
+|---|---:|---:|---|
+| 3-module execution, `p=0.8` | 0.992 failure | 0.000 | controlled mechanism |
+| Held-out 6 modules | 0.992 | 0.000 | repeated-module horizon extension |
+| Held-out 7 modules | 0.998 | 0.000 | repeated-module horizon extension |
+| Held-out 8 modules | 1.000 | 0.000 | repeated-module horizon extension |
+| Fork | 0.810 | 0.000 | frozen hand-authored topology |
+| L-room | 0.756 | 0.000 | frozen hand-authored topology |
+| Chamber | 0.890 | 0.000 | frozen hand-authored topology |
+
+The larger-module and geometric studies use 500 paired CRN seeds per reported scenario. These results are evidence for the mechanism **within the tested constructed families**; they are not evidence of universal or arbitrary-map generalization.
+
+### Important negative result
+
+The geometric Pareto study showed that hard safe-return constraints can also select zero-hazard routes and can have lower single-run planning latency in some cases. The supported contribution is therefore about **history-conditioned state representation and action-triggered return-connectivity**, not universal superiority of the soft objective.
+
+The critical-cut approximation also has an explicit joint-failure counterexample: with two parallel return corridors and independent closure probability `p`, exact return probability can be `1 - p^2` while a single-critical-cut approximation remains optimistic. This failure case is intentionally retained.
+
+Authoritative paper-facing values and provenance live in [`paper/dynnav_r/evidence_manifest.json`](paper/dynnav_r/evidence_manifest.json).
+
+---
+
+## Experimental methodology
+
+The evaluation stack is designed around matched comparisons and retained evidence rather than isolated demo runs. It includes:
+
+- paired common-random-number comparisons;
+- deterministic seed policies;
+- exact McNemar tests for paired binary outcomes;
+- paired bootstrap confidence intervals;
+- equivalence/non-inferiority utilities where appropriate;
+- operational mission/recovery/failure labels;
+- path-length, latency, replanning and risk measurements;
+- frozen configurations and machine-readable artifacts;
+- provenance manifests tying reported values to retained outputs.
+
+When planners share a generated world or latent event realization, analysis uses the paired denominator rather than treating rows as independent observations.
+
+The current experiment contract is [`EXPERIMENT_PROTOCOL_V3.md`](EXPERIMENT_PROTOCOL_V3.md). The historical J0-J3 protocol is retained under [`docs/archive/EXPERIMENT_PROTOCOL_V2_J0J3.md`](docs/archive/EXPERIMENT_PROTOCOL_V2_J0J3.md) as research history rather than as the current paper claim.
+
+### Main experiment families
+
+The publication-facing evaluation includes:
+
+- same-state/different-history information-gap construction;
+- analytic commitment phase-boundary tests;
+- stochastic commitment execution;
+- critical-cut scaling;
+- held-out probability/horizon generalization;
+- geometric held-out topologies (`fork`, `l_room`, `chamber_two_trigger`);
+- joint-cut adversarial counterexample;
+- soft-history versus hard-safe-return Pareto sweeps.
+
+Experiment implementations live primarily in [`dynnav/experiments/`](dynnav/experiments/) and reproducible runners in [`scripts/`](scripts/).
+
+---
+
+## ROS 2 / Nav2 implementation
+
+The publication-facing C++ package is [`ros2_ws/src/dynnav_nav2_cpp`](ros2_ws/src/dynnav_nav2_cpp).
+
+The C++ core includes:
+
+- augmented `(costmap cell, activated-hazard bitmask)` search state;
+- exact small-hazard return-connectivity enumeration;
+- `initial_active_mask` support for replanning after previous triggers;
+- soft history-aware transition cost;
+- proactive trigger-avoidance tests;
+- same-cell/different-history reliability tests;
+- retained-history online replanning tests.
+
+The Nav2 plugin implements `nav2_core::GlobalPlanner` and exposes shortest/history modes through the same implementation for controlled comparisons.
+
+### Executed-history semantics
+
+Persistent state is updated from actual execution rather than planned geometry. The plugin subscribes to
+
+```text
+dynnav/executed_transition
+```
+
+with transitions encoded as
+
+```text
+sx:sy>tx:ty
+```
+
+This prevents a planned-but-never-executed path from incorrectly modifying the future environment state.
+
+---
+
+## Action-triggered Gazebo protocol
+
+The benchmark package is [`ros2_ws/src/dynnav_nav2_benchmark`](ros2_ws/src/dynnav_nav2_benchmark). It supports Gazebo blocker injection, Nav2 execution, planner-path observation, global-costmap snapshots, blocker-observation validation, independent recovery-reachability checks, validity/exclusion labels, retained traces, and balanced planner ordering.
+
+The frozen action-triggered scenario is defined in [`sandbox_history_triggered_events.yaml`](ros2_ws/src/dynnav_nav2_benchmark/config/sandbox_history_triggered_events.yaml) and documented in [`ACTION_TRIGGER_PROTOCOL.md`](ros2_ws/src/dynnav_nav2_benchmark/ACTION_TRIGGER_PROTOCOL.md).
+
+The first frozen trigger is
+
+```text
+(174,189) -> (175,189)
+```
+
+with closure cell `(181,191)` and declared closure probability `p = 0.8`.
+
+Protocol rules include:
+
+- trigger credit only from observed consecutive states quantizing to the configured directed adjacent cells;
+- same-cell samples are ignored;
+- observation gaps are reported and never interpolated;
+- the latent closure draw is paired across planners;
+- the physical blocker moves only when the trigger is observed and the paired latent closure realizes;
+- trigger avoidance is a valid planner outcome;
+- planned geometry never activates the hazard.
+
+The frozen protocol should not be confused with a claim of completed physical-robot or broad real-world efficacy.
 
 ---
 
@@ -358,11 +511,13 @@ apps/api/ + apps/web/                research API/workspace
 contributions/                       exploratory programme; not paper evidence
 ```
 
-The repository also contains historical prototypes and exploratory modules. Their presence does not imply equal validation maturity or support for the current paper claims. See [`docs/REPOSITORY_GUIDE.md`](docs/REPOSITORY_GUIDE.md) for the canonical map.
+The repository contains historical prototypes and exploratory modules in addition to the canonical publication path. Their presence does **not** imply equal validation maturity or support for the current paper claims. See [`docs/REPOSITORY_GUIDE.md`](docs/REPOSITORY_GUIDE.md) for the authoritative code/evidence map.
 
 ---
 
 ## Evidence hierarchy and reproducibility
+
+DynNav distinguishes implementation from empirical evidence:
 
 | Level | Meaning |
 |---|---|
@@ -372,10 +527,12 @@ The repository also contains historical prototypes and exploratory modules. Thei
 | D | ROS 2/Nav2 integration evidence |
 | E | execution-level validation under frozen protocol contracts |
 
-Key evidence documents:
+A publication-facing claim is expected to have implementation, regression coverage, frozen configuration/seed policy, retained machine-readable output, provenance, appropriate paired/statistical analysis, and an explicit limitation or failure boundary.
+
+Key evidence documents are:
 
 - [`paper/dynnav_r/evidence_manifest.json`](paper/dynnav_r/evidence_manifest.json) — authoritative numerical provenance;
-- [`CLAIM_EVIDENCE_MATRIX.md`](CLAIM_EVIDENCE_MATRIX.md) — supported, partial, and unsupported claims;
+- [`CLAIM_EVIDENCE_MATRIX.md`](CLAIM_EVIDENCE_MATRIX.md) — supported, partial and unsupported claims;
 - [`EXPERIMENT_PROTOCOL_V3.md`](EXPERIMENT_PROTOCOL_V3.md) — current experiment semantics;
 - [`FAILURE_CASES.md`](FAILURE_CASES.md) — falsification and negative cases.
 
@@ -383,14 +540,43 @@ The manuscript and evidence pipeline are CI-checked so publication-facing numeri
 
 ---
 
+## Failure cases and limitations
+
+DynNav intentionally retains tests that weaken or delimit the preferred method. The falsification suite includes same-state/same-history controls, reverse-direction trigger controls, sampling gaps, unrealized events, false conservatism, hard-constraint equivalence, critical-cut joint failures, probability miscalibration, correlated closures, delayed revelation, kinodynamic mismatch, and geometric-generalization limits.
+
+DynNav does **not** currently establish:
+
+- formal safety guarantees or safety certification;
+- universal planner superiority;
+- calibrated real-world closure probabilities;
+- arbitrary-map or broad real-world generalization;
+- collision-avoidance or kinodynamic completeness of the grid model;
+- physical-robot efficacy or hardware reliability;
+- exactness of the critical-cut approximation;
+- dominance of the soft objective over hard safe-return constraints.
+
+The strongest current empirical evidence is controlled synthetic/geometric simulation, complemented by software and ROS integration evidence.
+
+---
+
+## Research evolution
+
+DynNav began with a broader J0-J3 risk/recoverability-aware replanning framework and progressively narrowed its publication-facing question. Early work established deterministic replanning, dynamic route invalidation, risk-aware scoring, operational recovery definitions, paired evaluation, artifact retention, and failure taxonomies.
+
+The project then replaced vague structural recoverability with explicit future-connectivity probability, introduced action-triggered hazards, demonstrated same-state/different-history aliasing, implemented augmented-state planning, added approximation counterexamples and held-out evaluations, and transferred the mechanism into ROS 2/Nav2.
+
+Historical protocols and audits remain under [`docs/archive/`](docs/archive/) for provenance. They should not be interpreted as the current paper claim.
+
+---
+
 ## Reviewer path
 
-For a fast technical review:
+For a fast technical review, read in this order:
 
 1. [`paper/dynnav_r/main.tex`](paper/dynnav_r/main.tex) — scientific argument and results.
 2. [`paper/dynnav_r/evidence_manifest.json`](paper/dynnav_r/evidence_manifest.json) — artifact/run provenance.
 3. [`CLAIM_EVIDENCE_MATRIX.md`](CLAIM_EVIDENCE_MATRIX.md) — supported vs. unsupported claims.
-4. [`EXPERIMENT_PROTOCOL_V3.md`](EXPERIMENT_PROTOCOL_V3.md) — experiment semantics.
+4. [`EXPERIMENT_PROTOCOL_V3.md`](EXPERIMENT_PROTOCOL_V3.md) — current experiment semantics.
 5. [`FAILURE_CASES.md`](FAILURE_CASES.md) — falsification and negative cases.
 6. [`dynnav/commitment_hazard.py`](dynnav/commitment_hazard.py) — action-trigger model.
 7. [`dynnav/planners/commitment_aware_astar.py`](dynnav/planners/commitment_aware_astar.py) — exact reference planner.
@@ -406,10 +592,23 @@ The current manuscript is [`paper/dynnav_r/main.tex`](paper/dynnav_r/main.tex):
 
 > **When the Same Place Is Not the Same State: History-Conditioned Safe-Return Planning under Action-Triggered Topology Hazards**
 
-Citation metadata is provided in [`CITATION.cff`](CITATION.cff).
+Citation metadata is provided in [`CITATION.cff`](CITATION.cff). Please use that file for the repository's current citation metadata rather than copying author/version information from secondary documentation.
 
 ---
 
 ## Policies and supporting documents
 
-[Repository guide](docs/REPOSITORY_GUIDE.md) · [Claims](CLAIM_EVIDENCE_MATRIX.md) · [Current protocol](EXPERIMENT_PROTOCOL_V3.md) · [Failure cases](FAILURE_CASES.md) · [Research archive](docs/archive/README.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff) · [Security](SECURITY.md) · [License](LICENSE)
+[Repository guide](docs/REPOSITORY_GUIDE.md) · [Real-data validation](docs/REAL_DATA_VALIDATION.md) · [Claims](CLAIM_EVIDENCE_MATRIX.md) · [Current protocol](EXPERIMENT_PROTOCOL_V3.md) · [Failure cases](FAILURE_CASES.md) · [Research archive](docs/archive/README.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff) · [Security](SECURITY.md) · [License](LICENSE)
+
+## Recorded-data integration and DynNav 2.0 development — 2026-12-09
+
+The typed Dingo observation adapter, causal LiDAR–odometry pairing, ROS 2 recorded scan replay and exploratory occupancy-grid mapping/planning have been merged. The recorded-map history-planner experiment retained five equal-length routes under one synthetic closure per query; no comparative advantage was established. See the [integration ledger](docs/REAL_INTEGRATION_LEDGER.md) and [recorded-map experiment evidence](evidence/recorded_dingo_history_planner_2026-12-09.json).
+
+The correlated closure extension adds a finite joint-distribution oracle and Python augmented-state planner integration. The [frozen synthetic benchmark v1.1](experiments/protocols/correlated_hazard_benchmark_v1_1.yaml) was executed with 6,000 paired latent outcomes and 36,000 method evaluations; see its [retained evidence](evidence/correlated_monte_carlo_v1_1_2026-12-09/manifest.json). The two maps share a topology family; correlated and independent history-aware success tied, with shorter correlated routes under negative dependence. The current manuscript and independent-only consumers, including the cut planner and existing execution simulator, must not be interpreted as supporting correlated hazards. The Python hard-return planner now accepts explicit finite joint distributions and retains prior executed activation indices at replanning; this is a model-conditional constraint, not a physical safety guarantee. No physical-robot efficacy is claimed.
+
+The C++ Nav2 history search now accepts explicit joint distributions and a hard return floor. [Cross-language parity evidence](evidence/correlated_cpp_parity_2026-12-09/manifest.json) records 992 passing fixed-model comparisons and a successful Jazzy build/plugin discovery. [Live Nav2 action evidence](evidence/live_correlated_nav2_2026-12-09.json) records 11 expected actual Jazzy planner-server responses (nine successful paths, two expected NO_VALID_PATH rejections) on a synthetic fixed costmap and injected transition-message stimuli. Correlated closed-loop Gazebo execution and physical validation remain separate milestones.
+
+
+
+
+[Previous README snapshot](https://github.com/panagiotagrosdouli/DynNav/blob/cf2692c9c29716fe2b2269c34a413d9b1e8350a7/README.md).

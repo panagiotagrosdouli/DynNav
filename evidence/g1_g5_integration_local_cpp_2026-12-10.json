@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-10",
+  "scope": "ROS-independent C++ history grid search only",
+  "candidate_commit": "54a70740a11856dedd986b50d43c3edab828d3bb",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "flags": "-std=c++17 -Wall -Wextra -Wpedantic -Werror -g -fsanitize=address,undefined -fno-omit-frame-pointer",
+  "method": "Exact Git blobs reconstructed and verified locally, native g++ compilation; original TEST bodies executed through minimal temporary local assertion compatibility harness, not native GoogleTest. All assertions fail fast; no ROS middleware or plugin build.",
+  "source_blobs": {
+    "history_grid_search_cpp": "cda5b31be2d6db6e6c3f744a4451c1f35d375d45",
+    "history_grid_search_hpp": "4ae4bff8e656129d0de8f33c91fa5ffbe1c6fe62",
+    "test_history_grid_search_cpp": "8dcd6740f2a8327b06e8b94b4561c392f60abe79"
+  },
+  "source_sha256": {
+    "history_grid_search_cpp": "14b5db525f2457207dd219fe71160fa66765c02748f548e24f09aed090c1edcd",
+    "history_grid_search_hpp": "19c2aad071b6098bed181188315306c7841f3839a03959dcecd46a0cceca3684",
+    "test_history_grid_search_cpp": "c6c3ca496043a0fc64b120b2b8082d111d71da5030546d791700b7849375d395"
+  },
+  "test_cases": [
+    {
+      "name": "NoActiveHazardsStillChecksStaticSafeReachability",
+      "result": "pass"
+    },
+    {
+      "name": "SameCellReliabilityDependsOnActivatedHistory",
+      "result": "pass"
+    },
+    {
+      "name": "PlannerAvoidsActionTriggeredReturnClosure",
+      "result": "pass"
+    },
+    {
+      "name": "OnlineReplanRetainsActivatedMask",
+      "result": "pass"
+    },
+    {
+      "name": "SharedClosureCellIsOneLatentEvent",
+      "result": "pass"
+    },
+    {
+      "name": "SharedClosureCellRejectsConflictingProbabilities",
+      "result": "pass"
+    },
+    {
+      "name": "JointMatchedMarginalsAndHardConstraint",
+      "result": "pass"
+    },
+    {
+      "name": "JointValidationRejectsInvalidFullDistributionEvenWithoutActivation",
+      "result": "pass"
+    },
+    {
+      "name": "JointZeroProbabilityConditioningFailsExplicitly",
+      "result": "pass"
+    },
+    {
+      "name": "JointParameterParserRejectsMalformedInputs",
+      "result": "pass"
+    },
+    {
+      "name": "RobustPairwiseParallelReturnUsesWorstCaseJointClosure",
+      "result": "pass"
+    },
+    {
+      "name": "RobustPairwiseSerialReturnHasOppositeDependenceSensitivity",
+      "result": "pass"
+    },
+    {
+      "name": "RobustPairwisePlannerChoosesTriggerFreeDetour",
+      "result": "pass"
+    },
+    {
+      "name": "MultiCellClosureFootprintCanSealWideCorridor",
+      "result": "pass"
+    },
+    {
+      "name": "AnyEdgeInTriggerGateActivatesSameHazard",
+      "result": "pass"
+    },
+    {
+      "name": "SharedMultiCellFootprintRemainsOneLatentEvent",
+      "result": "pass"
+    },
+    {
+      "name": "JointLawWithAmbiguityOrMultiCellFootprintIsRejected",
+      "result": "pass"
+    }
+  ],
+  "passed": 17,
+  "failed": 0,
+  "sanitizer_diagnostics_observed": 0,
+  "native_google_test": false,
+  "ros2_build": false,
+  "full_ci_passed": false,
+  "tree_audit": {
+    "paths": 2560,
+    "conflict_paths": 15,
+    "unexpected_nonconflict_changes": 0
+  },
+  "limitations": [
+    "Local compatibility harness is not native GoogleTest; exact test framework semantics may differ.",
+    "No ROS 2/Nav2 plugin build, Python suite, paper build, or Gazebo execution on integrated head.",
+    "No physical safety or scientific efficacy claim."
+  ]
+}

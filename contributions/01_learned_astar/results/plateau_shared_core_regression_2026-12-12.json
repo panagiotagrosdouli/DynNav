@@ -1,0 +1,25 @@
+{
+  "status": "executed_shared_core_regression",
+  "verified_exact_reports": [
+    "eval_plateau_pairwise_mlp.mjs",
+    "eval_anchored_plateau_rank.mjs",
+    "eval_lazy_anchored_rank.mjs",
+    "eval_cheap_tertiary_baselines.mjs",
+    "test_plateau_exhaustive_3x3.mjs"
+  ],
+  "scope": "Reexecuted shared core and refactored evaluation functions in isolated JS on pinned full source inputs. Exact JSON equality to retained four real-map deterministic reports and exhaustive synthetic report; timing runner uses same shared core but timing not repeated in this refactor. Standalone Node exhaustive test subsequently passed; raw-source Node replay and CI pending.",
+  "standalone_node": {
+    "status": "passed",
+    "node": "v22.16.0",
+    "platform": "Linux x86_64",
+    "verified_git_blobs": {
+      "experiments/plateau_search_core.mjs": "13cf1faae192241926044819b1b1f8c07df8d588",
+      "experiments/test_plateau_exhaustive_3x3.mjs": "6975186fd058026f5425dbfc15bf7034e2ef03ab"
+    },
+    "syntax_checks": 2,
+    "search_executions": 72768,
+    "query_heuristic_combinations": 18192,
+    "output_matches_retained_summary": true,
+    "scope": "Exact source files reconstructed in separate container from GitHub connector content and checked using git hash-object; node --check both files then node test_plateau_exhaustive_3x3.mjs executed successfully. Public raw.githubusercontent.com DNS lookup failed; LiDAR replay and full repository tests could not run here."
+  }
+}

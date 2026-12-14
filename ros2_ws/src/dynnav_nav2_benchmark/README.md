@@ -97,3 +97,7 @@ failure. Those require the subsequent dynamic-execution protocol.
 The separate dynamic runner implements that next protocol, but implementation
 alone is not a result. Dynamic claims require a passing retained workflow
 artifact with every trial marked valid.
+
+## Multi-hazard execution contract (pre-integration)
+
+`multi_hazard_runtime.py` defines a bounded, paired joint latent-event model, timestamped directed observations and per-blocker confirmation state. `multi_hazard_configuration.py` generates matched independent and correlated Nav2 configurations with the same marginal probabilities, trigger identities, anchors and objective settings. The evaluator alone sees the sampled latent outcome; the planner receives only observed transition messages. Repeated triggers mapped to one closure use one blocker entity. Any observed nonadjacent gap invalidates the event audit, rather than imputing a missing trigger. The adapter must supply actual pose timestamps, clearance measurements and service/costmap acknowledgements. `valid_trial` is only an event-contract result and must be combined with independent motion, recovery, timeout and sensor validity checks. Clearance inputs are not a certified footprint or collision check. The new runtime does not issue service calls or drive the robot, and is not yet attached to the existing single-blocker Gazebo runner. The frozen original experiment remains unchanged.

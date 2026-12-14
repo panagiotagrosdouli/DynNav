@@ -1,0 +1,11 @@
+{
+  "scope": "local Python synthetic software controls, no raw data or ROS runtime",
+  "base_revision": "58faa82219dcb5cf07bc1feeb353084b266f7820",
+  "python": "3.13.5",
+  "pytest": "9.0.2",
+  "tests_passed": 11,
+  "threshold_formula_comparisons": 405,
+  "three_candidate_boxes": 64,
+  "implementation_git_blob": "abfa39cdeb10bcf1b80459ec3eadaa1e7491cf36",
+  "test_git_blob": "d30d3117558af5df49949dc8e4ae8f153858706a"
+}

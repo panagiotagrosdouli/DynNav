@@ -87,6 +87,22 @@ def test_zero_recoverability_weight_collapses_to_direct_geometric_choice() -> No
     assert result.activated_closure_count == 1
 
 
+def test_explicitly_empty_safe_set_is_not_replaced_with_start() -> None:
+    grid, start, goal, model = _trap_problem()
+
+    result = commitment_aware_astar(
+        grid,
+        start,
+        goal,
+        safe_cells=set(),
+        hazard_model=model,
+        mode=CommitmentPlannerMode.SHORTEST,
+    )
+
+    assert result.success
+    assert result.final_return_probability == pytest.approx(0.0)
+
+
 def test_low_closure_probability_does_not_force_unnecessary_detour() -> None:
     grid = GridMap.from_obstacles(4, 3, obstacles={(1, 0), (1, 2)})
     start, goal = (0, 1), (3, 1)
@@ -144,3 +160,32 @@ def test_shortest_latency_excludes_posthoc_return_profile(monkeypatch: pytest.Mo
 
     assert diagnostic_calls == len(result.path)
     assert result.planning_time_ms == pytest.approx(0.0)
+
+
+
+def test_history_planner_uses_correlated_joint_oracle() -> None:
+    grid = GridMap.from_obstacles(3, 3, obstacles={(1, 1)})
+    top = (1, 0)
+    bottom = (1, 2)
+    model = CommitmentHazardModel(
+        (
+            CommitmentClosure(((2, 0), (1, 0)), top, 0.5),
+            CommitmentClosure(((2, 2), (1, 2)), bottom, 0.5),
+        ),
+        {
+            frozenset(): 0.5,
+            frozenset({top, bottom}): 0.5,
+        },
+    )
+
+    result = commitment_aware_astar(
+        grid,
+        (2, 1),
+        (2, 1),
+        safe_cells={(0, 1)},
+        hazard_model=model,
+        initial_activated_closures=frozenset({0, 1}),
+    )
+
+    assert result.success
+    assert result.final_return_probability == pytest.approx(0.5)

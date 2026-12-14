@@ -1,0 +1,69 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 20
+    - Class: rviz_default_plugins/Map
+      Name: Live SLAM occupancy
+      Enabled: true
+      Topic:
+        Value: /map
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 1
+      Alpha: 0.9
+    - Class: rviz_default_plugins/LaserScan
+      Name: Actual LiDAR
+      Enabled: true
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 5
+      Size (m): 0.035
+      Style: Points
+    - Class: rviz_default_plugins/Path
+      Name: Contribution native path
+      Enabled: true
+      Topic:
+        Value: /dynnav/research_path
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 1
+      Color: 255; 100; 20
+      Line Style: Billboards
+      Line Width: 0.06
+    - Class: rviz_default_plugins/TF
+      Name: Live TF
+      Enabled: true
+      Show Names: false
+      Show Axes: true
+      Show Arrows: false
+  Enabled: true
+  Global Options:
+    Fixed Frame: map
+    Background Color: 35; 40; 45
+    Frame Rate: 20
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Top-down
+      Scale: 75
+      X: 0
+      Y: 0
+      Angle: 0
+Window Geometry:
+  Width: 800
+  Height: 850

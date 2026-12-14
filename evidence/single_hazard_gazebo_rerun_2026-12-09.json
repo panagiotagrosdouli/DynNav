@@ -1,0 +1,46 @@
+{
+  "evidence_class": "actual_single_hazard_gazebo_nav2_simulation_aggregate",
+  "run_id": 48406934669,
+  "job_id": 148671716798,
+  "tested_checkout": "1ba5ff1154f9646375275436bca38102cb4531e8",
+  "scenario": "sandbox_history_return_cut_positive_control.yaml",
+  "repetitions": 8,
+  "valid_trials": 24,
+  "navigation_successes": 0,
+  "aggregate": {
+    "DynNavHistory": {
+      "closure_applied": 6,
+      "irreversible_failures": 0,
+      "navigation_success": 0,
+      "trials": 8,
+      "trigger_observed": 7,
+      "valid_trials": 8
+    },
+    "DynNavShortest": {
+      "closure_applied": 7,
+      "irreversible_failures": 1,
+      "navigation_success": 0,
+      "trials": 8,
+      "trigger_observed": 8,
+      "valid_trials": 8
+    },
+    "NavFn": {
+      "closure_applied": 0,
+      "irreversible_failures": 0,
+      "navigation_success": 0,
+      "trials": 8,
+      "trigger_observed": 0,
+      "valid_trials": 8
+    }
+  },
+  "source": "actual workflow printed JSON after paired validity contract passed",
+  "functional_steps": "passed",
+  "artifact_upload": "failed: GitHub Actions storage quota",
+  "limitations": [
+    "all methods failed to reach goal; not evidence of navigation efficacy",
+    "one irreversible failure in shortest group does not establish a comparative benefit",
+    "legacy single-event protocol; not a correlated multi-event test",
+    "raw trial-level results and traces unavailable from artifact upload; only exact aggregate retained",
+    "no physical robot trials"
+  ]
+}
