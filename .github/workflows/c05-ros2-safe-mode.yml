@@ -26,7 +26,21 @@ jobs:
           apt-get install -y --no-install-recommends ros-jazzy-std-msgs ros-jazzy-sensor-msgs python3-pytest python3-numpy python3-venv
       - name: Execute non-ROS C05 safety regressions
         run: |
-          python3 -m pytest -q contributions/05_safe_mode_navigation/tests/test_safety_finite_state_machine.py contributions/05_safe_mode_navigation/tests/test_risk_feed_watchdog.py contributions/05_safe_mode_navigation/tests/test_recorded_lidar_proxy.py contributions/05_safe_mode_navigation/tests/test_returnability_gate.py contributions/05_safe_mode_navigation/tests/test_c04_c05_integration.py
+          python3 -m pytest -q contributions/05_safe_mode_navigation/tests/test_safety_finite_state_machine.py contributions/05_safe_mode_navigation/tests/test_risk_feed_watchdog.py contributions/05_safe_mode_navigation/tests/test_recorded_lidar_proxy.py contributions/05_safe_mode_navigation/tests/test_returnability_gate.py contributions/05_safe_mode_navigation/tests/test_c04_c05_integration.py contributions/05_safe_mode_navigation/tests/test_paired_supervisor.py
+      - name: Compare paired and stateless supervisors on a synthetic closure
+        run: |
+          mkdir -p results/c05_ros2
+          python3 -m contributions.05_safe_mode_navigation.experiments.compare_paired_supervisor > results/c05_ros2/paired_supervisor_synthetic.json
+          python3 - <<'PY'
+          import json
+          with open("results/c05_ros2/paired_supervisor_synthetic.json") as f:
+              data = json.load(f)
+          assert data["duplicate_count"] == 100
+          assert data["stateless_nonstop_duplicates"] == 99
+          assert data["paired_nonstop_duplicates"] == 0
+          assert data["paired_consumed_duplicates"] == 0
+          assert data["rows"][-1]["paired"] == "NORMAL"
+          PY
       - name: Actually publish and subscribe to the real ROS2 C05 state machine
         run: |
           set -eo pipefail
