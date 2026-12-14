@@ -51,8 +51,9 @@ jobs:
           ros2 pkg prefix ros_gz_bridge
       - name: Run real simulator and ROS bridge, retain raw world and wheel poses
         run: |
-          set -euo pipefail
+          set -eo pipefail
           source /opt/ros/jazzy/setup.bash
+          set -u
           out="$PWD/results/research_fleet/${{ matrix.batch }}"
           mkdir -p "$out"
           python3 scripts/research_fleet/build_world.py --ids "${{ matrix.ids }}" --out "$out"
@@ -64,6 +65,13 @@ jobs:
           bridgepid=$!
           trap 'kill "$bridgepid" "$gzpid" 2>/dev/null || true' EXIT
           timeout --signal=INT --kill-after=10s 180s python3 scripts/research_fleet/commission.py --ids "${{ matrix.ids }}" --out "$out"
+      - name: Print simulator diagnostics on failure
+        if: failure()
+        run: |
+          out="$PWD/results/research_fleet/${{ matrix.batch }}"
+          for log in "$out/gazebo.log" "$out/bridge.log"; do
+            if test -f "$log"; then tail -150 "$log"; fi
+          done
       - name: Retain observed data and per-robot trajectory visuals
         if: always()
         uses: actions/upload-artifact@v4
