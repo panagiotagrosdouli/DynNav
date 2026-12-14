@@ -1,66 +1,110 @@
-# DynNav — Ερευνητικό πρόγραμμα αυτόνομης ρομποτικής
+# DynNav — Έρευνα αυτόνομης ρομποτικής και ανακτησιμότητας
 
-**Panagiota Grosdouli** · [English](README.md) · [Επιστημονικό άρθρο](paper/dynnav_r/main.tex) · [Αναπαραγωγή](docs/REPRODUCIBILITY.md)
+**Panagiota Grosdouli** · [English](README.md) · [Επιστημονικό άρθρο IEEE](paper/dynnav_r/main.tex) · [Οδηγός αποθετηρίου](docs/REPOSITORY_GUIDE.md)
 
-Το DynNav μελετά αυτόνομη, προσαρμοστική πλοήγηση με επίγνωση κινδύνου και δυνατότητας ανάκαμψης. Ο βασικός επιστημονικός άξονας αφορά σχεδιασμό ασφαλούς επιστροφής με ιστορικό ενεργειών και μεταβαλλόμενη τοπολογία. Το ευρύτερο πρόγραμμα περιλαμβάνει 26 καταχωρισμένες ερευνητικές συνεισφορές και τη χωριστή θεωρητική πρόταση C27.
+[![ROS 2](https://img.shields.io/badge/ROS_2-Jazzy-22314E)](ros2_ws/src/dynnav_bringup/README.md)
+[![CI](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/ci.yml/badge.svg)](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/ci.yml)
+[![Documentation](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/documentation.yml/badge.svg)](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/documentation.yml)
 
-## ROS 2 SLAM, Gazebo και RViz2
+Το DynNav μελετά αυτόνομη πλοήγηση υπό αβεβαιότητα, μεταβαλλόμενη τοπολογία και απώλεια δυνατότητας επιστροφής. Συνδυάζει σχεδιασμό διαδρομής, μηχανική μάθηση, αντίληψη, χαρτογράφηση, εποπτεία ασφάλειας και κατανεμημένη ρομποτική, με 26 καταχωρισμένες ερευνητικές συνεισφορές και μία θεωρητική πρόταση.
 
-Το [πραγματικό βίντεο MP4/GIF Gazebo και RViz2](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49323193286/artifacts/16772723540) συνοδεύεται από χάρτη SLAM, αναφορά πλοήγησης και SHA-256. Ο baseline Nav2 σε ROS 2 Jazzy πέρασε όλους τους ελέγχους ετοιμότητας: χάρτης 112 × 102 κελιών ανάλυσης 0,05 m, 1.174 γνωστά και 1.077 ελεύθερα κελιά, LiDAR, odometry και TF2. Η ενέργεια στόχου επέστρεψε επιτυχία, αλλά η ανεξάρτητη μετατόπιση ήταν 0,264 m αντί του απαιτούμενου 0,30 m: **αποτυχία στο αυστηρό κριτήριο πλοήγησης**. Πρόκειται για κοινή δοκιμή TurtleBot3 με baseline planner, όχι επικύρωση SLAM σε κάθε ρομπότ ή του planner DynNav.
+## Πραγματικές προσομοιώσεις ROS 2 Jazzy / Gazebo / RViz2
 
-[Κώδικας καταγραφής](scripts/slam_video/record.sh) · [workflow](.github/workflows/slam-video.yml) · [SLAM/ROS 2](ros2_ws/src/dynnav_bringup/) · [Ανακατασκευή RGB-D](robots/rgbd/README.md) · [Χαρτογράφηση LiDAR](robots/lidar/report.json)
+**Καταγραφές της πραγματικής οθόνης του προσομοιωτή, όχι τεχνητά animation ή γενικά βίντεο κίνησης.** Κάθε καταγραφή συνοδεύεται από το αντίστοιχο run, αποτέλεσμα αλγορίθμου και διαθέσιμα ROS δεδομένα. Το βίντεο δεν αποτελεί από μόνο του απόδειξη επιτυχούς πλοήγησης.
 
-## Ερευνητικά ρομπότ C01–C26
+| Πείραμα | Μετρημένο αποτέλεσμα | Βίντεο και τεκμήρια |
+|---|---|---|
+| C03 — Belief-space A* σε ζωντανό SLAM | 30 επεκτάσεις, κόστος 12,6· μετατόπιση οδομετρίας 0,552 m, τελικό σφάλμα χάρτη 0,113 m. Το Nav2 επέστρεψε αποτυχία (status 6, error 105). | [Πραγματικό MP4 Gazebo + RViz2, GIF, ROS bag, JSON](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324/artifacts/16776837270) |
+| Κοινό TurtleBot3 baseline SLAM | Χάρτης 112 × 102 κελιών, ανάλυση 0,05 m· επιτυχής ετοιμότητα. Η ενέργεια Nav2 ολοκληρώθηκε, αλλά η μετατόπιση 0,264 m ήταν μικρότερη από το όριο 0,30 m. | [Πραγματικό MP4 Gazebo + RViz2, GIF, χάρτης, αναφορά](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49323193286/artifacts/16772723540) |
+| C01 / C04 / C07 | Νέο workflow αλγοριθμικών αποστολών· δεν δηλώνεται επιτυχία ή διαθέσιμο βίντεο πριν από έλεγχο των artifacts. | [Εκτέλεση πειραμάτων](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324) |
 
-| Atlas — C01 | Iris — C11 | Splat — C23 |
-|:---:|:---:|:---:|
-| [![Atlas](contributions/01_learned_astar/robot/rendered.gif)](contributions/01_learned_astar/README_GR.md) | [![Iris](contributions/11_vlm_navigation_agent/robot/rendered.gif)](contributions/11_vlm_navigation_agent/README_GR.md) | [![Splat](contributions/23_gaussian_splatting_mapper/robot/rendered.gif)](contributions/23_gaussian_splatting_mapper/README_GR.md) |
+Η κοινή πλατφόρμα TurtleBot3 διαφέρει από τα 26 ξεχωριστά μοντέλα SDF του στόλου. [Μεθοδολογία live Nav2](scripts/live_nav2/README.md) · [Workflow](.github/workflows/live-nav2-contributions.yml) · [Προηγούμενες αποτυχίες lifecycle](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49322112535).
 
-**Σύνοψη:** 26/26 μοντέλα πέρασαν τους ελέγχους κίνησης και επικοινωνίας (2.626 θέσεις, 2.626 μηνύματα οδομετρίας, 2.799 IMU). Επαληθεύτηκαν επτά αρχεία καταγραφής, 130 πρωτότυπα PNG και 27.054 μηνύματα ROS. 24 περιορισμένες δοκιμές αποστολής πέρασαν· οι αξιολογήσεις πολιτικής C21 και C22 απέτυχαν. Τα βίντεο αφορούν έλεγχο κίνησης, όχι τις χωριστές αλγοριθμικές αποστολές ή φυσική επικύρωση.
+## Αρχιτεκτονική ρομποτικού συστήματος
 
-| ID / ρομπότ | Ερευνητικό αντικείμενο | Αναλυτικά README | Δική του καταγραφή | Δοκιμή |
+Το διάγραμμα αφορά την πιλοτική διασύνδεση και όχι πλήρη επικύρωση και των 26 contributions.
+
+```mermaid
+flowchart TD
+    G[Gazebo Harmonic: φυσική και αισθητήρες] --> R[ROS 2 Jazzy: scan, odom, clock, TF]
+    R --> S[SLAM Toolbox: ζωντανός χάρτης]
+    S --> A[Ερευνητικοί αλγόριθμοι C01 C03 C04 C07]
+    A --> N[Nav2 FollowPath]
+    N --> G
+    S --> V[RViz2: χάρτης και LiDAR]
+    A --> V
+    R --> B[ROS bag και μετρήσεις]
+    V --> D[Πραγματική καταγραφή οθόνης]
+```
+
+Η διαδρομή του ερευνητικού αλγορίθμου αποστέλλεται στο Nav2 FollowPath. Το baseline Nav2 παρέχει την υποδομή ελέγχου· δεν αντικαθιστά αποτυχημένη ερευνητική διαδρομή. [Κώδικας](scripts/live_nav2/mission.py) · [Ρυθμίσεις RViz2](scripts/live_nav2/research.rviz) · [Καταγραφή](scripts/live_nav2/record.sh).
+
+## Ερευνητικές συνεισφορές C01–C26
+
+Κάθε contribution έχει αναλυτικό αγγλικό και ελληνικό README με κώδικα, δεδομένα, πειράματα, αποτελέσματα, περιορισμούς και δικό του μοντέλο ρομπότ. Ο έλεγχος περιορισμένης αποστολής δεν ταυτίζεται με την ολοκληρωμένη διασύνδεση SLAM και Nav2.
+
+| ID / ρομπότ | Ερευνητικό αντικείμενο | README | Προηγούμενη δοκιμή | Live SLAM + Nav2 |
 |---|---|---|---|---|
-| C01 · Atlas | Μαθησιακός A* | [EN](contributions/01_learned_astar/README.md) · [GR](contributions/01_learned_astar/README_GR.md) | [Καταγραφή](contributions/01_learned_astar/robot/rendered.gif) | Περιορισμένο PASS |
-| C02 · Sigma | Βαθμονόμηση αβεβαιότητας | [EN](contributions/02_uncertainty_calibration/README.md) · [GR](contributions/02_uncertainty_calibration/README_GR.md) | [Καταγραφή](contributions/02_uncertainty_calibration/robot/rendered.gif) | Περιορισμένο PASS |
-| C03 · Aegis | Σχεδιασμός πεποίθησης και κινδύνου | [EN](contributions/03_belief_risk_planning/README.md) · [GR](contributions/03_belief_risk_planning/README_GR.md) | [Καταγραφή](contributions/03_belief_risk_planning/robot/rendered.gif) | Περιορισμένο PASS |
-| C04 · Odysseus | Μη αναστρεψιμότητα και επιστροφή | [EN](contributions/04_irreversibility_returnability/README.md) · [GR](contributions/04_irreversibility_returnability/README_GR.md) | [Καταγραφή](contributions/04_irreversibility_returnability/robot/rendered.gif) | Περιορισμένο PASS |
-| C05 · Sentinel | Ασφαλής λειτουργία | [EN](contributions/05_safe_mode_navigation/README.md) · [GR](contributions/05_safe_mode_navigation/README_GR.md) | [Καταγραφή](contributions/05_safe_mode_navigation/robot/rendered.gif) | Περιορισμένο PASS |
-| C06 · Relay | Ενέργεια και συνδεσιμότητα | [EN](contributions/06_energy_connectivity/README.md) · [GR](contributions/06_energy_connectivity/README_GR.md) | [Καταγραφή](contributions/06_energy_connectivity/robot/rendered.gif) | Περιορισμένο PASS |
-| C07 · Scout | Επόμενη βέλτιστη θέα | [EN](contributions/07_next_best_view/README.md) · [GR](contributions/07_next_best_view/README_GR.md) | [Καταγραφή](contributions/07_next_best_view/robot/rendered.gif) | Περιορισμένο PASS |
-| C08 · Guardian | Ανίχνευση ανωμαλιών | [EN](contributions/08_security_ids/README.md) · [GR](contributions/08_security_ids/README_GR.md) | [Καταγραφή](contributions/08_security_ids/robot/rendered.gif) | Περιορισμένο PASS |
-| C09 · Convoy | Πλοήγηση πολλών ρομπότ | [EN](contributions/09_multi_robot/README.md) · [GR](contributions/09_multi_robot/README_GR.md) | [Καταγραφή](contributions/09_multi_robot/robot/rendered.gif) | Περιορισμένο PASS |
-| C10 · Agora | Άνθρωπος, γλώσσα και ηθική | [EN](contributions/10_human_language_ethics/README.md) · [GR](contributions/10_human_language_ethics/README_GR.md) | [Καταγραφή](contributions/10_human_language_ethics/robot/rendered.gif) | Περιορισμένο PASS |
-| C11 · Iris | Οπτικογλωσσική πλοήγηση | [EN](contributions/11_vlm_navigation_agent/README.md) · [GR](contributions/11_vlm_navigation_agent/README_GR.md) | [Καταγραφή](contributions/11_vlm_navigation_agent/robot/rendered.gif) | Περιορισμένο PASS |
-| C12 · Nimbus | Diffusion occupancy | [EN](contributions/12_diffusion_occupancy/README.md) · [GR](contributions/12_diffusion_occupancy/README_GR.md) | [Καταγραφή](contributions/12_diffusion_occupancy/robot/rendered.gif) | Περιορισμένο PASS |
-| C13 · Orion | Λανθάνον μοντέλο κόσμου | [EN](contributions/13_latent_world_model/README.md) · [GR](contributions/13_latent_world_model/README_GR.md) | [Καταγραφή](contributions/13_latent_world_model/robot/rendered.gif) | Περιορισμένο PASS |
-| C14 · Socrates | Αιτιακή απόδοση κινδύνου | [EN](contributions/14_causal_risk_attribution/README.md) · [GR](contributions/14_causal_risk_attribution/README_GR.md) | [Καταγραφή](contributions/14_causal_risk_attribution/robot/rendered.gif) | Περιορισμένο PASS |
-| C15 · Pulse | Νευρομορφική αντίληψη | [EN](contributions/15_neuromorphic_sensing/README.md) · [GR](contributions/15_neuromorphic_sensing/README_GR.md) | [Καταγραφή](contributions/15_neuromorphic_sensing/robot/rendered.gif) | Περιορισμένο PASS |
-| C16 · Federator | Ομοσπονδιακή μάθηση | [EN](contributions/16_federated_nav_learning/README.md) · [GR](contributions/16_federated_nav_learning/README_GR.md) | [Καταγραφή](contributions/16_federated_nav_learning/robot/rendered.gif) | Περιορισμένο PASS |
-| C17 · Cartographer | Σημασιολογικοί τοπολογικοί χάρτες | [EN](contributions/17_topological_semantic_maps/README.md) · [GR](contributions/17_topological_semantic_maps/README_GR.md) | [Καταγραφή](contributions/17_topological_semantic_maps/robot/rendered.gif) | Περιορισμένο PASS |
-| C18 · Shield | Τυπικοί μηχανισμοί ασφάλειας | [EN](contributions/18_formal_safety_shields/README.md) · [GR](contributions/18_formal_safety_shields/README_GR.md) | [Καταγραφή](contributions/18_formal_safety_shields/robot/rendered.gif) | Περιορισμένο PASS |
-| C19 · Hermes | Σχεδιασμός αποστολής LLM | [EN](contributions/19_llm_mission_planner/README.md) · [GR](contributions/19_llm_mission_planner/README_GR.md) | [Καταγραφή](contributions/19_llm_mission_planner/robot/rendered.gif) | Περιορισμένο PASS |
-| C20 · Clarity | Πολυτροπικές εξηγήσεις αποτυχιών | [EN](contributions/20_multimodal_failure_explainer/README.md) · [GR](contributions/20_multimodal_failure_explainer/README_GR.md) | [Καταγραφή](contributions/20_multimodal_failure_explainer/robot/rendered.gif) | Περιορισμένο PASS |
-| C21 · Pioneer | Πλοήγηση PPO | [EN](contributions/21_ppo_navigation_agent/README.md) · [GR](contributions/21_ppo_navigation_agent/README_GR.md) | [Καταγραφή](contributions/21_ppo_navigation_agent/robot/rendered.gif) | Αποτυχία αξιολόγησης |
-| C22 · Mentor | Curriculum RL | [EN](contributions/22_curriculum_rl/README.md) · [GR](contributions/22_curriculum_rl/README_GR.md) | [Καταγραφή](contributions/22_curriculum_rl/robot/rendered.gif) | Αποτυχία αξιολόγησης |
-| C23 · Splat | Gaussian splatting | [EN](contributions/23_gaussian_splatting_mapper/README.md) · [GR](contributions/23_gaussian_splatting_mapper/README_GR.md) | [Καταγραφή](contributions/23_gaussian_splatting_mapper/robot/rendered.gif) | Περιορισμένο PASS |
-| C24 · Radiance | Αβεβαιότητα NeRF | [EN](contributions/24_nerf_uncertainty/README.md) · [GR](contributions/24_nerf_uncertainty/README_GR.md) | [Καταγραφή](contributions/24_nerf_uncertainty/robot/rendered.gif) | Περιορισμένο PASS |
-| C25 · Resilient | Ανθεκτικότητα σε επιθέσεις | [EN](contributions/25_adversarial_attack_simulator/README.md) · [GR](contributions/25_adversarial_attack_simulator/README_GR.md) | [Καταγραφή](contributions/25_adversarial_attack_simulator/robot/rendered.gif) | Περιορισμένο PASS |
-| C26 · Harmonia | Συναίνεση σμήνους | [EN](contributions/26_swarm_consensus/README.md) · [GR](contributions/26_swarm_consensus/README_GR.md) | [Καταγραφή](contributions/26_swarm_consensus/robot/rendered.gif) | Περιορισμένο PASS |
+| C01 · Atlas | Μαθησιακός A* | [EN](contributions/01_learned_astar/README.md) · [GR](contributions/01_learned_astar/README_GR.md) | Περιορισμένο PASS | [Νέα δοκιμή](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324) |
+| C02 · Sigma | Βαθμονόμηση αβεβαιότητας | [EN](contributions/02_uncertainty_calibration/README.md) · [GR](contributions/02_uncertainty_calibration/README_GR.md) | Περιορισμένο PASS | Δεν έχει επικυρωθεί |
+| C03 · Aegis | Σχεδιασμός πεποίθησης και κινδύνου | [EN](contributions/03_belief_risk_planning/README.md) · [GR](contributions/03_belief_risk_planning/README_GR.md) | Περιορισμένο PASS | [Εκτελέστηκε — FAIL](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324/artifacts/16776837270) |
+| C04 · Odysseus | Μη αναστρεψιμότητα και επιστροφή | [EN](contributions/04_irreversibility_returnability/README.md) · [GR](contributions/04_irreversibility_returnability/README_GR.md) | Περιορισμένο PASS | [Νέα δοκιμή](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324) |
+| C05 · Sentinel | Ασφαλής λειτουργία | [EN](contributions/05_safe_mode_navigation/README.md) · [GR](contributions/05_safe_mode_navigation/README_GR.md) | Περιορισμένο PASS | Δεν έχει επικυρωθεί |
+| C06 · Relay | Ενέργεια και συνδεσιμότητα | [EN](contributions/06_energy_connectivity/README.md) · [GR](contributions/06_energy_connectivity/README_GR.md) | Περιορισμένο PASS | Δεν έχει επικυρωθεί |
+| C07 · Scout | Επόμενη βέλτιστη θέα | [EN](contributions/07_next_best_view/README.md) · [GR](contributions/07_next_best_view/README_GR.md) | Περιορισμένο PASS | [Νέα δοκιμή](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324) |
+| C08 · Guardian | Ανίχνευση ανωμαλιών | [EN](contributions/08_security_ids/README.md) · [GR](contributions/08_security_ids/README_GR.md) | Περιορισμένο PASS | Δεν έχει επικυρωθεί |
+| C09 · Convoy | Πλοήγηση πολλών ρομπότ | [EN](contributions/09_multi_robot/README.md) · [GR](contributions/09_multi_robot/README_GR.md) | Περιορισμένο PASS | Δεν έχει επικυρωθεί |
+| C10 · Agora | Πλοήγηση με επίγνωση ανθρώπου | [EN](contributions/10_human_language_ethics/README.md) · [GR](contributions/10_human_language_ethics/README_GR.md) | Περιορισμένο PASS | Δεν έχει επικυρωθεί |
+| C11 · Iris | Οπτικογλωσσική πλοήγηση | [EN](contributions/11_vlm_navigation_agent/README.md) · [GR](contributions/11_vlm_navigation_agent/README_GR.md) | Περιορισμένο PASS | Δεν έχει επικυρωθεί |
+| C12 · Nimbus | Diffusion occupancy | [EN](contributions/12_diffusion_occupancy/README.md) · [GR](contributions/12_diffusion_occupancy/README_GR.md) | Περιορισμένο PASS | Δεν έχει επικυρωθεί |
+| C13 · Orion | Λανθάνον μοντέλο κόσμου | [EN](contributions/13_latent_world_model/README.md) · [GR](contributions/13_latent_world_model/README_GR.md) | Περιορισμένο PASS | Δεν έχει επικυρωθεί |
+| C14 · Socrates | Αιτιακή απόδοση κινδύνου | [EN](contributions/14_causal_risk_attribution/README.md) · [GR](contributions/14_causal_risk_attribution/README_GR.md) | Περιορισμένο PASS | Δεν έχει επικυρωθεί |
+| C15 · Pulse | Νευρομορφική αντίληψη | [EN](contributions/15_neuromorphic_sensing/README.md) · [GR](contributions/15_neuromorphic_sensing/README_GR.md) | Περιορισμένο PASS | Δεν έχει επικυρωθεί |
+| C16 · Federator | Ομοσπονδιακή μάθηση | [EN](contributions/16_federated_nav_learning/README.md) · [GR](contributions/16_federated_nav_learning/README_GR.md) | Περιορισμένο PASS | Δεν έχει επικυρωθεί |
+| C17 · Cartographer | Σημασιολογικοί τοπολογικοί χάρτες | [EN](contributions/17_topological_semantic_maps/README.md) · [GR](contributions/17_topological_semantic_maps/README_GR.md) | Περιορισμένο PASS | Δεν έχει επικυρωθεί |
+| C18 · Shield | Τυπικοί μηχανισμοί ασφάλειας | [EN](contributions/18_formal_safety_shields/README.md) · [GR](contributions/18_formal_safety_shields/README_GR.md) | Περιορισμένο PASS | Δεν έχει επικυρωθεί |
+| C19 · Hermes | Σχεδιασμός αποστολής LLM | [EN](contributions/19_llm_mission_planner/README.md) · [GR](contributions/19_llm_mission_planner/README_GR.md) | Περιορισμένο PASS | Δεν έχει επικυρωθεί |
+| C20 · Clarity | Πολυτροπικές εξηγήσεις αποτυχιών | [EN](contributions/20_multimodal_failure_explainer/README.md) · [GR](contributions/20_multimodal_failure_explainer/README_GR.md) | Περιορισμένο PASS | Δεν έχει επικυρωθεί |
+| C21 · Pioneer | Πλοήγηση PPO | [EN](contributions/21_ppo_navigation_agent/README.md) · [GR](contributions/21_ppo_navigation_agent/README_GR.md) | Αποτυχία | Δεν έχει επικυρωθεί |
+| C22 · Mentor | Curriculum RL | [EN](contributions/22_curriculum_rl/README.md) · [GR](contributions/22_curriculum_rl/README_GR.md) | Αποτυχία | Δεν έχει επικυρωθεί |
+| C23 · Splat | Gaussian splatting | [EN](contributions/23_gaussian_splatting_mapper/README.md) · [GR](contributions/23_gaussian_splatting_mapper/README_GR.md) | Περιορισμένο PASS | Δεν έχει επικυρωθεί |
+| C24 · Radiance | Αβεβαιότητα NeRF | [EN](contributions/24_nerf_uncertainty/README.md) · [GR](contributions/24_nerf_uncertainty/README_GR.md) | Περιορισμένο PASS | Δεν έχει επικυρωθεί |
+| C25 · Resilient | Ανθεκτικότητα σε επιθέσεις | [EN](contributions/25_adversarial_attack_simulator/README.md) · [GR](contributions/25_adversarial_attack_simulator/README_GR.md) | Περιορισμένο PASS | Δεν έχει επικυρωθεί |
+| C26 · Harmonia | Συναίνεση σμήνους | [EN](contributions/26_swarm_consensus/README.md) · [GR](contributions/26_swarm_consensus/README_GR.md) | Περιορισμένο PASS | Δεν έχει επικυρωθεί |
 
-Το [C27 — Θεωρία ανάκαμψης](contributions/27_Recoverability_Theory/README_GR.md) είναι θεωρητική πρόταση χωρίς δικό του καταχωρισμένο ρομπότ/βίντεο. Το [Hybrid A*](contributions/hybrid_learned_astar/README.md) συνδέεται με το C01.
+Το [C27 — Θεωρία ανάκαμψης](contributions/27_Recoverability_Theory/README_GR.md) παραμένει θεωρητική πρόταση χωρίς καταχωρισμένο ανεξάρτητο πείραμα. Το [Hybrid A*](contributions/hybrid_learned_astar/README.md) συνδέεται με το C01.
 
-## Οργάνωση αποθετηρίου
+## Πειραματικά τεκμήρια και αναπαραγωγή
 
-| Ενότητα | Πρόσβαση |
+| Επίπεδο τεκμηρίωσης | Κατάσταση |
 |---|---|
-| Ρομπότ, SDF, αισθητήρες, οδηγίες | [Κατάλογος στόλου](robots/README.md) |
-| Πειράματα, εκπαίδευση, αρνητικά αποτελέσματα | [Phase 2](docs/PHASE2_RESULTS.md) · [Πίνακας προόδου](docs/RESEARCH_PROGRESS_MATRIX.md) |
-| Αρχεία και επαλήθευση | [Κατάλογος αρχείων](robots/rendered_archives.json) · [Έκθεση επαλήθευσης](robots/rendered_verification_49300308130.json) |
-| Κώδικας | [Πυρήνας](dynnav/) · [ROS 2](ros2_ws/) · [Αποστολές](scripts/research_missions/) · [Rendering](scripts/rendered_fleet/) |
-| Επιστημονική τεκμηρίωση | [Κατάσταση](docs/MASTER_RESEARCH_STATUS.md) · [Πραγματικά δεδομένα](docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md) · [Τεκμήρια](evidence/) |
-| Έλεγχοι, πειράματα και άρθρο | [Tests](tests/) · [Experiments](experiments/) · [Paper](paper/) |
+| Έλεγχος κίνησης 26 μοντέλων | 26/26 PASS, [μετρήσεις JSON](robots/MEASURED_COMMISSIONING_2026-12-14.json) |
+| Επαληθευμένες αρχικές εικόνες και ROS μηνύματα | 130 πρωτότυπα PNG, 27.054 μηνύματα ROS, [έκθεση επαλήθευσης](robots/rendered_verification_49300308130.json) |
+| Χωριστές περιορισμένες αποστολές | 24 επιτυχείς δοκιμές· αποτυχία αξιολόγησης πολιτικής C21 και C22, [μητρώο](docs/research_tasks.json) |
+| Ζωντανό SLAM / Nav2 | Τα αποτελέσματα των συγκεκριμένων runs παραπάνω, χωρίς πλήρη κάλυψη όλων των contributions |
+| Φυσικά ρομπότ | Δεν έχουν πραγματοποιηθεί νέες φυσικές δοκιμές ή πιστοποίηση ασφάλειας |
 
-Η αναλυτική επιστημονική τεκμηρίωση και οι προηγούμενες μετρήσεις διατηρούνται παρακάτω. [Δίγλωσσος κατάλογος](docs/AUTHENTIC_CONTRIBUTION_INDEX.md).
+Οι προηγούμενες καταγραφές κίνησης διατηρούνται στις επιμέρους συνεισφορές ως τεκμήρια commissioning. Το [ξεχωριστό αρχείο 26 καταγραφών καμερών](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49326842119/artifacts/16774624397) επαληθεύτηκε ως artifact, αλλά το βήμα δημοσίευσης απέτυχε. Δεν περιέχει πλήρεις αλγοριθμικές συνεδρίες Gazebo/RViz2.
+
+[Αποτελέσματα Phase 2](docs/PHASE2_RESULTS.md) · [Πρόοδος](docs/RESEARCH_PROGRESS_MATRIX.md) · [Στόλος και μοντέλα SDF](robots/README.md) · [RGB-D](robots/rgbd/README.md) · [Χάρτης LiDAR](robots/lidar/map.pcd) · [Αναπαραγωγή](docs/REPRODUCIBILITY.md).
+
+## Εκτέλεση του ρομποτικού συστήματος
+
+Σε Ubuntu 24.04 με ROS 2 Jazzy, Gazebo Harmonic και Nav2, από τη ρίζα του αποθετηρίου:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+rosdep install --from-paths ros2_ws/src/dynnav_bringup ros2_ws/src/dynnav_nav2_cpp --ignore-src --rosdistro jazzy -r -y
+colcon build --base-paths ros2_ws/src/dynnav_bringup ros2_ws/src/dynnav_nav2_cpp --packages-select dynnav_bringup dynnav_nav2_cpp
+source install/setup.bash
+ros2 launch dynnav_bringup dynnav_turtlebot3.launch.py slam:=True headless:=False use_rviz:=True planner:=baseline
+```
+
+Για τις καταγραφές των εξειδικευμένων αλγορίθμων χρησιμοποιείται το [workflow live Nav2](.github/workflows/live-nav2-contributions.yml), που ορίζει απομονωμένο ROS domain, εξαρτήσεις και πραγματική εκτέλεση. Η baseline εκτέλεση δεν ισοδυναμεί με πείραμα του ερευνητικού αλγορίθμου.
+
+## Επιστημονική βάση
+
+Το βασικό ερευνητικό ερώτημα αφορά την πληροφορία δυνατότητας επιστροφής που περιέχει το ιστορικό εκτέλεσης. Η επαυξημένη κατάσταση είναι `(θέση, ιστορικό ενεργοποιημένων κινδύνων)`. Διατηρούνται παρακάτω οι επιστημονικές παραδοχές, τα ελεγχόμενα αποτελέσματα και τα αρνητικά ευρήματα της προηγούμενης τεκμηρίωσης.
 
 ## Ερευνητικό ερώτημα
 
@@ -174,50 +218,6 @@ Publication-facing claim σημαίνει implementation, deterministic regressi
 [Repository guide](docs/REPOSITORY_GUIDE.md) · [Claims](CLAIM_EVIDENCE_MATRIX.md) · [Protocol](EXPERIMENT_PROTOCOL_V3.md) · [Failure cases](FAILURE_CASES.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff) · [License](LICENSE)
 
 
-## Ιστορικό εισαγωγικό πλαίσιο
 
 
-## ROS 2 Jazzy / Gazebo Harmonic — πραγματικές καταγραφές
-
-| Atlas (LiDAR) | Iris (RGB) | Splat (RGB-D) |
-|:---:|:---:|:---:|
-| ![Πραγματικά καρέ Atlas](contributions/01_learned_astar/robot/rendered.gif) | ![Πραγματικά καρέ Iris](contributions/11_vlm_navigation_agent/robot/rendered.gif) | ![Πραγματικά καρέ Splat](contributions/23_gaussian_splatting_mapper/robot/rendered.gif) |
-
-Τα GIF προέρχονται από πρωτότυπα καρέ του Gazebo ([run 49300308130](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130)), όχι από σχεδιαστικές απεικονίσεις. [Και τα 26 ρομπότ](robots/README.md) · [Επαλήθευση SHA-256 και ROS bags](robots/rendered_verification_49300308130.json).
-
-**Βίντεο ζωντανού SLAM Toolbox / Nav2 / RViz:** [workflow καταγραφής](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/slam-video.yml). Μετά από ολοκληρωμένη καταγραφή, το artifact `slam-rviz-gazebo-video` περιέχει MP4, GIF, χάρτη και αναφορά πλοήγησης. [Προηγούμενος πραγματικός χάρτης SLAM και έλεγχος ετοιμότητας](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317505964/artifacts/16769377139) (η δοκιμή πλοήγησης απέτυχε σε εκείνη την εκτέλεση). [Αποτελέσματα RGB-D και 3D reconstruction](robots/rgbd/README.md) · [Νέφος σημείων LiDAR](robots/lidar/map.pcd).
-
-Τα GIF του στόλου αφορούν έλεγχο κίνησης και αισθητήρων, όχι ζωντανό SLAM ή φυσικό ρομπότ. Το νέο βίντεο SLAM δεν έχει ακόμη επαληθευτεί· η έκβαση πλοήγησης καταγράφεται χωριστά.
-
-[Νεότερες εκτελέσεις Gazebo και αποτελέσματα εκπαίδευσης](docs/PHASE2_RESULTS.md)
-
-[Πρόοδος ανά ερευνητική συνεισφορά](docs/RESEARCH_PROGRESS_MATRIX.md) · [Πειραματικά αποτελέσματα και περιορισμοί](docs/SCIENTIFIC_GAPS.md)
-## Στόλος 26 ρομπότ — μετρημένη εκτέλεση Gazebo
-
-**26/26 PASS στον έλεγχο κίνησης και επικοινωνίας**, με ROS 2 Jazzy / Gazebo Harmonic: 2.626 δείγματα θέσης, 2.626 μηνύματα οδομετρίας και 2.799 μηνύματα IMU. Τα διαγράμματα προέρχονται από τον εκτελεσμένο simulator, όχι από φυσικά ρομπότ. Η πλήρης επικύρωση των ερευνητικών αποστολών παραμένει χωριστό ζήτημα.
-
-[Κατάλογος ρομπότ και μετρημένες τροχιές](robots/README.md) · [Αποτελέσματα JSON](robots/MEASURED_COMMISSIONING_2026-12-14.json) · [GitHub Actions run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965)
-
-
-## Στόλος 26 ερευνητικών ρομπότ DynNav — C01–C26
-
-[Δείτε τα 26 ξεχωριστά ρομποτικά μοντέλα, τις αποστολές και τα πειράματα ROS 2/Gazebo](robots/README.md). Κάθε contribution περιλαμβάνει διάγραμμα, SDF, αισθητήρες και τεκμηρίωση. Ο αρχικός έλεγχος μετρά κίνηση στην προσομοίωση, όχι πλήρη επικύρωση όλων των αλγορίθμων ή φυσικών ρομπότ.
-
-
-[Latest repository-wide authentic-data audit / Νεότερος συνολικός έλεγχος](docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md) — new recorded-data evidence and unresolved acquisition gates; original evidence history below is preserved.
-
-## Ερευνητικό πρόγραμμα πραγματικών δεδομένων (10/12/2026)
-
-Κάθε C01–C26 έχει αγγλικό και ελληνικό README με την τεκμηρίωση, τα αρνητικά αποτελέσματα και τις επόμενες απαιτήσεις δεδομένων. Ο [δίγλωσσος κατάλογος](docs/AUTHENTIC_CONTRIBUTION_INDEX.md) διακρίνει επαληθευμένες offline αξιολογήσεις, μερική χρήση καταγραφών, εκκρεμή PR και αναγκαία συλλογή δεδομένων. [Πολιτική μετάβασης](docs/AUTHENTIC_DATA_TRANSITION.md). Οι συνθετικοί έλεγχοι λογισμικού παραμένουν χωριστοί· δεν αποτελούν φυσική επικύρωση.
-
-
-**Συγγραφέας / Researcher:** Panagiota Grosdouli
-
-**History-conditioned safe-return planning για αυτόνομα ρομπότ με action-triggered topology hazards.**
-
-Το DynNav μελετά ένα συγκεκριμένο failure mode στη δυναμική πλοήγηση: δύο εκτελέσεις μπορούν να φτάσουν στο **ίδιο γεωμετρικό state**, αλλά να έχουν διαφορετική μελλοντική recoverability επειδή προηγούμενες ενέργειες του ρομπότ ενεργοποίησαν διαφορετικά environmental hazards.
-
-[English](README.md) · [Ελληνικά](README_GR.md) · [Repository guide](docs/REPOSITORY_GUIDE.md) · [IEEE paper](paper/dynnav_r/main.tex)
-
-> **Κατάσταση:** ενεργό research prototype με retained synthetic/geometric evidence, C++ Nav2 planner και retained action-triggered Gazebo integration evidence. Τα strict Gazebo probes επιβεβαιώνουν εκτέλεση/measurement contracts, όχι σταθερό comparative efficacy effect. Δεν γίνεται claim για safety certification, universal superiority ή physical-robot efficacy.
-
+[Προηγούμενη έκδοση README](https://github.com/panagiotagrosdouli/DynNav/blob/cf2692c9c29716fe2b2269c34a413d9b1e8350a7/README_GR.md).

@@ -1,5 +1,10 @@
 # Belief-Space and Risk-Aware Planning
 
+## Actual ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2 experiment
+
+[Actual MP4, GIF and ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324/artifacts/16776837270). The original belief-space A* executed on a live map: 30 expansions, cost 12.6, 0.552 m odometry displacement and 0.113 m terminal map error. Nav2 returned status 6 / error 105: **strict gate failed**. This uses the shared TurtleBot3 platform, not the dedicated fleet SDF. [Method](../../scripts/live_nav2/README.md) · [Evidence](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).
+
+
 ## Recorded Gazebo motion · C03
 
 ![C03 Gazebo](robot/rendered.gif)

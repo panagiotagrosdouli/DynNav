@@ -1,5 +1,10 @@
 # C01 · Μαθημένες ευρετικές για βέλτιστη αναζήτηση A*
 
+## Πραγματικό πείραμα ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2
+
+[Νέο live πείραμα C01](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). Η έκβαση και η πραγματική καταγραφή δεν έχουν ακόμη επαληθευτεί. Η κοινή πλατφόρμα TurtleBot3 είναι διαφορετική από το μοντέλο του στόλου. [Μεθοδολογία](../../scripts/live_nav2/README.md) · [Τεκμήρια](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).
+
+
 ## Καταγεγραμμένη κίνηση στο Gazebo · C01
 
 ![C01 Gazebo](robot/rendered.gif)

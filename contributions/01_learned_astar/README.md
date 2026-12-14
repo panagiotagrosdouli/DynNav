@@ -1,5 +1,10 @@
 # DynNav C01 — Learned Heuristics for Optimal A* Search
 
+## Actual ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2 experiment
+
+[New C01 live experiment](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). Its outcome and actual recording have not yet been verified. This uses the shared TurtleBot3 platform, not the dedicated fleet SDF. [Method](../../scripts/live_nav2/README.md) · [Evidence](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).
+
+
 ## Recorded Gazebo motion · C01
 
 ![C01 Gazebo](robot/rendered.gif)

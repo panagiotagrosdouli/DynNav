@@ -1,5 +1,10 @@
 # Σχεδιασμός σε Χώρο Πεποίθησης και Σχεδιασμός με Επίγνωση Κινδύνου
 
+## Πραγματικό πείραμα ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2
+
+[Πραγματικό βίντεο MP4, GIF και ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324/artifacts/16776837270). Ο αλγόριθμος Belief-space A* εκτελέστηκε σε ζωντανό χάρτη και έδωσε 30 επεκτάσεις, κόστος 12,6, μετατόπιση 0,552 m και τελικό σφάλμα 0,113 m. Το Nav2 επέστρεψε status 6 / error 105: **αποτυχία αυστηρού κριτηρίου**. Η κοινή πλατφόρμα TurtleBot3 είναι διαφορετική από το μοντέλο του στόλου. [Μεθοδολογία](../../scripts/live_nav2/README.md) · [Τεκμήρια](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).
+
+
 ## Καταγεγραμμένη κίνηση στο Gazebo · C03
 
 ![C03 Gazebo](robot/rendered.gif)
