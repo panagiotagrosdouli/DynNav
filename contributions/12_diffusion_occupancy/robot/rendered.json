@@ -1,0 +1,78 @@
+{
+  "run": 49300308130,
+  "revision": "f2bd868e22609e954b80ee30cb47f7026350839a",
+  "artifact": 16757622792,
+  "digest": "sha256:4beb7fb27cf27a3b41a7e50232d11a93ec45bea09ae0df8f9780161fcd62b834",
+  "frames": [
+    {
+      "path": "C12_scene_0.png",
+      "sim_time_s": 0.008,
+      "sha256": "1c2483aad9f08b1ca579a81d4ddf2b7537688272d6315e9763a85ad0d2b4d77e",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C12_scene_1.png",
+      "sim_time_s": 1.2,
+      "sha256": "a7b779caec38bc5504aefcc90ccd54ee3285a17416e600cf14d8b8d88784bed9",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C12_scene_2.png",
+      "sim_time_s": 2.2,
+      "sha256": "710443909913545fa9b62c7d40efc9ef7281750bf5bdc2ed0dd884d24d703c9c",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C12_scene_3.png",
+      "sim_time_s": 3.2,
+      "sha256": "106957ed5eba179e1f556705b6c0b299263d5cf7c9baf06077d9534ff31da345",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C12_scene_final.png",
+      "sim_time_s": 5.8,
+      "sha256": "0dbe7f17f8d61eaacdfd7e05f38511c138f95779bb6d0d3dae6324aa4e7d2d2d",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    }
+  ],
+  "commissioning": {
+    "id": "C12",
+    "name": "Nimbus",
+    "valid": true,
+    "world_pose_samples": 101,
+    "wheel_odometry_samples": 101,
+    "imu_samples": 110,
+    "sensor_counts": {
+      "depth": 17,
+      "scan": 28
+    },
+    "displacement_m": 0.6776725524933308,
+    "yaw_change_rad": 0.5449246284302376,
+    "c05_states": [],
+    "c05_synthetic_risk_stop_max_speed_m_s": null,
+    "contribution_algorithm_wired": false,
+    "physical_robot_trials": 0
+  },
+  "bag_messages": 4147,
+  "mcap_sha256": "53a726fff77202baff74c955884952800d0faac6e648568acefc25b96c2c9f08",
+  "topics": {
+    "/model/c12/scene_camera": 35,
+    "/model/c12/depth": 21,
+    "/model/c12/scan": 35,
+    "/model/c12/ground_truth": 134,
+    "/model/c12/imu": 139,
+    "/model/c12/odometry": 134,
+    "/model/c12/cmd_vel": 55
+  },
+  "duration_ns": 9662827548
+}

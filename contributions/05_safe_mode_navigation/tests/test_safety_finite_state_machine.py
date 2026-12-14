@@ -6,7 +6,7 @@ import pytest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"code"))
 from safe_mode_controller import SafeModeConfig,SafeModeController,SafeModeState
 
-@pytest.mark.parametrize("bad",[float("nan"),float("inf"),float("-inf"),-0.1,1.001])
+@pytest.mark.parametrize("bad",[float("nan"),float("inf"),float("-inf"),-0.1,1.001,None,"unavailable",object()])
 def test_invalid_risk_cannot_continue_normal_navigation(bad):
     c=SafeModeController()
     assert c.update(.1).state==SafeModeState.NORMAL
@@ -42,3 +42,31 @@ def test_hysteresis_persistence_and_emergency_recovery():
     assert c.update(.2).state==SafeModeState.SAFE_MODE
     assert c.update(.2).state==SafeModeState.SAFE_MODE
     assert c.update(.2).state==SafeModeState.NORMAL
+
+
+def test_pareto_exit_is_independent_and_interrupted_by_critical_risk():
+    c = SafeModeController(SafeModeConfig(emergency_exit_risk=.65, emergency_exit_count=5))
+    assert c.update(.95).state == SafeModeState.EMERGENCY_STOP
+    for _ in range(4):
+        assert c.update(.65).state == SafeModeState.EMERGENCY_STOP
+    assert c.update(.95).state == SafeModeState.EMERGENCY_STOP
+    for _ in range(4):
+        assert c.update(.65).state == SafeModeState.EMERGENCY_STOP
+    assert c.update(.65).state == SafeModeState.SAFE_MODE
+    assert c.update(.6).state == SafeModeState.SAFE_MODE
+    for _ in range(2):
+        assert c.update(.45).state == SafeModeState.SAFE_MODE
+    assert c.update(.45).state == SafeModeState.NORMAL
+
+
+@pytest.mark.parametrize("params", [
+    {"emergency_exit_risk": float("nan")},
+    {"emergency_exit_risk": .95},
+    {"emergency_exit_risk": -.1},
+    {"emergency_exit_count": 0},
+    {"emergency_exit_count": 2.5},
+    {"emergency_exit_count": True},
+])
+def test_invalid_emergency_exit_parameters(params):
+    with pytest.raises(ValueError):
+        SafeModeConfig(**params)

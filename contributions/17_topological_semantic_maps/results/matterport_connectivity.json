@@ -1,0 +1,522 @@
+{
+  "source_repo": "peteanderson80/Matterport3DSimulator",
+  "source_commit": "589d091b111333f9e9f9d6cfd021b2eb68435925",
+  "source_inventory_count": 90,
+  "raw_data_redistributed": false,
+  "physical_robot_trials": 0,
+  "semantic_labels_evaluated": false,
+  "source_terms": "Matterport3D terms apply; dataset permission and original source provenance not independently verified.",
+  "protocol": "Sorted scan IDs, take index 0,7,14,...,84; first floor(n/2) train, remaining test. Fixed grid of distance thresholds; train macro F1 selects first maximizer. 3D Euclidean distance only; compare reference unobstructed adjacency and graph reachability. Exploratory subset, not preregistered or semantic labels.",
+  "train_count": 6,
+  "test_count": 7,
+  "threshold_scores": [
+    {
+      "radius_m": 0.5,
+      "train_macro_f1": 0.03411503931783134
+    },
+    {
+      "radius_m": 1,
+      "train_macro_f1": 0.2593302100004426
+    },
+    {
+      "radius_m": 1.5,
+      "train_macro_f1": 0.5697966255777525
+    },
+    {
+      "radius_m": 2,
+      "train_macro_f1": 0.6799511987839852
+    },
+    {
+      "radius_m": 2.5,
+      "train_macro_f1": 0.6820912222978882
+    },
+    {
+      "radius_m": 3,
+      "train_macro_f1": 0.6228723770774428
+    },
+    {
+      "radius_m": 3.5,
+      "train_macro_f1": 0.559992132865511
+    },
+    {
+      "radius_m": 4,
+      "train_macro_f1": 0.4874845026119911
+    },
+    {
+      "radius_m": 4.5,
+      "train_macro_f1": 0.42115584698305625
+    },
+    {
+      "radius_m": 5,
+      "train_macro_f1": 0.36699758329764837
+    },
+    {
+      "radius_m": 6,
+      "train_macro_f1": 0.28753136755523984
+    },
+    {
+      "radius_m": 8,
+      "train_macro_f1": 0.2069534136515536
+    }
+  ],
+  "selected_radius_m": 2.5,
+  "test_macro_f1_fixed_2m": 0.5196661305901894,
+  "test_macro_f1_calibrated": 0.6042988258541283,
+  "results": [
+    {
+      "path": "connectivity/17DRP5sb8fy_connectivity.json",
+      "blob": "c16e26568d4ab1e5c5b7530535b961a69b3154a6",
+      "source_bytes": 39217,
+      "split": "train",
+      "viewpoints": 44,
+      "reference_edges": 83,
+      "unordered_pairs": 946,
+      "fixed_2m": {
+        "tp": 58,
+        "fp": 33,
+        "fn": 25,
+        "tn": 830,
+        "precision": 0.6373626373626373,
+        "recall": 0.6987951807228916,
+        "f1": 0.6666666666666666,
+        "reachability_fp": 0,
+        "reachability_fn": 85,
+        "reference_components": 1,
+        "predicted_components": 3
+      },
+      "calibrated_radius": {
+        "tp": 70,
+        "fp": 79,
+        "fn": 13,
+        "tn": 784,
+        "precision": 0.4697986577181208,
+        "recall": 0.8433734939759037,
+        "f1": 0.603448275862069,
+        "reachability_fp": 0,
+        "reachability_fn": 43,
+        "reference_components": 1,
+        "predicted_components": 2
+      }
+    },
+    {
+      "path": "connectivity/5LpN3gDmAk7_connectivity.json",
+      "blob": "5dd94ebf0308b790bc1863376f596b66fc1b7ec7",
+      "source_bytes": 267420,
+      "split": "train",
+      "viewpoints": 140,
+      "reference_edges": 380,
+      "unordered_pairs": 9730,
+      "fixed_2m": {
+        "tp": 202,
+        "fp": 53,
+        "fn": 178,
+        "tn": 9297,
+        "precision": 0.792156862745098,
+        "recall": 0.531578947368421,
+        "f1": 0.6362204724409449,
+        "reachability_fp": 0,
+        "reachability_fn": 809,
+        "reference_components": 1,
+        "predicted_components": 3
+      },
+      "calibrated_radius": {
+        "tp": 258,
+        "fp": 117,
+        "fn": 122,
+        "tn": 9233,
+        "precision": 0.688,
+        "recall": 0.6789473684210526,
+        "f1": 0.6834437086092715,
+        "reachability_fp": 0,
+        "reachability_fn": 0,
+        "reference_components": 1,
+        "predicted_components": 1
+      }
+    },
+    {
+      "path": "connectivity/8WUmhLawc2A_connectivity.json",
+      "blob": "a4dea8586cba46481cb72efd490d3afa0c1900b2",
+      "source_bytes": 131337,
+      "split": "train",
+      "viewpoints": 95,
+      "reference_edges": 200,
+      "unordered_pairs": 4465,
+      "fixed_2m": {
+        "tp": 112,
+        "fp": 39,
+        "fn": 88,
+        "tn": 4226,
+        "precision": 0.7417218543046358,
+        "recall": 0.56,
+        "f1": 0.6381766381766382,
+        "reachability_fp": 0,
+        "reachability_fn": 534,
+        "reference_components": 1,
+        "predicted_components": 2
+      },
+      "calibrated_radius": {
+        "tp": 144,
+        "fp": 102,
+        "fn": 56,
+        "tn": 4163,
+        "precision": 0.5853658536585366,
+        "recall": 0.72,
+        "f1": 0.6457399103139013,
+        "reachability_fp": 0,
+        "reachability_fn": 0,
+        "reference_components": 1,
+        "predicted_components": 1
+      }
+    },
+    {
+      "path": "connectivity/EU6Fwq7SyZv_connectivity.json",
+      "blob": "5a107eef174f6c4bd2ca871a141aff7bb05ea665",
+      "source_bytes": 91603,
+      "split": "train",
+      "viewpoints": 78,
+      "reference_edges": 166,
+      "unordered_pairs": 3003,
+      "fixed_2m": {
+        "tp": 94,
+        "fp": 10,
+        "fn": 72,
+        "tn": 2827,
+        "precision": 0.9038461538461539,
+        "recall": 0.5662650602409639,
+        "f1": 0.6962962962962963,
+        "reachability_fp": 0,
+        "reachability_fn": 497,
+        "reference_components": 1,
+        "predicted_components": 2
+      },
+      "calibrated_radius": {
+        "tp": 120,
+        "fp": 35,
+        "fn": 46,
+        "tn": 2802,
+        "precision": 0.7741935483870968,
+        "recall": 0.7228915662650602,
+        "f1": 0.7476635514018691,
+        "reachability_fp": 0,
+        "reachability_fn": 0,
+        "reference_components": 1,
+        "predicted_components": 1
+      }
+    },
+    {
+      "path": "connectivity/Pm6F8kyY3z2_connectivity.json",
+      "blob": "1d3a52bc716dd3db1f6641c3c15629537951c8da",
+      "source_bytes": 21948,
+      "split": "train",
+      "viewpoints": 34,
+      "reference_edges": 72,
+      "unordered_pairs": 561,
+      "fixed_2m": {
+        "tp": 42,
+        "fp": 9,
+        "fn": 30,
+        "tn": 480,
+        "precision": 0.8235294117647058,
+        "recall": 0.5833333333333334,
+        "f1": 0.6829268292682927,
+        "reachability_fp": 0,
+        "reachability_fn": 369,
+        "reference_components": 1,
+        "predicted_components": 4
+      },
+      "calibrated_radius": {
+        "tp": 51,
+        "fp": 22,
+        "fn": 21,
+        "tn": 467,
+        "precision": 0.6986301369863014,
+        "recall": 0.7083333333333334,
+        "f1": 0.7034482758620689,
+        "reachability_fp": 0,
+        "reachability_fn": 33,
+        "reference_components": 1,
+        "predicted_components": 2
+      }
+    },
+    {
+      "path": "connectivity/ULsKaCPVFJR_connectivity.json",
+      "blob": "5f755a4bb3ef5a2e9f9dba0bf510ccccd678b710",
+      "source_bytes": 146717,
+      "split": "train",
+      "viewpoints": 101,
+      "reference_edges": 173,
+      "unordered_pairs": 5050,
+      "fixed_2m": {
+        "tp": 131,
+        "fp": 41,
+        "fn": 42,
+        "tn": 4836,
+        "precision": 0.7616279069767442,
+        "recall": 0.7572254335260116,
+        "f1": 0.7594202898550725,
+        "reachability_fp": 0,
+        "reachability_fn": 1893,
+        "reference_components": 1,
+        "predicted_components": 4
+      },
+      "calibrated_radius": {
+        "tp": 157,
+        "fp": 113,
+        "fn": 16,
+        "tn": 4764,
+        "precision": 0.5814814814814815,
+        "recall": 0.9075144508670521,
+        "f1": 0.708803611738149,
+        "reachability_fp": 0,
+        "reachability_fn": 0,
+        "reference_components": 1,
+        "predicted_components": 1
+      }
+    },
+    {
+      "path": "connectivity/Vt2qJdWjCF2_connectivity.json",
+      "blob": "414bd1e1f5d7ece82a6378c764553e45b6b55dae",
+      "source_bytes": 138958,
+      "split": "test",
+      "viewpoints": 98,
+      "reference_edges": 164,
+      "unordered_pairs": 4753,
+      "fixed_2m": {
+        "tp": 85,
+        "fp": 20,
+        "fn": 79,
+        "tn": 4569,
+        "precision": 0.8095238095238095,
+        "recall": 0.5182926829268293,
+        "f1": 0.6319702602230484,
+        "reachability_fp": 0,
+        "reachability_fn": 3981,
+        "reference_components": 1,
+        "predicted_components": 27
+      },
+      "calibrated_radius": {
+        "tp": 113,
+        "fp": 48,
+        "fn": 51,
+        "tn": 4541,
+        "precision": 0.7018633540372671,
+        "recall": 0.6890243902439024,
+        "f1": 0.6953846153846154,
+        "reachability_fp": 0,
+        "reachability_fn": 3759,
+        "reference_components": 1,
+        "predicted_components": 14
+      }
+    },
+    {
+      "path": "connectivity/YVUC4YcDtcY_connectivity.json",
+      "blob": "68148b0256a5f926a8e503ff954de8f33198ed36",
+      "source_bytes": 36393,
+      "split": "test",
+      "viewpoints": 46,
+      "reference_edges": 105,
+      "unordered_pairs": 1035,
+      "fixed_2m": {
+        "tp": 37,
+        "fp": 2,
+        "fn": 68,
+        "tn": 928,
+        "precision": 0.9487179487179487,
+        "recall": 0.3523809523809524,
+        "f1": 0.5138888888888888,
+        "reachability_fp": 0,
+        "reachability_fn": 633,
+        "reference_components": 1,
+        "predicted_components": 11
+      },
+      "calibrated_radius": {
+        "tp": 59,
+        "fp": 10,
+        "fn": 46,
+        "tn": 920,
+        "precision": 0.855072463768116,
+        "recall": 0.5619047619047619,
+        "f1": 0.6781609195402298,
+        "reachability_fp": 0,
+        "reachability_fn": 0,
+        "reference_components": 1,
+        "predicted_components": 1
+      }
+    },
+    {
+      "path": "connectivity/cV4RVeZvu5T_connectivity.json",
+      "blob": "201961419b39790e9cbf9fd190c2c188ecf2ebdc",
+      "source_bytes": 121324,
+      "split": "test",
+      "viewpoints": 90,
+      "reference_edges": 199,
+      "unordered_pairs": 4005,
+      "fixed_2m": {
+        "tp": 107,
+        "fp": 62,
+        "fn": 92,
+        "tn": 3744,
+        "precision": 0.6331360946745562,
+        "recall": 0.5376884422110553,
+        "f1": 0.5815217391304348,
+        "reachability_fp": 0,
+        "reachability_fn": 2497,
+        "reference_components": 1,
+        "predicted_components": 6
+      },
+      "calibrated_radius": {
+        "tp": 139,
+        "fp": 129,
+        "fn": 60,
+        "tn": 3677,
+        "precision": 0.5186567164179104,
+        "recall": 0.6984924623115578,
+        "f1": 0.5952890792291221,
+        "reachability_fp": 0,
+        "reachability_fn": 0,
+        "reference_components": 1,
+        "predicted_components": 1
+      }
+    },
+    {
+      "path": "connectivity/gxdoqLR6rwA_connectivity.json",
+      "blob": "ab4253b1f8ac97334b12d183ef624a1a2c843cfc",
+      "source_bytes": 375624,
+      "split": "test",
+      "viewpoints": 169,
+      "reference_edges": 452,
+      "unordered_pairs": 14196,
+      "fixed_2m": {
+        "tp": 59,
+        "fp": 4,
+        "fn": 393,
+        "tn": 13740,
+        "precision": 0.9365079365079365,
+        "recall": 0.13053097345132744,
+        "f1": 0.229126213592233,
+        "reachability_fp": 0,
+        "reachability_fn": 14061,
+        "reference_components": 1,
+        "predicted_components": 113
+      },
+      "calibrated_radius": {
+        "tp": 119,
+        "fp": 6,
+        "fn": 333,
+        "tn": 13738,
+        "precision": 0.952,
+        "recall": 0.26327433628318586,
+        "f1": 0.4124783362218371,
+        "reachability_fp": 0,
+        "reachability_fn": 13139,
+        "reference_components": 1,
+        "predicted_components": 65
+      }
+    },
+    {
+      "path": "connectivity/p5wJjkQkbXX_connectivity.json",
+      "blob": "d2486bd51003652da181b522bf6242580c800998",
+      "source_bytes": 325457,
+      "split": "test",
+      "viewpoints": 152,
+      "reference_edges": 271,
+      "unordered_pairs": 11476,
+      "fixed_2m": {
+        "tp": 91,
+        "fp": 34,
+        "fn": 180,
+        "tn": 11171,
+        "precision": 0.728,
+        "recall": 0.33579335793357934,
+        "f1": 0.4595959595959596,
+        "reachability_fp": 0,
+        "reachability_fn": 10997,
+        "reference_components": 1,
+        "predicted_components": 55
+      },
+      "calibrated_radius": {
+        "tp": 128,
+        "fp": 93,
+        "fn": 143,
+        "tn": 11112,
+        "precision": 0.579185520361991,
+        "recall": 0.47232472324723246,
+        "f1": 0.5203252032520326,
+        "reachability_fp": 0,
+        "reachability_fn": 6448,
+        "reference_components": 1,
+        "predicted_components": 21
+      }
+    },
+    {
+      "path": "connectivity/r47D5H71a5s_connectivity.json",
+      "blob": "d8a49808c2d4f5a1e9e60414b833b8379d61d69b",
+      "source_bytes": 59240,
+      "split": "test",
+      "viewpoints": 61,
+      "reference_edges": 119,
+      "unordered_pairs": 1830,
+      "fixed_2m": {
+        "tp": 73,
+        "fp": 19,
+        "fn": 46,
+        "tn": 1692,
+        "precision": 0.7934782608695652,
+        "recall": 0.6134453781512605,
+        "f1": 0.6919431279620853,
+        "reachability_fp": 0,
+        "reachability_fn": 119,
+        "reference_components": 1,
+        "predicted_components": 3
+      },
+      "calibrated_radius": {
+        "tp": 85,
+        "fp": 47,
+        "fn": 34,
+        "tn": 1664,
+        "precision": 0.6439393939393939,
+        "recall": 0.7142857142857143,
+        "f1": 0.6772908366533864,
+        "reachability_fp": 0,
+        "reachability_fn": 0,
+        "reference_components": 1,
+        "predicted_components": 1
+      }
+    },
+    {
+      "path": "connectivity/ur6pFq6Qu1A_connectivity.json",
+      "blob": "6fb06296cd4fca2b27b00f2c66deda1a05994319",
+      "source_bytes": 205073,
+      "split": "test",
+      "viewpoints": 118,
+      "reference_edges": 198,
+      "unordered_pairs": 6903,
+      "fixed_2m": {
+        "tp": 76,
+        "fp": 13,
+        "fn": 122,
+        "tn": 6692,
+        "precision": 0.8539325842696629,
+        "recall": 0.3838383838383838,
+        "f1": 0.5296167247386759,
+        "reachability_fp": 0,
+        "reachability_fn": 6440,
+        "reference_components": 1,
+        "predicted_components": 42
+      },
+      "calibrated_radius": {
+        "tp": 112,
+        "fp": 34,
+        "fn": 86,
+        "tn": 6671,
+        "precision": 0.7671232876712328,
+        "recall": 0.5656565656565656,
+        "f1": 0.6511627906976745,
+        "reachability_fp": 0,
+        "reachability_fn": 4701,
+        "reference_components": 1,
+        "predicted_components": 16
+      }
+    }
+  ]
+}

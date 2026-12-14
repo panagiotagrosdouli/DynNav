@@ -1,0 +1,4489 @@
+{
+  "classification": "exploratory actual replay of pinned preprocessed LiDAR data, plus new paired prior-map shortest/minimax route diagnostic; JS independent implementation, not native C04 Python; later observations used for evaluation only",
+  "mirror": "YoloPopo/SLAM-Scan-Matching",
+  "sourceRef": "5a09426d33afbf64db3a18c85d98af24d18ae11c",
+  "archive_blob": "d55361e5397fb1d07b3e0766ad11e01c1d2f2751",
+  "settings": {
+    "resolution_m": 0.25,
+    "range_cap_m": 8,
+    "beam_stride": 2,
+    "chronological_split": "half",
+    "threshold": 0.35,
+    "queries": "all ordered distinct earlier pose anchors, retain disconnected",
+    "score": "0.5*clip(prior distance / bounding-box width+height) + 0.3*(1-degree/4) + 0.2*prior occupancy proxy"
+  },
+  "sites": [
+    {
+      "site": "Intel Research Lab",
+      "path": "DataSet/intel.json",
+      "sha": "3017aff0d227860e611cff1370e3d43d3d2488be",
+      "bytes": 3738613,
+      "scans": 910,
+      "scan_counts": [
+        455,
+        455
+      ],
+      "beams": [
+        40950,
+        40950
+      ],
+      "replay": [
+        {
+          "threshold": 0.25,
+          "prior_free": 6051,
+          "later_status": {
+            "free": 1452,
+            "occupied": 44,
+            "unknown": 4555
+          },
+          "anchors": 10,
+          "exact_archive_rows_match": true
+        },
+        {
+          "threshold": 0.35,
+          "prior_free": 6666,
+          "later_status": {
+            "free": 1833,
+            "occupied": 88,
+            "unknown": 4745
+          },
+          "anchors": 10,
+          "exact_archive_rows_match": true
+        },
+        {
+          "threshold": 0.45,
+          "prior_free": 7094,
+          "later_status": {
+            "free": 2114,
+            "occupied": 162,
+            "unknown": 4818
+          },
+          "anchors": 10,
+          "exact_archive_rows_match": true
+        }
+      ],
+      "summary": {
+        "queries": 90,
+        "prior_connected": 90,
+        "prior_disconnected": 0,
+        "strict_endpoints_eligible": 12,
+        "observed_block_endpoints_eligible": 90,
+        "observed_block_connected": 90,
+        "common_free_connected": 12,
+        "mean_steps_shortest": 47.644444444444446,
+        "mean_steps_minimax": 54.31111111111111,
+        "mean_peak_shortest": 0.21758323411888844,
+        "mean_peak_minimax": 0.13246076668393958,
+        "strictly_reduced_peak": 87,
+        "shortest_path_observed_occupied": 38,
+        "minimax_path_observed_occupied": 38,
+        "more_occupied_minimax": 9,
+        "less_occupied_minimax": 15,
+        "mean_unknown_fraction_shortest": 0.6432964219455022,
+        "mean_unknown_fraction_minimax": 0.6493117400031875
+      },
+      "trials": [
+        {
+          "base": "2,-1",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 66,
+            "max_I": 0.31837606837606836,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 67,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 68,
+            "max_I": 0.16316239316239317,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 69,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.16316239316239317
+        },
+        {
+          "base": "2,-1",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 57,
+            "max_I": 0.2771950271950272,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 39,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 57,
+            "max_I": 0.12513757171291418,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 49,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.12513757171291418
+        },
+        {
+          "base": "2,-1",
+          "goal": "18,8",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 25,
+            "max_I": 0.08749474569146701,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 5,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 25,
+            "max_I": 0.07627594627594628,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 5,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.07627594627594628
+        },
+        {
+          "base": "2,-1",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 26,
+            "max_I": 0.08648504273504273,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 27,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 40,
+            "max_I": 0.08337218337218338,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 41,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.08337218337218338
+        },
+        {
+          "base": "2,-1",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 51,
+            "max_I": 0.2804273504273504,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 14,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 59,
+            "max_I": 0.13974358974358975,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 9,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.13974358974358975
+        },
+        {
+          "base": "2,-1",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 14,
+            "max_I": 0.0735042735042735,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 6,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 14,
+            "max_I": 0.06898656898656899,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 10,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.06898656898656899
+        },
+        {
+          "base": "2,-1",
+          "goal": "29,4",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 32,
+            "max_I": 0.19850427350427352,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 7,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 38,
+            "max_I": 0.08798391151332328,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 11,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.08798391151332328
+        },
+        {
+          "base": "2,-1",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 73,
+            "max_I": 0.3225802725802726,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 55,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 91,
+            "max_I": 0.24793447293447293,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 73,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.24793447293447293
+        },
+        {
+          "base": "2,-1",
+          "goal": "10,1",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 10,
+            "max_I": 0.06941657376439986,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 4,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 10,
+            "max_I": 0.055581719867434154,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 5,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.055581719867434154
+        },
+        {
+          "base": "-29,-36",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 66,
+            "max_I": 0.27628205128205124,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 67,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 66,
+            "max_I": 0.1708128750681942,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 67,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.1708128750681942
+        },
+        {
+          "base": "-29,-36",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 65,
+            "max_I": 0.29220085470085466,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 66,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 81,
+            "max_I": 0.15707070707070708,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 82,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.15707070707070708
+        },
+        {
+          "base": "-29,-36",
+          "goal": "18,8",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 91,
+            "max_I": 0.25189888727624576,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 74,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 91,
+            "max_I": 0.2173015873015873,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 69,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.2173015873015873
+        },
+        {
+          "base": "-29,-36",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 40,
+            "max_I": 0.23222222222222222,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 41,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 48,
+            "max_I": 0.1119047619047619,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 49,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.1119047619047619
+        },
+        {
+          "base": "-29,-36",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 99,
+            "max_I": 0.3046729840208101,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 91,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 117,
+            "max_I": 0.2423076923076923,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 112,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.2423076923076923
+        },
+        {
+          "base": "-29,-36",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 64,
+            "max_I": 0.25189888727624576,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 64,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 88,
+            "max_I": 0.15256410256410258,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 86,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.15256410256410258
+        },
+        {
+          "base": "-29,-36",
+          "goal": "29,4",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 98,
+            "max_I": 0.34757264957264955,
+            "later_occupied_cells": 3,
+            "later_unknown_cells": 77,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 104,
+            "max_I": 0.22900955253896432,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 75,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.22900955253896432
+        },
+        {
+          "base": "-29,-36",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 75,
+            "max_I": 0.3055555555555555,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 76,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 95,
+            "max_I": 0.2522079772079772,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 96,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.2522079772079772
+        },
+        {
+          "base": "-29,-36",
+          "goal": "10,1",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 76,
+            "max_I": 0.25189888727624576,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 68,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 76,
+            "max_I": 0.19116239316239314,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 64,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.19116239316239314
+        },
+        {
+          "base": "23,-37",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 57,
+            "max_I": 0.257051282051282,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 56,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 69,
+            "max_I": 0.15158210583742499,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 70,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.15158210583742499
+        },
+        {
+          "base": "23,-37",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 65,
+            "max_I": 0.3001068376068376,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 66,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 71,
+            "max_I": 0.1596153846153846,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 72,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.1596153846153846
+        },
+        {
+          "base": "23,-37",
+          "goal": "18,8",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 52,
+            "max_I": 0.16241526672561155,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 36,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 56,
+            "max_I": 0.13396825396825396,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 40,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.13396825396825396
+        },
+        {
+          "base": "23,-37",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 43,
+            "max_I": 0.17264957264957265,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 44,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 43,
+            "max_I": 0.11995284409077514,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 44,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.11995284409077514
+        },
+        {
+          "base": "23,-37",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 48,
+            "max_I": 0.2137876743139901,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 41,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 58,
+            "max_I": 0.13333333333333333,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 54,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.13333333333333333
+        },
+        {
+          "base": "23,-37",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 43,
+            "max_I": 0.14652777777777778,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 44,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 47,
+            "max_I": 0.10519658119658121,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 44,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.10519658119658121
+        },
+        {
+          "base": "23,-37",
+          "goal": "29,4",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 51,
+            "max_I": 0.28276812792941824,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 31,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 69,
+            "max_I": 0.13643162393162395,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 45,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.13643162393162395
+        },
+        {
+          "base": "23,-37",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 16,
+            "max_I": 0.1499084249084249,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 17,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 34,
+            "max_I": 0.12613960113960113,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 35,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.12613960113960113
+        },
+        {
+          "base": "23,-37",
+          "goal": "10,1",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 51,
+            "max_I": 0.19833333333333333,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 44,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 57,
+            "max_I": 0.1274928774928775,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 37,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.1274928774928775
+        },
+        {
+          "base": "18,8",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 25,
+            "max_I": 0.0832060374613566,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 4,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 25,
+            "max_I": 0.0832060374613566,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 4,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.0832060374613566
+        },
+        {
+          "base": "18,8",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 91,
+            "max_I": 0.3717948717948718,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 71,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 93,
+            "max_I": 0.21658119658119657,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 73,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.21658119658119657
+        },
+        {
+          "base": "18,8",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 52,
+            "max_I": 0.2665112665112665,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 36,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 54,
+            "max_I": 0.1144538110291535,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 40,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.1144538110291535
+        },
+        {
+          "base": "18,8",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 51,
+            "max_I": 0.13990384615384616,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 30,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 63,
+            "max_I": 0.13376068376068376,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 48,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.13376068376068376
+        },
+        {
+          "base": "18,8",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest": {
+            "steps": 44,
+            "max_I": 0.2590964590964591,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 1,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 44,
+            "max_I": 0.12478632478632479,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 2,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.12478632478632479
+        },
+        {
+          "base": "18,8",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 27,
+            "max_I": 0.14094958713602782,
+            "later_occupied_cells": 3,
+            "later_unknown_cells": 5,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 27,
+            "max_I": 0.09487179487179487,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 4,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.09487179487179487
+        },
+        {
+          "base": "18,8",
+          "goal": "29,4",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest": {
+            "steps": 15,
+            "max_I": 0.05165912518853695,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 1,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 15,
+            "max_I": 0.05165912518853695,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 1,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.05165912518853695
+        },
+        {
+          "base": "18,8",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 68,
+            "max_I": 0.3118965118965119,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 52,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 86,
+            "max_I": 0.23725071225071223,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 52,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.23725071225071223
+        },
+        {
+          "base": "18,8",
+          "goal": "10,1",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest": {
+            "steps": 15,
+            "max_I": 0.05447593342330184,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 2,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 15,
+            "max_I": 0.050569800569800566,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 0,
+            "all_later_observed_free": true
+          },
+          "tau_star": 0.050569800569800566
+        },
+        {
+          "base": "-4,-21",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 26,
+            "max_I": 0.1908119658119658,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 27,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 26,
+            "max_I": 0.08534278959810875,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 27,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.08534278959810875
+        },
+        {
+          "base": "-4,-21",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 40,
+            "max_I": 0.26282051282051283,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 41,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 44,
+            "max_I": 0.1076068376068376,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 45,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.1076068376068376
+        },
+        {
+          "base": "-4,-21",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 43,
+            "max_I": 0.14966706420194792,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 43,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 43,
+            "max_I": 0.09522304179838427,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 43,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.09522304179838427
+        },
+        {
+          "base": "-4,-21",
+          "goal": "18,8",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 51,
+            "max_I": 0.1664288018061603,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 34,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 51,
+            "max_I": 0.13183150183150183,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 29,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.13183150183150183
+        },
+        {
+          "base": "-4,-21",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 59,
+            "max_I": 0.21920289855072464,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 51,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 77,
+            "max_I": 0.15683760683760684,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 72,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.15683760683760684
+        },
+        {
+          "base": "-4,-21",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 24,
+            "max_I": 0.1664288018061603,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 24,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 42,
+            "max_I": 0.07022792022792024,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 39,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.07022792022792024
+        },
+        {
+          "base": "-4,-21",
+          "goal": "29,4",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 58,
+            "max_I": 0.2621025641025641,
+            "later_occupied_cells": 3,
+            "later_unknown_cells": 37,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 64,
+            "max_I": 0.14353946706887882,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 35,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.14353946706887882
+        },
+        {
+          "base": "-4,-21",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 59,
+            "max_I": 0.29266574266574263,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 59,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 77,
+            "max_I": 0.218019943019943,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 77,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.218019943019943
+        },
+        {
+          "base": "-4,-21",
+          "goal": "10,1",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 36,
+            "max_I": 0.1664288018061603,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 28,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 36,
+            "max_I": 0.1056923076923077,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 24,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.1056923076923077
+        },
+        {
+          "base": "44,-10",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 51,
+            "max_I": 0.23205128205128206,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 13,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 61,
+            "max_I": 0.14746206174777604,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 14,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.14746206174777604
+        },
+        {
+          "base": "44,-10",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 99,
+            "max_I": 0.3888888888888889,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 84,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 105,
+            "max_I": 0.23367521367521366,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 94,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.23367521367521366
+        },
+        {
+          "base": "44,-10",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 48,
+            "max_I": 0.25712710228839264,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 34,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 50,
+            "max_I": 0.105982905982906,
+            "later_occupied_cells": 3,
+            "later_unknown_cells": 37,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.105982905982906
+        },
+        {
+          "base": "44,-10",
+          "goal": "18,8",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest": {
+            "steps": 44,
+            "max_I": 0.23205128205128206,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 6,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 44,
+            "max_I": 0.11687423687423687,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 5,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.11687423687423687
+        },
+        {
+          "base": "44,-10",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 59,
+            "max_I": 0.25712710228839264,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 44,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 71,
+            "max_I": 0.15085470085470085,
+            "later_occupied_cells": 3,
+            "later_unknown_cells": 56,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.15085470085470085
+        },
+        {
+          "base": "44,-10",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 47,
+            "max_I": 0.23205128205128206,
+            "later_occupied_cells": 4,
+            "later_unknown_cells": 8,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 63,
+            "max_I": 0.1351111111111111,
+            "later_occupied_cells": 3,
+            "later_unknown_cells": 46,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.1351111111111111
+        },
+        {
+          "base": "44,-10",
+          "goal": "29,4",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest": {
+            "steps": 29,
+            "max_I": 0.24914529914529915,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 5,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 29,
+            "max_I": 0.08157365510306687,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 4,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.08157365510306687
+        },
+        {
+          "base": "44,-10",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 50,
+            "max_I": 0.27435897435897433,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 39,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 52,
+            "max_I": 0.1945156695156695,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 45,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.1945156695156695
+        },
+        {
+          "base": "44,-10",
+          "goal": "10,1",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest": {
+            "steps": 45,
+            "max_I": 0.23205128205128206,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 6,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 53,
+            "max_I": 0.11467236467236468,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 9,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.11467236467236468
+        },
+        {
+          "base": "8,-9",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 14,
+            "max_I": 0.16517094017094017,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 14,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 28,
+            "max_I": 0.05970176395708311,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 28,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.05970176395708311
+        },
+        {
+          "base": "8,-9",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 64,
+            "max_I": 0.3141025641025641,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 64,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 66,
+            "max_I": 0.1588888888888889,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 66,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.1588888888888889
+        },
+        {
+          "base": "8,-9",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 43,
+            "max_I": 0.24728049728049725,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 44,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 43,
+            "max_I": 0.09522304179838427,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 44,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.09522304179838427
+        },
+        {
+          "base": "8,-9",
+          "goal": "18,8",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 27,
+            "max_I": 0.21282051282051284,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 8,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 27,
+            "max_I": 0.08054945054945055,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 6,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.08054945054945055
+        },
+        {
+          "base": "8,-9",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 24,
+            "max_I": 0.1254074736632876,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 24,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 40,
+            "max_I": 0.07606837606837608,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 40,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.07606837606837608
+        },
+        {
+          "base": "8,-9",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 47,
+            "max_I": 0.26837606837606837,
+            "later_occupied_cells": 3,
+            "later_unknown_cells": 12,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 57,
+            "max_I": 0.1311965811965812,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 10,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.1311965811965812
+        },
+        {
+          "base": "8,-9",
+          "goal": "29,4",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 34,
+            "max_I": 0.21282051282051284,
+            "later_occupied_cells": 3,
+            "later_unknown_cells": 10,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 40,
+            "max_I": 0.09225741578682756,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 12,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.09225741578682756
+        },
+        {
+          "base": "8,-9",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 59,
+            "max_I": 0.29266574266574263,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 60,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 77,
+            "max_I": 0.218019943019943,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 78,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.218019943019943
+        },
+        {
+          "base": "8,-9",
+          "goal": "10,1",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 12,
+            "max_I": 0.06693376068376068,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 5,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 12,
+            "max_I": 0.05641025641025641,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 2,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.05641025641025641
+        },
+        {
+          "base": "29,4",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 32,
+            "max_I": 0.19097406424992633,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 8,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 34,
+            "max_I": 0.09816330241862158,
+            "later_occupied_cells": 3,
+            "later_unknown_cells": 7,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.09816330241862158
+        },
+        {
+          "base": "29,4",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 98,
+            "max_I": 0.3867521367521367,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 75,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 100,
+            "max_I": 0.23153846153846153,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 77,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.23153846153846153
+        },
+        {
+          "base": "29,4",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 51,
+            "max_I": 0.263537358698649,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 33,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 67,
+            "max_I": 0.11231705889240136,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 49,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.11231705889240136
+        },
+        {
+          "base": "29,4",
+          "goal": "18,8",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest": {
+            "steps": 15,
+            "max_I": 0.06612722432394563,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 4,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 15,
+            "max_I": 0.0549084249084249,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 1,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.0549084249084249
+        },
+        {
+          "base": "29,4",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 58,
+            "max_I": 0.19097406424992633,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 35,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 70,
+            "max_I": 0.14871794871794872,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 51,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.14871794871794872
+        },
+        {
+          "base": "29,4",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest": {
+            "steps": 29,
+            "max_I": 0.22704517704517707,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 2,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 29,
+            "max_I": 0.09273504273504274,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 2,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.09273504273504274
+        },
+        {
+          "base": "29,4",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 34,
+            "max_I": 0.15590685209329277,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 9,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 34,
+            "max_I": 0.10982905982905983,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 7,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.10982905982905983
+        },
+        {
+          "base": "29,4",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 57,
+            "max_I": 0.2893162393162393,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 39,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 69,
+            "max_I": 0.20947293447293447,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 51,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.20947293447293447
+        },
+        {
+          "base": "29,4",
+          "goal": "10,1",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest": {
+            "steps": 22,
+            "max_I": 0.0694331983805668,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 4,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 22,
+            "max_I": 0.06552706552706553,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 3,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.06552706552706553
+        },
+        {
+          "base": "30,-46",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 73,
+            "max_I": 0.2912393162393162,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 72,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 85,
+            "max_I": 0.18577014002545916,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 86,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.18577014002545916
+        },
+        {
+          "base": "30,-46",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 75,
+            "max_I": 0.32147435897435894,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 76,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 77,
+            "max_I": 0.18098290598290598,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 78,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.18098290598290598
+        },
+        {
+          "base": "30,-46",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 16,
+            "max_I": 0.14441657376439987,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 17,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 34,
+            "max_I": 0.09195156695156695,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 35,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.09195156695156695
+        },
+        {
+          "base": "30,-46",
+          "goal": "18,8",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 68,
+            "max_I": 0.19660330091364575,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 52,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 72,
+            "max_I": 0.16815628815628816,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 56,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.16815628815628816
+        },
+        {
+          "base": "30,-46",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 59,
+            "max_I": 0.25628815628815627,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 60,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 59,
+            "max_I": 0.15414087827880932,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 60,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.15414087827880932
+        },
+        {
+          "base": "30,-46",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 50,
+            "max_I": 0.21806117858749438,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 43,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 60,
+            "max_I": 0.13760683760683762,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 56,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.13760683760683762
+        },
+        {
+          "base": "30,-46",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 59,
+            "max_I": 0.25628815628815627,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 60,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 63,
+            "max_I": 0.13938461538461538,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 60,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.13938461538461538
+        },
+        {
+          "base": "30,-46",
+          "goal": "29,4",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 57,
+            "max_I": 0.30897435897435893,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 36,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 71,
+            "max_I": 0.14181929181929182,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 49,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.14181929181929182
+        },
+        {
+          "base": "30,-46",
+          "goal": "10,1",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 67,
+            "max_I": 0.24797979797979797,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 60,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 73,
+            "max_I": 0.16168091168091167,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 53,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.16168091168091167
+        },
+        {
+          "base": "10,1",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 10,
+            "max_I": 0.052547008547008556,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 5,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 10,
+            "max_I": 0.052547008547008556,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 5,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.052547008547008556
+        },
+        {
+          "base": "10,1",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 76,
+            "max_I": 0.33974358974358976,
+            "later_occupied_cells": 3,
+            "later_unknown_cells": 70,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 78,
+            "max_I": 0.18452991452991452,
+            "later_occupied_cells": 3,
+            "later_unknown_cells": 72,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.18452991452991452
+        },
+        {
+          "base": "10,1",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 51,
+            "max_I": 0.26437451437451437,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 35,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 53,
+            "max_I": 0.11231705889240136,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 45,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.11231705889240136
+        },
+        {
+          "base": "10,1",
+          "goal": "18,8",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest": {
+            "steps": 15,
+            "max_I": 0.06612722432394563,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 1,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 15,
+            "max_I": 0.0549084249084249,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 1,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.0549084249084249
+        },
+        {
+          "base": "10,1",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 36,
+            "max_I": 0.10785256410256411,
+            "later_occupied_cells": 3,
+            "later_unknown_cells": 30,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 50,
+            "max_I": 0.10170940170940171,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 41,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.10170940170940171
+        },
+        {
+          "base": "10,1",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest": {
+            "steps": 45,
+            "max_I": 0.18611111111111112,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 2,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 51,
+            "max_I": 0.12692307692307692,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 4,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.12692307692307692
+        },
+        {
+          "base": "10,1",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 12,
+            "max_I": 0.06923076923076923,
+            "later_occupied_cells": 2,
+            "later_unknown_cells": 2,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 12,
+            "max_I": 0.06536987916298262,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 2,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.06536987916298262
+        },
+        {
+          "base": "10,1",
+          "goal": "29,4",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest": {
+            "steps": 22,
+            "max_I": 0.17713675213675215,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 2,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 28,
+            "max_I": 0.06661639014580191,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 5,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.06661639014580191
+        },
+        {
+          "base": "10,1",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 67,
+            "max_I": 0.3097597597597597,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 51,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 85,
+            "max_I": 0.2351139601139601,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 69,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.2351139601139601
+        }
+      ]
+    },
+    {
+      "site": "MIT CSAIL",
+      "path": "DataSet/csail.json",
+      "sha": "70e4652a40b1f28e9f2f221b98655bdeafefc587",
+      "bytes": 3293303,
+      "scans": 406,
+      "scan_counts": [
+        203,
+        203
+      ],
+      "beams": [
+        36743,
+        36743
+      ],
+      "replay": [
+        {
+          "threshold": 0.25,
+          "prior_free": 8929,
+          "later_status": {
+            "free": 1249,
+            "occupied": 51,
+            "unknown": 7629
+          },
+          "anchors": 10,
+          "exact_archive_rows_match": true
+        },
+        {
+          "threshold": 0.35,
+          "prior_free": 9786,
+          "later_status": {
+            "free": 1549,
+            "occupied": 95,
+            "unknown": 8142
+          },
+          "anchors": 10,
+          "exact_archive_rows_match": true
+        },
+        {
+          "threshold": 0.45,
+          "prior_free": 10530,
+          "later_status": {
+            "free": 1797,
+            "occupied": 178,
+            "unknown": 8555
+          },
+          "anchors": 10,
+          "exact_archive_rows_match": true
+        }
+      ],
+      "summary": {
+        "queries": 90,
+        "prior_connected": 90,
+        "prior_disconnected": 0,
+        "strict_endpoints_eligible": 0,
+        "observed_block_endpoints_eligible": 90,
+        "observed_block_connected": 90,
+        "common_free_connected": 0,
+        "mean_steps_shortest": 203.3111111111111,
+        "mean_steps_minimax": 205.88888888888889,
+        "mean_peak_shortest": 0.4218952530181184,
+        "mean_peak_minimax": 0.331823529914928,
+        "strictly_reduced_peak": 87,
+        "shortest_path_observed_occupied": 35,
+        "minimax_path_observed_occupied": 40,
+        "more_occupied_minimax": 5,
+        "less_occupied_minimax": 5,
+        "mean_unknown_fraction_shortest": 0.7398532184013896,
+        "mean_unknown_fraction_minimax": 0.7399062147078607
+      },
+      "trials": [
+        {
+          "base": "-8,46",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 37,
+            "max_I": 0.22517281105990783,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 38,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 45,
+            "max_I": 0.055126728110599085,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 46,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.055126728110599085
+        },
+        {
+          "base": "-8,46",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 11,
+            "max_I": 0.03636363636363637,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 11,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 11,
+            "max_I": 0.03636363636363637,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 11,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.03636363636363637
+        },
+        {
+          "base": "-8,46",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 54,
+            "max_I": 0.2624423963133641,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 24,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 54,
+            "max_I": 0.22324628776241678,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 24,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.22324628776241678
+        },
+        {
+          "base": "-8,46",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 70,
+            "max_I": 0.27542242703533026,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 40,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 70,
+            "max_I": 0.27064516129032257,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 40,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.27064516129032257
+        },
+        {
+          "base": "-8,46",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 178,
+            "max_I": 0.3917818740399385,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 63,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 180,
+            "max_I": 0.22776497695852535,
+            "later_occupied_cells": 4,
+            "later_unknown_cells": 71,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.22776497695852535
+        },
+        {
+          "base": "-8,46",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 277,
+            "max_I": 0.48970814132104457,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 162,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 279,
+            "max_I": 0.3533640552995392,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 165,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.3533640552995392
+        },
+        {
+          "base": "-8,46",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 359,
+            "max_I": 0.6141321044546851,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 244,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 359,
+            "max_I": 0.45976958525345624,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 244,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.45976958525345624
+        },
+        {
+          "base": "-8,46",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 392,
+            "max_I": 0.6498463901689708,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 277,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 394,
+            "max_I": 0.47161290322580646,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 279,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.47161290322580646
+        },
+        {
+          "base": "-8,46",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 361,
+            "max_I": 0.6089861751152074,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 246,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 361,
+            "max_I": 0.5408986175115208,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 246,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.5408986175115208
+        },
+        {
+          "base": "-10,77",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 37,
+            "max_I": 0.24245391705069125,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 38,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 43,
+            "max_I": 0.07899036447423545,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 44,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.07899036447423545
+        },
+        {
+          "base": "-10,77",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 46,
+            "max_I": 0.24245391705069125,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 46,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 54,
+            "max_I": 0.06904761904761905,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 54,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.06904761904761905
+        },
+        {
+          "base": "-10,77",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 91,
+            "max_I": 0.30506912442396317,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 61,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 91,
+            "max_I": 0.26587301587301587,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 61,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.26587301587301587
+        },
+        {
+          "base": "-10,77",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 107,
+            "max_I": 0.31804915514592935,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 77,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 107,
+            "max_I": 0.31327188940092165,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 77,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.31327188940092165
+        },
+        {
+          "base": "-10,77",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 215,
+            "max_I": 0.4344086021505376,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 100,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 217,
+            "max_I": 0.2703917050691244,
+            "later_occupied_cells": 4,
+            "later_unknown_cells": 108,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.2703917050691244
+        },
+        {
+          "base": "-10,77",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 314,
+            "max_I": 0.5323348694316437,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 199,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 316,
+            "max_I": 0.39599078341013827,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 202,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.39599078341013827
+        },
+        {
+          "base": "-10,77",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 396,
+            "max_I": 0.6567588325652841,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 281,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 396,
+            "max_I": 0.5023963133640553,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 281,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.5023963133640553
+        },
+        {
+          "base": "-10,77",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 429,
+            "max_I": 0.6924731182795699,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 314,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 431,
+            "max_I": 0.5142396313364055,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 316,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.5142396313364055
+        },
+        {
+          "base": "-10,77",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 398,
+            "max_I": 0.6516129032258065,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 283,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 398,
+            "max_I": 0.5835253456221199,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 283,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.5835253456221199
+        },
+        {
+          "base": "-7,36",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 11,
+            "max_I": 0.049036447423544204,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 9,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 11,
+            "max_I": 0.049036447423544204,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 9,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.049036447423544204
+        },
+        {
+          "base": "-7,36",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 46,
+            "max_I": 0.23554147465437789,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 47,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 54,
+            "max_I": 0.06549539170506913,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 51,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.06549539170506913
+        },
+        {
+          "base": "-7,36",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 45,
+            "max_I": 0.252073732718894,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 15,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 45,
+            "max_I": 0.21287762416794676,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 15,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.21287762416794676
+        },
+        {
+          "base": "-7,36",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 61,
+            "max_I": 0.2650537634408602,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 31,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 61,
+            "max_I": 0.26027649769585254,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 31,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.26027649769585254
+        },
+        {
+          "base": "-7,36",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 169,
+            "max_I": 0.3814132104454685,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 54,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 171,
+            "max_I": 0.2173963133640553,
+            "later_occupied_cells": 4,
+            "later_unknown_cells": 62,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.2173963133640553
+        },
+        {
+          "base": "-7,36",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 268,
+            "max_I": 0.4793394777265745,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 153,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 270,
+            "max_I": 0.3429953917050691,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 156,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.3429953917050691
+        },
+        {
+          "base": "-7,36",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 350,
+            "max_I": 0.603763440860215,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 235,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 350,
+            "max_I": 0.44940092165898615,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 235,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.44940092165898615
+        },
+        {
+          "base": "-7,36",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 383,
+            "max_I": 0.6394777265745007,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 268,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 385,
+            "max_I": 0.46124423963133643,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 270,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.46124423963133643
+        },
+        {
+          "base": "-7,36",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 352,
+            "max_I": 0.5986175115207374,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 237,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 352,
+            "max_I": 0.5305299539170507,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 237,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.5305299539170507
+        },
+        {
+          "base": "-32,26",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 54,
+            "max_I": 0.24684196259148822,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 23,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 54,
+            "max_I": 0.22785458269329237,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 23,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.22785458269329237
+        },
+        {
+          "base": "-32,26",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 91,
+            "max_I": 0.2873847926267281,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 62,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 95,
+            "max_I": 0.22785458269329237,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 61,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.22785458269329237
+        },
+        {
+          "base": "-32,26",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 45,
+            "max_I": 0.24684196259148822,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 16,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 45,
+            "max_I": 0.22785458269329237,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 16,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.22785458269329237
+        },
+        {
+          "base": "-32,26",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 18,
+            "max_I": 0.2107373271889401,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 19,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 18,
+            "max_I": 0.2107373271889401,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 19,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.2107373271889401
+        },
+        {
+          "base": "-32,26",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 128,
+            "max_I": 0.33417818740399385,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 44,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 130,
+            "max_I": 0.17016129032258065,
+            "later_occupied_cells": 4,
+            "later_unknown_cells": 52,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.17016129032258065
+        },
+        {
+          "base": "-32,26",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 227,
+            "max_I": 0.43210445468509984,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 143,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 229,
+            "max_I": 0.29576036866359445,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 146,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.29576036866359445
+        },
+        {
+          "base": "-32,26",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 309,
+            "max_I": 0.5565284178187404,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 225,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 309,
+            "max_I": 0.4021658986175115,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 225,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.4021658986175115
+        },
+        {
+          "base": "-32,26",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 342,
+            "max_I": 0.5922427035330261,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 258,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 344,
+            "max_I": 0.4140092165898618,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 260,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.4140092165898618
+        },
+        {
+          "base": "-32,26",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 311,
+            "max_I": 0.5513824884792627,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 227,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 311,
+            "max_I": 0.483294930875576,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 227,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.483294930875576
+        },
+        {
+          "base": "-45,27",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 70,
+            "max_I": 0.2652751423149905,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 39,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 70,
+            "max_I": 0.24628776241679468,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 39,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.24628776241679468
+        },
+        {
+          "base": "-45,27",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 107,
+            "max_I": 0.3058179723502304,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 78,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 111,
+            "max_I": 0.24628776241679468,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 77,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.24628776241679468
+        },
+        {
+          "base": "-45,27",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 61,
+            "max_I": 0.2652751423149905,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 32,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 61,
+            "max_I": 0.24628776241679468,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 32,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.24628776241679468
+        },
+        {
+          "base": "-45,27",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 18,
+            "max_I": 0.19700460829493088,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 19,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 18,
+            "max_I": 0.19,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 19,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.19
+        },
+        {
+          "base": "-45,27",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 116,
+            "max_I": 0.3203533026113671,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 32,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 118,
+            "max_I": 0.19,
+            "later_occupied_cells": 4,
+            "later_unknown_cells": 39,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.19
+        },
+        {
+          "base": "-45,27",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 215,
+            "max_I": 0.41827956989247306,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 131,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 217,
+            "max_I": 0.2819354838709678,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 134,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.2819354838709678
+        },
+        {
+          "base": "-45,27",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 297,
+            "max_I": 0.5427035330261136,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 213,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 297,
+            "max_I": 0.3883410138248848,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 213,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.3883410138248848
+        },
+        {
+          "base": "-45,27",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 330,
+            "max_I": 0.5784178187403993,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 246,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 332,
+            "max_I": 0.40018433179723506,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 248,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.40018433179723506
+        },
+        {
+          "base": "-45,27",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 299,
+            "max_I": 0.537557603686636,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 215,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 299,
+            "max_I": 0.4694700460829493,
+            "later_occupied_cells": 5,
+            "later_unknown_cells": 215,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.4694700460829493
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 178,
+            "max_I": 0.38969910544863107,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 81,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 178,
+            "max_I": 0.37071172555043524,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 81,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.37071172555043524
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 215,
+            "max_I": 0.43024193548387096,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 120,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 219,
+            "max_I": 0.37071172555043524,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 119,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.37071172555043524
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 169,
+            "max_I": 0.38969910544863107,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 74,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 169,
+            "max_I": 0.37071172555043524,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 74,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.37071172555043524
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 128,
+            "max_I": 0.32695852534562214,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 63,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 128,
+            "max_I": 0.25940269408011346,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 60,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.25940269408011346
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 116,
+            "max_I": 0.32695852534562214,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 51,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 116,
+            "max_I": 0.32364055299539174,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 51,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.32364055299539174
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 99,
+            "max_I": 0.2846390168970814,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 100,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 101,
+            "max_I": 0.14829493087557605,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 102,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.14829493087557605
+        },
+        {
+          "base": "-55,-45",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 181,
+            "max_I": 0.40906298003072195,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 182,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 181,
+            "max_I": 0.25470046082949305,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 182,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.25470046082949305
+        },
+        {
+          "base": "-55,-45",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 214,
+            "max_I": 0.44477726574500764,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 215,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 216,
+            "max_I": 0.2665437788018433,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 217,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.2665437788018433
+        },
+        {
+          "base": "-55,-45",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 183,
+            "max_I": 0.40391705069124423,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 184,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 183,
+            "max_I": 0.3358294930875576,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 184,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.3358294930875576
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 277,
+            "max_I": 0.5037544049878016,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 179,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 277,
+            "max_I": 0.48476702508960573,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 179,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.48476702508960573
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 314,
+            "max_I": 0.5442972350230415,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 218,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 318,
+            "max_I": 0.48476702508960573,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 217,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.48476702508960573
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 268,
+            "max_I": 0.5037544049878016,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 172,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 268,
+            "max_I": 0.48476702508960573,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 172,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.48476702508960573
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 227,
+            "max_I": 0.4410138248847926,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 161,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 227,
+            "max_I": 0.37345799361928395,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 158,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.37345799361928395
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 215,
+            "max_I": 0.4410138248847926,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 149,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 215,
+            "max_I": 0.4376958525345622,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 149,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.4376958525345622
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 99,
+            "max_I": 0.32380952380952377,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 99,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 101,
+            "max_I": 0.13512544802867382,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 101,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.13512544802867382
+        },
+        {
+          "base": "-6,-71",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 82,
+            "max_I": 0.29500768049155146,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 83,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 82,
+            "max_I": 0.14064516129032256,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 83,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.14064516129032256
+        },
+        {
+          "base": "-6,-71",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 115,
+            "max_I": 0.33072196620583716,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 116,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 117,
+            "max_I": 0.15248847926267284,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 118,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.15248847926267284
+        },
+        {
+          "base": "-6,-71",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 84,
+            "max_I": 0.28986175115207374,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 85,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 84,
+            "max_I": 0.22177419354838707,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 85,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.22177419354838707
+        },
+        {
+          "base": "62,-77",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 359,
+            "max_I": 0.5982244510707508,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 261,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 359,
+            "max_I": 0.579237071172555,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 261,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.579237071172555
+        },
+        {
+          "base": "62,-77",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 396,
+            "max_I": 0.6387672811059908,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 300,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 400,
+            "max_I": 0.579237071172555,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 299,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.579237071172555
+        },
+        {
+          "base": "62,-77",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 350,
+            "max_I": 0.5982244510707508,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 254,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 350,
+            "max_I": 0.579237071172555,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 254,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.579237071172555
+        },
+        {
+          "base": "62,-77",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 309,
+            "max_I": 0.535483870967742,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 243,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 309,
+            "max_I": 0.4679280397022333,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 240,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.4679280397022333
+        },
+        {
+          "base": "62,-77",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 297,
+            "max_I": 0.535483870967742,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 231,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 297,
+            "max_I": 0.5321658986175115,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 231,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.5321658986175115
+        },
+        {
+          "base": "62,-77",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 181,
+            "max_I": 0.41827956989247306,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 181,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 183,
+            "max_I": 0.22959549411162314,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 183,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.22959549411162314
+        },
+        {
+          "base": "62,-77",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 82,
+            "max_I": 0.2909509844993716,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 83,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 84,
+            "max_I": 0.18064516129032257,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 85,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.18064516129032257
+        },
+        {
+          "base": "62,-77",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 43,
+            "max_I": 0.25583717357910907,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 44,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 107,
+            "max_I": 0.10410138248847926,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 108,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.10410138248847926
+        },
+        {
+          "base": "62,-77",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 94,
+            "max_I": 0.3013824884792627,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 95,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 94,
+            "max_I": 0.233294930875576,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 95,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.233294930875576
+        },
+        {
+          "base": "80,-64",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 392,
+            "max_I": 0.6362428842504744,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 294,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 392,
+            "max_I": 0.6172555043522785,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 294,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.6172555043522785
+        },
+        {
+          "base": "80,-64",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 429,
+            "max_I": 0.6767857142857143,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 333,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 433,
+            "max_I": 0.6172555043522785,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 332,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.6172555043522785
+        },
+        {
+          "base": "80,-64",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 383,
+            "max_I": 0.6362428842504744,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 287,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 383,
+            "max_I": 0.6172555043522785,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 287,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.6172555043522785
+        },
+        {
+          "base": "80,-64",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 342,
+            "max_I": 0.5735023041474655,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 276,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 342,
+            "max_I": 0.5059464728819567,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 273,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.5059464728819567
+        },
+        {
+          "base": "80,-64",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 330,
+            "max_I": 0.5735023041474655,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 264,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 330,
+            "max_I": 0.570184331797235,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 264,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.570184331797235
+        },
+        {
+          "base": "80,-64",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 214,
+            "max_I": 0.4562980030721966,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 214,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 216,
+            "max_I": 0.26761392729134664,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 216,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.26761392729134664
+        },
+        {
+          "base": "80,-64",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 115,
+            "max_I": 0.3289694176790951,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 116,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 115,
+            "max_I": 0.21635944700460827,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 116,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.21635944700460827
+        },
+        {
+          "base": "80,-64",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 43,
+            "max_I": 0.25468509984639015,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 44,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 107,
+            "max_I": 0.12105990783410138,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 108,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.12105990783410138
+        },
+        {
+          "base": "80,-64",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 99,
+            "max_I": 0.3071428571428571,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 100,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 99,
+            "max_I": 0.23905529953917048,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 100,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.23905529953917048
+        },
+        {
+          "base": "8,-37",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 361,
+            "max_I": 0.6005285985361887,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 263,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 361,
+            "max_I": 0.5815412186379928,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 263,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.5815412186379928
+        },
+        {
+          "base": "8,-37",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 398,
+            "max_I": 0.6410714285714285,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 302,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 402,
+            "max_I": 0.5815412186379928,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 301,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.5815412186379928
+        },
+        {
+          "base": "8,-37",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 352,
+            "max_I": 0.6005285985361887,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 256,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 352,
+            "max_I": 0.5815412186379928,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 256,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.5815412186379928
+        },
+        {
+          "base": "8,-37",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 311,
+            "max_I": 0.5377880184331797,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 245,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 311,
+            "max_I": 0.47023218716767107,
+            "later_occupied_cells": 1,
+            "later_unknown_cells": 242,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.47023218716767107
+        },
+        {
+          "base": "8,-37",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 299,
+            "max_I": 0.5377880184331797,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 233,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 299,
+            "max_I": 0.5344700460829493,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 233,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.5344700460829493
+        },
+        {
+          "base": "8,-37",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 183,
+            "max_I": 0.4205837173579109,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 183,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 185,
+            "max_I": 0.23189964157706094,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 185,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.23189964157706094
+        },
+        {
+          "base": "8,-37",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 84,
+            "max_I": 0.2932551319648094,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 85,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 84,
+            "max_I": 0.18064516129032257,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 85,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.18064516129032257
+        },
+        {
+          "base": "8,-37",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 94,
+            "max_I": 0.3088325652841782,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 95,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 94,
+            "max_I": 0.15447004608294929,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 95,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.15447004608294929
+        },
+        {
+          "base": "8,-37",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "observed_block_endpoints_eligible": true,
+          "common_free_endpoints_eligible": false,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest": {
+            "steps": 99,
+            "max_I": 0.3122887864823349,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 100,
+            "all_later_observed_free": false
+          },
+          "minimax": {
+            "steps": 99,
+            "max_I": 0.1340552995391705,
+            "later_occupied_cells": 0,
+            "later_unknown_cells": 100,
+            "all_later_observed_free": false
+          },
+          "tau_star": 0.1340552995391705
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "two preprocessed mirror sources, supplied pose and original dataset provenance/rights not independently verified",
+    "same earlier data as C03, already inspected; exploratory not independent holdout",
+    "score is geometric proxy, no uncertainty calibration from C02 or physical return",
+    "unknown and occupied distinct; no route execution or causal intervention",
+    "paired correlated tasks within two recordings; no inferential CI"
+  ],
+  "physical_robot_trials": 0
+}

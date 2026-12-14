@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {study} from '../experiments/eval_anti_collapse_policy.mjs';
+import {entropy} from '../code/anti_collapse_policy.mjs';
+import {selectGlobal} from '../code/global_certified_landmarks.mjs';
+const a=study({small:true}),b=study({small:true});
+assert.deepEqual(a,b);assert.equal(a.exactChecks,16);assert.equal(a.budgetChecks,48);
+assert.ok(Math.abs(entropy(.5)-Math.log(2))<1e-12);assert.ok(entropy(.99)<entropy(.5));
+const seen=[];
+const r=selectGlobal({n:3,k:1,costs:[0],lowerBound:()=>1,evaluate:()=>({status:'found',cost:0,expanded:1,path:[0]}),tiePruning:true,branchChoice:(children,best,t)=>{assert.ok(Object.isFrozen(t));seen.push(t);return 0;}});
+assert.equal(r.best.mask,1);assert.equal(r.certified,true);assert.equal(seen.length,r.choiceCalls);
+for(let i=1;i<seen.length;i++)assert.ok(seen[i].work>=seen[i-1].work&&seen[i].visitedBranchNodes>=seen[i-1].visitedBranchNodes);
+console.log(JSON.stringify({status:'passed',exactChecks:a.exactChecks,budgetChecks:a.budgetChecks,deterministicReplay:true},null,2));

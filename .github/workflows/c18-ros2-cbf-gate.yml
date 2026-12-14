@@ -1,3 +1,6 @@
+# Requested native replay on the commissioning PR; original validation steps unchanged.
+# Dataset programme: replay existing recorded-data / native validation workload.
+# Execution success is not scientific or physical validation.
 name: C18 actual ROS2 Jazzy isolated CBF gate
 
 on:

@@ -1,0 +1,587 @@
+{
+  "source_dimensions": [
+    3159,
+    2765
+  ],
+  "raw_free_pixels": 1411773,
+  "grid_dimensions": [
+    631,
+    553
+  ],
+  "stride": 5,
+  "split": {
+    "mid": 315,
+    "guard_cells": 4,
+    "train_largest_component": 30032,
+    "test_largest_component": 22299
+  },
+  "training_rows": 1536,
+  "train_goals": 12,
+  "test_goals": 12,
+  "weights": [
+    0.009216143688275164,
+    0.02497968604815549,
+    0.005524622629896239,
+    0.02100375370683856,
+    -0.021291004653718266
+  ],
+  "epochs": 500,
+  "seed": 2026,
+  "queries": 36,
+  "optimal_cost_matches": 36,
+  "mean_manhattan_expanded": 2163.8611111111113,
+  "mean_learned_expanded": 2213.8333333333335,
+  "manhattan_mae_cells": 28.555555555555557,
+  "learned_mae_cells": 25.91720208042752,
+  "trials": [
+    {
+      "start": [
+        533,
+        147
+      ],
+      "goal": [
+        568,
+        398
+      ],
+      "bfs_cost": 304,
+      "manhattan_expanded": 1218,
+      "learned_expanded": 1216,
+      "manhattan": 286,
+      "predicted": 294.27194558268616
+    },
+    {
+      "start": [
+        552,
+        338
+      ],
+      "goal": [
+        568,
+        398
+      ],
+      "bfs_cost": 76,
+      "manhattan_expanded": 77,
+      "learned_expanded": 77,
+      "manhattan": 76,
+      "predicted": 85.24396721136496
+    },
+    {
+      "start": [
+        415,
+        318
+      ],
+      "goal": [
+        568,
+        398
+      ],
+      "bfs_cost": 233,
+      "manhattan_expanded": 240,
+      "learned_expanded": 234,
+      "manhattan": 233,
+      "predicted": 243.14158776532253
+    },
+    {
+      "start": [
+        467,
+        336
+      ],
+      "goal": [
+        456,
+        410
+      ],
+      "bfs_cost": 85,
+      "manhattan_expanded": 106,
+      "learned_expanded": 106,
+      "manhattan": 85,
+      "predicted": 91.55664916153545
+    },
+    {
+      "start": [
+        335,
+        113
+      ],
+      "goal": [
+        456,
+        410
+      ],
+      "bfs_cost": 476,
+      "manhattan_expanded": 5996,
+      "learned_expanded": 5998,
+      "manhattan": 418,
+      "predicted": 428.71017633410304
+    },
+    {
+      "start": [
+        360,
+        326
+      ],
+      "goal": [
+        456,
+        410
+      ],
+      "bfs_cost": 186,
+      "manhattan_expanded": 1978,
+      "learned_expanded": 1980,
+      "manhattan": 180,
+      "predicted": 188.7429611172103
+    },
+    {
+      "start": [
+        377,
+        316
+      ],
+      "goal": [
+        426,
+        94
+      ],
+      "bfs_cost": 295,
+      "manhattan_expanded": 2066,
+      "learned_expanded": 2068,
+      "manhattan": 271,
+      "predicted": 279.43884912677356
+    },
+    {
+      "start": [
+        332,
+        101
+      ],
+      "goal": [
+        426,
+        94
+      ],
+      "bfs_cost": 101,
+      "manhattan_expanded": 102,
+      "learned_expanded": 102,
+      "manhattan": 101,
+      "predicted": 109.2076042049354
+    },
+    {
+      "start": [
+        383,
+        99
+      ],
+      "goal": [
+        426,
+        94
+      ],
+      "bfs_cost": 48,
+      "manhattan_expanded": 49,
+      "learned_expanded": 49,
+      "manhattan": 48,
+      "predicted": 54.921032488163135
+    },
+    {
+      "start": [
+        356,
+        357
+      ],
+      "goal": [
+        552,
+        504
+      ],
+      "bfs_cost": 385,
+      "manhattan_expanded": 3296,
+      "learned_expanded": 3296,
+      "manhattan": 343,
+      "predicted": 357.2887468817932
+    },
+    {
+      "start": [
+        362,
+        316
+      ],
+      "goal": [
+        552,
+        504
+      ],
+      "bfs_cost": 404,
+      "manhattan_expanded": 7264,
+      "learned_expanded": 7265,
+      "manhattan": 378,
+      "predicted": 389.746653478186
+    },
+    {
+      "start": [
+        363,
+        363
+      ],
+      "goal": [
+        552,
+        504
+      ],
+      "bfs_cost": 386,
+      "manhattan_expanded": 3284,
+      "learned_expanded": 3284,
+      "manhattan": 330,
+      "predicted": 344.0760658945071
+    },
+    {
+      "start": [
+        335,
+        329
+      ],
+      "goal": [
+        389,
+        329
+      ],
+      "bfs_cost": 58,
+      "manhattan_expanded": 69,
+      "learned_expanded": 69,
+      "manhattan": 54,
+      "predicted": 61.16428971390202
+    },
+    {
+      "start": [
+        342,
+        505
+      ],
+      "goal": [
+        389,
+        329
+      ],
+      "bfs_cost": 223,
+      "manhattan_expanded": 224,
+      "learned_expanded": 281,
+      "manhattan": 223,
+      "predicted": 236.4002594390078
+    },
+    {
+      "start": [
+        396,
+        105
+      ],
+      "goal": [
+        389,
+        329
+      ],
+      "bfs_cost": 305,
+      "manhattan_expanded": 1821,
+      "learned_expanded": 1800,
+      "manhattan": 231,
+      "predicted": 241.05298375887043
+    },
+    {
+      "start": [
+        427,
+        121
+      ],
+      "goal": [
+        444,
+        517
+      ],
+      "bfs_cost": 469,
+      "manhattan_expanded": 3497,
+      "learned_expanded": 3502,
+      "manhattan": 413,
+      "predicted": 423.26877405624094
+    },
+    {
+      "start": [
+        416,
+        303
+      ],
+      "goal": [
+        444,
+        517
+      ],
+      "bfs_cost": 272,
+      "manhattan_expanded": 1403,
+      "learned_expanded": 1408,
+      "manhattan": 242,
+      "predicted": 245.56476514681822
+    },
+    {
+      "start": [
+        361,
+        381
+      ],
+      "goal": [
+        444,
+        517
+      ],
+      "bfs_cost": 239,
+      "manhattan_expanded": 903,
+      "learned_expanded": 908,
+      "manhattan": 219,
+      "predicted": 223.44694647513
+    },
+    {
+      "start": [
+        450,
+        465
+      ],
+      "goal": [
+        431,
+        333
+      ],
+      "bfs_cost": 169,
+      "manhattan_expanded": 728,
+      "learned_expanded": 728,
+      "manhattan": 151,
+      "predicted": 158.12211077109419
+    },
+    {
+      "start": [
+        422,
+        207
+      ],
+      "goal": [
+        431,
+        333
+      ],
+      "bfs_cost": 147,
+      "manhattan_expanded": 794,
+      "learned_expanded": 794,
+      "manhattan": 135,
+      "predicted": 141.83449072566364
+    },
+    {
+      "start": [
+        400,
+        337
+      ],
+      "goal": [
+        431,
+        333
+      ],
+      "bfs_cost": 35,
+      "manhattan_expanded": 36,
+      "learned_expanded": 36,
+      "manhattan": 35,
+      "predicted": 46.386185083472554
+    },
+    {
+      "start": [
+        492,
+        95
+      ],
+      "goal": [
+        547,
+        115
+      ],
+      "bfs_cost": 75,
+      "manhattan_expanded": 76,
+      "learned_expanded": 76,
+      "manhattan": 75,
+      "predicted": 82.31534668311346
+    },
+    {
+      "start": [
+        523,
+        268
+      ],
+      "goal": [
+        547,
+        115
+      ],
+      "bfs_cost": 177,
+      "manhattan_expanded": 178,
+      "learned_expanded": 178,
+      "manhattan": 177,
+      "predicted": 187.56019881002004
+    },
+    {
+      "start": [
+        349,
+        439
+      ],
+      "goal": [
+        547,
+        115
+      ],
+      "bfs_cost": 522,
+      "manhattan_expanded": 3815,
+      "learned_expanded": 3765,
+      "manhattan": 522,
+      "predicted": 537.4544902098845
+    },
+    {
+      "start": [
+        523,
+        225
+      ],
+      "goal": [
+        444,
+        88
+      ],
+      "bfs_cost": 236,
+      "manhattan_expanded": 799,
+      "learned_expanded": 779,
+      "manhattan": 216,
+      "predicted": 221.39185044051902
+    },
+    {
+      "start": [
+        561,
+        474
+      ],
+      "goal": [
+        444,
+        88
+      ],
+      "bfs_cost": 529,
+      "manhattan_expanded": 5432,
+      "learned_expanded": 5412,
+      "manhattan": 503,
+      "predicted": 511.4408754292923
+    },
+    {
+      "start": [
+        519,
+        303
+      ],
+      "goal": [
+        444,
+        88
+      ],
+      "bfs_cost": 318,
+      "manhattan_expanded": 1653,
+      "learned_expanded": 1633,
+      "manhattan": 290,
+      "predicted": 293.1329593828601
+    },
+    {
+      "start": [
+        455,
+        329
+      ],
+      "goal": [
+        389,
+        104
+      ],
+      "bfs_cost": 323,
+      "manhattan_expanded": 3555,
+      "learned_expanded": 3557,
+      "manhattan": 291,
+      "predicted": 302.53308909986976
+    },
+    {
+      "start": [
+        417,
+        323
+      ],
+      "goal": [
+        389,
+        104
+      ],
+      "bfs_cost": 277,
+      "manhattan_expanded": 2741,
+      "learned_expanded": 2743,
+      "manhattan": 247,
+      "predicted": 261.2569810500151
+    },
+    {
+      "start": [
+        456,
+        330
+      ],
+      "goal": [
+        389,
+        104
+      ],
+      "bfs_cost": 325,
+      "manhattan_expanded": 3592,
+      "learned_expanded": 3594,
+      "manhattan": 293,
+      "predicted": 302.4438336758337
+    },
+    {
+      "start": [
+        478,
+        76
+      ],
+      "goal": [
+        373,
+        511
+      ],
+      "bfs_cost": 584,
+      "manhattan_expanded": 7889,
+      "learned_expanded": 7891,
+      "manhattan": 540,
+      "predicted": 551.144183541663
+    },
+    {
+      "start": [
+        349,
+        308
+      ],
+      "goal": [
+        373,
+        511
+      ],
+      "bfs_cost": 239,
+      "manhattan_expanded": 2109,
+      "learned_expanded": 2111,
+      "manhattan": 227,
+      "predicted": 235.7186019741896
+    },
+    {
+      "start": [
+        395,
+        329
+      ],
+      "goal": [
+        373,
+        511
+      ],
+      "bfs_cost": 248,
+      "manhattan_expanded": 2366,
+      "learned_expanded": 2368,
+      "manhattan": 204,
+      "predicted": 208.8253182498476
+    },
+    {
+      "start": [
+        322,
+        92
+      ],
+      "goal": [
+        350,
+        444
+      ],
+      "bfs_cost": 538,
+      "manhattan_expanded": 4092,
+      "learned_expanded": 4041,
+      "manhattan": 380,
+      "predicted": 388.73377806032363
+    },
+    {
+      "start": [
+        338,
+        91
+      ],
+      "goal": [
+        350,
+        444
+      ],
+      "bfs_cost": 523,
+      "manhattan_expanded": 4103,
+      "learned_expanded": 4052,
+      "manhattan": 365,
+      "predicted": 373.3404069477113
+    },
+    {
+      "start": [
+        518,
+        278
+      ],
+      "goal": [
+        350,
+        444
+      ],
+      "bfs_cost": 334,
+      "manhattan_expanded": 348,
+      "learned_expanded": 2297,
+      "manhattan": 334,
+      "predicted": 347.7090890914499
+    }
+  ],
+  "physical_robot_trials": 0,
+  "source_repo": "IRVLUTD/IntelX",
+  "source_commit": "a4ea8146328702782362e486c7f528e9c25fd8d7",
+  "source_path": "data/maps/real/ecss_corridor.pgm",
+  "source_git_blob": "805a9ccd53cb18b564509ee41b0320d8b87f9b65",
+  "source_bytes": 8734652,
+  "source_identity_check": "GitHub connector blob metadata and decoded byte count; local CLI verifies git blob SHA-1",
+  "evidence": "actual SLAM-derived geometry, generated planning queries, spatial holdout within one map",
+  "method": "new linear residual tie-breaker, not existing C01 neural network"
+}

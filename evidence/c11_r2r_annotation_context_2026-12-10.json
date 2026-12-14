@@ -1,0 +1,226 @@
+{
+  "contribution": "C11",
+  "evidence_class": "human_authored_navigation_annotations_language_only",
+  "source": {
+    "repository": "zzxslp/XL-VLN",
+    "commit": "c283ff0d0310caa4cd93a3ea31b8cf52ff1b6740",
+    "files": [
+      {
+        "split": "development",
+        "path": "data/R2R_val_seen_en.json",
+        "git_blob": "a13f832bb944603e3235df92992834e1ddcae355",
+        "bytes": 292756
+      },
+      {
+        "split": "evaluation",
+        "path": "data/R2R_val_unseen_en.json",
+        "git_blob": "bd509e93e160481614205910d1c259590ff8fbf4",
+        "bytes": 665674
+      }
+    ]
+  },
+  "protocol_commit": "48879e25cd5e3e8fe66c69f85e0a8c9e320e9679",
+  "counts": {
+    "development_routes": 339,
+    "development_scans": 56,
+    "evaluation_routes": 783,
+    "evaluation_scans": 11,
+    "instructions": 3366,
+    "excluded_development_routes": 1
+  },
+  "fit": {
+    "median_m": 9.9,
+    "slope_m_per_word": 0.1505047480574889,
+    "intercept_m": 6.188403982230464
+  },
+  "results": {
+    "overall": {
+      "median": {
+        "mae_m": 2.134942528735631,
+        "rmse_m": 2.719445937483692,
+        "mean_signed_error_m": 0.3954533844189025
+      },
+      "word_count": {
+        "mae_m": 2.0356914938517434,
+        "rmse_m": 2.517964609137042,
+        "mean_signed_error_m": 0.6238269163722975
+      }
+    },
+    "macro_scan_mae_m": {
+      "median": 2.274793103774392,
+      "word_count": 2.077582902403735
+    },
+    "per_scan": {
+      "2azQ1b91cZZ": {
+        "routes": 100,
+        "models": {
+          "median": {
+            "mae_m": 2.2870999999999997,
+            "rmse_m": 2.7307861505434663,
+            "mean_signed_error_m": 1.0156999999999996
+          },
+          "word_count": {
+            "mae_m": 2.1699791577273975,
+            "rmse_m": 2.6208810394157234,
+            "mean_signed_error_m": 1.344654785080516
+          }
+        }
+      },
+      "8194nk5LbLH": {
+        "routes": 15,
+        "models": {
+          "median": {
+            "mae_m": 2.0893333333333333,
+            "rmse_m": 2.5108989094213516,
+            "mean_signed_error_m": 0.19866666666666705
+          },
+          "word_count": {
+            "mae_m": 1.4785055515639909,
+            "rmse_m": 1.9595527587378607,
+            "mean_signed_error_m": -0.5964817887444177
+          }
+        }
+      },
+      "EU6Fwq7SyZv": {
+        "routes": 64,
+        "models": {
+          "median": {
+            "mae_m": 1.9129687500000008,
+            "rmse_m": 2.3102837352801493,
+            "mean_signed_error_m": 1.3170312500000003
+          },
+          "word_count": {
+            "mae_m": 1.555451427830138,
+            "rmse_m": 2.0099640442492737,
+            "mean_signed_error_m": 0.9102686583261579
+          }
+        }
+      },
+      "QUCTc6BB5sX": {
+        "routes": 93,
+        "models": {
+          "median": {
+            "mae_m": 2.2599999999999993,
+            "rmse_m": 2.8906486231234663,
+            "mean_signed_error_m": -1.2172043010752678
+          },
+          "word_count": {
+            "mae_m": 2.0555242048078814,
+            "rmse_m": 2.5057470600122413,
+            "mean_signed_error_m": -0.7060362765723205
+          }
+        }
+      },
+      "TbHJrupSAjP": {
+        "routes": 100,
+        "models": {
+          "median": {
+            "mae_m": 1.7494000000000003,
+            "rmse_m": 2.1498637166108923,
+            "mean_signed_error_m": 0.32600000000000023
+          },
+          "word_count": {
+            "mae_m": 1.7946677613045625,
+            "rmse_m": 2.123044265790424,
+            "mean_signed_error_m": 0.830041975320728
+          }
+        }
+      },
+      "X7HyMhZNoso": {
+        "routes": 98,
+        "models": {
+          "median": {
+            "mae_m": 2.784081632653062,
+            "rmse_m": 3.6733433028248483,
+            "mean_signed_error_m": 0.5059183673469392
+          },
+          "word_count": {
+            "mae_m": 2.411572832590986,
+            "rmse_m": 3.199185785219214,
+            "mean_signed_error_m": 0.459164156868434
+          }
+        }
+      },
+      "Z6MFQCViBuw": {
+        "routes": 60,
+        "models": {
+          "median": {
+            "mae_m": 2.485666666666667,
+            "rmse_m": 3.1867637711843857,
+            "mean_signed_error_m": -0.8933333333333329
+          },
+          "word_count": {
+            "mae_m": 2.3356271166287406,
+            "rmse_m": 2.8488784834791336,
+            "mean_signed_error_m": -0.8983318614426011
+          }
+        }
+      },
+      "oLBMNvg9in8": {
+        "routes": 100,
+        "models": {
+          "median": {
+            "mae_m": 1.6814000000000004,
+            "rmse_m": 2.140309323439021,
+            "mean_signed_error_m": 1.4569999999999999
+          },
+          "word_count": {
+            "mae_m": 1.9653179701973666,
+            "rmse_m": 2.275191933825899,
+            "mean_signed_error_m": 1.8090321797826645
+          }
+        }
+      },
+      "pLe4wQe7qrG": {
+        "routes": 6,
+        "models": {
+          "median": {
+            "mae_m": 3.828333333333333,
+            "rmse_m": 3.9723481720513876,
+            "mean_signed_error_m": 3.828333333333333
+          },
+          "word_count": {
+            "mae_m": 3.1770005260660716,
+            "rmse_m": 3.3261988767341784,
+            "mean_signed_error_m": 3.1770005260660716
+          }
+        }
+      },
+      "x8F5xyUWy9e": {
+        "routes": 47,
+        "models": {
+          "median": {
+            "mae_m": 1.9523404255319157,
+            "rmse_m": 2.3416497185222473,
+            "mean_signed_error_m": 1.395744680851064
+          },
+          "word_count": {
+            "mae_m": 1.8575581218711144,
+            "rmse_m": 2.1996635663761546,
+            "mean_signed_error_m": 1.3507005040565234
+          }
+        }
+      },
+      "zsNo4HB9uLZ": {
+        "routes": 100,
+        "models": {
+          "median": {
+            "mae_m": 1.9921000000000006,
+            "rmse_m": 2.504490566961673,
+            "mean_signed_error_m": -0.28849999999999976
+          },
+          "word_count": {
+            "mae_m": 2.0522072558528324,
+            "rmse_m": 2.5004052246556983,
+            "mean_signed_error_m": 0.3279188538703198
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "No RGB acquisition, VLM inference, semantic goal correctness or robot execution.",
+    "Reference route distances, not measured physical travel.",
+    "No independent original archive verification or raw redistribution."
+  ]
+}

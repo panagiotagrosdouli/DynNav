@@ -1,0 +1,8 @@
+import fs from 'node:fs';
+function evaluate(report){
+ const feat=t=>{let dx=Math.abs(t.start[0]-t.goal[0])/100,dy=Math.abs(t.start[1]-t.goal[1])/100;return [1,dx,dy,Math.min(dx,dy),Math.max(dx,dy)]};
+ const dot=(w,x)=>w.reduce((s,v,j)=>s+v*x[j],0);
+ function fit(rows){let w=[0,0,0,0,0];for(let e=0;e<500;e++){let grad=w.map(()=>0);for(let t of rows){let x=feat(t),target=(t.classic.expanded-t.neural.expanded)/t.classic.expanded,z=dot(w,x)-target;for(let j=0;j<w.length;j++)grad[j]+=2*z*x[j]/rows.length;}for(let j=0;j<w.length;j++)w[j]-=.02*(grad[j]+.01*w[j]);}return w;}
+ return report.folds.map((fold,i)=>({site:fold.site,train_site:report.folds[1-i].site,budgets:[0,4,8,16].map(k=>{let train=report.folds[1-i].trials.filter(t=>t.k===k),test=fold.trials.filter(t=>t.k===k),w=fit(train);let rows=test.map(t=>{let pred=dot(w,feat(t)),use=pred>.05;return {start:t.start,goal:t.goal,predicted_fractional_saving:pred,use_neural:use,classic:t.classic.expanded,neural:t.neural.expanded,selected:use?t.neural.expanded:t.classic.expanded,selected_neural_calls:use?t.neural.neural_calls:0,oracle:t.oracle.expanded};});let sum=fn=>rows.reduce((s,t)=>s+fn(t),0),base=sum(t=>t.classic);return {k,weights:w,train_queries:train.length,test_queries:test.length,selected_neural:rows.filter(t=>t.use_neural).length,selected_total_expansions:sum(t=>t.selected),classical_total_expansions:base,always_neural_total_expansions:sum(t=>t.neural),oracle_total_expansions:sum(t=>t.oracle),selected_neural_calls:sum(t=>t.selected_neural_calls),selected_saving_pct:100*(1-sum(t=>t.selected)/base),rows};})}));
+}
+console.log(JSON.stringify(evaluate(JSON.parse(fs.readFileSync(process.argv[2],'utf8'))),null,2));

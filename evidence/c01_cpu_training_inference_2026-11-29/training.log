@@ -1,0 +1,21 @@
+[INFO] Loaded npz from 'dynnav-checkout/contributions/01_learned_astar/models/heuristic_logs.npz'
+[INFO] Keys: ['X', 'y']
+[INFO] X shape: (12114, 11)
+[INFO] y shape: (12114,)
+[INFO] Input dim = 11
+[Epoch 1/15] Loss = 287.5403
+[Epoch 2/15] Loss = 0.7755
+[Epoch 3/15] Loss = 0.0303
+[Epoch 4/15] Loss = 0.0215
+[Epoch 5/15] Loss = 0.0186
+[Epoch 6/15] Loss = 0.0161
+[Epoch 7/15] Loss = 0.0134
+[Epoch 8/15] Loss = 0.0116
+[Epoch 9/15] Loss = 0.0096
+[Epoch 10/15] Loss = 0.0072
+[Epoch 11/15] Loss = 0.0047
+[Epoch 12/15] Loss = 0.0028
+[Epoch 13/15] Loss = 0.0019
+[Epoch 14/15] Loss = 0.0015
+[Epoch 15/15] Loss = 0.0013
+[INFO] Saved trained heuristic to: dynnav-checkout/results/c01_heuristic_trained_seed13.pt

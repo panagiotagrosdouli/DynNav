@@ -1,0 +1,57 @@
+name: C17 exact static connectivity audit
+on:
+  pull_request:
+    paths:
+      - "contributions/17_topological_semantic_maps/**"
+      - ".github/workflows/c17-exact-connectivity.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-connectivity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy scipy pillow pyyaml pytest
+      - name: Run existing and new C17 tests
+        env:
+          PYTHONPATH: .:contributions/17_topological_semantic_maps/experiments
+        run: python -m pytest -q contributions/17_topological_semantic_maps/tests
+      - name: Download and verify official physical-world LILocBench occupancy map
+        run: |
+          python - <<'PY'
+          import hashlib,zipfile,urllib.request,shutil,yaml
+          from pathlib import Path
+          root=Path("/tmp/c17_office");root.mkdir(parents=True,exist_ok=True)
+          zfile=root/"map_office.zip"
+          with urllib.request.urlopen("https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/map_office.zip",timeout=120) as src,zfile.open("wb") as dst:
+              shutil.copyfileobj(src,dst)
+          assert hashlib.sha256(zfile.read_bytes()).hexdigest()=="941f96bf90d7d89dddf76fb4864f45212318d39f2b4f1220318786e53f48f6b0", "Official occupancy archive changed"
+          with zipfile.ZipFile(zfile) as z:
+              for info in z.infolist():
+                  assert (root/info.filename).resolve().is_relative_to(root.resolve())
+              z.extractall(root)
+          candidates=[]
+          for path in root.rglob("*.yaml"):
+              v=yaml.safe_load(path.read_text())
+              if isinstance(v,dict) and isinstance(v.get("image"),str) and (path.parent/v["image"]).is_file():
+                  candidates.append(path)
+          assert len(candidates)==1
+          Path("/tmp/c17-map-yaml").write_text(str(candidates[0]))
+          PY
+      - name: Audit every unordered free-cell pair at three abstraction scales
+        env:
+          PYTHONPATH: .
+        run: |
+          python contributions/17_topological_semantic_maps/experiments/eval_exact_connectivity.py \
+            "$(cat /tmp/c17-map-yaml)" --out results/c17_exact_connectivity/report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c17-exact-connectivity
+          path: results/c17_exact_connectivity/report.json
+          if-no-files-found: warn

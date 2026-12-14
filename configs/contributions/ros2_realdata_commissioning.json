@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "scope": "commissioning targets, not verified ROS graph or completed experiments",
+  "base_revision": "e5a59aec8f735f12ee08fe8a305b84b1694a7a98",
+  "platform": "ROS 2 Jazzy / Gazebo Harmonic / Nav2; named physical robot separate from simulation",
+  "required_stages": [
+    "recorded_dataset",
+    "gazebo",
+    "physical_robot"
+  ],
+  "dataset_sources": {
+    "LILocBench": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+    "MR.CLAM": "https://asrl.utias.utoronto.ca/datasets/mrclam/",
+    "Room-to-Room": "https://bringmeaspoon.org/",
+    "DSEC": "https://dsec.ifi.uzh.ch/",
+    "TUM RGB-D": "https://huggingface.co/datasets/Voxel51/TUM-RGBD",
+    "Bonn RGB-D Dynamic": "https://www.ipb.uni-bonn.de/data/rgbd-dynamic-dataset/index.html"
+  },
+  "contributions": [
+    {
+      "id": "C01",
+      "directory": "contributions/01_learned_astar",
+      "target_package": "dynnav_c01_learned_astar",
+      "namespace": "/dynnav/c01",
+      "target_node": "learned_astar",
+      "robot_profile": "TurtleBot3",
+      "input_topics": [
+        "/map",
+        "/tf",
+        "/goal_pose"
+      ],
+      "output_topic": "/dynnav/c01/path",
+      "mission": "Shortest-path planning on recorded maps; learned model ablation",
+      "dataset_target": "LILocBench; Intel/MIT recorded LiDAR",
+      "primary_metrics": [
+        "path optimality",
+        "expansions",
+        "latency"
+      ],
+      "historical_ros_source": "contributions/01_learned_astar/experiments/ros2_get_plan_node.py",
+      "historical_dataset_document": "contributions/01_learned_astar/REAL_ROS2_EXECUTION_REPORT.md",
+      "status": "commissioning_required"
+    },
+    {
+      "id": "C02",
+      "directory": "contributions/02_uncertainty_calibration",
+      "target_package": "dynnav_c02_uncertainty",
+      "namespace": "/dynnav/c02",
+      "target_node": "uncertainty",
+      "robot_profile": "TurtleBot3",
+      "input_topics": [
+        "/odom",
+        "/scan",
+        "/tf"
+      ],
+      "output_topic": "/dynnav/c02/uncertainty",
+      "mission": "Pose error interval calibration with disjoint sessions",
+      "dataset_target": "MR.CLAM; LILocBench",
+      "primary_metrics": [
+        "coverage",
+        "interval width",
+        "error",
+        "abstention"
+      ],
+      "historical_ros_source": "contributions/02_uncertainty_calibration/experiments/ros2_archived_uncertainty_roundtrip.py",
+      "historical_dataset_document": "contributions/02_uncertainty_calibration/MRCLAM_THREE_WAY_UNCERTAINTY_EVIDENCE.md",
+      "status": "commissioning_required"
+    },
+    {
+      "id": "C03",
+      "directory": "contributions/03_belief_risk_planning",
+      "target_package": "dynnav_c03_risk_planner",
+      "namespace": "/dynnav/c03",
+      "target_node": "risk_planner",
+      "robot_profile": "TurtleBot3",
+      "input_topics": [
+        "/map",
+        "/scan",
+        "/tf"
+      ],
+      "output_topic": "/dynnav/c03/risk_path",
+      "mission": "Dynamic obstacle risk-aware planning",
+      "dataset_target": "LILocBench; recorded LiDAR",
+      "primary_metrics": [
+        "path length",
+        "risk tail",
+        "latency"
+      ],
+      "historical_ros_source": "contributions/03_belief_risk_planning/experiments/ros2_get_plan_risk.py",
+      "historical_dataset_document": "contributions/03_belief_risk_planning/RECORDED_LIDAR_PROTOCOL.md",
+      "status": "commissioning_required"
+    },
+    {
+      "id": "C04",
+      "directory": "contributions/04_irreversibility_returnability",
+      "target_package": "dynnav_c04_returnability",
+      "namespace": "/dynnav/c04",
+      "target_node": "returnability",
+      "robot_profile": "TurtleBot3",
+      "input_topics": [
+        "/map",
+        "/tf"
+      ],
+      "output_topic": "/dynnav/c04/return_cost",
+      "mission": "Door closure, loss of base connectivity and recovery",
+      "dataset_target": "LILocBench",
+      "primary_metrics": [
+        "return reachability",
+        "threshold gap",
+        "return success"
+      ],
+      "historical_ros_source": "contributions/04_irreversibility_returnability/experiments/ros2_returnability_get_plan.py",
+      "historical_dataset_document": "contributions/04_irreversibility_returnability/REAL_MAP_RETURNABILITY_EVIDENCE.md",
+      "status": "commissioning_required"
+    },
+    {
+      "id": "C05",
+      "directory": "contributions/05_safe_mode_navigation",
+      "target_package": "dynnav_c05_safe_mode",
+      "namespace": "/dynnav/c05",
+      "target_node": "safe_mode",
+      "robot_profile": "TurtleBot3",
+      "input_topics": [
+        "/scan",
+        "/odom",
+        "/dynnav/risk_return_pair"
+      ],
+      "output_topic": "/dynnav/c05/mode",
+      "mission": "Risk escalation, missing-data watchdog and supervised recovery",
+      "dataset_target": "LILocBench Dingo; Freiburg 079",
+      "primary_metrics": [
+        "stop latency",
+        "false stops",
+        "recovery"
+      ],
+      "historical_ros_source": "contributions/05_safe_mode_navigation/experiments/ros2_paired_diagnostics.py",
+      "historical_dataset_document": "contributions/05_safe_mode_navigation/REAL_RECORDED_LIDAR_AND_ROS2_EVIDENCE.md",
+      "status": "commissioning_required"
+    },
+    {
+      "id": "C06",
+      "directory": "contributions/06_energy_connectivity",
+      "target_package": "dynnav_c06_resources",
+      "namespace": "/dynnav/c06",
+      "target_node": "resources",
+      "robot_profile": "TurtleBot3 with battery and radio telemetry",
+      "input_topics": [
+        "/battery_state",
+        "/wifi/rssi_dbm"
+      ],
+      "output_topic": "/dynnav/c06/telemetry",
+      "mission": "Measured energy and radio-link monitoring; route resource feasibility later",
+      "dataset_target": "LILocBench odometry; MiR100 RSSI; own battery and radio logs required",
+      "primary_metrics": [
+        "measured Wh",
+        "RSSI",
+        "prediction error",
+        "reserve violations"
+      ],
+      "historical_ros_source": null,
+      "historical_dataset_document": "contributions/06_energy_connectivity/REAL_DINGO_ODOMETRY_RESOURCE_EVIDENCE.md",
+      "status": "passive_telemetry_implemented_native_validation_pending",
+      "new_ros_package": "ros2_ws/src/dynnav_c06_resources",
+      "new_dataset_result": "contributions/06_energy_connectivity/results/c06_mir100_telemetry_validation_2026-12-14.json"
+    },
+    {
+      "id": "C07",
+      "directory": "contributions/07_next_best_view",
+      "target_package": "dynnav_c07_next_best_view",
+      "namespace": "/dynnav/c07",
+      "target_node": "next_best_view",
+      "robot_profile": "TurtleBot3",
+      "input_topics": [
+        "/map",
+        "/dynnav/c07/robot_pose"
+      ],
+      "output_topic": "/dynnav/c07/view_goal",
+      "mission": "Explore unknown area with retreat constraints",
+      "dataset_target": "LILocBench; Intel/MIT LiDAR",
+      "primary_metrics": [
+        "coverage",
+        "information gain",
+        "returnability"
+      ],
+      "historical_ros_source": null,
+      "historical_dataset_document": "contributions/07_next_best_view/RECORDED_SCAN_NOVELTY_PROTOCOL.md",
+      "status": "static_frontier_proposal_implemented_native_validation_pending",
+      "new_ros_package": "ros2_ws/src/dynnav_c07_next_best_view",
+      "new_dataset_result": "contributions/07_next_best_view/results/c07_recorded_frontier_2026-12-14.json"
+    },
+    {
+      "id": "C08",
+      "directory": "contributions/08_security_ids",
+      "target_package": "dynnav_c08_ids",
+      "namespace": "/dynnav/c08",
+      "target_node": "ids",
+      "robot_profile": "TurtleBot3 isolated network",
+      "input_topics": [
+        "/odom",
+        "/scan",
+        "/diagnostics"
+      ],
+      "output_topic": "/dynnav/c08/alert",
+      "mission": "Detect recorded anomalies and controlled faults in isolated simulation",
+      "dataset_target": "NavBot25; LILocBench Dingo",
+      "primary_metrics": [
+        "precision",
+        "recall",
+        "false alarms",
+        "detection latency"
+      ],
+      "historical_ros_source": null,
+      "historical_dataset_document": "contributions/08_security_ids/REAL_DINGO_OFFLINE_IDS_EVIDENCE.md",
+      "status": "commissioning_required"
+    },
+    {
+      "id": "C09",
+      "directory": "contributions/09_multi_robot",
+      "target_package": "dynnav_c09_multi_robot",
+      "namespace": "/dynnav/c09",
+      "target_node": "multi_robot",
+      "robot_profile": "Two or more differential-drive robots",
+      "input_topics": [
+        "/dynnav/c09/aligned_poses"
+      ],
+      "output_topic": "/dynnav/c09/coordination",
+      "mission": "Cooperative conflict avoidance and relative localization",
+      "dataset_target": "MR.CLAM",
+      "primary_metrics": [
+        "conflicts",
+        "relative pose error",
+        "team completion"
+      ],
+      "historical_ros_source": null,
+      "historical_dataset_document": "contributions/09_multi_robot/docs/RECORDED_MRCLAM_RANGE_EVIDENCE.md",
+      "status": "passive_proximity_forecast_implemented_native_validation_pending",
+      "new_ros_package": "ros2_ws/src/dynnav_c09_multi_robot",
+      "new_dataset_result": "contributions/09_multi_robot/results/c09_mrclam_proximity_forecast_2026-12-14.json"
+    },
+    {
+      "id": "C10",
+      "directory": "contributions/10_human_language_ethics",
+      "target_package": "dynnav_c10_human_ethics",
+      "namespace": "/dynnav/c10",
+      "target_node": "human_ethics",
+      "robot_profile": "TurtleBot3 with pedestrian sensing",
+      "input_topics": [
+        "/scan",
+        "/people"
+      ],
+      "output_topic": "/dynnav/c10/human_policy",
+      "mission": "Yield and proxemic navigation under human supervision",
+      "dataset_target": "EWAP pedestrian tracks",
+      "primary_metrics": [
+        "minimum separation",
+        "compliance",
+        "false yield"
+      ],
+      "historical_ros_source": null,
+      "historical_dataset_document": "contributions/10_human_language_ethics/docs/RECORDED_PEDESTRIAN_RESULTS.md",
+      "status": "commissioning_required"
+    },
+    {
+      "id": "C11",
+      "directory": "contributions/11_vlm_navigation_agent",
+      "target_package": "dynnav_c11_vlm",
+      "namespace": "/dynnav/c11",
+      "target_node": "vlm",
+      "robot_profile": "RGB-D equipped mobile robot",
+      "input_topics": [
+        "/camera/image_raw",
+        "/camera/depth/image_raw"
+      ],
+      "output_topic": "/dynnav/c11/grounded_goal",
+      "mission": "Vision-language goal grounding with map validation",
+      "dataset_target": "Room-to-Room / Matterport3D",
+      "primary_metrics": [
+        "grounding accuracy",
+        "invalid goal rejection"
+      ],
+      "historical_ros_source": null,
+      "historical_dataset_document": "contributions/11_vlm_navigation_agent/docs/RECORDED_R2R_RESULTS.md",
+      "status": "commissioning_required"
+    },
+    {
+      "id": "C12",
+      "directory": "contributions/12_diffusion_occupancy",
+      "target_package": "dynnav_c12_diffusion_occupancy",
+      "namespace": "/dynnav/c12",
+      "target_node": "diffusion_occupancy",
+      "robot_profile": "TurtleBot3 with LiDAR",
+      "input_topics": [
+        "/scan",
+        "/map"
+      ],
+      "output_topic": "/dynnav/c12/occupancy_forecast",
+      "mission": "Predict future occupancy from temporal sensor history",
+      "dataset_target": "LILocBench dynamic sequences",
+      "primary_metrics": [
+        "Brier score",
+        "NLL",
+        "temporal IoU"
+      ],
+      "historical_ros_source": null,
+      "historical_dataset_document": "contributions/12_diffusion_occupancy/REAL_MAP_TRAINING_EVIDENCE.md",
+      "status": "commissioning_required"
+    },
+    {
+      "id": "C13",
+      "directory": "contributions/13_latent_world_model",
+      "target_package": "dynnav_c13_latent_world_model",
+      "namespace": "/dynnav/c13",
+      "target_node": "latent_world_model",
+      "robot_profile": "Mobile robot with command and pose logs",
+      "input_topics": [
+        "/odom",
+        "/scan",
+        "/cmd_vel"
+      ],
+      "output_topic": "/dynnav/c13/rollout",
+      "mission": "Learn and evaluate multi-step action-conditioned motion",
+      "dataset_target": "LILocBench Dingo; MR.CLAM",
+      "primary_metrics": [
+        "rollout error",
+        "horizon error",
+        "OOD failure"
+      ],
+      "historical_ros_source": null,
+      "historical_dataset_document": "contributions/13_latent_world_model/REAL_DINGO_TRAINED_DYNAMICS_EVIDENCE.md",
+      "status": "commissioning_required"
+    },
+    {
+      "id": "C14",
+      "directory": "contributions/14_causal_risk_attribution",
+      "target_package": "dynnav_c14_causal_risk",
+      "namespace": "/dynnav/c14",
+      "target_node": "causal_risk",
+      "robot_profile": "TurtleBot3 with synchronized fault labels",
+      "input_topics": [
+        "/odom",
+        "/scan",
+        "/diagnostics"
+      ],
+      "output_topic": "/dynnav/c14/attribution",
+      "mission": "Attribute controlled failure causes; distinguish observed from interventional data",
+      "dataset_target": "LILocBench Dingo; new labelled intervention logs required",
+      "primary_metrics": [
+        "cause rank",
+        "counterfactual error"
+      ],
+      "historical_ros_source": null,
+      "historical_dataset_document": null,
+      "status": "commissioning_required"
+    },
+    {
+      "id": "C15",
+      "directory": "contributions/15_neuromorphic_sensing",
+      "target_package": "dynnav_c15_event_perception",
+      "namespace": "/dynnav/c15",
+      "target_node": "event_perception",
+      "robot_profile": "Mobile robot with event camera",
+      "input_topics": [
+        "/events",
+        "/camera/image_raw"
+      ],
+      "output_topic": "/dynnav/c15/event_detection",
+      "mission": "Event-driven obstacle detection under changing illumination",
+      "dataset_target": "DAVIS recordings; DSEC transfer candidate",
+      "primary_metrics": [
+        "detection latency",
+        "recall",
+        "false positives"
+      ],
+      "historical_ros_source": null,
+      "historical_dataset_document": "contributions/15_neuromorphic_sensing/TIME_ALIGNED_LATENCY_EVIDENCE.md",
+      "status": "commissioning_required"
+    },
+    {
+      "id": "C16",
+      "directory": "contributions/16_federated_nav_learning",
+      "target_package": "dynnav_c16_federated_learning",
+      "namespace": "/dynnav/c16",
+      "target_node": "federated_learning",
+      "robot_profile": "Multiple robots or distinct recorded clients",
+      "input_topics": [
+        "/robot1/odom",
+        "/robot2/odom"
+      ],
+      "output_topic": "/dynnav/c16/aggregation",
+      "mission": "Train across disjoint robot clients without central raw data",
+      "dataset_target": "MR.CLAM; LILocBench",
+      "primary_metrics": [
+        "held-out client error",
+        "bytes",
+        "fairness"
+      ],
+      "historical_ros_source": null,
+      "historical_dataset_document": "contributions/16_federated_nav_learning/REAL_DINGO_PSEUDO_FEDAVG_EVIDENCE.md",
+      "status": "commissioning_required"
+    },
+    {
+      "id": "C17",
+      "directory": "contributions/17_topological_semantic_maps",
+      "target_package": "dynnav_c17_semantic_topology",
+      "namespace": "/dynnav/c17",
+      "target_node": "semantic_topology",
+      "robot_profile": "RGB-D equipped mobile robot",
+      "input_topics": [
+        "/map",
+        "/camera/image_raw",
+        "/tf"
+      ],
+      "output_topic": "/dynnav/c17/semantic_graph",
+      "mission": "Build topological semantic graph and invalidate blocked edges",
+      "dataset_target": "Matterport3D; recorded office maps",
+      "primary_metrics": [
+        "reachability",
+        "semantic retrieval",
+        "edge correctness"
+      ],
+      "historical_ros_source": null,
+      "historical_dataset_document": "contributions/17_topological_semantic_maps/MATTERPORT_CONNECTIVITY_EVIDENCE.md",
+      "status": "commissioning_required"
+    },
+    {
+      "id": "C18",
+      "directory": "contributions/18_formal_safety_shields",
+      "target_package": "dynnav_c18_formal_shield",
+      "namespace": "/dynnav/c18",
+      "target_node": "formal_shield",
+      "robot_profile": "TurtleBot3 under supervised safety interlock",
+      "input_topics": [
+        "/scan",
+        "/odom",
+        "/cmd_vel"
+      ],
+      "output_topic": "/dynnav/c18/shield_decision",
+      "mission": "Compare proposed vs shielded velocity in isolated Gazebo",
+      "dataset_target": "LILocBench plus new synchronized braking logs",
+      "primary_metrics": [
+        "constraint robustness",
+        "interventions",
+        "stopping distance"
+      ],
+      "historical_ros_source": "contributions/18_formal_safety_shields/experiments/ros2_isolated_cbf_point_velocity.py",
+      "historical_dataset_document": null,
+      "status": "commissioning_required"
+    },
+    {
+      "id": "C19",
+      "directory": "contributions/19_llm_mission_planner",
+      "target_package": "dynnav_c19_llm_mission",
+      "namespace": "/dynnav/c19",
+      "target_node": "llm_mission",
+      "robot_profile": "TurtleBot3 with semantic map",
+      "input_topics": [
+        "/dynnav/c17/semantic_graph"
+      ],
+      "output_topic": "/dynnav/c19/mission_plan",
+      "mission": "Convert language task to validated ordered goals",
+      "dataset_target": "Room-to-Room instructions; new robot mission logs required",
+      "primary_metrics": [
+        "task completion",
+        "forbidden goals",
+        "invalid plan rate"
+      ],
+      "historical_ros_source": null,
+      "historical_dataset_document": null,
+      "status": "commissioning_required"
+    },
+    {
+      "id": "C20",
+      "directory": "contributions/20_multimodal_failure_explainer",
+      "target_package": "dynnav_c20_failure_explainer",
+      "namespace": "/dynnav/c20",
+      "target_node": "failure_explainer",
+      "robot_profile": "TurtleBot3 with synchronized logs",
+      "input_topics": [
+        "/diagnostics",
+        "/scan",
+        "/odom"
+      ],
+      "output_topic": "/dynnav/c20/failure_report",
+      "mission": "Explain navigation failures using traceable evidence",
+      "dataset_target": "LILocBench; independently labelled new failure bags required",
+      "primary_metrics": [
+        "cause accuracy",
+        "evidence faithfulness",
+        "operator relevance"
+      ],
+      "historical_ros_source": null,
+      "historical_dataset_document": null,
+      "status": "commissioning_required"
+    },
+    {
+      "id": "C21",
+      "directory": "contributions/21_ppo_navigation_agent",
+      "target_package": "dynnav_c21_ppo",
+      "namespace": "/dynnav/c21",
+      "target_node": "ppo",
+      "robot_profile": "TurtleBot3 in Gazebo; supervised hardware transfer",
+      "input_topics": [
+        "/scan",
+        "/odom"
+      ],
+      "output_topic": "/dynnav/c21/policy_proposal",
+      "mission": "Train PPO in physics simulation, test held-out real recordings and robot transfer",
+      "dataset_target": "LILocBench real observation replay; new robot trajectories required",
+      "primary_metrics": [
+        "success",
+        "collision",
+        "return",
+        "interventions"
+      ],
+      "historical_ros_source": null,
+      "historical_dataset_document": null,
+      "status": "commissioning_required"
+    },
+    {
+      "id": "C22",
+      "directory": "contributions/22_curriculum_rl",
+      "target_package": "dynnav_c22_curriculum",
+      "namespace": "/dynnav/c22",
+      "target_node": "curriculum",
+      "robot_profile": "TurtleBot3 in Gazebo",
+      "input_topics": [
+        "/scan",
+        "/odom"
+      ],
+      "output_topic": "/dynnav/c22/curriculum_state",
+      "mission": "Compare difficulty schedules using same training budget and held-out tasks",
+      "dataset_target": "LILocBench for external evaluation; new hardware logs required",
+      "primary_metrics": [
+        "sample efficiency",
+        "held-out success",
+        "variance"
+      ],
+      "historical_ros_source": null,
+      "historical_dataset_document": null,
+      "status": "commissioning_required"
+    },
+    {
+      "id": "C23",
+      "directory": "contributions/23_gaussian_splatting_mapper",
+      "target_package": "dynnav_c23_gaussian_mapping",
+      "namespace": "/dynnav/c23",
+      "target_node": "gaussian_mapping",
+      "robot_profile": "RGB-D equipped mobile robot",
+      "input_topics": [
+        "/camera/image_raw",
+        "/camera/depth/image_raw",
+        "/tf"
+      ],
+      "output_topic": "/dynnav/c23/gaussian_map",
+      "mission": "Actual 3D Gaussian reconstruction with held-out RGB-D views",
+      "dataset_target": "TUM RGB-D; Bonn RGB-D Dynamic",
+      "primary_metrics": [
+        "PSNR",
+        "SSIM",
+        "depth error",
+        "memory"
+      ],
+      "historical_ros_source": null,
+      "historical_dataset_document": null,
+      "status": "commissioning_required"
+    },
+    {
+      "id": "C24",
+      "directory": "contributions/24_nerf_uncertainty",
+      "target_package": "dynnav_c24_nerf_uncertainty",
+      "namespace": "/dynnav/c24",
+      "target_node": "nerf_uncertainty",
+      "robot_profile": "RGB-D equipped mobile robot",
+      "input_topics": [
+        "/camera/image_raw",
+        "/camera/depth/image_raw",
+        "/tf"
+      ],
+      "output_topic": "/dynnav/c24/render_uncertainty",
+      "mission": "NeRF novel-view prediction and uncertainty calibration",
+      "dataset_target": "TUM RGB-D; Bonn RGB-D Dynamic",
+      "primary_metrics": [
+        "render error",
+        "coverage",
+        "OOD AUROC"
+      ],
+      "historical_ros_source": null,
+      "historical_dataset_document": null,
+      "status": "commissioning_required"
+    },
+    {
+      "id": "C25",
+      "directory": "contributions/25_adversarial_attack_simulator",
+      "target_package": "dynnav_c25_attack_simulator",
+      "namespace": "/dynnav/c25",
+      "target_node": "attack_simulator",
+      "robot_profile": "TurtleBot3 isolated Gazebo network only",
+      "input_topics": [
+        "/scan",
+        "/odom",
+        "/diagnostics"
+      ],
+      "output_topic": "/dynnav/c25/fault_trace",
+      "mission": "Controlled labelled sensor fault replay in isolated environment",
+      "dataset_target": "NavBot25; LILocBench clean background",
+      "primary_metrics": [
+        "detection",
+        "effect size",
+        "recovery"
+      ],
+      "historical_ros_source": null,
+      "historical_dataset_document": null,
+      "status": "commissioning_required",
+      "physical_robot_scope": "passive clean capture only; never inject attacks into physical robot"
+    },
+    {
+      "id": "C26",
+      "directory": "contributions/26_swarm_consensus",
+      "target_package": "dynnav_c26_swarm_consensus",
+      "namespace": "/dynnav/c26",
+      "target_node": "swarm_consensus",
+      "robot_profile": "At least three mobile robots",
+      "input_topics": [
+        "/robot1/odom",
+        "/robot2/odom",
+        "/robot3/odom"
+      ],
+      "output_topic": "/dynnav/c26/consensus",
+      "mission": "Distributed consensus under delay, loss and faulty participants in isolated simulation",
+      "dataset_target": "MR.CLAM; new multi-robot communication logs required",
+      "primary_metrics": [
+        "agreement error",
+        "convergence",
+        "packet overhead"
+      ],
+      "historical_ros_source": null,
+      "historical_dataset_document": null,
+      "status": "commissioning_required"
+    }
+  ]
+}

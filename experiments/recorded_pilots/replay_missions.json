@@ -1,0 +1,133 @@
+{
+  "49293212402": {
+    "revision": "278c62a8badd91714fba1446cceabed67c418ca6",
+    "records": [
+      {
+        "robot": "C01",
+        "terminal_miss": true,
+        "error_m": 0.2670890251166064,
+        "wheel_world_discrepancy_m": 0.23743662092479256,
+        "causal_attribution": null,
+        "explanation": "C01 ended 0.2671 m from target. Wheel and world displacements differed by 0.2374 m. Cause undetermined."
+      },
+      {
+        "robot": "C03",
+        "terminal_miss": true,
+        "error_m": 0.28300533454785043,
+        "wheel_world_discrepancy_m": 0.20496108882587472,
+        "causal_attribution": null,
+        "explanation": "C03 ended 0.2830 m from target. Wheel and world displacements differed by 0.2050 m. Cause undetermined."
+      },
+      {
+        "robot": "C04",
+        "terminal_miss": true,
+        "error_m": 0.6161962374214542,
+        "wheel_world_discrepancy_m": 0.5435721831255264,
+        "causal_attribution": null,
+        "explanation": "C04 ended 0.6162 m from target. Wheel and world displacements differed by 0.5436 m. Cause undetermined."
+      },
+      {
+        "robot": "C07",
+        "terminal_miss": true,
+        "error_m": 0.28058610166485415,
+        "wheel_world_discrepancy_m": 0.19911679037162208,
+        "causal_attribution": null,
+        "explanation": "C07 ended 0.2806 m from target. Wheel and world displacements differed by 0.1991 m. Cause undetermined."
+      }
+    ]
+  },
+  "49313398996": {
+    "revision": "d3416137a916f6c15af48978a911445224ebbea2",
+    "records": [
+      {
+        "robot": "C01",
+        "terminal_miss": false,
+        "error_m": 0.05741346555370799,
+        "wheel_world_discrepancy_m": 0.26944984859314935,
+        "causal_attribution": null,
+        "explanation": "C01 ended 0.0574 m from target. Wheel and world displacements differed by 0.2694 m. Cause undetermined."
+      },
+      {
+        "robot": "C03",
+        "terminal_miss": false,
+        "error_m": 0.07621061360815402,
+        "wheel_world_discrepancy_m": 0.23741357190604695,
+        "causal_attribution": null,
+        "explanation": "C03 ended 0.0762 m from target. Wheel and world displacements differed by 0.2374 m. Cause undetermined."
+      },
+      {
+        "robot": "C04",
+        "terminal_miss": false,
+        "error_m": 0.05428214795354548,
+        "wheel_world_discrepancy_m": 0.5827147816820323,
+        "causal_attribution": null,
+        "explanation": "C04 ended 0.0543 m from target. Wheel and world displacements differed by 0.5827 m. Cause undetermined."
+      },
+      {
+        "robot": "C07",
+        "terminal_miss": false,
+        "error_m": 0.06086548792712115,
+        "wheel_world_discrepancy_m": 0.2040312399882145,
+        "causal_attribution": null,
+        "explanation": "C07 ended 0.0609 m from target. Wheel and world displacements differed by 0.2040 m. Cause undetermined."
+      },
+      {
+        "robot": "C02",
+        "terminal_miss": false,
+        "error_m": 0.06607052626880006,
+        "wheel_world_discrepancy_m": 0.2750845757815974,
+        "causal_attribution": null,
+        "explanation": "C02 ended 0.0661 m from target. Wheel and world displacements differed by 0.2751 m. Cause undetermined."
+      },
+      {
+        "robot": "C06",
+        "terminal_miss": false,
+        "error_m": 0.0714106914761661,
+        "wheel_world_discrepancy_m": 0.18809788636063374,
+        "causal_attribution": null,
+        "explanation": "C06 ended 0.0714 m from target. Wheel and world displacements differed by 0.1881 m. Cause undetermined."
+      },
+      {
+        "robot": "C09",
+        "terminal_miss": false,
+        "error_m": 0.05847731160700656,
+        "wheel_world_discrepancy_m": 0.3443406663300629,
+        "causal_attribution": null,
+        "explanation": "C09 ended 0.0585 m from target. Wheel and world displacements differed by 0.3443 m. Cause undetermined."
+      },
+      {
+        "robot": "C17",
+        "terminal_miss": false,
+        "error_m": 0.0701200771688361,
+        "wheel_world_discrepancy_m": 0.2805534789641994,
+        "causal_attribution": null,
+        "explanation": "C17 ended 0.0701 m from target. Wheel and world displacements differed by 0.2806 m. Cause undetermined."
+      },
+      {
+        "robot": "C26",
+        "terminal_miss": false,
+        "error_m": 0.0704861769751005,
+        "wheel_world_discrepancy_m": 0.25135535881217846,
+        "causal_attribution": null,
+        "explanation": "C26 ended 0.0705 m from target. Wheel and world displacements differed by 0.2514 m. Cause undetermined."
+      }
+    ]
+  },
+  "C02": {
+    "samples": 873,
+    "wheel_yaw_rmse_rad": 0.18444007511936963,
+    "imu_yaw_rmse_rad": 5.505753757054507e-05,
+    "raw": {
+      "coverage_1sigma": 0.010309278350515464,
+      "coverage_2sigma": 0.030927835051546393,
+      "mean_sigma_rad": 0.0776581980529024,
+      "gaussian_nll": 1.0762024550012166
+    },
+    "calibrated": {
+      "coverage_1sigma": 0.010309278350515464,
+      "coverage_2sigma": 0.029782359679266894,
+      "mean_sigma_rad": 0.07565575904237613,
+      "gaussian_nll": 1.1963681476374568
+    }
+  }
+}

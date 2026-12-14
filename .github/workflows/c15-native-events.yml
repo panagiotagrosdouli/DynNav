@@ -1,0 +1,38 @@
+# Requested native replay on the commissioning PR; original validation steps unchanged.
+# Dataset programme: replay this existing authentic-data workload on the dataset-program PR.
+# Job success is execution evidence, not proof of scientific or physical validation.
+name: C15 native DAVIS event stream audit
+on:
+  pull_request:
+    paths:
+      - "contributions/15_neuromorphic_sensing/**"
+      - ".github/workflows/c15-native-events.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-event-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy pytest
+      - run: python -m pytest -q contributions/15_neuromorphic_sensing/tests
+      - name: Fetch pinned research sample for noncommercial evaluation
+        run: |
+          curl --fail --location --retry 2 --max-time 180 \
+            https://raw.githubusercontent.com/UTS-RI/gp_comet/4eed7684b5d10d3f7e89ad07f5f03e0eec88e08a/data/sample_data.zip \
+            --output /tmp/c15-sample.zip
+      - name: Verify source identity and evaluate native-format event prefix
+        run: |
+          python contributions/15_neuromorphic_sensing/experiments/eval_native_events.py \
+            /tmp/c15-sample.zip --expected-blob 40b04bc489f653000abfcd49145ef27bb8f953e2 \
+            --floor-submicroseconds --out results/c15_native/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c15-native-event-audit
+          path: results/c15_native/report.json
+          if-no-files-found: error
