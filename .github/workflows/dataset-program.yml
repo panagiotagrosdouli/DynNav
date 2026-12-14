@@ -1,5 +1,11 @@
 name: Dataset programme original recordings and native models
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/dataset_program/**'
+      - 'configs/contributions/dataset_program.json'
+      - '.github/workflows/dataset-program.yml'
   pull_request:
     paths:
       - 'scripts/dataset_program/**'

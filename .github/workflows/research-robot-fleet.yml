@@ -1,5 +1,13 @@
 name: C01-C26 actual ROS 2 Gazebo robot fleet commissioning
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'robots/**'
+      - 'scripts/research_fleet/**'
+      - 'configs/contributions/robot_fleet.json'
+      - 'contributions/*/robot/**'
+      - '.github/workflows/research-robot-fleet.yml'
   pull_request:
     paths:
       - 'robots/**'

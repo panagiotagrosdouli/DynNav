@@ -1,5 +1,10 @@
 name: Fifteen dedicated ROS 2 planner and feedback missions
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/research_missions/**'
+      - '.github/workflows/research-robot-missions.yml'
   pull_request:
     paths:
       - 'scripts/research_missions/**'
