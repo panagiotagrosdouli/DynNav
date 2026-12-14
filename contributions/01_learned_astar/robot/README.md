@@ -116,3 +116,9 @@ considering physical commissioning.
 ## Preliminary mechanical CAD
 
 [Parametric STEP and STL generator](../../../robots/mechanical/README.md) now defines packaging CAD for Atlas and the entire C01–C26 fleet. The design is not released for fabrication: motor/caster mounts, actual component selection, structural checks, wiring and physical tests remain open. The CAD variant is separate from the current Gazebo model.
+
+## Dedicated 1080-ray mission evidence
+
+Dedicated Atlas live SLAM and native learned C++ Nav2 NavigateToPose passed the short mission: status 4/error 0, terminal map error 0.084577 m, wheel-odometry displacement 0.780677 m. Seven actual learned planner traces were retained. The overall CI job was cancelled during bag shutdown; no complete bag, world-pose scoring or comparative/physical result is claimed.
+
+[Verified artifact inspection and limits](../../../scripts/dedicated_robot/README.md#observed-dedicated-closed-loop-missions-with-1080-ray-lidar).

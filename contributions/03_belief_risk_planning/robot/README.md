@@ -49,3 +49,9 @@ Run from the repository root using the [fleet guide](../../../robots/README.md).
 ## Dedicated ROS 2 navigation candidate
 
 [Shared dedicated robot bringup](../../../scripts/dedicated_robot/README.md) generates the C03 Aegis SDF/URDF, sensor bridge, TF, SLAM and Nav2 configuration from this robot's own model. Baseline Nav2 is for common-stack commissioning only; it does not replace or validate this contribution's research algorithm. Dedicated runtime validation is pending; no physical robot is claimed.
+
+## Dedicated 1080-ray mission evidence
+
+Dedicated Aegis live SLAM and native contribution belief-space planner via FollowPath passed: status 4/error 0, terminal map error 0.099479 m, odometry displacement 0.787284 m. The overall CI job was cancelled during bag shutdown; the MCAP is incomplete. Additive uncertainty is not calibrated.
+
+[Verified artifact inspection and limits](../../../scripts/dedicated_robot/README.md#observed-dedicated-closed-loop-missions-with-1080-ray-lidar).

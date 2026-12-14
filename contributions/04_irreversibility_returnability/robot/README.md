@@ -49,3 +49,9 @@ Run from the repository root using the [fleet guide](../../../robots/README.md).
 ## Dedicated ROS 2 navigation candidate
 
 [Shared dedicated robot bringup](../../../scripts/dedicated_robot/README.md) generates the C04 Odysseus SDF/URDF, sensor bridge, TF, SLAM and Nav2 configuration from this robot's own model. Baseline Nav2 is for common-stack commissioning only; it does not replace or validate this contribution's research algorithm. Dedicated runtime validation is pending; no physical robot is claimed.
+
+## Dedicated 1080-ray mission evidence
+
+Dedicated Odysseus outward leg passed; return failed progress (status 6/error 105, terminal map error 0.175206 m). The overall mission failed, and the bag was incomplete. No changed-topology or hardware result is claimed.
+
+[Verified artifact inspection and limits](../../../scripts/dedicated_robot/README.md#observed-dedicated-closed-loop-missions-with-1080-ray-lidar).
