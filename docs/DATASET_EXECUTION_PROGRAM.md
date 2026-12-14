@@ -48,3 +48,7 @@ The PR triggers the existing dataset-specific jobs without replacing their exper
 node scripts/dataset_program/recorded_pilots.mjs results/dataset_program/recorded_pilots.json
 python scripts/dataset_program/native_mrclam.py --out results/dataset_program/native_mrclam.json
 ```
+
+## Whole-programme real-data acceptance
+
+[Real-data gates C00–C27](REAL_DATA_REQUIREMENTS_C00_C27.md) extend the inventory to the central C00 claim and add new C11/C27 acquisition experiments without asserting results in advance.

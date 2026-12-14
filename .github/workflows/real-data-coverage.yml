@@ -1,0 +1,61 @@
+name: Real data coverage C00-C27 and new independent pilots
+on:
+  pull_request:
+    paths:
+      - 'scripts/dataset_program/**'
+      - 'configs/contributions/real_data_gate.json'
+      - '.github/workflows/real-data-coverage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: python3 scripts/dataset_program/validate_real_data_gate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: C00-C27-real-data-contracts
+          path: results/real_data_gate/
+          if-no-files-found: error
+  c11-real-photos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install transformers==4.51.3 numpy Pillow
+      - run: python scripts/dataset_program/c11_coco_visual.py --out results/real_data_gate/c11
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: C11-real-photo-inference
+          path: results/real_data_gate/c11/
+          if-no-files-found: warn
+  c27-session-holdout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scikit-learn==1.8.0
+      - run: python scripts/dataset_program/c27_session_revisit.py --out results/real_data_gate/c27
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: C27-recorded-session-holdout
+          path: results/real_data_gate/c27/
+          if-no-files-found: warn
