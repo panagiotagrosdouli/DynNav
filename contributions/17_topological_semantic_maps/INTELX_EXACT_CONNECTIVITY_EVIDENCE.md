@@ -1,0 +1,9 @@
+# C17 — Executed independent exact connectivity audit on real IntelX SLAM map
+
+Source: [ECSS corridor map](https://github.com/IRVLUTD/IntelX/blob/a4ea8146328702782362e486c7f528e9c25fd8d7/data/maps/real/ecss_corridor.pgm), [upstream map documentation](https://irvlutd.github.io/IntelX/docs/data/), IRVL UT Dallas, repository MIT license. Actual bytes retrieved via the GitHub connector, blob 805a9ccd53cb18b564509ee41b0320d8b87f9b65, 8734652 bytes. Raw map not redistributed. Node CLI validates the source Git blob digest.
+
+This independent JavaScript implementation follows the exact static reachability audit design, but is NOT a fresh execution of the existing Python C17 module. Conservative 5x5 pooling of source map: only all-254 blocks are free. The dense oracle labels four-connected free cells; the quotient labels connected components within each tile, connects only actual adjacent free cells, and independently counts all unordered free-cell pairs using dense/graph component intersections. The graph is reloaded through JSON and checked again. Tile sizes 25/50/100 coarse cells.
+
+Actual executed results: 52713 free coarse cells, 2 dense components, 1389303828 distinct pairs per scale. All three scales, before and after reload, have zero false positive and zero false negative pairs. See the complete JSON report. These results validate static connectivity on this processed real map, not footprint clearance, shortest-path costs, dynamic repair, semantic labels, or physical robot navigation. The LILocBench Python workflow remains separately unverified at current head.
+
+Reproduce: `node contributions/17_topological_semantic_maps/experiments/eval_intelx_connectivity.mjs ecss_corridor.pgm report.json`. Node CLI not separately executed; the same experiment function was executed on the actual map in isolated JavaScript.

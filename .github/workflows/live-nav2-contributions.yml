@@ -1,5 +1,10 @@
 name: Live ROS 2 Jazzy Nav2 contribution missions
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/live_nav2/**'
+      - '.github/workflows/live-nav2-contributions.yml'
   pull_request:
     paths:
       - 'scripts/live_nav2/**'
@@ -51,6 +56,13 @@ jobs:
           git rev-parse HEAD > "$out/source_revision.txt"
           gz sim --versions > "$out/gazebo_versions.txt"
           xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX' bash scripts/live_nav2/record.sh "$out" "${{ matrix.id }}"
+      - name: Print live Nav2 failure diagnostics
+        if: failure()
+        run: |
+          out="$PWD/results/live_nav2/${{ matrix.id }}"
+          for log in "$out/launch.log" "$out/rviz.log" "$out/bag.log"; do
+            if test -f "$log"; then tail -100 "$log"; fi
+          done
       - name: Retain actual screen video, bag, algorithm result and diagnostics even on failure
         if: always()
         uses: actions/upload-artifact@v4

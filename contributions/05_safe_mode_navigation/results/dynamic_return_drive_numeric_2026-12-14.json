@@ -1,0 +1,93 @@
+{
+  "evidence": "Actually executed deterministic numerical differential-drive simulation, not ROS/Gazebo or physical experiment",
+  "executed_date": "2026-12-14",
+  "simulator_blob": "8ac804e7701a1fe94f9594577d899b412770c9ff",
+  "source_revision_before_simulator": "39f4d5e8997d011bdddd6ff7771e8cffaae79d4e",
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "shapely": "2.1.2",
+  "dt_s": 0.05,
+  "planning_period_s": 0.5,
+  "run_duration_s": 35,
+  "closure_s": 10,
+  "reopen_s": 17,
+  "simulation_steps": 4200,
+  "planning_updates": 420,
+  "trace_sha256": "6acdffee25db0104e0e6e56479c1148b325f4d46a9904a45b1d08af588a31bad",
+  "byte_identical_reexecution": true,
+  "all_acceptance_checks_passed": true,
+  "cases": [
+    {
+      "case": "open",
+      "ablate_return": false,
+      "reached_s": 17.85,
+      "distance_m": 7.926549944285103,
+      "distance_while_closed_m": 0,
+      "min_swept_clearance_m": 0.445,
+      "collision_steps": 0,
+      "stop_duration_s": 1
+    },
+    {
+      "case": "open",
+      "ablate_return": true,
+      "reached_s": 17.85,
+      "distance_m": 7.926549944285103,
+      "distance_while_closed_m": 0,
+      "min_swept_clearance_m": 0.445,
+      "collision_steps": 0,
+      "stop_duration_s": 1
+    },
+    {
+      "case": "permanent",
+      "ablate_return": false,
+      "reached_s": null,
+      "distance_m": 4.135250000000003,
+      "distance_while_closed_m": 0.018749999999999822,
+      "min_swept_clearance_m": 0.445,
+      "collision_steps": 0,
+      "stop_duration_s": 26
+    },
+    {
+      "case": "permanent",
+      "ablate_return": true,
+      "reached_s": 17.85,
+      "distance_m": 7.926549944285103,
+      "distance_while_closed_m": 3.8100499442850997,
+      "min_swept_clearance_m": 0.445,
+      "collision_steps": 0,
+      "stop_duration_s": 1
+    },
+    {
+      "case": "reopens",
+      "ablate_return": false,
+      "reached_s": 26.35,
+      "distance_m": 7.927428476071941,
+      "distance_while_closed_m": 0.018749999999999822,
+      "min_swept_clearance_m": 0.445,
+      "collision_steps": 0,
+      "stop_duration_s": 9
+    },
+    {
+      "case": "reopens",
+      "ablate_return": true,
+      "reached_s": 17.85,
+      "distance_m": 7.926549944285103,
+      "distance_while_closed_m": 3.4925000000000095,
+      "min_swept_clearance_m": 0.445,
+      "collision_steps": 0,
+      "stop_duration_s": 1
+    }
+  ],
+  "native_gazebo_retry": {
+    "run_id": 49245198695,
+    "head_sha": "d7d3ae5571ff1bfbb01d5a3efb374c6f397115ba",
+    "jobs": [
+      151525478580,
+      151525478837
+    ],
+    "conclusion": "failure",
+    "recorded_steps": null,
+    "artifacts": 0,
+    "logs": "404 BlobNotFound"
+  }
+}

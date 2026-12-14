@@ -1,5 +1,7 @@
 # Contribution 17 — Topological Semantic Maps
 
+> **Exact geometry audit:** [EXACT_CONNECTIVITY_PROTOCOL.md](EXACT_CONNECTIVITY_PROTOCOL.md) adds exhaustive connected/disconnected free-cell pair verification, adjacency checks and JSON reload at three fixed scales. Nine local fixture tests passed; the new authentic-map replay remains pending.
+
 ## Recorded Gazebo motion · C17
 
 ![C17 Gazebo](robot/rendered.gif)

@@ -1,5 +1,7 @@
 # DynNav — Έρευνα αυτόνομης ρομποτικής και ανακτησιμότητας
 
+[Πρόγραμμα datasets C01–C27 — πραγματικές πηγές, εκτελέσεις, αποτελέσματα και εκκρεμότητες](docs/DATASET_EXECUTION_PROGRAM.md)
+
 **Panagiota Grosdouli** · [English](README.md) · [Επιστημονικό άρθρο IEEE](paper/dynnav_r/main.tex) · [Οδηγός αποθετηρίου](docs/REPOSITORY_GUIDE.md)
 
 [![ROS 2](https://img.shields.io/badge/ROS_2-Jazzy-22314E)](ros2_ws/src/dynnav_bringup/README.md)

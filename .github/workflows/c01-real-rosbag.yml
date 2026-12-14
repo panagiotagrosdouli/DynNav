@@ -1,3 +1,5 @@
+# Dataset programme: replay this existing authentic-data workload on the dataset-program PR.
+# Job success is execution evidence, not proof of scientific or physical validation.
 name: C01 real recorded robot ROS bag audit
 
 on:

@@ -10,6 +10,7 @@ from pathlib import Path
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--pareto", action="store_true", help="Expect explicit 0.65 / 5 emergency exit configuration")
     args = parser.parse_args()
     import rclpy
     from rclpy.node import Node
@@ -18,6 +19,10 @@ def main():
 
     recovery = [0.2] * 6
     recovery_states = ["EMERGENCY_STOP"] * 2 + ["SAFE_MODE"] * 3 + ["NORMAL"]
+    if args.pareto:
+        recovery = [0.6] * 5 + [0.2] * 3
+        recovery_states = ["EMERGENCY_STOP"] * 4 + ["SAFE_MODE"] * 3 + ["NORMAL"]
+    invalid_index = 2 * len(recovery) + 4
     sequence = recovery + [0.2, 0.75, 0.75, 0.98] + recovery + [float("nan")] + recovery
     expected = recovery_states + ["NORMAL", "NORMAL", "SAFE_MODE", "EMERGENCY_STOP"] + recovery_states + [
         "EMERGENCY_STOP"
@@ -60,7 +65,7 @@ def main():
             observed = responses[index + 1]
             assert observed["input_status"] == "observation", observed
             assert observed["state"] == expected[index], (index, observed)
-            if index == 16:
+            if index == invalid_index:
                 verify_stop(observed, "observation")
                 assert observed["transition"] == "INVALID_RISK->EMERGENCY_STOP"
 
@@ -75,7 +80,8 @@ def main():
             watchdog_messages=2, startup_emergency_stop=True, watchdog_emergency_stop=True,
             expected_states=expected, actual_states=[x["state"] for x in responses[1:-1]],
             final_speed_scale=responses[-1]["speed_scale"],
-            emergency_stop_on_nan=responses[17]["emergency_stop"],
+            emergency_stop_on_nan=responses[invalid_index + 1]["emergency_stop"],
+            profile="pareto" if args.pareto else "default",
             freshness_basis="local_monotonic_arrival_not_sensor_timestamp",
             physical_robot_trials=0, robot_movement=False, diagnostics=responses,
         )

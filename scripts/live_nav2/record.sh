@@ -28,6 +28,14 @@ v=yaml.safe_load(p.read_text())
 g=v['controller_server']['ros__parameters']['general_goal_checker']
 g['xy_goal_tolerance']=.10
 g['yaw_goal_tolerance']=.25
+# These observed-free paths are only 0.42–0.85 m long. Use a
+# short-path progress checker; retain the strict action/pose/odometry gates.
+controller=v['controller_server']['ros__parameters']
+for name in controller.get('progress_checker_plugins', ['progress_checker']):
+    cfg=controller[name]
+    if cfg.get('plugin','').endswith('SimpleProgressChecker'):
+        cfg['required_movement_radius']=.10
+        cfg['movement_time_allowance']=20.0
 Path(sys.argv[1]).write_text(yaml.safe_dump(v,sort_keys=False))
 PY
 timeout --signal=INT --kill-after=20s 12m ros2 launch dynnav_bringup dynnav_turtlebot3.launch.py slam:=True headless:=False use_rviz:=False planner:=baseline base_params_file:="$out/nav2_base.yaml" >"$out/launch.log" 2>&1 &

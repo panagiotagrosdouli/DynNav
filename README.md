@@ -1,5 +1,7 @@
 # DynNav — Autonomous Robotics & Recoverability Research
 
+[Dataset execution programme C01–C27 — actual sources, replay jobs, results and open gates](docs/DATASET_EXECUTION_PROGRAM.md)
+
 **Panagiota Grosdouli** · [Ελληνικά](README_GR.md) · [IEEE manuscript](paper/dynnav_r/main.tex) · [Repository guide](docs/REPOSITORY_GUIDE.md)
 
 [![ROS 2](https://img.shields.io/badge/ROS_2-Jazzy-22314E)](ros2_ws/src/dynnav_bringup/README.md)

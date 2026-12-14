@@ -1,5 +1,10 @@
 name: Rendered Gazebo sensors and ROS bags C01-C26
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/rendered_fleet/**'
+      - '.github/workflows/research-rendered-fleet.yml'
   pull_request:
     paths:
       - 'scripts/rendered_fleet/**'

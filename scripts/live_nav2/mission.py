@@ -253,11 +253,11 @@ def main():
                 raise RuntimeError('missing final pose')
             final=node.xy()
             row.update(status=int(answer.status),error_code=int(answer.result.error_code),
-                       final_map_xy=final,final_error_m=math.dist(final,points[-1]),
+                       error_msg=str(getattr(answer.result,'error_msg','')),final_map_xy=final,final_error_m=math.dist(final,points[-1]),
                        odom_displacement_m=math.dist(node.odom_xy,odom_start))
             row['passed']=(answer.status==GoalStatus.STATUS_SUCCEEDED and row['error_code']==0 and row['final_error_m']<=.15 and row['odom_displacement_m']>=.30)
             if not row['passed']:
-                raise RuntimeError('strict independent localization/odometry gate failed')
+                raise RuntimeError(f"strict independent localization/odometry gate failed: status={row['status']}, code={row['error_code']}, message={row['error_msg']}")
         report['passed']=all(r['passed'] for r in report['legs'])
     except Exception as exc:
         report['failure']=str(exc)

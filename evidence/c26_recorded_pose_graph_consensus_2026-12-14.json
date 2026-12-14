@@ -1,0 +1,205 @@
+{
+  "contribution": "C26",
+  "scope": "Offline deterministic average-consensus baseline over graphs inferred from recorded physical robot groundtruth poses. Distance thresholds are hypothetical communication models, not measured radio links. Static snapshots; synchronous Metropolis weights, no faults, network messages, Byzantine robustness or ROS/Gazebo execution. Estimates centroid only; no navigation efficacy.",
+  "source": {
+    "official": "https://asrl.utias.utoronto.ca/datasets/mrclam/",
+    "mirror": "1988kramer/UTIAS-practice",
+    "ref": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+    "range_inclusive": [
+      20005,
+      25004
+    ],
+    "files": [
+      {
+        "path": "MRCLAM_Dataset1/Robot1_Groundtruth.dat",
+        "git_blob": "637aaf3a208a87d7825ed56aa8ee67bd058e52ab"
+      },
+      {
+        "path": "MRCLAM_Dataset1/Robot2_Groundtruth.dat",
+        "git_blob": "9df50a46074d8dc541148fa4e40c8e4385a56bff"
+      },
+      {
+        "path": "MRCLAM_Dataset1/Robot3_Groundtruth.dat",
+        "git_blob": "f4ac198ed36495f26f5902ced5731d104eba4317"
+      },
+      {
+        "path": "MRCLAM_Dataset1/Robot4_Groundtruth.dat",
+        "git_blob": "20777318eae36b45b5dce5fb9c2bc0c0878b47c8"
+      },
+      {
+        "path": "MRCLAM_Dataset1/Robot5_Groundtruth.dat",
+        "git_blob": "105db567b2a40a6dfaadca537e02cf42915edee0"
+      }
+    ],
+    "integrity": "Pinned connector excerpts; whole-file byte hashes not independently recomputed. Raw data not redistributed."
+  },
+  "recorded_rows": 25000,
+  "snapshots": 47,
+  "results": [
+    {
+      "radius_m": 0.5,
+      "snapshots": 47,
+      "connected_snapshots": 0,
+      "mean_edges": 0.5319148936170213,
+      "isolated_robot_snapshots": 185,
+      "round_metrics": [
+        {
+          "round": 1,
+          "mean_max_error_m": 1.9661313341187652,
+          "within_1cm": 0,
+          "connected_mean_max_error_m": null
+        },
+        {
+          "round": 5,
+          "mean_max_error_m": 1.9661313341187652,
+          "within_1cm": 0,
+          "connected_mean_max_error_m": null
+        },
+        {
+          "round": 20,
+          "mean_max_error_m": 1.9661313341187652,
+          "within_1cm": 0,
+          "connected_mean_max_error_m": null
+        },
+        {
+          "round": 100,
+          "mean_max_error_m": 1.9661313341187652,
+          "within_1cm": 0,
+          "connected_mean_max_error_m": null
+        }
+      ]
+    },
+    {
+      "radius_m": 1,
+      "snapshots": 47,
+      "connected_snapshots": 0,
+      "mean_edges": 0.9787234042553191,
+      "isolated_robot_snapshots": 143,
+      "round_metrics": [
+        {
+          "round": 1,
+          "mean_max_error_m": 1.9661313341187652,
+          "within_1cm": 0,
+          "connected_mean_max_error_m": null
+        },
+        {
+          "round": 5,
+          "mean_max_error_m": 1.9661313341187652,
+          "within_1cm": 0,
+          "connected_mean_max_error_m": null
+        },
+        {
+          "round": 20,
+          "mean_max_error_m": 1.9661313341187652,
+          "within_1cm": 0,
+          "connected_mean_max_error_m": null
+        },
+        {
+          "round": 100,
+          "mean_max_error_m": 1.9661313341187652,
+          "within_1cm": 0,
+          "connected_mean_max_error_m": null
+        }
+      ]
+    },
+    {
+      "radius_m": 2,
+      "snapshots": 47,
+      "connected_snapshots": 41,
+      "mean_edges": 5.595744680851064,
+      "isolated_robot_snapshots": 0,
+      "round_metrics": [
+        {
+          "round": 1,
+          "mean_max_error_m": 1.5834858011743589,
+          "within_1cm": 0,
+          "connected_mean_max_error_m": 1.5946555532032207
+        },
+        {
+          "round": 5,
+          "mean_max_error_m": 0.8098046395794636,
+          "within_1cm": 0,
+          "connected_mean_max_error_m": 0.7091121769645886
+        },
+        {
+          "round": 20,
+          "mean_max_error_m": 0.23286176765091549,
+          "within_1cm": 3,
+          "connected_mean_max_error_m": 0.04773864085137456
+        },
+        {
+          "round": 100,
+          "mean_max_error_m": 0.191217723597541,
+          "within_1cm": 41,
+          "connected_mean_max_error_m": 3.464487258209342e-7
+        }
+      ]
+    },
+    {
+      "radius_m": 3,
+      "snapshots": 47,
+      "connected_snapshots": 47,
+      "mean_edges": 8.638297872340425,
+      "isolated_robot_snapshots": 0,
+      "round_metrics": [
+        {
+          "round": 1,
+          "mean_max_error_m": 0.9300471067315313,
+          "within_1cm": 11,
+          "connected_mean_max_error_m": 0.9300471067315313
+        },
+        {
+          "round": 5,
+          "mean_max_error_m": 0.10906025815624604,
+          "within_1cm": 11,
+          "connected_mean_max_error_m": 0.10906025815624604
+        },
+        {
+          "round": 20,
+          "mean_max_error_m": 0.00004995357012106149,
+          "within_1cm": 47,
+          "connected_mean_max_error_m": 0.00004995357012106149
+        },
+        {
+          "round": 100,
+          "mean_max_error_m": 5.770560131215753e-16,
+          "within_1cm": 47,
+          "connected_mean_max_error_m": 5.770560131215753e-16
+        }
+      ]
+    },
+    {
+      "radius_m": 5,
+      "snapshots": 47,
+      "connected_snapshots": 47,
+      "mean_edges": 10,
+      "isolated_robot_snapshots": 0,
+      "round_metrics": [
+        {
+          "round": 1,
+          "mean_max_error_m": 4.626287336533438e-16,
+          "within_1cm": 47,
+          "connected_mean_max_error_m": 4.626287336533438e-16
+        },
+        {
+          "round": 5,
+          "mean_max_error_m": 4.146965053431193e-16,
+          "within_1cm": 47,
+          "connected_mean_max_error_m": 4.146965053431193e-16
+        },
+        {
+          "round": 20,
+          "mean_max_error_m": 4.146965053431193e-16,
+          "within_1cm": 47,
+          "connected_mean_max_error_m": 4.146965053431193e-16
+        },
+        {
+          "round": 100,
+          "mean_max_error_m": 4.146965053431193e-16,
+          "within_1cm": 47,
+          "connected_mean_max_error_m": 4.146965053431193e-16
+        }
+      ]
+    }
+  ]
+}

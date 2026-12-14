@@ -1,0 +1,53 @@
+name: C09 independent ROS2 recorded multi-robot proximity
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "ros2_ws/src/dynnav_c09_multi_robot/**"
+      - "contributions/09_multi_robot/**"
+      - ".github/workflows/c09-ros2-recorded-proximity.yml"
+permissions:
+  contents: read
+jobs:
+  recorded-proximity:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    timeout-minutes: 20
+    env:
+      ROS_DOMAIN_ID: "166"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-pytest ros-jazzy-geometry-msgs ros-jazzy-std-msgs ros-jazzy-ament-cmake ros-jazzy-launch-ros
+      - name: Build and verify C09
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --base-paths ros2_ws/src/dynnav_c09_multi_robot --packages-select dynnav_c09_multi_robot
+          source install/setup.bash
+          export PYTHONPATH="$PWD/install/dynnav_c09_multi_robot/lib/dynnav_c09_multi_robot:$PYTHONPATH"
+          python3 -m pytest -q ros2_ws/src/dynnav_c09_multi_robot/test/test_proximity.py
+      - name: Replay pinned five-robot groundtruth through native ROS2
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          export PYTHONPATH="$PWD/install/dynnav_c09_multi_robot/lib/dynnav_c09_multi_robot:$PYTHONPATH"
+          mkdir -p results/c09_ros2_recorded
+          git rev-parse HEAD > results/c09_ros2_recorded/git_sha.txt
+          python3 contributions/09_multi_robot/experiments/ros2_recorded_proximity.py --download --data-dir /tmp/c09_recordings --out results/c09_ros2_recorded/offline.json
+          ros2 launch dynnav_c09_multi_robot multi_robot.launch.py robot_count:=5 > results/c09_ros2_recorded/node.log 2>&1 &
+          pid=$!
+          trap 'kill -TERM "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
+          timeout 150 python3 contributions/09_multi_robot/experiments/ros2_recorded_proximity.py --data-dir /tmp/c09_recordings --out results/c09_ros2_recorded/ros_replay.json --ros
+          kill -0 "$pid"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c09-native-recorded-proximity
+          path: results/c09_ros2_recorded/
+          if-no-files-found: warn

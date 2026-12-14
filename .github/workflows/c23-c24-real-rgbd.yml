@@ -1,3 +1,5 @@
+# Dataset programme: replay existing recorded-data / native validation workload.
+# Execution success is not scientific or physical validation.
 name: Real TUM RGB-D C23 C24 mapping and field training
 on:
   pull_request:
@@ -22,7 +24,7 @@ jobs:
       - name: Acquire original TUM RGB-D recording
         run: |
           curl --fail --location --retry 2 --max-time 300 'https://cvg.cit.tum.de/rgbd/dataset/freiburg1/rgbd_dataset_freiburg1_xyz.tgz' -o /tmp/tum.tgz
-          sha256sum /tmp/tum.tgz
+          echo 'a0236d97b8c30cd93b653656d2b6c293ff7c982a4130ef2a1a8beecdb124ef98  /tmp/tum.tgz' | sha256sum -c -
           test "$(stat -c%s /tmp/tum.tgz)" -gt 100000000
           mkdir -p /tmp/tum
           tar --extract --gzip --file /tmp/tum.tgz --directory /tmp/tum --no-same-owner --no-same-permissions

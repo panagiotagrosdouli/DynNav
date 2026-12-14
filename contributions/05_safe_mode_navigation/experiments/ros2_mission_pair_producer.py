@@ -1,12 +1,17 @@
 """Diagnostic-only ROS 2 adapter for assembled C02/C03/C04 observations."""
 from dataclasses import asdict
 from importlib import import_module
+import math
+
+import numpy as np
 
 import rclpy
 from rclpy.node import Node
-from dynnav_research_interfaces.msg import MissionSnapshot, RiskReturnPair
+from dynnav_research_interfaces.msg import (GridMissionSnapshot, MissionSnapshot,
+                                            RiskReturnPair, RouteCandidate)
 
 m = import_module("contributions.05_safe_mode_navigation.code.mission_pair_producer")
+grid_source = import_module("contributions.05_safe_mode_navigation.code.grid_candidate_source")
 
 
 class ProducerNode(Node):
@@ -24,11 +29,59 @@ class ProducerNode(Node):
                        **{key: self.get_parameter(key).value for key in keys})
         self.producer = m.MissionPairProducer(cfg)
         self.pub = self.create_publisher(RiskReturnPair, "/dynnav/risk_return_pair", 10)
-        self.sub = self.create_subscription(MissionSnapshot, "/dynnav/mission_snapshot",
-                                            self.receive, 1)
+        self.declare_parameter("candidate_source", "prepared")
+        mode = self.get_parameter("candidate_source").value
+        if mode == "prepared":
+            self.sub = self.create_subscription(MissionSnapshot, "/dynnav/mission_snapshot",
+                                                self.receive, 1)
+        elif mode == "grid":
+            self.sub = self.create_subscription(GridMissionSnapshot, "/dynnav/grid_mission_snapshot",
+                                                self.receive_grid, 1)
+        else:
+            raise ValueError("candidate_source must be prepared or grid")
 
     def now_s(self):
         return self.get_clock().now().nanoseconds / 1e9
+
+    def receive_grid(self, msg):
+        snapshot = msg.snapshot
+        cfg = self.producer.cfg
+        now = self.now_s()
+        times = (snapshot.risk_time_s, snapshot.return_time_s,
+                 snapshot.uncertainty_time_s)
+        try:
+            if snapshot.candidates:
+                raise ValueError("grid mode requires empty prepared candidates")
+            w, h = snapshot.width, snapshot.height
+            r = snapshot.uncertainty_radius_m
+            if (not snapshot.uncertainty_issued or not snapshot.uncertainty_quality_ok
+                    or not math.isfinite(r) or not 0 <= r <= cfg.radius_cap_m
+                    or snapshot.uncertainty_horizon_s != cfg.horizon_s
+                    or (snapshot.context_id, snapshot.frame_id) != (cfg.context_id, cfg.frame_id)
+                    or not all(0 <= now-t < cfg.max_age_s for t in times)
+                    or max(times)-min(times) > cfg.max_skew_s
+                    or min(w, h) <= 0 or w*h > 250_000):
+                raise ValueError("invalid or stale grid input")
+            routes = grid_source.generate(
+                np.asarray(snapshot.free_mask).reshape(h, w),
+                np.asarray(msg.risk_grid).reshape(h, w),
+                (snapshot.current_row, snapshot.current_col),
+                (msg.goal_row, msg.goal_col), msg.resolution_m,
+                clearance_floor_m=cfg.footprint_m+r)
+            generated = []
+            for route in routes:
+                candidate = RouteCandidate()
+                candidate.name = route.name
+                candidate.length_m = route.length_m
+                candidate.min_clearance_m = route.min_clearance_m
+                candidate.risk_samples = list(route.risk_samples)
+                generated.append(candidate)
+            snapshot.candidates = generated
+        except (ValueError, TypeError, OverflowError) as exc:
+            snapshot.candidates = []
+            self.get_logger().warning("grid_candidate_generation_hold: " + str(exc))
+        # The existing producer rechecks timestamps and sequence IDs after search.
+        self.receive(snapshot)
 
     def receive(self, msg):
         uncertainty = m.route.Packet(

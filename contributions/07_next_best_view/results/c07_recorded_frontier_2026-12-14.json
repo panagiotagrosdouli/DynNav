@@ -1,0 +1,172 @@
+{
+  "scope": "Actual local C07 Python ranking on recorded-LiDAR-derived local grid windows, not ROS or online exploration",
+  "source": {
+    "repo": "YoloPopo/SLAM-Scan-Matching",
+    "ref": "5a09426d33afbf64db3a18c85d98af24d18ae11c",
+    "sites": [
+      {
+        "name": "Intel",
+        "path": "DataSet/intel.json",
+        "scans": 910,
+        "bytes": 3738613,
+        "blob": "3017aff0d227860e611cff1370e3d43d3d2488be"
+      },
+      {
+        "name": "MIT",
+        "path": "DataSet/csail.json",
+        "scans": 406,
+        "bytes": 3293303,
+        "blob": "70e4652a40b1f28e9f2f221b98655bdeafefc587"
+      }
+    ]
+  },
+  "method": "Retrieved both complete source files through connector and reconstructed windows in JS; encoded 2-bit cells transferred into local Python and checked against FNV-1a of connector-derived cell codes. Source SHA256 not independently computed in local environment. Python native raw-source reproduction script is prospective.",
+  "resolution_m": 0.25,
+  "window_size": 41,
+  "beam_count": 60,
+  "range_cap_m": 8,
+  "return_budget_m": 2,
+  "local_base_equals_current": true,
+  "rows": [
+    {
+      "site": "Intel",
+      "index": 455,
+      "grid_fnv1a": "3c3047e",
+      "free": 1389,
+      "occupied": 292,
+      "unknown": 0,
+      "pool": 0,
+      "reason": "no_reachable_frontier",
+      "status": "HOLD",
+      "classic": null,
+      "safe": null
+    },
+    {
+      "site": "Intel",
+      "index": 682,
+      "grid_fnv1a": "ed261453",
+      "free": 1108,
+      "occupied": 213,
+      "unknown": 360,
+      "pool": 37,
+      "reason": "return_budget_exhausted",
+      "status": "HOLD",
+      "classic": {
+        "cell": [
+          33,
+          8
+        ],
+        "adjacent_unknown": 3,
+        "travel_m": 6.25,
+        "return_m": 6.25,
+        "local_blocked_fraction": 0
+      },
+      "safe": null
+    },
+    {
+      "site": "Intel",
+      "index": 909,
+      "grid_fnv1a": "11dc4a6a",
+      "free": 931,
+      "occupied": 174,
+      "unknown": 576,
+      "pool": 64,
+      "reason": "return_budget_exhausted",
+      "status": "HOLD",
+      "classic": {
+        "cell": [
+          12,
+          15
+        ],
+        "adjacent_unknown": 2,
+        "travel_m": 3.25,
+        "return_m": 3.25,
+        "local_blocked_fraction": 0.125
+      },
+      "safe": null
+    },
+    {
+      "site": "MIT",
+      "index": 203,
+      "grid_fnv1a": "5e583180",
+      "free": 1043,
+      "occupied": 129,
+      "unknown": 509,
+      "pool": 64,
+      "reason": "ranked_static_frontiers",
+      "status": "PROPOSAL",
+      "classic": {
+        "cell": [
+          24,
+          13
+        ],
+        "adjacent_unknown": 2,
+        "travel_m": 2.75,
+        "return_m": 2.75,
+        "local_blocked_fraction": 0
+      },
+      "safe": {
+        "cell": [
+          23,
+          15
+        ],
+        "adjacent_unknown": 1,
+        "travel_m": 2,
+        "return_m": 2,
+        "local_blocked_fraction": 0.125
+      }
+    },
+    {
+      "site": "MIT",
+      "index": 304,
+      "grid_fnv1a": "9095ab00",
+      "free": 1147,
+      "occupied": 121,
+      "unknown": 413,
+      "pool": 64,
+      "reason": "return_budget_exhausted",
+      "status": "HOLD",
+      "classic": {
+        "cell": [
+          15,
+          26
+        ],
+        "adjacent_unknown": 2,
+        "travel_m": 3.25,
+        "return_m": 3.25,
+        "local_blocked_fraction": 0
+      },
+      "safe": null
+    },
+    {
+      "site": "MIT",
+      "index": 405,
+      "grid_fnv1a": "1dcdd185",
+      "free": 1308,
+      "occupied": 182,
+      "unknown": 191,
+      "pool": 64,
+      "reason": "return_budget_exhausted",
+      "status": "HOLD",
+      "classic": {
+        "cell": [
+          25,
+          4
+        ],
+        "adjacent_unknown": 3,
+        "travel_m": 5.25,
+        "return_m": 5.25,
+        "local_blocked_fraction": 0.25
+      },
+      "safe": null
+    }
+  ],
+  "local_tests": {
+    "passed": 8,
+    "core_blob": "263aedeff49e08ba832b3d10dc7deae046a6b8f4",
+    "canonical_scorer_blob": "6b9ced82a256c38b9e5e4a4648fe83fca5cb680e",
+    "test_blob": "a51ee326f13ddcdf8fe402d126c79bce2affa9a0"
+  },
+  "native_ros_verified": false,
+  "physical_robot_trials": 0
+}
