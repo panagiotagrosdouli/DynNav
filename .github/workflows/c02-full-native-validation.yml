@@ -31,6 +31,7 @@ jobs:
         run: |
           python "$E/test_audit_mrclam_full.py"
           python "$E/test_native_external.py"
+          python "$E/test_audit_mrclam_official.py"
           python contributions/03_belief_risk_planning/code/test_c02_route_gate.py
           node --input-type=module -e "import {controls} from './contributions/02_uncertainty_calibration/experiments/c02_full_delayed_replay.mjs'; console.log(controls())"
       - name: Full recorded-source training, run one
