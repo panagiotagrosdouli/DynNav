@@ -1,0 +1,24 @@
+{
+  "status": "executed_isolated_js_synthetic",
+  "seed": 81231,
+  "grids": 40,
+  "boundChecks": 30720,
+  "exactChecks": 80,
+  "budgetChecks": 400,
+  "fullWork": 57758,
+  "certifiedWork": 4320,
+  "fullCalls": 7560,
+  "certifiedCalls": 566,
+  "branchPruned": 26,
+  "leafPruned": 2446,
+  "dimensions": [
+    {
+      "k": 4,
+      "totalCandidates": 1820
+    },
+    {
+      "k": 8,
+      "totalCandidates": 12870
+    }
+  ]
+}

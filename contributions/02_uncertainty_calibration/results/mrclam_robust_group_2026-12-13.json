@@ -1,0 +1,2091 @@
+{
+  "source_repo": "1988kramer/UTIAS-practice",
+  "source_commit": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+  "official_source": "https://asrl.utias.utoronto.ca/datasets/mrclam/",
+  "source_files": [
+    {
+      "path": "MRCLAM_Dataset1/Robot1_Groundtruth.dat",
+      "git_blob": "637aaf3a208a87d7825ed56aa8ee67bd058e52ab",
+      "ascii_bytes": 4582218
+    },
+    {
+      "path": "MRCLAM_Dataset1/Robot1_Odometry.dat",
+      "git_blob": "b81761b0665cd7ffc19e8fb2b925d8a3ff7711bd",
+      "ascii_bytes": 3328485
+    },
+    {
+      "path": "MRCLAM_Dataset1/Robot2_Groundtruth.dat",
+      "git_blob": "9df50a46074d8dc541148fa4e40c8e4385a56bff",
+      "ascii_bytes": 4877839
+    },
+    {
+      "path": "MRCLAM_Dataset1/Robot2_Odometry.dat",
+      "git_blob": "825c939aed1c6bc7a7860ea0775e4f2f5d4301db",
+      "ascii_bytes": 3224309
+    },
+    {
+      "path": "MRCLAM_Dataset1/Robot3_Groundtruth.dat",
+      "git_blob": "f4ac198ed36495f26f5902ced5731d104eba4317",
+      "ascii_bytes": 5000487
+    },
+    {
+      "path": "MRCLAM_Dataset1/Robot3_Odometry.dat",
+      "git_blob": "3bcd4bffdba80f19ba60188bfe069af70fef58ce",
+      "ascii_bytes": 3310159
+    },
+    {
+      "path": "MRCLAM_Dataset1/Robot4_Groundtruth.dat",
+      "git_blob": "20777318eae36b45b5dce5fb9c2bc0c0878b47c8",
+      "ascii_bytes": 5126974
+    },
+    {
+      "path": "MRCLAM_Dataset1/Robot4_Odometry.dat",
+      "git_blob": "f4453a1b6ff821856461b6d0ad49862792dcc7c5",
+      "ascii_bytes": 3400633
+    },
+    {
+      "path": "MRCLAM_Dataset1/Robot5_Groundtruth.dat",
+      "git_blob": "105db567b2a40a6dfaadca537e02cf42915edee0",
+      "ascii_bytes": 4801688
+    },
+    {
+      "path": "MRCLAM_Dataset1/Robot5_Odometry.dat",
+      "git_blob": "b9e1822a8632dab15c8b1a004a1fa9e01b39e305",
+      "ascii_bytes": 3424909
+    }
+  ],
+  "source_row_counts": [
+    {
+      "robot": 1,
+      "groundtruth_rows": 81877,
+      "odometry_rows": 97890
+    },
+    {
+      "robot": 2,
+      "groundtruth_rows": 86988,
+      "odometry_rows": 94826
+    },
+    {
+      "robot": 3,
+      "groundtruth_rows": 89106,
+      "odometry_rows": 97351
+    },
+    {
+      "robot": 4,
+      "groundtruth_rows": 91537,
+      "odometry_rows": 100012
+    },
+    {
+      "robot": 5,
+      "groundtruth_rows": 85606,
+      "odometry_rows": 100726
+    }
+  ],
+  "protocol": "Actual new raw-file replay. Five cyclic folds: 2 train, 2 calibration, 1 held-out robot. Fixed nominal forecast horizon from matched initial reference pose; causal command lookup, reference timestamp error <=50 ms. Same trained models for pooled and max-group order-statistic calibration. One shared Dataset1 session; no finite-sample group guarantee or physical deployment. Source verified by connector Git blob ID and ASCII size, not independently hashed in isolated JS.",
+  "results": [
+    {
+      "horizon_s": 1,
+      "robot_windows": [
+        1469,
+        1484,
+        1481,
+        1433,
+        1482
+      ],
+      "folds": [
+        {
+          "test_robot": 1,
+          "train_robots": [
+            4,
+            5
+          ],
+          "cal_robots": [
+            2,
+            3
+          ],
+          "n_train": 2915,
+          "n_cal": [
+            1484,
+            1481
+          ],
+          "n_test": 1469,
+          "beta": [
+            -4.462421781270722,
+            -0.7270027561916234,
+            -0.08491275416925463,
+            0.5702256399529791
+          ],
+          "mu": [
+            0.04315162950257165,
+            0.07291766723842175,
+            0.003921630874785594
+          ],
+          "sd": [
+            0.03283586176879512,
+            0.14510136782071953,
+            0.010015413708509481
+          ],
+          "constant_sigma_m": 0.017539944742260904,
+          "methods": {
+            "fixed_pooled": {
+              "0.9": {
+                "multiplier": 3.4890733427205793,
+                "group_multipliers": [
+                  3.4890733427205793,
+                  3.4974326542166843
+                ],
+                "covered": 1234,
+                "coverage": 0.8400272294077604,
+                "mean_radius_m": 0.06119815363301482,
+                "p95_radius_m": 0.0611981536330145
+              },
+              "0.95": {
+                "multiplier": 3.856386497564046,
+                "group_multipliers": [
+                  3.8513161958247335,
+                  3.87446657679778
+                ],
+                "covered": 1377,
+                "coverage": 0.9373723621511232,
+                "mean_radius_m": 0.06764080607207636,
+                "p95_radius_m": 0.06764080607207443
+              },
+              "0.99": {
+                "multiplier": 4.109207977733298,
+                "group_multipliers": [
+                  4.114581945209569,
+                  4.109207977733298
+                ],
+                "covered": 1450,
+                "coverage": 0.9870660313138189,
+                "mean_radius_m": 0.0720752808638992,
+                "p95_radius_m": 0.07207528086389972
+              }
+            },
+            "fixed_max_group": {
+              "0.9": {
+                "multiplier": 3.4974326542166843,
+                "group_multipliers": [
+                  3.4890733427205793,
+                  3.4974326542166843
+                ],
+                "covered": 1234,
+                "coverage": 0.8400272294077604,
+                "mean_radius_m": 0.06134477549474084,
+                "p95_radius_m": 0.06134477549473953
+              },
+              "0.95": {
+                "multiplier": 3.87446657679778,
+                "group_multipliers": [
+                  3.8513161958247335,
+                  3.87446657679778
+                ],
+                "covered": 1388,
+                "coverage": 0.944860449285228,
+                "mean_radius_m": 0.06795792966276878,
+                "p95_radius_m": 0.06795792966276983
+              },
+              "0.99": {
+                "multiplier": 4.114581945209569,
+                "group_multipliers": [
+                  4.114581945209569,
+                  4.109207977733298
+                ],
+                "covered": 1450,
+                "coverage": 0.9870660313138189,
+                "mean_radius_m": 0.07216953995647979,
+                "p95_radius_m": 0.07216953995648022
+              }
+            },
+            "learned_pooled": {
+              "0.9": {
+                "multiplier": 2.59676923889682,
+                "group_multipliers": [
+                  2.6199234790488486,
+                  2.5710436561668426
+                ],
+                "covered": 1276,
+                "coverage": 0.8686181075561606,
+                "mean_radius_m": 0.03509570973640465,
+                "p95_radius_m": 0.06500047216351584
+              },
+              "0.95": {
+                "multiplier": 2.8274033606696314,
+                "group_multipliers": [
+                  2.8551136208409025,
+                  2.7733859046610716
+                ],
+                "covered": 1401,
+                "coverage": 0.953710006807352,
+                "mean_radius_m": 0.03821276306243943,
+                "p95_radius_m": 0.07077354070872831
+              },
+              "0.99": {
+                "multiplier": 4.042384904659559,
+                "group_multipliers": [
+                  4.5475117517015216,
+                  3.341415778860556
+                ],
+                "covered": 1457,
+                "coverage": 0.9918311776718857,
+                "mean_radius_m": 0.054633413370617674,
+                "p95_radius_m": 0.1011860905981645
+              }
+            },
+            "learned_max_group": {
+              "0.9": {
+                "multiplier": 2.6199234790488486,
+                "group_multipliers": [
+                  2.6199234790488486,
+                  2.5710436561668426
+                ],
+                "covered": 1285,
+                "coverage": 0.8747447243022465,
+                "mean_radius_m": 0.03540864262214969,
+                "p95_radius_m": 0.06558005255900322
+              },
+              "0.95": {
+                "multiplier": 2.8551136208409025,
+                "group_multipliers": [
+                  2.8551136208409025,
+                  2.7733859046610716
+                ],
+                "covered": 1417,
+                "coverage": 0.9646017699115044,
+                "mean_radius_m": 0.038587271214001406,
+                "p95_radius_m": 0.0714671641420033
+              },
+              "0.99": {
+                "multiplier": 4.5475117517015216,
+                "group_multipliers": [
+                  4.5475117517015216,
+                  3.341415778860556
+                ],
+                "covered": 1461,
+                "coverage": 0.9945541184479237,
+                "mean_radius_m": 0.061460275356776554,
+                "p95_radius_m": 0.11383006491378146
+              }
+            }
+          }
+        },
+        {
+          "test_robot": 2,
+          "train_robots": [
+            5,
+            1
+          ],
+          "cal_robots": [
+            3,
+            4
+          ],
+          "n_train": 2951,
+          "n_cal": [
+            1481,
+            1433
+          ],
+          "n_test": 1484,
+          "beta": [
+            -4.509770342250505,
+            -0.9240160404806733,
+            0.08242092334065568,
+            0.5462312709222066
+          ],
+          "mu": [
+            0.04505964079972764,
+            0.06936157234835613,
+            0.004227151135208412
+          ],
+          "sd": [
+            0.03217517866936677,
+            0.13944035550092768,
+            0.010091178679159821
+          ],
+          "constant_sigma_m": 0.019986048923936125,
+          "methods": {
+            "fixed_pooled": {
+              "0.9": {
+                "multiplier": 2.9420741783860342,
+                "group_multipliers": [
+                  3.0693798323124524,
+                  2.8234576262242697
+                ],
+                "covered": 1323,
+                "coverage": 0.8915094339622641,
+                "mean_radius_m": 0.058800438467073626,
+                "p95_radius_m": 0.05880043846707246
+              },
+              "0.95": {
+                "multiplier": 3.3787866630812395,
+                "group_multipliers": [
+                  3.4002683532601874,
+                  3.3731308033034595
+                ],
+                "covered": 1410,
+                "coverage": 0.9501347708894878,
+                "mean_radius_m": 0.06752859555188709,
+                "p95_radius_m": 0.06752859555188453
+              },
+              "0.99": {
+                "multiplier": 3.602467937655504,
+                "group_multipliers": [
+                  3.606279617257384,
+                  3.5938681090075257
+                ],
+                "covered": 1468,
+                "coverage": 0.9892183288409704,
+                "mean_radius_m": 0.07199910044889264,
+                "p95_radius_m": 0.07199910044889418
+              }
+            },
+            "fixed_max_group": {
+              "0.9": {
+                "multiplier": 3.0693798323124524,
+                "group_multipliers": [
+                  3.0693798323124524,
+                  2.8234576262242697
+                ],
+                "covered": 1341,
+                "coverage": 0.9036388140161725,
+                "mean_radius_m": 0.0613447754947409,
+                "p95_radius_m": 0.06134477549473953
+              },
+              "0.95": {
+                "multiplier": 3.4002683532601874,
+                "group_multipliers": [
+                  3.4002683532601874,
+                  3.3731308033034595
+                ],
+                "covered": 1416,
+                "coverage": 0.954177897574124,
+                "mean_radius_m": 0.06795792966276877,
+                "p95_radius_m": 0.06795792966276983
+              },
+              "0.99": {
+                "multiplier": 3.606279617257384,
+                "group_multipliers": [
+                  3.606279617257384,
+                  3.5938681090075257
+                ],
+                "covered": 1469,
+                "coverage": 0.9898921832884097,
+                "mean_radius_m": 0.0720752808638992,
+                "p95_radius_m": 0.07207528086389972
+              }
+            },
+            "learned_pooled": {
+              "0.9": {
+                "multiplier": 2.175529454057087,
+                "group_multipliers": [
+                  2.1595458251817825,
+                  2.199686185912493
+                ],
+                "covered": 1322,
+                "coverage": 0.8908355795148248,
+                "mean_radius_m": 0.03633631836369438,
+                "p95_radius_m": 0.07466178558830226
+              },
+              "0.95": {
+                "multiplier": 2.3360138974312896,
+                "group_multipliers": [
+                  2.31763722350771,
+                  2.3693671668453185
+                ],
+                "covered": 1392,
+                "coverage": 0.9380053908355795,
+                "mean_radius_m": 0.03901677567305871,
+                "p95_radius_m": 0.08016943572795802
+              },
+              "0.99": {
+                "multiplier": 5.564182230259828,
+                "group_multipliers": [
+                  3.9250226723306167,
+                  7.717411235840643
+                ],
+                "covered": 1470,
+                "coverage": 0.9905660377358491,
+                "mean_radius_m": 0.09293457120301778,
+                "p95_radius_m": 0.1909566335106027
+              }
+            },
+            "learned_max_group": {
+              "0.9": {
+                "multiplier": 2.199686185912493,
+                "group_multipliers": [
+                  2.1595458251817825,
+                  2.199686185912493
+                ],
+                "covered": 1335,
+                "coverage": 0.8995956873315364,
+                "mean_radius_m": 0.03673979104372996,
+                "p95_radius_m": 0.07549081813986758
+              },
+              "0.95": {
+                "multiplier": 2.3693671668453185,
+                "group_multipliers": [
+                  2.31763722350771,
+                  2.3693671668453185
+                ],
+                "covered": 1410,
+                "coverage": 0.9501347708894878,
+                "mean_radius_m": 0.039573851567222644,
+                "p95_radius_m": 0.08131408336534816
+              },
+              "0.99": {
+                "multiplier": 7.717411235840643,
+                "group_multipliers": [
+                  3.9250226723306167,
+                  7.717411235840643
+                ],
+                "covered": 1479,
+                "coverage": 0.9966307277628033,
+                "mean_radius_m": 0.12889842106532234,
+                "p95_radius_m": 0.26485309215766156
+              }
+            }
+          }
+        },
+        {
+          "test_robot": 3,
+          "train_robots": [
+            1,
+            2
+          ],
+          "cal_robots": [
+            4,
+            5
+          ],
+          "n_train": 2953,
+          "n_cal": [
+            1433,
+            1482
+          ],
+          "n_test": 1481,
+          "beta": [
+            -4.381376961560516,
+            -0.9114007758589422,
+            0.16887165467254928,
+            0.48439978159558944
+          ],
+          "mu": [
+            0.04478259397223078,
+            0.06993870640027074,
+            0.004707085675584159
+          ],
+          "sd": [
+            0.03196085495866016,
+            0.1372217708460585,
+            0.010562794302403112
+          ],
+          "constant_sigma_m": 0.021972093878586438,
+          "methods": {
+            "fixed_pooled": {
+              "0.9": {
+                "multiplier": 2.2901565861020785,
+                "group_multipliers": [
+                  2.5682469119328735,
+                  1.9694694370104204
+                ],
+                "covered": 1302,
+                "coverage": 0.8791357191087104,
+                "mean_radius_m": 0.05031953550649819,
+                "p95_radius_m": 0.05031953550649789
+              },
+              "0.95": {
+                "multiplier": 3.027842123516991,
+                "group_multipliers": [
+                  3.0682354460245937,
+                  2.9493933945775592
+                ],
+                "covered": 1382,
+                "coverage": 0.9331532748143146,
+                "mean_radius_m": 0.0665280313874527,
+                "p95_radius_m": 0.06652803138745383
+              },
+              "0.99": {
+                "multiplier": 3.269281437754038,
+                "group_multipliers": [
+                  3.2690204333597714,
+                  3.275585324521493
+                ],
+                "covered": 1461,
+                "coverage": 0.986495611073599,
+                "mean_radius_m": 0.07183295866585132,
+                "p95_radius_m": 0.07183295866585176
+              }
+            },
+            "fixed_max_group": {
+              "0.9": {
+                "multiplier": 2.5682469119328735,
+                "group_multipliers": [
+                  2.5682469119328735,
+                  1.9694694370104204
+                ],
+                "covered": 1323,
+                "coverage": 0.8933153274814315,
+                "mean_radius_m": 0.056429762252378245,
+                "p95_radius_m": 0.056429762252378814
+              },
+              "0.95": {
+                "multiplier": 3.0682354460245937,
+                "group_multipliers": [
+                  3.0682354460245937,
+                  2.9493933945775592
+                ],
+                "covered": 1403,
+                "coverage": 0.9473328831870358,
+                "mean_radius_m": 0.06741555726165781,
+                "p95_radius_m": 0.0674155572616589
+              },
+              "0.99": {
+                "multiplier": 3.275585324521493,
+                "group_multipliers": [
+                  3.2690204333597714,
+                  3.275585324521493
+                ],
+                "covered": 1463,
+                "coverage": 0.987846049966239,
+                "mean_radius_m": 0.07197146825770463,
+                "p95_radius_m": 0.07197146825770627
+              }
+            },
+            "learned_pooled": {
+              "0.9": {
+                "multiplier": 1.9539682017606552,
+                "group_multipliers": [
+                  2.032038848444025,
+                  1.7773110391977378
+                ],
+                "covered": 1318,
+                "coverage": 0.8899392302498312,
+                "mean_radius_m": 0.0328669093194531,
+                "p95_radius_m": 0.06504163679345722
+              },
+              "0.95": {
+                "multiplier": 2.1454716962561498,
+                "group_multipliers": [
+                  2.184510188849613,
+                  2.0679869503220565
+                ],
+                "covered": 1412,
+                "coverage": 0.9534098582039163,
+                "mean_radius_m": 0.03608811219382403,
+                "p95_radius_m": 0.07141620354558265
+              },
+              "0.99": {
+                "multiplier": 5.144429400222638,
+                "group_multipliers": [
+                  7.032204347755493,
+                  4.358768638409465
+                ],
+                "covered": 1475,
+                "coverage": 0.9959486833220796,
+                "mean_radius_m": 0.08653236754062311,
+                "p95_radius_m": 0.17124235095400478
+              }
+            },
+            "learned_max_group": {
+              "0.9": {
+                "multiplier": 2.032038848444025,
+                "group_multipliers": [
+                  2.032038848444025,
+                  1.7773110391977378
+                ],
+                "covered": 1362,
+                "coverage": 0.9196488858879136,
+                "mean_radius_m": 0.03418010411082201,
+                "p95_radius_m": 0.06764037030469582
+              },
+              "0.95": {
+                "multiplier": 2.184510188849613,
+                "group_multipliers": [
+                  2.184510188849613,
+                  2.0679869503220565
+                ],
+                "covered": 1439,
+                "coverage": 0.9716407832545577,
+                "mean_radius_m": 0.03674476289821214,
+                "p95_radius_m": 0.07271567579591925
+              },
+              "0.99": {
+                "multiplier": 7.032204347755493,
+                "group_multipliers": [
+                  7.032204347755493,
+                  4.358768638409465
+                ],
+                "covered": 1478,
+                "coverage": 0.9979743416610398,
+                "mean_radius_m": 0.11828586688631029,
+                "p95_radius_m": 0.23408061637438532
+              }
+            }
+          }
+        },
+        {
+          "test_robot": 4,
+          "train_robots": [
+            2,
+            3
+          ],
+          "cal_robots": [
+            5,
+            1
+          ],
+          "n_train": 2965,
+          "n_cal": [
+            1482,
+            1469
+          ],
+          "n_test": 1433,
+          "beta": [
+            -4.414199687620769,
+            -0.8610195301709836,
+            0.16819085528043765,
+            0.5003245119624687
+          ],
+          "mu": [
+            0.0433389544688015,
+            0.06973456998313589,
+            0.004635981450252957
+          ],
+          "sd": [
+            0.03197792425062989,
+            0.1387328903892063,
+            0.010633850439975175
+          ],
+          "constant_sigma_m": 0.020000168116046695,
+          "methods": {
+            "fixed_pooled": {
+              "0.9": {
+                "multiplier": 3.1628525418387956,
+                "group_multipliers": [
+                  2.163650180834245,
+                  3.301519982794141
+                ],
+                "covered": 1310,
+                "coverage": 0.9141660851360781,
+                "mean_radius_m": 0.06325758256304065,
+                "p95_radius_m": 0.06325758256304152
+              },
+              "0.95": {
+                "multiplier": 3.376364370725153,
+                "group_multipliers": [
+                  3.2401901911287694,
+                  3.427747934765199
+                ],
+                "covered": 1366,
+                "coverage": 0.95324494068388,
+                "mean_radius_m": 0.06752785503553486,
+                "p95_radius_m": 0.06752785503553327
+              },
+              "0.99": {
+                "multiplier": 3.610554585883599,
+                "group_multipliers": [
+                  3.598543164242782,
+                  3.63586408738751
+                ],
+                "covered": 1422,
+                "coverage": 0.9923237962316818,
+                "mean_radius_m": 0.07221169870983594,
+                "p95_radius_m": 0.07221169870983533
+              }
+            },
+            "fixed_max_group": {
+              "0.9": {
+                "multiplier": 3.301519982794141,
+                "group_multipliers": [
+                  2.163650180834245,
+                  3.301519982794141
+                ],
+                "covered": 1344,
+                "coverage": 0.9378925331472435,
+                "mean_radius_m": 0.06603095469436959,
+                "p95_radius_m": 0.06603095469437041
+              },
+              "0.95": {
+                "multiplier": 3.427747934765199,
+                "group_multipliers": [
+                  3.2401901911287694,
+                  3.427747934765199
+                ],
+                "covered": 1390,
+                "coverage": 0.9699930216329379,
+                "mean_radius_m": 0.06855553495473646,
+                "p95_radius_m": 0.06855553495473585
+              },
+              "0.99": {
+                "multiplier": 3.63586408738751,
+                "group_multipliers": [
+                  3.598543164242782,
+                  3.63586408738751
+                ],
+                "covered": 1428,
+                "coverage": 0.9965108164689462,
+                "mean_radius_m": 0.07271789299484592,
+                "p95_radius_m": 0.07271789299484689
+              }
+            },
+            "learned_pooled": {
+              "0.9": {
+                "multiplier": 2.26678713866036,
+                "group_multipliers": [
+                  1.9542038976818377,
+                  2.3423362301446247
+                ],
+                "covered": 1269,
+                "coverage": 0.8855547801814375,
+                "mean_radius_m": 0.03688683458090266,
+                "p95_radius_m": 0.08158686587695872
+              },
+              "0.95": {
+                "multiplier": 2.441883490329423,
+                "group_multipliers": [
+                  2.350054175944965,
+                  2.4701829021917963
+                ],
+                "covered": 1338,
+                "coverage": 0.933705512909979,
+                "mean_radius_m": 0.039736131742326035,
+                "p95_radius_m": 0.08788898499327381
+              },
+              "0.99": {
+                "multiplier": 4.474639709242007,
+                "group_multipliers": [
+                  4.523446742286065,
+                  4.693459672650508
+                ],
+                "covered": 1399,
+                "coverage": 0.9762735519888346,
+                "mean_radius_m": 0.07281464234065388,
+                "p95_radius_m": 0.1610525415374439
+              }
+            },
+            "learned_max_group": {
+              "0.9": {
+                "multiplier": 2.3423362301446247,
+                "group_multipliers": [
+                  1.9542038976818377,
+                  2.3423362301446247
+                ],
+                "covered": 1295,
+                "coverage": 0.9036985345429169,
+                "mean_radius_m": 0.038116225198480944,
+                "p95_radius_m": 0.08430605088067086
+              },
+              "0.95": {
+                "multiplier": 2.4701829021917963,
+                "group_multipliers": [
+                  2.350054175944965,
+                  2.4701829021917963
+                ],
+                "covered": 1346,
+                "coverage": 0.939288206559665,
+                "mean_radius_m": 0.04019664067424155,
+                "p95_radius_m": 0.08890754570443823
+              },
+              "0.99": {
+                "multiplier": 4.693459672650508,
+                "group_multipliers": [
+                  4.523446742286065,
+                  4.693459672650508
+                ],
+                "covered": 1404,
+                "coverage": 0.9797627355198884,
+                "mean_radius_m": 0.07637544240678565,
+                "p95_radius_m": 0.1689283736794778
+              }
+            }
+          }
+        },
+        {
+          "test_robot": 5,
+          "train_robots": [
+            3,
+            4
+          ],
+          "cal_robots": [
+            1,
+            2
+          ],
+          "n_train": 2914,
+          "n_cal": [
+            1469,
+            1484
+          ],
+          "n_test": 1482,
+          "beta": [
+            -4.425612052734333,
+            -0.7950168727851193,
+            0.14513025841404137,
+            0.4423763371655857
+          ],
+          "mu": [
+            0.044274879890183846,
+            0.06364550446122141,
+            0.004326827041866855
+          ],
+          "sd": [
+            0.032486335341837404,
+            0.1347951988901127,
+            0.010456345193356075
+          ],
+          "constant_sigma_m": 0.01894296605753698,
+          "methods": {
+            "fixed_pooled": {
+              "0.9": {
+                "multiplier": 3.398343380160151,
+                "group_multipliers": [
+                  3.48577696300618,
+                  3.2306531853107097
+                ],
+                "covered": 1405,
+                "coverage": 0.9480431848852902,
+                "mean_radius_m": 0.06437470330223052,
+                "p95_radius_m": 0.06437470330222923
+              },
+              "0.95": {
+                "multiplier": 3.588279502581528,
+                "group_multipliers": [
+                  3.6190496644773926,
+                  3.5660663200556666
+                ],
+                "covered": 1441,
+                "coverage": 0.9723346828609987,
+                "mean_radius_m": 0.0679726568223592,
+                "p95_radius_m": 0.06797265682235756
+              },
+              "0.99": {
+                "multiplier": 3.818055109472025,
+                "group_multipliers": [
+                  3.838780725994812,
+                  3.8098331453096588
+                ],
+                "covered": 1473,
+                "coverage": 0.9939271255060729,
+                "mean_radius_m": 0.07232528834453303,
+                "p95_radius_m": 0.07232528834453421
+              }
+            },
+            "fixed_max_group": {
+              "0.9": {
+                "multiplier": 3.48577696300618,
+                "group_multipliers": [
+                  3.48577696300618,
+                  3.2306531853107097
+                ],
+                "covered": 1417,
+                "coverage": 0.956140350877193,
+                "mean_radius_m": 0.06603095469436959,
+                "p95_radius_m": 0.06603095469437041
+              },
+              "0.95": {
+                "multiplier": 3.6190496644773926,
+                "group_multipliers": [
+                  3.6190496644773926,
+                  3.5660663200556666
+                ],
+                "covered": 1443,
+                "coverage": 0.9736842105263158,
+                "mean_radius_m": 0.06855553495473657,
+                "p95_radius_m": 0.06855553495473585
+              },
+              "0.99": {
+                "multiplier": 3.838780725994812,
+                "group_multipliers": [
+                  3.838780725994812,
+                  3.8098331453096588
+                ],
+                "covered": 1475,
+                "coverage": 0.99527665317139,
+                "mean_radius_m": 0.07271789299484589,
+                "p95_radius_m": 0.07271789299484689
+              }
+            },
+            "learned_pooled": {
+              "0.9": {
+                "multiplier": 2.425605166599765,
+                "group_multipliers": [
+                  2.438068225390933,
+                  2.390957043271954
+                ],
+                "covered": 1398,
+                "coverage": 0.9433198380566802,
+                "mean_radius_m": 0.04004990733108521,
+                "p95_radius_m": 0.08361771231467771
+              },
+              "0.95": {
+                "multiplier": 2.5807174086434297,
+                "group_multipliers": [
+                  2.570715351821563,
+                  2.5990993105312947
+                ],
+                "covered": 1434,
+                "coverage": 0.9676113360323887,
+                "mean_radius_m": 0.04261101290808018,
+                "p95_radius_m": 0.08896488546976851
+              },
+              "0.99": {
+                "multiplier": 4.3954620414182655,
+                "group_multipliers": [
+                  4.160146485605697,
+                  4.839766919367718
+                ],
+                "covered": 1472,
+                "coverage": 0.9932523616734144,
+                "mean_radius_m": 0.07257481549764332,
+                "p95_radius_m": 0.15152444657125183
+              }
+            },
+            "learned_max_group": {
+              "0.9": {
+                "multiplier": 2.438068225390933,
+                "group_multipliers": [
+                  2.438068225390933,
+                  2.390957043271954
+                ],
+                "covered": 1404,
+                "coverage": 0.9473684210526315,
+                "mean_radius_m": 0.04025568869918378,
+                "p95_radius_m": 0.0840473504433026
+              },
+              "0.95": {
+                "multiplier": 2.5990993105312947,
+                "group_multipliers": [
+                  2.570715351821563,
+                  2.5990993105312947
+                ],
+                "covered": 1438,
+                "coverage": 0.970310391363023,
+                "mean_radius_m": 0.042914522101297696,
+                "p95_radius_m": 0.08959856345043128
+              },
+              "0.99": {
+                "multiplier": 4.839766919367718,
+                "group_multipliers": [
+                  4.160146485605697,
+                  4.839766919367718
+                ],
+                "covered": 1476,
+                "coverage": 0.9959514170040485,
+                "mean_radius_m": 0.07991086896324821,
+                "p95_radius_m": 0.166840936648021
+              }
+            }
+          }
+        }
+      ],
+      "summary": [
+        {
+          "method": "fixed_pooled",
+          "nominal": 0.9,
+          "n": 7349,
+          "coverage": 0.8945434753027622,
+          "worst_robot_coverage": 0.8400272294077604,
+          "robots_below_nominal": 3,
+          "mean_radius_m": 0.05956383134629239
+        },
+        {
+          "method": "fixed_pooled",
+          "nominal": 0.95,
+          "n": 7349,
+          "coverage": 0.9492447952102326,
+          "worst_robot_coverage": 0.9331532748143146,
+          "robots_below_nominal": 2,
+          "mean_radius_m": 0.0674387927718541
+        },
+        {
+          "method": "fixed_pooled",
+          "nominal": 0.99,
+          "n": 7349,
+          "coverage": 0.9897945298680092,
+          "worst_robot_coverage": 0.986495611073599,
+          "robots_below_nominal": 3,
+          "mean_radius_m": 0.07208808082965619
+        },
+        {
+          "method": "fixed_max_group",
+          "nominal": 0.9,
+          "n": 7349,
+          "coverage": 0.9061096747856852,
+          "worst_robot_coverage": 0.8400272294077604,
+          "robots_below_nominal": 2,
+          "mean_radius_m": 0.06221306747391881
+        },
+        {
+          "method": "fixed_max_group",
+          "nominal": 0.95,
+          "n": 7349,
+          "coverage": 0.9579534630561981,
+          "worst_robot_coverage": 0.944860449285228,
+          "robots_below_nominal": 2,
+          "mean_radius_m": 0.06808567029415272
+        },
+        {
+          "method": "fixed_max_group",
+          "nominal": 0.99,
+          "n": 7349,
+          "coverage": 0.9912913321540345,
+          "worst_robot_coverage": 0.9870660313138189,
+          "robots_below_nominal": 3,
+          "mean_radius_m": 0.0723280954643804
+        },
+        {
+          "method": "learned_pooled",
+          "nominal": 0.9,
+          "n": 7349,
+          "coverage": 0.8957681317186011,
+          "worst_robot_coverage": 0.8686181075561606,
+          "robots_below_nominal": 4,
+          "mean_radius_m": 0.03624539166903153
+        },
+        {
+          "method": "learned_pooled",
+          "nominal": 0.95,
+          "n": 7349,
+          "coverage": 0.9493808681453259,
+          "worst_robot_coverage": 0.933705512909979,
+          "robots_below_nominal": 2,
+          "mean_radius_m": 0.039130947899458986
+        },
+        {
+          "method": "learned_pooled",
+          "nominal": 0.99,
+          "n": 7349,
+          "coverage": 0.9896584569329161,
+          "worst_robot_coverage": 0.9762735519888346,
+          "robots_below_nominal": 1,
+          "mean_radius_m": 0.07595932552402274
+        },
+        {
+          "method": "learned_max_group",
+          "nominal": 0.9,
+          "n": 7349,
+          "coverage": 0.9091032793577357,
+          "worst_robot_coverage": 0.8747447243022465,
+          "robots_below_nominal": 2,
+          "mean_radius_m": 0.0369352784692576
+        },
+        {
+          "method": "learned_max_group",
+          "nominal": 0.95,
+          "n": 7349,
+          "coverage": 0.9593141924071302,
+          "worst_robot_coverage": 0.939288206559665,
+          "robots_below_nominal": 1,
+          "mean_radius_m": 0.03960163271624575
+        },
+        {
+          "method": "learned_max_group",
+          "nominal": 0.99,
+          "n": 7349,
+          "coverage": 0.9930602803102463,
+          "worst_robot_coverage": 0.9797627355198884,
+          "robots_below_nominal": 1,
+          "mean_radius_m": 0.0931590266690878
+        }
+      ]
+    },
+    {
+      "horizon_s": 3,
+      "robot_windows": [
+        483,
+        492,
+        491,
+        470,
+        491
+      ],
+      "folds": [
+        {
+          "test_robot": 1,
+          "train_robots": [
+            4,
+            5
+          ],
+          "cal_robots": [
+            2,
+            3
+          ],
+          "n_train": 961,
+          "n_cal": [
+            492,
+            491
+          ],
+          "n_test": 483,
+          "beta": [
+            -3.2269353657584405,
+            -0.6141213753837319,
+            -0.07475641384316645,
+            0.5260139185174808
+          ],
+          "mu": [
+            0.043957336108220585,
+            0.07224037460978158,
+            0.0038061935483871007
+          ],
+          "sd": [
+            0.03242930758444099,
+            0.14596991790737818,
+            0.009832731802150893
+          ],
+          "constant_sigma_m": 0.05554627768007255,
+          "methods": {
+            "fixed_pooled": {
+              "0.9": {
+                "multiplier": 3.2156309753517904,
+                "group_multipliers": [
+                  3.2355772952991693,
+                  3.1600241488753555
+                ],
+                "covered": 405,
+                "coverage": 0.8385093167701864,
+                "mean_radius_m": 0.17861633107353253,
+                "p95_radius_m": 0.17861633107353309
+              },
+              "0.95": {
+                "multiplier": 3.5697917451736294,
+                "group_multipliers": [
+                  3.535521177528493,
+                  3.589132523578217
+                ],
+                "covered": 440,
+                "coverage": 0.9109730848861284,
+                "mean_radius_m": 0.198288643537443,
+                "p95_radius_m": 0.1982886435374452
+              },
+              "0.99": {
+                "multiplier": 3.8762849373203574,
+                "group_multipliers": [
+                  3.8876899647398395,
+                  3.86739988258302
+                ],
+                "covered": 473,
+                "coverage": 0.979296066252588,
+                "mean_radius_m": 0.21531319949547997,
+                "p95_radius_m": 0.2153131994954792
+              }
+            },
+            "fixed_max_group": {
+              "0.9": {
+                "multiplier": 3.2355772952991693,
+                "group_multipliers": [
+                  3.2355772952991693,
+                  3.1600241488753555
+                ],
+                "covered": 407,
+                "coverage": 0.8426501035196687,
+                "mean_radius_m": 0.17972427490002502,
+                "p95_radius_m": 0.17972427490002577
+              },
+              "0.95": {
+                "multiplier": 3.589132523578217,
+                "group_multipliers": [
+                  3.535521177528493,
+                  3.589132523578217
+                ],
+                "covered": 444,
+                "coverage": 0.9192546583850931,
+                "mean_radius_m": 0.1993629517852566,
+                "p95_radius_m": 0.19936295178525518
+              },
+              "0.99": {
+                "multiplier": 3.8876899647398395,
+                "group_multipliers": [
+                  3.8876899647398395,
+                  3.86739988258302
+                ],
+                "covered": 475,
+                "coverage": 0.9834368530020704,
+                "mean_radius_m": 0.215946706315468,
+                "p95_radius_m": 0.21594670631547058
+              }
+            },
+            "learned_pooled": {
+              "0.9": {
+                "multiplier": 2.4866246591236507,
+                "group_multipliers": [
+                  2.5067441916201365,
+                  2.4408949131489788
+                ],
+                "covered": 410,
+                "coverage": 0.8488612836438924,
+                "mean_radius_m": 0.11278070100447951,
+                "p95_radius_m": 0.19201172295682895
+              },
+              "0.95": {
+                "multiplier": 2.667018898784242,
+                "group_multipliers": [
+                  2.7654801686206896,
+                  2.6175879467327987
+                ],
+                "covered": 449,
+                "coverage": 0.9296066252587992,
+                "mean_radius_m": 0.12096247010720494,
+                "p95_radius_m": 0.2059413719859367
+              },
+              "0.99": {
+                "multiplier": 3.239780174085878,
+                "group_multipliers": [
+                  4.461834469492204,
+                  3.0493256502737474
+                ],
+                "covered": 475,
+                "coverage": 0.9834368530020704,
+                "mean_radius_m": 0.1469400208001603,
+                "p95_radius_m": 0.25016874619382234
+              }
+            },
+            "learned_max_group": {
+              "0.9": {
+                "multiplier": 2.5067441916201365,
+                "group_multipliers": [
+                  2.5067441916201365,
+                  2.4408949131489788
+                ],
+                "covered": 415,
+                "coverage": 0.8592132505175983,
+                "mean_radius_m": 0.11369322110296368,
+                "p95_radius_m": 0.19356530929546745
+              },
+              "0.95": {
+                "multiplier": 2.7654801686206896,
+                "group_multipliers": [
+                  2.7654801686206896,
+                  2.6175879467327987
+                ],
+                "covered": 458,
+                "coverage": 0.94824016563147,
+                "mean_radius_m": 0.1254281746489833,
+                "p95_radius_m": 0.21354433610697798
+              },
+              "0.99": {
+                "multiplier": 4.461834469492204,
+                "group_multipliers": [
+                  4.461834469492204,
+                  3.0493256502737474
+                ],
+                "covered": 482,
+                "coverage": 0.9979296066252588,
+                "mean_radius_m": 0.2023662145346146,
+                "p95_radius_m": 0.3445331087230906
+              }
+            }
+          }
+        },
+        {
+          "test_robot": 2,
+          "train_robots": [
+            5,
+            1
+          ],
+          "cal_robots": [
+            3,
+            4
+          ],
+          "n_train": 974,
+          "n_cal": [
+            491,
+            470
+          ],
+          "n_test": 492,
+          "beta": [
+            -3.22324497762446,
+            -0.7601249647618268,
+            0.02508459835444376,
+            0.497070864902614
+          ],
+          "mu": [
+            0.04520739219712529,
+            0.06762525667351144,
+            0.004066365503080088
+          ],
+          "sd": [
+            0.03195228904044595,
+            0.13820688825702576,
+            0.009840962089443957
+          ],
+          "constant_sigma_m": 0.06270906470147083,
+          "methods": {
+            "fixed_pooled": {
+              "0.9": {
+                "multiplier": 2.776605890199535,
+                "group_multipliers": [
+                  2.7990782462594828,
+                  2.752235462090352
+                ],
+                "covered": 437,
+                "coverage": 0.8882113821138211,
+                "mean_radius_m": 0.17411835841900816,
+                "p95_radius_m": 0.17411835841900766
+              },
+              "0.95": {
+                "multiplier": 3.139757812759681,
+                "group_multipliers": [
+                  3.1791727836211714,
+                  3.119277339099337
+                ],
+                "covered": 469,
+                "coverage": 0.9532520325203252,
+                "mean_radius_m": 0.19689127582729687,
+                "p95_radius_m": 0.19689127582729538
+              },
+              "0.99": {
+                "multiplier": 3.425655745313609,
+                "group_multipliers": [
+                  3.425655745313609,
+                  3.441510405645239
+                ],
+                "covered": 486,
+                "coverage": 0.9878048780487805,
+                "mean_radius_m": 0.214819667777835,
+                "p95_radius_m": 0.2148196677778364
+              }
+            },
+            "fixed_max_group": {
+              "0.9": {
+                "multiplier": 2.7990782462594828,
+                "group_multipliers": [
+                  2.7990782462594828,
+                  2.752235462090352
+                ],
+                "covered": 440,
+                "coverage": 0.8943089430894309,
+                "mean_radius_m": 0.17552757884916592,
+                "p95_radius_m": 0.17552757884916542
+              },
+              "0.95": {
+                "multiplier": 3.1791727836211714,
+                "group_multipliers": [
+                  3.1791727836211714,
+                  3.119277339099337
+                ],
+                "covered": 472,
+                "coverage": 0.959349593495935,
+                "mean_radius_m": 0.19936295178525668,
+                "p95_radius_m": 0.19936295178525518
+              },
+              "0.99": {
+                "multiplier": 3.441510405645239,
+                "group_multipliers": [
+                  3.425655745313609,
+                  3.441510405645239
+                ],
+                "covered": 488,
+                "coverage": 0.991869918699187,
+                "mean_radius_m": 0.21581389869839,
+                "p95_radius_m": 0.21581389869839243
+              }
+            },
+            "learned_pooled": {
+              "0.9": {
+                "multiplier": 2.121018389997827,
+                "group_multipliers": [
+                  2.0538735647392805,
+                  2.232881505867783
+                ],
+                "covered": 437,
+                "coverage": 0.8882113821138211,
+                "mean_radius_m": 0.11806990754488954,
+                "p95_radius_m": 0.20635274579614102
+              },
+              "0.95": {
+                "multiplier": 2.3030747545911083,
+                "group_multipliers": [
+                  2.227728812079232,
+                  3.0058640422301552
+                ],
+                "covered": 461,
+                "coverage": 0.9369918699186992,
+                "mean_radius_m": 0.12820436853629533,
+                "p95_radius_m": 0.2240649122255539
+              },
+              "0.99": {
+                "multiplier": 4.394530161848505,
+                "group_multipliers": [
+                  3.4586932200274942,
+                  5.362144706879083
+                ],
+                "covered": 487,
+                "coverage": 0.9898373983739838,
+                "mean_radius_m": 0.2446286049944212,
+                "p95_radius_m": 0.4275414912278662
+              }
+            },
+            "learned_max_group": {
+              "0.9": {
+                "multiplier": 2.232881505867783,
+                "group_multipliers": [
+                  2.0538735647392805,
+                  2.232881505867783
+                ],
+                "covered": 447,
+                "coverage": 0.9085365853658537,
+                "mean_radius_m": 0.12429694820174213,
+                "p95_radius_m": 0.21723584856504297
+              },
+              "0.95": {
+                "multiplier": 3.0058640422301552,
+                "group_multipliers": [
+                  2.227728812079232,
+                  3.0058640422301552
+                ],
+                "covered": 479,
+                "coverage": 0.9735772357723578,
+                "mean_radius_m": 0.16732626705748843,
+                "p95_radius_m": 0.2924389064843118
+              },
+              "0.99": {
+                "multiplier": 5.362144706879083,
+                "group_multipliers": [
+                  3.4586932200274942,
+                  5.362144706879083
+                ],
+                "covered": 489,
+                "coverage": 0.9939024390243902,
+                "mean_radius_m": 0.2984924283396617,
+                "p95_radius_m": 0.5216801932687987
+              }
+            }
+          }
+        },
+        {
+          "test_robot": 3,
+          "train_robots": [
+            1,
+            2
+          ],
+          "cal_robots": [
+            4,
+            5
+          ],
+          "n_train": 975,
+          "n_cal": [
+            470,
+            491
+          ],
+          "n_test": 491,
+          "beta": [
+            -3.1113180014811657,
+            -0.7723737678493937,
+            0.12042270674399583,
+            0.4383271469840554
+          ],
+          "mu": [
+            0.044593846153846095,
+            0.06945128205128219,
+            0.004700797948717949
+          ],
+          "sd": [
+            0.03212455188675856,
+            0.13701218151307493,
+            0.010564353202631152
+          ],
+          "constant_sigma_m": 0.068750306833467,
+          "methods": {
+            "fixed_pooled": {
+              "0.9": {
+                "multiplier": 2.400745716737077,
+                "group_multipliers": [
+                  2.510390420277966,
+                  2.2543625299097743
+                ],
+                "covered": 434,
+                "coverage": 0.8839103869653768,
+                "mean_radius_m": 0.1650520046548064,
+                "p95_radius_m": 0.16505200465480568
+              },
+              "0.95": {
+                "multiplier": 2.82865044111705,
+                "group_multipliers": [
+                  2.845179512481717,
+                  2.809079992152155
+                ],
+                "covered": 461,
+                "coverage": 0.9389002036659878,
+                "mean_radius_m": 0.19447058575141818,
+                "p95_radius_m": 0.19447058575141898
+              },
+              "0.99": {
+                "multiplier": 3.130330578175709,
+                "group_multipliers": [
+                  3.139097243902572,
+                  3.1304347276214886
+                ],
+                "covered": 488,
+                "coverage": 0.9938900203665988,
+                "mean_radius_m": 0.21521118773976522,
+                "p95_radius_m": 0.21521118773976414
+              }
+            },
+            "fixed_max_group": {
+              "0.9": {
+                "multiplier": 2.510390420277966,
+                "group_multipliers": [
+                  2.510390420277966,
+                  2.2543625299097743
+                ],
+                "covered": 438,
+                "coverage": 0.8920570264765784,
+                "mean_radius_m": 0.17259011166590663,
+                "p95_radius_m": 0.17259011166590632
+              },
+              "0.95": {
+                "multiplier": 2.845179512481717,
+                "group_multipliers": [
+                  2.845179512481717,
+                  2.809079992152155
+                ],
+                "covered": 461,
+                "coverage": 0.9389002036659878,
+                "mean_radius_m": 0.19560696447941078,
+                "p95_radius_m": 0.1956069644794121
+              },
+              "0.99": {
+                "multiplier": 3.139097243902572,
+                "group_multipliers": [
+                  3.139097243902572,
+                  3.1304347276214886
+                ],
+                "covered": 488,
+                "coverage": 0.9938900203665988,
+                "mean_radius_m": 0.21581389869839,
+                "p95_radius_m": 0.21581389869839243
+              }
+            },
+            "learned_pooled": {
+              "0.9": {
+                "multiplier": 2.010685830397234,
+                "group_multipliers": [
+                  2.088606388751056,
+                  1.9350553216479276
+                ],
+                "covered": 460,
+                "coverage": 0.9368635437881874,
+                "mean_radius_m": 0.11020423610496526,
+                "p95_radius_m": 0.20308823558233507
+              },
+              "0.95": {
+                "multiplier": 2.3237803939612727,
+                "group_multipliers": [
+                  2.8323091728351373,
+                  2.143246876281232
+                ],
+                "covered": 483,
+                "coverage": 0.9837067209775967,
+                "mean_radius_m": 0.12736472268350515,
+                "p95_radius_m": 0.23471218275665803
+              },
+              "0.99": {
+                "multiplier": 4.325885598835711,
+                "group_multipliers": [
+                  5.084180161865678,
+                  4.067701916013784
+                ],
+                "covered": 490,
+                "coverage": 0.9979633401221996,
+                "mean_radius_m": 0.23709866090963355,
+                "p95_radius_m": 0.43693373689564047
+              }
+            },
+            "learned_max_group": {
+              "0.9": {
+                "multiplier": 2.088606388751056,
+                "group_multipliers": [
+                  2.088606388751056,
+                  1.9350553216479276
+                ],
+                "covered": 467,
+                "coverage": 0.9511201629327902,
+                "mean_radius_m": 0.1144750055511096,
+                "p95_radius_m": 0.21095855946507797
+              },
+              "0.95": {
+                "multiplier": 2.8323091728351373,
+                "group_multipliers": [
+                  2.8323091728351373,
+                  2.143246876281232
+                ],
+                "covered": 484,
+                "coverage": 0.9857433808553971,
+                "mean_radius_m": 0.15523681725240923,
+                "p95_radius_m": 0.28607585722186735
+              },
+              "0.99": {
+                "multiplier": 5.084180161865678,
+                "group_multipliers": [
+                  5.084180161865678,
+                  4.067701916013784
+                ],
+                "covered": 491,
+                "coverage": 1,
+                "mean_radius_m": 0.27866023746123053,
+                "p95_radius_m": 0.5135248693984289
+              }
+            }
+          }
+        },
+        {
+          "test_robot": 4,
+          "train_robots": [
+            2,
+            3
+          ],
+          "cal_robots": [
+            5,
+            1
+          ],
+          "n_train": 983,
+          "n_cal": [
+            491,
+            483
+          ],
+          "n_test": 470,
+          "beta": [
+            -3.178206072560711,
+            -0.7509629547371505,
+            0.12298713704483455,
+            0.4558169075049068
+          ],
+          "mu": [
+            0.042801627670396726,
+            0.06741403865717208,
+            0.004506203458799592
+          ],
+          "sd": [
+            0.032247237887437774,
+            0.13699716152084135,
+            0.0104925769388269
+          ],
+          "constant_sigma_m": 0.062263271378553656,
+          "methods": {
+            "fixed_pooled": {
+              "0.9": {
+                "multiplier": 3.0422151253417065,
+                "group_multipliers": [
+                  2.4892382332893765,
+                  3.165935255898687
+                ],
+                "covered": 437,
+                "coverage": 0.9297872340425531,
+                "mean_radius_m": 0.18941826594109068,
+                "p95_radius_m": 0.1894182659410913
+              },
+              "0.95": {
+                "multiplier": 3.253507900441016,
+                "group_multipliers": [
+                  3.1017501506792806,
+                  3.293021526744731
+                ],
+                "covered": 456,
+                "coverage": 0.9702127659574468,
+                "mean_radius_m": 0.20257404533742804,
+                "p95_radius_m": 0.2025740453374273
+              },
+              "0.99": {
+                "multiplier": 3.4696346016469315,
+                "group_multipliers": [
+                  3.456585933906601,
+                  3.472542630667067
+                ],
+                "covered": 467,
+                "coverage": 0.9936170212765958,
+                "mean_radius_m": 0.2160308007867642,
+                "p95_radius_m": 0.21603080078676282
+              }
+            },
+            "fixed_max_group": {
+              "0.9": {
+                "multiplier": 3.165935255898687,
+                "group_multipliers": [
+                  2.4892382332893765,
+                  3.165935255898687
+                ],
+                "covered": 452,
+                "coverage": 0.9617021276595744,
+                "mean_radius_m": 0.1971214860049497,
+                "p95_radius_m": 0.19712148600495066
+              },
+              "0.95": {
+                "multiplier": 3.293021526744731,
+                "group_multipliers": [
+                  3.1017501506792806,
+                  3.293021526744731
+                ],
+                "covered": 460,
+                "coverage": 0.9787234042553191,
+                "mean_radius_m": 0.20503429297512718,
+                "p95_radius_m": 0.20503429297512626
+              },
+              "0.99": {
+                "multiplier": 3.472542630667067,
+                "group_multipliers": [
+                  3.456585933906601,
+                  3.472542630667067
+                ],
+                "covered": 468,
+                "coverage": 0.9957446808510638,
+                "mean_radius_m": 0.2162118641868185,
+                "p95_radius_m": 0.2162118641868202
+              }
+            },
+            "learned_pooled": {
+              "0.9": {
+                "multiplier": 2.2887570414960123,
+                "group_multipliers": [
+                  2.208770445641587,
+                  2.3261845071663036
+                ],
+                "covered": 415,
+                "coverage": 0.8829787234042553,
+                "mean_radius_m": 0.11436307691081975,
+                "p95_radius_m": 0.23755413851813675
+              },
+              "0.95": {
+                "multiplier": 2.4639886110776903,
+                "group_multipliers": [
+                  2.463619317183648,
+                  2.471610264592721
+                ],
+                "covered": 436,
+                "coverage": 0.9276595744680851,
+                "mean_radius_m": 0.1231189304618696,
+                "p95_radius_m": 0.25574173283175056
+              },
+              "0.99": {
+                "multiplier": 4.376535878085344,
+                "group_multipliers": [
+                  4.455873535697575,
+                  4.42671465346749
+                ],
+                "covered": 462,
+                "coverage": 0.9829787234042553,
+                "mean_radius_m": 0.21868380966346743,
+                "p95_radius_m": 0.4542483939373136
+              }
+            },
+            "learned_max_group": {
+              "0.9": {
+                "multiplier": 2.3261845071663036,
+                "group_multipliers": [
+                  2.208770445641587,
+                  2.3261845071663036
+                ],
+                "covered": 421,
+                "coverage": 0.8957446808510638,
+                "mean_radius_m": 0.11623322741496822,
+                "p95_radius_m": 0.24143880132988357
+              },
+              "0.95": {
+                "multiplier": 2.471610264592721,
+                "group_multipliers": [
+                  2.463619317183648,
+                  2.471610264592721
+                ],
+                "covered": 437,
+                "coverage": 0.9297872340425531,
+                "mean_radius_m": 0.12349976413330056,
+                "p95_radius_m": 0.2565327977206929
+              },
+              "0.99": {
+                "multiplier": 4.455873535697575,
+                "group_multipliers": [
+                  4.455873535697575,
+                  4.42671465346749
+                ],
+                "covered": 462,
+                "coverage": 0.9829787234042553,
+                "mean_radius_m": 0.22264810053179848,
+                "p95_radius_m": 0.4624829896433748
+              }
+            }
+          }
+        },
+        {
+          "test_robot": 5,
+          "train_robots": [
+            3,
+            4
+          ],
+          "cal_robots": [
+            1,
+            2
+          ],
+          "n_train": 961,
+          "n_cal": [
+            483,
+            492
+          ],
+          "n_test": 491,
+          "beta": [
+            -3.2351772187858754,
+            -0.703693227300842,
+            0.11507907945379203,
+            0.419559606726387
+          ],
+          "mu": [
+            0.04456607700312174,
+            0.06033610822060367,
+            0.004030332986472431
+          ],
+          "sd": [
+            0.032184368303106926,
+            0.13255497136648448,
+            0.010111063530429587
+          ],
+          "constant_sigma_m": 0.058339877284319615,
+          "methods": {
+            "fixed_pooled": {
+              "0.9": {
+                "multiplier": 3.291084249871384,
+                "group_multipliers": [
+                  3.3788464285634054,
+                  3.0806419770843676
+                ],
+                "covered": 465,
+                "coverage": 0.9470468431771895,
+                "mean_radius_m": 0.19200145126985527,
+                "p95_radius_m": 0.19200145126985363
+              },
+              "0.95": {
+                "multiplier": 3.4858598123539672,
+                "group_multipliers": [
+                  3.5144793324794095,
+                  3.3662230743765797
+                ],
+                "covered": 477,
+                "coverage": 0.9714867617107943,
+                "mean_radius_m": 0.20336463368307,
+                "p95_radius_m": 0.20336463368307184
+              },
+              "0.99": {
+                "multiplier": 3.7032413501360097,
+                "group_multipliers": [
+                  3.706073345562776,
+                  3.7015282919272092
+                ],
+                "covered": 490,
+                "coverage": 0.9979633401221996,
+                "mean_radius_m": 0.21604664592115336,
+                "p95_radius_m": 0.21604664592115289
+              }
+            },
+            "fixed_max_group": {
+              "0.9": {
+                "multiplier": 3.3788464285634054,
+                "group_multipliers": [
+                  3.3788464285634054,
+                  3.0806419770843676
+                ],
+                "covered": 472,
+                "coverage": 0.9613034623217923,
+                "mean_radius_m": 0.19712148600494953,
+                "p95_radius_m": 0.19712148600495066
+              },
+              "0.95": {
+                "multiplier": 3.5144793324794095,
+                "group_multipliers": [
+                  3.5144793324794095,
+                  3.3662230743765797
+                ],
+                "covered": 479,
+                "coverage": 0.9755600814663951,
+                "mean_radius_m": 0.20503429297512724,
+                "p95_radius_m": 0.20503429297512626
+              },
+              "0.99": {
+                "multiplier": 3.706073345562776,
+                "group_multipliers": [
+                  3.706073345562776,
+                  3.7015282919272092
+                ],
+                "covered": 491,
+                "coverage": 1,
+                "mean_radius_m": 0.21621186418681845,
+                "p95_radius_m": 0.2162118641868202
+              }
+            },
+            "learned_pooled": {
+              "0.9": {
+                "multiplier": 2.4101924276163893,
+                "group_multipliers": [
+                  2.427463432547994,
+                  2.367366141642034
+                ],
+                "covered": 458,
+                "coverage": 0.9327902240325866,
+                "mean_radius_m": 0.12402733040973052,
+                "p95_radius_m": 0.24295177509288715
+              },
+              "0.95": {
+                "multiplier": 2.580675296147166,
+                "group_multipliers": [
+                  2.5793089909305325,
+                  2.600329557497919
+                ],
+                "covered": 476,
+                "coverage": 0.9694501018329938,
+                "mean_radius_m": 0.13280029592990475,
+                "p95_radius_m": 0.2601367579423445
+              },
+              "0.99": {
+                "multiplier": 4.1994484374160175,
+                "group_multipliers": [
+                  4.1994484374160175,
+                  4.946283273293223
+                ],
+                "covered": 486,
+                "coverage": 0.9898167006109979,
+                "mean_radius_m": 0.21610157467846888,
+                "p95_radius_m": 0.4233120312680941
+              }
+            },
+            "learned_max_group": {
+              "0.9": {
+                "multiplier": 2.427463432547994,
+                "group_multipliers": [
+                  2.427463432547994,
+                  2.367366141642034
+                ],
+                "covered": 461,
+                "coverage": 0.9389002036659878,
+                "mean_radius_m": 0.12491608792577638,
+                "p95_radius_m": 0.24469272376474113
+              },
+              "0.95": {
+                "multiplier": 2.600329557497919,
+                "group_multipliers": [
+                  2.5793089909305325,
+                  2.600329557497919
+                ],
+                "covered": 477,
+                "coverage": 0.9714867617107943,
+                "mean_radius_m": 0.13381169466246146,
+                "p95_radius_m": 0.2621179431907054
+              },
+              "0.99": {
+                "multiplier": 4.946283273293223,
+                "group_multipliers": [
+                  4.1994484374160175,
+                  4.946283273293223
+                ],
+                "covered": 490,
+                "coverage": 0.9979633401221996,
+                "mean_radius_m": 0.25453333219686786,
+                "p95_radius_m": 0.49859433943508796
+              }
+            }
+          }
+        }
+      ],
+      "summary": [
+        {
+          "method": "fixed_pooled",
+          "nominal": 0.9,
+          "n": 2427,
+          "coverage": 0.8974042027194067,
+          "worst_robot_coverage": 0.8385093167701864,
+          "robots_below_nominal": 3,
+          "mean_radius_m": 0.1797600956332879
+        },
+        {
+          "method": "fixed_pooled",
+          "nominal": 0.95,
+          "n": 2427,
+          "coverage": 0.9489081170168933,
+          "worst_robot_coverage": 0.9109730848861284,
+          "robots_below_nominal": 2,
+          "mean_radius_m": 0.19908974725444578
+        },
+        {
+          "method": "fixed_pooled",
+          "nominal": 0.99,
+          "n": 2427,
+          "coverage": 0.9905232797692625,
+          "worst_robot_coverage": 0.979296066252588,
+          "robots_below_nominal": 2,
+          "mean_radius_m": 0.2154798618048215
+        },
+        {
+          "method": "fixed_max_group",
+          "nominal": 0.9,
+          "n": 2427,
+          "coverage": 0.9101771734651833,
+          "worst_robot_coverage": 0.8426501035196687,
+          "robots_below_nominal": 3,
+          "mean_radius_m": 0.18431886545085224
+        },
+        {
+          "method": "fixed_max_group",
+          "nominal": 0.95,
+          "n": 2427,
+          "coverage": 0.9542645241038319,
+          "worst_robot_coverage": 0.9192546583850931,
+          "robots_below_nominal": 2,
+          "mean_radius_m": 0.2008487239798571
+        },
+        {
+          "method": "fixed_max_group",
+          "nominal": 0.99,
+          "n": 2427,
+          "coverage": 0.9929954676555418,
+          "worst_robot_coverage": 0.9834368530020704,
+          "robots_below_nominal": 1,
+          "mean_radius_m": 0.21599790813944
+        },
+        {
+          "method": "learned_pooled",
+          "nominal": 0.9,
+          "n": 2427,
+          "coverage": 0.8982282653481665,
+          "worst_robot_coverage": 0.8488612836438924,
+          "robots_below_nominal": 3,
+          "mean_radius_m": 0.11591339860076234
+        },
+        {
+          "method": "learned_pooled",
+          "nominal": 0.95,
+          "n": 2427,
+          "coverage": 0.949732179645653,
+          "worst_robot_coverage": 0.9276595744680851,
+          "robots_below_nominal": 3,
+          "mean_radius_m": 0.12653825456856213
+        },
+        {
+          "method": "learned_pooled",
+          "nominal": 0.99,
+          "n": 2427,
+          "coverage": 0.9888751545117429,
+          "worst_robot_coverage": 0.9829787234042553,
+          "robots_below_nominal": 4,
+          "mean_radius_m": 0.21286856609778357
+        },
+        {
+          "method": "learned_max_group",
+          "nominal": 0.9,
+          "n": 2427,
+          "coverage": 0.9110012360939431,
+          "worst_robot_coverage": 0.8592132505175983,
+          "robots_below_nominal": 2,
+          "mean_radius_m": 0.11876331606517292
+        },
+        {
+          "method": "learned_max_group",
+          "nominal": 0.95,
+          "n": 2427,
+          "coverage": 0.9620931190770499,
+          "worst_robot_coverage": 0.9297872340425531,
+          "robots_below_nominal": 2,
+          "mean_radius_m": 0.14127484146707703
+        },
+        {
+          "method": "learned_max_group",
+          "nominal": 0.99,
+          "n": 2427,
+          "coverage": 0.9946435929130614,
+          "worst_robot_coverage": 0.9829787234042553,
+          "robots_below_nominal": 1,
+          "mean_radius_m": 0.2517691826598286
+        }
+      ]
+    }
+  ]
+}

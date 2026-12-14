@@ -1,0 +1,981 @@
+{
+  "protocol": "Exploratory selective replay on same mirror sessions as #369. Nominal 95%; delayed rolling 128 adaptive scores; gate on last 32 completed misses, threshold <=10%, prefer frozen then adaptive then fixed; abstain during cold start or no eligible bounded candidate. Caps illustrative, not deployment thresholds. All labels for shadow methods remain available in offline replay including abstentions. Conditional coverage is not a guarantee; report covered fraction of all windows and acceptance separately. Same oracle start and retrospective endpoint acceptance as #369. No independently held-out sessions, official archive verification, or native execution.",
+  "source_repo": "ChengeYang/Probabilistic-Robotics-Algorithms",
+  "source_commit": "b597045a9dd86bbb93799607691d7cc3f4e7d8b8",
+  "sources": [
+    {
+      "session": 4,
+      "files": [
+        {
+          "path": "0.Dataset0/Groundtruth.dat",
+          "sha": "0a58f51ae0b4dafbfaea747ea3563980993fec86",
+          "bytes": 4812695
+        },
+        {
+          "path": "0.Dataset0/Odometry.dat",
+          "sha": "a06f50cb27783a9d6ee56de446a23662ff410c54",
+          "bytes": 3275871
+        }
+      ]
+    },
+    {
+      "session": 9,
+      "files": [
+        {
+          "path": "0.Dataset1/Groundtruth.dat",
+          "sha": "a3fee36036087ce31443ea1b530150176835d379",
+          "bytes": 7206122
+        },
+        {
+          "path": "0.Dataset1/Odometry.dat",
+          "sha": "cdd1e34d7eb20bd08037fa1464485f6d1417e80d",
+          "bytes": 393408
+        }
+      ]
+    }
+  ],
+  "model_blob": "6af29b3ef28a2e048f7824d2984e07a2d36774af",
+  "source_counts": [
+    {
+      "session": 4,
+      "g": 87676,
+      "o": 95818
+    },
+    {
+      "session": 9,
+      "g": 125925,
+      "o": 11524
+    }
+  ],
+  "results": [
+    {
+      "session": 4,
+      "horizon_s": 1,
+      "delay_s": 5,
+      "cap_m": 0.25,
+      "eligible": 1386,
+      "accepted_windows": 1376,
+      "first_alarm_elapsed_s": 248.99300003051758,
+      "alarm_fraction": 0.037063953488372096,
+      "modes": {
+        "frozen": 1288,
+        "adaptive": 0,
+        "fixed": 51,
+        "abstain": 37
+      },
+      "metrics": {
+        "fixed": {
+          "n": 1376,
+          "accepted": 1376,
+          "covered": 1344,
+          "acceptance": 1,
+          "conditional_coverage": 0.9767441860465116,
+          "covered_fraction_all": 0.9767441860465116,
+          "mean_radius_m": 0.06741555726165809,
+          "p95_radius_m": 0.0674155572616589
+        },
+        "frozen": {
+          "n": 1376,
+          "accepted": 1376,
+          "covered": 1338,
+          "acceptance": 1,
+          "conditional_coverage": 0.9723837209302325,
+          "covered_fraction_all": 0.9723837209302325,
+          "mean_radius_m": 0.0295193465094509,
+          "p95_radius_m": 0.07244770862573906
+        },
+        "adaptive": {
+          "n": 1376,
+          "accepted": 1376,
+          "covered": 1310,
+          "acceptance": 1,
+          "conditional_coverage": 0.9520348837209303,
+          "covered_fraction_all": 0.9520348837209303,
+          "mean_radius_m": 0.028577170867445302,
+          "p95_radius_m": 0.0827298306274723
+        },
+        "selected": {
+          "n": 1376,
+          "accepted": 1339,
+          "covered": 1301,
+          "acceptance": 0.9731104651162791,
+          "conditional_coverage": 0.9716206123973115,
+          "covered_fraction_all": 0.9454941860465116,
+          "mean_radius_m": 0.03019057739310719,
+          "p95_radius_m": 0.07244770862573906
+        }
+      }
+    },
+    {
+      "session": 4,
+      "horizon_s": 1,
+      "delay_s": 5,
+      "cap_m": 0.5,
+      "eligible": 1386,
+      "accepted_windows": 1376,
+      "first_alarm_elapsed_s": 248.99300003051758,
+      "alarm_fraction": 0.037063953488372096,
+      "modes": {
+        "frozen": 1288,
+        "adaptive": 0,
+        "fixed": 51,
+        "abstain": 37
+      },
+      "metrics": {
+        "fixed": {
+          "n": 1376,
+          "accepted": 1376,
+          "covered": 1344,
+          "acceptance": 1,
+          "conditional_coverage": 0.9767441860465116,
+          "covered_fraction_all": 0.9767441860465116,
+          "mean_radius_m": 0.06741555726165809,
+          "p95_radius_m": 0.0674155572616589
+        },
+        "frozen": {
+          "n": 1376,
+          "accepted": 1376,
+          "covered": 1338,
+          "acceptance": 1,
+          "conditional_coverage": 0.9723837209302325,
+          "covered_fraction_all": 0.9723837209302325,
+          "mean_radius_m": 0.0295193465094509,
+          "p95_radius_m": 0.07244770862573906
+        },
+        "adaptive": {
+          "n": 1376,
+          "accepted": 1376,
+          "covered": 1310,
+          "acceptance": 1,
+          "conditional_coverage": 0.9520348837209303,
+          "covered_fraction_all": 0.9520348837209303,
+          "mean_radius_m": 0.028577170867445302,
+          "p95_radius_m": 0.0827298306274723
+        },
+        "selected": {
+          "n": 1376,
+          "accepted": 1339,
+          "covered": 1301,
+          "acceptance": 0.9731104651162791,
+          "conditional_coverage": 0.9716206123973115,
+          "covered_fraction_all": 0.9454941860465116,
+          "mean_radius_m": 0.03019057739310719,
+          "p95_radius_m": 0.07244770862573906
+        }
+      }
+    },
+    {
+      "session": 4,
+      "horizon_s": 1,
+      "delay_s": 30,
+      "cap_m": 0.25,
+      "eligible": 1386,
+      "accepted_windows": 1376,
+      "first_alarm_elapsed_s": 274.007000207901,
+      "alarm_fraction": 0.029796511627906978,
+      "modes": {
+        "frozen": 1273,
+        "adaptive": 0,
+        "fixed": 41,
+        "abstain": 62
+      },
+      "metrics": {
+        "fixed": {
+          "n": 1376,
+          "accepted": 1376,
+          "covered": 1344,
+          "acceptance": 1,
+          "conditional_coverage": 0.9767441860465116,
+          "covered_fraction_all": 0.9767441860465116,
+          "mean_radius_m": 0.06741555726165809,
+          "p95_radius_m": 0.0674155572616589
+        },
+        "frozen": {
+          "n": 1376,
+          "accepted": 1376,
+          "covered": 1338,
+          "acceptance": 1,
+          "conditional_coverage": 0.9723837209302325,
+          "covered_fraction_all": 0.9723837209302325,
+          "mean_radius_m": 0.0295193465094509,
+          "p95_radius_m": 0.07244770862573906
+        },
+        "adaptive": {
+          "n": 1376,
+          "accepted": 1376,
+          "covered": 1303,
+          "acceptance": 1,
+          "conditional_coverage": 0.9469476744186046,
+          "covered_fraction_all": 0.9469476744186046,
+          "mean_radius_m": 0.028289447412664596,
+          "p95_radius_m": 0.07760642642099504
+        },
+        "selected": {
+          "n": 1376,
+          "accepted": 1314,
+          "covered": 1273,
+          "acceptance": 0.9549418604651163,
+          "conditional_coverage": 0.9687975646879756,
+          "covered_fraction_all": 0.9251453488372093,
+          "mean_radius_m": 0.029853834782170942,
+          "p95_radius_m": 0.07244770862573906
+        }
+      }
+    },
+    {
+      "session": 4,
+      "horizon_s": 1,
+      "delay_s": 30,
+      "cap_m": 0.5,
+      "eligible": 1386,
+      "accepted_windows": 1376,
+      "first_alarm_elapsed_s": 274.007000207901,
+      "alarm_fraction": 0.029796511627906978,
+      "modes": {
+        "frozen": 1273,
+        "adaptive": 0,
+        "fixed": 41,
+        "abstain": 62
+      },
+      "metrics": {
+        "fixed": {
+          "n": 1376,
+          "accepted": 1376,
+          "covered": 1344,
+          "acceptance": 1,
+          "conditional_coverage": 0.9767441860465116,
+          "covered_fraction_all": 0.9767441860465116,
+          "mean_radius_m": 0.06741555726165809,
+          "p95_radius_m": 0.0674155572616589
+        },
+        "frozen": {
+          "n": 1376,
+          "accepted": 1376,
+          "covered": 1338,
+          "acceptance": 1,
+          "conditional_coverage": 0.9723837209302325,
+          "covered_fraction_all": 0.9723837209302325,
+          "mean_radius_m": 0.0295193465094509,
+          "p95_radius_m": 0.07244770862573906
+        },
+        "adaptive": {
+          "n": 1376,
+          "accepted": 1376,
+          "covered": 1303,
+          "acceptance": 1,
+          "conditional_coverage": 0.9469476744186046,
+          "covered_fraction_all": 0.9469476744186046,
+          "mean_radius_m": 0.028289447412664596,
+          "p95_radius_m": 0.07760642642099504
+        },
+        "selected": {
+          "n": 1376,
+          "accepted": 1314,
+          "covered": 1273,
+          "acceptance": 0.9549418604651163,
+          "conditional_coverage": 0.9687975646879756,
+          "covered_fraction_all": 0.9251453488372093,
+          "mean_radius_m": 0.029853834782170942,
+          "p95_radius_m": 0.07244770862573906
+        }
+      }
+    },
+    {
+      "session": 4,
+      "horizon_s": 3,
+      "delay_s": 5,
+      "cap_m": 0.75,
+      "eligible": 462,
+      "accepted_windows": 462,
+      "first_alarm_elapsed_s": null,
+      "alarm_fraction": 0,
+      "modes": {
+        "frozen": 428,
+        "adaptive": 0,
+        "fixed": 0,
+        "abstain": 34
+      },
+      "metrics": {
+        "fixed": {
+          "n": 462,
+          "accepted": 462,
+          "covered": 447,
+          "acceptance": 1,
+          "conditional_coverage": 0.9675324675324676,
+          "covered_fraction_all": 0.9675324675324676,
+          "mean_radius_m": 0.19560696447941087,
+          "p95_radius_m": 0.1956069644794121
+        },
+        "frozen": {
+          "n": 462,
+          "accepted": 462,
+          "covered": 447,
+          "acceptance": 1,
+          "conditional_coverage": 0.9675324675324676,
+          "covered_fraction_all": 0.9675324675324676,
+          "mean_radius_m": 0.1288058966890028,
+          "p95_radius_m": 0.2853225376916067
+        },
+        "adaptive": {
+          "n": 462,
+          "accepted": 462,
+          "covered": 445,
+          "acceptance": 1,
+          "conditional_coverage": 0.9632034632034632,
+          "covered_fraction_all": 0.9632034632034632,
+          "mean_radius_m": 0.11432389051909614,
+          "p95_radius_m": 0.2865813278471839
+        },
+        "selected": {
+          "n": 462,
+          "accepted": 428,
+          "covered": 415,
+          "acceptance": 0.9264069264069265,
+          "conditional_coverage": 0.969626168224299,
+          "covered_fraction_all": 0.8982683982683982,
+          "mean_radius_m": 0.12911679050131158,
+          "p95_radius_m": 0.2853225376916067
+        }
+      }
+    },
+    {
+      "session": 4,
+      "horizon_s": 3,
+      "delay_s": 5,
+      "cap_m": 1.5,
+      "eligible": 462,
+      "accepted_windows": 462,
+      "first_alarm_elapsed_s": null,
+      "alarm_fraction": 0,
+      "modes": {
+        "frozen": 428,
+        "adaptive": 0,
+        "fixed": 0,
+        "abstain": 34
+      },
+      "metrics": {
+        "fixed": {
+          "n": 462,
+          "accepted": 462,
+          "covered": 447,
+          "acceptance": 1,
+          "conditional_coverage": 0.9675324675324676,
+          "covered_fraction_all": 0.9675324675324676,
+          "mean_radius_m": 0.19560696447941087,
+          "p95_radius_m": 0.1956069644794121
+        },
+        "frozen": {
+          "n": 462,
+          "accepted": 462,
+          "covered": 447,
+          "acceptance": 1,
+          "conditional_coverage": 0.9675324675324676,
+          "covered_fraction_all": 0.9675324675324676,
+          "mean_radius_m": 0.1288058966890028,
+          "p95_radius_m": 0.2853225376916067
+        },
+        "adaptive": {
+          "n": 462,
+          "accepted": 462,
+          "covered": 445,
+          "acceptance": 1,
+          "conditional_coverage": 0.9632034632034632,
+          "covered_fraction_all": 0.9632034632034632,
+          "mean_radius_m": 0.11432389051909614,
+          "p95_radius_m": 0.2865813278471839
+        },
+        "selected": {
+          "n": 462,
+          "accepted": 428,
+          "covered": 415,
+          "acceptance": 0.9264069264069265,
+          "conditional_coverage": 0.969626168224299,
+          "covered_fraction_all": 0.8982683982683982,
+          "mean_radius_m": 0.12911679050131158,
+          "p95_radius_m": 0.2853225376916067
+        }
+      }
+    },
+    {
+      "session": 4,
+      "horizon_s": 3,
+      "delay_s": 30,
+      "cap_m": 0.75,
+      "eligible": 462,
+      "accepted_windows": 462,
+      "first_alarm_elapsed_s": null,
+      "alarm_fraction": 0,
+      "modes": {
+        "frozen": 420,
+        "adaptive": 0,
+        "fixed": 0,
+        "abstain": 42
+      },
+      "metrics": {
+        "fixed": {
+          "n": 462,
+          "accepted": 462,
+          "covered": 447,
+          "acceptance": 1,
+          "conditional_coverage": 0.9675324675324676,
+          "covered_fraction_all": 0.9675324675324676,
+          "mean_radius_m": 0.19560696447941087,
+          "p95_radius_m": 0.1956069644794121
+        },
+        "frozen": {
+          "n": 462,
+          "accepted": 462,
+          "covered": 447,
+          "acceptance": 1,
+          "conditional_coverage": 0.9675324675324676,
+          "covered_fraction_all": 0.9675324675324676,
+          "mean_radius_m": 0.1288058966890028,
+          "p95_radius_m": 0.2853225376916067
+        },
+        "adaptive": {
+          "n": 462,
+          "accepted": 462,
+          "covered": 445,
+          "acceptance": 1,
+          "conditional_coverage": 0.9632034632034632,
+          "covered_fraction_all": 0.9632034632034632,
+          "mean_radius_m": 0.11525711437350282,
+          "p95_radius_m": 0.2865813278471839
+        },
+        "selected": {
+          "n": 462,
+          "accepted": 420,
+          "covered": 407,
+          "acceptance": 0.9090909090909091,
+          "conditional_coverage": 0.969047619047619,
+          "covered_fraction_all": 0.8809523809523809,
+          "mean_radius_m": 0.12943827997609153,
+          "p95_radius_m": 0.2853225376916067
+        }
+      }
+    },
+    {
+      "session": 4,
+      "horizon_s": 3,
+      "delay_s": 30,
+      "cap_m": 1.5,
+      "eligible": 462,
+      "accepted_windows": 462,
+      "first_alarm_elapsed_s": null,
+      "alarm_fraction": 0,
+      "modes": {
+        "frozen": 420,
+        "adaptive": 0,
+        "fixed": 0,
+        "abstain": 42
+      },
+      "metrics": {
+        "fixed": {
+          "n": 462,
+          "accepted": 462,
+          "covered": 447,
+          "acceptance": 1,
+          "conditional_coverage": 0.9675324675324676,
+          "covered_fraction_all": 0.9675324675324676,
+          "mean_radius_m": 0.19560696447941087,
+          "p95_radius_m": 0.1956069644794121
+        },
+        "frozen": {
+          "n": 462,
+          "accepted": 462,
+          "covered": 447,
+          "acceptance": 1,
+          "conditional_coverage": 0.9675324675324676,
+          "covered_fraction_all": 0.9675324675324676,
+          "mean_radius_m": 0.1288058966890028,
+          "p95_radius_m": 0.2853225376916067
+        },
+        "adaptive": {
+          "n": 462,
+          "accepted": 462,
+          "covered": 445,
+          "acceptance": 1,
+          "conditional_coverage": 0.9632034632034632,
+          "covered_fraction_all": 0.9632034632034632,
+          "mean_radius_m": 0.11525711437350282,
+          "p95_radius_m": 0.2865813278471839
+        },
+        "selected": {
+          "n": 462,
+          "accepted": 420,
+          "covered": 407,
+          "acceptance": 0.9090909090909091,
+          "conditional_coverage": 0.969047619047619,
+          "covered_fraction_all": 0.8809523809523809,
+          "mean_radius_m": 0.12943827997609153,
+          "p95_radius_m": 0.2853225376916067
+        }
+      }
+    },
+    {
+      "session": 9,
+      "horizon_s": 1,
+      "delay_s": 5,
+      "cap_m": 0.25,
+      "eligible": 1386,
+      "accepted_windows": 1138,
+      "first_alarm_elapsed_s": 72.99499988555908,
+      "alarm_fraction": 0.945518453427065,
+      "modes": {
+        "frozen": 27,
+        "adaptive": 533,
+        "fixed": 347,
+        "abstain": 231
+      },
+      "metrics": {
+        "fixed": {
+          "n": 1138,
+          "accepted": 1138,
+          "covered": 1013,
+          "acceptance": 1,
+          "conditional_coverage": 0.8901581722319859,
+          "covered_fraction_all": 0.8901581722319859,
+          "mean_radius_m": 0.0674155572616589,
+          "p95_radius_m": 0.0674155572616589
+        },
+        "frozen": {
+          "n": 1138,
+          "accepted": 1138,
+          "covered": 89,
+          "acceptance": 1,
+          "conditional_coverage": 0.07820738137082602,
+          "covered_fraction_all": 0.07820738137082602,
+          "mean_radius_m": 0.012555841176255819,
+          "p95_radius_m": 0.07244770862573906
+        },
+        "adaptive": {
+          "n": 1138,
+          "accepted": 1138,
+          "covered": 1041,
+          "acceptance": 1,
+          "conditional_coverage": 0.9147627416520211,
+          "covered_fraction_all": 0.9147627416520211,
+          "mean_radius_m": 0.5071498372703623,
+          "p95_radius_m": 3.178099555264252
+        },
+        "selected": {
+          "n": 1138,
+          "accepted": 907,
+          "covered": 853,
+          "acceptance": 0.79701230228471,
+          "conditional_coverage": 0.9404630650496141,
+          "covered_fraction_all": 0.7495606326889279,
+          "mean_radius_m": 0.05816233427353045,
+          "p95_radius_m": 0.18103691416351736
+        }
+      }
+    },
+    {
+      "session": 9,
+      "horizon_s": 1,
+      "delay_s": 5,
+      "cap_m": 0.5,
+      "eligible": 1386,
+      "accepted_windows": 1138,
+      "first_alarm_elapsed_s": 72.99499988555908,
+      "alarm_fraction": 0.945518453427065,
+      "modes": {
+        "frozen": 27,
+        "adaptive": 741,
+        "fixed": 207,
+        "abstain": 163
+      },
+      "metrics": {
+        "fixed": {
+          "n": 1138,
+          "accepted": 1138,
+          "covered": 1013,
+          "acceptance": 1,
+          "conditional_coverage": 0.8901581722319859,
+          "covered_fraction_all": 0.8901581722319859,
+          "mean_radius_m": 0.0674155572616589,
+          "p95_radius_m": 0.0674155572616589
+        },
+        "frozen": {
+          "n": 1138,
+          "accepted": 1138,
+          "covered": 89,
+          "acceptance": 1,
+          "conditional_coverage": 0.07820738137082602,
+          "covered_fraction_all": 0.07820738137082602,
+          "mean_radius_m": 0.012555841176255819,
+          "p95_radius_m": 0.07244770862573906
+        },
+        "adaptive": {
+          "n": 1138,
+          "accepted": 1138,
+          "covered": 1041,
+          "acceptance": 1,
+          "conditional_coverage": 0.9147627416520211,
+          "covered_fraction_all": 0.9147627416520211,
+          "mean_radius_m": 0.5071498372703623,
+          "p95_radius_m": 3.178099555264252
+        },
+        "selected": {
+          "n": 1138,
+          "accepted": 975,
+          "covered": 917,
+          "acceptance": 0.8567662565905096,
+          "conditional_coverage": 0.9405128205128205,
+          "covered_fraction_all": 0.8057996485061512,
+          "mean_radius_m": 0.10363337657872428,
+          "p95_radius_m": 0.27237967184035106
+        }
+      }
+    },
+    {
+      "session": 9,
+      "horizon_s": 1,
+      "delay_s": 30,
+      "cap_m": 0.25,
+      "eligible": 1386,
+      "accepted_windows": 1138,
+      "first_alarm_elapsed_s": 97.99699997901917,
+      "alarm_fraction": 0.9279437609841827,
+      "modes": {
+        "frozen": 24,
+        "adaptive": 465,
+        "fixed": 396,
+        "abstain": 253
+      },
+      "metrics": {
+        "fixed": {
+          "n": 1138,
+          "accepted": 1138,
+          "covered": 1013,
+          "acceptance": 1,
+          "conditional_coverage": 0.8901581722319859,
+          "covered_fraction_all": 0.8901581722319859,
+          "mean_radius_m": 0.0674155572616589,
+          "p95_radius_m": 0.0674155572616589
+        },
+        "frozen": {
+          "n": 1138,
+          "accepted": 1138,
+          "covered": 89,
+          "acceptance": 1,
+          "conditional_coverage": 0.07820738137082602,
+          "covered_fraction_all": 0.07820738137082602,
+          "mean_radius_m": 0.012555841176255819,
+          "p95_radius_m": 0.07244770862573906
+        },
+        "adaptive": {
+          "n": 1138,
+          "accepted": 1138,
+          "covered": 993,
+          "acceptance": 1,
+          "conditional_coverage": 0.8725834797891037,
+          "covered_fraction_all": 0.8725834797891037,
+          "mean_radius_m": 0.4890227685578236,
+          "p95_radius_m": 3.178099555264252
+        },
+        "selected": {
+          "n": 1138,
+          "accepted": 885,
+          "covered": 771,
+          "acceptance": 0.7776801405975395,
+          "conditional_coverage": 0.8711864406779661,
+          "covered_fraction_all": 0.6775043936731108,
+          "mean_radius_m": 0.05871433957610922,
+          "p95_radius_m": 0.18103691416351736
+        }
+      }
+    },
+    {
+      "session": 9,
+      "horizon_s": 1,
+      "delay_s": 30,
+      "cap_m": 0.5,
+      "eligible": 1386,
+      "accepted_windows": 1138,
+      "first_alarm_elapsed_s": 97.99699997901917,
+      "alarm_fraction": 0.9279437609841827,
+      "modes": {
+        "frozen": 24,
+        "adaptive": 650,
+        "fixed": 250,
+        "abstain": 214
+      },
+      "metrics": {
+        "fixed": {
+          "n": 1138,
+          "accepted": 1138,
+          "covered": 1013,
+          "acceptance": 1,
+          "conditional_coverage": 0.8901581722319859,
+          "covered_fraction_all": 0.8901581722319859,
+          "mean_radius_m": 0.0674155572616589,
+          "p95_radius_m": 0.0674155572616589
+        },
+        "frozen": {
+          "n": 1138,
+          "accepted": 1138,
+          "covered": 89,
+          "acceptance": 1,
+          "conditional_coverage": 0.07820738137082602,
+          "covered_fraction_all": 0.07820738137082602,
+          "mean_radius_m": 0.012555841176255819,
+          "p95_radius_m": 0.07244770862573906
+        },
+        "adaptive": {
+          "n": 1138,
+          "accepted": 1138,
+          "covered": 993,
+          "acceptance": 1,
+          "conditional_coverage": 0.8725834797891037,
+          "covered_fraction_all": 0.8725834797891037,
+          "mean_radius_m": 0.4890227685578236,
+          "p95_radius_m": 3.178099555264252
+        },
+        "selected": {
+          "n": 1138,
+          "accepted": 924,
+          "covered": 814,
+          "acceptance": 0.81195079086116,
+          "conditional_coverage": 0.8809523809523809,
+          "covered_fraction_all": 0.7152899824253075,
+          "mean_radius_m": 0.10069627494287842,
+          "p95_radius_m": 0.27237967184035106
+        }
+      }
+    },
+    {
+      "session": 9,
+      "horizon_s": 3,
+      "delay_s": 5,
+      "cap_m": 0.75,
+      "eligible": 462,
+      "accepted_windows": 371,
+      "first_alarm_elapsed_s": 134.98799991607666,
+      "alarm_fraction": 0.9083557951482479,
+      "modes": {
+        "frozen": 0,
+        "adaptive": 89,
+        "fixed": 26,
+        "abstain": 256
+      },
+      "metrics": {
+        "fixed": {
+          "n": 371,
+          "accepted": 371,
+          "covered": 247,
+          "acceptance": 1,
+          "conditional_coverage": 0.6657681940700808,
+          "covered_fraction_all": 0.6657681940700808,
+          "mean_radius_m": 0.19560696447941112,
+          "p95_radius_m": 0.1956069644794121
+        },
+        "frozen": {
+          "n": 371,
+          "accepted": 371,
+          "covered": 28,
+          "acceptance": 1,
+          "conditional_coverage": 0.07547169811320754,
+          "covered_fraction_all": 0.07547169811320754,
+          "mean_radius_m": 0.05482661490990174,
+          "p95_radius_m": 0.2853225376916067
+        },
+        "adaptive": {
+          "n": 371,
+          "accepted": 371,
+          "covered": 335,
+          "acceptance": 1,
+          "conditional_coverage": 0.9029649595687331,
+          "covered_fraction_all": 0.9029649595687331,
+          "mean_radius_m": 2.076453608353395,
+          "p95_radius_m": 9.779996902441901
+        },
+        "selected": {
+          "n": 371,
+          "accepted": 115,
+          "covered": 97,
+          "acceptance": 0.30997304582210244,
+          "conditional_coverage": 0.8434782608695652,
+          "covered_fraction_all": 0.261455525606469,
+          "mean_radius_m": 0.18292708977946154,
+          "p95_radius_m": 0.22199465782045738
+        }
+      }
+    },
+    {
+      "session": 9,
+      "horizon_s": 3,
+      "delay_s": 5,
+      "cap_m": 1.5,
+      "eligible": 462,
+      "accepted_windows": 371,
+      "first_alarm_elapsed_s": 134.98799991607666,
+      "alarm_fraction": 0.9083557951482479,
+      "modes": {
+        "frozen": 0,
+        "adaptive": 191,
+        "fixed": 26,
+        "abstain": 154
+      },
+      "metrics": {
+        "fixed": {
+          "n": 371,
+          "accepted": 371,
+          "covered": 247,
+          "acceptance": 1,
+          "conditional_coverage": 0.6657681940700808,
+          "covered_fraction_all": 0.6657681940700808,
+          "mean_radius_m": 0.19560696447941112,
+          "p95_radius_m": 0.1956069644794121
+        },
+        "frozen": {
+          "n": 371,
+          "accepted": 371,
+          "covered": 28,
+          "acceptance": 1,
+          "conditional_coverage": 0.07547169811320754,
+          "covered_fraction_all": 0.07547169811320754,
+          "mean_radius_m": 0.05482661490990174,
+          "p95_radius_m": 0.2853225376916067
+        },
+        "adaptive": {
+          "n": 371,
+          "accepted": 371,
+          "covered": 335,
+          "acceptance": 1,
+          "conditional_coverage": 0.9029649595687331,
+          "covered_fraction_all": 0.9029649595687331,
+          "mean_radius_m": 2.076453608353395,
+          "p95_radius_m": 9.779996902441901
+        },
+        "selected": {
+          "n": 371,
+          "accepted": 217,
+          "covered": 198,
+          "acceptance": 0.5849056603773585,
+          "conditional_coverage": 0.9124423963133641,
+          "covered_fraction_all": 0.5336927223719676,
+          "mean_radius_m": 0.46767323630080365,
+          "p95_radius_m": 0.8053305698156596
+        }
+      }
+    },
+    {
+      "session": 9,
+      "horizon_s": 3,
+      "delay_s": 30,
+      "cap_m": 0.75,
+      "eligible": 462,
+      "accepted_windows": 371,
+      "first_alarm_elapsed_s": 164.99699997901917,
+      "alarm_fraction": 0.894878706199461,
+      "modes": {
+        "frozen": 0,
+        "adaptive": 75,
+        "fixed": 28,
+        "abstain": 268
+      },
+      "metrics": {
+        "fixed": {
+          "n": 371,
+          "accepted": 371,
+          "covered": 247,
+          "acceptance": 1,
+          "conditional_coverage": 0.6657681940700808,
+          "covered_fraction_all": 0.6657681940700808,
+          "mean_radius_m": 0.19560696447941112,
+          "p95_radius_m": 0.1956069644794121
+        },
+        "frozen": {
+          "n": 371,
+          "accepted": 371,
+          "covered": 28,
+          "acceptance": 1,
+          "conditional_coverage": 0.07547169811320754,
+          "covered_fraction_all": 0.07547169811320754,
+          "mean_radius_m": 0.05482661490990174,
+          "p95_radius_m": 0.2853225376916067
+        },
+        "adaptive": {
+          "n": 371,
+          "accepted": 371,
+          "covered": 324,
+          "acceptance": 1,
+          "conditional_coverage": 0.8733153638814016,
+          "covered_fraction_all": 0.8733153638814016,
+          "mean_radius_m": 1.9823776114288965,
+          "p95_radius_m": 9.779996902441901
+        },
+        "selected": {
+          "n": 371,
+          "accepted": 103,
+          "covered": 79,
+          "acceptance": 0.2776280323450135,
+          "conditional_coverage": 0.7669902912621359,
+          "covered_fraction_all": 0.21293800539083557,
+          "mean_radius_m": 0.17784262999481232,
+          "p95_radius_m": 0.2174846380912687
+        }
+      }
+    },
+    {
+      "session": 9,
+      "horizon_s": 3,
+      "delay_s": 30,
+      "cap_m": 1.5,
+      "eligible": 462,
+      "accepted_windows": 371,
+      "first_alarm_elapsed_s": 164.99699997901917,
+      "alarm_fraction": 0.894878706199461,
+      "modes": {
+        "frozen": 0,
+        "adaptive": 174,
+        "fixed": 28,
+        "abstain": 169
+      },
+      "metrics": {
+        "fixed": {
+          "n": 371,
+          "accepted": 371,
+          "covered": 247,
+          "acceptance": 1,
+          "conditional_coverage": 0.6657681940700808,
+          "covered_fraction_all": 0.6657681940700808,
+          "mean_radius_m": 0.19560696447941112,
+          "p95_radius_m": 0.1956069644794121
+        },
+        "frozen": {
+          "n": 371,
+          "accepted": 371,
+          "covered": 28,
+          "acceptance": 1,
+          "conditional_coverage": 0.07547169811320754,
+          "covered_fraction_all": 0.07547169811320754,
+          "mean_radius_m": 0.05482661490990174,
+          "p95_radius_m": 0.2853225376916067
+        },
+        "adaptive": {
+          "n": 371,
+          "accepted": 371,
+          "covered": 324,
+          "acceptance": 1,
+          "conditional_coverage": 0.8733153638814016,
+          "covered_fraction_all": 0.8733153638814016,
+          "mean_radius_m": 1.9823776114288965,
+          "p95_radius_m": 9.779996902441901
+        },
+        "selected": {
+          "n": 371,
+          "accepted": 202,
+          "covered": 176,
+          "acceptance": 0.5444743935309974,
+          "conditional_coverage": 0.8712871287128713,
+          "covered_fraction_all": 0.4743935309973046,
+          "mean_radius_m": 0.47766507887441934,
+          "p95_radius_m": 0.8053305698156596
+        }
+      }
+    }
+  ],
+  "future_mutation_checks": 32
+}

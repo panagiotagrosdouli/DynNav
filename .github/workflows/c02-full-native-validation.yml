@@ -1,0 +1,62 @@
+# Requested native replay on the commissioning PR; original validation steps unchanged.
+name: C02 full native validation
+on:
+  pull_request:
+    paths:
+      - 'contributions/02_uncertainty_calibration/**'
+      - 'contributions/03_belief_risk_planning/code/**'
+      - '.github/workflows/c02-full-native-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  full-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      E: contributions/02_uncertainty_calibration/experiments
+      R: contributions/02_uncertainty_calibration/results
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install numpy==2.3.5
+      - run: python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: Software controls
+        run: |
+          python "$E/test_audit_mrclam_full.py"
+          python "$E/test_native_external.py"
+          python "$E/test_audit_mrclam_official.py"
+          python contributions/03_belief_risk_planning/code/test_c02_route_gate.py
+          node --input-type=module -e "import {controls} from './contributions/02_uncertainty_calibration/experiments/c02_full_delayed_replay.mjs'; console.log(controls())"
+      - name: Full recorded-source training, run one
+        run: |
+          mkdir -p "$RUNNER_TEMP/c02-evidence"
+          /usr/bin/time -v -o "$RUNNER_TEMP/c02-evidence/train1-time.txt" python "$E/eval_mrclam_neural_robust_full.py" --data-root "$RUNNER_TEMP/mrclam" --out "$RUNNER_TEMP/c02-run1" --download
+          cp "$RUNNER_TEMP/c02-run1/report.json" "$RUNNER_TEMP/c02-evidence/run1.json"
+      - name: Full recorded-source training, run two
+        run: |
+          /usr/bin/time -v -o "$RUNNER_TEMP/c02-evidence/train2-time.txt" python "$E/eval_mrclam_neural_robust_full.py" --data-root "$RUNNER_TEMP/mrclam" --out "$RUNNER_TEMP/c02-run2"
+          cp "$RUNNER_TEMP/c02-run2/report.json" "$RUNNER_TEMP/c02-evidence/run2.json"
+      - name: Compare native JavaScript replay and audit native neural results
+        run: |
+          node "$E/replay_c02_full_delayed.mjs" "$RUNNER_TEMP/mrclam" "$RUNNER_TEMP/c02-evidence/delayed-parity.json"
+          python "$E/audit_mrclam_full.py" --run "$RUNNER_TEMP/c02-run1" --repeat "$RUNNER_TEMP/c02-run2" --classical "$R/mrclam_full_matched_classical_2026-12-13.json" --manifest "$R/mrclam_three_way_uncertainty.json" --out "$RUNNER_TEMP/c02-evidence/audit.json"
+      - name: Native external holdouts and classical parity
+        run: |
+          /usr/bin/time -v -o "$RUNNER_TEMP/c02-evidence/external-time.txt" python "$E/eval_mrclam_native_external.py" --run "$RUNNER_TEMP/c02-run1" --data-root "$RUNNER_TEMP/mrclam-external" --out "$RUNNER_TEMP/c02-evidence/external" --download
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c02-full-native-aggregate-evidence
+          path: |
+            ${{ runner.temp }}/c02-evidence/
+            ${{ runner.temp }}/c02-run1/*.pt
+            ${{ runner.temp }}/c02-run2/*.pt
+          if-no-files-found: warn

@@ -1,5 +1,48 @@
 # Contribution 16 — Federated Navigation Learning
 
+## Recorded Gazebo motion · C16
+
+![C16 Gazebo](robot/rendered.gif)
+
+### What was implemented and measured — Federator
+
+| Stage | Evidence |
+|---|---|
+| Method | Run ten local SGD rounds over four client partitions from the nine-robot archive; use aggregated residual prediction in motion feedback. |
+| Execution and result | Held-out C02 yaw residual MSE 0.000824 rad² vs 0.0340 zero; 120 commands modified. |
+| Limitations | One-host client emulation, no physical communications or generalization claim. |
+
+**Files:** [execution code](../../scripts/research_missions/train_federated.py) · [measured report](../../scripts/research_missions/fed.json) · [run 49315459750](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49315459750) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/) · [tests](tests/).
+
+**Data and reproduction:** [c16_mrclam_fedavg_robot_holdout_2026-12-10.json](../../evidence/c16_mrclam_fedavg_robot_holdout_2026-12-10.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
+Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
+
+Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 3961 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759252324)
+
+## Federator — dedicated C16 research robot
+
+![Federator robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Train local client and aggregate models. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c16/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Federator trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.598 m, 101 world pose samples, 101 wheel odometry messages and 108 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16752659194)
+
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -232,3 +275,7 @@ This would connect C16 with C08 and C26.
 Contribution 16 establishes the federated learning layer of DynNav.
 
 The upgraded version makes the module scientifically stronger by evaluating privacy, fairness, communication, and aggregation trade-offs instead of only demonstrating FedAvg mechanics.
+
+[C16 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c16)
+
+[Experimental results and limitations](../../docs/PHASE2_RESULTS.md)

@@ -1,3 +1,5 @@
+# Dataset programme: replay this existing authentic-data workload on the dataset-program PR.
+# Job success is execution evidence, not proof of scientific or physical validation.
 name: C02 real-data PyTorch drift replay
 on:
   pull_request:

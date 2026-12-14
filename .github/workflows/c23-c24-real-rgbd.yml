@@ -1,0 +1,38 @@
+# Dataset programme: replay existing recorded-data / native validation workload.
+# Execution success is not scientific or physical validation.
+name: Real TUM RGB-D C23 C24 mapping and field training
+on:
+  pull_request:
+    paths:
+      - 'scripts/authentic_late/rgbd_mapping.py'
+      - '.github/workflows/c23-c24-real-rgbd.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rgbd:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install numpy scipy pillow
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Acquire original TUM RGB-D recording
+        run: |
+          curl --fail --location --retry 2 --max-time 300 'https://cvg.cit.tum.de/rgbd/dataset/freiburg1/rgbd_dataset_freiburg1_xyz.tgz' -o /tmp/tum.tgz
+          echo 'a0236d97b8c30cd93b653656d2b6c293ff7c982a4130ef2a1a8beecdb124ef98  /tmp/tum.tgz' | sha256sum -c -
+          test "$(stat -c%s /tmp/tum.tgz)" -gt 100000000
+          mkdir -p /tmp/tum
+          tar --extract --gzip --file /tmp/tum.tgz --directory /tmp/tum --no-same-owner --no-same-permissions
+      - name: Train and score on genuine calibrated RGB-D frames
+        run: python scripts/authentic_late/rgbd_mapping.py /tmp/tum/rgbd_dataset_freiburg1_xyz --archive /tmp/tum.tgz --out results/authentic_tum
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-tum-C23-C24-mapping-models
+          path: results/authentic_tum/
+          if-no-files-found: warn

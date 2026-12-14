@@ -1,0 +1,40 @@
+{
+  "evidence": "actual ROS2 LiDAR feedback and original C05/C18 controllers in Gazebo; static straight wall approach, no physical or formal multi-step certification",
+  "source_revision": "4ca9a2b6401d7330b38c349b74dd0a8d1577c453",
+  "failure": null,
+  "robots": [
+    {
+      "id": "C05",
+      "valid": true,
+      "scan_messages": 167,
+      "commands": 166,
+      "world_pose_samples": 639,
+      "displacement_m": 1.6334804789890038,
+      "minimum_conservative_body_clearance_m": 0.3165195172723982,
+      "states": [
+        "EMERGENCY_STOP",
+        "NORMAL",
+        "SAFE_MODE"
+      ],
+      "emergency_stop_speed_m_s": 3.065418633292437e-11,
+      "final_command_m_s": 0.0,
+      "cbf_corrections": 0,
+      "physical_robot_trials": 0
+    },
+    {
+      "id": "C18",
+      "valid": true,
+      "scan_messages": 167,
+      "commands": 166,
+      "world_pose_samples": 639,
+      "displacement_m": 1.0989921944933876,
+      "minimum_conservative_body_clearance_m": 0.27100780550659426,
+      "states": [],
+      "emergency_stop_speed_m_s": null,
+      "final_command_m_s": 0.0,
+      "cbf_corrections": 146,
+      "physical_robot_trials": 0
+    }
+  ],
+  "physical_robot_trials": 0
+}

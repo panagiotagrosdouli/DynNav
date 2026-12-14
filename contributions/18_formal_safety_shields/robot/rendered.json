@@ -1,0 +1,76 @@
+{
+  "run": 49300308130,
+  "revision": "f2bd868e22609e954b80ee30cb47f7026350839a",
+  "artifact": 16759187229,
+  "digest": "sha256:b17f7cca57ae97870f29d1eca83b463cecdd27d210366bf930a83def3a448f09",
+  "frames": [
+    {
+      "path": "C18_scene_0.png",
+      "sim_time_s": 0.008,
+      "sha256": "a430a6abd39f3a05b7c7c72862ce172103385f557ebbdfe1781b90390436e7c6",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C18_scene_1.png",
+      "sim_time_s": 1.2,
+      "sha256": "13170958826b91d813fee4b273fef1ae595568783f3a5efa75a4336b2abbd541",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C18_scene_2.png",
+      "sim_time_s": 2.2,
+      "sha256": "fd5e6bf574a085423278ddfaf0953a0faeb4b6eda3551e45e279d4c08da3b003",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C18_scene_3.png",
+      "sim_time_s": 3.2,
+      "sha256": "0de15ce1d2fa66565d09322a53e41d0df95ead164f3cf5188048942ec4de575f",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C18_scene_final.png",
+      "sim_time_s": 5.6,
+      "sha256": "9563046ff8cc8b263a524a507fd0e74f509969d86c0131338cd9ff58defb698c",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    }
+  ],
+  "commissioning": {
+    "id": "C18",
+    "name": "Shield",
+    "valid": true,
+    "world_pose_samples": 101,
+    "wheel_odometry_samples": 101,
+    "imu_samples": 107,
+    "sensor_counts": {
+      "scan": 27
+    },
+    "displacement_m": 0.6294761876251066,
+    "yaw_change_rad": 0.6087413924946976,
+    "c05_states": [],
+    "c05_synthetic_risk_stop_max_speed_m_s": null,
+    "contribution_algorithm_wired": false,
+    "physical_robot_trials": 0
+  },
+  "bag_messages": 4015,
+  "mcap_sha256": "aa727cebcdec95e933a36360e178fba935308d81517a574056c09601178f3b36",
+  "topics": {
+    "/model/c18/imu": 135,
+    "/model/c18/scene_camera": 34,
+    "/model/c18/scan": 34,
+    "/model/c18/ground_truth": 129,
+    "/model/c18/odometry": 129,
+    "/model/c18/cmd_vel": 55
+  },
+  "duration_ns": 9381082711
+}

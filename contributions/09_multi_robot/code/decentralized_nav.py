@@ -127,6 +127,7 @@ def run_decentralized(
     max_steps: int = 300,
     share_risk: bool = True,
     lambda_risk: float = 0.5,
+    trace: list | None = None,
 ) -> DecentralizedResult:
     """
     Decentralised execution: each robot plans independently.
@@ -207,6 +208,9 @@ def run_decentralized(
 
             if robot.pos == robot.goal:
                 robot.reached_goal = True
+
+        if trace is not None:
+            trace.append([r.pos for r in robots])
 
         # Risk sharing: broadcast high-risk observations to nearby robots
         if share_risk:

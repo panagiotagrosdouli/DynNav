@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "status": "prospective_not_executed",
+  "stack": {
+    "os": "Ubuntu 24.04",
+    "ros": "Jazzy",
+    "gazebo": "Harmonic",
+    "bridge": "ros_gz",
+    "navigation": "Nav2"
+  },
+  "source_candidates": {
+    "SCAND": "https://www.cs.utexas.edu/~xiao/SCAND/SCAND.html",
+    "RECON": "https://rail.eecs.berkeley.edu/datasets/recon-navigation/",
+    "DSEC": "https://dsec.ifi.uzh.ch/",
+    "Matterport3D": "https://3dvision.princeton.edu/projects/2017/Matterport3D/",
+    "ROSPaCe": "https://www.nature.com/articles/s41597-024-03311-2",
+    "UTIAS MR.CLAM": "https://www.stars.utias.utoronto.ca/datasets/mrclam/index.html",
+    "Kimera-Multi": "https://github.com/MIT-SPARK/Kimera-Multi-Data",
+    "RoboCup 2023-2024 ROSbag": "https://pubmed.ncbi.nlm.nih.gov/39633981/"
+  },
+  "contributions": [
+    {
+      "id": "C01",
+      "title": "Learned A*",
+      "gazebo_scenario": "warehouse/maze with held-out maps",
+      "recorded_data_candidates": "LILocBench; independent recorded LiDAR maps",
+      "baselines": "Dijkstra; admissible A*; learned A*",
+      "metrics": "cost gap, expansions, latency",
+      "claim_specific_gate": "Recorded maps; disjoint sites; actual training",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C02",
+      "title": "Uncertainty calibration",
+      "gazebo_scenario": "sensor noise and localization drift",
+      "recorded_data_candidates": "Dingo; independent calibrated sequences",
+      "baselines": "raw covariance; calibrated covariance",
+      "metrics": "coverage, NLL, sharpness, RMSE",
+      "claim_specific_gate": "Independent ground truth, timestamps, extrinsics",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C03",
+      "title": "Belief and risk planning",
+      "gazebo_scenario": "dynamic obstacle corridor",
+      "recorded_data_candidates": "Dingo LiDAR; SCAND",
+      "baselines": "NavFn; risk-blind A*; risk-aware A*",
+      "metrics": "Brier, collisions, risk budget, success",
+      "claim_specific_gate": "Independent occupancy and hazard labels",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C04",
+      "title": "Irreversibility and returnability",
+      "gazebo_scenario": "action-triggered closing passage; alternate return route",
+      "recorded_data_candidates": "Dingo map changes; new physical intervention logs",
+      "baselines": "shortest; hard threshold; history-aware",
+      "metrics": "return feasibility, mission success, path cost",
+      "claim_specific_gate": "Recorded changes alone cannot identify action-triggered hazard",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C05",
+      "title": "Safe-mode navigation",
+      "gazebo_scenario": "stale scan, obstacle, localization dropout",
+      "recorded_data_candidates": "Dingo; commissioned stop trials",
+      "baselines": "Nav2 reference; watchdog; safe-mode",
+      "metrics": "stop latency, clearance, chattering",
+      "claim_specific_gate": "Synchronized command and measured velocity",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C06",
+      "title": "Energy and connectivity",
+      "gazebo_scenario": "long route and communication loss model",
+      "recorded_data_candidates": "new synchronized battery and wireless logs",
+      "baselines": "shortest; energy-aware; joint resource planner",
+      "metrics": "joules, outage time, return success",
+      "claim_specific_gate": "Voltage/current and link measurements; Gazebo proxy separate",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C07",
+      "title": "Next-best view",
+      "gazebo_scenario": "occluded rooms and exploration",
+      "recorded_data_candidates": "Dingo; Matterport3D",
+      "baselines": "frontier; information gain; recoverability-aware",
+      "metrics": "coverage, gain, travel cost",
+      "claim_specific_gate": "Held-out scans and pose truth",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C08",
+      "title": "Security IDS",
+      "gazebo_scenario": "isolated offline defensive anomaly replay",
+      "recorded_data_candidates": "ROSPaCe",
+      "baselines": "rule baseline; statistical detector",
+      "metrics": "precision, recall, false alarms, detection delay",
+      "claim_specific_gate": "Authorized labeled logs; no external systems",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C09",
+      "title": "Multi-robot navigation",
+      "gazebo_scenario": "namespaced robots at crossing bottleneck",
+      "recorded_data_candidates": "UTIAS MR.CLAM; Kimera-Multi",
+      "baselines": "independent Nav2; coordinated planner",
+      "metrics": "collisions, deadlocks, makespan",
+      "claim_specific_gate": "Real poses do not establish navigation-policy efficacy",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C10",
+      "title": "Human language ethics",
+      "gazebo_scenario": "human-zone navigation; command rejection",
+      "recorded_data_candidates": "SCAND; consented annotated operator instructions",
+      "baselines": "ordinary Nav2; constrained policy",
+      "metrics": "clearance, rule violations, command accuracy",
+      "claim_specific_gate": "Appropriate consent and independent labels",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C11",
+      "title": "VLM navigation",
+      "gazebo_scenario": "visual landmark goal grounding",
+      "recorded_data_candidates": "RECON; Matterport3D",
+      "baselines": "vision retrieval; identified VLM",
+      "metrics": "grounding, invalid-goal rejection, success",
+      "claim_specific_gate": "Actual inference; separate image labels",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C12",
+      "title": "Diffusion occupancy",
+      "gazebo_scenario": "moving obstacles, occlusion",
+      "recorded_data_candidates": "Dingo; SCAND",
+      "baselines": "persistence; deterministic predictor; diffusion",
+      "metrics": "IoU, Brier, coverage, inference time",
+      "claim_specific_gate": "Actual training, later independent occupancy targets",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C13",
+      "title": "Latent world model",
+      "gazebo_scenario": "action-conditioned motion under slip",
+      "recorded_data_candidates": "RECON; SCAND if action fields verified",
+      "baselines": "kinematic baseline; learned latent model",
+      "metrics": "rollout error by horizon, NLL",
+      "claim_specific_gate": "Measured action-motion pairs; checkpoints",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C14",
+      "title": "Causal risk attribution",
+      "gazebo_scenario": "randomized controlled obstacle or sensor intervention",
+      "recorded_data_candidates": "new controlled physical interventions; recorded logs as descriptive context",
+      "baselines": "association baseline; causal estimator",
+      "metrics": "effect bias, uncertainty, confounding checks",
+      "claim_specific_gate": "Predeclared intervention and identification assumptions",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C15",
+      "title": "Neuromorphic sensing",
+      "gazebo_scenario": "lighting changes with event sensor model or labeled replay",
+      "recorded_data_candidates": "DSEC",
+      "baselines": "frame baseline; event method",
+      "metrics": "accuracy, latency, throughput",
+      "claim_specific_gate": "Actual native events; driving-to-robot domain gap",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C16",
+      "title": "Federated navigation",
+      "gazebo_scenario": "separate namespaced learning clients",
+      "recorded_data_candidates": "Kimera-Multi; distinct SCAND robot/site traces if compatible",
+      "baselines": "local; centralized; FedAvg",
+      "metrics": "held-out performance, bytes, rounds",
+      "claim_specific_gate": "Actual optimizer updates; independent physical clients",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C17",
+      "title": "Topological semantic maps",
+      "gazebo_scenario": "multi-room semantic graph navigation",
+      "recorded_data_candidates": "Matterport3D",
+      "baselines": "metric map; topological map; semantic graph",
+      "metrics": "edge precision/recall, geometry, route success",
+      "claim_specific_gate": "Calibrated RGB-D, poses, independent semantic labels",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C18",
+      "title": "Formal safety shields",
+      "gazebo_scenario": "bounded dynamics and obstacle approach",
+      "recorded_data_candidates": "new commissioned dynamics and disturbance logs",
+      "baselines": "unshielded; shielded; reference controller",
+      "metrics": "violations, intervention rate, feasibility",
+      "claim_specific_gate": "Proof assumptions and physical validation separate",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C19",
+      "title": "LLM mission planner",
+      "gazebo_scenario": "structured waypoint mission with invalid command rejection",
+      "recorded_data_candidates": "new reviewed operator commands; SCAND context only",
+      "baselines": "rule parser; identified LLM",
+      "metrics": "schema validity, task correctness, rejection",
+      "claim_specific_gate": "No direct actuation; independently reviewed labels",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C20",
+      "title": "Multimodal failure explainer",
+      "gazebo_scenario": "navigation failures with synchronized logs",
+      "recorded_data_candidates": "RoboCup 2023-2024 ROSbag; new independently labeled navigation failures",
+      "baselines": "rules; log-only; multimodal model",
+      "metrics": "factual cause accuracy, abstention",
+      "claim_specific_gate": "Dataset failure labels not assumed; reviewer labels required",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C21",
+      "title": "PPO navigation",
+      "gazebo_scenario": "differential drive obstacle course",
+      "recorded_data_candidates": "RECON; SCAND action trajectories if verified",
+      "baselines": "Nav2; untrained policy; trained PPO",
+      "metrics": "success, collisions, reward, sample efficiency",
+      "claim_specific_gate": "Real offline evaluation separate from on-policy simulated PPO",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C22",
+      "title": "Curriculum RL",
+      "gazebo_scenario": "difficulty-stratified obstacle worlds",
+      "recorded_data_candidates": "RECON; SCAND with independently defined difficulty",
+      "baselines": "fixed training; curriculum",
+      "metrics": "success, learning curve, environment steps",
+      "claim_specific_gate": "Matched budgets, multiple seeds, held-out worlds",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C23",
+      "title": "Gaussian splatting mapping",
+      "gazebo_scenario": "rendered viewpoints and map integration",
+      "recorded_data_candidates": "Matterport3D calibrated images subject to terms",
+      "baselines": "SfM/MVS reference; 3DGS",
+      "metrics": "PSNR, SSIM, geometry error, latency",
+      "claim_specific_gate": "Actual 3DGS training; held-out views and geometry",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C24",
+      "title": "NeRF uncertainty",
+      "gazebo_scenario": "novel-view map uncertainty",
+      "recorded_data_candidates": "Matterport3D calibrated images subject to terms",
+      "baselines": "NeRF; ensemble or uncertainty-aware NeRF",
+      "metrics": "PSNR, calibration, uncertainty-error correlation",
+      "claim_specific_gate": "Actual model checkpoints; held-out geometry",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C25",
+      "title": "Adversarial robustness",
+      "gazebo_scenario": "isolated defensive fault/anomaly replay only",
+      "recorded_data_candidates": "ROSPaCe; authorized lab logs",
+      "baselines": "unprotected baseline; defensive supervisor",
+      "metrics": "detection, safe recovery, false alarms",
+      "claim_specific_gate": "No external targets; injected faults labeled",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C26",
+      "title": "Swarm consensus",
+      "gazebo_scenario": "multi-agent message delay and dropout",
+      "recorded_data_candidates": "UTIAS MR.CLAM; Kimera-Multi; new message traces",
+      "baselines": "independent; consensus reference",
+      "metrics": "agreement, convergence, messages, failures",
+      "claim_specific_gate": "Pose traces not network ground truth; capture actual messages",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    },
+    {
+      "id": "C27",
+      "title": "History-conditioned topology theory",
+      "gazebo_scenario": "paired action-triggered topology and dependence worlds",
+      "recorded_data_candidates": "new physical closure/return trials; Dingo descriptive context",
+      "baselines": "state-only; exact history; cut approximation",
+      "metrics": "return probability error, feasibility, cost, latency",
+      "claim_specific_gate": "Proof and controlled falsification separate from physical efficacy",
+      "execution_status": "not_run_under_this_protocol",
+      "dataset_status": "candidate_not_acquired_under_this_protocol"
+    }
+  ]
+}

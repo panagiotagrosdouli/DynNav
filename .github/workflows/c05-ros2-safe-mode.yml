@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "contributions/05_safe_mode_navigation/**"
+      - "contributions/04_irreversibility_returnability/code/**"
       - ".github/workflows/c05-ros2-safe-mode.yml"
   workflow_dispatch:
 
@@ -25,7 +26,21 @@ jobs:
           apt-get install -y --no-install-recommends ros-jazzy-std-msgs ros-jazzy-sensor-msgs python3-pytest python3-numpy python3-venv
       - name: Execute non-ROS C05 safety regressions
         run: |
-          python3 -m pytest -q contributions/05_safe_mode_navigation/tests/test_safety_finite_state_machine.py contributions/05_safe_mode_navigation/tests/test_risk_feed_watchdog.py contributions/05_safe_mode_navigation/tests/test_recorded_lidar_proxy.py
+          python3 -m pytest -q contributions/05_safe_mode_navigation/tests/test_safety_finite_state_machine.py contributions/05_safe_mode_navigation/tests/test_risk_feed_watchdog.py contributions/05_safe_mode_navigation/tests/test_recorded_lidar_proxy.py contributions/05_safe_mode_navigation/tests/test_returnability_gate.py contributions/05_safe_mode_navigation/tests/test_c04_c05_integration.py contributions/05_safe_mode_navigation/tests/test_paired_supervisor.py
+      - name: Compare paired and stateless supervisors on a synthetic closure
+        run: |
+          mkdir -p results/c05_ros2
+          python3 -m contributions.05_safe_mode_navigation.experiments.compare_paired_supervisor > results/c05_ros2/paired_supervisor_synthetic.json
+          python3 - <<'PY'
+          import json
+          with open("results/c05_ros2/paired_supervisor_synthetic.json") as f:
+              data = json.load(f)
+          assert data["duplicate_count"] == 100
+          assert data["stateless_nonstop_duplicates"] == 99
+          assert data["paired_nonstop_duplicates"] == 0
+          assert data["paired_consumed_duplicates"] == 0
+          assert data["rows"][-1]["paired"] == "NORMAL"
+          PY
       - name: Actually publish and subscribe to the real ROS2 C05 state machine
         run: |
           set -eo pipefail
@@ -55,6 +70,18 @@ jobs:
           assert data["physical_robot_trials"]==0
           print("23 live ROS2 inputs and 25 responses including startup and stale-feed emergency; all verified")
           PY
+      - name: Verify opt-in Pareto recovery over actual ROS2 middleware
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          export ROS_DOMAIN_ID=160
+          python3 contributions/05_safe_mode_navigation/experiments/ros2_safe_mode_supervisor.py --timeout-seconds 2 --emergency-exit-risk 0.65 --emergency-exit-count 5 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          timeout 90 python3 contributions/05_safe_mode_navigation/experiments/ros2_safe_mode_roundtrip.py --pareto --output results/c05_ros2/pareto_actual_pubsub.json
+          kill -TERM "$SERVER_PID"
+          wait "$SERVER_PID"
+          trap - EXIT
       - name: Install original ROS1 bag decoder and download pinned Dingo recording
         run: |
           python3 -m venv --system-site-packages /tmp/c05-bag-venv

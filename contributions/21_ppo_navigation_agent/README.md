@@ -1,5 +1,53 @@
 # Contribution 21 — PPO Navigation Agent and Policy Safety Evaluation
 
+## Recorded Gazebo motion · C21
+
+![C21 Gazebo](robot/rendered.gif)
+
+### What was implemented and measured — Pioneer
+
+| Stage | Evidence |
+|---|---|
+| Method | Train PPO on actual simulator transitions using wheel observations, bounded commands, nine 16-step updates and deterministic evaluation. |
+| Execution and result | 144 on-policy transitions; 0/3 evaluation episodes within 8 cm; mean terminal error 0.306 m. |
+| Limitations | Failed policy evaluation; no established improvement or deployment. |
+
+**Files:** [implementation or weights](../../robots/ppo/C21.npz) · [measured report](../../robots/ppo/training.json) · [run 49315460241](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49315460241) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/) · [tests](tests/).
+
+**Data and reproduction:** [evidence](../../docs/PHASE2_RESULTS.md). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
+Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
+
+Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 4000 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759992743)
+
+## New executed authentic-data experiments — 2026-12-14
+
+Actual offline supervised learning from historical Dingo commands, 3 seeds; not PPO on recorded data. Persistence baseline wins.
+
+[Evidence 1](../../evidence/c20_c22_real_dingo_training_2026-12-14.json) · [C01–C26 evidence inventory](../../docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
+## Pioneer — dedicated C21 research robot
+
+![Pioneer robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Learn a navigation policy with PPO. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c21/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Pioneer trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.556 m, 101 world pose samples, 101 wheel odometry messages and 107 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16754710237)
+
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -256,3 +304,7 @@ episode is not encoded as zero reward. It does not replace the historical
 negative smoke results. Actual parameter learning is not evidence of navigation
 superiority, arbitrary-map generalization or ROS/robot closed-loop validation.
 The environment is the retained toy simulator, not Gazebo.
+
+[C21 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c21)
+
+[Experimental results and limitations](../../docs/PHASE2_RESULTS.md)
