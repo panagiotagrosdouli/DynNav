@@ -71,7 +71,8 @@ def evaluate(groups, h, out):
                 metrics.append([pooled,*by_group,*[v for b in bounds for v in (int(np.sum(test[:,2]<=b)),float(b.mean()))]])
             levels[str(level)] = metrics
         checkpoint = out/f'h{h}_robot{i+1}.pt'
-        torch.save({'model_state_dict':model.state_dict(),'center':center.tolist(),'scale':scale.tolist(),'target_scale':ys,'seed':seed},checkpoint)
+        torch.save({'model_state_dict':model.state_dict(),'center':center.tolist(),'scale':scale.tolist(),'target_scale':ys,'seed':seed,
+                    'log_mu':mu.tolist(),'log_sd':sd.tolist(),'log_beta':beta.tolist()},checkpoint)
         folds.append({'test_robot':i+1,'train_robots':[j+1 for j in ti],'cal_robots':[j+1 for j in ci],
                       'seed':seed,'n_train':len(train),'n_cal':[len(groups[j]) for j in ci],'n_test':len(test),'levels':levels,'checkpoint_sha256':hashlib.sha256(checkpoint.read_bytes()).hexdigest()})
     return {'horizon_s':h,'robot_windows':[len(g) for g in groups],'folds':folds}
