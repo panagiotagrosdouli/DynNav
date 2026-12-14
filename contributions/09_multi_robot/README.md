@@ -4,6 +4,19 @@
 
 ![C09 Gazebo](robot/rendered.gif)
 
+### What was implemented and measured — Convoy
+
+| Stage | Evidence |
+|---|---|
+| Method | Decentralized scheduling produces a spatial path, then wheel/IMU feedback executes it with one virtual peer. |
+| Execution and result | 6 waypoints; terminal error 0.0585 m. |
+| Limitations | No live two-robot timing, deadlock or collision validation. |
+
+**Files:** [execution code](../../scripts/research_missions/run_missions.py) · [measured report](../../robots/nine_run_49313398996.json) · [run 49313398996](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49313398996) · [SDF](robot/model.sdf) · [code](code/) · [docs](docs/) · [experiments](experiments/) · [results](results/) · [tests](tests/).
+
+**Data and reproduction:** [c09_c13_mrclam_alignment_excerpt_2026-12-14.json](../../evidence/c09_c13_mrclam_alignment_excerpt_2026-12-14.json) · [c09_mrclam_proximity_forecast_2026-12-10.json](../../evidence/c09_mrclam_proximity_forecast_2026-12-10.json) · [c09_mrclam_recorded_ranges_2026-12-10.json](../../evidence/c09_mrclam_recorded_ranges_2026-12-10.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4147 messages. This simulation checks motion and sensors only.

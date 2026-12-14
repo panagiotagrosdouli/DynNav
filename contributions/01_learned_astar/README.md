@@ -4,6 +4,19 @@
 
 ![C01 Gazebo](robot/rendered.gif)
 
+### What was implemented and measured — Atlas
+
+| Stage | Evidence |
+|---|---|
+| Method | Optimal A* with learned tie-breaking: train a LILocBench MLP, retain admissible primary search ordering, batch 76 free-cell scores and validate cost against Dijkstra. |
+| Execution and result | 8/8 waypoints; terminal error 0.0574 m; exact cost 8; 12 expansions, one inference batch and 23 lookups. On IntelX/Bonn, neural ranking was slower than ALT (17.649 vs 11.417 ms; 0.678 vs 0.322 ms). |
+| Limitations | No demonstrated cross-site latency advantage or independent physical run. |
+
+**Files:** [execution code](../../scripts/research_missions/atlas_checkpoint.py) · [measured report](../../robots/atlas_run_49312365680.json) · [run 49312365680](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49312365680) · [SDF](robot/model.sdf) · [assets](assets/) · [code](code/) · [dataset](dataset/) · [docs](docs/) · [experiments](experiments/) · [models](models/) · [results](results/) · [tests](tests/).
+
+**Data and reproduction:** [atlas.json](../../experiments/recorded_pilots/atlas.json) · [c01_c04_offline_intel_trials_2026-12-11.json](../../evidence/c01_c04_offline_intel_trials_2026-12-11.json) · [c01_c04_offline_mit_trials_2026-12-11.json](../../evidence/c01_c04_offline_mit_trials_2026-12-11.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.

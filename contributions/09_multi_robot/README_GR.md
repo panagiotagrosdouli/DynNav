@@ -4,6 +4,19 @@
 
 ![C09 Gazebo](robot/rendered.gif)
 
+### Τι υλοποιήθηκε και τι μετρήθηκε — Convoy
+
+| Στάδιο | Τεκμηρίωση |
+|---|---|
+| Μέθοδος | Αποκεντρωμένος προγραμματισμός χωρικής διαδρομής και εκτέλεση με τροχούς/IMU και έναν εικονικό συνεργάτη. |
+| Εκτέλεση και αποτέλεσμα | 6 σημεία, σφάλμα 0,0585 m. |
+| Περιορισμοί | Δεν έχει επικυρωθεί η χρονική συνεργασία δύο πραγματικά προσομοιωμένων ρομπότ. |
+
+**Αρχεία:** [κώδικας εκτέλεσης](../../scripts/research_missions/run_missions.py) · [μετρήσεις](../../robots/nine_run_49313398996.json) · [run 49313398996](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49313398996) · [SDF](robot/model.sdf) · [code](code/) · [docs](docs/) · [experiments](experiments/) · [results](results/) · [tests](tests/).
+
+**Δεδομένα και αναπαραγωγή:** [c09_c13_mrclam_alignment_excerpt_2026-12-14.json](../../evidence/c09_c13_mrclam_alignment_excerpt_2026-12-14.json) · [c09_mrclam_proximity_forecast_2026-12-10.json](../../evidence/c09_mrclam_proximity_forecast_2026-12-10.json) · [c09_mrclam_recorded_ranges_2026-12-10.json](../../evidence/c09_mrclam_recorded_ranges_2026-12-10.json). [Οδηγίες εκτέλεσης του στόλου](../../robots/README.md#run-one-or-more-robots) · [επαλήθευση καταγραφών](../../scripts/rendered_fleet/extract_verified.py). Το GIF είναι πέντε αυθεντικά καρέ από τον έλεγχο κίνησης, όχι βίντεο της χωριστής αλγοριθμικής αποστολής. Η πλήρης επικύρωση παραμένει ανοικτή.
+
+
 Ανεξάρτητη επαλήθευση των 5 πρωτότυπων καρέ, των SHA-256 και των μηνυμάτων MCAP: [έκθεση επαλήθευσης στόλου](../../robots/rendered_verification_49300308130.json). Η καταγραφή δεν πιστοποιεί πλήρη ερευνητική αποστολή ή φυσικό ρομπότ.
 
 Πέντε αυθεντικά καρέ από την κάμερα παρατήρησης. Ο έλεγχος κίνησης έδωσε scan × 28. Το κοινό αρχείο MCAP της ομάδας περιέχει 4147 μηνύματα. Η καταγραφή αφορά προσομοίωση και δεν πιστοποιεί την ερευνητική αποστολή.

@@ -4,6 +4,19 @@
 
 ![C02 Gazebo](robot/rendered.gif)
 
+### What was implemented and measured — Sigma
+
+| Stage | Evidence |
+|---|---|
+| Method | Fit a wheel-yaw scale on earlier recorded odometry/IMU and apply the uncertainty-related speed control to the subsequent route. |
+| Execution and result | 4 waypoints; terminal error 0.0661 m; 158 updates. Gaussian NLL worsened 1.076→1.196; two-sigma coverage 3.09%→2.98%. |
+| Limitations | The assumed uncertainty model is inadequate; independent calibration is needed. |
+
+**Files:** [execution code](../../scripts/research_missions/feedback.py) · [measured report](../../robots/nine_run_49313398996.json) · [run 49313398996](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49313398996) · [SDF](robot/model.sdf) · [assets](assets/) · [code](code/) · [docs](docs/) · [experiments](experiments/) · [models](models/) · [results](results/) · [tests](tests/).
+
+**Data and reproduction:** [c02_mrclam_cross_robot_coverage_2026-12-10.json](../../evidence/c02_mrclam_cross_robot_coverage_2026-12-10.json) · [c02_real_dingo_intervals_2026-12-10.json](../../evidence/c02_real_dingo_intervals_2026-12-10.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.

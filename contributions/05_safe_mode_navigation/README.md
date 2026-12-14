@@ -4,6 +4,19 @@
 
 ![C05 Gazebo](robot/rendered.gif)
 
+### What was implemented and measured — Sentinel
+
+| Stage | Evidence |
+|---|---|
+| Method | Exercise the original safe-mode state machine in commissioning and a separate LiDAR wall-approach controller with real simulated scan feedback. |
+| Execution and result | Separate LiDAR safety mission passed the scoped wall-approach gate; the initial commissioning used declared synthetic risk. |
+| Limitations | No physical stop-latency, certification or universal collision avoidance claim. |
+
+**Files:** [execution code](../../scripts/research_safety_missions/run_safety.py) · [measured report](../../robots/EXECUTED_NATIVE_AND_LIDAR_MISSIONS_2026-12-14.json) · [run 49300150589](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300150589) · [SDF](robot/model.sdf) · [assets](assets/) · [code](code/) · [docs](docs/) · [experiments](experiments/) · [results](results/) · [tests](tests/).
+
+**Data and reproduction:** [c05_recorded_lidar_verified_2026-12-10.json](../../evidence/c05_recorded_lidar_verified_2026-12-10.json) · [c05_two_site_lidar_supervisor_2026-12-10.json](../../evidence/c05_two_site_lidar_supervisor_2026-12-10.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 4096 messages. This simulation checks motion and sensors only.

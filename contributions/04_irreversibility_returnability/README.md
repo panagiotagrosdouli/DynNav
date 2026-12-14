@@ -4,6 +4,19 @@
 
 ![C04 Gazebo](robot/rendered.gif)
 
+### What was implemented and measured — Odysseus
+
+| Stage | Evidence |
+|---|---|
+| Method | Execute the original irreversibility/returnability planner with outbound and return legs and independent world-pose scoring. |
+| Execution and result | 10 waypoints; terminal error 0.0543 m. Earlier wheel-only return missed the gate (0.6162 m). |
+| Limitations | Controlled known-map geometry, not observed physical topology changes. |
+
+**Files:** [execution code](../../scripts/research_missions/run_missions.py) · [measured report](../../robots/nine_run_49313398996.json) · [run 49313398996](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49313398996) · [SDF](robot/model.sdf) · [assets](assets/) · [code](code/) · [docs](docs/) · [experiments](experiments/) · [results](results/) · [tests](tests/).
+
+**Data and reproduction:** [c01_c04_offline_intel_trials_2026-12-11.json](../../evidence/c01_c04_offline_intel_trials_2026-12-11.json) · [c01_c04_offline_mit_trials_2026-12-11.json](../../evidence/c01_c04_offline_mit_trials_2026-12-11.json) · [c01_c04_offline_summary_2026-12-11.json](../../evidence/c01_c04_offline_summary_2026-12-11.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.

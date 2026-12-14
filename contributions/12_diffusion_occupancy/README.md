@@ -4,6 +4,19 @@
 
 ![C12 Gazebo](robot/rendered.gif)
 
+### What was implemented and measured — Nimbus
+
+| Stage | Evidence |
+|---|---|
+| Method | Fit a conditional linear noise predictor per diffusion step on 136 adjacent scan pairs; use the learned occupancy proxy in bounded sensor feedback. |
+| Execution and result | 34 C12 test pairs: MSE 0.000982 vs 0.001034 persistence; motion error 0.04011 m. |
+| Limitations | Sparse hit maps and adjacent frames, not full dynamic obstacle avoidance. |
+
+**Files:** [execution code](../../scripts/rendered_fleet/perception.py) · [measured report](../../scripts/rendered_fleet/perception.json) · [run 49317507388](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/) · [tests](tests/).
+
+**Data and reproduction:** [c12_navwareset_conditional_diffusion_2026-12-10.json](../../evidence/c12_navwareset_conditional_diffusion_2026-12-10.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Measured scoped feedback gate: terminal error 0.04011 m ([artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388/artifacts/16768972577)). Scope: Learned diffusion-noise proxy; not validated occupancy forecasting.

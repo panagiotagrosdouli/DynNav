@@ -4,6 +4,19 @@
 
 ![C23 Gazebo](robot/rendered.gif)
 
+### What was implemented and measured — Splat
+
+| Stage | Evidence |
+|---|---|
+| Method | Train 256 isotropic 3D Gaussians from synchronized known-pose RGB-D, using covariance projection and alpha composition; apply coverage feedback. |
+| Execution and result | Test color MSE 0.01295 vs 0.01957 constant; depth RMSE 0.709 m; motion error 0.03991 m. |
+| Limitations | Known-pose short scene, limited geometry; no validated SLAM or online reconstruction. |
+
+**Files:** [implementation or weights](../../scripts/rendered_fleet/train_rgbd.py) · [measured report](../../robots/rgbd/C23.json) · [run 49317507388](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/).
+
+**Data and reproduction:** [c23_c24_real_tum_training_2026-12-14.json](../../evidence/c23_c24_real_tum_training_2026-12-14.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Measured scoped feedback gate: terminal error 0.03991 m ([artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388/artifacts/16768972577)). Scope: Gaussian point coverage feedback; not full Gaussian splatting reconstruction.

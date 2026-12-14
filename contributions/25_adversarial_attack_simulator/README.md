@@ -4,6 +4,19 @@
 
 ![C25 Gazebo](robot/rendered.gif)
 
+### What was implemented and measured — Resilient
+
+| Stage | Evidence |
+|---|---|
+| Method | Use a bounded defensive control modification based on measured motion disagreement and evaluate recorded NAVBOT25 data separately; retain a distinct LiDAR registration diagnostic. |
+| Execution and result | 31 nonzero linear commands modified; scoped route gate passed. Sparse C25 LiDAR registration worsened position RMSE from 0.0123 m to 0.0289 m. |
+| Limitations | No validated attack detection or physical mitigation; planar registration is not defensive efficacy. |
+
+**Files:** [execution code](../../scripts/research_missions/feedback.py) · [measured report](../../robots/fourteen_run_49315459750.json) · [run 49315459750](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49315459750) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/).
+
+**Data and reproduction:** [c08_c25_real_navbot25_2026-12-14.json](../../evidence/c08_c25_real_navbot25_2026-12-14.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 2820 messages. This simulation checks motion and sensors only.

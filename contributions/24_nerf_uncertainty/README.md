@@ -4,6 +4,19 @@
 
 ![C24 Gazebo](robot/rendered.gif)
 
+### What was implemented and measured — Radiance
+
+| Stage | Evidence |
+|---|---|
+| Method | Train two depth-supervised volumetric fields from known-pose RGB-D; use their disagreement at observed surfaces for bounded feedback. |
+| Execution and result | PSNR 40.19/41.78 dB, depth RMSE 0.088/0.073 m; motion error 0.04116 m. |
+| Limitations | Simple low-variance scene; no calibrated uncertainty or online NeRF SLAM. |
+
+**Files:** [implementation or weights](../../scripts/rendered_fleet/train_rgbd.py) · [measured report](../../robots/rgbd/C24.json) · [run 49317507388](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/).
+
+**Data and reproduction:** [c23_c24_real_tum_training_2026-12-14.json](../../evidence/c23_c24_real_tum_training_2026-12-14.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Measured scoped feedback gate: terminal error 0.04116 m ([artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388/artifacts/16768972577)). Scope: Neural-field disagreement feedback; not full NeRF reconstruction.

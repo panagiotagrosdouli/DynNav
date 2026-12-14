@@ -4,6 +4,19 @@
 
 ![C03 Gazebo](robot/rendered.gif)
 
+### What was implemented and measured — Aegis
+
+| Stage | Evidence |
+|---|---|
+| Method | Execute native belief-space A* on a known grid using declared additive covariance, wheel/IMU feedback and independent Gazebo scoring. |
+| Execution and result | 7 waypoints; terminal error 0.0762 m. Earlier wheel-only run failed the 0.25 m gate. |
+| Limitations | Covariance and obstacle risk are modeled; no calibrated real hazard probability. |
+
+**Files:** [execution code](../../scripts/research_missions/run_missions.py) · [measured report](../../robots/nine_run_49313398996.json) · [run 49313398996](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49313398996) · [SDF](robot/model.sdf) · [assets](assets/) · [code](code/) · [docs](docs/) · [experiments](experiments/) · [results](results/) · [tests](tests/).
+
+**Data and reproduction:** [c03_two_site_lidar_risk_2026-12-10.json](../../evidence/c03_two_site_lidar_risk_2026-12-10.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.

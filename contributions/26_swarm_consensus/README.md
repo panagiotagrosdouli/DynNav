@@ -4,6 +4,19 @@
 
 ![C26 Gazebo](robot/rendered.gif)
 
+### What was implemented and measured — Harmonia
+
+| Stage | Evidence |
+|---|---|
+| Method | Compute an agreed path using six software voters and execute the selected path with one Gazebo robot; use MR.CLAM poses for separate consensus replay. |
+| Execution and result | 4 waypoints; terminal error 0.0705 m. |
+| Limitations | No six-robot closed-loop swarm, radio fault or distributed timing validation. |
+
+**Files:** [execution code](../../scripts/research_missions/run_missions.py) · [measured report](../../robots/nine_run_49313398996.json) · [run 49313398996](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49313398996) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/).
+
+**Data and reproduction:** [evidence](../../docs/PHASE2_RESULTS.md). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 2820 messages. This simulation checks motion and sensors only.

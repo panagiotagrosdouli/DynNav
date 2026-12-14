@@ -4,6 +4,19 @@
 
 ![C10 Gazebo](robot/rendered.gif)
 
+### What was implemented and measured — Agora
+
+| Stage | Evidence |
+|---|---|
+| Method | Use a fixed language-derived safer preference with live LiDAR proximity to modify motion; recorded human context is assessed separately. |
+| Execution and result | Terminal error 0.04038 m in the scoped perception mission. |
+| Limitations | No pedestrian tracking or validated human–robot ethical policy. |
+
+**Files:** [execution code](../../scripts/rendered_fleet/sensor_missions.py) · [measured report](../../docs/PHASE2_RESULTS.md) · [run 49317507388](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388) · [SDF](robot/model.sdf) · [code](code/) · [demos](demos/) · [docs](docs/) · [experiments](experiments/) · [results](results/) · [tests](tests/).
+
+**Data and reproduction:** [c10_ewap_pedestrian_context_2026-12-10.json](../../evidence/c10_ewap_pedestrian_context_2026-12-10.json) · [c10_navwareset_proximity_2026-12-10.json](../../evidence/c10_navwareset_proximity_2026-12-10.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Measured scoped feedback gate: terminal error 0.04038 m ([artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388/artifacts/16768972577)). Scope: LiDAR response conditioned on fixed safer preference; no live language/ethics validation.

@@ -4,6 +4,19 @@
 
 ![C05 Gazebo](robot/rendered.gif)
 
+### Τι υλοποιήθηκε και τι μετρήθηκε — Sentinel
+
+| Στάδιο | Τεκμηρίωση |
+|---|---|
+| Μέθοδος | Δοκιμή του safe-mode state machine και ξεχωριστή προσέγγιση τοίχου με ανάδραση από πραγματικά μηνύματα LiDAR του simulator. |
+| Εκτέλεση και αποτέλεσμα | Η ξεχωριστή δοκιμή LiDAR πέρασε το κριτήριο προσέγγισης· ο αρχικός έλεγχος είχε δηλωμένο συνθετικό κίνδυνο. |
+| Περιορισμοί | Δεν έχει μετρηθεί φυσική καθυστέρηση ακινητοποίησης ή πιστοποίηση. |
+
+**Αρχεία:** [κώδικας εκτέλεσης](../../scripts/research_safety_missions/run_safety.py) · [μετρήσεις](../../robots/EXECUTED_NATIVE_AND_LIDAR_MISSIONS_2026-12-14.json) · [run 49300150589](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300150589) · [SDF](robot/model.sdf) · [assets](assets/) · [code](code/) · [docs](docs/) · [experiments](experiments/) · [results](results/) · [tests](tests/).
+
+**Δεδομένα και αναπαραγωγή:** [c05_recorded_lidar_verified_2026-12-10.json](../../evidence/c05_recorded_lidar_verified_2026-12-10.json) · [c05_two_site_lidar_supervisor_2026-12-10.json](../../evidence/c05_two_site_lidar_supervisor_2026-12-10.json). [Οδηγίες εκτέλεσης του στόλου](../../robots/README.md#run-one-or-more-robots) · [επαλήθευση καταγραφών](../../scripts/rendered_fleet/extract_verified.py). Το GIF είναι πέντε αυθεντικά καρέ από τον έλεγχο κίνησης, όχι βίντεο της χωριστής αλγοριθμικής αποστολής. Η πλήρης επικύρωση παραμένει ανοικτή.
+
+
 Ανεξάρτητη επαλήθευση των 5 πρωτότυπων καρέ, των SHA-256 και των μηνυμάτων MCAP: [έκθεση επαλήθευσης στόλου](../../robots/rendered_verification_49300308130.json). Η καταγραφή δεν πιστοποιεί πλήρη ερευνητική αποστολή ή φυσικό ρομπότ.
 
 Πέντε αυθεντικά καρέ από την κάμερα παρατήρησης. Ο έλεγχος κίνησης έδωσε scan × 27. Το κοινό αρχείο MCAP της ομάδας περιέχει 4096 μηνύματα. Η καταγραφή αφορά προσομοίωση και δεν πιστοποιεί την ερευνητική αποστολή.

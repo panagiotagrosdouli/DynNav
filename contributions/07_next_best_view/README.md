@@ -4,6 +4,19 @@
 
 ![C07 Gazebo](robot/rendered.gif)
 
+### What was implemented and measured — Scout
+
+| Stage | Evidence |
+|---|---|
+| Method | Score candidate views under safe-view constraints and execute the chosen known-map route; compare recorded scan novelty separately. |
+| Execution and result | 2 waypoints; terminal error 0.0609 m. |
+| Limitations | Visibility uses a known-map proxy, not a closed-loop unknown-map exploration result. |
+
+**Files:** [execution code](../../scripts/research_missions/run_missions.py) · [measured report](../../robots/nine_run_49313398996.json) · [run 49313398996](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49313398996) · [SDF](robot/model.sdf) · [assets](assets/) · [code](code/) · [docs](docs/) · [experiments](experiments/) · [tests](tests/).
+
+**Data and reproduction:** [c07_intel_recorded_novelty_2026-12-10.json](../../evidence/c07_intel_recorded_novelty_2026-12-10.json) · [c07_two_site_recorded_novelty_2026-12-10.json](../../evidence/c07_two_site_recorded_novelty_2026-12-10.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Five observed camera frames. Motion commissioning recorded scan × 27, rgb × 16. The shared batch MCAP contains 4096 messages. This simulation checks motion and sensors only.

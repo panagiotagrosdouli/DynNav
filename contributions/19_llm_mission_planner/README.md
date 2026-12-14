@@ -4,6 +4,19 @@
 
 ![C19 Gazebo](robot/rendered.gif)
 
+### What was implemented and measured — Hermes
+
+| Stage | Evidence |
+|---|---|
+| Method | Fit a two-zone linear head using frozen Qwen2.5-0.5B-Instruct features; pass a precomputed decision through the parser and allowlist. |
+| Execution and result | Four authored paraphrases selected intended zones; scoped robot motion error 0.07311 m. |
+| Limitations | No live unconstrained LLM inference or open-world language validation. |
+
+**Files:** [implementation or weights](../../scripts/research_missions/language.py) · [measured report](../../scripts/research_missions/language.json) · [run 49317506900](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317506900) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/) · [tests](tests/).
+
+**Data and reproduction:** [evidence](../../docs/PHASE2_RESULTS.md). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Measured scoped feedback gate: terminal error 0.07311 m ([artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317506900/artifacts/16768258358)). Scope: Offline Qwen frozen features and fitted two-zone head; precomputed decision, not live LLM inference.

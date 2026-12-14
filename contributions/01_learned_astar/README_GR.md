@@ -4,6 +4,19 @@
 
 ![C01 Gazebo](robot/rendered.gif)
 
+### Τι υλοποιήθηκε και τι μετρήθηκε — Atlas
+
+| Στάδιο | Τεκμηρίωση |
+|---|---|
+| Μέθοδος | Βέλτιστος A* με μαθησιακή επίλυση ισοβαθμιών: εκπαίδευση MLP στο LILocBench, διατήρηση του παραδεκτού πρωτεύοντος κριτηρίου και έλεγχος κόστους με Dijkstra. |
+| Εκτέλεση και αποτέλεσμα | 8/8 σημεία, σφάλμα 0,0574 m, κόστος 8, 12 επεκτάσεις, ένα batch 76 κελιών και 23 αναζητήσεις. Ο neural A* ήταν βραδύτερος του ALT και στους δύο χάρτες. |
+| Περιορισμοί | Δεν τεκμηριώνεται πλεονέκτημα χρόνου ή φυσική πλοήγηση. |
+
+**Αρχεία:** [κώδικας εκτέλεσης](../../scripts/research_missions/atlas_checkpoint.py) · [μετρήσεις](../../robots/atlas_run_49312365680.json) · [run 49312365680](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49312365680) · [SDF](robot/model.sdf) · [assets](assets/) · [code](code/) · [dataset](dataset/) · [docs](docs/) · [experiments](experiments/) · [models](models/) · [results](results/) · [tests](tests/).
+
+**Δεδομένα και αναπαραγωγή:** [atlas.json](../../experiments/recorded_pilots/atlas.json) · [c01_c04_offline_intel_trials_2026-12-11.json](../../evidence/c01_c04_offline_intel_trials_2026-12-11.json) · [c01_c04_offline_mit_trials_2026-12-11.json](../../evidence/c01_c04_offline_mit_trials_2026-12-11.json). [Οδηγίες εκτέλεσης του στόλου](../../robots/README.md#run-one-or-more-robots) · [επαλήθευση καταγραφών](../../scripts/rendered_fleet/extract_verified.py). Το GIF είναι πέντε αυθεντικά καρέ από τον έλεγχο κίνησης, όχι βίντεο της χωριστής αλγοριθμικής αποστολής. Η πλήρης επικύρωση παραμένει ανοικτή.
+
+
 Ανεξάρτητη επαλήθευση των 5 πρωτότυπων καρέ, των SHA-256 και των μηνυμάτων MCAP: [έκθεση επαλήθευσης στόλου](../../robots/rendered_verification_49300308130.json). Η καταγραφή δεν πιστοποιεί πλήρη ερευνητική αποστολή ή φυσικό ρομπότ.
 
 Πέντε αυθεντικά καρέ από την κάμερα παρατήρησης. Ο έλεγχος κίνησης έδωσε scan × 28. Το κοινό αρχείο MCAP της ομάδας περιέχει 4015 μηνύματα. Η καταγραφή αφορά προσομοίωση και δεν πιστοποιεί την ερευνητική αποστολή.

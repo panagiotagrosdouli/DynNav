@@ -79,6 +79,12 @@
         "frames": 5,
         "status": "VERIFIED",
         "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/01_learned_astar/README.md",
+        "greek": "contributions/01_learned_astar/README_GR.md",
+        "preview": "contributions/01_learned_astar/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -131,6 +137,12 @@
         "frames": 5,
         "status": "VERIFIED",
         "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/02_uncertainty_calibration/README.md",
+        "greek": "contributions/02_uncertainty_calibration/README_GR.md",
+        "preview": "contributions/02_uncertainty_calibration/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -192,6 +204,12 @@
         "frames": 5,
         "status": "VERIFIED",
         "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/03_belief_risk_planning/README.md",
+        "greek": "contributions/03_belief_risk_planning/README_GR.md",
+        "preview": "contributions/03_belief_risk_planning/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -258,6 +276,12 @@
         "frames": 5,
         "status": "VERIFIED",
         "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/04_irreversibility_returnability/README.md",
+        "greek": "contributions/04_irreversibility_returnability/README_GR.md",
+        "preview": "contributions/04_irreversibility_returnability/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -322,6 +346,12 @@
         "frames": 5,
         "status": "VERIFIED",
         "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/05_safe_mode_navigation/README.md",
+        "greek": "contributions/05_safe_mode_navigation/README_GR.md",
+        "preview": "contributions/05_safe_mode_navigation/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -370,6 +400,12 @@
         "frames": 5,
         "status": "VERIFIED",
         "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/06_energy_connectivity/README.md",
+        "greek": "contributions/06_energy_connectivity/README_GR.md",
+        "preview": "contributions/06_energy_connectivity/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -429,6 +465,12 @@
         "frames": 5,
         "status": "VERIFIED",
         "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/07_next_best_view/README.md",
+        "greek": "contributions/07_next_best_view/README_GR.md",
+        "preview": "contributions/07_next_best_view/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -479,6 +521,12 @@
         "frames": 5,
         "status": "VERIFIED",
         "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/08_security_ids/README.md",
+        "greek": "contributions/08_security_ids/README_GR.md",
+        "preview": "contributions/08_security_ids/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -528,6 +576,12 @@
         "frames": 5,
         "status": "VERIFIED",
         "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/09_multi_robot/README.md",
+        "greek": "contributions/09_multi_robot/README_GR.md",
+        "preview": "contributions/09_multi_robot/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -586,6 +640,12 @@
         "modulated": 55,
         "scope": "LiDAR response conditioned on fixed safer preference; no live language/ethics validation",
         "source_revision": "1e280812fb575c4eafb341993a9e3a840f35d20c"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/10_human_language_ethics/README.md",
+        "greek": "contributions/10_human_language_ethics/README_GR.md",
+        "preview": "contributions/10_human_language_ethics/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -648,6 +708,12 @@
         "modulated": 36,
         "scope": "Frozen CLIP marker visibility feedback; not general VLM navigation",
         "source_revision": "1e280812fb575c4eafb341993a9e3a840f35d20c"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/11_vlm_navigation_agent/README.md",
+        "greek": "contributions/11_vlm_navigation_agent/README_GR.md",
+        "preview": "contributions/11_vlm_navigation_agent/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -704,6 +770,12 @@
         "modulated": 62,
         "scope": "Learned diffusion-noise proxy; not validated occupancy forecasting",
         "source_revision": "1e280812fb575c4eafb341993a9e3a840f35d20c"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/12_diffusion_occupancy/README.md",
+        "greek": "contributions/12_diffusion_occupancy/README_GR.md",
+        "preview": "contributions/12_diffusion_occupancy/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -751,6 +823,12 @@
         "frames": 5,
         "status": "VERIFIED",
         "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/13_latent_world_model/README.md",
+        "greek": "contributions/13_latent_world_model/README_GR.md",
+        "preview": "contributions/13_latent_world_model/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -800,6 +878,12 @@
         "frames": 5,
         "status": "VERIFIED",
         "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/14_causal_risk_attribution/README.md",
+        "greek": "contributions/14_causal_risk_attribution/README_GR.md",
+        "preview": "contributions/14_causal_risk_attribution/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -855,6 +939,12 @@
         "modulated": 33,
         "scope": "Frame-difference event proxy; not physical event-camera validation",
         "source_revision": "1e280812fb575c4eafb341993a9e3a840f35d20c"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/15_neuromorphic_sensing/README.md",
+        "greek": "contributions/15_neuromorphic_sensing/README_GR.md",
+        "preview": "contributions/15_neuromorphic_sensing/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -903,6 +993,12 @@
         "frames": 5,
         "status": "VERIFIED",
         "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/16_federated_nav_learning/README.md",
+        "greek": "contributions/16_federated_nav_learning/README_GR.md",
+        "preview": "contributions/16_federated_nav_learning/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -950,6 +1046,12 @@
         "frames": 5,
         "status": "VERIFIED",
         "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/17_topological_semantic_maps/README.md",
+        "greek": "contributions/17_topological_semantic_maps/README_GR.md",
+        "preview": "contributions/17_topological_semantic_maps/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -999,6 +1101,12 @@
         "frames": 5,
         "status": "VERIFIED",
         "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/18_formal_safety_shields/README.md",
+        "greek": "contributions/18_formal_safety_shields/README_GR.md",
+        "preview": "contributions/18_formal_safety_shields/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -1050,6 +1158,12 @@
         "modulated": null,
         "scope": "Offline Qwen frozen features and fitted two-zone head; precomputed decision, not live LLM inference",
         "source_revision": "1e280812fb575c4eafb341993a9e3a840f35d20c"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/19_llm_mission_planner/README.md",
+        "greek": "contributions/19_llm_mission_planner/README_GR.md",
+        "preview": "contributions/19_llm_mission_planner/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -1108,6 +1222,12 @@
         "modulated": 44,
         "scope": "CLIP marker feedback; not navigation failure classification or explanation",
         "source_revision": "1e280812fb575c4eafb341993a9e3a840f35d20c"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/20_multimodal_failure_explainer/README.md",
+        "greek": "contributions/20_multimodal_failure_explainer/README_GR.md",
+        "preview": "contributions/20_multimodal_failure_explainer/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -1151,6 +1271,12 @@
         "frames": 5,
         "status": "VERIFIED",
         "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/21_ppo_navigation_agent/README.md",
+        "greek": "contributions/21_ppo_navigation_agent/README_GR.md",
+        "preview": "contributions/21_ppo_navigation_agent/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -1199,6 +1325,12 @@
         "frames": 5,
         "status": "VERIFIED",
         "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/22_curriculum_rl/README.md",
+        "greek": "contributions/22_curriculum_rl/README_GR.md",
+        "preview": "contributions/22_curriculum_rl/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -1261,6 +1393,12 @@
         "modulated": 56,
         "scope": "Gaussian point coverage feedback; not full Gaussian splatting reconstruction",
         "source_revision": "1e280812fb575c4eafb341993a9e3a840f35d20c"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/23_gaussian_splatting_mapper/README.md",
+        "greek": "contributions/23_gaussian_splatting_mapper/README_GR.md",
+        "preview": "contributions/23_gaussian_splatting_mapper/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -1317,6 +1455,12 @@
         "modulated": 34,
         "scope": "Neural-field disagreement feedback; not full NeRF reconstruction",
         "source_revision": "1e280812fb575c4eafb341993a9e3a840f35d20c"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/24_nerf_uncertainty/README.md",
+        "greek": "contributions/24_nerf_uncertainty/README_GR.md",
+        "preview": "contributions/24_nerf_uncertainty/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -1362,6 +1506,12 @@
         "frames": 5,
         "status": "VERIFIED",
         "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/25_adversarial_attack_simulator/README.md",
+        "greek": "contributions/25_adversarial_attack_simulator/README_GR.md",
+        "preview": "contributions/25_adversarial_attack_simulator/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     },
     {
@@ -1405,6 +1555,12 @@
         "frames": 5,
         "status": "VERIFIED",
         "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "portfolio_documentation": {
+        "english": "contributions/26_swarm_consensus/README.md",
+        "greek": "contributions/26_swarm_consensus/README_GR.md",
+        "preview": "contributions/26_swarm_consensus/robot/rendered.gif",
+        "scope": "Contribution-specific method, measured result, limitations and source/reproduction links; existing original motion commissioning footage, not separate mission video"
       }
     }
   ],

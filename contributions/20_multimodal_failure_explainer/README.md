@@ -4,6 +4,19 @@
 
 ![C20 Gazebo](robot/rendered.gif)
 
+### What was implemented and measured — Clarity
+
+| Stage | Evidence |
+|---|---|
+| Method | Fit a frozen CLIP/telemetry marker classifier; separate navigation-failure capture workflow records synchronized camera, LiDAR and motion with grouped splits. |
+| Execution and result | 15/16 held-out marker appearances correct; Brier 0.0664; scoped motion error 0.04288 m. Separate failure workflow not yet verified. |
+| Limitations | Marker appearance is not a causal explanation; independent review and completed failure-run evaluation remain open. |
+
+**Files:** [implementation or weights](../../scripts/rendered_fleet/failure_capture.py) · [measured report](../../scripts/rendered_fleet/visual_probe.json) · [run 49317507388](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/).
+
+**Data and reproduction:** [clarity.json](../../experiments/recorded_pilots/clarity.json) · [c20_c22_real_dingo_training_2026-12-14.json](../../evidence/c20_c22_real_dingo_training_2026-12-14.json) · [c20_uci_recorded_failure_2026-12-14.json](../../evidence/c20_uci_recorded_failure_2026-12-14.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Measured scoped feedback gate: terminal error 0.04288 m ([artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388/artifacts/16768588170)). Scope: CLIP marker feedback; not navigation failure classification or explanation.

@@ -4,6 +4,19 @@
 
 ![C11 Gazebo](robot/rendered.gif)
 
+### Τι υλοποιήθηκε και τι μετρήθηκε — Iris
+
+| Στάδιο | Τεκμηρίωση |
+|---|---|
+| Μέθοδος | Εκπαίδευση logistic head σε παγωμένα χαρακτηριστικά CLIP εικόνας/κειμένου και γωνία/ταχύτητα· ανάδραση οπτικού marker. |
+| Εκτέλεση και αποτέλεσμα | 16/16 εμφανίσεις marker στο test set, σφάλμα κίνησης 0,04390 m. |
+| Περιορισμοί | Τα συσχετισμένα καρέ δεν αποδεικνύουν γενίκευση ή ελεύθερη οπτική πλοήγηση. |
+
+**Αρχεία:** [κώδικας εκτέλεσης](../../scripts/rendered_fleet/visual_probe.py) · [μετρήσεις](../../scripts/rendered_fleet/visual_probe.json) · [run 49317507388](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/) · [results](results/) · [tests](tests/).
+
+**Δεδομένα και αναπαραγωγή:** [c11_r2r_annotation_context_2026-12-10.json](../../evidence/c11_r2r_annotation_context_2026-12-10.json) · [c11_touchdown_text_baseline_2026-12-10.json](../../evidence/c11_touchdown_text_baseline_2026-12-10.json). [Οδηγίες εκτέλεσης του στόλου](../../robots/README.md#run-one-or-more-robots) · [επαλήθευση καταγραφών](../../scripts/rendered_fleet/extract_verified.py). Το GIF είναι πέντε αυθεντικά καρέ από τον έλεγχο κίνησης, όχι βίντεο της χωριστής αλγοριθμικής αποστολής. Η πλήρης επικύρωση παραμένει ανοικτή.
+
+
 Ανεξάρτητη επαλήθευση των 5 πρωτότυπων καρέ, των SHA-256 και των μηνυμάτων MCAP: [έκθεση επαλήθευσης στόλου](../../robots/rendered_verification_49300308130.json). Η καταγραφή δεν πιστοποιεί πλήρη ερευνητική αποστολή ή φυσικό ρομπότ.
 
 Μετρημένη δοκιμή περιορισμένου σκοπού: τελικό σφάλμα 0.04390 m ([εκτέλεση](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388/artifacts/16768588170)). Δεν αποτελεί πλήρη επιστημονική επικύρωση.

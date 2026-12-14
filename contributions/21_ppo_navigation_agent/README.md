@@ -4,6 +4,19 @@
 
 ![C21 Gazebo](robot/rendered.gif)
 
+### What was implemented and measured — Pioneer
+
+| Stage | Evidence |
+|---|---|
+| Method | Train PPO on actual simulator transitions using wheel observations, bounded commands, nine 16-step updates and deterministic evaluation. |
+| Execution and result | 144 on-policy transitions; 0/3 evaluation episodes within 8 cm; mean terminal error 0.306 m. |
+| Limitations | Failed policy evaluation; no established improvement or deployment. |
+
+**Files:** [implementation or weights](../../robots/ppo/C21.npz) · [measured report](../../robots/ppo/training.json) · [run 49315460241](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49315460241) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/) · [tests](tests/).
+
+**Data and reproduction:** [evidence](../../docs/PHASE2_RESULTS.md). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 4000 messages. This simulation checks motion and sensors only.
