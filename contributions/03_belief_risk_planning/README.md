@@ -1,5 +1,12 @@
 # Belief-Space and Risk-Aware Planning
 
+## 2026-12-14 — Shared-cell minimax regret and C02-compatible gate
+
+[Exact shared-cell regret](docs/SHARED_CELL_REGRET_2026-12-14.md) derives a finite-library decision theorem for simple grid routes sharing static scores in a full [0,1] box. 900 pair/alpha comparisons (72,900 ternary assignments) and three additional controls executed in connected JS; geometry-only replay on 12 archived query groups and four illustrative parameters tightens the optimal regret bound in 21/48 conditions and improves actual model regret over the independent-box choice in 10/48. No improvement at alpha=.90 or .95 in this stress test. No new raw replay, calibration, physical safety or ROS evidence.
+
+[Fractional CVaR and interval minimax regret](docs/INTERVAL_CVAR_REGRET_2026-12-14.md) is a separate optional Python decision module with a C02-compatible uncertainty packet; 11 local software tests retained. Candidate selection and HOLD are not actuation commands. [Conditional missingness](docs/CONDITIONAL_MISSINGNESS_2026-12-14.md) quantifies sensitivity to unobserved visits. All analyses retain their assumptions and negative outcomes.
+
+
 ## 2026-12-14 — General CVaR raw-source replay
 
 [Replay of complete pinned LiDAR mirror files](docs/GENERAL_CVAR_LIDAR_REPLAY_2026-12-14.md) reconstructs both historical maps and reruns the generalized planner on all 80 attempted baseline queries plus 48 exploratory parameter cases. Same sites and queries, point intervals, no independent safety calibration or ROS execution.
