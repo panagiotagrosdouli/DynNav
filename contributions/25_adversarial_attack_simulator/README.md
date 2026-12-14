@@ -1,10 +1,36 @@
 # Contribution 25 — Adversarial Attack Simulator and Impact Evaluation
 
+## Recorded Gazebo motion · C25
+
+![C25 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 2820 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16760042933)
+
 ## New executed authentic-data experiments — 2026-12-14
 
 Published NAVBOT25 CSV verified by publisher MD5; 192,213 valid real flow records. Recall 48.79%, FPR 10.21%; identical aggregate outcomes for tested scores. Offline defensive labels, no live traffic or physical mitigation.
 
 [Evidence 1](../../evidence/c08_c25_real_navbot25_2026-12-14.json) · [C01–C26 evidence inventory](../../docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
+## Resilient — dedicated C25 research robot
+
+![Resilient robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Evaluate defensive fault recovery. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c25/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Resilient trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.468 m, 101 world pose samples, 101 wheel odometry messages and 108 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16754710237)
+
 
 
 [Ελληνικά](README_GR.md)
@@ -256,3 +282,7 @@ This would integrate C25 with C08, C14, C18, and C20.
 Contribution 25 establishes the adversarial robustness-testing layer of DynNav.
 
 The upgraded version makes the module stronger by measuring attack detection, attack severity, navigation impact, and mitigation response.
+
+[C25 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c25)
+
+[Experimental results and limitations](../../docs/PHASE2_RESULTS.md)

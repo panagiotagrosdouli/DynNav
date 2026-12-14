@@ -37,7 +37,7 @@ def main():
         msg.context_id = context
         msg.risk_sequence, msg.return_sequence = i, j
         msg.risk_valid = msg.return_valid = True
-        msg.risk_proxy, msg.return_cost, msg.unreachable_cost = 0.1, cost, 100.0
+        msg.risk_proxy, msg.return_cost, msg.unreachable_cost = 0.1, float(cost), 100.0
         start = len(rows)
         pub.publish(msg)
         return wait(lambda: next((r for r in rows[start:]

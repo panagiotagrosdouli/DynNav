@@ -1,5 +1,33 @@
 # Energy and Connectivity-Aware Planning
 
+## Recorded Gazebo motion · C06
+
+![C06 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 4096 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757482660)
+
+## Relay — dedicated C06 research robot
+
+![Relay robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Balance energy and link availability. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c06/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Relay trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.685 m, 101 world pose samples, 101 wheel odometry messages and 107 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753839005)
+
+
+
 ## Latest authentic-data audit — 2026-12-10
 
 Processed ten pinned original BLE and WiFi CSV files from four dates. Eight leave-one-date-out folds, separate radio models, anchor median vs 1 m spatial cell median, test MAE/RMSE and observed weak-signal classifications per trajectory. Includes exclusions and exact source Git blob identities. Retrospective within-site evaluation, no packet transmission denominator, electrical measurements, planner execution or physical intervention. Source data terms and standalone CLI/CI pending. [PR #314](https://github.com/panagiotagrosdouli/DynNav/pull/314)
@@ -221,3 +249,7 @@ When using this module academically, report the exact commit, route definitions,
 [Greek summary](REAL_MIR100_RSSI_PROTOCOL_GR.md) · [Full protocol](REAL_MIR100_RSSI_PROTOCOL.md) · [Retained actual results](../../evidence/c06_mir100_rssi_holdout_2026-12-10.json).
 
 Four original MiR100 CSV recordings were retrieved and evaluated without generated measurements. Fit on June 26, 2024 and evaluate on July 5, 2024, in the same laboratory. 12,246 source packets, 11,820 accepted (7,333 fit, 4,487 held out); 426 WiFi values outside [-150, 0] dBm excluded and counted without sign correction. BLE MAE: 4.962 baseline, 4.425 spatial; WiFi MAE: 6.505 baseline, 5.595 spatial (dB). This is an exploratory cross-day prediction comparison, not measured link availability, physical route selection or an energy-aware mission. Original raw-file license not established; raw recordings are not redistributed. The independent Python rerun is pending CI. The measured electrical-energy track remains blocked on source acquisition.
+
+[C06 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c06)
+
+[Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)

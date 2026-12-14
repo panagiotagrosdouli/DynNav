@@ -37,7 +37,7 @@ jobs:
           source /opt/ros/jazzy/setup.bash
           source install/setup.bash
           mkdir -p results/c04_c05_typed_pair
-          git rev-parse HEAD > results/c04_c05_typed_pair/git_sha.txt
+          git -c safe.directory="$PWD" rev-parse HEAD > results/c04_c05_typed_pair/git_sha.txt
           ros2 interface show dynnav_research_interfaces/msg/RiskReturnPair > results/c04_c05_typed_pair/interface.txt
           python3 contributions/05_safe_mode_navigation/experiments/ros2_paired_diagnostics.py --context-id typed-smoke --max-age 5 > results/c04_c05_typed_pair/node.log 2>&1 &
           pid=$!

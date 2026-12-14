@@ -135,6 +135,11 @@ def test_quotient_never_merges_distinct_future_event_semantics() -> None:
             CommitmentClosure(((1, 0), (2, 0)), (2, 0), 0.7),
         )
     )
+    with pytest.raises(ValueError, match="must use one probability"):
+        model.validate(grid)
+    model = CommitmentHazardModel(
+        (*model.closures[:2], CommitmentClosure(((1, 0), (2, 0)), (3, 0), 0.7))
+    )
     model.validate(grid)
     quotient = build_hazard_event_quotient(model)
     assert quotient.event_count == 3

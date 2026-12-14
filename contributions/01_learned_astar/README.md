@@ -1,5 +1,57 @@
 # DynNav C01 — Learned Heuristics for Optimal A* Search
 
+## Recorded Gazebo motion · C01
+
+![C01 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759591702)
+
+[Neural ERGO reached 8/8 waypoints with 0.0574 m final error](../../robots/atlas_run_49312365680.json) · [Run 49312365680](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49312365680)
+
+### Executed native research mission in Gazebo — 2026-12-14
+
+![Observed Gazebo mission](robot/native_mission_wheel_imu.svg)
+
+**PASS** — 8/8 waypoints; independent final position error 0.061 m with unchanged 0.250 m gate. Wheel/IMU feedback and revised tracker; prior failure retained.
+
+[Observed evidence](robot/native_mission_wheel_imu.json) · [ROS 2/Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299735764)
+
+
+### Actual Gazebo Harmonic rendering and ROS bag — 2026-12-14
+
+![Atlas actual Gazebo overhead camera frame](robot/gazebo_scene.png)
+
+**PASS — rendered sensor commissioning.** Sensor counts during the motion check: scan: 27. MCAP bag: 2739 messages for the batch. The PNG is from an independent simulator observer camera, with SHA-256 verified on decoded bytes. Not a physical robot photograph or validation of the full autonomous mission.
+
+[Image and sensor provenance](robot/gazebo_rendered_evidence.json) · [ROS bag and full artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16759785742)
+
+
+## Atlas — dedicated C01 research robot
+
+![Atlas robot design and intended function](robot/overview.svg)
+
+**Intended mission:** A* route selection in a maze. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c01/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Atlas trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.470 m, 101 world pose samples, 101 wheel odometry messages and 107 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753839005)
+
+![Native planned route and observed Gazebo trajectory](robot/native_mission_observed.svg)
+
+**Native mission: FAIL.** Wheel-odometry waypoints 8/8; independent final error 0.267 m (0.250 m acceptance threshold). [Observed evidence](robot/native_mission_observed.json).
+
+
+
 **Author:** Panagiota Grosdouli  
 **Research programme:** DynNav — Integrated Research Framework for Autonomous, Adaptive, Risk-Aware and Recoverability-Aware Robotics  
 **Living research dossier · Evidence snapshot: 13 December 2026**
@@ -667,3 +719,15 @@ Recorded update: MIT ALT-8 now fully certified, objective 4,519, at 2,132,954 ne
 Original versus combined off-path bound policy, same revalidated warm mask and budgets within each site, k=8. Final outcomes: MIT third floor: original certified [4519,4519] at 2683753 expansions, combined certified [4519,4519] at 1539240 expansions; Orebro: original certified [4772,4772] at 8479317 expansions, combined certified [4772,4772] at 6651532 expansions. 960 BFS-validated method/task checks on reused recorded test queries. [Protocol](docs/RECORDED_BOUND_ABLATION_2026-12-13.md), [replay](experiments/eval_recorded_bound_ablation.mjs), [results](results/recorded_bound_ablation_2026-12-13.json). Bound policy includes query ordering. No native time/RSS, new independent site, physical or green CI claim.
 
 Complete certification: all four fixed-pool problems now certified. Controlled k=8 original/combined expansions: MIT 2,683,753/1,539,240; Örebro 8,479,317/6,651,532. Identical exact winners under both bound policies; combined expansion reductions 42.65% and 21.56%. Aggregate reduction 26.63%. No elapsed time claim.
+
+## Historical audit snapshot, 2026-12-10
+
+Compare neural cost-to-go with Manhattan A* and Dijkstra.
+
+Verified offline: 36 generated-query method rows on the official real LILocBench map; checkpoint loaded; no learned efficiency advantage. Recorded Dingo ROS replay is separate.
+
+Train on independently sourced real maps; evaluate disjoint sites, cost optimality, expansions and latency.
+
+[C01 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c01)
+
+[Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)

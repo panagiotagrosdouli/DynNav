@@ -1,5 +1,33 @@
 # Contribution 09 — Multi-Robot Coordination under Uncertainty
 
+## Recorded Gazebo motion · C09
+
+![C09 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4147 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757622792)
+
+## Convoy — dedicated C09 research robot
+
+![Convoy robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Coordinate with a second mobile robot. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c09/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Convoy trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.554 m, 101 world pose samples, 101 wheel odometry messages and 107 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753534888)
+
+
+
 ## Latest authentic-data audit — 2026-12-10
 
 Ten complete pinned MR.CLAM pose and odometry files. Compares persistence, constant twist and recent pose velocity for all ten pairs at horizons 1/2/3 s. Causal initial observations, nearest target pose alignment, common eligible timestamps and descriptive center-distance thresholds 0.5/0.75/1 m. Per-pair and pooled metrics, optional replay trace and source blob verification. Oracle initial groundtruth, correlated observations, one session; no actual collision labels, coordination intervention, on-robot controller, or independent CLI/CI. Data terms pending. [PR #316](https://github.com/panagiotagrosdouli/DynNav/pull/316)
@@ -228,3 +256,7 @@ This would turn C09 from a coordination evaluator into a decentralized multi-rob
 Contribution 09 establishes the multi-robot coordination layer of DynNav.
 
 The upgraded version makes coordination measurable by checking whether a team plan is conflict-free, risk-budget-feasible, and belief-consistent.
+
+[C09 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c09)
+
+[Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)

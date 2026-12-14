@@ -27,7 +27,7 @@ jobs:
         run: |
           python contributions/15_neuromorphic_sensing/experiments/eval_native_events.py \
             /tmp/c15-sample.zip --expected-blob 40b04bc489f653000abfcd49145ef27bb8f953e2 \
-            --out results/c15_native/report.json
+            --floor-submicroseconds --out results/c15_native/report.json
       - uses: actions/upload-artifact@v4
         with:
           name: c15-native-event-audit

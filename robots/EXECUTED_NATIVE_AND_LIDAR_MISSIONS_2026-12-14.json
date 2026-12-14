@@ -1,0 +1,333 @@
+{
+  "scope": "Six actual dedicated Gazebo robot contribution algorithm missions; fixed independent gate, not physical validation",
+  "robots": [
+    {
+      "directory": "contributions/01_learned_astar",
+      "name": "Atlas",
+      "run": 49299735764,
+      "job": 151688552411,
+      "kind": "planner",
+      "source_revision": "ae051c927884eea7a41f0434f49fd0d89b913a6c",
+      "feedback": "wheel_imu",
+      "artifact": {
+        "id": 16757706878,
+        "name": "dynnav-original-planner-missions",
+        "digest": "sha256:fdc7fcf58372c386058cf293ed7bc1c0534d60d13a98b51027aa384d5f493fa7"
+      },
+      "report": {
+        "id": "C01",
+        "valid": true,
+        "waypoints_reached": 8,
+        "waypoints_required": 8,
+        "world_final_error_m": 0.06107564934624607,
+        "outbound_world_error_m": null,
+        "world_pose_samples": 874,
+        "planner_details": {
+          "method": "original ERGO exact A* with no neural checkpoint",
+          "expansions": 12,
+          "neural_calls": 0
+        },
+        "waypoint_checks": [
+          {
+            "index": 1,
+            "world_error_m": 0.060327650708398704
+          },
+          {
+            "index": 2,
+            "world_error_m": 0.06075111447932336
+          },
+          {
+            "index": 3,
+            "world_error_m": 0.0653198953994419
+          },
+          {
+            "index": 4,
+            "world_error_m": 0.06986816848531047
+          },
+          {
+            "index": 5,
+            "world_error_m": 0.07526199687715283
+          },
+          {
+            "index": 6,
+            "world_error_m": 0.0767794669587308
+          },
+          {
+            "index": 7,
+            "world_error_m": 0.05198598648135032
+          },
+          {
+            "index": 8,
+            "world_error_m": 0.061370851491943545
+          }
+        ]
+      }
+    },
+    {
+      "directory": "contributions/03_belief_risk_planning",
+      "name": "Aegis",
+      "run": 49299735764,
+      "job": 151688552411,
+      "kind": "planner",
+      "source_revision": "ae051c927884eea7a41f0434f49fd0d89b913a6c",
+      "feedback": "wheel_imu",
+      "artifact": {
+        "id": 16757706878,
+        "name": "dynnav-original-planner-missions",
+        "digest": "sha256:fdc7fcf58372c386058cf293ed7bc1c0534d60d13a98b51027aa384d5f493fa7"
+      },
+      "report": {
+        "id": "C03",
+        "valid": true,
+        "waypoints_reached": 7,
+        "waypoints_required": 7,
+        "world_final_error_m": 0.07645911522651988,
+        "outbound_world_error_m": null,
+        "world_pose_samples": 874,
+        "planner_details": {
+          "method": "original belief-space A* with declared synthetic additive covariance",
+          "cost": 8.4,
+          "expansions": 21,
+          "final_uncertainty": 0.16
+        },
+        "waypoint_checks": [
+          {
+            "index": 1,
+            "world_error_m": 0.06014957054073843
+          },
+          {
+            "index": 2,
+            "world_error_m": 0.060569516361622874
+          },
+          {
+            "index": 3,
+            "world_error_m": 0.06511347125514569
+          },
+          {
+            "index": 4,
+            "world_error_m": 0.0667880842864451
+          },
+          {
+            "index": 5,
+            "world_error_m": 0.07792892834922088
+          },
+          {
+            "index": 6,
+            "world_error_m": 0.05092471330459576
+          },
+          {
+            "index": 7,
+            "world_error_m": 0.07961386639434366
+          }
+        ]
+      }
+    },
+    {
+      "directory": "contributions/04_irreversibility_returnability",
+      "name": "Odysseus",
+      "run": 49299735764,
+      "job": 151688552411,
+      "kind": "planner",
+      "source_revision": "ae051c927884eea7a41f0434f49fd0d89b913a6c",
+      "feedback": "wheel_imu",
+      "artifact": {
+        "id": 16757706878,
+        "name": "dynnav-original-planner-missions",
+        "digest": "sha256:fdc7fcf58372c386058cf293ed7bc1c0534d60d13a98b51027aa384d5f493fa7"
+      },
+      "report": {
+        "id": "C04",
+        "valid": true,
+        "waypoints_reached": 10,
+        "waypoints_required": 10,
+        "world_final_error_m": 0.05347870669605679,
+        "outbound_world_error_m": 0.07744497268083948,
+        "world_pose_samples": 874,
+        "planner_details": {
+          "method": "original hard-capped returnability map and soft I/R A*",
+          "outward_cost": 6.249999999895833,
+          "return_cost": 5.833333333263889,
+          "return_map_cost": 5,
+          "max_I": 0
+        },
+        "waypoint_checks": [
+          {
+            "index": 1,
+            "world_error_m": 0.06004314660414638
+          },
+          {
+            "index": 2,
+            "world_error_m": 0.06326754881211369
+          },
+          {
+            "index": 3,
+            "world_error_m": 0.06480043562306044
+          },
+          {
+            "index": 4,
+            "world_error_m": 0.06643281997580253
+          },
+          {
+            "index": 5,
+            "world_error_m": 0.07744497268083948
+          },
+          {
+            "index": 6,
+            "world_error_m": 0.0469020674746649
+          },
+          {
+            "index": 7,
+            "world_error_m": 0.05257959513720541
+          },
+          {
+            "index": 8,
+            "world_error_m": 0.049047328353977154
+          },
+          {
+            "index": 9,
+            "world_error_m": 0.058576464048347335
+          },
+          {
+            "index": 10,
+            "world_error_m": 0.05376772745795218
+          }
+        ]
+      }
+    },
+    {
+      "directory": "contributions/07_next_best_view",
+      "name": "Scout",
+      "run": 49299735764,
+      "job": 151688552411,
+      "kind": "planner",
+      "source_revision": "ae051c927884eea7a41f0434f49fd0d89b913a6c",
+      "feedback": "wheel_imu",
+      "artifact": {
+        "id": 16757706878,
+        "name": "dynnav-original-planner-missions",
+        "digest": "sha256:fdc7fcf58372c386058cf293ed7bc1c0534d60d13a98b51027aa384d5f493fa7"
+      },
+      "report": {
+        "id": "C07",
+        "valid": true,
+        "waypoints_reached": 2,
+        "waypoints_required": 2,
+        "world_final_error_m": 0.061049505969305556,
+        "outbound_world_error_m": null,
+        "world_pose_samples": 873,
+        "planner_details": {
+          "method": "original safe NBV scoring; known-map view proxy, not measured information gain",
+          "chosen": "west",
+          "scores": [
+            {
+              "name": "north",
+              "information_gain": 24,
+              "travel_cost": 3,
+              "path_risk": 0.1,
+              "returnability": 0.25,
+              "connectivity": 1,
+              "classic_score": 8,
+              "safe_score": 11.363636363636363,
+              "selected_by_classic": false,
+              "selected_by_safe": false
+            },
+            {
+              "name": "east",
+              "information_gain": 21,
+              "travel_cost": 5,
+              "path_risk": 0.25,
+              "returnability": 0.16666666666666666,
+              "connectivity": 1,
+              "classic_score": 4.2,
+              "safe_score": 4.9,
+              "selected_by_classic": false,
+              "selected_by_safe": false
+            },
+            {
+              "name": "west",
+              "information_gain": 19,
+              "travel_cost": 2,
+              "path_risk": 0.25,
+              "returnability": 0.3333333333333333,
+              "connectivity": 1,
+              "classic_score": 9.5,
+              "safe_score": 12.666666666666666,
+              "selected_by_classic": true,
+              "selected_by_safe": true
+            }
+          ]
+        },
+        "waypoint_checks": [
+          {
+            "index": 1,
+            "world_error_m": 0.06667842294527285
+          },
+          {
+            "index": 2,
+            "world_error_m": 0.06423556630496312
+          }
+        ]
+      }
+    },
+    {
+      "directory": "contributions/05_safe_mode_navigation",
+      "name": "Sentinel",
+      "run": 49300150589,
+      "job": 151690016570,
+      "kind": "safety",
+      "source_revision": "bcd62c6e5b5d0151ded5881767703cf6f9f5f35a",
+      "feedback": "rendered_lidar",
+      "artifact": {
+        "id": 16759771206,
+        "name": "dynnav-lidar-safety-missions",
+        "digest": "sha256:1345f9d2301736705cc7dd4213e211249bb645e1c1856ae9e3d43ea26fa2facc"
+      },
+      "report": {
+        "id": "C05",
+        "valid": true,
+        "scan_messages": 167,
+        "commands": 166,
+        "world_pose_samples": 639,
+        "displacement_m": 1.6328304789881882,
+        "minimum_conservative_body_clearance_m": 0.3171695172732935,
+        "states": [
+          "EMERGENCY_STOP",
+          "NORMAL",
+          "SAFE_MODE"
+        ],
+        "emergency_stop_speed_m_s": 3.0647956015126867e-11,
+        "final_command_m_s": 0,
+        "cbf_corrections": 0,
+        "physical_robot_trials": 0
+      }
+    },
+    {
+      "directory": "contributions/18_formal_safety_shields",
+      "name": "Shield",
+      "run": 49300150589,
+      "job": 151690016570,
+      "kind": "safety",
+      "source_revision": "bcd62c6e5b5d0151ded5881767703cf6f9f5f35a",
+      "feedback": "rendered_lidar",
+      "artifact": {
+        "id": 16759771206,
+        "name": "dynnav-lidar-safety-missions",
+        "digest": "sha256:1345f9d2301736705cc7dd4213e211249bb645e1c1856ae9e3d43ea26fa2facc"
+      },
+      "report": {
+        "id": "C18",
+        "valid": true,
+        "scan_messages": 167,
+        "commands": 166,
+        "world_pose_samples": 639,
+        "displacement_m": 1.0989921690357702,
+        "minimum_conservative_body_clearance_m": 0.2710078309642116,
+        "states": [],
+        "emergency_stop_speed_m_s": null,
+        "final_command_m_s": 0,
+        "cbf_corrections": 146,
+        "physical_robot_trials": 0
+      }
+    }
+  ]
+}

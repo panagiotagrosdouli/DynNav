@@ -1,5 +1,51 @@
 # Πλοήγηση σε Λειτουργία Αυξημένης Ασφάλειας
 
+## Καταγεγραμμένη κίνηση στο Gazebo · C05
+
+![C05 Gazebo](robot/rendered.gif)
+
+Πέντε αυθεντικά καρέ από την κάμερα παρατήρησης. Ο έλεγχος κίνησης έδωσε scan × 27. Το κοινό αρχείο MCAP της ομάδας περιέχει 4096 μηνύματα. Η καταγραφή αφορά προσομοίωση και δεν πιστοποιεί την ερευνητική αποστολή.
+
+[Καρέ](robot/rendered.png) · [Τροχιά](robot/rendered.csv) · [Μεταδεδομένα](robot/rendered.json) · [Αρχείο ROS](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757482660)
+
+### Εκτελεσμένη ερευνητική αποστολή Gazebo — 2026-12-14
+
+![Observed Gazebo mission](robot/lidar_safety_mission.svg)
+
+**PASS** — 167 σαρώσεις LiDAR από τον simulator, ελάχιστη συντηρητική απόσταση αμαξώματος 0.317 m, τελική εντολή 0 m/s. Ευθύγραμμη προσέγγιση στατικού τοίχου, όχι γενική πιστοποίηση ασφάλειας.
+
+[Μετρημένα αποτελέσματα](robot/lidar_safety_mission.json) · [ROS 2/Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300150589)
+
+
+### Πραγματική λήψη Gazebo Harmonic και ROS bag — 14/12/2026
+
+![Εικόνα του Sentinel από τον πραγματικό renderer Gazebo](robot/gazebo_scene.png)
+
+**PASS — έλεγχος rendering και αισθητήρων.** Αισθητήρες: scan: 27 μηνύματα κατά τον έλεγχο κίνησης. ROS bag MCAP: 2739 μηνύματα για την ομάδα. Το PNG προέρχεται από ανεξάρτητη κάμερα παρατήρησης του simulator και επαληθεύτηκε με SHA-256. Δεν είναι φωτογραφία φυσικού ρομπότ ούτε απόδειξη πλήρους αυτόνομης αποστολής.
+
+[Τεκμηρίωση PNG και αισθητήρων](robot/gazebo_rendered_evidence.json) · [ROS bag και πλήρη αρχεία](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16759785742)
+
+
+## Το ερευνητικό ρομπότ Sentinel (C05)
+
+![Σχεδιαστικό διάγραμμα του Sentinel](robot/overview.svg)
+
+**Αποστολή-στόχος:** Μειώνει ταχύτητα και σταματά σε κρίσιμο κίνδυνο. Αισθητήρες: imu, lidar. Ξεχωριστό μοντέλο Gazebo και ROS 2 topics `/model/c05/...`.
+
+[Μοντέλο, λειτουργία και όρια](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo εκτέλεση και τροχιές](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+Η εικόνα είναι σχεδιαστική απεικόνιση. Ο αρχικός έλεγχος εκτελεί κίνηση και καταγράφει πραγματικά μηνύματα του simulator· δεν πιστοποιεί την αποστολή-στόχο ούτε φυσικό ρομπότ.
+
+### Μετρημένη εκτέλεση ROS 2 / Gazebo — 14/12/2026
+
+![Μετρημένη τροχιά και ταχύτητα Sentinel](robot/measured_commissioning.svg)
+
+**PASS — έλεγχος κίνησης:** μετατόπιση 0.302 m, 101 δείγματα θέσης, 101 μηνύματα οδομετρίας και 108 IMU. Πρόκειται για πραγματική εκτέλεση προσομοίωσης, όχι καταγραφή φυσικού ρομπότ. Ο αρχικός ελεγκτής C05 ενεργοποιήθηκε με δηλωμένη συνθετική είσοδο κινδύνου.
+
+[Μετρήσεις JSON](robot/measured_commissioning.json) · [Ακατέργαστα αρχεία εκτέλεσης](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753839005)
+
+
+
 ## 14/12/2026 — Νέο πραγματικό dataset Freiburg FR079
 
 [Αξιολόγηση καταγεγραμμένων σαρώσεων](docs/FR079_RECORDED_WATCHDOG_2026-12-14.md): 4934 πραγματικές εγγραφές FLASER, σύγκριση πολιτικών και χρονικών ορίων watchdog. Offline διαγνωστική εκτέλεση, όχι πραγματική πέδηση ή επικύρωση ROS/Gazebo.
@@ -261,3 +307,7 @@ r_{\mathrm{on},t}=f(\sigma_t^{\mathrm{cal}},R_t,\rho_t,a_t,m_t),
 ## Ενημέρωση πραγματικών δεδομένων (10/12/2026)
 
 Η [προηγούμενη πραγματική εκτέλεση](https://github.com/panagiotagrosdouli/DynNav/actions/runs/48420876479) αξιολόγησε 480 αρχικές σαρώσεις LiDAR: 17 NORMAL, 9 SAFE_MODE, 454 EMERGENCY_STOP, 0 μη έγκυρες σαρώσεις· 20 tests επιτυχή. Πρόκειται για αποφάσεις offline επανεκτέλεσης, όχι 454 φυσικές ακινητοποιήσεις. [Πλήρη διατηρημένα αποτελέσματα](../../evidence/c05_recorded_lidar_verified_2026-12-10.json). Το [νέο πρωτόκολλο](FULL_RATE_RECORDED_PROTOCOL.md) του #289 χρησιμοποιεί όλες τις εμπρόσθιες σαρώσεις και προηγούμενο odometry. Η νέα εκτέλεση δεν ξεκίνησε λόγω υποδομής CI· δεν υπάρχουν νέα μετρημένα αποτελέσματα.
+
+[C05 πειραματικά όρια και εκκρεμείς έλεγχοι](../../docs/RESEARCH_PROGRESS_MATRIX.md#c05)
+
+[Αποτελέσματα αποστολής και πειραματικά όρια](../../docs/PHASE2_RESULTS.md)

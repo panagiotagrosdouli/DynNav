@@ -1,5 +1,20 @@
 # DynNav
 
+[Phase 2 Gazebo missions, mapping and training results](docs/PHASE2_RESULTS.md)
+
+[December 14 research status](docs/MASTER_RESEARCH_STATUS.md) · [Measured offline comparisons](docs/SCIENTIFIC_GAPS.md) · [C01–C26 tracker](docs/RESEARCH_PROGRESS_MATRIX.md)
+## 26-robot fleet — measured Gazebo execution
+
+**26/26 PASS for motion and communications commissioning**, using ROS 2 Jazzy / Gazebo Harmonic: 2,626 world pose samples, 2,626 wheel odometry messages and 2,799 IMU messages. These are measurements from executed simulation, not physical robot observations. Contribution-specific mission validation remains separate.
+
+[Robot catalogue and measured trajectories](robots/README.md) · [Results JSON](robots/MEASURED_COMMISSIONING_2026-12-14.json) · [GitHub Actions run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965)
+
+
+## DynNav research robot fleet — C01–C26
+
+[Explore all 26 dedicated robot models, missions and ROS 2/Gazebo experiments](robots/README.md). Each contribution includes a robot schematic, SDF, sensor configuration and evidence links. Commissioning verifies motion and simulator telemetry, not all intended research algorithms or physical deployment.
+
+
 [Latest repository-wide authentic-data audit / Νεότερος συνολικός έλεγχος](docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md) — new recorded-data evidence and unresolved acquisition gates; original evidence history below is preserved.
 
 ## Authentic-data research programme (2026-12-10)

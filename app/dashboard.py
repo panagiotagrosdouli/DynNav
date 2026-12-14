@@ -63,7 +63,8 @@ CONTRIBUTIONS = {
     "C26": ("BFT swarm", "Byzantine-resilient swarm consensus"),
 }
 
-st.title("🧭 DynNav | Research & Real-Data Portal")\nst.page_link("pages/15_Real_Robot_Data.py", label="🛰️ Open validated real-robot dataset evidence")
+st.title("🧭 DynNav | Research & Real-Data Portal")
+st.page_link("pages/15_Real_Robot_Data.py", label="🛰️ Open validated real-robot dataset evidence")
 st.caption(
     "Explore the complete navigation loop or open any contribution and change its parameters interactively."
 )

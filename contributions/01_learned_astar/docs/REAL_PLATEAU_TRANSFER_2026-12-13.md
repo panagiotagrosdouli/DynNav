@@ -22,4 +22,4 @@ This is a fresh trained-model exploratory comparison, not a confirmed learned ad
 
 ```sh
 node experiments/train_real_plateau_transfer.mjs /path/to/intel.json /path/to/mit.log results/mit_third_floor_2026-12-13.json
-``
+```

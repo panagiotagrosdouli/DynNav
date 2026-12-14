@@ -1,5 +1,20 @@
 # DynNav
 
+[Νεότερες εκτελέσεις Gazebo και αποτελέσματα εκπαίδευσης](docs/PHASE2_RESULTS.md)
+
+[Πρόοδος ανά ερευνητική συνεισφορά](docs/RESEARCH_PROGRESS_MATRIX.md) · [Πειραματικά αποτελέσματα και περιορισμοί](docs/SCIENTIFIC_GAPS.md)
+## Στόλος 26 ρομπότ — μετρημένη εκτέλεση Gazebo
+
+**26/26 PASS στον έλεγχο κίνησης και επικοινωνίας**, με ROS 2 Jazzy / Gazebo Harmonic: 2.626 δείγματα θέσης, 2.626 μηνύματα οδομετρίας και 2.799 μηνύματα IMU. Τα διαγράμματα προέρχονται από τον εκτελεσμένο simulator, όχι από φυσικά ρομπότ. Η πλήρης επικύρωση των ερευνητικών αποστολών παραμένει χωριστό ζήτημα.
+
+[Κατάλογος ρομπότ και μετρημένες τροχιές](robots/README.md) · [Αποτελέσματα JSON](robots/MEASURED_COMMISSIONING_2026-12-14.json) · [GitHub Actions run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965)
+
+
+## Στόλος 26 ερευνητικών ρομπότ DynNav — C01–C26
+
+[Δείτε τα 26 ξεχωριστά ρομποτικά μοντέλα, τις αποστολές και τα πειράματα ROS 2/Gazebo](robots/README.md). Κάθε contribution περιλαμβάνει διάγραμμα, SDF, αισθητήρες και τεκμηρίωση. Ο αρχικός έλεγχος μετρά κίνηση στην προσομοίωση, όχι πλήρη επικύρωση όλων των αλγορίθμων ή φυσικών ρομπότ.
+
+
 [Latest repository-wide authentic-data audit / Νεότερος συνολικός έλεγχος](docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md) — new recorded-data evidence and unresolved acquisition gates; original evidence history below is preserved.
 
 ## Ερευνητικό πρόγραμμα πραγματικών δεδομένων (10/12/2026)

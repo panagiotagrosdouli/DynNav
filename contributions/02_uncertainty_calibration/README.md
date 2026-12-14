@@ -1,5 +1,33 @@
 # DynNav C02 — Uncertainty Estimation and Calibration
 
+## Recorded Gazebo motion · C02
+
+![C02 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759591702)
+
+## Sigma — dedicated C02 research robot
+
+![Sigma robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Calibrate localization uncertainty. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c02/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Sigma trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.512 m, 101 world pose samples, 101 wheel odometry messages and 108 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753839005)
+
+
+
 ## 2026-12-14 — C02 closure continuation (software controls, not certification)
 
 The full native workflow at PR #376, run [49161505302](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49161505302), returned failure with job 151231251416, no recorded steps, and its log endpoint returned 404 BlobNotFound. This is not a recorded numerical test failure. Local DNS for github.com, api.github.com and raw.githubusercontent.com was unavailable. No native raw-source training or native external replay ran in this work session.
@@ -548,3 +576,15 @@ This README is the central narrative and status record for C02, following the C0
 - [Repository-wide authentic-data audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md)
 
 The detailed evidence files retain all previously recorded conditions, including 90/99% levels and negative results. Historical results and experimental implementations remain intact; C02.5 adds a separate replay and numerical artifact; C02.6 adds proofs, counterexamples and exact combinatorial checks without changing the existing replay algorithm; C02.7 adds separate native pilots and reports, including the matched robust-group comparison.
+
+## Historical audit snapshot, 2026-12-10
+
+Estimate empirical uncertainty and evaluate coverage against reference poses.
+
+Verified offline: 2,328 matched Dingo/ground-truth pairs, 699 held out; 95% nominal interval covered 39.77%, test RMSE 0.535 m. Candidate XY alignment only.
+
+Validate clocks and extrinsics, obtain independent sequences and covariance outputs; assess coverage and sharpness.
+
+[C02 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c02)
+
+[Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)

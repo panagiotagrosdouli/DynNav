@@ -1,0 +1,78 @@
+{
+  "run": 49300308130,
+  "revision": "f2bd868e22609e954b80ee30cb47f7026350839a",
+  "artifact": 16757482660,
+  "digest": "sha256:1e6f8f73650e1712088767c1bf67034bf43a4efc6942714db1525e1ed157489a",
+  "frames": [
+    {
+      "path": "C07_scene_0.png",
+      "sim_time_s": 0.008,
+      "sha256": "0437d7cc20c75fd8cbd32912772cc51066376dc189f3572c0ddde462400ead3a",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C07_scene_1.png",
+      "sim_time_s": 1.2,
+      "sha256": "e8bd0c2765ca1c9b68fed096f30a1158051ec130ecb7fd8a28d157c7b330973b",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C07_scene_2.png",
+      "sim_time_s": 2.2,
+      "sha256": "fa22be279f740ea821b344085c2854eab00e2553065a37b73362a464f76862ec",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C07_scene_3.png",
+      "sim_time_s": 3.2,
+      "sha256": "142d8a5fabaab19f77322ccc17365f1831380625339d192fdf4a77af5dbf7c55",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C07_scene_final.png",
+      "sim_time_s": 5.8,
+      "sha256": "be1ae42e0be66b5cd08a2ca6c94b9e36393226672883dcb5633520a96baedd82",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    }
+  ],
+  "commissioning": {
+    "id": "C07",
+    "name": "Scout",
+    "valid": true,
+    "world_pose_samples": 102,
+    "wheel_odometry_samples": 102,
+    "imu_samples": 109,
+    "sensor_counts": {
+      "scan": 27,
+      "rgb": 16
+    },
+    "displacement_m": 0.449537533252425,
+    "yaw_change_rad": 0.5480490399775603,
+    "c05_states": [],
+    "c05_synthetic_risk_stop_max_speed_m_s": null,
+    "contribution_algorithm_wired": false,
+    "physical_robot_trials": 0
+  },
+  "bag_messages": 4096,
+  "mcap_sha256": "f101ea25618fe2afdf9e8de76698858108d6d8cdc6bc46fee2169f1f93ef3121",
+  "topics": {
+    "/model/c07/imu": 140,
+    "/model/c07/rgb": 21,
+    "/model/c07/scene_camera": 35,
+    "/model/c07/scan": 35,
+    "/model/c07/ground_truth": 133,
+    "/model/c07/odometry": 133,
+    "/model/c07/cmd_vel": 56
+  },
+  "duration_ns": 9498156746
+}

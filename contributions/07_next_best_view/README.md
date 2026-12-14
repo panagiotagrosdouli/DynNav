@@ -1,5 +1,46 @@
 # Returnability-Aware Next-Best-View Exploration
 
+## Recorded Gazebo motion · C07
+
+![C07 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 27, rgb × 16. The shared batch MCAP contains 4096 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757482660)
+
+### Executed native research mission in Gazebo — 2026-12-14
+
+![Observed Gazebo mission](robot/native_mission_wheel_imu.svg)
+
+**PASS** — 2/2 waypoints; independent final position error 0.061 m with unchanged 0.250 m gate. Wheel/IMU feedback and revised tracker; prior failure retained.
+
+[Observed evidence](robot/native_mission_wheel_imu.json) · [ROS 2/Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299735764)
+
+
+## Scout — dedicated C07 research robot
+
+![Scout robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Explore informative viewpoints. Sensors: imu, lidar, rgb. Dedicated Gazebo model and ROS 2 topics `/model/c07/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Scout trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.470 m, 101 world pose samples, 101 wheel odometry messages and 107 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753839005)
+
+![Native planned route and observed Gazebo trajectory](robot/native_mission_observed.svg)
+
+**Native mission: FAIL.** Wheel-odometry waypoints 2/2; independent final error 0.281 m (0.250 m acceptance threshold). [Observed evidence](robot/native_mission_observed.json).
+
+
+
 ## Latest authentic-data audit — 2026-12-10
 
 Executed 1,316 authentic preprocessed scans across Intel Research Lab and MIT CSAIL. Initial 50% per site fits nonnegative-slope linear calibration; later 50% sequential replay compares optimistic ray score, preceding novelty, prefix mean, rolling 10-scan median, within-site and cross-site calibration. Same 60 sampled beams per scan; prior map only for novelty predictor. Full per-scan evidence and source blob check. No counterfactual views, measured entropy, deployed NBV/returnability, verified sensor calibration or physical trials. Source terms and standalone CLI/CI pending. [PR #315](https://github.com/panagiotagrosdouli/DynNav/pull/315)
@@ -221,3 +262,7 @@ When using this module academically, report the exact commit, candidate set, sco
 [Protocol](RECORDED_SCAN_NOVELTY_PROTOCOL.md) · [Ελληνικά](RECORDED_SCAN_NOVELTY_PROTOCOL_GR.md) · [All measured-derived evaluation rows](../../evidence/c07_intel_recorded_novelty_2026-12-10.json).
 
 Actual offline first calculation: 910 recorded Intel Research Lab FLASER scans; 455 initial, 455 sequential evaluation. 27,300 sampled valid beams in evaluation, 1,896 newly observed grid cells. MAE (cells) 17.466 for optimistic ray novelty prediction, 4.804 for preceding-scan gain, 16.478 for initial-prefix mean. Negative result: optimistic prediction is inferior to both baselines. Four original timestamp inversions retained in provenance and stable timestamp sorting used. Corrected scan poses, processed public mirror, single recorded trajectory; no measured Shannon entropy, independent ground truth, physical action, returnability benefit or alternative-view outcome. No generated observation data. Independent Python replay pending; original source bytes are not redistributed.
+
+[C07 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c07)
+
+[Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)

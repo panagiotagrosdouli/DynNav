@@ -1,5 +1,33 @@
 # Contribution 14 — Causal Risk Attribution and Root-Cause Evaluation
 
+## Recorded Gazebo motion · C14
+
+![C14 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 28, rgb × 16. The shared batch MCAP contains 3961 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759252324)
+
+## Socrates — dedicated C14 research robot
+
+![Socrates robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Attribute failure causes. Sensors: imu, lidar, rgb. Dedicated Gazebo model and ROS 2 topics `/model/c14/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Socrates trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.511 m, 101 world pose samples, 101 wheel odometry messages and 106 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753534888)
+
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -261,3 +289,7 @@ This would turn C14 from a post-hoc diagnostic module into a prescriptive repair
 Contribution 14 establishes the causal failure-analysis layer of DynNav.
 
 The upgraded version makes the module stronger by evaluating root-cause attribution on known injected failures and measuring counterfactual risk reduction.
+
+[C14 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c14)
+
+[Experimental results and limitations](../../docs/PHASE2_RESULTS.md)
