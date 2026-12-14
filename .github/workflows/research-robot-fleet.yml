@@ -54,6 +54,7 @@ jobs:
           set -eo pipefail
           source /opt/ros/jazzy/setup.bash
           set -u
+          git config --global --add safe.directory "$PWD"
           out="$PWD/results/research_fleet/${{ matrix.batch }}"
           mkdir -p "$out"
           python3 scripts/research_fleet/build_world.py --ids "${{ matrix.ids }}" --out "$out"
