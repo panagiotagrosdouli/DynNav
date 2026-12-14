@@ -30,6 +30,14 @@ latest_reviewed_evidence:
     successful_legs: 5
     completed_recordings: 4
     evidence: docs/audits/DEDICATED_MISSION_REPEAT_2026-12-14.json
+  c05_live_diagnostics:
+    source_sha: ead630ea4a4758bddf0d5f631ad61bb36913f1c8
+    run: 49367171221
+    artifact: 16798103638
+    checks_passed: 9
+    diagnostic_dropout_delay_s: 2.012266177000015
+    status: success
+    actuation: false
   researcher_runtime:
     run: 49364184669
     status: success

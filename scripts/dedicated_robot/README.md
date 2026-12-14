@@ -164,4 +164,37 @@ watchdog stop diagnostics and resumption. It does not publish /cmd_vel,
 alter navigation sensors, change C05 thresholds, or claim a measured
 physical stop. The native supervisor's arrival-time freshness is not
 source timestamp freshness; lower-decile proximity is not calibrated risk.
-Runtime pass is pending on this new source.
+Verified PASS on exact source `ead630ea4a4758bddf0d5f631ad61bb36913f1c8`,
+[run 49367171221](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49367171221),
+[artifact 16798103638](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49367171221/artifacts/16798103638).
+Downloaded ZIP SHA-256 verified: `ecb714ab3ea2f73ea11cdf3154857b83c852bd28240a13d830966542a77d5b02`.
+All nine checks passed; 39 original scans, 24 forwarded scans, 26 diagnostic
+messages, all three supervisor states observed. Arrival-timeout diagnostic
+received 2.012266 s after pausing relay; supervisor exited with SIGINT/0.
+This is not a measured braking time or source timestamp freshness.
+
+
+## C02 and C06 dedicated evaluation candidates
+
+C02 Sigma: a separate read-only evaluation bridge subscribes to the existing
+Gazebo world-pose stream; it never feeds TF, SLAM, or Nav2. A baseline Nav2
+short goal uses the existing conservative observed-free clearance gate.
+The evaluation associates unique odom/world stamps, uses radial displacement
+from the first matched pair, a declared untrained error-scale proxy
+(0.01 m + 0.05 times displacement), and the native C02 GlobalScaleCalibrator
+on the first half of the post-motion interval. Reports raw versus scaled
+coverage and absolute-error calibration on the later half, with raw poses.
+The comparison is not localization covariance calibration, independent
+session generalization, or a certified pose transform. Success means
+execution and evaluation completed, not an improvement threshold.
+
+C06 Relay: the native resources ROS node receives explicitly modeled constant
+23 W idle load at 12 V using actual simulator odometry timestamps.
+Data mode is synthetic_middleware. No battery or Wi-Fi sensor is assumed,
+no fabricated RSSI. The probe verifies initial absence, energy integration
+against power times covered time, stale-data suppression, gap detection,
+resumption, and persistent RSSI absence. No velocity command, measured
+energy, or resource-feasible mission claim. Previous recorded real RSSI
+evidence remains separate. These new runtime checks await CI.
+
+The PR targets C02/C06; all 26 remain available through manual dispatch.

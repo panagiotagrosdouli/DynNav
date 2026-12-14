@@ -50,3 +50,7 @@ Run from the repository root using the [fleet guide](../../../robots/README.md).
 ## Dedicated ROS 2 navigation candidate
 
 [Shared dedicated robot bringup](../../../scripts/dedicated_robot/README.md) generates the C05 Sentinel SDF/URDF, sensor bridge, TF, SLAM and Nav2 configuration from this robot's own model. Baseline Nav2 is for common-stack commissioning only; it does not replace or validate this contribution's research algorithm. Dedicated runtime validation is pending; no physical robot is claimed.
+
+## Dedicated live C05 diagnostics — verified
+
+[Actual Sentinel Gazebo/ROS2 run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49367171221/artifacts/16798103638) passed nine diagnostic checks, forwarded 24 actual simulated LiDAR scans, observed all three controller states, and detected the deliberate diagnostic relay dropout in 2.012266 s. No velocity output or measured physical braking. [Evidence details](../../../scripts/dedicated_robot/README.md#c05-dedicated-live-diagnostic-candidate).
