@@ -1,0 +1,1163 @@
+{
+  "source": {
+    "url": "https://raw.githubusercontent.com/xiaofeng419/SLAM-2D-LIDAR-SCAN/d469252f5b33e574bd239ad2625779497ac1d4cc/DataSet/RawData/fr079.clf",
+    "bytes": 10293242,
+    "git_blob_sha1": "623a2c6ded99c1fb4c0b1ef7697547bec08cf32d",
+    "archive": "https://hdl.handle.net/1721.1/62290"
+  },
+  "provenance": {
+    "git_blob_sha1_recomputed": "623a2c6ded99c1fb4c0b1ef7697547bec08cf32d",
+    "prior_result_blob_sha": "33472fbdfff512b94e83b1862619aa227099bc6c",
+    "execution": "Connected JavaScript, full ASCII raw file; standalone Node CLI not executed."
+  },
+  "scope": "Offline retrospective same-site study; prior holdout aggregate exposure; shared critical proxy, no independent safety evidence.",
+  "split": {
+    "train_scans": 2960,
+    "holdout_scans": 1974,
+    "train_end_t": 637.302506,
+    "holdout_start_t": 637.54438,
+    "state_carries_across_boundary": true,
+    "holdout_previously_examined_in_prior_aggregate_replay": true
+  },
+  "selection": {
+    "objectives": [
+      "noncritical_stops",
+      "transitions"
+    ],
+    "constraint": "zero shared-proxy critical misses",
+    "normalization": "min-max over training Pareto frontier, equal-weight Euclidean distance to ideal; ties lower exit risk then longer recovery count",
+    "bounds": [
+      [
+        123,
+        1918
+      ],
+      [
+        6,
+        123
+      ]
+    ]
+  },
+  "grid": [
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.9,
+        "emergency_exit_count": 2
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 328,
+        "SAFE_MODE": 1698,
+        "EMERGENCY_STOP": 934,
+        "critical_missed": 0,
+        "noncritical_stops": 123,
+        "transitions": 123,
+        "stop_entries": 54,
+        "rapid_transitions": {
+          "1": 21,
+          "2": 46,
+          "0.5": 4
+        },
+        "rapid_stop_reentries": {
+          "1": 11,
+          "2": 17,
+          "0.5": 3
+        }
+      }
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.9,
+        "emergency_exit_count": 3
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 327,
+        "SAFE_MODE": 1639,
+        "EMERGENCY_STOP": 994,
+        "critical_missed": 0,
+        "noncritical_stops": 183,
+        "transitions": 113,
+        "stop_entries": 49,
+        "rapid_transitions": {
+          "1": 13,
+          "2": 39,
+          "0.5": 2
+        },
+        "rapid_stop_reentries": {
+          "1": 7,
+          "2": 14,
+          "0.5": 2
+        }
+      }
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.85,
+        "emergency_exit_count": 2
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 328,
+        "SAFE_MODE": 1563,
+        "EMERGENCY_STOP": 1069,
+        "critical_missed": 0,
+        "noncritical_stops": 258,
+        "transitions": 101,
+        "stop_entries": 43,
+        "rapid_transitions": {
+          "1": 8,
+          "2": 25,
+          "0.5": 1
+        },
+        "rapid_stop_reentries": {
+          "1": 4,
+          "2": 9,
+          "0.5": 1
+        }
+      }
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.9,
+        "emergency_exit_count": 5
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 325,
+        "SAFE_MODE": 1525,
+        "EMERGENCY_STOP": 1110,
+        "critical_missed": 0,
+        "noncritical_stops": 299,
+        "transitions": 99,
+        "stop_entries": 42,
+        "rapid_transitions": {
+          "1": 6,
+          "2": 31,
+          "0.5": 1
+        },
+        "rapid_stop_reentries": {
+          "1": 3,
+          "2": 12,
+          "0.5": 1
+        }
+      }
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.85,
+        "emergency_exit_count": 3
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 327,
+        "SAFE_MODE": 1487,
+        "EMERGENCY_STOP": 1146,
+        "critical_missed": 0,
+        "noncritical_stops": 335,
+        "transitions": 93,
+        "stop_entries": 39,
+        "rapid_transitions": {
+          "1": 4,
+          "2": 22,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 1,
+          "2": 6,
+          "0.5": 0
+        }
+      }
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.75,
+        "emergency_exit_count": 2
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 328,
+        "SAFE_MODE": 1403,
+        "EMERGENCY_STOP": 1229,
+        "critical_missed": 0,
+        "noncritical_stops": 418,
+        "transitions": 83,
+        "stop_entries": 34,
+        "rapid_transitions": {
+          "1": 5,
+          "2": 19,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 1,
+          "2": 4,
+          "0.5": 0
+        }
+      }
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.85,
+        "emergency_exit_count": 5
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 325,
+        "SAFE_MODE": 1390,
+        "EMERGENCY_STOP": 1245,
+        "critical_missed": 0,
+        "noncritical_stops": 434,
+        "transitions": 93,
+        "stop_entries": 39,
+        "rapid_transitions": {
+          "1": 5,
+          "2": 24,
+          "0.5": 1
+        },
+        "rapid_stop_reentries": {
+          "1": 2,
+          "2": 10,
+          "0.5": 1
+        }
+      }
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.75,
+        "emergency_exit_count": 3
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 327,
+        "SAFE_MODE": 1326,
+        "EMERGENCY_STOP": 1307,
+        "critical_missed": 0,
+        "noncritical_stops": 496,
+        "transitions": 79,
+        "stop_entries": 32,
+        "rapid_transitions": {
+          "1": 3,
+          "2": 19,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 0,
+          "2": 5,
+          "0.5": 0
+        }
+      }
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.75,
+        "emergency_exit_count": 5
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 325,
+        "SAFE_MODE": 1230,
+        "EMERGENCY_STOP": 1405,
+        "critical_missed": 0,
+        "noncritical_stops": 594,
+        "transitions": 71,
+        "stop_entries": 28,
+        "rapid_transitions": {
+          "1": 3,
+          "2": 16,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 0,
+          "2": 4,
+          "0.5": 0
+        }
+      }
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.65,
+        "emergency_exit_count": 2
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 321,
+        "SAFE_MODE": 1073,
+        "EMERGENCY_STOP": 1566,
+        "critical_missed": 0,
+        "noncritical_stops": 755,
+        "transitions": 63,
+        "stop_entries": 25,
+        "rapid_transitions": {
+          "1": 2,
+          "2": 10,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 0,
+          "2": 2,
+          "0.5": 0
+        }
+      }
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.65,
+        "emergency_exit_count": 3
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 320,
+        "SAFE_MODE": 995,
+        "EMERGENCY_STOP": 1645,
+        "critical_missed": 0,
+        "noncritical_stops": 834,
+        "transitions": 57,
+        "stop_entries": 22,
+        "rapid_transitions": {
+          "1": 3,
+          "2": 9,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 0,
+          "2": 1,
+          "0.5": 0
+        }
+      }
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.65,
+        "emergency_exit_count": 5
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 311,
+        "SAFE_MODE": 884,
+        "EMERGENCY_STOP": 1765,
+        "critical_missed": 0,
+        "noncritical_stops": 954,
+        "transitions": 47,
+        "stop_entries": 18,
+        "rapid_transitions": {
+          "1": 1,
+          "2": 6,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 0,
+          "2": 1,
+          "0.5": 0
+        }
+      }
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.55,
+        "emergency_exit_count": 2
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 308,
+        "SAFE_MODE": 815,
+        "EMERGENCY_STOP": 1837,
+        "critical_missed": 0,
+        "noncritical_stops": 1026,
+        "transitions": 49,
+        "stop_entries": 19,
+        "rapid_transitions": {
+          "1": 3,
+          "2": 8,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 0,
+          "2": 0,
+          "0.5": 0
+        }
+      }
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.55,
+        "emergency_exit_count": 3
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 300,
+        "SAFE_MODE": 777,
+        "EMERGENCY_STOP": 1883,
+        "critical_missed": 0,
+        "noncritical_stops": 1072,
+        "transitions": 43,
+        "stop_entries": 17,
+        "rapid_transitions": {
+          "1": 1,
+          "2": 4,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 0,
+          "2": 0,
+          "0.5": 0
+        }
+      }
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.55,
+        "emergency_exit_count": 5
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 298,
+        "SAFE_MODE": 653,
+        "EMERGENCY_STOP": 2009,
+        "critical_missed": 0,
+        "noncritical_stops": 1198,
+        "transitions": 36,
+        "stop_entries": 14,
+        "rapid_transitions": {
+          "1": 1,
+          "2": 5,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 0,
+          "2": 0,
+          "0.5": 0
+        }
+      }
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.45,
+        "emergency_exit_count": 2
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 229,
+        "SAFE_MODE": 415,
+        "EMERGENCY_STOP": 2316,
+        "critical_missed": 0,
+        "noncritical_stops": 1505,
+        "transitions": 27,
+        "stop_entries": 10,
+        "rapid_transitions": {
+          "1": 1,
+          "2": 2,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 0,
+          "2": 0,
+          "0.5": 0
+        }
+      }
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.45,
+        "emergency_exit_count": 3
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 207,
+        "SAFE_MODE": 344,
+        "EMERGENCY_STOP": 2409,
+        "critical_missed": 0,
+        "noncritical_stops": 1598,
+        "transitions": 21,
+        "stop_entries": 8,
+        "rapid_transitions": {
+          "1": 1,
+          "2": 2,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 0,
+          "2": 0,
+          "0.5": 0
+        }
+      }
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.45,
+        "emergency_exit_count": 5
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 140,
+        "SAFE_MODE": 91,
+        "EMERGENCY_STOP": 2729,
+        "critical_missed": 0,
+        "noncritical_stops": 1918,
+        "transitions": 6,
+        "stop_entries": 2,
+        "rapid_transitions": {
+          "1": 1,
+          "2": 2,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 0,
+          "2": 0,
+          "0.5": 0
+        }
+      }
+    }
+  ],
+  "frontier": [
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.65,
+        "emergency_exit_count": 5
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 311,
+        "SAFE_MODE": 884,
+        "EMERGENCY_STOP": 1765,
+        "critical_missed": 0,
+        "noncritical_stops": 954,
+        "transitions": 47,
+        "stop_entries": 18,
+        "rapid_transitions": {
+          "1": 1,
+          "2": 6,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 0,
+          "2": 1,
+          "0.5": 0
+        }
+      },
+      "distance": 0.5806242163290634
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.65,
+        "emergency_exit_count": 3
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 320,
+        "SAFE_MODE": 995,
+        "EMERGENCY_STOP": 1645,
+        "critical_missed": 0,
+        "noncritical_stops": 834,
+        "transitions": 57,
+        "stop_entries": 22,
+        "rapid_transitions": {
+          "1": 3,
+          "2": 9,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 0,
+          "2": 1,
+          "0.5": 0
+        }
+      },
+      "distance": 0.58898387523816
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.65,
+        "emergency_exit_count": 2
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 321,
+        "SAFE_MODE": 1073,
+        "EMERGENCY_STOP": 1566,
+        "critical_missed": 0,
+        "noncritical_stops": 755,
+        "transitions": 63,
+        "stop_entries": 25,
+        "rapid_transitions": {
+          "1": 2,
+          "2": 10,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 0,
+          "2": 2,
+          "0.5": 0
+        }
+      },
+      "distance": 0.6010911850650602
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.75,
+        "emergency_exit_count": 5
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 325,
+        "SAFE_MODE": 1230,
+        "EMERGENCY_STOP": 1405,
+        "critical_missed": 0,
+        "noncritical_stops": 594,
+        "transitions": 71,
+        "stop_entries": 28,
+        "rapid_transitions": {
+          "1": 3,
+          "2": 16,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 0,
+          "2": 4,
+          "0.5": 0
+        }
+      },
+      "distance": 0.6144049124046789
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.55,
+        "emergency_exit_count": 3
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 300,
+        "SAFE_MODE": 777,
+        "EMERGENCY_STOP": 1883,
+        "critical_missed": 0,
+        "noncritical_stops": 1072,
+        "transitions": 43,
+        "stop_entries": 17,
+        "rapid_transitions": {
+          "1": 1,
+          "2": 4,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 0,
+          "2": 0,
+          "0.5": 0
+        }
+      },
+      "distance": 0.6160529809903835
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.55,
+        "emergency_exit_count": 5
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 298,
+        "SAFE_MODE": 653,
+        "EMERGENCY_STOP": 2009,
+        "critical_missed": 0,
+        "noncritical_stops": 1198,
+        "transitions": 36,
+        "stop_entries": 14,
+        "rapid_transitions": {
+          "1": 1,
+          "2": 5,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 0,
+          "2": 0,
+          "0.5": 0
+        }
+      },
+      "distance": 0.6514678915295127
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.75,
+        "emergency_exit_count": 3
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 327,
+        "SAFE_MODE": 1326,
+        "EMERGENCY_STOP": 1307,
+        "critical_missed": 0,
+        "noncritical_stops": 496,
+        "transitions": 79,
+        "stop_entries": 32,
+        "rapid_transitions": {
+          "1": 3,
+          "2": 19,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 0,
+          "2": 5,
+          "0.5": 0
+        }
+      },
+      "distance": 0.6576254859798473
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.75,
+        "emergency_exit_count": 2
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 328,
+        "SAFE_MODE": 1403,
+        "EMERGENCY_STOP": 1229,
+        "critical_missed": 0,
+        "noncritical_stops": 418,
+        "transitions": 83,
+        "stop_entries": 34,
+        "rapid_transitions": {
+          "1": 5,
+          "2": 19,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 1,
+          "2": 4,
+          "0.5": 0
+        }
+      },
+      "distance": 0.6783294893976659
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.85,
+        "emergency_exit_count": 3
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 327,
+        "SAFE_MODE": 1487,
+        "EMERGENCY_STOP": 1146,
+        "critical_missed": 0,
+        "noncritical_stops": 335,
+        "transitions": 93,
+        "stop_entries": 39,
+        "rapid_transitions": {
+          "1": 4,
+          "2": 22,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 1,
+          "2": 6,
+          "0.5": 0
+        }
+      },
+      "distance": 0.7529108170808728
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.45,
+        "emergency_exit_count": 2
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 229,
+        "SAFE_MODE": 415,
+        "EMERGENCY_STOP": 2316,
+        "critical_missed": 0,
+        "noncritical_stops": 1505,
+        "transitions": 27,
+        "stop_entries": 10,
+        "rapid_transitions": {
+          "1": 1,
+          "2": 2,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 0,
+          "2": 0,
+          "0.5": 0
+        }
+      },
+      "distance": 0.7905611701668945
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.9,
+        "emergency_exit_count": 5
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 325,
+        "SAFE_MODE": 1525,
+        "EMERGENCY_STOP": 1110,
+        "critical_missed": 0,
+        "noncritical_stops": 299,
+        "transitions": 99,
+        "stop_entries": 42,
+        "rapid_transitions": {
+          "1": 6,
+          "2": 31,
+          "0.5": 1
+        },
+        "rapid_stop_reentries": {
+          "1": 3,
+          "2": 12,
+          "0.5": 1
+        }
+      },
+      "distance": 0.800896372881477
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.85,
+        "emergency_exit_count": 2
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 328,
+        "SAFE_MODE": 1563,
+        "EMERGENCY_STOP": 1069,
+        "critical_missed": 0,
+        "noncritical_stops": 258,
+        "transitions": 101,
+        "stop_entries": 43,
+        "rapid_transitions": {
+          "1": 8,
+          "2": 25,
+          "0.5": 1
+        },
+        "rapid_stop_reentries": {
+          "1": 4,
+          "2": 9,
+          "0.5": 1
+        }
+      },
+      "distance": 0.8154415126136066
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.45,
+        "emergency_exit_count": 3
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 207,
+        "SAFE_MODE": 344,
+        "EMERGENCY_STOP": 2409,
+        "critical_missed": 0,
+        "noncritical_stops": 1598,
+        "transitions": 21,
+        "stop_entries": 8,
+        "rapid_transitions": {
+          "1": 1,
+          "2": 2,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 0,
+          "2": 0,
+          "0.5": 0
+        }
+      },
+      "distance": 0.8316681125738546
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.9,
+        "emergency_exit_count": 3
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 327,
+        "SAFE_MODE": 1639,
+        "EMERGENCY_STOP": 994,
+        "critical_missed": 0,
+        "noncritical_stops": 183,
+        "transitions": 113,
+        "stop_entries": 49,
+        "rapid_transitions": {
+          "1": 13,
+          "2": 39,
+          "0.5": 2
+        },
+        "rapid_stop_reentries": {
+          "1": 7,
+          "2": 14,
+          "0.5": 2
+        }
+      },
+      "distance": 0.9151405762703707
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.45,
+        "emergency_exit_count": 5
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 140,
+        "SAFE_MODE": 91,
+        "EMERGENCY_STOP": 2729,
+        "critical_missed": 0,
+        "noncritical_stops": 1918,
+        "transitions": 6,
+        "stop_entries": 2,
+        "rapid_transitions": {
+          "1": 1,
+          "2": 2,
+          "0.5": 0
+        },
+        "rapid_stop_reentries": {
+          "1": 0,
+          "2": 0,
+          "0.5": 0
+        }
+      },
+      "distance": 1
+    },
+    {
+      "parameters": {
+        "emergency_exit_risk": 0.9,
+        "emergency_exit_count": 2
+      },
+      "train": {
+        "n": 2960,
+        "critical": 811,
+        "coverage_fault": 0,
+        "NORMAL": 328,
+        "SAFE_MODE": 1698,
+        "EMERGENCY_STOP": 934,
+        "critical_missed": 0,
+        "noncritical_stops": 123,
+        "transitions": 123,
+        "stop_entries": 54,
+        "rapid_transitions": {
+          "1": 21,
+          "2": 46,
+          "0.5": 4
+        },
+        "rapid_stop_reentries": {
+          "1": 11,
+          "2": 17,
+          "0.5": 3
+        }
+      },
+      "distance": 1
+    }
+  ],
+  "baseline": {
+    "parameters": {
+      "emergency_exit_risk": 0.45,
+      "emergency_exit_count": 3
+    },
+    "train": {
+      "n": 2960,
+      "critical": 811,
+      "coverage_fault": 0,
+      "NORMAL": 207,
+      "SAFE_MODE": 344,
+      "EMERGENCY_STOP": 2409,
+      "critical_missed": 0,
+      "noncritical_stops": 1598,
+      "transitions": 21,
+      "stop_entries": 8,
+      "rapid_transitions": {
+        "1": 1,
+        "2": 2,
+        "0.5": 0
+      },
+      "rapid_stop_reentries": {
+        "1": 0,
+        "2": 0,
+        "0.5": 0
+      }
+    },
+    "holdout": {
+      "n": 1974,
+      "critical": 708,
+      "coverage_fault": 0,
+      "NORMAL": 102,
+      "SAFE_MODE": 191,
+      "EMERGENCY_STOP": 1681,
+      "critical_missed": 0,
+      "noncritical_stops": 973,
+      "transitions": 12,
+      "stop_entries": 4,
+      "rapid_transitions": {
+        "1": 2,
+        "2": 2,
+        "0.5": 0
+      },
+      "rapid_stop_reentries": {
+        "1": 0,
+        "2": 0,
+        "0.5": 0
+      }
+    }
+  },
+  "availability": {
+    "parameters": {
+      "emergency_exit_risk": 0.9,
+      "emergency_exit_count": 2
+    },
+    "train": {
+      "n": 2960,
+      "critical": 811,
+      "coverage_fault": 0,
+      "NORMAL": 328,
+      "SAFE_MODE": 1698,
+      "EMERGENCY_STOP": 934,
+      "critical_missed": 0,
+      "noncritical_stops": 123,
+      "transitions": 123,
+      "stop_entries": 54,
+      "rapid_transitions": {
+        "1": 21,
+        "2": 46,
+        "0.5": 4
+      },
+      "rapid_stop_reentries": {
+        "1": 11,
+        "2": 17,
+        "0.5": 3
+      }
+    },
+    "holdout": {
+      "n": 1974,
+      "critical": 708,
+      "coverage_fault": 0,
+      "NORMAL": 125,
+      "SAFE_MODE": 1027,
+      "EMERGENCY_STOP": 822,
+      "critical_missed": 0,
+      "noncritical_stops": 114,
+      "transitions": 110,
+      "stop_entries": 51,
+      "rapid_transitions": {
+        "1": 19,
+        "2": 49,
+        "0.5": 2
+      },
+      "rapid_stop_reentries": {
+        "1": 9,
+        "2": 23,
+        "0.5": 1
+      }
+    }
+  },
+  "compromise": {
+    "parameters": {
+      "emergency_exit_risk": 0.65,
+      "emergency_exit_count": 5
+    },
+    "train": {
+      "n": 2960,
+      "critical": 811,
+      "coverage_fault": 0,
+      "NORMAL": 311,
+      "SAFE_MODE": 884,
+      "EMERGENCY_STOP": 1765,
+      "critical_missed": 0,
+      "noncritical_stops": 954,
+      "transitions": 47,
+      "stop_entries": 18,
+      "rapid_transitions": {
+        "1": 1,
+        "2": 6,
+        "0.5": 0
+      },
+      "rapid_stop_reentries": {
+        "1": 0,
+        "2": 1,
+        "0.5": 0
+      }
+    },
+    "holdout": {
+      "n": 1974,
+      "critical": 708,
+      "coverage_fault": 0,
+      "NORMAL": 79,
+      "SAFE_MODE": 444,
+      "EMERGENCY_STOP": 1451,
+      "critical_missed": 0,
+      "noncritical_stops": 743,
+      "transitions": 24,
+      "stop_entries": 10,
+      "rapid_transitions": {
+        "1": 1,
+        "2": 2,
+        "0.5": 0
+      },
+      "rapid_stop_reentries": {
+        "1": 0,
+        "2": 0,
+        "0.5": 0
+      }
+    }
+  },
+  "rapid_metric": "Recorded logger timestamp differences in seconds; count later transition or STOP reentry within inclusive window, carry history across split; descriptive not independently validated."
+}
