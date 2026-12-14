@@ -25,6 +25,7 @@ jobs:
       LIBGL_ALWAYS_SOFTWARE: "1"
       QT_QPA_PLATFORM: offscreen
       ROS_DOMAIN_ID: "76"
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
       PLANNER: ${{ matrix.planner }}
     defaults:
       run:
@@ -57,18 +58,37 @@ jobs:
           git -c safe.directory="$PWD" rev-parse HEAD > "$out/git_sha.txt"
           dpkg-query -W -f='${binary:Package}\t${Version}\n' 'ros-jazzy-*' | sort > "$out/ros_packages.tsv"
           gz sim --versions > "$out/gazebo_versions.txt"
-          timeout --signal=INT --kill-after=20s 8m ros2 launch dynnav_bringup dynnav_turtlebot3.launch.py slam:=True headless:=True use_rviz:=False planner:="$PLANNER" > "$out/launch.log" 2>&1 &
+          timeout --signal=INT --kill-after=20s 8m ros2 launch dynnav_bringup dynnav_turtlebot3.launch.py slam:=True headless:=True use_rviz:=False planner:="$PLANNER" autostart:=False > "$out/launch.log" 2>&1 &
           pid=$!
           trap 'kill -TERM "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
+          # Preserve generated parameters even when staged readiness fails.
+          for attempt in $(seq 1 30); do
+            if compgen -G '/tmp/dynnav_sim_*/nav2_params.yaml' >/dev/null; then break; fi
+            sleep 1
+          done
+          cp /tmp/dynnav_sim_*/nav2_params.yaml "$out/nav2_params.yaml"
+          startup_rc=0
+          python3 ros2_ws/src/dynnav_bringup/scripts/start_staged_simulation.py --simulation-only --out "$out/startup.json" || startup_rc=$?
+          if test -s "$out/startup.json"; then
+            (cd "$out"; sha256sum startup.json nav2_params.yaml > startup_sha256.txt)
+          fi
+          test "$startup_rc" -eq 0
           python3 ros2_ws/src/dynnav_bringup/scripts/probe_live_slam.py --timeout 180 --out "$out/readiness.json"
           kill -0 "$pid"
           test -s "$out/occupancy.json"
           test -s "$out/map.yaml"
           test -s "$out/map.pgm"
           cp /tmp/dynnav_sim_*/nav2_params.yaml "$out/nav2_params.yaml"
-          (cd "$out"; sha256sum occupancy.json map.yaml map.pgm nav2_params.yaml readiness.json > sha256.txt)
+          (cd "$out"; sha256sum occupancy.json map.yaml map.pgm nav2_params.yaml startup.json readiness.json > sha256.txt)
           navigation_rc=0
-          python3 ros2_ws/src/dynnav_bringup/scripts/probe_navigation.py --simulation-only --out "$out/navigation.json" --timeout 90 || navigation_rc=$?
+          selection_args=()
+          if [[ "$PLANNER" == c01_* ]]; then
+            selection_args+=(--require-zero-costmap)
+          fi
+          python3 ros2_ws/src/dynnav_bringup/scripts/probe_navigation.py --simulation-only --out "$out/navigation.json" --timeout 90 "${selection_args[@]}" || navigation_rc=$?
+          if test -s "$out/goal_selection_costmap.bin"; then
+            (cd "$out"; sha256sum goal_selection_costmap.bin >> sha256.txt)
+          fi
           if test -s "$out/navigation.json"; then
             (cd "$out"; sha256sum navigation.json >> sha256.txt)
           fi
