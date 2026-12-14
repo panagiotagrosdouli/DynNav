@@ -1,5 +1,9 @@
 # C01 · Μαθημένες ευρετικές για βέλτιστη αναζήτηση A*
 
+## Freiburg 079 και native benchmark
+
+[Νέα διερευνητική μελέτη Freiburg](docs/FREIBURG079_RAW_POSE.md): 96 ερωτήματα, 1.152 αναζητήσεις, όλες με βέλτιστο κόστος και έγκυρη διαδρομή. Ευκλείδεια κατάταξη 10,32% λιγότερες επεκτάσεις έναντι ALT-16· learned 2,16% και 1,71%. Μη διορθωμένη τροχιά, όχι επιβεβαιωτική μελέτη. [Native benchmark Örebro](docs/NATIVE_OREBRO_BENCHMARK.md): δύο πραγματικές εκτελέσεις Node, οι κλασικές μέθοδοι ταχύτερες από τις νευρωνικές. [Σύνθεση τεσσάρων χώρων](docs/FOUR_SITE_SYNTHESIS.md), [βιβλιογραφική διαφοροποίηση](docs/PRIOR_ART_AUDIT.md).
+
 ## Πραγματικό πείραμα ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2
 
 [Νέο live πείραμα C01](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). Η έκβαση και η πραγματική καταγραφή δεν έχουν ακόμη επαληθευτεί. Η κοινή πλατφόρμα TurtleBot3 είναι διαφορετική από το μοντέλο του στόλου. [Μεθοδολογία](../../scripts/live_nav2/README.md) · [Τεκμήρια](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).

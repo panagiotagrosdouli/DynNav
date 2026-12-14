@@ -1,5 +1,9 @@
 # DynNav C01 — Learned Heuristics for Optimal A* Search
 
+## Freiburg and native timing follow-up
+
+[Recorded Freiburg 079 raw-pose pilot](docs/FREIBURG079_RAW_POSE.md): 96 tasks, 1,152 searches; all costs and paths checked. Euclidean reduces expansions 10.32% versus classic ALT-16; learned models 2.16% and 1.71%. Uncalibrated raw-pose reconstruction, not confirmation. [Native Örebro benchmark](docs/NATIVE_OREBRO_BENCHMARK.md): two real Node runs with exact planner, derived grid and frozen weights, both classical methods faster than eager/lazy learned methods. [Four-site synthesis](docs/FOUR_SITE_SYNTHESIS.md) and [prior-art audit](docs/PRIOR_ART_AUDIT.md). No validated release.
+
 ## Actual ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2 experiment
 
 [New C01 live experiment](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). Its outcome and actual recording have not yet been verified. This uses the shared TurtleBot3 platform, not the dedicated fleet SDF. [Method](../../scripts/live_nav2/README.md) · [Evidence](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).
