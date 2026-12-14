@@ -1,0 +1,63 @@
+name: C21 C22 on-policy Gazebo updates
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/agent-feedback.yml'
+      - 'scripts/research_fleet/ppo_gazebo.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    container: ros:jazzy-ros-base-noble
+    defaults:
+      run:
+        shell: bash
+    env:
+      ROS_DOMAIN_ID: '53'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install real ROS 2 and Gazebo Harmonic
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ros-jazzy-ros-gz ros-jazzy-rclpy ros-jazzy-geometry-msgs ros-jazzy-nav-msgs ros-jazzy-sensor-msgs python3-torch
+          source /opt/ros/jazzy/setup.bash
+          gz sim --versions
+          ros2 pkg prefix ros_gz_bridge
+      - name: Run real simulator and ROS bridge, retain raw world and wheel poses
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          set -u
+          git config --global --add safe.directory "$PWD"
+          out="$PWD/results/research_fleet/ppo"
+          mkdir -p "$out"
+          python3 scripts/research_fleet/build_world.py --ids "C21,C22" --out "$out"
+          gz sim --versions > "$out/gazebo_versions.txt"
+          git rev-parse HEAD > "$out/source_revision.txt"
+          gz sim -r -s "$out/world.sdf" > "$out/gazebo.log" 2>&1 &
+          gzpid=$!
+          ros2 run ros_gz_bridge parameter_bridge --ros-args -p config_file:="$out/bridge.yaml" > "$out/bridge.log" 2>&1 &
+          bridgepid=$!
+          trap 'kill "$bridgepid" "$gzpid" 2>/dev/null || true' EXIT
+          timeout --signal=INT --kill-after=10s 450s python3 scripts/research_fleet/ppo_gazebo.py "$out"
+      - name: Print simulator diagnostics on failure
+        if: failure()
+        run: |
+          out="$PWD/results/research_fleet/ppo"
+          for log in "$out/gazebo.log" "$out/bridge.log"; do
+            if test -f "$log"; then tail -150 "$log"; fi
+          done
+      - name: Retain observed data and per-robot trajectory visuals
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dynnav-live-ppo
+          path: results/research_fleet/ppo
+          if-no-files-found: warn
+          retention-days: 14

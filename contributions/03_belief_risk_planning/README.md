@@ -274,3 +274,5 @@ The current evidence supports the claim that the evaluated risk-aware objective 
 Academic use should report the repository commit, experiment command, risk metric, \(\lambda\), calibration method, data provenance, map parameters, and random seed.
 
 [C03 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c03)
+
+[Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)

@@ -586,3 +586,5 @@ Verified offline: 2,328 matched Dingo/ground-truth pairs, 699 held out; 95% nomi
 Validate clocks and extrinsics, obtain independent sequences and covariance outputs; assess coverage and sharpness.
 
 [C02 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c02)
+
+[Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)

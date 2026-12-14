@@ -1,5 +1,7 @@
 # DynNav
 
+[Phase 2 Gazebo missions, mapping and training results](docs/PHASE2_RESULTS.md)
+
 [December 14 research status](docs/MASTER_RESEARCH_STATUS.md) · [Measured offline comparisons](docs/SCIENTIFIC_GAPS.md) · [C01–C26 tracker](docs/RESEARCH_PROGRESS_MATRIX.md)
 ## 26-robot fleet — measured Gazebo execution
 
@@ -521,4 +523,3 @@ The typed Dingo observation adapter, causal LiDAR–odometry pairing, ROS 2 reco
 The correlated closure extension adds a finite joint-distribution oracle and Python augmented-state planner integration. The [frozen synthetic benchmark v1.1](experiments/protocols/correlated_hazard_benchmark_v1_1.yaml) was executed with 6,000 paired latent outcomes and 36,000 method evaluations; see its [retained evidence](evidence/correlated_monte_carlo_v1_1_2026-12-09/manifest.json). The two maps share a topology family; correlated and independent history-aware success tied, with shorter correlated routes under negative dependence. The current manuscript and independent-only consumers, including the cut planner and existing execution simulator, must not be interpreted as supporting correlated hazards. The Python hard-return planner now accepts explicit finite joint distributions and retains prior executed activation indices at replanning; this is a model-conditional constraint, not a physical safety guarantee. No physical-robot efficacy is claimed.
 
 The C++ Nav2 history search now accepts explicit joint distributions and a hard return floor. [Cross-language parity evidence](evidence/correlated_cpp_parity_2026-12-09/manifest.json) records 992 passing fixed-model comparisons and a successful Jazzy build/plugin discovery. [Live Nav2 action evidence](evidence/live_correlated_nav2_2026-12-09.json) records 11 expected actual Jazzy planner-server responses (nine successful paths, two expected NO_VALID_PATH rejections) on a synthetic fixed costmap and injected transition-message stimuli. Correlated closed-loop Gazebo execution and physical validation remain separate milestones.
-

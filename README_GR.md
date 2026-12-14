@@ -1,5 +1,7 @@
 # DynNav
 
+[Νεότερες εκτελέσεις Gazebo και αποτελέσματα εκπαίδευσης](docs/PHASE2_RESULTS.md)
+
 [Πρόοδος ανά ερευνητική συνεισφορά](docs/RESEARCH_PROGRESS_MATRIX.md) · [Πειραματικά αποτελέσματα και περιορισμοί](docs/SCIENTIFIC_GAPS.md)
 ## Στόλος 26 ρομπότ — μετρημένη εκτέλεση Gazebo
 
@@ -140,4 +142,3 @@ Publication-facing claim σημαίνει implementation, deterministic regressi
 Η ισχυρότερη comparative evidence βάση παραμένει synthetic/geometric. Τα επόμενα hardening βήματα είναι probability-miscalibration και partial-observability/delayed-revelation stress tests, καθώς και ευρύτερο predeclared Gazebo study μόνο αν πρόκειται να διατυπωθεί execution-efficacy claim.
 
 [Repository guide](docs/REPOSITORY_GUIDE.md) · [Claims](CLAIM_EVIDENCE_MATRIX.md) · [Protocol](EXPERIMENT_PROTOCOL_V3.md) · [Failure cases](FAILURE_CASES.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff) · [License](LICENSE)
-

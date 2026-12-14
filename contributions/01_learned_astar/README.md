@@ -729,3 +729,5 @@ Verified offline: 36 generated-query method rows on the official real LILocBench
 Train on independently sourced real maps; evaluate disjoint sites, cost optimality, expansions and latency.
 
 [C01 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c01)
+
+[Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)

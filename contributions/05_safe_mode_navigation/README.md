@@ -311,3 +311,5 @@ Academic use should report the repository commit, controller configuration, risk
 The [actual prior workflow](https://github.com/panagiotagrosdouli/DynNav/actions/runs/48420876479) evaluated 480 original recorded front LaserScan messages: 17 NORMAL, 9 SAFE_MODE, 454 EMERGENCY_STOP, 0 invalid frames; 20 regression tests passed. These are replay decisions, not 454 observed physical stops. The [complete retained evidence](../../evidence/c05_recorded_lidar_verified_2026-12-10.json) preserves the original aggregate and log ZIP. The [full-rate follow-up](FULL_RATE_RECORDED_PROTOCOL.md) is proposed in PR #289; its execution is blocked before runner steps, so no new measurements are claimed.
 
 [C05 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c05)
+
+[Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)

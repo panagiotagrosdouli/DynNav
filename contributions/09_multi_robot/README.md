@@ -258,3 +258,5 @@ Contribution 09 establishes the multi-robot coordination layer of DynNav.
 The upgraded version makes coordination measurable by checking whether a team plan is conflict-free, risk-budget-feasible, and belief-consistent.
 
 [C09 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c09)
+
+[Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)

@@ -251,3 +251,5 @@ When using this module academically, report the exact commit, route definitions,
 Four original MiR100 CSV recordings were retrieved and evaluated without generated measurements. Fit on June 26, 2024 and evaluate on July 5, 2024, in the same laboratory. 12,246 source packets, 11,820 accepted (7,333 fit, 4,487 held out); 426 WiFi values outside [-150, 0] dBm excluded and counted without sign correction. BLE MAE: 4.962 baseline, 4.425 spatial; WiFi MAE: 6.505 baseline, 5.595 spatial (dB). This is an exploratory cross-day prediction comparison, not measured link availability, physical route selection or an energy-aware mission. Original raw-file license not established; raw recordings are not redistributed. The independent Python rerun is pending CI. The measured electrical-energy track remains blocked on source acquisition.
 
 [C06 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c06)
+
+[Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)

@@ -309,3 +309,5 @@ r_{\mathrm{on},t}=f(\sigma_t^{\mathrm{cal}},R_t,\rho_t,a_t,m_t),
 Η [προηγούμενη πραγματική εκτέλεση](https://github.com/panagiotagrosdouli/DynNav/actions/runs/48420876479) αξιολόγησε 480 αρχικές σαρώσεις LiDAR: 17 NORMAL, 9 SAFE_MODE, 454 EMERGENCY_STOP, 0 μη έγκυρες σαρώσεις· 20 tests επιτυχή. Πρόκειται για αποφάσεις offline επανεκτέλεσης, όχι 454 φυσικές ακινητοποιήσεις. [Πλήρη διατηρημένα αποτελέσματα](../../evidence/c05_recorded_lidar_verified_2026-12-10.json). Το [νέο πρωτόκολλο](FULL_RATE_RECORDED_PROTOCOL.md) του #289 χρησιμοποιεί όλες τις εμπρόσθιες σαρώσεις και προηγούμενο odometry. Η νέα εκτέλεση δεν ξεκίνησε λόγω υποδομής CI· δεν υπάρχουν νέα μετρημένα αποτελέσματα.
 
 [C05 πειραματικά όρια και εκκρεμείς έλεγχοι](../../docs/RESEARCH_PROGRESS_MATRIX.md#c05)
+
+[Αποτελέσματα αποστολής και πειραματικά όρια](../../docs/PHASE2_RESULTS.md)

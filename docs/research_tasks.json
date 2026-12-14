@@ -68,8 +68,10 @@
    },
    "next_step": "Train on independently sourced real maps; evaluate disjoint sites, cost optimality, expansions and latency.",
    "rendered_record": "contributions/01_learned_astar/robot/rendered.json",
-   "closed_loop_report": "robots/atlas_run_49312365680.json",
-   "scoped_mission_gate": "VERIFIED"
+   "closed_loop_report": "robots/nine_run_49313398996.json",
+   "scoped_mission_gate": "VERIFIED",
+   "terminal_error_m": 0.05741346555370799,
+   "transfer": "experiments/recorded_pilots/transfer.json"
   },
   {
    "id": "C02",
@@ -80,7 +82,7 @@
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
     "gazebo": "VERIFIED",
-    "mission": "BLOCKED",
+    "mission": "PARTIALLY_IMPLEMENTED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
@@ -109,7 +111,11 @@
     }
    },
    "next_step": "Validate clocks and extrinsics, obtain independent sequences and covariance outputs; assess coverage and sharpness.",
-   "rendered_record": "contributions/02_uncertainty_calibration/robot/rendered.json"
+   "rendered_record": "contributions/02_uncertainty_calibration/robot/rendered.json",
+   "closed_loop_report": "robots/nine_run_49313398996.json",
+   "scoped_mission_gate": "VERIFIED",
+   "terminal_error_m": 0.06607052626880006,
+   "diagnostics": "experiments/recorded_pilots/replay_missions.json"
   },
   {
    "id": "C03",
@@ -160,8 +166,9 @@
    },
    "next_step": "Acquire independent occupancy and hazard labels, validate frame/time calibration and evaluate safety separately.",
    "rendered_record": "contributions/03_belief_risk_planning/robot/rendered.json",
-   "closed_loop_report": "robots/atlas_run_49312365680.json",
-   "scoped_mission_gate": "VERIFIED"
+   "closed_loop_report": "robots/nine_run_49313398996.json",
+   "scoped_mission_gate": "VERIFIED",
+   "terminal_error_m": 0.07621061360815402
   },
   {
    "id": "C04",
@@ -217,8 +224,9 @@
    },
    "next_step": "Compare verified recorded changes, independent map truth and controlled physical interventions; measure actual return success.",
    "rendered_record": "contributions/04_irreversibility_returnability/robot/rendered.json",
-   "closed_loop_report": "robots/atlas_run_49312365680.json",
-   "scoped_mission_gate": "VERIFIED"
+   "closed_loop_report": "robots/nine_run_49313398996.json",
+   "scoped_mission_gate": "VERIFIED",
+   "terminal_error_m": 0.05428214795354548
   },
   {
    "id": "C05",
@@ -285,7 +293,7 @@
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
     "gazebo": "VERIFIED",
-    "mission": "BLOCKED",
+    "mission": "PARTIALLY_IMPLEMENTED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
@@ -311,7 +319,10 @@
     }
    },
    "next_step": "Acquire synchronized current, voltage and wireless telemetry; compare joules and link availability.",
-   "rendered_record": "contributions/06_energy_connectivity/robot/rendered.json"
+   "rendered_record": "contributions/06_energy_connectivity/robot/rendered.json",
+   "closed_loop_report": "robots/nine_run_49313398996.json",
+   "scoped_mission_gate": "VERIFIED",
+   "terminal_error_m": 0.0714106914761661
   },
   {
    "id": "C07",
@@ -360,8 +371,9 @@
    },
    "next_step": "Replay real partial scans and held-out observations; measure information gain, coverage and executed return.",
    "rendered_record": "contributions/07_next_best_view/robot/rendered.json",
-   "closed_loop_report": "robots/atlas_run_49312365680.json",
-   "scoped_mission_gate": "VERIFIED"
+   "closed_loop_report": "robots/nine_run_49313398996.json",
+   "scoped_mission_gate": "VERIFIED",
+   "terminal_error_m": 0.06086548792712115
   },
   {
    "id": "C08",
@@ -411,7 +423,7 @@
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
     "gazebo": "VERIFIED",
-    "mission": "BLOCKED",
+    "mission": "PARTIALLY_IMPLEMENTED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
@@ -438,7 +450,10 @@
     }
    },
    "next_step": "Acquire synchronized multi-robot poses and messages; evaluate collisions, deadlocks and coordination latency.",
-   "rendered_record": "contributions/09_multi_robot/robot/rendered.json"
+   "rendered_record": "contributions/09_multi_robot/robot/rendered.json",
+   "closed_loop_report": "robots/nine_run_49313398996.json",
+   "scoped_mission_gate": "VERIFIED",
+   "terminal_error_m": 0.05847731160700656
   },
   {
    "id": "C10",
@@ -714,7 +729,7 @@
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
     "gazebo": "VERIFIED",
-    "mission": "BLOCKED",
+    "mission": "PARTIALLY_IMPLEMENTED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
@@ -739,7 +754,10 @@
     }
    },
    "next_step": "Acquire RGB/depth, calibrated poses and independent semantic labels; evaluate graph edges and geometry.",
-   "rendered_record": "contributions/17_topological_semantic_maps/robot/rendered.json"
+   "rendered_record": "contributions/17_topological_semantic_maps/robot/rendered.json",
+   "closed_loop_report": "robots/nine_run_49313398996.json",
+   "scoped_mission_gate": "VERIFIED",
+   "terminal_error_m": 0.0701200771688361
   },
   {
    "id": "C18",
@@ -850,7 +868,8 @@
     }
    },
    "next_step": "Use recorded failure logs with independent cause review; evaluate factual attribution and abstention.",
-   "rendered_record": "contributions/20_multimodal_failure_explainer/robot/rendered.json"
+   "rendered_record": "contributions/20_multimodal_failure_explainer/robot/rendered.json",
+   "diagnostics": "experiments/recorded_pilots/replay_missions.json"
   },
   {
    "id": "C21",
@@ -1046,7 +1065,7 @@
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
     "gazebo": "VERIFIED",
-    "mission": "BLOCKED",
+    "mission": "PARTIALLY_IMPLEMENTED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
@@ -1067,7 +1086,10 @@
     }
    },
    "next_step": "Acquire real distributed message and robot traces; evaluate agreement, convergence and fault recovery.",
-   "rendered_record": "contributions/26_swarm_consensus/robot/rendered.json"
+   "rendered_record": "contributions/26_swarm_consensus/robot/rendered.json",
+   "closed_loop_report": "robots/nine_run_49313398996.json",
+   "scoped_mission_gate": "VERIFIED",
+   "terminal_error_m": 0.0704861769751005
   }
  ],
  "evidence_scope": "VERIFIED applies only to the scoped output linked in this row. BLOCKED means no independent verification here. Physical trials remain unverified.",
