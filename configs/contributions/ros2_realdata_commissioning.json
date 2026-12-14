@@ -159,7 +159,9 @@
       ],
       "historical_ros_source": null,
       "historical_dataset_document": "contributions/06_energy_connectivity/REAL_DINGO_ODOMETRY_RESOURCE_EVIDENCE.md",
-      "status": "commissioning_required"
+      "status": "passive_telemetry_implemented_native_validation_pending",
+      "new_ros_package": "ros2_ws/src/dynnav_c06_resources",
+      "new_dataset_result": "contributions/06_energy_connectivity/results/c06_mir100_telemetry_validation_2026-12-14.json"
     },
     {
       "id": "C07",
@@ -606,7 +608,8 @@
       ],
       "historical_ros_source": null,
       "historical_dataset_document": null,
-      "status": "commissioning_required"
+      "status": "commissioning_required",
+      "physical_robot_scope": "passive clean capture only; never inject attacks into physical robot"
     },
     {
       "id": "C26",
