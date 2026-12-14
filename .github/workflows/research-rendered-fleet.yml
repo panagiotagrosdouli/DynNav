@@ -1,4 +1,4 @@
-name: Rendered Gazebo sensor and ROS bag pilot
+name: Rendered Gazebo sensors and ROS bags C01-C26
 on:
   pull_request:
     paths:
@@ -17,10 +17,20 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - batch: C01-C05
-            ids: C01,C05
-          - batch: C11-C23
-            ids: C11,C23
+          - batch: C01-C04
+            ids: C01,C02,C03,C04
+          - batch: C05-C08
+            ids: C05,C06,C07,C08
+          - batch: C09-C12
+            ids: C09,C10,C11,C12
+          - batch: C13-C16
+            ids: C13,C14,C15,C16
+          - batch: C17-C20
+            ids: C17,C18,C19,C20
+          - batch: C21-C24
+            ids: C21,C22,C23,C24
+          - batch: C25-C26
+            ids: C25,C26
     defaults:
       run:
         shell: bash
