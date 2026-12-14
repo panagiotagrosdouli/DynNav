@@ -45,10 +45,29 @@ def main():
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--expected", type=Path)
+    parser.add_argument("--expected-partitioned", type=Path)
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
-    sites = {site: {"sha": SOURCES[site][1], **audit(site, read_site(site, args.cache))}
-             for site in SOURCES}
+    rows = {site: read_site(site, args.cache) for site in SOURCES}
+    sites = {site: {"sha": SOURCES[site][1], **audit(site, scans)}
+             for site, scans in rows.items()}
+    partitions = {}
+    for site, scans in rows.items():
+        splits = {"train": scans[:2960], "holdout": scans[2960:]} if site == "fr079" else {"all": scans}
+        partitions[site] = {"sha": SOURCES[site][1], "partitions": {}}
+        for name, split in splits.items():
+            m = audit(site, split)
+            both = m["min_critical"] - m["min_only_critical"]
+            partitions[site]["partitions"][name] = {
+                **{k: m[k] for k in ("n", "min_critical", "q10_critical", "min_only_critical",
+                                       "q10_only_critical", "coverage_faults")},
+                "both_critical": both,
+                "neither_critical": m["n"] - both - m["min_only_critical"] - m["q10_only_critical"],
+            }
+    if args.expected_partitioned:
+        target = json.loads(args.expected_partitioned.read_text())["sites"]
+        if partitions != target:
+            raise AssertionError("Partitioned proxy divergence mismatch")
     if args.expected:
         reference = json.loads(args.expected.read_text())["sites"]
         if sites.keys() != reference.keys():
@@ -64,7 +83,7 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps({"scope": "Native Python offline comparison of pinned recorded scans; no ROS middleware or collision labels",
                                       "assumed_range_m": [.05, 8.], "critical_threshold": .95,
-                                      "sites": sites}, indent=2, allow_nan=False) + "\n")
+                                      "sites": sites, "partitioned_sites": partitions}, indent=2, allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":
