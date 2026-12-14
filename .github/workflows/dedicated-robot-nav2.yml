@@ -52,13 +52,13 @@ jobs:
       - name: Install ROS 2 Jazzy and build native planner
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-rosdep python3-yaml python3-numpy python3-scipy ros-jazzy-rmw-cyclonedds-cpp ros-jazzy-ros-gz ros-jazzy-nav2-bringup ros-jazzy-slam-toolbox ros-jazzy-robot-state-publisher ros-jazzy-rviz2
+          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-rosdep python3-yaml python3-numpy python3-scipy ros-jazzy-rmw-cyclonedds-cpp ros-jazzy-ros-gz ros-jazzy-nav2-bringup ros-jazzy-slam-toolbox ros-jazzy-robot-state-publisher ros-jazzy-rviz2 ros-jazzy-rosbag2-storage-mcap
           rosdep init 2>/dev/null || true
           rosdep update
           rosdep install --from-paths ros2_ws/src/dynnav_nav2_cpp --ignore-src --rosdistro jazzy -r -y
           source /opt/ros/jazzy/setup.bash
           colcon build --base-paths ros2_ws/src/dynnav_nav2_cpp --packages-select dynnav_nav2_cpp
-      - name: Generate and start actual dedicated robot (no motion goals)
+      - name: Start dedicated robot, audit measured sensors, and run scoped missions
         run: |
           set -eo pipefail
           source /opt/ros/jazzy/setup.bash
@@ -73,7 +73,15 @@ jobs:
           python3 ros2_ws/src/dynnav_bringup/scripts/start_staged_simulation.py --simulation-only --out "$out/startup.json"
           python3 ros2_ws/src/dynnav_bringup/scripts/probe_live_slam.py --timeout 90 --out "$out/readiness.json"
           kill -0 "$pid"
+          python3 scripts/dedicated_robot/scan_audit.py --expected-samples 1080 --out "$out/scan_audit.json"
           clearance=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["bounding_radius_m"])' "$out/bundle/manifest.json")
+          case "${{ matrix.id }}" in
+            C01|C03|C04|C07)
+              ros2 bag record -s mcap -o "$out/bag" /clock /scan /odom /tf /tf_static /map /cmd_vel /plan /dynnav/research_path > "$out/bag.log" 2>&1 &
+              bagpid=$!
+              trap 'kill -INT "$bagpid" 2>/dev/null || true; wait "$bagpid" 2>/dev/null || true; kill -TERM "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
+              ;;
+          esac
           case "${{ matrix.id }}" in
             C01)
               python3 ros2_ws/src/dynnav_bringup/scripts/probe_navigation.py --simulation-only --require-zero-costmap --base-frame base_footprint --clearance "$clearance" --out "$out/navigation.json" --timeout 120
@@ -86,6 +94,11 @@ jobs:
               echo "Base-stack readiness only; contribution-specific research mission not integrated."
               ;;
           esac
+          if [[ -n "${bagpid:-}" ]]; then
+            kill -INT "$bagpid"
+            wait "$bagpid" || true
+            test -s "$out/bag/metadata.yaml"
+          fi
           kill -0 "$pid"
       - name: Retain evidence including failed runs
         if: always()

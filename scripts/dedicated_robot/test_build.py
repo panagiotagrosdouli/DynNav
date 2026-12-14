@@ -12,7 +12,11 @@ class DedicatedTest(unittest.TestCase):
                 sdf,urdf,bridge,m=generate(r)
                 robot=ET.fromstring(sdf).find("world/model[@name='"+r["namespace"]+"']")
                 self.assertIsNotNone(robot)
-                self.assertIsNotNone(robot.find(".//sensor[@name='scan']"))
+                scan=robot.find(".//sensor[@name='scan']")
+                self.assertIsNotNone(scan)
+                self.assertEqual(scan.findtext("lidar/scan/horizontal/samples"),"1080")
+                self.assertEqual(m["simulation_lidar_samples"],1080)
+                self.assertEqual(m["original_lidar_samples"],180 if "lidar" in r["sensors"] else None)
                 u=ET.fromstring(urdf)
                 self.assertEqual(u.get("name"),r["namespace"])
                 links={l.get("name") for l in u.findall("link")}
