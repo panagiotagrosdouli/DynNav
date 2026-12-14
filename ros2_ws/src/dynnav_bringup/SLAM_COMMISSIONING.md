@@ -14,3 +14,14 @@ ros2 run nav2_map_server map_saver_cli -f /tmp/dynnav_map --ros-args -p use_sim_
 ```
 
 Repeat in a new process with planner:=dynnav. A pass is a readiness check, not a goal-execution test. Do not connect this simulation to a physical robot domain.
+
+
+## Short closed-loop goal gate (prospective)
+
+After the readiness probe and map snapshot, the workflow runs `probe_navigation.py` in the isolated simulation ROS domain 76. The script requires the explicit `--simulation-only` flag; this is not a hardware interlock. Never run it in a domain connected to physical robots.
+
+The goal is selected before motion from eight fixed map-frame directions, first at 0.8 m then 0.6 m from the current pose. Candidate segments are sampled at half the map resolution and must have a square known-free clearance stencil (0.25 m rounded up plus one cell); unknown and nonzero occupancy are rejected. No eligible corridor is an explicit gate failure, not a navigation failure or a reason to relax clearance. The selection is not a collision or reachability guarantee.
+
+Success requires accepted NavigateToPose, terminal SUCCEEDED with zero error code, advancing simulation clock, a recent transform, final map-position error at most 0.25 m, and net odometry displacement at least 0.3 m. Timeouts trigger bounded cancellation attempts; the workflow terminates the isolated simulator at exit. Retained navigation.json records goal, start/end localization and odometry, status, error, and wall/simulation time when available, including failure reason. Localization and odometry are not independent ground truth. These thresholds are engineering commissioning criteria, not statistically validated safety limits.
+
+Because each fresh run selects its goal from its own map, baseline and DynNav may receive different goals. This is a functional commissioning gate, not a paired planner comparison. Future comparisons must freeze shared start/goal, environment and seeds, and use independent simulator truth and collision instrumentation. No new simulation outcome is claimed until an exact-head artifact is available.
