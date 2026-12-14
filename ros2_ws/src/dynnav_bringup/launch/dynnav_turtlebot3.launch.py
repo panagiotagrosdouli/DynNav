@@ -48,7 +48,7 @@ def _setup(context):
                 "use_rviz": flag("use_rviz"),
                 "use_simulator": "True",
                 "use_composition": "False",
-                "autostart": "True",
+                "autostart": flag("autostart"),
                 "use_sim_time": "True",
             }.items(),
         ),
@@ -59,6 +59,7 @@ def generate_launch_description():
     nav2 = Path(get_package_share_directory("nav2_bringup"))
     bool_choices = ["True", "False", "true", "false"]
     return LaunchDescription([
+        DeclareLaunchArgument("autostart", default_value="True", choices=bool_choices),
         DeclareLaunchArgument("slam", default_value="True", choices=bool_choices),
         DeclareLaunchArgument("planner", default_value="baseline",
                               choices=["dynnav", "baseline", "c01_ergo", "c01_manhattan", "c01_shadow"]),
