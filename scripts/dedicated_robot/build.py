@@ -1,0 +1,174 @@
+"""Generate isolated dedicated-model ROS/Gazebo bundles from the existing SDFs."""
+import argparse
+import copy
+import hashlib
+import json
+import math
+from pathlib import Path
+import sys
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/"scripts/research_fleet"))
+from fleet_common import registry, world  # noqa: E402
+
+
+def pose(e):
+    v=[float(x) for x in e.findtext("pose","0 0 0 0 0 0").split()]
+    if len(v)!=6 or not all(math.isfinite(x) for x in v):
+        raise ValueError("unsupported SDF pose")
+    return v
+
+
+def origin(e,p):
+    ET.SubElement(e,"origin",xyz=" ".join(map(str,p[:3])),rpy=" ".join(map(str,p[3:])))
+
+
+def joint(root,name,parent,child,p,axis=None):
+    j=ET.SubElement(root,"joint",name=name,type="continuous" if axis else "fixed")
+    ET.SubElement(j,"parent",link=parent)
+    ET.SubElement(j,"child",link=child)
+    origin(j,p)
+    if axis:
+        ET.SubElement(j,"axis",xyz=axis)
+
+
+def make_urdf(model):
+    root=ET.Element("robot",name=model.get("name"))
+    ET.SubElement(root,"link",name="base_footprint")
+    links={l.get("name"):l for l in model.findall("link")}
+    positions={n:pose(l) for n,l in links.items()}
+    for n,l in links.items():
+        u=ET.SubElement(root,"link",name=n)
+        for tag in ("visual","collision"):
+            for item in l.findall(tag):
+                v=ET.SubElement(u,tag,name=item.get("name"))
+                origin(v,pose(item))
+                geom=ET.SubElement(v,"geometry")
+                s=item.find("geometry")[0]
+                attrs={"box":["size"],"cylinder":["radius","length"],"sphere":["radius"]}[s.tag]
+                ET.SubElement(geom,s.tag,**{a:s.findtext(a) for a in attrs})
+                if tag=="visual":
+                    mat=ET.SubElement(v,"material",name=n+"_"+item.get("name"))
+                    ET.SubElement(mat,"color",rgba=item.findtext("material/diffuse","0.5 0.5 0.5 1"))
+        for sensor in l.findall("sensor"):
+            name=sensor.get("name")+"_link"
+            ET.SubElement(root,"link",name=name)
+            joint(root,name+"_fixed",n,name,pose(sensor))
+            if sensor.get("type") in ("camera","depth_camera"):
+                optical=sensor.get("name")+"_optical_frame"
+                ET.SubElement(root,"link",name=optical)
+                joint(root,optical+"_fixed",name,optical,[0,0,0,-math.pi/2,0,-math.pi/2])
+    joint(root,"footprint_fixed","base_footprint","base_link",positions["base_link"])
+    for j in model.findall("joint"):
+        p,c=j.findtext("parent"),j.findtext("child")
+        if any(abs(v)>1e-9 for v in positions[p][3:]+positions[c][3:]):
+            raise ValueError("unsupported rotated link pose")
+        joint(root,j.get("name"),p,c,[a-b for a,b in zip(positions[c],positions[p])],
+              j.findtext("axis/xyz") if j.get("type")=="revolute" else None)
+    ET.indent(root)
+    return ET.tostring(root,encoding="unicode")
+
+
+def generate(r):
+    source=ROOT/r["directory"]/"robot/model.sdf"
+    root=ET.fromstring(world([r],True))
+    w=root.find("world")
+    model=w.find("model[@name='"+r["namespace"]+"']")
+    base=model.find("link[@name='base_link']")
+    original=base.find("sensor[@name='scan']") is not None
+    prefix="/model/"+r["namespace"]+"/"
+    if not original:
+        base.append(ET.fromstring(f"""<sensor name="scan" type="gpu_lidar">
+          <pose>0.09 0 0.13 0 0 0</pose><topic>{prefix}scan</topic>
+          <always_on>true</always_on><update_rate>5</update_rate>
+          <lidar><scan><horizontal><samples>180</samples><resolution>1</resolution>
+          <min_angle>-3.14159265</min_angle><max_angle>3.14159265</max_angle>
+          </horizontal></scan><range><min>0.08</min><max>8</max><resolution>0.01</resolution></range></lidar>
+        </sensor>"""))
+    model.append(ET.fromstring(f"""<plugin filename="gz-sim-joint-state-publisher-system"
+      name="gz::sim::systems::JointStatePublisher"><topic>{prefix}joint_state</topic>
+      <joint_name>left_joint</joint_name><joint_name>right_joint</joint_name></plugin>"""))
+    drive=model.find("plugin[@name='gz::sim::systems::DiffDrive']")
+    drive.find("frame_id").text="odom"
+    drive.find("child_frame_id").text="base_footprint"
+    for name,x,y,sx,sy in (("north",0,3,6,.1),("south",0,-3,6,.1),
+                          ("east",3,0,.1,6),("west",-3,0,.1,6),
+                          ("partition",1.3,1.1,.12,1.6)):
+        w.append(ET.fromstring(f"""<model name="{name}"><static>true</static><pose>{x} {y} .5 0 0 0</pose>
+          <link name="wall"><collision name="collision"><geometry><box><size>{sx} {sy} 1</size></box></geometry></collision>
+          <visual name="visual"><geometry><box><size>{sx} {sy} 1</size></box></geometry></visual></link></model>"""))
+    bridge=[]
+    def add(ros,gz,rt,gt,direction="GZ_TO_ROS"):
+        bridge.append(dict(ros_topic_name=ros,gz_topic_name=gz,ros_type_name=rt,gz_type_name=gt,direction=direction))
+    add("/clock","/clock","rosgraph_msgs/msg/Clock","gz.msgs.Clock")
+    add("/cmd_vel",prefix+"cmd_vel","geometry_msgs/msg/Twist","gz.msgs.Twist","ROS_TO_GZ")
+    add("/sim/odom",prefix+"odometry","nav_msgs/msg/Odometry","gz.msgs.Odometry")
+    add("/sim/scan",prefix+"scan","sensor_msgs/msg/LaserScan","gz.msgs.LaserScan")
+    add("/sim/imu",prefix+"imu","sensor_msgs/msg/Imu","gz.msgs.IMU")
+    add("/joint_states",prefix+"joint_state","sensor_msgs/msg/JointState","gz.msgs.Model")
+    for n in ("rgb","depth"):
+        if base.find("sensor[@name='"+n+"']") is not None:
+            add("/sim/"+n,prefix+n,"sensor_msgs/msg/Image","gz.msgs.Image")
+    half_track=float(drive.findtext("wheel_separation"))/2
+    radius=math.hypot(r["length_m"]/2+.04,max(r["width_m"]/2,half_track+.0225))
+    manifest=dict(id=r["id"],name=r["name"],source=str(source.relative_to(ROOT)),
+                  source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
+                  sensors=r["sensors"],added_simulation_lidar=not original,
+                  bounding_radius_m=radius,planner="c01_ergo" if r["id"]=="C01" else "baseline",
+                  contribution_algorithm_selected=r["id"]=="C01",
+                  scope="dedicated simulation base-stack candidate; no physical trials",physical_robot_trials=0)
+    ET.indent(root)
+    return ET.tostring(root,encoding="unicode"),make_urdf(model),bridge,manifest
+
+
+def parameters(r,m,nav2,slam):
+    p=copy.deepcopy(nav2)
+    for name in ("global_costmap","local_costmap"):
+        v=p[name][name]["ros__parameters"]
+        v["robot_base_frame"]="base_footprint"
+        v.pop("footprint",None)
+        v["robot_radius"]=m["bounding_radius_m"]
+        v["track_unknown_space"]=name=="global_costmap"
+    p["bt_navigator"]["ros__parameters"]["robot_base_frame"]="base_footprint"
+    for name in ("behavior_server","collision_monitor","docking_server"):
+        if name in p:
+            v=p[name]["ros__parameters"]
+            for key in ("robot_base_frame","base_frame_id","base_frame"):
+                if key in v:
+                    v[key]="base_footprint"
+    if r["id"]=="C01":
+        v=p["planner_server"]["ros__parameters"]
+        v["planner_plugins"]=["GridBased"]
+        v["GridBased"]={"plugin":"dynnav_nav2_cpp::C01ErgoPlanner","learned":True}
+    v=p["velocity_smoother"]["ros__parameters"]
+    v["max_velocity"]=[.20,0.,.60]
+    v["min_velocity"]=[-.15,0.,-.60]
+    s=copy.deepcopy(slam)
+    s["slam_toolbox"]["ros__parameters"].update(base_frame="base_footprint",odom_frame="odom",map_frame="map",scan_topic="/scan",use_sim_time=True)
+    p.update(s)
+    return p
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--id",required=True)
+    parser.add_argument("--out",type=Path,required=True)
+    parser.add_argument("--nav2-params",type=Path,required=True)
+    parser.add_argument("--slam-params",type=Path,required=True)
+    args=parser.parse_args()
+    import yaml
+    robots=registry(args.id)
+    if len(robots)!=1:
+        parser.error("one robot per isolated graph")
+    r=robots[0]
+    sdf,description,bridge,m=generate(r)
+    p=parameters(r,m,yaml.safe_load(args.nav2_params.read_text()),yaml.safe_load(args.slam_params.read_text()))
+    args.out.mkdir(parents=True,exist_ok=False)
+    for name,data in (("world.sdf",sdf),("robot.urdf",description),("bridge.yaml",json.dumps(bridge,indent=2)),
+                      ("manifest.json",json.dumps(m,indent=2)),("nav2.yaml",yaml.safe_dump(p,sort_keys=False))):
+        (args.out/name).write_text(data+"\n")
+
+
+if __name__=="__main__":
+    main()

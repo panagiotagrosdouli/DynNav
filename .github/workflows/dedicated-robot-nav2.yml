@@ -1,0 +1,77 @@
+name: Dedicated contribution robot ROS 2 Nav2
+on:
+  pull_request:
+    paths:
+      - 'scripts/dedicated_robot/**'
+      - 'contributions/*/robot/model.sdf'
+      - 'configs/contributions/robot_fleet.json'
+      - '.github/workflows/dedicated-robot-nav2.yml'
+  workflow_dispatch:
+    inputs:
+      robot_ids:
+        description: JSON array of contribution IDs (one isolated job each)
+        required: true
+        default: '["C01","C02","C03","C04","C05","C06","C07","C08","C09","C10","C11","C12","C13","C14","C15","C16","C17","C18","C19","C20","C21","C22","C23","C24","C25","C26"]'
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: python3 -m unittest discover -s scripts/dedicated_robot -p 'test_*.py'
+  simulation:
+    needs: contracts
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        id: ${{ fromJSON(inputs.robot_ids || '["C01","C11","C26"]') }}
+    env:
+      ROS_DOMAIN_ID: '76'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      QT_QPA_PLATFORM: offscreen
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install ROS 2 Jazzy and build native planner
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-rosdep python3-yaml ros-jazzy-ros-gz ros-jazzy-nav2-bringup ros-jazzy-slam-toolbox ros-jazzy-robot-state-publisher ros-jazzy-rviz2
+          rosdep init 2>/dev/null || true
+          rosdep update
+          rosdep install --from-paths ros2_ws/src/dynnav_nav2_cpp --ignore-src --rosdistro jazzy -r -y
+          source /opt/ros/jazzy/setup.bash
+          colcon build --base-paths ros2_ws/src/dynnav_nav2_cpp --packages-select dynnav_nav2_cpp
+      - name: Generate and start actual dedicated robot (no motion goals)
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          out="$PWD/results/dedicated/${{ matrix.id }}"
+          mkdir -p "$out"
+          git -c safe.directory="$PWD" rev-parse HEAD > "$out/source_revision.txt"
+          python3 scripts/dedicated_robot/build.py --id "${{ matrix.id }}" --out "$out/bundle" --nav2-params "$(ros2 pkg prefix nav2_bringup)/share/nav2_bringup/params/nav2_params.yaml" --slam-params "$(ros2 pkg prefix slam_toolbox)/share/slam_toolbox/config/mapper_params_online_sync.yaml"
+          timeout --signal=INT --kill-after=20s 8m ros2 launch "$PWD/scripts/dedicated_robot/dedicated.launch.py" bundle:="$out/bundle" > "$out/launch.log" 2>&1 &
+          pid=$!
+          trap 'kill -TERM "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
+          python3 ros2_ws/src/dynnav_bringup/scripts/start_staged_simulation.py --simulation-only --out "$out/startup.json"
+          python3 ros2_ws/src/dynnav_bringup/scripts/probe_live_slam.py --timeout 90 --out "$out/readiness.json"
+          kill -0 "$pid"
+      - name: Retain evidence including failed runs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dedicated-${{ matrix.id }}
+          path: results/dedicated/${{ matrix.id }}/
+          if-no-files-found: warn
