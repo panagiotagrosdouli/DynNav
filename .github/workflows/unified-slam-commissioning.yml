@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        planner: [baseline, dynnav]
+        planner: [baseline, dynnav, c01_ergo, c01_manhattan]
     env:
       LIBGL_ALWAYS_SOFTWARE: "1"
       QT_QPA_PLATFORM: offscreen
@@ -31,6 +31,8 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Install dependencies
         run: |
           apt-get update
@@ -69,6 +71,16 @@ jobs:
           python3 ros2_ws/src/dynnav_bringup/scripts/probe_navigation.py --simulation-only --out "$out/navigation.json" --timeout 90 || navigation_rc=$?
           if test -s "$out/navigation.json"; then
             (cd "$out"; sha256sum navigation.json >> sha256.txt)
+          fi
+          if [[ "$PLANNER" == c01_* ]]; then
+            grep -E 'C01 planner=GridBased .*cost_cells=' "$out/launch.log" > "$out/c01_planner_trace.log"
+            test -s "$out/c01_planner_trace.log"
+            if [[ "$PLANNER" == c01_ergo ]]; then
+              grep -E 'learned=1 .*neural_calls=[1-9][0-9]*' "$out/c01_planner_trace.log"
+            else
+              grep -E 'learned=0 .*neural_calls=0' "$out/c01_planner_trace.log"
+            fi
+            (cd "$out"; sha256sum c01_planner_trace.log >> sha256.txt)
           fi
           test "$navigation_rc" -eq 0
           kill -0 "$pid"

@@ -1,0 +1,77 @@
+#pragma once
+#include <algorithm>
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <functional>
+#include <limits>
+#include <queue>
+#include <stdexcept>
+#include <tuple>
+#include <vector>
+#include "dynnav_nav2_cpp/c01_atlas_weights.hpp"
+
+namespace dynnav_nav2_cpp::c01 {
+inline int manhattan(int a, int b, int width) {
+  return std::abs(a % width - b % width) + std::abs(a / width - b / width);
+}
+// Exact architecture and feature order of scripts/research_missions/atlas_checkpoint.py.
+// Lower predicted score is preferred only within an equal admissible f plateau.
+inline double score(int cell, int goal, int width) {
+  double f[] = {double(cell / width), double(cell % width),
+    double(goal / width), double(goal % width), double(manhattan(cell, goal, width))};
+  double result = intercept;
+  for (int i = 0; i < 16; ++i) {
+    double v = bias[i];
+    for (int j = 0; j < 5; ++j) {v += (f[j] / 200.0) * weights[i][j];}
+    result += std::max(0.0, v) * output[i];
+  }
+  return f[4] + 100.0 * result;
+}
+struct Result {
+  std::vector<int> path;
+  std::size_t expansions{0};
+  std::size_t neural_calls{0};
+  bool cancelled{false};
+};
+inline Result search(const std::vector<unsigned char>& grid, int width, int height,
+  int start, int goal, bool learned, const std::function<bool()>& cancel = [] {return false;}) {
+  if (width <= 0 || height <= 0 || std::int64_t(width)*height > 2000000 ||
+      std::int64_t(width)*height != static_cast<std::int64_t>(grid.size())) {
+    throw std::invalid_argument("invalid or oversized C01 grid");
+  }
+  const int n = width*height;
+  auto free = [&](int p) {return p >= 0 && p < n && grid[p] == 0;};
+  Result result;
+  if (!free(start) || !free(goal)) {return result;}
+  using Entry = std::tuple<int,double,int,std::size_t,int>;
+  std::priority_queue<Entry,std::vector<Entry>,std::greater<Entry>> q;
+  std::vector<int> best(n,std::numeric_limits<int>::max()), parent(n,-1);
+  std::vector<bool> closed(n,false);
+  std::size_t serial = 0;
+  auto push = [&](int p, int g) {
+    const double tie = learned ? score(p,goal,width) : 0.;
+    if (learned) {++result.neural_calls;}
+    q.emplace(g+manhattan(p,goal,width),tie,-g,serial++,p);
+  };
+  best[start]=0; push(start,0);
+  while (!q.empty()) {
+    if (cancel()) {result.cancelled=true; return result;}
+    const auto entry=q.top(); q.pop();
+    const int p=std::get<4>(entry), g=-std::get<2>(entry);
+    if (closed[p] || best[p]!=g) {continue;}
+    closed[p]=true; ++result.expansions;
+    if (p==goal) {
+      for (int v=p;v!=-1;v=parent[v]) {result.path.push_back(v);}
+      std::reverse(result.path.begin(),result.path.end());
+      return result;
+    }
+    const int x=p%width,y=p/width;
+    const int next[]={x+1<width?p+1:-1,x>0?p-1:-1,y+1<height?p+width:-1,y>0?p-width:-1};
+    for (const int v:next) {
+      if (free(v) && g+1<best[v]) {best[v]=g+1;parent[v]=p;push(v,g+1);}
+    }
+  }
+  return result;
+}
+}

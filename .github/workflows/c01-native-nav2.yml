@@ -1,0 +1,51 @@
+name: C01 native Nav2 candidate
+on:
+  pull_request:
+    paths:
+      - 'ros2_ws/src/dynnav_nav2_cpp/**'
+      - '.github/workflows/c01-native-nav2.yml'
+      - 'experiments/ros2_c01_nav2_action_probe.py'
+      - 'experiments/config/c01_nav2_action_probe.yaml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    timeout-minutes: 30
+    env:
+      ROS_DOMAIN_ID: '47'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Build and test actual ROS 2 Jazzy plugin
+        shell: bash
+        run: |
+          set -eo pipefail
+          apt-get update
+          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-rosdep ros-jazzy-nav2-planner ros-jazzy-tf2-ros
+          rosdep init 2>/dev/null || true
+          rosdep update
+          rosdep install --from-paths ros2_ws/src/dynnav_nav2_cpp --ignore-src --rosdistro jazzy -r -y
+          source /opt/ros/jazzy/setup.bash
+          colcon build --base-paths ros2_ws/src/dynnav_nav2_cpp --packages-select dynnav_nav2_cpp
+          source install/setup.bash
+          colcon test --packages-select dynnav_nav2_cpp
+          colcon test-result --verbose
+      - name: Exercise actual ComputePathToPose actions (no controller)
+        shell: bash
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          python3 experiments/ros2_c01_nav2_action_probe.py --params experiments/config/c01_nav2_action_probe.yaml --output /tmp/c01-native/results.json
+      - name: Retain C01 action results and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c01-native-action-evidence
+          path: /tmp/c01-native/
+          if-no-files-found: warn
