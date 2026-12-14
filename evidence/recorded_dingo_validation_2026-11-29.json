@@ -1,0 +1,91 @@
+{
+  "adapter_counts": {
+    "front_laser_scan": 2400,
+    "odometry": 2328
+  },
+  "adapter_modalities": [
+    "laser_scan"
+  ],
+  "bag_record_stamps": {
+    "/dingo_velocity_controller/odom": {
+      "count": 2328,
+      "first_ns": 1733314486640977399,
+      "last_ns": 1733314646571006226,
+      "nondecreasing": true
+    },
+    "/laser_scan_front/scan": {
+      "count": 2400,
+      "first_ns": 1733314486616499674,
+      "last_ns": 1733314646548805407,
+      "nondecreasing": true
+    }
+  },
+  "bag_topics": [
+    "/dingo_velocity_controller/cmd_vel",
+    "/dingo_velocity_controller/odom",
+    "/joint_states",
+    "/laser_scan_front/scan",
+    "/laser_scan_rear/scan",
+    "/tf",
+    "/tf_static"
+  ],
+  "command": "PYTHONPATH=.deps:dynnav-checkout python -m pytest -q dynnav-checkout/tests/test_recorded_dataset_contract.py dynnav-checkout/tests/test_recorded_dingo_adapter.py dynnav-checkout/tests/test_recorded_header_proximity.py; plus direct load_dingo_recorded_dataset(Path(\"dynnav-checkout/dynamics_0.bag\")) audit",
+  "evidence_class": "actual_offline_recorded_dingo_adapter_execution",
+  "execution_date": "2026-11-29",
+  "header_stamps_ns": {
+    "front_laser_scan_first": 1733314486616398417,
+    "front_laser_scan_last": 1733314646548612158,
+    "monotonic": true,
+    "odometry_first": 1733314486640329999,
+    "odometry_last": 1733314646570329803
+  },
+  "limitations": {
+    "calibration_validated": false,
+    "independent_clock_synchronization_validated": false,
+    "map_to_odom_validated": false,
+    "physical_dynnav_trials": 0,
+    "tf_chain_validated": false
+  },
+  "nearest_header_proximity_100ms": {
+    "clock_basis": "sensor_header",
+    "evidence_class": "offline_typed_sensor_header_timestamp_proximity",
+    "independent_clock_synchronization_validated": false,
+    "laser_scans_total": 2400,
+    "map_to_odom_validated": false,
+    "matched_scans_within_tolerance": 2400,
+    "matching_method": "nearest odometry header stamp, no interpolation; odometry reuse permitted",
+    "matching_tolerance_ms": 100.0,
+    "max_abs_header_difference_ms": 65.238591,
+    "median_abs_header_difference_ms": 17.1284865,
+    "odometry_messages_total": 2328,
+    "p95_abs_header_difference_ms": 32.63471254999999,
+    "physical_dynnav_robot_trials": 0,
+    "sensor_extrinsics_validated": false,
+    "source_dataset_id": "LILocBench",
+    "source_sequence_id": "dynamics_0",
+    "source_sha256": "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58",
+    "tf_at_scan_time_validated": false,
+    "unmatched_scans": 0
+  },
+  "odometry_frames": {
+    "child": [
+      "base_link"
+    ],
+    "parent": [
+      "odom"
+    ]
+  },
+  "pull_request": 256,
+  "repository": "panagiotagrosdouli/DynNav",
+  "scan_frames": [
+    "scan_front_link"
+  ],
+  "source_byte_count_verified": true,
+  "source_bytes": 38063988,
+  "source_bytes_expected": 38063988,
+  "source_license": "CC BY-NC-SA 4.0 (official page license link target)",
+  "source_sha256_expected": "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58",
+  "source_sha256_verified": "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58",
+  "source_url": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/bagfiles_no_cams/dynamics_0.bag",
+  "synthetic_regression_result": "21 passed in 0.05s"
+}

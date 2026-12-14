@@ -1,0 +1,103 @@
+protocol_id: DYNNAV-CORRELATED-HAZARD-BENCHMARK
+protocol_version: 1.0.0
+status: preregistered_not_executed
+frozen_date: 2026-11-29
+source_repository: panagiotagrosdouli/DynNav
+scope:
+  evidence_class: controlled_synthetic_planner_comparison
+  claims_excluded:
+    - physical_robot_experiment
+    - Gazebo_or_Nav2_efficacy
+    - calibrated_real_world_hazard_probability
+    - generalization_beyond_registered_maps
+  primary_question: >
+    Under equal per-cell closure marginals, does preserving the specified joint
+    closure distribution change path choice and improve exact return-risk
+    estimates without unacceptable mission-cost or computational trade-offs?
+model:
+  event_semantics: >
+    A joint outcome is sampled once per mission and persists. A directed trigger
+    activates its closure event; repeated triggers mapped to one cell refer to
+    one shared event, never independent redraws. Only explicitly observed
+    outcomes may enter the planner state. These first comparisons do not reveal
+    latent outcomes before planning.
+  current_cell_semantics: >
+    The planner observes its current cell as open and conditions the joint
+    distribution on that event. A zero-probability open event is a model-state
+    contradiction and must fail explicitly.
+  exact_oracle_limit_cells: 16
+  joint_conditions:
+    - name: independent
+      marginals: {top: 0.5, bottom: 0.5}
+      probability: {empty: 0.25, top_only: 0.25, bottom_only: 0.25, both: 0.25}
+    - name: positive_dependence
+      marginals: {top: 0.5, bottom: 0.5}
+      probability: {empty: 0.5, top_only: 0.0, bottom_only: 0.0, both: 0.5}
+    - name: negative_dependence
+      marginals: {top: 0.5, bottom: 0.5}
+      probability: {empty: 0.0, top_only: 0.5, bottom_only: 0.5, both: 0.0}
+scenarios:
+  - id: parallel_corridors_5x3
+    map: {width: 5, height: 3, obstacles: [[1, 1], [2, 1], [3, 1]]}
+    start: [0, 0]
+    goal: [4, 1]
+    safe_cells: [[0, 0]]
+    triggers: [[[1, 0], [2, 0]], [[2, 0], [3, 0]]]
+    closure_cells: [[2, 0], [2, 2]]
+  - id: alternative_route_small
+    status: implement_before_comparative_run
+    design: >
+      Add a second fixed map with unequal geometric route lengths and two
+      alternative safe return regions; publish exact map, triggers, and
+      known-answer expected costs before benchmark execution.
+methods:
+  - shortest_path
+  - state_only_marginal_risk
+  - independent_history_aware
+  - correlated_history_aware
+  - hard_safe_return_independent_model
+  - perfect_information_topology_oracle_reported_separately
+matched_events:
+  sampler: inverse_cdf_on_one_uniform_draw_per_mission
+  seed_algorithm: numpy.random.Generator(PCG64)
+  master_seeds: [20261129, 20261130, 20261201, 20261202, 20261203]
+  missions_per_seed_condition_scenario: 200
+  coupling: >
+    Reuse the same seed and mission index for all methods within each
+    scenario/condition. Sample one latent joint realization and evaluate every
+    method against that exact realization. Never resample separately per method.
+  perfect_information: >
+    Uses the same realization for evaluation but sees the realized closure
+    field before planning; treat as an information upper bound, not an
+    information-matched competitor.
+metrics:
+  - exact_return_probability_estimation_absolute_error
+  - realized_return_feasibility
+  - mission_success
+  - executed_path_length
+  - planner_runtime_ms
+  - peak_tracemalloc_bytes
+  - planner_node_expansions
+analysis:
+  primary_comparisons:
+    - correlated_history_aware_vs_independent_history_aware
+    - correlated_history_aware_vs_state_only_marginal_risk
+    - each_planner_vs_shortest_path
+  reporting: >
+    Report per-condition paired outcomes, means and 95% bootstrap intervals
+    over mission seeds, all failures, and exact denominators. Report the
+    perfect-information oracle separately. No post-hoc scenario removal.
+  correctness_gates:
+    - independent_joint_oracle_matches_independent_bernoulli_oracle
+    - positive_and_negative_dependence_known_answers
+    - planner_cost_matches_independent_exhaustive_dijkstra_on_small_maps
+    - all_methods_use_identical_event_realizations
+    - impossible_conditioning_and_invalid_models_fail_closed
+retention:
+  raw_per_mission_outputs: required
+  configuration_copy: required
+  seeds: required
+  source_commit_sha: required
+  environment_manifest: required
+  evidence_manifest: required
+  raw_robot_data: prohibited_from_repository

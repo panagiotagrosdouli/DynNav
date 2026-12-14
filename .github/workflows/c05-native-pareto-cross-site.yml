@@ -1,0 +1,74 @@
+name: C05 isolated native cross-site and FR079 ROS2 replay
+on:
+  pull_request:
+    paths:
+      - 'contributions/05_safe_mode_navigation/**'
+      - '.github/workflows/c05-native-pareto-cross-site.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  runner-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - run: |
+          uname -a
+          python3 --version
+  native-cross-site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Native raw-data replay and compare measured threshold-category result
+        run: |
+          python3 contributions/05_safe_mode_navigation/experiments/eval_native_cross_site_pareto.py --cache /tmp/c05-data --output /tmp/c05-native.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          actual = json.loads(Path('/tmp/c05-native.json').read_text())['sites']
+          expected = json.loads(Path('contributions/05_safe_mode_navigation/results/native_cross_site_pareto_2026-12-14.json').read_text())['sites']
+          for site, data in expected.items():
+              assert actual[site]['source_blob'] == data['source_blob'], site
+              for key, policy in data['policies'].items():
+                  assert actual[site]['policies'][key]['partitions'] == policy['partitions'], (site, key)
+          print('All four sites agree with native threshold-category replay')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c05-native-raw-cross-site
+          path: /tmp/c05-native.json
+          if-no-files-found: error
+  ros2-fr079:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    timeout-minutes: 20
+    env:
+      ROS_DOMAIN_ID: '163'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ros-jazzy-std-msgs ros-jazzy-sensor-msgs python3-numpy
+      - name: Reproduce recorded proxy divergence using the native ROS scan function
+        run: |
+          python3 contributions/05_safe_mode_navigation/experiments/audit_recorded_proxy_divergence.py --cache /tmp/c05-data --output /tmp/c05-evidence/proxy_divergence.json --expected contributions/05_safe_mode_navigation/results/recorded_proxy_divergence_2026-12-14.json --expected-partitioned contributions/05_safe_mode_navigation/results/recorded_proxy_divergence_partitioned_2026-12-14.json
+      - name: Replay all pinned FR079 risks over actual middleware
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          mkdir -p /tmp/c05-evidence
+          python3 contributions/05_safe_mode_navigation/experiments/ros2_safe_mode_supervisor.py --timeout-seconds 10 --emergency-exit-risk 0.65 --emergency-exit-count 5 > /tmp/c05-evidence/supervisor.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          timeout 600 python3 contributions/05_safe_mode_navigation/experiments/ros2_fr079_risk_roundtrip.py --cache /tmp/c05-data --output /tmp/c05-evidence/fr079_ros2.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c05-fr079-actual-ros2-risk-replay
+          path: /tmp/c05-evidence/
+          if-no-files-found: error

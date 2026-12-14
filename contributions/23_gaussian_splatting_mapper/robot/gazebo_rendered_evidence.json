@@ -1,0 +1,45 @@
+{
+  "scope": "Actual final overhead Gazebo camera rendered pixels; not physical robot image, not contribution efficacy",
+  "run": 49299634657,
+  "job": 151688199168,
+  "source_revision": "87128ca470df9d4c3a8167d519c3f637b9aac4cc",
+  "scene": {
+    "id": "C23",
+    "bytes": 2424,
+    "chunks": 1,
+    "path": "C23_scene_final.png",
+    "sim_time_s": 6.6,
+    "sha256": "d8f42ad3e9f6b333ff1a4ac57d6b02ff5ab731ef2e933a4110ce80db750dcbc5",
+    "width": 320,
+    "height": 240,
+    "encoding": "rgb8"
+  },
+  "sha256_verified_against_decoded_bytes": true,
+  "rosbag": {
+    "storage": "mcap",
+    "batch_messages": 3235,
+    "artifact": {
+      "id": 16757656729,
+      "name": "rendered-fleet-C11-C23",
+      "digest": "sha256:17cb2ba6767badeaa4e5c046da090842e9c12b6e2d161f00c023d8649fdb6d30"
+    }
+  },
+  "robot": {
+    "id": "C23",
+    "name": "Splat",
+    "valid": true,
+    "world_pose_samples": 102,
+    "wheel_odometry_samples": 101,
+    "imu_samples": 109,
+    "sensor_counts": {
+      "rgb": 16,
+      "depth": 16
+    },
+    "displacement_m": 0.634135044912371,
+    "yaw_change_rad": 0.6042177303533156,
+    "c05_states": [],
+    "c05_synthetic_risk_stop_max_speed_m_s": null,
+    "contribution_algorithm_wired": false,
+    "physical_robot_trials": 0
+  }
+}

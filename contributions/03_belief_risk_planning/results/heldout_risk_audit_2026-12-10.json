@@ -1,0 +1,78 @@
+{
+  "source": "evidence/c03_two_site_lidar_risk_2026-12-10.json",
+  "source_blob": "588eaa898c0622e0c73eadf7c87d22466a5c316d",
+  "source_commit": "73a1fe08520b26eca266cee2336e15ea256745f0",
+  "analysis": "Executed secondary aggregate audit in JavaScript on archived real-LiDAR derived route records; not raw replay or independent ground truth.",
+  "sites": [
+    {
+      "site": "Intel Research Lab",
+      "attempts": 40,
+      "valid": 40,
+      "distance": {
+        "steps": 1660,
+        "prior_score": 219.93419384384916,
+        "later_observed": 353,
+        "later_occupied": 22,
+        "later_unknown": 1307,
+        "occupied_per_observed": 0.06232294617563739,
+        "unknown_fraction": 0.7873493975903615,
+        "any_occupied": 14
+      },
+      "risk": {
+        "steps": 1698,
+        "prior_score": 143.39122424528225,
+        "later_observed": 357,
+        "later_occupied": 11,
+        "later_unknown": 1341,
+        "occupied_per_observed": 0.03081232492997199,
+        "unknown_fraction": 0.7897526501766784,
+        "any_occupied": 8
+      },
+      "paired": {
+        "improved": 7,
+        "worse": 2,
+        "tied": 31,
+        "lower_prior": 39
+      },
+      "brier_skill": -0.4997679640968482
+    },
+    {
+      "site": "MIT CSAIL",
+      "attempts": 40,
+      "valid": 35,
+      "distance": {
+        "steps": 7236,
+        "prior_score": 1137.9586040894112,
+        "later_observed": 2321,
+        "later_occupied": 53,
+        "later_unknown": 4915,
+        "occupied_per_observed": 0.022834984920292976,
+        "unknown_fraction": 0.6792426755113322,
+        "any_occupied": 12
+      },
+      "risk": {
+        "steps": 7248,
+        "prior_score": 819.815795496214,
+        "later_observed": 2494,
+        "later_occupied": 117,
+        "later_unknown": 4754,
+        "occupied_per_observed": 0.046912590216519647,
+        "unknown_fraction": 0.6559050772626932,
+        "any_occupied": 24
+      },
+      "paired": {
+        "improved": 1,
+        "worse": 16,
+        "tied": 18,
+        "lower_prior": 35
+      },
+      "brier_skill": -1.513795718972712
+    }
+  ],
+  "limitations": [
+    "Unknown cells not labeled free; denominators are route-cell visits, not independent samples.",
+    "Later labels are scan-derived, not collision observations; no physical trials.",
+    "Negative Brier skill relative to training prevalence at both sites; no tuning on held-out labels.",
+    "Additive occupancy objective is not CVaR optimization."
+  ]
+}

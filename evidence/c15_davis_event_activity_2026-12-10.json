@@ -1,0 +1,165 @@
+{
+  "contribution": "C15",
+  "source": "https://raw.githubusercontent.com/tub-rip/events_viz/dfc6fd27688c70f11e98b349111e35a5aad9a718/slider_depth/events_chunk.txt",
+  "source_git_blob": "432a6d7972f8f6372e9e2ace965173753d804fd5",
+  "source_bytes": 1053808,
+  "original": "https://rpg.ifi.uzh.ch/davis_data.html",
+  "source_provenance": "events_viz ex2_events_visualization.py documents first 50000 events from slider_depth/events.txt (IJRR 2017 dataset). Mirror identity versus original archive not verified.",
+  "method": "10x10 pixel cells, first half complete time windows train, second half test, fixed window durations, Laplace-smoothed spatial and per-cell two-state Markov probabilities; persistence uses previous observed cell activity. One-step teacher-forced test.",
+  "limits": [
+    "One short real DAVIS excerpt; no independent sequence, no depth/obstacle labels, no SNN, no safety or hardware latency claim",
+    "Git blob identity checked by CLI only; data not redistributed; original dataset license and identity pending",
+    "JS evaluator executed in tool runtime; standalone CLI and CI pending"
+  ],
+  "results": {
+    "events": 50000,
+    "start_seconds": 0.003811,
+    "end_seconds": 0.174156,
+    "duration_seconds": 0.170345,
+    "positive_events": 21147,
+    "negative_events": 28853,
+    "active_pixels": 20640,
+    "results": [
+      {
+        "window_ms": 1,
+        "complete_windows": 170,
+        "train_windows": 85,
+        "test_windows": 85,
+        "discarded_events": 78,
+        "test_cell_windows": 36720,
+        "positive_fraction": 0.33654684095860565,
+        "metrics": {
+          "spatial_prior": {
+            "brier": 0.17430658277900798,
+            "precision": 0.6404705882352941,
+            "recall": 0.5506554458650267,
+            "tp": 6805,
+            "fp": 3820,
+            "fn": 5553
+          },
+          "persistence": {
+            "brier": 0.22260348583877995,
+            "precision": 0.6695574647430702,
+            "recall": 0.6684738630846415,
+            "tp": 8261,
+            "fp": 4077,
+            "fn": 4097
+          },
+          "markov": {
+            "brier": 0.1599728226846908,
+            "precision": 0.6526733676830814,
+            "recall": 0.6252629875384367,
+            "tp": 7727,
+            "fp": 4112,
+            "fn": 4631
+          }
+        }
+      },
+      {
+        "window_ms": 2,
+        "complete_windows": 85,
+        "train_windows": 42,
+        "test_windows": 43,
+        "discarded_events": 78,
+        "test_cell_windows": 18576,
+        "positive_fraction": 0.4483742463393626,
+        "metrics": {
+          "spatial_prior": {
+            "brier": 0.17222485825486047,
+            "precision": 0.7322505229481974,
+            "recall": 0.7144915355985112,
+            "tp": 5951,
+            "fp": 2176,
+            "fn": 2378
+          },
+          "persistence": {
+            "brier": 0.1826550387596899,
+            "precision": 0.7971346014928967,
+            "recall": 0.7949333653499819,
+            "tp": 6621,
+            "fp": 1685,
+            "fn": 1708
+          },
+          "markov": {
+            "brier": 0.14782296828383487,
+            "precision": 0.7447585394581862,
+            "recall": 0.7591547604754473,
+            "tp": 6323,
+            "fp": 2167,
+            "fn": 2006
+          }
+        }
+      },
+      {
+        "window_ms": 5,
+        "complete_windows": 34,
+        "train_windows": 17,
+        "test_windows": 17,
+        "discarded_events": 78,
+        "test_cell_windows": 7344,
+        "positive_fraction": 0.5665849673202614,
+        "metrics": {
+          "spatial_prior": {
+            "brier": 0.1466092130912131,
+            "precision": 0.8455558434827676,
+            "recall": 0.7841864936313386,
+            "tp": 3263,
+            "fp": 596,
+            "fn": 898
+          },
+          "persistence": {
+            "brier": 0.1309912854030501,
+            "precision": 0.8857005063901615,
+            "recall": 0.8827204998798366,
+            "tp": 3673,
+            "fp": 474,
+            "fn": 488
+          },
+          "markov": {
+            "brier": 0.11252898062332749,
+            "precision": 0.8416704910509408,
+            "recall": 0.8815188656572939,
+            "tp": 3668,
+            "fp": 690,
+            "fn": 493
+          }
+        }
+      },
+      {
+        "window_ms": 10,
+        "complete_windows": 17,
+        "train_windows": 8,
+        "test_windows": 9,
+        "discarded_events": 78,
+        "test_cell_windows": 3888,
+        "positive_fraction": 0.6314300411522634,
+        "metrics": {
+          "spatial_prior": {
+            "brier": 0.12577417695473023,
+            "precision": 0.8922686945500634,
+            "recall": 0.8602851323828921,
+            "tp": 2112,
+            "fp": 255,
+            "fn": 343
+          },
+          "persistence": {
+            "brier": 0.12705761316872427,
+            "precision": 0.8939333065488148,
+            "recall": 0.9063136456211812,
+            "tp": 2225,
+            "fp": 264,
+            "fn": 230
+          },
+          "markov": {
+            "brier": 0.10261077653512568,
+            "precision": 0.8803486529318542,
+            "recall": 0.9050916496945011,
+            "tp": 2222,
+            "fp": 302,
+            "fn": 233
+          }
+        }
+      }
+    ]
+  }
+}

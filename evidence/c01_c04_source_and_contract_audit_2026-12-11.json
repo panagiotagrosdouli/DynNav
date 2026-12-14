@@ -1,0 +1,55 @@
+{
+  "classification": "public source documentation audit and existing recorded-results audit; no raw-byte acquisition in current runtime",
+  "official_sources": [
+    {
+      "dataset": "LILocBench",
+      "url": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+      "license": "CC-BY-NC-SA-4.0",
+      "verified": "authors document common globally framed base_link GT, front/rear lidar, wheel odometry; five public GT sessions"
+    },
+    {
+      "dataset": "MR.CLAM",
+      "url": "https://asrl.utias.utoronto.ca/datasets/mrclam/",
+      "verified": "authors publish five robot odometry, measurements, ground truth; reuse terms unresolved"
+    },
+    {
+      "dataset": "Intel and MIT CSAIL",
+      "url": "https://www.ipb.uni-bonn.de/datasets/",
+      "verified": "catalog identifies Dirk Haehnel and Cyrill Stachniss respectively; mirror-to-raw equivalence and exact reuse terms unresolved"
+    }
+  ],
+  "existing_c02": {
+    "report_blob": "840771f4c8d0480b4295ee18bf7fb4ddc88dfd90",
+    "nominal_coverage": 0.95,
+    "observed_coverage": 0.3977110157367668,
+    "covered": 278,
+    "n": 699,
+    "radius_m": 0.4855981776983051,
+    "fit_rmse_m": 0.05829007728251818,
+    "test_rmse_m": 0.535042085095328,
+    "decision": "reject as certified 95% pose bound"
+  },
+  "local_software_tests": {
+    "passed": 7,
+    "seconds": 0.26,
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "torch": "2.10.0+cpu",
+    "pytest": "9.0.2",
+    "command": "python -m pytest -q",
+    "source_blobs": [
+      "25c85a9846bf32f33a45b38d076a498e34983e24",
+      "b1eec119b79506cf6569c1f738f60b66ae920058"
+    ],
+    "scope": "synthetic software fixtures only, exact blob comparison verified"
+  },
+  "blockers": [
+    "direct source download DNS resolution error",
+    "rosbags not installed in local runtime",
+    "ROS2/Gazebo not installed",
+    "physical robot unavailable",
+    "static_0 and lt_changes_dynamics_0 hashes unpinned; dynamics_0 GT size unpinned"
+  ],
+  "physical_robot_trials": 0
+}

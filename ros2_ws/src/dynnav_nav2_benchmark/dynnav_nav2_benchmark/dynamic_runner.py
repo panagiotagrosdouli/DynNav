@@ -19,7 +19,7 @@ from typing import Any
 
 import rclpy
 from geometry_msgs.msg import Pose, PoseStamped
-from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
+from nav2_simple_commander.robot_navigator import BasicNavigator
 from nav_msgs.msg import Path as NavPath
 from rclpy.client import Client
 from rclpy.parameter import Parameter
@@ -44,6 +44,7 @@ from dynnav_nav2_benchmark.dynamic_analysis import (
     summarize_dynamic_trials,
     terminal_failure_class,
 )
+from dynnav_nav2_benchmark.navigation_result import navigation_result_details
 
 
 def _sha256(path: Path) -> str:
@@ -299,15 +300,7 @@ def _write_behavior_trees(
 
 
 def _result_details(navigator: BasicNavigator) -> tuple[bool, int, str]:
-    task_result = navigator.getResult()
-    succeeded = task_result == TaskResult.SUCCEEDED
-    wrapped = navigator.result_future.result() if navigator.result_future else None
-    raw = getattr(wrapped, "result", None)
-    return (
-        succeeded,
-        int(getattr(raw, "error_code", 0)),
-        str(getattr(raw, "error_msg", "")),
-    )
+    return navigation_result_details(navigator.result_future)
 
 
 def _wait_after_cancel(navigator: BasicNavigator, timeout_s: float = 10.0) -> None:

@@ -1,0 +1,270 @@
+{
+  "torch": "2.10.0+cpu",
+  "numpy": "2.3.5",
+  "horizon_s": 1,
+  "source_commit": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+  "source_row_counts": [
+    [
+      81877,
+      97890
+    ],
+    [
+      86988,
+      94826
+    ],
+    [
+      89106,
+      97351
+    ],
+    [
+      91537,
+      100012
+    ],
+    [
+      85606,
+      100726
+    ]
+  ],
+  "eligible_windows": [
+    1471,
+    1484,
+    1481,
+    1433,
+    1482
+  ],
+  "transfer_checksums": [
+    537245533,
+    555102708,
+    171512391,
+    355889970,
+    736379666
+  ],
+  "folds": [
+    {
+      "test_robot": 1,
+      "cal_robot": 2,
+      "train_robots": [
+        3,
+        4,
+        5
+      ],
+      "seed": 2036,
+      "n_train": 120,
+      "n_cal": 40,
+      "n_test": 40,
+      "test_mae_m": 0.012109384307689295,
+      "levels": {
+        "0.9": {
+          "fixed": {
+            "covered": 33,
+            "mean_radius_m": 0.0656722
+          },
+          "mc_dropout_calibrated": {
+            "covered": 37,
+            "mean_radius_m": 0.04569558426737785
+          },
+          "additive_calibrated": {
+            "covered": 35,
+            "mean_radius_m": 0.050890885293483734
+          }
+        },
+        "0.95": {
+          "fixed": {
+            "covered": 38,
+            "mean_radius_m": 0.0702545
+          },
+          "mc_dropout_calibrated": {
+            "covered": 40,
+            "mean_radius_m": 0.05720611661672592
+          },
+          "additive_calibrated": {
+            "covered": 38,
+            "mean_radius_m": 0.0547594353556633
+          }
+        }
+      },
+      "checkpoint_sha256": "e0790b868092d0f15f8468bc3d3f67345b53de9502dba3d66f525cbc46e3b7fe"
+    },
+    {
+      "test_robot": 2,
+      "cal_robot": 3,
+      "train_robots": [
+        1,
+        4,
+        5
+      ],
+      "seed": 2037,
+      "n_train": 120,
+      "n_cal": 40,
+      "n_test": 40,
+      "test_mae_m": 0.009465717717834412,
+      "levels": {
+        "0.9": {
+          "fixed": {
+            "covered": 35,
+            "mean_radius_m": 0.057923199999999994
+          },
+          "mc_dropout_calibrated": {
+            "covered": 35,
+            "mean_radius_m": 0.033189043402671814
+          },
+          "additive_calibrated": {
+            "covered": 34,
+            "mean_radius_m": 0.04219590872526169
+          }
+        },
+        "0.95": {
+          "fixed": {
+            "covered": 39,
+            "mean_radius_m": 0.0709208
+          },
+          "mc_dropout_calibrated": {
+            "covered": 38,
+            "mean_radius_m": 0.03762182593345642
+          },
+          "additive_calibrated": {
+            "covered": 38,
+            "mean_radius_m": 0.04871177673339844
+          }
+        }
+      },
+      "checkpoint_sha256": "5c3d02887433d65305ef3edad2a88a86d0d16d1a222d4a0b314a81e85397b8a0"
+    },
+    {
+      "test_robot": 3,
+      "cal_robot": 4,
+      "train_robots": [
+        1,
+        2,
+        5
+      ],
+      "seed": 2038,
+      "n_train": 120,
+      "n_cal": 40,
+      "n_test": 40,
+      "test_mae_m": 0.012628655239403994,
+      "levels": {
+        "0.9": {
+          "fixed": {
+            "covered": 37,
+            "mean_radius_m": 0.0623134
+          },
+          "mc_dropout_calibrated": {
+            "covered": 35,
+            "mean_radius_m": 0.03422681987285614
+          },
+          "additive_calibrated": {
+            "covered": 37,
+            "mean_radius_m": 0.04525386542081833
+          }
+        },
+        "0.95": {
+          "fixed": {
+            "covered": 38,
+            "mean_radius_m": 0.0682072
+          },
+          "mc_dropout_calibrated": {
+            "covered": 39,
+            "mean_radius_m": 0.04228997230529785
+          },
+          "additive_calibrated": {
+            "covered": 40,
+            "mean_radius_m": 0.05064507573843002
+          }
+        }
+      },
+      "checkpoint_sha256": "a28f791b1f0db62a4e032e2d3b26cf7720522a7fc5ca17b8ceebdee75de318ac"
+    },
+    {
+      "test_robot": 4,
+      "cal_robot": 5,
+      "train_robots": [
+        1,
+        2,
+        3
+      ],
+      "seed": 2039,
+      "n_train": 120,
+      "n_cal": 40,
+      "n_test": 40,
+      "test_mae_m": 0.012361043030309082,
+      "levels": {
+        "0.9": {
+          "fixed": {
+            "covered": 36,
+            "mean_radius_m": 0.0538574
+          },
+          "mc_dropout_calibrated": {
+            "covered": 35,
+            "mean_radius_m": 0.029129892587661743
+          },
+          "additive_calibrated": {
+            "covered": 35,
+            "mean_radius_m": 0.029019897803664207
+          }
+        },
+        "0.95": {
+          "fixed": {
+            "covered": 37,
+            "mean_radius_m": 0.0666954
+          },
+          "mc_dropout_calibrated": {
+            "covered": 37,
+            "mean_radius_m": 0.034352660179138184
+          },
+          "additive_calibrated": {
+            "covered": 37,
+            "mean_radius_m": 0.042194824665784836
+          }
+        }
+      },
+      "checkpoint_sha256": "c246c046d93e175ddee959c9621dc32ffaad0bccacf1fb806e5e6b880a502a66"
+    },
+    {
+      "test_robot": 5,
+      "cal_robot": 1,
+      "train_robots": [
+        2,
+        3,
+        4
+      ],
+      "seed": 2040,
+      "n_train": 120,
+      "n_cal": 40,
+      "n_test": 40,
+      "test_mae_m": 0.009924389787370862,
+      "levels": {
+        "0.9": {
+          "fixed": {
+            "covered": 39,
+            "mean_radius_m": 0.066762
+          },
+          "mc_dropout_calibrated": {
+            "covered": 40,
+            "mean_radius_m": 0.04444597288966179
+          },
+          "additive_calibrated": {
+            "covered": 38,
+            "mean_radius_m": 0.04724564403295517
+          }
+        },
+        "0.95": {
+          "fixed": {
+            "covered": 39,
+            "mean_radius_m": 0.0710809
+          },
+          "mc_dropout_calibrated": {
+            "covered": 40,
+            "mean_radius_m": 0.04913092404603958
+          },
+          "additive_calibrated": {
+            "covered": 39,
+            "mean_radius_m": 0.05250127986073494
+          }
+        }
+      },
+      "checkpoint_sha256": "d931df3abbea994ad7265d3bde81cfa648b09e223a072c4729a4ff50193d2684"
+    }
+  ],
+  "execution": "two identical native CPU runs on transferred rounded derived triples; checkpoint hashes verified locally; raw source reconstruction in Python not run"
+}

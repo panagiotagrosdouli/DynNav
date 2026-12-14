@@ -1,0 +1,655 @@
+{
+  "snapshot_commit": "28ccb12b79b71cf1bf22dbbcd31eb9f6aed4aa72",
+  "scope": "All tracked C01 files at the pre-organization PR #336 head; snapshot, not an exhaustive runtime audit. New files added by the organization commit are deliberately not self-included. All paths retained; no deletion or move. Paper_core_or_reference denotes relevance, not validated or submission-ready.",
+  "counts": {
+    "supporting_real_data_pilots": 11,
+    "historical_control_or_optional_method": 48,
+    "paper_core_or_reference": 26,
+    "regression_and_integrity": 5,
+    "robotics_integration_or_hardware_extension": 17
+  },
+  "files": [
+    {
+      "path": "AUTHENTIC_INTELX_SPATIAL_HOLDOUT.md",
+      "role": "supporting_real_data_pilots",
+      "bytes": 2306,
+      "git_blob": "fe5c66eb891163fba8bc254e59b00ff9ad13a03f"
+    },
+    {
+      "path": "C01_BASELINE_AUDIT.md",
+      "role": "historical_control_or_optional_method",
+      "bytes": 3546,
+      "git_blob": "49d41b5b9be4cddd83c46dc008ea8dbc783783e6"
+    },
+    {
+      "path": "CROSS_SITE_NEURAL_EVIDENCE.md",
+      "role": "paper_core_or_reference",
+      "bytes": 1275,
+      "git_blob": "5548b6d8ffa19b0b1465b0dcd9c98c6430630a40"
+    },
+    {
+      "path": "ERGO_NOVELTY_BOUNDARIES.md",
+      "role": "historical_control_or_optional_method",
+      "bytes": 2285,
+      "git_blob": "e83ea3e0cb004b47f2d6f8252c0c7eca3993b118"
+    },
+    {
+      "path": "FULL_EXECUTION_AUDIT.md",
+      "role": "regression_and_integrity",
+      "bytes": 7587,
+      "git_blob": "ddbe2c3354bce5a630baf82f2f667ff4e296b697"
+    },
+    {
+      "path": "NATIVE_PYTORCH_CROSS_SITE_2026-12-10.md",
+      "role": "paper_core_or_reference",
+      "bytes": 3456,
+      "git_blob": "be3a3a872158e8bedbd5a1b019da1fc9d30f5e01"
+    },
+    {
+      "path": "PAPER_HEADROOM_STUDY_2026-12-12.md",
+      "role": "paper_core_or_reference",
+      "bytes": 12673,
+      "git_blob": "fe9dcc13acaee9df2179d7516190480c14b0c3ce"
+    },
+    {
+      "path": "PHYSICAL_ROBOT_PROTOCOL.md",
+      "role": "robotics_integration_or_hardware_extension",
+      "bytes": 6617,
+      "git_blob": "bf0667fc9e48957569360f62cee1697ec4b72829"
+    },
+    {
+      "path": "README.md",
+      "role": "paper_core_or_reference",
+      "bytes": 16912,
+      "git_blob": "69099c642148657622472b9f9693194eba0449af"
+    },
+    {
+      "path": "README_GR.md",
+      "role": "paper_core_or_reference",
+      "bytes": 18568,
+      "git_blob": "a05e431c4e547365d9dfd37d395083e59775bc1e"
+    },
+    {
+      "path": "REAL_DATA_PROTOCOL.md",
+      "role": "supporting_real_data_pilots",
+      "bytes": 8389,
+      "git_blob": "8b57d6559d2ad300a834e9ab52aaf2ee183e9424"
+    },
+    {
+      "path": "REAL_ROBOT_README.md",
+      "role": "robotics_integration_or_hardware_extension",
+      "bytes": 13670,
+      "git_blob": "0ed68026507dbf709ffc96ffcc38800ceff2605e"
+    },
+    {
+      "path": "REAL_ROS2_EXECUTION_REPORT.md",
+      "role": "robotics_integration_or_hardware_extension",
+      "bytes": 9909,
+      "git_blob": "2ae8e6b61a2e6c6d76e9bcff5101b57f0e1bf361"
+    },
+    {
+      "path": "RESEARCH_DOSSIER_2026-12-12.md",
+      "role": "paper_core_or_reference",
+      "bytes": 12772,
+      "git_blob": "17652c5574a9d8b9eeca93846ee7de040a6017a5"
+    },
+    {
+      "path": "ROS2_CLOSED_LOOP_EVIDENCE.md",
+      "role": "robotics_integration_or_hardware_extension",
+      "bytes": 5665,
+      "git_blob": "7694c21a5b68769196697b861ebcd8ae6836b64c"
+    },
+    {
+      "path": "ROS2_PLANNING_INTERFACE.md",
+      "role": "robotics_integration_or_hardware_extension",
+      "bytes": 6164,
+      "git_blob": "883dbc6a4fdb915590e3e5920435769164823ab2"
+    },
+    {
+      "path": "SCIENTIFIC_REVIEW_2026-11-09.md",
+      "role": "historical_control_or_optional_method",
+      "bytes": 7575,
+      "git_blob": "4734e36399de4dc44d18447b846cc3b4b30cd69b"
+    },
+    {
+      "path": "SOURCE_REPLAY_VERIFICATION_2026-12-10.md",
+      "role": "paper_core_or_reference",
+      "bytes": 4833,
+      "git_blob": "deb04d67a38d7f451bfcd09af4deb7abe1277e5d"
+    },
+    {
+      "path": "assets/learned_astar_pipeline.svg",
+      "role": "historical_control_or_optional_method",
+      "bytes": 6714,
+      "git_blob": "415b3902a9ac7af9a01018fa5d614e0e98265cac"
+    },
+    {
+      "path": "code/__init__.py",
+      "role": "historical_control_or_optional_method",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "code/astar_learned_heuristic.py",
+      "role": "historical_control_or_optional_method",
+      "bytes": 8268,
+      "git_blob": "978c37f166387bb649c2da34119f7c5cdec72f68"
+    },
+    {
+      "path": "code/ergo_optimal.py",
+      "role": "historical_control_or_optional_method",
+      "bytes": 4359,
+      "git_blob": "78d543ce20103e3ef0c0d9f069b2549082b9417a"
+    },
+    {
+      "path": "code/heuristic_logger.py",
+      "role": "historical_control_or_optional_method",
+      "bytes": 2019,
+      "git_blob": "edc1cfc8a57b5bd881b19e4556a1e8a304ce33f4"
+    },
+    {
+      "path": "code/learned_heuristic.py",
+      "role": "paper_core_or_reference",
+      "bytes": 1319,
+      "git_blob": "221eebda7bea4b2cae3c1a41e3ce48f6df6ac28a"
+    },
+    {
+      "path": "code/learned_heuristic_uncertainty.py",
+      "role": "historical_control_or_optional_method",
+      "bytes": 679,
+      "git_blob": "5e60ad8710e015be44feb07a8babeddd2ed42182"
+    },
+    {
+      "path": "code/train_heuristic.py",
+      "role": "historical_control_or_optional_method",
+      "bytes": 1750,
+      "git_blob": "ad56547b085906dc60faf9a653eb95f5447b91e7"
+    },
+    {
+      "path": "code/train_heuristic_ablation.py",
+      "role": "historical_control_or_optional_method",
+      "bytes": 1805,
+      "git_blob": "a55c838365acbf1e4211e1786f34fe878d86c09f"
+    },
+    {
+      "path": "code/train_heuristic_curriculum.py",
+      "role": "historical_control_or_optional_method",
+      "bytes": 2610,
+      "git_blob": "e90bb589915c8cbb339271c3f9cd84237558742d"
+    },
+    {
+      "path": "code/train_heuristic_data_sweep.py",
+      "role": "historical_control_or_optional_method",
+      "bytes": 2120,
+      "git_blob": "e213c61f36260973ab2883af45b9d30854e33fc5"
+    },
+    {
+      "path": "code/train_heuristic_demo.py",
+      "role": "historical_control_or_optional_method",
+      "bytes": 4139,
+      "git_blob": "fdd2501758e15ea68503ca0fc5d0e1f5c6c9151c"
+    },
+    {
+      "path": "code/train_heuristic_from_npz.py",
+      "role": "historical_control_or_optional_method",
+      "bytes": 2596,
+      "git_blob": "6722fa91e0aadb46bac669357feef1e0bec0fccf"
+    },
+    {
+      "path": "code/train_heuristic_uncertainty.py",
+      "role": "historical_control_or_optional_method",
+      "bytes": 1633,
+      "git_blob": "6126c138b19a35861084dfb97cfaed62822c9437"
+    },
+    {
+      "path": "docs/SCIENTIFIC_UPGRADE.md",
+      "role": "historical_control_or_optional_method",
+      "bytes": 2932,
+      "git_blob": "b012b6042677dddc66aaf4d7d8dcbb591207e2ee"
+    },
+    {
+      "path": "experiments/admissibility_audit.py",
+      "role": "historical_control_or_optional_method",
+      "bytes": 9595,
+      "git_blob": "0efd89fe6b94fe3465d2e1140898ff76a67dca90"
+    },
+    {
+      "path": "experiments/astar_learned_heuristic.py",
+      "role": "historical_control_or_optional_method",
+      "bytes": 12492,
+      "git_blob": "85a410444cdbc64c8045c5fe57c1dd0ecd657e49"
+    },
+    {
+      "path": "experiments/audit_all_c01_files.py",
+      "role": "regression_and_integrity",
+      "bytes": 6793,
+      "git_blob": "e5b11f5499d10cfc6f0263d5292f03b76770589e"
+    },
+    {
+      "path": "experiments/audit_alt_goal_clusters.mjs",
+      "role": "paper_core_or_reference",
+      "bytes": 1640,
+      "git_blob": "45f45fcf60c9e120e6bb07d75d0a0d38c3796868"
+    },
+    {
+      "path": "experiments/audit_native_paired_timing.mjs",
+      "role": "supporting_real_data_pilots",
+      "bytes": 2214,
+      "git_blob": "1689f41983c8cb5a21063bd9135ba89e55e721ae"
+    },
+    {
+      "path": "experiments/ergo_pilot.py",
+      "role": "historical_control_or_optional_method",
+      "bytes": 3760,
+      "git_blob": "fc53c29feba19d183126df00c05e3dc3eff1b6e2"
+    },
+    {
+      "path": "experiments/eval_alt_fresh_queries.mjs",
+      "role": "paper_core_or_reference",
+      "bytes": 7743,
+      "git_blob": "f03139826629a5811b4900fd4978f1d8341b5b5c"
+    },
+    {
+      "path": "experiments/eval_alt_neural_reanalysis.mjs",
+      "role": "paper_core_or_reference",
+      "bytes": 7168,
+      "git_blob": "26f168182e060794913b37aa28f9a2b9daf40695"
+    },
+    {
+      "path": "experiments/eval_alt_residual_learning.mjs",
+      "role": "paper_core_or_reference",
+      "bytes": 9135,
+      "git_blob": "b55722d3e41ebe061f8f70011f8cabcf743e9451"
+    },
+    {
+      "path": "experiments/eval_astar_learned.py",
+      "role": "historical_control_or_optional_method",
+      "bytes": 5538,
+      "git_blob": "a40de9e265957f7d9d2cdbc4a685654aace228e5"
+    },
+    {
+      "path": "experiments/eval_authentic_intelx.mjs",
+      "role": "supporting_real_data_pilots",
+      "bytes": 5423,
+      "git_blob": "b58b607fc438d6ffbd19fc197ab0a716dda90fd4"
+    },
+    {
+      "path": "experiments/eval_cached_goal.py",
+      "role": "supporting_real_data_pilots",
+      "bytes": 5436,
+      "git_blob": "52b183ca332560c5568a7e52a4ac277591e9d156"
+    },
+    {
+      "path": "experiments/eval_cross_site_neural.mjs",
+      "role": "paper_core_or_reference",
+      "bytes": 7969,
+      "git_blob": "ee9fa81eff1d79cdbeafc0dc109421ebebed1a96"
+    },
+    {
+      "path": "experiments/eval_cross_site_tiebreak_policy.mjs",
+      "role": "paper_core_or_reference",
+      "bytes": 1687,
+      "git_blob": "6c138d22a72e3814b12243d7482ddba8c4262662"
+    },
+    {
+      "path": "experiments/eval_intelx_bidirectional.mjs",
+      "role": "supporting_real_data_pilots",
+      "bytes": 5657,
+      "git_blob": "766114d3abdb2f8ef57f418883c086fbfa6a4ab7"
+    },
+    {
+      "path": "experiments/eval_native_cross_site.py",
+      "role": "paper_core_or_reference",
+      "bytes": 8957,
+      "git_blob": "6682dc9e68e16b5a1d33bacf52ad24f08ffb9b7b"
+    },
+    {
+      "path": "experiments/eval_real_ros_map.py",
+      "role": "supporting_real_data_pilots",
+      "bytes": 9908,
+      "git_blob": "dd2967b419bd2ef251f70cea492d42e02b4fd039"
+    },
+    {
+      "path": "experiments/eval_tiebreak_headroom.mjs",
+      "role": "paper_core_or_reference",
+      "bytes": 8228,
+      "git_blob": "79729d34c877fbed14c3959dc827701d0a541418"
+    },
+    {
+      "path": "experiments/inspect_recorded_rosbag.py",
+      "role": "robotics_integration_or_hardware_extension",
+      "bytes": 4293,
+      "git_blob": "22b8edf3939cfca1f018129931ad4dbdc9a9416a"
+    },
+    {
+      "path": "experiments/ros2_get_plan_node.py",
+      "role": "robotics_integration_or_hardware_extension",
+      "bytes": 8069,
+      "git_blob": "6e0b44e2a68db1ba010f8a36b66f625a34b49da7"
+    },
+    {
+      "path": "experiments/ros2_get_plan_roundtrip_test.py",
+      "role": "robotics_integration_or_hardware_extension",
+      "bytes": 6730,
+      "git_blob": "d1e3b8efde011376cff7b996450916f186c893f0"
+    },
+    {
+      "path": "experiments/ros2_grid_geometry.py",
+      "role": "robotics_integration_or_hardware_extension",
+      "bytes": 4288,
+      "git_blob": "e93f6d6035acbcb0a54e25c0ef1f117701156348"
+    },
+    {
+      "path": "experiments/ros2_hardware_readiness.py",
+      "role": "robotics_integration_or_hardware_extension",
+      "bytes": 4076,
+      "git_blob": "2067eb999c02afd78e9d5f1a88c23a3206164e75"
+    },
+    {
+      "path": "experiments/ros2_isolated_closed_loop.py",
+      "role": "robotics_integration_or_hardware_extension",
+      "bytes": 10446,
+      "git_blob": "5b50d5d060ef0b355c6f8a7929906da764894452"
+    },
+    {
+      "path": "experiments/ros2_verify_recorded_replay.py",
+      "role": "robotics_integration_or_hardware_extension",
+      "bytes": 3288,
+      "git_blob": "1183001fa14f7caec30fbae2b8f23ad08299fad8"
+    },
+    {
+      "path": "experiments/statistical_validation.py",
+      "role": "historical_control_or_optional_method",
+      "bytes": 11257,
+      "git_blob": "bca5e252826c4e9b52aa31d63f196b681ea97bb2"
+    },
+    {
+      "path": "experiments/timing_benchmark.py",
+      "role": "historical_control_or_optional_method",
+      "bytes": 3058,
+      "git_blob": "f5ba649ad3005f12e5a9c64afa150f03c8d075be"
+    },
+    {
+      "path": "experiments/validate_physical_evidence.py",
+      "role": "robotics_integration_or_hardware_extension",
+      "bytes": 6285,
+      "git_blob": "6ef0aad18570cd3ef3d0208956810ea23a594608"
+    },
+    {
+      "path": "experiments/verify_native_cross_site.py",
+      "role": "paper_core_or_reference",
+      "bytes": 2830,
+      "git_blob": "d8908b86170bfa4f0dcff7de34f36c47ce7663b2"
+    },
+    {
+      "path": "models/heuristic_logs.npz",
+      "role": "historical_control_or_optional_method",
+      "bytes": 581962,
+      "git_blob": "7bfeced792c171b2a007ba2ea1602f1fecd264ad"
+    },
+    {
+      "path": "models/heuristic_net.pt",
+      "role": "historical_control_or_optional_method",
+      "bytes": 21513,
+      "git_blob": "16a50e845114c05ef75d4582d143e626be14df9f"
+    },
+    {
+      "path": "models/heuristic_net_curriculum_8_16_32.pt",
+      "role": "historical_control_or_optional_method",
+      "bytes": 21633,
+      "git_blob": "3478367e09f28c427a476d18764e10ba132d33d5"
+    },
+    {
+      "path": "models/heuristic_net_demo.pt",
+      "role": "historical_control_or_optional_method",
+      "bytes": 24473,
+      "git_blob": "fc7d0aed847bc108c98647272232a2354a3744c2"
+    },
+    {
+      "path": "models/heuristic_net_frac_10.pt",
+      "role": "historical_control_or_optional_method",
+      "bytes": 21437,
+      "git_blob": "f297a28f6d4e092320f29d74bf07ae3b89d13ecd"
+    },
+    {
+      "path": "models/heuristic_net_frac_100.pt",
+      "role": "historical_control_or_optional_method",
+      "bytes": 21513,
+      "git_blob": "c1ca8ffd9678d1256ffcd990f47150b649b822b6"
+    },
+    {
+      "path": "models/heuristic_net_frac_25.pt",
+      "role": "historical_control_or_optional_method",
+      "bytes": 21437,
+      "git_blob": "87c04d6c8a4e78b02c95bfeef494c36b8997ce06"
+    },
+    {
+      "path": "models/heuristic_net_frac_50.pt",
+      "role": "historical_control_or_optional_method",
+      "bytes": 21437,
+      "git_blob": "2a020f5e622eeebe27fe85e08a9d2bf268cdd7e7"
+    },
+    {
+      "path": "models/heuristic_net_h128.pt",
+      "role": "historical_control_or_optional_method",
+      "bytes": 21401,
+      "git_blob": "c684d99edf78254dc02ed700e86e2018a7465865"
+    },
+    {
+      "path": "models/heuristic_net_h32.pt",
+      "role": "historical_control_or_optional_method",
+      "bytes": 21389,
+      "git_blob": "9e19d2e87cae1775747f3776f34d83b299f3be08"
+    },
+    {
+      "path": "models/heuristic_net_h64.pt",
+      "role": "historical_control_or_optional_method",
+      "bytes": 21389,
+      "git_blob": "5796846cc83e481a60397e8c5d60533b35743734"
+    },
+    {
+      "path": "models/heuristic_net_residual.pt",
+      "role": "historical_control_or_optional_method",
+      "bytes": 21513,
+      "git_blob": "ceac3fce6d2fa14add287fe634600cd8f2380b9f"
+    },
+    {
+      "path": "models/heuristic_net_rich.pt",
+      "role": "historical_control_or_optional_method",
+      "bytes": 23193,
+      "git_blob": "7aba48b1ea2cb34fc103b36ae1617f79e9af8373"
+    },
+    {
+      "path": "models/heuristic_net_unc.pt",
+      "role": "historical_control_or_optional_method",
+      "bytes": 22105,
+      "git_blob": "e9f0d3c45feecfdbad8275e6c4844647ba896658"
+    },
+    {
+      "path": "results/alt_fresh_queries_2026-12-12.json",
+      "role": "paper_core_or_reference",
+      "bytes": 192191,
+      "git_blob": "ebad4f02a3c964fe4b8a17dcf6e53144ec06d431"
+    },
+    {
+      "path": "results/alt_goal_cluster_statistics_2026-12-12.json",
+      "role": "paper_core_or_reference",
+      "bytes": 5303,
+      "git_blob": "5f12126acff6b0eb0df34daebbb8b231acd0c10b"
+    },
+    {
+      "path": "results/alt_neural_reanalysis_2026-12-12.json",
+      "role": "paper_core_or_reference",
+      "bytes": 92745,
+      "git_blob": "d272602c1d4df9dfbb953d487eb93f5afc187cae"
+    },
+    {
+      "path": "results/alt_residual_learning_2026-12-12.json",
+      "role": "paper_core_or_reference",
+      "bytes": 213748,
+      "git_blob": "6d315971d0ede57a81cfc0c36f4532b30487e0e8"
+    },
+    {
+      "path": "results/astar_eval_results.csv",
+      "role": "historical_control_or_optional_method",
+      "bytes": 12127,
+      "git_blob": "96117f8a4572734102f664bbea9cb9b0c671ae01"
+    },
+    {
+      "path": "results/astar_eval_results_rerun.csv",
+      "role": "historical_control_or_optional_method",
+      "bytes": 12058,
+      "git_blob": "6af801c239ec9e0f8ff5e3d8685ca23897e283a6"
+    },
+    {
+      "path": "results/astar_eval_results_rerun_fixed.csv",
+      "role": "historical_control_or_optional_method",
+      "bytes": 12053,
+      "git_blob": "aee3d4fab885a4b0e8e9bf08fc770c8862c72dfc"
+    },
+    {
+      "path": "results/astar_learned_vs_classic.png",
+      "role": "historical_control_or_optional_method",
+      "bytes": 50471,
+      "git_blob": "e1edf45676b13a4dc0adf813183cac28c97212e1"
+    },
+    {
+      "path": "results/authentic_intelx_spatial_holdout.json",
+      "role": "supporting_real_data_pilots",
+      "bytes": 10798,
+      "git_blob": "84c2cb57ab545670e41ed98dfe334ab16af3d271"
+    },
+    {
+      "path": "results/autotune_expansions.png",
+      "role": "historical_control_or_optional_method",
+      "bytes": 73777,
+      "git_blob": "2c41b480fe6eb5a17f196323ce0b6a21af720129"
+    },
+    {
+      "path": "results/autotune_heuristic.py",
+      "role": "historical_control_or_optional_method",
+      "bytes": 3993,
+      "git_blob": "fcdb2102104054f20f2e97f427677c43ac15942b"
+    },
+    {
+      "path": "results/autotune_ratio.png",
+      "role": "historical_control_or_optional_method",
+      "bytes": 67604,
+      "git_blob": "73c960c1bc3a2f5ba619cb344c0dba0f3743517f"
+    },
+    {
+      "path": "results/autotune_results.csv",
+      "role": "historical_control_or_optional_method",
+      "bytes": 504,
+      "git_blob": "f010440a16bfb8000da0b7b6a1b96c33872e0d48"
+    },
+    {
+      "path": "results/c01_validation_summary.csv",
+      "role": "historical_control_or_optional_method",
+      "bytes": 3730,
+      "git_blob": "63999c94ce7bc06b9f5e95b36ff12bf11e4997f3"
+    },
+    {
+      "path": "results/c01_validation_trials.csv",
+      "role": "historical_control_or_optional_method",
+      "bytes": 171303,
+      "git_blob": "13dd5e6306d5239ff4a437fb3201848ddd7ceefd"
+    },
+    {
+      "path": "results/cross_site_neural.json",
+      "role": "paper_core_or_reference",
+      "bytes": 86328,
+      "git_blob": "3848fddbbce56903a5899346b9ba36ad817c5e26"
+    },
+    {
+      "path": "results/cross_site_tiebreak_policy_2026-12-12.json",
+      "role": "paper_core_or_reference",
+      "bytes": 266075,
+      "git_blob": "18878874c4f4aa5364e6ebf394aada14334c7e40"
+    },
+    {
+      "path": "results/intelx_bidirectional_holdout.json",
+      "role": "supporting_real_data_pilots",
+      "bytes": 34735,
+      "git_blob": "4b5e82c0f50498d2b83c277e95ae3eeda538c7a5"
+    },
+    {
+      "path": "results/native_cross_site_trials.csv",
+      "role": "paper_core_or_reference",
+      "bytes": 6523,
+      "git_blob": "27e8a192510ec32fda53992c0179d450905537ab"
+    },
+    {
+      "path": "results/native_goal_cache_2026-12-10.json",
+      "role": "supporting_real_data_pilots",
+      "bytes": 2639,
+      "git_blob": "ceb7f27350f30e0269f2259b530e599131ff3562"
+    },
+    {
+      "path": "results/native_paired_timing_audit_2026-12-10.json",
+      "role": "supporting_real_data_pilots",
+      "bytes": 3223,
+      "git_blob": "6e320840fb5e2db2b3308292720889d9302b7c59"
+    },
+    {
+      "path": "results/tiebreak_headroom_2026-12-12.json",
+      "role": "paper_core_or_reference",
+      "bytes": 587210,
+      "git_blob": "e2c066dd0f29fc1ecb8e2f4daea71b5e109ef478"
+    },
+    {
+      "path": "results/timing_results.csv",
+      "role": "historical_control_or_optional_method",
+      "bytes": 96,
+      "git_blob": "0f4cac0c478de2744fd52f9a8dae79fc0382a183"
+    },
+    {
+      "path": "tests/test_c01_full_inventory.py",
+      "role": "regression_and_integrity",
+      "bytes": 2235,
+      "git_blob": "8b4092b398a3de5a88e869f140340a570d3f9380"
+    },
+    {
+      "path": "tests/test_ergo_optimal.py",
+      "role": "regression_and_integrity",
+      "bytes": 2312,
+      "git_blob": "9c3ea6557420309a51c602553389b2570a593f52"
+    },
+    {
+      "path": "tests/test_native_cross_site.py",
+      "role": "paper_core_or_reference",
+      "bytes": 1426,
+      "git_blob": "ab5c9dcf19df64c2e2fd518d069d38c2fd696461"
+    },
+    {
+      "path": "tests/test_real_ros_map_eval.py",
+      "role": "regression_and_integrity",
+      "bytes": 3639,
+      "git_blob": "47f2fce14131acdd8dfda286c68ac221358f68ba"
+    },
+    {
+      "path": "tests/test_ros2_grid_geometry.py",
+      "role": "robotics_integration_or_hardware_extension",
+      "bytes": 2380,
+      "git_blob": "4fe426ce42aabf763d7e4c9cd2edb3fc6396be53"
+    },
+    {
+      "path": "tests/test_ros2_hardware_readiness.py",
+      "role": "robotics_integration_or_hardware_extension",
+      "bytes": 1727,
+      "git_blob": "abe724b9b92f6fe5a2365f4016d5dddbcb0ffda3"
+    },
+    {
+      "path": "tests/test_ros2_isolated_closed_loop.py",
+      "role": "robotics_integration_or_hardware_extension",
+      "bytes": 1078,
+      "git_blob": "0dad6c8469dc8cdef22d262a74a556125c10c169"
+    },
+    {
+      "path": "tests/test_validate_physical_evidence.py",
+      "role": "robotics_integration_or_hardware_extension",
+      "bytes": 3464,
+      "git_blob": "b2a093917b676bf9300dca774f3314894f31cbd7"
+    }
+  ]
+}

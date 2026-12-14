@@ -1,0 +1,37 @@
+name: Reconcile generated website contribution catalog
+
+on:
+  push:
+    branches: [feature/real-sensor-evidence-portal-20261119]
+
+permissions:
+  contents: write
+
+jobs:
+  synchronize:
+    if: "!contains(github.event.head_commit.message, '[catalog sync]')"
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/real-sensor-evidence-portal-20261119
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install "PyYAML>=6.0,<7"
+      - name: Generate canonical contribution catalog
+        run: |
+          python scripts/sync_website_contribution_catalog.py
+          python scripts/sync_website_contribution_catalog.py --check
+      - name: Commit generated content only if changed
+        run: |
+          if ! git diff --quiet -- website/data/contributions.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add website/data/contributions.json
+            git commit -m "chore(web): synchronize contribution catalog [catalog sync]"
+            git push origin HEAD:feature/real-sensor-evidence-portal-20261119
+          else
+            echo "Contribution catalog already synchronized"
+          fi

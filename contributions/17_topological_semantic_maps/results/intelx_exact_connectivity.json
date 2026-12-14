@@ -1,0 +1,81 @@
+{
+  "source_dimensions": [
+    3159,
+    2765
+  ],
+  "coarse_dimensions": [
+    631,
+    553
+  ],
+  "stride": 5,
+  "free_cells": 52713,
+  "dense_components": 2,
+  "unordered_distinct_pairs": 1389303828,
+  "cases": [
+    {
+      "tile_cells": 25,
+      "nodes": 260,
+      "undirected_edges": 349,
+      "original": {
+        "graph_components": 2,
+        "true_positive": 1388197296,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 1106532
+      },
+      "reloaded": {
+        "graph_components": 2,
+        "true_positive": 1388197296,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 1106532
+      }
+    },
+    {
+      "tile_cells": 50,
+      "nodes": 102,
+      "undirected_edges": 122,
+      "original": {
+        "graph_components": 2,
+        "true_positive": 1388197296,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 1106532
+      },
+      "reloaded": {
+        "graph_components": 2,
+        "true_positive": 1388197296,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 1106532
+      }
+    },
+    {
+      "tile_cells": 100,
+      "nodes": 45,
+      "undirected_edges": 56,
+      "original": {
+        "graph_components": 2,
+        "true_positive": 1388197296,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 1106532
+      },
+      "reloaded": {
+        "graph_components": 2,
+        "true_positive": 1388197296,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 1106532
+      }
+    }
+  ],
+  "physical_robot_trials": 0,
+  "semantic_labels_evaluated": false,
+  "method": "independent JS geometric quotient and component intersection audit; not existing Python C17 evaluator",
+  "source_repo": "IRVLUTD/IntelX",
+  "source_commit": "a4ea8146328702782362e486c7f528e9c25fd8d7",
+  "source_path": "data/maps/real/ecss_corridor.pgm",
+  "source_git_blob": "805a9ccd53cb18b564509ee41b0320d8b87f9b65",
+  "source_bytes": 8734652
+}
