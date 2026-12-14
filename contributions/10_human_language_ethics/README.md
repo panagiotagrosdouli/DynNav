@@ -235,3 +235,5 @@ This would allow the robot to adapt to specific operators and environments while
 Contribution 10 establishes the human-aware and ethics-guided navigation layer of DynNav.
 
 The upgraded version makes this layer actionable by translating human and ethical context into concrete planner decisions.
+
+[C10 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c10)

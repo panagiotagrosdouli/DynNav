@@ -259,3 +259,5 @@ This would connect C18 directly to C02, C03, C05, and C08.
 Contribution 18 establishes the formal runtime safety layer of DynNav.
 
 The upgraded version makes the contribution more research-ready by evaluating shield effectiveness and cost under explicit stress-test conditions.
+
+[C18 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c18)

@@ -263,3 +263,5 @@ episode is not encoded as zero reward. It does not replace the historical
 negative smoke results. Actual parameter learning is not evidence of navigation
 superiority, arbitrary-map generalization or ROS/robot closed-loop validation.
 The environment is the retained toy simulator, not Gazebo.
+
+[C21 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c21)

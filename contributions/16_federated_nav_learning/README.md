@@ -232,3 +232,5 @@ This would connect C16 with C08 and C26.
 Contribution 16 establishes the federated learning layer of DynNav.
 
 The upgraded version makes the module scientifically stronger by evaluating privacy, fairness, communication, and aggregation trade-offs instead of only demonstrating FedAvg mechanics.
+
+[C16 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c16)

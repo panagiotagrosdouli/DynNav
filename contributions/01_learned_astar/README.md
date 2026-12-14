@@ -667,3 +667,13 @@ Recorded update: MIT ALT-8 now fully certified, objective 4,519, at 2,132,954 ne
 Original versus combined off-path bound policy, same revalidated warm mask and budgets within each site, k=8. Final outcomes: MIT third floor: original certified [4519,4519] at 2683753 expansions, combined certified [4519,4519] at 1539240 expansions; Orebro: original certified [4772,4772] at 8479317 expansions, combined certified [4772,4772] at 6651532 expansions. 960 BFS-validated method/task checks on reused recorded test queries. [Protocol](docs/RECORDED_BOUND_ABLATION_2026-12-13.md), [replay](experiments/eval_recorded_bound_ablation.mjs), [results](results/recorded_bound_ablation_2026-12-13.json). Bound policy includes query ordering. No native time/RSS, new independent site, physical or green CI claim.
 
 Complete certification: all four fixed-pool problems now certified. Controlled k=8 original/combined expansions: MIT 2,683,753/1,539,240; Örebro 8,479,317/6,651,532. Identical exact winners under both bound policies; combined expansion reductions 42.65% and 21.56%. Aggregate reduction 26.63%. No elapsed time claim.
+
+## Historical audit snapshot, 2026-12-10
+
+Compare neural cost-to-go with Manhattan A* and Dijkstra.
+
+Verified offline: 36 generated-query method rows on the official real LILocBench map; checkpoint loaded; no learned efficiency advantage. Recorded Dingo ROS replay is separate.
+
+Train on independently sourced real maps; evaluate disjoint sites, cost optimality, expansions and latency.
+
+[C01 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c01)

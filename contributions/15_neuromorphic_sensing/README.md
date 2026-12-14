@@ -234,3 +234,5 @@ This would connect C15 directly to C05 and make low-latency sensing actionable.
 Contribution 15 establishes the neuromorphic sensing layer of DynNav.
 
 The upgraded version adds explicit latency evaluation, making the contribution stronger and more experimentally grounded.
+
+[C15 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c15)

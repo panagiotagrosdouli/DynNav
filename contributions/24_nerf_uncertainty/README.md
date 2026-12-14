@@ -250,3 +250,5 @@ This would connect C24 directly to C07 and C23 in a closed-loop active perceptio
 Contribution 24 establishes the NeRF uncertainty layer of DynNav.
 
 The upgraded version makes the contribution stronger by evaluating whether NeRF-derived uncertainty is calibrated, OOD-sensitive, useful for exploration, and beneficial for planning safety.
+
+[C24 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c24)

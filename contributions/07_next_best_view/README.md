@@ -221,3 +221,5 @@ When using this module academically, report the exact commit, candidate set, sco
 [Protocol](RECORDED_SCAN_NOVELTY_PROTOCOL.md) · [Ελληνικά](RECORDED_SCAN_NOVELTY_PROTOCOL_GR.md) · [All measured-derived evaluation rows](../../evidence/c07_intel_recorded_novelty_2026-12-10.json).
 
 Actual offline first calculation: 910 recorded Intel Research Lab FLASER scans; 455 initial, 455 sequential evaluation. 27,300 sampled valid beams in evaluation, 1,896 newly observed grid cells. MAE (cells) 17.466 for optimistic ray novelty prediction, 4.804 for preceding-scan gain, 16.478 for initial-prefix mean. Negative result: optimistic prediction is inferior to both baselines. Four original timestamp inversions retained in provenance and stable timestamp sorting used. Corrected scan poses, processed public mirror, single recorded trajectory; no measured Shannon entropy, independent ground truth, physical action, returnability benefit or alternative-view outcome. No generated observation data. Independent Python replay pending; original source bytes are not redistributed.
+
+[C07 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c07)

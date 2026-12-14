@@ -306,3 +306,5 @@ This would connect C26 directly to C08, C16, and C25.
 Contribution 26 establishes the distributed swarm-consensus layer of DynNav.
 
 The upgraded version makes the module stronger by evaluating consensus accuracy, Byzantine resilience, packet-loss robustness, communication overhead, and scalability.
+
+[C26 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c26)

@@ -228,3 +228,5 @@ This would turn C09 from a coordination evaluator into a decentralized multi-rob
 Contribution 09 establishes the multi-robot coordination layer of DynNav.
 
 The upgraded version makes coordination measurable by checking whether a team plan is conflict-free, risk-budget-feasible, and belief-consistent.
+
+[C09 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c09)

@@ -64,3 +64,13 @@ node experiments/verify_paper_evidence.mjs results --self-test
 [14 ερευνητικά ερωτήματα](RESEARCH_DOSSIER_2026-12-12.md) · [LILocBench](REAL_DATA_PROTOCOL.md) · [IntelX](AUTHENTIC_INTELX_SPATIAL_HOLDOUT.md) · [ROS replay](REAL_ROS2_EXECUTION_REPORT.md) · [Προσομοίωση κλειστού βρόχου](ROS2_CLOSED_LOOP_EVIDENCE.md) · [Πρωτόκολλο φυσικού ρομπότ](PHYSICAL_ROBOT_PROTOCOL.md) · [Ιστορικό πλήρες ελληνικό README](https://github.com/panagiotagrosdouli/DynNav/blob/28ccb12b79b71cf1bf22dbbcd31eb9f6aed4aa72/contributions/01_learned_astar/README_GR.md).
 
 Για υποβολή απαιτούνται ανεξάρτητοι χώροι, πλήρης βιβλιογραφική σύγκριση, κλειδωμένο πρωτόκολλο, σύγκριση plateau ranking, πραγματικοί χρόνοι εκτέλεσης, ανεξάρτητη αναπαραγωγή και αποκατάσταση CI ([#298](https://github.com/panagiotagrosdouli/DynNav/issues/298)). Δεν διαγράφηκαν αρχεία. Αναλυτικές προτεραιότητες στον [οδηγό δημοσίευσης](docs/PUBLICATION_GUIDE.md).
+
+## Αρχική αποτίμηση, 10 Δεκεμβρίου 2026
+
+Σύγκριση νευρωνικής εκτίμησης υπολειπόμενου κόστους με Manhattan A* και Dijkstra.
+
+Επαληθευμένη offline αξιολόγηση: 36 γραμμές μεθόδων σε παραγόμενα ερωτήματα στον πραγματικό χάρτη LILocBench· φορτώθηκε checkpoint, χωρίς αποδεδειγμένο πλεονέκτημα αποδοτικότητας. Το ROS replay Dingo είναι χωριστός έλεγχος.
+
+Εκπαίδευση σε ανεξάρτητους πραγματικούς χάρτες· αξιολόγηση σε διαφορετικούς χώρους, βέλτιστο κόστος, επεκτάσεις και χρόνο.
+
+[C01 πειραματικά όρια και εκκρεμείς έλεγχοι](../../docs/RESEARCH_PROGRESS_MATRIX.md#c01)

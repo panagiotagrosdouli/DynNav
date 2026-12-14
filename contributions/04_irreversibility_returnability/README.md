@@ -248,3 +248,5 @@ The current evidence supports the claim that recoverability-related metrics can 
 ## Citation
 
 Academic use should report the repository commit, experiment command, trusted-base definition, recoverability formula, threshold policy, relaxation rule, map parameters, and random seed.
+
+[C04 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c04)

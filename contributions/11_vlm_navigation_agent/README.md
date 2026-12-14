@@ -268,3 +268,5 @@ This would reduce hallucinated goals by requiring stable VLM evidence across tim
 Contribution 11 establishes the foundation-model semantic navigation layer of DynNav.
 
 The upgraded version makes this layer safer by validating VLM outputs before they are passed to downstream planners.
+
+[C11 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c11)

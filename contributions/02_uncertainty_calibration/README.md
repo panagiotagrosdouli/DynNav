@@ -548,3 +548,13 @@ This README is the central narrative and status record for C02, following the C0
 - [Repository-wide authentic-data audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md)
 
 The detailed evidence files retain all previously recorded conditions, including 90/99% levels and negative results. Historical results and experimental implementations remain intact; C02.5 adds a separate replay and numerical artifact; C02.6 adds proofs, counterexamples and exact combinatorial checks without changing the existing replay algorithm; C02.7 adds separate native pilots and reports, including the matched robust-group comparison.
+
+## Historical audit snapshot, 2026-12-10
+
+Estimate empirical uncertainty and evaluate coverage against reference poses.
+
+Verified offline: 2,328 matched Dingo/ground-truth pairs, 699 held out; 95% nominal interval covered 39.77%, test RMSE 0.535 m. Candidate XY alignment only.
+
+Validate clocks and extrinsics, obtain independent sequences and covariance outputs; assess coverage and sharpness.
+
+[C02 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c02)

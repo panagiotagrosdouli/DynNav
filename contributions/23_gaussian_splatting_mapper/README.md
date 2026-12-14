@@ -244,3 +244,5 @@ This would connect C23 directly to C07 and C24.
 Contribution 23 establishes the Gaussian-splatting-style mapping layer of DynNav.
 
 The upgraded version makes the module stronger by evaluating the navigation usefulness of the projected occupancy, uncertainty, and frontier layers.
+
+[C23 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c23)

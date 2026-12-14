@@ -235,3 +235,5 @@ This would connect C17 to C02 calibration, C11 VLM validation, and C19 language 
 Contribution 17 establishes the topological-semantic mapping layer of DynNav.
 
 The upgraded version adds measurable semantic grounding and blocked-transition planning evaluation, making the contribution more reproducible and research-ready.
+
+[C17 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c17)

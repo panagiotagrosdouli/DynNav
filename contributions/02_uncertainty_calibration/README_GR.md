@@ -28,3 +28,5 @@
 
 
 [English full technical documentation](README.md)
+
+[C02 πειραματικά όρια και εκκρεμείς έλεγχοι](../../docs/RESEARCH_PROGRESS_MATRIX.md#c02)

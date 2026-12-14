@@ -255,3 +255,5 @@ upgraded into learned-policy evidence. No curriculum benefit is established by
 the update regression tests. The `REVERSE` strategy now explicitly raises
 `NotImplementedError`; its goal-expansion semantics are still unsupported rather
 than silently doing nothing.
+
+[C22 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c22)

@@ -270,3 +270,5 @@ This would allow the system to respond differently to GPS spoofing, IMU drift, L
 Contribution 08 establishes the cyber-physical trust-monitoring layer of DynNav.
 
 The upgraded version makes the module more useful for navigation by converting anomaly detection into explicit trust and mitigation decisions.
+
+[C08 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c08)
