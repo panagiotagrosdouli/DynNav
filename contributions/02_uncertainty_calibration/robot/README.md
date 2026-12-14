@@ -1,5 +1,13 @@
 # C02 — Sigma research robot
 
+## Recorded Gazebo motion · C02
+
+![C02 Gazebo](rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
+
+[Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759591702)
+
 ![Sigma model and intended architecture](overview.svg)
 
 **Intended contribution-specific mission:** Calibrate localization uncertainty. Βαθμονομεί την αβεβαιότητα της εκτίμησης θέσης.

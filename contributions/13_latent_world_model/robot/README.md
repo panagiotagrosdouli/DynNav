@@ -1,5 +1,13 @@
 # C13 — Orion research robot
 
+## Recorded Gazebo motion · C13
+
+![C13 Gazebo](rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 3961 messages. This simulation checks motion and sensors only.
+
+[Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759252324)
+
 ![Orion model and intended architecture](overview.svg)
 
 **Intended contribution-specific mission:** Predict action-conditioned motion. Προβλέπει την κίνηση μετά από ενέργεια.

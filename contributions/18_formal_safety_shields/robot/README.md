@@ -1,5 +1,13 @@
 # C18 — Shield research robot
 
+## Recorded Gazebo motion · C18
+
+![C18 Gazebo](rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
+
+[Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759187229)
+
 ![Shield model and intended architecture](overview.svg)
 
 **Intended contribution-specific mission:** Enforce a formal command safety gate. Ελέγχει τις εντολές με τυπικούς περιορισμούς ασφάλειας.

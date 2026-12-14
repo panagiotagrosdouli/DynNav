@@ -1,5 +1,13 @@
 # Μοντέλα διάχυσης για κατάληψη
 
+## Καταγεγραμμένη κίνηση στο Gazebo · C12
+
+![C12 Gazebo](robot/rendered.gif)
+
+Πέντε αυθεντικά καρέ από την κάμερα παρατήρησης. Ο έλεγχος κίνησης έδωσε depth × 17, scan × 28. Το κοινό αρχείο MCAP της ομάδας περιέχει 4147 μηνύματα. Η καταγραφή αφορά προσομοίωση και δεν πιστοποιεί την ερευνητική αποστολή.
+
+[Καρέ](robot/rendered.png) · [Τροχιά](robot/rendered.csv) · [Μεταδεδομένα](robot/rendered.json) · [Αρχείο ROS](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757622792)
+
 ## Το ερευνητικό ρομπότ Nimbus (C12)
 
 ![Σχεδιαστικό διάγραμμα του Nimbus](robot/overview.svg)

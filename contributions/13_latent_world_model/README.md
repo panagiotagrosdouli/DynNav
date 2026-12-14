@@ -1,5 +1,13 @@
 # Contribution 13 — Latent World Model and Imagined Rollout Audit
 
+## Recorded Gazebo motion · C13
+
+![C13 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 3961 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759252324)
+
 ## Orion — dedicated C13 research robot
 
 ![Orion robot design and intended function](robot/overview.svg)

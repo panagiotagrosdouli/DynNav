@@ -1,5 +1,13 @@
 # C10 — Agora research robot
 
+## Recorded Gazebo motion · C10
+
+![C10 Gazebo](rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 28, rgb × 16. The shared batch MCAP contains 4147 messages. This simulation checks motion and sensors only.
+
+[Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757622792)
+
 ![Agora model and intended architecture](overview.svg)
 
 **Intended contribution-specific mission:** Navigate around human zones. Κινείται με κοινωνικούς περιορισμούς κοντά σε ανθρώπους.

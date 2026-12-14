@@ -1,5 +1,13 @@
 # Contribution 10 — Human-Aware and Ethics-Guided Navigation
 
+## Recorded Gazebo motion · C10
+
+![C10 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 28, rgb × 16. The shared batch MCAP contains 4147 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757622792)
+
 ## Agora — dedicated C10 research robot
 
 ![Agora robot design and intended function](robot/overview.svg)

@@ -1,5 +1,13 @@
 # Contribution 20 — Multimodal Failure Explainer and Report Quality Evaluation
 
+## Recorded Gazebo motion · C20
+
+![C20 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 27, rgb × 16. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759187229)
+
 ## New executed authentic-data experiments — 2026-12-14
 
 463 labeled real manipulation episodes, 6,945 wrench samples; Dingo 2,305 aligned motion/command steps. Real manipulation labels are not navigation failure labels; Dingo discrepancies are unlabeled.

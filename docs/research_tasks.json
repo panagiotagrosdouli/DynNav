@@ -10,12 +10,16 @@
     "evaluation": "VERIFIED",
     "training": "VERIFIED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "PARTIALLY_IMPLEMENTED",
     "scientific_validation": "PARTIALLY_IMPLEMENTED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "VERIFIED",
+    "original_algorithm_authentic": "PARTIALLY_IMPLEMENTED",
+    "rendering": "VERIFIED",
+    "baseline": "VERIFIED"
    },
    "code_files": 127,
    "review_candidates": [
@@ -62,7 +66,10 @@
      "valid": null
     }
    },
-   "next_step": "Train on independently sourced real maps; evaluate disjoint sites, cost optimality, expansions and latency."
+   "next_step": "Train on independently sourced real maps; evaluate disjoint sites, cost optimality, expansions and latency.",
+   "rendered_record": "contributions/01_learned_astar/robot/rendered.json",
+   "closed_loop_report": "robots/atlas_run_49312365680.json",
+   "scoped_mission_gate": "VERIFIED"
   },
   {
    "id": "C02",
@@ -72,12 +79,16 @@
     "evaluation": "BLOCKED",
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "BLOCKED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "BLOCKED"
    },
    "code_files": 49,
    "review_candidates": [
@@ -97,7 +108,8 @@
      "valid": true
     }
    },
-   "next_step": "Validate clocks and extrinsics, obtain independent sequences and covariance outputs; assess coverage and sharpness."
+   "next_step": "Validate clocks and extrinsics, obtain independent sequences and covariance outputs; assess coverage and sharpness.",
+   "rendered_record": "contributions/02_uncertainty_calibration/robot/rendered.json"
   },
   {
    "id": "C03",
@@ -107,12 +119,16 @@
     "evaluation": "BLOCKED",
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "PARTIALLY_IMPLEMENTED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "BLOCKED"
    },
    "code_files": 40,
    "review_candidates": [
@@ -142,7 +158,10 @@
      "valid": true
     }
    },
-   "next_step": "Acquire independent occupancy and hazard labels, validate frame/time calibration and evaluate safety separately."
+   "next_step": "Acquire independent occupancy and hazard labels, validate frame/time calibration and evaluate safety separately.",
+   "rendered_record": "contributions/03_belief_risk_planning/robot/rendered.json",
+   "closed_loop_report": "robots/atlas_run_49312365680.json",
+   "scoped_mission_gate": "VERIFIED"
   },
   {
    "id": "C04",
@@ -152,12 +171,16 @@
     "evaluation": "BLOCKED",
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "PARTIALLY_IMPLEMENTED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "BLOCKED"
    },
    "code_files": 41,
    "review_candidates": [],
@@ -192,7 +215,10 @@
      "valid": true
     }
    },
-   "next_step": "Compare verified recorded changes, independent map truth and controlled physical interventions; measure actual return success."
+   "next_step": "Compare verified recorded changes, independent map truth and controlled physical interventions; measure actual return success.",
+   "rendered_record": "contributions/04_irreversibility_returnability/robot/rendered.json",
+   "closed_loop_report": "robots/atlas_run_49312365680.json",
+   "scoped_mission_gate": "VERIFIED"
   },
   {
    "id": "C05",
@@ -202,12 +228,16 @@
     "evaluation": "BLOCKED",
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "PARTIALLY_IMPLEMENTED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "BLOCKED"
    },
    "code_files": 37,
    "review_candidates": [
@@ -241,7 +271,10 @@
      "valid": null
     }
    },
-   "next_step": "Measure actual supervisor command/odometry stop latency with calibrated sensors and commissioned hardware."
+   "next_step": "Measure actual supervisor command/odometry stop latency with calibrated sensors and commissioned hardware.",
+   "rendered_record": "contributions/05_safe_mode_navigation/robot/rendered.json",
+   "closed_loop_report": "robots/lidar_run_49312365778.json",
+   "scoped_mission_gate": "VERIFIED"
   },
   {
    "id": "C06",
@@ -251,12 +284,16 @@
     "evaluation": "BLOCKED",
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "BLOCKED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "BLOCKED"
    },
    "code_files": 18,
    "review_candidates": [
@@ -273,7 +310,8 @@
      "valid": true
     }
    },
-   "next_step": "Acquire synchronized current, voltage and wireless telemetry; compare joules and link availability."
+   "next_step": "Acquire synchronized current, voltage and wireless telemetry; compare joules and link availability.",
+   "rendered_record": "contributions/06_energy_connectivity/robot/rendered.json"
   },
   {
    "id": "C07",
@@ -283,12 +321,16 @@
     "evaluation": "BLOCKED",
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "PARTIALLY_IMPLEMENTED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "BLOCKED"
    },
    "code_files": 6,
    "review_candidates": [
@@ -316,7 +358,10 @@
      "valid": true
     }
    },
-   "next_step": "Replay real partial scans and held-out observations; measure information gain, coverage and executed return."
+   "next_step": "Replay real partial scans and held-out observations; measure information gain, coverage and executed return.",
+   "rendered_record": "contributions/07_next_best_view/robot/rendered.json",
+   "closed_loop_report": "robots/atlas_run_49312365680.json",
+   "scoped_mission_gate": "VERIFIED"
   },
   {
    "id": "C08",
@@ -326,12 +371,16 @@
     "evaluation": "BLOCKED",
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "BLOCKED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "BLOCKED"
    },
    "code_files": 23,
    "review_candidates": [
@@ -350,7 +399,8 @@
      "valid": true
     }
    },
-   "next_step": "Acquire authorized isolated labeled fault traces; measure false alarms, detection delay and recovery."
+   "next_step": "Acquire authorized isolated labeled fault traces; measure false alarms, detection delay and recovery.",
+   "rendered_record": "contributions/08_security_ids/robot/rendered.json"
   },
   {
    "id": "C09",
@@ -360,12 +410,16 @@
     "evaluation": "BLOCKED",
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "BLOCKED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "BLOCKED"
    },
    "code_files": 20,
    "review_candidates": [
@@ -383,7 +437,8 @@
      "valid": true
     }
    },
-   "next_step": "Acquire synchronized multi-robot poses and messages; evaluate collisions, deadlocks and coordination latency."
+   "next_step": "Acquire synchronized multi-robot poses and messages; evaluate collisions, deadlocks and coordination latency.",
+   "rendered_record": "contributions/09_multi_robot/robot/rendered.json"
   },
   {
    "id": "C10",
@@ -393,12 +448,16 @@
     "evaluation": "BLOCKED",
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "BLOCKED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "BLOCKED"
    },
    "code_files": 39,
    "review_candidates": [
@@ -418,7 +477,8 @@
      "valid": true
     }
    },
-   "next_step": "Use licensed or consented human-motion/instruction data, independent annotations and appropriate approval."
+   "next_step": "Use licensed or consented human-motion/instruction data, independent annotations and appropriate approval.",
+   "rendered_record": "contributions/10_human_language_ethics/robot/rendered.json"
   },
   {
    "id": "C11",
@@ -428,12 +488,16 @@
     "evaluation": "BLOCKED",
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "BLOCKED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "BLOCKED"
    },
    "code_files": 9,
    "review_candidates": [
@@ -456,7 +520,8 @@
      "valid": null
     }
    },
-   "next_step": "Acquire licensed RGB and goal labels; run identified VLM and report grounding and rejection accuracy."
+   "next_step": "Acquire licensed RGB and goal labels; run identified VLM and report grounding and rejection accuracy.",
+   "rendered_record": "contributions/11_vlm_navigation_agent/robot/rendered.json"
   },
   {
    "id": "C12",
@@ -466,12 +531,16 @@
     "evaluation": "BLOCKED",
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "BLOCKED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "BLOCKED"
    },
    "code_files": 7,
    "review_candidates": [
@@ -488,7 +557,8 @@
      "valid": true
     }
    },
-   "next_step": "Train actual diffusion model using recorded scans and independent later targets; retain checkpoints and calibration metrics."
+   "next_step": "Train actual diffusion model using recorded scans and independent later targets; retain checkpoints and calibration metrics.",
+   "rendered_record": "contributions/12_diffusion_occupancy/robot/rendered.json"
   },
   {
    "id": "C13",
@@ -498,12 +568,16 @@
     "evaluation": "BLOCKED",
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "BLOCKED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "BLOCKED"
    },
    "code_files": 6,
    "review_candidates": [],
@@ -518,7 +592,8 @@
      "valid": true
     }
    },
-   "next_step": "Train on recorded command-motion pairs and evaluate held-out sequences and rollout error by horizon."
+   "next_step": "Train on recorded command-motion pairs and evaluate held-out sequences and rollout error by horizon.",
+   "rendered_record": "contributions/13_latent_world_model/robot/rendered.json"
   },
   {
    "id": "C14",
@@ -528,12 +603,16 @@
     "evaluation": "BLOCKED",
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "BLOCKED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "BLOCKED"
    },
    "code_files": 8,
    "review_candidates": [
@@ -551,7 +630,8 @@
      "valid": true
     }
    },
-   "next_step": "Acquire documented interventions and independent outcome labels; state identification assumptions and test confounding."
+   "next_step": "Acquire documented interventions and independent outcome labels; state identification assumptions and test confounding.",
+   "rendered_record": "contributions/14_causal_risk_attribution/robot/rendered.json"
   },
   {
    "id": "C15",
@@ -561,12 +641,16 @@
     "evaluation": "BLOCKED",
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "BLOCKED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "BLOCKED"
    },
    "code_files": 8,
    "review_candidates": [
@@ -582,7 +666,8 @@
      "valid": true
     }
    },
-   "next_step": "Acquire native events with timestamps and reference labels; measure latency and accuracy."
+   "next_step": "Acquire native events with timestamps and reference labels; measure latency and accuracy.",
+   "rendered_record": "contributions/15_neuromorphic_sensing/robot/rendered.json"
   },
   {
    "id": "C16",
@@ -592,12 +677,16 @@
     "evaluation": "BLOCKED",
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "BLOCKED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "BLOCKED"
    },
    "code_files": 8,
    "review_candidates": [
@@ -613,7 +702,8 @@
      "valid": true
     }
    },
-   "next_step": "Acquire distinct client recordings; measure actual training updates, communication and held-out generalization."
+   "next_step": "Acquire distinct client recordings; measure actual training updates, communication and held-out generalization.",
+   "rendered_record": "contributions/16_federated_nav_learning/robot/rendered.json"
   },
   {
    "id": "C17",
@@ -623,12 +713,16 @@
     "evaluation": "BLOCKED",
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "BLOCKED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "BLOCKED"
    },
    "code_files": 7,
    "review_candidates": [
@@ -644,7 +738,8 @@
      "valid": true
     }
    },
-   "next_step": "Acquire RGB/depth, calibrated poses and independent semantic labels; evaluate graph edges and geometry."
+   "next_step": "Acquire RGB/depth, calibrated poses and independent semantic labels; evaluate graph edges and geometry.",
+   "rendered_record": "contributions/17_topological_semantic_maps/robot/rendered.json"
   },
   {
    "id": "C18",
@@ -654,12 +749,16 @@
     "evaluation": "BLOCKED",
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "PARTIALLY_IMPLEMENTED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "BLOCKED"
    },
    "code_files": 7,
    "review_candidates": [],
@@ -678,7 +777,10 @@
      "valid": true
     }
    },
-   "next_step": "Measure dynamics, actuator bounds and disturbances; validate assumptions and feasibility in commissioned tests."
+   "next_step": "Measure dynamics, actuator bounds and disturbances; validate assumptions and feasibility in commissioned tests.",
+   "rendered_record": "contributions/18_formal_safety_shields/robot/rendered.json",
+   "closed_loop_report": "robots/lidar_run_49312365778.json",
+   "scoped_mission_gate": "VERIFIED"
   },
   {
    "id": "C19",
@@ -688,12 +790,16 @@
     "evaluation": "BLOCKED",
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "BLOCKED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "BLOCKED"
    },
    "code_files": 4,
    "review_candidates": [],
@@ -705,7 +811,8 @@
      "valid": true
     }
    },
-   "next_step": "Use real operator commands with independently reviewed labels and identified model; no direct actuation."
+   "next_step": "Use real operator commands with independently reviewed labels and identified model; no direct actuation.",
+   "rendered_record": "contributions/19_llm_mission_planner/robot/rendered.json"
   },
   {
    "id": "C20",
@@ -715,12 +822,16 @@
     "evaluation": "VERIFIED",
     "training": "VERIFIED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "BLOCKED",
     "scientific_validation": "PARTIALLY_IMPLEMENTED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "VERIFIED",
+    "original_algorithm_authentic": "PARTIALLY_IMPLEMENTED",
+    "rendering": "VERIFIED",
+    "baseline": "VERIFIED"
    },
    "code_files": 4,
    "review_candidates": [
@@ -738,7 +849,8 @@
      "valid": true
     }
    },
-   "next_step": "Use recorded failure logs with independent cause review; evaluate factual attribution and abstention."
+   "next_step": "Use recorded failure logs with independent cause review; evaluate factual attribution and abstention.",
+   "rendered_record": "contributions/20_multimodal_failure_explainer/robot/rendered.json"
   },
   {
    "id": "C21",
@@ -748,12 +860,16 @@
     "evaluation": "BLOCKED",
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "BLOCKED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "BLOCKED"
    },
    "code_files": 5,
    "review_candidates": [],
@@ -765,7 +881,8 @@
      "valid": true
     }
    },
-   "next_step": "Acquire real observation/action/reward trajectories; offline or commissioned physical RL with held-out episodes."
+   "next_step": "Acquire real observation/action/reward trajectories; offline or commissioned physical RL with held-out episodes.",
+   "rendered_record": "contributions/21_ppo_navigation_agent/robot/rendered.json"
   },
   {
    "id": "C22",
@@ -775,12 +892,16 @@
     "evaluation": "BLOCKED",
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "BLOCKED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "BLOCKED"
    },
    "code_files": 6,
    "review_candidates": [
@@ -797,7 +918,8 @@
      "valid": true
     }
    },
-   "next_step": "Acquire real trajectories and task difficulty labels; compare matched training budgets and disjoint recordings."
+   "next_step": "Acquire real trajectories and task difficulty labels; compare matched training budgets and disjoint recordings.",
+   "rendered_record": "contributions/22_curriculum_rl/robot/rendered.json"
   },
   {
    "id": "C23",
@@ -805,14 +927,18 @@
    "status": {
     "acquisition": "BLOCKED",
     "evaluation": "BLOCKED",
-    "training": "BLOCKED",
+    "training": "VERIFIED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "BLOCKED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "VERIFIED"
    },
    "code_files": 3,
    "review_candidates": [
@@ -834,7 +960,10 @@
      "valid": null
     }
    },
-   "next_step": "Acquire licensed multiview RGB and poses; train actual 3DGS, retain checkpoint and evaluate held-out rendering/geometry."
+   "next_step": "Acquire licensed multiview RGB and poses; train actual 3DGS, retain checkpoint and evaluate held-out rendering/geometry.",
+   "rendered_record": "contributions/23_gaussian_splatting_mapper/robot/rendered.json",
+   "training_scope": "Gazebo known-pose RGB-D only",
+   "reconstruction": "robots/rgbd/C23.json"
   },
   {
    "id": "C24",
@@ -842,14 +971,18 @@
    "status": {
     "acquisition": "BLOCKED",
     "evaluation": "BLOCKED",
-    "training": "BLOCKED",
+    "training": "VERIFIED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "BLOCKED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "VERIFIED"
    },
    "code_files": 3,
    "review_candidates": [
@@ -865,7 +998,10 @@
      "valid": true
     }
    },
-   "next_step": "Acquire calibrated multiview imagery; train actual NeRF and evaluate held-out uncertainty versus error."
+   "next_step": "Acquire calibrated multiview imagery; train actual NeRF and evaluate held-out uncertainty versus error.",
+   "rendered_record": "contributions/24_nerf_uncertainty/robot/rendered.json",
+   "training_scope": "Gazebo known-pose RGB-D only",
+   "reconstruction": "robots/rgbd/C24.json"
   },
   {
    "id": "C25",
@@ -875,12 +1011,16 @@
     "evaluation": "BLOCKED",
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "BLOCKED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "BLOCKED"
    },
    "code_files": 3,
    "review_candidates": [],
@@ -894,7 +1034,8 @@
      "valid": true
     }
    },
-   "next_step": "Acquire authorized isolated recordings and evaluate detection and safe recovery; no external attacks."
+   "next_step": "Acquire authorized isolated recordings and evaluate detection and safe recovery; no external attacks.",
+   "rendered_record": "contributions/25_adversarial_attack_simulator/robot/rendered.json"
   },
   {
    "id": "C26",
@@ -904,12 +1045,16 @@
     "evaluation": "BLOCKED",
     "training": "BLOCKED",
     "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "PARTIALLY_IMPLEMENTED",
+    "gazebo": "VERIFIED",
     "mission": "BLOCKED",
     "scientific_validation": "BLOCKED",
     "physical_validation": "BLOCKED",
     "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED"
+    "ci": "BLOCKED",
+    "dataset_validation": "BLOCKED",
+    "original_algorithm_authentic": "BLOCKED",
+    "rendering": "VERIFIED",
+    "baseline": "BLOCKED"
    },
    "code_files": 3,
    "review_candidates": [],
@@ -921,7 +1066,19 @@
      "valid": true
     }
    },
-   "next_step": "Acquire real distributed message and robot traces; evaluate agreement, convergence and fault recovery."
+   "next_step": "Acquire real distributed message and robot traces; evaluate agreement, convergence and fault recovery.",
+   "rendered_record": "contributions/26_swarm_consensus/robot/rendered.json"
   }
+ ],
+ "evidence_scope": "VERIFIED applies only to the scoped output linked in this row. BLOCKED means no independent verification here. Physical trials remain unverified.",
+ "integrated_sources": [
+  409,
+  410,
+  411,
+  412,
+  413,
+  414,
+  415,
+  416
  ]
 }

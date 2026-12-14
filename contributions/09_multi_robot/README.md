@@ -1,5 +1,13 @@
 # Contribution 09 — Multi-Robot Coordination under Uncertainty
 
+## Recorded Gazebo motion · C09
+
+![C09 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4147 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757622792)
+
 ## Convoy — dedicated C09 research robot
 
 ![Convoy robot design and intended function](robot/overview.svg)

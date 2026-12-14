@@ -1,5 +1,13 @@
 # Contribution 11 — VLM Navigation Agent with Goal Validation
 
+## Recorded Gazebo motion · C11
+
+![C11 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded rgb × 17, depth × 17. The shared batch MCAP contains 4147 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757622792)
+
 ### Actual Gazebo Harmonic rendering and ROS bag — 2026-12-14
 
 ![Iris actual Gazebo overhead camera frame](robot/gazebo_scene.png)

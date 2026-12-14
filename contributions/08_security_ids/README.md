@@ -1,5 +1,13 @@
 # Contribution 08 — Security, Intrusion Detection, and Trust-Aware Response
 
+## Recorded Gazebo motion · C08
+
+![C08 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 4096 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757482660)
+
 ## Guardian — dedicated C08 research robot
 
 ![Guardian robot design and intended function](robot/overview.svg)

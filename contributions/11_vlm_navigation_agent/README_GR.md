@@ -1,5 +1,13 @@
 # Πλοήγηση με μοντέλα όρασης-γλώσσας
 
+## Καταγεγραμμένη κίνηση στο Gazebo · C11
+
+![C11 Gazebo](robot/rendered.gif)
+
+Πέντε αυθεντικά καρέ από την κάμερα παρατήρησης. Ο έλεγχος κίνησης έδωσε rgb × 17, depth × 17. Το κοινό αρχείο MCAP της ομάδας περιέχει 4147 μηνύματα. Η καταγραφή αφορά προσομοίωση και δεν πιστοποιεί την ερευνητική αποστολή.
+
+[Καρέ](robot/rendered.png) · [Τροχιά](robot/rendered.csv) · [Μεταδεδομένα](robot/rendered.json) · [Αρχείο ROS](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757622792)
+
 ### Πραγματική λήψη Gazebo Harmonic και ROS bag — 14/12/2026
 
 ![Εικόνα του Iris από τον πραγματικό renderer Gazebo](robot/gazebo_scene.png)

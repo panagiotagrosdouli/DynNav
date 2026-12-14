@@ -1,5 +1,13 @@
 # Belief-Space and Risk-Aware Planning
 
+## Recorded Gazebo motion · C03
+
+![C03 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759591702)
+
 ### Executed native research mission in Gazebo — 2026-12-14
 
 ![Observed Gazebo mission](robot/native_mission_wheel_imu.svg)

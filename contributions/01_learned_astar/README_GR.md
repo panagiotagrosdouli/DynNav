@@ -1,5 +1,15 @@
 # C01 · Μαθημένες ευρετικές για βέλτιστη αναζήτηση A*
 
+## Καταγεγραμμένη κίνηση στο Gazebo · C01
+
+![C01 Gazebo](robot/rendered.gif)
+
+Πέντε αυθεντικά καρέ από την κάμερα παρατήρησης. Ο έλεγχος κίνησης έδωσε scan × 28. Το κοινό αρχείο MCAP της ομάδας περιέχει 4015 μηνύματα. Η καταγραφή αφορά προσομοίωση και δεν πιστοποιεί την ερευνητική αποστολή.
+
+[Καρέ](robot/rendered.png) · [Τροχιά](robot/rendered.csv) · [Μεταδεδομένα](robot/rendered.json) · [Αρχείο ROS](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759591702)
+
+[Νευρωνικό ERGO με 8/8 σημεία και τελικό σφάλμα 0,0574 m](../../robots/atlas_run_49312365680.json) · [Run 49312365680](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49312365680)
+
 ### Εκτελεσμένη ερευνητική αποστολή Gazebo — 2026-12-14
 
 ![Observed Gazebo mission](robot/native_mission_wheel_imu.svg)

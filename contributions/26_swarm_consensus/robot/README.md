@@ -1,5 +1,13 @@
 # C26 — Harmonia research robot
 
+## Recorded Gazebo motion · C26
+
+![C26 Gazebo](rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 2820 messages. This simulation checks motion and sensors only.
+
+[Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16760042933)
+
 ![Harmonia model and intended architecture](overview.svg)
 
 **Intended contribution-specific mission:** Estimate shared state by consensus. Συγκλίνει σε κοινή εκτίμηση κατάστασης με άλλα ρομπότ.

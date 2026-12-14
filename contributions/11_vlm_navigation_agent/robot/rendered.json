@@ -1,0 +1,78 @@
+{
+  "run": 49300308130,
+  "revision": "f2bd868e22609e954b80ee30cb47f7026350839a",
+  "artifact": 16757622792,
+  "digest": "sha256:4beb7fb27cf27a3b41a7e50232d11a93ec45bea09ae0df8f9780161fcd62b834",
+  "frames": [
+    {
+      "path": "C11_scene_0.png",
+      "sim_time_s": 0.008,
+      "sha256": "66f0af45f733039c7cc9428a42e134e7cd81630b4d076b355026b74515baeff7",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C11_scene_1.png",
+      "sim_time_s": 1.2,
+      "sha256": "d8450c9d9844d9f16d37d2de0cb9647df2c1504370eff695a6e7f8969bcfd9a3",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C11_scene_2.png",
+      "sim_time_s": 2.2,
+      "sha256": "442327180a203fa793a6b0f4e62ceb031e8f4de4638951525a0e4d4e9a1cc95d",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C11_scene_3.png",
+      "sim_time_s": 3.2,
+      "sha256": "7b35db7d1c88ac19a7908f6bdb6276a1419487241bfec1cd8d4785b500db4c77",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C11_scene_final.png",
+      "sim_time_s": 5.8,
+      "sha256": "19c4a98d6da516f27dc854a734cc56b068673b0ca152da6cd6ec2c5a133b751f",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    }
+  ],
+  "commissioning": {
+    "id": "C11",
+    "name": "Iris",
+    "valid": true,
+    "world_pose_samples": 101,
+    "wheel_odometry_samples": 101,
+    "imu_samples": 110,
+    "sensor_counts": {
+      "rgb": 17,
+      "depth": 17
+    },
+    "displacement_m": 0.6362251841633533,
+    "yaw_change_rad": 0.48929374101029066,
+    "c05_states": [],
+    "c05_synthetic_risk_stop_max_speed_m_s": null,
+    "contribution_algorithm_wired": false,
+    "physical_robot_trials": 0
+  },
+  "bag_messages": 4147,
+  "mcap_sha256": "53a726fff77202baff74c955884952800d0faac6e648568acefc25b96c2c9f08",
+  "topics": {
+    "/model/c11/imu": 140,
+    "/model/c11/rgb": 21,
+    "/model/c11/scene_camera": 35,
+    "/model/c11/depth": 21,
+    "/model/c11/odometry": 134,
+    "/model/c11/ground_truth": 134,
+    "/model/c11/cmd_vel": 55
+  },
+  "duration_ns": 9662827548
+}

@@ -1,5 +1,13 @@
 # C17 — Τοπολογικοί σημασιολογικοί χάρτες
 
+## Καταγεγραμμένη κίνηση στο Gazebo · C17
+
+![C17 Gazebo](robot/rendered.gif)
+
+Πέντε αυθεντικά καρέ από την κάμερα παρατήρησης. Ο έλεγχος κίνησης έδωσε scan × 27, rgb × 16, depth × 16. Το κοινό αρχείο MCAP της ομάδας περιέχει 4015 μηνύματα. Η καταγραφή αφορά προσομοίωση και δεν πιστοποιεί την ερευνητική αποστολή.
+
+[Καρέ](robot/rendered.png) · [Τροχιά](robot/rendered.csv) · [Μεταδεδομένα](robot/rendered.json) · [Αρχείο ROS](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759187229)
+
 ## Το ερευνητικό ρομπότ Cartographer (C17)
 
 ![Σχεδιαστικό διάγραμμα του Cartographer](robot/overview.svg)

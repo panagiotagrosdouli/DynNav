@@ -1,5 +1,15 @@
 # C24 — Radiance research robot
 
+## Recorded Gazebo motion · C24
+
+![C24 Gazebo](rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded rgb × 16, depth × 16. The shared batch MCAP contains 4000 messages. This simulation checks motion and sensors only.
+
+[Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759992743)
+
+[Known-pose RGB-D training](../../../robots/rgbd/README.md)
+
 ![Radiance model and intended architecture](overview.svg)
 
 **Intended contribution-specific mission:** Estimate neural-map uncertainty. Εκτιμά αβεβαιότητα νευρωνικού τρισδιάστατου χάρτη.

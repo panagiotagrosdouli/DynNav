@@ -1,5 +1,13 @@
 # C17 — Cartographer research robot
 
+## Recorded Gazebo motion · C17
+
+![C17 Gazebo](rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 27, rgb × 16, depth × 16. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
+
+[Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759187229)
+
 ![Cartographer model and intended architecture](overview.svg)
 
 **Intended contribution-specific mission:** Build a semantic topological map. Δημιουργεί τοπολογικό και σημασιολογικό χάρτη.

@@ -1,5 +1,13 @@
 # Returnability-Aware Next-Best-View Exploration
 
+## Recorded Gazebo motion · C07
+
+![C07 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 27, rgb × 16. The shared batch MCAP contains 4096 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757482660)
+
 ### Executed native research mission in Gazebo — 2026-12-14
 
 ![Observed Gazebo mission](robot/native_mission_wheel_imu.svg)

@@ -1,5 +1,13 @@
 # Contribution 12 — Diffusion Occupancy Maps and Probabilistic Risk Evaluation
 
+## Recorded Gazebo motion · C12
+
+![C12 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded depth × 17, scan × 28. The shared batch MCAP contains 4147 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757622792)
+
 ## Nimbus — dedicated C12 research robot
 
 ![Nimbus robot design and intended function](robot/overview.svg)

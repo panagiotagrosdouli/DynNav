@@ -1,5 +1,13 @@
 # C14 — Socrates research robot
 
+## Recorded Gazebo motion · C14
+
+![C14 Gazebo](rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 28, rgb × 16. The shared batch MCAP contains 3961 messages. This simulation checks motion and sensors only.
+
+[Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759252324)
+
 ![Socrates model and intended architecture](overview.svg)
 
 **Intended contribution-specific mission:** Attribute failure causes. Διερευνά αιτίες αποτυχίας με ελεγχόμενες παρεμβάσεις.

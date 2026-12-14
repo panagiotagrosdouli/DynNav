@@ -1,5 +1,13 @@
 # C22 — Ενισχυτική μάθηση με curriculum
 
+## Καταγεγραμμένη κίνηση στο Gazebo · C22
+
+![C22 Gazebo](robot/rendered.gif)
+
+Πέντε αυθεντικά καρέ από την κάμερα παρατήρησης. Ο έλεγχος κίνησης έδωσε scan × 27. Το κοινό αρχείο MCAP της ομάδας περιέχει 4000 μηνύματα. Η καταγραφή αφορά προσομοίωση και δεν πιστοποιεί την ερευνητική αποστολή.
+
+[Καρέ](robot/rendered.png) · [Τροχιά](robot/rendered.csv) · [Μεταδεδομένα](robot/rendered.json) · [Αρχείο ROS](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759992743)
+
 ## Νέα εκτελεσμένα πειράματα με πραγματικά δεδομένα — 2026-12-14
 
 480 gradient updates ανά μοντέλο, τρία seeds, uniform έναντι curriculum. Το curriculum δεν υπερέχει· πρόκειται για επιβλεπόμενη πρόβλεψη εντολών.

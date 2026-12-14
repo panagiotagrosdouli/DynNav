@@ -1,5 +1,13 @@
 # Contribution 22 — Curriculum RL Training and Strategy Evaluation
 
+## Recorded Gazebo motion · C22
+
+![C22 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 4000 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759992743)
+
 ## New executed authentic-data experiments — 2026-12-14
 
 Matched 480 gradient updates per model, 3 seeds, uniform vs curriculum. Curriculum did not outperform uniform; this is supervised command prediction.

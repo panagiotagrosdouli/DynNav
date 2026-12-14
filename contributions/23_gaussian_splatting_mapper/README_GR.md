@@ -1,5 +1,15 @@
 # C23 — Χαρτογράφηση με Gaussian Splatting
 
+## Καταγεγραμμένη κίνηση στο Gazebo · C23
+
+![C23 Gazebo](robot/rendered.gif)
+
+Πέντε αυθεντικά καρέ από την κάμερα παρατήρησης. Ο έλεγχος κίνησης έδωσε rgb × 16, depth × 16. Το κοινό αρχείο MCAP της ομάδας περιέχει 4000 μηνύματα. Η καταγραφή αφορά προσομοίωση και δεν πιστοποιεί την ερευνητική αποστολή.
+
+[Καρέ](robot/rendered.png) · [Τροχιά](robot/rendered.csv) · [Μεταδεδομένα](robot/rendered.json) · [Αρχείο ROS](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759992743)
+
+[Εκπαίδευση από RGB-D με γνωστές στάσεις](../../robots/rgbd/README.md)
+
 ## Νέα εκτελεσμένα πειράματα με πραγματικά δεδομένα — 2026-12-14
 
 32 πραγματικά TUM RGB-D frames εκπαίδευσης, 12 αξιολόγησης, 1.163 Gaussian centers από 1.920 σημεία· RMSE 0,0614 m έναντι 0,0604 m. Όχι πλήρες differentiable 3DGS.

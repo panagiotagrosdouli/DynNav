@@ -1,5 +1,13 @@
 # C04 — Odysseus research robot
 
+## Recorded Gazebo motion · C04
+
+![C04 Gazebo](rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
+
+[Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759591702)
+
 ![Odysseus model and intended architecture](overview.svg)
 
 **Intended contribution-specific mission:** Preserve a route back to base. Διατηρεί εφικτή διαδρομή επιστροφής.

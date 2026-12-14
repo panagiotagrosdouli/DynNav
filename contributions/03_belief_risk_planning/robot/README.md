@@ -1,5 +1,13 @@
 # C03 — Aegis research robot
 
+## Recorded Gazebo motion · C03
+
+![C03 Gazebo](rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
+
+[Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759591702)
+
 ![Aegis model and intended architecture](overview.svg)
 
 **Intended contribution-specific mission:** Plan around uncertain obstacles. Σχεδιάζει διαδρομή λαμβάνοντας υπόψη κίνδυνο.

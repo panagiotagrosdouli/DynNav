@@ -1,5 +1,13 @@
 # C19 — Hermes research robot
 
+## Recorded Gazebo motion · C19
+
+![C19 Gazebo](rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded rgb × 16. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
+
+[Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759187229)
+
 ![Hermes model and intended architecture](overview.svg)
 
 **Intended contribution-specific mission:** Convert instructions to reviewed missions. Μετατρέπει γλωσσικές οδηγίες σε ελεγμένες αποστολές.

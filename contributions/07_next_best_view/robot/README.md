@@ -1,5 +1,13 @@
 # C07 — Scout research robot
 
+## Recorded Gazebo motion · C07
+
+![C07 Gazebo](rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 27, rgb × 16. The shared batch MCAP contains 4096 messages. This simulation checks motion and sensors only.
+
+[Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757482660)
+
 ![Scout model and intended architecture](overview.svg)
 
 **Intended contribution-specific mission:** Explore informative viewpoints. Εξερευνά θέσεις με υψηλό πληροφοριακό κέρδος.

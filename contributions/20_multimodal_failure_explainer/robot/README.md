@@ -1,5 +1,13 @@
 # C20 — Clarity research robot
 
+## Recorded Gazebo motion · C20
+
+![C20 Gazebo](rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 27, rgb × 16. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
+
+[Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759187229)
+
 ![Clarity model and intended architecture](overview.svg)
 
 **Intended contribution-specific mission:** Explain an observed failure. Εξηγεί καταγεγραμμένες αποτυχίες με τεκμήρια.

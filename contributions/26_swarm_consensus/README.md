@@ -1,5 +1,13 @@
 # Contribution 26 — Swarm Consensus Navigation and Resilience Evaluation
 
+## Recorded Gazebo motion · C26
+
+![C26 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 2820 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16760042933)
+
 ## Harmonia — dedicated C26 research robot
 
 ![Harmonia robot design and intended function](robot/overview.svg)

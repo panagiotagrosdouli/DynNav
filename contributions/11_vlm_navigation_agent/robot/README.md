@@ -1,5 +1,13 @@
 # C11 — Iris research robot
 
+## Recorded Gazebo motion · C11
+
+![C11 Gazebo](rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded rgb × 17, depth × 17. The shared batch MCAP contains 4147 messages. This simulation checks motion and sensors only.
+
+[Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757622792)
+
 ### Actual Gazebo Harmonic rendering and ROS bag — 2026-12-14
 
 ![Iris actual Gazebo overhead camera frame](gazebo_scene.png)

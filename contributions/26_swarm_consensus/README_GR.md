@@ -1,5 +1,13 @@
 # C26 — Συναίνεση σμήνους
 
+## Καταγεγραμμένη κίνηση στο Gazebo · C26
+
+![C26 Gazebo](robot/rendered.gif)
+
+Πέντε αυθεντικά καρέ από την κάμερα παρατήρησης. Ο έλεγχος κίνησης έδωσε scan × 27. Το κοινό αρχείο MCAP της ομάδας περιέχει 2820 μηνύματα. Η καταγραφή αφορά προσομοίωση και δεν πιστοποιεί την ερευνητική αποστολή.
+
+[Καρέ](robot/rendered.png) · [Τροχιά](robot/rendered.csv) · [Μεταδεδομένα](robot/rendered.json) · [Αρχείο ROS](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16760042933)
+
 ## Το ερευνητικό ρομπότ Harmonia (C26)
 
 ![Σχεδιαστικό διάγραμμα του Harmonia](robot/overview.svg)

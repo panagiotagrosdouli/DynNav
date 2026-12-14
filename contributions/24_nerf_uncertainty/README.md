@@ -1,5 +1,15 @@
 # Contribution 24 — NeRF Uncertainty Maps and Navigation Evaluation
 
+## Recorded Gazebo motion · C24
+
+![C24 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded rgb × 16, depth × 16. The shared batch MCAP contains 4000 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759992743)
+
+[Known-pose RGB-D training](../../robots/rgbd/README.md)
+
 ## New executed authentic-data experiments — 2026-12-14
 
 Actual depth-supervised volumetric field trained twice on 28,722 real TUM rays; held-out PSNR 14.37/14.07 dB, depth RMSE 0.221/0.242 m. No calibrated uncertainty guarantee.

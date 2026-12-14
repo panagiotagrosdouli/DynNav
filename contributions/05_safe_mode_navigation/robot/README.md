@@ -1,5 +1,13 @@
 # C05 — Sentinel research robot
 
+## Recorded Gazebo motion · C05
+
+![C05 Gazebo](rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 4096 messages. This simulation checks motion and sensors only.
+
+[Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757482660)
+
 ### Actual Gazebo Harmonic rendering and ROS bag — 2026-12-14
 
 ![Sentinel actual Gazebo overhead camera frame](gazebo_scene.png)

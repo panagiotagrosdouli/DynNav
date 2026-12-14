@@ -1,5 +1,15 @@
 # C01 — Atlas research robot
 
+## Recorded Gazebo motion · C01
+
+![C01 Gazebo](rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
+
+[Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759591702)
+
+[Neural ERGO reached 8/8 waypoints with 0.0574 m final error](../../../robots/atlas_run_49312365680.json) · [Run 49312365680](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49312365680)
+
 ### Actual Gazebo Harmonic rendering and ROS bag — 2026-12-14
 
 ![Atlas actual Gazebo overhead camera frame](gazebo_scene.png)

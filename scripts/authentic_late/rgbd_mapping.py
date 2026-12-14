@@ -120,7 +120,7 @@ def nerf(train,test,out):
             model.train();rgb,depth=render(model,o,d)
             loss=(rgb-c).square().mean()+.25*torch.nn.functional.smooth_l1_loss(depth,z)
             opt.zero_grad();loss.backward();opt.step()
-            if step%50==0 or step==499:history.append(float(loss))
+            if step%50==0 or step==499:history.append(loss.item())
         model.eval();pred=[];truth=[];std=[]
         with torch.no_grad():
             for i in range(0,len(ti),96):

@@ -1,5 +1,13 @@
 # Contribution 25 — Adversarial Attack Simulator and Impact Evaluation
 
+## Recorded Gazebo motion · C25
+
+![C25 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 2820 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16760042933)
+
 ## New executed authentic-data experiments — 2026-12-14
 
 Published NAVBOT25 CSV verified by publisher MD5; 192,213 valid real flow records. Recall 48.79%, FPR 10.21%; identical aggregate outcomes for tested scores. Offline defensive labels, no live traffic or physical mitigation.

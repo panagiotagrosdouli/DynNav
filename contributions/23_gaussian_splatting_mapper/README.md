@@ -1,5 +1,15 @@
 # Contribution 23 — Gaussian Splatting Mapper and Navigation-Map Evaluation
 
+## Recorded Gazebo motion · C23
+
+![C23 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded rgb × 16, depth × 16. The shared batch MCAP contains 4000 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759992743)
+
+[Known-pose RGB-D training](../../robots/rgbd/README.md)
+
 ## New executed authentic-data experiments — 2026-12-14
 
 32 real TUM RGB-D training frames, 12 held-out, 1,163 Gaussian centers from 1,920 sampled points; geometry RMSE 0.0614 m vs 0.0604 m raw points. Not full differentiable 3DGS.

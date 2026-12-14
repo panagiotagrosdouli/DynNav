@@ -1,5 +1,15 @@
 # DynNav C01 — Learned Heuristics for Optimal A* Search
 
+## Recorded Gazebo motion · C01
+
+![C01 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759591702)
+
+[Neural ERGO reached 8/8 waypoints with 0.0574 m final error](../../robots/atlas_run_49312365680.json) · [Run 49312365680](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49312365680)
+
 ### Executed native research mission in Gazebo — 2026-12-14
 
 ![Observed Gazebo mission](robot/native_mission_wheel_imu.svg)

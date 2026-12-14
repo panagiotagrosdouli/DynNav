@@ -1,5 +1,13 @@
 # Contribution 16 — Federated Navigation Learning
 
+## Recorded Gazebo motion · C16
+
+![C16 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 3961 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759252324)
+
 ## Federator — dedicated C16 research robot
 
 ![Federator robot design and intended function](robot/overview.svg)

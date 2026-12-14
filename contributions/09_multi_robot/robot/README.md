@@ -1,5 +1,13 @@
 # C09 — Convoy research robot
 
+## Recorded Gazebo motion · C09
+
+![C09 Gazebo](rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4147 messages. This simulation checks motion and sensors only.
+
+[Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757622792)
+
 ![Convoy model and intended architecture](overview.svg)
 
 **Intended contribution-specific mission:** Coordinate with a second mobile robot. Συντονίζεται με δεύτερο κινητό ρομπότ.

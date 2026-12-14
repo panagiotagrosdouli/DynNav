@@ -1,5 +1,13 @@
 # C21 — Pioneer research robot
 
+## Recorded Gazebo motion · C21
+
+![C21 Gazebo](rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 4000 messages. This simulation checks motion and sensors only.
+
+[Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759992743)
+
 ![Pioneer model and intended architecture](overview.svg)
 
 **Intended contribution-specific mission:** Learn a navigation policy with PPO. Μαθαίνει πολιτική πλοήγησης με PPO.

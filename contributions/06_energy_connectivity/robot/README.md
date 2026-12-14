@@ -1,5 +1,13 @@
 # C06 — Relay research robot
 
+## Recorded Gazebo motion · C06
+
+![C06 Gazebo](rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 4096 messages. This simulation checks motion and sensors only.
+
+[Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757482660)
+
 ![Relay model and intended architecture](overview.svg)
 
 **Intended contribution-specific mission:** Balance energy and link availability. Διαχειρίζεται ενέργεια και συνδεσιμότητα.

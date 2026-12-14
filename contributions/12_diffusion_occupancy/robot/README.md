@@ -1,5 +1,13 @@
 # C12 — Nimbus research robot
 
+## Recorded Gazebo motion · C12
+
+![C12 Gazebo](rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded depth × 17, scan × 28. The shared batch MCAP contains 4147 messages. This simulation checks motion and sensors only.
+
+[Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757622792)
+
 ![Nimbus model and intended architecture](overview.svg)
 
 **Intended contribution-specific mission:** Predict future occupancy. Προβλέπει μελλοντική κατάληψη χώρου.

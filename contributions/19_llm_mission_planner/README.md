@@ -1,5 +1,13 @@
 # Contribution 19 — LLM Mission Planner and Mission-Plan Validation
 
+## Recorded Gazebo motion · C19
+
+![C19 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded rgb × 16. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759187229)
+
 ## Hermes — dedicated C19 research robot
 
 ![Hermes robot design and intended function](robot/overview.svg)

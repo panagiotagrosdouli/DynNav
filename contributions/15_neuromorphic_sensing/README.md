@@ -1,5 +1,13 @@
 # Contribution 15 — Neuromorphic Sensing for Low-Latency Obstacle Detection
 
+## Recorded Gazebo motion · C15
+
+![C15 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded rgb × 17. The shared batch MCAP contains 3961 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759252324)
+
 ## Pulse — dedicated C15 research robot
 
 ![Pulse robot design and intended function](robot/overview.svg)

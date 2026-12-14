@@ -1,5 +1,13 @@
 # C08 — Guardian research robot
 
+## Recorded Gazebo motion · C08
+
+![C08 Gazebo](rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 4096 messages. This simulation checks motion and sensors only.
+
+[Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757482660)
+
 ![Guardian model and intended architecture](overview.svg)
 
 **Intended contribution-specific mission:** Detect anomalous robot telemetry offline. Ανιχνεύει ανωμαλίες τηλεμετρίας σε απομονωμένο έλεγχο.

@@ -52,7 +52,7 @@ jobs:
           source install/setup.bash
           out="$PWD/results/unified_slam/$PLANNER"
           mkdir -p "$out"
-          git rev-parse HEAD > "$out/git_sha.txt"
+          git -c safe.directory="$PWD" rev-parse HEAD > "$out/git_sha.txt"
           dpkg-query -W -f='${binary:Package}\t${Version}\n' 'ros-jazzy-*' | sort > "$out/ros_packages.tsv"
           gz sim --versions > "$out/gazebo_versions.txt"
           timeout --signal=INT --kill-after=20s 8m ros2 launch dynnav_bringup dynnav_turtlebot3.launch.py slam:=True headless:=True use_rviz:=False planner:="$PLANNER" > "$out/launch.log" 2>&1 &

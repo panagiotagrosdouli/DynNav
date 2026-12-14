@@ -1,5 +1,13 @@
 # DynNav C02 — Uncertainty Estimation and Calibration
 
+## Recorded Gazebo motion · C02
+
+![C02 Gazebo](robot/rendered.gif)
+
+Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759591702)
+
 ## Sigma — dedicated C02 research robot
 
 ![Sigma robot design and intended function](robot/overview.svg)
