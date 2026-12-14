@@ -70,6 +70,18 @@ jobs:
           assert data["physical_robot_trials"]==0
           print("23 live ROS2 inputs and 25 responses including startup and stale-feed emergency; all verified")
           PY
+      - name: Verify opt-in Pareto recovery over actual ROS2 middleware
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          export ROS_DOMAIN_ID=160
+          python3 contributions/05_safe_mode_navigation/experiments/ros2_safe_mode_supervisor.py --timeout-seconds 2 --emergency-exit-risk 0.65 --emergency-exit-count 5 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          timeout 90 python3 contributions/05_safe_mode_navigation/experiments/ros2_safe_mode_roundtrip.py --pareto --output results/c05_ros2/pareto_actual_pubsub.json
+          kill -TERM "$SERVER_PID"
+          wait "$SERVER_PID"
+          trap - EXIT
       - name: Install original ROS1 bag decoder and download pinned Dingo recording
         run: |
           python3 -m venv --system-site-packages /tmp/c05-bag-venv
