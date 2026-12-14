@@ -1,5 +1,9 @@
 # Belief-Space and Risk-Aware Planning
 
+## 2026-12-14 — Missing-observation sensitivity
+
+[Unrestricted bounds](docs/MISSING_OBSERVATION_BOUNDS_2026-12-14.md) and [differential missingness analysis](docs/DIFFERENTIAL_MISSINGNESS_2026-12-14.md) retain the 40 Intel and 35 MIT matched queries. Without assumptions on unobserved visits, neither site's occupancy contrast has an identified sign. A shared unknown occupancy-rate assumption gives an Intel reduction but a MIT sign change; small differential missingness can eliminate the Intel sign. This is exploratory secondary analysis, not new raw replay or physical safety evidence.
+
 ## Latest authentic-data audit — 2026-12-10
 
 Executed on complete pinned mirror JSON files from real Intel Research Lab and MIT CSAIL datasets, using chronological splits. Paired distance and additive occupancy-weighted path planning; later scans used only for evaluation. Includes complete results and standalone hash-checking Node script. Preprocessed mirrors, pose provenance and original license not independently verified. Later scan labels are not independent ground truth or collision probabilities. No original C03 integration, physical trials, or independent CLI/CI validation. [PR #311](https://github.com/panagiotagrosdouli/DynNav/pull/311)
