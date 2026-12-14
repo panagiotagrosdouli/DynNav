@@ -41,3 +41,26 @@ def test_wall_rejects_first_direction():
 def test_invalid_resolution(resolution):
     with pytest.raises(ValueError):
         choose_goal([0]*1600, 40, 40, resolution, (0,0,0), (2,2))
+
+
+def test_candidate_filter_keeps_original_clearance_gate():
+    goal = choose_goal([0]*1600, 40, 40, 0.1, (0,0,0), (2,2),
+                       candidate_check=lambda g: g[2] == math.pi/2)
+    assert goal is not None and goal[2] == math.pi/2
+    assert choose_goal([0]*1600, 40, 40, 0.1, (0,0,0), (2,2),
+                       candidate_check=lambda g: False) is None
+
+
+def test_zero_cost_reachability_blocks_inflation_and_unknown():
+    bfs = module.zero_cost_reachability([0,1,0,0,0,255], 3, 2, 1., (0.,0.), (.5,.5))
+    assert bfs((.5,.5)) == 0
+    assert bfs((1.5,1.5)) == 2
+    assert bfs((1.5,.5)) is None
+    assert bfs((2.5,.5)) is None
+    assert bfs((2.5,1.5)) is None
+    assert bfs((-1.,0.)) is None
+
+
+def test_zero_cost_reachability_rejects_nonzero_start():
+    bfs = module.zero_cost_reachability([254,0,0,0],2,2,1.,(0.,0.),(.5,.5))
+    assert bfs((1.5,1.5)) is None

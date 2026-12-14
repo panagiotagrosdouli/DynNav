@@ -1,5 +1,7 @@
 """Simulation-only short goal commissioning; not a planner efficacy benchmark."""
 import argparse
+from collections import deque
+import hashlib
 import json
 import math
 import os
@@ -8,7 +10,8 @@ import time
 
 
 def choose_goal(data, width, height, resolution, origin, start,
-                clearance=0.25, distances=(0.8, 0.6, 0.5, 0.45, 0.4)):
+                clearance=0.25, distances=(0.8, 0.6, 0.5, 0.45, 0.4),
+                candidate_check=None):
     """Select a straight observed-free swept disk in map coordinates.
 
     Unknown cells and space outside the map are forbidden. Sampling inflates
@@ -51,8 +54,39 @@ def choose_goal(data, width, height, resolution, origin, start,
             dx, dy = distance * math.cos(angle), distance * math.sin(angle)
             if all(free(start[0]+dx*t/steps, start[1]+dy*t/steps, radius)
                    for t in range(steps+1)):
-                return start[0]+dx, start[1]+dy, angle
+                goal = (start[0]+dx, start[1]+dy, angle)
+                if candidate_check is None or candidate_check(goal):
+                    return goal
     return None
+
+
+def zero_cost_reachability(data, width, height, resolution, origin, start):
+    """Independent BFS for the C01 planner's zero-cost four-connected graph."""
+    if (width <= 0 or height <= 0 or width*height > 2_000_000
+            or len(data) != width*height or not math.isfinite(resolution)
+            or resolution <= 0 or not all(math.isfinite(v) for v in (*origin, *start))):
+        raise ValueError("invalid master costmap geometry")
+    ox, oy = origin
+    def cell(point):
+        if not all(math.isfinite(v) for v in point[:2]):
+            return -1
+        x = math.floor((point[0]-ox)/resolution)
+        y = math.floor((point[1]-oy)/resolution)
+        return y*width+x if 0 <= x < width and 0 <= y < height else -1
+    s = cell(start)
+    distances = {}
+    if s >= 0 and data[s] == 0:
+        distances[s] = 0
+        queue = deque([s])
+        while queue:
+            p = queue.popleft()
+            x, y = p%width, p//width
+            for n in (p+1 if x+1<width else -1, p-1 if x>0 else -1,
+                      p+width if y+1<height else -1, p-width if y>0 else -1):
+                if n >= 0 and data[n] == 0 and n not in distances:
+                    distances[n] = distances[p]+1
+                    queue.append(n)
+    return lambda point: distances.get(cell(point))
 
 
 def main():
@@ -60,6 +94,7 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--simulation-only", action="store_true", required=True)
     parser.add_argument("--timeout", type=float, default=90)
+    parser.add_argument("--require-zero-costmap", action="store_true")
     args = parser.parse_args()
     if os.environ.get("ROS_DOMAIN_ID") != "76":
         parser.error("requires isolated commissioning ROS_DOMAIN_ID=76")
@@ -69,6 +104,7 @@ def main():
     import rclpy
     from action_msgs.msg import GoalStatus
     from nav2_msgs.action import NavigateToPose
+    from nav2_msgs.srv import GetCostmap
     from rclpy.time import Time
     from probe_live_slam import Probe
 
@@ -127,13 +163,50 @@ def main():
         info = grid.info
         p, q = info.origin.position, info.origin.orientation
         yaw = math.atan2(2*(q.w*q.z+q.x*q.y), 1-2*(q.y*q.y+q.z*q.z))
+        reachable = None
+        if args.require_zero_costmap:
+            client = node.create_client(GetCostmap, "/global_costmap/get_costmap")
+            try:
+                if not client.wait_for_service(timeout_sec=10.):
+                    raise RuntimeError("raw master costmap unavailable")
+                future = client.call_async(GetCostmap.Request())
+                if not wait_until(future.done, 10.):
+                    raise RuntimeError("raw master costmap request timed out")
+                cm = future.result().map
+            finally:
+                node.destroy_client(client)
+            m = cm.metadata
+            cp, cq = m.origin.position, m.origin.orientation
+            if (cm.header.frame_id != "map" or m.layer != "master"
+                    or not all(math.isfinite(v) for v in (cp.x,cp.y,cp.z,cq.x,cq.y,cq.z,cq.w))
+                    or any(abs(v)>1e-9 for v in (cq.x,cq.y,cq.z))
+                    or abs(abs(cq.w)-1)>1e-9):
+                raise RuntimeError("unsupported master costmap frame/orientation")
+            raw = bytes(cm.data)
+            reachable = zero_cost_reachability(raw,m.size_x,m.size_y,m.resolution,
+                                                (cp.x,cp.y),start)
+            geometry = dict(frame=cm.header.frame_id, width=m.size_x,height=m.size_y,
+                            resolution=m.resolution,origin=[cp.x,cp.y,cp.z,cq.x,cq.y,cq.z,cq.w])
+            args.out.parent.mkdir(parents=True,exist_ok=True)
+            raw_path = args.out.parent/"goal_selection_costmap.bin"
+            raw_path.write_bytes(raw)
+            report["goal_selection_costmap"] = dict(geometry=geometry,
+                sha256=hashlib.sha256(raw).hexdigest(), raw_file=raw_path.name,
+                start_zero_cost=reachable(start)==0,
+                scope="external snapshot; not internal planner identity or motion safety")
+            if reachable(start) != 0:
+                raise RuntimeError("start cell is not zero cost in observed master costmap")
         candidate = choose_goal(grid.data, info.width, info.height,
-                                info.resolution, (p.x,p.y,yaw), start)
+                                info.resolution, (p.x,p.y,yaw), start,
+                                candidate_check=(lambda goal: reachable(goal) is not None)
+                                if reachable is not None else None)
         report.update(start_map_xy=start, start_odom_xy=odom_start,
                       goal_map_xy=candidate[:2] if candidate else None)
         if candidate is None:
             raise RuntimeError("no eligible observed-free corridor")
         x, y, angle = candidate
+        if reachable is not None:
+            report["goal_selection_costmap"]["bfs_cost"] = reachable(candidate)
         goal = NavigateToPose.Goal()
         goal.pose.header.frame_id = "map"
         goal.pose.header.stamp.sec, goal.pose.header.stamp.nanosec = divmod(node.last_clock, 10**9)

@@ -61,6 +61,12 @@ jobs:
           timeout --signal=INT --kill-after=20s 8m ros2 launch dynnav_bringup dynnav_turtlebot3.launch.py slam:=True headless:=True use_rviz:=False planner:="$PLANNER" autostart:=False > "$out/launch.log" 2>&1 &
           pid=$!
           trap 'kill -TERM "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
+          # Preserve generated parameters even when staged readiness fails.
+          for attempt in $(seq 1 30); do
+            if compgen -G '/tmp/dynnav_sim_*/nav2_params.yaml' >/dev/null; then break; fi
+            sleep 1
+          done
+          cp /tmp/dynnav_sim_*/nav2_params.yaml "$out/nav2_params.yaml"
           python3 ros2_ws/src/dynnav_bringup/scripts/start_staged_simulation.py --simulation-only --out "$out/startup.json"
           python3 ros2_ws/src/dynnav_bringup/scripts/probe_live_slam.py --timeout 180 --out "$out/readiness.json"
           kill -0 "$pid"
@@ -70,7 +76,14 @@ jobs:
           cp /tmp/dynnav_sim_*/nav2_params.yaml "$out/nav2_params.yaml"
           (cd "$out"; sha256sum occupancy.json map.yaml map.pgm nav2_params.yaml startup.json readiness.json > sha256.txt)
           navigation_rc=0
-          python3 ros2_ws/src/dynnav_bringup/scripts/probe_navigation.py --simulation-only --out "$out/navigation.json" --timeout 90 || navigation_rc=$?
+          selection_args=()
+          if [[ "$PLANNER" == c01_* ]]; then
+            selection_args+=(--require-zero-costmap)
+          fi
+          python3 ros2_ws/src/dynnav_bringup/scripts/probe_navigation.py --simulation-only --out "$out/navigation.json" --timeout 90 "${selection_args[@]}" || navigation_rc=$?
+          if test -s "$out/goal_selection_costmap.bin"; then
+            (cd "$out"; sha256sum goal_selection_costmap.bin >> sha256.txt)
+          fi
           if test -s "$out/navigation.json"; then
             (cd "$out"; sha256sum navigation.json >> sha256.txt)
           fi
