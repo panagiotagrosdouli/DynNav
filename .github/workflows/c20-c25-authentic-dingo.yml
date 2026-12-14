@@ -1,0 +1,33 @@
+name: Real Dingo offline C20 C21 C22
+on:
+  pull_request:
+    paths:
+      - 'scripts/authentic_late/**'
+      - '.github/workflows/c20-c25-authentic-dingo.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dingo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install numpy 'rosbags>=0.10,<0.11'
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Download original physical robot bag
+        run: |
+          curl --fail --location --retry 2 --max-time 240 'https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/bagfiles_no_cams/dynamics_0.bag' -o /tmp/dingo.bag
+          echo 'df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58  /tmp/dingo.bag' | sha256sum -c -
+      - name: Train and evaluate with actual recorded commands
+        run: python scripts/authentic_late/dingo_policy.py /tmp/dingo.bag --out results/authentic_late_dingo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: authentic-dingo-C20-C22
+          path: results/authentic_late_dingo/
+          if-no-files-found: warn

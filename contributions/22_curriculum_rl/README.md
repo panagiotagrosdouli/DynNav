@@ -1,5 +1,12 @@
 # Contribution 22 — Curriculum RL Training and Strategy Evaluation
 
+## New executed authentic-data experiments — 2026-12-14
+
+Matched 480 gradient updates per model, 3 seeds, uniform vs curriculum. Curriculum did not outperform uniform; this is supervised command prediction.
+
+[Evidence 1](../../evidence/c20_c22_real_dingo_training_2026-12-14.json) · [C01–C26 evidence inventory](../../docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

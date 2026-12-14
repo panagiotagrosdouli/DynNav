@@ -1,5 +1,12 @@
 # Contribution 23 — Gaussian Splatting Mapper and Navigation-Map Evaluation
 
+## New executed authentic-data experiments — 2026-12-14
+
+32 real TUM RGB-D training frames, 12 held-out, 1,163 Gaussian centers from 1,920 sampled points; geometry RMSE 0.0614 m vs 0.0604 m raw points. Not full differentiable 3DGS.
+
+[Evidence 1](../../evidence/c23_c24_real_tum_training_2026-12-14.json) · [C01–C26 evidence inventory](../../docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
