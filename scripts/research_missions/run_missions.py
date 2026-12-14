@@ -13,10 +13,11 @@ import time
 import rclpy
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
+from sensor_msgs.msg import Imu
 from rclpy.qos import qos_profile_sensor_data
 
 from plan_world import IDS, ROOT, registry
-from commission import pose
+from commission import pose, stamp
 
 
 def wrap(x):
@@ -27,6 +28,20 @@ def xy_relative(p, initial):
     dx, dy = p[1]-initial[1], p[2]-initial[2]
     c, s = math.cos(initial[3]), math.sin(initial[3])
     return c*dx+s*dy, -s*dx+c*dy
+
+
+def imu_yaw(msg):
+    q = msg.orientation
+    return math.atan2(2*(q.w*q.z+q.x*q.y),1-2*(q.y*q.y+q.z*q.z))
+
+
+def integrate_wheel_imu(prev, curr, yaw_prev, yaw_now, xy):
+    # Signed axle travel measured by wheel odometry; orientation measured by IMU.
+    dyaw=wrap(curr[3]-prev[3])
+    heading=prev[3]+.5*dyaw
+    ds=(curr[1]-prev[1])*math.cos(heading)+(curr[2]-prev[2])*math.sin(heading)
+    theta=yaw_prev+.5*wrap(yaw_now-yaw_prev)
+    return [xy[0]+ds*math.cos(theta),xy[1]+ds*math.sin(theta)]
 
 
 def error(p, target):
@@ -45,30 +60,36 @@ def svg(rid, planned, observed, out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--feedback", choices=("wheel", "wheel_imu"), default="wheel_imu")
     args = parser.parse_args()
     plans = json.loads((args.out / "plans.json").read_text())
     robots = registry(IDS)
     rclpy.init()
     node = rclpy.create_node("dynnav_native_missions")
-    data = {r["id"]: {"odometry": [], "ground_truth": [], "index": 1, "waypoint_checks": []} for r in robots}
+    data = {r["id"]: {"odometry": [], "ground_truth": [], "index": 1, "waypoint_checks": [], "imu": [], "fused": [0.,0.], "fused_trace": []} for r in robots}
     pubs = {}
     subscriptions = []
     def cb(msg, rid, topic):
         row = pose(msg)
         if all(math.isfinite(v) for v in row):
             data[rid][topic].append(row)
+    def on_imu(msg,rid):
+        y=imu_yaw(msg)
+        if math.isfinite(y):
+            data[rid]["imu"].append([stamp(msg),y])
     for r in robots:
         rid = r["id"]
         prefix = "/model/" + r["namespace"]
         pubs[rid] = node.create_publisher(Twist, prefix+"/cmd_vel", 10)
         for t in ("odometry", "ground_truth"):
             subscriptions.append(node.create_subscription(Odometry, prefix+"/"+t, lambda m, i=rid, topic=t: cb(m, i, topic), qos_profile_sensor_data))
+        subscriptions.append(node.create_subscription(Imu,prefix+"/imu",lambda m,i=rid:on_imu(m,i),qos_profile_sensor_data))
     def publish(rid, v=0., w=0.):
         msg = Twist()
         msg.linear.x, msg.angular.z = v, w
         pubs[rid].publish(msg)
     def ready():
-        return all(len(d["odometry"])>=2 and len(d["ground_truth"])>=2 and pubs[rid].get_subscription_count() for rid,d in data.items())
+        return all(len(d["odometry"])>=2 and len(d["ground_truth"])>=2 and len(d["imu"])>=2 and pubs[rid].get_subscription_count() for rid,d in data.items())
     failure = None
     initialized = False
     try:
@@ -78,17 +99,19 @@ def main():
         if not ready():
             raise RuntimeError("Missing real ROS odometry/world-pose/bridge")
         for d in data.values():
-            for t in ("odometry", "ground_truth"):
+            for t in ("odometry", "ground_truth", "imu"):
                 d[t] = d[t][-1:]
+            d["last_odom"]=d["odometry"][0]
+            d["last_yaw"]=0.
         initialized = True
         start = min(d["odometry"][0][0] for d in data.values())
         last = -1.
-        until = time.monotonic()+220
+        until = time.monotonic()+250
         while time.monotonic()<until:
             rclpy.spin_once(node, timeout_sec=.02)
             t = min(d["odometry"][-1][0] for d in data.values())-start
-            if t > 100:
-                raise TimeoutError("Mission exceeded 100 simulation seconds")
+            if t > 140:
+                raise TimeoutError("Mission exceeded 140 simulation seconds")
             if all(d["index"] >= len(plans[rid]["points_m"]) for rid,d in data.items()):
                 break
             if t-last<.075:
@@ -99,11 +122,24 @@ def main():
                 if d["index"]>=len(points):
                     publish(rid)
                     continue
-                # Controller uses ONLY wheel odometry and the already-fixed native plan.
-                p=xy_relative(d["odometry"][-1],d["odometry"][0])
-                yaw=wrap(d["odometry"][-1][3]-d["odometry"][0][3])
+                # Ground truth never enters the feedback branch.
+                if args.feedback=="wheel_imu":
+                    curr=d["odometry"][-1]
+                    it,iy=min(d["imu"][-12:],key=lambda row:abs(row[0]-curr[0]))
+                    if abs(it-curr[0])>.15:
+                        publish(rid)
+                        continue
+                    yaw=wrap(iy-d["imu"][0][1])
+                    d["fused"]=integrate_wheel_imu(d["last_odom"],curr,d["last_yaw"],yaw,d["fused"])
+                    d["last_odom"],d["last_yaw"]=curr,yaw
+                    # Model origin is 4 cm behind axle. Correct the known SDF lever arm.
+                    p=[d["fused"][0]-.04*(math.cos(yaw)-1),d["fused"][1]-.04*math.sin(yaw)]
+                    d["fused_trace"].append([curr[0],*p,yaw])
+                else:
+                    p=xy_relative(d["odometry"][-1],d["odometry"][0])
+                    yaw=wrap(d["odometry"][-1][3]-d["odometry"][0][3])
                 target=points[d["index"]]
-                if error(p,target)<.085:
+                if error(p,target)<.06:
                     # Ground truth is evaluated at waypoint arrival, never used to choose action.
                     actual=xy_relative(d["ground_truth"][-1],d["ground_truth"][0])
                     d["waypoint_checks"].append({"index":d["index"],"world_error_m":error(actual,target)})
@@ -111,8 +147,8 @@ def main():
                     publish(rid)
                     continue
                 heading=wrap(math.atan2(target[1]-p[1],target[0]-p[0])-yaw)
-                v=0. if abs(heading)>.28 else min(.30,.8*error(p,target))
-                w=max(-.9,min(.9,2.4*heading))
+                v=0. if abs(heading)>.20 else min(.23,.9*error(p,target))
+                w=max(-.6,min(.6,2.0*heading))
                 publish(rid,v,w)
         else:
             raise TimeoutError("Mission wall-clock deadline")
@@ -139,6 +175,9 @@ def main():
                 w=csv.writer(f)
                 w.writerow(["sim_time_s","x_m","y_m","yaw_rad","speed_m_s"])
                 w.writerows(d[topic])
+        for topic,header in (("imu",["sim_time_s","yaw_rad"]),("fused_trace",["sim_time_s","x_m","y_m","yaw_rad"])):
+            with (args.out/f"{rid}_{topic}.csv").open("w",newline="") as f:
+                w=csv.writer(f);w.writerow(header);w.writerows(d[topic])
         svg(rid,p["points_m"],trace,args.out/f"{rid}_mission.svg")
         # Retain bounded, observed trace in the job log for README visualization provenance.
         stride=max(1,len(trace)//45)
@@ -146,7 +185,7 @@ def main():
         if trace and points[-1]!=trace[-1]:
             points.append(trace[-1])
         print("MISSION_TRACE "+json.dumps({"id":rid,"planned":p["points_m"],"observed":points},allow_nan=False),flush=True)
-    report={"evidence":"actual native planner outputs executed by ROS2 wheel-odometry feedback in Gazebo; independent simulated world-pose scoring; known synthetic maps", "source_revision":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),"failure":failure,"robots":rows,"physical_robot_trials":0}
+    report={"evidence":"actual native planner outputs executed by ROS2 feedback in Gazebo; independent simulated world-pose scoring; known synthetic maps", "source_revision":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),"feedback":args.feedback,"failure":failure,"robots":rows,"physical_robot_trials":0}
     (args.out/"report.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
     print("MISSION_RESULT "+json.dumps(report,allow_nan=False),flush=True)
     node.destroy_node()
