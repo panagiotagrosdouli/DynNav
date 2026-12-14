@@ -1,5 +1,16 @@
 # Contribution 17 — Topological Semantic Maps
 
+## Cartographer — dedicated C17 research robot
+
+![Cartographer robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Build a semantic topological map. Sensors: imu, lidar, rgb, depth. Dedicated Gazebo model and ROS 2 topics `/model/c17/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -235,3 +246,4 @@ This would connect C17 to C02 calibration, C11 VLM validation, and C19 language 
 Contribution 17 establishes the topological-semantic mapping layer of DynNav.
 
 The upgraded version adds measurable semantic grounding and blocked-transition planning evaluation, making the contribution more reproducible and research-ready.
+

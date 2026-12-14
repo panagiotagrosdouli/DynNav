@@ -1,5 +1,16 @@
 # Contribution 19 — LLM Mission Planner and Mission-Plan Validation
 
+## Hermes — dedicated C19 research robot
+
+![Hermes robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Convert instructions to reviewed missions. Sensors: imu, rgb. Dedicated Gazebo model and ROS 2 topics `/model/c19/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -237,3 +248,4 @@ This would make C19 robust to ambiguous instructions, forbidden areas, and missi
 Contribution 19 establishes the language-to-mission layer of DynNav.
 
 The upgraded version makes the module stronger by validating whether parsed missions are correct, grounded, and execution-ready.
+

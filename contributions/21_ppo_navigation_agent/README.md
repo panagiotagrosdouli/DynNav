@@ -1,5 +1,16 @@
 # Contribution 21 — PPO Navigation Agent and Policy Safety Evaluation
 
+## Pioneer — dedicated C21 research robot
+
+![Pioneer robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Learn a navigation policy with PPO. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c21/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -256,3 +267,4 @@ episode is not encoded as zero reward. It does not replace the historical
 negative smoke results. Actual parameter learning is not evidence of navigation
 superiority, arbitrary-map generalization or ROS/robot closed-loop validation.
 The environment is the retained toy simulator, not Gazebo.
+

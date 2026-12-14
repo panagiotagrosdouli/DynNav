@@ -1,5 +1,16 @@
 # Contribution 20 — Multimodal Failure Explainer and Report Quality Evaluation
 
+## Clarity — dedicated C20 research robot
+
+![Clarity robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Explain an observed failure. Sensors: imu, lidar, rgb. Dedicated Gazebo model and ROS 2 topics `/model/c20/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -238,3 +249,4 @@ This would directly test whether automated explanations improve human debugging 
 Contribution 20 establishes the failure-explanation layer of DynNav.
 
 The upgraded version makes the module scientifically stronger by scoring explanation quality rather than only generating reports.
+

@@ -1,5 +1,16 @@
 # Contribution 16 — Federated Navigation Learning
 
+## Federator — dedicated C16 research robot
+
+![Federator robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Train local client and aggregate models. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c16/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -232,3 +243,4 @@ This would connect C16 with C08 and C26.
 Contribution 16 establishes the federated learning layer of DynNav.
 
 The upgraded version makes the module scientifically stronger by evaluating privacy, fairness, communication, and aggregation trade-offs instead of only demonstrating FedAvg mechanics.
+
