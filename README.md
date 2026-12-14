@@ -1,5 +1,7 @@
 # DynNav
 
+[December 14 research status](docs/MASTER_RESEARCH_STATUS.md) · [Measured offline comparisons](docs/SCIENTIFIC_GAPS.md) · [C01–C26 tracker](docs/RESEARCH_PROGRESS_MATRIX.md)
+
 [Latest repository-wide authentic-data audit / Νεότερος συνολικός έλεγχος](docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md) — new recorded-data evidence and unresolved acquisition gates; original evidence history below is preserved.
 
 ## Authentic-data research programme (2026-12-10)

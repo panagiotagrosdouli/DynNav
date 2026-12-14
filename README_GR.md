@@ -1,5 +1,7 @@
 # DynNav
 
+[Πρόοδος ανά ερευνητική συνεισφορά](docs/RESEARCH_PROGRESS_MATRIX.md) · [Πειραματικά αποτελέσματα και περιορισμοί](docs/SCIENTIFIC_GAPS.md)
+
 [Latest repository-wide authentic-data audit / Νεότερος συνολικός έλεγχος](docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md) — new recorded-data evidence and unresolved acquisition gates; original evidence history below is preserved.
 
 ## Ερευνητικό πρόγραμμα πραγματικών δεδομένων (10/12/2026)
