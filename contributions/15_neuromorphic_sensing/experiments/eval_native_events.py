@@ -4,27 +4,37 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation, ROUND_FLOOR
 from pathlib import Path
 from zipfile import ZipFile
 
 import numpy as np
 
 
-def read_events(lines, max_events=200_000, width=240, height=180):
-    """Read an ordered prefix of RPG text events (seconds, x, y, 0/1)."""
+def read_events(lines, max_events=200_000, width=240, height=180, *, floor_submicroseconds=False):
+    """Read RPG events in seconds; optionally floor to integer microseconds.
+
+    Compare original decimal timestamps before quantization. The opt-in mode
+    has less than one microsecond absolute quantization error per timestamp.
+    """
     if max_events < 2 or width < 1 or height < 1:
         raise ValueError("Invalid event bounds")
     rows = []
+    previous_stamp = None
     for number, line in enumerate(lines, 1):
         if not line.strip():
             continue
         try:
             t, x, y, p = line.split()
             stamp = Decimal(t.decode() if isinstance(t, bytes) else t) * 1_000_000
-            if not stamp.is_finite() or stamp != stamp.to_integral_value():
+            if not stamp.is_finite() or stamp < 0 or stamp > int(np.iinfo(np.int64).max):
+                raise ValueError("Timestamp outside sensor contract")
+            if previous_stamp is not None and stamp < previous_stamp:
+                raise ValueError("Nonmonotonic event stream before quantization")
+            if not floor_submicroseconds and stamp != stamp.to_integral_value():
                 raise ValueError("Expected integer microsecond timestamp")
-            t, x, y, p = int(stamp), int(x), int(y), int(p)
+            previous_stamp = stamp
+            t, x, y, p = int(stamp.to_integral_value(rounding=ROUND_FLOOR)), int(x), int(y), int(p)
             if not (0 <= t <= np.iinfo(np.int64).max and 0 <= x < width and 0 <= y < height and p in (0, 1)):
                 raise ValueError("Event outside sensor contract")
             if rows and t < rows[-1][0]:
@@ -71,7 +81,7 @@ def summarize(events, window_us=10_000, tau_us=30_000, width=240, height=180):
             "window_event_counts": counts.tolist()}
 
 
-def run(archive, out, expected_blob, max_events=200_000):
+def run(archive, out, expected_blob, max_events=200_000, *, floor_submicroseconds=False):
     data = archive.read_bytes()
     blob = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
     if blob != expected_blob:
@@ -81,10 +91,12 @@ def run(archive, out, expected_blob, max_events=200_000):
         if len(names) != 1:
             raise ValueError("Expected exactly one events.txt member")
         with z.open(names[0]) as lines:
-            events = read_events(lines, max_events=max_events)
+            events = read_events(lines, max_events=max_events, floor_submicroseconds=floor_submicroseconds)
     report = summarize(events)
     report.update(source_git_blob=blob, source_sha256=hashlib.sha256(data).hexdigest(),
                   archive_member=names[0], max_events=max_events,
+                  timestamp_policy="floor_to_integer_microseconds" if floor_submicroseconds else "exact_integer_microseconds",
+                  timestamp_quantization_error_bound_us_exclusive=1 if floor_submicroseconds else 0,
                   evidence="ordered native-format event prefix; source identity checked",
                   obstacle_ground_truth_evaluated=False, hardware_latency_measured=False,
                   snn_trained=False, physical_robot_trials=0)
@@ -99,8 +111,11 @@ def main():
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--expected-blob", required=True)
     p.add_argument("--max-events", type=int, default=200_000)
+    p.add_argument("--floor-submicroseconds", action="store_true",
+                   help="Explicitly floor fractional microseconds, checking original ordering")
     a = p.parse_args()
-    run(a.archive, a.out, a.expected_blob, a.max_events)
+    run(a.archive, a.out, a.expected_blob, a.max_events,
+        floor_submicroseconds=a.floor_submicroseconds)
 
 
 if __name__ == "__main__":

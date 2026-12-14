@@ -1,3 +1,4 @@
+# Requested matched-budget CPU learning replay; original tests unchanged.
 name: C21-C22 actual CPU learning
 
 on:

@@ -108,7 +108,7 @@ def main():
                 metrics = score(rows, ck, fold)
                 timings.append(dict(session=session, robot=robot, horizon_s=h, n=len(rows), batch_score_s=time.perf_counter() - t))
                 records.extend(dict(session=session, robot=robot, horizon_s=h, **m) for m in metrics)
-        subprocess.run(['node', str(here / 'replay_c02_external.mjs'), str(a.data_root), str(a.out / f'classical_session{session}.json')], check=True)
+        subprocess.run(['node', str(here / 'replay_c02_external.mjs'), str(a.data_root), str(session), str(a.out / f'classical_session{session}.json')], check=True)
     if len(verified) != 20 or len(set(verified)) != 20:
         raise ValueError('External source count mismatch')
     summary = []

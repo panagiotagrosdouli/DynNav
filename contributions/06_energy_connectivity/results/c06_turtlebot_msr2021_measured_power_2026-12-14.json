@@ -1,0 +1,56 @@
+{
+  "scope": "Physical TurtleBot battery-side measured power dataset from Malavolta et al. MSR 2021; not DynNav or MiR100; no synchronized RSSI, no ROS replay, no energy prediction, no runtime battery-state integration.",
+  "source_repo": "S2-group/msr-2021-robotics-green-architectural-tactics-replication-package",
+  "source_commit": "fc4a205b00abb0b096c472856002e440e73f2c5d",
+  "source_method": "RQ2_data/data_analysis/plot_power.r defines column V5 in mW and nominal sample rate 200 Hz. This audit selects the first 24000 positive-index rows per baseline autonomous empty run, checks consecutive indices and integrates measured mW with nominal 1/200 s rectangular sample weights; not exact timestamps or the authors' last-window selection. Full ASCII Git blob SHA-1 recomputed. JS offline analysis.",
+  "files": [
+    {
+      "path": "RQ2_data/raw_data_experiment/A_movement/empty/1_baseline/run1/DATA.TXT",
+      "sha": "87d71f00b38353c29bdedfec66b26a6b9e07940c",
+      "bytes": 1074724,
+      "raw_rows": 26459,
+      "window_first_index": 1,
+      "window_last_index": 24000,
+      "window_samples": 24000,
+      "nominal_duration_s": 120,
+      "nonconsecutive": 0,
+      "mean_power_w": 11.112941666666668,
+      "min_power_w": 7.186,
+      "max_power_w": 17.41,
+      "observed_energy_j_nominal": 1333.553,
+      "observed_energy_wh_nominal": 0.37043138888888894
+    },
+    {
+      "path": "RQ2_data/raw_data_experiment/A_movement/empty/1_baseline/run2/DATA.TXT",
+      "sha": "b474e45ceeae5857368151794803e0bed4f10fde",
+      "bytes": 1095263,
+      "raw_rows": 26969,
+      "window_first_index": 1,
+      "window_last_index": 24000,
+      "window_samples": 24000,
+      "nominal_duration_s": 120,
+      "nonconsecutive": 0,
+      "mean_power_w": 11.088307,
+      "min_power_w": 7.428,
+      "max_power_w": 17.852,
+      "observed_energy_j_nominal": 1330.59684,
+      "observed_energy_wh_nominal": 0.3696102333333333
+    },
+    {
+      "path": "RQ2_data/raw_data_experiment/A_movement/empty/1_baseline/run3/DATA.TXT",
+      "sha": "d2cfa5a56c18bede096fcc16ba58ccf105ab2c21",
+      "bytes": 1079153,
+      "raw_rows": 26591,
+      "window_first_index": 1,
+      "window_last_index": 24000,
+      "window_samples": 24000,
+      "nominal_duration_s": 120,
+      "nonconsecutive": 0,
+      "mean_power_w": 11.057031,
+      "min_power_w": 7.2,
+      "max_power_w": 16.984,
+      "observed_energy_j_nominal": 1326.84372,
+      "observed_energy_wh_nominal": 0.3685677
+    }
+  ]
+}

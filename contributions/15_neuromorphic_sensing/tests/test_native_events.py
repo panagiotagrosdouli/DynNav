@@ -41,3 +41,14 @@ def test_archive_hash_and_claim_boundary(tmp_path):
     assert report["physical_robot_trials"] == 0
     assert report["hardware_latency_measured"] is False
     assert report["obstacle_ground_truth_evaluated"] is False
+
+
+def test_fractional_microseconds_opt_in_and_original_order():
+    rows = ["0.0000019 0 0 1", "0.0000021 0 0 0", "0.0000022 0 0 1"]
+    with pytest.raises(ValueError):
+        read_events(rows)
+    assert read_events(rows, floor_submicroseconds=True)[:, 0].tolist() == [1, 2, 2]
+    with pytest.raises(ValueError, match="before quantization"):
+        read_events([rows[2], rows[1]], floor_submicroseconds=True)
+    with pytest.raises(ValueError):
+        read_events(["-0.0000001 0 0 1", rows[0]], floor_submicroseconds=True)

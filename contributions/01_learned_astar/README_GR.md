@@ -1,5 +1,77 @@
 # C01 · Μαθημένες ευρετικές για βέλτιστη αναζήτηση A*
 
+## Πραγματικό πείραμα ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2
+
+[Νέο live πείραμα C01](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). Η έκβαση και η πραγματική καταγραφή δεν έχουν ακόμη επαληθευτεί. Η κοινή πλατφόρμα TurtleBot3 είναι διαφορετική από το μοντέλο του στόλου. [Μεθοδολογία](../../scripts/live_nav2/README.md) · [Τεκμήρια](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).
+
+
+## Καταγεγραμμένη κίνηση στο Gazebo · C01
+
+![C01 Gazebo](robot/rendered.gif)
+
+### Τι υλοποιήθηκε και τι μετρήθηκε — Atlas
+
+| Στάδιο | Τεκμηρίωση |
+|---|---|
+| Μέθοδος | Βέλτιστος A* με μαθησιακή επίλυση ισοβαθμιών: εκπαίδευση MLP στο LILocBench, διατήρηση του παραδεκτού πρωτεύοντος κριτηρίου και έλεγχος κόστους με Dijkstra. |
+| Εκτέλεση και αποτέλεσμα | 8/8 σημεία, σφάλμα 0,0574 m, κόστος 8, 12 επεκτάσεις, ένα batch 76 κελιών και 23 αναζητήσεις. Ο neural A* ήταν βραδύτερος του ALT και στους δύο χάρτες. |
+| Περιορισμοί | Δεν τεκμηριώνεται πλεονέκτημα χρόνου ή φυσική πλοήγηση. |
+
+**Αρχεία:** [κώδικας εκτέλεσης](../../scripts/research_missions/atlas_checkpoint.py) · [μετρήσεις](../../robots/atlas_run_49312365680.json) · [run 49312365680](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49312365680) · [SDF](robot/model.sdf) · [assets](assets/) · [code](code/) · [dataset](dataset/) · [docs](docs/) · [experiments](experiments/) · [models](models/) · [results](results/) · [tests](tests/).
+
+**Δεδομένα και αναπαραγωγή:** [atlas.json](../../experiments/recorded_pilots/atlas.json) · [c01_c04_offline_intel_trials_2026-12-11.json](../../evidence/c01_c04_offline_intel_trials_2026-12-11.json) · [c01_c04_offline_mit_trials_2026-12-11.json](../../evidence/c01_c04_offline_mit_trials_2026-12-11.json). [Οδηγίες εκτέλεσης του στόλου](../../robots/README.md#run-one-or-more-robots) · [επαλήθευση καταγραφών](../../scripts/rendered_fleet/extract_verified.py). Το GIF είναι πέντε αυθεντικά καρέ από τον έλεγχο κίνησης, όχι βίντεο της χωριστής αλγοριθμικής αποστολής. Η πλήρης επικύρωση παραμένει ανοικτή.
+
+
+Ανεξάρτητη επαλήθευση των 5 πρωτότυπων καρέ, των SHA-256 και των μηνυμάτων MCAP: [έκθεση επαλήθευσης στόλου](../../robots/rendered_verification_49300308130.json). Η καταγραφή δεν πιστοποιεί πλήρη ερευνητική αποστολή ή φυσικό ρομπότ.
+
+Πέντε αυθεντικά καρέ από την κάμερα παρατήρησης. Ο έλεγχος κίνησης έδωσε scan × 28. Το κοινό αρχείο MCAP της ομάδας περιέχει 4015 μηνύματα. Η καταγραφή αφορά προσομοίωση και δεν πιστοποιεί την ερευνητική αποστολή.
+
+[Καρέ](robot/rendered.png) · [Τροχιά](robot/rendered.csv) · [Μεταδεδομένα](robot/rendered.json) · [Αρχείο ROS](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759591702)
+
+[Νευρωνικό ERGO με 8/8 σημεία και τελικό σφάλμα 0,0574 m](../../robots/atlas_run_49312365680.json) · [Run 49312365680](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49312365680)
+
+### Εκτελεσμένη ερευνητική αποστολή Gazebo — 2026-12-14
+
+![Observed Gazebo mission](robot/native_mission_wheel_imu.svg)
+
+**PASS** — 8/8 waypoints, ανεξάρτητο σφάλμα τελικής θέσης 0.061 m με αμετάβλητο όριο 0,250 m. Σύντηξη οδομετρίας και IMU και αναθεωρημένος ελεγκτής· η προηγούμενη αποτυχία διατηρείται.
+
+[Μετρημένα αποτελέσματα](robot/native_mission_wheel_imu.json) · [ROS 2/Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299735764)
+
+
+### Πραγματική λήψη Gazebo Harmonic και ROS bag — 14/12/2026
+
+![Εικόνα του Atlas από τον πραγματικό renderer Gazebo](robot/gazebo_scene.png)
+
+**PASS — έλεγχος rendering και αισθητήρων.** Αισθητήρες: scan: 27 μηνύματα κατά τον έλεγχο κίνησης. ROS bag MCAP: 2739 μηνύματα για την ομάδα. Το PNG προέρχεται από ανεξάρτητη κάμερα παρατήρησης του simulator και επαληθεύτηκε με SHA-256. Δεν είναι φωτογραφία φυσικού ρομπότ ούτε απόδειξη πλήρους αυτόνομης αποστολής.
+
+[Τεκμηρίωση PNG και αισθητήρων](robot/gazebo_rendered_evidence.json) · [ROS bag και πλήρη αρχεία](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16759785742)
+
+
+## Το ερευνητικό ρομπότ Atlas (C01)
+
+![Σχεδιαστικό διάγραμμα του Atlas](robot/overview.svg)
+
+**Αποστολή-στόχος:** Επιλέγει διαδρομή με learned A* σε λαβύρινθο. Αισθητήρες: imu, lidar. Ξεχωριστό μοντέλο Gazebo και ROS 2 topics `/model/c01/...`.
+
+[Μοντέλο, λειτουργία και όρια](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo εκτέλεση και τροχιές](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+Η εικόνα είναι σχεδιαστική απεικόνιση. Ο αρχικός έλεγχος εκτελεί κίνηση και καταγράφει πραγματικά μηνύματα του simulator· δεν πιστοποιεί την αποστολή-στόχο ούτε φυσικό ρομπότ.
+
+### Μετρημένη εκτέλεση ROS 2 / Gazebo — 14/12/2026
+
+![Μετρημένη τροχιά και ταχύτητα Atlas](robot/measured_commissioning.svg)
+
+**PASS — έλεγχος κίνησης:** μετατόπιση 0.470 m, 101 δείγματα θέσης, 101 μηνύματα οδομετρίας και 107 IMU. Πρόκειται για πραγματική εκτέλεση προσομοίωσης, όχι καταγραφή φυσικού ρομπότ. Ο έλεγχος κίνησης δεν πιστοποιεί την ερευνητική αποστολή.
+
+[Μετρήσεις JSON](robot/measured_commissioning.json) · [Ακατέργαστα αρχεία εκτέλεσης](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753839005)
+
+![Σχεδιασμένη και μετρημένη τροχιά αποστολής](robot/native_mission_observed.svg)
+
+**Αποστολή αλγορίθμου: FAIL.** Τελικά waypoints 8/8 κατά την οδομετρία, ανεξάρτητο σφάλμα 0.267 m (όριο 0.250 m). [Αποτελέσματα](robot/native_mission_observed.json).
+
+
+
 [English](README.md) · [Οδηγός δημοσίευσης](docs/PUBLICATION_GUIDE.md) · [Πλήρης μελέτη](PAPER_HEADROOM_STUDY_2026-12-12.md) · [Απογραφή αρχείων](docs/file_inventory_2026-12-12.json)
 
 **Κατάσταση:** διερευνητικό ερευνητικό πρωτότυπο. Πειράματα offline σε χάρτες πραγματικών καταγραφών LiDAR, χωρίς επαληθευμένες φυσικές δοκιμές C01, τεκμηριωμένο πλεονέκτημα χρόνου των νέων μεθόδων ή επιτυχές τρέχον CI. Δεν είναι ακόμη έτοιμο για υποβολή.
@@ -64,3 +136,15 @@ node experiments/verify_paper_evidence.mjs results --self-test
 [14 ερευνητικά ερωτήματα](RESEARCH_DOSSIER_2026-12-12.md) · [LILocBench](REAL_DATA_PROTOCOL.md) · [IntelX](AUTHENTIC_INTELX_SPATIAL_HOLDOUT.md) · [ROS replay](REAL_ROS2_EXECUTION_REPORT.md) · [Προσομοίωση κλειστού βρόχου](ROS2_CLOSED_LOOP_EVIDENCE.md) · [Πρωτόκολλο φυσικού ρομπότ](PHYSICAL_ROBOT_PROTOCOL.md) · [Ιστορικό πλήρες ελληνικό README](https://github.com/panagiotagrosdouli/DynNav/blob/28ccb12b79b71cf1bf22dbbcd31eb9f6aed4aa72/contributions/01_learned_astar/README_GR.md).
 
 Για υποβολή απαιτούνται ανεξάρτητοι χώροι, πλήρης βιβλιογραφική σύγκριση, κλειδωμένο πρωτόκολλο, σύγκριση plateau ranking, πραγματικοί χρόνοι εκτέλεσης, ανεξάρτητη αναπαραγωγή και αποκατάσταση CI ([#298](https://github.com/panagiotagrosdouli/DynNav/issues/298)). Δεν διαγράφηκαν αρχεία. Αναλυτικές προτεραιότητες στον [οδηγό δημοσίευσης](docs/PUBLICATION_GUIDE.md).
+
+## Αρχική αποτίμηση, 10 Δεκεμβρίου 2026
+
+Σύγκριση νευρωνικής εκτίμησης υπολειπόμενου κόστους με Manhattan A* και Dijkstra.
+
+Επαληθευμένη offline αξιολόγηση: 36 γραμμές μεθόδων σε παραγόμενα ερωτήματα στον πραγματικό χάρτη LILocBench· φορτώθηκε checkpoint, χωρίς αποδεδειγμένο πλεονέκτημα αποδοτικότητας. Το ROS replay Dingo είναι χωριστός έλεγχος.
+
+Εκπαίδευση σε ανεξάρτητους πραγματικούς χάρτες· αξιολόγηση σε διαφορετικούς χώρους, βέλτιστο κόστος, επεκτάσεις και χρόνο.
+
+[C01 πειραματικά όρια και εκκρεμείς έλεγχοι](../../docs/RESEARCH_PROGRESS_MATRIX.md#c01)
+
+[Αποτελέσματα αποστολής και πειραματικά όρια](../../docs/PHASE2_RESULTS.md)

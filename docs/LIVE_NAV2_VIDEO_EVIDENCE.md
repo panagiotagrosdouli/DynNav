@@ -1,0 +1,23 @@
+# Live ROS 2 / Nav2 video evidence — 14 December 2026
+
+This snapshot distinguishes actual desktop recordings from the separate observer-camera commissioning videos. The shared platform is TurtleBot3, not the dedicated SDF for each contribution.
+
+## C03 — executed, strict gate failed
+
+[Run 49329282324, artifact 16776837270](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324/artifacts/16776837270). Original source revision `1fb9515956b53f15bf1ecc9cdc0b138f1c6ff687`. Archive SHA-256 `1288dc651157069d0e4c67313341b84b8f411217c425191d20ef0aaf45ab5117`. The archive contains the actual `mission.mp4`, `preview.gif`, `mission.json`, ROS bag, live occupancy map, RViz and launch logs, video metadata and checksums.
+
+- Original belief-space planner: cost 12.6, 30 expansions; declared final uncertainty 0.22, not a measured calibration.
+- All readiness checks passed. Actual odometry displacement 0.551864 m and final map error 0.113221 m.
+- Nav2 FollowPath returned status 6 and error 105. The strict gate failed. No physical trial or successful navigation is claimed.
+
+## Other live pilots
+
+C01, C04 and C07 are tracked in [the same workflow run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). Do not claim completion until the corresponding artifact and gate have been reviewed.
+
+## Shared baseline
+
+[Actual baseline desktop recording](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49323193286/artifacts/16772723540): live readiness passed, Nav2 goal action succeeded, but actual odometry displacement 0.264 m was below the 0.30 m gate. This is not a contribution-specific planner recording.
+
+## Archive convention
+
+For each new live mission, the evidence record must retain source revision, actual desktop video, ROS bag, map, algorithm identity, action status and explicit limitations. The [live workflow](../.github/workflows/live-nav2-contributions.yml) is the authoritative execution method.

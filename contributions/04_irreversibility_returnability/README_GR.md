@@ -1,5 +1,66 @@
 # Μη Αναστρεψιμότητα, Δυνατότητα Επιστροφής και Ανακτησιμότητα
 
+## Πραγματικό πείραμα ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2
+
+[Νέο live πείραμα C04](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). Η έκβαση και η πραγματική καταγραφή δεν έχουν ακόμη επαληθευτεί. Η κοινή πλατφόρμα TurtleBot3 είναι διαφορετική από το μοντέλο του στόλου. [Μεθοδολογία](../../scripts/live_nav2/README.md) · [Τεκμήρια](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).
+
+
+## Καταγεγραμμένη κίνηση στο Gazebo · C04
+
+![C04 Gazebo](robot/rendered.gif)
+
+### Τι υλοποιήθηκε και τι μετρήθηκε — Odysseus
+
+| Στάδιο | Τεκμηρίωση |
+|---|---|
+| Μέθοδος | Εκτέλεση του planner μη αναστρεψιμότητας/επιστροφής με σκέλος μετάβασης και επιστροφής και ανεξάρτητο έλεγχο θέσης. |
+| Εκτέλεση και αποτέλεσμα | 10 σημεία, σφάλμα 0,0543 m. Η προηγούμενη επιστροφή απέτυχε με σφάλμα 0,6162 m. |
+| Περιορισμοί | Γνωστή ελεγχόμενη γεωμετρία, όχι φυσικές μεταβολές τοπολογίας. |
+
+**Αρχεία:** [κώδικας εκτέλεσης](../../scripts/research_missions/run_missions.py) · [μετρήσεις](../../robots/nine_run_49313398996.json) · [run 49313398996](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49313398996) · [SDF](robot/model.sdf) · [assets](assets/) · [code](code/) · [docs](docs/) · [experiments](experiments/) · [results](results/) · [tests](tests/).
+
+**Δεδομένα και αναπαραγωγή:** [c01_c04_offline_intel_trials_2026-12-11.json](../../evidence/c01_c04_offline_intel_trials_2026-12-11.json) · [c01_c04_offline_mit_trials_2026-12-11.json](../../evidence/c01_c04_offline_mit_trials_2026-12-11.json) · [c01_c04_offline_summary_2026-12-11.json](../../evidence/c01_c04_offline_summary_2026-12-11.json). [Οδηγίες εκτέλεσης του στόλου](../../robots/README.md#run-one-or-more-robots) · [επαλήθευση καταγραφών](../../scripts/rendered_fleet/extract_verified.py). Το GIF είναι πέντε αυθεντικά καρέ από τον έλεγχο κίνησης, όχι βίντεο της χωριστής αλγοριθμικής αποστολής. Η πλήρης επικύρωση παραμένει ανοικτή.
+
+
+Ανεξάρτητη επαλήθευση των 5 πρωτότυπων καρέ, των SHA-256 και των μηνυμάτων MCAP: [έκθεση επαλήθευσης στόλου](../../robots/rendered_verification_49300308130.json). Η καταγραφή δεν πιστοποιεί πλήρη ερευνητική αποστολή ή φυσικό ρομπότ.
+
+Πέντε αυθεντικά καρέ από την κάμερα παρατήρησης. Ο έλεγχος κίνησης έδωσε scan × 28. Το κοινό αρχείο MCAP της ομάδας περιέχει 4015 μηνύματα. Η καταγραφή αφορά προσομοίωση και δεν πιστοποιεί την ερευνητική αποστολή.
+
+[Καρέ](robot/rendered.png) · [Τροχιά](robot/rendered.csv) · [Μεταδεδομένα](robot/rendered.json) · [Αρχείο ROS](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759591702)
+
+### Εκτελεσμένη ερευνητική αποστολή Gazebo — 2026-12-14
+
+![Observed Gazebo mission](robot/native_mission_wheel_imu.svg)
+
+**PASS** — 10/10 waypoints, ανεξάρτητο σφάλμα τελικής θέσης 0.053 m με αμετάβλητο όριο 0,250 m. Σύντηξη οδομετρίας και IMU και αναθεωρημένος ελεγκτής· η προηγούμενη αποτυχία διατηρείται.
+
+[Μετρημένα αποτελέσματα](robot/native_mission_wheel_imu.json) · [ROS 2/Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299735764)
+
+
+## Το ερευνητικό ρομπότ Odysseus (C04)
+
+![Σχεδιαστικό διάγραμμα του Odysseus](robot/overview.svg)
+
+**Αποστολή-στόχος:** Διατηρεί εφικτή διαδρομή επιστροφής. Αισθητήρες: imu, lidar. Ξεχωριστό μοντέλο Gazebo και ROS 2 topics `/model/c04/...`.
+
+[Μοντέλο, λειτουργία και όρια](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo εκτέλεση και τροχιές](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+Η εικόνα είναι σχεδιαστική απεικόνιση. Ο αρχικός έλεγχος εκτελεί κίνηση και καταγράφει πραγματικά μηνύματα του simulator· δεν πιστοποιεί την αποστολή-στόχο ούτε φυσικό ρομπότ.
+
+### Μετρημένη εκτέλεση ROS 2 / Gazebo — 14/12/2026
+
+![Μετρημένη τροχιά και ταχύτητα Odysseus](robot/measured_commissioning.svg)
+
+**PASS — έλεγχος κίνησης:** μετατόπιση 0.596 m, 101 δείγματα θέσης, 101 μηνύματα οδομετρίας και 108 IMU. Πρόκειται για πραγματική εκτέλεση προσομοίωσης, όχι καταγραφή φυσικού ρομπότ. Ο έλεγχος κίνησης δεν πιστοποιεί την ερευνητική αποστολή.
+
+[Μετρήσεις JSON](robot/measured_commissioning.json) · [Ακατέργαστα αρχεία εκτέλεσης](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753839005)
+
+![Σχεδιασμένη και μετρημένη τροχιά αποστολής](robot/native_mission_observed.svg)
+
+**Αποστολή αλγορίθμου: FAIL.** Τελικά waypoints 10/10 κατά την οδομετρία, ανεξάρτητο σφάλμα 0.616 m (όριο 0.250 m). [Αποτελέσματα](robot/native_mission_observed.json).
+
+
+
 ## 14/12/2026 — Πολλαπλές αποφράξεις και ελάχιστες τομές
 
 [Ακριβής τοπολογική μελέτη](docs/MULTICELL_RETURNABILITY_2026-12-14.md) με maximum flow / minimum cut για πολλαπλές ταυτόχρονες απώλειες εσωτερικών κελιών και προστατευμένα άκρα. Στα τρία ήδη καταγεγραμμένα datasets η ανθεκτικότητα έναντι έως δύο απωλειών είναι Intel Research Lab 90/90; MIT CSAIL 18/90; Örebro 42/90. Η αναδρομική ανάλυση των μεταγενέστερων παρατηρήσεων δεν αποδεικνύει φυσική επιστροφή ή αιτιότητα.
@@ -244,3 +305,7 @@ planner_input = {
 ## Αναφορά
 
 Σε ακαδημαϊκή χρήση πρέπει να αναφέρονται το commit, η εντολή πειράματος, ο ορισμός της έμπιστης βάσης, ο τύπος recoverability, η πολιτική κατωφλίου, ο κανόνας χαλάρωσης, οι παράμετροι χάρτη και ο τυχαίος σπόρος.
+
+[C04 πειραματικά όρια και εκκρεμείς έλεγχοι](../../docs/RESEARCH_PROGRESS_MATRIX.md#c04)
+
+[Αποτελέσματα αποστολής και πειραματικά όρια](../../docs/PHASE2_RESULTS.md)
