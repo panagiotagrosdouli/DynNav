@@ -1,5 +1,23 @@
 # C01 · Μαθημένες ευρετικές για βέλτιστη αναζήτηση A*
 
+### Εκτελεσμένη ερευνητική αποστολή Gazebo — 2026-12-14
+
+![Observed Gazebo mission](robot/native_mission_wheel_imu.svg)
+
+**PASS** — 8/8 waypoints, ανεξάρτητο σφάλμα τελικής θέσης 0.061 m με αμετάβλητο όριο 0,250 m. Σύντηξη οδομετρίας και IMU και αναθεωρημένος ελεγκτής· η προηγούμενη αποτυχία διατηρείται.
+
+[Μετρημένα αποτελέσματα](robot/native_mission_wheel_imu.json) · [ROS 2/Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299735764)
+
+
+### Πραγματική λήψη Gazebo Harmonic και ROS bag — 14/12/2026
+
+![Εικόνα του Atlas από τον πραγματικό renderer Gazebo](robot/gazebo_scene.png)
+
+**PASS — έλεγχος rendering και αισθητήρων.** Αισθητήρες: scan: 27 μηνύματα κατά τον έλεγχο κίνησης. ROS bag MCAP: 2739 μηνύματα για την ομάδα. Το PNG προέρχεται από ανεξάρτητη κάμερα παρατήρησης του simulator και επαληθεύτηκε με SHA-256. Δεν είναι φωτογραφία φυσικού ρομπότ ούτε απόδειξη πλήρους αυτόνομης αποστολής.
+
+[Τεκμηρίωση PNG και αισθητήρων](robot/gazebo_rendered_evidence.json) · [ROS bag και πλήρη αρχεία](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16759785742)
+
+
 ## Το ερευνητικό ρομπότ Atlas (C01)
 
 ![Σχεδιαστικό διάγραμμα του Atlas](robot/overview.svg)

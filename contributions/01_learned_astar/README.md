@@ -1,5 +1,23 @@
 # DynNav C01 — Learned Heuristics for Optimal A* Search
 
+### Executed native research mission in Gazebo — 2026-12-14
+
+![Observed Gazebo mission](robot/native_mission_wheel_imu.svg)
+
+**PASS** — 8/8 waypoints; independent final position error 0.061 m with unchanged 0.250 m gate. Wheel/IMU feedback and revised tracker; prior failure retained.
+
+[Observed evidence](robot/native_mission_wheel_imu.json) · [ROS 2/Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299735764)
+
+
+### Actual Gazebo Harmonic rendering and ROS bag — 2026-12-14
+
+![Atlas actual Gazebo overhead camera frame](robot/gazebo_scene.png)
+
+**PASS — rendered sensor commissioning.** Sensor counts during the motion check: scan: 27. MCAP bag: 2739 messages for the batch. The PNG is from an independent simulator observer camera, with SHA-256 verified on decoded bytes. Not a physical robot photograph or validation of the full autonomous mission.
+
+[Image and sensor provenance](robot/gazebo_rendered_evidence.json) · [ROS bag and full artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16759785742)
+
+
 ## Atlas — dedicated C01 research robot
 
 ![Atlas robot design and intended function](robot/overview.svg)

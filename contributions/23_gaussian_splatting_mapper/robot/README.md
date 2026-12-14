@@ -1,5 +1,14 @@
 # C23 — Splat research robot
 
+### Actual Gazebo Harmonic rendering and ROS bag — 2026-12-14
+
+![Splat actual Gazebo overhead camera frame](gazebo_scene.png)
+
+**PASS — rendered sensor commissioning.** Sensor counts during the motion check: rgb: 16, depth: 16. MCAP bag: 3235 messages for the batch. The PNG is from an independent simulator observer camera, with SHA-256 verified on decoded bytes. Not a physical robot photograph or validation of the full autonomous mission.
+
+[Image and sensor provenance](gazebo_rendered_evidence.json) · [ROS bag and full artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16757656729)
+
+
 ![Splat model and intended architecture](overview.svg)
 
 **Intended contribution-specific mission:** Collect calibrated views for 3DGS. Συλλέγει βαθμονομημένες λήψεις για Gaussian Splatting.

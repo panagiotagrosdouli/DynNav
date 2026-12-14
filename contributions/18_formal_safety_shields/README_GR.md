@@ -1,5 +1,14 @@
 # C18 — Τυπικές ασπίδες ασφαλείας
 
+### Εκτελεσμένη ερευνητική αποστολή Gazebo — 2026-12-14
+
+![Observed Gazebo mission](robot/lidar_safety_mission.svg)
+
+**PASS** — 167 σαρώσεις LiDAR από τον simulator, ελάχιστη συντηρητική απόσταση αμαξώματος 0.271 m, τελική εντολή 0 m/s. Ευθύγραμμη προσέγγιση στατικού τοίχου, όχι γενική πιστοποίηση ασφάλειας.
+
+[Μετρημένα αποτελέσματα](robot/lidar_safety_mission.json) · [ROS 2/Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300150589)
+
+
 ## Το ερευνητικό ρομπότ Shield (C18)
 
 ![Σχεδιαστικό διάγραμμα του Shield](robot/overview.svg)

@@ -1,5 +1,14 @@
 # Σχεδιασμός σε Χώρο Πεποίθησης και Σχεδιασμός με Επίγνωση Κινδύνου
 
+### Εκτελεσμένη ερευνητική αποστολή Gazebo — 2026-12-14
+
+![Observed Gazebo mission](robot/native_mission_wheel_imu.svg)
+
+**PASS** — 7/7 waypoints, ανεξάρτητο σφάλμα τελικής θέσης 0.076 m με αμετάβλητο όριο 0,250 m. Σύντηξη οδομετρίας και IMU και αναθεωρημένος ελεγκτής· η προηγούμενη αποτυχία διατηρείται.
+
+[Μετρημένα αποτελέσματα](robot/native_mission_wheel_imu.json) · [ROS 2/Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299735764)
+
+
 ## Το ερευνητικό ρομπότ Aegis (C03)
 
 ![Σχεδιαστικό διάγραμμα του Aegis](robot/overview.svg)

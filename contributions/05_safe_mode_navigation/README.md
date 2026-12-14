@@ -1,5 +1,23 @@
 # Safe-Mode Navigation
 
+### Executed native research mission in Gazebo — 2026-12-14
+
+![Observed Gazebo mission](robot/lidar_safety_mission.svg)
+
+**PASS** — 167 rendered LiDAR scans; minimum conservative body clearance 0.317 m, final command 0 m/s. Static straight wall approach, not general safety certification.
+
+[Observed evidence](robot/lidar_safety_mission.json) · [ROS 2/Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300150589)
+
+
+### Actual Gazebo Harmonic rendering and ROS bag — 2026-12-14
+
+![Sentinel actual Gazebo overhead camera frame](robot/gazebo_scene.png)
+
+**PASS — rendered sensor commissioning.** Sensor counts during the motion check: scan: 27. MCAP bag: 2739 messages for the batch. The PNG is from an independent simulator observer camera, with SHA-256 verified on decoded bytes. Not a physical robot photograph or validation of the full autonomous mission.
+
+[Image and sensor provenance](robot/gazebo_rendered_evidence.json) · [ROS bag and full artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16759785742)
+
+
 ## Sentinel — dedicated C05 research robot
 
 ![Sentinel robot design and intended function](robot/overview.svg)

@@ -1,5 +1,14 @@
 # C01 — Atlas research robot
 
+### Actual Gazebo Harmonic rendering and ROS bag — 2026-12-14
+
+![Atlas actual Gazebo overhead camera frame](gazebo_scene.png)
+
+**PASS — rendered sensor commissioning.** Sensor counts during the motion check: scan: 27. MCAP bag: 2739 messages for the batch. The PNG is from an independent simulator observer camera, with SHA-256 verified on decoded bytes. Not a physical robot photograph or validation of the full autonomous mission.
+
+[Image and sensor provenance](gazebo_rendered_evidence.json) · [ROS bag and full artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16759785742)
+
+
 ![Atlas model and intended architecture](overview.svg)
 
 **Intended contribution-specific mission:** A* route selection in a maze. Επιλέγει διαδρομή με learned A* σε λαβύρινθο.
@@ -29,3 +38,11 @@ Run from the repository root using the [fleet guide](../../../robots/README.md).
 **FAIL at the original 0.25 m independent world-position acceptance threshold.** The controller's wheel-odometry waypoints reached 8/8, but the actual simulated final position error was 0.2671 m. original ERGO exact A* with no neural checkpoint. This is a genuine executed negative result, not a successful mission or physical robot test. The gap indicates a tracking/odometry discrepancy; its cause has not yet been isolated.
 
 [Observed mission trace](native_mission_observed.json) · [Exact run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49293212402)
+
+## Executed contribution mission — 2026-12-14
+
+![Observed actual simulated mission](native_mission_wheel_imu.svg)
+
+**PASS** — 8/8 waypoints; independent final error 0.0611 m below the unchanged 0.250 m criterion. Wheel/IMU feedback and revised bounded tracker; earlier wheel-only negative result retained. original ERGO exact A* with no neural checkpoint.
+
+[Observed evidence](native_mission_wheel_imu.json) · [Successful run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299735764) · [Raw artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299735764/artifacts/16757706878). Simulated robot experiment, not physical data or cross-world efficacy.

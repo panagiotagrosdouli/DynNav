@@ -1,0 +1,45 @@
+{
+  "scope": "Actual final overhead Gazebo camera rendered pixels; not physical robot image, not contribution efficacy",
+  "run": 49299634657,
+  "job": 151688199168,
+  "source_revision": "87128ca470df9d4c3a8167d519c3f637b9aac4cc",
+  "scene": {
+    "id": "C11",
+    "bytes": 2355,
+    "chunks": 1,
+    "path": "C11_scene_final.png",
+    "sim_time_s": 6.6,
+    "sha256": "07dc708f5d16f51906fa1fe75d8c65842910f47cf6e2f8ef24203aa28cd3bd62",
+    "width": 320,
+    "height": 240,
+    "encoding": "rgb8"
+  },
+  "sha256_verified_against_decoded_bytes": true,
+  "rosbag": {
+    "storage": "mcap",
+    "batch_messages": 3235,
+    "artifact": {
+      "id": 16757656729,
+      "name": "rendered-fleet-C11-C23",
+      "digest": "sha256:17cb2ba6767badeaa4e5c046da090842e9c12b6e2d161f00c023d8649fdb6d30"
+    }
+  },
+  "robot": {
+    "id": "C11",
+    "name": "Iris",
+    "valid": true,
+    "world_pose_samples": 102,
+    "wheel_odometry_samples": 102,
+    "imu_samples": 109,
+    "sensor_counts": {
+      "rgb": 16,
+      "depth": 16
+    },
+    "displacement_m": 0.6364971442750874,
+    "yaw_change_rad": 0.48963713010059495,
+    "c05_states": [],
+    "c05_synthetic_risk_stop_max_speed_m_s": null,
+    "contribution_algorithm_wired": false,
+    "physical_robot_trials": 0
+  }
+}

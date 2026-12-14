@@ -21,3 +21,11 @@ Run from the repository root using the [fleet guide](../../../robots/README.md).
 **PASS** — displacement 0.6816 m, yaw change 0.6084 rad, 101 world-pose samples, 101 wheel odometry messages, 108 IMU messages. Bounded commissioning profile, not execution of the original contribution-specific algorithm. The plot is derived from the downsampled actual Gazebo world poses logged by CI; no artificial replacement trajectory.
 
 [Observed trace and report](measured_commissioning.json) · [Exact CI job](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/job/151662471772) · [Raw artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16752659194). Source revision: `f7f8b4ec4c8e1d27caa84d7075e6b39c2fb7da7a`. These are simulated sensor measurements, not physical robot data.
+
+## Executed contribution mission — 2026-12-14
+
+![Observed actual simulated mission](lidar_safety_mission.svg)
+
+**PASS** — 167 actual Gazebo LiDAR scans; conservative minimum body clearance 0.2710 m; final command 0.000 m/s. 146 CBF command corrections in straight approach; not a general formal safety theorem.
+
+[Observed evidence](lidar_safety_mission.json) · [Successful run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300150589) · [Raw artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300150589/artifacts/16759771206). Simulated robot experiment, not physical data or cross-world efficacy.

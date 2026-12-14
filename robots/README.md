@@ -86,3 +86,42 @@ All 26 named models passed the bounded actual Gazebo / ROS 2 motion and telemetr
 | C24 Radiance | 0.681 | 101 | [Observed plot](../contributions/24_nerf_uncertainty/robot/measured_commissioning.svg) |
 | C25 Resilient | 0.468 | 101 | [Observed plot](../contributions/25_adversarial_attack_simulator/robot/measured_commissioning.svg) |
 | C26 Harmonia | 0.513 | 101 | [Observed plot](../contributions/26_swarm_consensus/robot/measured_commissioning.svg) |
+
+## Actual rendered pilot — 4 robots
+
+### C11 Iris
+
+![Actual simulated robot camera frame](../contributions/11_vlm_navigation_agent/robot/gazebo_scene.png)
+
+[ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16757656729)
+
+### C23 Splat
+
+![Actual simulated robot camera frame](../contributions/23_gaussian_splatting_mapper/robot/gazebo_scene.png)
+
+[ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16757656729)
+
+### C01 Atlas
+
+![Actual simulated robot camera frame](../contributions/01_learned_astar/robot/gazebo_scene.png)
+
+[ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16759785742)
+
+### C05 Sentinel
+
+![Actual simulated robot camera frame](../contributions/05_safe_mode_navigation/robot/gazebo_scene.png)
+
+[ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16759785742)
+
+[Verified provenance](RENDERED_PILOT_2026-12-14.json). Simulated imagery, not physical robot data.
+
+## Six executed contribution-specific missions — 2026-12-14
+
+- **C01 Atlas — PASS**, final world error 0.061 m: [observed plot](../contributions/01_learned_astar/robot/native_mission_wheel_imu.svg).
+- **C03 Aegis — PASS**, final world error 0.076 m: [observed plot](../contributions/03_belief_risk_planning/robot/native_mission_wheel_imu.svg).
+- **C04 Odysseus — PASS**, final world error 0.053 m: [observed plot](../contributions/04_irreversibility_returnability/robot/native_mission_wheel_imu.svg).
+- **C07 Scout — PASS**, final world error 0.061 m: [observed plot](../contributions/07_next_best_view/robot/native_mission_wheel_imu.svg).
+- **C05 Sentinel — PASS**, conservative body clearance 0.317 m: [observed plot](../contributions/05_safe_mode_navigation/robot/lidar_safety_mission.svg).
+- **C18 Shield — PASS**, conservative body clearance 0.271 m: [observed plot](../contributions/18_formal_safety_shields/robot/lidar_safety_mission.svg).
+
+[Verified results](EXECUTED_NATIVE_AND_LIDAR_MISSIONS_2026-12-14.json). Prior failures retained; no physical validation.
