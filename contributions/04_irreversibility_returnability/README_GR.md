@@ -1,5 +1,14 @@
 # Μη Αναστρεψιμότητα, Δυνατότητα Επιστροφής και Ανακτησιμότητα
 
+### Εκτελεσμένη ερευνητική αποστολή Gazebo — 2026-12-14
+
+![Observed Gazebo mission](robot/native_mission_wheel_imu.svg)
+
+**PASS** — 10/10 waypoints, ανεξάρτητο σφάλμα τελικής θέσης 0.053 m με αμετάβλητο όριο 0,250 m. Σύντηξη οδομετρίας και IMU και αναθεωρημένος ελεγκτής· η προηγούμενη αποτυχία διατηρείται.
+
+[Μετρημένα αποτελέσματα](robot/native_mission_wheel_imu.json) · [ROS 2/Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299735764)
+
+
 ## Το ερευνητικό ρομπότ Odysseus (C04)
 
 ![Σχεδιαστικό διάγραμμα του Odysseus](robot/overview.svg)

@@ -1,5 +1,14 @@
 # C01 · Μαθημένες ευρετικές για βέλτιστη αναζήτηση A*
 
+### Εκτελεσμένη ερευνητική αποστολή Gazebo — 2026-12-14
+
+![Observed Gazebo mission](robot/native_mission_wheel_imu.svg)
+
+**PASS** — 8/8 waypoints, ανεξάρτητο σφάλμα τελικής θέσης 0.061 m με αμετάβλητο όριο 0,250 m. Σύντηξη οδομετρίας και IMU και αναθεωρημένος ελεγκτής· η προηγούμενη αποτυχία διατηρείται.
+
+[Μετρημένα αποτελέσματα](robot/native_mission_wheel_imu.json) · [ROS 2/Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299735764)
+
+
 ### Πραγματική λήψη Gazebo Harmonic και ROS bag — 14/12/2026
 
 ![Εικόνα του Atlas από τον πραγματικό renderer Gazebo](robot/gazebo_scene.png)

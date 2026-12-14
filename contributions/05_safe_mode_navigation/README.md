@@ -1,5 +1,14 @@
 # Safe-Mode Navigation
 
+### Executed native research mission in Gazebo — 2026-12-14
+
+![Observed Gazebo mission](robot/lidar_safety_mission.svg)
+
+**PASS** — 167 rendered LiDAR scans; minimum conservative body clearance 0.317 m, final command 0 m/s. Static straight wall approach, not general safety certification.
+
+[Observed evidence](robot/lidar_safety_mission.json) · [ROS 2/Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300150589)
+
+
 ### Actual Gazebo Harmonic rendering and ROS bag — 2026-12-14
 
 ![Sentinel actual Gazebo overhead camera frame](robot/gazebo_scene.png)

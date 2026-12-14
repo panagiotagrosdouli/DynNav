@@ -1,5 +1,14 @@
 # Πλοήγηση σε Λειτουργία Αυξημένης Ασφάλειας
 
+### Εκτελεσμένη ερευνητική αποστολή Gazebo — 2026-12-14
+
+![Observed Gazebo mission](robot/lidar_safety_mission.svg)
+
+**PASS** — 167 σαρώσεις LiDAR από τον simulator, ελάχιστη συντηρητική απόσταση αμαξώματος 0.317 m, τελική εντολή 0 m/s. Ευθύγραμμη προσέγγιση στατικού τοίχου, όχι γενική πιστοποίηση ασφάλειας.
+
+[Μετρημένα αποτελέσματα](robot/lidar_safety_mission.json) · [ROS 2/Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300150589)
+
+
 ### Πραγματική λήψη Gazebo Harmonic και ROS bag — 14/12/2026
 
 ![Εικόνα του Sentinel από τον πραγματικό renderer Gazebo](robot/gazebo_scene.png)

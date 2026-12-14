@@ -114,3 +114,14 @@ All 26 named models passed the bounded actual Gazebo / ROS 2 motion and telemetr
 [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16759785742)
 
 [Verified provenance](RENDERED_PILOT_2026-12-14.json). Simulated imagery, not physical robot data.
+
+## Six executed contribution-specific missions — 2026-12-14
+
+- **C01 Atlas — PASS**, final world error 0.061 m: [observed plot](../contributions/01_learned_astar/robot/native_mission_wheel_imu.svg).
+- **C03 Aegis — PASS**, final world error 0.076 m: [observed plot](../contributions/03_belief_risk_planning/robot/native_mission_wheel_imu.svg).
+- **C04 Odysseus — PASS**, final world error 0.053 m: [observed plot](../contributions/04_irreversibility_returnability/robot/native_mission_wheel_imu.svg).
+- **C07 Scout — PASS**, final world error 0.061 m: [observed plot](../contributions/07_next_best_view/robot/native_mission_wheel_imu.svg).
+- **C05 Sentinel — PASS**, conservative body clearance 0.317 m: [observed plot](../contributions/05_safe_mode_navigation/robot/lidar_safety_mission.svg).
+- **C18 Shield — PASS**, conservative body clearance 0.271 m: [observed plot](../contributions/18_formal_safety_shields/robot/lidar_safety_mission.svg).
+
+[Verified results](EXECUTED_NATIVE_AND_LIDAR_MISSIONS_2026-12-14.json). Prior failures retained; no physical validation.
