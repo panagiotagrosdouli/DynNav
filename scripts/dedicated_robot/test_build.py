@@ -33,6 +33,14 @@ class DedicatedTest(unittest.TestCase):
                 self.assertFalse(any("ground_truth" in t["gz_topic_name"] for t in bridge))
                 self.assertTrue(any(t["ros_topic_name"]=="/joint_states" for t in bridge))
                 self.assertTrue(0.25<m["bounding_radius_m"]<0.5)
+                if r["id"]=="C09":
+                    peer=ET.fromstring(sdf).find("world/model[@name='c09_peer']")
+                    self.assertIsNotNone(peer)
+                    self.assertEqual(peer.findtext("plugin[@name='gz::sim::systems::OdometryPublisher']/odom_topic"),
+                                     "/model/c09_peer/ground_truth")
+                    self.assertFalse(any("c09_peer" in t["gz_topic_name"] for t in bridge))
+                if r["id"]=="C10":
+                    self.assertIsNotNone(ET.fromstring(sdf).find("world/model[@name='declared_person_proxy']"))
 
 
 if __name__=="__main__":

@@ -104,6 +104,31 @@ def generate(r):
         w.append(ET.fromstring(f"""<model name="{name}"><static>true</static><pose>{x} {y} .5 0 0 0</pose>
           <link name="wall"><collision name="collision"><geometry><box><size>{sx} {sy} 1</size></box></geometry></collision>
           <visual name="visual"><geometry><box><size>{sx} {sy} 1</size></box></geometry></visual></link></model>"""))
+    if r["id"]=="C09":
+        # Separate physical simulation instance. The peer has no ROS command
+        # bridge and its world pose is exposed only by the evaluation probe.
+        peer=copy.deepcopy(model)
+        peer.set("name","c09_peer")
+        peer.find("pose").text="-1.5 1.5 0.015 0 0 0"
+        for link in peer.findall("link"):
+            for sensor in link.findall("sensor"):
+                link.remove(sensor)
+        for e in peer.iter():
+            if e.text:
+                e.text=e.text.replace("/model/c09/","/model/c09_peer/").replace("c09/","c09_peer/")
+        peer_drive=peer.find("plugin[@name='gz::sim::systems::DiffDrive']")
+        peer_drive.find("frame_id").text="c09_peer/odom"
+        peer_drive.find("child_frame_id").text="c09_peer/base_footprint"
+        w.append(peer)
+    if r["id"]=="C10":
+        # Person-sized static proxy; its identity is a scenario label, not a
+        # perception result. Front LiDAR observes the actual cylinder surface.
+        w.append(ET.fromstring("""<model name="declared_person_proxy"><static>true</static>
+          <pose>1.15 0 .85 0 0 0</pose><link name="body">
+          <collision name="collision"><geometry><cylinder><radius>.22</radius><length>1.7</length></cylinder></geometry></collision>
+          <visual name="visual"><geometry><cylinder><radius>.22</radius><length>1.7</length></cylinder></geometry>
+          <material><ambient>.65 .35 .25 1</ambient><diffuse>.65 .35 .25 1</diffuse></material></visual>
+          </link></model>"""))
     bridge=[]
     def add(ros,gz,rt,gt,direction="GZ_TO_ROS"):
         bridge.append(dict(ros_topic_name=ros,gz_topic_name=gz,ros_type_name=rt,gz_type_name=gt,direction=direction))

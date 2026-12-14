@@ -198,3 +198,54 @@ energy, or resource-feasible mission claim. Previous recorded real RSSI
 evidence remains separate. These new runtime checks await CI.
 
 The PR targets C02/C06; all 26 remain available through manual dispatch.
+
+
+## Verified C02/C06 execution and retained negative result
+
+Exact source `9b94547f448c04c8176f7887936d2b66d08b954a`,
+[run 49373396253](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49373396253):
+both jobs passed, archives downloaded and SHA-256 verified.
+
+- [C02 Sigma](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49373396253/artifacts/16799709313):
+  SHA-256 `48bf52727ceae667f817faa30743bbabf38337659209b6904410a833eaf9a399`.
+  Baseline Nav2 succeeded (status 4/error 0, terminal map error 0.099884 m).
+  140 unique odom/world pairs; maximum header mismatch 0.052 s; 103 evaluated
+  pairs, fit 51 and later test 52. Test absolute displacement residual mean
+  0.000849218 m. Raw versus scaled magnitude-proxy ECE 0.045181896 vs
+  0.000433394 m, but 1x coverage **100% vs 0%**, and 2x coverage **100% vs
+  65.38%**. The scale fit strongly undercovers later observations. Execution
+  passed; calibrated uncertainty or generalization did not. No covariance
+  or physical sensor calibration claim.
+- [C06 Relay](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49373396253/artifacts/16801825546):
+  SHA-256 `592e6d8a3ab00a809bc4e8baae2ba70cccd14fc8d8bcbc25172eb9918fbcbfa0`.
+  Seven checks passed, 110 actual odometry observations, 22 telemetry
+  reports, 13 valid model integration intervals, 2.704 s covered,
+  one gap, 0.017275555 Wh at a declared constant 23 W load. Dropout
+  observed in 1.999921 s; RSSI absent. This is modeled energy, not measured
+  battery use or radio performance.
+
+## C08/C09/C10 next scoped integration
+
+C08 Guardian: 30 actual stationary front scan summaries; first ten establish
+a median reference, remaining 20 feed the existing two-sided CUSUM with a
+fixed 0.05 m design scale. Report live alarms without treating them as attack
+labels. Separate benign scalar residual fixtures verify detector and response
+policy transitions. No altered sensor messages, offensive tests, mitigation
+actuation or detection efficacy claim.
+
+C09 Convoy: two distinct Gazebo instances of the C09 model, primary baseline
+Nav2 short goal and passive peer. Separate evaluation-only common-world pose
+bridge, no truth feedback to navigation and no command bridge for peer.
+Existing proximity forecast core runs on half-second latest-prior pairs and
+compares one-second predictions against later observed separation. Both
+persistence and velocity forecast errors are retained; no superiority gate,
+distributed localization, coordinated control or collision-free guarantee.
+
+C10 Agora: a declared static person-sized cylinder fixture is added to the
+world; actual front LiDAR surface range feeds the native human-aware policy.
+Its semantic identity is supplied by the scenario, not inferred. Separate
+no-go, uncertain instruction, missing context and far counterfactual cases
+exercise policy outputs without actuation or human subjects.
+
+The default PR matrix targets C08–C10; manual dispatch retains all 26.
+These new integrations require runtime validation.
