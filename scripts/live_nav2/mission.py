@@ -1,0 +1,277 @@
+"""Run contribution-native plans on a live SLAM grid through Nav2 FollowPath.
+
+Simulation only. TurtleBot3 is a shared integration platform, not the dedicated
+fleet SDF. No fallback to a baseline path if a contribution planner fails.
+"""
+import argparse
+from collections import deque
+import hashlib
+import importlib.util
+import json
+import math
+import os
+from pathlib import Path
+import sys
+import time
+
+import numpy as np
+from scipy.ndimage import distance_transform_edt
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'ros2_ws/src/dynnav_bringup/scripts'))
+sys.path.insert(0, str(ROOT / 'scripts/research_missions'))
+from probe_live_slam import Probe
+from atlas_checkpoint import plan as atlas_plan
+import rclpy
+from rclpy.action import ActionClient
+from rclpy.qos import QoSProfile, DurabilityPolicy, ReliabilityPolicy
+from rclpy.time import Time
+from nav_msgs.msg import Path as NavPath
+from geometry_msgs.msg import PoseStamped
+from nav2_msgs.action import FollowPath
+from action_msgs.msg import GoalStatus
+
+
+def load(relative, name):
+    file = ROOT / relative
+    sys.path.insert(0, str(file.parent))
+    spec = importlib.util.spec_from_file_location(name, file)
+    obj = importlib.util.module_from_spec(spec)
+    sys.modules[name] = obj
+    spec.loader.exec_module(obj)
+    return obj
+
+
+class Grid:
+    def __init__(self, msg):
+        info = msg.info
+        self.raw = np.asarray(msg.data, dtype=np.int16).reshape(info.height, info.width)
+        self.res = float(info.resolution)
+        p, q = info.origin.position, info.origin.orientation
+        self.origin = np.array([p.x, p.y])
+        yaw = math.atan2(2*(q.w*q.z+q.x*q.y), 1-2*(q.y*q.y+q.z*q.z))
+        self.rot = np.array([[math.cos(yaw), -math.sin(yaw)],
+                             [math.sin(yaw), math.cos(yaw)]])
+        # Unknown and occupied cells are blocked. Account for the cell extent
+        # and the swept disk along adjacent cell-center edges conservatively.
+        padded = np.pad(self.raw == 0, 1, constant_values=False)
+        self.clear = distance_transform_edt(padded)[1:-1,1:-1]*self.res
+        self.blocked = (self.clear <= .25 + math.sqrt(2)*self.res).astype(np.int32)
+        self.hash = hashlib.sha256(self.raw.tobytes()).hexdigest()
+
+    def cell(self, xy):
+        return tuple(int(v) for v in np.floor(self.rot.T @ (np.array(xy)-self.origin)/self.res))
+
+    def point(self, c):
+        return tuple(self.origin + self.rot @ ((np.array(c)+.5)*self.res))
+
+    def free(self, c):
+        x,y = c
+        return 0 <= y < self.blocked.shape[0] and 0 <= x < self.blocked.shape[1] and self.blocked[y,x] == 0
+
+    def reachable(self, start):
+        if not self.free(start):
+            raise RuntimeError('start has no conservative observed-free clearance')
+        costs = {start: 0}
+        queue = deque([start])
+        while queue:
+            x,y = queue.popleft()
+            for c in ((x+1,y),(x-1,y),(x,y+1),(x,y-1)):
+                if self.free(c) and c not in costs:
+                    costs[c] = costs[x,y]+1
+                    queue.append(c)
+        return costs
+
+
+def plans(rid, grid, start, target=None, base=None):
+    s = grid.cell(start)
+    costs = grid.reachable(s)
+    options = [c for c,n in costs.items() if .42 <= math.dist(start,grid.point(c)) <= .85 and n*grid.res <= 1.3]
+    options.sort(key=lambda c:(-math.dist(start,grid.point(c)),costs[c],c))
+    if target is not None:
+        goal = grid.cell(target)
+        if goal not in costs:
+            raise RuntimeError('return target no longer reachable on observed-free map')
+    elif options:
+        goal = options[0]
+    else:
+        raise RuntimeError('no eligible observed-free goal')
+    ergo = load('contributions/01_learned_astar/code/ergo_optimal.py', 'live_ergo')
+    if rid == 'C01':
+        r = atlas_plan(ergo, grid.blocked, s, goal)
+        route,details = r['path'],r['details']
+    elif rid == 'C03':
+        model = load('contributions/03_belief_risk_planning/code/belief_space_planner.py','live_belief')
+        r = model.belief_astar(grid.blocked,s,goal,lambda_uncert=2.)
+        if not r['found']:
+            raise RuntimeError('belief planner failed')
+        route = r['path']
+        details = {k:r[k] for k in ('cost','expansions','final_uncertainty')}
+        details['covariance_scope'] = 'declared additive model; not measured calibration'
+    elif rid == 'C04':
+        m = load('contributions/04_irreversibility_returnability/code/returnability_map.py','live_return_map')
+        p = load('contributions/04_irreversibility_returnability/code/returnability_planner.py','live_return_plan')
+        free = grid.blocked == 0
+        risk = np.zeros_like(grid.raw,dtype=float)
+        home = grid.cell(base if base is not None else start)
+        rc = m.compute_return_cost_grid(free,risk,home[::-1],m.ReturnabilityConfig(tau=.85))
+        R = m.normalize_returnability(rc)
+        if rc[goal[::-1]] >= 1e9:
+            raise RuntimeError('goal not returnable')
+        r = p.astar_soft_I_R(free,risk,R,s[::-1],goal[::-1],tau_cap=.85)
+        if not r.success:
+            raise RuntimeError(r.reason)
+        route = [c[::-1] for c in r.path]
+        details = dict(cost=r.cost,expansions=r.expansions,return_cost=float(rc[goal[::-1]]),
+                       risk_scope='zero declared additional irreversibility risk; static observed map')
+    elif rid == 'C07':
+        nbv = load('contributions/07_next_best_view/code/nbv_scoring.py','live_nbv')
+        # Candidate score is unknown-cell proximity, not ray-cast visibility.
+        choices = options[::max(1,len(options)//12)][:12]
+        candidates=[]
+        for i,c in enumerate(choices):
+            x,y=c
+            r=max(1,round(.6/grid.res))
+            unknown=int(np.sum(grid.raw[max(0,y-r):y+r+1,max(0,x-r):x+r+1]==-1))
+            candidates.append(nbv.ViewCandidate(str(i),unknown,costs[c]*grid.res,0.,1/(1+costs[c]*grid.res),1.))
+        scores=nbv.score_candidates(candidates)
+        selected=next(s for s in scores if s.selected_by_safe)
+        goal=choices[int(selected.name)]
+        r=ergo.search(grid.blocked,s,goal)
+        route=r.path
+        details=dict(scores=[x.to_dict() for x in scores],selected=selected.name,
+                     information_scope='unknown-cell neighborhood count; not measured visibility')
+    else:
+        raise ValueError(rid)
+    if not route or route[0]!=s or route[-1]!=goal or any(not grid.free(c) for c in route) or any(abs(a[0]-b[0])+abs(a[1]-b[1])!=1 for a,b in zip(route,route[1:])):
+        raise RuntimeError('invalid native grid path')
+    points=[tuple(float(v) for v in grid.point(c)) for c in route]
+    # Keep the start and target on the actual conservative cell centers.
+    return points,details
+
+
+class Live(Probe):
+    def __init__(self):
+        super().__init__()
+        self.grid = None
+        self.odom_xy = None
+        qos = QoSProfile(depth=1,reliability=ReliabilityPolicy.RELIABLE,
+                         durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self.plan_pub = self.create_publisher(NavPath,'/dynnav/research_path',qos)
+        self.follow = ActionClient(self,FollowPath,'/follow_path')
+
+    def on_map(self,msg):
+        super().on_map(msg)
+        if self.map_info is not None and msg.info.width*msg.info.height==len(msg.data):
+            self.grid=msg
+
+    def on_odom(self,msg):
+        super().on_odom(msg)
+        p=msg.pose.pose.position
+        if math.isfinite(p.x) and math.isfinite(p.y):
+            self.odom_xy=(p.x,p.y)
+
+    def xy(self):
+        if not self.tf.can_transform('map','base_link',Time()):
+            return None
+        t=self.tf.lookup_transform('map','base_link',Time())
+        stamp=t.header.stamp.sec*10**9+t.header.stamp.nanosec
+        if self.last_clock is None or not 0<=self.last_clock-stamp<=2*10**9:
+            return None
+        return (t.transform.translation.x,t.transform.translation.y)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--id',required=True,choices=('C01','C03','C04','C07'))
+    parser.add_argument('--out',required=True,type=Path)
+    args=parser.parse_args()
+    if os.environ.get('ROS_DOMAIN_ID')!='76':
+        parser.error('isolated simulation domain required')
+    args.out.mkdir(parents=True,exist_ok=True)
+    rclpy.init()
+    node=Live()
+    report={'id':args.id,'passed':False,'platform':'TurtleBot3 ROS 2 Jazzy / Gazebo Harmonic / live SLAM Toolbox / Nav2 FollowPath','physical_robot_trials':0,'legs':[]}
+    handle=None
+    result=None
+
+    def wait(pred,timeout):
+        deadline=time.monotonic()+timeout
+        while rclpy.ok() and time.monotonic()<deadline:
+            rclpy.spin_once(node,timeout_sec=.1)
+            if pred():
+                return True
+        return False
+
+    def ready():
+        return (all(node.snapshot()['checks'].values()) and node.grid is not None
+                and node.xy() is not None and node.odom_xy is not None and node.follow.server_is_ready())
+
+    try:
+        if not wait(ready,180):
+            raise RuntimeError('live map, TF or Nav2 lifecycle/action not ready')
+        report['readiness']=node.snapshot()
+        from occupancy_export import save
+        save(node.grid,args.out)
+        base=node.xy()
+        for leg in range(2 if args.id=='C04' else 1):
+            start=node.xy()
+            odom_start=node.odom_xy
+            grid=Grid(node.grid)
+            points,details=plans(args.id,grid,start,target=base if leg else None,base=base)
+            msg=NavPath()
+            msg.header.frame_id='map'
+            msg.header.stamp.sec,msg.header.stamp.nanosec=divmod(node.last_clock,10**9)
+            for i,(x,y) in enumerate(points):
+                pose=PoseStamped()
+                pose.header=msg.header
+                pose.pose.position.x,pose.pose.position.y=x,y
+                a,b=(points[i],points[i+1]) if i+1<len(points) else (points[i-1],points[i])
+                yaw=math.atan2(b[1]-a[1],b[0]-a[0])
+                pose.pose.orientation.z,pose.pose.orientation.w=math.sin(yaw/2),math.cos(yaw/2)
+                msg.poses.append(pose)
+            node.plan_pub.publish(msg)
+            row=dict(leg=leg,start_map_xy=start,goal_map_xy=points[-1],points=points,
+                     map_sha256=grid.hash,map_resolution_m=grid.res,details=details,passed=False)
+            report['legs'].append(row)
+            (args.out/'mission.json').write_text(json.dumps(report,indent=2,allow_nan=False))
+            goal=FollowPath.Goal()
+            goal.path=msg
+            goal.controller_id='FollowPath'
+            goal.goal_checker_id='general_goal_checker'
+            future=node.follow.send_goal_async(goal)
+            if not wait(future.done,10):
+                raise RuntimeError('FollowPath response timeout')
+            handle=future.result()
+            if handle is None or not handle.accepted:
+                raise RuntimeError('FollowPath rejected native path')
+            result=handle.get_result_async()
+            if not wait(result.done,120):
+                raise RuntimeError('FollowPath timeout')
+            answer=result.result()
+            if not wait(lambda: node.xy() is not None and node.odom_xy is not None and node.odom_time is not None and time.monotonic()-node.odom_time<2,5):
+                raise RuntimeError('missing final pose')
+            final=node.xy()
+            row.update(status=int(answer.status),error_code=int(answer.result.error_code),
+                       final_map_xy=final,final_error_m=math.dist(final,points[-1]),
+                       odom_displacement_m=math.dist(node.odom_xy,odom_start))
+            row['passed']=(answer.status==GoalStatus.STATUS_SUCCEEDED and row['error_code']==0 and row['final_error_m']<=.15 and row['odom_displacement_m']>=.30)
+            if not row['passed']:
+                raise RuntimeError('strict independent localization/odometry gate failed')
+        report['passed']=all(r['passed'] for r in report['legs'])
+    except Exception as exc:
+        report['failure']=str(exc)
+        report['readiness']=node.snapshot()
+    finally:
+        if handle is not None and handle.accepted and (result is None or not result.done()):
+            cancel=handle.cancel_goal_async()
+            wait(cancel.done,5)
+        (args.out/'mission.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
+        print(json.dumps(report,allow_nan=False),flush=True)
+        node.destroy_node()
+        rclpy.try_shutdown()
+    return 0 if report['passed'] else 1
+
+
+if __name__=='__main__':
+    raise SystemExit(main())
