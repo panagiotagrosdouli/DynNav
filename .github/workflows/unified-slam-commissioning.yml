@@ -43,7 +43,7 @@ jobs:
           source /opt/ros/jazzy/setup.bash
           colcon build --base-paths ros2_ws/src/dynnav_bringup ros2_ws/src/dynnav_nav2_cpp --packages-select dynnav_bringup dynnav_nav2_cpp
           source install/setup.bash
-          python3 -m pytest -q ros2_ws/src/dynnav_bringup/test/test_planner_config.py
+          python3 -m pytest -q ros2_ws/src/dynnav_bringup/test/test_planner_config.py ros2_ws/src/dynnav_bringup/test/test_probe_navigation.py
           ros2 launch dynnav_bringup dynnav_turtlebot3.launch.py --show-args
       - name: Run live SLAM readiness and save map
         run: |
@@ -65,6 +65,13 @@ jobs:
           test -s "$out/map.pgm"
           cp /tmp/dynnav_sim_*/nav2_params.yaml "$out/nav2_params.yaml"
           (cd "$out"; sha256sum map.yaml map.pgm nav2_params.yaml readiness.json > sha256.txt)
+          navigation_rc=0
+          python3 ros2_ws/src/dynnav_bringup/scripts/probe_navigation.py --simulation-only --out "$out/navigation.json" --timeout 90 || navigation_rc=$?
+          if test -s "$out/navigation.json"; then
+            (cd "$out"; sha256sum navigation.json >> sha256.txt)
+          fi
+          test "$navigation_rc" -eq 0
+          kill -0 "$pid"
       - name: Retain evidence or failure logs
         if: always()
         uses: actions/upload-artifact@v4
