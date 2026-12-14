@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/research_fleet"))
 from fleet_common import bridge_config, registry, world
 
-IDS = "C01,C03,C04,C07"
+IDS = "C01,C03,C04,C07,C02,C06,C09,C17,C26"
 STEP = .42
 START = (2, 2)
 OBSTACLE = (4, 2)
@@ -85,6 +85,8 @@ def plans():
     scores = c07.score_candidates(candidates)
     chosen = next(s.name for s in scores if s.selected_by_safe)
     out["C07"] = dict(path=candidate_paths[chosen], details={"method": "original safe NBV scoring; known-map view proxy, not measured information gain", "chosen": chosen, "scores": [s.to_dict() for s in scores]})
+    additional = module("scripts/research_missions/additional.py","additional")
+    out.update(additional.extra(module,grid,START,STEP,c01))
     for rid, p in out.items():
         path = p["path"]
         if not path or path[0] != START or any(grid[y,x] != 0 for x,y in path) or any(abs(a[0]-b[0])+abs(a[1]-b[1])!=1 for a,b in zip(path,path[1:])):

@@ -149,6 +149,14 @@ def main():
                 heading=wrap(math.atan2(target[1]-p[1],target[0]-p[0])-yaw)
                 v=0. if abs(heading)>.20 else min(.23,.9*error(p,target))
                 w=max(-.6,min(.6,2.0*heading))
+                if rid=="C02":
+                    details=plans[rid]["details"]
+                    sigma=details["scale"]*(.01+.05*abs(curr[3] if args.feedback=="wheel_imu" else yaw))
+                    v/=1+min(.5,5*sigma)
+                    details["speed_updates"]=details.get("speed_updates",0)+1
+                    details["max_sigma_rad"]=max(sigma,details.get("max_sigma_rad",0.))
+                if not (math.isfinite(v) and math.isfinite(w) and 0<=v<=.23 and abs(w)<=.6):
+                    raise RuntimeError("invalid bounded velocity")
                 publish(rid,v,w)
         else:
             raise TimeoutError("Mission wall-clock deadline")

@@ -1,4 +1,4 @@
-name: Dedicated C01 C03 C04 C07 original planner robot missions
+name: Nine dedicated ROS 2 planner and feedback missions
 on:
   pull_request:
     paths:
