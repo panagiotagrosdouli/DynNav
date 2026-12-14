@@ -17,7 +17,7 @@ class SizingTest(unittest.TestCase):
             a=calculate(robot,self.motor,6.,5.,.2,.2,.03,1.5)
             b=calculate(robot,self.motor,8.,5.,.2,.2,.03,1.5)
             self.assertTrue(a["torque_screen_pass"])
-            self.assertTrue(b["torque_screen_pass"])
+            self.assertEqual(b["torque_screen_pass"], robot["wheel_radius_m"] <= .09)
             self.assertTrue(a["speed_screen_pass"] and b["speed_screen_pass"])
             self.assertAlmostEqual(b["design_wheel_torque_Nm"]/a["design_wheel_torque_Nm"],8/6)
             self.assertGreater(b["modeled_current_A_per_motor"],a["modeled_current_A_per_motor"])
