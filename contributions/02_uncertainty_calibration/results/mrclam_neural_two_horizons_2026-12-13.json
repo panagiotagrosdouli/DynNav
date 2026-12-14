@@ -1,0 +1,593 @@
+{
+  "torch": "2.10.0+cpu",
+  "numpy": "2.3.5",
+  "source_commit": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+  "source_row_counts": [
+    [
+      81877,
+      97890
+    ],
+    [
+      86988,
+      94826
+    ],
+    [
+      89106,
+      97351
+    ],
+    [
+      91537,
+      100012
+    ],
+    [
+      85606,
+      100726
+    ]
+  ],
+  "eligible_windows": {
+    "1": [
+      1471,
+      1484,
+      1481,
+      1433,
+      1482
+    ],
+    "3": [
+      484,
+      492,
+      491,
+      470,
+      491
+    ]
+  },
+  "results": [
+    {
+      "horizon_s": 1,
+      "transfer_checksums": [
+        537245533,
+        555102708,
+        171512391,
+        355889970,
+        736379666
+      ],
+      "folds": [
+        {
+          "robot": 1,
+          "cal_robot": 2,
+          "train_robots": [
+            3,
+            4,
+            5
+          ],
+          "seed": 2036,
+          "n_train": 120,
+          "n_cal": 40,
+          "n_test": 40,
+          "levels": {
+            "0.9": {
+              "fixed": {
+                "covered": 33,
+                "mean_radius_m": 0.0656722
+              },
+              "mc_dropout_calibrated": {
+                "covered": 37,
+                "mean_radius_m": 0.04569558426737785
+              },
+              "additive_calibrated": {
+                "covered": 35,
+                "mean_radius_m": 0.050890885293483734
+              },
+              "log_linear_calibrated": {
+                "covered": 37,
+                "mean_radius_m": 0.041777137339203754
+              }
+            },
+            "0.95": {
+              "fixed": {
+                "covered": 38,
+                "mean_radius_m": 0.0702545
+              },
+              "mc_dropout_calibrated": {
+                "covered": 40,
+                "mean_radius_m": 0.05720611661672592
+              },
+              "additive_calibrated": {
+                "covered": 38,
+                "mean_radius_m": 0.0547594353556633
+              },
+              "log_linear_calibrated": {
+                "covered": 40,
+                "mean_radius_m": 0.051426876602303474
+              }
+            }
+          },
+          "checkpoint_sha256": "ab0a64dc0809ebd4446e8d3465ed15564c2184d97aa0cf6e14cd756e3ee86539"
+        },
+        {
+          "robot": 2,
+          "cal_robot": 3,
+          "train_robots": [
+            1,
+            4,
+            5
+          ],
+          "seed": 2037,
+          "n_train": 120,
+          "n_cal": 40,
+          "n_test": 40,
+          "levels": {
+            "0.9": {
+              "fixed": {
+                "covered": 35,
+                "mean_radius_m": 0.057923199999999994
+              },
+              "mc_dropout_calibrated": {
+                "covered": 35,
+                "mean_radius_m": 0.033189043402671814
+              },
+              "additive_calibrated": {
+                "covered": 34,
+                "mean_radius_m": 0.04219590872526169
+              },
+              "log_linear_calibrated": {
+                "covered": 37,
+                "mean_radius_m": 0.03792256478036275
+              }
+            },
+            "0.95": {
+              "fixed": {
+                "covered": 39,
+                "mean_radius_m": 0.0709208
+              },
+              "mc_dropout_calibrated": {
+                "covered": 38,
+                "mean_radius_m": 0.03762182593345642
+              },
+              "additive_calibrated": {
+                "covered": 38,
+                "mean_radius_m": 0.04871177673339844
+              },
+              "log_linear_calibrated": {
+                "covered": 38,
+                "mean_radius_m": 0.04427786012578298
+              }
+            }
+          },
+          "checkpoint_sha256": "cf24af074a66999e0af2be7508ebce93798fd92aa269d33941e8ecd90dedc603"
+        },
+        {
+          "robot": 3,
+          "cal_robot": 4,
+          "train_robots": [
+            1,
+            2,
+            5
+          ],
+          "seed": 2038,
+          "n_train": 120,
+          "n_cal": 40,
+          "n_test": 40,
+          "levels": {
+            "0.9": {
+              "fixed": {
+                "covered": 37,
+                "mean_radius_m": 0.0623134
+              },
+              "mc_dropout_calibrated": {
+                "covered": 35,
+                "mean_radius_m": 0.03422681987285614
+              },
+              "additive_calibrated": {
+                "covered": 37,
+                "mean_radius_m": 0.04525386542081833
+              },
+              "log_linear_calibrated": {
+                "covered": 36,
+                "mean_radius_m": 0.036213370934798164
+              }
+            },
+            "0.95": {
+              "fixed": {
+                "covered": 38,
+                "mean_radius_m": 0.0682072
+              },
+              "mc_dropout_calibrated": {
+                "covered": 39,
+                "mean_radius_m": 0.04228997230529785
+              },
+              "additive_calibrated": {
+                "covered": 40,
+                "mean_radius_m": 0.05064507573843002
+              },
+              "log_linear_calibrated": {
+                "covered": 38,
+                "mean_radius_m": 0.0387517013254071
+              }
+            }
+          },
+          "checkpoint_sha256": "936d084f12d26969fabdfc058c618d955cfe31f44a8809741d0957f118258e20"
+        },
+        {
+          "robot": 4,
+          "cal_robot": 5,
+          "train_robots": [
+            1,
+            2,
+            3
+          ],
+          "seed": 2039,
+          "n_train": 120,
+          "n_cal": 40,
+          "n_test": 40,
+          "levels": {
+            "0.9": {
+              "fixed": {
+                "covered": 36,
+                "mean_radius_m": 0.0538574
+              },
+              "mc_dropout_calibrated": {
+                "covered": 35,
+                "mean_radius_m": 0.029129892587661743
+              },
+              "additive_calibrated": {
+                "covered": 35,
+                "mean_radius_m": 0.029019897803664207
+              },
+              "log_linear_calibrated": {
+                "covered": 35,
+                "mean_radius_m": 0.03275466743277395
+              }
+            },
+            "0.95": {
+              "fixed": {
+                "covered": 37,
+                "mean_radius_m": 0.0666954
+              },
+              "mc_dropout_calibrated": {
+                "covered": 37,
+                "mean_radius_m": 0.034352660179138184
+              },
+              "additive_calibrated": {
+                "covered": 37,
+                "mean_radius_m": 0.042194824665784836
+              },
+              "log_linear_calibrated": {
+                "covered": 36,
+                "mean_radius_m": 0.03854371050706728
+              }
+            }
+          },
+          "checkpoint_sha256": "e8c63f59f751a7eca7ed16b6819541a073b3a422c99a1597457491f8db2158af"
+        },
+        {
+          "robot": 5,
+          "cal_robot": 1,
+          "train_robots": [
+            2,
+            3,
+            4
+          ],
+          "seed": 2040,
+          "n_train": 120,
+          "n_cal": 40,
+          "n_test": 40,
+          "levels": {
+            "0.9": {
+              "fixed": {
+                "covered": 39,
+                "mean_radius_m": 0.066762
+              },
+              "mc_dropout_calibrated": {
+                "covered": 40,
+                "mean_radius_m": 0.04444597288966179
+              },
+              "additive_calibrated": {
+                "covered": 38,
+                "mean_radius_m": 0.04724564403295517
+              },
+              "log_linear_calibrated": {
+                "covered": 39,
+                "mean_radius_m": 0.04689986904454238
+              }
+            },
+            "0.95": {
+              "fixed": {
+                "covered": 39,
+                "mean_radius_m": 0.0710809
+              },
+              "mc_dropout_calibrated": {
+                "covered": 40,
+                "mean_radius_m": 0.04913092404603958
+              },
+              "additive_calibrated": {
+                "covered": 39,
+                "mean_radius_m": 0.05250127986073494
+              },
+              "log_linear_calibrated": {
+                "covered": 40,
+                "mean_radius_m": 0.05037501655712987
+              }
+            }
+          },
+          "checkpoint_sha256": "8e8a8b520ea2ff6dd768dede6e7c65d268d2798cc61417cab9bc1cee5f83b961"
+        }
+      ]
+    },
+    {
+      "horizon_s": 3,
+      "transfer_checksums": [
+        51801025,
+        360678447,
+        984432289,
+        686225227,
+        305409604
+      ],
+      "folds": [
+        {
+          "robot": 1,
+          "cal_robot": 2,
+          "train_robots": [
+            3,
+            4,
+            5
+          ],
+          "seed": 2056,
+          "n_train": 120,
+          "n_cal": 40,
+          "n_test": 40,
+          "levels": {
+            "0.9": {
+              "fixed": {
+                "covered": 34,
+                "mean_radius_m": 0.1923543
+              },
+              "mc_dropout_calibrated": {
+                "covered": 36,
+                "mean_radius_m": 0.12445814907550812
+              },
+              "additive_calibrated": {
+                "covered": 33,
+                "mean_radius_m": 0.14310714602470398
+              },
+              "log_linear_calibrated": {
+                "covered": 38,
+                "mean_radius_m": 0.1228747775611839
+              }
+            },
+            "0.95": {
+              "fixed": {
+                "covered": 38,
+                "mean_radius_m": 0.2129877
+              },
+              "mc_dropout_calibrated": {
+                "covered": 39,
+                "mean_radius_m": 0.16398799419403076
+              },
+              "additive_calibrated": {
+                "covered": 38,
+                "mean_radius_m": 0.16201239824295044
+              },
+              "log_linear_calibrated": {
+                "covered": 39,
+                "mean_radius_m": 0.15684875559014766
+              }
+            }
+          },
+          "checkpoint_sha256": "b91d8d27f155a4218bb9efbcf89e7610105df81ff762911a61cbdc5eb6eaa161"
+        },
+        {
+          "robot": 2,
+          "cal_robot": 3,
+          "train_robots": [
+            1,
+            4,
+            5
+          ],
+          "seed": 2057,
+          "n_train": 120,
+          "n_cal": 40,
+          "n_test": 40,
+          "levels": {
+            "0.9": {
+              "fixed": {
+                "covered": 36,
+                "mean_radius_m": 0.1866309
+              },
+              "mc_dropout_calibrated": {
+                "covered": 32,
+                "mean_radius_m": 0.12205338478088379
+              },
+              "additive_calibrated": {
+                "covered": 36,
+                "mean_radius_m": 0.13483616709709167
+              },
+              "log_linear_calibrated": {
+                "covered": 32,
+                "mean_radius_m": 0.11719801341856498
+              }
+            },
+            "0.95": {
+              "fixed": {
+                "covered": 38,
+                "mean_radius_m": 0.20088939999999997
+              },
+              "mc_dropout_calibrated": {
+                "covered": 37,
+                "mean_radius_m": 0.1380830705165863
+              },
+              "additive_calibrated": {
+                "covered": 38,
+                "mean_radius_m": 0.14865459501743317
+              },
+              "log_linear_calibrated": {
+                "covered": 37,
+                "mean_radius_m": 0.13530666272268593
+              }
+            }
+          },
+          "checkpoint_sha256": "8c2bec05cb23793edfa7dfe70030556719374f4caffac01d11c4e56a4a1ae9b0"
+        },
+        {
+          "robot": 3,
+          "cal_robot": 4,
+          "train_robots": [
+            1,
+            2,
+            5
+          ],
+          "seed": 2058,
+          "n_train": 120,
+          "n_cal": 40,
+          "n_test": 40,
+          "levels": {
+            "0.9": {
+              "fixed": {
+                "covered": 35,
+                "mean_radius_m": 0.1718232
+              },
+              "mc_dropout_calibrated": {
+                "covered": 38,
+                "mean_radius_m": 0.1134433001279831
+              },
+              "additive_calibrated": {
+                "covered": 38,
+                "mean_radius_m": 0.13433822989463806
+              },
+              "log_linear_calibrated": {
+                "covered": 38,
+                "mean_radius_m": 0.11905742649090807
+              }
+            },
+            "0.95": {
+              "fixed": {
+                "covered": 39,
+                "mean_radius_m": 0.21485399999999996
+              },
+              "mc_dropout_calibrated": {
+                "covered": 39,
+                "mean_radius_m": 0.1279490888118744
+              },
+              "additive_calibrated": {
+                "covered": 39,
+                "mean_radius_m": 0.14852474629878998
+              },
+              "log_linear_calibrated": {
+                "covered": 38,
+                "mean_radius_m": 0.12306269381309246
+              }
+            }
+          },
+          "checkpoint_sha256": "8263bfee0030542408a731e7c04541db4e2ce291689f0b8014c9b935456585e6"
+        },
+        {
+          "robot": 4,
+          "cal_robot": 5,
+          "train_robots": [
+            1,
+            2,
+            3
+          ],
+          "seed": 2059,
+          "n_train": 120,
+          "n_cal": 40,
+          "n_test": 40,
+          "levels": {
+            "0.9": {
+              "fixed": {
+                "covered": 37,
+                "mean_radius_m": 0.1803051
+              },
+              "mc_dropout_calibrated": {
+                "covered": 34,
+                "mean_radius_m": 0.1007658839225769
+              },
+              "additive_calibrated": {
+                "covered": 34,
+                "mean_radius_m": 0.11505784094333649
+              },
+              "log_linear_calibrated": {
+                "covered": 33,
+                "mean_radius_m": 0.10738746704775011
+              }
+            },
+            "0.95": {
+              "fixed": {
+                "covered": 37,
+                "mean_radius_m": 0.1931463
+              },
+              "mc_dropout_calibrated": {
+                "covered": 36,
+                "mean_radius_m": 0.11943529546260834
+              },
+              "additive_calibrated": {
+                "covered": 37,
+                "mean_radius_m": 0.13001008331775665
+              },
+              "log_linear_calibrated": {
+                "covered": 34,
+                "mean_radius_m": 0.11610055508812367
+              }
+            }
+          },
+          "checkpoint_sha256": "a238f02aba6ff6cb727079670bd59d874967680eae9232e5410b7c231be2c0a6"
+        },
+        {
+          "robot": 5,
+          "cal_robot": 1,
+          "train_robots": [
+            2,
+            3,
+            4
+          ],
+          "seed": 2060,
+          "n_train": 120,
+          "n_cal": 40,
+          "n_test": 40,
+          "levels": {
+            "0.9": {
+              "fixed": {
+                "covered": 40,
+                "mean_radius_m": 0.2032122
+              },
+              "mc_dropout_calibrated": {
+                "covered": 39,
+                "mean_radius_m": 0.11291332542896271
+              },
+              "additive_calibrated": {
+                "covered": 40,
+                "mean_radius_m": 0.14661800861358643
+              },
+              "log_linear_calibrated": {
+                "covered": 39,
+                "mean_radius_m": 0.13870172243475093
+              }
+            },
+            "0.95": {
+              "fixed": {
+                "covered": 40,
+                "mean_radius_m": 0.2159164
+              },
+              "mc_dropout_calibrated": {
+                "covered": 40,
+                "mean_radius_m": 0.11984965950250626
+              },
+              "additive_calibrated": {
+                "covered": 40,
+                "mean_radius_m": 0.15592339634895325
+              },
+              "log_linear_calibrated": {
+                "covered": 40,
+                "mean_radius_m": 0.1595151813128502
+              }
+            }
+          },
+          "checkpoint_sha256": "cf83e04443c78390a511683e311d178b853cfae1edf9afce75a0d4cb7820d96e"
+        }
+      ]
+    }
+  ],
+  "verified_prior_1s_metric_cells": 30,
+  "verified_prior_1s_state_dicts": 5,
+  "verified_checkpoint_hashes": 10,
+  "limitations": "Native CPU training on rounded transferred derived triples; not full raw-source native execution, not independent sessions, robust group ablation not performed."
+}

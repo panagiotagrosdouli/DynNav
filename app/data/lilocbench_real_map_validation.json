@@ -1,0 +1,29 @@
+{
+  "dataset": "LILocBench",
+  "sequence": "dynamics_0",
+  "evidence_class": "observational_real_trajectory_map_alignment",
+  "run_date_utc": "2026-11-19",
+  "workflow_run_id": 44490254283,
+  "source_url": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+  "map_image_sha256": "8a9ff6aa0d954e7743ed7dd1801d9df2a44a4d023cfda8de6ef12daa39cd57bf",
+  "map_yaml_sha256": "6e61ed85520c2e4638684734c738daf63c17de830a535cd8458cee14cd1fb11e",
+  "poses_sha256": "606f9392c1a992c9acdb5e680a9108ef7647ba8943d747435c90dfa56feaa38f",
+  "pose_count": 3194,
+  "duration_s": 159.95133876800537,
+  "observed_xy_path_m": 53.966714849768366,
+  "map_resolution_m": 0.05,
+  "outside_map_samples": 0,
+  "blocked_or_unknown_samples": 0,
+  "adjacent_cell_transitions": 1122,
+  "same_cell_samples": 1994,
+  "skipped_cell_intervals": 77,
+  "unknown_policy": "blocked",
+  "map_membership_checks_pass": true,
+  "license": "CC BY-NC-SA 4.0 — Trekel et al., IROS 2025",
+  "not_evidence_of": [
+    "DynNav planner execution",
+    "action-caused topology change",
+    "safe-return success",
+    "physical-robot planner efficacy"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "scope": "local software fixtures only",
+  "passed": 12,
+  "seconds": 0.25,
+  "command": "python -m pytest -q",
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "pytest": "9.0.2",
+  "verified_git_blobs": {
+    "experiments/lilocbench_common_core.py": "25c85a9846bf32f33a45b38d076a498e34983e24",
+    "experiments/test_lilocbench_common_core.py": "b1eec119b79506cf6569c1f738f60b66ae920058",
+    "experiments/lilocbench_source_gate.py": "ac4501340b1e5f8b0a9e498b804fd04a82305b7c",
+    "experiments/test_lilocbench_source_gate.py": "c1381d93fbdca656dac02c53081a0cc2ac000c87"
+  },
+  "raw_data_acquired": false,
+  "native_runner_executed": false
+}

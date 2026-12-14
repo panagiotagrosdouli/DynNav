@@ -1,0 +1,38 @@
+{
+  "assumed_energy_per_meter_j": 20,
+  "bag_bytes": 38063988,
+  "bag_sha256": "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58",
+  "c05_offline_policy_statistics": {
+    "emergency_stop_steps": 454,
+    "max_risk": 1,
+    "mean_commanded_speed": 0.04197916666666668,
+    "mean_risk": 0.8443192857255541,
+    "n_steps": 480,
+    "normal_steps": 17,
+    "operator_alerts": 454,
+    "replans": 4,
+    "safe_mode_steps": 9,
+    "transitions": 6
+  },
+  "dataset": "LILocBench",
+  "evidence_class": "prerecorded_physical_dingo_sensor_offline_replay",
+  "invalid_laser_frames": 0,
+  "lidar_proximity_proxy_not_collision_probability": true,
+  "lidar_topic_names": [
+    "/laser_scan_front/scan"
+  ],
+  "limitations": "Authentic recorded LaserScan and Odometry were processed offline. The original robot was not controlled by DynNav C05/C06, proximity is not calibrated collision risk, and energy is modeled rather than measured. Sensor frame/time alignment has not been validated by this summary.",
+  "modeled_energy_j": 1061.564416279971,
+  "modeled_energy_not_measured": true,
+  "odometry_topic": "/dingo_velocity_controller/odom",
+  "physical_dynnav_robot_trials": 0,
+  "planner_comparison_performed": false,
+  "real_battery_or_wireless_link_measurements": false,
+  "recorded_lidar_scans_evaluated": 480,
+  "recorded_odometry_accepted_steps": 2327,
+  "recorded_odometry_distance_m": 53.078220813998556,
+  "recorded_odometry_rejected_steps": 0,
+  "sequence": "dynamics_0",
+  "github_actions_run_id": 44492660514,
+  "report_origin": "Official original ROS1 bag processed offline by DynNav C05/C06"
+}

@@ -1,0 +1,404 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\newcommand{\Rret}{R_{\mathrm{return}}}
+\newcommand{\Aset}{\mathcal{A}}
+\newcommand{\Ssafe}{\mathcal{S}_{\mathrm{safe}}}
+
+\title{When the Same Place Is Not the Same State:\\History-Conditioned Safe-Return Planning under Action-Triggered, Dependence-Ambiguous Topology Hazards}
+
+\author{\IEEEauthorblockN{Anonymous Author(s)}
+\IEEEauthorblockA{Affiliation withheld for review}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A mobile robot can reach the same geometric location through two paths while retaining different future return options if its earlier actions activate different environmental hazards. Even after that history is retained, marginal closure probabilities need not determine return risk when future closures are statistically dependent. We study action-triggered topology hazards with both history-conditioned activation and uncertainty about the joint closure law. The planning state augments robot position with activated hazards; a small-world oracle computes exact return-connectivity, and a distributionally robust extension minimizes return probability over a finite ambiguity set constrained by marginal and optional pairwise closure probabilities. For two hazards, the effect of dependence is characterized exactly by the discrete connectivity interaction $\kappa=f_{00}-f_{10}-f_{01}+f_{11}$, showing that positive dependence can either reduce or increase return reliability depending on topology. A same-state counterfactual benchmark retains the original information-gap result, while held-out random grids exhibit both signs of $\kappa$. Finite-data ambiguity sets show that pairwise observations can remove conservatism without assuming independence. In a preregistered localization-controlled Nav2/Gazebo study with 10 paired repetitions under independent, common-cause, and anti-correlated closure truth, the independence-history planner crosses both action triggers in every trial, whereas the robust planner takes a trigger-free detour in every trial. Under common-cause closures, realized safe-return infeasibility is 7/10 versus 0/10 (paired risk difference $-0.70$, exact McNemar $p=0.015625$); under anti-correlation both are 0/10. Robust planning incurs 35--44~s additional navigation time and lower mission completion in the common-cause slice, so the evidence supports a dependence-aware safety--efficiency tradeoff rather than universal superiority. An exact closure-event quotient further reduces 398,583 reachable trigger-history states to 207 in an eight-module duplicate-trigger family. The results isolate when history, dependence, and representation each matter while retaining explicit negative regimes and validation boundaries.
+\end{abstract}
+
+\section{Introduction}
+Planning for collision avoidance or low expected traversal risk is not equivalent to preserving the ability to recover. A robot may enter a corridor safely under the current map and still make a commitment that leaves no return route after a later closure. Recent work has formalized safe-return policies, contingency feasibility, returnability, backup-plan safety, and predictive commitment in uncertain environments \cite{guo2023safereturn,stephens2024safeexploration,jung2025contingency,srirangam2026scramppi,tao2024backup,han2026rcsp}. These results rule out any broad novelty claim for ``planning while keeping a way back.''
+
+History-dependent robot risk is also established prior art. Xiao, Dufek, and Murphy formalize locale-, action-, and traverse-dependent motion risk and develop a directional planner that retains history needed to evaluate non-Markovian risk \cite{xiao2020risk}. Therefore, neither history-dependent planning nor probabilistic history-dependent risk is new in itself.
+
+This paper asks a narrower question: \emph{what if the robot's own path history changes which future environmental topology hazards are active?} Consider two trajectories that end at the same geometric cell. One traversed a transition that causes a door, gate, or passage behind the robot to become likely to close; the other avoided that transition. If the closure process is action-triggered, the two trajectories have different future return-connectivity despite sharing the same current position and static map. The relevant planning state is therefore not position alone.
+
+Decision-dependent uncertainty is a mature topic beyond robotics \cite{doan2022endogenous}, and robot planning has considered utilization-driven component degradation \cite{baldes2024fallible}, dynamic door-closing workspaces \cite{liu2021door}, and nondeterministic environmental events \cite{perret1996events}. Our contribution is not the generic idea that actions influence future uncertainty. Instead, we isolate and experimentally test the information lost when an action-triggered stochastic process changes the \emph{environment's future return-connectivity} but a planner retains only state-only marginal closure probabilities.
+
+Stochastically changing navigation topology has also been studied in AFADA, where an active modular environment manages topology and distributes routing instructions to robots \cite{kameyama2021active}. DynNav shares the setting of stochastic topology change but uses a different causal model: selected transitions executed by the robot activate future closure hazards, and the evaluation quantity is return-connectivity conditioned on those activations. The augmented state is a conventional finite-MDP construction; the paper does not claim novelty for memory, history augmentation, or Markovization. The state-only marginal planner below is therefore interpreted as a deliberately restricted representation ablation, not as a proxy for all MDP/POMDP methods.
+
+The contributions are:
+\begin{itemize}
+  \item an explicit action-triggered topology model and same-state/different-history result that isolates recoverability information lost by a position-only marginal ablation;
+  \item a dependence-ambiguous safe-return formulation over joint closure laws, together with an exact two-hazard connectivity-interaction characterization showing that the sign of dependence sensitivity is topology-dependent;
+  \item exact small-world and robust return oracles, history-aware A* planners in Python and ROS~2/Nav2 C++, and finite-sample ambiguity sets from simultaneous marginal/pairwise confidence intervals;
+  \item controlled dependence-shift, held-out topology, and finite-data studies that retain independent, common-cause, anti-correlated, and approximation-failure regimes;
+  \item a preregistered 90-trial localization-controlled Gazebo study that validates route/exposure separation and a common-cause safe-return benefit while retaining navigation-time and mission-completion costs;
+  \item an exact closure-event quotient that removes redundant trigger identity without changing modeled return semantics, plus complete reachable-state scaling that exposes when compression is computationally material.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  >=Latex,
+  node distance=5mm,
+  state/.style={draw,circle,minimum size=5.2mm,inner sep=0pt,font=\scriptsize},
+  labelnode/.style={font=\scriptsize,align=center},
+  route/.style={->,line width=0.55pt},
+  hazard/.style={->,dashed,line width=0.55pt}
+]
+  \node[state] (s1) at (0,1.45) {$S$};
+  \node[state] (a1) at (1.15,1.45) {};
+  \node[state] (x1) at (2.30,1.45) {$x$};
+  \draw[route] (s1) -- (a1) -- (x1);
+  \node[labelnode,anchor=west] at (2.72,1.45) {trigger-free history\\$\Aset=\varnothing,\;\Rret=1$};
+
+  \node[state] (s2) at (0,0) {$S$};
+  \node[state] (b2) at (1.15,0) {};
+  \node[state] (x2) at (2.30,0) {$x$};
+  \draw[route] (s2) -- node[below,font=\scriptsize] {$e_i$} (b2) -- (x2);
+  \draw[hazard,bend left=28] (b2) to node[above,font=\scriptsize] {activates $c_i$ with $p$} (s2);
+  \node[labelnode,anchor=west] at (2.72,0) {trigger-taking history\\$\Aset=\{i\},\;\Rret=1-p$};
+\end{tikzpicture}
+\caption{The same geometric endpoint $x$ is not necessarily the same planning state. In the lower history, traversing trigger $e_i$ activates a future closure of the critical return connection $c_i$. A state-only marginal model assigns one value to $x$ and cannot represent this distinction.}
+\label{fig:history-gap}
+\end{figure}
+
+\section{Related Work}
+\subsection{Safe return and contingency feasibility}
+Guo \emph{et al.} require the existence of a policy that returns an MDP to safe states with high probability and jointly synthesize outbound and return behavior \cite{guo2023safereturn}. Safe exploration methods likewise evaluate reachability and returnability probabilities before visiting uncertain regions \cite{stephens2024safeexploration}. Backup Plan Constrained MPC optimizes primary and alternative mission feasibility \cite{tao2024backup}. Contingency-MPPI embeds contingency generation inside nominal planning, and SCRAMPPI uses Hamilton--Jacobi reachability to certify that a safe-set trajectory exists from every state on the nominal plan \cite{jung2025contingency,srirangam2026scramppi}. These methods are stronger than our grid abstraction as general safety or control frameworks. Our distinction is representational: the environment hazard set itself depends on the executed transition history.
+
+\subsection{History-dependent motion risk}
+Xiao \emph{et al.} explicitly reject a purely state-dependent risk model, classify action- and traverse-dependent risks, and plan with directional history information \cite{xiao2020risk}. Their framework is close to ours in the reason memory is required: two arrivals at a geometric location need not have the same path risk. Our problem variable differs. We condition on a set of action-triggered \emph{future environmental closures} and evaluate the induced probability that the current state remains connected to a safe set. Thus the object being propagated is future return-connectivity under a changed environmental hazard state, rather than accumulated locomotion risk alone. We treat the 2020 result as a direct novelty constraint, not as a weak baseline.
+
+\subsection{Predictive commitment and dynamic topology}
+RCSP studies commands that are locally safe but commit a robot to a bottleneck that moving obstacles may soon close \cite{han2026rcsp}. Dynamic door-closing work has used POMDP belief-tree reasoning for self-protective manipulation behavior \cite{liu2021door}, while nondeterministic planning has long represented exogenous events and robust plans \cite{perret1996events}. These works motivate proactive reasoning about future changes; they do not by themselves establish that our action-triggered return-topology abstraction is novel.
+
+\subsection{Endogenous uncertainty and degradation}
+Optimization under endogenous uncertainty explicitly models probability distributions that depend on decisions \cite{doan2022endogenous}. Baldes \emph{et al.} model utilization-driven, state-action-dependent actuator failures and their long-term effect on future control capability \cite{baldes2024fallible}. Consequently, neither ``history matters'' nor ``actions can reduce future capabilities'' is a contribution here. We instead focus on a falsifiable robotics question: whether history contains return-connectivity information that is discarded when environmental closure probabilities are represented only as state-only marginals.
+
+\subsection{Distributional ambiguity and correlated obstacle uncertainty}
+Distributionally robust motion planning already addresses uncertainty about probability laws. Wasserstein-robust planning and control have provided out-of-sample or finite-sample risk guarantees for uncertain obstacle motion and collision avoidance \cite{hakobyan2020wasserstein,lathrop2022wasserstein}. Correlation-aware navigation has also been studied directly, including Bayesian updating in spatially correlated obstacle fields \cite{zhou2025correlated}. These works preclude any claim that ambiguity sets, finite-sample robustness, or correlation-aware navigation are new in isolation. Our narrower question is how unknown closure dependence interacts with \emph{executed-history activation of future return topology}: the ambiguity set is conditioned on which hazards the robot has activated, and the objective is connectivity back to a safe set rather than collision risk or traversal cost alone.
+\section{Problem Formulation}
+Let $G=(V,E)$ be a traversable grid graph, $x_t\in V$ the robot position, and $\Ssafe\subseteq V$ a safe set. A topology hazard
+\begin{equation}
+h_i=(e_i,c_i,p_i)
+\end{equation}
+contains a directed trigger transition $e_i\in E$, a currently traversable closure cell $c_i\in V$, and a future closure probability $p_i\in[0,1]$. Traversing $e_i$ activates hazard $i$. For path history $H_t=(x_0,\ldots,x_t)$, define
+\begin{equation}
+\Aset(H_t)=\{i\mid e_i\text{ occurs in }H_t\}.
+\end{equation}
+The augmented planning state is $z_t=(x_t,\Aset(H_t))$. Figure~\ref{fig:history-gap} illustrates the minimal same-endpoint distinction.
+
+For a fixed augmented state, each distinct active closure cell denotes one latent binary closure event. Multiple triggers mapped to the same physical closure event do not create independent repeated trials. Let $C$ denote the random set of realized closures. For any declared joint closure law, exact safe-return reliability is
+\begin{equation}
+\Rret(x,\Aset)=
+\Pr\!\left[\exists\text{ path in }G\setminus C\text{ from }x\text{ to }\Ssafe\right].
+\label{eq:return}
+\end{equation}
+The original nominal model treats distinct active closure events as independent Bernoulli variables with probabilities $p_i$. For small active sets, Eq.~\eqref{eq:return} is computed exactly by enumerating closure realizations and testing connectivity.
+
+G1 relaxes the independence assumption. Let $\Omega(\Aset)$ be the finite set of active closure realizations and $q_\omega$ the unknown probability of realization $\omega$. An ambiguity set $\mathcal P(\Aset)$ requires $q_\omega\ge0$, $\sum_\omega q_\omega=1$, marginal probabilities inside declared intervals, and optionally pairwise joint-closure probabilities inside declared intervals. We define the robust lower return value
+\begin{equation}
+\underline{\Rret}(x,\Aset)=
+\min_{q\in\mathcal P(\Aset)}
+\sum_{\omega\in\Omega(\Aset)}
+q_\omega\,
+\mathbf 1\!\left[x\leftrightarrow\Ssafe\text{ under }\omega\right].
+\label{eq:robust-return}
+\end{equation}
+This is a finite linear program in the bounded reference implementation. The active-hazard set remains a sufficient planning state when the ambiguity set itself is determined by the activated hazards. If dependence is governed by an unobserved evolving common cause, closures are revealed online, or event probabilities change with time, an additional belief/event state is required.
+
+\subsection{Topology controls the sign of dependence sensitivity}
+For two active closure events, write $p_1$, $p_2$, and $q=\Pr(C_1=1,C_2=1)$. Let $f_{ab}\in\{0,1\}$ denote whether return remains feasible when closure states are $(a,b)$. Then
+\begin{align}
+\Rret(q)
+&=f_{00}(1-p_1-p_2+q)+f_{10}(p_1-q)\nonumber\\
+&\quad+f_{01}(p_2-q)+f_{11}q,
+\end{align}
+so
+\begin{equation}
+\frac{d\Rret}{dq}=\kappa
+=f_{00}-f_{10}-f_{01}+f_{11}.
+\label{eq:kappa}
+\end{equation}
+Thus positive dependence is not intrinsically harmful. Two redundant parallel return corridors have $(f_{00},f_{10},f_{01},f_{11})=(1,1,1,0)$ and $\kappa=-1$, whereas two serial cells that must both remain open have $(1,0,0,0)$ and $\kappa=+1$.
+
+\subsection{Finite-data ambiguity}
+When matched closure observations are available, we form simultaneous Clopper--Pearson intervals for each retained marginal and optional pairwise Bernoulli moment, using a Bonferroni correction for a declared family confidence $1-\alpha$. On the simultaneous-coverage event the true joint law is feasible in $\mathcal P(\Aset)$, hence
+\begin{equation}
+\underline{\Rret}(x,\Aset)
+\le \Rret^{\star}(x,\Aset)
+\le \overline{\Rret}(x,\Aset).
+\end{equation}
+This is a finite-sample certificate inside the declared stationary closure model, not a physical-world safety guarantee. It is conceptually related to data-driven distributionally robust planning \cite{hakobyan2020wasserstein,lathrop2022wasserstein}, but here the uncertain law is over action-triggered future return-topology events.
+\subsection{Why geometric state alone is insufficient}
+A state-only marginal model maps position $x$ and a fixed marginal hazard field to a single return estimate $\widetilde R(x)$. It therefore cannot assign distinct values to two histories that end at the same $x$.
+
+\textbf{Proposition 1 (history information gap).}
+There exists a grid, safe set, trigger hazard, and histories $H^a,H^b$ with the same endpoint $x$ such that
+\begin{equation}
+\Rret(x,\Aset(H^a))\neq\Rret(x,\Aset(H^b)),
+\end{equation}
+while any deterministic state-only marginal model returns the same $\widetilde R(x)$ for both histories.
+
+\emph{Proof.} Let one history traverse a trigger that activates closure of the unique bridge to the safe set with probability $p>0$, and let the other history reach the same endpoint without traversing that trigger. Then the triggered history has return reliability $1-p$ and the non-triggered history has reliability $1$. Since both end at the same $x$, a state-only function of $x$ and fixed marginals must return one common value. \hfill$\square$
+
+\section{Planning Methods}
+\subsection{Exact history-aware A*}
+Search is performed over augmented states $(x,\Aset)$. For transition $z\rightarrow z'$, the soft-history objective uses
+\begin{equation}
+c(z,z')=1+\lambda\left(1-\Rret(z')\right),
+\label{eq:cost}
+\end{equation}
+with nonnegative recoverability weight $\lambda$. The online return-oracle calls used to select the route are included in measured planning latency; post-hoc diagnostics are excluded.
+
+\subsection{Dependence-robust history-aware A*}
+The robust planner uses the same augmented transition semantics but replaces the nominal return value by Eq.~\eqref{eq:robust-return}:
+\begin{equation}
+c_{\rm rob}(z,z')=
+1+\lambda\left(1-\underline{\Rret}(z')\right).
+\end{equation}
+The Python reference planner solves the finite ambiguity LP exactly for bounded hazard sets. The ROS~2/Nav2 implementation includes an exact two-hazard pairwise-dependence oracle using Fr\'echet bounds and Eq.~\eqref{eq:kappa}; it is deliberately bounded rather than presented as a scalable general correlated-hazard solver.
+\subsection{State-only probability-aware baseline}
+The state-only baseline receives the same closure cells and marginal probabilities $p_i$ but drops trigger history. It plans using return-path reliability under this fixed marginal field. Thus it is not an uninformed shortest-path baseline: it knows where future closures may occur and with what marginal probability, but it cannot know whether a particular path actually activates them.
+
+\subsection{Hard safe-return baseline}
+A strong constraint baseline accepts a successor only when
+\begin{equation}
+\Rret(z')\geq\tau,
+\end{equation}
+for a threshold $\tau$. This abstracts safe-return and contingency methods that enforce backup feasibility rather than optimize a soft penalty.
+
+\subsection{Exact closure-event quotient}
+Raw augmented search distinguishes trigger identities even when multiple triggers activate the same future closure event. Under the declared independent-closure semantics, hazards are quotient-equivalent when they induce the same closure cell with the same probability. Search can therefore replace the activated-trigger subset by activated closure-event classes without changing any future closure distribution or return query. This quotient is exact for the declared semantics; distinct closure cells are never merged merely because they share a probability or happen to have the same return value in one map.
+\subsection{Critical-cut approximation}
+Exact enumeration scales exponentially in the number of active hazards. We therefore evaluate a structural approximation that removes each active hazard cell individually and identifies those whose single removal disconnects the robot from $\Ssafe$. Multiplying the survival probabilities of these individually critical cells gives
+\begin{equation}
+R_{\mathrm{cut}}=\prod_{i\in K}(1-p_i).
+\end{equation}
+Because multi-cell cutsets may disconnect the graph even when no individual cell is critical, $R_{\mathrm{cut}}$ is an upper bound in general. We treat this approximation as scalability infrastructure, not as a novel graph-theoretic contribution.
+
+\section{Experimental Design}
+All stochastic comparisons use common random numbers: a seed generates one latent draw for every declared closure event, and a planner realizes only the events it activated. This preserves paired event-index outcomes even when planners activate different subsets. Irreversible failure is operationalized as post-closure inability to reach the safe set in the resulting grid. Failed trials remain in binary denominators; undefined continuous metrics are counted explicitly rather than silently removed.
+
+We evaluate twelve complementary questions.
+\begin{enumerate}
+  \item \emph{Information gap:} can identical geometric endpoints have different exact return reliability solely because of history?
+  \item \emph{Analytic route switching:} does the planner follow a predicted length--fragility boundary rather than a post-hoc tuned pattern?
+  \item \emph{Stochastic execution:} does history conditioning change irreversible-failure outcomes under sampled future closures?
+  \item \emph{State-only falsification:} does a probability-aware planner with the same marginals reproduce the history-aware behavior?
+  \item \emph{Parameter/horizon transfer:} does the result survive frozen heterogeneous probabilities and unseen module counts?
+  \item \emph{Geometric transfer:} does the state-only/history distinction survive three predeclared hand-built topologies outside the repeated-module geometry?
+  \item \emph{Objective sensitivity:} how does the soft history objective compare with hard safe-return constraints across a predeclared parameter grid?
+  \item \emph{Approximation/scaling boundary:} what does the critical-cut approximation save, and where does it become optimistic?
+  \item \emph{Dependence shift:} with fixed marginals, how do independent, common-cause, and anti-correlated closures change the risk of the same activated route?
+  \item \emph{Finite-data ambiguity:} can pairwise observations reduce marginal-only conservatism without reverting to an independence assumption?
+  \item \emph{Controlled Nav2/Gazebo execution:} does dependence robustness change the executed route, trigger exposure, and realized return feasibility when physical blockers are injected only after observed trigger crossings?
+  \item \emph{Exact history compression:} how much complete reachable trigger-history state can be removed by quotienting redundant event identities, and how much of that reduction is visible to early-goal A*?
+\end{enumerate}
+
+The development sweeps use homogeneous closure probabilities. Before inspecting outcomes, a separate repeated-module evaluation family was frozen with heterogeneous per-trigger probabilities and unseen module counts: six modules with probabilities $(.15,.25,.35,.55,.75,.85)$, seven modules with $(.80,.20,.70,.30,.60,.40,.90)$, and eight modules with $(.10,.90,.20,.80,.35,.65,.45,.75)$. Each scenario uses 500 paired execution seeds. This tests probability-pattern and horizon transfer within the same procedural topology family.
+
+A second held-out family was frozen with three different hand-built grid topologies: a fork, an L-shaped room, and a two-trigger chamber. Starts, goals, safe sets, trigger transitions, closure cells, and probabilities were fixed before the 500-seed outcomes were inspected. After those worlds were frozen, a separate objective-sensitivity protocol was committed before its outcomes were inspected: soft weights $\lambda\in\{0,1,2,4,8,16\}$ and hard thresholds $\tau\in\{.50,.70,.80,.90,.95,.99\}$, again with 500 common-random-number seeds per configuration. Planning infeasibility is reported separately from post-closure irreversible failure.
+
+
+For dependence ambiguity, the frozen synthetic route-choice construction uses two return corridors with marginal closure probability 0.5 under independent, common-cause, and exactly anti-correlated joint laws. A held-out random-grid survey evaluates the interaction coefficient in Eq.~\eqref{eq:kappa} for every admissible two-hazard pair on 40 connected $6\times5$ grids. The finite-data experiment uses matched closure samples with training sizes $N\in\{20,50,100,500\}$ and compares plug-in independence, marginal-only robust ambiguity, and marginal-plus-pairwise robust ambiguity over 20 repetitions per condition.
+
+The execution study uses a preregistered canonical two-corridor Gazebo world whose committed map and blocker footprints satisfy $(f_{00},f_{10},f_{01},f_{11})=(1,1,1,0)$. Three planners---shortest, independence-history, and dependence-robust history---share the same ROS~2/Nav2 plugin and differ only in return reasoning. Each dependence condition uses 10 paired repetitions. The final V4 protocol uses resettable simulator odometry localization after an earlier AMCL-based V3.1 protocol failed its preregistered paired-valid gate because of multi-metre localization jumps; those failed artifacts are retained. The global planning costmap is static-map-only for comparability, while the local controller costmap remains sensor-driven and physical blockers are injected only after observed executed trigger gates. Primary execution quantities are initial route, trigger exposure, realized recovery feasibility, navigation completion, and navigation time.
+\section{Results}
+\subsection{Same state, different history}
+The counterfactual benchmark sweeps $p\in\{0.1,0.3,0.5,0.7,0.9\}$. The safe history has exact return reliability $1$, while the trigger-taking history has reliability $1-p$. A state-only marginal model assigns $1-p$ to both because it cannot condition on whether the trigger was traversed. Across the five cases, the mean history separation is $0.5$ and the maximum is $0.9$; the triggered-history invariant is matched with zero numerical error.
+
+\subsection{Analytic phase boundary}
+In a controlled world with a direct path of length $4$ and a trigger-avoiding detour of length $4+2d$, exactly one direct transition incurs fragility $\lambda p$. The predicted route switch is therefore
+\begin{equation}
+\lambda p>2d.
+\end{equation}
+Across 75 combinations of detour depth, closure probability, and weight, the exact history-aware planner matches the analytic route choice in all 75 cases. The shortest-path baseline never detours.
+
+\subsection{Dependence shift and topology interaction}
+In the frozen two-corridor dependence construction, the independence-history shortcut has empirical return-failure rates 0.2473 under independent closures, 0.5074 under common-cause closures, and 0 under exact anti-correlation across 10,000 retained trials per condition. The marginal-dependence-robust planner selects the trigger-free detour and has zero observed return failures in all three conditions. Anti-correlation is therefore a mandatory no-benefit regime: the shortcut is already safe while the robust route still pays extra distance.
+
+Equation~\eqref{eq:kappa} is not limited to the hand construction. Across 40 held-out connected random $6\times5$ grids, 7,881 admissible hazard pairs contain 254 negative-interaction pairs, 252 positive-interaction pairs, and 7,375 zero-interaction pairs. Thirty-seven maps contain at least one negative interaction, 25 contain at least one positive interaction, and 23 contain both signs. These counts are not prevalence estimates; they show that both directions of dependence sensitivity occur beyond the serial/parallel examples.
+
+\subsection{Finite-data dependence ambiguity}
+The finite-data experiment exposes the value of joint information. Under common-cause truth, the plug-in independence planner selects the risky shortcut in 70\%, 70\%, 95\%, and 100\% of repetitions for $N=20,50,100,500$, respectively, even as its marginal estimates become more accurate. Both marginal-robust and pairwise-robust planners retain the detour in all common-cause repetitions. Under exact anti-correlation, marginal-only robustness always detours, while the pairwise-robust planner selects the truly safe shortcut in all 20 repetitions at every training size. Under independent truth, pairwise robustness gradually recovers the shortcut as uncertainty shrinks, reaching 85\% at $N=500$. Thus pairwise information can reduce conservatism without assuming a favorable dependence law.
+
+\subsection{Controlled Nav2/Gazebo dependence execution}
+Table~\ref{tab:gazebo-g1} reports the preregistered V4 study. All 90 attempted trials are valid, with 10/10 paired-valid History--Robust repetitions in every dependence slice. The mandatory initial-plan audit is invariant: shortest and independence-history use the 5.40~m direct route and cross both trigger gates, while the robust planner uses an 11.88~m trigger-free detour.
+
+\begin{table}[t]
+\centering
+\caption{G1 V4 controlled Gazebo execution, 10 paired repetitions per dependence condition. Return infeasible denotes realized post-execution recovery infeasibility. $\Delta t$ is Robust minus History mean navigation time.}
+\label{tab:gazebo-g1}
+\begin{tabular}{lrrrrr}
+\toprule
+Truth & H both & R both & H infeas. & R infeas. & $\Delta t$ (s)\\
+\midrule
+Independent & 10/10 & 0/10 & 1/10 & 0/10 & +37.42\\
+Common cause & 10/10 & 0/10 & 7/10 & 0/10 & +44.33\\
+Anti-correlated & 10/10 & 0/10 & 0/10 & 0/10 & +34.66\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For both-trigger exposure, the paired risk difference is $-1.0$ in every slice, with bootstrap 95\% interval $[-1,-1]$ and exact McNemar $p=0.001953125$. Under common-cause truth, return infeasibility falls from 7/10 to 0/10 (paired risk difference $-0.70$, bootstrap 95\% interval $[-1.00,-0.40]$, exact McNemar $p=0.015625$). The anti-correlated condition correctly shows no return-feasibility benefit. The robust detour is costly: navigation time increases by 35--44~s, and common-cause navigation completion is 7/10 for Robust versus 10/10 for History. These outcomes support a safety--efficiency tradeoff, not planner dominance.
+\subsection{Stochastic execution and state-only baseline}
+Table~\ref{tab:execution} reports 1000 paired execution seeds at each closure probability for a three-module series family. The shortest and state-only probability-aware planners select the same trigger-taking path and consequently have identical binary outcomes. The exact-history, critical-cut, and hard $\tau=0.9$ planners avoid all triggers for the high recoverability weight used in this controlled experiment.
+
+\begin{table}[t]
+\centering
+\caption{Controlled stochastic execution, 1000 paired seeds per $p$. ``Fail'' is post-closure return infeasibility.}
+\label{tab:execution}
+\begin{tabular}{lccc}
+\toprule
+Planner & $p=0.2$ & $p=0.5$ & $p=0.8$\\
+\midrule
+Shortest & 0.512 & 0.881 & 0.992\\
+State-only marginal & 0.512 & 0.881 & 0.992\\
+History exact & 0 & 0 & 0\\
+History cut & 0 & 0 & 0\\
+Hard return $\tau=.9$ & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the history-exact comparison against shortest, paired risk differences are $-0.512$, $-0.881$, and $-0.992$. Exact McNemar tests are extremely small because all discordant outcomes favor history-aware planning in this controlled family. In contrast, the state-only marginal baseline has zero discordant pairs and McNemar $p=1$ at every probability. This null comparison is central: marginal probability awareness alone does not explain the history-aware route choice.
+
+\subsection{Frozen heterogeneous-probability evaluation}
+Table~\ref{tab:heldout} reports the frozen heterogeneous scenarios. The state-only marginal planner remains identical to shortest in every scenario: the two planners activate every trigger and share every binary failure outcome. Exact-history and history-cut planning activate no hazards in all three scenarios. Their paired risk differences versus shortest are $-0.992$, $-0.998$, and $-1.000$ for the 6-, 7-, and 8-module scenarios, respectively; the corresponding 95\% paired-bootstrap intervals are $[-0.998,-0.984]$, $[-1.000,-0.994]$, and $[-1.000,-1.000]$. There are no proposed-only failures.
+
+\begin{table}[t]
+\centering
+\caption{Frozen heterogeneous-probability evaluation, 500 paired seeds per scenario. Entries are irreversible-failure rates.}
+\label{tab:heldout}
+\begin{tabular}{lccc}
+\toprule
+Planner & 6 modules & 7 modules & 8 modules\\
+\midrule
+Shortest & 0.992 & 0.998 & 1.000\\
+State-only marginal & 0.992 & 0.998 & 1.000\\
+History exact & 0 & 0 & 0\\
+History cut & 0 & 0 & 0\\
+Hard return $\tau=.9$ & 0 & 0 & 0.116\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The eight-module case distinguishes the soft history-aware objective from the fixed hard threshold. The hard-return planner accepts one low-probability commitment, uses a path of length 46 rather than 48, and fails on 58 of 500 trials (0.116); exact-history planning activates no closure and has no failure. This is not a dominance claim over safe-return constraints: changing $\tau$ changes the hard baseline's policy.
+
+\subsection{Frozen geometric held-out topologies}
+A separate retained evaluation uses the three predeclared hand-built worlds. Table~\ref{tab:geometric} reports 500 paired seeds per topology. The state-only marginal planner is again exactly paired with shortest: zero discordant outcomes and zero risk difference in all three worlds. Exact-history planning activates no hazards and has zero post-closure irreversible failures.
+
+\begin{table}[t]
+\centering
+\caption{Frozen geometric held-out evaluation, 500 paired seeds per topology. Parentheses give path length.}
+\label{tab:geometric}
+\begin{tabular}{lccc}
+\toprule
+Planner & Fork & L-room & Chamber\\
+\midrule
+Shortest & .810 (6) & .756 (8) & .890 (7)\\
+State-only marginal & .810 (6) & .756 (8) & .890 (7)\\
+History exact & 0 (8) & 0 (8) & 0 (9)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The paired risk differences for history-exact versus shortest are $-0.810$, $-0.756$, and $-0.890$, with 95\% paired-bootstrap intervals $[-0.844,-0.776]$, $[-0.794,-0.718]$, and $[-0.916,-0.862]$. The corresponding exact McNemar $p$-values are below $3.3\times10^{-114}$. The fork and chamber require two additional steps to avoid their activated closures; the L-room reaches a trigger-free route at equal geometric length. These worlds broaden the mechanism evidence beyond the repeated-series topology, but they remain three deliberately constructed grid maps rather than evidence for arbitrary-map or real-world transfer.
+
+\subsection{Soft versus hard objective sensitivity}
+The predeclared parameter sweep provides an important negative scope result. In the fork, soft $\lambda=0$ and $1$ select the risky length-6 route with failure rate 0.810, while $\lambda\ge2$ selects the length-8 zero-hazard route with zero failure. In the L-room and chamber, $\lambda=0$ retains the risky route, while every tested $\lambda\ge1$ selects a zero-hazard route. By contrast, every frozen hard threshold $\tau\in\{.50,.70,.80,.90,.95,.99\}$ selects a zero-hazard, zero-failure route in all three worlds. All tested configurations are planner-feasible.
+
+This result prevents an objective-level overclaim. The geometric held-out experiments support the value of representing activated hazard history; they do not show that the soft cumulative penalty dominates a hard safe-return constraint. On these worlds the hard baseline is at least as effective and has lower retained single-run planning latency. The two objectives answer different operating questions, and neither is universally preferred by the present evidence.
+
+\subsection{Approximation and scaling}
+On a series-critical family, the critical-cut estimate is exact by construction. In the retained evidence-producing CI artifact, the 12-hazard oracle call takes 49.54~ms for exact enumeration and 0.262~ms for the critical-cut estimate, a ratio of approximately 188.8$\times$. These are representative wall-clock values from one retained CI run rather than a statistically characterized performance distribution, and the zero cut error applies only to this controlled series-critical family.
+
+Search-level timing after excluding post-hoc diagnostic profiling is shown in Table~\ref{tab:scaling}. At six repeated commitment modules in the same retained CI run, shortest augmented search takes 0.178~ms, history-cut search 5.54~ms, and exact-history search 12.50~ms. The measurement includes online return queries that affect route choice but should be interpreted as an instrumentation sanity check and relative computational indication, not a hardware-independent runtime guarantee.
+
+\begin{table}[t]
+\centering
+\caption{Augmented-state search at six modules in the retained CI run.}
+\label{tab:scaling}
+\begin{tabular}{lrrr}
+\toprule
+Planner & Nodes & Path length & Planning ms\\
+\midrule
+Shortest augmented & 25 & 24 & 0.178\\
+History cut & 72 & 36 & 5.54\\
+History exact & 72 & 36 & 12.50\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact history-state compression}
+The closure-event quotient is exact on the duplicated-trigger family: raw and compressed search preserve path, objective value, and return probability. Complete reachable-state enumeration reveals a much larger representation effect than the early-goal A* benchmark. At six duplicated-trigger modules the raw augmented graph has 33,354 reachable position-history states versus 126 quotient states (264.7$\times$). At seven modules the ratio is 116,460 versus 164 (710.1$\times$), and at eight modules it is 398,583 versus 207 (1,925.5$\times$, 99.948\% reduction). On the retained workflow runner, the eight-module enumeration takes 5598~ms raw versus 1.61~ms compressed, with peak BFS frontiers 30,045 versus 14. These wall-clock values are descriptive and machine-dependent.
+
+The complete-state result must be read together with the frozen early-goal A* negative result: at eight modules, goal-directed search realizes only a modest node/time reduction because it terminates long before visiting most reachable histories. Exact representation compression therefore does not imply a universal online speedup.
+\subsection{Joint-cut adversarial case}
+The critical-cut approximation is exact on the series family because each relevant closure cell is individually critical. We therefore construct a different topology with two parallel return corridors. Neither closure cell alone disconnects the safe set, but closing both does. The lattice has two equal-length goal routes (length 6), so route choice isolates the recoverability estimate rather than a distance tradeoff.
+
+Across all nine combinations $p\in\{0.2,0.5,0.8\}$ and $\lambda\in\{2,4,8\}$, exact history-aware planning selects the route that activates no hazards and retains exact return reliability 1. The cut planner selects an equal-length route that activates both hazards in all nine cases. Because neither cell is individually critical, it reports $R_{\mathrm{cut}}=1$. Exact post-hoc evaluation of that same route is instead $1-p^2$: 0.96, 0.75, and 0.36 for the three probabilities. Thus the artifact contains nine of nine optimistic cut estimates and a route-history disagreement rate of 1.0. This is an explicit counterexample to using individually-critical cuts as a general return-reliability surrogate.
+
+\section{Discussion}
+The evidence separates three distinct information questions. First, executed transition history determines which future topology hazards are active. Second, even with that history retained, marginal closure probabilities need not determine safe-return risk because the joint closure law matters. Third, trigger identities can themselves be redundant when several triggers induce the same future closure event. The same-state counterfactual result, the dependence experiments, and the exact quotient address these three questions separately rather than treating all memory or uncertainty as one effect.
+
+The state-only null result remains more informative than comparison only against shortest path. Both planners know the same closure locations and marginal probabilities; their divergence arises because one conditions on the executed trigger set and the other does not. This distinction survives heterogeneous repeated-module scenarios and separately frozen hand-built topologies. A richer Markov model that retains the active hazard process could represent the same information, so the result is a representation ablation rather than superiority over general MDP/POMDP planning.
+
+The dependence experiments add a second boundary. Positive dependence is not intrinsically harmful: Eq.~\eqref{eq:kappa} shows that its effect is determined by return topology. Common-cause dependence hurts redundant parallel returns, while the serial example has the opposite sign. The held-out random-grid survey contains both signs, and the anti-correlated execution condition yields no return-feasibility benefit from robust avoidance. The common-cause V4 result therefore supports a topology-specific dependence claim, not a generic statement that correlation increases risk.
+
+The finite-data study separates robustness from conservatism. Marginal-only ambiguity protects against unknown dependence but can reject a genuinely safe anti-correlated shortcut. Pairwise observations shrink the ambiguity set and recover that route while retaining the common-cause detour. This is the intended use of the ambiguity model: represent what is not known, then reduce conservatism as defensible joint information becomes available. The confidence construction itself is not novel distributionally robust optimization; its role here is to couple finite-data joint uncertainty to executed-history return topology.
+
+The controlled Gazebo study validates the route/exposure mechanism through the Nav2 stack but exposes its cost. Dependence-robust planning avoids both trigger gates and preserves return feasibility in all retained common-cause repetitions, while the independence-history route loses return feasibility in seven of ten. Yet the robust detour adds 35--44~s of navigation time and completes only seven of ten common-cause missions versus ten of ten for History. Preserving a way home and maximizing outward-task completion are therefore distinct objectives. The anti-correlated condition further shows that conservatism can buy no safety benefit.
+
+The soft-versus-hard sweep provides a complementary negative result. Hard safe-return thresholds match the zero-hazard behavior on the frozen geometric worlds, so the strongest conclusion concerns the state representation and dependence model rather than universal superiority of a cumulative soft penalty. Likewise, the critical-cut approximation is exact on series-critical families but optimistic on joint cutsets.
+
+Finally, the complete-state G5 experiment clarifies when exact representation compression matters. The quotient removes more than three orders of magnitude of reachable trigger-history states at eight modules, but early-goal A* sees only modest savings because it terminates before visiting most of that state space. Exact quotienting is therefore a structural reduction whose realized online value depends on the search workload.
+
+The closest history-dependent risk work already establishes that robot risk may require history-sensitive state \cite{xiao2020risk}, while distributionally robust planning already studies uncertain probability laws \cite{hakobyan2020wasserstein,lathrop2022wasserstein}. Our evidence does not supersede those results. It isolates their intersection with executed-history activation of future return topology.
+\section{Threats to Validity}
+The homogeneous and heterogeneous series families contain critical return bridges and were designed to expose the history mechanism. The three geometric held-out worlds reduce dependence on that repeated topology but remain deliberately constructed. The random-grid dependence survey is broader, yet its interaction counts are not estimates of real-world prevalence. The canonical Gazebo world is likewise designed to instantiate the frozen two-return-corridor mechanism rather than represent a natural operating environment.
+
+The state-only baseline is intentionally given the same marginal closure probabilities but an incorrect conditional representation. Its failure demonstrates information loss under that choice, not weakness of every possible Markov representation. A sufficiently rich Markov state could include the activated-hazard set, which is exactly our augmented state.
+
+Parameter selection remains a concern for weighted objectives. The original soft-planner study includes a predeclared $\lambda\in\{0,1,2,4,8,16\}$ sweep and hard thresholds from 0.50 to 0.99. The G1 canonical dependence route uses $\lambda=12$, frozen before comparative execution outcomes from the analytic route-cost construction. These sweeps and preregistration reduce, but do not eliminate, tuning concerns.
+
+The ambiguity experiments introduce statistical-model threats. The finite-data certificate assumes matched Bernoulli observations from the same stationary conditional closure process used at planning time. Distribution shift, noisy closure labels, selection bias, changing common causes, or policy-dependent sampling can invalidate the confidence set. The two-hazard ROS oracle is exact only for the bounded pairwise setting implemented; it is not evidence of scalable high-dimensional dependence handling.
+
+The V4 execution study deliberately controls localization. An earlier AMCL-based V3.1 protocol retained the correct planner-route audit but failed its preregistered paired-valid threshold because of multi-metre localization jumps. V4 replaces AMCL with resettable simulator odometry while leaving the local sensor costmap active. This removes a nuisance variable from the causal path but also means the execution result does not test localization robustness. Paired binary effects and exact McNemar tests are used because latent outcomes are shared across planners; with ten repetitions per slice, uncertainty remains substantial for rare return-infeasibility outcomes.
+\section{Limitations}
+The study uses discrete return connectivity, known trigger semantics, bounded hazard sets, and declared closure-event support. The robust ambiguity formulation does not solve high-dimensional correlated planning in general, and the ROS~2 implementation intentionally provides an exact two-hazard pairwise oracle rather than a scalable arbitrary-joint solver. If dependence evolves through an unobserved common cause, closure realizations are revealed online, or event probabilities change with time, the active-hazard set alone is insufficient and a richer belief/event state is required.
+
+The finite-data ambiguity intervals certify the declared stationary closure model under matched observations; they do not calibrate model probabilities to physical-world recovery success. The separate noisy-activation and online-learning studies show that observation-model misspecification and policy-dependent exposure can create false-safe decisions or learning lockout, but those results are not integrated into the V4 planner.
+
+The V4 Nav2/Gazebo experiment is controlled execution evidence, not a deployment-safety result. The global planner uses a frozen static-map cost surface for paired comparability, the local costmap remains sensor-driven, and physical blockers are injected only after observed executed trigger gates. Localization is resettable simulator odometry. The retained V3.1 AMCL failure is an explicit boundary. We make no physical-robot, AMCL-robustness, certification, collision-avoidance, kinodynamic-safety, or formal runtime-guarantee claim.
+
+The exact G5 quotient is valid only when trigger identities are redundant under the declared future closure-event semantics. Distinct closure events cannot be merged merely because they share a probability or happen to produce equal return values in one map. The 1,925$\times$ complete-state reduction is measured on a duplicate-trigger family; the early-goal A* negative result shows that online savings can be far smaller.
+
+Finally, literature search cannot prove novelty. Safe return, contingency planning, history-dependent risk, endogenous uncertainty, distributionally robust motion planning, and correlated-obstacle reasoning all have substantial prior art \cite{guo2023safereturn,xiao2020risk,doan2022endogenous,hakobyan2020wasserstein,lathrop2022wasserstein,zhou2025correlated}. The defensible contribution is the combination of executed-history activation, return-connectivity, and joint closure ambiguity, together with controlled evidence for the resulting information and decision boundaries.
+\section{Reproducibility}
+The repository retains raw machine-readable trials, deterministic summaries, and versioned protocols rather than rewriting failed studies. Focused continuous integration runs regression tests before bounded G1--G5 experiments and uploads artifacts under the exact commit SHA. Stochastic comparisons use fixed paired seeds and event-index common random numbers.
+
+The heterogeneous, geometric held-out, soft-versus-hard, topology-interaction, finite-data dependence, and versioned Gazebo protocols were frozen before their retained outcomes were interpreted. Invalid Gazebo predecessors remain available: V3.1 failed its paired-valid execution gate under AMCL, while V4 passed the localization-controlled smoke and all three 10-repetition dependence slices. Separate evidence manifests record V4 artifact IDs/digests, G1 finite-data results, G3 side-information stress, G4 causal-stress boundaries, and G5 complete-state compression.
+
+Planning-time instrumentation excludes post-hoc diagnostic profiling while retaining oracle work used online for route selection. The publication-facing numbers in this manuscript are intended to be reconciled against the machine-readable paper evidence manifest before release; a tagged clean-CI commit is required for the final submission freeze.
+\section{Conclusion}
+Action-triggered topology makes both history and dependence part of the safe-return problem. The same geometric cell can encode different future return options because different hazards have been activated, and even a correct activated-hazard set does not determine return risk from marginals alone when closures are dependent. The finite ambiguity formulation, two-hazard connectivity interaction, and finite-data experiments make these two information gaps explicit.
+
+In controlled Nav2/Gazebo execution, dependence-robust history planning consistently avoids the two-trigger route and eliminates common-cause return infeasibility in the retained canonical topology, but it also incurs substantial navigation-time and mission-completion costs and provides no return-feasibility benefit under anti-correlation. Exact closure-event quotienting further shows that trigger identity can create large redundant augmented state even when goal-directed search does not realize the full savings.
+
+The evidence therefore supports a narrow mechanism-level conclusion: safe-return planning should retain the history that changes future topology and should represent uncertainty about the joint closure process when that dependence is not known, while exposing the assumptions and costs required to do so. Broader claims about localization robustness, physical deployment, or universal planner superiority require separate evidence.
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

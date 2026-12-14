@@ -1,0 +1,121 @@
+{
+  "contribution": "C02",
+  "source": "actual GitHub Actions job log; archive roundtrip verified by producing job, not independently rehashed here",
+  "run_id": 48428861308,
+  "job_id": 148749703177,
+  "pr_head": "43c1c23ea12048b4f150b10c76115ec2badb355f",
+  "checkout_sha": "f597e9fea6457c1df1d1c711c968be362ea00caf",
+  "archive": {
+    "bytes": 1272,
+    "chunks": 1,
+    "files": 1,
+    "label": "c02-real-intervals",
+    "sha256": "fecfbbe1d0b58768e69733f180a87d807e42b3e795bdb9722d20a4003024d9ae"
+  },
+  "archive_base64_chunks": [
+    "UEsDBBQAAAAIAAAAIQAM1m4LSgQAAKkKAAAmAAAAcmVzdWx0cy9jMDJfcmVhbF9pbnRlcnZhbHMvcmVwb3J0Lmpzb27NVk1v3DYQvftXEHv2avkhfqWnxkCBAkF6aA8NgkCgJGqXjSRuRcr2Jsh/71DalWWnbgIDRXtZW+LjcObN4xt9vkJoU5p9EQ6GcrF5hTZ1k5uy1JTVDSlL0jS5YFSY0pRKCEmUavKyItJKYwm1hgiNudU1gHKJK6421ylmZVpXDiY63xdDF2zRQWycUc5zwigjmueYas1mcOurjwXs2Ped7WNxC//WJtoa9jSmDXZG+T4OrhynmC6tbW4wnY8DtAk2pndvfn7jq9e2rw7zkr11NTzZompNCAkxWNMWg638UNu6qExfT6cV9yd4G1w9wrLrox0gj8LCzzjVcQ53D0n0wVXhmTQbF9cVY66oxlhKqigniqgJtB/82NdFHMZ4WHEvsGg007QiRsOvNlVdcisUNppgZRspclkapXNWy1zmjFca143horHGMNVs/ia4H4fKpuCHGI/h1W53d3eXuWOZjb3blr7vs9ruDrFrd8fB/2GrGHbQDijt09y9MlHZmeHjLpG828fi6IMNxXEsW1ft6lNvusQGXpayeB/nTFrXuTiFScS/h1fw8uZCOPr9HQK2rlHvIzKoskN0jbM1+u0n5AcUbB/gT+VvzeAMdBCtRJVNB0C0X3oLyD/H1GJ05+IBRdsd/WDa9oRqe7Q9dD8iX4bUzymVH+DAFNYOZm/RfjSDgW7bJeRba0AHEfVjZwdXoeg6eDTdMaDaT8nOqZ5QOAE3g+/dJ8h6UnHINhDkw1R9Z+PB16nyz3NgnPHl4ckdCXafpL9anhQPOU7ywtcPb6E8B2mBNi81zEJbQQZTuzGcFUjyXEmlmZBScKrUChehLogyTgcLrc8rXy6QScy+b0//Rl6YScIkIyBqcAOV0+9I7GqVHtCpX0gn4eTbiVMiMAW+NKQG7sboc4XkOeEYcwY3EnO44/n/hWFCEsPwkzMwIUr5Cxh+qWKpVN/OnGkpCcGES1CnEOpZhhXnWhEQsFYMP2ref0twzqiUmArIjhOixXcTfHVOcXM0cGK/fzAJGFK+cvPEAdcGlwZzQ50H3wGjqSZfc2Bq92A5/dmpZsdHk+M/2NXFzzoTqwNMujlU8Wg8pOOTQ4G81QK/d93YFaYMxcGa2g5F9AWYewpchJmRnELZGka5yhmGK3zZa2uw6n/eSijcFpxLoUCbMB3PWydI9C3Qnqb1DCYPPB1OYerM4EsPAWEktOHSvs3g44Wxecq8P9MNlptzIQhnMIClVnRp0RZniim4t0JgMCGJBZlWPlw/CfAEtdzur0LTef/i/5exNH1VLWNynozzWC5ggsKUmxA3N9vX77Zvb7a//rjNswvs2IJ8od2AWw2S1T1cKkZIs+ViEEH1upp0C1bIRdCw5REsiXaFS2Eu0KSQpcC5J5PEV986nHEQBlYca37W0yZCO0M7W0a3hN4KnUmAp4GUY4b1OXPCRAYfS5xLKjlJ0RKbV1+u/gJQSwECFAMUAAAACAAAACEADNZuC0oEAACpCgAAJgAAAAAAAAAAAAAAgAEAAAAAcmVzdWx0cy9jMDJfcmVhbF9pbnRlcnZhbHMvcmVwb3J0Lmpzb25QSwUGAAAAAAEAAQBUAAAAjgQAAAAA"
+  ],
+  "reports": [
+    {
+      "bag_sha256": "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58",
+      "calibration_rmse_m": 0.25541323195402993,
+      "clock_alignment_validated": false,
+      "contribution_id": "C02",
+      "dataset": "LILocBench",
+      "evidence_class": "real_recorded_candidate_xy_residual_interval_evaluation",
+      "extrinsics_validated": false,
+      "fit_rmse_m": 0.05829007728251818,
+      "ground_truth_sha256": "606f9392c1a992c9acdb5e680a9108ef7647ba8943d747435c90dfa56feaa38f",
+      "ground_truth_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/gt_poses_public/dynamics_0/gt_poses.txt",
+      "limitations": [
+        "Candidate XY fit, not a certified TF or sensor covariance calibration.",
+        "One sequence with temporally dependent observations; no coverage guarantee.",
+        "Nearest numeric timestamps do not certify synchronized clocks."
+      ],
+      "methods": {
+        "0.5": {
+          "calibration_segment": {
+            "covered": 0,
+            "empirical_coverage": 0,
+            "radius_m": 0.1448789367765288,
+            "test_count": 699
+          },
+          "fit_only": {
+            "covered": 0,
+            "empirical_coverage": 0,
+            "radius_m": 0.03713731764954842,
+            "test_count": 699
+          }
+        },
+        "0.9": {
+          "calibration_segment": {
+            "covered": 151,
+            "empirical_coverage": 0.21602288984263232,
+            "radius_m": 0.44150053474055184,
+            "test_count": 699
+          },
+          "fit_only": {
+            "covered": 0,
+            "empirical_coverage": 0,
+            "radius_m": 0.11713717143829225,
+            "test_count": 699
+          }
+        },
+        "0.95": {
+          "calibration_segment": {
+            "covered": 278,
+            "empirical_coverage": 0.3977110157367668,
+            "radius_m": 0.4855981776983051,
+            "test_count": 699
+          },
+          "fit_only": {
+            "covered": 0,
+            "empirical_coverage": 0,
+            "radius_m": 0.14327702659851196,
+            "test_count": 699
+          }
+        }
+      },
+      "pairing": {
+        "association": "unique monotonically indexed nearest ground truth timestamp",
+        "matched_unique_ground_truth_pairs": 2328,
+        "maximum_abs_header_to_gt_time_s": 0.04270291328430176,
+        "median_abs_header_to_gt_time_s": 0.01250004768371582,
+        "time_tolerance_s": 0.1
+      },
+      "physical_robot_trials": 0,
+      "rotation": [
+        [
+          0.5456615372879826,
+          -0.8380056603177061
+        ],
+        [
+          0.8380056603177064,
+          0.5456615372879822
+        ]
+      ],
+      "sequence": "dynamics_0",
+      "source_license": "CC-BY-NC-SA-4.0",
+      "split_indices": {
+        "calibration": [
+          931,
+          1629
+        ],
+        "fit": [
+          0,
+          931
+        ],
+        "test": [
+          1629,
+          2328
+        ]
+      },
+      "test_rmse_m": 0.535042085095328,
+      "translation_m": [
+        -69.75356528403091,
+        136.00755727515042
+      ]
+    }
+  ],
+  "claim_boundary": "Candidate XY residual intervals on one actual recording, not calibrated covariance or physical control."
+}

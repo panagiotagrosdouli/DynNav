@@ -5,9 +5,13 @@ on:
   pull_request:
     paths:
       - "contributions/01_learned_astar/experiments/eval_real_ros_map.py"
+      - "contributions/01_learned_astar/experiments/astar_learned_heuristic.py"
       - "contributions/01_learned_astar/tests/test_real_ros_map_eval.py"
       - "contributions/01_learned_astar/models/heuristic_net_rich.pt"
       - ".github/workflows/c01-real-ros-map.yml"
+
+permissions:
+  contents: read
 
 jobs:
   real-map:
@@ -38,6 +42,8 @@ jobs:
           root.mkdir(parents=True, exist_ok=True)
           url = "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/map_office.zip"
           data = urllib.request.urlopen(url, timeout=90).read()
+          if hashlib.sha256(data).hexdigest() != "941f96bf90d7d89dddf76fb4864f45212318d39f2b4f1220318786e53f48f6b0":
+              raise ValueError("Official archive differs from frozen provenance")
           archive = root / "map_office.zip"
           archive.write_bytes(data)
           with zipfile.ZipFile(archive) as z:
@@ -57,7 +63,11 @@ jobs:
           if len(maps) != 1:
               raise RuntimeError(f"Expected exactly one valid map YAML in official archive, found {maps}")
           pathlib.Path("/tmp/dynnav-map-path").write_text(maps[0], encoding="utf-8")
-          print(json.dumps({"source": url, "zip_sha256": hashlib.sha256(data).hexdigest(), "map_yaml": maps[0]}, indent=2))
+          provenance = {"source": url, "zip_sha256": hashlib.sha256(data).hexdigest(), "map_yaml": maps[0]}
+          out = pathlib.Path("results/c01_lilocbench_real_map")
+          out.mkdir(parents=True, exist_ok=True)
+          (out / "source.json").write_text(json.dumps(provenance, indent=2) + "\n")
+          print(json.dumps(provenance, indent=2))
           PY
 
       - name: Run real-map geometry and optimal baselines
@@ -79,10 +89,51 @@ jobs:
             --output-dir results/c01_lilocbench_real_map/neural \
             --n-tasks 5 --seed 17 --min-distance 8
 
+      - name: Verify frozen provenance and all real-map trial rows
+        run: |
+          python - <<'PY'
+          import csv, json
+          from pathlib import Path
+          root = Path("results/c01_lilocbench_real_map")
+          for mode, count, methods in [
+              ("baselines", 8, {"astar_manhattan", "dijkstra_h0"}),
+              ("neural", 5, {"astar_manhattan", "dijkstra_h0", "learned_raw", "learned_manhattan_clipped"}),
+          ]:
+              summary = json.loads((root / mode / "summary.json").read_text())
+              assert summary["map_yaml_sha256"] == "6e61ed85520c2e4638684734c738daf63c17de830a535cd8458cee14cd1fb11e"
+              assert summary["map_image_sha256"] == "8a9ff6aa0d954e7743ed7dd1801d9df2a44a4d023cfda8de6ef12daa39cd57bf"
+              assert summary["number_tasks"] == count
+              assert summary["neural_model_loaded"] == (mode == "neural")
+              if mode == "neural":
+                  assert summary["model_sha256"] == "640ec68fcf1a04b3fc3abbc146ff5aaaee58a5a170ec5770c39459cce972b19a"
+              with (root / mode / "trials.csv").open(newline="") as handle:
+                  rows = list(csv.DictReader(handle))
+              assert len(rows) == count * len(methods)
+              assert all(r["path_valid"] == "True" for r in rows)
+              pairs = {}
+              for row in rows:
+                  key = tuple(row[k] for k in ("task_seed", "start_x", "start_y", "goal_x", "goal_y"))
+                  assert row["method"] not in pairs.setdefault(key, {})
+                  pairs[key][row["method"]] = int(row["path_cost_cells"])
+              assert len(pairs) == count
+              for costs in pairs.values():
+                  assert set(costs) == methods
+                  assert costs["astar_manhattan"] == costs["dijkstra_h0"]
+                  if mode == "neural":
+                      assert costs["learned_manhattan_clipped"] == costs["dijkstra_h0"]
+              print(f"C01 {mode}: {len(rows)} verified trial rows")
+          PY
+
       - name: Publish real-map evidence
+        id: upload_c01
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: c01-lilocbench-official-real-map-evaluation
           path: results/c01_lilocbench_real_map/
-          if-no-files-found: warn
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain complete real-map results if artifact mirror fails
+        if: ${{ always() && steps.upload_c01.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label c01-real-map results/c01_lilocbench_real_map

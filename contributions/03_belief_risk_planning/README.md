@@ -1,5 +1,111 @@
 # Belief-Space and Risk-Aware Planning
 
+## Actual ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2 experiment
+
+[Actual MP4, GIF and ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324/artifacts/16776837270). The original belief-space A* executed on a live map: 30 expansions, cost 12.6, 0.552 m odometry displacement and 0.113 m terminal map error. Nav2 returned status 6 / error 105: **strict gate failed**. This uses the shared TurtleBot3 platform, not the dedicated fleet SDF. [Method](../../scripts/live_nav2/README.md) · [Evidence](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).
+
+
+## Recorded Gazebo motion · C03
+
+![C03 Gazebo](robot/rendered.gif)
+
+### What was implemented and measured — Aegis
+
+| Stage | Evidence |
+|---|---|
+| Method | Execute native belief-space A* on a known grid using declared additive covariance, wheel/IMU feedback and independent Gazebo scoring. |
+| Execution and result | 7 waypoints; terminal error 0.0762 m. Earlier wheel-only run failed the 0.25 m gate. |
+| Limitations | Covariance and obstacle risk are modeled; no calibrated real hazard probability. |
+
+**Files:** [execution code](../../scripts/research_missions/run_missions.py) · [measured report](../../robots/nine_run_49313398996.json) · [run 49313398996](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49313398996) · [SDF](robot/model.sdf) · [assets](assets/) · [code](code/) · [docs](docs/) · [experiments](experiments/) · [results](results/) · [tests](tests/).
+
+**Data and reproduction:** [c03_two_site_lidar_risk_2026-12-10.json](../../evidence/c03_two_site_lidar_risk_2026-12-10.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
+Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
+
+Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759591702)
+
+### Executed native research mission in Gazebo — 2026-12-14
+
+![Observed Gazebo mission](robot/native_mission_wheel_imu.svg)
+
+**PASS** — 7/7 waypoints; independent final position error 0.076 m with unchanged 0.250 m gate. Wheel/IMU feedback and revised tracker; prior failure retained.
+
+[Observed evidence](robot/native_mission_wheel_imu.json) · [ROS 2/Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299735764)
+
+
+## Aegis — dedicated C03 research robot
+
+![Aegis robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Plan around uncertain obstacles. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c03/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Aegis trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.554 m, 101 world pose samples, 101 wheel odometry messages and 108 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753839005)
+
+![Native planned route and observed Gazebo trajectory](robot/native_mission_observed.svg)
+
+**Native mission: FAIL.** Wheel-odometry waypoints 7/7; independent final error 0.283 m (0.250 m acceptance threshold). [Observed evidence](robot/native_mission_observed.json).
+
+
+
+## 2026-12-14 — Shared-cell minimax regret and C02-compatible gate
+
+[Exact shared-cell regret](docs/SHARED_CELL_REGRET_2026-12-14.md) derives a finite-library decision theorem for simple grid routes sharing static scores in a full [0,1] box. 900 pair/alpha comparisons (72,900 ternary assignments) and three additional controls executed in connected JS; geometry-only replay on 12 archived query groups and four illustrative parameters tightens the optimal regret bound in 21/48 conditions and improves actual model regret over the independent-box choice in 10/48. No improvement at alpha=.90 or .95 in this stress test. No new raw replay, calibration, physical safety or ROS evidence.
+
+[Fractional CVaR and interval minimax regret](docs/INTERVAL_CVAR_REGRET_2026-12-14.md) is a separate optional Python decision module with a C02-compatible uncertainty packet; 11 local software tests retained. Candidate selection and HOLD are not actuation commands. [Conditional missingness](docs/CONDITIONAL_MISSINGNESS_2026-12-14.md) quantifies sensitivity to unobserved visits. All analyses retain their assumptions and negative outcomes.
+
+
+## 2026-12-14 — General CVaR raw-source replay
+
+[Replay of complete pinned LiDAR mirror files](docs/GENERAL_CVAR_LIDAR_REPLAY_2026-12-14.md) reconstructs both historical maps and reruns the generalized planner on all 80 attempted baseline queries plus 48 exploratory parameter cases. Same sites and queries, point intervals, no independent safety calibration or ROS execution.
+
+## 2026-12-14 — General robust spatial CVaR
+
+[General planner and proof scope](docs/GENERAL_ROBUST_CVAR_2026-12-14.md): arbitrary nonnegative lambda and alpha in [0,1), cell-score uncertainty boxes, bounded simple-path optimality intervals with cyclic-walk and compute-budget gaps retained. 3840 exhaustive small-grid oracle comparisons and 6 additional software controls passed in connected JS; no new LiDAR/ROS execution or calibrated safety claim.
+
+## 2026-12-14 — Matched CVaR objective audit
+
+[Certificate-relative comparison](docs/MATCHED_CVAR_REGRET_2026-12-14.md) joins the archived candidate-library, bounded DFS and layered certificate on all 75 reachable queries (five blocked retained). The comparison quantifies optimization regret at lambda=10 and spatial CVaR90, not physical collision risk. Four software checks and the secondary analysis ran in connected JavaScript; native Node and independent raw replay remain open.
+
+## 2026-12-14 — Missing-observation sensitivity
+
+[Unrestricted bounds](docs/MISSING_OBSERVATION_BOUNDS_2026-12-14.md) and [differential missingness analysis](docs/DIFFERENTIAL_MISSINGNESS_2026-12-14.md) retain the 40 Intel and 35 MIT matched queries. Without assumptions on unobserved visits, neither site's occupancy contrast has an identified sign. A shared unknown occupancy-rate assumption gives an Intel reduction but a MIT sign change; small differential missingness can eliminate the Intel sign. This is exploratory secondary analysis, not new raw replay or physical safety evidence.
+
+## Latest authentic-data audit — 2026-12-10
+
+Executed on complete pinned mirror JSON files from real Intel Research Lab and MIT CSAIL datasets, using chronological splits. Paired distance and additive occupancy-weighted path planning; later scans used only for evaluation. Includes complete results and standalone hash-checking Node script. Preprocessed mirrors, pose provenance and original license not independently verified. Later scan labels are not independent ground truth or collision probabilities. No original C03 integration, physical trials, or independent CLI/CI validation. [PR #311](https://github.com/panagiotagrosdouli/DynNav/pull/311)
+
+Remaining gate: Acquire independent occupancy and hazard labels, validate frame/time calibration and evaluate safety separately.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Compare distance and occupancy-weighted search on sensor-derived beliefs.
+
+**Evidence status:** Verified offline: 119 mapped scans, 9,672 beams, 2,458 comparable cells, Brier 0.1130 vs 0.25; two of three queries feasible, no planner advantage. Strict 100 ms TF protocol blocked; exploratory 200 ms bag window succeeded. · [CI run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/48429681423)
+
+**Next scientific gate:** Acquire independent occupancy and hazard labels, validate frame/time calibration and evaluate safety separately.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/DynNav-Contribution%2003-6f42c1)](.)
 [![Topic](https://img.shields.io/badge/Topic-Risk--Aware%20Planning-0366d6)](.)
 [![Status](https://img.shields.io/badge/Status-Research%20Prototype-2ea44f)](.)
@@ -9,6 +115,8 @@
 </p>
 
 <p align="center"><em>Conceptual overview of Contribution 03. The figure is explanatory and does not constitute experimental evidence or a formal safety guarantee.</em></p>
+
+> **Executed real-data/ROS2 C03 evidence:** [REAL_MAP_RISK_EVALUATION.md](REAL_MAP_RISK_EVALUATION.md) records the completed LILocBench real-office-map five-pair baseline vs risk-weighted A* study, verified actual ROS2 Jazzy `GetPlan` requests, and both successful isolated **kinematic simulation** goal completions. The map is real, but obstacle proximity is an analytic risk **proxy**; no physically controlled Dingo trial or calibrated collision-risk probability is claimed.
 
 A geometrically shortest path is not necessarily the safest path. Contribution 03 studies navigation as an explicit **safety–efficiency trade-off**, combining path length with uncertainty-derived risk measures.
 
@@ -184,3 +292,7 @@ The current evidence supports the claim that the evaluated risk-aware objective 
 ## Citation
 
 Academic use should report the repository commit, experiment command, risk metric, \(\lambda\), calibration method, data provenance, map parameters, and random seed.
+
+[C03 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c03)
+
+[Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)

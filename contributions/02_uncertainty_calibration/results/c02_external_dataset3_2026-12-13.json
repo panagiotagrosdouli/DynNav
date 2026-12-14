@@ -1,0 +1,3795 @@
+{
+  "scope": "New mirror-labeled held-out session with frozen Dataset1 radii and unchanged causal replay policy. Cross-mirror metadata equality, not official archive equality or independent site. No statistical independence guarantee.",
+  "protocol_commit": "9829a167ca320fcf616f512f499607b9b7de1354",
+  "frozen_reference_blob": "c0150695344c025a32f11db172b44c49d9c8ee9a",
+  "verified_blobs": 10,
+  "parsed_rows": 1253088,
+  "future_mutation_checks": 90,
+  "errors": [],
+  "diagnostics": [
+    {
+      "session": 3,
+      "robot": 1,
+      "type": "Groundtruth",
+      "git_blob": "83cd7cf2e57157ddca9f258b11fd41f0f1041211",
+      "n": 117226,
+      "duplicates": 0,
+      "max_gap_s": 0.5820000171661377
+    },
+    {
+      "session": 3,
+      "robot": 1,
+      "type": "Odometry",
+      "git_blob": "9aa9b520dd2b214f2647a99f84d575467d52a072",
+      "n": 121773,
+      "duplicates": 0,
+      "max_gap_s": 1.001000165939331
+    },
+    {
+      "session": 3,
+      "robot": 2,
+      "type": "Groundtruth",
+      "git_blob": "a7e11d5a371286a4e46b095133c2ad808171b10c",
+      "n": 121143,
+      "duplicates": 0,
+      "max_gap_s": 0.5499999523162842
+    },
+    {
+      "session": 3,
+      "robot": 2,
+      "type": "Odometry",
+      "git_blob": "bb39ddfd552f94701a0507541106c941a9a7dedf",
+      "n": 121149,
+      "duplicates": 12,
+      "max_gap_s": 1.001000165939331
+    },
+    {
+      "session": 3,
+      "robot": 3,
+      "type": "Groundtruth",
+      "git_blob": "b916dbd137ee66af0c1e4fc4820ddd5c0feba03f",
+      "n": 114703,
+      "duplicates": 0,
+      "max_gap_s": 116.77000021934509
+    },
+    {
+      "session": 3,
+      "robot": 3,
+      "type": "Odometry",
+      "git_blob": "6ffed82801fa2a06c73135512792f3dca459f8cc",
+      "n": 123741,
+      "duplicates": 14,
+      "max_gap_s": 1.008000135421753
+    },
+    {
+      "session": 3,
+      "robot": 4,
+      "type": "Groundtruth",
+      "git_blob": "80a300ec249324b52acc8021ea570634acb5673e",
+      "n": 159586,
+      "duplicates": 0,
+      "max_gap_s": 0.5480000972747803
+    },
+    {
+      "session": 3,
+      "robot": 4,
+      "type": "Odometry",
+      "git_blob": "41219c888e5660dc1d0f12d6f4e080e2b98cfa60",
+      "n": 131439,
+      "duplicates": 5,
+      "max_gap_s": 1
+    },
+    {
+      "session": 3,
+      "robot": 5,
+      "type": "Groundtruth",
+      "git_blob": "29dc9994e494e09f42ecad0ced93c16973820212",
+      "n": 118556,
+      "duplicates": 0,
+      "max_gap_s": 0.5499999523162842
+    },
+    {
+      "session": 3,
+      "robot": 5,
+      "type": "Odometry",
+      "git_blob": "3ee8ebd27700d6e6f69f3de79bcfdf3d284ac81d",
+      "n": 123772,
+      "duplicates": 117,
+      "max_gap_s": 1.0099999904632568
+    }
+  ],
+  "results": [
+    {
+      "session": 3,
+      "robot": 1,
+      "horizon_s": 1,
+      "level": 0.9,
+      "delay_s": 0,
+      "frozen_radius_m": 0.06134477549473953,
+      "metrics": {
+        "fixed": {
+          "issued": 1758,
+          "covered": 1656,
+          "radius_sum_m": 107.84411531975584,
+          "n": 1758,
+          "acceptance": 1,
+          "coverage": 0.9419795221843004,
+          "covered_all": 0.9419795221843004,
+          "mean_radius_m": 0.06134477549474166
+        },
+        "rolling": {
+          "issued": 1758,
+          "covered": 1596,
+          "radius_sum_m": 84.62531382393897,
+          "n": 1758,
+          "acceptance": 1,
+          "coverage": 0.9078498293515358,
+          "covered_all": 0.9078498293515358,
+          "mean_radius_m": 0.048137266111455614
+        },
+        "selective": {
+          "issued": 1714,
+          "covered": 1557,
+          "radius_sum_m": 82.1223487085717,
+          "n": 1758,
+          "acceptance": 0.9749715585893061,
+          "coverage": 0.9084014002333722,
+          "covered_all": 0.8856655290102389,
+          "mean_radius_m": 0.04791268886147707
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 1,
+      "horizon_s": 1,
+      "level": 0.9,
+      "delay_s": 5,
+      "frozen_radius_m": 0.06134477549473953,
+      "metrics": {
+        "fixed": {
+          "issued": 1758,
+          "covered": 1656,
+          "radius_sum_m": 107.84411531975584,
+          "n": 1758,
+          "acceptance": 1,
+          "coverage": 0.9419795221843004,
+          "covered_all": 0.9419795221843004,
+          "mean_radius_m": 0.06134477549474166
+        },
+        "rolling": {
+          "issued": 1758,
+          "covered": 1595,
+          "radius_sum_m": 84.63225137278462,
+          "n": 1758,
+          "acceptance": 1,
+          "coverage": 0.9072810011376564,
+          "covered_all": 0.9072810011376564,
+          "mean_radius_m": 0.04814121238497419
+        },
+        "selective": {
+          "issued": 1708,
+          "covered": 1550,
+          "radius_sum_m": 81.76739740802486,
+          "n": 1758,
+          "acceptance": 0.9715585893060296,
+          "coverage": 0.9074941451990632,
+          "covered_all": 0.8816837315130831,
+          "mean_radius_m": 0.047873183494159754
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 1,
+      "horizon_s": 1,
+      "level": 0.9,
+      "delay_s": 30,
+      "frozen_radius_m": 0.06134477549473953,
+      "metrics": {
+        "fixed": {
+          "issued": 1758,
+          "covered": 1656,
+          "radius_sum_m": 107.84411531975584,
+          "n": 1758,
+          "acceptance": 1,
+          "coverage": 0.9419795221843004,
+          "covered_all": 0.9419795221843004,
+          "mean_radius_m": 0.06134477549474166
+        },
+        "rolling": {
+          "issued": 1758,
+          "covered": 1596,
+          "radius_sum_m": 84.47436288960826,
+          "n": 1758,
+          "acceptance": 1,
+          "coverage": 0.9078498293515358,
+          "covered_all": 0.9078498293515358,
+          "mean_radius_m": 0.04805140096109685
+        },
+        "selective": {
+          "issued": 1684,
+          "covered": 1529,
+          "radius_sum_m": 80.12565327821981,
+          "n": 1758,
+          "acceptance": 0.9579067121729238,
+          "coverage": 0.9079572446555819,
+          "covered_all": 0.8697383390216155,
+          "mean_radius_m": 0.04758055420321842
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 1,
+      "horizon_s": 1,
+      "level": 0.95,
+      "delay_s": 0,
+      "frozen_radius_m": 0.06795792966276983,
+      "metrics": {
+        "fixed": {
+          "issued": 1758,
+          "covered": 1717,
+          "radius_sum_m": 119.47004034714728,
+          "n": 1758,
+          "acceptance": 1,
+          "coverage": 0.9766780432309442,
+          "covered_all": 0.9766780432309442,
+          "mean_radius_m": 0.06795792966276865
+        },
+        "rolling": {
+          "issued": 1758,
+          "covered": 1670,
+          "radius_sum_m": 105.34138601438192,
+          "n": 1758,
+          "acceptance": 1,
+          "coverage": 0.949943117178612,
+          "covered_all": 0.949943117178612,
+          "mean_radius_m": 0.05992115245414217
+        },
+        "selective": {
+          "issued": 1714,
+          "covered": 1627,
+          "radius_sum_m": 102.49772536858907,
+          "n": 1758,
+          "acceptance": 0.9749715585893061,
+          "coverage": 0.9492415402567095,
+          "covered_all": 0.9254835039817975,
+          "mean_radius_m": 0.05980030651609631
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 1,
+      "horizon_s": 1,
+      "level": 0.95,
+      "delay_s": 5,
+      "frozen_radius_m": 0.06795792966276983,
+      "metrics": {
+        "fixed": {
+          "issued": 1758,
+          "covered": 1717,
+          "radius_sum_m": 119.47004034714728,
+          "n": 1758,
+          "acceptance": 1,
+          "coverage": 0.9766780432309442,
+          "covered_all": 0.9766780432309442,
+          "mean_radius_m": 0.06795792966276865
+        },
+        "rolling": {
+          "issued": 1758,
+          "covered": 1667,
+          "radius_sum_m": 105.30689709255263,
+          "n": 1758,
+          "acceptance": 1,
+          "coverage": 0.9482366325369739,
+          "covered_all": 0.9482366325369739,
+          "mean_radius_m": 0.05990153418233938
+        },
+        "selective": {
+          "issued": 1708,
+          "covered": 1618,
+          "radius_sum_m": 102.0527024899209,
+          "n": 1758,
+          "acceptance": 0.9715585893060296,
+          "coverage": 0.9473067915690867,
+          "covered_all": 0.9203640500568828,
+          "mean_radius_m": 0.05974982581377102
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 1,
+      "horizon_s": 1,
+      "level": 0.95,
+      "delay_s": 30,
+      "frozen_radius_m": 0.06795792966276983,
+      "metrics": {
+        "fixed": {
+          "issued": 1758,
+          "covered": 1717,
+          "radius_sum_m": 119.47004034714728,
+          "n": 1758,
+          "acceptance": 1,
+          "coverage": 0.9766780432309442,
+          "covered_all": 0.9766780432309442,
+          "mean_radius_m": 0.06795792966276865
+        },
+        "rolling": {
+          "issued": 1758,
+          "covered": 1661,
+          "radius_sum_m": 105.31265516006245,
+          "n": 1758,
+          "acceptance": 1,
+          "coverage": 0.9448236632536974,
+          "covered_all": 0.9448236632536974,
+          "mean_radius_m": 0.059904809533596386
+        },
+        "selective": {
+          "issued": 1684,
+          "covered": 1590,
+          "radius_sum_m": 100.43103134067754,
+          "n": 1758,
+          "acceptance": 0.9579067121729238,
+          "coverage": 0.9441805225653207,
+          "covered_all": 0.9044368600682594,
+          "mean_radius_m": 0.059638379655984286
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 1,
+      "horizon_s": 1,
+      "level": 0.99,
+      "delay_s": 0,
+      "frozen_radius_m": 0.07216953995648022,
+      "metrics": {
+        "fixed": {
+          "issued": 1758,
+          "covered": 1751,
+          "radius_sum_m": 126.87405124349054,
+          "n": 1758,
+          "acceptance": 1,
+          "coverage": 0.9960182025028441,
+          "covered_all": 0.9960182025028441,
+          "mean_radius_m": 0.07216953995647926
+        },
+        "rolling": {
+          "issued": 1758,
+          "covered": 1740,
+          "radius_sum_m": 124.78588819884958,
+          "n": 1758,
+          "acceptance": 1,
+          "coverage": 0.9897610921501706,
+          "covered_all": 0.9897610921501706,
+          "mean_radius_m": 0.07098173390150715
+        },
+        "selective": {
+          "issued": 1649,
+          "covered": 1632,
+          "radius_sum_m": 116.93077545524389,
+          "n": 1758,
+          "acceptance": 0.9379977246871445,
+          "coverage": 0.9896907216494846,
+          "covered_all": 0.9283276450511946,
+          "mean_radius_m": 0.07091011246527829
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 1,
+      "horizon_s": 1,
+      "level": 0.99,
+      "delay_s": 5,
+      "frozen_radius_m": 0.07216953995648022,
+      "metrics": {
+        "fixed": {
+          "issued": 1758,
+          "covered": 1751,
+          "radius_sum_m": 126.87405124349054,
+          "n": 1758,
+          "acceptance": 1,
+          "coverage": 0.9960182025028441,
+          "covered_all": 0.9960182025028441,
+          "mean_radius_m": 0.07216953995647926
+        },
+        "rolling": {
+          "issued": 1758,
+          "covered": 1738,
+          "radius_sum_m": 124.75255235415368,
+          "n": 1758,
+          "acceptance": 1,
+          "coverage": 0.9886234357224118,
+          "covered_all": 0.9886234357224118,
+          "mean_radius_m": 0.07096277153251063
+        },
+        "selective": {
+          "issued": 1644,
+          "covered": 1625,
+          "radius_sum_m": 116.53747512310223,
+          "n": 1758,
+          "acceptance": 0.9351535836177475,
+          "coverage": 0.9884428223844283,
+          "covered_all": 0.9243458475540387,
+          "mean_radius_m": 0.07088654204568262
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 1,
+      "horizon_s": 1,
+      "level": 0.99,
+      "delay_s": 30,
+      "frozen_radius_m": 0.07216953995648022,
+      "metrics": {
+        "fixed": {
+          "issued": 1758,
+          "covered": 1751,
+          "radius_sum_m": 126.87405124349054,
+          "n": 1758,
+          "acceptance": 1,
+          "coverage": 0.9960182025028441,
+          "covered_all": 0.9960182025028441,
+          "mean_radius_m": 0.07216953995647926
+        },
+        "rolling": {
+          "issued": 1758,
+          "covered": 1743,
+          "radius_sum_m": 124.73114258427664,
+          "n": 1758,
+          "acceptance": 1,
+          "coverage": 0.9914675767918089,
+          "covered_all": 0.9914675767918089,
+          "mean_radius_m": 0.0709505930513519
+        },
+        "selective": {
+          "issued": 1619,
+          "covered": 1605,
+          "radius_sum_m": 114.70104592780919,
+          "n": 1758,
+          "acceptance": 0.9209328782707622,
+          "coverage": 0.9913526868437307,
+          "covered_all": 0.9129692832764505,
+          "mean_radius_m": 0.07084684739209957
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 1,
+      "horizon_s": 3,
+      "level": 0.9,
+      "delay_s": 0,
+      "frozen_radius_m": 0.18031600676520881,
+      "metrics": {
+        "fixed": {
+          "issued": 592,
+          "covered": 564,
+          "radius_sum_m": 106.74707600500425,
+          "n": 592,
+          "acceptance": 1,
+          "coverage": 0.9527027027027027,
+          "covered_all": 0.9527027027027027,
+          "mean_radius_m": 0.18031600676520987
+        },
+        "rolling": {
+          "issued": 592,
+          "covered": 539,
+          "radius_sum_m": 82.05480933738785,
+          "n": 592,
+          "acceptance": 1,
+          "coverage": 0.910472972972973,
+          "covered_all": 0.910472972972973,
+          "mean_radius_m": 0.13860609685369568
+        },
+        "selective": {
+          "issued": 558,
+          "covered": 508,
+          "radius_sum_m": 76.0298973938796,
+          "n": 592,
+          "acceptance": 0.9425675675675675,
+          "coverage": 0.910394265232975,
+          "covered_all": 0.8581081081081081,
+          "mean_radius_m": 0.13625429640480213
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 1,
+      "horizon_s": 3,
+      "level": 0.9,
+      "delay_s": 5,
+      "frozen_radius_m": 0.18031600676520881,
+      "metrics": {
+        "fixed": {
+          "issued": 592,
+          "covered": 564,
+          "radius_sum_m": 106.74707600500425,
+          "n": 592,
+          "acceptance": 1,
+          "coverage": 0.9527027027027027,
+          "covered_all": 0.9527027027027027,
+          "mean_radius_m": 0.18031600676520987
+        },
+        "rolling": {
+          "issued": 592,
+          "covered": 539,
+          "radius_sum_m": 82.15848769838058,
+          "n": 592,
+          "acceptance": 1,
+          "coverage": 0.910472972972973,
+          "covered_all": 0.910472972972973,
+          "mean_radius_m": 0.13878122922023747
+        },
+        "selective": {
+          "issued": 556,
+          "covered": 506,
+          "radius_sum_m": 75.7729437413419,
+          "n": 592,
+          "acceptance": 0.9391891891891891,
+          "coverage": 0.9100719424460432,
+          "covered_all": 0.8547297297297297,
+          "mean_radius_m": 0.13628227291608255
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 1,
+      "horizon_s": 3,
+      "level": 0.9,
+      "delay_s": 30,
+      "frozen_radius_m": 0.18031600676520881,
+      "metrics": {
+        "fixed": {
+          "issued": 592,
+          "covered": 564,
+          "radius_sum_m": 106.74707600500425,
+          "n": 592,
+          "acceptance": 1,
+          "coverage": 0.9527027027027027,
+          "covered_all": 0.9527027027027027,
+          "mean_radius_m": 0.18031600676520987
+        },
+        "rolling": {
+          "issued": 592,
+          "covered": 540,
+          "radius_sum_m": 82.62910369376918,
+          "n": 592,
+          "acceptance": 1,
+          "coverage": 0.9121621621621622,
+          "covered_all": 0.9121621621621622,
+          "mean_radius_m": 0.1395761886719074
+        },
+        "selective": {
+          "issued": 548,
+          "covered": 499,
+          "radius_sum_m": 74.80103168260884,
+          "n": 592,
+          "acceptance": 0.9256756756756757,
+          "coverage": 0.9105839416058394,
+          "covered_all": 0.8429054054054054,
+          "mean_radius_m": 0.1364982329974614
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 1,
+      "horizon_s": 3,
+      "level": 0.95,
+      "delay_s": 0,
+      "frozen_radius_m": 0.19936295178525518,
+      "metrics": {
+        "fixed": {
+          "issued": 592,
+          "covered": 580,
+          "radius_sum_m": 118.02286745687239,
+          "n": 592,
+          "acceptance": 1,
+          "coverage": 0.9797297297297297,
+          "covered_all": 0.9797297297297297,
+          "mean_radius_m": 0.19936295178525743
+        },
+        "rolling": {
+          "issued": 592,
+          "covered": 565,
+          "radius_sum_m": 110.38969492443451,
+          "n": 592,
+          "acceptance": 1,
+          "coverage": 0.9543918918918919,
+          "covered_all": 0.9543918918918919,
+          "mean_radius_m": 0.18646907926424747
+        },
+        "selective": {
+          "issued": 558,
+          "covered": 533,
+          "radius_sum_m": 103.65451010090233,
+          "n": 592,
+          "acceptance": 0.9425675675675675,
+          "coverage": 0.9551971326164874,
+          "covered_all": 0.9003378378378378,
+          "mean_radius_m": 0.18576077079014755
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 1,
+      "horizon_s": 3,
+      "level": 0.95,
+      "delay_s": 5,
+      "frozen_radius_m": 0.19936295178525518,
+      "metrics": {
+        "fixed": {
+          "issued": 592,
+          "covered": 580,
+          "radius_sum_m": 118.02286745687239,
+          "n": 592,
+          "acceptance": 1,
+          "coverage": 0.9797297297297297,
+          "covered_all": 0.9797297297297297,
+          "mean_radius_m": 0.19936295178525743
+        },
+        "rolling": {
+          "issued": 592,
+          "covered": 565,
+          "radius_sum_m": 110.40960790778094,
+          "n": 592,
+          "acceptance": 1,
+          "coverage": 0.9543918918918919,
+          "covered_all": 0.9543918918918919,
+          "mean_radius_m": 0.18650271606044078
+        },
+        "selective": {
+          "issued": 556,
+          "covered": 531,
+          "radius_sum_m": 103.27569718067825,
+          "n": 592,
+          "acceptance": 0.9391891891891891,
+          "coverage": 0.9550359712230215,
+          "covered_all": 0.8969594594594594,
+          "mean_radius_m": 0.18574765679978103
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 1,
+      "horizon_s": 3,
+      "level": 0.95,
+      "delay_s": 30,
+      "frozen_radius_m": 0.19936295178525518,
+      "metrics": {
+        "fixed": {
+          "issued": 592,
+          "covered": 580,
+          "radius_sum_m": 118.02286745687239,
+          "n": 592,
+          "acceptance": 1,
+          "coverage": 0.9797297297297297,
+          "covered_all": 0.9797297297297297,
+          "mean_radius_m": 0.19936295178525743
+        },
+        "rolling": {
+          "issued": 592,
+          "covered": 566,
+          "radius_sum_m": 110.48821932432298,
+          "n": 592,
+          "acceptance": 1,
+          "coverage": 0.956081081081081,
+          "covered_all": 0.956081081081081,
+          "mean_radius_m": 0.18663550561541045
+        },
+        "selective": {
+          "issued": 548,
+          "covered": 524,
+          "radius_sum_m": 101.77324351318425,
+          "n": 592,
+          "acceptance": 0.9256756756756757,
+          "coverage": 0.9562043795620438,
+          "covered_all": 0.8851351351351351,
+          "mean_radius_m": 0.18571759765179607
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 1,
+      "horizon_s": 3,
+      "level": 0.99,
+      "delay_s": 0,
+      "frozen_radius_m": 0.21594670631547058,
+      "metrics": {
+        "fixed": {
+          "issued": 592,
+          "covered": 592,
+          "radius_sum_m": 127.84045013875658,
+          "n": 592,
+          "acceptance": 1,
+          "coverage": 1,
+          "covered_all": 1,
+          "mean_radius_m": 0.2159467063154672
+        },
+        "rolling": {
+          "issued": 592,
+          "covered": 587,
+          "radius_sum_m": 125.10519185172774,
+          "n": 592,
+          "acceptance": 1,
+          "coverage": 0.9915540540540541,
+          "covered_all": 0.9915540540540541,
+          "mean_radius_m": 0.21132633758737793
+        },
+        "selective": {
+          "issued": 491,
+          "covered": 486,
+          "radius_sum_m": 103.29875362389863,
+          "n": 592,
+          "acceptance": 0.8293918918918919,
+          "coverage": 0.9898167006109979,
+          "covered_all": 0.8209459459459459,
+          "mean_radius_m": 0.21038442693258377
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 1,
+      "horizon_s": 3,
+      "level": 0.99,
+      "delay_s": 5,
+      "frozen_radius_m": 0.21594670631547058,
+      "metrics": {
+        "fixed": {
+          "issued": 592,
+          "covered": 592,
+          "radius_sum_m": 127.84045013875658,
+          "n": 592,
+          "acceptance": 1,
+          "coverage": 1,
+          "covered_all": 1,
+          "mean_radius_m": 0.2159467063154672
+        },
+        "rolling": {
+          "issued": 592,
+          "covered": 588,
+          "radius_sum_m": 125.10737089489359,
+          "n": 592,
+          "acceptance": 1,
+          "coverage": 0.9932432432432432,
+          "covered_all": 0.9932432432432432,
+          "mean_radius_m": 0.21133001840353646
+        },
+        "selective": {
+          "issued": 489,
+          "covered": 485,
+          "radius_sum_m": 102.86903925443353,
+          "n": 592,
+          "acceptance": 0.8260135135135135,
+          "coverage": 0.9918200408997955,
+          "covered_all": 0.8192567567567568,
+          "mean_radius_m": 0.21036613344464936
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 1,
+      "horizon_s": 3,
+      "level": 0.99,
+      "delay_s": 30,
+      "frozen_radius_m": 0.21594670631547058,
+      "metrics": {
+        "fixed": {
+          "issued": 592,
+          "covered": 592,
+          "radius_sum_m": 127.84045013875658,
+          "n": 592,
+          "acceptance": 1,
+          "coverage": 1,
+          "covered_all": 1,
+          "mean_radius_m": 0.2159467063154672
+        },
+        "rolling": {
+          "issued": 592,
+          "covered": 587,
+          "radius_sum_m": 125.13449595133307,
+          "n": 592,
+          "acceptance": 1,
+          "coverage": 0.9915540540540541,
+          "covered_all": 0.9915540540540541,
+          "mean_radius_m": 0.21137583775563018
+        },
+        "selective": {
+          "issued": 481,
+          "covered": 476,
+          "radius_sum_m": 101.16859066034915,
+          "n": 592,
+          "acceptance": 0.8125,
+          "coverage": 0.9896049896049897,
+          "covered_all": 0.8040540540540541,
+          "mean_radius_m": 0.2103297103125762
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 2,
+      "horizon_s": 1,
+      "level": 0.9,
+      "delay_s": 0,
+      "frozen_radius_m": 0.06134477549473953,
+      "metrics": {
+        "fixed": {
+          "issued": 1753,
+          "covered": 1681,
+          "radius_sum_m": 107.53739144228211,
+          "n": 1753,
+          "acceptance": 1,
+          "coverage": 0.9589275527666857,
+          "covered_all": 0.9589275527666857,
+          "mean_radius_m": 0.061344775494741655
+        },
+        "rolling": {
+          "issued": 1753,
+          "covered": 1581,
+          "radius_sum_m": 71.58769490854027,
+          "n": 1753,
+          "acceptance": 1,
+          "coverage": 0.9018824871648602,
+          "covered_all": 0.9018824871648602,
+          "mean_radius_m": 0.04083724752341145
+        },
+        "selective": {
+          "issued": 1700,
+          "covered": 1531,
+          "radius_sum_m": 68.84497113802053,
+          "n": 1753,
+          "acceptance": 0.9697661152310325,
+          "coverage": 0.9005882352941177,
+          "covered_all": 0.8733599543639475,
+          "mean_radius_m": 0.04049704184589443
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 2,
+      "horizon_s": 1,
+      "level": 0.9,
+      "delay_s": 5,
+      "frozen_radius_m": 0.06134477549473953,
+      "metrics": {
+        "fixed": {
+          "issued": 1753,
+          "covered": 1681,
+          "radius_sum_m": 107.53739144228211,
+          "n": 1753,
+          "acceptance": 1,
+          "coverage": 0.9589275527666857,
+          "covered_all": 0.9589275527666857,
+          "mean_radius_m": 0.061344775494741655
+        },
+        "rolling": {
+          "issued": 1753,
+          "covered": 1581,
+          "radius_sum_m": 71.60777543792045,
+          "n": 1753,
+          "acceptance": 1,
+          "coverage": 0.9018824871648602,
+          "covered_all": 0.9018824871648602,
+          "mean_radius_m": 0.040848702474569565
+        },
+        "selective": {
+          "issued": 1695,
+          "covered": 1526,
+          "radius_sum_m": 68.57746727588773,
+          "n": 1753,
+          "acceptance": 0.9669138619509412,
+          "coverage": 0.9002949852507375,
+          "covered_all": 0.8705077010838562,
+          "mean_radius_m": 0.04045868275863583
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 2,
+      "horizon_s": 1,
+      "level": 0.9,
+      "delay_s": 30,
+      "frozen_radius_m": 0.06134477549473953,
+      "metrics": {
+        "fixed": {
+          "issued": 1753,
+          "covered": 1681,
+          "radius_sum_m": 107.53739144228211,
+          "n": 1753,
+          "acceptance": 1,
+          "coverage": 0.9589275527666857,
+          "covered_all": 0.9589275527666857,
+          "mean_radius_m": 0.061344775494741655
+        },
+        "rolling": {
+          "issued": 1753,
+          "covered": 1578,
+          "radius_sum_m": 71.88873265396187,
+          "n": 1753,
+          "acceptance": 1,
+          "coverage": 0.9001711351968055,
+          "covered_all": 0.9001711351968055,
+          "mean_radius_m": 0.041008974702773454
+        },
+        "selective": {
+          "issued": 1670,
+          "covered": 1498,
+          "radius_sum_m": 67.34725647970002,
+          "n": 1753,
+          "acceptance": 0.9526525955504849,
+          "coverage": 0.8970059880239521,
+          "covered_all": 0.8545350827153452,
+          "mean_radius_m": 0.04032769849083834
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 2,
+      "horizon_s": 1,
+      "level": 0.95,
+      "delay_s": 0,
+      "frozen_radius_m": 0.06795792966276983,
+      "metrics": {
+        "fixed": {
+          "issued": 1753,
+          "covered": 1718,
+          "radius_sum_m": 119.13025069883344,
+          "n": 1753,
+          "acceptance": 1,
+          "coverage": 0.980034227039361,
+          "covered_all": 0.980034227039361,
+          "mean_radius_m": 0.06795792966276865
+        },
+        "rolling": {
+          "issued": 1753,
+          "covered": 1669,
+          "radius_sum_m": 97.7260664144588,
+          "n": 1753,
+          "acceptance": 1,
+          "coverage": 0.9520821448944666,
+          "covered_all": 0.9520821448944666,
+          "mean_radius_m": 0.05574789869621152
+        },
+        "selective": {
+          "issued": 1700,
+          "covered": 1618,
+          "radius_sum_m": 94.45192789926818,
+          "n": 1753,
+          "acceptance": 0.9697661152310325,
+          "coverage": 0.951764705882353,
+          "covered_all": 0.9229891614375356,
+          "mean_radius_m": 0.05555995758780481
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 2,
+      "horizon_s": 1,
+      "level": 0.95,
+      "delay_s": 5,
+      "frozen_radius_m": 0.06795792966276983,
+      "metrics": {
+        "fixed": {
+          "issued": 1753,
+          "covered": 1718,
+          "radius_sum_m": 119.13025069883344,
+          "n": 1753,
+          "acceptance": 1,
+          "coverage": 0.980034227039361,
+          "covered_all": 0.980034227039361,
+          "mean_radius_m": 0.06795792966276865
+        },
+        "rolling": {
+          "issued": 1753,
+          "covered": 1666,
+          "radius_sum_m": 97.69242403393477,
+          "n": 1753,
+          "acceptance": 1,
+          "coverage": 0.9503707929264119,
+          "covered_all": 0.9503707929264119,
+          "mean_radius_m": 0.05572870737817157
+        },
+        "selective": {
+          "issued": 1695,
+          "covered": 1610,
+          "radius_sum_m": 94.08829591151289,
+          "n": 1753,
+          "acceptance": 0.9669138619509412,
+          "coverage": 0.9498525073746312,
+          "covered_all": 0.9184255561893896,
+          "mean_radius_m": 0.055509319121836515
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 2,
+      "horizon_s": 1,
+      "level": 0.95,
+      "delay_s": 30,
+      "frozen_radius_m": 0.06795792966276983,
+      "metrics": {
+        "fixed": {
+          "issued": 1753,
+          "covered": 1718,
+          "radius_sum_m": 119.13025069883344,
+          "n": 1753,
+          "acceptance": 1,
+          "coverage": 0.980034227039361,
+          "covered_all": 0.980034227039361,
+          "mean_radius_m": 0.06795792966276865
+        },
+        "rolling": {
+          "issued": 1753,
+          "covered": 1661,
+          "radius_sum_m": 97.7099667359153,
+          "n": 1753,
+          "acceptance": 1,
+          "coverage": 0.9475185396463206,
+          "covered_all": 0.9475185396463206,
+          "mean_radius_m": 0.0557387146240247
+        },
+        "selective": {
+          "issued": 1670,
+          "covered": 1580,
+          "radius_sum_m": 92.48894838014849,
+          "n": 1753,
+          "acceptance": 0.9526525955504849,
+          "coverage": 0.9461077844311377,
+          "covered_all": 0.901312036508842,
+          "mean_radius_m": 0.0553826038204482
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 2,
+      "horizon_s": 1,
+      "level": 0.99,
+      "delay_s": 0,
+      "frozen_radius_m": 0.07207528086389972,
+      "metrics": {
+        "fixed": {
+          "issued": 1753,
+          "covered": 1745,
+          "radius_sum_m": 126.34796735441527,
+          "n": 1753,
+          "acceptance": 1,
+          "coverage": 0.995436394751854,
+          "covered_all": 0.995436394751854,
+          "mean_radius_m": 0.0720752808638992
+        },
+        "rolling": {
+          "issued": 1753,
+          "covered": 1741,
+          "radius_sum_m": 124.66300676217114,
+          "n": 1753,
+          "acceptance": 1,
+          "coverage": 0.9931545921277809,
+          "covered_all": 0.9931545921277809,
+          "mean_radius_m": 0.0711140939886886
+        },
+        "selective": {
+          "issued": 1633,
+          "covered": 1622,
+          "radius_sum_m": 116.04693026525506,
+          "n": 1753,
+          "acceptance": 0.9315459212778094,
+          "coverage": 0.9932639314145744,
+          "covered_all": 0.9252709640616087,
+          "mean_radius_m": 0.07106364376316905
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 2,
+      "horizon_s": 1,
+      "level": 0.99,
+      "delay_s": 5,
+      "frozen_radius_m": 0.07207528086389972,
+      "metrics": {
+        "fixed": {
+          "issued": 1753,
+          "covered": 1745,
+          "radius_sum_m": 126.34796735441527,
+          "n": 1753,
+          "acceptance": 1,
+          "coverage": 0.995436394751854,
+          "covered_all": 0.995436394751854,
+          "mean_radius_m": 0.0720752808638992
+        },
+        "rolling": {
+          "issued": 1753,
+          "covered": 1740,
+          "radius_sum_m": 124.6551601391584,
+          "n": 1753,
+          "acceptance": 1,
+          "coverage": 0.9925841414717627,
+          "covered_all": 0.9925841414717627,
+          "mean_radius_m": 0.07110961787744347
+        },
+        "selective": {
+          "issued": 1628,
+          "covered": 1616,
+          "radius_sum_m": 115.68677029608425,
+          "n": 1753,
+          "acceptance": 0.9286936679977182,
+          "coverage": 0.9926289926289926,
+          "covered_all": 0.9218482601254991,
+          "mean_radius_m": 0.07106066971503947
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 2,
+      "horizon_s": 1,
+      "level": 0.99,
+      "delay_s": 30,
+      "frozen_radius_m": 0.07207528086389972,
+      "metrics": {
+        "fixed": {
+          "issued": 1753,
+          "covered": 1745,
+          "radius_sum_m": 126.34796735441527,
+          "n": 1753,
+          "acceptance": 1,
+          "coverage": 0.995436394751854,
+          "covered_all": 0.995436394751854,
+          "mean_radius_m": 0.0720752808638992
+        },
+        "rolling": {
+          "issued": 1753,
+          "covered": 1742,
+          "radius_sum_m": 124.64526592648912,
+          "n": 1753,
+          "acceptance": 1,
+          "coverage": 0.9937250427837993,
+          "covered_all": 0.9937250427837993,
+          "mean_radius_m": 0.0711039737173355
+        },
+        "selective": {
+          "issued": 1603,
+          "covered": 1593,
+          "radius_sum_m": 113.87850572972278,
+          "n": 1753,
+          "acceptance": 0.9144324015972618,
+          "coverage": 0.9937616968184654,
+          "covered_all": 0.9087278950370793,
+          "mean_radius_m": 0.07104086446021383
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 2,
+      "horizon_s": 3,
+      "level": 0.9,
+      "delay_s": 0,
+      "frozen_radius_m": 0.17552757884916542,
+      "metrics": {
+        "fixed": {
+          "issued": 587,
+          "covered": 564,
+          "radius_sum_m": 103.0346887844608,
+          "n": 587,
+          "acceptance": 1,
+          "coverage": 0.9608177172061328,
+          "covered_all": 0.9608177172061328,
+          "mean_radius_m": 0.17552757884916662
+        },
+        "rolling": {
+          "issued": 587,
+          "covered": 536,
+          "radius_sum_m": 73.29065041315343,
+          "n": 587,
+          "acceptance": 1,
+          "coverage": 0.9131175468483816,
+          "covered_all": 0.9131175468483816,
+          "mean_radius_m": 0.12485630394063617
+        },
+        "selective": {
+          "issued": 545,
+          "covered": 494,
+          "radius_sum_m": 66.53857266622951,
+          "n": 587,
+          "acceptance": 0.9284497444633731,
+          "coverage": 0.9064220183486239,
+          "covered_all": 0.8415672913117547,
+          "mean_radius_m": 0.12208912415821929
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 2,
+      "horizon_s": 3,
+      "level": 0.9,
+      "delay_s": 5,
+      "frozen_radius_m": 0.17552757884916542,
+      "metrics": {
+        "fixed": {
+          "issued": 587,
+          "covered": 564,
+          "radius_sum_m": 103.0346887844608,
+          "n": 587,
+          "acceptance": 1,
+          "coverage": 0.9608177172061328,
+          "covered_all": 0.9608177172061328,
+          "mean_radius_m": 0.17552757884916662
+        },
+        "rolling": {
+          "issued": 587,
+          "covered": 535,
+          "radius_sum_m": 73.32633902642269,
+          "n": 587,
+          "acceptance": 1,
+          "coverage": 0.9114139693356048,
+          "covered_all": 0.9114139693356048,
+          "mean_radius_m": 0.12491710225966386
+        },
+        "selective": {
+          "issued": 543,
+          "covered": 491,
+          "radius_sum_m": 66.22639174643673,
+          "n": 587,
+          "acceptance": 0.9250425894378195,
+          "coverage": 0.9042357274401474,
+          "covered_all": 0.8364565587734242,
+          "mean_radius_m": 0.12196388903579508
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 2,
+      "horizon_s": 3,
+      "level": 0.9,
+      "delay_s": 30,
+      "frozen_radius_m": 0.17552757884916542,
+      "metrics": {
+        "fixed": {
+          "issued": 587,
+          "covered": 564,
+          "radius_sum_m": 103.0346887844608,
+          "n": 587,
+          "acceptance": 1,
+          "coverage": 0.9608177172061328,
+          "covered_all": 0.9608177172061328,
+          "mean_radius_m": 0.17552757884916662
+        },
+        "rolling": {
+          "issued": 587,
+          "covered": 542,
+          "radius_sum_m": 73.56406637757917,
+          "n": 587,
+          "acceptance": 1,
+          "coverage": 0.9233390119250426,
+          "covered_all": 0.9233390119250426,
+          "mean_radius_m": 0.12532208922926605
+        },
+        "selective": {
+          "issued": 535,
+          "covered": 490,
+          "radius_sum_m": 65.06340654499519,
+          "n": 587,
+          "acceptance": 0.9114139693356048,
+          "coverage": 0.9158878504672897,
+          "covered_all": 0.8347529812606473,
+          "mean_radius_m": 0.12161384400933681
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 2,
+      "horizon_s": 3,
+      "level": 0.95,
+      "delay_s": 0,
+      "frozen_radius_m": 0.19936295178525518,
+      "metrics": {
+        "fixed": {
+          "issued": 587,
+          "covered": 573,
+          "radius_sum_m": 117.02605269794608,
+          "n": 587,
+          "acceptance": 1,
+          "coverage": 0.9761499148211243,
+          "covered_all": 0.9761499148211243,
+          "mean_radius_m": 0.1993629517852574
+        },
+        "rolling": {
+          "issued": 587,
+          "covered": 560,
+          "radius_sum_m": 98.5561387773432,
+          "n": 587,
+          "acceptance": 1,
+          "coverage": 0.9540034071550255,
+          "covered_all": 0.9540034071550255,
+          "mean_radius_m": 0.16789802176719454
+        },
+        "selective": {
+          "issued": 545,
+          "covered": 518,
+          "radius_sum_m": 90.75660528864766,
+          "n": 587,
+          "acceptance": 0.9284497444633731,
+          "coverage": 0.9504587155963303,
+          "covered_all": 0.8824531516183987,
+          "mean_radius_m": 0.1665258812635737
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 2,
+      "horizon_s": 3,
+      "level": 0.95,
+      "delay_s": 5,
+      "frozen_radius_m": 0.19936295178525518,
+      "metrics": {
+        "fixed": {
+          "issued": 587,
+          "covered": 573,
+          "radius_sum_m": 117.02605269794608,
+          "n": 587,
+          "acceptance": 1,
+          "coverage": 0.9761499148211243,
+          "covered_all": 0.9761499148211243,
+          "mean_radius_m": 0.1993629517852574
+        },
+        "rolling": {
+          "issued": 587,
+          "covered": 559,
+          "radius_sum_m": 98.54821207747746,
+          "n": 587,
+          "acceptance": 1,
+          "coverage": 0.9522998296422487,
+          "covered_all": 0.9522998296422487,
+          "mean_radius_m": 0.16788451801955273
+        },
+        "selective": {
+          "issued": 543,
+          "covered": 515,
+          "radius_sum_m": 90.36310216113945,
+          "n": 587,
+          "acceptance": 0.9250425894378195,
+          "coverage": 0.9484346224677717,
+          "covered_all": 0.8773424190800682,
+          "mean_radius_m": 0.1664145527829456
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 2,
+      "horizon_s": 3,
+      "level": 0.95,
+      "delay_s": 30,
+      "frozen_radius_m": 0.19936295178525518,
+      "metrics": {
+        "fixed": {
+          "issued": 587,
+          "covered": 573,
+          "radius_sum_m": 117.02605269794608,
+          "n": 587,
+          "acceptance": 1,
+          "coverage": 0.9761499148211243,
+          "covered_all": 0.9761499148211243,
+          "mean_radius_m": 0.1993629517852574
+        },
+        "rolling": {
+          "issued": 587,
+          "covered": 559,
+          "radius_sum_m": 98.64903605111991,
+          "n": 587,
+          "acceptance": 1,
+          "coverage": 0.9522998296422487,
+          "covered_all": 0.9522998296422487,
+          "mean_radius_m": 0.1680562794737988
+        },
+        "selective": {
+          "issued": 535,
+          "covered": 507,
+          "radius_sum_m": 88.91745720253338,
+          "n": 587,
+          "acceptance": 0.9114139693356048,
+          "coverage": 0.9476635514018692,
+          "covered_all": 0.8637137989778535,
+          "mean_radius_m": 0.16620085458417455
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 2,
+      "horizon_s": 3,
+      "level": 0.99,
+      "delay_s": 0,
+      "frozen_radius_m": 0.21581389869839243,
+      "metrics": {
+        "fixed": {
+          "issued": 587,
+          "covered": 586,
+          "radius_sum_m": 126.68275853595452,
+          "n": 587,
+          "acceptance": 1,
+          "coverage": 0.9982964224872232,
+          "covered_all": 0.9982964224872232,
+          "mean_radius_m": 0.2158138986983893
+        },
+        "rolling": {
+          "issued": 587,
+          "covered": 582,
+          "radius_sum_m": 122.57843530025117,
+          "n": 587,
+          "acceptance": 1,
+          "coverage": 0.9914821124361158,
+          "covered_all": 0.9914821124361158,
+          "mean_radius_m": 0.20882186592887764
+        },
+        "selective": {
+          "issued": 479,
+          "covered": 474,
+          "radius_sum_m": 99.42144788351708,
+          "n": 587,
+          "acceptance": 0.8160136286201022,
+          "coverage": 0.9895615866388309,
+          "covered_all": 0.807495741056218,
+          "mean_radius_m": 0.20756043399481644
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 2,
+      "horizon_s": 3,
+      "level": 0.99,
+      "delay_s": 5,
+      "frozen_radius_m": 0.21581389869839243,
+      "metrics": {
+        "fixed": {
+          "issued": 587,
+          "covered": 586,
+          "radius_sum_m": 126.68275853595452,
+          "n": 587,
+          "acceptance": 1,
+          "coverage": 0.9982964224872232,
+          "covered_all": 0.9982964224872232,
+          "mean_radius_m": 0.2158138986983893
+        },
+        "rolling": {
+          "issued": 587,
+          "covered": 582,
+          "radius_sum_m": 122.57533450205014,
+          "n": 587,
+          "acceptance": 1,
+          "coverage": 0.9914821124361158,
+          "covered_all": 0.9914821124361158,
+          "mean_radius_m": 0.2088165834787907
+        },
+        "selective": {
+          "issued": 477,
+          "covered": 472,
+          "radius_sum_m": 98.98671928791926,
+          "n": 587,
+          "acceptance": 0.8126064735945485,
+          "coverage": 0.989517819706499,
+          "covered_all": 0.8040885860306644,
+          "mean_radius_m": 0.20751932764762948
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 2,
+      "horizon_s": 3,
+      "level": 0.99,
+      "delay_s": 30,
+      "frozen_radius_m": 0.21581389869839243,
+      "metrics": {
+        "fixed": {
+          "issued": 587,
+          "covered": 586,
+          "radius_sum_m": 126.68275853595452,
+          "n": 587,
+          "acceptance": 1,
+          "coverage": 0.9982964224872232,
+          "covered_all": 0.9982964224872232,
+          "mean_radius_m": 0.2158138986983893
+        },
+        "rolling": {
+          "issued": 587,
+          "covered": 582,
+          "radius_sum_m": 122.61072649266822,
+          "n": 587,
+          "acceptance": 1,
+          "coverage": 0.9914821124361158,
+          "covered_all": 0.9914821124361158,
+          "mean_radius_m": 0.20887687647814007
+        },
+        "selective": {
+          "issued": 468,
+          "covered": 463,
+          "radius_sum_m": 97.19646338965313,
+          "n": 587,
+          "acceptance": 0.797274275979557,
+          "coverage": 0.9893162393162394,
+          "covered_all": 0.7887563884156729,
+          "mean_radius_m": 0.20768475083259216
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 3,
+      "horizon_s": 1,
+      "level": 0.9,
+      "delay_s": 0,
+      "frozen_radius_m": 0.05643910778972323,
+      "metrics": {
+        "fixed": {
+          "issued": 1641,
+          "covered": 1551,
+          "radius_sum_m": 92.61657588293774,
+          "n": 1641,
+          "acceptance": 1,
+          "coverage": 0.9451553930530164,
+          "covered_all": 0.9451553930530164,
+          "mean_radius_m": 0.0564391077897244
+        },
+        "rolling": {
+          "issued": 1641,
+          "covered": 1494,
+          "radius_sum_m": 71.48536715546697,
+          "n": 1641,
+          "acceptance": 1,
+          "coverage": 0.9104204753199269,
+          "covered_all": 0.9104204753199269,
+          "mean_radius_m": 0.043562076267804374
+        },
+        "selective": {
+          "issued": 1591,
+          "covered": 1445,
+          "radius_sum_m": 68.85796763766459,
+          "n": 1641,
+          "acceptance": 0.9695307739183425,
+          "coverage": 0.9082338152105593,
+          "covered_all": 0.8805606337599025,
+          "mean_radius_m": 0.04327967796207705
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 3,
+      "horizon_s": 1,
+      "level": 0.9,
+      "delay_s": 5,
+      "frozen_radius_m": 0.05643910778972323,
+      "metrics": {
+        "fixed": {
+          "issued": 1641,
+          "covered": 1551,
+          "radius_sum_m": 92.61657588293774,
+          "n": 1641,
+          "acceptance": 1,
+          "coverage": 0.9451553930530164,
+          "covered_all": 0.9451553930530164,
+          "mean_radius_m": 0.0564391077897244
+        },
+        "rolling": {
+          "issued": 1641,
+          "covered": 1491,
+          "radius_sum_m": 71.39864678461693,
+          "n": 1641,
+          "acceptance": 1,
+          "coverage": 0.9085923217550275,
+          "covered_all": 0.9085923217550275,
+          "mean_radius_m": 0.043509230216098066
+        },
+        "selective": {
+          "issued": 1586,
+          "covered": 1437,
+          "radius_sum_m": 68.49036805599316,
+          "n": 1641,
+          "acceptance": 0.9664838513101767,
+          "coverage": 0.9060529634300126,
+          "covered_all": 0.8756855575868373,
+          "mean_radius_m": 0.043184343036565674
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 3,
+      "horizon_s": 1,
+      "level": 0.9,
+      "delay_s": 30,
+      "frozen_radius_m": 0.05643910778972323,
+      "metrics": {
+        "fixed": {
+          "issued": 1641,
+          "covered": 1551,
+          "radius_sum_m": 92.61657588293774,
+          "n": 1641,
+          "acceptance": 1,
+          "coverage": 0.9451553930530164,
+          "covered_all": 0.9451553930530164,
+          "mean_radius_m": 0.0564391077897244
+        },
+        "rolling": {
+          "issued": 1641,
+          "covered": 1486,
+          "radius_sum_m": 71.26046847947687,
+          "n": 1641,
+          "acceptance": 1,
+          "coverage": 0.9055453991468617,
+          "covered_all": 0.9055453991468617,
+          "mean_radius_m": 0.04342502649572021
+        },
+        "selective": {
+          "issued": 1560,
+          "covered": 1407,
+          "radius_sum_m": 66.93399798071212,
+          "n": 1641,
+          "acceptance": 0.9506398537477148,
+          "coverage": 0.9019230769230769,
+          "covered_all": 0.8574040219378428,
+          "mean_radius_m": 0.04290640896199495
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 3,
+      "horizon_s": 1,
+      "level": 0.95,
+      "delay_s": 0,
+      "frozen_radius_m": 0.0674155572616589,
+      "metrics": {
+        "fixed": {
+          "issued": 1641,
+          "covered": 1595,
+          "radius_sum_m": 110.62892946637987,
+          "n": 1641,
+          "acceptance": 1,
+          "coverage": 0.9719683120048751,
+          "covered_all": 0.9719683120048751,
+          "mean_radius_m": 0.06741555726165745
+        },
+        "rolling": {
+          "issued": 1641,
+          "covered": 1570,
+          "radius_sum_m": 96.62548898280708,
+          "n": 1641,
+          "acceptance": 1,
+          "coverage": 0.9567336989640464,
+          "covered_all": 0.9567336989640464,
+          "mean_radius_m": 0.05888207738135715
+        },
+        "selective": {
+          "issued": 1591,
+          "covered": 1520,
+          "radius_sum_m": 93.44222845322403,
+          "n": 1641,
+          "acceptance": 0.9695307739183425,
+          "coverage": 0.9553739786297926,
+          "covered_all": 0.9262644728823888,
+          "mean_radius_m": 0.05873175892723069
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 3,
+      "horizon_s": 1,
+      "level": 0.95,
+      "delay_s": 5,
+      "frozen_radius_m": 0.0674155572616589,
+      "metrics": {
+        "fixed": {
+          "issued": 1641,
+          "covered": 1595,
+          "radius_sum_m": 110.62892946637987,
+          "n": 1641,
+          "acceptance": 1,
+          "coverage": 0.9719683120048751,
+          "covered_all": 0.9719683120048751,
+          "mean_radius_m": 0.06741555726165745
+        },
+        "rolling": {
+          "issued": 1641,
+          "covered": 1565,
+          "radius_sum_m": 96.53825369927708,
+          "n": 1641,
+          "acceptance": 1,
+          "coverage": 0.9536867763558805,
+          "covered_all": 0.9536867763558805,
+          "mean_radius_m": 0.05882891754983369
+        },
+        "selective": {
+          "issued": 1586,
+          "covered": 1510,
+          "radius_sum_m": 93.01107061996586,
+          "n": 1641,
+          "acceptance": 0.9664838513101767,
+          "coverage": 0.9520807061790668,
+          "covered_all": 0.9201706276660573,
+          "mean_radius_m": 0.058645063442601425
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 3,
+      "horizon_s": 1,
+      "level": 0.95,
+      "delay_s": 30,
+      "frozen_radius_m": 0.0674155572616589,
+      "metrics": {
+        "fixed": {
+          "issued": 1641,
+          "covered": 1595,
+          "radius_sum_m": 110.62892946637987,
+          "n": 1641,
+          "acceptance": 1,
+          "coverage": 0.9719683120048751,
+          "covered_all": 0.9719683120048751,
+          "mean_radius_m": 0.06741555726165745
+        },
+        "rolling": {
+          "issued": 1641,
+          "covered": 1562,
+          "radius_sum_m": 96.44740698622363,
+          "n": 1641,
+          "acceptance": 1,
+          "coverage": 0.9518586227909811,
+          "covered_all": 0.9518586227909811,
+          "mean_radius_m": 0.058773556969057665
+        },
+        "selective": {
+          "issued": 1560,
+          "covered": 1481,
+          "radius_sum_m": 91.16308726745184,
+          "n": 1641,
+          "acceptance": 0.9506398537477148,
+          "coverage": 0.9493589743589743,
+          "covered_all": 0.902498476538696,
+          "mean_radius_m": 0.05843787645349477
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 3,
+      "horizon_s": 1,
+      "level": 0.99,
+      "delay_s": 0,
+      "frozen_radius_m": 0.07197146825770627,
+      "metrics": {
+        "fixed": {
+          "issued": 1641,
+          "covered": 1628,
+          "radius_sum_m": 118.10517941089266,
+          "n": 1641,
+          "acceptance": 1,
+          "coverage": 0.992078001218769,
+          "covered_all": 0.992078001218769,
+          "mean_radius_m": 0.07197146825770424
+        },
+        "rolling": {
+          "issued": 1641,
+          "covered": 1628,
+          "radius_sum_m": 117.11640821981076,
+          "n": 1641,
+          "acceptance": 1,
+          "coverage": 0.992078001218769,
+          "covered_all": 0.992078001218769,
+          "mean_radius_m": 0.07136892639842216
+        },
+        "selective": {
+          "issued": 1524,
+          "covered": 1511,
+          "radius_sum_m": 108.71764589442023,
+          "n": 1641,
+          "acceptance": 0.9287020109689214,
+          "coverage": 0.9914698162729659,
+          "covered_all": 0.9207800121876905,
+          "mean_radius_m": 0.07133703798846472
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 3,
+      "horizon_s": 1,
+      "level": 0.99,
+      "delay_s": 5,
+      "frozen_radius_m": 0.07197146825770627,
+      "metrics": {
+        "fixed": {
+          "issued": 1641,
+          "covered": 1628,
+          "radius_sum_m": 118.10517941089266,
+          "n": 1641,
+          "acceptance": 1,
+          "coverage": 0.992078001218769,
+          "covered_all": 0.992078001218769,
+          "mean_radius_m": 0.07197146825770424
+        },
+        "rolling": {
+          "issued": 1641,
+          "covered": 1627,
+          "radius_sum_m": 117.11972346520368,
+          "n": 1641,
+          "acceptance": 1,
+          "coverage": 0.9914686166971359,
+          "covered_all": 0.9914686166971359,
+          "mean_radius_m": 0.07137094665765002
+        },
+        "selective": {
+          "issued": 1518,
+          "covered": 1504,
+          "radius_sum_m": 108.2942228564003,
+          "n": 1641,
+          "acceptance": 0.9250457038391224,
+          "coverage": 0.9907773386034255,
+          "covered_all": 0.9165143205362584,
+          "mean_radius_m": 0.07134006775783945
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 3,
+      "horizon_s": 1,
+      "level": 0.99,
+      "delay_s": 30,
+      "frozen_radius_m": 0.07197146825770627,
+      "metrics": {
+        "fixed": {
+          "issued": 1641,
+          "covered": 1628,
+          "radius_sum_m": 118.10517941089266,
+          "n": 1641,
+          "acceptance": 1,
+          "coverage": 0.992078001218769,
+          "covered_all": 0.992078001218769,
+          "mean_radius_m": 0.07197146825770424
+        },
+        "rolling": {
+          "issued": 1641,
+          "covered": 1626,
+          "radius_sum_m": 117.07838482649355,
+          "n": 1641,
+          "acceptance": 1,
+          "coverage": 0.9908592321755028,
+          "covered_all": 0.9908592321755028,
+          "mean_radius_m": 0.07134575553107468
+        },
+        "selective": {
+          "issued": 1493,
+          "covered": 1478,
+          "radius_sum_m": 106.44374805888899,
+          "n": 1641,
+          "acceptance": 0.9098110907982937,
+          "coverage": 0.9899531145344943,
+          "covered_all": 0.9006703229737965,
+          "mean_radius_m": 0.07129520968445344
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 3,
+      "horizon_s": 3,
+      "level": 0.9,
+      "delay_s": 0,
+      "frozen_radius_m": 0.17259011166590635,
+      "metrics": {
+        "fixed": {
+          "issued": 550,
+          "covered": 517,
+          "radius_sum_m": 94.92456141624928,
+          "n": 550,
+          "acceptance": 1,
+          "coverage": 0.94,
+          "covered_all": 0.94,
+          "mean_radius_m": 0.17259011166590776
+        },
+        "rolling": {
+          "issued": 550,
+          "covered": 494,
+          "radius_sum_m": 79.15861749165563,
+          "n": 550,
+          "acceptance": 1,
+          "coverage": 0.8981818181818182,
+          "covered_all": 0.8981818181818182,
+          "mean_radius_m": 0.1439247590757375
+        },
+        "selective": {
+          "issued": 511,
+          "covered": 455,
+          "radius_sum_m": 72.65397530985763,
+          "n": 550,
+          "acceptance": 0.9290909090909091,
+          "coverage": 0.8904109589041096,
+          "covered_all": 0.8272727272727273,
+          "mean_radius_m": 0.1421799908216392
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 3,
+      "horizon_s": 3,
+      "level": 0.9,
+      "delay_s": 5,
+      "frozen_radius_m": 0.17259011166590635,
+      "metrics": {
+        "fixed": {
+          "issued": 550,
+          "covered": 517,
+          "radius_sum_m": 94.92456141624928,
+          "n": 550,
+          "acceptance": 1,
+          "coverage": 0.94,
+          "covered_all": 0.94,
+          "mean_radius_m": 0.17259011166590776
+        },
+        "rolling": {
+          "issued": 550,
+          "covered": 495,
+          "radius_sum_m": 79.25023855899228,
+          "n": 550,
+          "acceptance": 1,
+          "coverage": 0.9,
+          "covered_all": 0.9,
+          "mean_radius_m": 0.14409134283453143
+        },
+        "selective": {
+          "issued": 509,
+          "covered": 454,
+          "radius_sum_m": 72.40041615386244,
+          "n": 550,
+          "acceptance": 0.9254545454545454,
+          "coverage": 0.8919449901768173,
+          "covered_all": 0.8254545454545454,
+          "mean_radius_m": 0.1422405032492386
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 3,
+      "horizon_s": 3,
+      "level": 0.9,
+      "delay_s": 30,
+      "frozen_radius_m": 0.17259011166590635,
+      "metrics": {
+        "fixed": {
+          "issued": 550,
+          "covered": 517,
+          "radius_sum_m": 94.92456141624928,
+          "n": 550,
+          "acceptance": 1,
+          "coverage": 0.94,
+          "covered_all": 0.94,
+          "mean_radius_m": 0.17259011166590776
+        },
+        "rolling": {
+          "issued": 550,
+          "covered": 491,
+          "radius_sum_m": 79.4789282282632,
+          "n": 550,
+          "acceptance": 1,
+          "coverage": 0.8927272727272727,
+          "covered_all": 0.8927272727272727,
+          "mean_radius_m": 0.14450714223320582
+        },
+        "selective": {
+          "issued": 501,
+          "covered": 442,
+          "radius_sum_m": 71.27956160818874,
+          "n": 550,
+          "acceptance": 0.9109090909090909,
+          "coverage": 0.8822355289421158,
+          "covered_all": 0.8036363636363636,
+          "mean_radius_m": 0.142274574068241
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 3,
+      "horizon_s": 3,
+      "level": 0.95,
+      "delay_s": 0,
+      "frozen_radius_m": 0.1956069644794121,
+      "metrics": {
+        "fixed": {
+          "issued": 550,
+          "covered": 532,
+          "radius_sum_m": 107.58383046367588,
+          "n": 550,
+          "acceptance": 1,
+          "coverage": 0.9672727272727273,
+          "covered_all": 0.9672727272727273,
+          "mean_radius_m": 0.1956069644794107
+        },
+        "rolling": {
+          "issued": 550,
+          "covered": 521,
+          "radius_sum_m": 99.7254782094368,
+          "n": 550,
+          "acceptance": 1,
+          "coverage": 0.9472727272727273,
+          "covered_all": 0.9472727272727273,
+          "mean_radius_m": 0.1813190512898851
+        },
+        "selective": {
+          "issued": 511,
+          "covered": 482,
+          "radius_sum_m": 92.1728604222273,
+          "n": 550,
+          "acceptance": 0.9290909090909091,
+          "coverage": 0.9432485322896281,
+          "covered_all": 0.8763636363636363,
+          "mean_radius_m": 0.1803774176560221
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 3,
+      "horizon_s": 3,
+      "level": 0.95,
+      "delay_s": 5,
+      "frozen_radius_m": 0.1956069644794121,
+      "metrics": {
+        "fixed": {
+          "issued": 550,
+          "covered": 532,
+          "radius_sum_m": 107.58383046367588,
+          "n": 550,
+          "acceptance": 1,
+          "coverage": 0.9672727272727273,
+          "covered_all": 0.9672727272727273,
+          "mean_radius_m": 0.1956069644794107
+        },
+        "rolling": {
+          "issued": 550,
+          "covered": 521,
+          "radius_sum_m": 99.73412604441589,
+          "n": 550,
+          "acceptance": 1,
+          "coverage": 0.9472727272727273,
+          "covered_all": 0.9472727272727273,
+          "mean_radius_m": 0.1813347746262107
+        },
+        "selective": {
+          "issued": 509,
+          "covered": 480,
+          "radius_sum_m": 91.79029432824757,
+          "n": 550,
+          "acceptance": 0.9254545454545454,
+          "coverage": 0.9430255402750491,
+          "covered_all": 0.8727272727272727,
+          "mean_radius_m": 0.18033456646021134
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 3,
+      "horizon_s": 3,
+      "level": 0.95,
+      "delay_s": 30,
+      "frozen_radius_m": 0.1956069644794121,
+      "metrics": {
+        "fixed": {
+          "issued": 550,
+          "covered": 532,
+          "radius_sum_m": 107.58383046367588,
+          "n": 550,
+          "acceptance": 1,
+          "coverage": 0.9672727272727273,
+          "covered_all": 0.9672727272727273,
+          "mean_radius_m": 0.1956069644794107
+        },
+        "rolling": {
+          "issued": 550,
+          "covered": 521,
+          "radius_sum_m": 99.73709707542461,
+          "n": 550,
+          "acceptance": 1,
+          "coverage": 0.9472727272727273,
+          "covered_all": 0.9472727272727273,
+          "mean_radius_m": 0.18134017650077203
+        },
+        "selective": {
+          "issued": 501,
+          "covered": 472,
+          "radius_sum_m": 90.21187954476488,
+          "n": 550,
+          "acceptance": 0.9109090909090909,
+          "coverage": 0.9421157684630739,
+          "covered_all": 0.8581818181818182,
+          "mean_radius_m": 0.180063631825878
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 3,
+      "horizon_s": 3,
+      "level": 0.99,
+      "delay_s": 0,
+      "frozen_radius_m": 0.21581389869839243,
+      "metrics": {
+        "fixed": {
+          "issued": 550,
+          "covered": 549,
+          "radius_sum_m": 118.69764428411425,
+          "n": 550,
+          "acceptance": 1,
+          "coverage": 0.9981818181818182,
+          "covered_all": 0.9981818181818182,
+          "mean_radius_m": 0.21581389869838954
+        },
+        "rolling": {
+          "issued": 550,
+          "covered": 545,
+          "radius_sum_m": 118.6545567570145,
+          "n": 550,
+          "acceptance": 1,
+          "coverage": 0.990909090909091,
+          "covered_all": 0.990909090909091,
+          "mean_radius_m": 0.21573555774002637
+        },
+        "selective": {
+          "issued": 444,
+          "covered": 439,
+          "radius_sum_m": 95.77616416034218,
+          "n": 550,
+          "acceptance": 0.8072727272727273,
+          "coverage": 0.9887387387387387,
+          "covered_all": 0.7981818181818182,
+          "mean_radius_m": 0.2157120814422121
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 3,
+      "horizon_s": 3,
+      "level": 0.99,
+      "delay_s": 5,
+      "frozen_radius_m": 0.21581389869839243,
+      "metrics": {
+        "fixed": {
+          "issued": 550,
+          "covered": 549,
+          "radius_sum_m": 118.69764428411425,
+          "n": 550,
+          "acceptance": 1,
+          "coverage": 0.9981818181818182,
+          "covered_all": 0.9981818181818182,
+          "mean_radius_m": 0.21581389869838954
+        },
+        "rolling": {
+          "issued": 550,
+          "covered": 546,
+          "radius_sum_m": 118.65516812367923,
+          "n": 550,
+          "acceptance": 1,
+          "coverage": 0.9927272727272727,
+          "covered_all": 0.9927272727272727,
+          "mean_radius_m": 0.21573666931578042
+        },
+        "selective": {
+          "issued": 442,
+          "covered": 438,
+          "radius_sum_m": 95.34514772961012,
+          "n": 550,
+          "acceptance": 0.8036363636363636,
+          "coverage": 0.9909502262443439,
+          "covered_all": 0.7963636363636364,
+          "mean_radius_m": 0.21571300391314507
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 3,
+      "horizon_s": 3,
+      "level": 0.99,
+      "delay_s": 30,
+      "frozen_radius_m": 0.21581389869839243,
+      "metrics": {
+        "fixed": {
+          "issued": 550,
+          "covered": 549,
+          "radius_sum_m": 118.69764428411425,
+          "n": 550,
+          "acceptance": 1,
+          "coverage": 0.9981818181818182,
+          "covered_all": 0.9981818181818182,
+          "mean_radius_m": 0.21581389869838954
+        },
+        "rolling": {
+          "issued": 550,
+          "covered": 547,
+          "radius_sum_m": 118.64991975777983,
+          "n": 550,
+          "acceptance": 1,
+          "coverage": 0.9945454545454545,
+          "covered_all": 0.9945454545454545,
+          "mean_radius_m": 0.21572712683232695
+        },
+        "selective": {
+          "issued": 433,
+          "covered": 430,
+          "radius_sum_m": 93.39841544543116,
+          "n": 550,
+          "acceptance": 0.7872727272727272,
+          "coverage": 0.9930715935334873,
+          "covered_all": 0.7818181818181819,
+          "mean_radius_m": 0.21570072851138836
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 4,
+      "horizon_s": 1,
+      "level": 0.9,
+      "delay_s": 0,
+      "frozen_radius_m": 0.06603095469437041,
+      "metrics": {
+        "fixed": {
+          "issued": 1487,
+          "covered": 1480,
+          "radius_sum_m": 98.18802963052758,
+          "n": 1487,
+          "acceptance": 1,
+          "coverage": 0.9952925353059852,
+          "covered_all": 0.9952925353059852,
+          "mean_radius_m": 0.06603095469436959
+        },
+        "rolling": {
+          "issued": 1487,
+          "covered": 1343,
+          "radius_sum_m": 20.476490304952616,
+          "n": 1487,
+          "acceptance": 1,
+          "coverage": 0.9031607262945528,
+          "covered_all": 0.9031607262945528,
+          "mean_radius_m": 0.013770336452557241
+        },
+        "selective": {
+          "issued": 1450,
+          "covered": 1308,
+          "radius_sum_m": 18.285938899565846,
+          "n": 1487,
+          "acceptance": 0.9751176866173503,
+          "coverage": 0.9020689655172414,
+          "covered_all": 0.8796234028244788,
+          "mean_radius_m": 0.01261099234452817
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 4,
+      "horizon_s": 1,
+      "level": 0.9,
+      "delay_s": 5,
+      "frozen_radius_m": 0.06603095469437041,
+      "metrics": {
+        "fixed": {
+          "issued": 1487,
+          "covered": 1480,
+          "radius_sum_m": 98.18802963052758,
+          "n": 1487,
+          "acceptance": 1,
+          "coverage": 0.9952925353059852,
+          "covered_all": 0.9952925353059852,
+          "mean_radius_m": 0.06603095469436959
+        },
+        "rolling": {
+          "issued": 1487,
+          "covered": 1335,
+          "radius_sum_m": 20.819111534768222,
+          "n": 1487,
+          "acceptance": 1,
+          "coverage": 0.8977807666442502,
+          "covered_all": 0.8977807666442502,
+          "mean_radius_m": 0.014000747501525367
+        },
+        "selective": {
+          "issued": 1446,
+          "covered": 1296,
+          "radius_sum_m": 18.366756043224562,
+          "n": 1487,
+          "acceptance": 0.972427706792199,
+          "coverage": 0.8962655601659751,
+          "covered_all": 0.8715534633490248,
+          "mean_radius_m": 0.012701767664747277
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 4,
+      "horizon_s": 1,
+      "level": 0.9,
+      "delay_s": 30,
+      "frozen_radius_m": 0.06603095469437041,
+      "metrics": {
+        "fixed": {
+          "issued": 1487,
+          "covered": 1480,
+          "radius_sum_m": 98.18802963052758,
+          "n": 1487,
+          "acceptance": 1,
+          "coverage": 0.9952925353059852,
+          "covered_all": 0.9952925353059852,
+          "mean_radius_m": 0.06603095469436959
+        },
+        "rolling": {
+          "issued": 1487,
+          "covered": 1357,
+          "radius_sum_m": 22.44425835494089,
+          "n": 1487,
+          "acceptance": 1,
+          "coverage": 0.9125756556825824,
+          "covered_all": 0.9125756556825824,
+          "mean_radius_m": 0.015093650541318688
+        },
+        "selective": {
+          "issued": 1424,
+          "covered": 1296,
+          "radius_sum_m": 18.541764697213736,
+          "n": 1487,
+          "acceptance": 0.9576328177538669,
+          "coverage": 0.9101123595505618,
+          "covered_all": 0.8715534633490248,
+          "mean_radius_m": 0.013020902175009647
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 4,
+      "horizon_s": 1,
+      "level": 0.95,
+      "delay_s": 0,
+      "frozen_radius_m": 0.06855553495473585,
+      "metrics": {
+        "fixed": {
+          "issued": 1487,
+          "covered": 1483,
+          "radius_sum_m": 101.9420804776933,
+          "n": 1487,
+          "acceptance": 1,
+          "coverage": 0.9973100201748487,
+          "covered_all": 0.9973100201748487,
+          "mean_radius_m": 0.06855553495473658
+        },
+        "rolling": {
+          "issued": 1487,
+          "covered": 1424,
+          "radius_sum_m": 26.73335754074906,
+          "n": 1487,
+          "acceptance": 1,
+          "coverage": 0.9576328177538669,
+          "covered_all": 0.9576328177538669,
+          "mean_radius_m": 0.017978048110792913
+        },
+        "selective": {
+          "issued": 1450,
+          "covered": 1387,
+          "radius_sum_m": 24.424613803262588,
+          "n": 1487,
+          "acceptance": 0.9751176866173503,
+          "coverage": 0.956551724137931,
+          "covered_all": 0.9327505043712172,
+          "mean_radius_m": 0.01684456124362937
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 4,
+      "horizon_s": 1,
+      "level": 0.95,
+      "delay_s": 5,
+      "frozen_radius_m": 0.06855553495473585,
+      "metrics": {
+        "fixed": {
+          "issued": 1487,
+          "covered": 1483,
+          "radius_sum_m": 101.9420804776933,
+          "n": 1487,
+          "acceptance": 1,
+          "coverage": 0.9973100201748487,
+          "covered_all": 0.9973100201748487,
+          "mean_radius_m": 0.06855553495473658
+        },
+        "rolling": {
+          "issued": 1487,
+          "covered": 1422,
+          "radius_sum_m": 27.104530607839365,
+          "n": 1487,
+          "acceptance": 1,
+          "coverage": 0.9562878278412912,
+          "covered_all": 0.9562878278412912,
+          "mean_radius_m": 0.018227660126321026
+        },
+        "selective": {
+          "issued": 1446,
+          "covered": 1381,
+          "radius_sum_m": 24.52393408545434,
+          "n": 1487,
+          "acceptance": 0.972427706792199,
+          "coverage": 0.9550484094052559,
+          "covered_all": 0.9287155346334902,
+          "mean_radius_m": 0.01695984376587437
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 4,
+      "horizon_s": 1,
+      "level": 0.95,
+      "delay_s": 30,
+      "frozen_radius_m": 0.06855553495473585,
+      "metrics": {
+        "fixed": {
+          "issued": 1487,
+          "covered": 1483,
+          "radius_sum_m": 101.9420804776933,
+          "n": 1487,
+          "acceptance": 1,
+          "coverage": 0.9973100201748487,
+          "covered_all": 0.9973100201748487,
+          "mean_radius_m": 0.06855553495473658
+        },
+        "rolling": {
+          "issued": 1487,
+          "covered": 1430,
+          "radius_sum_m": 28.804589445712935,
+          "n": 1487,
+          "acceptance": 1,
+          "coverage": 0.9616677874915938,
+          "covered_all": 0.9616677874915938,
+          "mean_radius_m": 0.019370941120183546
+        },
+        "selective": {
+          "issued": 1424,
+          "covered": 1367,
+          "radius_sum_m": 24.718629602997765,
+          "n": 1487,
+          "acceptance": 0.9576328177538669,
+          "coverage": 0.9599719101123596,
+          "covered_all": 0.9193006052454606,
+          "mean_radius_m": 0.017358588204352363
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 4,
+      "horizon_s": 1,
+      "level": 0.99,
+      "delay_s": 0,
+      "frozen_radius_m": 0.07271789299484689,
+      "metrics": {
+        "fixed": {
+          "issued": 1487,
+          "covered": 1485,
+          "radius_sum_m": 108.13150688333585,
+          "n": 1487,
+          "acceptance": 1,
+          "coverage": 0.9986550100874243,
+          "covered_all": 0.9986550100874243,
+          "mean_radius_m": 0.07271789299484589
+        },
+        "rolling": {
+          "issued": 1487,
+          "covered": 1479,
+          "radius_sum_m": 44.64686709399333,
+          "n": 1487,
+          "acceptance": 1,
+          "coverage": 0.9946200403496974,
+          "covered_all": 0.9946200403496974,
+          "mean_radius_m": 0.030024792934763504
+        },
+        "selective": {
+          "issued": 1384,
+          "covered": 1376,
+          "radius_sum_m": 37.37666274242315,
+          "n": 1487,
+          "acceptance": 0.9307330195023538,
+          "coverage": 0.9942196531791907,
+          "covered_all": 0.9253530598520511,
+          "mean_radius_m": 0.027006259206953143
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 4,
+      "horizon_s": 1,
+      "level": 0.99,
+      "delay_s": 5,
+      "frozen_radius_m": 0.07271789299484689,
+      "metrics": {
+        "fixed": {
+          "issued": 1487,
+          "covered": 1485,
+          "radius_sum_m": 108.13150688333585,
+          "n": 1487,
+          "acceptance": 1,
+          "coverage": 0.9986550100874243,
+          "covered_all": 0.9986550100874243,
+          "mean_radius_m": 0.07271789299484589
+        },
+        "rolling": {
+          "issued": 1487,
+          "covered": 1480,
+          "radius_sum_m": 45.052815020278935,
+          "n": 1487,
+          "acceptance": 1,
+          "coverage": 0.9952925353059852,
+          "covered_all": 0.9952925353059852,
+          "mean_radius_m": 0.030297790867706075
+        },
+        "selective": {
+          "issued": 1379,
+          "covered": 1372,
+          "radius_sum_m": 37.41902120373453,
+          "n": 1487,
+          "acceptance": 0.9273705447209146,
+          "coverage": 0.9949238578680203,
+          "covered_all": 0.9226630800268998,
+          "mean_radius_m": 0.02713489572424549
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 4,
+      "horizon_s": 1,
+      "level": 0.99,
+      "delay_s": 30,
+      "frozen_radius_m": 0.07271789299484689,
+      "metrics": {
+        "fixed": {
+          "issued": 1487,
+          "covered": 1485,
+          "radius_sum_m": 108.13150688333585,
+          "n": 1487,
+          "acceptance": 1,
+          "coverage": 0.9986550100874243,
+          "covered_all": 0.9986550100874243,
+          "mean_radius_m": 0.07271789299484589
+        },
+        "rolling": {
+          "issued": 1487,
+          "covered": 1482,
+          "radius_sum_m": 46.89365819535797,
+          "n": 1487,
+          "acceptance": 1,
+          "coverage": 0.9966375252185609,
+          "covered_all": 0.9966375252185609,
+          "mean_radius_m": 0.0315357486182636
+        },
+        "selective": {
+          "issued": 1354,
+          "covered": 1349,
+          "radius_sum_m": 37.44193682436194,
+          "n": 1487,
+          "acceptance": 0.9105581708137189,
+          "coverage": 0.9963072378138847,
+          "covered_all": 0.9071956960322798,
+          "mean_radius_m": 0.027652833695983706
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 4,
+      "horizon_s": 3,
+      "level": 0.9,
+      "delay_s": 0,
+      "frozen_radius_m": 0.19712148600495066,
+      "metrics": {
+        "fixed": {
+          "issued": 494,
+          "covered": 491,
+          "radius_sum_m": 97.37801408644505,
+          "n": 494,
+          "acceptance": 1,
+          "coverage": 0.9939271255060729,
+          "covered_all": 0.9939271255060729,
+          "mean_radius_m": 0.1971214860049495
+        },
+        "rolling": {
+          "issued": 494,
+          "covered": 470,
+          "radius_sum_m": 33.116346218858766,
+          "n": 494,
+          "acceptance": 1,
+          "coverage": 0.951417004048583,
+          "covered_all": 0.951417004048583,
+          "mean_radius_m": 0.0670371380948558
+        },
+        "selective": {
+          "issued": 462,
+          "covered": 440,
+          "radius_sum_m": 26.808458666700282,
+          "n": 494,
+          "acceptance": 0.9352226720647774,
+          "coverage": 0.9523809523809523,
+          "covered_all": 0.8906882591093117,
+          "mean_radius_m": 0.058026966811039575
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 4,
+      "horizon_s": 3,
+      "level": 0.9,
+      "delay_s": 5,
+      "frozen_radius_m": 0.19712148600495066,
+      "metrics": {
+        "fixed": {
+          "issued": 494,
+          "covered": 491,
+          "radius_sum_m": 97.37801408644505,
+          "n": 494,
+          "acceptance": 1,
+          "coverage": 0.9939271255060729,
+          "covered_all": 0.9939271255060729,
+          "mean_radius_m": 0.1971214860049495
+        },
+        "rolling": {
+          "issued": 494,
+          "covered": 470,
+          "radius_sum_m": 33.510603814377255,
+          "n": 494,
+          "acceptance": 1,
+          "coverage": 0.951417004048583,
+          "covered_all": 0.951417004048583,
+          "mean_radius_m": 0.06783523039347622
+        },
+        "selective": {
+          "issued": 460,
+          "covered": 438,
+          "radius_sum_m": 26.80847329020888,
+          "n": 494,
+          "acceptance": 0.9311740890688259,
+          "coverage": 0.9521739130434783,
+          "covered_all": 0.8866396761133604,
+          "mean_radius_m": 0.058279289761323655
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 4,
+      "horizon_s": 3,
+      "level": 0.9,
+      "delay_s": 30,
+      "frozen_radius_m": 0.19712148600495066,
+      "metrics": {
+        "fixed": {
+          "issued": 494,
+          "covered": 491,
+          "radius_sum_m": 97.37801408644505,
+          "n": 494,
+          "acceptance": 1,
+          "coverage": 0.9939271255060729,
+          "covered_all": 0.9939271255060729,
+          "mean_radius_m": 0.1971214860049495
+        },
+        "rolling": {
+          "issued": 494,
+          "covered": 471,
+          "radius_sum_m": 35.169820288575394,
+          "n": 494,
+          "acceptance": 1,
+          "coverage": 0.9534412955465587,
+          "covered_all": 0.9534412955465587,
+          "mean_radius_m": 0.07119396819549675
+        },
+        "selective": {
+          "issued": 452,
+          "covered": 431,
+          "radius_sum_m": 26.890717876367436,
+          "n": 494,
+          "acceptance": 0.9149797570850202,
+          "coverage": 0.9535398230088495,
+          "covered_all": 0.8724696356275303,
+          "mean_radius_m": 0.059492738664529726
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 4,
+      "horizon_s": 3,
+      "level": 0.95,
+      "delay_s": 0,
+      "frozen_radius_m": 0.20503429297512626,
+      "metrics": {
+        "fixed": {
+          "issued": 494,
+          "covered": 493,
+          "radius_sum_m": 101.28694072971285,
+          "n": 494,
+          "acceptance": 1,
+          "coverage": 0.9979757085020243,
+          "covered_all": 0.9979757085020243,
+          "mean_radius_m": 0.20503429297512724
+        },
+        "rolling": {
+          "issued": 494,
+          "covered": 487,
+          "radius_sum_m": 42.36870692017074,
+          "n": 494,
+          "acceptance": 1,
+          "coverage": 0.9858299595141701,
+          "covered_all": 0.9858299595141701,
+          "mean_radius_m": 0.0857666131987262
+        },
+        "selective": {
+          "issued": 462,
+          "covered": 455,
+          "radius_sum_m": 35.80760954496669,
+          "n": 494,
+          "acceptance": 0.9352226720647774,
+          "coverage": 0.9848484848484849,
+          "covered_all": 0.9210526315789473,
+          "mean_radius_m": 0.07750564836572876
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 4,
+      "horizon_s": 3,
+      "level": 0.95,
+      "delay_s": 5,
+      "frozen_radius_m": 0.20503429297512626,
+      "metrics": {
+        "fixed": {
+          "issued": 494,
+          "covered": 493,
+          "radius_sum_m": 101.28694072971285,
+          "n": 494,
+          "acceptance": 1,
+          "coverage": 0.9979757085020243,
+          "covered_all": 0.9979757085020243,
+          "mean_radius_m": 0.20503429297512724
+        },
+        "rolling": {
+          "issued": 494,
+          "covered": 487,
+          "radius_sum_m": 42.77855049189922,
+          "n": 494,
+          "acceptance": 1,
+          "coverage": 0.9858299595141701,
+          "covered_all": 0.9858299595141701,
+          "mean_radius_m": 0.08659625605647615
+        },
+        "selective": {
+          "issued": 460,
+          "covered": 453,
+          "radius_sum_m": 35.80738453074492,
+          "n": 494,
+          "acceptance": 0.9311740890688259,
+          "coverage": 0.9847826086956522,
+          "covered_all": 0.917004048582996,
+          "mean_radius_m": 0.07784214028422809
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 4,
+      "horizon_s": 3,
+      "level": 0.95,
+      "delay_s": 30,
+      "frozen_radius_m": 0.20503429297512626,
+      "metrics": {
+        "fixed": {
+          "issued": 494,
+          "covered": 493,
+          "radius_sum_m": 101.28694072971285,
+          "n": 494,
+          "acceptance": 1,
+          "coverage": 0.9979757085020243,
+          "covered_all": 0.9979757085020243,
+          "mean_radius_m": 0.20503429297512724
+        },
+        "rolling": {
+          "issued": 494,
+          "covered": 488,
+          "radius_sum_m": 44.49170064731075,
+          "n": 494,
+          "acceptance": 1,
+          "coverage": 0.9878542510121457,
+          "covered_all": 0.9878542510121457,
+          "mean_radius_m": 0.09006417135083147
+        },
+        "selective": {
+          "issued": 452,
+          "covered": 446,
+          "radius_sum_m": 35.880260342355434,
+          "n": 494,
+          "acceptance": 0.9149797570850202,
+          "coverage": 0.9867256637168141,
+          "covered_all": 0.902834008097166,
+          "mean_radius_m": 0.0793811069521138
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 4,
+      "horizon_s": 3,
+      "level": 0.99,
+      "delay_s": 0,
+      "frozen_radius_m": 0.2162118641868202,
+      "metrics": {
+        "fixed": {
+          "issued": 494,
+          "covered": 494,
+          "radius_sum_m": 106.80866090828832,
+          "n": 494,
+          "acceptance": 1,
+          "coverage": 1,
+          "covered_all": 1,
+          "mean_radius_m": 0.21621186418681845
+        },
+        "rolling": {
+          "issued": 494,
+          "covered": 492,
+          "radius_sum_m": 58.01417575019193,
+          "n": 494,
+          "acceptance": 1,
+          "coverage": 0.9959514170040485,
+          "covered_all": 0.9959514170040485,
+          "mean_radius_m": 0.11743760273318204
+        },
+        "selective": {
+          "issued": 395,
+          "covered": 393,
+          "radius_sum_m": 36.60920119569666,
+          "n": 494,
+          "acceptance": 0.7995951417004049,
+          "coverage": 0.9949367088607595,
+          "covered_all": 0.7955465587044535,
+          "mean_radius_m": 0.09268152201442194
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 4,
+      "horizon_s": 3,
+      "level": 0.99,
+      "delay_s": 5,
+      "frozen_radius_m": 0.2162118641868202,
+      "metrics": {
+        "fixed": {
+          "issued": 494,
+          "covered": 494,
+          "radius_sum_m": 106.80866090828832,
+          "n": 494,
+          "acceptance": 1,
+          "coverage": 1,
+          "covered_all": 1,
+          "mean_radius_m": 0.21621186418681845
+        },
+        "rolling": {
+          "issued": 494,
+          "covered": 492,
+          "radius_sum_m": 58.44626501631061,
+          "n": 494,
+          "acceptance": 1,
+          "coverage": 0.9959514170040485,
+          "covered_all": 0.9959514170040485,
+          "mean_radius_m": 0.11831227736095265
+        },
+        "selective": {
+          "issued": 393,
+          "covered": 391,
+          "radius_sum_m": 36.608866733441694,
+          "n": 494,
+          "acceptance": 0.7955465587044535,
+          "coverage": 0.9949109414758269,
+          "covered_all": 0.791497975708502,
+          "mean_radius_m": 0.09315233265506792
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 4,
+      "horizon_s": 3,
+      "level": 0.99,
+      "delay_s": 30,
+      "frozen_radius_m": 0.2162118641868202,
+      "metrics": {
+        "fixed": {
+          "issued": 494,
+          "covered": 494,
+          "radius_sum_m": 106.80866090828832,
+          "n": 494,
+          "acceptance": 1,
+          "coverage": 1,
+          "covered_all": 1,
+          "mean_radius_m": 0.21621186418681845
+        },
+        "rolling": {
+          "issued": 494,
+          "covered": 492,
+          "radius_sum_m": 60.20777774882849,
+          "n": 494,
+          "acceptance": 1,
+          "coverage": 0.9959514170040485,
+          "covered_all": 0.9959514170040485,
+          "mean_radius_m": 0.12187809260896455
+        },
+        "selective": {
+          "issued": 385,
+          "covered": 383,
+          "radius_sum_m": 36.640684552464975,
+          "n": 494,
+          "acceptance": 0.7793522267206477,
+          "coverage": 0.9948051948051948,
+          "covered_all": 0.7753036437246964,
+          "mean_radius_m": 0.09517060922718175
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 5,
+      "horizon_s": 1,
+      "level": 0.9,
+      "delay_s": 0,
+      "frozen_radius_m": 0.06603095469437041,
+      "metrics": {
+        "fixed": {
+          "issued": 1764,
+          "covered": 1733,
+          "radius_sum_m": 116.4786040808679,
+          "n": 1764,
+          "acceptance": 1,
+          "coverage": 0.9824263038548753,
+          "covered_all": 0.9824263038548753,
+          "mean_radius_m": 0.06603095469436955
+        },
+        "rolling": {
+          "issued": 1764,
+          "covered": 1592,
+          "radius_sum_m": 58.92957907560578,
+          "n": 1764,
+          "acceptance": 1,
+          "coverage": 0.9024943310657596,
+          "covered_all": 0.9024943310657596,
+          "mean_radius_m": 0.03340679085918695
+        },
+        "selective": {
+          "issued": 1720,
+          "covered": 1550,
+          "radius_sum_m": 56.41082776426422,
+          "n": 1764,
+          "acceptance": 0.9750566893424036,
+          "coverage": 0.9011627906976745,
+          "covered_all": 0.8786848072562359,
+          "mean_radius_m": 0.032796992886200124
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 5,
+      "horizon_s": 1,
+      "level": 0.9,
+      "delay_s": 5,
+      "frozen_radius_m": 0.06603095469437041,
+      "metrics": {
+        "fixed": {
+          "issued": 1764,
+          "covered": 1733,
+          "radius_sum_m": 116.4786040808679,
+          "n": 1764,
+          "acceptance": 1,
+          "coverage": 0.9824263038548753,
+          "covered_all": 0.9824263038548753,
+          "mean_radius_m": 0.06603095469436955
+        },
+        "rolling": {
+          "issued": 1764,
+          "covered": 1590,
+          "radius_sum_m": 59.071038574319076,
+          "n": 1764,
+          "acceptance": 1,
+          "coverage": 0.9013605442176871,
+          "covered_all": 0.9013605442176871,
+          "mean_radius_m": 0.033486983318774984
+        },
+        "selective": {
+          "issued": 1714,
+          "covered": 1542,
+          "radius_sum_m": 56.16310456170884,
+          "n": 1764,
+          "acceptance": 0.971655328798186,
+          "coverage": 0.8996499416569428,
+          "covered_all": 0.8741496598639455,
+          "mean_radius_m": 0.03276727220636455
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 5,
+      "horizon_s": 1,
+      "level": 0.9,
+      "delay_s": 30,
+      "frozen_radius_m": 0.06603095469437041,
+      "metrics": {
+        "fixed": {
+          "issued": 1764,
+          "covered": 1733,
+          "radius_sum_m": 116.4786040808679,
+          "n": 1764,
+          "acceptance": 1,
+          "coverage": 0.9824263038548753,
+          "covered_all": 0.9824263038548753,
+          "mean_radius_m": 0.06603095469436955
+        },
+        "rolling": {
+          "issued": 1764,
+          "covered": 1598,
+          "radius_sum_m": 59.652788811976045,
+          "n": 1764,
+          "acceptance": 1,
+          "coverage": 0.9058956916099773,
+          "covered_all": 0.9058956916099773,
+          "mean_radius_m": 0.03381677370293427
+        },
+        "selective": {
+          "issued": 1691,
+          "covered": 1527,
+          "radius_sum_m": 55.236259300733856,
+          "n": 1764,
+          "acceptance": 0.9586167800453514,
+          "coverage": 0.9030159668835009,
+          "covered_all": 0.8656462585034014,
+          "mean_radius_m": 0.03266484878813356
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 5,
+      "horizon_s": 1,
+      "level": 0.95,
+      "delay_s": 0,
+      "frozen_radius_m": 0.06855553495473585,
+      "metrics": {
+        "fixed": {
+          "issued": 1764,
+          "covered": 1749,
+          "radius_sum_m": 120.93196366015627,
+          "n": 1764,
+          "acceptance": 1,
+          "coverage": 0.9914965986394558,
+          "covered_all": 0.9914965986394558,
+          "mean_radius_m": 0.06855553495473711
+        },
+        "rolling": {
+          "issued": 1764,
+          "covered": 1675,
+          "radius_sum_m": 86.76136759301274,
+          "n": 1764,
+          "acceptance": 1,
+          "coverage": 0.949546485260771,
+          "covered_all": 0.949546485260771,
+          "mean_radius_m": 0.049184448748873434
+        },
+        "selective": {
+          "issued": 1720,
+          "covered": 1631,
+          "radius_sum_m": 83.84955561020185,
+          "n": 1764,
+          "acceptance": 0.9750566893424036,
+          "coverage": 0.9482558139534883,
+          "covered_all": 0.9246031746031746,
+          "mean_radius_m": 0.04874974163383828
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 5,
+      "horizon_s": 1,
+      "level": 0.95,
+      "delay_s": 5,
+      "frozen_radius_m": 0.06855553495473585,
+      "metrics": {
+        "fixed": {
+          "issued": 1764,
+          "covered": 1749,
+          "radius_sum_m": 120.93196366015627,
+          "n": 1764,
+          "acceptance": 1,
+          "coverage": 0.9914965986394558,
+          "covered_all": 0.9914965986394558,
+          "mean_radius_m": 0.06855553495473711
+        },
+        "rolling": {
+          "issued": 1764,
+          "covered": 1671,
+          "radius_sum_m": 86.75203745109059,
+          "n": 1764,
+          "acceptance": 1,
+          "coverage": 0.9472789115646258,
+          "covered_all": 0.9472789115646258,
+          "mean_radius_m": 0.04917915955277244
+        },
+        "selective": {
+          "issued": 1714,
+          "covered": 1621,
+          "radius_sum_m": 83.45318862507229,
+          "n": 1764,
+          "acceptance": 0.971655328798186,
+          "coverage": 0.9457409568261377,
+          "covered_all": 0.9189342403628118,
+          "mean_radius_m": 0.04868914155488465
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 5,
+      "horizon_s": 1,
+      "level": 0.95,
+      "delay_s": 30,
+      "frozen_radius_m": 0.06855553495473585,
+      "metrics": {
+        "fixed": {
+          "issued": 1764,
+          "covered": 1749,
+          "radius_sum_m": 120.93196366015627,
+          "n": 1764,
+          "acceptance": 1,
+          "coverage": 0.9914965986394558,
+          "covered_all": 0.9914965986394558,
+          "mean_radius_m": 0.06855553495473711
+        },
+        "rolling": {
+          "issued": 1764,
+          "covered": 1680,
+          "radius_sum_m": 86.85142757515804,
+          "n": 1764,
+          "acceptance": 1,
+          "coverage": 0.9523809523809523,
+          "covered_all": 0.9523809523809523,
+          "mean_radius_m": 0.04923550316052043
+        },
+        "selective": {
+          "issued": 1691,
+          "covered": 1607,
+          "radius_sum_m": 82.09868225548807,
+          "n": 1764,
+          "acceptance": 0.9586167800453514,
+          "coverage": 0.9503252513305737,
+          "covered_all": 0.9109977324263039,
+          "mean_radius_m": 0.048550373894434104
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 5,
+      "horizon_s": 1,
+      "level": 0.99,
+      "delay_s": 0,
+      "frozen_radius_m": 0.07271789299484689,
+      "metrics": {
+        "fixed": {
+          "issued": 1764,
+          "covered": 1762,
+          "radius_sum_m": 128.27436324290798,
+          "n": 1764,
+          "acceptance": 1,
+          "coverage": 0.9988662131519275,
+          "covered_all": 0.9988662131519275,
+          "mean_radius_m": 0.0727178929948458
+        },
+        "rolling": {
+          "issued": 1764,
+          "covered": 1750,
+          "radius_sum_m": 120.63738674829231,
+          "n": 1764,
+          "acceptance": 1,
+          "coverage": 0.9920634920634921,
+          "covered_all": 0.9920634920634921,
+          "mean_radius_m": 0.06838854124052852
+        },
+        "selective": {
+          "issued": 1653,
+          "covered": 1639,
+          "radius_sum_m": 112.59134416361807,
+          "n": 1764,
+          "acceptance": 0.9370748299319728,
+          "coverage": 0.9915305505142166,
+          "covered_all": 0.9291383219954649,
+          "mean_radius_m": 0.06811333585215855
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 5,
+      "horizon_s": 1,
+      "level": 0.99,
+      "delay_s": 5,
+      "frozen_radius_m": 0.07271789299484689,
+      "metrics": {
+        "fixed": {
+          "issued": 1764,
+          "covered": 1762,
+          "radius_sum_m": 128.27436324290798,
+          "n": 1764,
+          "acceptance": 1,
+          "coverage": 0.9988662131519275,
+          "covered_all": 0.9988662131519275,
+          "mean_radius_m": 0.0727178929948458
+        },
+        "rolling": {
+          "issued": 1764,
+          "covered": 1751,
+          "radius_sum_m": 120.60618926286656,
+          "n": 1764,
+          "acceptance": 1,
+          "coverage": 0.9926303854875284,
+          "covered_all": 0.9926303854875284,
+          "mean_radius_m": 0.0683708555911942
+        },
+        "selective": {
+          "issued": 1648,
+          "covered": 1635,
+          "radius_sum_m": 112.18930964003344,
+          "n": 1764,
+          "acceptance": 0.9342403628117913,
+          "coverage": 0.9921116504854369,
+          "covered_all": 0.9268707482993197,
+          "mean_radius_m": 0.06807603740293292
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 5,
+      "horizon_s": 1,
+      "level": 0.99,
+      "delay_s": 30,
+      "frozen_radius_m": 0.07271789299484689,
+      "metrics": {
+        "fixed": {
+          "issued": 1764,
+          "covered": 1762,
+          "radius_sum_m": 128.27436324290798,
+          "n": 1764,
+          "acceptance": 1,
+          "coverage": 0.9988662131519275,
+          "covered_all": 0.9988662131519275,
+          "mean_radius_m": 0.0727178929948458
+        },
+        "rolling": {
+          "issued": 1764,
+          "covered": 1750,
+          "radius_sum_m": 120.64135029971736,
+          "n": 1764,
+          "acceptance": 1,
+          "coverage": 0.9920634920634921,
+          "covered_all": 0.9920634920634921,
+          "mean_radius_m": 0.0683907881517672
+        },
+        "selective": {
+          "issued": 1622,
+          "covered": 1608,
+          "radius_sum_m": 110.3358990848477,
+          "n": 1764,
+          "acceptance": 0.9195011337868481,
+          "coverage": 0.9913686806411838,
+          "covered_all": 0.9115646258503401,
+          "mean_radius_m": 0.06802459869596035
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 5,
+      "horizon_s": 3,
+      "level": 0.9,
+      "delay_s": 0,
+      "frozen_radius_m": 0.19712148600495066,
+      "metrics": {
+        "fixed": {
+          "issued": 583,
+          "covered": 572,
+          "radius_sum_m": 114.92182634088522,
+          "n": 583,
+          "acceptance": 1,
+          "coverage": 0.9811320754716981,
+          "covered_all": 0.9811320754716981,
+          "mean_radius_m": 0.19712148600494891
+        },
+        "rolling": {
+          "issued": 583,
+          "covered": 522,
+          "radius_sum_m": 70.04323455368109,
+          "n": 583,
+          "acceptance": 1,
+          "coverage": 0.8953687821612349,
+          "covered_all": 0.8953687821612349,
+          "mean_radius_m": 0.12014276938881834
+        },
+        "selective": {
+          "issued": 548,
+          "covered": 488,
+          "radius_sum_m": 63.356626847512445,
+          "n": 583,
+          "acceptance": 0.9399656946826758,
+          "coverage": 0.8905109489051095,
+          "covered_all": 0.8370497427101201,
+          "mean_radius_m": 0.11561428256845337
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 5,
+      "horizon_s": 3,
+      "level": 0.9,
+      "delay_s": 5,
+      "frozen_radius_m": 0.19712148600495066,
+      "metrics": {
+        "fixed": {
+          "issued": 583,
+          "covered": 572,
+          "radius_sum_m": 114.92182634088522,
+          "n": 583,
+          "acceptance": 1,
+          "coverage": 0.9811320754716981,
+          "covered_all": 0.9811320754716981,
+          "mean_radius_m": 0.19712148600494891
+        },
+        "rolling": {
+          "issued": 583,
+          "covered": 522,
+          "radius_sum_m": 70.18343153558791,
+          "n": 583,
+          "acceptance": 1,
+          "coverage": 0.8953687821612349,
+          "covered_all": 0.8953687821612349,
+          "mean_radius_m": 0.12038324448642868
+        },
+        "selective": {
+          "issued": 546,
+          "covered": 486,
+          "radius_sum_m": 63.115488265616065,
+          "n": 583,
+          "acceptance": 0.9365351629502573,
+          "coverage": 0.8901098901098901,
+          "covered_all": 0.8336192109777015,
+          "mean_radius_m": 0.11559613235460818
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 5,
+      "horizon_s": 3,
+      "level": 0.9,
+      "delay_s": 30,
+      "frozen_radius_m": 0.19712148600495066,
+      "metrics": {
+        "fixed": {
+          "issued": 583,
+          "covered": 572,
+          "radius_sum_m": 114.92182634088522,
+          "n": 583,
+          "acceptance": 1,
+          "coverage": 0.9811320754716981,
+          "covered_all": 0.9811320754716981,
+          "mean_radius_m": 0.19712148600494891
+        },
+        "rolling": {
+          "issued": 583,
+          "covered": 526,
+          "radius_sum_m": 70.66644527496221,
+          "n": 583,
+          "acceptance": 1,
+          "coverage": 0.902229845626072,
+          "covered_all": 0.902229845626072,
+          "mean_radius_m": 0.1212117414664875
+        },
+        "selective": {
+          "issued": 538,
+          "covered": 482,
+          "radius_sum_m": 62.033250058179824,
+          "n": 583,
+          "acceptance": 0.9228130360205832,
+          "coverage": 0.895910780669145,
+          "covered_all": 0.8267581475128645,
+          "mean_radius_m": 0.11530343876985097
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 5,
+      "horizon_s": 3,
+      "level": 0.95,
+      "delay_s": 0,
+      "frozen_radius_m": 0.20503429297512626,
+      "metrics": {
+        "fixed": {
+          "issued": 583,
+          "covered": 577,
+          "radius_sum_m": 119.53499280449925,
+          "n": 583,
+          "acceptance": 1,
+          "coverage": 0.9897084048027445,
+          "covered_all": 0.9897084048027445,
+          "mean_radius_m": 0.20503429297512737
+        },
+        "rolling": {
+          "issued": 583,
+          "covered": 557,
+          "radius_sum_m": 94.18270733998095,
+          "n": 583,
+          "acceptance": 1,
+          "coverage": 0.9554030874785592,
+          "covered_all": 0.9554030874785592,
+          "mean_radius_m": 0.16154838308744587
+        },
+        "selective": {
+          "issued": 548,
+          "covered": 522,
+          "radius_sum_m": 87.1555653343737,
+          "n": 583,
+          "acceptance": 0.9399656946826758,
+          "coverage": 0.9525547445255474,
+          "covered_all": 0.8953687821612349,
+          "mean_radius_m": 0.1590430024349885
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 5,
+      "horizon_s": 3,
+      "level": 0.95,
+      "delay_s": 5,
+      "frozen_radius_m": 0.20503429297512626,
+      "metrics": {
+        "fixed": {
+          "issued": 583,
+          "covered": 577,
+          "radius_sum_m": 119.53499280449925,
+          "n": 583,
+          "acceptance": 1,
+          "coverage": 0.9897084048027445,
+          "covered_all": 0.9897084048027445,
+          "mean_radius_m": 0.20503429297512737
+        },
+        "rolling": {
+          "issued": 583,
+          "covered": 557,
+          "radius_sum_m": 94.26522391494187,
+          "n": 583,
+          "acceptance": 1,
+          "coverage": 0.9554030874785592,
+          "covered_all": 0.9554030874785592,
+          "mean_radius_m": 0.16168992095187285
+        },
+        "selective": {
+          "issued": 546,
+          "covered": 520,
+          "radius_sum_m": 86.86471811189203,
+          "n": 583,
+          "acceptance": 0.9365351629502573,
+          "coverage": 0.9523809523809523,
+          "covered_all": 0.8919382504288165,
+          "mean_radius_m": 0.15909289031482057
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 5,
+      "horizon_s": 3,
+      "level": 0.95,
+      "delay_s": 30,
+      "frozen_radius_m": 0.20503429297512626,
+      "metrics": {
+        "fixed": {
+          "issued": 583,
+          "covered": 577,
+          "radius_sum_m": 119.53499280449925,
+          "n": 583,
+          "acceptance": 1,
+          "coverage": 0.9897084048027445,
+          "covered_all": 0.9897084048027445,
+          "mean_radius_m": 0.20503429297512737
+        },
+        "rolling": {
+          "issued": 583,
+          "covered": 556,
+          "radius_sum_m": 94.54163903590904,
+          "n": 583,
+          "acceptance": 1,
+          "coverage": 0.9536878216123499,
+          "covered_all": 0.9536878216123499,
+          "mean_radius_m": 0.16216404637377194
+        },
+        "selective": {
+          "issued": 538,
+          "covered": 511,
+          "radius_sum_m": 85.51542909592371,
+          "n": 583,
+          "acceptance": 0.9228130360205832,
+          "coverage": 0.949814126394052,
+          "covered_all": 0.8765008576329331,
+          "mean_radius_m": 0.15895061170246041
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 5,
+      "horizon_s": 3,
+      "level": 0.99,
+      "delay_s": 0,
+      "frozen_radius_m": 0.2162118641868202,
+      "metrics": {
+        "fixed": {
+          "issued": 583,
+          "covered": 582,
+          "radius_sum_m": 126.05151682091508,
+          "n": 583,
+          "acceptance": 1,
+          "coverage": 0.9982847341337907,
+          "covered_all": 0.9982847341337907,
+          "mean_radius_m": 0.21621186418681831
+        },
+        "rolling": {
+          "issued": 583,
+          "covered": 578,
+          "radius_sum_m": 124.73249212469972,
+          "n": 583,
+          "acceptance": 1,
+          "coverage": 0.9914236706689536,
+          "covered_all": 0.9914236706689536,
+          "mean_radius_m": 0.21394938614871306
+        },
+        "selective": {
+          "issued": 481,
+          "covered": 476,
+          "radius_sum_m": 102.68745004159257,
+          "n": 583,
+          "acceptance": 0.8250428816466552,
+          "coverage": 0.9896049896049897,
+          "covered_all": 0.8164665523156089,
+          "mean_radius_m": 0.21348742212389307
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 5,
+      "horizon_s": 3,
+      "level": 0.99,
+      "delay_s": 5,
+      "frozen_radius_m": 0.2162118641868202,
+      "metrics": {
+        "fixed": {
+          "issued": 583,
+          "covered": 582,
+          "radius_sum_m": 126.05151682091508,
+          "n": 583,
+          "acceptance": 1,
+          "coverage": 0.9982847341337907,
+          "covered_all": 0.9982847341337907,
+          "mean_radius_m": 0.21621186418681831
+        },
+        "rolling": {
+          "issued": 583,
+          "covered": 578,
+          "radius_sum_m": 124.75247534253828,
+          "n": 583,
+          "acceptance": 1,
+          "coverage": 0.9914236706689536,
+          "covered_all": 0.9914236706689536,
+          "mean_radius_m": 0.21398366268016858
+        },
+        "selective": {
+          "issued": 479,
+          "covered": 474,
+          "radius_sum_m": 102.27500953105749,
+          "n": 583,
+          "acceptance": 0.8216123499142367,
+          "coverage": 0.9895615866388309,
+          "covered_all": 0.8130360205831904,
+          "mean_radius_m": 0.21351776520053756
+        }
+      }
+    },
+    {
+      "session": 3,
+      "robot": 5,
+      "horizon_s": 3,
+      "level": 0.99,
+      "delay_s": 30,
+      "frozen_radius_m": 0.2162118641868202,
+      "metrics": {
+        "fixed": {
+          "issued": 583,
+          "covered": 582,
+          "radius_sum_m": 126.05151682091508,
+          "n": 583,
+          "acceptance": 1,
+          "coverage": 0.9982847341337907,
+          "covered_all": 0.9982847341337907,
+          "mean_radius_m": 0.21621186418681831
+        },
+        "rolling": {
+          "issued": 583,
+          "covered": 578,
+          "radius_sum_m": 124.78974647740117,
+          "n": 583,
+          "acceptance": 1,
+          "coverage": 0.9914236706689536,
+          "covered_all": 0.9914236706689536,
+          "mean_radius_m": 0.21404759258559378
+        },
+        "selective": {
+          "issued": 470,
+          "covered": 465,
+          "radius_sum_m": 100.36637388823904,
+          "n": 583,
+          "acceptance": 0.8061749571183533,
+          "coverage": 0.9893617021276596,
+          "covered_all": 0.7975986277873071,
+          "mean_radius_m": 0.2135454763579554
+        }
+      }
+    }
+  ],
+  "summary": [
+    {
+      "session": 3,
+      "h": 1,
+      "method": "fixed",
+      "robots": 5,
+      "n": 8403,
+      "issued": 8403,
+      "covered": 8262,
+      "acceptance": 1,
+      "coverage": 0.9832202784719742,
+      "worst_robot_coverage": 0.9719683120048751,
+      "worst_robot_acceptance": 1,
+      "mean_radius_cm": 6.808321607166609,
+      "descriptive_gate_pass": true
+    },
+    {
+      "session": 3,
+      "h": 1,
+      "method": "rolling",
+      "robots": 5,
+      "n": 8403,
+      "issued": 8403,
+      "covered": 7991,
+      "acceptance": 1,
+      "coverage": 0.9509698917053433,
+      "worst_robot_coverage": 0.9472789115646258,
+      "worst_robot_acceptance": 1,
+      "mean_radius_cm": 4.919601843207122,
+      "descriptive_gate_pass": false
+    },
+    {
+      "session": 3,
+      "h": 1,
+      "method": "selective",
+      "robots": 5,
+      "n": 8403,
+      "issued": 8149,
+      "covered": 7740,
+      "acceptance": 0.9697727002261097,
+      "coverage": 0.9498097926125905,
+      "worst_robot_coverage": 0.9457409568261377,
+      "worst_robot_acceptance": 0.9664838513101767,
+      "mean_radius_cm": 4.873348775701636,
+      "descriptive_gate_pass": false
+    },
+    {
+      "session": 3,
+      "h": 3,
+      "method": "fixed",
+      "robots": 5,
+      "n": 2806,
+      "issued": 2806,
+      "covered": 2755,
+      "acceptance": 1,
+      "coverage": 0.9818246614397719,
+      "worst_robot_coverage": 0.9672727272727273,
+      "worst_robot_acceptance": 1,
+      "mean_radius_cm": 20.080352250631023,
+      "descriptive_gate_pass": true
+    },
+    {
+      "session": 3,
+      "h": 3,
+      "method": "rolling",
+      "robots": 5,
+      "n": 2806,
+      "issued": 2806,
+      "covered": 2689,
+      "acceptance": 1,
+      "coverage": 0.9583036350677121,
+      "worst_robot_coverage": 0.9472727272727273,
+      "worst_robot_acceptance": 1,
+      "mean_radius_cm": 15.885093386903614,
+      "descriptive_gate_pass": false
+    },
+    {
+      "session": 3,
+      "h": 3,
+      "method": "selective",
+      "robots": 5,
+      "n": 2806,
+      "issued": 2614,
+      "covered": 2499,
+      "acceptance": 0.9315751960085531,
+      "coverage": 0.9560061208875287,
+      "worst_robot_coverage": 0.9430255402750491,
+      "worst_robot_acceptance": 0.9250425894378195,
+      "mean_radius_cm": 15.612134518466037,
+      "descriptive_gate_pass": false
+    }
+  ]
+}

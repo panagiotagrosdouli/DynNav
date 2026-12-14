@@ -1,0 +1,78 @@
+{
+  "run": 49300308130,
+  "revision": "f2bd868e22609e954b80ee30cb47f7026350839a",
+  "artifact": 16759992743,
+  "digest": "sha256:32faa293c41da7bd64e30516691f42976a89071eafe18610e9c5a218b2b8cad6",
+  "frames": [
+    {
+      "path": "C23_scene_0.png",
+      "sim_time_s": 0.008,
+      "sha256": "af4a3509aad7b8571b8c772df0247d6276f7e59c58561a180ec3caa3a2537278",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C23_scene_1.png",
+      "sim_time_s": 1.2,
+      "sha256": "a3916548018b0ac68f53a71f2d232784603fa12c48e6266b442801d1ed49de5c",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C23_scene_2.png",
+      "sim_time_s": 2.2,
+      "sha256": "3ccdbeedefec22825a7436d31be72cf1a9b2ebfeccf6d1309caa25a7c9b00a69",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C23_scene_3.png",
+      "sim_time_s": 3.2,
+      "sha256": "a496c97145fa8f853fbb92faf06f8ca3b8a97c98fa3605fb56b547da2a62b59d",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C23_scene_final.png",
+      "sim_time_s": 5.6,
+      "sha256": "b7842f909dec43f2102862fcdc380e53bc0619398d295dbd27c2030abc422f26",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    }
+  ],
+  "commissioning": {
+    "id": "C23",
+    "name": "Splat",
+    "valid": true,
+    "world_pose_samples": 101,
+    "wheel_odometry_samples": 101,
+    "imu_samples": 110,
+    "sensor_counts": {
+      "rgb": 16,
+      "depth": 16
+    },
+    "displacement_m": 0.634909555859239,
+    "yaw_change_rad": 0.6044530302527599,
+    "c05_states": [],
+    "c05_synthetic_risk_stop_max_speed_m_s": null,
+    "contribution_algorithm_wired": false,
+    "physical_robot_trials": 0
+  },
+  "bag_messages": 4000,
+  "mcap_sha256": "a0afe2543136f3ce5b31884249005a6dcf02917d9ee3fb675b1e092d968b7a64",
+  "topics": {
+    "/model/c23/imu": 136,
+    "/model/c23/rgb": 21,
+    "/model/c23/scene_camera": 34,
+    "/model/c23/depth": 21,
+    "/model/c23/ground_truth": 130,
+    "/model/c23/odometry": 130,
+    "/model/c23/cmd_vel": 55
+  },
+  "duration_ns": 10527235538
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "Synthetic two-candidate C03 gate; not neural inference, A* search, ROS2, or physical validation",
+  "tests_passed": 12,
+  "n": 2000,
+  "warmup": 100,
+  "p50_ms": 0.024527,
+  "p95_ms": 0.05281,
+  "p99_ms": 0.147641,
+  "max_ms": 0.634751,
+  "process_peak_rss_kib": 97164,
+  "python": "3.13.5",
+  "machine": "x86_64",
+  "platform": "Linux",
+  "local_blob_ids": {
+    "analyzer": "369fc9c7cbaac2cf6c19e2bc13bbdf7580097974",
+    "gate": "115b49714f88b58576f7b9e58530073e9ab09e87",
+    "tests": "6eceed4dbcbd5ec9e77c43b33fc3f19c3c512b5e"
+  },
+  "limitations": "Peak RSS is whole Python process, includes NumPy and tests. Single local run, no real-time deadlines, no robot hardware."
+}

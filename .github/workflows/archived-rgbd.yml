@@ -1,0 +1,46 @@
+name: C23 recorded RGB-D EKF TF2 and RTAB-Map
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/archived-rgbd.yml'
+      - 'scripts/rgbd_replay/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    container: ros:jazzy-ros-base-noble
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49300308130
+          name: rendered-fleet-C21-C24
+          path: /tmp/c23
+      - name: Replay captured sensors
+        run: |
+          set -eo pipefail
+          mkdir -p results/rtab
+          apt-get update
+          apt-get install -y --no-install-recommends ros-jazzy-rtabmap-slam ros-jazzy-robot-localization ros-jazzy-rosbag2 ros-jazzy-rosbag2-storage-mcap python3-numpy
+          source /opt/ros/jazzy/setup.bash
+          out="$PWD/results/rtab"
+          ros2 run robot_localization ekf_node --ros-args -r __node:=ekf_filter_node --params-file scripts/rgbd_replay/ekf.yaml > "$out/ekf.log" 2>&1 &
+          ekf=$!
+          ros2 run rtabmap_slam rtabmap --ros-args -p frame_id:=base_link -p odom_frame_id:=odom -p subscribe_depth:=true -p subscribe_rgb:=true -p approx_sync:=false -p database_path:="$out/map.db" -p 'RGBD/LinearUpdate:="0.03"' -p 'RGBD/AngularUpdate:="0.03"' -p 'Rtabmap/DetectionRate:="3"' -r rgb/image:=/rgb/image -r depth/image:=/depth/image -r rgb/camera_info:=/rgb/camera_info > "$out/rtab.log" 2>&1 &
+          mapper=$!
+          trap 'kill -TERM "$mapper" "$ekf" 2>/dev/null || true' EXIT
+          timeout 110 python3 scripts/rgbd_replay/replay.py /tmp/c23 "$out"
+          test -s "$out/map.db"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtabmap-recorded-c23
+          path: results/rtab
