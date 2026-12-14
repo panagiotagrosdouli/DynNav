@@ -5,4 +5,7 @@
     base_class_type="nav2_core::GlobalPlanner">
     <description>Costmap-backed risk- and recoverability-aware A* global planner.</description>
   </class>
+  <class name="dynnav_nav2_cpp::C01ErgoPlanner" type="dynnav_nav2_cpp::C01ErgoPlanner" base_class_type="nav2_core::GlobalPlanner">
+    <description>C01 Atlas neural tie-breaking on a four-connected observed-free costmap.</description>
+  </class>
 </library>
