@@ -14,3 +14,7 @@ The GUI capture uses actual X11 Gazebo and RViz windows, with live map, scan, TF
 [Workflow](../../.github/workflows/live-nav2-contributions.yml) · [Previous baseline live video and failed strict gate](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49323193286/artifacts/16772723540) · [Previous lifecycle failures](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49322112535).
 
 The other 22 registered tracks require their own application-specific integration and actual tests; copying these four videos or a baseline recording to them is not valid.
+
+## Controller configuration readback
+
+The archived C01 run aborted with error 105 (Failed to make progress); the retained configuration used a 0.5 m progress radius and 10 s allowance. The current short-path simulation protocol uses 0.10 m and 20 s respectively, with 0.10 m xy and 0.25 rad yaw goal tolerances. Before sending FollowPath, the mission now queries the actual active controller_server parameters and rejects mismatches. It retains the values in mission.json. The existing independent final-position, displacement and successful-action requirements are unchanged. This is simulation commissioning, not a physical robot controller configuration or evidence of success.
