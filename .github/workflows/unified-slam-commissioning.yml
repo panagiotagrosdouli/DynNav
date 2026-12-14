@@ -67,7 +67,12 @@ jobs:
             sleep 1
           done
           cp /tmp/dynnav_sim_*/nav2_params.yaml "$out/nav2_params.yaml"
-          python3 ros2_ws/src/dynnav_bringup/scripts/start_staged_simulation.py --simulation-only --out "$out/startup.json"
+          startup_rc=0
+          python3 ros2_ws/src/dynnav_bringup/scripts/start_staged_simulation.py --simulation-only --out "$out/startup.json" || startup_rc=$?
+          if test -s "$out/startup.json"; then
+            (cd "$out"; sha256sum startup.json nav2_params.yaml > startup_sha256.txt)
+          fi
+          test "$startup_rc" -eq 0
           python3 ros2_ws/src/dynnav_bringup/scripts/probe_live_slam.py --timeout 180 --out "$out/readiness.json"
           kill -0 "$pid"
           test -s "$out/occupancy.json"

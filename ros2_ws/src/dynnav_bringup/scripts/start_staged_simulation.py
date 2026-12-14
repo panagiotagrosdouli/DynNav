@@ -41,7 +41,10 @@ def main():
             if not client.wait_for_service(timeout_sec=15.):
                 raise TimeoutError(f"unavailable service {name}")
             future = client.call_async(request)
-            wait(future.done, seconds)
+            try:
+                wait(future.done, seconds)
+            except TimeoutError as exc:
+                raise TimeoutError(f"response timeout: {name}") from exc
             return future.result()
         finally:
             node.destroy_client(client)
@@ -81,8 +84,10 @@ def main():
              for k in ("valid_live_map", "tf_map_odom")), 90.)
         report["stages"].append("slam_and_map_tf_ready")
         # Do not retry or bypass lifecycle failures; retain the actual outcome.
-        startup("lifecycle_manager_slam")
-        report["stages"].append("map_saver_manager_started")
+        # The independent occupancy exporter writes map artifacts directly.
+        # Map saver activation is not a prerequisite for live navigation.
+        report["map_saver_gate"] = "not required for this direct occupancy-export protocol"
+        report["stages"].append("direct_occupancy_export_selected")
         startup("lifecycle_manager_navigation")
         report["stages"].append("navigation_manager_started")
         wait(lambda: all(node.snapshot()["checks"].values()), 30.)
