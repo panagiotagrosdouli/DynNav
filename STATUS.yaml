@@ -30,6 +30,20 @@ latest_reviewed_evidence:
     successful_legs: 5
     completed_recordings: 4
     evidence: docs/audits/DEDICATED_MISSION_REPEAT_2026-12-14.json
+  c02_c06_dedicated:
+    source_sha: 9b94547f448c04c8176f7887936d2b66d08b954a
+    run: 49373396253
+    C02:
+      artifact: 16799709313
+      execution: success
+      raw_1x_coverage: 1.0
+      scaled_1x_coverage: 0.0
+      calibration_superiority: unsupported
+    C06:
+      artifact: 16801825546
+      execution: success
+      energy: constant_load_model_not_measurement
+      rssi: unavailable
   c05_live_diagnostics:
     source_sha: ead630ea4a4758bddf0d5f631ad61bb36913f1c8
     run: 49367171221
