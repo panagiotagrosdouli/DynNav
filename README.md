@@ -1,5 +1,17 @@
 # DynNav
 
+## ROS 2 Jazzy / Gazebo Harmonic — recorded demonstrations
+
+| Atlas (LiDAR) | Iris (RGB) | Splat (RGB-D) |
+|:---:|:---:|:---:|
+| ![Actual Atlas simulation frames](contributions/01_learned_astar/robot/rendered.gif) | ![Actual Iris simulation frames](contributions/11_vlm_navigation_agent/robot/rendered.gif) | ![Actual Splat simulation frames](contributions/23_gaussian_splatting_mapper/robot/rendered.gif) |
+
+These animations use original Gazebo observer-camera frames from [run 49300308130](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130), not illustrative renders. [All 26 robots](robots/README.md) · [SHA-256 and ROS bag verification](robots/rendered_verification_49300308130.json).
+
+**Live SLAM Toolbox / Nav2 / RViz recording:** [video capture workflow](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/slam-video.yml). A completed capture publishes the MP4, GIF, live map and navigation report in its `slam-rviz-gazebo-video` artifact. [Earlier live SLAM map and readiness evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317505964/artifacts/16769377139) (navigation gate failed on that run). [RGB-D and 3D reconstruction results](robots/rgbd/README.md) · [LiDAR point cloud](robots/lidar/map.pcd).
+
+The fleet clips are motion/sensor commissioning, not a live SLAM demonstration or physical-robot video. The live video is not yet a verified artifact; its navigation outcome must be read from the recorded report.
+
 [Phase 2 Gazebo missions, mapping and training results](docs/PHASE2_RESULTS.md)
 
 [December 14 research status](docs/MASTER_RESEARCH_STATUS.md) · [Measured offline comparisons](docs/SCIENTIFIC_GAPS.md) · [C01–C26 tracker](docs/RESEARCH_PROGRESS_MATRIX.md)

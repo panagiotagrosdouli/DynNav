@@ -1,5 +1,17 @@
 # DynNav
 
+## ROS 2 Jazzy / Gazebo Harmonic — πραγματικές καταγραφές
+
+| Atlas (LiDAR) | Iris (RGB) | Splat (RGB-D) |
+|:---:|:---:|:---:|
+| ![Πραγματικά καρέ Atlas](contributions/01_learned_astar/robot/rendered.gif) | ![Πραγματικά καρέ Iris](contributions/11_vlm_navigation_agent/robot/rendered.gif) | ![Πραγματικά καρέ Splat](contributions/23_gaussian_splatting_mapper/robot/rendered.gif) |
+
+Τα GIF προέρχονται από πρωτότυπα καρέ του Gazebo ([run 49300308130](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130)), όχι από σχεδιαστικές απεικονίσεις. [Και τα 26 ρομπότ](robots/README.md) · [Επαλήθευση SHA-256 και ROS bags](robots/rendered_verification_49300308130.json).
+
+**Βίντεο ζωντανού SLAM Toolbox / Nav2 / RViz:** [workflow καταγραφής](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/slam-video.yml). Μετά από ολοκληρωμένη καταγραφή, το artifact `slam-rviz-gazebo-video` περιέχει MP4, GIF, χάρτη και αναφορά πλοήγησης. [Προηγούμενος πραγματικός χάρτης SLAM και έλεγχος ετοιμότητας](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317505964/artifacts/16769377139) (η δοκιμή πλοήγησης απέτυχε σε εκείνη την εκτέλεση). [Αποτελέσματα RGB-D και 3D reconstruction](robots/rgbd/README.md) · [Νέφος σημείων LiDAR](robots/lidar/map.pcd).
+
+Τα GIF του στόλου αφορούν έλεγχο κίνησης και αισθητήρων, όχι ζωντανό SLAM ή φυσικό ρομπότ. Το νέο βίντεο SLAM δεν έχει ακόμη επαληθευτεί· η έκβαση πλοήγησης καταγράφεται χωριστά.
+
 [Νεότερες εκτελέσεις Gazebo και αποτελέσματα εκπαίδευσης](docs/PHASE2_RESULTS.md)
 
 [Πρόοδος ανά ερευνητική συνεισφορά](docs/RESEARCH_PROGRESS_MATRIX.md) · [Πειραματικά αποτελέσματα και περιορισμοί](docs/SCIENTIFIC_GAPS.md)
