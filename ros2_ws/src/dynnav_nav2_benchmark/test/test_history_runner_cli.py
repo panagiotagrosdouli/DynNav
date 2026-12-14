@@ -1,9 +1,11 @@
 """History runner ROS launch CLI contract; requires the native ROS environment."""
+from importlib import import_module
 from pathlib import Path
+
 import pytest
 
 pytest.importorskip("rclpy")
-from dynnav_nav2_benchmark.history_dynamic_runner import _parse_args
+_parse_args = import_module("dynnav_nav2_benchmark.history_dynamic_runner")._parse_args
 
 
 def test_history_runner_accepts_ros_launch_arguments():
