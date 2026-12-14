@@ -47,6 +47,8 @@ Offline observations do not establish physical robot execution. Synthetic studie
 
 > **Executable semantic graph integrity upgrade:** [GRAPH_INTEGRITY_REPORT.md](GRAPH_INTEGRITY_REPORT.md) documents deterministic cross-process stub embeddings, preserved semantic embeddings and exact graph topology during JSON persistence, fail-closed malformed inputs, actual tests and honest scientific limitations. The model remains an untrained random label stub, **not CLIP or a physically validated robot map**.
 
+> **Exact geometry audit:** [EXACT_CONNECTIVITY_PROTOCOL.md](EXACT_CONNECTIVITY_PROTOCOL.md) adds exhaustive connected/disconnected free-cell pair verification, adjacency checks and JSON reload at three fixed scales. Nine local fixture tests passed; the new authentic-map replay remains pending.
+
 ## Plain-language summary
 
 A robot does not always need to plan over every grid cell.
