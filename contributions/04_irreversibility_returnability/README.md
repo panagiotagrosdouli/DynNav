@@ -1,5 +1,10 @@
 # Irreversibility, Returnability, and Recoverability
 
+## 2026-12-14 — Multi-cell returnability and minimum cuts
+
+[Exact internal minimum-cut study](docs/MULTICELL_RETURNABILITY_2026-12-14.md) extends the single-deletion model to arbitrary sets of simultaneous internal vertex deletions using node-split max flow. Three pinned historical real laser logs, 270 ordered queries; robustness to two internal deletions: Intel Research Lab 90/90; MIT CSAIL 18/90; Örebro 42/90. Retrospective restricted cuts among later occupied labels are separately reported. No physical obstacle or causal safety claim.
+
+
 ## 2026-12-14 — Three-site robust return distance
 
 [Cross-site replacement-distance benchmark](docs/CROSS_SITE_REPLACEMENT_DISTANCE_2026-12-14.md) replays the pinned Intel, MIT and Örebro processed laser logs with identical grid settings and retained endpoint pairs (270 ordered queries). Exact single internal cell deletion with protected endpoints: Intel Research Lab 90/90; MIT CSAIL 48/90; Örebro 90/90. Separate nominal, worst-case and later observation graph budgets; all failures retained. [Rooted cut analysis](docs/SINGLE_CELL_RETURNABILITY_2026-12-14.md) and [Örebro study](docs/OREBRO_REPLACEMENT_DISTANCE_2026-12-14.md) describe the model and provenance. No independent new data, physical return, calibrated collision risk or native Gazebo/CI claim.
