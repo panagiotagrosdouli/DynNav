@@ -110,7 +110,11 @@ def main():
             paused=time.monotonic()
             count=node.odom_count
             node.until(lambda: not node.reports[-1]["battery_fresh"] and node.odom_count>=count+10)
-            stale=node.reports[-1]
+            # Arrival staleness and simulated integration time are distinct.
+            # Keep the first stale report, then wait for a real simulated gap.
+            stale_observed=node.reports[-1]
+            node.until(lambda: node.last_stamp-node.samples[-1]>2_200_000_000)
+            stale=stale_observed
             report["dropout_observed_after_s"]=stale["arrival_monotonic_s"]-paused
             report["checks"]["stale_battery_not_power"]=(stale["discharge_power_w"] is None
                  and 0<=report["dropout_observed_after_s"]<=4.)
