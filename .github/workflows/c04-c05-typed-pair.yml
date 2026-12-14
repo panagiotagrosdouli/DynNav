@@ -5,6 +5,8 @@ on:
     paths:
       - "ros2_ws/src/dynnav_research_interfaces/**"
       - "contributions/05_safe_mode_navigation/**"
+      - "contributions/03_belief_risk_planning/code/**"
+      - "contributions/04_irreversibility_returnability/code/**"
       - ".github/workflows/c04-c05-typed-pair.yml"
 permissions:
   contents: read
@@ -23,10 +25,10 @@ jobs:
       - name: Install build and test dependencies
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-pytest ros-jazzy-ament-cmake ros-jazzy-rosidl-default-generators ros-jazzy-rosidl-default-runtime ros-jazzy-std-msgs
+          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-pytest python3-numpy ros-jazzy-ament-cmake ros-jazzy-rosidl-default-generators ros-jazzy-rosidl-default-runtime ros-jazzy-std-msgs
       - name: Test ingress and build typed interface
         run: |
-          python3 -m pytest -q contributions/05_safe_mode_navigation/tests/test_pair_ingress.py contributions/05_safe_mode_navigation/tests/test_paired_supervisor.py
+          python3 -m pytest -q contributions/05_safe_mode_navigation/tests/test_pair_ingress.py contributions/05_safe_mode_navigation/tests/test_paired_supervisor.py contributions/05_safe_mode_navigation/tests/test_mission_pair_producer.py
           source /opt/ros/jazzy/setup.bash
           colcon build --base-paths ros2_ws/src/dynnav_research_interfaces --packages-select dynnav_research_interfaces
       - name: Run typed middleware roundtrip (synthetic only)
@@ -42,6 +44,22 @@ jobs:
           trap 'kill -TERM "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
           timeout 90 python3 contributions/05_safe_mode_navigation/experiments/ros2_paired_roundtrip.py --out results/c04_c05_typed_pair/roundtrip.json
           kill -0 "$pid"
+      - name: Run algorithm-output typed producer roundtrip (synthetic only)
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          mkdir -p results/c04_c05_typed_pair
+          ros2 interface show dynnav_research_interfaces/msg/MissionSnapshot > results/c04_c05_typed_pair/mission_interface.txt
+          export ROS_DOMAIN_ID=162
+          python3 contributions/05_safe_mode_navigation/experiments/ros2_paired_diagnostics.py --context-id mission-smoke --max-age 5 > results/c04_c05_typed_pair/mission_consumer.log 2>&1 &
+          consumer=$!
+          python3 -m contributions.05_safe_mode_navigation.experiments.ros2_mission_pair_producer --ros-args -p context_id:=mission-smoke > results/c04_c05_typed_pair/mission_producer.log 2>&1 &
+          producer=$!
+          trap 'kill -TERM "$consumer" "$producer" 2>/dev/null || true; wait "$consumer" "$producer" 2>/dev/null || true' EXIT
+          timeout 90 python3 contributions/05_safe_mode_navigation/experiments/ros2_mission_pair_roundtrip.py --out results/c04_c05_typed_pair/mission_roundtrip.json
+          kill -0 "$consumer"
+          kill -0 "$producer"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
