@@ -1,5 +1,9 @@
 # Belief-Space and Risk-Aware Planning
 
+## 2026-12-14 — General robust spatial CVaR
+
+[General planner and proof scope](docs/GENERAL_ROBUST_CVAR_2026-12-14.md): arbitrary nonnegative lambda and alpha in [0,1), cell-score uncertainty boxes, bounded simple-path optimality intervals with cyclic-walk and compute-budget gaps retained. 3840 exhaustive small-grid oracle comparisons and 6 additional software controls passed in connected JS; no new LiDAR/ROS execution or calibrated safety claim.
+
 ## 2026-12-14 — Matched CVaR objective audit
 
 [Certificate-relative comparison](docs/MATCHED_CVAR_REGRET_2026-12-14.md) joins the archived candidate-library, bounded DFS and layered certificate on all 75 reachable queries (five blocked retained). The comparison quantifies optimization regret at lambda=10 and spatial CVaR90, not physical collision risk. Four software checks and the secondary analysis ran in connected JavaScript; native Node and independent raw replay remain open.
