@@ -1,5 +1,10 @@
 # Irreversibility, Returnability, and Recoverability
 
+## 2026-12-14 — Three-site robust return distance
+
+[Cross-site replacement-distance benchmark](docs/CROSS_SITE_REPLACEMENT_DISTANCE_2026-12-14.md) replays the pinned Intel, MIT and Örebro processed laser logs with identical grid settings and retained endpoint pairs (270 ordered queries). Exact single internal cell deletion with protected endpoints: Intel Research Lab 90/90; MIT CSAIL 48/90; Örebro 90/90. Separate nominal, worst-case and later observation graph budgets; all failures retained. [Rooted cut analysis](docs/SINGLE_CELL_RETURNABILITY_2026-12-14.md) and [Örebro study](docs/OREBRO_REPLACEMENT_DISTANCE_2026-12-14.md) describe the model and provenance. No independent new data, physical return, calibrated collision risk or native Gazebo/CI claim.
+
+
 ## Shared C01–C04 exploratory integration — 2026-12-11
 
 [Executed offline integration and cross-site transfer results](../../docs/C01_C04_INTEGRATED_OFFLINE_RESULTS_2026-12-11.md): 180 paired queries × 8 methods per study. Combined proxy reduces geometric peak but does not reduce paths touching later-observed occupied cells. C02-inspired occupancy recalibration is not native pose calibration; final-quarter coverage fails. Full synchronized native integration remains open.
