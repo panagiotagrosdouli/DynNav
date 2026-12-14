@@ -172,8 +172,7 @@
       "robot_profile": "TurtleBot3",
       "input_topics": [
         "/map",
-        "/scan",
-        "/tf"
+        "/dynnav/c07/robot_pose"
       ],
       "output_topic": "/dynnav/c07/view_goal",
       "mission": "Explore unknown area with retreat constraints",
@@ -185,7 +184,9 @@
       ],
       "historical_ros_source": null,
       "historical_dataset_document": "contributions/07_next_best_view/RECORDED_SCAN_NOVELTY_PROTOCOL.md",
-      "status": "commissioning_required"
+      "status": "static_frontier_proposal_implemented_native_validation_pending",
+      "new_ros_package": "ros2_ws/src/dynnav_c07_next_best_view",
+      "new_dataset_result": "contributions/07_next_best_view/results/c07_recorded_frontier_2026-12-14.json"
     },
     {
       "id": "C08",
