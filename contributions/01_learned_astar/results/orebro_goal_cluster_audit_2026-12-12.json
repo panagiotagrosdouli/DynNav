@@ -1,0 +1,84 @@
+{
+  "status": "executed_descriptive_goal_cluster_audit",
+  "seed": 20261213,
+  "bootstrap_draws": 20000,
+  "goal_clusters": 12,
+  "queries": 96,
+  "effects": [
+    {
+      "method": "learned_Intel Research Lab",
+      "reference": "classic",
+      "saving_pct": 7.006332082551592,
+      "percentile_95_ci": [
+        0.6071312505850183,
+        13.454882503361612
+      ],
+      "wins": 36,
+      "ties": 51,
+      "losses": 9
+    },
+    {
+      "method": "learned_MIT CSAIL",
+      "reference": "classic",
+      "saving_pct": 8.71833958724203,
+      "percentile_95_ci": [
+        -0.5335331926283976,
+        17.351837613236974
+      ],
+      "wins": 37,
+      "ties": 53,
+      "losses": 6
+    },
+    {
+      "method": "euclidean",
+      "reference": "classic",
+      "saving_pct": 10.04924953095685,
+      "percentile_95_ci": [
+        2.829779442529812,
+        17.910725095224265
+      ],
+      "wins": 34,
+      "ties": 52,
+      "losses": 10
+    },
+    {
+      "method": "learned_Intel Research Lab",
+      "reference": "euclidean",
+      "saving_pct": -3.3828705514274526,
+      "percentile_95_ci": [
+        -7.030210714337713,
+        -0.8642221616862273
+      ],
+      "wins": 20,
+      "ties": 65,
+      "losses": 11
+    },
+    {
+      "method": "learned_MIT CSAIL",
+      "reference": "euclidean",
+      "saving_pct": -1.479598487811229,
+      "percentile_95_ci": [
+        -7.375949120539169,
+        1.562071995982465
+      ],
+      "wins": 23,
+      "ties": 64,
+      "losses": 9
+    }
+  ],
+  "aggregate_headroom_recovered": [
+    {
+      "method": "learned_Intel Research Lab",
+      "pct": 37.590437244416485
+    },
+    {
+      "method": "learned_MIT CSAIL",
+      "pct": 46.77571563384712
+    },
+    {
+      "method": "euclidean",
+      "pct": 53.91632588864423
+    }
+  ],
+  "limits": "Resampling goals within one site, conditional on fixed map and fixed models. Unadjusted exploratory intervals, not a population-of-sites interval or a confirmatory significance test."
+}

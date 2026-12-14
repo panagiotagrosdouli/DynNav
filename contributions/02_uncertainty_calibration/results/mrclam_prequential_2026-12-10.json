@@ -1,0 +1,387 @@
+{
+  "method": "Exploratory retrospective prequential evaluation, frozen model, 128 completed-window calibration buffer, target miscoverage .05, adaptation gain .005; no parameter selection on these test outcomes. Ground-truth outcome feedback assumed available at window end; not live SLAM calibration. Unbounded outputs counted as abstentions, not successful finite predictions. Source sessions already inspected; temporal dependence, no independent confirmatory guarantee.",
+  "source": "ChengeYang/Probabilistic-Robotics-Algorithms",
+  "sourceRef": "b597045a9dd86bbb93799607691d7cc3f4e7d8b8",
+  "results": [
+    {
+      "session": "Dataset4 Robot3 (mirror attribution)",
+      "dir": "0.Dataset0",
+      "blobs": [
+        "0a58f51ae0b4dafbfaea747ea3563980993fec86",
+        "a06f50cb27783a9d6ee56de446a23662ff410c54"
+      ],
+      "bytes": [
+        4812695,
+        3275871
+      ],
+      "results": [
+        {
+          "horizon_s": 1,
+          "calibration_n": 687,
+          "test_n": 688,
+          "cut": 1248298249.774,
+          "stats": {
+            "frozen_neural": {
+              "n": 688,
+              "covered_finite": 663,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9636627906976745,
+              "operational_coverage": 0.9636627906976745,
+              "mean_finite_radius_m": 0.02473830336550977,
+              "p95_finite_radius_m": 0.0812790355351731
+            },
+            "frozen_fixed": {
+              "n": 688,
+              "covered_finite": 682,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9912790697674418,
+              "operational_coverage": 0.9912790697674418,
+              "mean_finite_radius_m": 0.0674155572616593,
+              "p95_finite_radius_m": 0.0674155572616589
+            },
+            "half_neural": {
+              "n": 688,
+              "covered_finite": 667,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9694767441860465,
+              "operational_coverage": 0.9694767441860465,
+              "mean_finite_radius_m": 0.025822982893897478,
+              "p95_finite_radius_m": 0.08463359447065248
+            },
+            "half_fixed": {
+              "n": 688,
+              "covered_finite": 682,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9912790697674418,
+              "operational_coverage": 0.9912790697674418,
+              "mean_finite_radius_m": 0.06682550217731165,
+              "p95_finite_radius_m": 0.06682550217731242
+            },
+            "rolling_neural": {
+              "n": 688,
+              "covered_finite": 654,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9505813953488372,
+              "operational_coverage": 0.9505813953488372,
+              "mean_finite_radius_m": 0.022304843098159943,
+              "p95_finite_radius_m": 0.07550170594054126
+            },
+            "adaptive_neural": {
+              "n": 688,
+              "covered_finite": 653,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9491279069767442,
+              "operational_coverage": 0.9491279069767442,
+              "mean_finite_radius_m": 0.022333362641560602,
+              "p95_finite_radius_m": 0.07550170594054126
+            },
+            "rolling_fixed": {
+              "n": 688,
+              "covered_finite": 652,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9476744186046512,
+              "operational_coverage": 0.9476744186046512,
+              "mean_finite_radius_m": 0.04868188839810008,
+              "p95_finite_radius_m": 0.06258846587231558
+            },
+            "adaptive_fixed": {
+              "n": 688,
+              "covered_finite": 651,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9462209302325582,
+              "operational_coverage": 0.9462209302325582,
+              "mean_finite_radius_m": 0.049318656872713355,
+              "p95_finite_radius_m": 0.06579558449295823
+            }
+          }
+        },
+        {
+          "horizon_s": 3,
+          "calibration_n": 230,
+          "test_n": 231,
+          "cut": 1248298249.774,
+          "stats": {
+            "frozen_neural": {
+              "n": 231,
+              "covered_finite": 226,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9783549783549783,
+              "operational_coverage": 0.9783549783549783,
+              "mean_finite_radius_m": 0.10803560109321338,
+              "p95_finite_radius_m": 0.2727785212344984
+            },
+            "frozen_fixed": {
+              "n": 231,
+              "covered_finite": 229,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9913419913419913,
+              "operational_coverage": 0.9913419913419913,
+              "mean_finite_radius_m": 0.19560696447941184,
+              "p95_finite_radius_m": 0.1956069644794121
+            },
+            "half_neural": {
+              "n": 231,
+              "covered_finite": 225,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.974025974025974,
+              "operational_coverage": 0.974025974025974,
+              "mean_finite_radius_m": 0.09901577037571292,
+              "p95_finite_radius_m": 0.25035958991459034
+            },
+            "half_fixed": {
+              "n": 231,
+              "covered_finite": 230,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9956709956709957,
+              "operational_coverage": 0.9956709956709957,
+              "mean_finite_radius_m": 0.20106660403861087,
+              "p95_finite_radius_m": 0.20106660403861182
+            },
+            "rolling_neural": {
+              "n": 231,
+              "covered_finite": 223,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9653679653679653,
+              "operational_coverage": 0.9653679653679653,
+              "mean_finite_radius_m": 0.08266049949544192,
+              "p95_finite_radius_m": 0.2088168126899791
+            },
+            "adaptive_neural": {
+              "n": 231,
+              "covered_finite": 221,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9567099567099567,
+              "operational_coverage": 0.9567099567099567,
+              "mean_finite_radius_m": 0.08000951657863649,
+              "p95_finite_radius_m": 0.20174351506945637
+            },
+            "rolling_fixed": {
+              "n": 231,
+              "covered_finite": 223,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9653679653679653,
+              "operational_coverage": 0.9653679653679653,
+              "mean_finite_radius_m": 0.15586493249742311,
+              "p95_finite_radius_m": 0.2024731614667484
+            },
+            "adaptive_fixed": {
+              "n": 231,
+              "covered_finite": 220,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9523809523809523,
+              "operational_coverage": 0.9523809523809523,
+              "mean_finite_radius_m": 0.14748221037735354,
+              "p95_finite_radius_m": 0.2024731614667484
+            }
+          }
+        }
+      ]
+    },
+    {
+      "session": "Dataset9 Robot3 (mirror attribution)",
+      "dir": "0.Dataset1",
+      "blobs": [
+        "a3fee36036087ce31443ea1b530150176835d379",
+        "cdd1e34d7eb20bd08037fa1464485f6d1417e80d"
+      ],
+      "bytes": [
+        7206122,
+        393408
+      ],
+      "results": [
+        {
+          "horizon_s": 1,
+          "calibration_n": 558,
+          "test_n": 579,
+          "cut": 1288972535.5514998,
+          "stats": {
+            "frozen_neural": {
+              "n": 579,
+              "covered_finite": 305,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.5267702936096719,
+              "operational_coverage": 0.5267702936096719,
+              "mean_finite_radius_m": 0.03441166312754504,
+              "p95_finite_radius_m": 0.10350596123122652
+            },
+            "frozen_fixed": {
+              "n": 579,
+              "covered_finite": 462,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.7979274611398963,
+              "operational_coverage": 0.7979274611398963,
+              "mean_finite_radius_m": 0.06741555726165893,
+              "p95_finite_radius_m": 0.0674155572616589
+            },
+            "half_neural": {
+              "n": 579,
+              "covered_finite": 452,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.7806563039723662,
+              "operational_coverage": 0.7806563039723662,
+              "mean_finite_radius_m": 0.045169344732816266,
+              "p95_finite_radius_m": 0.12225579030625805
+            },
+            "half_fixed": {
+              "n": 579,
+              "covered_finite": 450,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.7772020725388601,
+              "operational_coverage": 0.7772020725388601,
+              "mean_finite_radius_m": 0.05474360298678177,
+              "p95_finite_radius_m": 0.05474360298678126
+            },
+            "rolling_neural": {
+              "n": 579,
+              "covered_finite": 541,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9343696027633851,
+              "operational_coverage": 0.9343696027633851,
+              "mean_finite_radius_m": 0.2942989929782458,
+              "p95_finite_radius_m": 0.8154687427757786
+            },
+            "adaptive_neural": {
+              "n": 579,
+              "covered_finite": 549,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9481865284974094,
+              "operational_coverage": 0.9481865284974094,
+              "mean_finite_radius_m": 0.29368617347787607,
+              "p95_finite_radius_m": 0.8169406843117036
+            },
+            "rolling_fixed": {
+              "n": 579,
+              "covered_finite": 542,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9360967184801382,
+              "operational_coverage": 0.9360967184801382,
+              "mean_finite_radius_m": 0.18498848993423256,
+              "p95_finite_radius_m": 0.2863863590355415
+            },
+            "adaptive_fixed": {
+              "n": 579,
+              "covered_finite": 553,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9550949913644214,
+              "operational_coverage": 0.9550949913644214,
+              "mean_finite_radius_m": 0.18682367091321833,
+              "p95_finite_radius_m": 0.2892155257910598
+            }
+          }
+        },
+        {
+          "horizon_s": 3,
+          "calibration_n": 176,
+          "test_n": 194,
+          "cut": 1288972535.5514998,
+          "stats": {
+            "frozen_neural": {
+              "n": 194,
+              "covered_finite": 9,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.04639175257731959,
+              "operational_coverage": 0.04639175257731959,
+              "mean_finite_radius_m": 0.05743190703700848,
+              "p95_finite_radius_m": 0.21284089910329346
+            },
+            "frozen_fixed": {
+              "n": 194,
+              "covered_finite": 116,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.5979381443298969,
+              "operational_coverage": 0.5979381443298969,
+              "mean_finite_radius_m": 0.19560696447941223,
+              "p95_finite_radius_m": 0.1956069644794121
+            },
+            "half_neural": {
+              "n": 194,
+              "covered_finite": 160,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.8247422680412371,
+              "operational_coverage": 0.8247422680412371,
+              "mean_finite_radius_m": 0.7757281550672858,
+              "p95_finite_radius_m": 2.2737001174268685
+            },
+            "half_fixed": {
+              "n": 194,
+              "covered_finite": 159,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.8195876288659794,
+              "operational_coverage": 0.8195876288659794,
+              "mean_finite_radius_m": 0.45565467569013635,
+              "p95_finite_radius_m": 0.4556546756901355
+            },
+            "rolling_neural": {
+              "n": 194,
+              "covered_finite": 185,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9536082474226805,
+              "operational_coverage": 0.9536082474226805,
+              "mean_finite_radius_m": 2.441269280001939,
+              "p95_finite_radius_m": 7.637809363516432
+            },
+            "adaptive_neural": {
+              "n": 194,
+              "covered_finite": 188,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9690721649484536,
+              "operational_coverage": 0.9690721649484536,
+              "mean_finite_radius_m": 2.50005589457887,
+              "p95_finite_radius_m": 7.752465240065645
+            },
+            "rolling_fixed": {
+              "n": 194,
+              "covered_finite": 185,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9536082474226805,
+              "operational_coverage": 0.9536082474226805,
+              "mean_finite_radius_m": 0.7648121445638651,
+              "p95_finite_radius_m": 0.8203397676612315
+            },
+            "adaptive_fixed": {
+              "n": 194,
+              "covered_finite": 186,
+              "abstain_unbounded": 0,
+              "empty_set": 0,
+              "finite_coverage": 0.9587628865979382,
+              "operational_coverage": 0.9587628865979382,
+              "mean_finite_radius_m": 0.7769784925679447,
+              "p95_finite_radius_m": 0.8413488030996389
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

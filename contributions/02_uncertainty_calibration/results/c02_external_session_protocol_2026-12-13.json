@@ -1,0 +1,263 @@
+{
+  "status": "Prospective within this work session: pinned before retrieving or evaluating Dataset2/3 source contents. Search of DynNav default-branch code found no exact MRCLAM_Dataset2/3 references; this cannot establish absence from all prior work.",
+  "official_source": "https://asrl.utias.utoronto.ca/datasets/mrclam/",
+  "mirrors": [
+    {
+      "repo": "n3w-born/EKF_in_MRCLAM",
+      "commit": "7956c0dd3527f396a2bc33ddd839a3a9edb7427c"
+    },
+    {
+      "repo": "doclorenzo/SLAM-Project",
+      "commit": "729e8e35c27e9cfcd86ecefa294fca86aa59e576"
+    }
+  ],
+  "sources": [
+    {
+      "session": 2,
+      "robot": 1,
+      "type": "Groundtruth",
+      "git_blob": "2914323715e05d9f610a4aeea799de9b0e7475a0",
+      "ascii_bytes": 5794445,
+      "paths": [
+        "01_DATA/MRCLAM_Dataset2/Robot1_Groundtruth.dat",
+        "data/raw/MRCLAM_Dataset2/Robot1_Groundtruth.dat"
+      ]
+    },
+    {
+      "session": 2,
+      "robot": 1,
+      "type": "Odometry",
+      "git_blob": "612b4697e9f17114907f66afbdde6cd163217a17",
+      "ascii_bytes": 4139453,
+      "paths": [
+        "01_DATA/MRCLAM_Dataset2/Robot1_Odometry.dat",
+        "data/raw/MRCLAM_Dataset2/Robot1_Odometry.dat"
+      ]
+    },
+    {
+      "session": 2,
+      "robot": 2,
+      "type": "Groundtruth",
+      "git_blob": "59a87bb128daad4aeb675019230d59f73ad9bee1",
+      "ascii_bytes": 5847203,
+      "paths": [
+        "01_DATA/MRCLAM_Dataset2/Robot2_Groundtruth.dat",
+        "data/raw/MRCLAM_Dataset2/Robot2_Groundtruth.dat"
+      ]
+    },
+    {
+      "session": 2,
+      "robot": 2,
+      "type": "Odometry",
+      "git_blob": "e24c001da4c74b17bd876230d7cbbf7b8d3e688a",
+      "ascii_bytes": 4131463,
+      "paths": [
+        "01_DATA/MRCLAM_Dataset2/Robot2_Odometry.dat",
+        "data/raw/MRCLAM_Dataset2/Robot2_Odometry.dat"
+      ]
+    },
+    {
+      "session": 2,
+      "robot": 3,
+      "type": "Groundtruth",
+      "git_blob": "79d3abc5f3dcf60ad1371c3101d2da6e9d7da7b1",
+      "ascii_bytes": 6072321,
+      "paths": [
+        "01_DATA/MRCLAM_Dataset2/Robot3_Groundtruth.dat",
+        "data/raw/MRCLAM_Dataset2/Robot3_Groundtruth.dat"
+      ]
+    },
+    {
+      "session": 2,
+      "robot": 3,
+      "type": "Odometry",
+      "git_blob": "98978553b3e69c4fc0c785fea99fc47f9ed71842",
+      "ascii_bytes": 4170359,
+      "paths": [
+        "01_DATA/MRCLAM_Dataset2/Robot3_Odometry.dat",
+        "data/raw/MRCLAM_Dataset2/Robot3_Odometry.dat"
+      ]
+    },
+    {
+      "session": 2,
+      "robot": 4,
+      "type": "Groundtruth",
+      "git_blob": "4189ce2e06a21cad5b9a502467b647c50006166c",
+      "ascii_bytes": 6158077,
+      "paths": [
+        "01_DATA/MRCLAM_Dataset2/Robot4_Groundtruth.dat",
+        "data/raw/MRCLAM_Dataset2/Robot4_Groundtruth.dat"
+      ]
+    },
+    {
+      "session": 2,
+      "robot": 4,
+      "type": "Odometry",
+      "git_blob": "892d253f7f9a9b3354018f91089b09029ad46498",
+      "ascii_bytes": 3807749,
+      "paths": [
+        "01_DATA/MRCLAM_Dataset2/Robot4_Odometry.dat",
+        "data/raw/MRCLAM_Dataset2/Robot4_Odometry.dat"
+      ]
+    },
+    {
+      "session": 2,
+      "robot": 5,
+      "type": "Groundtruth",
+      "git_blob": "9f0e97f4630f31371702acb5d25545e473df8849",
+      "ascii_bytes": 6117234,
+      "paths": [
+        "01_DATA/MRCLAM_Dataset2/Robot5_Groundtruth.dat",
+        "data/raw/MRCLAM_Dataset2/Robot5_Groundtruth.dat"
+      ]
+    },
+    {
+      "session": 2,
+      "robot": 5,
+      "type": "Odometry",
+      "git_blob": "a9fac9ba53395dd92e49f298fc8a7423e09cdfbe",
+      "ascii_bytes": 4076077,
+      "paths": [
+        "01_DATA/MRCLAM_Dataset2/Robot5_Odometry.dat",
+        "data/raw/MRCLAM_Dataset2/Robot5_Odometry.dat"
+      ]
+    },
+    {
+      "session": 3,
+      "robot": 1,
+      "type": "Groundtruth",
+      "git_blob": "83cd7cf2e57157ddca9f258b11fd41f0f1041211",
+      "ascii_bytes": 6540740,
+      "paths": [
+        "01_DATA/MRCLAM_Dataset3/Robot1_Groundtruth.dat",
+        "data/raw/MRCLAM_Dataset3/Robot1_Groundtruth.dat"
+      ]
+    },
+    {
+      "session": 3,
+      "robot": 1,
+      "type": "Odometry",
+      "git_blob": "9aa9b520dd2b214f2647a99f84d575467d52a072",
+      "ascii_bytes": 4140507,
+      "paths": [
+        "01_DATA/MRCLAM_Dataset3/Robot1_Odometry.dat",
+        "data/raw/MRCLAM_Dataset3/Robot1_Odometry.dat"
+      ]
+    },
+    {
+      "session": 3,
+      "robot": 2,
+      "type": "Groundtruth",
+      "git_blob": "a7e11d5a371286a4e46b095133c2ad808171b10c",
+      "ascii_bytes": 6778228,
+      "paths": [
+        "01_DATA/MRCLAM_Dataset3/Robot2_Groundtruth.dat",
+        "data/raw/MRCLAM_Dataset3/Robot2_Groundtruth.dat"
+      ]
+    },
+    {
+      "session": 3,
+      "robot": 2,
+      "type": "Odometry",
+      "git_blob": "bb39ddfd552f94701a0507541106c941a9a7dedf",
+      "ascii_bytes": 4119291,
+      "paths": [
+        "01_DATA/MRCLAM_Dataset3/Robot2_Odometry.dat",
+        "data/raw/MRCLAM_Dataset3/Robot2_Odometry.dat"
+      ]
+    },
+    {
+      "session": 3,
+      "robot": 3,
+      "type": "Groundtruth",
+      "git_blob": "b916dbd137ee66af0c1e4fc4820ddd5c0feba03f",
+      "ascii_bytes": 6429961,
+      "paths": [
+        "01_DATA/MRCLAM_Dataset3/Robot3_Groundtruth.dat",
+        "data/raw/MRCLAM_Dataset3/Robot3_Groundtruth.dat"
+      ]
+    },
+    {
+      "session": 3,
+      "robot": 3,
+      "type": "Odometry",
+      "git_blob": "6ffed82801fa2a06c73135512792f3dca459f8cc",
+      "ascii_bytes": 4207419,
+      "paths": [
+        "01_DATA/MRCLAM_Dataset3/Robot3_Odometry.dat",
+        "data/raw/MRCLAM_Dataset3/Robot3_Odometry.dat"
+      ]
+    },
+    {
+      "session": 3,
+      "robot": 4,
+      "type": "Groundtruth",
+      "git_blob": "80a300ec249324b52acc8021ea570634acb5673e",
+      "ascii_bytes": 8958198,
+      "paths": [
+        "01_DATA/MRCLAM_Dataset3/Robot4_Groundtruth.dat",
+        "data/raw/MRCLAM_Dataset3/Robot4_Groundtruth.dat"
+      ]
+    },
+    {
+      "session": 3,
+      "robot": 4,
+      "type": "Odometry",
+      "git_blob": "41219c888e5660dc1d0f12d6f4e080e2b98cfa60",
+      "ascii_bytes": 4469151,
+      "paths": [
+        "01_DATA/MRCLAM_Dataset3/Robot4_Odometry.dat",
+        "data/raw/MRCLAM_Dataset3/Robot4_Odometry.dat"
+      ]
+    },
+    {
+      "session": 3,
+      "robot": 5,
+      "type": "Groundtruth",
+      "git_blob": "29dc9994e494e09f42ecad0ced93c16973820212",
+      "ascii_bytes": 6653393,
+      "paths": [
+        "01_DATA/MRCLAM_Dataset3/Robot5_Groundtruth.dat",
+        "data/raw/MRCLAM_Dataset3/Robot5_Groundtruth.dat"
+      ]
+    },
+    {
+      "session": 3,
+      "robot": 5,
+      "type": "Odometry",
+      "git_blob": "3ee8ebd27700d6e6f69f3de79bcfdf3d284ac81d",
+      "ascii_bytes": 4208473,
+      "paths": [
+        "01_DATA/MRCLAM_Dataset3/Robot5_Odometry.dat",
+        "data/raw/MRCLAM_Dataset3/Robot5_Odometry.dat"
+      ]
+    }
+  ],
+  "frozen_reference_blob": "c0150695344c025a32f11db172b44c49d9c8ee9a",
+  "frozen_reference_path": "contributions/02_uncertainty_calibration/results/c02_full_delayed_replay_2026-12-13.json",
+  "methods": [
+    "fixed",
+    "rolling",
+    "selective"
+  ],
+  "horizons_s": [
+    1,
+    3
+  ],
+  "nominal_levels": [
+    0.9,
+    0.95,
+    0.99
+  ],
+  "delays_s": [
+    0,
+    5,
+    30
+  ],
+  "primary_delay_s": 5,
+  "primary_level": 0.95,
+  "selection": "For each robot ID and horizon use the frozen Dataset1 same-ID heldout fold radius; no retraining, no threshold changes. Each session/robot stream resets rolling history; only label availability <= decision time. Selective radius caps 0.1/0.25 m, command age <=0.05 s, history min32/max128, no retuning; use existing core exactly.",
+  "descriptive_acceptance": "For fixed and rolling, every robot in each session/horizon must meet nominal empirical coverage. For selective, report conditional coverage, acceptance and covered/all; descriptive comparison flags both coverage>=nominal and issuance>=0.9 per robot. The 0.9 availability threshold is a proposed engineering screen, not an approved safety requirement.",
+  "statistics": "Report full per-robot integer counts, session-weighted summaries, chronological dependence caveat. Two mirror-labeled sessions at the same original site are not independent sites or enough to establish population/session-level exchangeability. Do not treat 20 streams or individual windows as independent sessions. No significance claim or threshold tuning.",
+  "provenance": "Two mirror tree identities match before reading bytes; recompute Git blob SHA-1 and lengths for primary mirror. Official archive byte equality, license, clocks and hardware identities not independently verified. Do not redistribute raw or per-window derived data."
+}

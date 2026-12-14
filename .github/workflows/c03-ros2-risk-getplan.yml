@@ -96,9 +96,15 @@ jobs:
               print("Actual ROS2 GetPlan success:",weight,report["planner_diagnostics"])
           PY
       - name: Upload C03 actual ROS2 baseline and risk mode messages
+        id: upload_evidence
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: c03-ros2-jazzy-risk-getplan-roundtrips
           path: results/c03_actual_ros2/
-          if-no-files-found: warn
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain complete evidence if artifact mirror fails
+        if: ${{ always() && steps.upload_evidence.outcome == 'failure' }}
+        run: python3 scripts/archive_ci_evidence.py --label c03-ros2-regression results/c03_actual_ros2

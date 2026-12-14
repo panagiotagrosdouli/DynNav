@@ -1,0 +1,175 @@
+{
+  "torch": "2.10.0+cpu",
+  "numpy": "2.3.5",
+  "source_commit": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+  "sample_sha256": "ec6f444254c62b21a41e57ee79fef77d19f4b74e1367fc4ebb46d76b1e0b86f3",
+  "sample": "80 equally spaced 1s windows per robot, rounded to 1e-6; mirror blob metadata and byte counts checked",
+  "method": "Locally executed architecture-equivalent SimpleDriftUncertaintyNet, 2-64-64-1, dropout .1, 100 epochs Adam lr .001, batch 128, train-only scaling, 32 MC samples, 1mm uncertainty floor. 95% nominal coverage. Not full repository CLI.",
+  "folds": [
+    {
+      "test_robot": 1,
+      "cal_robot": 2,
+      "train_robots": [
+        3,
+        4,
+        5
+      ],
+      "seed": 2036,
+      "n_train": 240,
+      "n_cal": 80,
+      "n_test": 80,
+      "parameters": 4417,
+      "stats": {
+        "fixed": {
+          "covered": 71,
+          "mean_radius_m": 0.065682
+        },
+        "mc_dropout": {
+          "covered": 79,
+          "mean_radius_m": 0.05524129534867097
+        },
+        "additive": {
+          "covered": 76,
+          "mean_radius_m": 0.05294895960112611
+        }
+      },
+      "checkpoint_sha256": "a044ddef7fbad3379e782e836f480b3bf33efd2017429338d7782886e0d65a69"
+    },
+    {
+      "test_robot": 2,
+      "cal_robot": 3,
+      "train_robots": [
+        1,
+        4,
+        5
+      ],
+      "seed": 2037,
+      "n_train": 240,
+      "n_cal": 80,
+      "n_test": 80,
+      "parameters": 4417,
+      "stats": {
+        "fixed": {
+          "covered": 77,
+          "mean_radius_m": 0.066338
+        },
+        "mc_dropout": {
+          "covered": 73,
+          "mean_radius_m": 0.04076666923475257
+        },
+        "additive": {
+          "covered": 76,
+          "mean_radius_m": 0.04522647633692951
+        }
+      },
+      "checkpoint_sha256": "96c4f587a201236e381ac1b245264b96e6f7676d271f64a86bb416854ccf18bb"
+    },
+    {
+      "test_robot": 3,
+      "cal_robot": 4,
+      "train_robots": [
+        1,
+        2,
+        5
+      ],
+      "seed": 2038,
+      "n_train": 240,
+      "n_cal": 80,
+      "n_test": 80,
+      "parameters": 4417,
+      "stats": {
+        "fixed": {
+          "covered": 78,
+          "mean_radius_m": 0.06837000000000001
+        },
+        "mc_dropout": {
+          "covered": 75,
+          "mean_radius_m": 0.03689441383826956
+        },
+        "additive": {
+          "covered": 78,
+          "mean_radius_m": 0.04730982843898944
+        }
+      },
+      "checkpoint_sha256": "8e61695de4734125a210273bcef51b53a0f283743c31fd393ca45a75da69b113"
+    },
+    {
+      "test_robot": 4,
+      "cal_robot": 5,
+      "train_robots": [
+        1,
+        2,
+        3
+      ],
+      "seed": 2039,
+      "n_train": 240,
+      "n_cal": 80,
+      "n_test": 80,
+      "parameters": 4417,
+      "stats": {
+        "fixed": {
+          "covered": 75,
+          "mean_radius_m": 0.06774100000000001
+        },
+        "mc_dropout": {
+          "covered": 74,
+          "mean_radius_m": 0.03614155746192041
+        },
+        "additive": {
+          "covered": 79,
+          "mean_radius_m": 0.04926243100810939
+        }
+      },
+      "checkpoint_sha256": "780f98ed321d72de581df8611b0a6db4def58399b40224d45fe335591275ec49"
+    },
+    {
+      "test_robot": 5,
+      "cal_robot": 1,
+      "train_robots": [
+        2,
+        3,
+        4
+      ],
+      "seed": 2040,
+      "n_train": 240,
+      "n_cal": 80,
+      "n_test": 80,
+      "parameters": 4417,
+      "stats": {
+        "fixed": {
+          "covered": 77,
+          "mean_radius_m": 0.06998499999999999
+        },
+        "mc_dropout": {
+          "covered": 79,
+          "mean_radius_m": 0.044159318844510846
+        },
+        "additive": {
+          "covered": 77,
+          "mean_radius_m": 0.051737538863813846
+        }
+      },
+      "checkpoint_sha256": "6f96da0ca9acab914f0595b41e012e6c8e52c982ad8bd53c5d82c60db1fd4eb0"
+    }
+  ],
+  "summary": {
+    "fixed": {
+      "covered": 378,
+      "n": 400,
+      "mean_radius_m": 0.06762320000000001
+    },
+    "mc_dropout": {
+      "covered": 380,
+      "n": 400,
+      "mean_radius_m": 0.04264065094562487
+    },
+    "additive": {
+      "covered": 386,
+      "n": 400,
+      "mean_radius_m": 0.04929704684979363
+    }
+  },
+  "limitations": [
+    "Recovered previous local pilot report; checkpoint hashes independently rechecked in current runtime. Checkpoints remain local, not committed. No full PyTorch execution or CI verification. No raw-data redistribution."
+  ]
+}

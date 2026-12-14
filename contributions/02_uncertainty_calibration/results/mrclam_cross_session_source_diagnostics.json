@@ -1,0 +1,50 @@
+{
+  "source_repo": "ChengeYang/Probabilistic-Robotics-Algorithms",
+  "source_commit": "b597045a9dd86bbb93799607691d7cc3f4e7d8b8",
+  "diagnostics": [
+    {
+      "session": 4,
+      "groundtruth": {
+        "n": 87676,
+        "start": 1248297556.136,
+        "end": 1248298943.412,
+        "duration_s": 1387.2760000228882,
+        "median_gap_s": 0.016000032424926758,
+        "max_gap_s": 0.5639998912811279
+      },
+      "odometry": {
+        "n": 95818,
+        "start": 1248297556.158,
+        "end": 1248298943.405,
+        "duration_s": 1387.2469999790192,
+        "median_gap_s": 0.010000228881835938,
+        "max_gap_s": 1.0119998455047607,
+        "zero_velocity_fraction": 0.009194514600596965,
+        "mean_abs_v": 0.06115359327058005,
+        "mean_abs_w": 0.0896751341084251
+      }
+    },
+    {
+      "session": 9,
+      "groundtruth": {
+        "n": 125925,
+        "start": 1288971842.054,
+        "end": 1288973229.049,
+        "duration_s": 1386.9950001239777,
+        "median_gap_s": 0.014000177383422852,
+        "max_gap_s": 7.5299999713897705
+      },
+      "odometry": {
+        "n": 11524,
+        "start": 1288971842.161,
+        "end": 1288973229.039,
+        "duration_s": 1386.8780000209808,
+        "median_gap_s": 0.12000012397766113,
+        "max_gap_s": 0.3680000305175781,
+        "zero_velocity_fraction": 0.07532106907323846,
+        "mean_abs_v": 0.13648759111421388,
+        "mean_abs_w": 0.21525173550850818
+      }
+    }
+  ]
+}

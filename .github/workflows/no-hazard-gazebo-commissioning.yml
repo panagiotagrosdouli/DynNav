@@ -1,0 +1,95 @@
+name: No-hazard Gazebo commissioning
+on:
+  pull_request:
+    paths:
+      - "ros2_ws/src/dynnav_nav2_benchmark/**"
+      - ".github/workflows/no-hazard-gazebo-commissioning.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  commissioning:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    container: ros:jazzy-ros-base-noble
+    defaults:
+      run:
+        shell: bash
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ROS and Gazebo
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-rosdep
+          rosdep init 2>/dev/null || true
+          rosdep update
+          rosdep install --from-paths ros2_ws/src/dynnav_nav2_cpp ros2_ws/src/dynnav_nav2_benchmark --ignore-src --rosdistro jazzy -r -y
+      - name: Build and verify reset contracts
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --base-paths ros2_ws/src/dynnav_nav2_cpp ros2_ws/src/dynnav_nav2_benchmark --build-base /tmp/dynnav_commissioning_build/build --install-base /tmp/dynnav_commissioning_build/install --packages-select dynnav_nav2_cpp dynnav_nav2_benchmark
+          source /tmp/dynnav_commissioning_build/install/setup.bash
+          python3 -m pytest -q ros2_ws/src/dynnav_nav2_benchmark/test/test_reset_settling.py ros2_ws/src/dynnav_nav2_benchmark/test/test_navigation_result.py
+      - name: Actual no-hazard navigation
+        run: |
+          set -o pipefail
+          source /opt/ros/jazzy/setup.bash
+          source /tmp/dynnav_commissioning_build/install/setup.bash
+          mkdir -p /tmp/dynnav_commissioning
+          export DYNNAV_REAL_GZ="$(command -v gz)"
+          mkdir -p /tmp/dynnav_commissioning_build/bin
+          cat > /tmp/dynnav_commissioning_build/bin/gz <<'EOF'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          if [[ "${1:-}" == "sim" ]]; then
+            sdf="${!#}"
+            if [[ "$sdf" == /tmp/nav2_*.sdf ]]; then
+              for _ in $(seq 1 200); do
+                if [[ -s "$sdf" ]] && grep -q '</sdf>' "$sdf"; then
+                  break
+                fi
+                sleep 0.05
+              done
+              if [[ ! -s "$sdf" ]] || ! grep -q '</sdf>' "$sdf"; then
+                echo "Timed out waiting for Nav2-generated world SDF: $sdf" >&2
+                exit 66
+              fi
+            fi
+          fi
+          exec "$DYNNAV_REAL_GZ" "$@"
+          EOF
+          chmod +x /tmp/dynnav_commissioning_build/bin/gz
+          export PATH="/tmp/dynnav_commissioning_build/bin:$PATH"
+
+          timeout --signal=INT --kill-after=20s 15m ros2 launch dynnav_nav2_benchmark tb3_no_hazard_commissioning.launch.py 2>&1 | tee /tmp/dynnav_commissioning/launch.log
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          data=json.loads(Path('/tmp/dynnav_commissioning/results.json').read_text())
+          rows=data["trials"]
+          assert len(rows)==4
+          assert {(r["query"],r["planner"]) for r in rows}=={(q,p) for q in ["short_forward","original_goal"] for p in ["NavFn","DynNavShortest"]}
+          print("COMMISSION_META "+json.dumps({"rows":len(rows),"valid":sum(r["valid_trial"] for r in rows),"successes":sum(r["navigation_success"] for r in rows),"scenario_sha256":data["scenario_sha256"],"source_commit":os.environ["GITHUB_SHA"]}))
+          assert all(r["valid_trial"] and r["navigation_success"] for r in rows), [(r["query"],r["planner"],r["terminal_reason"],r["invalid_reason"]) for r in rows]
+          PY
+      - name: Upload evidence
+        id: upload_commissioning
+        continue-on-error: true
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: no-hazard-commissioning
+          path: /tmp/dynnav_commissioning
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain complete commissioning bundle if artifact mirror fails
+        if: ${{ always() && steps.upload_commissioning.outcome == 'failure' }}
+        run: |
+          test -s /tmp/dynnav_commissioning/results.json
+          test -s /tmp/dynnav_commissioning/launch.log
+          mkdir -p results/ci_commissioning
+          cp -a /tmp/dynnav_commissioning/. results/ci_commissioning/
+          python3 scripts/archive_ci_evidence.py --label no-hazard-commissioning results/ci_commissioning

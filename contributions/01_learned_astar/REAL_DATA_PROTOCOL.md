@@ -70,8 +70,11 @@ geometry, executes both experiments and retains their output artifacts.
   `learned_manhattan_clipped` (if the checkpoint is supplied and loaded).
 - Validates every returned path against connectivity, obstacles and endpoints.
 - Checks that zero and clipped heuristics match the Manhattan reference cost.
-- The raw learned mode is **not guaranteed admissible**, and this closed-list
-  implementation does not reopen nodes. Path-cost equality is empirical only.
+- The raw learned mode is **not guaranteed admissible**. The current A* reopens
+  nodes after a better g-score, which is necessary for optimality with an
+  admissible but inconsistent heuristic. The original November pilot used the
+  previous closed-list implementation; its results below remain historical.
+  Raw learned path-cost equality remains empirical only.
 - Model initialization is timed separately from search, with a single warm
   checkpoint instance reused across the generated queries.
 - Dataset/map and neural model SHA-256 are retained in `summary.json`;
@@ -129,3 +132,7 @@ On these five tasks, the raw learned planner expanded **16.5% more nodes** and t
 The source dataset does **not** establish physical execution, action-triggered changes, or the performance of a trained learned model on sensor data beyond the measured map queries.
 
 **Artifact:** Inspect/download the workflow artifact from the linked run for `baselines/trials.csv`, `baselines/summary.json`, `neural/trials.csv`, `neural/summary.json`. Keep the original dataset out of Git.
+
+## Follow-up validation (2026-12-10)
+
+The rerun pins the original map archive, map image/YAML and checkpoint SHA-256 values, checks all generated paired rows, and retains complete evidence with the bounded CI archive fallback. The reopening regression uses a deterministic synthetic 7×7 counterexample (old 16 steps, Dijkstra 14); it does not demonstrate learned efficiency. New execution outcomes remain pending until CI finishes.

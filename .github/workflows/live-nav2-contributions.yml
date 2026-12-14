@@ -1,0 +1,73 @@
+name: Live ROS 2 Jazzy Nav2 contribution missions
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/live_nav2/**'
+      - '.github/workflows/live-nav2-contributions.yml'
+  pull_request:
+    paths:
+      - 'scripts/live_nav2/**'
+      - '.github/workflows/live-nav2-contributions.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mission:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        id: [C01, C03, C04, C07]
+    defaults:
+      run:
+        shell: bash
+    env:
+      ROS_DOMAIN_ID: '76'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      QT_QPA_PLATFORM: xcb
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install actual ROS 2 Jazzy, Gazebo, RViz2 and Nav2
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-rosdep python3-numpy python3-scipy ros-jazzy-rosbag2 xvfb xauth openbox wmctrl ffmpeg libgl1-mesa-dri libglx-mesa0
+          rosdep init 2>/dev/null || true
+          rosdep update
+          rosdep install --from-paths ros2_ws/src/dynnav_bringup ros2_ws/src/dynnav_nav2_cpp --ignore-src --rosdistro jazzy -r -y
+          source /opt/ros/jazzy/setup.bash
+          colcon build --base-paths ros2_ws/src/dynnav_bringup ros2_ws/src/dynnav_nav2_cpp --packages-select dynnav_bringup dynnav_nav2_cpp
+          python3 -m py_compile scripts/live_nav2/mission.py
+          bash -n scripts/live_nav2/record.sh
+      - name: Run contribution algorithm on actual live SLAM map and record Nav2 control
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          git config --global --add safe.directory "$PWD"
+          out="$PWD/results/live_nav2/${{ matrix.id }}"
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/source_revision.txt"
+          gz sim --versions > "$out/gazebo_versions.txt"
+          xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX' bash scripts/live_nav2/record.sh "$out" "${{ matrix.id }}"
+      - name: Print live Nav2 failure diagnostics
+        if: failure()
+        run: |
+          out="$PWD/results/live_nav2/${{ matrix.id }}"
+          for log in "$out/launch.log" "$out/rviz.log" "$out/bag.log"; do
+            if test -f "$log"; then tail -100 "$log"; fi
+          done
+      - name: Retain actual screen video, bag, algorithm result and diagnostics even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-nav2-${{ matrix.id }}
+          path: results/live_nav2/${{ matrix.id }}/
+          if-no-files-found: warn
+          retention-days: 30

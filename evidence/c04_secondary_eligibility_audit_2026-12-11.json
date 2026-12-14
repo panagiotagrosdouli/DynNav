@@ -1,0 +1,161 @@
+{
+  "classification": "post-hoc secondary audit of retained real-recording-derived numerical reports; not raw-data replay",
+  "source_blobs": [
+    "b3b41fe24e5e078ac21591aff0896c243f7bf368",
+    "d55361e5397fb1d07b3e0766ad11e01c1d2f2751"
+  ],
+  "source_revision": "4b81c20a2703d76cb131e84e26ee86021403bcb1",
+  "lilocbench": {
+    "prior_free": 6437,
+    "later_free": 3629,
+    "later_occupied": 245,
+    "later_unknown": 2563,
+    "anchors": [
+      {
+        "base": [
+          171,
+          87
+        ],
+        "prior": 6267,
+        "observed_block": 4351,
+        "common_free": 3454,
+        "block_loss": 0.3057284187011329,
+        "strict_loss": 0.4488591032391894
+      },
+      {
+        "base": [
+          136,
+          90
+        ],
+        "prior": 6267,
+        "observed_block": 4351,
+        "common_free": 3454,
+        "block_loss": 0.3057284187011329,
+        "strict_loss": 0.4488591032391894
+      },
+      {
+        "base": [
+          80,
+          101
+        ],
+        "prior": 6267,
+        "observed_block": 4351,
+        "common_free": 3454,
+        "block_loss": 0.3057284187011329,
+        "strict_loss": 0.4488591032391894
+      },
+      {
+        "base": [
+          79,
+          77
+        ],
+        "prior": 6267,
+        "observed_block": 436,
+        "common_free": 24,
+        "block_loss": 0.9304292324876337,
+        "strict_loss": 0.9961704164672092
+      },
+      {
+        "base": [
+          56,
+          61
+        ],
+        "prior": 6267,
+        "observed_block": 621,
+        "common_free": null,
+        "block_loss": 0.9009095260890378,
+        "strict_loss": null
+      }
+    ],
+    "block_loss_eligible_mean": 0.5497048029360141,
+    "strict_loss_eligible_mean": 0.5856869315461943,
+    "strict_eligible": 4
+  },
+  "sites": [
+    {
+      "site": "Intel Research Lab",
+      "scans": 910,
+      "thresholds": [
+        {
+          "threshold": 0.25,
+          "anchor_count": 10,
+          "strict_eligible": 1,
+          "block_eligible": 10,
+          "unknown_fraction": 0.7527681374979343,
+          "occupied_fraction": 0.0072715253677078165,
+          "block_loss_eligible_mean": 0.00762411347517733,
+          "strict_loss_eligible_mean": 0.9024822695035462,
+          "strict_loss_ineligible_as_one_mean": 0.9902482269503545
+        },
+        {
+          "threshold": 0.35,
+          "anchor_count": 10,
+          "strict_eligible": 4,
+          "block_eligible": 10,
+          "unknown_fraction": 0.7118211821182118,
+          "occupied_fraction": 0.013201320132013201,
+          "block_loss_eligible_mean": 0.01537524737402951,
+          "strict_loss_eligible_mean": 0.7431876998021008,
+          "strict_loss_ineligible_as_one_mean": 0.8972750799208404
+        },
+        {
+          "threshold": 0.45,
+          "anchor_count": 10,
+          "strict_eligible": 4,
+          "block_eligible": 10,
+          "unknown_fraction": 0.6791654919650408,
+          "occupied_fraction": 0.022836199605300252,
+          "block_loss_eligible_mean": 0.0246983676366217,
+          "strict_loss_eligible_mean": 0.7108587650816182,
+          "strict_loss_ineligible_as_one_mean": 0.8843435060326472
+        }
+      ]
+    },
+    {
+      "site": "MIT CSAIL",
+      "scans": 406,
+      "thresholds": [
+        {
+          "threshold": 0.25,
+          "anchor_count": 10,
+          "strict_eligible": 0,
+          "block_eligible": 10,
+          "unknown_fraction": 0.8544069884645537,
+          "occupied_fraction": 0.005711725837159816,
+          "block_loss_eligible_mean": 0.01250321584769749,
+          "strict_loss_eligible_mean": null,
+          "strict_loss_ineligible_as_one_mean": 1
+        },
+        {
+          "threshold": 0.35,
+          "anchor_count": 10,
+          "strict_eligible": 0,
+          "block_eligible": 10,
+          "unknown_fraction": 0.8320049049662783,
+          "occupied_fraction": 0.009707745759247904,
+          "block_loss_eligible_mean": 0.016892642809513192,
+          "strict_loss_eligible_mean": null,
+          "strict_loss_ineligible_as_one_mean": 1
+        },
+        {
+          "threshold": 0.45,
+          "anchor_count": 10,
+          "strict_eligible": 0,
+          "block_eligible": 10,
+          "unknown_fraction": 0.8124406457739791,
+          "occupied_fraction": 0.01690408357075024,
+          "block_loss_eligible_mean": 0.024504900980196087,
+          "strict_loss_eligible_mean": null,
+          "strict_loss_ineligible_as_one_mean": 1
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "anchors and thresholds not independent",
+    "strict eligibility loss is not a physical return failure",
+    "counts, partitions and archived fractions only; no cell-level verification or new raw replay",
+    "no confidence intervals without independent recording groups"
+  ],
+  "physical_robot_trials": 0
+}

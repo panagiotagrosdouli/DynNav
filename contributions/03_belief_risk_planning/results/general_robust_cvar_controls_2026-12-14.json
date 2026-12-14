@@ -1,0 +1,330 @@
+{
+  "scope": "Synthetic exhaustive small-grid software controls only; no raw LiDAR replay, ROS, native timing or collision evidence.",
+  "source_revision": "4389dbe232ae2e2a2f6e4ffff473bbc16d319703",
+  "controls": 3840,
+  "summaries": [
+    {
+      "lambda": 0,
+      "alpha": 0.9,
+      "reachable": 563,
+      "unreachable": 77,
+      "certified": 563,
+      "gaps": 0,
+      "nonSimpleRelaxations": 0,
+      "maxGap": 0,
+      "maxOracleError": 0
+    },
+    {
+      "lambda": 1,
+      "alpha": 0,
+      "reachable": 563,
+      "unreachable": 77,
+      "certified": 563,
+      "gaps": 0,
+      "nonSimpleRelaxations": 0,
+      "maxGap": 0,
+      "maxOracleError": 0
+    },
+    {
+      "lambda": 4,
+      "alpha": 0.5,
+      "reachable": 563,
+      "unreachable": 77,
+      "certified": 563,
+      "gaps": 0,
+      "nonSimpleRelaxations": 201,
+      "maxGap": 0,
+      "maxOracleError": 8.881784197001252e-16
+    },
+    {
+      "lambda": 10,
+      "alpha": 0.9,
+      "reachable": 563,
+      "unreachable": 77,
+      "certified": 563,
+      "gaps": 0,
+      "nonSimpleRelaxations": 845,
+      "maxGap": 0,
+      "maxOracleError": 0
+    },
+    {
+      "lambda": 40,
+      "alpha": 0.95,
+      "reachable": 563,
+      "unreachable": 77,
+      "certified": 563,
+      "gaps": 0,
+      "nonSimpleRelaxations": 846,
+      "maxGap": 0,
+      "maxOracleError": 0
+    },
+    {
+      "lambda": 20,
+      "alpha": 0,
+      "reachable": 563,
+      "unreachable": 77,
+      "certified": 433,
+      "gaps": 130,
+      "nonSimpleRelaxations": 626,
+      "maxGap": 1.4999999999999982,
+      "maxOracleError": 0
+    }
+  ],
+  "gapExamples": [
+    {
+      "cells": [
+        {
+          "x": 0,
+          "y": 0,
+          "lo": 0,
+          "hi": 0.1
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "lo": 0,
+          "hi": 0.8
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "lo": 0,
+          "hi": 0.8
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "lo": 0,
+          "hi": 0.8
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "lo": 0,
+          "hi": 0.8
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "lo": 0,
+          "hi": 0.1
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "lo": 0,
+          "hi": 0.8
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "lo": 0,
+          "hi": 0.1
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "lo": 0,
+          "hi": 0.1
+        }
+      ],
+      "lambda": 20,
+      "alpha": 0,
+      "oracle": 13.000000000000002,
+      "result": {
+        "status": "relaxation_gap",
+        "lower": 12.666666666666668,
+        "upper": 13.000000000000002,
+        "path": [
+          "0,0",
+          "1,0",
+          "2,0",
+          "2,1",
+          "2,2"
+        ],
+        "lengths": 3,
+        "layerStates": 54,
+        "thresholdRuns": 6,
+        "relaxedNonSimple": 2,
+        "budget": false
+      }
+    },
+    {
+      "cells": [
+        {
+          "x": 0,
+          "y": 0,
+          "lo": 0,
+          "hi": 0.8
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "lo": 0,
+          "hi": 0.8
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "lo": 0,
+          "hi": 0.8
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "lo": 0,
+          "hi": 0.8
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "lo": 0,
+          "hi": 0.8
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "lo": 0,
+          "hi": 0.1
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "lo": 0,
+          "hi": 0.8
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "lo": 0,
+          "hi": 0.1
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "lo": 0,
+          "hi": 0.1
+        }
+      ],
+      "lambda": 20,
+      "alpha": 0,
+      "oracle": 13.000000000000002,
+      "result": {
+        "status": "relaxation_gap",
+        "lower": 12.666666666666668,
+        "upper": 13.000000000000002,
+        "path": [
+          "0,0",
+          "1,0",
+          "2,0",
+          "2,1",
+          "2,2"
+        ],
+        "lengths": 3,
+        "layerStates": 54,
+        "thresholdRuns": 6,
+        "relaxedNonSimple": 2,
+        "budget": false
+      }
+    },
+    {
+      "cells": [
+        {
+          "x": 0,
+          "y": 0,
+          "lo": 0,
+          "hi": 0.1
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "lo": 0,
+          "hi": 0.8
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "lo": 0,
+          "hi": 0.1
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "lo": 0,
+          "hi": 0.8
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "lo": 0,
+          "hi": 0.8
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "lo": 0,
+          "hi": 0.8
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "lo": 0,
+          "hi": 0.8
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "lo": 0,
+          "hi": 0.1
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "lo": 0,
+          "hi": 0.1
+        }
+      ],
+      "lambda": 20,
+      "alpha": 0,
+      "oracle": 13.000000000000002,
+      "result": {
+        "status": "relaxation_gap",
+        "lower": 12.666666666666668,
+        "upper": 13.000000000000002,
+        "path": [
+          "0,0",
+          "1,0",
+          "2,0",
+          "2,1",
+          "2,2"
+        ],
+        "lengths": 3,
+        "layerStates": 54,
+        "thresholdRuns": 6,
+        "relaxedNonSimple": 2,
+        "budget": false
+      }
+    }
+  ],
+  "extraChecks": 6,
+  "budgetExample": {
+    "oracle": 40,
+    "result": {
+      "status": "budget_gap",
+      "lower": 8,
+      "upper": 40,
+      "path": [
+        "0,0",
+        "1,0",
+        "2,0",
+        "2,1",
+        "2,2"
+      ],
+      "lengths": 0,
+      "layerStates": 0,
+      "thresholdRuns": 0,
+      "relaxedNonSimple": 0,
+      "budget": true
+    }
+  }
+}

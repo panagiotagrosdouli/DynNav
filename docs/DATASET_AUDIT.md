@@ -1,0 +1,5 @@
+# Acquisition and provenance
+
+- [Bonn LILocBench](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/) office map. The downloaded ZIP matched the SHA-256 in the existing real-map workflow. See [source registry](lilocbench_common_sources.json) for citation and recorded CC BY-NC-SA 4.0 terms. Only the PNG was decoded. The ROS free threshold and resolution came from the accompanying YAML.
+- [UCI Robot Execution Failures](https://doi.org/10.24432/C5M89N) supplied LP1–LP5 directly. This pass pinned the newly observed ZIP hash. Parsing enforced 15 samples of six finite wrench components per episode across 463 episodes. No executable from the archive was used. Confirm applicable redistribution terms before repackaging.
+- Both [Atlas](../experiments/recorded_pilots/atlas.json) and [Clarity](../experiments/recorded_pilots/clarity.json) record source URL, bytes and SHA-256. No raw archives are included. Other records in the [matrix](RESEARCH_PROGRESS_MATRIX.md) need independent source, licensing and split checks.

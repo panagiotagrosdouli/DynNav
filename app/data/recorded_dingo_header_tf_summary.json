@@ -1,0 +1,181 @@
+{
+  "bag_bytes": 38063988,
+  "bag_sha256": "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58",
+  "dataset": "LILocBench",
+  "evidence_class": "recorded_header_stamp_and_tf_inventory",
+  "frame_graph": {
+    "extrinsic_calibration_validated": false,
+    "observed_edges": [
+      {
+        "child": "camera_front_link",
+        "parent": "base_link"
+      },
+      {
+        "child": "camera_left_link",
+        "parent": "base_link"
+      },
+      {
+        "child": "camera_right_link",
+        "parent": "base_link"
+      },
+      {
+        "child": "chassis_link",
+        "parent": "base_link"
+      },
+      {
+        "child": "gt_camera",
+        "parent": "base_link"
+      },
+      {
+        "child": "scan_front_link",
+        "parent": "base_link"
+      },
+      {
+        "child": "scan_rear_link",
+        "parent": "base_link"
+      },
+      {
+        "child": "camera_front_color_optical_frame",
+        "parent": "camera_front_color_frame"
+      },
+      {
+        "child": "camera_front_depth_optical_frame",
+        "parent": "camera_front_depth_frame"
+      },
+      {
+        "child": "camera_front_color_frame",
+        "parent": "camera_front_link"
+      },
+      {
+        "child": "camera_front_depth_frame",
+        "parent": "camera_front_link"
+      },
+      {
+        "child": "camera_left_color_optical_frame",
+        "parent": "camera_left_color_frame"
+      },
+      {
+        "child": "camera_left_depth_optical_frame",
+        "parent": "camera_left_depth_frame"
+      },
+      {
+        "child": "camera_left_color_frame",
+        "parent": "camera_left_link"
+      },
+      {
+        "child": "camera_left_depth_frame",
+        "parent": "camera_left_link"
+      },
+      {
+        "child": "camera_right_color_optical_frame",
+        "parent": "camera_right_color_frame"
+      },
+      {
+        "child": "camera_right_depth_optical_frame",
+        "parent": "camera_right_depth_frame"
+      },
+      {
+        "child": "camera_right_color_frame",
+        "parent": "camera_right_link"
+      },
+      {
+        "child": "camera_right_depth_frame",
+        "parent": "camera_right_link"
+      },
+      {
+        "child": "front_bumper_mount",
+        "parent": "chassis_link"
+      },
+      {
+        "child": "front_left_wheel_link",
+        "parent": "chassis_link"
+      },
+      {
+        "child": "front_right_wheel_link",
+        "parent": "chassis_link"
+      },
+      {
+        "child": "imu_link",
+        "parent": "chassis_link"
+      },
+      {
+        "child": "mid_mount",
+        "parent": "chassis_link"
+      },
+      {
+        "child": "rear_left_wheel_link",
+        "parent": "chassis_link"
+      },
+      {
+        "child": "rear_right_wheel_link",
+        "parent": "chassis_link"
+      },
+      {
+        "child": "front_mount",
+        "parent": "front_b_mount"
+      },
+      {
+        "child": "front_b_mount",
+        "parent": "front_c_mount"
+      },
+      {
+        "child": "front_c_mount",
+        "parent": "mid_mount"
+      },
+      {
+        "child": "rear_c_mount",
+        "parent": "mid_mount"
+      },
+      {
+        "child": "rear_mount",
+        "parent": "rear_b_mount"
+      },
+      {
+        "child": "rear_b_mount",
+        "parent": "rear_c_mount"
+      }
+    ],
+    "requested_source_frame": "scan_front_link",
+    "requested_target_frame": "odom",
+    "time_varying_transform_lookup_validated": false,
+    "undirected_frame_graph_path_exists": false
+  },
+  "header_time_clock_sync_proven": false,
+  "lidar": {
+    "header_stamp_monotonic": true,
+    "max_bag_minus_header_ms": 0.556927,
+    "median_bag_minus_header_ms": 0.147629,
+    "messages": 2400,
+    "min_bag_minus_header_ms": 0.09469,
+    "missing_or_invalid_header_stamps": 0,
+    "topic": "/laser_scan_front/scan",
+    "valid_header_stamps": 2400
+  },
+  "lidar_frame_counts": {
+    "scan_front_link": 2400
+  },
+  "limitations": "Header minus bag timestamp distribution and TF frame-name topology only. No direct header-clock synchronization, scan-time TF lookup, extrinsic calibration, dynamic obstacle tracking or planner performance is inferred.",
+  "odometry": {
+    "header_stamp_monotonic": true,
+    "max_bag_minus_header_ms": 1.881321,
+    "median_bag_minus_header_ms": 0.43802450000000004,
+    "messages": 2328,
+    "min_bag_minus_header_ms": 0.106535,
+    "missing_or_invalid_header_stamps": 0,
+    "topic": "/dingo_velocity_controller/odom",
+    "valid_header_stamps": 2328
+  },
+  "odometry_header_frame_counts": {
+    "odom": 2328
+  },
+  "physical_dynnav_robot_trials": 0,
+  "sequence": "dynamics_0",
+  "tf_lookup_at_scan_times_validated": false,
+  "tf_messages_transforms_read": 18931,
+  "tf_topic_names": [
+    "/tf",
+    "/tf_static"
+  ],
+  "github_actions_run_id": 44497897814,
+  "report_origin": "Original verified LILocBench dynamics_0 ROS1 bag (offline header/TF inventory)"
+}

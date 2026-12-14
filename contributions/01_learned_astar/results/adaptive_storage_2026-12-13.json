@@ -1,0 +1,79 @@
+{
+  "status": "executed_isolated_js",
+  "syntheticComparisons": 82944,
+  "boundaries": [
+    {
+      "len": 128,
+      "bytesPerDistance": 1
+    },
+    {
+      "len": 129,
+      "bytesPerDistance": 2
+    },
+    {
+      "len": 32768,
+      "bytesPerDistance": 2
+    },
+    {
+      "len": 32769,
+      "bytesPerDistance": 4
+    }
+  ],
+  "sites": [
+    {
+      "site": "MIT third floor",
+      "queries": 96,
+      "comparisons": 288,
+      "baselineBytes": 3026816,
+      "adaptiveBytes": 1513408,
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "progressiveExpansions": 19690,
+      "progressiveTerms": 400565
+    },
+    {
+      "site": "Orebro",
+      "queries": 96,
+      "comparisons": 288,
+      "baselineBytes": 3970560,
+      "adaptiveBytes": 1985280,
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "progressiveExpansions": 15342,
+      "progressiveTerms": 318329
+    }
+  ],
+  "limitations": "Existing exposed recorded-derived maps; connector-reported SHA and text length checked, not native byte hash. Actual typed-array byteLength, not total process RSS or peak memory. No native timing, independent sites, new training, physical capture or full CI."
+}

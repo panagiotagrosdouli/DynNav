@@ -1,0 +1,155 @@
+{
+  "map_ms": 222,
+  "landmark_ms": 154,
+  "rounds": 5,
+  "warmup_batches": 6,
+  "runs": [
+    {
+      "order": [
+        "learned_MIT CSAIL_lazy",
+        "euclidean",
+        "classic",
+        "learned_Intel Research Lab_lazy",
+        "learned_MIT CSAIL_gate",
+        "learned_Intel Research Lab_gate"
+      ],
+      "times": {
+        "learned_MIT CSAIL_lazy": 468,
+        "euclidean": 294,
+        "classic": 279,
+        "learned_Intel Research Lab_lazy": 438,
+        "learned_MIT CSAIL_gate": 264,
+        "learned_Intel Research Lab_gate": 268
+      }
+    },
+    {
+      "order": [
+        "classic",
+        "euclidean",
+        "learned_Intel Research Lab_lazy",
+        "learned_MIT CSAIL_gate",
+        "learned_MIT CSAIL_lazy",
+        "learned_Intel Research Lab_gate"
+      ],
+      "times": {
+        "classic": 274,
+        "euclidean": 270,
+        "learned_Intel Research Lab_lazy": 435,
+        "learned_MIT CSAIL_gate": 252,
+        "learned_MIT CSAIL_lazy": 459,
+        "learned_Intel Research Lab_gate": 276
+      }
+    },
+    {
+      "order": [
+        "learned_MIT CSAIL_lazy",
+        "learned_Intel Research Lab_lazy",
+        "learned_MIT CSAIL_gate",
+        "classic",
+        "learned_Intel Research Lab_gate",
+        "euclidean"
+      ],
+      "times": {
+        "learned_MIT CSAIL_lazy": 437,
+        "learned_Intel Research Lab_lazy": 451,
+        "learned_MIT CSAIL_gate": 254,
+        "classic": 292,
+        "learned_Intel Research Lab_gate": 286,
+        "euclidean": 258
+      }
+    },
+    {
+      "order": [
+        "learned_Intel Research Lab_lazy",
+        "euclidean",
+        "learned_MIT CSAIL_gate",
+        "classic",
+        "learned_MIT CSAIL_lazy",
+        "learned_Intel Research Lab_gate"
+      ],
+      "times": {
+        "learned_Intel Research Lab_lazy": 414,
+        "euclidean": 278,
+        "learned_MIT CSAIL_gate": 283,
+        "classic": 317,
+        "learned_MIT CSAIL_lazy": 429,
+        "learned_Intel Research Lab_gate": 263
+      }
+    },
+    {
+      "order": [
+        "learned_Intel Research Lab_gate",
+        "learned_Intel Research Lab_lazy",
+        "learned_MIT CSAIL_gate",
+        "euclidean",
+        "classic",
+        "learned_MIT CSAIL_lazy"
+      ],
+      "times": {
+        "learned_Intel Research Lab_gate": 260,
+        "learned_Intel Research Lab_lazy": 402,
+        "learned_MIT CSAIL_gate": 256,
+        "euclidean": 261,
+        "classic": 270,
+        "learned_MIT CSAIL_lazy": 402
+      }
+    }
+  ],
+  "summary": [
+    {
+      "name": "classic",
+      "median_batch_ms": 279,
+      "median_ms_per_query": 2.90625,
+      "range_batch_ms": [
+        270,
+        317
+      ]
+    },
+    {
+      "name": "euclidean",
+      "median_batch_ms": 270,
+      "median_ms_per_query": 2.8125,
+      "range_batch_ms": [
+        258,
+        294
+      ]
+    },
+    {
+      "name": "learned_Intel Research Lab_lazy",
+      "median_batch_ms": 435,
+      "median_ms_per_query": 4.53125,
+      "range_batch_ms": [
+        402,
+        451
+      ]
+    },
+    {
+      "name": "learned_Intel Research Lab_gate",
+      "median_batch_ms": 268,
+      "median_ms_per_query": 2.7916666666666665,
+      "range_batch_ms": [
+        260,
+        286
+      ]
+    },
+    {
+      "name": "learned_MIT CSAIL_lazy",
+      "median_batch_ms": 437,
+      "median_ms_per_query": 4.552083333333333,
+      "range_batch_ms": [
+        402,
+        468
+      ]
+    },
+    {
+      "name": "learned_MIT CSAIL_gate",
+      "median_batch_ms": 256,
+      "median_ms_per_query": 2.6666666666666665,
+      "range_batch_ms": [
+        252,
+        283
+      ]
+    }
+  ],
+  "scope": "Exploratory randomized warm wall-clock, validation included, map and landmark setup separate. Unknown isolated runtime hardware unless CLI supplies metadata; not CPU time, memory, cold-start or production latency."
+}
