@@ -1,5 +1,16 @@
 # Contribution 08 — Security, Intrusion Detection, and Trust-Aware Response
 
+## Guardian — dedicated C08 research robot
+
+![Guardian robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Detect anomalous robot telemetry offline. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c08/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+
 ## Latest authentic-data audit — 2026-12-10
 
 Recorded Dingo IDS workflow exists; normal recordings or injected test faults do not establish detection of actual attacks. 
@@ -270,3 +281,4 @@ This would allow the system to respond differently to GPS spoofing, IMU drift, L
 Contribution 08 establishes the cyber-physical trust-monitoring layer of DynNav.
 
 The upgraded version makes the module more useful for navigation by converting anomaly detection into explicit trust and mitigation decisions.
+

@@ -1,5 +1,16 @@
 # Contribution 11 — VLM Navigation Agent with Goal Validation
 
+## Iris — dedicated C11 research robot
+
+![Iris robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Ground a visual navigation goal. Sensors: imu, rgb, depth. Dedicated Gazebo model and ROS 2 topics `/model/c11/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+
 ## Latest authentic-data audit — 2026-12-10
 
 Two complete pinned author Touchdown JSONL splits (CC BY 4.0). Fit ridge predictors on dev, score on test: route transitions and normalized spatial target click. No route-ID overlap, explicit panorama overlap subsets, source blob checks and per-route numerical results. No real images consumed, no VLM inference, C11 goal validator, physical navigation or official VLN success metrics. Standalone CLI/CI pending. Raw instructions not redistributed. [PR #318](https://github.com/panagiotagrosdouli/DynNav/pull/318)
@@ -268,3 +279,4 @@ This would reduce hallucinated goals by requiring stable VLM evidence across tim
 Contribution 11 establishes the foundation-model semantic navigation layer of DynNav.
 
 The upgraded version makes this layer safer by validating VLM outputs before they are passed to downstream planners.
+

@@ -1,5 +1,16 @@
 # Contribution 10 — Human-Aware and Ethics-Guided Navigation
 
+## Agora — dedicated C10 research robot
+
+![Agora robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Navigate around human zones. Sensors: imu, lidar, rgb. Dedicated Gazebo model and ROS 2 topics `/model/c10/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+
 ## Latest authentic-data audit — 2026-12-10
 
 Author-provided pinned NavWareSet tutorial scene 13 CSV: physical Toyota HSR and five annotated participants in circular crossing, non-social experiment condition. Compare current nearest distance and relative-velocity prediction of minimum sampled distance across 1 and 2 s windows. Aggregate and per-origin metrics, source identity checks. One scene only, no comfort or ethical labels, no language or original C10 execution, no hardware intervention. Original terms, calibration and CLI/CI pending. [PR #317](https://github.com/panagiotagrosdouli/DynNav/pull/317)
@@ -235,3 +246,4 @@ This would allow the robot to adapt to specific operators and environments while
 Contribution 10 establishes the human-aware and ethics-guided navigation layer of DynNav.
 
 The upgraded version makes this layer actionable by translating human and ethical context into concrete planner decisions.
+

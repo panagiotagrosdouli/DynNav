@@ -1,5 +1,16 @@
 # Contribution 12 — Diffusion Occupancy Maps and Probabilistic Risk Evaluation
 
+## Nimbus — dedicated C12 research robot
+
+![Nimbus robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Predict future occupancy. Sensors: imu, lidar, depth. Dedicated Gazebo model and ROS 2 topics `/model/c12/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+
 ## Latest authentic-data audit — 2026-12-10
 
 Fit a small linear conditional noise estimator per timestep using real measured/annotated person displacement residuals. 20 DDPM steps and 64 samples, chronological 60/40 split with no overlapping training targets/test history. Compare persistence, constant velocity and fitted Gaussian residual baseline on held-out participant-center occupancy at 1/2 s. Source identity check, full learned weights and metrics. Same scene as C10, not whole-map occupancy, no original C12 network or physical deployment. Single seed, exploratory settings, license/calibration and CLI/CI pending. [PR #319](https://github.com/panagiotagrosdouli/DynNav/pull/319)
@@ -260,3 +271,4 @@ This would connect C12 directly to C02 calibration and C03 risk-aware planning.
 Contribution 12 establishes the probabilistic future-occupancy layer of DynNav.
 
 The upgraded version makes this layer scientifically stronger by evaluating whether predicted risk maps are probabilistically meaningful, not only visually plausible.
+

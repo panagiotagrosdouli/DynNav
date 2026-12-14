@@ -1,5 +1,16 @@
 # Contribution 09 — Multi-Robot Coordination under Uncertainty
 
+## Convoy — dedicated C09 research robot
+
+![Convoy robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Coordinate with a second mobile robot. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c09/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+
 ## Latest authentic-data audit — 2026-12-10
 
 Ten complete pinned MR.CLAM pose and odometry files. Compares persistence, constant twist and recent pose velocity for all ten pairs at horizons 1/2/3 s. Causal initial observations, nearest target pose alignment, common eligible timestamps and descriptive center-distance thresholds 0.5/0.75/1 m. Per-pair and pooled metrics, optional replay trace and source blob verification. Oracle initial groundtruth, correlated observations, one session; no actual collision labels, coordination intervention, on-robot controller, or independent CLI/CI. Data terms pending. [PR #316](https://github.com/panagiotagrosdouli/DynNav/pull/316)
@@ -228,3 +239,4 @@ This would turn C09 from a coordination evaluator into a decentralized multi-rob
 Contribution 09 establishes the multi-robot coordination layer of DynNav.
 
 The upgraded version makes coordination measurable by checking whether a team plan is conflict-free, risk-budget-feasible, and belief-consistent.
+

@@ -1,5 +1,16 @@
 # Contribution 13 — Latent World Model and Imagined Rollout Audit
 
+## Orion — dedicated C13 research robot
+
+![Orion robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Predict action-conditioned motion. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c13/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -233,3 +244,4 @@ This would connect the world model directly to C04 and C05.
 Contribution 13 establishes the latent predictive-planning layer of DynNav.
 
 The upgraded version makes the module more research-ready by adding auditable rollout metrics for return, effort, recoverability, and irreversibility.
+

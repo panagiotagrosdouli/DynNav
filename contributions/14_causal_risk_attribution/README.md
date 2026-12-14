@@ -1,5 +1,16 @@
 # Contribution 14 — Causal Risk Attribution and Root-Cause Evaluation
 
+## Socrates — dedicated C14 research robot
+
+![Socrates robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Attribute failure causes. Sensors: imu, lidar, rgb. Dedicated Gazebo model and ROS 2 topics `/model/c14/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -261,3 +272,4 @@ This would turn C14 from a post-hoc diagnostic module into a prescriptive repair
 Contribution 14 establishes the causal failure-analysis layer of DynNav.
 
 The upgraded version makes the module stronger by evaluating root-cause attribution on known injected failures and measuring counterfactual risk reduction.
+
