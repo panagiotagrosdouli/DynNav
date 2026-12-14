@@ -1,0 +1,24 @@
+name: Fleet physical platform engineering screening
+on:
+  pull_request:
+    paths:
+      - 'robots/electrical/**'
+      - 'configs/contributions/robot_fleet.json'
+      - '.github/workflows/fleet-hardware-sizing.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sizing:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: python3 -m unittest discover -s robots/electrical -p 'test_*.py'
+      - run: python3 robots/electrical/size_platform.py --out results/hardware_sizing
+      - uses: actions/upload-artifact@v4
+        with:
+          name: C01-C26-physical-platform-sizing
+          path: results/hardware_sizing/
+          if-no-files-found: error

@@ -1,0 +1,58 @@
+{
+  "scope": "preliminary procurement candidates, not approved for fabrication",
+  "source_date": "2026-12-14",
+  "motor": {
+    "manufacturer": "Pololu",
+    "part": "4755",
+    "description": "37D 12 V 100:1 nominal gearmotor with quadrature encoder",
+    "voltage_V": 12,
+    "no_load_rpm": 100,
+    "no_load_current_A": 0.2,
+    "stall_current_A": 5.5,
+    "stall_torque_kgf_cm": 34,
+    "continuous_gearbox_limit_kgf_cm": 10,
+    "recommended_stall_current_fraction": 0.25,
+    "encoder_counts_per_output_rev": 6533,
+    "body_diameter_mm": 37,
+    "body_length_mm": 73,
+    "shaft_diameter_mm": 6,
+    "source": "https://www.pololu.com/product/4755"
+  },
+  "driver": {
+    "manufacturer": "Pololu",
+    "part": "2991",
+    "description": "G2 18v17 single brushed DC H bridge",
+    "quantity": 2,
+    "voltage_range_V": [
+      6.5,
+      30
+    ],
+    "advertised_continuous_A": 17,
+    "source": "https://www.pololu.com/product/2991"
+  },
+  "computer": {
+    "manufacturer": "Raspberry Pi",
+    "part": "Raspberry Pi 5",
+    "supply_V": 5,
+    "supply_A": 5,
+    "source": "https://www.raspberrypi.com/products/raspberry-pi-5/"
+  },
+  "lidar": {
+    "manufacturer": "Slamtec",
+    "part": "RPLIDAR A2M12",
+    "sample_rate_Hz": 16000,
+    "source": "https://www.slamtec.com/en/lidar/a2spec"
+  },
+  "not_selected": [
+    "motor controller MCU",
+    "motor rail regulator with regenerative-energy management",
+    "certified battery pack and BMS",
+    "USB-C PD supply for Pi",
+    "LiDAR supply and interface",
+    "independent hardware emergency motor disconnect",
+    "fuses, connectors, wiring and enclosure",
+    "motor brackets, wheel hubs and shaft load support",
+    "IMU",
+    "RGB/depth cameras and specialized research sensors"
+  ]
+}
