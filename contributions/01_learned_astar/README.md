@@ -1,5 +1,9 @@
 # DynNav C01 — Learned Heuristics for Optimal A* Search
 
+## Cross-site neural training on authentic LiDAR
+
+New executed [cross-site evidence](CROSS_SITE_NEURAL_EVIDENCE.md): 1,316 recorded scans across Intel and MIT CSAIL, 2,560 computed training labels, 96 held-out generated queries. The independent 11–16–16–1 neural primary heuristic was suboptimal on 32/96; Manhattan-primary neural tie-breaking matched all 96 BFS costs. The original PyTorch network was not executed. No measured latency, physical robot trials or verified footprint clearance.
+
 ## Freiburg and native timing follow-up
 
 [Recorded Freiburg 079 raw-pose pilot](docs/FREIBURG079_RAW_POSE.md): 96 tasks, 1,152 searches; all costs and paths checked. Euclidean reduces expansions 10.32% versus classic ALT-16; learned models 2.16% and 1.71%. Uncalibrated raw-pose reconstruction, not confirmation. [Native Örebro benchmark](docs/NATIVE_OREBRO_BENCHMARK.md): two real Node runs with exact planner, derived grid and frozen weights, both classical methods faster than eager/lazy learned methods. [Four-site synthesis](docs/FOUR_SITE_SYNTHESIS.md) and [prior-art audit](docs/PRIOR_ART_AUDIT.md). No validated release.
