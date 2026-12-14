@@ -1,3 +1,4 @@
+# Requested native replay on the commissioning PR; original validation steps unchanged.
 name: C10 recorded EWAP pedestrian context replay
 
 on:

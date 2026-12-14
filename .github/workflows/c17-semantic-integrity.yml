@@ -1,3 +1,4 @@
+# Requested native replay on the commissioning PR; original validation steps unchanged.
 name: C17 semantic topology integrity and grounding reproducibility
 
 on:

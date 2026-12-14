@@ -1,3 +1,4 @@
+# Requested native replay on the commissioning PR; original validation steps unchanged.
 name: C01 real recorded robot ROS bag audit
 
 on:

@@ -1,3 +1,4 @@
+# Requested native replay on the commissioning PR; original validation steps unchanged.
 name: C16 offline cross-session FedAvg
 on:
   pull_request:

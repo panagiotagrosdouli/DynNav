@@ -1,3 +1,4 @@
+# Requested native replay on the commissioning PR; original validation steps unchanged.
 name: C12 actual learned denoiser on original office map geometry
 
 on:

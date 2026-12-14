@@ -1,3 +1,4 @@
+# Requested native replay on the commissioning PR; original validation steps unchanged.
 name: C15 native DAVIS event stream audit
 on:
   pull_request:

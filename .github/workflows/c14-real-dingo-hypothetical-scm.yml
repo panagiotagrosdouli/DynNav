@@ -1,3 +1,4 @@
+# Requested native replay on the commissioning PR; original validation steps unchanged.
 name: C14 paired causal SCM and original Dingo odometry proxy study
 
 on:

@@ -1,3 +1,4 @@
+# Requested native replay on the commissioning PR; original validation steps unchanged.
 name: C11 recorded R2R annotation context replay
 on:
   pull_request:
