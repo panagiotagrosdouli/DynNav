@@ -108,3 +108,7 @@ SLAM Toolbox, platform-specific footprint/costmap, native C01 Nav2
 planner, controller and RViz2. Validate the complete chain in an isolated
 simulation and preserve failed as well as successful runs before
 considering physical commissioning.
+
+## Dedicated ROS 2 navigation candidate
+
+[Shared dedicated robot bringup](../../../scripts/dedicated_robot/README.md) generates the C01 Atlas SDF/URDF, sensor bridge, TF, SLAM and Nav2 configuration from this robot's own model. C01 selects the native learned ERGO planner. Dedicated runtime validation is pending; no physical robot is claimed.

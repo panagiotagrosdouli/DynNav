@@ -46,3 +46,7 @@ Run from the repository root using the [fleet guide](../../../robots/README.md).
 **PASS** — 167 actual Gazebo LiDAR scans; conservative minimum body clearance 0.3172 m; final command 0.000 m/s. All three original states, measured stopped speed below 0.04 m/s.
 
 [Observed evidence](lidar_safety_mission.json) · [Successful run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300150589) · [Raw artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300150589/artifacts/16759771206). Simulated robot experiment, not physical data or cross-world efficacy.
+
+## Dedicated ROS 2 navigation candidate
+
+[Shared dedicated robot bringup](../../../scripts/dedicated_robot/README.md) generates the C05 Sentinel SDF/URDF, sensor bridge, TF, SLAM and Nav2 configuration from this robot's own model. Baseline Nav2 is for common-stack commissioning only; it does not replace or validate this contribution's research algorithm. Dedicated runtime validation is pending; no physical robot is claimed.

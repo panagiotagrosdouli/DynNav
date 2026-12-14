@@ -95,9 +95,13 @@ def main():
     parser.add_argument("--simulation-only", action="store_true", required=True)
     parser.add_argument("--timeout", type=float, default=90)
     parser.add_argument("--require-zero-costmap", action="store_true")
+    parser.add_argument("--clearance",type=float,default=.25)
+    parser.add_argument("--base-frame",default="base_link",choices=("base_link","base_footprint"))
     args = parser.parse_args()
     if os.environ.get("ROS_DOMAIN_ID") != "76":
         parser.error("requires isolated commissioning ROS_DOMAIN_ID=76")
+    if not math.isfinite(args.clearance) or args.clearance < .25:
+        parser.error("clearance must be finite and at least 0.25 m")
     if not math.isfinite(args.timeout) or args.timeout <= 0:
         parser.error("timeout must be positive and finite")
 
@@ -127,9 +131,9 @@ def main():
                 self.odom_xy = (p.x, p.y)
 
         def pose(self):
-            if not self.tf.can_transform("map", "base_link", Time()):
+            if not self.tf.can_transform("map", args.base_frame, Time()):
                 return None
-            tf = self.tf.lookup_transform("map", "base_link", Time())
+            tf = self.tf.lookup_transform("map", args.base_frame, Time())
             stamp = tf.header.stamp.sec * 10**9 + tf.header.stamp.nanosec
             if self.last_clock is None or not 0 <= self.last_clock-stamp <= 2*10**9:
                 return None
@@ -197,7 +201,7 @@ def main():
             if reachable(start) != 0:
                 raise RuntimeError("start cell is not zero cost in observed master costmap")
         candidate = choose_goal(grid.data, info.width, info.height,
-                                info.resolution, (p.x,p.y,yaw), start,
+                                info.resolution, (p.x,p.y,yaw), start,clearance=args.clearance,
                                 candidate_check=(lambda goal: reachable(goal) is not None)
                                 if reachable is not None else None)
         report.update(start_map_xy=start, start_odom_xy=odom_start,

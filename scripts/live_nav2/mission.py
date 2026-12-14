@@ -45,7 +45,7 @@ def load(relative, name):
 
 
 class Grid:
-    def __init__(self, msg):
+    def __init__(self, msg, clearance=.25):
         info = msg.info
         self.raw = np.asarray(msg.data, dtype=np.int16).reshape(info.height, info.width)
         self.res = float(info.resolution)
@@ -58,7 +58,7 @@ class Grid:
         # and the swept disk along adjacent cell-center edges conservatively.
         padded = np.pad(self.raw == 0, 1, constant_values=False)
         self.clear = distance_transform_edt(padded)[1:-1,1:-1]*self.res
-        self.blocked = (self.clear <= .25 + math.sqrt(2)*self.res).astype(np.int32)
+        self.blocked = (self.clear <= clearance + math.sqrt(2)*self.res).astype(np.int32)
         self.hash = hashlib.sha256(self.raw.tobytes()).hexdigest()
 
     def cell(self, xy):
@@ -153,8 +153,9 @@ def plans(rid, grid, start, target=None, base=None):
 
 
 class Live(Probe):
-    def __init__(self):
+    def __init__(self, base_frame="base_link"):
         super().__init__()
+        self.base_frame=base_frame
         self.grid = None
         self.odom_xy = None
         qos = QoSProfile(depth=1,reliability=ReliabilityPolicy.RELIABLE,
@@ -174,9 +175,9 @@ class Live(Probe):
             self.odom_xy=(p.x,p.y)
 
     def xy(self):
-        if not self.tf.can_transform('map','base_link',Time()):
+        if not self.tf.can_transform('map',self.base_frame,Time()):
             return None
-        t=self.tf.lookup_transform('map','base_link',Time())
+        t=self.tf.lookup_transform('map',self.base_frame,Time())
         stamp=t.header.stamp.sec*10**9+t.header.stamp.nanosec
         if self.last_clock is None or not 0<=self.last_clock-stamp<=2*10**9:
             return None
@@ -187,13 +188,18 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--id',required=True,choices=('C01','C03','C04','C07'))
     parser.add_argument('--out',required=True,type=Path)
+    parser.add_argument('--clearance',type=float,default=.25)
+    parser.add_argument('--base-frame',default='base_link',choices=('base_link','base_footprint'))
+    parser.add_argument('--platform',default='shared TurtleBot3 simulation')
     args=parser.parse_args()
     if os.environ.get('ROS_DOMAIN_ID')!='76':
         parser.error('isolated simulation domain required')
+    if not math.isfinite(args.clearance) or args.clearance < .25:
+        parser.error('clearance must be finite and at least 0.25 m')
     args.out.mkdir(parents=True,exist_ok=True)
     rclpy.init()
-    node=Live()
-    report={'id':args.id,'passed':False,'platform':'TurtleBot3 ROS 2 Jazzy / Gazebo Harmonic / live SLAM Toolbox / Nav2 FollowPath','physical_robot_trials':0,'legs':[]}
+    node=Live(args.base_frame)
+    report={'id':args.id,'passed':False,'platform':args.platform+' / ROS 2 Jazzy / Gazebo Harmonic / live SLAM Toolbox / Nav2 FollowPath','clearance_m':args.clearance,'base_frame':args.base_frame,'physical_robot_trials':0,'legs':[]}
     handle=None
     result=None
 
@@ -248,7 +254,7 @@ def main():
         for leg in range(2 if args.id=='C04' else 1):
             start=node.xy()
             odom_start=node.odom_xy
-            grid=Grid(node.grid)
+            grid=Grid(node.grid,args.clearance)
             points,details=plans(args.id,grid,start,target=base if leg else None,base=base)
             msg=NavPath()
             msg.header.frame_id='map'
