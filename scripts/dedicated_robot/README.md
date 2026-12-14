@@ -128,3 +128,40 @@ unbounded shell wait for the bag process. The default PR matrix is limited to
 C01/C03/C04/C07 to prioritize the failed mission/evidence gates; manual dispatch
 still supports all 26. The new recorder requires actual ROS runtime verification;
 its unit fixtures do not prove MCAP contents or real ROS signal handling.
+
+
+## Verified repeat: four dedicated missions and complete recorder shutdown
+
+[Run 49365158276](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49365158276), exact
+source `c78f23340b277b180b2b50a07566bf6c98529064`, all five jobs passed.
+All four ZIPs were independently downloaded and checked against the GitHub
+SHA-256 digests; internal metadata and MCAP hashes match recording.json.
+Each report has action status 4, error 0, and a passing original motion gate.
+All recorders exited by SIGINT with exit code 0; this is hash/framing/metadata
+verification, not independent decoding of every ROS message.
+
+| Model | Legs | Final map error (m) | Odometry displacement (m) | Bag messages | cmd_vel | Path messages |
+|---|---:|---|---|---:|---:|---:|
+| [C01 Atlas](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49365158276/artifacts/16797626112) | 1/1 | 0.091641 | 0.765625 | 2697 | 130 | 7 |
+| [C03 Aegis](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49365158276/artifacts/16798501523) | 1/1 | 0.097849 | 0.796781 | 4127 | 204 | 1 |
+| [C04 Odysseus](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49365158276/artifacts/16796039329) | 2/2 | 0.091438, 0.093445 | 0.786728, 0.690246 | 5736 | 289 | 2 |
+| [C07 Scout](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49365158276/artifacts/16796156888) | 1/1 | 0.099115 | 0.643488 | 2651 | 128 | 1 |
+
+C01 retained seven native learned traces (initial cost 16, 17 expansions,
+50 neural calls); C03 remains an additive belief model, C04 is a static-map
+return (both legs passed), and C07 uses unknown-cell neighborhood count as
+its information proxy, not measured visibility or a complete exploration
+mission. No comparative superiority or physical trial is established.
+
+## C05 dedicated live diagnostic candidate
+
+The next PR isolates C05 as its default matrix target while manual dispatch
+still supports all 26. The probe forwards actual Sentinel /scan messages to
+the existing C05 ROS supervisor on /c05/scan. It tests startup missing-input
+diagnostics, actual observation risk, a deliberate pause of only the
+diagnostic relay while the original simulated scan continues, arrival-time
+watchdog stop diagnostics and resumption. It does not publish /cmd_vel,
+alter navigation sensors, change C05 thresholds, or claim a measured
+physical stop. The native supervisor's arrival-time freshness is not
+source timestamp freshness; lower-decile proximity is not calibrated risk.
+Runtime pass is pending on this new source.

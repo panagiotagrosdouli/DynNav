@@ -1,0 +1,78 @@
+{
+  "source_revision": "c78f23340b277b180b2b50a07566bf6c98529064",
+  "run_id": 49365158276,
+  "scope": "actual dedicated simulated missions; archive and internal hashes checked; no physical trials",
+  "physical_trials": 0,
+  "results": [
+    {
+      "id": "C01",
+      "name": "Atlas",
+      "artifact_id": 16797626112,
+      "zip_sha256": "3f33fc9cdc58a6901ad51bde5ee2d2b837eee441327e25f7923c2b1452f2110d",
+      "map_error_m": [
+        0.09164112665531159
+      ],
+      "odom_displacement_m": [
+        0.7656254895119184
+      ],
+      "bag_messages": 2697,
+      "cmd_vel_messages": 130,
+      "path_messages": 7,
+      "passed": true,
+      "internal_hashes_match": true
+    },
+    {
+      "id": "C03",
+      "name": "Aegis",
+      "artifact_id": 16798501523,
+      "zip_sha256": "378f03c247cc162eab8c847f78a3a7eaf7bb994166a7f9d16cc36b3eab0d9abe",
+      "map_error_m": [
+        0.09784879329621685
+      ],
+      "odom_displacement_m": [
+        0.7967813692834349
+      ],
+      "bag_messages": 4127,
+      "cmd_vel_messages": 204,
+      "path_messages": 1,
+      "passed": true,
+      "internal_hashes_match": true
+    },
+    {
+      "id": "C04",
+      "name": "Odysseus",
+      "artifact_id": 16796039329,
+      "zip_sha256": "c02be2f42fbe5a9a05a75197ceef36e9ea3ecdbebd9022dfbe2b56af90bea3a8",
+      "map_error_m": [
+        0.09143762620660979,
+        0.09344497262183085
+      ],
+      "odom_displacement_m": [
+        0.7867281965458855,
+        0.6902461362410834
+      ],
+      "bag_messages": 5736,
+      "cmd_vel_messages": 289,
+      "path_messages": 2,
+      "passed": true,
+      "internal_hashes_match": true
+    },
+    {
+      "id": "C07",
+      "name": "Scout",
+      "artifact_id": 16796156888,
+      "zip_sha256": "fb104e25c3b263eb7a043bec52068f1074fd14f40e85c4eb12dea74a3a689b6b",
+      "map_error_m": [
+        0.09911548225936745
+      ],
+      "odom_displacement_m": [
+        0.6434877920324019
+      ],
+      "bag_messages": 2651,
+      "cmd_vel_messages": 128,
+      "path_messages": 1,
+      "passed": true,
+      "internal_hashes_match": true
+    }
+  ]
+}

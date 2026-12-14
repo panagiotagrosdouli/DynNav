@@ -23,6 +23,22 @@ latest_reviewed_evidence:
     passed: 26
     attempted_missions: 4
     completed_missions: 0
+  dedicated_mission_repeat:
+    source_sha: c78f23340b277b180b2b50a07566bf6c98529064
+    run: 49365158276
+    successful_robots: [C01, C03, C04, C07]
+    successful_legs: 5
+    completed_recordings: 4
+    evidence: docs/audits/DEDICATED_MISSION_REPEAT_2026-12-14.json
+  researcher_runtime:
+    run: 49364184669
+    status: success
+  paper_build:
+    run: 49364185086
+    status: success
+  research_gap_programme:
+    run: 49364185151
+    status: success
   dense_simulated_lidar:
     run: 49357881361
     status: incomplete_at_review
