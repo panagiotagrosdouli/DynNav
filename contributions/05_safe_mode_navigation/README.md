@@ -1,5 +1,10 @@
 # Safe-Mode Navigation
 
+## 2026-12-14 — Chronological C04–C05 returnability replay
+
+[Three-site chronological supervision](docs/CHRONOLOGICAL_RETURN_SUPERVISION_2026-12-14.md) uses ten cumulative later scan snapshots per site on the pinned Intel, MIT and Örebro logs. Compares optimistic baseline, coverage gate and two-update recovery persistence with three distance budgets. Fixed query endpoints, no future observations in decisions; all abstentions and next-snapshot violations retained. Diagnostic policy only, not native C05 or physical actuation. No new independent dataset or verified Gazebo run.
+
+
 ## Latest authentic-data audit — 2026-12-10
 
 Executed on all 1,316 scans from pinned Intel Research Lab and MIT CSAIL preprocessed mirrors. Compares q10, all-beam minimum and assumed forward-sector minimum with instantaneous thresholds and standalone transcription of C05 default hysteresis. Archives site-specific state counts, critical input invariants, score disagreements and pose-derived motion context. Reproduction script checks Git blob hashes and optionally exports every scan trace. No independent collision ground truth, sensor calibration verification, original Python/ROS watchdog execution, or physical braking validation. Original dataset terms and CLI/CI pending; no raw data redistributed. [PR #313](https://github.com/panagiotagrosdouli/DynNav/pull/313)
