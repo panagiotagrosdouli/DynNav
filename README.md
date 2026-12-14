@@ -160,6 +160,39 @@ The project asks a narrow research question:
 
 > **Does executed path history contain recoverability-relevant information that a state-only future-risk model discards when robot actions activate future topology hazards?**
 
+## Falsification, scope, and limitations
+
+DynNav intentionally retains tests that weaken or delimit the preferred method. The falsification suite includes:
+
+- same-state/same-history controls;
+- reverse-direction trigger controls;
+- sampling and trigger-observation gaps;
+- unrealized stochastic events;
+- false-conservatism cases;
+- hard-constraint equivalence;
+- critical-cut joint failures;
+- probability miscalibration;
+- correlated closures;
+- delayed hazard revelation;
+- kinodynamic-model mismatch;
+- geometric-generalization limits.
+
+These tests distinguish cases where history conditioning is representationally necessary from cases where a simpler state representation, hard constraint, or approximation may be sufficient.
+
+DynNav does **not** currently establish:
+
+- formal safety guarantees or safety certification;
+- universal planner superiority;
+- calibrated real-world closure probabilities;
+- arbitrary-map or broad real-world generalization;
+- collision-avoidance or kinodynamic completeness of the grid model;
+- physical-robot efficacy or hardware reliability;
+- exactness of the critical-cut approximation;
+- dominance of the soft objective over hard safe-return constraints.
+
+For the canonical publication, the strongest empirical evidence remains the controlled mechanism studies. The newer robotics and dataset evidence above is reported separately with its own gates and limitations.
+
+
 ## What is implemented
 
 - **Exact history-aware A\*** over `(grid cell, activated hazards)`
