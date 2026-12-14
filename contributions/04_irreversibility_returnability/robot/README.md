@@ -29,3 +29,11 @@ Run from the repository root using the [fleet guide](../../../robots/README.md).
 **FAIL at the original 0.25 m independent world-position acceptance threshold.** The controller's wheel-odometry waypoints reached 10/10, but the actual simulated final position error was 0.6162 m. Outward error 0.2246 m; return failed the threshold. original hard-capped returnability map and soft I/R A*. This is a genuine executed negative result, not a successful mission or physical robot test. The gap indicates a tracking/odometry discrepancy; its cause has not yet been isolated.
 
 [Observed mission trace](native_mission_observed.json) · [Exact run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49293212402)
+
+## Executed contribution mission — 2026-12-14
+
+![Observed actual simulated mission](native_mission_wheel_imu.svg)
+
+**PASS** — 10/10 waypoints; independent final error 0.0535 m below the unchanged 0.250 m criterion. Wheel/IMU feedback and revised bounded tracker; earlier wheel-only negative result retained. original hard-capped returnability map and soft I/R A*.
+
+[Observed evidence](native_mission_wheel_imu.json) · [Successful run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299735764) · [Raw artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299735764/artifacts/16757706878). Simulated robot experiment, not physical data or cross-world efficacy.
