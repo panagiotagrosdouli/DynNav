@@ -1,5 +1,9 @@
 # Belief-Space and Risk-Aware Planning
 
+## 2026-12-14 — General CVaR raw-source replay
+
+[Replay of complete pinned LiDAR mirror files](docs/GENERAL_CVAR_LIDAR_REPLAY_2026-12-14.md) reconstructs both historical maps and reruns the generalized planner on all 80 attempted baseline queries plus 48 exploratory parameter cases. Same sites and queries, point intervals, no independent safety calibration or ROS execution.
+
 ## 2026-12-14 — General robust spatial CVaR
 
 [General planner and proof scope](docs/GENERAL_ROBUST_CVAR_2026-12-14.md): arbitrary nonnegative lambda and alpha in [0,1), cell-score uncertainty boxes, bounded simple-path optimality intervals with cyclic-walk and compute-budget gaps retained. 3840 exhaustive small-grid oracle comparisons and 6 additional software controls passed in connected JS; no new LiDAR/ROS execution or calibrated safety claim.
