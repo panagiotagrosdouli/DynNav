@@ -2,7 +2,7 @@
 
 ## Simulation evidence boundary
 
-C27 has no dedicated robot, video or registered mission. See [C04's executed returnability experiments](../04_irreversibility_returnability/README.md) and [shared ROS 2 SLAM/Gazebo recording](../../README.md#ros-2-slam-gazebo-and-rviz2) for related work, not C27 validation.
+C27 has no dedicated robot, video or registered mission. See [C04's executed returnability experiments](../04_irreversibility_returnability/README.md) and [shared ROS 2 SLAM/Gazebo recording](../../README.md#real-ros-2-jazzy--gazebo--rviz2-experiments) for related work, not C27 validation.
 
 
 [Ελληνικά](README_GR.md)

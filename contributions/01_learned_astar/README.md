@@ -1,5 +1,23 @@
 # DynNav C01 — Learned Heuristics for Optimal A* Search
 
+## C01 Atlas — native ROS 2 / Nav2 integration (2026-12-14)
+
+[![C01 native ROS 2 evidence](https://img.shields.io/badge/C01_native_ROS_2-10%2F10_action_checks_passed-22863a)](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670615)
+
+The C01 ERGO learned tie-break planner is now merged through [PR #424](https://github.com/panagiotagrosdouli/DynNav/pull/424) as a separate native C++ Nav2 GlobalPlanner, not a C00 substitute. It embeds the existing LILocBench Atlas MLP (seed 11), with Manhattan primary ordering, and provides a matched Manhattan baseline.
+
+| Evidence gate | Verified result |
+|---|---|
+| ROS 2 Jazzy native build / plugin load / regression suite | PASS — 30 tests, zero errors, failures or skips |
+| Actual planner-server ComputePathToPose on fixed 5 × 3 synthetic costmap | PASS — 10/10 checks; six successful paths, four expected NO_VALID_PATH rejections |
+| Independent grid-cost reference | Both modes matched BFS costs 6, 6, 0; learned and baseline log identities present |
+| Live SLAM / Gazebo / full Nav2 C01 navigation | Separate commissioning run; C01 outcomes not yet verified |
+| Physical Atlas / TurtleBot3 trials | 0 verified; no hardware efficacy or safety certification |
+
+[Exact-head run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670615) (source `e95dcad151507ba895a094e84f5aee0394fd7b4e`) · [JSON and planner-server logs](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670615/artifacts/16784791163) · [Gazebo commissioning](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670692) · [Native implementation and commissioning](NATIVE_NAV2_COMMISSIONING.md) · [Physical protocol](PHYSICAL_ROBOT_PROTOCOL.md).
+
+The synthetic action test starts only the planner server; no motion controller or physical robot is involved. No runtime advantage is claimed. The previous Atlas 8/8 waypoint result is a separate bounded Gazebo experiment. Full navigation and actual hardware trials remain distinct gates.
+
 ## Cross-site neural training on authentic LiDAR
 
 New executed [cross-site evidence](CROSS_SITE_NEURAL_EVIDENCE.md): 1,316 recorded scans across Intel and MIT CSAIL, 2,560 computed training labels, 96 held-out generated queries. The independent 11–16–16–1 neural primary heuristic was suboptimal on 32/96; Manhattan-primary neural tie-breaking matched all 96 BFS costs. The original PyTorch network was not executed. No measured latency, physical robot trials or verified footprint clearance.

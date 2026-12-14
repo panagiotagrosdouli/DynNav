@@ -1,5 +1,23 @@
 # C01 · Μαθημένες ευρετικές για βέλτιστη αναζήτηση A*
 
+## C01 Atlas — native ROS 2 / Nav2 (14 Δεκεμβρίου 2026)
+
+[![C01 native ROS 2](https://img.shields.io/badge/C01_native_ROS_2-10%2F10_action_checks_passed-22863a)](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670615)
+
+Ο C01 ERGO ενσωματώθηκε στο main μέσω του [PR #424](https://github.com/panagiotagrosdouli/DynNav/pull/424) ως ανεξάρτητο C++ Nav2 GlobalPlanner. Χρησιμοποιεί τα υπάρχοντα βάρη του Atlas MLP (LILocBench, seed 11), με κύριο κριτήριο Manhattan και νευρωνική επίλυση ισοβαθμιών, καθώς και αντίστοιχο Manhattan baseline.
+
+| Έλεγχος | Επαληθευμένο αποτέλεσμα |
+|---|---|
+| Native ROS 2 Jazzy build, plugin και regression tests | PASS — 30 tests, 0 σφάλματα, 0 αποτυχίες, 0 παραλείψεις |
+| Πραγματικές κλήσεις ComputePathToPose σε συνθετικό πλέγμα 5 × 3 | PASS — 10/10, έξι έγκυρες διαδρομές και τέσσερις αναμενόμενες απορρίψεις |
+| Ανεξάρτητη σύγκριση BFS | Και οι δύο planners: κόστος 6, 6, 0· επιβεβαιωμένη ταυτότητα στους καταγεγραμμένους ελέγχους |
+| Πλήρες C01 Gazebo / SLAM / Nav2 | Εκκρεμεί επαλήθευση των επιμέρους C01 runs |
+| Φυσικό ρομπότ | 0 επαληθευμένα trials |
+
+[Πραγματική εκτέλεση CI](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670615) · [JSON και logs](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670615/artifacts/16784791163) · [Gazebo commissioning](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670692) · [Οδηγός ενσωμάτωσης](NATIVE_NAV2_COMMISSIONING.md) · [Πρωτόκολλο φυσικού ρομπότ](PHYSICAL_ROBOT_PROTOCOL.md).
+
+Η δοκιμή Nav2 αφορά μόνο planning χωρίς ελεγκτή κίνησης. Δεν τεκμηριώνει φυσική πλοήγηση, υπεροχή χρόνου ή πιστοποίηση ασφάλειας. Το προηγούμενο αποτέλεσμα Atlas 8/8 waypoints αποτελεί ξεχωριστή δοκιμή Gazebo.
+
 ## Νευρωνική ευρετική σε πραγματικές σαρώσεις δύο χώρων
 
 Νέα εκτελεσμένη [τεκμηρίωση](CROSS_SITE_NEURAL_EVIDENCE.md): 1.316 πραγματικές σαρώσεις Intel/MIT, 2.560 υπολογισμένες ετικέτες εκπαίδευσης, 96 παραγόμενα ερωτήματα αξιολόγησης. Η ανεξάρτητη νευρωνική ευρετική 11–16–16–1 ως κύριο κριτήριο έδωσε 32/96 μη βέλτιστες διαδρομές· ως δευτερεύον κριτήριο με Manhattan διατήρησε και τα 96 βέλτιστα κόστη BFS. Δεν εκτελέστηκε το αρχικό PyTorch δίκτυο ούτε φυσικό ρομπότ.

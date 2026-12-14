@@ -13,6 +13,24 @@
 
 DynNav investigates autonomous navigation under uncertainty, dynamic topology and loss of recoverability. The research combines classical and learned planning, perception, safety supervision, mapping and distributed robotics, with 26 registered contribution tracks and one theory proposal. The central publication studies history-conditioned safe return under action-triggered topology hazards.
 
+## C01 Atlas — native ROS 2 / Nav2 integration (2026-12-14)
+
+[![C01 native ROS 2 evidence](https://img.shields.io/badge/C01_native_ROS_2-10%2F10_action_checks_passed-22863a)](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670615)
+
+The C01 ERGO learned tie-break planner is now merged through [PR #424](https://github.com/panagiotagrosdouli/DynNav/pull/424) as a separate native C++ Nav2 GlobalPlanner, not a C00 substitute. It embeds the existing LILocBench Atlas MLP (seed 11), with Manhattan primary ordering, and provides a matched Manhattan baseline.
+
+| Evidence gate | Verified result |
+|---|---|
+| ROS 2 Jazzy native build / plugin load / regression suite | PASS — 30 tests, zero errors, failures or skips |
+| Actual planner-server ComputePathToPose on fixed 5 × 3 synthetic costmap | PASS — 10/10 checks; six successful paths, four expected NO_VALID_PATH rejections |
+| Independent grid-cost reference | Both modes matched BFS costs 6, 6, 0; learned and baseline log identities present |
+| Live SLAM / Gazebo / full Nav2 C01 navigation | Separate commissioning run; C01 outcomes not yet verified |
+| Physical Atlas / TurtleBot3 trials | 0 verified; no hardware efficacy or safety certification |
+
+[Exact-head run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670615) (source `e95dcad151507ba895a094e84f5aee0394fd7b4e`) · [JSON and planner-server logs](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670615/artifacts/16784791163) · [Gazebo commissioning](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670692) · [Native implementation and commissioning](contributions/01_learned_astar/NATIVE_NAV2_COMMISSIONING.md) · [Physical protocol](contributions/01_learned_astar/PHYSICAL_ROBOT_PROTOCOL.md).
+
+The synthetic action test starts only the planner server; no motion controller or physical robot is involved. No runtime advantage is claimed. The previous Atlas 8/8 waypoint result is a separate bounded Gazebo experiment. Full navigation and actual hardware trials remain distinct gates.
+
 ## Real ROS 2 Jazzy / Gazebo / RViz2 experiments
 
 **Actual simulator desktop recordings, not generated animations or overhead motion clips.** Each recording is retained with its run, algorithm report and available ROS data. A video alone does not establish successful navigation.
@@ -50,7 +68,7 @@ Each track has its own English and Greek README with implementation, datasets, e
 
 | Track | Research direction | Documentation | Earlier scoped mission | Live SLAM + Nav2 |
 |---|---|---|---|---|
-| C01 · Atlas | Learned A* | [EN](contributions/01_learned_astar/README.md) · [GR](contributions/01_learned_astar/README_GR.md) | Scoped PASS | [New pilot](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324) |
+| C01 · Atlas | Learned A* | [EN](contributions/01_learned_astar/README.md) · [GR](contributions/01_learned_astar/README_GR.md) | Scoped PASS | [Native planning PASS](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670615); [Gazebo gate open](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670692) |
 | C02 · Sigma | Uncertainty calibration | [EN](contributions/02_uncertainty_calibration/README.md) · [GR](contributions/02_uncertainty_calibration/README_GR.md) | Scoped PASS | Not validated |
 | C03 · Aegis | Belief and risk planning | [EN](contributions/03_belief_risk_planning/README.md) · [GR](contributions/03_belief_risk_planning/README_GR.md) | Scoped PASS | [Executed — FAIL](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324/artifacts/16776837270) |
 | C04 · Odysseus | Irreversibility and returnability | [EN](contributions/04_irreversibility_returnability/README.md) · [GR](contributions/04_irreversibility_returnability/README_GR.md) | Scoped PASS | [New pilot](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324) |
@@ -104,6 +122,8 @@ colcon build --base-paths ros2_ws/src/dynnav_bringup ros2_ws/src/dynnav_nav2_cpp
 source install/setup.bash
 ros2 launch dynnav_bringup dynnav_turtlebot3.launch.py slam:=True headless:=False use_rviz:=True planner:=baseline
 ```
+
+For C01 native simulation, use the same isolated Gazebo launch with `planner:=c01_ergo` or `planner:=c01_manhattan`. Keep simulation separated from physical ROS networks. See the [C01 native commissioning guide](contributions/01_learned_astar/NATIVE_NAV2_COMMISSIONING.md).
 
 For the contribution-specific capture use the [live Nav2 workflow](.github/workflows/live-nav2-contributions.yml), which defines isolated ROS domain, dependencies, screen recording and original algorithm invocation. Do not equate the baseline launch with the native contribution experiment.
 

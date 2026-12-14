@@ -10,6 +10,24 @@
 
 Το DynNav μελετά αυτόνομη πλοήγηση υπό αβεβαιότητα, μεταβαλλόμενη τοπολογία και απώλεια δυνατότητας επιστροφής. Συνδυάζει σχεδιασμό διαδρομής, μηχανική μάθηση, αντίληψη, χαρτογράφηση, εποπτεία ασφάλειας και κατανεμημένη ρομποτική, με 26 καταχωρισμένες ερευνητικές συνεισφορές και μία θεωρητική πρόταση.
 
+## C01 Atlas — native ROS 2 / Nav2 (14 Δεκεμβρίου 2026)
+
+[![C01 native ROS 2](https://img.shields.io/badge/C01_native_ROS_2-10%2F10_action_checks_passed-22863a)](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670615)
+
+Ο C01 ERGO ενσωματώθηκε στο main μέσω του [PR #424](https://github.com/panagiotagrosdouli/DynNav/pull/424) ως ανεξάρτητο C++ Nav2 GlobalPlanner. Χρησιμοποιεί τα υπάρχοντα βάρη του Atlas MLP (LILocBench, seed 11), με κύριο κριτήριο Manhattan και νευρωνική επίλυση ισοβαθμιών, καθώς και αντίστοιχο Manhattan baseline.
+
+| Έλεγχος | Επαληθευμένο αποτέλεσμα |
+|---|---|
+| Native ROS 2 Jazzy build, plugin και regression tests | PASS — 30 tests, 0 σφάλματα, 0 αποτυχίες, 0 παραλείψεις |
+| Πραγματικές κλήσεις ComputePathToPose σε συνθετικό πλέγμα 5 × 3 | PASS — 10/10, έξι έγκυρες διαδρομές και τέσσερις αναμενόμενες απορρίψεις |
+| Ανεξάρτητη σύγκριση BFS | Και οι δύο planners: κόστος 6, 6, 0· επιβεβαιωμένη ταυτότητα στους καταγεγραμμένους ελέγχους |
+| Πλήρες C01 Gazebo / SLAM / Nav2 | Εκκρεμεί επαλήθευση των επιμέρους C01 runs |
+| Φυσικό ρομπότ | 0 επαληθευμένα trials |
+
+[Πραγματική εκτέλεση CI](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670615) · [JSON και logs](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670615/artifacts/16784791163) · [Gazebo commissioning](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670692) · [Οδηγός ενσωμάτωσης](contributions/01_learned_astar/NATIVE_NAV2_COMMISSIONING.md) · [Πρωτόκολλο φυσικού ρομπότ](contributions/01_learned_astar/PHYSICAL_ROBOT_PROTOCOL.md).
+
+Η δοκιμή Nav2 αφορά μόνο planning χωρίς ελεγκτή κίνησης. Δεν τεκμηριώνει φυσική πλοήγηση, υπεροχή χρόνου ή πιστοποίηση ασφάλειας. Το προηγούμενο αποτέλεσμα Atlas 8/8 waypoints αποτελεί ξεχωριστή δοκιμή Gazebo.
+
 ## Πραγματικές προσομοιώσεις ROS 2 Jazzy / Gazebo / RViz2
 
 **Καταγραφές της πραγματικής οθόνης του προσομοιωτή, όχι τεχνητά animation ή γενικά βίντεο κίνησης.** Κάθε καταγραφή συνοδεύεται από το αντίστοιχο run, αποτέλεσμα αλγορίθμου και διαθέσιμα ROS δεδομένα. Το βίντεο δεν αποτελεί από μόνο του απόδειξη επιτυχούς πλοήγησης.

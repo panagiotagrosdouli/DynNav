@@ -1,6 +1,6 @@
 # Unified simulation entry point (development candidate)
 
-This replaces the RViz-only placeholder with the upstream Jazzy TurtleBot3 Gazebo launch, optional live SLAM Toolbox, Nav2 and an optional existing DynNav C++ global planner. The default is the unmodified upstream planner; the DynNav mode replaces the planner under the default behavior-tree ID GridBased. This is not a C01 learned-A* integration, and does not automatically activate C02–C26. Existing benchmark protocols are unchanged.
+This replaces the RViz-only placeholder with the upstream Jazzy TurtleBot3 Gazebo launch, optional live SLAM Toolbox, Nav2 and an optional existing DynNav C++ global planner. The default is the unmodified upstream planner; the DynNav mode replaces the planner under the default behavior-tree ID GridBased. The native C01 ERGO and matched Manhattan modes are also available; this does not automatically activate C02–C26. Existing benchmark protocols are unchanged.
 
 ```bash
 source /opt/ros/jazzy/setup.bash
@@ -16,4 +16,4 @@ ros2 launch dynnav_bringup dynnav_turtlebot3.launch.py slam:=True planner:=dynna
 
 Headless: pass `headless:=True use_rviz:=False`. For localization on a saved map, pass `slam:=False map:=/tmp/dynnav_map.yaml` and initialize the pose. Use RViz navigation goals for a visual test, and inspect `/clock`, `/scan`, `/odom`, `/map`, TF map→odom→base_link and Nav2 lifecycle states before sending goals. Keep simulation isolated from hardware networks. Generated complete Nav2 parameters are printed and retained under a unique temporary directory.
 
-Acceptance remains open until native Jazzy build, SLAM map generation, transforms, goal execution, saved map reload and planner comparison have actually run. This change adds a launch/configuration candidate and a unit test; no native ROS run is claimed.
+C01 simulation-only modes: `planner:=c01_ergo` or `planner:=c01_manhattan`. The `c01_shadow` mode preserves the baseline BT planner and adds explicit planning-only C01 IDs. The [native C01 CI](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670615) passed the Jazzy build, 30 tests and 10 action checks on a synthetic costmap. The [full SLAM/Nav2 Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670692) remains a separate commissioning gate. See the [C01 guide](../../../contributions/01_learned_astar/NATIVE_NAV2_COMMISSIONING.md). No physical motion is claimed.

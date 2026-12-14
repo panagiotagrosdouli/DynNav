@@ -1,6 +1,8 @@
 # C01 native Nav2 candidate: physical commissioning preparation
 
-Status: implementation candidate, not hardware evidence. No physical robot was connected.
+Status: merged implementation; native planning verified, hardware not validated.
+[PR #424](https://github.com/panagiotagrosdouli/DynNav/pull/424) · [Native CI](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670615) · [Retained action JSON and logs](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670615/artifacts/16784791163).
+Exact tested revision: `e95dcad151507ba895a094e84f5aee0394fd7b4e`. The actual Jazzy run passed 30 tests with no errors, failures or skips; all 10 fixed-grid action checks passed (six valid paths with BFS costs 6, 6, 0 per pair of modes, four expected NO_VALID_PATH rejections). Both plugin identities were observed. The latest full Gazebo and physical commissioning gates remain separate. No physical robot was connected.
 The C01 plugin is independent of the C00 history-aware planner. It uses the seed-11
 LILocBench Atlas MLP from experiments/recorded_pilots/atlas.json (Git blob 1c2ed10296f3aff8eb09341e5682998a66e4b6f6),
 the same feature scaling and secondary priority as atlas_checkpoint.py. The model
@@ -61,7 +63,7 @@ including BFS parity, reverse direction, same cell, occupied and unknown goals.
 It retains actual planner logs and JSON even on failure. The unified simulation
 workflow now includes c01_ergo and c01_manhattan under the default GridBased ID
 and requires a real planner trace in addition to the existing strict navigation
-gate. These are not verified until the exact-head runs complete successfully.
+gate. The native action gate passed at the exact revision above. The full Gazebo motion gate remains unverified.
 The short-goal commissioning missions are not a randomized comparative study.
 
 Simulation-only launch mode: `planner:=c01_ergo` or `planner:=c01_manhattan`.

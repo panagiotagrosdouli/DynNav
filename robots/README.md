@@ -1,6 +1,6 @@
 # DynNav research robot fleet — C01–C26
 
-[Contribution portfolio (EN)](../README.md#dedicated-robot-contributions--c01c26) · [Ελληνικά](../README_GR.md) · [Original rendered archives](rendered_archives.json). Each contribution README embeds its own actual Gazebo clip and describes the separate algorithm-specific result and limitations.
+[Contribution portfolio (EN)](../README.md#research-contributions--c01c26) · [Ελληνικά](../README_GR.md) · [Original rendered archives](rendered_archives.json). Each contribution README embeds its own actual Gazebo clip and describes the separate algorithm-specific result and limitations.
 
 26 dedicated simulated robot models with separate ROS 2 topics and contribution-specific mission designs. Shared differential drive is deliberately reused; chassis dimensions, sensor complements and commissioning profiles vary. These are models, not 26 manufactured robots.
 
