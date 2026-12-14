@@ -1,0 +1,4802 @@
+{
+  "scope": "Exact minimum number of internal vertex deletions disconnecting protected endpoints on static four-connected point-cell graphs; arbitrary simultaneous deletions, not physical obstacle geometry, hazard probabilities or causal closure. Restricted cuts among later-observed occupied cells are retrospective diagnostics only. Historical real processed LiDAR log replay, not independent validation.",
+  "source_revision": "1037b045baaf0e99fd9d95ed9da712d4a8ddad05",
+  "source_blob": "d8e382170d120aee4e18169c294a9a0d288d038e",
+  "sources": [
+    {
+      "site": "Intel Research Lab",
+      "repo": "YoloPopo/SLAM-Scan-Matching",
+      "ref": "5a09426d33afbf64db3a18c85d98af24d18ae11c",
+      "path": "DataSet/intel.json",
+      "sha": "3017aff0d227860e611cff1370e3d43d3d2488be",
+      "bytes": 3738613,
+      "format": "json"
+    },
+    {
+      "site": "MIT CSAIL",
+      "repo": "YoloPopo/SLAM-Scan-Matching",
+      "ref": "5a09426d33afbf64db3a18c85d98af24d18ae11c",
+      "path": "DataSet/csail.json",
+      "sha": "70e4652a40b1f28e9f2f221b98655bdeafefc587",
+      "bytes": 3293303,
+      "format": "json"
+    },
+    {
+      "site": "Örebro",
+      "repo": "Swepz/occupancy-grid-lidar",
+      "ref": "aa660985d01f4ec3ebb9405a328950db4f3ad533",
+      "path": "data/input/orebro.gfs.log",
+      "sha": "377161a5cec7cdb59786646d859eb4b49c02c2fa",
+      "bytes": 291105,
+      "format": "flaser"
+    }
+  ],
+  "tests": {
+    "grid_masks": 511,
+    "unordered_pairs": 4608,
+    "cut_model_cases": 9216,
+    "exhaustive_deletion_subsets": 101844
+  },
+  "sites": [
+    {
+      "site": "Intel Research Lab",
+      "scans": 910,
+      "prior_free": 6666,
+      "partition": {
+        "free": 1833,
+        "occupied": 88,
+        "unknown": 4745
+      },
+      "attempted": 90,
+      "reachable": 90,
+      "unique_unordered_pairs": 45,
+      "histogram": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 90,
+        "no_finite": 0
+      },
+      "robustness": [
+        {
+          "max_deletions": 0,
+          "retained": 90
+        },
+        {
+          "max_deletions": 1,
+          "retained": 90
+        },
+        {
+          "max_deletions": 2,
+          "retained": 90
+        },
+        {
+          "max_deletions": 3,
+          "retained": 90
+        },
+        {
+          "max_deletions": 4,
+          "retained": 0
+        }
+      ],
+      "observed_block_disconnected": 0,
+      "observed_internal_cut_histogram": {},
+      "rows": [
+        {
+          "base": "2,-1",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-2",
+            "3,-1",
+            "2,0",
+            "1,-1"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "2,-1",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-2",
+            "3,-1",
+            "2,0",
+            "1,-1"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "2,-1",
+          "goal": "18,8",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-2",
+            "3,-1",
+            "2,0",
+            "1,-1"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "2,-1",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-2",
+            "3,-1",
+            "2,0",
+            "1,-1"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "2,-1",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-2",
+            "3,-1",
+            "2,0",
+            "1,-1"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "2,-1",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-2",
+            "3,-1",
+            "2,0",
+            "1,-1"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "2,-1",
+          "goal": "29,4",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-2",
+            "3,-1",
+            "2,0",
+            "1,-1"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "2,-1",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-2",
+            "3,-1",
+            "2,0",
+            "1,-1"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "2,-1",
+          "goal": "10,1",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-2",
+            "3,-1",
+            "2,0",
+            "1,-1"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-29,-36",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-2",
+            "3,-1",
+            "2,0",
+            "1,-1"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-29,-36",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-30,-36",
+            "-29,-37",
+            "-29,-35",
+            "-28,-36"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-29,-36",
+          "goal": "18,8",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-30,-36",
+            "-29,-37",
+            "-29,-35",
+            "-28,-36"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-29,-36",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-30,-36",
+            "-29,-37",
+            "-29,-35",
+            "-28,-36"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-29,-36",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-30,-36",
+            "-29,-37",
+            "-29,-35",
+            "-28,-36"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-29,-36",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-30,-36",
+            "-29,-37",
+            "-29,-35",
+            "-28,-36"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-29,-36",
+          "goal": "29,4",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-30,-36",
+            "-29,-37",
+            "-29,-35",
+            "-28,-36"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-29,-36",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-30,-36",
+            "-29,-37",
+            "-29,-35",
+            "-28,-36"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-29,-36",
+          "goal": "10,1",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-30,-36",
+            "-29,-37",
+            "-29,-35",
+            "-28,-36"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "23,-37",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-2",
+            "3,-1",
+            "2,0",
+            "1,-1"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "23,-37",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-30,-36",
+            "-29,-37",
+            "-29,-35",
+            "-28,-36"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "23,-37",
+          "goal": "18,8",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "23,-36",
+            "23,-38",
+            "24,-37",
+            "22,-37"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "23,-37",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "23,-36",
+            "23,-38",
+            "24,-37",
+            "22,-37"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "23,-37",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "23,-36",
+            "23,-38",
+            "24,-37",
+            "22,-37"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "23,-37",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "23,-36",
+            "23,-38",
+            "24,-37",
+            "22,-37"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "23,-37",
+          "goal": "29,4",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "23,-36",
+            "23,-38",
+            "24,-37",
+            "22,-37"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "23,-37",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "23,-36",
+            "23,-38",
+            "24,-37",
+            "22,-37"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "23,-37",
+          "goal": "10,1",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "23,-36",
+            "23,-38",
+            "24,-37",
+            "22,-37"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "18,8",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-2",
+            "3,-1",
+            "2,0",
+            "1,-1"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "18,8",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-30,-36",
+            "-29,-37",
+            "-29,-35",
+            "-28,-36"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "18,8",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "23,-36",
+            "23,-38",
+            "24,-37",
+            "22,-37"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "18,8",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "17,8",
+            "18,9",
+            "18,7",
+            "19,8"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "18,8",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "17,8",
+            "18,9",
+            "18,7",
+            "19,8"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "18,8",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "17,8",
+            "18,9",
+            "18,7",
+            "19,8"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "18,8",
+          "goal": "29,4",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "17,8",
+            "18,9",
+            "18,7",
+            "19,8"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "18,8",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "17,8",
+            "18,9",
+            "18,7",
+            "19,8"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "18,8",
+          "goal": "10,1",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "17,8",
+            "18,9",
+            "18,7",
+            "19,8"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-4,-21",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-2",
+            "3,-1",
+            "2,0",
+            "1,-1"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-4,-21",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-30,-36",
+            "-29,-37",
+            "-29,-35",
+            "-28,-36"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-4,-21",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "23,-36",
+            "23,-38",
+            "24,-37",
+            "22,-37"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-4,-21",
+          "goal": "18,8",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "17,8",
+            "18,9",
+            "18,7",
+            "19,8"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-4,-21",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-5,-21",
+            "-4,-22",
+            "-4,-20",
+            "-3,-21"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-4,-21",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-5,-21",
+            "-4,-22",
+            "-4,-20",
+            "-3,-21"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-4,-21",
+          "goal": "29,4",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-5,-21",
+            "-4,-22",
+            "-4,-20",
+            "-3,-21"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-4,-21",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-5,-21",
+            "-4,-22",
+            "-4,-20",
+            "-3,-21"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-4,-21",
+          "goal": "10,1",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-5,-21",
+            "-4,-22",
+            "-4,-20",
+            "-3,-21"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "44,-10",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-2",
+            "3,-1",
+            "2,0",
+            "1,-1"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "44,-10",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-30,-36",
+            "-29,-37",
+            "-29,-35",
+            "-28,-36"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "44,-10",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "23,-36",
+            "23,-38",
+            "24,-37",
+            "22,-37"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "44,-10",
+          "goal": "18,8",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "17,8",
+            "18,9",
+            "18,7",
+            "19,8"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "44,-10",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-5,-21",
+            "-4,-22",
+            "-4,-20",
+            "-3,-21"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "44,-10",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "44,-9",
+            "43,-10",
+            "45,-10",
+            "44,-11"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "44,-10",
+          "goal": "29,4",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "44,-9",
+            "43,-10",
+            "45,-10",
+            "44,-11"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "44,-10",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "44,-9",
+            "43,-10",
+            "45,-10",
+            "44,-11"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "44,-10",
+          "goal": "10,1",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "44,-9",
+            "43,-10",
+            "45,-10",
+            "44,-11"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "8,-9",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-2",
+            "3,-1",
+            "2,0",
+            "1,-1"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "8,-9",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-30,-36",
+            "-29,-37",
+            "-29,-35",
+            "-28,-36"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "8,-9",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "23,-36",
+            "23,-38",
+            "24,-37",
+            "22,-37"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "8,-9",
+          "goal": "18,8",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "17,8",
+            "18,9",
+            "18,7",
+            "19,8"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "8,-9",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-5,-21",
+            "-4,-22",
+            "-4,-20",
+            "-3,-21"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "8,-9",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "44,-9",
+            "43,-10",
+            "45,-10",
+            "44,-11"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "8,-9",
+          "goal": "29,4",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "9,-9",
+            "7,-9",
+            "8,-10",
+            "8,-8"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "8,-9",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "9,-9",
+            "7,-9",
+            "8,-10",
+            "8,-8"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "8,-9",
+          "goal": "10,1",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "9,-9",
+            "7,-9",
+            "8,-10",
+            "8,-8"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "29,4",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-2",
+            "3,-1",
+            "2,0",
+            "1,-1"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "29,4",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-30,-36",
+            "-29,-37",
+            "-29,-35",
+            "-28,-36"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "29,4",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "23,-36",
+            "23,-38",
+            "24,-37",
+            "22,-37"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "29,4",
+          "goal": "18,8",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "17,8",
+            "18,9",
+            "18,7",
+            "19,8"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "29,4",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-5,-21",
+            "-4,-22",
+            "-4,-20",
+            "-3,-21"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "29,4",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "44,-9",
+            "43,-10",
+            "45,-10",
+            "44,-11"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "29,4",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "9,-9",
+            "7,-9",
+            "8,-10",
+            "8,-8"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "29,4",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "29,3",
+            "28,4",
+            "30,4",
+            "29,5"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "29,4",
+          "goal": "10,1",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "29,3",
+            "28,4",
+            "30,4",
+            "29,5"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "30,-46",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-2",
+            "3,-1",
+            "2,0",
+            "1,-1"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "30,-46",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-30,-36",
+            "-29,-37",
+            "-29,-35",
+            "-28,-36"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "30,-46",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "23,-36",
+            "23,-38",
+            "24,-37",
+            "22,-37"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "30,-46",
+          "goal": "18,8",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "17,8",
+            "18,9",
+            "18,7",
+            "19,8"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "30,-46",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-5,-21",
+            "-4,-22",
+            "-4,-20",
+            "-3,-21"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "30,-46",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "44,-9",
+            "43,-10",
+            "45,-10",
+            "44,-11"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "30,-46",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "9,-9",
+            "7,-9",
+            "8,-10",
+            "8,-8"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "30,-46",
+          "goal": "29,4",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "29,3",
+            "28,4",
+            "30,4",
+            "29,5"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "30,-46",
+          "goal": "10,1",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "29,-46",
+            "30,-45",
+            "30,-47",
+            "31,-46"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "10,1",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-2",
+            "3,-1",
+            "2,0",
+            "1,-1"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "10,1",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-30,-36",
+            "-29,-37",
+            "-29,-35",
+            "-28,-36"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "10,1",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "23,-36",
+            "23,-38",
+            "24,-37",
+            "22,-37"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "10,1",
+          "goal": "18,8",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "17,8",
+            "18,9",
+            "18,7",
+            "19,8"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "10,1",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-5,-21",
+            "-4,-22",
+            "-4,-20",
+            "-3,-21"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "10,1",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "44,-9",
+            "43,-10",
+            "45,-10",
+            "44,-11"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "10,1",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "9,-9",
+            "7,-9",
+            "8,-10",
+            "8,-8"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "10,1",
+          "goal": "29,4",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "29,3",
+            "28,4",
+            "30,4",
+            "29,5"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "10,1",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "29,-46",
+            "30,-45",
+            "30,-47",
+            "31,-46"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        }
+      ]
+    },
+    {
+      "site": "MIT CSAIL",
+      "scans": 406,
+      "prior_free": 9786,
+      "partition": {
+        "free": 1549,
+        "occupied": 95,
+        "unknown": 8142
+      },
+      "attempted": 90,
+      "reachable": 90,
+      "unique_unordered_pairs": 45,
+      "histogram": {
+        "1": 42,
+        "2": 30,
+        "3": 10,
+        "4": 8,
+        "no_finite": 0
+      },
+      "robustness": [
+        {
+          "max_deletions": 0,
+          "retained": 90
+        },
+        {
+          "max_deletions": 1,
+          "retained": 48
+        },
+        {
+          "max_deletions": 2,
+          "retained": 18
+        },
+        {
+          "max_deletions": 3,
+          "retained": 8
+        },
+        {
+          "max_deletions": 4,
+          "retained": 0
+        }
+      ],
+      "observed_block_disconnected": 0,
+      "observed_internal_cut_histogram": {},
+      "rows": [
+        {
+          "base": "-8,46",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-9,46",
+            "-8,45",
+            "-7,46",
+            "-8,47"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-8,46",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-9,46",
+            "-8,45",
+            "-7,46",
+            "-8,47"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-8,46",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-8,46",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-8,46",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-8,46",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-8,46",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-8,46",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-8,46",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-10,77",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-9,46",
+            "-8,45",
+            "-7,46",
+            "-8,47"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-10,77",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-9,77",
+            "-11,77",
+            "-10,78",
+            "-10,76"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-10,77",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-10,77",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-10,77",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-10,77",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-10,77",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-10,77",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-10,77",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-7,36",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-9,46",
+            "-8,45",
+            "-7,46",
+            "-8,47"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-7,36",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-9,77",
+            "-11,77",
+            "-10,78",
+            "-10,76"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-7,36",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-7,36",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-7,36",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-7,36",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-7,36",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-7,36",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-7,36",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-32,26",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-32,26",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-32,26",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-32,26",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-44,27",
+            "-45,26"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-32,26",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-49,18",
+            "-47,16",
+            "-48,17"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-32,26",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-49,18",
+            "-47,16",
+            "-48,17"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-32,26",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-68",
+            "1,-67"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-32,26",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-68",
+            "1,-67"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-32,26",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-68",
+            "1,-67"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-45,27",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-45,27",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-45,27",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-45,27",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-44,27",
+            "-45,26"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-45,27",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-44,27",
+            "-45,26"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-45,27",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-44,27",
+            "-45,26"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-45,27",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-44,27",
+            "-45,26"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-45,27",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-44,27",
+            "-45,26"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-45,27",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-44,27",
+            "-45,26"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-49,18",
+            "-47,16",
+            "-48,17"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-44,27",
+            "-45,26"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-55,-50",
+            "-54,-49",
+            "-53,-48"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-55,-45",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-68",
+            "1,-67"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-55,-45",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-68",
+            "1,-67"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-55,-45",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-68",
+            "1,-67"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-49,18",
+            "-47,16",
+            "-48,17"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-44,27",
+            "-45,26"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-55,-50",
+            "-54,-49",
+            "-53,-48"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-6,-71",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-68",
+            "1,-67"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-6,-71",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-68",
+            "1,-67"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-6,-71",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-68",
+            "1,-67"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "62,-77",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "62,-77",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "62,-77",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "62,-77",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-68",
+            "1,-67"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "62,-77",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-44,27",
+            "-45,26"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "62,-77",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-68",
+            "1,-67"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "62,-77",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-68",
+            "1,-67"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "62,-77",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "62,-78",
+            "61,-77",
+            "63,-77",
+            "62,-76"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "62,-77",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "9,-37",
+            "7,-37",
+            "8,-38"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "80,-64",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "80,-64",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "80,-64",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "80,-64",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-68",
+            "1,-67"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "80,-64",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-44,27",
+            "-45,26"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "80,-64",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-68",
+            "1,-67"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "80,-64",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-68",
+            "1,-67"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "80,-64",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "62,-78",
+            "61,-77",
+            "63,-77",
+            "62,-76"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "80,-64",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "9,-37",
+            "7,-37",
+            "8,-38"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "8,-37",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "8,-37",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "8,-37",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "minimum_internal_cut": 1,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-10,25"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "8,-37",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-68",
+            "1,-67"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "8,-37",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-44,27",
+            "-45,26"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "8,-37",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-68",
+            "1,-67"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "8,-37",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,-68",
+            "1,-67"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "8,-37",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "9,-37",
+            "7,-37",
+            "8,-38"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "8,-37",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "9,-37",
+            "7,-37",
+            "8,-38"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        }
+      ]
+    },
+    {
+      "site": "Örebro",
+      "scans": 237,
+      "prior_free": 6102,
+      "partition": {
+        "free": 1390,
+        "occupied": 11,
+        "unknown": 4701
+      },
+      "attempted": 90,
+      "reachable": 90,
+      "unique_unordered_pairs": 45,
+      "histogram": {
+        "1": 0,
+        "2": 48,
+        "3": 20,
+        "4": 22,
+        "no_finite": 0
+      },
+      "robustness": [
+        {
+          "max_deletions": 0,
+          "retained": 90
+        },
+        {
+          "max_deletions": 1,
+          "retained": 90
+        },
+        {
+          "max_deletions": 2,
+          "retained": 42
+        },
+        {
+          "max_deletions": 3,
+          "retained": 22
+        },
+        {
+          "max_deletions": 4,
+          "retained": 0
+        }
+      ],
+      "observed_block_disconnected": 18,
+      "observed_internal_cut_histogram": {
+        "3": 18
+      },
+      "rows": [
+        {
+          "base": "0,1",
+          "goal": "6,39",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "1,1",
+            "0,2"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": false,
+          "minimum_observed_occupied_internal_cut": 3,
+          "observed_cut_status": "finite",
+          "observed_cut_witness": [
+            "-1,7",
+            "-2,8",
+            "-3,8"
+          ]
+        },
+        {
+          "base": "0,1",
+          "goal": "30,61",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "1,1",
+            "0,2"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": false,
+          "minimum_observed_occupied_internal_cut": 3,
+          "observed_cut_status": "finite",
+          "observed_cut_witness": [
+            "-1,7",
+            "-2,8",
+            "-3,8"
+          ]
+        },
+        {
+          "base": "0,1",
+          "goal": "35,141",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "1,1",
+            "0,2"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": false,
+          "minimum_observed_occupied_internal_cut": 3,
+          "observed_cut_status": "finite",
+          "observed_cut_witness": [
+            "-1,7",
+            "-2,8",
+            "-3,8"
+          ]
+        },
+        {
+          "base": "0,1",
+          "goal": "23,160",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "1,1",
+            "0,2"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": false,
+          "minimum_observed_occupied_internal_cut": 3,
+          "observed_cut_status": "finite",
+          "observed_cut_witness": [
+            "-1,7",
+            "-2,8",
+            "-3,8"
+          ]
+        },
+        {
+          "base": "0,1",
+          "goal": "5,120",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "1,1",
+            "0,2"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": false,
+          "minimum_observed_occupied_internal_cut": 3,
+          "observed_cut_status": "finite",
+          "observed_cut_witness": [
+            "-1,7",
+            "-2,8",
+            "-3,8"
+          ]
+        },
+        {
+          "base": "0,1",
+          "goal": "4,80",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "1,1",
+            "0,2"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": false,
+          "minimum_observed_occupied_internal_cut": 3,
+          "observed_cut_status": "finite",
+          "observed_cut_witness": [
+            "-1,7",
+            "-2,8",
+            "-3,8"
+          ]
+        },
+        {
+          "base": "0,1",
+          "goal": "2,42",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "1,1",
+            "0,2"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": false,
+          "minimum_observed_occupied_internal_cut": 3,
+          "observed_cut_status": "finite",
+          "observed_cut_witness": [
+            "-1,7",
+            "-2,8",
+            "-3,8"
+          ]
+        },
+        {
+          "base": "0,1",
+          "goal": "-31,40",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "1,1",
+            "0,2"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": false,
+          "minimum_observed_occupied_internal_cut": 3,
+          "observed_cut_status": "finite",
+          "observed_cut_witness": [
+            "-1,7",
+            "-2,8",
+            "-3,8"
+          ]
+        },
+        {
+          "base": "0,1",
+          "goal": "-71,44",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "1,1",
+            "0,2"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": false,
+          "minimum_observed_occupied_internal_cut": 3,
+          "observed_cut_status": "finite",
+          "observed_cut_witness": [
+            "-1,7",
+            "-2,8",
+            "-3,8"
+          ]
+        },
+        {
+          "base": "6,39",
+          "goal": "0,1",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "1,1",
+            "0,2"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": false,
+          "minimum_observed_occupied_internal_cut": 3,
+          "observed_cut_status": "finite",
+          "observed_cut_witness": [
+            "-1,7",
+            "-2,8",
+            "-3,8"
+          ]
+        },
+        {
+          "base": "6,39",
+          "goal": "30,61",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "8,44",
+            "8,40",
+            "1,83"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "6,39",
+          "goal": "35,141",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "8,44",
+            "8,40",
+            "1,83"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "6,39",
+          "goal": "23,160",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,162",
+            "1,83"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "6,39",
+          "goal": "5,120",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,162",
+            "1,83"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "6,39",
+          "goal": "4,80",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "6,38",
+            "5,39",
+            "7,39",
+            "6,40"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "6,39",
+          "goal": "2,42",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "6,38",
+            "5,39",
+            "7,39",
+            "6,40"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "6,39",
+          "goal": "-31,40",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "6,38",
+            "5,39",
+            "7,39",
+            "6,40"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "6,39",
+          "goal": "-71,44",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "6,38",
+            "5,39",
+            "7,39",
+            "6,40"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "30,61",
+          "goal": "0,1",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "1,1",
+            "0,2"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": false,
+          "minimum_observed_occupied_internal_cut": 3,
+          "observed_cut_status": "finite",
+          "observed_cut_witness": [
+            "-1,7",
+            "-2,8",
+            "-3,8"
+          ]
+        },
+        {
+          "base": "30,61",
+          "goal": "6,39",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "8,44",
+            "8,40",
+            "1,83"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "30,61",
+          "goal": "35,141",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,61",
+            "30,60",
+            "30,62",
+            "29,61"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "30,61",
+          "goal": "23,160",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,162",
+            "1,83"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "30,61",
+          "goal": "5,120",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,162",
+            "1,83"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "30,61",
+          "goal": "4,80",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "10,40",
+            "11,44",
+            "31,162"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "30,61",
+          "goal": "2,42",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "10,40",
+            "11,44",
+            "31,162"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "30,61",
+          "goal": "-31,40",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "10,40",
+            "11,44",
+            "31,162"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "30,61",
+          "goal": "-71,44",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "10,40",
+            "11,44",
+            "31,162"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "35,141",
+          "goal": "0,1",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "1,1",
+            "0,2"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": false,
+          "minimum_observed_occupied_internal_cut": 3,
+          "observed_cut_status": "finite",
+          "observed_cut_witness": [
+            "-1,7",
+            "-2,8",
+            "-3,8"
+          ]
+        },
+        {
+          "base": "35,141",
+          "goal": "6,39",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "8,44",
+            "8,40",
+            "1,83"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "35,141",
+          "goal": "30,61",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,61",
+            "30,60",
+            "30,62",
+            "29,61"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "35,141",
+          "goal": "23,160",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,162",
+            "1,83"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "35,141",
+          "goal": "5,120",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,162",
+            "1,83"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "35,141",
+          "goal": "4,80",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "10,40",
+            "11,44",
+            "31,162"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "35,141",
+          "goal": "2,42",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "10,40",
+            "11,44",
+            "31,162"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "35,141",
+          "goal": "-31,40",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "10,40",
+            "11,44",
+            "31,162"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "35,141",
+          "goal": "-71,44",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "10,40",
+            "11,44",
+            "31,162"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "23,160",
+          "goal": "0,1",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "1,1",
+            "0,2"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": false,
+          "minimum_observed_occupied_internal_cut": 3,
+          "observed_cut_status": "finite",
+          "observed_cut_witness": [
+            "-1,7",
+            "-2,8",
+            "-3,8"
+          ]
+        },
+        {
+          "base": "23,160",
+          "goal": "6,39",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,162",
+            "1,83"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "23,160",
+          "goal": "30,61",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,162",
+            "1,83"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "23,160",
+          "goal": "35,141",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,162",
+            "1,83"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "23,160",
+          "goal": "5,120",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,162",
+            "0,143"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "23,160",
+          "goal": "4,80",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,162",
+            "0,143"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "23,160",
+          "goal": "2,42",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,162",
+            "0,143"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "23,160",
+          "goal": "-31,40",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,162",
+            "0,143"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "23,160",
+          "goal": "-71,44",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,162",
+            "0,143"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "5,120",
+          "goal": "0,1",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "1,1",
+            "0,2"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": false,
+          "minimum_observed_occupied_internal_cut": 3,
+          "observed_cut_status": "finite",
+          "observed_cut_witness": [
+            "-1,7",
+            "-2,8",
+            "-3,8"
+          ]
+        },
+        {
+          "base": "5,120",
+          "goal": "6,39",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,162",
+            "1,83"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "5,120",
+          "goal": "30,61",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,162",
+            "1,83"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "5,120",
+          "goal": "35,141",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,162",
+            "1,83"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "5,120",
+          "goal": "23,160",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,162",
+            "0,143"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "5,120",
+          "goal": "4,80",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "0,141",
+            "1,85"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "5,120",
+          "goal": "2,42",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "0,141",
+            "1,85"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "5,120",
+          "goal": "-31,40",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "0,141",
+            "1,85"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "5,120",
+          "goal": "-71,44",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "0,141",
+            "1,85"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "4,80",
+          "goal": "0,1",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "1,1",
+            "0,2"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": false,
+          "minimum_observed_occupied_internal_cut": 3,
+          "observed_cut_status": "finite",
+          "observed_cut_witness": [
+            "-1,7",
+            "-2,8",
+            "-3,8"
+          ]
+        },
+        {
+          "base": "4,80",
+          "goal": "6,39",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "6,38",
+            "5,39",
+            "7,39",
+            "6,40"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "4,80",
+          "goal": "30,61",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "10,40",
+            "11,44",
+            "31,162"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "4,80",
+          "goal": "35,141",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "10,40",
+            "11,44",
+            "31,162"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "4,80",
+          "goal": "23,160",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,162",
+            "0,143"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "4,80",
+          "goal": "5,120",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "0,141",
+            "1,85"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "4,80",
+          "goal": "2,42",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "3,80",
+            "5,80",
+            "4,79",
+            "4,81"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "4,80",
+          "goal": "-31,40",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "3,80",
+            "5,80",
+            "4,79",
+            "4,81"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "4,80",
+          "goal": "-71,44",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "3,80",
+            "5,80",
+            "4,79",
+            "4,81"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "2,42",
+          "goal": "0,1",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "1,1",
+            "0,2"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": false,
+          "minimum_observed_occupied_internal_cut": 3,
+          "observed_cut_status": "finite",
+          "observed_cut_witness": [
+            "-1,7",
+            "-2,8",
+            "-3,8"
+          ]
+        },
+        {
+          "base": "2,42",
+          "goal": "6,39",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "6,38",
+            "5,39",
+            "7,39",
+            "6,40"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "2,42",
+          "goal": "30,61",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "10,40",
+            "11,44",
+            "31,162"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "2,42",
+          "goal": "35,141",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "10,40",
+            "11,44",
+            "31,162"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "2,42",
+          "goal": "23,160",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,162",
+            "0,143"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "2,42",
+          "goal": "5,120",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "0,141",
+            "1,85"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "2,42",
+          "goal": "4,80",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "3,80",
+            "5,80",
+            "4,79",
+            "4,81"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "2,42",
+          "goal": "-31,40",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,41",
+            "2,43",
+            "1,42",
+            "3,42"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "2,42",
+          "goal": "-71,44",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,41",
+            "2,43",
+            "1,42",
+            "3,42"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-31,40",
+          "goal": "0,1",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "1,1",
+            "0,2"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": false,
+          "minimum_observed_occupied_internal_cut": 3,
+          "observed_cut_status": "finite",
+          "observed_cut_witness": [
+            "-1,7",
+            "-2,8",
+            "-3,8"
+          ]
+        },
+        {
+          "base": "-31,40",
+          "goal": "6,39",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "6,38",
+            "5,39",
+            "7,39",
+            "6,40"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-31,40",
+          "goal": "30,61",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "10,40",
+            "11,44",
+            "31,162"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-31,40",
+          "goal": "35,141",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "10,40",
+            "11,44",
+            "31,162"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-31,40",
+          "goal": "23,160",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,162",
+            "0,143"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-31,40",
+          "goal": "5,120",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "0,141",
+            "1,85"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-31,40",
+          "goal": "4,80",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "3,80",
+            "5,80",
+            "4,79",
+            "4,81"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-31,40",
+          "goal": "2,42",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,41",
+            "2,43",
+            "1,42",
+            "3,42"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-31,40",
+          "goal": "-71,44",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-30,40",
+            "-31,41",
+            "-32,40",
+            "-31,39"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-71,44",
+          "goal": "0,1",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "1,1",
+            "0,2"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": false,
+          "minimum_observed_occupied_internal_cut": 3,
+          "observed_cut_status": "finite",
+          "observed_cut_witness": [
+            "-1,7",
+            "-2,8",
+            "-3,8"
+          ]
+        },
+        {
+          "base": "-71,44",
+          "goal": "6,39",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "6,38",
+            "5,39",
+            "7,39",
+            "6,40"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-71,44",
+          "goal": "30,61",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "10,40",
+            "11,44",
+            "31,162"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-71,44",
+          "goal": "35,141",
+          "prior_connected": true,
+          "minimum_internal_cut": 3,
+          "cut_status": "finite",
+          "cut_witness": [
+            "10,40",
+            "11,44",
+            "31,162"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-71,44",
+          "goal": "23,160",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "31,162",
+            "0,143"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-71,44",
+          "goal": "5,120",
+          "prior_connected": true,
+          "minimum_internal_cut": 2,
+          "cut_status": "finite",
+          "cut_witness": [
+            "0,141",
+            "1,85"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-71,44",
+          "goal": "4,80",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "3,80",
+            "5,80",
+            "4,79",
+            "4,81"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-71,44",
+          "goal": "2,42",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "2,41",
+            "2,43",
+            "1,42",
+            "3,42"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        },
+        {
+          "base": "-71,44",
+          "goal": "-31,40",
+          "prior_connected": true,
+          "minimum_internal_cut": 4,
+          "cut_status": "finite",
+          "cut_witness": [
+            "-30,40",
+            "-31,41",
+            "-32,40",
+            "-31,39"
+          ],
+          "observed_endpoints_eligible": true,
+          "observed_block_connected": true,
+          "minimum_observed_occupied_internal_cut": null,
+          "observed_cut_status": "no_finite_internal_cut",
+          "observed_cut_witness": []
+        }
+      ]
+    }
+  ]
+}

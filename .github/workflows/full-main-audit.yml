@@ -2,14 +2,14 @@ name: Full main audit
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/**"
 
 permissions:
   actions: write
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   dispatch:
@@ -27,7 +27,10 @@ jobs:
             geometric-heldout-evidence.yml
             geometric-pareto-evidence.yml
             hazard-planner-pilot.yml
+            history-gazebo-evidence.yml
             paper-build.yml
+            reviewer-measurement-expansion.yml
+            reviewer-p0-evidence.yml
             ros2-dynamic.yml
             ros2-simulation.yml
             streamlit-dashboard.yml

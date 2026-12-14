@@ -8,6 +8,7 @@ This matrix defines what the current repository may and may not claim. Publicati
 | Same geometric state can have different recoverability under different histories | frozen same-endpoint information-gap benchmark; separation equals trigger probability in the controlled construction | SUPPORTED | mechanism result, not universal frequency claim |
 | Any deterministic endpoint-only scalar estimator has a worst-history error lower bound under an aliased endpoint | triangle-inequality proposition in `paper/dynnav_r/HISTORY_ALIASING_NOTE.md`; bridge construction gives lower bound `p/2` | SUPPORTED | representation statement only; does not apply once memory/latent state distinguishes histories |
 | A state-only marginal model cannot represent both same-state histories exactly | counterfactual benchmark plus elementary minimax lower-bound argument | SUPPORTED | representation result under the stated construction |
+| Finite joint correlated-closure oracle is implemented and connected to the Python history and hard safe-return planners | explicit normalized joint distribution; matched-marginal known answers and independent augmented BFS; 46 focused native pytest checks in run 48401886320 | SUPPORTED (implementation only) | no completed correlated mission-level study, ROS/C++ parity, field calibration, physical safety or manuscript claim |
 | Exact augmented-state history planner is implemented | Python planner over `(cell, activated hazards)` with known-answer and online-history tests | SUPPORTED | computational scaling remains scenario-dependent |
 | Critical-cut approximation is exact in the tested series-critical family | exact-vs-cut scaling benchmark | SUPPORTED | do not generalize exactness beyond that family |
 | Critical-cut approximation can be optimistic | parallel joint-cut adversarial benchmark; disagreement in all 9 frozen settings | SUPPORTED | explicit failure boundary |
@@ -30,10 +31,34 @@ This matrix defines what the current repository may and may not claim. Publicati
 | Safety is improved in deployment | no formal safety proof, powered hardware study, or certification evidence | UNSUPPORTED | explicit non-certification remains required |
 | Physical-robot efficacy | no retained hardware execution study for the history-conditioned planner | UNSUPPORTED | staged named-hardware validation required |
 
+## Interpretation rule
+
+A `SUPPORTED` entry means the repository contains evidence for the **narrow wording shown in that row**. It does not imply safety, deployment readiness, broad generalization, or superiority outside the evaluated assumptions.
+
+The state-only marginal planner is a deliberately restricted ablation that omits active-hazard history. Its null result does not establish superiority over a general MDP/POMDP whose state retains the active hazard process; `(position, active hazards)` is standard Markovization under the model assumptions.
+
+## G1–G5 historical extension evidence (separate frozen branch)
+
+These rows describe retained experiments on the original research branch, not newly executed results on the integrated code. In particular, the V4 simulator-odometry study differs from the legacy 24-trial mechanism probe above. Its results cannot be used to upgrade the main manuscript's claims without a separate evidence-manifest audit and a clean integrated release.
+
+| Claim | Current evidence | Status | Boundary / next step |
+|---|---|---|---|
+| Action-triggered Gazebo protocols are frozen before comparative outcomes | frozen legacy protocol plus versioned G1 V2/V3/V4 correlated-hazard protocols and retained failed predecessors | SUPPORTED | protocol changes after invalid integration runs are versioned and preserved |
+| Dependence-robust history planning changes route/exposure in controlled Nav2/Gazebo execution | V4: 10/10 paired-valid repetitions per dependence slice; Shortest/History cross both trigger gates in every trial while Robust takes the trigger-free detour in every trial | SUPPORTED | canonical two-hazard mechanism under controlled simulator-odometry localization |
+| Dependence-robust history planning reduces realized safe-return infeasibility under common-cause closures | V4 common-cause: History return-infeasible 7/10, Robust 0/10; paired risk difference -0.7, bootstrap 95% interval [-1.0,-0.4], exact McNemar p=0.015625 | SUPPORTED | controlled topology/dependence condition; recovery feasibility, not universal mission-success superiority |
+| Dependence-robust history planning universally improves Gazebo outcomes | V4 robust route is much slower and common-cause navigation success is 0.7 versus 1.0 for History; anti-correlated condition has no safe-return benefit | UNSUPPORTED | retain safety-efficiency and mission-completion trade-off |
+| G1 correlated-hazard execution is robust to AMCL/localization uncertainty | V3.1 failed preregistered paired-valid gates because of multi-metre AMCL jumps; V4 deliberately removes AMCL from the causal path | UNSUPPORTED | separate localization-robustness protocol required |
+| Recoverability probabilities are calibrated to real-world recovery success | synthetic/model probabilities plus controlled calibration/misspecification studies only | UNSUPPORTED | current G2/G3 results characterize model calibration boundaries but do not calibrate to physical-world recovery success |
+| Strict exposure-gated online calibration can always learn a trigger-conditioned closure probability safely | cold-start lockout proposition and zero-exposure target-only replications disprove this | UNSUPPORTED | information must come from admitted exposure risk, side information, transfer, or another declared source |
+| Exact shared-parameter side information can break the G3 target-exposure lockout | 10-seed sentinel-transfer grid reduces mean probability error from 0.225 target-only to 0.0094 under the exact shared-parameter condition | SUPPORTED | assumption-specific mechanism; optimistic transfer misspecification creates severe false-safe exposure |
+| Logged-propensity IPW can validate randomized trigger-to-closure effects with adequate support | randomized graph stress grid: at 1000 samples/pair minimum mean recall 0.933 and precision 0.96 across the frozen propensity/effect grid | SUPPORTED | randomized/ignorable assignments with known propensities; not passive-log causal discovery |
+| Exact closure-event quotient can remove large reachable trigger-history redundancy | duplicate-trigger diamond family: 398,583 raw reachable states vs 207 quotient states at 8 modules; exactness tests preserve return/path semantics | SUPPORTED | family/semantics-specific representation result; early-goal A* can realize much smaller savings |
+| Exact history quotient universally yields large online planning speedups | early-goal A* benchmark shows only modest realized node/time reduction despite large full-state compression | UNSUPPORTED | search workload determines realized computational benefit |
+| Robustness to partial observability or delayed hazard revelation | noisy-activation belief and calibration/misspecification studies exist, but no publication-facing execution study with delayed revelation | UNSUPPORTED | keep as G2 robustness/follow-up rather than fold into G1 execution claim |
 
 ## V4 belief-conditioned research track
 
-These rows describe the new V4 track only. They do not change the evidence level of the current known-history manuscript.
+These rows preserve the historical pre-outcome V4 track only. The subsequent [frozen O2 outcome review](V4_HELDOUT_O2_POSTOUTCOME_REVIEW.md) supersedes pending-outcome statements; it does not demonstrate operational superiority over the strongest baselines. This integration is not a new authorized frozen execution.
 
 | Claim | Current evidence | Status | Boundary / next step |
 |---|---|---|---|
@@ -49,8 +74,3 @@ These rows describe the new V4 track only. They do not change the evidence level
 | Receding-horizon predictive-belief planning can lose value-of-future-information relative to an exact observation-contingent policy | retained constructed counterexample: exact first action differs from receding first action with exact first-action regret 0.2 | SUPPORTED | approximation-boundary result only; do not call P4 an optimal POMDP/belief-space solver |
 | Equal closure marginals do not determine return connectivity under correlated future closures | retained development common-cause study: maximum absolute independent-model error 0.25 in both parallel-joint-cut and serial-any-cut topologies, with opposite error signs | SUPPORTED | controlled model-boundary result; not a claim of arbitrary correlation handling |
 
-## Interpretation rule
-
-A `SUPPORTED` entry means the repository contains evidence for the **narrow wording shown in that row**. It does not imply safety, deployment readiness, broad generalization, or superiority outside the evaluated assumptions.
-
-The state-only marginal planner is a deliberately restricted ablation that omits active-hazard history. Its null result does not establish superiority over a general MDP/POMDP whose state retains the active hazard process; `(position, active hazards)` is standard Markovization under the model assumptions.

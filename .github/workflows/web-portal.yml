@@ -7,6 +7,10 @@ on:
       - "website/**"
       - "apps/web/**"
       - "vercel_app/**"
+      - "configs/contributions/registry.yaml"
+      - "configs/contributions/experiments.yaml"
+      - "src/dynnav_dashboard/contribution_registry.yaml"
+      - "scripts/sync_website_contribution_catalog.py"
       - "scripts/build_web_portal.sh"
       - "vercel.json"
       - ".github/workflows/web-portal.yml"
@@ -15,6 +19,10 @@ on:
       - "website/**"
       - "apps/web/**"
       - "vercel_app/**"
+      - "configs/contributions/registry.yaml"
+      - "configs/contributions/experiments.yaml"
+      - "src/dynnav_dashboard/contribution_registry.yaml"
+      - "scripts/sync_website_contribution_catalog.py"
       - "scripts/build_web_portal.sh"
       - "vercel.json"
       - ".github/workflows/web-portal.yml"
@@ -43,16 +51,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Resolve patched dependency graphs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify contribution catalog is current
         run: |
-          npm --prefix website install --package-lock-only --ignore-scripts --no-audit --no-fund
-          npm --prefix apps/web install --package-lock-only --ignore-scripts --no-audit --no-fund
-          npm --prefix vercel_app install --package-lock-only --ignore-scripts --no-audit --no-fund
+          python -m pip install --disable-pip-version-check pyyaml
+          python scripts/sync_website_contribution_catalog.py --check
       - name: Install locked dependencies
         run: |
           npm --prefix website ci --no-audit --no-fund
           npm --prefix apps/web ci --no-audit --no-fund
           npm --prefix vercel_app ci --no-audit --no-fund
+      # Validate the committed production lockfiles without modifying node_modules.
+      # Vulnerability remediation belongs in a separate reviewed lockfile update.
       - name: Audit dependency trees
         run: |
           npm --prefix website audit --omit=dev --audit-level=high

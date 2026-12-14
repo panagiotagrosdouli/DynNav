@@ -1,0 +1,128 @@
+name: C10 C11 C12 C15 C20 C23 C24 rendered feedback
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/camera-feedback.yml'
+      - 'scripts/rendered_fleet/sensor_missions.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  perception:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    container: ros:jazzy-ros-base-noble
+    defaults:
+      run:
+        shell: bash
+    env:
+      ROS_DOMAIN_ID: '56'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      QT_QPA_PLATFORM: offscreen
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install real ROS 2 and Gazebo Harmonic
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ros-jazzy-ros-gz ros-jazzy-rclpy ros-jazzy-geometry-msgs ros-jazzy-nav-msgs ros-jazzy-sensor-msgs python3-numpy libegl-mesa0 libgl1-mesa-dri
+          source /opt/ros/jazzy/setup.bash
+          gz sim --versions
+          ros2 pkg prefix ros_gz_bridge
+      - name: Run real simulator and ROS bridge, retain raw world and wheel poses
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          set -u
+          git config --global --add safe.directory "$PWD"
+          out="$PWD/results/research_fleet/perception"
+          mkdir -p "$out"
+          python3 scripts/research_fleet/build_world.py --ids "C12,C15,C23,C24,C10" --render-sensors --out "$out"
+          gz sim --versions > "$out/gazebo_versions.txt"
+          git rev-parse HEAD > "$out/source_revision.txt"
+          gz sim -r -s --headless-rendering "$out/world.sdf" > "$out/gazebo.log" 2>&1 &
+          gzpid=$!
+          ros2 run ros_gz_bridge parameter_bridge --ros-args -p config_file:="$out/bridge.yaml" > "$out/bridge.log" 2>&1 &
+          bridgepid=$!
+          trap 'kill "$bridgepid" "$gzpid" 2>/dev/null || true' EXIT
+          timeout --signal=INT --kill-after=10s 280s python3 scripts/rendered_fleet/sensor_missions.py "$out"
+      - name: Print simulator diagnostics on failure
+        if: failure()
+        run: |
+          out="$PWD/results/research_fleet/perception"
+          for log in "$out/gazebo.log" "$out/bridge.log"; do
+            if test -f "$log"; then tail -150 "$log"; fi
+          done
+      - name: Retain observed data and per-robot trajectory visuals
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dynnav-live-perception
+          path: results/research_fleet/perception
+          if-no-files-found: warn
+          retention-days: 14
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    container: ros:jazzy-ros-base-noble
+    defaults:
+      run:
+        shell: bash
+    env:
+      ROS_DOMAIN_ID: '57'
+      DYNNAV_CLIP_DIR: /tmp/clip
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      QT_QPA_PLATFORM: offscreen
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install real ROS 2 and Gazebo Harmonic
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ros-jazzy-ros-gz ros-jazzy-rclpy ros-jazzy-geometry-msgs ros-jazzy-nav-msgs ros-jazzy-sensor-msgs python3-numpy libegl-mesa0 libgl1-mesa-dri python3-venv curl
+          python3 -m venv --system-site-packages /tmp/visual
+          /tmp/visual/bin/pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          /tmp/visual/bin/pip install transformers==4.51.3 Pillow 'numpy<2'
+          mkdir -p /tmp/clip
+          for f in config.json tokenizer.json tokenizer_config.json preprocessor_config.json pytorch_model.bin; do
+            curl -fsSL --retry 2 "https://huggingface.co/openai/clip-vit-base-patch32/resolve/main/$f" -o "/tmp/clip/$f"
+          done
+          source /opt/ros/jazzy/setup.bash
+          gz sim --versions
+          ros2 pkg prefix ros_gz_bridge
+      - name: Run real simulator and ROS bridge, retain raw world and wheel poses
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          set -u
+          git config --global --add safe.directory "$PWD"
+          out="$PWD/results/research_fleet/visual"
+          mkdir -p "$out"
+          python3 scripts/research_fleet/build_world.py --ids "C11,C20" --render-sensors --out "$out"
+          gz sim --versions > "$out/gazebo_versions.txt"
+          git rev-parse HEAD > "$out/source_revision.txt"
+          gz sim -r -s --headless-rendering "$out/world.sdf" > "$out/gazebo.log" 2>&1 &
+          gzpid=$!
+          ros2 run ros_gz_bridge parameter_bridge --ros-args -p config_file:="$out/bridge.yaml" > "$out/bridge.log" 2>&1 &
+          bridgepid=$!
+          trap 'kill "$bridgepid" "$gzpid" 2>/dev/null || true' EXIT
+          timeout --signal=INT --kill-after=10s 280s /tmp/visual/bin/python scripts/rendered_fleet/sensor_missions.py "$out"
+      - name: Print simulator diagnostics on failure
+        if: failure()
+        run: |
+          out="$PWD/results/research_fleet/visual"
+          for log in "$out/gazebo.log" "$out/bridge.log"; do
+            if test -f "$log"; then tail -150 "$log"; fi
+          done
+      - name: Retain observed data and per-robot trajectory visuals
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dynnav-live-visual
+          path: results/research_fleet/visual
+          if-no-files-found: warn
+          retention-days: 14

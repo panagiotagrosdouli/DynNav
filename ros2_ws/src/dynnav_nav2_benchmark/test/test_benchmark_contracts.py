@@ -3,8 +3,11 @@ from xml.etree import ElementTree
 
 from dynnav_nav2_benchmark.analysis import Pose2D, balanced_trial_order, load_suite
 from dynnav_nav2_benchmark.configuration import (
+    CORRELATED_HISTORY_PLANNER_IDS,
     HISTORY_PLANNER_IDS,
     PLANNER_IDS,
+    freeze_global_costmap_for_planner_comparison,
+    inject_correlated_history_planner_parameters,
     inject_history_planner_parameters,
     inject_planner_parameters,
     planner_parameter_overrides,
@@ -18,6 +21,7 @@ from dynnav_nav2_benchmark.dynamic_analysis import (
 from dynnav_nav2_benchmark.history_execution import (
     classify_observed_cells,
     deterministic_event_draw,
+    load_history_execution_suite,
     sampling_gap_can_hide_transition,
     trigger_decision,
 )
@@ -96,6 +100,125 @@ def test_history_parameter_injection_isolates_history_representation() -> None:
     assert parameters["expected_planner_frequency"] == 20.0
 
 
+
+def test_frozen_global_costmap_removes_scan_history_from_planner_comparison() -> None:
+    base = {
+        "global_costmap": {
+            "global_costmap": {
+                "ros__parameters": {
+                    "plugins": [
+                        "static_layer",
+                        "obstacle_layer",
+                        "inflation_layer",
+                    ],
+                    "static_layer": {
+                        "plugin": "nav2_costmap_2d::StaticLayer",
+                    },
+                    "obstacle_layer": {
+                        "plugin": "nav2_costmap_2d::ObstacleLayer",
+                    },
+                    "inflation_layer": {
+                        "plugin": "nav2_costmap_2d::InflationLayer",
+                    },
+                    "resolution": 0.05,
+                }
+            }
+        },
+        "local_costmap": {
+            "local_costmap": {
+                "ros__parameters": {
+                    "plugins": ["voxel_layer", "inflation_layer"],
+                }
+            }
+        },
+    }
+
+    frozen = freeze_global_costmap_for_planner_comparison(base)
+    global_params = frozen["global_costmap"]["global_costmap"]["ros__parameters"]
+    assert global_params["plugins"] == ["static_layer", "inflation_layer"]
+    assert "obstacle_layer" not in global_params
+    assert "voxel_layer" not in global_params
+    assert global_params["resolution"] == 0.05
+    assert global_params["static_layer"]["map_subscribe_transient_local"] is True
+
+    assert frozen["local_costmap"] == base["local_costmap"]
+    assert base["global_costmap"]["global_costmap"]["ros__parameters"]["plugins"] == [
+        "static_layer",
+        "obstacle_layer",
+        "inflation_layer",
+    ]
+
+
+def test_correlated_history_parameter_injection_isolates_dependence_model() -> None:
+    base = {
+        "planner_server": {
+            "ros__parameters": {
+                "expected_planner_frequency": 20.0,
+                "planner_plugins": ["GridBased"],
+                "GridBased": {"plugin": "default"},
+            }
+        }
+    }
+    merged = inject_correlated_history_planner_parameters(
+        base,
+        safe_cell=(160, 190),
+        hazards=(
+            (((174, 189), (175, 189)), (181, 191), 0.5),
+            (((175, 189), (176, 189)), (181, 187), 0.5),
+        ),
+        recoverability_weight=12.0,
+        pairwise_joint_lower=0.0,
+        pairwise_joint_upper=0.5,
+    )
+    parameters = merged["planner_server"]["ros__parameters"]
+    assert parameters["planner_plugins"] == list(CORRELATED_HISTORY_PLANNER_IDS)
+
+    shortest = parameters["DynNavShortest"]
+    history = parameters["DynNavHistory"]
+    robust = parameters["DynNavRobustHistory"]
+    assert shortest["plugin"] == history["plugin"] == robust["plugin"]
+    assert not shortest.get("history_aware", False)
+    assert history["history_aware"] is True
+    assert not history.get("history_robust_pairwise_dependence", False)
+    assert robust["history_aware"] is True
+    assert robust["history_robust_pairwise_dependence"] is True
+    assert robust["history_pairwise_joint_lower"] == 0.0
+    assert robust["history_pairwise_joint_upper"] == 0.5
+    assert robust["history_hazards"] == (
+        "174:189>175:189@181:191@0.5;"
+        "175:189>176:189@181:187@0.5"
+    )
+
+
+def test_correlated_history_encodes_multi_cell_closure_footprints() -> None:
+    base = {
+        "planner_server": {
+            "ros__parameters": {
+                "planner_plugins": ["GridBased"],
+                "GridBased": {"plugin": "default"},
+            }
+        }
+    }
+    merged = inject_correlated_history_planner_parameters(
+        base,
+        safe_cell=(1, 1),
+        hazards=(
+            (((2, 2), (3, 2)), ((4, 1), (4, 2), (4, 3)), 0.5),
+            (((3, 2), (4, 2)), ((5, 1), (5, 2), (5, 3)), 0.5),
+        ),
+        recoverability_weight=12.0,
+        pairwise_joint_lower=0.0,
+        pairwise_joint_upper=0.5,
+    )
+    encoded = merged["planner_server"]["ros__parameters"]["DynNavRobustHistory"][
+        "history_hazards"
+    ]
+    assert encoded == (
+        "2:2>3:2@4:1+4:2+4:3@0.5;"
+        "3:2>4:2@5:1+5:2+5:3@0.5"
+    )
+
+
 def test_dynamic_suite_uses_configured_planners_and_frozen_events() -> None:
     suite = load_dynamic_suite(PACKAGE_ROOT / "config" / "sandbox_dynamic_events.yaml")
     assert {planner.planner_id for planner in suite.planners} <= set(PLANNER_IDS)
@@ -106,6 +229,14 @@ def test_dynamic_suite_uses_configured_planners_and_frozen_events() -> None:
             assert configured[planner.planner_id]["irreversibility_weight"] == planner.irreversibility_weight
     assert len(suite.scenarios) == 2
     assert all(scenario.event.trigger_elapsed_s > 0.0 for scenario in suite.scenarios)
+    requirements = {
+        scenario.name: scenario.event.require_forward_path_invalidation
+        for scenario in suite.scenarios
+    }
+    assert requirements == {
+        "return_gate_closure": False,
+        "forward_closure_negative_control": True,
+    }
     model = ElementTree.parse(PACKAGE_ROOT / "models" / "dynamic_blocker.sdf")
     size_text = model.findtext(".//collision/geometry/box/size")
     assert size_text is not None
@@ -114,6 +245,14 @@ def test_dynamic_suite_uses_configured_planners_and_frozen_events() -> None:
         suite.blocker_size.y,
         suite.blocker_size.z,
     )
+
+
+def test_history_positive_control_uses_high_rate_tf_observation() -> None:
+    suite = load_history_execution_suite(
+        PACKAGE_ROOT / "config" / "sandbox_history_return_cut_positive_control.yaml"
+    )
+    assert suite.scenario.observation_frame == "base_link"
+    assert suite.scenario.observation_poll_period_s == 0.01
 
 
 def test_frozen_history_scenario_is_pre_outcome_and_cell_consistent() -> None:

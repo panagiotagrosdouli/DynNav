@@ -1,6 +1,117 @@
-# DynNav
+# DynNav — Autonomous Robotics & Recoverability Research
 
-**Author:** Panagiota Grosdouli
+[Start here — project map](docs/START_HERE.md) · [Five-minute project tour](docs/PROJECT_TOUR.md) · [Contributing](CONTRIBUTING.md)
+
+[Dataset execution programme C01–C27 — actual sources, replay jobs, results and open gates](docs/DATASET_EXECUTION_PROGRAM.md)
+
+**Panagiota Grosdouli** · [Ελληνικά](README_GR.md) · [IEEE manuscript](paper/dynnav_r/main.tex) · [Repository guide](docs/REPOSITORY_GUIDE.md)
+
+[![ROS 2](https://img.shields.io/badge/ROS_2-Jazzy-22314E)](ros2_ws/src/dynnav_bringup/README.md)
+[![CI](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/ci.yml/badge.svg)](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/ci.yml)
+[![Documentation](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/documentation.yml/badge.svg)](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/documentation.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-4C1.svg)](LICENSE)
+
+DynNav investigates autonomous navigation under uncertainty, dynamic topology and loss of recoverability. The research combines classical and learned planning, perception, safety supervision, mapping and distributed robotics, with 26 registered contribution tracks and one theory proposal. The central publication studies history-conditioned safe return under action-triggered topology hazards.
+
+## Real ROS 2 Jazzy / Gazebo / RViz2 experiments
+
+**Actual simulator desktop recordings, not generated animations or overhead motion clips.** Each recording is retained with its run, algorithm report and available ROS data. A video alone does not establish successful navigation.
+
+| Experiment | Recorded outcome | Video and evidence |
+|---|---|---|
+| C03 — Belief-space A* on a live SLAM map | 30 expansions, cost 12.6; 0.552 m odometry displacement, 0.113 m final map error. Nav2 aborted (status 6, error 105); strict gate failed. | [Actual Gazebo + RViz2 MP4, GIF, ROS bag and mission JSON](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324/artifacts/16776837270) |
+| Shared TurtleBot3 baseline SLAM | Live map 112 × 102 cells, 0.05 m resolution; all readiness checks passed. Nav2 action succeeded, but displacement 0.264 m was below the required 0.30 m. | [Actual Gazebo + RViz2 MP4, GIF, map and navigation report](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49323193286/artifacts/16772723540) |
+| C01 / C04 / C07 native planner integration | New experiment workflow; no success or video claimed before reviewing the individual artifacts. | [Live experiment run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324) |
+
+The shared TurtleBot3 integration platform is distinct from the 26 dedicated SDF robot models. [Live experiment method and scope](scripts/live_nav2/README.md) · [Actual workflow](.github/workflows/live-nav2-contributions.yml) · [Earlier lifecycle failures](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49322112535).
+
+## Robotics architecture
+
+The following is the implemented pilot pipeline, not a claim that all 26 tracks are fully integrated.
+
+```mermaid
+flowchart TD
+    G[Gazebo Harmonic: physics and sensors] --> R[ROS 2 Jazzy: scan, odom, clock, TF]
+    R --> S[SLAM Toolbox: live occupancy map]
+    S --> A[Contribution-native planning C01 C03 C04 C07]
+    A --> N[Nav2 FollowPath controller]
+    N --> G
+    S --> V[RViz2: live map and scan]
+    A --> V
+    R --> B[ROS bag and experiment report]
+    V --> D[Actual desktop recording]
+```
+
+The native path is submitted to Nav2 FollowPath; the baseline Nav2 bringup supplies the controller infrastructure. No fallback to a baseline path is allowed if the contribution planner fails. See [source](scripts/live_nav2/mission.py), [RViz configuration](scripts/live_nav2/research.rviz) and [recorder](scripts/live_nav2/record.sh).
+
+## Research contributions — C01–C26
+
+Each track has its own English and Greek README with implementation, datasets, experiments, results, limitations and a dedicated robot model. The bounded mission gate and the live SLAM/Nav2 integration gate are separate.
+
+| Track | Research direction | Documentation | Earlier scoped mission | Live SLAM + Nav2 |
+|---|---|---|---|---|
+| C01 · Atlas | Learned A* | [EN](contributions/01_learned_astar/README.md) · [GR](contributions/01_learned_astar/README_GR.md) | Scoped PASS | [New pilot](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324) |
+| C02 · Sigma | Uncertainty calibration | [EN](contributions/02_uncertainty_calibration/README.md) · [GR](contributions/02_uncertainty_calibration/README_GR.md) | Scoped PASS | Not validated |
+| C03 · Aegis | Belief and risk planning | [EN](contributions/03_belief_risk_planning/README.md) · [GR](contributions/03_belief_risk_planning/README_GR.md) | Scoped PASS | [Executed — FAIL](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324/artifacts/16776837270) |
+| C04 · Odysseus | Irreversibility and returnability | [EN](contributions/04_irreversibility_returnability/README.md) · [GR](contributions/04_irreversibility_returnability/README_GR.md) | Scoped PASS | [New pilot](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324) |
+| C05 · Sentinel | Safe-mode navigation | [EN](contributions/05_safe_mode_navigation/README.md) · [GR](contributions/05_safe_mode_navigation/README_GR.md) | Scoped PASS | Not validated |
+| C06 · Relay | Energy and connectivity | [EN](contributions/06_energy_connectivity/README.md) · [GR](contributions/06_energy_connectivity/README_GR.md) | Scoped PASS | Not validated |
+| C07 · Scout | Next-best view | [EN](contributions/07_next_best_view/README.md) · [GR](contributions/07_next_best_view/README_GR.md) | Scoped PASS | [New pilot](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324) |
+| C08 · Guardian | Security IDS | [EN](contributions/08_security_ids/README.md) · [GR](contributions/08_security_ids/README_GR.md) | Scoped PASS | Not validated |
+| C09 · Convoy | Multi-robot navigation | [EN](contributions/09_multi_robot/README.md) · [GR](contributions/09_multi_robot/README_GR.md) | Scoped PASS | Not validated |
+| C10 · Agora | Human-aware planning | [EN](contributions/10_human_language_ethics/README.md) · [GR](contributions/10_human_language_ethics/README_GR.md) | Scoped PASS | Not validated |
+| C11 · Iris | Vision-language navigation | [EN](contributions/11_vlm_navigation_agent/README.md) · [GR](contributions/11_vlm_navigation_agent/README_GR.md) | Scoped PASS | Not validated |
+| C12 · Nimbus | Diffusion occupancy | [EN](contributions/12_diffusion_occupancy/README.md) · [GR](contributions/12_diffusion_occupancy/README_GR.md) | Scoped PASS | Not validated |
+| C13 · Orion | Latent world model | [EN](contributions/13_latent_world_model/README.md) · [GR](contributions/13_latent_world_model/README_GR.md) | Scoped PASS | Not validated |
+| C14 · Socrates | Causal risk attribution | [EN](contributions/14_causal_risk_attribution/README.md) · [GR](contributions/14_causal_risk_attribution/README_GR.md) | Scoped PASS | Not validated |
+| C15 · Pulse | Neuromorphic sensing | [EN](contributions/15_neuromorphic_sensing/README.md) · [GR](contributions/15_neuromorphic_sensing/README_GR.md) | Scoped PASS | Not validated |
+| C16 · Federator | Federated learning | [EN](contributions/16_federated_nav_learning/README.md) · [GR](contributions/16_federated_nav_learning/README_GR.md) | Scoped PASS | Not validated |
+| C17 · Cartographer | Semantic topological maps | [EN](contributions/17_topological_semantic_maps/README.md) · [GR](contributions/17_topological_semantic_maps/README_GR.md) | Scoped PASS | Not validated |
+| C18 · Shield | Formal safety shields | [EN](contributions/18_formal_safety_shields/README.md) · [GR](contributions/18_formal_safety_shields/README_GR.md) | Scoped PASS | Not validated |
+| C19 · Hermes | LLM mission planning | [EN](contributions/19_llm_mission_planner/README.md) · [GR](contributions/19_llm_mission_planner/README_GR.md) | Scoped PASS | Not validated |
+| C20 · Clarity | Multimodal failure explanation | [EN](contributions/20_multimodal_failure_explainer/README.md) · [GR](contributions/20_multimodal_failure_explainer/README_GR.md) | Scoped PASS | Not validated |
+| C21 · Pioneer | PPO navigation | [EN](contributions/21_ppo_navigation_agent/README.md) · [GR](contributions/21_ppo_navigation_agent/README_GR.md) | Evaluation failed | Not validated |
+| C22 · Mentor | Curriculum RL | [EN](contributions/22_curriculum_rl/README.md) · [GR](contributions/22_curriculum_rl/README_GR.md) | Evaluation failed | Not validated |
+| C23 · Splat | Gaussian splatting | [EN](contributions/23_gaussian_splatting_mapper/README.md) · [GR](contributions/23_gaussian_splatting_mapper/README_GR.md) | Scoped PASS | Not validated |
+| C24 · Radiance | NeRF uncertainty | [EN](contributions/24_nerf_uncertainty/README.md) · [GR](contributions/24_nerf_uncertainty/README_GR.md) | Scoped PASS | Not validated |
+| C25 · Resilient | Adversarial robustness | [EN](contributions/25_adversarial_attack_simulator/README.md) · [GR](contributions/25_adversarial_attack_simulator/README_GR.md) | Scoped PASS | Not validated |
+| C26 · Harmonia | Swarm consensus | [EN](contributions/26_swarm_consensus/README.md) · [GR](contributions/26_swarm_consensus/README_GR.md) | Scoped PASS | Not validated |
+
+[C27 — Recoverability Theory](contributions/27_Recoverability_Theory/README.md) is a theory proposal without a dedicated registered robot experiment. [Hybrid A*](contributions/hybrid_learned_astar/README.md) belongs to the C01 research line.
+
+## Evidence and reproducibility
+
+| Evidence level | Retained result |
+|---|---|
+| Dedicated robot commissioning | 26/26 passed bounded motion and telemetry checks; [measured JSON](robots/MEASURED_COMMISSIONING_2026-12-14.json) |
+| Verified original observer-camera evidence | 130 original PNGs, 27,054 ROS messages across seven archives; [verification report](robots/rendered_verification_49300308130.json) |
+| Separate contribution-specific bounded gates | 24 passed; C21 and C22 policy evaluation failed; [research tracker](docs/research_tasks.json) |
+| Actual SLAM / Nav2 desktop experiments | See the run-specific results above; full contribution coverage is not yet demonstrated |
+| Physical robot deployment | No new physical robot trials or safety certification |
+
+Earlier motion clips are retained in the individual contributions as commissioning evidence, not presented as the main SLAM/Nav2 demonstrations. The original complete scene-camera streams are available separately in [the verified archive](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49326842119/artifacts/16774624397); that job's publication step failed, and the archive does not contain full algorithm-specific desktop sessions.
+
+[Phase 2 results](docs/PHASE2_RESULTS.md) · [Research progress](docs/RESEARCH_PROGRESS_MATRIX.md) · [Fleet and SDF models](robots/README.md) · [RGB-D reconstruction](robots/rgbd/README.md) · [LiDAR map](robots/lidar/map.pcd) · [Reproducibility](docs/REPRODUCIBILITY.md).
+
+## Run the robotics stack
+
+Ubuntu 24.04 with ROS 2 Jazzy, Gazebo Harmonic and Nav2. From the repository root:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+rosdep install --from-paths ros2_ws/src/dynnav_bringup ros2_ws/src/dynnav_nav2_cpp --ignore-src --rosdistro jazzy -r -y
+colcon build --base-paths ros2_ws/src/dynnav_bringup ros2_ws/src/dynnav_nav2_cpp --packages-select dynnav_bringup dynnav_nav2_cpp
+source install/setup.bash
+ros2 launch dynnav_bringup dynnav_turtlebot3.launch.py slam:=True headless:=False use_rviz:=True planner:=baseline
+```
+
+For the contribution-specific capture use the [live Nav2 workflow](.github/workflows/live-nav2-contributions.yml), which defines isolated ROS domain, dependencies, screen recording and original algorithm invocation. Do not equate the baseline launch with the native contribution experiment.
+
+## Scientific foundation and detailed documentation
+
+The canonical publication asks whether executed path history contains recoverability information that a state-only model discards. The augmented state is `(position, activated-hazard history)`, with history updated only from executed transitions. Controlled synthetic and geometric results establish the mechanism under stated assumptions; they do not prove universal planner superiority. The exact and approximation methods, counterexamples, ROS 2 contracts, experimental protocol and historical findings remain below.
+
+## Canonical publication focus
 
 **History-Conditioned Safe-Return Planning for Autonomous Robots under Action-Triggered Topology Hazards**
 
@@ -48,6 +159,39 @@ A shortest path can be attractive now while committing the robot to a future top
 The project asks a narrow research question:
 
 > **Does executed path history contain recoverability-relevant information that a state-only future-risk model discards when robot actions activate future topology hazards?**
+
+## Falsification, scope, and limitations
+
+DynNav intentionally retains tests that weaken or delimit the preferred method. The falsification suite includes:
+
+- same-state/same-history controls;
+- reverse-direction trigger controls;
+- sampling and trigger-observation gaps;
+- unrealized stochastic events;
+- false-conservatism cases;
+- hard-constraint equivalence;
+- critical-cut joint failures;
+- probability miscalibration;
+- correlated closures;
+- delayed hazard revelation;
+- kinodynamic-model mismatch;
+- geometric-generalization limits.
+
+These tests distinguish cases where history conditioning is representationally necessary from cases where a simpler state representation, hard constraint, or approximation may be sufficient.
+
+DynNav does **not** currently establish:
+
+- formal safety guarantees or safety certification;
+- universal planner superiority;
+- calibrated real-world closure probabilities;
+- arbitrary-map or broad real-world generalization;
+- collision-avoidance or kinodynamic completeness of the grid model;
+- physical-robot efficacy or hardware reliability;
+- exactness of the critical-cut approximation;
+- dominance of the soft objective over hard safe-return constraints.
+
+For the canonical publication, the strongest empirical evidence remains the controlled mechanism studies. The newer robotics and dataset evidence above is reported separately with its own gates and limitations.
+
 
 ## What is implemented
 
@@ -245,53 +389,6 @@ The geometric Pareto study showed that hard safe-return constraints can also sel
 The critical-cut approximation also has an explicit joint-failure counterexample: with two parallel return corridors and independent closure probability `p`, exact return probability can be `1 - p^2` while a single-critical-cut approximation remains optimistic. This failure case is intentionally retained.
 
 Authoritative paper-facing values and provenance live in [`paper/dynnav_r/evidence_manifest.json`](paper/dynnav_r/evidence_manifest.json).
-
----
-
-## Quick start
-
-### Python
-
-DynNav requires Python 3.10 or newer and is configured for Python 3.10, 3.11, and 3.12.
-
-```bash
-git clone https://github.com/panagiotagrosdouli/DynNav.git
-cd DynNav
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -e ".[dev,researcher,dashboard]"
-```
-
-On Windows, activate the environment with:
-
-```powershell
-.venv\Scripts\activate
-```
-
-Available package entry points include:
-
-```bash
-dynnav-demo
-dynnav-benchmark
-```
-
-Run the regression suite and lint checks with:
-
-```bash
-python -m pytest -q
-ruff check dynnav ros2_ws/src/dynnav_nav2_benchmark
-```
-
-### ROS 2 Jazzy / Nav2
-
-```bash
-source /opt/ros/jazzy/setup.bash
-rosdep install --from-paths ros2_ws/src --ignore-src --rosdistro jazzy -r -y
-colcon build --base-paths ros2_ws/src --packages-select dynnav_nav2_cpp dynnav_nav2_benchmark
-source install/setup.bash
-colcon test --packages-select dynnav_nav2_cpp dynnav_nav2_benchmark
-```
 
 ---
 
@@ -501,4 +598,17 @@ Citation metadata is provided in [`CITATION.cff`](CITATION.cff). Please use that
 
 ## Policies and supporting documents
 
-[Repository guide](docs/REPOSITORY_GUIDE.md) · [Claims](CLAIM_EVIDENCE_MATRIX.md) · [Current protocol](EXPERIMENT_PROTOCOL_V3.md) · [Failure cases](FAILURE_CASES.md) · [Research archive](docs/archive/README.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff) · [Security](SECURITY.md) · [License](LICENSE)
+[Repository guide](docs/REPOSITORY_GUIDE.md) · [Real-data validation](docs/REAL_DATA_VALIDATION.md) · [Claims](CLAIM_EVIDENCE_MATRIX.md) · [Current protocol](EXPERIMENT_PROTOCOL_V3.md) · [Failure cases](FAILURE_CASES.md) · [Research archive](docs/archive/README.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff) · [Security](SECURITY.md) · [License](LICENSE)
+
+## Recorded-data integration and DynNav 2.0 development — 2026-12-09
+
+The typed Dingo observation adapter, causal LiDAR–odometry pairing, ROS 2 recorded scan replay and exploratory occupancy-grid mapping/planning have been merged. The recorded-map history-planner experiment retained five equal-length routes under one synthetic closure per query; no comparative advantage was established. See the [integration ledger](docs/REAL_INTEGRATION_LEDGER.md) and [recorded-map experiment evidence](evidence/recorded_dingo_history_planner_2026-12-09.json).
+
+The correlated closure extension adds a finite joint-distribution oracle and Python augmented-state planner integration. The [frozen synthetic benchmark v1.1](experiments/protocols/correlated_hazard_benchmark_v1_1.yaml) was executed with 6,000 paired latent outcomes and 36,000 method evaluations; see its [retained evidence](evidence/correlated_monte_carlo_v1_1_2026-12-09/manifest.json). The two maps share a topology family; correlated and independent history-aware success tied, with shorter correlated routes under negative dependence. The current manuscript and independent-only consumers, including the cut planner and existing execution simulator, must not be interpreted as supporting correlated hazards. The Python hard-return planner now accepts explicit finite joint distributions and retains prior executed activation indices at replanning; this is a model-conditional constraint, not a physical safety guarantee. No physical-robot efficacy is claimed.
+
+The C++ Nav2 history search now accepts explicit joint distributions and a hard return floor. [Cross-language parity evidence](evidence/correlated_cpp_parity_2026-12-09/manifest.json) records 992 passing fixed-model comparisons and a successful Jazzy build/plugin discovery. [Live Nav2 action evidence](evidence/live_correlated_nav2_2026-12-09.json) records 11 expected actual Jazzy planner-server responses (nine successful paths, two expected NO_VALID_PATH rejections) on a synthetic fixed costmap and injected transition-message stimuli. Correlated closed-loop Gazebo execution and physical validation remain separate milestones.
+
+
+
+
+[Previous README snapshot](https://github.com/panagiotagrosdouli/DynNav/blob/cf2692c9c29716fe2b2269c34a413d9b1e8350a7/README.md).

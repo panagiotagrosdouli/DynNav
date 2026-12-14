@@ -1,0 +1,1643 @@
+{
+  "sources": {
+    "mirror": "YoloPopo/SLAM-Scan-Matching",
+    "ref": "5a09426d33afbf64db3a18c85d98af24d18ae11c",
+    "original_catalog": "https://www.ipb.uni-bonn.de/datasets/",
+    "mirror_terms": "repository software license does not establish original dataset license; raw data not redistributed"
+  },
+  "sites": [
+    {
+      "site": "Intel Research Lab",
+      "path": "DataSet/intel.json",
+      "sha": "3017aff0d227860e611cff1370e3d43d3d2488be",
+      "bytes": 3738613,
+      "scans": 910,
+      "scan_counts": [
+        455,
+        455
+      ],
+      "beams": [
+        40950,
+        40950
+      ],
+      "resolution_m": 0.25,
+      "beam_stride": 2,
+      "max_range_m": 8,
+      "comparable_cells": 2114,
+      "later_occupied": 104,
+      "brier": {
+        "prior": 0.07129662981384952,
+        "prior_prevalence": 0.04753844029251814,
+        "half": 0.25
+      },
+      "prior_prevalence": 0.02157639806252752,
+      "eligible_free_cells": 6666,
+      "query_attempts": 40,
+      "reachable": 40,
+      "methods": {
+        "distance": {
+          "steps": 41.5,
+          "prior_score": 5.498354846096229,
+          "later_observed": 8.825,
+          "later_occupied": 0.55,
+          "later_unknown": 32.675
+        },
+        "risk": {
+          "steps": 42.45,
+          "prior_score": 3.584780606132056,
+          "later_observed": 8.925,
+          "later_occupied": 0.275,
+          "later_unknown": 33.525
+        }
+      },
+      "trials": [
+        {
+          "start": "-4,-21",
+          "goal": "37,-14",
+          "distance": {
+            "steps": 48,
+            "prior_score": 6.364010079891715,
+            "later_observed": 1,
+            "later_occupied": 0,
+            "later_unknown": 47,
+            "objective": 48
+          },
+          "risk": {
+            "steps": 50,
+            "prior_score": 4.567231422559395,
+            "later_observed": 7,
+            "later_occupied": 0,
+            "later_unknown": 43,
+            "objective": 86.53785138047515
+          }
+        },
+        {
+          "start": "15,-2",
+          "goal": "25,6",
+          "distance": {
+            "steps": 18,
+            "prior_score": 2.5775641735651527,
+            "later_observed": 15,
+            "later_occupied": 0,
+            "later_unknown": 3,
+            "objective": 18
+          },
+          "risk": {
+            "steps": 18,
+            "prior_score": 1.015415541738709,
+            "later_observed": 16,
+            "later_occupied": 0,
+            "later_unknown": 2,
+            "objective": 26.123324333909668
+          }
+        },
+        {
+          "start": "7,-56",
+          "goal": "34,-5",
+          "distance": {
+            "steps": 78,
+            "prior_score": 12.478456864969141,
+            "later_observed": 9,
+            "later_occupied": 1,
+            "later_unknown": 69,
+            "objective": 78
+          },
+          "risk": {
+            "steps": 78,
+            "prior_score": 7.042154951219809,
+            "later_observed": 15,
+            "later_occupied": 0,
+            "later_unknown": 63,
+            "objective": 134.33723960975843
+          }
+        },
+        {
+          "start": "50,-4",
+          "goal": "-9,-9",
+          "distance": {
+            "steps": 64,
+            "prior_score": 8.346966361187162,
+            "later_observed": 35,
+            "later_occupied": 3,
+            "later_unknown": 29,
+            "objective": 64
+          },
+          "risk": {
+            "steps": 70,
+            "prior_score": 6.48632136597968,
+            "later_observed": 41,
+            "later_occupied": 0,
+            "later_unknown": 29,
+            "objective": 121.89057092783747
+          }
+        },
+        {
+          "start": "15,-2",
+          "goal": "28,-25",
+          "distance": {
+            "steps": 36,
+            "prior_score": 5.7224692011320775,
+            "later_observed": 8,
+            "later_occupied": 1,
+            "later_unknown": 28,
+            "objective": 36
+          },
+          "risk": {
+            "steps": 36,
+            "prior_score": 4.740052230577974,
+            "later_observed": 8,
+            "later_occupied": 1,
+            "later_unknown": 28,
+            "objective": 73.9204178446238
+          }
+        },
+        {
+          "start": "45,-33",
+          "goal": "24,-33",
+          "distance": {
+            "steps": 21,
+            "prior_score": 1.9685517893948588,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 21,
+            "objective": 21
+          },
+          "risk": {
+            "steps": 21,
+            "prior_score": 1.9685517893948588,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 21,
+            "objective": 36.748414315158875
+          }
+        },
+        {
+          "start": "10,-18",
+          "goal": "-20,-40",
+          "distance": {
+            "steps": 56,
+            "prior_score": 7.258294833116341,
+            "later_observed": 1,
+            "later_occupied": 0,
+            "later_unknown": 55,
+            "objective": 56
+          },
+          "risk": {
+            "steps": 56,
+            "prior_score": 3.9909966258049825,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 56,
+            "objective": 87.92797300643983
+          }
+        },
+        {
+          "start": "-1,-4",
+          "goal": "10,-18",
+          "distance": {
+            "steps": 25,
+            "prior_score": 3.946909286596782,
+            "later_observed": 1,
+            "later_occupied": 0,
+            "later_unknown": 24,
+            "objective": 25
+          },
+          "risk": {
+            "steps": 25,
+            "prior_score": 1.9297113334982579,
+            "later_observed": 2,
+            "later_occupied": 0,
+            "later_unknown": 23,
+            "objective": 40.43769066798607
+          }
+        },
+        {
+          "start": "-8,-9",
+          "goal": "10,1",
+          "distance": {
+            "steps": 28,
+            "prior_score": 3.3031201641704055,
+            "later_observed": 9,
+            "later_occupied": 1,
+            "later_unknown": 19,
+            "objective": 28
+          },
+          "risk": {
+            "steps": 28,
+            "prior_score": 2.0438515522197283,
+            "later_observed": 6,
+            "later_occupied": 0,
+            "later_unknown": 22,
+            "objective": 44.35081241775783
+          }
+        },
+        {
+          "start": "30,-21",
+          "goal": "19,-13",
+          "distance": {
+            "steps": 23,
+            "prior_score": 2.8046930543224424,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 23,
+            "objective": 23
+          },
+          "risk": {
+            "steps": 23,
+            "prior_score": 2.6781271928681423,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 23,
+            "objective": 44.425017542945135
+          }
+        },
+        {
+          "start": "43,12",
+          "goal": "37,1",
+          "distance": {
+            "steps": 17,
+            "prior_score": 1.3861384885449266,
+            "later_observed": 16,
+            "later_occupied": 0,
+            "later_unknown": 1,
+            "objective": 17
+          },
+          "risk": {
+            "steps": 17,
+            "prior_score": 1.2045928015095013,
+            "later_observed": 16,
+            "later_occupied": 0,
+            "later_unknown": 1,
+            "objective": 26.63674241207601
+          }
+        },
+        {
+          "start": "21,-4",
+          "goal": "32,-18",
+          "distance": {
+            "steps": 25,
+            "prior_score": 2.948679804490825,
+            "later_observed": 23,
+            "later_occupied": 1,
+            "later_unknown": 2,
+            "objective": 25
+          },
+          "risk": {
+            "steps": 25,
+            "prior_score": 2.69992703655007,
+            "later_observed": 22,
+            "later_occupied": 1,
+            "later_unknown": 3,
+            "objective": 46.59941629240056
+          }
+        },
+        {
+          "start": "56,6",
+          "goal": "29,-42",
+          "distance": {
+            "steps": 75,
+            "prior_score": 12.2877809902842,
+            "later_observed": 38,
+            "later_occupied": 0,
+            "later_unknown": 37,
+            "objective": 75
+          },
+          "risk": {
+            "steps": 75,
+            "prior_score": 5.75874163008339,
+            "later_observed": 21,
+            "later_occupied": 2,
+            "later_unknown": 54,
+            "objective": 121.06993304066712
+          }
+        },
+        {
+          "start": "24,-30",
+          "goal": "7,-56",
+          "distance": {
+            "steps": 43,
+            "prior_score": 5.334663823322994,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 43,
+            "objective": 43
+          },
+          "risk": {
+            "steps": 43,
+            "prior_score": 3.658332143922402,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 43,
+            "objective": 72.26665715137918
+          }
+        },
+        {
+          "start": "33,-25",
+          "goal": "8,-9",
+          "distance": {
+            "steps": 41,
+            "prior_score": 4.437948492930261,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 41,
+            "objective": 41
+          },
+          "risk": {
+            "steps": 41,
+            "prior_score": 4.017312028199575,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 41,
+            "objective": 73.1384962255966
+          }
+        },
+        {
+          "start": "-7,-18",
+          "goal": "-2,-1",
+          "distance": {
+            "steps": 22,
+            "prior_score": 2.5273998024029076,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 22,
+            "objective": 22
+          },
+          "risk": {
+            "steps": 22,
+            "prior_score": 1.7197669292375517,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 22,
+            "objective": 35.758135433900414
+          }
+        },
+        {
+          "start": "-11,-12",
+          "goal": "17,-12",
+          "distance": {
+            "steps": 32,
+            "prior_score": 4.012344160340545,
+            "later_observed": 2,
+            "later_occupied": 0,
+            "later_unknown": 30,
+            "objective": 32
+          },
+          "risk": {
+            "steps": 34,
+            "prior_score": 3.091963951100323,
+            "later_observed": 2,
+            "later_occupied": 0,
+            "later_unknown": 32,
+            "objective": 58.73571160880257
+          }
+        },
+        {
+          "start": "26,-29",
+          "goal": "24,-39",
+          "distance": {
+            "steps": 12,
+            "prior_score": 0.7528767932958724,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 12,
+            "objective": 12
+          },
+          "risk": {
+            "steps": 12,
+            "prior_score": 0.7014667516920484,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 12,
+            "objective": 17.611734013536385
+          }
+        },
+        {
+          "start": "12,-18",
+          "goal": "32,-29",
+          "distance": {
+            "steps": 33,
+            "prior_score": 5.333813038320349,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 33,
+            "objective": 33
+          },
+          "risk": {
+            "steps": 37,
+            "prior_score": 2.480407605879651,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 37,
+            "objective": 56.84326084703721
+          }
+        },
+        {
+          "start": "34,-5",
+          "goal": "-1,-4",
+          "distance": {
+            "steps": 38,
+            "prior_score": 5.086187151701439,
+            "later_observed": 26,
+            "later_occupied": 4,
+            "later_unknown": 12,
+            "objective": 38
+          },
+          "risk": {
+            "steps": 42,
+            "prior_score": 3.7041989368419617,
+            "later_observed": 31,
+            "later_occupied": 0,
+            "later_unknown": 11,
+            "objective": 71.6335914947357
+          }
+        },
+        {
+          "start": "-2,-5",
+          "goal": "17,-11",
+          "distance": {
+            "steps": 27,
+            "prior_score": 4.465802623592875,
+            "later_observed": 1,
+            "later_occupied": 0,
+            "later_unknown": 26,
+            "objective": 27
+          },
+          "risk": {
+            "steps": 27,
+            "prior_score": 3.319754090760956,
+            "later_observed": 1,
+            "later_occupied": 0,
+            "later_unknown": 26,
+            "objective": 53.55803272608765
+          }
+        },
+        {
+          "start": "31,-46",
+          "goal": "21,-37",
+          "distance": {
+            "steps": 19,
+            "prior_score": 3.1994065948928325,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 19,
+            "objective": 19
+          },
+          "risk": {
+            "steps": 19,
+            "prior_score": 1.4726286679074978,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 19,
+            "objective": 30.78102934325998
+          }
+        },
+        {
+          "start": "-9,0",
+          "goal": "4,-45",
+          "distance": {
+            "steps": 58,
+            "prior_score": 7.291719060755561,
+            "later_observed": 3,
+            "later_occupied": 1,
+            "later_unknown": 55,
+            "objective": 58
+          },
+          "risk": {
+            "steps": 58,
+            "prior_score": 3.864488389531586,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 58,
+            "objective": 88.91590711625267
+          }
+        },
+        {
+          "start": "-24,-26",
+          "goal": "28,-3",
+          "distance": {
+            "steps": 75,
+            "prior_score": 10.644280424720014,
+            "later_observed": 15,
+            "later_occupied": 3,
+            "later_unknown": 60,
+            "objective": 75
+          },
+          "risk": {
+            "steps": 79,
+            "prior_score": 5.495668915699838,
+            "later_observed": 24,
+            "later_occupied": 0,
+            "later_unknown": 55,
+            "objective": 122.96535132559872
+          }
+        },
+        {
+          "start": "29,-12",
+          "goal": "28,-37",
+          "distance": {
+            "steps": 34,
+            "prior_score": 5.679118464162135,
+            "later_observed": 5,
+            "later_occupied": 0,
+            "later_unknown": 29,
+            "objective": 34
+          },
+          "risk": {
+            "steps": 36,
+            "prior_score": 3.5041858485608786,
+            "later_observed": 2,
+            "later_occupied": 0,
+            "later_unknown": 34,
+            "objective": 64.03348678848702
+          }
+        },
+        {
+          "start": "22,-32",
+          "goal": "29,-4",
+          "distance": {
+            "steps": 37,
+            "prior_score": 5.320468453365768,
+            "later_observed": 12,
+            "later_occupied": 0,
+            "later_unknown": 25,
+            "objective": 37
+          },
+          "risk": {
+            "steps": 39,
+            "prior_score": 3.228095817663157,
+            "later_observed": 12,
+            "later_occupied": 0,
+            "later_unknown": 27,
+            "objective": 64.82476654130524
+          }
+        },
+        {
+          "start": "44,-10",
+          "goal": "-22,-23",
+          "distance": {
+            "steps": 79,
+            "prior_score": 11.4974645730221,
+            "later_observed": 15,
+            "later_occupied": 1,
+            "later_unknown": 64,
+            "objective": 79
+          },
+          "risk": {
+            "steps": 81,
+            "prior_score": 8.167118927142063,
+            "later_observed": 9,
+            "later_occupied": 1,
+            "later_unknown": 72,
+            "objective": 146.33695141713653
+          }
+        },
+        {
+          "start": "32,-29",
+          "goal": "51,-20",
+          "distance": {
+            "steps": 28,
+            "prior_score": 4.777535322597109,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 28,
+            "objective": 28
+          },
+          "risk": {
+            "steps": 28,
+            "prior_score": 1.9310525285930322,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 28,
+            "objective": 43.44842022874425
+          }
+        },
+        {
+          "start": "37,9",
+          "goal": "29,-12",
+          "distance": {
+            "steps": 29,
+            "prior_score": 3.366061184000181,
+            "later_observed": 26,
+            "later_occupied": 0,
+            "later_unknown": 3,
+            "objective": 29
+          },
+          "risk": {
+            "steps": 29,
+            "prior_score": 2.7788916254355605,
+            "later_observed": 22,
+            "later_occupied": 0,
+            "later_unknown": 7,
+            "objective": 51.23113300348447
+          }
+        },
+        {
+          "start": "3,0",
+          "goal": "4,-45",
+          "distance": {
+            "steps": 48,
+            "prior_score": 6.119529070749348,
+            "later_observed": 3,
+            "later_occupied": 1,
+            "later_unknown": 45,
+            "objective": 48
+          },
+          "risk": {
+            "steps": 52,
+            "prior_score": 4.304583786142674,
+            "later_observed": 3,
+            "later_occupied": 1,
+            "later_unknown": 49,
+            "objective": 86.43667028914138
+          }
+        },
+        {
+          "start": "12,-18",
+          "goal": "47,-12",
+          "distance": {
+            "steps": 45,
+            "prior_score": 5.535971348254042,
+            "later_observed": 4,
+            "later_occupied": 1,
+            "later_unknown": 41,
+            "objective": 45
+          },
+          "risk": {
+            "steps": 51,
+            "prior_score": 4.132688665505472,
+            "later_observed": 2,
+            "later_occupied": 1,
+            "later_unknown": 49,
+            "objective": 84.06150932404377
+          }
+        },
+        {
+          "start": "-1,-9",
+          "goal": "-6,-40",
+          "distance": {
+            "steps": 36,
+            "prior_score": 3.5368945981404774,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 36,
+            "objective": 36
+          },
+          "risk": {
+            "steps": 36,
+            "prior_score": 2.6157762791749413,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 36,
+            "objective": 56.92621023339953
+          }
+        },
+        {
+          "start": "45,-9",
+          "goal": "15,-2",
+          "distance": {
+            "steps": 37,
+            "prior_score": 5.675493052545481,
+            "later_observed": 31,
+            "later_occupied": 1,
+            "later_unknown": 6,
+            "objective": 37
+          },
+          "risk": {
+            "steps": 37,
+            "prior_score": 4.22949113151158,
+            "later_observed": 29,
+            "later_occupied": 0,
+            "later_unknown": 8,
+            "objective": 70.83592905209264
+          }
+        },
+        {
+          "start": "2,-9",
+          "goal": "-3,5",
+          "distance": {
+            "steps": 19,
+            "prior_score": 2.487639288274635,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 19,
+            "objective": 19
+          },
+          "risk": {
+            "steps": 19,
+            "prior_score": 1.9304840382999837,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 19,
+            "objective": 34.44387230639987
+          }
+        },
+        {
+          "start": "-1,-9",
+          "goal": "16,-16",
+          "distance": {
+            "steps": 24,
+            "prior_score": 3.382221258530798,
+            "later_observed": 1,
+            "later_occupied": 0,
+            "later_unknown": 23,
+            "objective": 24
+          },
+          "risk": {
+            "steps": 24,
+            "prior_score": 1.8495120654106472,
+            "later_observed": 2,
+            "later_occupied": 0,
+            "later_unknown": 22,
+            "objective": 38.79609652328517
+          }
+        },
+        {
+          "start": "45,11",
+          "goal": "-9,0",
+          "distance": {
+            "steps": 65,
+            "prior_score": 6.347081607775965,
+            "later_observed": 39,
+            "later_occupied": 2,
+            "later_unknown": 26,
+            "objective": 65
+          },
+          "risk": {
+            "steps": 65,
+            "prior_score": 3.940127260385532,
+            "later_observed": 46,
+            "later_occupied": 2,
+            "later_unknown": 19,
+            "objective": 96.52101808308424
+          }
+        },
+        {
+          "start": "10,-53",
+          "goal": "40,-12",
+          "distance": {
+            "steps": 71,
+            "prior_score": 8.769097206861737,
+            "later_observed": 2,
+            "later_occupied": 0,
+            "later_unknown": 69,
+            "objective": 71
+          },
+          "risk": {
+            "steps": 71,
+            "prior_score": 5.786131405479774,
+            "later_observed": 5,
+            "later_occupied": 0,
+            "later_unknown": 66,
+            "objective": 117.28905124383822
+          }
+        },
+        {
+          "start": "-22,-23",
+          "goal": "31,-46",
+          "distance": {
+            "steps": 80,
+            "prior_score": 10.32605273685273,
+            "later_observed": 1,
+            "later_occupied": 0,
+            "later_unknown": 79,
+            "objective": 80
+          },
+          "risk": {
+            "steps": 80,
+            "prior_score": 6.418778613497871,
+            "later_observed": 1,
+            "later_occupied": 0,
+            "later_unknown": 79,
+            "objective": 131.35022890798294
+          }
+        },
+        {
+          "start": "30,-33",
+          "goal": "2,0",
+          "distance": {
+            "steps": 61,
+            "prior_score": 6.504632179298915,
+            "later_observed": 3,
+            "later_occupied": 1,
+            "later_unknown": 58,
+            "objective": 61
+          },
+          "risk": {
+            "steps": 61,
+            "prior_score": 3.8992449842228005,
+            "later_observed": 4,
+            "later_occupied": 2,
+            "later_unknown": 57,
+            "objective": 92.1939598737824
+          }
+        },
+        {
+          "start": "33,-50",
+          "goal": "45,-9",
+          "distance": {
+            "steps": 53,
+            "prior_score": 6.128856441476036,
+            "later_observed": 8,
+            "later_occupied": 0,
+            "later_unknown": 45,
+            "objective": 53
+          },
+          "risk": {
+            "steps": 53,
+            "prior_score": 5.023397383478408,
+            "later_observed": 8,
+            "later_occupied": 0,
+            "later_unknown": 45,
+            "objective": 93.18717906782724
+          }
+        }
+      ]
+    },
+    {
+      "site": "MIT CSAIL",
+      "path": "DataSet/csail.json",
+      "sha": "70e4652a40b1f28e9f2f221b98655bdeafefc587",
+      "bytes": 3293303,
+      "scans": 406,
+      "scan_counts": [
+        203,
+        203
+      ],
+      "beams": [
+        36743,
+        36743
+      ],
+      "resolution_m": 0.25,
+      "beam_stride": 2,
+      "max_range_m": 8,
+      "comparable_cells": 2021,
+      "later_occupied": 104,
+      "brier": {
+        "prior": 0.12270371979214342,
+        "prior_prevalence": 0.048812128553662876,
+        "half": 0.25
+      },
+      "prior_prevalence": 0.05220338983050848,
+      "eligible_free_cells": 9786,
+      "query_attempts": 40,
+      "reachable": 35,
+      "methods": {
+        "distance": {
+          "steps": 206.74285714285713,
+          "prior_score": 32.51310297398318,
+          "later_observed": 66.31428571428572,
+          "later_occupied": 1.5142857142857142,
+          "later_unknown": 140.42857142857142
+        },
+        "risk": {
+          "steps": 207.0857142857143,
+          "prior_score": 23.423308442748972,
+          "later_observed": 71.25714285714285,
+          "later_occupied": 3.342857142857143,
+          "later_unknown": 135.82857142857142
+        }
+      },
+      "trials": [
+        {
+          "start": "-45,22",
+          "goal": "-50,-53",
+          "distance": {
+            "steps": 124,
+            "prior_score": 18.45059523809522,
+            "later_observed": 85,
+            "later_occupied": 5,
+            "later_unknown": 39,
+            "objective": 124
+          },
+          "risk": {
+            "steps": 124,
+            "prior_score": 14.441865079365051,
+            "later_observed": 82,
+            "later_occupied": 5,
+            "later_unknown": 42,
+            "objective": 239.5349206349206
+          }
+        },
+        {
+          "start": "25,-50",
+          "goal": "62,-77",
+          "distance": {
+            "steps": 64,
+            "prior_score": 9.903290844002916,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 64,
+            "objective": 64
+          },
+          "risk": {
+            "steps": 64,
+            "prior_score": 6.242202688951917,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 64,
+            "objective": 113.93762151161526
+          }
+        },
+        {
+          "start": "-16,35",
+          "goal": "97,-72",
+          "distance": {
+            "steps": 384,
+            "prior_score": 59.15609162079775,
+            "later_observed": 118,
+            "later_occupied": 5,
+            "later_unknown": 266,
+            "objective": 384
+          },
+          "risk": {
+            "steps": 388,
+            "prior_score": 44.011238026679415,
+            "later_observed": 115,
+            "later_occupied": 5,
+            "later_unknown": 273,
+            "objective": 740.0899042134348
+          }
+        },
+        {
+          "start": "-57,-41",
+          "goal": "-49,14",
+          "distance": {
+            "steps": 93,
+            "prior_score": 15.78095238095238,
+            "later_observed": 66,
+            "later_occupied": 0,
+            "later_unknown": 27,
+            "objective": 93
+          },
+          "risk": {
+            "steps": 93,
+            "prior_score": 11.093253968253958,
+            "later_observed": 79,
+            "later_occupied": 2,
+            "later_unknown": 14,
+            "objective": 181.7460317460316
+          }
+        },
+        {
+          "start": "25,-50",
+          "goal": "-5,44",
+          "distance": {
+            "steps": 330,
+            "prior_score": 56.333660066284054,
+            "later_observed": 99,
+            "later_occupied": 0,
+            "later_unknown": 231,
+            "objective": 330
+          },
+          "risk": {
+            "steps": 330,
+            "prior_score": 37.27679318016008,
+            "later_observed": 115,
+            "later_occupied": 6,
+            "later_unknown": 215,
+            "objective": 628.2143454412828
+          }
+        },
+        {
+          "start": "-74,49",
+          "goal": "-7,36",
+          "distance": {
+            "steps": 110,
+            "prior_score": 16.68765388807957,
+            "later_observed": 46,
+            "later_occupied": 2,
+            "later_unknown": 64,
+            "objective": 110
+          },
+          "risk": {
+            "steps": 110,
+            "prior_score": 11.439021595020032,
+            "later_observed": 42,
+            "later_occupied": 0,
+            "later_unknown": 68,
+            "objective": 201.51217276016038
+          }
+        },
+        {
+          "start": "-10,-78",
+          "goal": "-8,77",
+          "distance": {
+            "steps": 301,
+            "prior_score": 47.180351605738714,
+            "later_observed": 96,
+            "later_occupied": 0,
+            "later_unknown": 205,
+            "objective": 301
+          },
+          "risk": {
+            "steps": 301,
+            "prior_score": 34.3252817572864,
+            "later_observed": 114,
+            "later_occupied": 6,
+            "later_unknown": 187,
+            "objective": 575.6022540582929
+          }
+        },
+        {
+          "start": "-25,74",
+          "goal": "-10,-78",
+          "distance": null,
+          "risk": null
+        },
+        {
+          "start": "-25,71",
+          "goal": "8,-37",
+          "distance": null,
+          "risk": null
+        },
+        {
+          "start": "-5,44",
+          "goal": "31,-50",
+          "distance": {
+            "steps": 336,
+            "prior_score": 51.171412797728756,
+            "later_observed": 116,
+            "later_occupied": 5,
+            "later_unknown": 220,
+            "objective": 336
+          },
+          "risk": {
+            "steps": 336,
+            "prior_score": 37.72909796172192,
+            "later_observed": 115,
+            "later_occupied": 6,
+            "later_unknown": 221,
+            "objective": 637.8327836937763
+          }
+        },
+        {
+          "start": "79,-74",
+          "goal": "-46,34",
+          "distance": {
+            "steps": 319,
+            "prior_score": 50.39046558017154,
+            "later_observed": 67,
+            "later_occupied": 0,
+            "later_unknown": 252,
+            "objective": 319
+          },
+          "risk": {
+            "steps": 319,
+            "prior_score": 37.49991348520763,
+            "later_observed": 83,
+            "later_occupied": 5,
+            "later_unknown": 236,
+            "objective": 618.9993078816633
+          }
+        },
+        {
+          "start": "43,-68",
+          "goal": "-3,48",
+          "distance": {
+            "steps": 338,
+            "prior_score": 53.082112529713285,
+            "later_observed": 103,
+            "later_occupied": 0,
+            "later_unknown": 235,
+            "objective": 338
+          },
+          "risk": {
+            "steps": 338,
+            "prior_score": 38.69901270040593,
+            "later_observed": 117,
+            "later_occupied": 5,
+            "later_unknown": 221,
+            "objective": 647.5921016032496
+          }
+        },
+        {
+          "start": "-66,-31",
+          "goal": "56,-57",
+          "distance": {
+            "steps": 208,
+            "prior_score": 32.1827996350055,
+            "later_observed": 19,
+            "later_occupied": 1,
+            "later_unknown": 189,
+            "objective": 208
+          },
+          "risk": {
+            "steps": 208,
+            "prior_score": 22.943913357883925,
+            "later_observed": 20,
+            "later_occupied": 2,
+            "later_unknown": 188,
+            "objective": 391.5513068630726
+          }
+        },
+        {
+          "start": "36,-53",
+          "goal": "-21,37",
+          "distance": {
+            "steps": 337,
+            "prior_score": 57.14967878698542,
+            "later_observed": 107,
+            "later_occupied": 0,
+            "later_unknown": 230,
+            "objective": 337
+          },
+          "risk": {
+            "steps": 337,
+            "prior_score": 38.465166592952976,
+            "later_observed": 123,
+            "later_occupied": 5,
+            "later_unknown": 214,
+            "objective": 644.7213327436258
+          }
+        },
+        {
+          "start": "1,64",
+          "goal": "-6,-71",
+          "distance": {
+            "steps": 304,
+            "prior_score": 46.265231006523656,
+            "later_observed": 116,
+            "later_occupied": 5,
+            "later_unknown": 188,
+            "objective": 304
+          },
+          "risk": {
+            "steps": 304,
+            "prior_score": 33.75279218115911,
+            "later_observed": 117,
+            "later_occupied": 5,
+            "later_unknown": 187,
+            "objective": 574.0223374492745
+          }
+        },
+        {
+          "start": "-45,22",
+          "goal": "8,-62",
+          "distance": {
+            "steps": 233,
+            "prior_score": 37.45975829725832,
+            "later_observed": 85,
+            "later_occupied": 5,
+            "later_unknown": 148,
+            "objective": 233
+          },
+          "risk": {
+            "steps": 233,
+            "prior_score": 27.244282106782087,
+            "later_observed": 83,
+            "later_occupied": 5,
+            "later_unknown": 150,
+            "objective": 450.95425685425863
+          }
+        },
+        {
+          "start": "-25,70",
+          "goal": "-14,-94",
+          "distance": null,
+          "risk": null
+        },
+        {
+          "start": "-5,44",
+          "goal": "1,65",
+          "distance": {
+            "steps": 27,
+            "prior_score": 4.465619317902599,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 27,
+            "objective": 27
+          },
+          "risk": {
+            "steps": 27,
+            "prior_score": 1.854863261093911,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 27,
+            "objective": 41.83890608875127
+          }
+        },
+        {
+          "start": "-10,-78",
+          "goal": "1,64",
+          "distance": {
+            "steps": 293,
+            "prior_score": 47.69994517866044,
+            "later_observed": 104,
+            "later_occupied": 0,
+            "later_unknown": 189,
+            "objective": 293
+          },
+          "risk": {
+            "steps": 293,
+            "prior_score": 32.544949043904154,
+            "later_observed": 116,
+            "later_occupied": 5,
+            "later_unknown": 177,
+            "objective": 553.359592351235
+          }
+        },
+        {
+          "start": "101,-72",
+          "goal": "-25,74",
+          "distance": null,
+          "risk": null
+        },
+        {
+          "start": "5,-64",
+          "goal": "-11,-92",
+          "distance": {
+            "steps": 44,
+            "prior_score": 6.817171717171709,
+            "later_observed": 1,
+            "later_occupied": 0,
+            "later_unknown": 43,
+            "objective": 44
+          },
+          "risk": {
+            "steps": 44,
+            "prior_score": 5.236111111111108,
+            "later_observed": 1,
+            "later_occupied": 0,
+            "later_unknown": 43,
+            "objective": 85.8888888888888
+          }
+        },
+        {
+          "start": "64,-60",
+          "goal": "48,-53",
+          "distance": {
+            "steps": 23,
+            "prior_score": 3.011111111111112,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 23,
+            "objective": 23
+          },
+          "risk": {
+            "steps": 23,
+            "prior_score": 2.322222222222223,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 23,
+            "objective": 41.57777777777777
+          }
+        },
+        {
+          "start": "-16,20",
+          "goal": "-4,73",
+          "distance": {
+            "steps": 65,
+            "prior_score": 9.065905005726982,
+            "later_observed": 21,
+            "later_occupied": 0,
+            "later_unknown": 44,
+            "objective": 65
+          },
+          "risk": {
+            "steps": 69,
+            "prior_score": 5.81136810386036,
+            "later_observed": 27,
+            "later_occupied": 0,
+            "later_unknown": 42,
+            "objective": 115.49094483088284
+          }
+        },
+        {
+          "start": "-16,70",
+          "goal": "54,-73",
+          "distance": {
+            "steps": 383,
+            "prior_score": 59.357492919877025,
+            "later_observed": 116,
+            "later_occupied": 5,
+            "later_unknown": 267,
+            "objective": 383
+          },
+          "risk": {
+            "steps": 383,
+            "prior_score": 43.81007955752558,
+            "later_observed": 115,
+            "later_occupied": 6,
+            "later_unknown": 268,
+            "objective": 733.4806364602042
+          }
+        },
+        {
+          "start": "-3,52",
+          "goal": "84,-65",
+          "distance": {
+            "steps": 400,
+            "prior_score": 60.64162216352645,
+            "later_observed": 116,
+            "later_occupied": 5,
+            "later_unknown": 284,
+            "objective": 400
+          },
+          "risk": {
+            "steps": 402,
+            "prior_score": 45.576447602105716,
+            "later_observed": 117,
+            "later_occupied": 5,
+            "later_unknown": 285,
+            "objective": 766.6115808168454
+          }
+        },
+        {
+          "start": "41,-51",
+          "goal": "50,-72",
+          "distance": {
+            "steps": 38,
+            "prior_score": 6.431297134238312,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 38,
+            "objective": 38
+          },
+          "risk": {
+            "steps": 40,
+            "prior_score": 4.269642122583301,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 40,
+            "objective": 74.15713698066634
+          }
+        },
+        {
+          "start": "-53,-49",
+          "goal": "-16,70",
+          "distance": {
+            "steps": 220,
+            "prior_score": 35.92371245885177,
+            "later_observed": 96,
+            "later_occupied": 0,
+            "later_unknown": 124,
+            "objective": 220
+          },
+          "risk": {
+            "steps": 220,
+            "prior_score": 25.273116112473694,
+            "later_observed": 114,
+            "later_occupied": 6,
+            "later_unknown": 106,
+            "objective": 422.1849288997902
+          }
+        },
+        {
+          "start": "1,64",
+          "goal": "-65,45",
+          "distance": {
+            "steps": 133,
+            "prior_score": 18.425441199667198,
+            "later_observed": 42,
+            "later_occupied": 0,
+            "later_unknown": 91,
+            "objective": 133
+          },
+          "risk": {
+            "steps": 133,
+            "prior_score": 12.798322609622913,
+            "later_observed": 43,
+            "later_occupied": 0,
+            "later_unknown": 90,
+            "objective": 235.38658087698323
+          }
+        },
+        {
+          "start": "75,-74",
+          "goal": "-3,52",
+          "distance": {
+            "steps": 380,
+            "prior_score": 58.671578619179385,
+            "later_observed": 103,
+            "later_occupied": 0,
+            "later_unknown": 277,
+            "objective": 380
+          },
+          "risk": {
+            "steps": 380,
+            "prior_score": 43.05798052996203,
+            "later_observed": 117,
+            "later_occupied": 5,
+            "later_unknown": 263,
+            "objective": 724.4638442396989
+          }
+        },
+        {
+          "start": "-43,32",
+          "goal": "71,-75",
+          "distance": {
+            "steps": 313,
+            "prior_score": 48.968245888098984,
+            "later_observed": 85,
+            "later_occupied": 5,
+            "later_unknown": 228,
+            "objective": 313
+          },
+          "risk": {
+            "steps": 313,
+            "prior_score": 35.519490640078914,
+            "later_observed": 83,
+            "later_occupied": 5,
+            "later_unknown": 230,
+            "objective": 597.1559251206332
+          }
+        },
+        {
+          "start": "-8,45",
+          "goal": "-3,71",
+          "distance": {
+            "steps": 31,
+            "prior_score": 2.7266726866185067,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 31,
+            "objective": 31
+          },
+          "risk": {
+            "steps": 31,
+            "prior_score": 2.5330370137258686,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 31,
+            "objective": 51.26429610980693
+          }
+        },
+        {
+          "start": "-10,-78",
+          "goal": "-58,40",
+          "distance": {
+            "steps": 226,
+            "prior_score": 36.784748584748584,
+            "later_observed": 72,
+            "later_occupied": 0,
+            "later_unknown": 154,
+            "objective": 226
+          },
+          "risk": {
+            "steps": 226,
+            "prior_score": 26.223270580468686,
+            "later_observed": 84,
+            "later_occupied": 5,
+            "later_unknown": 142,
+            "objective": 435.786164643751
+          }
+        },
+        {
+          "start": "1,-66",
+          "goal": "-22,36",
+          "distance": {
+            "steps": 291,
+            "prior_score": 48.74966621785514,
+            "later_observed": 109,
+            "later_occupied": 0,
+            "later_unknown": 182,
+            "objective": 291
+          },
+          "risk": {
+            "steps": 291,
+            "prior_score": 34.34411950278821,
+            "later_observed": 125,
+            "later_occupied": 5,
+            "later_unknown": 166,
+            "objective": 565.7529560223072
+          }
+        },
+        {
+          "start": "-54,38",
+          "goal": "25,-50",
+          "distance": {
+            "steps": 283,
+            "prior_score": 43.74694496679801,
+            "later_observed": 85,
+            "later_occupied": 5,
+            "later_unknown": 198,
+            "objective": 283
+          },
+          "risk": {
+            "steps": 283,
+            "prior_score": 32.51511705099166,
+            "later_observed": 83,
+            "later_occupied": 5,
+            "later_unknown": 200,
+            "objective": 543.1209364079357
+          }
+        },
+        {
+          "start": "-2,-68",
+          "goal": "-20,19",
+          "distance": {
+            "steps": 249,
+            "prior_score": 41.19220779220783,
+            "later_observed": 74,
+            "later_occupied": 0,
+            "later_unknown": 175,
+            "objective": 249
+          },
+          "risk": {
+            "steps": 249,
+            "prior_score": 29.357729770229728,
+            "later_observed": 87,
+            "later_occupied": 5,
+            "later_unknown": 162,
+            "objective": 483.86183816183956
+          }
+        },
+        {
+          "start": "1,-66",
+          "goal": "-9,-87",
+          "distance": {
+            "steps": 31,
+            "prior_score": 4.571139971139971,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 31,
+            "objective": 31
+          },
+          "risk": {
+            "steps": 31,
+            "prior_score": 3.600793650793652,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 31,
+            "objective": 59.80634920634917
+          }
+        },
+        {
+          "start": "-68,-27",
+          "goal": "-16,20",
+          "distance": {
+            "steps": 115,
+            "prior_score": 18.44300144300144,
+            "later_observed": 56,
+            "later_occupied": 0,
+            "later_unknown": 59,
+            "objective": 115
+          },
+          "risk": {
+            "steps": 115,
+            "prior_score": 14.421582584082566,
+            "later_observed": 63,
+            "later_occupied": 3,
+            "later_unknown": 52,
+            "objective": 230.37266067266052
+          }
+        },
+        {
+          "start": "-16,35",
+          "goal": "-53,-49",
+          "distance": {
+            "steps": 177,
+            "prior_score": 26.668384638237573,
+            "later_observed": 118,
+            "later_occupied": 5,
+            "later_unknown": 59,
+            "objective": 177
+          },
+          "risk": {
+            "steps": 177,
+            "prior_score": 21.25284739770033,
+            "later_observed": 114,
+            "later_occupied": 5,
+            "later_unknown": 63,
+            "objective": 347.0227791816034
+          }
+        },
+        {
+          "start": "-20,71",
+          "goal": "64,-60",
+          "distance": null,
+          "risk": null
+        },
+        {
+          "start": "4,66",
+          "goal": "-8,45",
+          "distance": {
+            "steps": 33,
+            "prior_score": 4.402640797455039,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 33,
+            "objective": 33
+          },
+          "risk": {
+            "steps": 33,
+            "prior_score": 2.3288703470592016,
+            "later_observed": 0,
+            "later_occupied": 0,
+            "later_unknown": 33,
+            "objective": 51.63096277647359
+          }
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "mirror JSON preprocessed subset, not byte-compared with original logs",
+    "supplied x/y/theta pose provenance and calibration not independently established; mirror documents 180 degree scan field",
+    "range cap 8 m, 0.25 m grid, stride 2, empirical Beta(1,1) occupancy; chosen exploratory settings",
+    "later scan-derived labels not independent ground truth; cell and path outcomes correlated",
+    "routes generated from past pose cells, not driven; point-cell model, no footprint or physical risk guarantee",
+    "independent implementation, not integrated original C03; no physical trials"
+  ],
+  "physical_robot_trials": 0
+}

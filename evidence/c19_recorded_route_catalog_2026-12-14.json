@@ -1,0 +1,255 @@
+{
+  "contribution": "C19",
+  "scope": "Exploratory human-written instruction-to-catalog route retrieval. Reference catalog contains one different human paraphrase of each real-world R2R route; other two paraphrases are queries, rotating all three. No actual LLM, map grounding, waypoint execution, or physical robot validation. Queries repeat route groups; descriptive metrics, not independent samples. Development route 757 with four instructions excluded by three-instruction contract.",
+  "source": {
+    "mirror": "zzxslp/XL-VLN",
+    "ref": "c283ff0d0310caa4cd93a3ea31b8cf52ff1b6740",
+    "files": [
+      {
+        "path": "data/R2R_val_seen_en.json",
+        "git_blob": "a13f832bb944603e3235df92992834e1ddcae355"
+      },
+      {
+        "path": "data/R2R_val_unseen_en.json",
+        "git_blob": "bd509e93e160481614205910d1c259590ff8fbf4"
+      }
+    ],
+    "integrity": "Pinned connector content, whole-file byte hashes not independently recomputed; no raw text redistributed."
+  },
+  "dev_routes": 340,
+  "fit_routes": 339,
+  "test_routes": 783,
+  "test_scans": 11,
+  "fit_scans": 56,
+  "excluded_dev_routes": 1,
+  "invalid_dev_routes": [
+    757
+  ],
+  "metrics": {
+    "jaccard": {
+      "queries": 4698,
+      "top1": 0.08556832694763729,
+      "top5": 0.2696892294593444,
+      "mrr": 0.1892778910711991,
+      "random_top1": 0.014048531289910425
+    },
+    "tfidf": {
+      "queries": 4698,
+      "top1": 0.09493401447424436,
+      "top5": 0.2777777777777778,
+      "mrr": 0.19823041889450585,
+      "random_top1": 0.014048531289910425
+    }
+  },
+  "per_scan": [
+    {
+      "scan": "2azQ1b91cZZ",
+      "metrics": {
+        "jaccard": {
+          "queries": 600,
+          "top1": 0.11333333333333333,
+          "top5": 0.28,
+          "mrr": 0.2092541368293495,
+          "random_top1": 0.009999999999999861
+        },
+        "tfidf": {
+          "queries": 600,
+          "top1": 0.135,
+          "top5": 0.3233333333333333,
+          "mrr": 0.24150830777616292,
+          "random_top1": 0.009999999999999861
+        }
+      }
+    },
+    {
+      "scan": "8194nk5LbLH",
+      "metrics": {
+        "jaccard": {
+          "queries": 90,
+          "top1": 0.26666666666666666,
+          "top5": 0.6666666666666666,
+          "mrr": 0.45002386502386515,
+          "random_top1": 0.06666666666666665
+        },
+        "tfidf": {
+          "queries": 90,
+          "top1": 0.3333333333333333,
+          "top5": 0.5888888888888889,
+          "mrr": 0.47427994844661525,
+          "random_top1": 0.06666666666666665
+        }
+      }
+    },
+    {
+      "scan": "EU6Fwq7SyZv",
+      "metrics": {
+        "jaccard": {
+          "queries": 384,
+          "top1": 0.11197916666666667,
+          "top5": 0.3359375,
+          "mrr": 0.23331013547955207,
+          "random_top1": 0.015625
+        },
+        "tfidf": {
+          "queries": 384,
+          "top1": 0.1328125,
+          "top5": 0.3645833333333333,
+          "mrr": 0.2541410281244408,
+          "random_top1": 0.015625
+        }
+      }
+    },
+    {
+      "scan": "QUCTc6BB5sX",
+      "metrics": {
+        "jaccard": {
+          "queries": 558,
+          "top1": 0.0913978494623656,
+          "top5": 0.2616487455197133,
+          "mrr": 0.191456823602825,
+          "random_top1": 0.010752688172043003
+        },
+        "tfidf": {
+          "queries": 558,
+          "top1": 0.11469534050179211,
+          "top5": 0.3010752688172043,
+          "mrr": 0.21390748217587424,
+          "random_top1": 0.010752688172043003
+        }
+      }
+    },
+    {
+      "scan": "TbHJrupSAjP",
+      "metrics": {
+        "jaccard": {
+          "queries": 600,
+          "top1": 0.09333333333333334,
+          "top5": 0.26166666666666666,
+          "mrr": 0.18850463238372475,
+          "random_top1": 0.009999999999999861
+        },
+        "tfidf": {
+          "queries": 600,
+          "top1": 0.08333333333333333,
+          "top5": 0.24333333333333335,
+          "mrr": 0.17602592117607727,
+          "random_top1": 0.009999999999999861
+        }
+      }
+    },
+    {
+      "scan": "X7HyMhZNoso",
+      "metrics": {
+        "jaccard": {
+          "queries": 588,
+          "top1": 0.09863945578231292,
+          "top5": 0.29591836734693877,
+          "mrr": 0.20936765750837116,
+          "random_top1": 0.010204081632653128
+        },
+        "tfidf": {
+          "queries": 588,
+          "top1": 0.10204081632653061,
+          "top5": 0.30272108843537415,
+          "mrr": 0.2134845421805172,
+          "random_top1": 0.010204081632653128
+        }
+      }
+    },
+    {
+      "scan": "Z6MFQCViBuw",
+      "metrics": {
+        "jaccard": {
+          "queries": 360,
+          "top1": 0.011111111111111112,
+          "top5": 0.1638888888888889,
+          "mrr": 0.09930823798752753,
+          "random_top1": 0.01666666666666662
+        },
+        "tfidf": {
+          "queries": 360,
+          "top1": 0.011111111111111112,
+          "top5": 0.1527777777777778,
+          "mrr": 0.09655568329569009,
+          "random_top1": 0.01666666666666662
+        }
+      }
+    },
+    {
+      "scan": "oLBMNvg9in8",
+      "metrics": {
+        "jaccard": {
+          "queries": 600,
+          "top1": 0.075,
+          "top5": 0.22666666666666666,
+          "mrr": 0.16495468910046157,
+          "random_top1": 0.009999999999999861
+        },
+        "tfidf": {
+          "queries": 600,
+          "top1": 0.06333333333333334,
+          "top5": 0.23,
+          "mrr": 0.16202686590969384,
+          "random_top1": 0.009999999999999861
+        }
+      }
+    },
+    {
+      "scan": "pLe4wQe7qrG",
+      "metrics": {
+        "jaccard": {
+          "queries": 36,
+          "top1": 0.19444444444444445,
+          "top5": 0.8055555555555556,
+          "mrr": 0.46111111111111114,
+          "random_top1": 0.1666666666666667
+        },
+        "tfidf": {
+          "queries": 36,
+          "top1": 0.2222222222222222,
+          "top5": 0.8888888888888888,
+          "mrr": 0.44675925925925924,
+          "random_top1": 0.1666666666666667
+        }
+      }
+    },
+    {
+      "scan": "x8F5xyUWy9e",
+      "metrics": {
+        "jaccard": {
+          "queries": 282,
+          "top1": 0.0851063829787234,
+          "top5": 0.32269503546099293,
+          "mrr": 0.2131724610253048,
+          "random_top1": 0.021276595744680785
+        },
+        "tfidf": {
+          "queries": 282,
+          "top1": 0.08156028368794327,
+          "top5": 0.3120567375886525,
+          "mrr": 0.21005523165451048,
+          "random_top1": 0.021276595744680785
+        }
+      }
+    },
+    {
+      "scan": "zsNo4HB9uLZ",
+      "metrics": {
+        "jaccard": {
+          "queries": 600,
+          "top1": 0.03666666666666667,
+          "top5": 0.19666666666666666,
+          "mrr": 0.13183254586356336,
+          "random_top1": 0.009999999999999861
+        },
+        "tfidf": {
+          "queries": 600,
+          "top1": 0.06166666666666667,
+          "top5": 0.18833333333333332,
+          "mrr": 0.14717710064436104,
+          "random_top1": 0.009999999999999861
+        }
+      }
+    }
+  ]
+}

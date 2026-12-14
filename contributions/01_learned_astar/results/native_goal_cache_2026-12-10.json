@@ -1,0 +1,86 @@
+{
+  "method": "Native PyTorch CPU benchmark, 96 original held-out queries, five rotated repetitions per four-start goal group. Reconstructed grids from pinned source via JS, transferred losslessly to isolated Python runtime and checked original SHA-256; local Grid and HeuristicNet transcribed from fetched repository source because runtime cannot reach GitHub. All 96 canonical row keys, oracle values and expansion counts match prior CSV via FNV-1a 64-bit checksum; SHA-256 of local canonical rows recorded. No raw-data redistribution or new physical trials. Timing is descriptive, not a population or hardware deployment claim.",
+  "torch": "2.10.0+cpu",
+  "python": "3.13.5",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "threads": 1,
+  "repeats": 5,
+  "source_grid_sha256": [
+    "6e525e5ea603d262d292aaf95e57e9f66798c3979cb877d2069cbb1416c282ff",
+    "d19180bff47c45353c2d8eefd13c3cbdbf9ca7bafd9ac0a31ac7680e0fb9d813"
+  ],
+  "canonical_rows_fnv64": "e4d2108a7f7c8efc",
+  "canonical_rows_sha256": "f0db2c17609d40bc3ca32efadab8d906403e14a2b01aba55ec3ccc380b45bc56",
+  "full_local_report_sha256": "0e2a2a2e24cd09d11a434128eb3f3fc6fb4b1dbc53d04453da50529b2dfd224f",
+  "folds": [
+    {
+      "train": "Intel Research Lab",
+      "test": "MIT CSAIL",
+      "queries": 48,
+      "optimal": 48,
+      "expansions": {
+        "manhattan": 189468,
+        "tie": 187815
+      },
+      "summary": {
+        "manhattan": [
+          4.370508375000001,
+          3.103956625,
+          12.046044775
+        ],
+        "uncached_tie": [
+          11.638866787500001,
+          11.323054625000001,
+          20.76350525
+        ],
+        "cached_tie": [
+          6.890658275000001,
+          5.938326,
+          16.416973125
+        ],
+        "warm_tie": [
+          5.339334879166667,
+          3.862424,
+          15.0306114
+        ]
+      }
+    },
+    {
+      "train": "MIT CSAIL",
+      "test": "Intel Research Lab",
+      "queries": 48,
+      "optimal": 48,
+      "expansions": {
+        "manhattan": 8931,
+        "tie": 5649
+      },
+      "summary": {
+        "manhattan": [
+          0.24287764583333335,
+          0.146247375,
+          1.0996713875
+        ],
+        "uncached_tie": [
+          5.1944789875,
+          5.210419,
+          5.607361249999999
+        ],
+        "cached_tie": [
+          1.4180343958333337,
+          1.3712870000000001,
+          1.738209375
+        ],
+        "warm_tie": [
+          0.19716780833333336,
+          0.134044375,
+          0.5667255625000001
+        ]
+      }
+    }
+  ],
+  "summary_columns": [
+    "mean_ms_per_query",
+    "median_group_average_ms",
+    "p95_group_average_ms"
+  ]
+}

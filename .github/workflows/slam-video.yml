@@ -1,0 +1,53 @@
+name: ROS 2 live SLAM RViz and Gazebo video
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/slam-video.yml'
+      - 'scripts/slam_video/**'
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      ROS_DOMAIN_ID: '76'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      QT_QPA_PLATFORM: xcb
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install proven ROS 2 simulation stack and screen recorder
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-rosdep xvfb xauth openbox wmctrl ffmpeg libgl1-mesa-dri libglx-mesa0
+          rosdep init 2>/dev/null || true
+          rosdep update
+          rosdep install --from-paths ros2_ws/src/dynnav_bringup ros2_ws/src/dynnav_nav2_cpp --ignore-src --rosdistro jazzy -r -y
+          source /opt/ros/jazzy/setup.bash
+          colcon build --base-paths ros2_ws/src/dynnav_bringup ros2_ws/src/dynnav_nav2_cpp --packages-select dynnav_bringup dynnav_nav2_cpp
+      - name: Record actual simulator windows and retain measured navigation outcome
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          git config --global --add safe.directory "$PWD"
+          out="$PWD/results/slam_video"
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/source_revision.txt"
+          gz sim --versions > "$out/gazebo_versions.txt"
+          xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX' bash scripts/slam_video/record.sh "$out"
+      - name: Retain recording and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: slam-rviz-gazebo-video
+          path: results/slam_video/
+          if-no-files-found: error
+          retention-days: 30

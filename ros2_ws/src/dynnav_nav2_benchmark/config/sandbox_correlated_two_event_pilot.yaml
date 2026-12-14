@@ -1,0 +1,50 @@
+# Exploratory engineering pilot, frozen before the new runner is executed.
+# Not a held-out efficacy benchmark. Both blocker centers are from existing
+# single-event configurations; the two-event geometry has not been validated.
+schema_version: 1
+seed: 20261209
+world_name: default
+robot_entity: turtlebot3_waffle
+frame_id: map
+observation_frame: base_link
+start: {x: -2.0, y: -0.5, yaw: 0.0}
+goal: {x: 1.75, y: 1.0, yaw: 0.0}
+safe_region: {center: {x: -2.0, y: -0.5, yaw: 0.0}, radius_m: 0.12}
+blocker_size: {x: 0.35, y: 1.20, z: 1.0}
+minimum_injection_clearance_m: 0.9
+observation_margin_m: 0.1
+minimum_lethal_cell_increase: 3
+observation_settle_s: 2.0
+reset_pose_tolerance_m: 0.4
+observation_poll_period_s: 0.01
+execution_timeout_s: 75.0
+wall_timeout_s: 150.0
+recovery_budget_m: 5.0
+recoverability_weight: 8.0
+events:
+  - id: return_anchor
+    entity: dynnav_joint_anchor
+    source: {x: -1.825, y: -0.525}
+    target: {x: -1.775, y: -0.525}
+    closure: {x: -2.0, y: -0.5, z: 0.5, yaw: 0.0}
+    parking: {x: 100.0, y: 100.0, z: 0.5, yaw: 0.0}
+    marginal: 0.5
+  - id: return_gate
+    entity: dynnav_joint_gate
+    source: {x: -1.275908864792708, y: -0.5020487716358613}
+    target: {x: -1.2125743198484678, y: -0.507765630658632}
+    closure: {x: -0.95, y: -0.425, z: 0.5, yaw: 0.0}
+    parking: {x: 102.0, y: 100.0, z: 0.5, yaw: 0.0}
+    marginal: 0.5
+joint_outcomes:
+  - {closed: [], probability: 0.5}
+  - {closed: [return_anchor, return_gate], probability: 0.5}
+planners: [DynNavShortest, DynNavIndependent, DynNavCorrelated]
+repetitions: 1
+protocol_notes:
+  - Each repetition samples one complete common-cause realization shared by all planners.
+  - Only observed adjacent directed transitions activate events; no planned path or interpolated gap activates an event.
+  - All nonadjacent observation gaps invalidate the trial; repeated or stale TF stamps are ignored.
+  - Injection acknowledgement and costmap-observed closure are separate; missing required closure observation invalidates a trial.
+  - No efficacy claim from one paired pilot or unvalidated geometry. Retain all invalid trials.
+  - Future closure events use fixed joint law; no posterior learning or actual return drive.

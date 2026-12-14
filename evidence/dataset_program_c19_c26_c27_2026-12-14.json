@@ -1,0 +1,427 @@
+{
+  "schema": 1,
+  "source_revision": "cf2692c9c29716fe2b2269c34a413d9b1e8350a7",
+  "physical_robot_trials": 0,
+  "sources": [
+    {
+      "group": "r2r",
+      "repository": "zzxslp/XL-VLN",
+      "revision": "c283ff0d0310caa4cd93a3ea31b8cf52ff1b6740",
+      "path": "data/R2R_val_seen_en.json",
+      "git_blob": "a13f832bb944603e3235df92992834e1ddcae355",
+      "bytes": 292756
+    },
+    {
+      "group": "r2r",
+      "repository": "zzxslp/XL-VLN",
+      "revision": "c283ff0d0310caa4cd93a3ea31b8cf52ff1b6740",
+      "path": "data/R2R_val_unseen_en.json",
+      "git_blob": "bd509e93e160481614205910d1c259590ff8fbf4",
+      "bytes": 665674
+    },
+    {
+      "group": "mrclam",
+      "repository": "1988kramer/UTIAS-practice",
+      "revision": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+      "path": "MRCLAM_Dataset1/Robot1_Groundtruth.dat",
+      "git_blob": "637aaf3a208a87d7825ed56aa8ee67bd058e52ab",
+      "bytes": 4582218
+    },
+    {
+      "group": "mrclam",
+      "repository": "1988kramer/UTIAS-practice",
+      "revision": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+      "path": "MRCLAM_Dataset1/Robot2_Groundtruth.dat",
+      "git_blob": "9df50a46074d8dc541148fa4e40c8e4385a56bff",
+      "bytes": 4877839
+    },
+    {
+      "group": "mrclam",
+      "repository": "1988kramer/UTIAS-practice",
+      "revision": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+      "path": "MRCLAM_Dataset1/Robot3_Groundtruth.dat",
+      "git_blob": "f4ac198ed36495f26f5902ced5731d104eba4317",
+      "bytes": 5000487
+    },
+    {
+      "group": "mrclam",
+      "repository": "1988kramer/UTIAS-practice",
+      "revision": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+      "path": "MRCLAM_Dataset1/Robot4_Groundtruth.dat",
+      "git_blob": "20777318eae36b45b5dce5fb9c2bc0c0878b47c8",
+      "bytes": 5126974
+    },
+    {
+      "group": "mrclam",
+      "repository": "1988kramer/UTIAS-practice",
+      "revision": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+      "path": "MRCLAM_Dataset1/Robot5_Groundtruth.dat",
+      "git_blob": "105db567b2a40a6dfaadca537e02cf42915edee0",
+      "bytes": 4801688
+    }
+  ],
+  "results": {
+    "C19": {
+      "scope": "Actual human-authored R2R paraphrase retrieval within each unseen building. Catalog includes two alternate human instructions for each candidate route, query is first instruction. Not LLM generation, grounding, executable waypoint prediction or navigation.",
+      "development_documents": 1017,
+      "development_buildings": 56,
+      "test_buildings": 11,
+      "random_expected_recall_at_1": 0.0140485312899106,
+      "metrics": {
+        "raw_term_frequency": {
+          "queries": 783,
+          "recall_at_1": 0.09578544061302682,
+          "recall_at_5": 0.2796934865900383,
+          "mrr": 0.19661186732089783
+        },
+        "development_fitted_tfidf": {
+          "queries": 783,
+          "recall_at_1": 0.12643678160919541,
+          "recall_at_5": 0.3563218390804598,
+          "mrr": 0.24728758005137508
+        }
+      },
+      "per_building": [
+        {
+          "scan": "8194nk5LbLH",
+          "method": "raw_term_frequency",
+          "queries": 15,
+          "candidates": 15,
+          "top1": 5,
+          "top5": 11,
+          "reciprocal_rank": 7.709523809523809
+        },
+        {
+          "scan": "8194nk5LbLH",
+          "method": "development_fitted_tfidf",
+          "queries": 15,
+          "candidates": 15,
+          "top1": 8,
+          "top5": 12,
+          "reciprocal_rank": 9.66111111111111
+        },
+        {
+          "scan": "EU6Fwq7SyZv",
+          "method": "raw_term_frequency",
+          "queries": 64,
+          "candidates": 64,
+          "top1": 9,
+          "top5": 22,
+          "reciprocal_rank": 16.215101537591142
+        },
+        {
+          "scan": "EU6Fwq7SyZv",
+          "method": "development_fitted_tfidf",
+          "queries": 64,
+          "candidates": 64,
+          "top1": 15,
+          "top5": 31,
+          "reciprocal_rank": 22.583502964690744
+        },
+        {
+          "scan": "QUCTc6BB5sX",
+          "method": "raw_term_frequency",
+          "queries": 93,
+          "candidates": 93,
+          "top1": 6,
+          "top5": 17,
+          "reciprocal_rank": 13.499884101607073
+        },
+        {
+          "scan": "QUCTc6BB5sX",
+          "method": "development_fitted_tfidf",
+          "queries": 93,
+          "candidates": 93,
+          "top1": 14,
+          "top5": 39,
+          "reciprocal_rank": 26.31233992781684
+        },
+        {
+          "scan": "TbHJrupSAjP",
+          "method": "raw_term_frequency",
+          "queries": 100,
+          "candidates": 100,
+          "top1": 7,
+          "top5": 25,
+          "reciprocal_rank": 16.86463925693919
+        },
+        {
+          "scan": "TbHJrupSAjP",
+          "method": "development_fitted_tfidf",
+          "queries": 100,
+          "candidates": 100,
+          "top1": 10,
+          "top5": 32,
+          "reciprocal_rank": 21.23355673365222
+        },
+        {
+          "scan": "X7HyMhZNoso",
+          "method": "raw_term_frequency",
+          "queries": 98,
+          "candidates": 98,
+          "top1": 11,
+          "top5": 31,
+          "reciprocal_rank": 21.385253448879904
+        },
+        {
+          "scan": "X7HyMhZNoso",
+          "method": "development_fitted_tfidf",
+          "queries": 98,
+          "candidates": 98,
+          "top1": 7,
+          "top5": 33,
+          "reciprocal_rank": 21.59832777211154
+        },
+        {
+          "scan": "2azQ1b91cZZ",
+          "method": "raw_term_frequency",
+          "queries": 100,
+          "candidates": 100,
+          "top1": 12,
+          "top5": 31,
+          "reciprocal_rank": 22.535039183569967
+        },
+        {
+          "scan": "2azQ1b91cZZ",
+          "method": "development_fitted_tfidf",
+          "queries": 100,
+          "candidates": 100,
+          "top1": 17,
+          "top5": 45,
+          "reciprocal_rank": 30.680867569459313
+        },
+        {
+          "scan": "zsNo4HB9uLZ",
+          "method": "raw_term_frequency",
+          "queries": 100,
+          "candidates": 100,
+          "top1": 6,
+          "top5": 21,
+          "reciprocal_rank": 14.318762327995337
+        },
+        {
+          "scan": "zsNo4HB9uLZ",
+          "method": "development_fitted_tfidf",
+          "queries": 100,
+          "candidates": 100,
+          "top1": 9,
+          "top5": 22,
+          "reciprocal_rank": 18.17675926847609
+        },
+        {
+          "scan": "oLBMNvg9in8",
+          "method": "raw_term_frequency",
+          "queries": 100,
+          "candidates": 100,
+          "top1": 12,
+          "top5": 30,
+          "reciprocal_rank": 21.32759631521467
+        },
+        {
+          "scan": "oLBMNvg9in8",
+          "method": "development_fitted_tfidf",
+          "queries": 100,
+          "candidates": 100,
+          "top1": 12,
+          "top5": 36,
+          "reciprocal_rank": 23.829040347698086
+        },
+        {
+          "scan": "Z6MFQCViBuw",
+          "method": "raw_term_frequency",
+          "queries": 60,
+          "candidates": 60,
+          "top1": 2,
+          "top5": 9,
+          "reciprocal_rank": 7.009362095978198
+        },
+        {
+          "scan": "Z6MFQCViBuw",
+          "method": "development_fitted_tfidf",
+          "queries": 60,
+          "candidates": 60,
+          "top1": 1,
+          "top5": 9,
+          "reciprocal_rank": 6.230408361331341
+        },
+        {
+          "scan": "x8F5xyUWy9e",
+          "method": "raw_term_frequency",
+          "queries": 47,
+          "candidates": 47,
+          "top1": 4,
+          "top5": 17,
+          "reciprocal_rank": 10.748596701630376
+        },
+        {
+          "scan": "x8F5xyUWy9e",
+          "method": "development_fitted_tfidf",
+          "queries": 47,
+          "candidates": 47,
+          "top1": 6,
+          "top5": 15,
+          "reciprocal_rank": 11.23692779054608
+        },
+        {
+          "scan": "pLe4wQe7qrG",
+          "method": "raw_term_frequency",
+          "queries": 6,
+          "candidates": 6,
+          "top1": 1,
+          "top5": 5,
+          "reciprocal_rank": 2.3333333333333335
+        },
+        {
+          "scan": "pLe4wQe7qrG",
+          "method": "development_fitted_tfidf",
+          "queries": 6,
+          "candidates": 6,
+          "top1": 0,
+          "top5": 5,
+          "reciprocal_rank": 2.083333333333333
+        }
+      ]
+    },
+    "C26": {
+      "scope": "Independent median/MAD aggregation diagnostic using five actual robot one-second displacements. Forecast next-second group mean speed; heterogeneous speeds are not Byzantine labels. Not original BFT deployment or network consensus.",
+      "raw_pose_rows": [
+        81877,
+        86988,
+        89106,
+        91537,
+        85606
+      ],
+      "time_range_s": [
+        1248272264,
+        1248273763
+      ],
+      "train_snapshots": 748,
+      "test_snapshots": 742,
+      "test_removed_votes": 796,
+      "metrics": {
+        "mean": {
+          "mae_m_s": 0.0032840305854278423,
+          "rmse_m_s": 0.004508704547078352
+        },
+        "median": {
+          "mae_m_s": 0.011095271752573412,
+          "rmse_m_s": 0.013945805587958873
+        },
+        "mad_filtered_median": {
+          "mae_m_s": 0.0124133193410914,
+          "rmse_m_s": 0.015357796103701466
+        },
+        "train_mean": {
+          "mae_m_s": 0.012376628895811433,
+          "rmse_m_s": 0.015625631189721035
+        }
+      }
+    },
+    "C27": {
+      "scope": "Predict an actually observed revisit to the position 10 s earlier within next 10 s and 0.30 m. No revisit is not proof of infeasibility. One MR.CLAM session; disjoint robot identities, not independent site. Not a proof of recoverability or action-triggered closure experiment.",
+      "sample_stride_s": 20,
+      "interpolation_max_gap_s": 0.25,
+      "train_robots": [
+        1,
+        2,
+        3
+      ],
+      "test_robots": [
+        4,
+        5
+      ],
+      "train_cases": 193,
+      "train_positives": 1,
+      "test_cases": 109,
+      "test_positives": 0,
+      "models": {
+        "prevalence": {
+          "test": {
+            "n": 109,
+            "positives": 0,
+            "brier": 0.00002684635829149771,
+            "accuracy": 1
+          },
+          "train_probability": 0.0051813471502590676
+        },
+        "distance_only": {
+          "test": {
+            "n": 109,
+            "positives": 0,
+            "brier": 0.00018822575949323562,
+            "accuracy": 1
+          },
+          "weights": [
+            -4.353548264654305,
+            -0.3541226979009511
+          ],
+          "feature_mean": [
+            0.5598466721827078
+          ],
+          "feature_sd": [
+            0.11427839759508612
+          ],
+          "per_robot": [
+            {
+              "robot": 4,
+              "n": 55,
+              "positives": 0,
+              "brier": 0.00020520905834719042,
+              "accuracy": 1
+            },
+            {
+              "robot": 5,
+              "n": 54,
+              "positives": 0,
+              "brier": 0.00017092795510494825,
+              "accuracy": 1
+            }
+          ]
+        },
+        "motion_features": {
+          "test": {
+            "n": 109,
+            "positives": 0,
+            "brier": 0.00019191563223857827,
+            "accuracy": 1
+          },
+          "weights": [
+            -4.385516379347762,
+            -0.22602539449159167,
+            -0.04987284681003416,
+            0.14220751280605048,
+            -0.3572341672222837
+          ],
+          "feature_mean": [
+            0.5598466721827078,
+            0.5830247980469987,
+            0.05765469623660782,
+            0.05230324485640448
+          ],
+          "feature_sd": [
+            0.11427839759508612,
+            0.10208922434638305,
+            0.015418539186654878,
+            0.018981661947388415
+          ],
+          "per_robot": [
+            {
+              "robot": 4,
+              "n": 55,
+              "positives": 0,
+              "brier": 0.00020203269406436,
+              "accuracy": 1
+            },
+            {
+              "robot": 5,
+              "n": 54,
+              "positives": 0,
+              "brier": 0.0001816112174160228,
+              "accuracy": 1
+            }
+          ]
+        }
+      }
+    }
+  }
+}

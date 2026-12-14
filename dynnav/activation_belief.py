@@ -169,19 +169,55 @@ class ActivationBelief:
         detection_sensitivity: float,
         detection_specificity: float,
     ) -> ActivationBelief:
-        """Compatibility wrapper for the provisional noisy-crossing model.
+        """Apply one noisy executed-edge observation with an exact Bayes update.
 
-        New V4 work should use update_after_trigger_execution, where geometric
-        trigger execution is known and arming_probability captures uncertainty
-        in the latent environmental response.
+        The commanded trigger transition is physically crossed with probability
+        ``execution_probability``. Crossing activates the hazard. The detector
+        reports crossing with the declared sensitivity and specificity. The
+        returned distribution is over the post-transition active sets.
         """
-        return self.update_after_trigger_execution(
-            hazard_index,
-            arming_probability=execution_probability,
-            observed_armed=observed_crossing,
-            detection_sensitivity=detection_sensitivity,
-            detection_specificity=detection_specificity,
+
+        if hazard_index < 0:
+            raise ValueError("hazard_index must be non-negative")
+        highest_active_index = max(
+            (index for active in self.probability_by_active_set for index in active),
+            default=-1,
         )
+        self.validate(max(hazard_index, highest_active_index) + 1)
+        for name, value in (
+            ("execution_probability", execution_probability),
+            ("detection_sensitivity", detection_sensitivity),
+            ("detection_specificity", detection_specificity),
+        ):
+            if not isfinite(value) or not 0.0 <= value <= 1.0:
+                raise ValueError(f"{name} must be in [0, 1]")
+
+        unnormalized: dict[frozenset[int], float] = {}
+        for active, prior in self.probability_by_active_set.items():
+            for crossed, crossing_probability in (
+                (False, 1.0 - execution_probability),
+                (True, execution_probability),
+            ):
+                if crossing_probability == 0.0:
+                    continue
+                next_active = active | {hazard_index} if crossed else active
+                observation_probability = (
+                    detection_sensitivity if observed_crossing else 1.0 - detection_sensitivity
+                ) if crossed else (
+                    1.0 - detection_specificity if observed_crossing else detection_specificity
+                )
+                joint = prior * crossing_probability * observation_probability
+                if joint > 0.0:
+                    unnormalized[next_active] = unnormalized.get(next_active, 0.0) + joint
+
+        evidence_probability = sum(unnormalized.values())
+        if evidence_probability == 0.0:
+            raise ValueError("observation has zero probability under the supplied model")
+        posterior = {
+            active: probability / evidence_probability
+            for active, probability in unnormalized.items()
+        }
+        return ActivationBelief(posterior)
 
     def probability_armed(self, hazard_index: int) -> float:
         """Return the marginal posterior probability that one hazard is armed."""
@@ -217,6 +253,7 @@ def expected_safe_return_probability(
     armed-hazard sets. It is exact only under that closure model.
     """
     hazard_model.validate(grid)
+    hazard_model.require_independent_hazards("activation-belief return evaluator")
     activation_belief.validate(len(hazard_model.closures))
     total = 0.0
     for active, state_probability in activation_belief.probability_by_active_set.items():

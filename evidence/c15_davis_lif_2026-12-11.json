@@ -1,0 +1,283 @@
+{
+  "classification": "actual recorded event-driven LIF feature/readout experiment; not original trained C15 SNN or physical latency validation",
+  "protocol_commit": "bd6449662afbb9554650589ef104ed443c660312",
+  "source": {
+    "repository": "tub-rip/events_viz",
+    "ref": "dfc6fd27688c70f11e98b349111e35a5aad9a718",
+    "path": "slider_depth/events_chunk.txt",
+    "sha": "432a6d7972f8f6372e9e2ace965173753d804fd5",
+    "bytes": 1053808
+  },
+  "prior_archive_blob": "15613d388a3f734ad82eb62e73d96dea4547b5fc",
+  "prior_exact_match": true,
+  "events": 50000,
+  "start": 0.003811,
+  "duration": 0.170345,
+  "results": [
+    {
+      "window_ms": 1,
+      "complete_windows": 170,
+      "train_windows": 85,
+      "test_windows": 85,
+      "test_cell_windows": 36720,
+      "discarded_events": 78,
+      "spike_counts_by_polarity": [
+        7007,
+        4530
+      ],
+      "train_spikes": [
+        3191,
+        1915
+      ],
+      "test_spikes": [
+        3816,
+        2615
+      ],
+      "metrics": {
+        "spatial_prior": {
+          "brier": 0.17430658277900798,
+          "f1": 0.5921768263499108,
+          "precision": 0.6404705882352941,
+          "recall": 0.5506554458650267,
+          "sq": 6400.537719645174,
+          "tp": 6805,
+          "tn": 20542,
+          "fp": 3820,
+          "fn": 5553
+        },
+        "persistence": {
+          "brier": 0.22260348583877995,
+          "f1": 0.6690152251376741,
+          "precision": 0.6695574647430702,
+          "recall": 0.6684738630846415,
+          "sq": 8174,
+          "tp": 8261,
+          "tn": 20285,
+          "fp": 4077,
+          "fn": 4097
+        },
+        "markov": {
+          "brier": 0.1599728226846908,
+          "f1": 0.6386742158118776,
+          "precision": 0.6526733676830814,
+          "recall": 0.6252629875384367,
+          "sq": 5874.202048981846,
+          "tp": 7727,
+          "tn": 20250,
+          "fp": 4112,
+          "fn": 4631
+        },
+        "lif_readout": {
+          "brier": 0.1665615738139094,
+          "f1": 0.6271483397296846,
+          "precision": 0.6472360943688652,
+          "recall": 0.6082699465932999,
+          "sq": 6116.140990446753,
+          "tp": 7517,
+          "tn": 20265,
+          "fp": 4097,
+          "fn": 4841
+        }
+      }
+    },
+    {
+      "window_ms": 2,
+      "complete_windows": 85,
+      "train_windows": 42,
+      "test_windows": 43,
+      "test_cell_windows": 18576,
+      "discarded_events": 78,
+      "spike_counts_by_polarity": [
+        7007,
+        4530
+      ],
+      "train_spikes": [
+        3153,
+        1882
+      ],
+      "test_spikes": [
+        3854,
+        2648
+      ],
+      "metrics": {
+        "spatial_prior": {
+          "brier": 0.17222485825486047,
+          "f1": 0.7232620320855615,
+          "precision": 0.7322505229481974,
+          "recall": 0.7144915355985112,
+          "sq": 3199.248966942288,
+          "tp": 5951,
+          "tn": 8071,
+          "fp": 2176,
+          "fn": 2378
+        },
+        "persistence": {
+          "brier": 0.1826550387596899,
+          "f1": 0.7960324616771867,
+          "precision": 0.7971346014928967,
+          "recall": 0.7949333653499819,
+          "sq": 3393,
+          "tp": 6621,
+          "tn": 8562,
+          "fp": 1685,
+          "fn": 1708
+        },
+        "markov": {
+          "brier": 0.14782296828383487,
+          "f1": 0.7518877460015458,
+          "precision": 0.7447585394581862,
+          "recall": 0.7591547604754473,
+          "sq": 2745.9594588405166,
+          "tp": 6323,
+          "tn": 8080,
+          "fp": 2167,
+          "fn": 2006
+        },
+        "lif_readout": {
+          "brier": 0.16021047738705463,
+          "f1": 0.7456763800047382,
+          "precision": 0.7358270017533606,
+          "recall": 0.7557930123664306,
+          "sq": 2976.0698279419266,
+          "tp": 6295,
+          "tn": 7987,
+          "fp": 2260,
+          "fn": 2034
+        }
+      }
+    },
+    {
+      "window_ms": 5,
+      "complete_windows": 34,
+      "train_windows": 17,
+      "test_windows": 17,
+      "test_cell_windows": 7344,
+      "discarded_events": 78,
+      "spike_counts_by_polarity": [
+        7007,
+        4530
+      ],
+      "train_spikes": [
+        3191,
+        1915
+      ],
+      "test_spikes": [
+        3816,
+        2615
+      ],
+      "metrics": {
+        "spatial_prior": {
+          "brier": 0.1466092130912131,
+          "f1": 0.813715710723192,
+          "precision": 0.8455558434827676,
+          "recall": 0.7841864936313386,
+          "sq": 1076.698060941869,
+          "tp": 3263,
+          "tn": 2587,
+          "fp": 596,
+          "fn": 898
+        },
+        "persistence": {
+          "brier": 0.1309912854030501,
+          "f1": 0.8842079922965816,
+          "precision": 0.8857005063901615,
+          "recall": 0.8827204998798366,
+          "sq": 962,
+          "tp": 3673,
+          "tn": 2709,
+          "fp": 474,
+          "fn": 488
+        },
+        "markov": {
+          "brier": 0.11252898062332749,
+          "f1": 0.8611339359079704,
+          "precision": 0.8416704910509408,
+          "recall": 0.8815188656572939,
+          "sq": 826.412833697717,
+          "tp": 3668,
+          "tn": 2493,
+          "fp": 690,
+          "fn": 493
+        },
+        "lif_readout": {
+          "brier": 0.13135471720632738,
+          "f1": 0.8476805356288857,
+          "precision": 0.8434451582203188,
+          "recall": 0.8519586637827445,
+          "sq": 964.6690431632684,
+          "tp": 3545,
+          "tn": 2525,
+          "fp": 658,
+          "fn": 616
+        }
+      }
+    },
+    {
+      "window_ms": 10,
+      "complete_windows": 17,
+      "train_windows": 8,
+      "test_windows": 9,
+      "test_cell_windows": 3888,
+      "discarded_events": 78,
+      "spike_counts_by_polarity": [
+        7007,
+        4530
+      ],
+      "train_spikes": [
+        2970,
+        1795
+      ],
+      "test_spikes": [
+        4037,
+        2735
+      ],
+      "metrics": {
+        "spatial_prior": {
+          "brier": 0.12577417695473023,
+          "f1": 0.8759850684363335,
+          "precision": 0.8922686945500634,
+          "recall": 0.8602851323828921,
+          "sq": 489.0099999999911,
+          "tp": 2112,
+          "tn": 1178,
+          "fp": 255,
+          "fn": 343
+        },
+        "persistence": {
+          "brier": 0.12705761316872427,
+          "f1": 0.9000809061488673,
+          "precision": 0.8939333065488148,
+          "recall": 0.9063136456211812,
+          "sq": 494,
+          "tp": 2225,
+          "tn": 1169,
+          "fp": 264,
+          "fn": 230
+        },
+        "markov": {
+          "brier": 0.10261077653512568,
+          "f1": 0.8925487045591485,
+          "precision": 0.8803486529318542,
+          "recall": 0.9050916496945011,
+          "sq": 398.95069916856863,
+          "tp": 2222,
+          "tn": 1131,
+          "fp": 302,
+          "fn": 233
+        },
+        "lif_readout": {
+          "brier": 0.1190239825306373,
+          "f1": 0.8841376501730809,
+          "precision": 0.883957654723127,
+          "recall": 0.8843177189409369,
+          "sq": 462.7652440791178,
+          "tp": 2171,
+          "tn": 1148,
+          "fp": 285,
+          "fn": 284
+        }
+      }
+    }
+  ],
+  "physical_trials": 0
+}

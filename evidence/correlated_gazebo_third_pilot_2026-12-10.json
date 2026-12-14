@@ -1,0 +1,1245 @@
+{
+  "rows": 3,
+  "valid": 1,
+  "invalid": 2,
+  "source_commit": "5d64d5a251c596e9636e762d0cee2842a7ec6de7",
+  "source": "Actual runner log rows",
+  "run_id": 48421931547,
+  "job_id": 148725567061,
+  "pr_head": "a88313dc902c7b8c5c25451d03b2724d192a3f0c",
+  "artifact_upload": "failed: storage quota; complete bounded log archive emitted and runner roundtrip verified",
+  "archive": {
+    "bytes": 22113,
+    "chunks": 4,
+    "files": 5,
+    "label": "correlated-gazebo-pilot",
+    "sha256": "18d286906d7a10daf95cec573f3a7f31dd0737271a09c472e23dc0eabd47395a"
+  },
+  "physical_robot_trials": 0,
+  "interpretation": "One valid correlated trial with one activated, applied and costmap-confirmed blocker, navigation error code 103 and no successful navigation. Shortest and independent invalid due to diagonal sampling gaps. Exploratory diagnostic only; no comparative efficacy or physical return claim.",
+  "trials": [
+    {
+      "accepted_samples": 29,
+      "activated": [],
+      "applied": [],
+      "baseline_lethal_counts": {
+        "return_anchor": 53,
+        "return_gate": 219
+      },
+      "costmap_confirmed": [],
+      "final_lethal_counts": {
+        "return_anchor": 53,
+        "return_gate": 214
+      },
+      "injection": {},
+      "invalid_reason": "sampling_gap",
+      "latent_draw": 0.578961485767029,
+      "latent_events": [
+        "return_anchor",
+        "return_gate"
+      ],
+      "navigation_error_code": 0,
+      "navigation_error_message": "",
+      "navigation_success": false,
+      "observed_transition_trace": [
+        {
+          "cell": [
+            159,
+            190
+          ],
+          "kind": "initial",
+          "stamp_ns": 21924000000
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            160,
+            190
+          ],
+          "stamp_ns": 22356000000,
+          "transition": "159:190>160:190"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            161,
+            190
+          ],
+          "stamp_ns": 22716000000,
+          "transition": "160:190>161:190"
+        },
+        {
+          "cell": [
+            162,
+            189
+          ],
+          "failures": [
+            "sampling_gap"
+          ],
+          "kind": "invalid",
+          "stamp_ns": 22932000000
+        }
+      ],
+      "planner": "DynNavShortest",
+      "recovery_assessment": {
+        "expanded_cells": 3,
+        "path_length_m": 0.05000000074505806,
+        "reachable": true,
+        "reason": "reachable_within_budget",
+        "safe_cell_count": 16,
+        "within_budget": true
+      },
+      "repetition": 0,
+      "runtime_audit": {
+        "accepted_transitions": [
+          "159:190>160:190",
+          "160:190>161:190"
+        ],
+        "active_cells": [],
+        "active_mask": 0,
+        "applied": [],
+        "commanded": [],
+        "failures": [
+          "sampling_gap"
+        ],
+        "latent_cells": [
+          [
+            160,
+            190
+          ],
+          [
+            181,
+            191
+          ]
+        ],
+        "latent_uniform": 0.578961485767029,
+        "missing_blockers": [],
+        "observed_blockers": [],
+        "required_blockers": [],
+        "sampling_gaps": [
+          [
+            [
+              161,
+              190
+            ],
+            [
+              162,
+              189
+            ]
+          ]
+        ],
+        "unobserved_blockers": [],
+        "valid_trial": false
+      },
+      "sampling_gaps": [
+        [
+          [
+            161,
+            190
+          ],
+          [
+            162,
+            189
+          ]
+        ]
+      ],
+      "stale_samples": 404,
+      "tf_lookup_failures": 0,
+      "valid_trial": false,
+      "wall_duration_s": 3.1201994879999972
+    },
+    {
+      "accepted_samples": 480,
+      "activated": [
+        "return_anchor"
+      ],
+      "applied": [
+        "return_anchor"
+      ],
+      "baseline_lethal_counts": {
+        "return_anchor": 53,
+        "return_gate": 218
+      },
+      "costmap_confirmed": [
+        "return_anchor"
+      ],
+      "final_lethal_counts": {
+        "return_anchor": 139,
+        "return_gate": 213
+      },
+      "injection": {
+        "return_anchor": {
+          "clearance_m": 0.912486365917968,
+          "stamp_ns": 39276000000
+        }
+      },
+      "invalid_reason": null,
+      "latent_draw": 0.578961485767029,
+      "latent_events": [
+        "return_anchor",
+        "return_gate"
+      ],
+      "navigation_error_code": 103,
+      "navigation_error_message": "",
+      "navigation_success": false,
+      "observed_transition_trace": [
+        {
+          "cell": [
+            159,
+            190
+          ],
+          "kind": "initial",
+          "stamp_ns": 28908000000
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            160,
+            190
+          ],
+          "stamp_ns": 36612000000,
+          "transition": "159:190>160:190"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            161,
+            190
+          ],
+          "stamp_ns": 37008000000,
+          "transition": "160:190>161:190"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            162,
+            190
+          ],
+          "stamp_ns": 37224000000,
+          "transition": "161:190>162:190"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            162,
+            189
+          ],
+          "stamp_ns": 37368000000,
+          "transition": "162:190>162:189"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            163,
+            189
+          ],
+          "stamp_ns": 37440000000,
+          "transition": "162:189>163:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            164,
+            189
+          ],
+          "stamp_ns": 37620000000,
+          "transition": "163:189>164:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            165,
+            189
+          ],
+          "stamp_ns": 37800000000,
+          "transition": "164:189>165:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            166,
+            189
+          ],
+          "stamp_ns": 37908000000,
+          "transition": "165:189>166:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            167,
+            189
+          ],
+          "stamp_ns": 38052000000,
+          "transition": "166:189>167:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            168,
+            189
+          ],
+          "stamp_ns": 38160000000,
+          "transition": "167:189>168:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            169,
+            189
+          ],
+          "stamp_ns": 38268000000,
+          "transition": "168:189>169:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            170,
+            189
+          ],
+          "stamp_ns": 38376000000,
+          "transition": "169:189>170:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            171,
+            189
+          ],
+          "stamp_ns": 38484000000,
+          "transition": "170:189>171:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            171,
+            190
+          ],
+          "stamp_ns": 38556000000,
+          "transition": "171:189>171:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            172,
+            190
+          ],
+          "stamp_ns": 38592000000,
+          "transition": "171:190>172:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            173,
+            190
+          ],
+          "stamp_ns": 38700000000,
+          "transition": "172:190>173:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            174,
+            190
+          ],
+          "stamp_ns": 38808000000,
+          "transition": "173:190>174:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            175,
+            190
+          ],
+          "stamp_ns": 38916000000,
+          "transition": "174:190>175:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            176,
+            190
+          ],
+          "stamp_ns": 39024000000,
+          "transition": "175:190>176:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            177,
+            190
+          ],
+          "stamp_ns": 39132000000,
+          "transition": "176:190>177:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            178,
+            190
+          ],
+          "stamp_ns": 39276000000,
+          "transition": "177:190>178:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            179,
+            190
+          ],
+          "stamp_ns": 39384000000,
+          "transition": "178:190>179:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            180,
+            190
+          ],
+          "stamp_ns": 39492000000,
+          "transition": "179:190>180:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            181,
+            190
+          ],
+          "stamp_ns": 39600000000,
+          "transition": "180:190>181:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            182,
+            190
+          ],
+          "stamp_ns": 39708000000,
+          "transition": "181:190>182:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            183,
+            190
+          ],
+          "stamp_ns": 39816000000,
+          "transition": "182:190>183:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            184,
+            190
+          ],
+          "stamp_ns": 39960000000,
+          "transition": "183:190>184:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            185,
+            190
+          ],
+          "stamp_ns": 40068000000,
+          "transition": "184:190>185:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            186,
+            190
+          ],
+          "stamp_ns": 40176000000,
+          "transition": "185:190>186:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            187,
+            190
+          ],
+          "stamp_ns": 40284000000,
+          "transition": "186:190>187:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            188,
+            190
+          ],
+          "stamp_ns": 40392000000,
+          "transition": "187:190>188:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            189,
+            190
+          ],
+          "stamp_ns": 40500000000,
+          "transition": "188:190>189:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            190,
+            190
+          ],
+          "stamp_ns": 40608000000,
+          "transition": "189:190>190:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            191,
+            190
+          ],
+          "stamp_ns": 40716000000,
+          "transition": "190:190>191:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            192,
+            190
+          ],
+          "stamp_ns": 40860000000,
+          "transition": "191:190>192:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            193,
+            190
+          ],
+          "stamp_ns": 40968000000,
+          "transition": "192:190>193:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            194,
+            190
+          ],
+          "stamp_ns": 41076000000,
+          "transition": "193:190>194:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            195,
+            190
+          ],
+          "stamp_ns": 41184000000,
+          "transition": "194:190>195:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            196,
+            190
+          ],
+          "stamp_ns": 41292000000,
+          "transition": "195:190>196:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            197,
+            190
+          ],
+          "stamp_ns": 41400000000,
+          "transition": "196:190>197:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            198,
+            190
+          ],
+          "stamp_ns": 41508000000,
+          "transition": "197:190>198:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            199,
+            190
+          ],
+          "stamp_ns": 41616000000,
+          "transition": "198:190>199:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            200,
+            190
+          ],
+          "stamp_ns": 41724000000,
+          "transition": "199:190>200:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            200,
+            189
+          ],
+          "stamp_ns": 41796000000,
+          "transition": "200:190>200:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            201,
+            189
+          ],
+          "stamp_ns": 41832000000,
+          "transition": "200:189>201:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            202,
+            189
+          ],
+          "stamp_ns": 41940000000,
+          "transition": "201:189>202:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            203,
+            189
+          ],
+          "stamp_ns": 42048000000,
+          "transition": "202:189>203:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            204,
+            189
+          ],
+          "stamp_ns": 42156000000,
+          "transition": "203:189>204:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            205,
+            189
+          ],
+          "stamp_ns": 42264000000,
+          "transition": "204:189>205:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            206,
+            189
+          ],
+          "stamp_ns": 42372000000,
+          "transition": "205:189>206:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            207,
+            189
+          ],
+          "stamp_ns": 42480000000,
+          "transition": "206:189>207:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            208,
+            189
+          ],
+          "stamp_ns": 42588000000,
+          "transition": "207:189>208:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            209,
+            189
+          ],
+          "stamp_ns": 42696000000,
+          "transition": "208:189>209:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            210,
+            189
+          ],
+          "stamp_ns": 42804000000,
+          "transition": "209:189>210:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            211,
+            189
+          ],
+          "stamp_ns": 42948000000,
+          "transition": "210:189>211:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            212,
+            189
+          ],
+          "stamp_ns": 43092000000,
+          "transition": "211:189>212:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            213,
+            189
+          ],
+          "stamp_ns": 43200000000,
+          "transition": "212:189>213:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            214,
+            189
+          ],
+          "stamp_ns": 43344000000,
+          "transition": "213:189>214:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            215,
+            189
+          ],
+          "stamp_ns": 43488000000,
+          "transition": "214:189>215:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            216,
+            189
+          ],
+          "stamp_ns": 43668000000,
+          "transition": "215:189>216:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            217,
+            189
+          ],
+          "stamp_ns": 43776000000,
+          "transition": "216:189>217:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            217,
+            190
+          ],
+          "stamp_ns": 43848000000,
+          "transition": "217:189>217:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            218,
+            190
+          ],
+          "stamp_ns": 43920000000,
+          "transition": "217:190>218:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            219,
+            190
+          ],
+          "stamp_ns": 44064000000,
+          "transition": "218:190>219:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            219,
+            189
+          ],
+          "stamp_ns": 44136000000,
+          "transition": "219:190>219:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            220,
+            189
+          ],
+          "stamp_ns": 44208000000,
+          "transition": "219:189>220:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            221,
+            189
+          ],
+          "stamp_ns": 44352000000,
+          "transition": "220:189>221:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            221,
+            190
+          ],
+          "stamp_ns": 44424000000,
+          "transition": "221:189>221:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            222,
+            190
+          ],
+          "stamp_ns": 44496000000,
+          "transition": "221:190>222:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            223,
+            190
+          ],
+          "stamp_ns": 44640000000,
+          "transition": "222:190>223:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            224,
+            190
+          ],
+          "stamp_ns": 44784000000,
+          "transition": "223:190>224:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            225,
+            190
+          ],
+          "stamp_ns": 44928000000,
+          "transition": "224:190>225:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            226,
+            190
+          ],
+          "stamp_ns": 45108000000,
+          "transition": "225:190>226:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            227,
+            190
+          ],
+          "stamp_ns": 45252000000,
+          "transition": "226:190>227:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            228,
+            190
+          ],
+          "stamp_ns": 45468000000,
+          "transition": "227:190>228:190"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            228,
+            191
+          ],
+          "stamp_ns": 45504000000,
+          "transition": "228:190>228:191"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            229,
+            191
+          ],
+          "stamp_ns": 45684000000,
+          "transition": "228:191>229:191"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            230,
+            191
+          ],
+          "stamp_ns": 45936000000,
+          "transition": "229:191>230:191"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            230,
+            192
+          ],
+          "stamp_ns": 45972000000,
+          "transition": "230:191>230:192"
+        }
+      ],
+      "planner": "DynNavCorrelated",
+      "recovery_assessment": {
+        "expanded_cells": 3806,
+        "path_length_m": 3.520710730581332,
+        "reachable": true,
+        "reason": "reachable_within_budget",
+        "safe_cell_count": 16,
+        "within_budget": true
+      },
+      "repetition": 0,
+      "runtime_audit": {
+        "accepted_transitions": [
+          "159:190>160:190",
+          "160:190>161:190",
+          "161:190>162:190",
+          "162:190>162:189",
+          "162:189>163:189",
+          "163:189>164:189",
+          "164:189>165:189",
+          "165:189>166:189",
+          "166:189>167:189",
+          "167:189>168:189",
+          "168:189>169:189",
+          "169:189>170:189",
+          "170:189>171:189",
+          "171:189>171:190",
+          "171:190>172:190",
+          "172:190>173:190",
+          "173:190>174:190",
+          "174:190>175:190",
+          "175:190>176:190",
+          "176:190>177:190",
+          "177:190>178:190",
+          "178:190>179:190",
+          "179:190>180:190",
+          "180:190>181:190",
+          "181:190>182:190",
+          "182:190>183:190",
+          "183:190>184:190",
+          "184:190>185:190",
+          "185:190>186:190",
+          "186:190>187:190",
+          "187:190>188:190",
+          "188:190>189:190",
+          "189:190>190:190",
+          "190:190>191:190",
+          "191:190>192:190",
+          "192:190>193:190",
+          "193:190>194:190",
+          "194:190>195:190",
+          "195:190>196:190",
+          "196:190>197:190",
+          "197:190>198:190",
+          "198:190>199:190",
+          "199:190>200:190",
+          "200:190>200:189",
+          "200:189>201:189",
+          "201:189>202:189",
+          "202:189>203:189",
+          "203:189>204:189",
+          "204:189>205:189",
+          "205:189>206:189",
+          "206:189>207:189",
+          "207:189>208:189",
+          "208:189>209:189",
+          "209:189>210:189",
+          "210:189>211:189",
+          "211:189>212:189",
+          "212:189>213:189",
+          "213:189>214:189",
+          "214:189>215:189",
+          "215:189>216:189",
+          "216:189>217:189",
+          "217:189>217:190",
+          "217:190>218:190",
+          "218:190>219:190",
+          "219:190>219:189",
+          "219:189>220:189",
+          "220:189>221:189",
+          "221:189>221:190",
+          "221:190>222:190",
+          "222:190>223:190",
+          "223:190>224:190",
+          "224:190>225:190",
+          "225:190>226:190",
+          "226:190>227:190",
+          "227:190>228:190",
+          "228:190>228:191",
+          "228:191>229:191",
+          "229:191>230:191",
+          "230:191>230:192"
+        ],
+        "active_cells": [
+          [
+            160,
+            190
+          ]
+        ],
+        "active_mask": 1,
+        "applied": [
+          [
+            160,
+            190
+          ]
+        ],
+        "commanded": [
+          [
+            160,
+            190
+          ]
+        ],
+        "failures": [],
+        "latent_cells": [
+          [
+            160,
+            190
+          ],
+          [
+            181,
+            191
+          ]
+        ],
+        "latent_uniform": 0.578961485767029,
+        "missing_blockers": [],
+        "observed_blockers": [
+          [
+            160,
+            190
+          ]
+        ],
+        "required_blockers": [
+          [
+            160,
+            190
+          ]
+        ],
+        "sampling_gaps": [],
+        "unobserved_blockers": [],
+        "valid_trial": true
+      },
+      "sampling_gaps": [],
+      "stale_samples": 7069,
+      "tf_lookup_failures": 0,
+      "valid_trial": true,
+      "wall_duration_s": 19.518608159000024
+    },
+    {
+      "accepted_samples": 66,
+      "activated": [
+        "return_anchor"
+      ],
+      "applied": [],
+      "baseline_lethal_counts": {
+        "return_anchor": 53,
+        "return_gate": 213
+      },
+      "costmap_confirmed": [],
+      "final_lethal_counts": {
+        "return_anchor": 53,
+        "return_gate": 218
+      },
+      "injection": {},
+      "invalid_reason": "sampling_gap",
+      "latent_draw": 0.578961485767029,
+      "latent_events": [
+        "return_anchor",
+        "return_gate"
+      ],
+      "navigation_error_code": 0,
+      "navigation_error_message": "",
+      "navigation_success": false,
+      "observed_transition_trace": [
+        {
+          "cell": [
+            159,
+            190
+          ],
+          "kind": "initial",
+          "stamp_ns": 52128000000
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            160,
+            190
+          ],
+          "stamp_ns": 53316000000,
+          "transition": "159:190>160:190"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            161,
+            190
+          ],
+          "stamp_ns": 53712000000,
+          "transition": "160:190>161:190"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            161,
+            189
+          ],
+          "stamp_ns": 53892000000,
+          "transition": "161:190>161:189"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            162,
+            189
+          ],
+          "stamp_ns": 53928000000,
+          "transition": "161:189>162:189"
+        },
+        {
+          "active_mask": 0,
+          "cell": [
+            163,
+            189
+          ],
+          "stamp_ns": 54144000000,
+          "transition": "162:189>163:189"
+        },
+        {
+          "active_mask": 1,
+          "cell": [
+            164,
+            189
+          ],
+          "stamp_ns": 54324000000,
+          "transition": "163:189>164:189"
+        },
+        {
+          "cell": [
+            165,
+            190
+          ],
+          "failures": [
+            "sampling_gap"
+          ],
+          "kind": "invalid",
+          "stamp_ns": 54468000000
+        }
+      ],
+      "planner": "DynNavIndependent",
+      "recovery_assessment": {
+        "expanded_cells": 47,
+        "path_length_m": 0.20000000298023224,
+        "reachable": true,
+        "reason": "reachable_within_budget",
+        "safe_cell_count": 16,
+        "within_budget": true
+      },
+      "repetition": 0,
+      "runtime_audit": {
+        "accepted_transitions": [
+          "159:190>160:190",
+          "160:190>161:190",
+          "161:190>161:189",
+          "161:189>162:189",
+          "162:189>163:189",
+          "163:189>164:189"
+        ],
+        "active_cells": [
+          [
+            160,
+            190
+          ]
+        ],
+        "active_mask": 1,
+        "applied": [],
+        "commanded": [],
+        "failures": [
+          "sampling_gap"
+        ],
+        "latent_cells": [
+          [
+            160,
+            190
+          ],
+          [
+            181,
+            191
+          ]
+        ],
+        "latent_uniform": 0.578961485767029,
+        "missing_blockers": [
+          [
+            160,
+            190
+          ]
+        ],
+        "observed_blockers": [],
+        "required_blockers": [
+          [
+            160,
+            190
+          ]
+        ],
+        "sampling_gaps": [
+          [
+            [
+              164,
+              189
+            ],
+            [
+              165,
+              190
+            ]
+          ]
+        ],
+        "unobserved_blockers": [
+          [
+            160,
+            190
+          ]
+        ],
+        "valid_trial": false
+      },
+      "sampling_gaps": [
+        [
+          [
+            164,
+            189
+          ],
+          [
+            165,
+            190
+          ]
+        ]
+      ],
+      "stale_samples": 1005,
+      "tf_lookup_failures": 0,
+      "valid_trial": false,
+      "wall_duration_s": 4.44571222899998
+    }
+  ]
+}

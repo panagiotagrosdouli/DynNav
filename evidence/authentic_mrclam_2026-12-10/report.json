@@ -1,0 +1,309 @@
+{
+  "source_rows": [
+    {
+      "robot": 1,
+      "groundtruth": 81877,
+      "velocity": 97890,
+      "aligned_windows": 1470
+    },
+    {
+      "robot": 2,
+      "groundtruth": 86988,
+      "velocity": 94826,
+      "aligned_windows": 1484
+    },
+    {
+      "robot": 3,
+      "groundtruth": 89106,
+      "velocity": 97351,
+      "aligned_windows": 1481
+    },
+    {
+      "robot": 4,
+      "groundtruth": 91537,
+      "velocity": 100012,
+      "aligned_windows": 1430
+    },
+    {
+      "robot": 5,
+      "groundtruth": 85606,
+      "velocity": 100726,
+      "aligned_windows": 1482
+    }
+  ],
+  "alignment": "1 s nominal non-overlapping intervals; nearest groundtruth within 50 ms, last velocity at or before initial pose within 100 ms",
+  "train_robots": [
+    1,
+    2,
+    3
+  ],
+  "calibration_robot": 4,
+  "test_robot": 5,
+  "training_windows": 4435,
+  "test_windows": 1482,
+  "calibration_windows": 1430,
+  "rounds": 60,
+  "local_steps": 3,
+  "lr": 0.025,
+  "models": {
+    "centralized": [
+      [
+        0.006890840640588475,
+        -0.01963034581596913,
+        0.00035436087678962497,
+        -0.0034081897589943676
+      ],
+      [
+        0.000038766185288606765,
+        0.00003175640180194486,
+        -0.0036419201712444226,
+        -0.00007137486062685373
+      ],
+      [
+        0.0012641799961686459,
+        -0.001076817356160873,
+        -0.06349369449567946,
+        -0.0021137943045225253
+      ]
+    ],
+    "weighted": [
+      [
+        0.006899955547063603,
+        -0.01964855903261893,
+        0.0003470260194344228,
+        -0.0033853204692680765
+      ],
+      [
+        0.00003880754096397015,
+        0.00002917074094864227,
+        -0.003645893441100629,
+        -0.0000710324879484861
+      ],
+      [
+        0.0012722811658099947,
+        -0.0010526237306487075,
+        -0.06342411731111189,
+        -0.0021487049328544243
+      ]
+    ],
+    "uniform": [
+      [
+        0.006913444535093833,
+        -0.019659373691409836,
+        0.0003470620736973828,
+        -0.003383463334367082
+      ],
+      [
+        0.00003971817193925843,
+        0.00002910028927185602,
+        -0.0036472357918351907,
+        -0.00007087346561474253
+      ],
+      [
+        0.0012540435756047952,
+        -0.0010634753535234652,
+        -0.06340510171865565,
+        -0.0021412877598015368
+      ]
+    ]
+  },
+  "normalization": {
+    "mean": [
+      0,
+      0.04619418857401372,
+      -0.0006948368083798998,
+      0.9999296507141905
+    ],
+    "sd": [
+      1,
+      0.03154775908802669,
+      0.15329547407129146,
+      0.013111987260283148
+    ]
+  },
+  "heldout_metrics": {
+    "constant_twist": {
+      "translation_rmse_m": 0.022477012250331857,
+      "heading_rmse_rad": 0.12879200724554551
+    },
+    "centralized": {
+      "translation_rmse_m": 0.0211699386424621,
+      "heading_rmse_rad": 0.09343308422323322
+    },
+    "weighted_fedavg": {
+      "translation_rmse_m": 0.02117858149851842,
+      "heading_rmse_rad": 0.09345045279429304
+    },
+    "uniform_fedavg": {
+      "translation_rmse_m": 0.021186960907634764,
+      "heading_rmse_rad": 0.09345509332390181
+    }
+  },
+  "calibration": {
+    "constant_twist": {
+      "nominal": 0.95,
+      "calibration_robot": 4,
+      "test_robot": 5,
+      "radius_m": 0.06722460658181637,
+      "test_covered": 1438,
+      "test_total": 1482,
+      "coverage": 0.970310391363023
+    },
+    "centralized": {
+      "nominal": 0.95,
+      "calibration_robot": 4,
+      "test_robot": 5,
+      "radius_m": 0.03991821996434257,
+      "test_covered": 1389,
+      "test_total": 1482,
+      "coverage": 0.937246963562753
+    },
+    "weighted": {
+      "nominal": 0.95,
+      "calibration_robot": 4,
+      "test_robot": 5,
+      "radius_m": 0.039950840607989896,
+      "test_covered": 1389,
+      "test_total": 1482,
+      "coverage": 0.937246963562753
+    }
+  },
+  "multi_robot": {
+    "synchronized_1s_samples": 1496,
+    "robot_pairs": 10,
+    "minimum_center_distance_m": 0.33270779970011227,
+    "pair_stats": {
+      "1-2": {
+        "minimum_m": 0.4398354710447532,
+        "below_0_5m_samples": 30,
+        "count": 1496
+      },
+      "1-3": {
+        "minimum_m": 1.0996370207937707,
+        "below_0_5m_samples": 0,
+        "count": 1496
+      },
+      "1-4": {
+        "minimum_m": 0.5406756516485646,
+        "below_0_5m_samples": 0,
+        "count": 1496
+      },
+      "1-5": {
+        "minimum_m": 0.33270779970011227,
+        "below_0_5m_samples": 29,
+        "count": 1496
+      },
+      "2-3": {
+        "minimum_m": 0.49006326632083946,
+        "below_0_5m_samples": 4,
+        "count": 1496
+      },
+      "2-4": {
+        "minimum_m": 0.42764276028812875,
+        "below_0_5m_samples": 16,
+        "count": 1496
+      },
+      "2-5": {
+        "minimum_m": 0.7474063402062497,
+        "below_0_5m_samples": 0,
+        "count": 1496
+      },
+      "3-4": {
+        "minimum_m": 0.6571089036974394,
+        "below_0_5m_samples": 0,
+        "count": 1496
+      },
+      "3-5": {
+        "minimum_m": 0.4010270503033177,
+        "below_0_5m_samples": 173,
+        "count": 1496
+      },
+      "4-5": {
+        "minimum_m": 0.41354245006791,
+        "below_0_5m_samples": 21,
+        "count": 1496
+      }
+    }
+  },
+  "physical_trials_executed_by_dynnav": 0,
+  "network_traffic_measured": false,
+  "privacy_guarantee": false,
+  "source": {
+    "official": "https://asrl.utias.utoronto.ca/datasets/mrclam/",
+    "mirror": "1988kramer/UTIAS-practice",
+    "commit": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+    "files": [
+      {
+        "robot": 1,
+        "type": "Groundtruth",
+        "path": "MRCLAM_Dataset1/Robot1_Groundtruth.dat",
+        "sha": "637aaf3a208a87d7825ed56aa8ee67bd058e52ab",
+        "ascii_bytes": 4582218
+      },
+      {
+        "robot": 1,
+        "type": "Odometry",
+        "path": "MRCLAM_Dataset1/Robot1_Odometry.dat",
+        "sha": "b81761b0665cd7ffc19e8fb2b925d8a3ff7711bd",
+        "ascii_bytes": 3328485
+      },
+      {
+        "robot": 2,
+        "type": "Groundtruth",
+        "path": "MRCLAM_Dataset1/Robot2_Groundtruth.dat",
+        "sha": "9df50a46074d8dc541148fa4e40c8e4385a56bff",
+        "ascii_bytes": 4877839
+      },
+      {
+        "robot": 2,
+        "type": "Odometry",
+        "path": "MRCLAM_Dataset1/Robot2_Odometry.dat",
+        "sha": "825c939aed1c6bc7a7860ea0775e4f2f5d4301db",
+        "ascii_bytes": 3224309
+      },
+      {
+        "robot": 3,
+        "type": "Groundtruth",
+        "path": "MRCLAM_Dataset1/Robot3_Groundtruth.dat",
+        "sha": "f4ac198ed36495f26f5902ced5731d104eba4317",
+        "ascii_bytes": 5000487
+      },
+      {
+        "robot": 3,
+        "type": "Odometry",
+        "path": "MRCLAM_Dataset1/Robot3_Odometry.dat",
+        "sha": "3bcd4bffdba80f19ba60188bfe069af70fef58ce",
+        "ascii_bytes": 3310159
+      },
+      {
+        "robot": 4,
+        "type": "Groundtruth",
+        "path": "MRCLAM_Dataset1/Robot4_Groundtruth.dat",
+        "sha": "20777318eae36b45b5dce5fb9c2bc0c0878b47c8",
+        "ascii_bytes": 5126974
+      },
+      {
+        "robot": 4,
+        "type": "Odometry",
+        "path": "MRCLAM_Dataset1/Robot4_Odometry.dat",
+        "sha": "f4453a1b6ff821856461b6d0ad49862792dcc7c5",
+        "ascii_bytes": 3400633
+      },
+      {
+        "robot": 5,
+        "type": "Groundtruth",
+        "path": "MRCLAM_Dataset1/Robot5_Groundtruth.dat",
+        "sha": "105db567b2a40a6dfaadca537e02cf42915edee0",
+        "ascii_bytes": 4801688
+      },
+      {
+        "robot": 5,
+        "type": "Odometry",
+        "path": "MRCLAM_Dataset1/Robot5_Odometry.dat",
+        "sha": "b9e1822a8632dab15c8b1a004a1fa9e01b39e305",
+        "ascii_bytes": 3424909
+      }
+    ],
+    "license": "No explicit data license confirmed; no raw data redistribution; verify permission before reuse beyond research."
+  }
+}

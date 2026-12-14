@@ -1,0 +1,181 @@
+{
+  "contribution": "C05",
+  "date": "2026-12-10",
+  "evidence_class": "recorded_lidar_offline_diagnostic",
+  "source": {
+    "mirror": "YoloPopo/SLAM-Scan-Matching",
+    "ref": "5a09426d33afbf64db3a18c85d98af24d18ae11c",
+    "original_catalog": "https://www.ipb.uni-bonn.de/datasets/"
+  },
+  "parameters": {
+    "range_min_m": 0.05,
+    "range_cap_m": 8,
+    "assumed_fov_deg": 180,
+    "forward_half_angle_deg": 15,
+    "risk_on": 0.7,
+    "risk_off": 0.45,
+    "critical": 0.95,
+    "activation": 2,
+    "recovery": 3,
+    "cooldown": 2
+  },
+  "limitations": [
+    "Preprocessed mirror; original dataset terms, scanner axis, FOV, pose provenance and calibration not independently verified. Positive ranges above 8 m treated as right-censored at 8 m.",
+    "Site recordings shared with C03 and C04; no independent collision labels.",
+    "Hysteresis state logic is a standalone JS transcription of C05 default controller, not an execution of the original Python controller or ROS watchdog. Instant threshold comparator has no persistence.",
+    "State outputs and speed scales are counterfactual diagnostics; no measured braking, commanded motion, time-to-collision, safety guarantee or physical deployment. Pose displacement is a descriptive proxy only. Scan timestamps are not bag arrival times."
+  ],
+  "physical_robot_trials": 0,
+  "sites": [
+    {
+      "site": "Intel Research Lab",
+      "path": "DataSet/intel.json",
+      "sha": "3017aff0d227860e611cff1370e3d43d3d2488be",
+      "summary": {
+        "scans": 910,
+        "totalBeams": 163800,
+        "invalidBeams": 0,
+        "censoredBeams": 11434,
+        "missingAll": 0,
+        "missingForward": 0,
+        "criticalForwardNotQ10": 7,
+        "criticalAllNotQ10": 54,
+        "forwardNotQ10Moving": 0,
+        "motionPairs": 281,
+        "maxGap": 13.781972050666809,
+        "disagreements": 699,
+        "metrics": {
+          "q10_instant": {
+            "NORMAL": 482,
+            "SAFE_MODE": 310,
+            "EMERGENCY_STOP": 118,
+            "transitions": 272,
+            "critical_input_steps": 118,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.6489010989011038
+          },
+          "q10_hysteresis": {
+            "NORMAL": 152,
+            "SAFE_MODE": 238,
+            "EMERGENCY_STOP": 520,
+            "transitions": 60,
+            "critical_input_steps": 118,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.2585714285714276
+          },
+          "all_min_instant": {
+            "NORMAL": 329,
+            "SAFE_MODE": 409,
+            "EMERGENCY_STOP": 172,
+            "transitions": 285,
+            "critical_input_steps": 172,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.5188461538461585
+          },
+          "all_min_hysteresis": {
+            "NORMAL": 34,
+            "SAFE_MODE": 119,
+            "EMERGENCY_STOP": 757,
+            "transitions": 25,
+            "critical_input_steps": 172,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.0831318681318681
+          },
+          "forward_min_instant": {
+            "NORMAL": 783,
+            "SAFE_MODE": 110,
+            "EMERGENCY_STOP": 17,
+            "transitions": 157,
+            "critical_input_steps": 17,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.9027472527472549
+          },
+          "forward_min_hysteresis": {
+            "NORMAL": 659,
+            "SAFE_MODE": 196,
+            "EMERGENCY_STOP": 55,
+            "transitions": 51,
+            "critical_input_steps": 17,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.7995604395604433
+          }
+        }
+      }
+    },
+    {
+      "site": "MIT CSAIL",
+      "path": "DataSet/csail.json",
+      "sha": "70e4652a40b1f28e9f2f221b98655bdeafefc587",
+      "summary": {
+        "scans": 406,
+        "totalBeams": 146566,
+        "invalidBeams": 0,
+        "censoredBeams": 12882,
+        "missingAll": 0,
+        "missingForward": 0,
+        "criticalForwardNotQ10": 1,
+        "criticalAllNotQ10": 54,
+        "forwardNotQ10Moving": 0,
+        "motionPairs": 403,
+        "maxGap": 2.5600039958953857,
+        "disagreements": 368,
+        "metrics": {
+          "q10_instant": {
+            "NORMAL": 200,
+            "SAFE_MODE": 172,
+            "EMERGENCY_STOP": 34,
+            "transitions": 155,
+            "critical_input_steps": 34,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.6408866995073876
+          },
+          "q10_hysteresis": {
+            "NORMAL": 28,
+            "SAFE_MODE": 100,
+            "EMERGENCY_STOP": 278,
+            "transitions": 17,
+            "critical_input_steps": 34,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.15517241379310376
+          },
+          "all_min_instant": {
+            "NORMAL": 102,
+            "SAFE_MODE": 216,
+            "EMERGENCY_STOP": 88,
+            "transitions": 173,
+            "critical_input_steps": 88,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.4374384236453186
+          },
+          "all_min_hysteresis": {
+            "NORMAL": 5,
+            "SAFE_MODE": 10,
+            "EMERGENCY_STOP": 391,
+            "transitions": 4,
+            "critical_input_steps": 88,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.020935960591132997
+          },
+          "forward_min_instant": {
+            "NORMAL": 391,
+            "SAFE_MODE": 13,
+            "EMERGENCY_STOP": 2,
+            "transitions": 26,
+            "critical_input_steps": 2,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.9742610837438426
+          },
+          "forward_min_hysteresis": {
+            "NORMAL": 380,
+            "SAFE_MODE": 16,
+            "EMERGENCY_STOP": 10,
+            "transitions": 8,
+            "critical_input_steps": 2,
+            "critical_not_stopped": 0,
+            "mean_speed_scale": 0.949753694581281
+          }
+        }
+      }
+    }
+  ]
+}
