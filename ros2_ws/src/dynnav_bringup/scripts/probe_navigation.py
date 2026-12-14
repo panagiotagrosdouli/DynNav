@@ -132,6 +132,7 @@ def main():
         goal.pose.pose.orientation.z = math.sin(angle/2)
         goal.pose.pose.orientation.w = math.cos(angle/2)
         started = time.monotonic()
+        start_clock = node.last_clock
         goal_future = node.action.send_goal_async(goal)
         if not wait_until(goal_future.done, 10):
             raise RuntimeError("goal response timeout")
@@ -146,12 +147,13 @@ def main():
                       error_code=int(wrapped.result.error_code),
                       error_msg=str(wrapped.result.error_msg),
                       elapsed_wall_s=time.monotonic()-started)
-        if not wait_until(lambda: node.pose() is not None and node.odom_time is not None
+        if not wait_until(lambda: node.last_clock > start_clock and node.pose() is not None and node.odom_time is not None
                           and time.monotonic()-node.odom_time < 2, 5):
             raise RuntimeError("fresh final localization unavailable")
         final = node.pose()
         report.update(final_map_xy=final, final_odom_xy=node.odom_xy,
                       final_error_m=math.dist(final, (x,y)),
+                      sim_elapsed_s=(node.last_clock-start_clock)/1e9,
                       odom_displacement_m=math.dist(node.odom_xy, odom_start))
         report["passed"] = (wrapped.status == GoalStatus.STATUS_SUCCEEDED
                             and report["error_code"] == 0
@@ -169,6 +171,10 @@ def main():
                 if wait_until(cancel.done, 5):
                     response = cancel.result()
                     report["cancel_acknowledged"] = bool(response.goals_canceling)
+                    if result_future is None:
+                        result_future = handle.get_result_async()
+                    if wait_until(result_future.done, 5):
+                        report["cancel_terminal_status"] = int(result_future.result().status)
                 else:
                     report["cancel_acknowledged"] = False
         except Exception as exc:
