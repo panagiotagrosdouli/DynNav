@@ -1,3 +1,4 @@
+# Requested native replay on the commissioning PR; original validation steps unchanged.
 # Dataset programme: replay this existing authentic-data workload on the dataset-program PR.
 # Job success is execution evidence, not proof of scientific or physical validation.
 name: C16 offline cross-session FedAvg
