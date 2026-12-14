@@ -7,17 +7,22 @@ import time
 import rclpy
 from rclpy.qos import DurabilityPolicy, QoSProfile
 from std_msgs.msg import String
-from dynnav_research_interfaces.msg import MissionSnapshot, RouteCandidate, RiskReturnPair
+from dynnav_research_interfaces.msg import (GridMissionSnapshot, MissionSnapshot,
+                                            RouteCandidate, RiskReturnPair)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--grid-source", action="store_true")
     args = parser.parse_args()
     rclpy.init()
     node = rclpy.create_node("mission_pair_roundtrip")
     pairs, diagnostics = [], []
-    pub = node.create_publisher(MissionSnapshot, "/dynnav/mission_snapshot", 1)
+    if args.grid_source:
+        pub = node.create_publisher(GridMissionSnapshot, "/dynnav/grid_mission_snapshot", 1)
+    else:
+        pub = node.create_publisher(MissionSnapshot, "/dynnav/mission_snapshot", 1)
     pair_sub = node.create_subscription(RiskReturnPair, "/dynnav/risk_return_pair",
                                         pairs.append, 10)
     qos = QoSProfile(depth=10, durability=DurabilityPolicy.TRANSIENT_LOCAL)
@@ -52,7 +57,23 @@ def main():
         msg.free_mask = [True, True, not closed, True, True]
         msg.irreversibility = [0.0]*5
         msg.base_row, msg.base_col, msg.current_row, msg.current_col = 0, 0, 0, 4
-        pub.publish(msg)
+        if args.grid_source:
+            msg.candidates = []
+            msg.width, msg.height = 9, 7
+            msg.free_mask = [not (closed and col == 4)
+                             for row in range(7) for col in range(9)]
+            msg.irreversibility = [0.0]*63
+            msg.base_row, msg.base_col = 3, 6
+            msg.current_row, msg.current_col = 3, 2
+            grid = GridMissionSnapshot()
+            grid.snapshot = msg
+            grid.goal_row, grid.goal_col = 3, 6
+            grid.resolution_m = 0.25
+            grid.risk_grid = [0.9 if (row, col) == (3, 4) else 0.0
+                              for row in range(7) for col in range(9)]
+            pub.publish(grid)
+        else:
+            pub.publish(msg)
         pair = wait(lambda: next((p for p in pairs if p.risk_sequence == seq), None))
         diagnostic = wait(lambda: next((d for d in diagnostics
                           if d.get("input_sequences") == [seq, seq]
@@ -72,12 +93,14 @@ def main():
                                  if d["policy_reason"] == "missing_pair"), None))["emergency_stop"]
         for seq in range(1, 4):
             pair, diagnostic = send(seq)
-            assert pair.risk_valid and pair.risk_proxy == 0.4
+            assert pair.risk_valid and pair.risk_proxy == (0.0 if args.grid_source else 0.4)
             assert pair.return_valid and pair.return_cost == 4.0
         assert diagnostic["state"] == "SAFE_MODE"
         pair, diagnostic = send(4, closed=True)
         assert pair.return_valid and pair.return_cost == pair.unreachable_cost
         assert diagnostic["emergency_stop"]
+        if args.grid_source:
+            assert not pair.risk_valid
         pair, diagnostic = send(5, issued=False)
         assert not pair.risk_valid and pair.return_valid and diagnostic["emergency_stop"]
         report["passed"] = True
