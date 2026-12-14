@@ -26,11 +26,11 @@ def main():
             original = editor.input_value()
             editor.fill("{}")
             page.get_by_role("button", name="Apply configuration").click()
-            expect(page.get_by_role("alert")).to_be_visible(timeout=30000)
+            expect(page.locator(".error-message[role=alert]")).to_be_visible(timeout=30000)
             editor.fill(original)
             page.get_by_role("button", name="Apply configuration").click()
             expect(editor).to_have_count(0, timeout=30000)
-            expect(page.get_by_role("alert")).to_have_count(0)
+            expect(page.locator(".error-message[role=alert]")).to_have_count(0)
             with page.expect_response(lambda r: r.request.method == "POST"
                                       and r.url.endswith("/v1/experiments")) as created:
                 page.get_by_role("button", name="Run 4 planner executions").click()
