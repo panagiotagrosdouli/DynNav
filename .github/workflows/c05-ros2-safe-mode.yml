@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "contributions/05_safe_mode_navigation/**"
+      - "contributions/04_irreversibility_returnability/code/**"
       - ".github/workflows/c05-ros2-safe-mode.yml"
   workflow_dispatch:
 
@@ -25,7 +26,7 @@ jobs:
           apt-get install -y --no-install-recommends ros-jazzy-std-msgs ros-jazzy-sensor-msgs python3-pytest python3-numpy python3-venv
       - name: Execute non-ROS C05 safety regressions
         run: |
-          python3 -m pytest -q contributions/05_safe_mode_navigation/tests/test_safety_finite_state_machine.py contributions/05_safe_mode_navigation/tests/test_risk_feed_watchdog.py contributions/05_safe_mode_navigation/tests/test_recorded_lidar_proxy.py
+          python3 -m pytest -q contributions/05_safe_mode_navigation/tests/test_safety_finite_state_machine.py contributions/05_safe_mode_navigation/tests/test_risk_feed_watchdog.py contributions/05_safe_mode_navigation/tests/test_recorded_lidar_proxy.py contributions/05_safe_mode_navigation/tests/test_returnability_gate.py contributions/05_safe_mode_navigation/tests/test_c04_c05_integration.py
       - name: Actually publish and subscribe to the real ROS2 C05 state machine
         run: |
           set -eo pipefail
