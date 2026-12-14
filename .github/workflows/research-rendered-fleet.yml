@@ -1,0 +1,88 @@
+name: Rendered Gazebo sensor and ROS bag pilot
+on:
+  pull_request:
+    paths:
+      - 'scripts/rendered_fleet/**'
+      - '.github/workflows/research-rendered-fleet.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rendered:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container: ros:jazzy-ros-base-noble
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - batch: C01-C05
+            ids: C01,C05
+          - batch: C11-C23
+            ids: C11,C23
+    defaults:
+      run:
+        shell: bash
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      QT_QPA_PLATFORM: offscreen
+      ROS_DOMAIN_ID: "45"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install Gazebo, ROS 2 image bridge and rosbag2
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ros-jazzy-ros-gz ros-jazzy-rclpy ros-jazzy-geometry-msgs ros-jazzy-nav-msgs ros-jazzy-sensor-msgs ros-jazzy-rosbag2 libegl-mesa0 libgl1-mesa-dri
+          source /opt/ros/jazzy/setup.bash
+          gz sim --versions
+      - name: Run actual rendered Gazebo and record ROS bags
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          set -u
+          git config --global --add safe.directory "$PWD"
+          out="$PWD/results/rendered_fleet/${{ matrix.batch }}"
+          mkdir -p "$out"
+          python3 scripts/rendered_fleet/build_rendered.py --ids "${{ matrix.ids }}" --out "$out"
+          gz sim --versions > "$out/gazebo_versions.txt"
+          git rev-parse HEAD > "$out/source_revision.txt"
+          gz sim -v 3 -r -s --headless-rendering "$out/world.sdf" > "$out/gazebo.log" 2>&1 &
+          gzpid=$!
+          ros2 run ros_gz_bridge parameter_bridge --ros-args -p config_file:="$out/bridge.yaml" > "$out/bridge.log" 2>&1 &
+          bridgepid=$!
+          ros2 bag record -a -o "$out/bag" > "$out/bag.log" 2>&1 &
+          bagpid=$!
+          python3 scripts/rendered_fleet/capture_scene.py --ids "${{ matrix.ids }}" --out "$out" > "$out/scene_capture.log" 2>&1 &
+          campid=$!
+          trap 'kill "$campid" "$bagpid" "$bridgepid" "$gzpid" 2>/dev/null || true' EXIT
+          sleep 3
+          status=0
+          timeout --signal=INT --kill-after=10s 180s python3 scripts/research_fleet/commission.py --ids "${{ matrix.ids }}" --require-render-sensors --out "$out" || status=$?
+          touch "$out/commission_finished"
+          camstatus=0
+          wait "$campid" || camstatus=$?
+          kill -INT "$bagpid" 2>/dev/null || true
+          wait "$bagpid" || true
+          cat "$out/scene_capture.log"
+          ros2 bag info "$out/bag" > "$out/bag_info.txt"
+          cat "$out/bag_info.txt"
+          test -s "$out/bag/metadata.yaml"
+          test "$status" -eq 0
+          test "$camstatus" -eq 0
+      - name: Print diagnostics on failure
+        if: failure()
+        run: |
+          out="$PWD/results/rendered_fleet/${{ matrix.batch }}"
+          for log in "$out/gazebo.log" "$out/bridge.log" "$out/bag.log" "$out/scene_capture.log"; do
+            if test -f "$log"; then tail -100 "$log"; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rendered-fleet-${{ matrix.batch }}
+          path: results/rendered_fleet/${{ matrix.batch }}
+          if-no-files-found: warn
+          retention-days: 14
