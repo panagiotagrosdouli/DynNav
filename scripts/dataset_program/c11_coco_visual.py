@@ -88,7 +88,7 @@ def main():
     args.out.mkdir(parents=True,exist_ok=True)
     from PIL import Image
     import torch
-    from transformers import CLIPModel,CLIPProcessor
+    from transformers import CLIPModel,CLIPProcessor,CLIPTokenizer,CLIPImageProcessor
 
     torch.set_num_threads(2)
     import tempfile
@@ -116,7 +116,10 @@ def main():
     (args.out/"selection.json").write_text(json.dumps(manifest,indent=2)+"\n")
     image_archive=zipfile.ZipFile(image_path)
     model=CLIPModel.from_pretrained(MODEL,revision=REVISION).eval()
-    processor=CLIPProcessor.from_pretrained(MODEL,revision=REVISION)
+    processor=CLIPProcessor(
+        tokenizer=CLIPTokenizer.from_pretrained(MODEL,revision=REVISION),
+        image_processor=CLIPImageProcessor.from_pretrained(MODEL,revision=REVISION),
+    )
     prompts=["a photo of a "+c for c in CLASSES]
     rows=[]
     for offset in range(0,len(selected),6):
