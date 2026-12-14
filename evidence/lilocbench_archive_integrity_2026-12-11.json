@@ -1,0 +1,37 @@
+{
+  "classification": "independent rehash of archived evidence ZIP bytes decoded from retained GitHub JSON, not original dataset bytes or decompressed report equality",
+  "sha256_self_checks": [
+    "empty",
+    "abc"
+  ],
+  "archives": [
+    {
+      "path": "evidence/c01_real_map_verified_2026-12-10.json",
+      "source_blob": "8ac55251b63392808d1038b7d5320ef0bc7ff9b5",
+      "run_id": 48428153192,
+      "bytes": 3562,
+      "sha256": "0b458fb4dacd2a7d95433f5d3a138ec7c47b8ffd9dc9a7f53b27b8507a17f52e",
+      "zip_file_count": 5,
+      "hash_matches": true
+    },
+    {
+      "path": "evidence/c02_real_dingo_intervals_2026-12-10.json",
+      "source_blob": "840771f4c8d0480b4295ee18bf7fb4ddc88dfd90",
+      "run_id": 48428861308,
+      "bytes": 1272,
+      "sha256": "fecfbbe1d0b58768e69733f180a87d807e42b3e795bdb9722d20a4003024d9ae",
+      "zip_file_count": 1,
+      "hash_matches": true
+    },
+    {
+      "path": "evidence/c04_real_recorded_changes_2026-12-10.json",
+      "source_blob": "b3b41fe24e5e078ac21591aff0896c243f7bf368",
+      "run_id": 48430870784,
+      "bytes": 1885,
+      "sha256": "3a4a405f35845668689399ad7073cf8daf7772d1135b01d0cc3252735ca01298",
+      "zip_file_count": 2,
+      "hash_matches": true
+    }
+  ],
+  "raw_data_verified_in_current_turn": false
+}

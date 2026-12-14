@@ -1,0 +1,125 @@
+name: Dataset programme original recordings and native models
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/dataset_program/**'
+      - 'configs/contributions/dataset_program.json'
+      - '.github/workflows/dataset-program.yml'
+  pull_request:
+    paths:
+      - 'scripts/dataset_program/**'
+      - 'configs/contributions/dataset_program.json'
+      - '.github/workflows/dataset-program.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  registry-and-recorded-pilots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate all 27 dataset contracts and evidence paths
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('configs/contributions/dataset_program.json').read_text())
+          assert [x['id'] for x in r['tracks']]==[f'C{i:02}' for i in range(1,28)]
+          for x in r['tracks']:
+              assert x['official_source'].startswith('https://')
+              assert Path(x['retained_report']).is_file(),x
+              assert Path(x['workflow']).is_file(),x
+              assert x['physical_robot_trials']==0 and x['remaining_gate']
+          PY
+      - run: node scripts/dataset_program/recorded_pilots.mjs results/dataset_program/recorded_pilots.json
+      - name: Independently compare every derived result to retained execution
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          a=json.loads(Path('results/dataset_program/recorded_pilots.json').read_text())
+          b=json.loads(Path('evidence/dataset_program_c19_c26_c27_2026-12-14.json').read_text())
+          def compare(a,b):
+              if isinstance(b,dict):
+                  assert a.keys()==b.keys()
+                  for k in b: compare(a[k],b[k])
+              elif isinstance(b,list):
+                  assert len(a)==len(b)
+                  for x,y in zip(a,b): compare(x,y)
+              elif isinstance(b,float): assert math.isclose(a,b,abs_tol=1e-10,rel_tol=1e-9),(a,b)
+              else: assert a==b,(a,b)
+          compare(a,b)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: C19-C26-C27-recorded-pilots
+          path: results/dataset_program/
+          if-no-files-found: error
+  native-mrclam:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy
+      - run: python scripts/dataset_program/native_mrclam.py --out results/dataset_program/native_mrclam.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: C18-C26-native-recorded-pose-diagnostics
+          path: results/dataset_program/
+          if-no-files-found: error
+  c01-cross-site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 scipy==1.17.0 scikit-learn==1.8.0 Pillow==13.0.0
+      - name: Download the two pinned actual occupancy maps
+        run: |
+          curl -fLsS --retry 2 https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/map_office.zip -o /tmp/map.zip
+          curl -fLsS --retry 2 https://raw.githubusercontent.com/IRVLUTD/IntelX/a4ea8146328702782362e486c7f528e9c25fd8d7/data/maps/real/ecss_corridor.pgm -o /tmp/intel.pgm
+      - name: Retrain three seeds in both directions and score Dijkstra parity
+        run: |
+          cd experiments/recorded_pilots
+          python transfer.py /tmp/map.zip /tmp/intel.pgm
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: C01-real-map-cross-site-trained-models
+          path: experiments/recorded_pilots/transfer.json
+          if-no-files-found: error
+  c19-qwen-r2r:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install transformers==4.51.3 huggingface_hub
+      - run: python scripts/dataset_program/c19_qwen.py --out results/dataset_program/qwen_r2r.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: C19-Qwen-actual-R2R-generation
+          path: results/dataset_program/
+          if-no-files-found: error

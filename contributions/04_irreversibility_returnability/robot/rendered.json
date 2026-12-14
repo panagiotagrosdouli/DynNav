@@ -1,0 +1,76 @@
+{
+  "run": 49300308130,
+  "revision": "f2bd868e22609e954b80ee30cb47f7026350839a",
+  "artifact": 16759591702,
+  "digest": "sha256:a368b988422ccc81e9a09dd43f0ddcd732d875997c16f58bb4793481d736a663",
+  "frames": [
+    {
+      "path": "C04_scene_0.png",
+      "sim_time_s": 0.008,
+      "sha256": "ee1a9185ba20d1ca413095d6aab949e49e400b3eecc4b984510fc834c1b6519c",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C04_scene_1.png",
+      "sim_time_s": 1.2,
+      "sha256": "d69e770c8f005f217278f0aac92c21644398c4b2ead703df3fe631ee063d6543",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C04_scene_2.png",
+      "sim_time_s": 2.2,
+      "sha256": "ed6923d334ac6fc120a63f7622931d5b7846e26dc063b004e0f9f52edf8096b2",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C04_scene_3.png",
+      "sim_time_s": 3.2,
+      "sha256": "ea87711729f50d91019358e3dc86f578c507592578244bcf87abd86b782aaf5c",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C04_scene_final.png",
+      "sim_time_s": 5.8,
+      "sha256": "1fc84070487d3b716a862d5f10b7f87f4e2b36dc73101248a39a091484e4c2f4",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    }
+  ],
+  "commissioning": {
+    "id": "C04",
+    "name": "Odysseus",
+    "valid": true,
+    "world_pose_samples": 102,
+    "wheel_odometry_samples": 102,
+    "imu_samples": 108,
+    "sensor_counts": {
+      "scan": 28
+    },
+    "displacement_m": 0.5980749422217794,
+    "yaw_change_rad": 0.6645400767834,
+    "c05_states": [],
+    "c05_synthetic_risk_stop_max_speed_m_s": null,
+    "contribution_algorithm_wired": false,
+    "physical_robot_trials": 0
+  },
+  "bag_messages": 4015,
+  "mcap_sha256": "9834583c674f96830805b9bde7adca5ebf3b4420f096db7e3af33f8a6fc05dae",
+  "topics": {
+    "/model/c04/imu": 138,
+    "/model/c04/scene_camera": 35,
+    "/model/c04/scan": 35,
+    "/model/c04/odometry": 131,
+    "/model/c04/ground_truth": 131,
+    "/model/c04/cmd_vel": 56
+  },
+  "duration_ns": 9402785930
+}

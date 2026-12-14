@@ -1,0 +1,21 @@
+import {readFileSync,writeFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+function evaluate(raw,source){
+ if(raw.length!==source.bytes)throw Error("source length");
+ const scans=[];for(const line of raw.split(/\r?\n/)){if(!line.startsWith("FLASER "))continue;const a=line.trim().split(/\s+/),n=Number(a[1]),t=Number(a[n+10]),r=a.slice(2,n+2).map(Number);if(n!==360||a.length!==n+11||!a.slice(2,n+9).every(x=>Number.isFinite(Number(x)))||!Number.isFinite(t)||t<0||(scans.length&&t<=scans.at(-1).t))throw Error("schema or timestamp");const valid=r.filter(x=>x>=.05),front=r.filter((x,j)=>Math.abs(-90+.5*j)<=15&&x>=.05);const risk=valid.length?Math.max(0,Math.min(1,(2-Math.min(8,...valid))/1.5)):1;const fault=valid.length/360<.9||front.length/61<.9;scans.push({t,risk,critical:risk>=.95,fault})}
+ if(scans.length!==4934)throw Error("scan count");
+ const cut=Math.floor(.6*scans.length),baseline={emergency_exit_risk:.45,emergency_exit_count:3};
+ function simulate(p,end){let state="NORMAL",act=0,rec=0,cool=0;const parts=[{},{}].map(()=>({n:0,critical:0,coverage_fault:0,NORMAL:0,SAFE_MODE:0,EMERGENCY_STOP:0,critical_missed:0,noncritical_stops:0,transitions:0,stop_entries:0}));for(let i=0;i<end;i++){const s=scans[i],m=parts[Number(i>=cut)],before=state,x=s.fault?1:s.risk;if(cool>0)cool--;if(x>=.95){state="EMERGENCY_STOP";act=rec=0}else if(state==="NORMAL"){rec=0;act=x>=.70&&cool===0?act+1:0;if(act>=2){state="SAFE_MODE";act=0}}else{act=0;const emergency=state==="EMERGENCY_STOP";rec=x<=(emergency?p.emergency_exit_risk:.45)?rec+1:0;if(rec>=(emergency?p.emergency_exit_count:3)){state=emergency?"SAFE_MODE":"NORMAL";rec=0;if(state==="NORMAL")cool=2}}
+ m.n++;m.critical+=Number(s.critical);m.coverage_fault+=Number(s.fault);m[state]++;m.critical_missed+=Number(s.critical&&state!=="EMERGENCY_STOP");m.noncritical_stops+=Number(!s.critical&&state==="EMERGENCY_STOP");m.transitions+=Number(before!==state);m.stop_entries+=Number(before!=="EMERGENCY_STOP"&&state==="EMERGENCY_STOP");if((s.critical||s.fault)&&state!=="EMERGENCY_STOP")throw Error("critical invariant");}
+ for(const m of parts)if(m.n!==m.NORMAL+m.SAFE_MODE+m.EMERGENCY_STOP)throw Error("state count");return {train:parts[0],holdout:parts[1]}}
+ const grid=[];for(const risk of [.45,.55,.65,.75,.85,.90])for(const count of [2,3,5]){const p={emergency_exit_risk:risk,emergency_exit_count:count};grid.push({parameters:p,train:simulate(p,cut).train})}
+ grid.sort((a,b)=>a.train.critical_missed-b.train.critical_missed||a.train.noncritical_stops-b.train.noncritical_stops||a.train.stop_entries-b.train.stop_entries||a.parameters.emergency_exit_risk-b.parameters.emergency_exit_risk||b.parameters.emergency_exit_count-a.parameters.emergency_exit_count);
+ const selected=grid[0].parameters,base=simulate(baseline,scans.length),chosen=simulate(selected,scans.length);
+ if(base.train.EMERGENCY_STOP+base.holdout.EMERGENCY_STOP!==4090||base.train.critical+base.holdout.critical!==1519)throw Error("baseline reproduction");
+ return {source,scope:"Offline same-site chronological development/holdout; no independent hazard ground truth or physical safety validation. All-min reference also enters policy; zero misses structural.",split:{train_scans:cut,holdout_scans:scans.length-cut,train_end_t:scans[cut-1].t,holdout_start_t:scans[cut].t,state_carries_across_boundary:true,holdout_previously_examined_in_prior_aggregate_replay:true},grid_rule:"Minimize training critical misses, noncritical STOP count, STOP entries, lower exit risk, then longer exit count. No held-out scores used for selection.",baseline:{parameters:baseline,...base},selected:{parameters:selected,...chosen},training_grid:grid};
+}
+const source={"url":"https://raw.githubusercontent.com/xiaofeng419/SLAM-2D-LIDAR-SCAN/d469252f5b33e574bd239ad2625779497ac1d4cc/DataSet/RawData/fr079.clf","bytes":10293242,"git_blob_sha1":"623a2c6ded99c1fb4c0b1ef7697547bec08cf32d","archive":"https://hdl.handle.net/1721.1/62290"};
+const bytes=readFileSync(process.argv[2]);
+if(bytes.length!==source.bytes||createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex")!==source.git_blob_sha1)throw Error("source hash mismatch");
+const json=JSON.stringify(evaluate(bytes.toString("utf8"),source),null,2)+"\n";
+if(process.argv[3])writeFileSync(process.argv[3],json);else console.log(json);

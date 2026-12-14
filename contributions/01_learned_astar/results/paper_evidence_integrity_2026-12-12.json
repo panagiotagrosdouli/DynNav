@@ -1,0 +1,103 @@
+{
+  "classification": "retained_report_internal_consistency_only",
+  "query_budget_combinations": 576,
+  "search_records": 2304,
+  "policy_records": 576,
+  "sites": [
+    {
+      "site": "MIT CSAIL",
+      "budgets": [
+        {
+          "k": 0,
+          "queries": 72,
+          "classic_mean": 2077.9166666666665,
+          "oracle_mean": 2042.638888888889,
+          "maximum_saving_pct": 1.6977474767729483,
+          "zero_headroom": 25,
+          "policy_saving_pct": 0.3435599224650754
+        },
+        {
+          "k": 4,
+          "queries": 72,
+          "classic_mean": 607.4444444444445,
+          "oracle_mean": 512.8611111111111,
+          "maximum_saving_pct": 15.570696908725079,
+          "zero_headroom": 14,
+          "policy_saving_pct": -5.103347356868482
+        },
+        {
+          "k": 8,
+          "queries": 72,
+          "classic_mean": 295.3333333333333,
+          "oracle_mean": 227.97222222222223,
+          "maximum_saving_pct": 22.80850263355907,
+          "zero_headroom": 19,
+          "policy_saving_pct": -9.471407072987216
+        },
+        {
+          "k": 16,
+          "queries": 72,
+          "classic_mean": 215.91666666666666,
+          "oracle_mean": 167.15277777777777,
+          "maximum_saving_pct": 22.58458767528625,
+          "zero_headroom": 26,
+          "policy_saving_pct": -7.41026630644539
+        }
+      ]
+    },
+    {
+      "site": "Intel Research Lab",
+      "budgets": [
+        {
+          "k": 0,
+          "queries": 72,
+          "classic_mean": 236.40277777777777,
+          "oracle_mean": 190.38888888888889,
+          "maximum_saving_pct": 19.464191293108513,
+          "zero_headroom": 27,
+          "policy_saving_pct": 4.1301921156218775
+        },
+        {
+          "k": 4,
+          "queries": 72,
+          "classic_mean": 124.95833333333333,
+          "oracle_mean": 95.13888888888889,
+          "maximum_saving_pct": 23.86351005890852,
+          "zero_headroom": 35,
+          "policy_saving_pct": 0
+        },
+        {
+          "k": 8,
+          "queries": 72,
+          "classic_mean": 116.29166666666667,
+          "oracle_mean": 88.70833333333333,
+          "maximum_saving_pct": 23.7190970978144,
+          "zero_headroom": 37,
+          "policy_saving_pct": 0
+        },
+        {
+          "k": 16,
+          "queries": 72,
+          "classic_mean": 101.26388888888889,
+          "oracle_mean": 76.69444444444444,
+          "maximum_saving_pct": 24.262789740776302,
+          "zero_headroom": 47,
+          "policy_saving_pct": 0
+        }
+      ]
+    }
+  ],
+  "mutation_tests_rejected": [
+    "altered search cost",
+    "altered analytical floor",
+    "altered summary",
+    "duplicate query",
+    "altered policy selection"
+  ],
+  "execution": "Verifier function executed in isolated JavaScript on exact retained report text retrieved from GitHub; standalone Node CLI not executed; no raw source rerun or independent replication.",
+  "source_git_blobs": {
+    "tiebreak_headroom_2026-12-12.json": "e2c066dd0f29fc1ecb8e2f4daea71b5e109ef478",
+    "cross_site_tiebreak_policy_2026-12-12.json": "18878874c4f4aa5364e6ebf394aada14334c7e40",
+    "alt_residual_learning_2026-12-12.json": "6d315971d0ede57a81cfc0c36f4532b30487e0e8"
+  }
+}

@@ -1,0 +1,3443 @@
+{
+  "scope": "Harmonized exploratory cross-site replay of three previously used processed real laser-log mirrors, with identical 25 cm grid and prior/later labels. Exact single internal vertex deletion stress model, protected endpoints, no physical closure, independent ground truth or collision probability. Ordered pairs are dependent; no pooled significance test.",
+  "source_revision": "939e0a512f93363c41c2331c0d8254f1daac7eda",
+  "manifest": [
+    {
+      "path": "contributions/04_irreversibility_returnability/results/single_cell_returnability_2026-12-14.json",
+      "sha": "4c53791433ebe46e5c8243134380683e356cdfd9"
+    },
+    {
+      "path": "contributions/04_irreversibility_returnability/results/orebro_replacement_distance_2026-12-14.json",
+      "sha": "8e24aea9a4a86f3800a397e13afdff084be9982d"
+    }
+  ],
+  "sources": [
+    {
+      "site": "Intel Research Lab",
+      "repo": "YoloPopo/SLAM-Scan-Matching",
+      "ref": "5a09426d33afbf64db3a18c85d98af24d18ae11c",
+      "path": "DataSet/intel.json",
+      "sha": "3017aff0d227860e611cff1370e3d43d3d2488be",
+      "bytes": 3738613,
+      "format": "json"
+    },
+    {
+      "site": "MIT CSAIL",
+      "repo": "YoloPopo/SLAM-Scan-Matching",
+      "ref": "5a09426d33afbf64db3a18c85d98af24d18ae11c",
+      "path": "DataSet/csail.json",
+      "sha": "70e4652a40b1f28e9f2f221b98655bdeafefc587",
+      "bytes": 3293303,
+      "format": "json"
+    },
+    {
+      "site": "Örebro",
+      "repo": "Swepz/occupancy-grid-lidar",
+      "ref": "aa660985d01f4ec3ebb9405a328950db4f3ad533",
+      "path": "data/input/orebro.gfs.log",
+      "sha": "377161a5cec7cdb59786646d859eb4b49c02c2fa",
+      "bytes": 291105,
+      "format": "flaser"
+    }
+  ],
+  "tests": {
+    "masks": 511,
+    "pairs": 9216,
+    "deletions": 25856
+  },
+  "sites": [
+    {
+      "site": "Intel Research Lab",
+      "scans": 910,
+      "prior_free": 6666,
+      "partition": {
+        "free": 1833,
+        "occupied": 88,
+        "unknown": 4745
+      },
+      "attempted": 90,
+      "reachable": 90,
+      "finite": 90,
+      "disconnectable": 0,
+      "observed_block_connected": 90,
+      "common_free_connected": 12,
+      "mean_ratio": 1.01010391698909,
+      "max_ratio": 1.0851063829787233,
+      "budgets": [
+        {
+          "factor": 1,
+          "nominal": 90,
+          "robust": 70,
+          "observed_block": 78,
+          "common_free": 8
+        },
+        {
+          "factor": 1.25,
+          "nominal": 90,
+          "robust": 90,
+          "observed_block": 88,
+          "common_free": 8
+        },
+        {
+          "factor": 1.5,
+          "nominal": 90,
+          "robust": 90,
+          "observed_block": 88,
+          "common_free": 12
+        },
+        {
+          "factor": 2,
+          "nominal": 90,
+          "robust": 90,
+          "observed_block": 90,
+          "common_free": 12
+        },
+        {
+          "factor": 3,
+          "nominal": 90,
+          "robust": 90,
+          "observed_block": 90,
+          "common_free": 12
+        },
+        {
+          "factor": 5,
+          "nominal": 90,
+          "robust": 90,
+          "observed_block": 90,
+          "common_free": 12
+        },
+        {
+          "factor": 8,
+          "nominal": 90,
+          "robust": 90,
+          "observed_block": 90,
+          "common_free": 12
+        }
+      ],
+      "rows": [
+        {
+          "base": "2,-1",
+          "goal": "-29,-36",
+          "steps": 66,
+          "worst_steps": 66,
+          "finite_worst_steps": 66,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 66,
+          "common_free_steps": null
+        },
+        {
+          "base": "2,-1",
+          "goal": "23,-37",
+          "steps": 57,
+          "worst_steps": 57,
+          "finite_worst_steps": 57,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 57,
+          "common_free_steps": null
+        },
+        {
+          "base": "2,-1",
+          "goal": "18,8",
+          "steps": 25,
+          "worst_steps": 25,
+          "finite_worst_steps": 25,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 25,
+          "common_free_steps": null
+        },
+        {
+          "base": "2,-1",
+          "goal": "-4,-21",
+          "steps": 26,
+          "worst_steps": 26,
+          "finite_worst_steps": 26,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 26,
+          "common_free_steps": null
+        },
+        {
+          "base": "2,-1",
+          "goal": "44,-10",
+          "steps": 51,
+          "worst_steps": 51,
+          "finite_worst_steps": 51,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 51,
+          "common_free_steps": null
+        },
+        {
+          "base": "2,-1",
+          "goal": "8,-9",
+          "steps": 14,
+          "worst_steps": 14,
+          "finite_worst_steps": 14,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 14,
+          "common_free_steps": null
+        },
+        {
+          "base": "2,-1",
+          "goal": "29,4",
+          "steps": 32,
+          "worst_steps": 32,
+          "finite_worst_steps": 32,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 32,
+          "common_free_steps": null
+        },
+        {
+          "base": "2,-1",
+          "goal": "30,-46",
+          "steps": 73,
+          "worst_steps": 73,
+          "finite_worst_steps": 73,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 73,
+          "common_free_steps": null
+        },
+        {
+          "base": "2,-1",
+          "goal": "10,1",
+          "steps": 10,
+          "worst_steps": 10,
+          "finite_worst_steps": 10,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 10,
+          "common_free_steps": null
+        },
+        {
+          "base": "-29,-36",
+          "goal": "2,-1",
+          "steps": 66,
+          "worst_steps": 66,
+          "finite_worst_steps": 66,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 66,
+          "common_free_steps": null
+        },
+        {
+          "base": "-29,-36",
+          "goal": "23,-37",
+          "steps": 65,
+          "worst_steps": 69,
+          "finite_worst_steps": 69,
+          "mandatory": [],
+          "witness": "-12,-42",
+          "observed_block_steps": 65,
+          "common_free_steps": null
+        },
+        {
+          "base": "-29,-36",
+          "goal": "18,8",
+          "steps": 91,
+          "worst_steps": 91,
+          "finite_worst_steps": 91,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 91,
+          "common_free_steps": null
+        },
+        {
+          "base": "-29,-36",
+          "goal": "-4,-21",
+          "steps": 40,
+          "worst_steps": 42,
+          "finite_worst_steps": 42,
+          "mandatory": [],
+          "witness": "-17,-21",
+          "observed_block_steps": 40,
+          "common_free_steps": null
+        },
+        {
+          "base": "-29,-36",
+          "goal": "44,-10",
+          "steps": 99,
+          "worst_steps": 101,
+          "finite_worst_steps": 101,
+          "mandatory": [],
+          "witness": "5,-20",
+          "observed_block_steps": 99,
+          "common_free_steps": null
+        },
+        {
+          "base": "-29,-36",
+          "goal": "8,-9",
+          "steps": 64,
+          "worst_steps": 64,
+          "finite_worst_steps": 64,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 64,
+          "common_free_steps": null
+        },
+        {
+          "base": "-29,-36",
+          "goal": "29,4",
+          "steps": 98,
+          "worst_steps": 98,
+          "finite_worst_steps": 98,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 98,
+          "common_free_steps": null
+        },
+        {
+          "base": "-29,-36",
+          "goal": "30,-46",
+          "steps": 75,
+          "worst_steps": 77,
+          "finite_worst_steps": 77,
+          "mandatory": [],
+          "witness": "-16,-42",
+          "observed_block_steps": 75,
+          "common_free_steps": null
+        },
+        {
+          "base": "-29,-36",
+          "goal": "10,1",
+          "steps": 76,
+          "worst_steps": 76,
+          "finite_worst_steps": 76,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 76,
+          "common_free_steps": null
+        },
+        {
+          "base": "23,-37",
+          "goal": "2,-1",
+          "steps": 57,
+          "worst_steps": 57,
+          "finite_worst_steps": 57,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 57,
+          "common_free_steps": null
+        },
+        {
+          "base": "23,-37",
+          "goal": "-29,-36",
+          "steps": 65,
+          "worst_steps": 69,
+          "finite_worst_steps": 69,
+          "mandatory": [],
+          "witness": "-12,-42",
+          "observed_block_steps": 65,
+          "common_free_steps": null
+        },
+        {
+          "base": "23,-37",
+          "goal": "18,8",
+          "steps": 52,
+          "worst_steps": 54,
+          "finite_worst_steps": 54,
+          "mandatory": [],
+          "witness": "17,-19",
+          "observed_block_steps": 52,
+          "common_free_steps": null
+        },
+        {
+          "base": "23,-37",
+          "goal": "-4,-21",
+          "steps": 43,
+          "worst_steps": 43,
+          "finite_worst_steps": 43,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 43,
+          "common_free_steps": null
+        },
+        {
+          "base": "23,-37",
+          "goal": "44,-10",
+          "steps": 48,
+          "worst_steps": 48,
+          "finite_worst_steps": 48,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 48,
+          "common_free_steps": null
+        },
+        {
+          "base": "23,-37",
+          "goal": "8,-9",
+          "steps": 43,
+          "worst_steps": 43,
+          "finite_worst_steps": 43,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 43,
+          "common_free_steps": null
+        },
+        {
+          "base": "23,-37",
+          "goal": "29,4",
+          "steps": 51,
+          "worst_steps": 53,
+          "finite_worst_steps": 53,
+          "mandatory": [],
+          "witness": "30,-19",
+          "observed_block_steps": 51,
+          "common_free_steps": null
+        },
+        {
+          "base": "23,-37",
+          "goal": "30,-46",
+          "steps": 16,
+          "worst_steps": 16,
+          "finite_worst_steps": 16,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 16,
+          "common_free_steps": null
+        },
+        {
+          "base": "23,-37",
+          "goal": "10,1",
+          "steps": 51,
+          "worst_steps": 51,
+          "finite_worst_steps": 51,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 53,
+          "common_free_steps": null
+        },
+        {
+          "base": "18,8",
+          "goal": "2,-1",
+          "steps": 25,
+          "worst_steps": 25,
+          "finite_worst_steps": 25,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 25,
+          "common_free_steps": null
+        },
+        {
+          "base": "18,8",
+          "goal": "-29,-36",
+          "steps": 91,
+          "worst_steps": 91,
+          "finite_worst_steps": 91,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 91,
+          "common_free_steps": null
+        },
+        {
+          "base": "18,8",
+          "goal": "23,-37",
+          "steps": 52,
+          "worst_steps": 54,
+          "finite_worst_steps": 54,
+          "mandatory": [],
+          "witness": "17,-16",
+          "observed_block_steps": 52,
+          "common_free_steps": null
+        },
+        {
+          "base": "18,8",
+          "goal": "-4,-21",
+          "steps": 51,
+          "worst_steps": 51,
+          "finite_worst_steps": 51,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 51,
+          "common_free_steps": null
+        },
+        {
+          "base": "18,8",
+          "goal": "44,-10",
+          "steps": 44,
+          "worst_steps": 44,
+          "finite_worst_steps": 44,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 44,
+          "common_free_steps": 44
+        },
+        {
+          "base": "18,8",
+          "goal": "8,-9",
+          "steps": 27,
+          "worst_steps": 27,
+          "finite_worst_steps": 27,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 33,
+          "common_free_steps": null
+        },
+        {
+          "base": "18,8",
+          "goal": "29,4",
+          "steps": 15,
+          "worst_steps": 15,
+          "finite_worst_steps": 15,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 15,
+          "common_free_steps": 15
+        },
+        {
+          "base": "18,8",
+          "goal": "30,-46",
+          "steps": 68,
+          "worst_steps": 70,
+          "finite_worst_steps": 70,
+          "mandatory": [],
+          "witness": "17,-16",
+          "observed_block_steps": 68,
+          "common_free_steps": null
+        },
+        {
+          "base": "18,8",
+          "goal": "10,1",
+          "steps": 15,
+          "worst_steps": 15,
+          "finite_worst_steps": 15,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 15,
+          "common_free_steps": 15
+        },
+        {
+          "base": "-4,-21",
+          "goal": "2,-1",
+          "steps": 26,
+          "worst_steps": 26,
+          "finite_worst_steps": 26,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 26,
+          "common_free_steps": null
+        },
+        {
+          "base": "-4,-21",
+          "goal": "-29,-36",
+          "steps": 40,
+          "worst_steps": 42,
+          "finite_worst_steps": 42,
+          "mandatory": [],
+          "witness": "-5,-21",
+          "observed_block_steps": 40,
+          "common_free_steps": null
+        },
+        {
+          "base": "-4,-21",
+          "goal": "23,-37",
+          "steps": 43,
+          "worst_steps": 43,
+          "finite_worst_steps": 43,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 43,
+          "common_free_steps": null
+        },
+        {
+          "base": "-4,-21",
+          "goal": "18,8",
+          "steps": 51,
+          "worst_steps": 51,
+          "finite_worst_steps": 51,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 51,
+          "common_free_steps": null
+        },
+        {
+          "base": "-4,-21",
+          "goal": "44,-10",
+          "steps": 59,
+          "worst_steps": 61,
+          "finite_worst_steps": 61,
+          "mandatory": [],
+          "witness": "5,-20",
+          "observed_block_steps": 59,
+          "common_free_steps": null
+        },
+        {
+          "base": "-4,-21",
+          "goal": "8,-9",
+          "steps": 24,
+          "worst_steps": 24,
+          "finite_worst_steps": 24,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 24,
+          "common_free_steps": null
+        },
+        {
+          "base": "-4,-21",
+          "goal": "29,4",
+          "steps": 58,
+          "worst_steps": 58,
+          "finite_worst_steps": 58,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 58,
+          "common_free_steps": null
+        },
+        {
+          "base": "-4,-21",
+          "goal": "30,-46",
+          "steps": 59,
+          "worst_steps": 59,
+          "finite_worst_steps": 59,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 59,
+          "common_free_steps": null
+        },
+        {
+          "base": "-4,-21",
+          "goal": "10,1",
+          "steps": 36,
+          "worst_steps": 36,
+          "finite_worst_steps": 36,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 36,
+          "common_free_steps": null
+        },
+        {
+          "base": "44,-10",
+          "goal": "2,-1",
+          "steps": 51,
+          "worst_steps": 51,
+          "finite_worst_steps": 51,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 51,
+          "common_free_steps": null
+        },
+        {
+          "base": "44,-10",
+          "goal": "-29,-36",
+          "steps": 99,
+          "worst_steps": 101,
+          "finite_worst_steps": 101,
+          "mandatory": [],
+          "witness": "24,-20",
+          "observed_block_steps": 99,
+          "common_free_steps": null
+        },
+        {
+          "base": "44,-10",
+          "goal": "23,-37",
+          "steps": 48,
+          "worst_steps": 48,
+          "finite_worst_steps": 48,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 48,
+          "common_free_steps": null
+        },
+        {
+          "base": "44,-10",
+          "goal": "18,8",
+          "steps": 44,
+          "worst_steps": 44,
+          "finite_worst_steps": 44,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 44,
+          "common_free_steps": 44
+        },
+        {
+          "base": "44,-10",
+          "goal": "-4,-21",
+          "steps": 59,
+          "worst_steps": 61,
+          "finite_worst_steps": 61,
+          "mandatory": [],
+          "witness": "24,-20",
+          "observed_block_steps": 59,
+          "common_free_steps": null
+        },
+        {
+          "base": "44,-10",
+          "goal": "8,-9",
+          "steps": 47,
+          "worst_steps": 51,
+          "finite_worst_steps": 51,
+          "mandatory": [],
+          "witness": "36,-4",
+          "observed_block_steps": 55,
+          "common_free_steps": null
+        },
+        {
+          "base": "44,-10",
+          "goal": "29,4",
+          "steps": 29,
+          "worst_steps": 29,
+          "finite_worst_steps": 29,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 29,
+          "common_free_steps": 29
+        },
+        {
+          "base": "44,-10",
+          "goal": "30,-46",
+          "steps": 50,
+          "worst_steps": 50,
+          "finite_worst_steps": 50,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 50,
+          "common_free_steps": null
+        },
+        {
+          "base": "44,-10",
+          "goal": "10,1",
+          "steps": 45,
+          "worst_steps": 45,
+          "finite_worst_steps": 45,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 45,
+          "common_free_steps": 59
+        },
+        {
+          "base": "8,-9",
+          "goal": "2,-1",
+          "steps": 14,
+          "worst_steps": 14,
+          "finite_worst_steps": 14,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 14,
+          "common_free_steps": null
+        },
+        {
+          "base": "8,-9",
+          "goal": "-29,-36",
+          "steps": 64,
+          "worst_steps": 64,
+          "finite_worst_steps": 64,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 64,
+          "common_free_steps": null
+        },
+        {
+          "base": "8,-9",
+          "goal": "23,-37",
+          "steps": 43,
+          "worst_steps": 43,
+          "finite_worst_steps": 43,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 43,
+          "common_free_steps": null
+        },
+        {
+          "base": "8,-9",
+          "goal": "18,8",
+          "steps": 27,
+          "worst_steps": 27,
+          "finite_worst_steps": 27,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 33,
+          "common_free_steps": null
+        },
+        {
+          "base": "8,-9",
+          "goal": "-4,-21",
+          "steps": 24,
+          "worst_steps": 24,
+          "finite_worst_steps": 24,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 24,
+          "common_free_steps": null
+        },
+        {
+          "base": "8,-9",
+          "goal": "44,-10",
+          "steps": 47,
+          "worst_steps": 51,
+          "finite_worst_steps": 51,
+          "mandatory": [],
+          "witness": "34,-4",
+          "observed_block_steps": 55,
+          "common_free_steps": null
+        },
+        {
+          "base": "8,-9",
+          "goal": "29,4",
+          "steps": 34,
+          "worst_steps": 34,
+          "finite_worst_steps": 34,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 40,
+          "common_free_steps": null
+        },
+        {
+          "base": "8,-9",
+          "goal": "30,-46",
+          "steps": 59,
+          "worst_steps": 59,
+          "finite_worst_steps": 59,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 59,
+          "common_free_steps": null
+        },
+        {
+          "base": "8,-9",
+          "goal": "10,1",
+          "steps": 12,
+          "worst_steps": 12,
+          "finite_worst_steps": 12,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 24,
+          "common_free_steps": null
+        },
+        {
+          "base": "29,4",
+          "goal": "2,-1",
+          "steps": 32,
+          "worst_steps": 32,
+          "finite_worst_steps": 32,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 32,
+          "common_free_steps": null
+        },
+        {
+          "base": "29,4",
+          "goal": "-29,-36",
+          "steps": 98,
+          "worst_steps": 98,
+          "finite_worst_steps": 98,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 98,
+          "common_free_steps": null
+        },
+        {
+          "base": "29,4",
+          "goal": "23,-37",
+          "steps": 51,
+          "worst_steps": 53,
+          "finite_worst_steps": 53,
+          "mandatory": [],
+          "witness": "28,1",
+          "observed_block_steps": 51,
+          "common_free_steps": null
+        },
+        {
+          "base": "29,4",
+          "goal": "18,8",
+          "steps": 15,
+          "worst_steps": 15,
+          "finite_worst_steps": 15,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 15,
+          "common_free_steps": 15
+        },
+        {
+          "base": "29,4",
+          "goal": "-4,-21",
+          "steps": 58,
+          "worst_steps": 58,
+          "finite_worst_steps": 58,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 58,
+          "common_free_steps": null
+        },
+        {
+          "base": "29,4",
+          "goal": "44,-10",
+          "steps": 29,
+          "worst_steps": 29,
+          "finite_worst_steps": 29,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 29,
+          "common_free_steps": 29
+        },
+        {
+          "base": "29,4",
+          "goal": "8,-9",
+          "steps": 34,
+          "worst_steps": 34,
+          "finite_worst_steps": 34,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 40,
+          "common_free_steps": null
+        },
+        {
+          "base": "29,4",
+          "goal": "30,-46",
+          "steps": 57,
+          "worst_steps": 61,
+          "finite_worst_steps": 61,
+          "mandatory": [],
+          "witness": "33,-25",
+          "observed_block_steps": 57,
+          "common_free_steps": null
+        },
+        {
+          "base": "29,4",
+          "goal": "10,1",
+          "steps": 22,
+          "worst_steps": 22,
+          "finite_worst_steps": 22,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 22,
+          "common_free_steps": 30
+        },
+        {
+          "base": "30,-46",
+          "goal": "2,-1",
+          "steps": 73,
+          "worst_steps": 73,
+          "finite_worst_steps": 73,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 73,
+          "common_free_steps": null
+        },
+        {
+          "base": "30,-46",
+          "goal": "-29,-36",
+          "steps": 75,
+          "worst_steps": 77,
+          "finite_worst_steps": 77,
+          "mandatory": [],
+          "witness": "4,-39",
+          "observed_block_steps": 75,
+          "common_free_steps": null
+        },
+        {
+          "base": "30,-46",
+          "goal": "23,-37",
+          "steps": 16,
+          "worst_steps": 16,
+          "finite_worst_steps": 16,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 16,
+          "common_free_steps": null
+        },
+        {
+          "base": "30,-46",
+          "goal": "18,8",
+          "steps": 68,
+          "worst_steps": 70,
+          "finite_worst_steps": 70,
+          "mandatory": [],
+          "witness": "17,-19",
+          "observed_block_steps": 68,
+          "common_free_steps": null
+        },
+        {
+          "base": "30,-46",
+          "goal": "-4,-21",
+          "steps": 59,
+          "worst_steps": 59,
+          "finite_worst_steps": 59,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 59,
+          "common_free_steps": null
+        },
+        {
+          "base": "30,-46",
+          "goal": "44,-10",
+          "steps": 50,
+          "worst_steps": 50,
+          "finite_worst_steps": 50,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 50,
+          "common_free_steps": null
+        },
+        {
+          "base": "30,-46",
+          "goal": "8,-9",
+          "steps": 59,
+          "worst_steps": 59,
+          "finite_worst_steps": 59,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 59,
+          "common_free_steps": null
+        },
+        {
+          "base": "30,-46",
+          "goal": "29,4",
+          "steps": 57,
+          "worst_steps": 61,
+          "finite_worst_steps": 61,
+          "mandatory": [],
+          "witness": "33,-27",
+          "observed_block_steps": 57,
+          "common_free_steps": null
+        },
+        {
+          "base": "30,-46",
+          "goal": "10,1",
+          "steps": 67,
+          "worst_steps": 67,
+          "finite_worst_steps": 67,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 69,
+          "common_free_steps": null
+        },
+        {
+          "base": "10,1",
+          "goal": "2,-1",
+          "steps": 10,
+          "worst_steps": 10,
+          "finite_worst_steps": 10,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 10,
+          "common_free_steps": null
+        },
+        {
+          "base": "10,1",
+          "goal": "-29,-36",
+          "steps": 76,
+          "worst_steps": 76,
+          "finite_worst_steps": 76,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 76,
+          "common_free_steps": null
+        },
+        {
+          "base": "10,1",
+          "goal": "23,-37",
+          "steps": 51,
+          "worst_steps": 51,
+          "finite_worst_steps": 51,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 53,
+          "common_free_steps": null
+        },
+        {
+          "base": "10,1",
+          "goal": "18,8",
+          "steps": 15,
+          "worst_steps": 15,
+          "finite_worst_steps": 15,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 15,
+          "common_free_steps": 15
+        },
+        {
+          "base": "10,1",
+          "goal": "-4,-21",
+          "steps": 36,
+          "worst_steps": 36,
+          "finite_worst_steps": 36,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 36,
+          "common_free_steps": null
+        },
+        {
+          "base": "10,1",
+          "goal": "44,-10",
+          "steps": 45,
+          "worst_steps": 45,
+          "finite_worst_steps": 45,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 45,
+          "common_free_steps": 59
+        },
+        {
+          "base": "10,1",
+          "goal": "8,-9",
+          "steps": 12,
+          "worst_steps": 12,
+          "finite_worst_steps": 12,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 24,
+          "common_free_steps": null
+        },
+        {
+          "base": "10,1",
+          "goal": "29,4",
+          "steps": 22,
+          "worst_steps": 22,
+          "finite_worst_steps": 22,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 22,
+          "common_free_steps": 30
+        },
+        {
+          "base": "10,1",
+          "goal": "30,-46",
+          "steps": 67,
+          "worst_steps": 67,
+          "finite_worst_steps": 67,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 69,
+          "common_free_steps": null
+        }
+      ]
+    },
+    {
+      "site": "MIT CSAIL",
+      "scans": 406,
+      "prior_free": 9786,
+      "partition": {
+        "free": 1549,
+        "occupied": 95,
+        "unknown": 8142
+      },
+      "attempted": 90,
+      "reachable": 90,
+      "finite": 48,
+      "disconnectable": 42,
+      "observed_block_connected": 90,
+      "common_free_connected": 0,
+      "mean_ratio": 1.0517175988919318,
+      "max_ratio": 1.5116279069767442,
+      "budgets": [
+        {
+          "factor": 1,
+          "nominal": 90,
+          "robust": 6,
+          "observed_block": 88,
+          "common_free": 0
+        },
+        {
+          "factor": 1.25,
+          "nominal": 90,
+          "robust": 46,
+          "observed_block": 90,
+          "common_free": 0
+        },
+        {
+          "factor": 1.5,
+          "nominal": 90,
+          "robust": 46,
+          "observed_block": 90,
+          "common_free": 0
+        },
+        {
+          "factor": 2,
+          "nominal": 90,
+          "robust": 48,
+          "observed_block": 90,
+          "common_free": 0
+        },
+        {
+          "factor": 3,
+          "nominal": 90,
+          "robust": 48,
+          "observed_block": 90,
+          "common_free": 0
+        },
+        {
+          "factor": 5,
+          "nominal": 90,
+          "robust": 48,
+          "observed_block": 90,
+          "common_free": 0
+        },
+        {
+          "factor": 8,
+          "nominal": 90,
+          "robust": 48,
+          "observed_block": 90,
+          "common_free": 0
+        }
+      ],
+      "rows": [
+        {
+          "base": "-8,46",
+          "goal": "-10,77",
+          "steps": 37,
+          "worst_steps": 41,
+          "finite_worst_steps": 41,
+          "mandatory": [],
+          "witness": "-6,54",
+          "observed_block_steps": 37,
+          "common_free_steps": null
+        },
+        {
+          "base": "-8,46",
+          "goal": "-7,36",
+          "steps": 11,
+          "worst_steps": 11,
+          "finite_worst_steps": 11,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 13,
+          "common_free_steps": null
+        },
+        {
+          "base": "-8,46",
+          "goal": "-32,26",
+          "steps": 54,
+          "worst_steps": null,
+          "finite_worst_steps": 56,
+          "mandatory": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "witness": "-19,21",
+          "observed_block_steps": 54,
+          "common_free_steps": null
+        },
+        {
+          "base": "-8,46",
+          "goal": "-45,27",
+          "steps": 70,
+          "worst_steps": null,
+          "finite_worst_steps": 72,
+          "mandatory": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "witness": "-19,21",
+          "observed_block_steps": 70,
+          "common_free_steps": null
+        },
+        {
+          "base": "-8,46",
+          "goal": "-55,-45",
+          "steps": 178,
+          "worst_steps": null,
+          "finite_worst_steps": 188,
+          "mandatory": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "witness": "-37,24",
+          "observed_block_steps": 178,
+          "common_free_steps": null
+        },
+        {
+          "base": "-8,46",
+          "goal": "-6,-71",
+          "steps": 277,
+          "worst_steps": null,
+          "finite_worst_steps": 287,
+          "mandatory": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "witness": "-37,24",
+          "observed_block_steps": 277,
+          "common_free_steps": null
+        },
+        {
+          "base": "-8,46",
+          "goal": "62,-77",
+          "steps": 359,
+          "worst_steps": null,
+          "finite_worst_steps": 369,
+          "mandatory": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "witness": "-37,24",
+          "observed_block_steps": 359,
+          "common_free_steps": null
+        },
+        {
+          "base": "-8,46",
+          "goal": "80,-64",
+          "steps": 392,
+          "worst_steps": null,
+          "finite_worst_steps": 402,
+          "mandatory": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "witness": "-37,24",
+          "observed_block_steps": 392,
+          "common_free_steps": null
+        },
+        {
+          "base": "-8,46",
+          "goal": "8,-37",
+          "steps": 361,
+          "worst_steps": null,
+          "finite_worst_steps": 371,
+          "mandatory": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "witness": "-37,24",
+          "observed_block_steps": 361,
+          "common_free_steps": null
+        },
+        {
+          "base": "-10,77",
+          "goal": "-8,46",
+          "steps": 37,
+          "worst_steps": 41,
+          "finite_worst_steps": 41,
+          "mandatory": [],
+          "witness": "-6,56",
+          "observed_block_steps": 37,
+          "common_free_steps": null
+        },
+        {
+          "base": "-10,77",
+          "goal": "-7,36",
+          "steps": 46,
+          "worst_steps": 50,
+          "finite_worst_steps": 50,
+          "mandatory": [],
+          "witness": "-6,56",
+          "observed_block_steps": 46,
+          "common_free_steps": null
+        },
+        {
+          "base": "-10,77",
+          "goal": "-32,26",
+          "steps": 91,
+          "worst_steps": null,
+          "finite_worst_steps": 95,
+          "mandatory": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "witness": "-6,56",
+          "observed_block_steps": 91,
+          "common_free_steps": null
+        },
+        {
+          "base": "-10,77",
+          "goal": "-45,27",
+          "steps": 107,
+          "worst_steps": null,
+          "finite_worst_steps": 111,
+          "mandatory": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "witness": "-6,56",
+          "observed_block_steps": 107,
+          "common_free_steps": null
+        },
+        {
+          "base": "-10,77",
+          "goal": "-55,-45",
+          "steps": 215,
+          "worst_steps": null,
+          "finite_worst_steps": 225,
+          "mandatory": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "witness": "-37,24",
+          "observed_block_steps": 215,
+          "common_free_steps": null
+        },
+        {
+          "base": "-10,77",
+          "goal": "-6,-71",
+          "steps": 314,
+          "worst_steps": null,
+          "finite_worst_steps": 324,
+          "mandatory": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "witness": "-37,24",
+          "observed_block_steps": 314,
+          "common_free_steps": null
+        },
+        {
+          "base": "-10,77",
+          "goal": "62,-77",
+          "steps": 396,
+          "worst_steps": null,
+          "finite_worst_steps": 406,
+          "mandatory": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "witness": "-37,24",
+          "observed_block_steps": 396,
+          "common_free_steps": null
+        },
+        {
+          "base": "-10,77",
+          "goal": "80,-64",
+          "steps": 429,
+          "worst_steps": null,
+          "finite_worst_steps": 439,
+          "mandatory": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "witness": "-37,24",
+          "observed_block_steps": 429,
+          "common_free_steps": null
+        },
+        {
+          "base": "-10,77",
+          "goal": "8,-37",
+          "steps": 398,
+          "worst_steps": null,
+          "finite_worst_steps": 408,
+          "mandatory": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "witness": "-37,24",
+          "observed_block_steps": 398,
+          "common_free_steps": null
+        },
+        {
+          "base": "-7,36",
+          "goal": "-8,46",
+          "steps": 11,
+          "worst_steps": 11,
+          "finite_worst_steps": 11,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 13,
+          "common_free_steps": null
+        },
+        {
+          "base": "-7,36",
+          "goal": "-10,77",
+          "steps": 46,
+          "worst_steps": 50,
+          "finite_worst_steps": 50,
+          "mandatory": [],
+          "witness": "-6,54",
+          "observed_block_steps": 46,
+          "common_free_steps": null
+        },
+        {
+          "base": "-7,36",
+          "goal": "-32,26",
+          "steps": 45,
+          "worst_steps": null,
+          "finite_worst_steps": 47,
+          "mandatory": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "witness": "-19,21",
+          "observed_block_steps": 45,
+          "common_free_steps": null
+        },
+        {
+          "base": "-7,36",
+          "goal": "-45,27",
+          "steps": 61,
+          "worst_steps": null,
+          "finite_worst_steps": 63,
+          "mandatory": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "witness": "-19,21",
+          "observed_block_steps": 61,
+          "common_free_steps": null
+        },
+        {
+          "base": "-7,36",
+          "goal": "-55,-45",
+          "steps": 169,
+          "worst_steps": null,
+          "finite_worst_steps": 179,
+          "mandatory": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "witness": "-37,24",
+          "observed_block_steps": 169,
+          "common_free_steps": null
+        },
+        {
+          "base": "-7,36",
+          "goal": "-6,-71",
+          "steps": 268,
+          "worst_steps": null,
+          "finite_worst_steps": 278,
+          "mandatory": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "witness": "-37,24",
+          "observed_block_steps": 268,
+          "common_free_steps": null
+        },
+        {
+          "base": "-7,36",
+          "goal": "62,-77",
+          "steps": 350,
+          "worst_steps": null,
+          "finite_worst_steps": 360,
+          "mandatory": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "witness": "-37,24",
+          "observed_block_steps": 350,
+          "common_free_steps": null
+        },
+        {
+          "base": "-7,36",
+          "goal": "80,-64",
+          "steps": 383,
+          "worst_steps": null,
+          "finite_worst_steps": 393,
+          "mandatory": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "witness": "-37,24",
+          "observed_block_steps": 383,
+          "common_free_steps": null
+        },
+        {
+          "base": "-7,36",
+          "goal": "8,-37",
+          "steps": 352,
+          "worst_steps": null,
+          "finite_worst_steps": 362,
+          "mandatory": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "witness": "-37,24",
+          "observed_block_steps": 352,
+          "common_free_steps": null
+        },
+        {
+          "base": "-32,26",
+          "goal": "-8,46",
+          "steps": 54,
+          "worst_steps": null,
+          "finite_worst_steps": 56,
+          "mandatory": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "witness": "-23,21",
+          "observed_block_steps": 54,
+          "common_free_steps": null
+        },
+        {
+          "base": "-32,26",
+          "goal": "-10,77",
+          "steps": 91,
+          "worst_steps": null,
+          "finite_worst_steps": 95,
+          "mandatory": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "witness": "-6,54",
+          "observed_block_steps": 91,
+          "common_free_steps": null
+        },
+        {
+          "base": "-32,26",
+          "goal": "-7,36",
+          "steps": 45,
+          "worst_steps": null,
+          "finite_worst_steps": 47,
+          "mandatory": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "witness": "-23,21",
+          "observed_block_steps": 45,
+          "common_free_steps": null
+        },
+        {
+          "base": "-32,26",
+          "goal": "-45,27",
+          "steps": 18,
+          "worst_steps": 20,
+          "finite_worst_steps": 20,
+          "mandatory": [],
+          "witness": "-40,29",
+          "observed_block_steps": 18,
+          "common_free_steps": null
+        },
+        {
+          "base": "-32,26",
+          "goal": "-55,-45",
+          "steps": 128,
+          "worst_steps": 134,
+          "finite_worst_steps": 134,
+          "mandatory": [],
+          "witness": "-37,24",
+          "observed_block_steps": 128,
+          "common_free_steps": null
+        },
+        {
+          "base": "-32,26",
+          "goal": "-6,-71",
+          "steps": 227,
+          "worst_steps": 233,
+          "finite_worst_steps": 233,
+          "mandatory": [],
+          "witness": "-37,24",
+          "observed_block_steps": 227,
+          "common_free_steps": null
+        },
+        {
+          "base": "-32,26",
+          "goal": "62,-77",
+          "steps": 309,
+          "worst_steps": 315,
+          "finite_worst_steps": 315,
+          "mandatory": [],
+          "witness": "-37,24",
+          "observed_block_steps": 309,
+          "common_free_steps": null
+        },
+        {
+          "base": "-32,26",
+          "goal": "80,-64",
+          "steps": 342,
+          "worst_steps": 348,
+          "finite_worst_steps": 348,
+          "mandatory": [],
+          "witness": "-37,24",
+          "observed_block_steps": 342,
+          "common_free_steps": null
+        },
+        {
+          "base": "-32,26",
+          "goal": "8,-37",
+          "steps": 311,
+          "worst_steps": 319,
+          "finite_worst_steps": 319,
+          "mandatory": [],
+          "witness": "26,-48",
+          "observed_block_steps": 311,
+          "common_free_steps": null
+        },
+        {
+          "base": "-45,27",
+          "goal": "-8,46",
+          "steps": 70,
+          "worst_steps": null,
+          "finite_worst_steps": 72,
+          "mandatory": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "witness": "-41,23",
+          "observed_block_steps": 70,
+          "common_free_steps": null
+        },
+        {
+          "base": "-45,27",
+          "goal": "-10,77",
+          "steps": 107,
+          "worst_steps": null,
+          "finite_worst_steps": 111,
+          "mandatory": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "witness": "-6,54",
+          "observed_block_steps": 107,
+          "common_free_steps": null
+        },
+        {
+          "base": "-45,27",
+          "goal": "-7,36",
+          "steps": 61,
+          "worst_steps": null,
+          "finite_worst_steps": 63,
+          "mandatory": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "witness": "-41,23",
+          "observed_block_steps": 61,
+          "common_free_steps": null
+        },
+        {
+          "base": "-45,27",
+          "goal": "-32,26",
+          "steps": 18,
+          "worst_steps": 20,
+          "finite_worst_steps": 20,
+          "mandatory": [],
+          "witness": "-44,27",
+          "observed_block_steps": 18,
+          "common_free_steps": null
+        },
+        {
+          "base": "-45,27",
+          "goal": "-55,-45",
+          "steps": 116,
+          "worst_steps": 118,
+          "finite_worst_steps": 118,
+          "mandatory": [],
+          "witness": "-45,26",
+          "observed_block_steps": 116,
+          "common_free_steps": null
+        },
+        {
+          "base": "-45,27",
+          "goal": "-6,-71",
+          "steps": 215,
+          "worst_steps": 217,
+          "finite_worst_steps": 217,
+          "mandatory": [],
+          "witness": "-45,26",
+          "observed_block_steps": 215,
+          "common_free_steps": null
+        },
+        {
+          "base": "-45,27",
+          "goal": "62,-77",
+          "steps": 297,
+          "worst_steps": 299,
+          "finite_worst_steps": 299,
+          "mandatory": [],
+          "witness": "-45,26",
+          "observed_block_steps": 297,
+          "common_free_steps": null
+        },
+        {
+          "base": "-45,27",
+          "goal": "80,-64",
+          "steps": 330,
+          "worst_steps": 332,
+          "finite_worst_steps": 332,
+          "mandatory": [],
+          "witness": "-45,26",
+          "observed_block_steps": 330,
+          "common_free_steps": null
+        },
+        {
+          "base": "-45,27",
+          "goal": "8,-37",
+          "steps": 299,
+          "worst_steps": 307,
+          "finite_worst_steps": 307,
+          "mandatory": [],
+          "witness": "26,-48",
+          "observed_block_steps": 299,
+          "common_free_steps": null
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-8,46",
+          "steps": 178,
+          "worst_steps": null,
+          "finite_worst_steps": 188,
+          "mandatory": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "witness": "-37,23",
+          "observed_block_steps": 178,
+          "common_free_steps": null
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-10,77",
+          "steps": 215,
+          "worst_steps": null,
+          "finite_worst_steps": 225,
+          "mandatory": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "witness": "-37,23",
+          "observed_block_steps": 215,
+          "common_free_steps": null
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-7,36",
+          "steps": 169,
+          "worst_steps": null,
+          "finite_worst_steps": 179,
+          "mandatory": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "witness": "-37,23",
+          "observed_block_steps": 169,
+          "common_free_steps": null
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-32,26",
+          "steps": 128,
+          "worst_steps": 134,
+          "finite_worst_steps": 134,
+          "mandatory": [],
+          "witness": "-37,23",
+          "observed_block_steps": 128,
+          "common_free_steps": null
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-45,27",
+          "steps": 116,
+          "worst_steps": 118,
+          "finite_worst_steps": 118,
+          "mandatory": [],
+          "witness": "-72,-16",
+          "observed_block_steps": 116,
+          "common_free_steps": null
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-6,-71",
+          "steps": 99,
+          "worst_steps": 101,
+          "finite_worst_steps": 101,
+          "mandatory": [],
+          "witness": "-28,-83",
+          "observed_block_steps": 99,
+          "common_free_steps": null
+        },
+        {
+          "base": "-55,-45",
+          "goal": "62,-77",
+          "steps": 181,
+          "worst_steps": 183,
+          "finite_worst_steps": 183,
+          "mandatory": [],
+          "witness": "-28,-83",
+          "observed_block_steps": 181,
+          "common_free_steps": null
+        },
+        {
+          "base": "-55,-45",
+          "goal": "80,-64",
+          "steps": 214,
+          "worst_steps": 216,
+          "finite_worst_steps": 216,
+          "mandatory": [],
+          "witness": "-28,-83",
+          "observed_block_steps": 214,
+          "common_free_steps": null
+        },
+        {
+          "base": "-55,-45",
+          "goal": "8,-37",
+          "steps": 183,
+          "worst_steps": 191,
+          "finite_worst_steps": 191,
+          "mandatory": [],
+          "witness": "26,-48",
+          "observed_block_steps": 183,
+          "common_free_steps": null
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-8,46",
+          "steps": 277,
+          "worst_steps": null,
+          "finite_worst_steps": 287,
+          "mandatory": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "witness": "-37,23",
+          "observed_block_steps": 277,
+          "common_free_steps": null
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-10,77",
+          "steps": 314,
+          "worst_steps": null,
+          "finite_worst_steps": 324,
+          "mandatory": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "witness": "-37,23",
+          "observed_block_steps": 314,
+          "common_free_steps": null
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-7,36",
+          "steps": 268,
+          "worst_steps": null,
+          "finite_worst_steps": 278,
+          "mandatory": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "witness": "-37,23",
+          "observed_block_steps": 268,
+          "common_free_steps": null
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-32,26",
+          "steps": 227,
+          "worst_steps": 233,
+          "finite_worst_steps": 233,
+          "mandatory": [],
+          "witness": "-37,23",
+          "observed_block_steps": 227,
+          "common_free_steps": null
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-45,27",
+          "steps": 215,
+          "worst_steps": 217,
+          "finite_worst_steps": 217,
+          "mandatory": [],
+          "witness": "-26,-83",
+          "observed_block_steps": 215,
+          "common_free_steps": null
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-55,-45",
+          "steps": 99,
+          "worst_steps": 101,
+          "finite_worst_steps": 101,
+          "mandatory": [],
+          "witness": "-26,-83",
+          "observed_block_steps": 99,
+          "common_free_steps": null
+        },
+        {
+          "base": "-6,-71",
+          "goal": "62,-77",
+          "steps": 82,
+          "worst_steps": 84,
+          "finite_worst_steps": 84,
+          "mandatory": [],
+          "witness": "3,-67",
+          "observed_block_steps": 82,
+          "common_free_steps": null
+        },
+        {
+          "base": "-6,-71",
+          "goal": "80,-64",
+          "steps": 115,
+          "worst_steps": 117,
+          "finite_worst_steps": 117,
+          "mandatory": [],
+          "witness": "37,-53",
+          "observed_block_steps": 115,
+          "common_free_steps": null
+        },
+        {
+          "base": "-6,-71",
+          "goal": "8,-37",
+          "steps": 84,
+          "worst_steps": 92,
+          "finite_worst_steps": 92,
+          "mandatory": [],
+          "witness": "26,-48",
+          "observed_block_steps": 84,
+          "common_free_steps": null
+        },
+        {
+          "base": "62,-77",
+          "goal": "-8,46",
+          "steps": 359,
+          "worst_steps": null,
+          "finite_worst_steps": 369,
+          "mandatory": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "witness": "-37,23",
+          "observed_block_steps": 359,
+          "common_free_steps": null
+        },
+        {
+          "base": "62,-77",
+          "goal": "-10,77",
+          "steps": 396,
+          "worst_steps": null,
+          "finite_worst_steps": 406,
+          "mandatory": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "witness": "-37,23",
+          "observed_block_steps": 396,
+          "common_free_steps": null
+        },
+        {
+          "base": "62,-77",
+          "goal": "-7,36",
+          "steps": 350,
+          "worst_steps": null,
+          "finite_worst_steps": 360,
+          "mandatory": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "witness": "-37,23",
+          "observed_block_steps": 350,
+          "common_free_steps": null
+        },
+        {
+          "base": "62,-77",
+          "goal": "-32,26",
+          "steps": 309,
+          "worst_steps": 315,
+          "finite_worst_steps": 315,
+          "mandatory": [],
+          "witness": "-37,23",
+          "observed_block_steps": 309,
+          "common_free_steps": null
+        },
+        {
+          "base": "62,-77",
+          "goal": "-45,27",
+          "steps": 297,
+          "worst_steps": 299,
+          "finite_worst_steps": 299,
+          "mandatory": [],
+          "witness": "5,-67",
+          "observed_block_steps": 297,
+          "common_free_steps": null
+        },
+        {
+          "base": "62,-77",
+          "goal": "-55,-45",
+          "steps": 181,
+          "worst_steps": 183,
+          "finite_worst_steps": 183,
+          "mandatory": [],
+          "witness": "5,-67",
+          "observed_block_steps": 181,
+          "common_free_steps": null
+        },
+        {
+          "base": "62,-77",
+          "goal": "-6,-71",
+          "steps": 82,
+          "worst_steps": 84,
+          "finite_worst_steps": 84,
+          "mandatory": [],
+          "witness": "5,-67",
+          "observed_block_steps": 82,
+          "common_free_steps": null
+        },
+        {
+          "base": "62,-77",
+          "goal": "80,-64",
+          "steps": 43,
+          "worst_steps": 65,
+          "finite_worst_steps": 65,
+          "mandatory": [],
+          "witness": "86,-68",
+          "observed_block_steps": 43,
+          "common_free_steps": null
+        },
+        {
+          "base": "62,-77",
+          "goal": "8,-37",
+          "steps": 94,
+          "worst_steps": 94,
+          "finite_worst_steps": 94,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 94,
+          "common_free_steps": null
+        },
+        {
+          "base": "80,-64",
+          "goal": "-8,46",
+          "steps": 392,
+          "worst_steps": null,
+          "finite_worst_steps": 402,
+          "mandatory": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "witness": "-37,23",
+          "observed_block_steps": 392,
+          "common_free_steps": null
+        },
+        {
+          "base": "80,-64",
+          "goal": "-10,77",
+          "steps": 429,
+          "worst_steps": null,
+          "finite_worst_steps": 439,
+          "mandatory": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "witness": "-37,23",
+          "observed_block_steps": 429,
+          "common_free_steps": null
+        },
+        {
+          "base": "80,-64",
+          "goal": "-7,36",
+          "steps": 383,
+          "worst_steps": null,
+          "finite_worst_steps": 393,
+          "mandatory": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "witness": "-37,23",
+          "observed_block_steps": 383,
+          "common_free_steps": null
+        },
+        {
+          "base": "80,-64",
+          "goal": "-32,26",
+          "steps": 342,
+          "worst_steps": 348,
+          "finite_worst_steps": 348,
+          "mandatory": [],
+          "witness": "-37,23",
+          "observed_block_steps": 342,
+          "common_free_steps": null
+        },
+        {
+          "base": "80,-64",
+          "goal": "-45,27",
+          "steps": 330,
+          "worst_steps": 332,
+          "finite_worst_steps": 332,
+          "mandatory": [],
+          "witness": "41,-53",
+          "observed_block_steps": 330,
+          "common_free_steps": null
+        },
+        {
+          "base": "80,-64",
+          "goal": "-55,-45",
+          "steps": 214,
+          "worst_steps": 216,
+          "finite_worst_steps": 216,
+          "mandatory": [],
+          "witness": "41,-53",
+          "observed_block_steps": 214,
+          "common_free_steps": null
+        },
+        {
+          "base": "80,-64",
+          "goal": "-6,-71",
+          "steps": 115,
+          "worst_steps": 117,
+          "finite_worst_steps": 117,
+          "mandatory": [],
+          "witness": "41,-53",
+          "observed_block_steps": 115,
+          "common_free_steps": null
+        },
+        {
+          "base": "80,-64",
+          "goal": "62,-77",
+          "steps": 43,
+          "worst_steps": 65,
+          "finite_worst_steps": 65,
+          "mandatory": [],
+          "witness": "86,-66",
+          "observed_block_steps": 43,
+          "common_free_steps": null
+        },
+        {
+          "base": "80,-64",
+          "goal": "8,-37",
+          "steps": 99,
+          "worst_steps": 99,
+          "finite_worst_steps": 99,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 99,
+          "common_free_steps": null
+        },
+        {
+          "base": "8,-37",
+          "goal": "-8,46",
+          "steps": 361,
+          "worst_steps": null,
+          "finite_worst_steps": 371,
+          "mandatory": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "witness": "-37,23",
+          "observed_block_steps": 361,
+          "common_free_steps": null
+        },
+        {
+          "base": "8,-37",
+          "goal": "-10,77",
+          "steps": 398,
+          "worst_steps": null,
+          "finite_worst_steps": 408,
+          "mandatory": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "witness": "-37,23",
+          "observed_block_steps": 398,
+          "common_free_steps": null
+        },
+        {
+          "base": "8,-37",
+          "goal": "-7,36",
+          "steps": 352,
+          "worst_steps": null,
+          "finite_worst_steps": 362,
+          "mandatory": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "witness": "-37,23",
+          "observed_block_steps": 352,
+          "common_free_steps": null
+        },
+        {
+          "base": "8,-37",
+          "goal": "-32,26",
+          "steps": 311,
+          "worst_steps": 319,
+          "finite_worst_steps": 319,
+          "mandatory": [],
+          "witness": "26,-47",
+          "observed_block_steps": 311,
+          "common_free_steps": null
+        },
+        {
+          "base": "8,-37",
+          "goal": "-45,27",
+          "steps": 299,
+          "worst_steps": 307,
+          "finite_worst_steps": 307,
+          "mandatory": [],
+          "witness": "26,-47",
+          "observed_block_steps": 299,
+          "common_free_steps": null
+        },
+        {
+          "base": "8,-37",
+          "goal": "-55,-45",
+          "steps": 183,
+          "worst_steps": 191,
+          "finite_worst_steps": 191,
+          "mandatory": [],
+          "witness": "26,-47",
+          "observed_block_steps": 183,
+          "common_free_steps": null
+        },
+        {
+          "base": "8,-37",
+          "goal": "-6,-71",
+          "steps": 84,
+          "worst_steps": 92,
+          "finite_worst_steps": 92,
+          "mandatory": [],
+          "witness": "26,-47",
+          "observed_block_steps": 84,
+          "common_free_steps": null
+        },
+        {
+          "base": "8,-37",
+          "goal": "62,-77",
+          "steps": 94,
+          "worst_steps": 94,
+          "finite_worst_steps": 94,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 94,
+          "common_free_steps": null
+        },
+        {
+          "base": "8,-37",
+          "goal": "80,-64",
+          "steps": 99,
+          "worst_steps": 99,
+          "finite_worst_steps": 99,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 99,
+          "common_free_steps": null
+        }
+      ]
+    },
+    {
+      "site": "Örebro",
+      "scans": 237,
+      "prior_free": 6102,
+      "partition": {
+        "free": 1390,
+        "occupied": 11,
+        "unknown": 4701
+      },
+      "attempted": 90,
+      "reachable": 90,
+      "finite": 90,
+      "disconnectable": 0,
+      "observed_block_connected": 72,
+      "common_free_connected": 12,
+      "mean_ratio": 1.5797131797886088,
+      "max_ratio": 7.9714285714285715,
+      "budgets": [
+        {
+          "factor": 1,
+          "nominal": 90,
+          "robust": 18,
+          "observed_block": 72,
+          "common_free": 12
+        },
+        {
+          "factor": 1.25,
+          "nominal": 90,
+          "robust": 66,
+          "observed_block": 72,
+          "common_free": 12
+        },
+        {
+          "factor": 1.5,
+          "nominal": 90,
+          "robust": 68,
+          "observed_block": 72,
+          "common_free": 12
+        },
+        {
+          "factor": 2,
+          "nominal": 90,
+          "robust": 72,
+          "observed_block": 72,
+          "common_free": 12
+        },
+        {
+          "factor": 3,
+          "nominal": 90,
+          "robust": 84,
+          "observed_block": 72,
+          "common_free": 12
+        },
+        {
+          "factor": 5,
+          "nominal": 90,
+          "robust": 86,
+          "observed_block": 72,
+          "common_free": 12
+        },
+        {
+          "factor": 8,
+          "nominal": 90,
+          "robust": 90,
+          "observed_block": 72,
+          "common_free": 12
+        }
+      ],
+      "rows": [
+        {
+          "base": "0,1",
+          "goal": "6,39",
+          "steps": 46,
+          "worst_steps": 48,
+          "finite_worst_steps": 48,
+          "mandatory": [],
+          "witness": "0,2",
+          "observed_block_steps": null,
+          "common_free_steps": null
+        },
+        {
+          "base": "0,1",
+          "goal": "30,61",
+          "steps": 92,
+          "worst_steps": 98,
+          "finite_worst_steps": 98,
+          "mandatory": [],
+          "witness": "8,40",
+          "observed_block_steps": null,
+          "common_free_steps": null
+        },
+        {
+          "base": "0,1",
+          "goal": "35,141",
+          "steps": 177,
+          "worst_steps": 183,
+          "finite_worst_steps": 183,
+          "mandatory": [],
+          "witness": "8,40",
+          "observed_block_steps": null,
+          "common_free_steps": null
+        },
+        {
+          "base": "0,1",
+          "goal": "23,160",
+          "steps": 188,
+          "worst_steps": 212,
+          "finite_worst_steps": 212,
+          "mandatory": [],
+          "witness": "1,83",
+          "observed_block_steps": null,
+          "common_free_steps": null
+        },
+        {
+          "base": "0,1",
+          "goal": "5,120",
+          "steps": 126,
+          "worst_steps": 280,
+          "finite_worst_steps": 280,
+          "mandatory": [],
+          "witness": "1,83",
+          "observed_block_steps": null,
+          "common_free_steps": null
+        },
+        {
+          "base": "0,1",
+          "goal": "4,80",
+          "steps": 85,
+          "worst_steps": 87,
+          "finite_worst_steps": 87,
+          "mandatory": [],
+          "witness": "0,2",
+          "observed_block_steps": null,
+          "common_free_steps": null
+        },
+        {
+          "base": "0,1",
+          "goal": "2,42",
+          "steps": 45,
+          "worst_steps": 47,
+          "finite_worst_steps": 47,
+          "mandatory": [],
+          "witness": "0,2",
+          "observed_block_steps": null,
+          "common_free_steps": null
+        },
+        {
+          "base": "0,1",
+          "goal": "-31,40",
+          "steps": 72,
+          "worst_steps": 74,
+          "finite_worst_steps": 74,
+          "mandatory": [],
+          "witness": "0,2",
+          "observed_block_steps": null,
+          "common_free_steps": null
+        },
+        {
+          "base": "0,1",
+          "goal": "-71,44",
+          "steps": 116,
+          "worst_steps": 118,
+          "finite_worst_steps": 118,
+          "mandatory": [],
+          "witness": "0,2",
+          "observed_block_steps": null,
+          "common_free_steps": null
+        },
+        {
+          "base": "6,39",
+          "goal": "0,1",
+          "steps": 46,
+          "worst_steps": 48,
+          "finite_worst_steps": 48,
+          "mandatory": [],
+          "witness": "-1,10",
+          "observed_block_steps": null,
+          "common_free_steps": null
+        },
+        {
+          "base": "6,39",
+          "goal": "30,61",
+          "steps": 46,
+          "worst_steps": 52,
+          "finite_worst_steps": 52,
+          "mandatory": [],
+          "witness": "8,40",
+          "observed_block_steps": 46,
+          "common_free_steps": null
+        },
+        {
+          "base": "6,39",
+          "goal": "35,141",
+          "steps": 131,
+          "worst_steps": 137,
+          "finite_worst_steps": 137,
+          "mandatory": [],
+          "witness": "8,40",
+          "observed_block_steps": 131,
+          "common_free_steps": null
+        },
+        {
+          "base": "6,39",
+          "goal": "23,160",
+          "steps": 152,
+          "worst_steps": 166,
+          "finite_worst_steps": 166,
+          "mandatory": [],
+          "witness": "1,83",
+          "observed_block_steps": 152,
+          "common_free_steps": null
+        },
+        {
+          "base": "6,39",
+          "goal": "5,120",
+          "steps": 90,
+          "worst_steps": 234,
+          "finite_worst_steps": 234,
+          "mandatory": [],
+          "witness": "1,83",
+          "observed_block_steps": 90,
+          "common_free_steps": null
+        },
+        {
+          "base": "6,39",
+          "goal": "4,80",
+          "steps": 43,
+          "worst_steps": 43,
+          "finite_worst_steps": 43,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 43,
+          "common_free_steps": null
+        },
+        {
+          "base": "6,39",
+          "goal": "2,42",
+          "steps": 7,
+          "worst_steps": 7,
+          "finite_worst_steps": 7,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 7,
+          "common_free_steps": 7
+        },
+        {
+          "base": "6,39",
+          "goal": "-31,40",
+          "steps": 38,
+          "worst_steps": 38,
+          "finite_worst_steps": 38,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 38,
+          "common_free_steps": 38
+        },
+        {
+          "base": "6,39",
+          "goal": "-71,44",
+          "steps": 82,
+          "worst_steps": 82,
+          "finite_worst_steps": 82,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 82,
+          "common_free_steps": 82
+        },
+        {
+          "base": "30,61",
+          "goal": "0,1",
+          "steps": 92,
+          "worst_steps": 98,
+          "finite_worst_steps": 98,
+          "mandatory": [],
+          "witness": "10,40",
+          "observed_block_steps": null,
+          "common_free_steps": null
+        },
+        {
+          "base": "30,61",
+          "goal": "6,39",
+          "steps": 46,
+          "worst_steps": 52,
+          "finite_worst_steps": 52,
+          "mandatory": [],
+          "witness": "10,40",
+          "observed_block_steps": 46,
+          "common_free_steps": null
+        },
+        {
+          "base": "30,61",
+          "goal": "35,141",
+          "steps": 85,
+          "worst_steps": 85,
+          "finite_worst_steps": 85,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 85,
+          "common_free_steps": null
+        },
+        {
+          "base": "30,61",
+          "goal": "23,160",
+          "steps": 120,
+          "worst_steps": 194,
+          "finite_worst_steps": 194,
+          "mandatory": [],
+          "witness": "31,162",
+          "observed_block_steps": 120,
+          "common_free_steps": null
+        },
+        {
+          "base": "30,61",
+          "goal": "5,120",
+          "steps": 132,
+          "worst_steps": 188,
+          "finite_worst_steps": 188,
+          "mandatory": [],
+          "witness": "1,83",
+          "observed_block_steps": 132,
+          "common_free_steps": null
+        },
+        {
+          "base": "30,61",
+          "goal": "4,80",
+          "steps": 85,
+          "worst_steps": 87,
+          "finite_worst_steps": 87,
+          "mandatory": [],
+          "witness": "24,41",
+          "observed_block_steps": 85,
+          "common_free_steps": null
+        },
+        {
+          "base": "30,61",
+          "goal": "2,42",
+          "steps": 51,
+          "worst_steps": 53,
+          "finite_worst_steps": 53,
+          "mandatory": [],
+          "witness": "10,40",
+          "observed_block_steps": 51,
+          "common_free_steps": null
+        },
+        {
+          "base": "30,61",
+          "goal": "-31,40",
+          "steps": 82,
+          "worst_steps": 88,
+          "finite_worst_steps": 88,
+          "mandatory": [],
+          "witness": "10,40",
+          "observed_block_steps": 82,
+          "common_free_steps": null
+        },
+        {
+          "base": "30,61",
+          "goal": "-71,44",
+          "steps": 126,
+          "worst_steps": 128,
+          "finite_worst_steps": 128,
+          "mandatory": [],
+          "witness": "10,40",
+          "observed_block_steps": 126,
+          "common_free_steps": null
+        },
+        {
+          "base": "35,141",
+          "goal": "0,1",
+          "steps": 177,
+          "worst_steps": 183,
+          "finite_worst_steps": 183,
+          "mandatory": [],
+          "witness": "10,40",
+          "observed_block_steps": null,
+          "common_free_steps": null
+        },
+        {
+          "base": "35,141",
+          "goal": "6,39",
+          "steps": 131,
+          "worst_steps": 137,
+          "finite_worst_steps": 137,
+          "mandatory": [],
+          "witness": "10,40",
+          "observed_block_steps": 131,
+          "common_free_steps": null
+        },
+        {
+          "base": "35,141",
+          "goal": "30,61",
+          "steps": 85,
+          "worst_steps": 85,
+          "finite_worst_steps": 85,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 85,
+          "common_free_steps": null
+        },
+        {
+          "base": "35,141",
+          "goal": "23,160",
+          "steps": 35,
+          "worst_steps": 279,
+          "finite_worst_steps": 279,
+          "mandatory": [],
+          "witness": "31,162",
+          "observed_block_steps": 35,
+          "common_free_steps": null
+        },
+        {
+          "base": "35,141",
+          "goal": "5,120",
+          "steps": 103,
+          "worst_steps": 217,
+          "finite_worst_steps": 217,
+          "mandatory": [],
+          "witness": "31,162",
+          "observed_block_steps": 103,
+          "common_free_steps": null
+        },
+        {
+          "base": "35,141",
+          "goal": "4,80",
+          "steps": 144,
+          "worst_steps": 170,
+          "finite_worst_steps": 170,
+          "mandatory": [],
+          "witness": "31,162",
+          "observed_block_steps": 144,
+          "common_free_steps": null
+        },
+        {
+          "base": "35,141",
+          "goal": "2,42",
+          "steps": 136,
+          "worst_steps": 138,
+          "finite_worst_steps": 138,
+          "mandatory": [],
+          "witness": "10,40",
+          "observed_block_steps": 136,
+          "common_free_steps": null
+        },
+        {
+          "base": "35,141",
+          "goal": "-31,40",
+          "steps": 167,
+          "worst_steps": 173,
+          "finite_worst_steps": 173,
+          "mandatory": [],
+          "witness": "10,40",
+          "observed_block_steps": 167,
+          "common_free_steps": null
+        },
+        {
+          "base": "35,141",
+          "goal": "-71,44",
+          "steps": 211,
+          "worst_steps": 213,
+          "finite_worst_steps": 213,
+          "mandatory": [],
+          "witness": "10,40",
+          "observed_block_steps": 211,
+          "common_free_steps": null
+        },
+        {
+          "base": "23,160",
+          "goal": "0,1",
+          "steps": 188,
+          "worst_steps": 212,
+          "finite_worst_steps": 212,
+          "mandatory": [],
+          "witness": "0,143",
+          "observed_block_steps": null,
+          "common_free_steps": null
+        },
+        {
+          "base": "23,160",
+          "goal": "6,39",
+          "steps": 152,
+          "worst_steps": 166,
+          "finite_worst_steps": 166,
+          "mandatory": [],
+          "witness": "0,143",
+          "observed_block_steps": 152,
+          "common_free_steps": null
+        },
+        {
+          "base": "23,160",
+          "goal": "30,61",
+          "steps": 120,
+          "worst_steps": 194,
+          "finite_worst_steps": 194,
+          "mandatory": [],
+          "witness": "31,162",
+          "observed_block_steps": 120,
+          "common_free_steps": null
+        },
+        {
+          "base": "23,160",
+          "goal": "35,141",
+          "steps": 35,
+          "worst_steps": 279,
+          "finite_worst_steps": 279,
+          "mandatory": [],
+          "witness": "31,162",
+          "observed_block_steps": 35,
+          "common_free_steps": null
+        },
+        {
+          "base": "23,160",
+          "goal": "5,120",
+          "steps": 68,
+          "worst_steps": 252,
+          "finite_worst_steps": 252,
+          "mandatory": [],
+          "witness": "0,143",
+          "observed_block_steps": 68,
+          "common_free_steps": null
+        },
+        {
+          "base": "23,160",
+          "goal": "4,80",
+          "steps": 109,
+          "worst_steps": 205,
+          "finite_worst_steps": 205,
+          "mandatory": [],
+          "witness": "0,143",
+          "observed_block_steps": 109,
+          "common_free_steps": null
+        },
+        {
+          "base": "23,160",
+          "goal": "2,42",
+          "steps": 145,
+          "worst_steps": 171,
+          "finite_worst_steps": 171,
+          "mandatory": [],
+          "witness": "0,143",
+          "observed_block_steps": 145,
+          "common_free_steps": null
+        },
+        {
+          "base": "23,160",
+          "goal": "-31,40",
+          "steps": 178,
+          "worst_steps": 202,
+          "finite_worst_steps": 202,
+          "mandatory": [],
+          "witness": "0,143",
+          "observed_block_steps": 178,
+          "common_free_steps": null
+        },
+        {
+          "base": "23,160",
+          "goal": "-71,44",
+          "steps": 218,
+          "worst_steps": 246,
+          "finite_worst_steps": 246,
+          "mandatory": [],
+          "witness": "0,143",
+          "observed_block_steps": 218,
+          "common_free_steps": null
+        },
+        {
+          "base": "5,120",
+          "goal": "0,1",
+          "steps": 126,
+          "worst_steps": 280,
+          "finite_worst_steps": 280,
+          "mandatory": [],
+          "witness": "1,85",
+          "observed_block_steps": null,
+          "common_free_steps": null
+        },
+        {
+          "base": "5,120",
+          "goal": "6,39",
+          "steps": 90,
+          "worst_steps": 234,
+          "finite_worst_steps": 234,
+          "mandatory": [],
+          "witness": "1,85",
+          "observed_block_steps": 90,
+          "common_free_steps": null
+        },
+        {
+          "base": "5,120",
+          "goal": "30,61",
+          "steps": 132,
+          "worst_steps": 188,
+          "finite_worst_steps": 188,
+          "mandatory": [],
+          "witness": "1,85",
+          "observed_block_steps": 132,
+          "common_free_steps": null
+        },
+        {
+          "base": "5,120",
+          "goal": "35,141",
+          "steps": 103,
+          "worst_steps": 217,
+          "finite_worst_steps": 217,
+          "mandatory": [],
+          "witness": "0,141",
+          "observed_block_steps": 103,
+          "common_free_steps": null
+        },
+        {
+          "base": "5,120",
+          "goal": "23,160",
+          "steps": 68,
+          "worst_steps": 252,
+          "finite_worst_steps": 252,
+          "mandatory": [],
+          "witness": "0,141",
+          "observed_block_steps": 68,
+          "common_free_steps": null
+        },
+        {
+          "base": "5,120",
+          "goal": "4,80",
+          "steps": 47,
+          "worst_steps": 273,
+          "finite_worst_steps": 273,
+          "mandatory": [],
+          "witness": "1,85",
+          "observed_block_steps": 47,
+          "common_free_steps": null
+        },
+        {
+          "base": "5,120",
+          "goal": "2,42",
+          "steps": 83,
+          "worst_steps": 239,
+          "finite_worst_steps": 239,
+          "mandatory": [],
+          "witness": "1,85",
+          "observed_block_steps": 83,
+          "common_free_steps": null
+        },
+        {
+          "base": "5,120",
+          "goal": "-31,40",
+          "steps": 116,
+          "worst_steps": 270,
+          "finite_worst_steps": 270,
+          "mandatory": [],
+          "witness": "1,85",
+          "observed_block_steps": 116,
+          "common_free_steps": null
+        },
+        {
+          "base": "5,120",
+          "goal": "-71,44",
+          "steps": 156,
+          "worst_steps": 314,
+          "finite_worst_steps": 314,
+          "mandatory": [],
+          "witness": "1,85",
+          "observed_block_steps": 156,
+          "common_free_steps": null
+        },
+        {
+          "base": "4,80",
+          "goal": "0,1",
+          "steps": 85,
+          "worst_steps": 87,
+          "finite_worst_steps": 87,
+          "mandatory": [],
+          "witness": "-1,10",
+          "observed_block_steps": null,
+          "common_free_steps": null
+        },
+        {
+          "base": "4,80",
+          "goal": "6,39",
+          "steps": 43,
+          "worst_steps": 43,
+          "finite_worst_steps": 43,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 43,
+          "common_free_steps": null
+        },
+        {
+          "base": "4,80",
+          "goal": "30,61",
+          "steps": 85,
+          "worst_steps": 87,
+          "finite_worst_steps": 87,
+          "mandatory": [],
+          "witness": "5,44",
+          "observed_block_steps": 85,
+          "common_free_steps": null
+        },
+        {
+          "base": "4,80",
+          "goal": "35,141",
+          "steps": 144,
+          "worst_steps": 170,
+          "finite_worst_steps": 170,
+          "mandatory": [],
+          "witness": "1,83",
+          "observed_block_steps": 144,
+          "common_free_steps": null
+        },
+        {
+          "base": "4,80",
+          "goal": "23,160",
+          "steps": 109,
+          "worst_steps": 205,
+          "finite_worst_steps": 205,
+          "mandatory": [],
+          "witness": "1,83",
+          "observed_block_steps": 109,
+          "common_free_steps": null
+        },
+        {
+          "base": "4,80",
+          "goal": "5,120",
+          "steps": 47,
+          "worst_steps": 273,
+          "finite_worst_steps": 273,
+          "mandatory": [],
+          "witness": "1,83",
+          "observed_block_steps": 47,
+          "common_free_steps": null
+        },
+        {
+          "base": "4,80",
+          "goal": "2,42",
+          "steps": 40,
+          "worst_steps": 40,
+          "finite_worst_steps": 40,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 40,
+          "common_free_steps": null
+        },
+        {
+          "base": "4,80",
+          "goal": "-31,40",
+          "steps": 75,
+          "worst_steps": 75,
+          "finite_worst_steps": 75,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 75,
+          "common_free_steps": null
+        },
+        {
+          "base": "4,80",
+          "goal": "-71,44",
+          "steps": 115,
+          "worst_steps": 117,
+          "finite_worst_steps": 117,
+          "mandatory": [],
+          "witness": "-26,42",
+          "observed_block_steps": 115,
+          "common_free_steps": null
+        },
+        {
+          "base": "2,42",
+          "goal": "0,1",
+          "steps": 45,
+          "worst_steps": 47,
+          "finite_worst_steps": 47,
+          "mandatory": [],
+          "witness": "-1,10",
+          "observed_block_steps": null,
+          "common_free_steps": null
+        },
+        {
+          "base": "2,42",
+          "goal": "6,39",
+          "steps": 7,
+          "worst_steps": 7,
+          "finite_worst_steps": 7,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 7,
+          "common_free_steps": 7
+        },
+        {
+          "base": "2,42",
+          "goal": "30,61",
+          "steps": 51,
+          "worst_steps": 53,
+          "finite_worst_steps": 53,
+          "mandatory": [],
+          "witness": "8,40",
+          "observed_block_steps": 51,
+          "common_free_steps": null
+        },
+        {
+          "base": "2,42",
+          "goal": "35,141",
+          "steps": 136,
+          "worst_steps": 138,
+          "finite_worst_steps": 138,
+          "mandatory": [],
+          "witness": "8,40",
+          "observed_block_steps": 136,
+          "common_free_steps": null
+        },
+        {
+          "base": "2,42",
+          "goal": "23,160",
+          "steps": 145,
+          "worst_steps": 171,
+          "finite_worst_steps": 171,
+          "mandatory": [],
+          "witness": "1,83",
+          "observed_block_steps": 145,
+          "common_free_steps": null
+        },
+        {
+          "base": "2,42",
+          "goal": "5,120",
+          "steps": 83,
+          "worst_steps": 239,
+          "finite_worst_steps": 239,
+          "mandatory": [],
+          "witness": "1,83",
+          "observed_block_steps": 83,
+          "common_free_steps": null
+        },
+        {
+          "base": "2,42",
+          "goal": "4,80",
+          "steps": 40,
+          "worst_steps": 40,
+          "finite_worst_steps": 40,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 40,
+          "common_free_steps": null
+        },
+        {
+          "base": "2,42",
+          "goal": "-31,40",
+          "steps": 35,
+          "worst_steps": 35,
+          "finite_worst_steps": 35,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 35,
+          "common_free_steps": 35
+        },
+        {
+          "base": "2,42",
+          "goal": "-71,44",
+          "steps": 75,
+          "worst_steps": 77,
+          "finite_worst_steps": 77,
+          "mandatory": [],
+          "witness": "1,42",
+          "observed_block_steps": 75,
+          "common_free_steps": 75
+        },
+        {
+          "base": "-31,40",
+          "goal": "0,1",
+          "steps": 72,
+          "worst_steps": 74,
+          "finite_worst_steps": 74,
+          "mandatory": [],
+          "witness": "0,38",
+          "observed_block_steps": null,
+          "common_free_steps": null
+        },
+        {
+          "base": "-31,40",
+          "goal": "6,39",
+          "steps": 38,
+          "worst_steps": 38,
+          "finite_worst_steps": 38,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 38,
+          "common_free_steps": 38
+        },
+        {
+          "base": "-31,40",
+          "goal": "30,61",
+          "steps": 82,
+          "worst_steps": 88,
+          "finite_worst_steps": 88,
+          "mandatory": [],
+          "witness": "8,40",
+          "observed_block_steps": 82,
+          "common_free_steps": null
+        },
+        {
+          "base": "-31,40",
+          "goal": "35,141",
+          "steps": 167,
+          "worst_steps": 173,
+          "finite_worst_steps": 173,
+          "mandatory": [],
+          "witness": "8,40",
+          "observed_block_steps": 167,
+          "common_free_steps": null
+        },
+        {
+          "base": "-31,40",
+          "goal": "23,160",
+          "steps": 178,
+          "worst_steps": 202,
+          "finite_worst_steps": 202,
+          "mandatory": [],
+          "witness": "1,83",
+          "observed_block_steps": 178,
+          "common_free_steps": null
+        },
+        {
+          "base": "-31,40",
+          "goal": "5,120",
+          "steps": 116,
+          "worst_steps": 270,
+          "finite_worst_steps": 270,
+          "mandatory": [],
+          "witness": "1,83",
+          "observed_block_steps": 116,
+          "common_free_steps": null
+        },
+        {
+          "base": "-31,40",
+          "goal": "4,80",
+          "steps": 75,
+          "worst_steps": 75,
+          "finite_worst_steps": 75,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 75,
+          "common_free_steps": null
+        },
+        {
+          "base": "-31,40",
+          "goal": "2,42",
+          "steps": 35,
+          "worst_steps": 35,
+          "finite_worst_steps": 35,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 35,
+          "common_free_steps": 35
+        },
+        {
+          "base": "-31,40",
+          "goal": "-71,44",
+          "steps": 44,
+          "worst_steps": 44,
+          "finite_worst_steps": 44,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 44,
+          "common_free_steps": 44
+        },
+        {
+          "base": "-71,44",
+          "goal": "0,1",
+          "steps": 116,
+          "worst_steps": 118,
+          "finite_worst_steps": 118,
+          "mandatory": [],
+          "witness": "0,38",
+          "observed_block_steps": null,
+          "common_free_steps": null
+        },
+        {
+          "base": "-71,44",
+          "goal": "6,39",
+          "steps": 82,
+          "worst_steps": 82,
+          "finite_worst_steps": 82,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 82,
+          "common_free_steps": 82
+        },
+        {
+          "base": "-71,44",
+          "goal": "30,61",
+          "steps": 126,
+          "worst_steps": 128,
+          "finite_worst_steps": 128,
+          "mandatory": [],
+          "witness": "8,40",
+          "observed_block_steps": 126,
+          "common_free_steps": null
+        },
+        {
+          "base": "-71,44",
+          "goal": "35,141",
+          "steps": 211,
+          "worst_steps": 213,
+          "finite_worst_steps": 213,
+          "mandatory": [],
+          "witness": "8,40",
+          "observed_block_steps": 211,
+          "common_free_steps": null
+        },
+        {
+          "base": "-71,44",
+          "goal": "23,160",
+          "steps": 218,
+          "worst_steps": 246,
+          "finite_worst_steps": 246,
+          "mandatory": [],
+          "witness": "1,83",
+          "observed_block_steps": 218,
+          "common_free_steps": null
+        },
+        {
+          "base": "-71,44",
+          "goal": "5,120",
+          "steps": 156,
+          "worst_steps": 314,
+          "finite_worst_steps": 314,
+          "mandatory": [],
+          "witness": "1,83",
+          "observed_block_steps": 156,
+          "common_free_steps": null
+        },
+        {
+          "base": "-71,44",
+          "goal": "4,80",
+          "steps": 115,
+          "worst_steps": 117,
+          "finite_worst_steps": 117,
+          "mandatory": [],
+          "witness": "-28,42",
+          "observed_block_steps": 115,
+          "common_free_steps": null
+        },
+        {
+          "base": "-71,44",
+          "goal": "2,42",
+          "steps": 75,
+          "worst_steps": 77,
+          "finite_worst_steps": 77,
+          "mandatory": [],
+          "witness": "-28,42",
+          "observed_block_steps": 75,
+          "common_free_steps": 75
+        },
+        {
+          "base": "-71,44",
+          "goal": "-31,40",
+          "steps": 44,
+          "worst_steps": 44,
+          "finite_worst_steps": 44,
+          "mandatory": [],
+          "witness": null,
+          "observed_block_steps": 44,
+          "common_free_steps": 44
+        }
+      ]
+    }
+  ]
+}

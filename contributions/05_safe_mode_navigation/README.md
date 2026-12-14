@@ -1,5 +1,80 @@
 # Safe-Mode Navigation
 
+## Recorded timestamp watchdog follow-up — 2026-12-11
+
+[Executed 20-variant replay](RECORDED_TIME_GAP_EVIDENCE_2026-12-11.md) on 1,316 real LiDAR scans; prior site summaries reproduced exactly. Recorded sampling gaps strongly affect watchdog stop-time diagnostics. No native ROS watchdog or physical braking validation.
+
+## Recorded Gazebo motion · C05
+
+![C05 Gazebo](robot/rendered.gif)
+
+### What was implemented and measured — Sentinel
+
+| Stage | Evidence |
+|---|---|
+| Method | Exercise the original safe-mode state machine in commissioning and a separate LiDAR wall-approach controller with real simulated scan feedback. |
+| Execution and result | Separate LiDAR safety mission passed the scoped wall-approach gate; the initial commissioning used declared synthetic risk. |
+| Limitations | No physical stop-latency, certification or universal collision avoidance claim. |
+
+**Files:** [execution code](../../scripts/research_safety_missions/run_safety.py) · [measured report](../../robots/EXECUTED_NATIVE_AND_LIDAR_MISSIONS_2026-12-14.json) · [run 49300150589](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300150589) · [SDF](robot/model.sdf) · [assets](assets/) · [code](code/) · [docs](docs/) · [experiments](experiments/) · [results](results/) · [tests](tests/).
+
+**Data and reproduction:** [c05_recorded_lidar_verified_2026-12-10.json](../../evidence/c05_recorded_lidar_verified_2026-12-10.json) · [c05_two_site_lidar_supervisor_2026-12-10.json](../../evidence/c05_two_site_lidar_supervisor_2026-12-10.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
+Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
+
+Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 4096 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757482660)
+
+### Executed native research mission in Gazebo — 2026-12-14
+
+![Observed Gazebo mission](robot/lidar_safety_mission.svg)
+
+**PASS** — 167 rendered LiDAR scans; minimum conservative body clearance 0.317 m, final command 0 m/s. Static straight wall approach, not general safety certification.
+
+[Observed evidence](robot/lidar_safety_mission.json) · [ROS 2/Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300150589)
+
+
+### Actual Gazebo Harmonic rendering and ROS bag — 2026-12-14
+
+![Sentinel actual Gazebo overhead camera frame](robot/gazebo_scene.png)
+
+**PASS — rendered sensor commissioning.** Sensor counts during the motion check: scan: 27. MCAP bag: 2739 messages for the batch. The PNG is from an independent simulator observer camera, with SHA-256 verified on decoded bytes. Not a physical robot photograph or validation of the full autonomous mission.
+
+[Image and sensor provenance](robot/gazebo_rendered_evidence.json) · [ROS bag and full artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16759785742)
+
+
+## Sentinel — dedicated C05 research robot
+
+![Sentinel robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Switch speed and stop under risk. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c05/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Sentinel trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.302 m, 101 world pose samples, 101 wheel odometry messages and 108 IMU messages. This is executed simulation, not physical robot data. The original C05 controller used declared synthetic risk inputs.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753839005)
+
+
+
+## 2026-12-14 — New Freiburg FR079 real scan replay
+
+[Recorded FR079 watchdog study](docs/FR079_RECORDED_WATCHDOG_2026-12-14.md): 4934 real FLASER records from a pinned full CARMEN log; q10/sector/all-min comparators, virtual deadline sensitivity and recorded timestamp gaps. Diagnostic JS only; original archive checksum reconciliation and native ROS/physical validation pending.
+
+
+## 2026-12-14 — Chronological C04–C05 returnability replay
+
+[Three-site chronological supervision](docs/CHRONOLOGICAL_RETURN_SUPERVISION_2026-12-14.md) uses ten cumulative later scan snapshots per site on the pinned Intel, MIT and Örebro logs. Compares optimistic baseline, coverage gate and two-update recovery persistence with three distance budgets. Fixed query endpoints, no future observations in decisions; all abstentions and next-snapshot violations retained. Diagnostic policy only, not native C05 or physical actuation. No new independent dataset or verified Gazebo run.
+
+
 ## Latest authentic-data audit — 2026-12-10
 
 Executed on all 1,316 scans from pinned Intel Research Lab and MIT CSAIL preprocessed mirrors. Compares q10, all-beam minimum and assumed forward-sector minimum with instantaneous thresholds and standalone transcription of C05 default hysteresis. Archives site-specific state counts, critical input invariants, score disagreements and pose-derived motion context. Reproduction script checks Git blob hashes and optionally exports every scan trace. No independent collision ground truth, sensor calibration verification, original Python/ROS watchdog execution, or physical braking validation. Original dataset terms and CLI/CI pending; no raw data redistributed. [PR #313](https://github.com/panagiotagrosdouli/DynNav/pull/313)
@@ -253,3 +328,7 @@ Academic use should report the repository commit, controller configuration, risk
 ## Authentic recorded-data audit (2026-12-10)
 
 The [actual prior workflow](https://github.com/panagiotagrosdouli/DynNav/actions/runs/48420876479) evaluated 480 original recorded front LaserScan messages: 17 NORMAL, 9 SAFE_MODE, 454 EMERGENCY_STOP, 0 invalid frames; 20 regression tests passed. These are replay decisions, not 454 observed physical stops. The [complete retained evidence](../../evidence/c05_recorded_lidar_verified_2026-12-10.json) preserves the original aggregate and log ZIP. The [full-rate follow-up](FULL_RATE_RECORDED_PROTOCOL.md) is proposed in PR #289; its execution is blocked before runner steps, so no new measurements are claimed.
+
+[C05 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c05)
+
+[Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)

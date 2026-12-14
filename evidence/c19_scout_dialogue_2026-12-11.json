@@ -1,0 +1,8039 @@
+{
+  "classification": "actual human-robot dialogue annotation text baseline; not full C19 LLM mission planning or actuation",
+  "source": {
+    "repository": "USArmyResearchLab/ARL-SCOUT",
+    "ref": "fce9bb423379cc399d2631029f1ad843d85477e0",
+    "path": "data/AMR/Dialogue-AMR/Dialogue-AMR-all.txt",
+    "sha": "d239fef0eca14880f2da630980ab630efc9aa755",
+    "bytes": 159584,
+    "license": "CC0-1.0"
+  },
+  "protocol_commit": "ae3b23ad3102666b026efea343e2be74f0bd8fdb",
+  "blocks": 569,
+  "parsed": 569,
+  "malformed": 0,
+  "duplicates": 0,
+  "root_command_count": 196,
+  "non_direct_or_other_predicate_commands": 7,
+  "command": {
+    "n": 569,
+    "groups": 13,
+    "classes": [
+      "command",
+      "other"
+    ],
+    "metrics": {
+      "majority": {
+        "accuracy": 0.655536028119508,
+        "macro_f1": 0.39596602972399153,
+        "confusion": {
+          "command": {
+            "command": 0,
+            "other": 196,
+            "abstain": 0
+          },
+          "other": {
+            "command": 0,
+            "other": 373,
+            "abstain": 0
+          }
+        }
+      },
+      "keyword": {
+        "accuracy": 0.8980667838312829,
+        "macro_f1": 0.8917938831182457,
+        "confusion": {
+          "command": {
+            "command": 187,
+            "other": 9,
+            "abstain": 0
+          },
+          "other": {
+            "command": 49,
+            "other": 324,
+            "abstain": 0
+          }
+        }
+      },
+      "naive_bayes": {
+        "accuracy": 0.968365553602812,
+        "macro_f1": 0.9649764731629917,
+        "confusion": {
+          "command": {
+            "command": 187,
+            "other": 9,
+            "abstain": 0
+          },
+          "other": {
+            "command": 9,
+            "other": 364,
+            "abstain": 0
+          }
+        }
+      }
+    },
+    "folds": [
+      {
+        "group": "p1.04",
+        "train": 555,
+        "test": 14,
+        "accuracy": {
+          "majority": 0.5,
+          "keyword": 0.8571428571428571,
+          "naive_bayes": 0.9285714285714286
+        }
+      },
+      {
+        "group": "p1.05",
+        "train": 558,
+        "test": 11,
+        "accuracy": {
+          "majority": 0.6363636363636364,
+          "keyword": 0.8181818181818182,
+          "naive_bayes": 1
+        }
+      },
+      {
+        "group": "p1.07",
+        "train": 562,
+        "test": 7,
+        "accuracy": {
+          "majority": 0.7142857142857143,
+          "keyword": 0.5714285714285714,
+          "naive_bayes": 0.7142857142857143
+        }
+      },
+      {
+        "group": "p1.09",
+        "train": 549,
+        "test": 20,
+        "accuracy": {
+          "majority": 0.7,
+          "keyword": 0.7,
+          "naive_bayes": 0.95
+        }
+      },
+      {
+        "group": "p2.01",
+        "train": 557,
+        "test": 12,
+        "accuracy": {
+          "majority": 0.8333333333333334,
+          "keyword": 0.8333333333333334,
+          "naive_bayes": 1
+        }
+      },
+      {
+        "group": "p2.02",
+        "train": 517,
+        "test": 52,
+        "accuracy": {
+          "majority": 0.6923076923076923,
+          "keyword": 0.9038461538461539,
+          "naive_bayes": 0.9038461538461539
+        }
+      },
+      {
+        "group": "p2.03",
+        "train": 539,
+        "test": 30,
+        "accuracy": {
+          "majority": 0.7333333333333333,
+          "keyword": 0.8,
+          "naive_bayes": 1
+        }
+      },
+      {
+        "group": "p2.05",
+        "train": 547,
+        "test": 22,
+        "accuracy": {
+          "majority": 0.6363636363636364,
+          "keyword": 0.8181818181818182,
+          "naive_bayes": 0.9090909090909091
+        }
+      },
+      {
+        "group": "p2.06",
+        "train": 541,
+        "test": 28,
+        "accuracy": {
+          "majority": 0.75,
+          "keyword": 0.9285714285714286,
+          "naive_bayes": 0.9642857142857143
+        }
+      },
+      {
+        "group": "p2.07",
+        "train": 546,
+        "test": 23,
+        "accuracy": {
+          "majority": 0.5652173913043478,
+          "keyword": 0.9565217391304348,
+          "naive_bayes": 0.9565217391304348
+        }
+      },
+      {
+        "group": "p2.08",
+        "train": 532,
+        "test": 37,
+        "accuracy": {
+          "majority": 0.7297297297297297,
+          "keyword": 0.8648648648648649,
+          "naive_bayes": 0.9459459459459459
+        }
+      },
+      {
+        "group": "p2.09",
+        "train": 561,
+        "test": 8,
+        "accuracy": {
+          "majority": 0.75,
+          "keyword": 0.875,
+          "naive_bayes": 1
+        }
+      },
+      {
+        "group": "p3.29",
+        "train": 264,
+        "test": 305,
+        "accuracy": {
+          "majority": 0.6262295081967213,
+          "keyword": 0.9377049180327869,
+          "naive_bayes": 0.9901639344262295
+        }
+      }
+    ],
+    "records": [
+      {
+        "id": "p1.04_main1_s39",
+        "group": "p1.04",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.04_main1_s40",
+        "group": "p1.04",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.04_main1_s41",
+        "group": "p1.04",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.04_main1_s42",
+        "group": "p1.04",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.04_main1_s43",
+        "group": "p1.04",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.04_main1_s44",
+        "group": "p1.04",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.04_main1_s45",
+        "group": "p1.04",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.04_main1_s46",
+        "group": "p1.04",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.04_main1_s47",
+        "group": "p1.04",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.04_main1_s48",
+        "group": "p1.04",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.04_main1_s49",
+        "group": "p1.04",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.04_main1_s50",
+        "group": "p1.04",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.04_main1_s51",
+        "group": "p1.04",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.04_main1_s52",
+        "group": "p1.04",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.05_train_s12",
+        "group": "p1.05",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.05_train_s13",
+        "group": "p1.05",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.05_train_s14",
+        "group": "p1.05",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.05_train_s15",
+        "group": "p1.05",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.05_train_s16",
+        "group": "p1.05",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.05_train_s17",
+        "group": "p1.05",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.05_train_s18",
+        "group": "p1.05",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.05_train_s19",
+        "group": "p1.05",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.05_train_s20",
+        "group": "p1.05",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.05_train_s21",
+        "group": "p1.05",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.05_train_s22",
+        "group": "p1.05",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.07_main2_s50",
+        "group": "p1.07",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.07_main2_s51",
+        "group": "p1.07",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.07_main2_s52",
+        "group": "p1.07",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.07_main2_s53",
+        "group": "p1.07",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.07_main2_s54",
+        "group": "p1.07",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.07_main2_s55",
+        "group": "p1.07",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.07_main2_s56",
+        "group": "p1.07",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.09_main1_s92",
+        "group": "p1.09",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.09_main1_s93",
+        "group": "p1.09",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.09_main1_s94",
+        "group": "p1.09",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.09_main1_s95",
+        "group": "p1.09",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.09_main1_s96",
+        "group": "p1.09",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.09_main1_s97",
+        "group": "p1.09",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.09_main1_s98",
+        "group": "p1.09",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.09_main1_s99",
+        "group": "p1.09",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.09_main1_s100",
+        "group": "p1.09",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.09_main1_s101",
+        "group": "p1.09",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.09_main1_s102",
+        "group": "p1.09",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.09_main1_s103",
+        "group": "p1.09",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.09_main1_s104",
+        "group": "p1.09",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.09_main1_s105",
+        "group": "p1.09",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.09_main1_s106",
+        "group": "p1.09",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.09_main1_s107",
+        "group": "p1.09",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.09_main1_s108",
+        "group": "p1.09",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.09_main1_s109",
+        "group": "p1.09",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p1.09_main1_s110",
+        "group": "p1.09",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p1.09_main1_s111",
+        "group": "p1.09",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.01_main1_s256",
+        "group": "p2.01",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.01_main1_s257",
+        "group": "p2.01",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.01_main1_s258",
+        "group": "p2.01",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.01_main1_s259",
+        "group": "p2.01",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.01_main1_s260",
+        "group": "p2.01",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.01_main1_s261",
+        "group": "p2.01",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.01_main1_s262",
+        "group": "p2.01",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.01_main1_s263",
+        "group": "p2.01",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.01_main1_s264",
+        "group": "p2.01",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.01_main1_s265",
+        "group": "p2.01",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.01_main1_s266",
+        "group": "p2.01",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.01_main1_s267",
+        "group": "p2.01",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_train_s166",
+        "group": "p2.02",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.02_train_s167",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_train_s168",
+        "group": "p2.02",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.02_train_s169",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_train_s170",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_train_s171",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_train_s172",
+        "group": "p2.02",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_train_s173",
+        "group": "p2.02",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.02_train_s174",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_train_s175",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main1_s79",
+        "group": "p2.02",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main1_s80",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main1_s81",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main1_s82",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main1_s83",
+        "group": "p2.02",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.02_main1_s84",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main1_s85",
+        "group": "p2.02",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.02_main1_s86",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main1_s87",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main1_s88",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s20",
+        "group": "p2.02",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s21",
+        "group": "p2.02",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.02_main2_s22",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s23",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s24",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s25",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s26",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s27",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s28",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s29",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s30",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s31",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s32",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s33",
+        "group": "p2.02",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.02_main2_s34",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s35",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s36",
+        "group": "p2.02",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s37",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s38",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s39",
+        "group": "p2.02",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s40",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s41",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s42",
+        "group": "p2.02",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.02_main2_s43",
+        "group": "p2.02",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.02_main2_s44",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s45",
+        "group": "p2.02",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.02_main2_s46",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s47",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s48",
+        "group": "p2.02",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.02_main2_s49",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s50",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.02_main2_s51",
+        "group": "p2.02",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.03_main1_s72",
+        "group": "p2.03",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.03_main1_s73",
+        "group": "p2.03",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.03_main1_s74",
+        "group": "p2.03",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.03_main1_s75",
+        "group": "p2.03",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.03_main1_s76",
+        "group": "p2.03",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.03_main1_s77",
+        "group": "p2.03",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.03_main1_s78",
+        "group": "p2.03",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.03_main1_s79",
+        "group": "p2.03",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.03_main1_s80",
+        "group": "p2.03",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.03_main1_s81",
+        "group": "p2.03",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.03_main1_s82",
+        "group": "p2.03",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.03_main1_s83",
+        "group": "p2.03",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.03_main1_s84",
+        "group": "p2.03",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.03_main1_s85",
+        "group": "p2.03",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.03_main1_s86",
+        "group": "p2.03",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.03_main1_s87",
+        "group": "p2.03",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.03_main1_s88",
+        "group": "p2.03",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.03_main1_s89",
+        "group": "p2.03",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.03_main1_s90",
+        "group": "p2.03",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.03_main1_s91",
+        "group": "p2.03",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.03_main1_s92",
+        "group": "p2.03",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.03_main1_s93",
+        "group": "p2.03",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.03_main1_s94",
+        "group": "p2.03",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.03_main1_s95",
+        "group": "p2.03",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.03_main2_s9",
+        "group": "p2.03",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.03_main2_s10",
+        "group": "p2.03",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.03_main2_s11",
+        "group": "p2.03",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.03_main2_s12",
+        "group": "p2.03",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.03_main2_s13",
+        "group": "p2.03",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.03_main2_s14",
+        "group": "p2.03",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.05_main2_s132",
+        "group": "p2.05",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.05_main2_s133",
+        "group": "p2.05",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.05_main2_s134",
+        "group": "p2.05",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.05_main2_s135",
+        "group": "p2.05",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.05_main2_s136",
+        "group": "p2.05",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.05_main2_s137",
+        "group": "p2.05",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.05_main2_s138",
+        "group": "p2.05",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.05_main2_s139",
+        "group": "p2.05",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.05_main2_s140",
+        "group": "p2.05",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.05_main2_s141",
+        "group": "p2.05",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.05_main2_s142",
+        "group": "p2.05",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.05_main2_s143",
+        "group": "p2.05",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.05_main2_s144",
+        "group": "p2.05",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.05_main2_s145",
+        "group": "p2.05",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.05_main2_s146",
+        "group": "p2.05",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.05_main2_s147",
+        "group": "p2.05",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.05_main2_s148",
+        "group": "p2.05",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.05_main2_s149",
+        "group": "p2.05",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.05_main2_s150",
+        "group": "p2.05",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.05_main2_s151",
+        "group": "p2.05",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.05_main2_s152",
+        "group": "p2.05",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.05_main2_s153",
+        "group": "p2.05",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.06_main2_s168",
+        "group": "p2.06",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.06_main2_s169",
+        "group": "p2.06",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.06_main2_s170",
+        "group": "p2.06",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.06_main2_s171",
+        "group": "p2.06",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.06_main2_s172",
+        "group": "p2.06",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.06_main2_s173",
+        "group": "p2.06",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.06_main2_s174",
+        "group": "p2.06",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.06_main2_s175",
+        "group": "p2.06",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.06_main2_s176",
+        "group": "p2.06",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.06_main2_s177",
+        "group": "p2.06",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.06_main2_s178",
+        "group": "p2.06",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.06_main2_s179",
+        "group": "p2.06",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.06_main2_s180",
+        "group": "p2.06",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.06_main2_s181",
+        "group": "p2.06",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.06_main2_s182",
+        "group": "p2.06",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.06_main2_s183",
+        "group": "p2.06",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.06_main2_s184",
+        "group": "p2.06",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.06_main2_s185",
+        "group": "p2.06",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.06_main2_s186",
+        "group": "p2.06",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.06_main2_s187",
+        "group": "p2.06",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.06_main2_s188",
+        "group": "p2.06",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.06_main2_s189",
+        "group": "p2.06",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.06_main2_s190",
+        "group": "p2.06",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.06_main2_s191",
+        "group": "p2.06",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.06_main2_s192",
+        "group": "p2.06",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.06_main2_s193",
+        "group": "p2.06",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.06_main2_s194",
+        "group": "p2.06",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.06_main2_s195",
+        "group": "p2.06",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.07_main2_s44",
+        "group": "p2.07",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.07_main2_s45",
+        "group": "p2.07",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.07_main2_s46",
+        "group": "p2.07",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.07_main2_s47",
+        "group": "p2.07",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.07_main2_s48",
+        "group": "p2.07",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.07_main2_s49",
+        "group": "p2.07",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.07_main2_s50",
+        "group": "p2.07",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.07_main2_s51",
+        "group": "p2.07",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.07_main2_s52",
+        "group": "p2.07",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.07_main2_s53",
+        "group": "p2.07",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.07_main2_s54",
+        "group": "p2.07",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.07_main2_s55",
+        "group": "p2.07",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.07_main2_s56",
+        "group": "p2.07",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.07_main2_s57",
+        "group": "p2.07",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.07_main2_s58",
+        "group": "p2.07",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.07_main2_s59",
+        "group": "p2.07",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.07_main2_s60",
+        "group": "p2.07",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.07_main2_s61",
+        "group": "p2.07",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.07_main2_s62",
+        "group": "p2.07",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.07_main2_s63",
+        "group": "p2.07",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.07_main2_s64",
+        "group": "p2.07",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.07_main2_s65",
+        "group": "p2.07",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.07_main2_s66",
+        "group": "p2.07",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s189",
+        "group": "p2.08",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.08_main1_s190",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s191",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s192",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s193",
+        "group": "p2.08",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.08_main1_s194",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s195",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s196",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s197",
+        "group": "p2.08",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.08_main1_s198",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s199",
+        "group": "p2.08",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.08_main1_s200",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s201",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s202",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s203",
+        "group": "p2.08",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.08_main1_s204",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s205",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s206",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s207",
+        "group": "p2.08",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.08_main1_s208",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.08_main1_s209",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s210",
+        "group": "p2.08",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.08_main1_s211",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s212",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s213",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s214",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s215",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s216",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.08_main1_s217",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s218",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s219",
+        "group": "p2.08",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.08_main1_s220",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s221",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s222",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.08_main1_s223",
+        "group": "p2.08",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.08_main1_s224",
+        "group": "p2.08",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.08_main1_s225",
+        "group": "p2.08",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.09_main2_s130",
+        "group": "p2.09",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.09_main2_s131",
+        "group": "p2.09",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.09_main2_s132",
+        "group": "p2.09",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p2.09_main2_s133",
+        "group": "p2.09",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.09_main2_s134",
+        "group": "p2.09",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.09_main2_s135",
+        "group": "p2.09",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.09_main2_s136",
+        "group": "p2.09",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p2.09_main2_s137",
+        "group": "p2.09",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s0",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s1",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s2",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s10",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s11",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s13",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s14",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s15",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s16",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s17",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s18",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s19",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s20",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s21",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s22",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s23",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s24",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s25",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s26",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s27",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s28",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s29",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s30",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s31",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s32",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s33",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s34",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s35",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s37",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s38",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s39",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s40",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s41",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s42",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s43",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s44",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s45",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s46",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s47",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s48",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s49",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s50",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s51",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s52",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s53",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s54",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s55",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s56",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s57",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s58",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s59",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s60",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s61",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s62",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s63",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s64",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s65",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s66",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s67",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s68",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s69",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s70",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s71",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s72",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s73",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s74",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s75",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s76",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s77",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s78",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s79",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s80",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s81",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s82",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s83",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s84",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s85",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s86",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s87",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s88",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s89",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s90",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s91",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s92",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s93",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s94",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s95",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s96",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s97",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s98",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s99",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s100",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s101",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s102",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s103",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s104",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s105",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s106",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s107",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s108",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s109",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s110",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s111",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s112",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s113",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s114",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s115",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s116",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s117",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s118",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s119",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s120",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s121",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s122",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s123",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s124",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s125",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s126",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s127",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s128",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s129",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s130",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s131",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s132",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s133",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s134",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s135",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s136",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s137",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s138",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s139",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s140",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s141",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s142",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s143",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s144",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s145",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s146",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s147",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s148",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s149",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s150",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s151",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s152",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s153",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s154",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s155",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s156",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s157",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s158",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s159",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s160",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s161",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s162",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s163",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s164",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s165",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s166",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s167",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s168",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s169",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s170",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s171",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s172",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s173",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s174",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s175",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s176",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s177",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s178",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s179",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s180",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s181",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s182",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s183",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s184",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s185",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s186",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s187",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s188",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s189",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s190",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s191",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s192",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s193",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s194",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s195",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s196",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s197",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s198",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s199",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s200",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s201",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s202",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s203",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s204",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s205",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s206",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s207",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s208",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s209",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s210",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s211",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s212",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s213",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s214",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s215",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s216",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s217",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s218",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s219",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s220",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s221",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s222",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s223",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s224",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s225",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s226",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s227",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s228",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s229",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s230",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s231",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s232",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s233",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s234",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s235",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s236",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s237",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s238",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s239",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s240",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s241",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s242",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s243",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s244",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s245",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s246",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s247",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s248",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s249",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s250",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s251",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s252",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s253",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s254",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s255",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s256",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s257",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s258",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s259",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s260",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s261",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s262",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s263",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s264",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s265",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s266",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s267",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s268",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s269",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s270",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s271",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s272",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s273",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s274",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s275",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s276",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s277",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s278",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s279",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s280",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s281",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s282",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s283",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s284",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s285",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s286",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s287",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s288",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s289",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s290",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s291",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s292",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s293",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s294",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s295",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s296",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s297",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s298",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s299",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s300",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s301",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s302",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "command",
+          "naive_bayes": "command"
+        }
+      },
+      {
+        "id": "p3.29_main1_s303",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s304",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s305",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s306",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s307",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s308",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s309",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s310",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s311",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s312",
+        "group": "p3.29",
+        "truth": "other",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "other"
+        }
+      },
+      {
+        "id": "p3.29_main1_s313",
+        "group": "p3.29",
+        "truth": "command",
+        "pred": {
+          "majority": "other",
+          "keyword": "other",
+          "naive_bayes": "command"
+        }
+      }
+    ]
+  },
+  "action": {
+    "n": 189,
+    "groups": 13,
+    "classes": [
+      "go-02",
+      "send-image-99",
+      "stop-01",
+      "turn-01"
+    ],
+    "metrics": {
+      "majority": {
+        "accuracy": 0.20105820105820105,
+        "macro_f1": 0.12774774774774775,
+        "confusion": {
+          "go-02": {
+            "go-02": 24,
+            "send-image-99": 46,
+            "stop-01": 0,
+            "turn-01": 0,
+            "abstain": 0
+          },
+          "send-image-99": {
+            "go-02": 25,
+            "send-image-99": 14,
+            "stop-01": 0,
+            "turn-01": 0,
+            "abstain": 0
+          },
+          "stop-01": {
+            "go-02": 5,
+            "send-image-99": 11,
+            "stop-01": 0,
+            "turn-01": 0,
+            "abstain": 0
+          },
+          "turn-01": {
+            "go-02": 24,
+            "send-image-99": 40,
+            "stop-01": 0,
+            "turn-01": 0,
+            "abstain": 0
+          }
+        }
+      },
+      "keyword": {
+        "accuracy": 0.8994708994708994,
+        "macro_f1": 0.9382906693591495,
+        "confusion": {
+          "go-02": {
+            "go-02": 66,
+            "send-image-99": 0,
+            "stop-01": 0,
+            "turn-01": 0,
+            "abstain": 4
+          },
+          "send-image-99": {
+            "go-02": 0,
+            "send-image-99": 39,
+            "stop-01": 0,
+            "turn-01": 0,
+            "abstain": 0
+          },
+          "stop-01": {
+            "go-02": 0,
+            "send-image-99": 0,
+            "stop-01": 16,
+            "turn-01": 0,
+            "abstain": 0
+          },
+          "turn-01": {
+            "go-02": 13,
+            "send-image-99": 0,
+            "stop-01": 0,
+            "turn-01": 49,
+            "abstain": 2
+          }
+        }
+      },
+      "naive_bayes": {
+        "accuracy": 0.9576719576719577,
+        "macro_f1": 0.9699820788530467,
+        "confusion": {
+          "go-02": {
+            "go-02": 68,
+            "send-image-99": 0,
+            "stop-01": 0,
+            "turn-01": 2,
+            "abstain": 0
+          },
+          "send-image-99": {
+            "go-02": 0,
+            "send-image-99": 39,
+            "stop-01": 0,
+            "turn-01": 0,
+            "abstain": 0
+          },
+          "stop-01": {
+            "go-02": 0,
+            "send-image-99": 0,
+            "stop-01": 16,
+            "turn-01": 0,
+            "abstain": 0
+          },
+          "turn-01": {
+            "go-02": 6,
+            "send-image-99": 0,
+            "stop-01": 0,
+            "turn-01": 58,
+            "abstain": 0
+          }
+        }
+      }
+    },
+    "folds": [
+      {
+        "group": "p1.04",
+        "train": 183,
+        "test": 6,
+        "accuracy": {
+          "majority": 0.3333333333333333,
+          "keyword": 1,
+          "naive_bayes": 1
+        }
+      },
+      {
+        "group": "p1.05",
+        "train": 185,
+        "test": 4,
+        "accuracy": {
+          "majority": 0.5,
+          "keyword": 1,
+          "naive_bayes": 1
+        }
+      },
+      {
+        "group": "p1.07",
+        "train": 188,
+        "test": 1,
+        "accuracy": {
+          "majority": 1,
+          "keyword": 1,
+          "naive_bayes": 1
+        }
+      },
+      {
+        "group": "p1.09",
+        "train": 185,
+        "test": 4,
+        "accuracy": {
+          "majority": 0.5,
+          "keyword": 1,
+          "naive_bayes": 1
+        }
+      },
+      {
+        "group": "p2.01",
+        "train": 187,
+        "test": 2,
+        "accuracy": {
+          "majority": 1,
+          "keyword": 1,
+          "naive_bayes": 1
+        }
+      },
+      {
+        "group": "p2.02",
+        "train": 173,
+        "test": 16,
+        "accuracy": {
+          "majority": 0.375,
+          "keyword": 0.9375,
+          "naive_bayes": 1
+        }
+      },
+      {
+        "group": "p2.03",
+        "train": 181,
+        "test": 8,
+        "accuracy": {
+          "majority": 0,
+          "keyword": 0.75,
+          "naive_bayes": 1
+        }
+      },
+      {
+        "group": "p2.05",
+        "train": 181,
+        "test": 8,
+        "accuracy": {
+          "majority": 0.375,
+          "keyword": 0.625,
+          "naive_bayes": 1
+        }
+      },
+      {
+        "group": "p2.06",
+        "train": 182,
+        "test": 7,
+        "accuracy": {
+          "majority": 0,
+          "keyword": 1,
+          "naive_bayes": 1
+        }
+      },
+      {
+        "group": "p2.07",
+        "train": 179,
+        "test": 10,
+        "accuracy": {
+          "majority": 0.3,
+          "keyword": 1,
+          "naive_bayes": 1
+        }
+      },
+      {
+        "group": "p2.08",
+        "train": 179,
+        "test": 10,
+        "accuracy": {
+          "majority": 0.3,
+          "keyword": 1,
+          "naive_bayes": 0.8
+        }
+      },
+      {
+        "group": "p2.09",
+        "train": 187,
+        "test": 2,
+        "accuracy": {
+          "majority": 0,
+          "keyword": 1,
+          "naive_bayes": 1
+        }
+      },
+      {
+        "group": "p3.29",
+        "train": 78,
+        "test": 111,
+        "accuracy": {
+          "majority": 0.12612612612612611,
+          "keyword": 0.8828828828828829,
+          "naive_bayes": 0.9459459459459459
+        }
+      }
+    ],
+    "records": [
+      {
+        "id": "p1.04_main1_s39",
+        "group": "p1.04",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p1.04_main1_s40",
+        "group": "p1.04",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p1.04_main1_s41",
+        "group": "p1.04",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p1.04_main1_s44",
+        "group": "p1.04",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p1.04_main1_s47",
+        "group": "p1.04",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p1.04_main1_s48",
+        "group": "p1.04",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p1.05_train_s14",
+        "group": "p1.05",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p1.05_train_s15",
+        "group": "p1.05",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p1.05_train_s19",
+        "group": "p1.05",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p1.05_train_s20",
+        "group": "p1.05",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p1.07_main2_s50",
+        "group": "p1.07",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p1.09_main1_s97",
+        "group": "p1.09",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p1.09_main1_s103",
+        "group": "p1.09",
+        "truth": "stop-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "stop-01",
+          "naive_bayes": "stop-01"
+        }
+      },
+      {
+        "id": "p1.09_main1_s105",
+        "group": "p1.09",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p1.09_main1_s109",
+        "group": "p1.09",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p2.01_main1_s260",
+        "group": "p2.01",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p2.01_main1_s264",
+        "group": "p2.01",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p2.02_train_s166",
+        "group": "p2.02",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.02_train_s168",
+        "group": "p2.02",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.02_train_s172",
+        "group": "p2.02",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p2.02_train_s173",
+        "group": "p2.02",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p2.02_main1_s79",
+        "group": "p2.02",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p2.02_main1_s83",
+        "group": "p2.02",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "abstain",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p2.02_main1_s85",
+        "group": "p2.02",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p2.02_main2_s20",
+        "group": "p2.02",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p2.02_main2_s21",
+        "group": "p2.02",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p2.02_main2_s33",
+        "group": "p2.02",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p2.02_main2_s36",
+        "group": "p2.02",
+        "truth": "stop-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "stop-01",
+          "naive_bayes": "stop-01"
+        }
+      },
+      {
+        "id": "p2.02_main2_s39",
+        "group": "p2.02",
+        "truth": "stop-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "stop-01",
+          "naive_bayes": "stop-01"
+        }
+      },
+      {
+        "id": "p2.02_main2_s42",
+        "group": "p2.02",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p2.02_main2_s43",
+        "group": "p2.02",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p2.02_main2_s45",
+        "group": "p2.02",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p2.02_main2_s48",
+        "group": "p2.02",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p2.03_main1_s72",
+        "group": "p2.03",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "abstain",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.03_main1_s73",
+        "group": "p2.03",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p2.03_main1_s74",
+        "group": "p2.03",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "abstain",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.03_main1_s75",
+        "group": "p2.03",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p2.03_main1_s77",
+        "group": "p2.03",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.03_main1_s80",
+        "group": "p2.03",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p2.03_main1_s83",
+        "group": "p2.03",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.03_main1_s87",
+        "group": "p2.03",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p2.05_main2_s132",
+        "group": "p2.05",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.05_main2_s136",
+        "group": "p2.05",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.05_main2_s138",
+        "group": "p2.05",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "abstain",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p2.05_main2_s139",
+        "group": "p2.05",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "abstain",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p2.05_main2_s140",
+        "group": "p2.05",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "abstain",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p2.05_main2_s143",
+        "group": "p2.05",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.05_main2_s148",
+        "group": "p2.05",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.05_main2_s150",
+        "group": "p2.05",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p2.06_main2_s168",
+        "group": "p2.06",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.06_main2_s169",
+        "group": "p2.06",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p2.06_main2_s171",
+        "group": "p2.06",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.06_main2_s173",
+        "group": "p2.06",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p2.06_main2_s181",
+        "group": "p2.06",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.06_main2_s184",
+        "group": "p2.06",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.06_main2_s186",
+        "group": "p2.06",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p2.07_main2_s44",
+        "group": "p2.07",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.07_main2_s46",
+        "group": "p2.07",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.07_main2_s50",
+        "group": "p2.07",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p2.07_main2_s53",
+        "group": "p2.07",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p2.07_main2_s55",
+        "group": "p2.07",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.07_main2_s57",
+        "group": "p2.07",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p2.07_main2_s59",
+        "group": "p2.07",
+        "truth": "stop-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "stop-01",
+          "naive_bayes": "stop-01"
+        }
+      },
+      {
+        "id": "p2.07_main2_s60",
+        "group": "p2.07",
+        "truth": "stop-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "stop-01",
+          "naive_bayes": "stop-01"
+        }
+      },
+      {
+        "id": "p2.07_main2_s62",
+        "group": "p2.07",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p2.07_main2_s64",
+        "group": "p2.07",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p2.08_main1_s189",
+        "group": "p2.08",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "go-02",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.08_main1_s193",
+        "group": "p2.08",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "go-02",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.08_main1_s197",
+        "group": "p2.08",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p2.08_main1_s199",
+        "group": "p2.08",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.08_main1_s203",
+        "group": "p2.08",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p2.08_main1_s207",
+        "group": "p2.08",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.08_main1_s210",
+        "group": "p2.08",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.08_main1_s219",
+        "group": "p2.08",
+        "truth": "go-02",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p2.08_main1_s223",
+        "group": "p2.08",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p2.08_main1_s224",
+        "group": "p2.08",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p2.09_main2_s130",
+        "group": "p2.09",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p2.09_main2_s132",
+        "group": "p2.09",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "go-02",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s14",
+        "group": "p3.29",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p3.29_main1_s15",
+        "group": "p3.29",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p3.29_main1_s18",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s20",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s24",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s26",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s30",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s32",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s37",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s39",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s43",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s45",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s49",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s51",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s54",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s56",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s58",
+        "group": "p3.29",
+        "truth": "stop-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "stop-01",
+          "naive_bayes": "stop-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s61",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s63",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s66",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s68",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s72",
+        "group": "p3.29",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p3.29_main1_s73",
+        "group": "p3.29",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p3.29_main1_s76",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s78",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s81",
+        "group": "p3.29",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p3.29_main1_s82",
+        "group": "p3.29",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p3.29_main1_s85",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s87",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s89",
+        "group": "p3.29",
+        "truth": "stop-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "stop-01",
+          "naive_bayes": "stop-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s92",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s94",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s98",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s100",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s102",
+        "group": "p3.29",
+        "truth": "stop-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "stop-01",
+          "naive_bayes": "stop-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s105",
+        "group": "p3.29",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p3.29_main1_s106",
+        "group": "p3.29",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p3.29_main1_s109",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s111",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s114",
+        "group": "p3.29",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p3.29_main1_s116",
+        "group": "p3.29",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p3.29_main1_s119",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s121",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s123",
+        "group": "p3.29",
+        "truth": "stop-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "stop-01",
+          "naive_bayes": "stop-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s126",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s128",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s132",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s134",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s136",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s141",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s144",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s147",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s150",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s152",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s155",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s158",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s160",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s164",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s166",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s168",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s172",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s177",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s179",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s182",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s185",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s189",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s191",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s194",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s197",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s201",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s203",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s207",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s209",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s212",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s215",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s217",
+        "group": "p3.29",
+        "truth": "stop-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "stop-01",
+          "naive_bayes": "stop-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s220",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s222",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s225",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s228",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s230",
+        "group": "p3.29",
+        "truth": "stop-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "stop-01",
+          "naive_bayes": "stop-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s233",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s235",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s238",
+        "group": "p3.29",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p3.29_main1_s240",
+        "group": "p3.29",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p3.29_main1_s243",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s245",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s247",
+        "group": "p3.29",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p3.29_main1_s248",
+        "group": "p3.29",
+        "truth": "send-image-99",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "send-image-99",
+          "naive_bayes": "send-image-99"
+        }
+      },
+      {
+        "id": "p3.29_main1_s251",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s253",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s255",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s259",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s261",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s265",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s267",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s271",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s273",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s275",
+        "group": "p3.29",
+        "truth": "stop-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "stop-01",
+          "naive_bayes": "stop-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s278",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s280",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s284",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s286",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s288",
+        "group": "p3.29",
+        "truth": "stop-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "stop-01",
+          "naive_bayes": "stop-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s291",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s293",
+        "group": "p3.29",
+        "truth": "go-02",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "go-02"
+        }
+      },
+      {
+        "id": "p3.29_main1_s295",
+        "group": "p3.29",
+        "truth": "stop-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "stop-01",
+          "naive_bayes": "stop-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s296",
+        "group": "p3.29",
+        "truth": "stop-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "stop-01",
+          "naive_bayes": "stop-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s297",
+        "group": "p3.29",
+        "truth": "stop-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "stop-01",
+          "naive_bayes": "stop-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s300",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "go-02",
+          "naive_bayes": "turn-01"
+        }
+      },
+      {
+        "id": "p3.29_main1_s302",
+        "group": "p3.29",
+        "truth": "turn-01",
+        "pred": {
+          "majority": "send-image-99",
+          "keyword": "turn-01",
+          "naive_bayes": "turn-01"
+        }
+      }
+    ]
+  },
+  "physical_trials": 0
+}

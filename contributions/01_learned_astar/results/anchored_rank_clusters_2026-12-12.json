@@ -1,0 +1,75 @@
+{
+  "scope": "Exploratory paired goal-cluster bootstrap, alpha=.25 selected after negative pairwise experiment; within-site intervals, not independent confirmation or multiplicity-adjusted inference.",
+  "folds": [
+    {
+      "site": "MIT CSAIL",
+      "budgets": [
+        {
+          "k": 4,
+          "goal_clusters": 24,
+          "saving_pct": -5.085055789281134,
+          "percentile_95": [
+            -11.46658014276445,
+            -0.06168759638687238
+          ],
+          "resamples": 10000
+        },
+        {
+          "k": 8,
+          "goal_clusters": 24,
+          "saving_pct": -5.949021820917988,
+          "percentile_95": [
+            -12.55718384120339,
+            1.2493915300989755
+          ],
+          "resamples": 10000
+        },
+        {
+          "k": 16,
+          "goal_clusters": 24,
+          "saving_pct": 4.123247137527342,
+          "percentile_95": [
+            -3.3418517790446245,
+            12.273288695313012
+          ],
+          "resamples": 10000
+        }
+      ]
+    },
+    {
+      "site": "Intel Research Lab",
+      "budgets": [
+        {
+          "k": 4,
+          "goal_clusters": 24,
+          "saving_pct": 17.705901967322447,
+          "percentile_95": [
+            4.100036070698565,
+            29.011941763454928
+          ],
+          "resamples": 10000
+        },
+        {
+          "k": 8,
+          "goal_clusters": 24,
+          "saving_pct": 19.288188224053503,
+          "percentile_95": [
+            5.645816409423232,
+            30.843430184684152
+          ],
+          "resamples": 10000
+        },
+        {
+          "k": 16,
+          "goal_clusters": 24,
+          "saving_pct": 18.62570292140996,
+          "percentile_95": [
+            3.1791907514450823,
+            33.93822393822394
+          ],
+          "resamples": 10000
+        }
+      ]
+    }
+  ]
+}

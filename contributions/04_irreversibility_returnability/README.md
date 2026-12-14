@@ -1,5 +1,84 @@
 # Irreversibility, Returnability, and Recoverability
 
+## Actual ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2 experiment
+
+[New C04 live experiment](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). Its outcome and actual recording have not yet been verified. This uses the shared TurtleBot3 platform, not the dedicated fleet SDF. [Method](../../scripts/live_nav2/README.md) · [Evidence](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).
+
+
+## Recorded Gazebo motion · C04
+
+![C04 Gazebo](robot/rendered.gif)
+
+### What was implemented and measured — Odysseus
+
+| Stage | Evidence |
+|---|---|
+| Method | Execute the original irreversibility/returnability planner with outbound and return legs and independent world-pose scoring. |
+| Execution and result | 10 waypoints; terminal error 0.0543 m. Earlier wheel-only return missed the gate (0.6162 m). |
+| Limitations | Controlled known-map geometry, not observed physical topology changes. |
+
+**Files:** [execution code](../../scripts/research_missions/run_missions.py) · [measured report](../../robots/nine_run_49313398996.json) · [run 49313398996](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49313398996) · [SDF](robot/model.sdf) · [assets](assets/) · [code](code/) · [docs](docs/) · [experiments](experiments/) · [results](results/) · [tests](tests/).
+
+**Data and reproduction:** [c01_c04_offline_intel_trials_2026-12-11.json](../../evidence/c01_c04_offline_intel_trials_2026-12-11.json) · [c01_c04_offline_mit_trials_2026-12-11.json](../../evidence/c01_c04_offline_mit_trials_2026-12-11.json) · [c01_c04_offline_summary_2026-12-11.json](../../evidence/c01_c04_offline_summary_2026-12-11.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
+Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
+
+Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759591702)
+
+### Executed native research mission in Gazebo — 2026-12-14
+
+![Observed Gazebo mission](robot/native_mission_wheel_imu.svg)
+
+**PASS** — 10/10 waypoints; independent final position error 0.053 m with unchanged 0.250 m gate. Wheel/IMU feedback and revised tracker; prior failure retained.
+
+[Observed evidence](robot/native_mission_wheel_imu.json) · [ROS 2/Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299735764)
+
+
+## Odysseus — dedicated C04 research robot
+
+![Odysseus robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Preserve a route back to base. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c04/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Odysseus trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.596 m, 101 world pose samples, 101 wheel odometry messages and 108 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753839005)
+
+![Native planned route and observed Gazebo trajectory](robot/native_mission_observed.svg)
+
+**Native mission: FAIL.** Wheel-odometry waypoints 10/10; independent final error 0.616 m (0.250 m acceptance threshold). [Observed evidence](robot/native_mission_observed.json).
+
+
+
+## 2026-12-14 — Multi-cell returnability and minimum cuts
+
+[Exact internal minimum-cut study](docs/MULTICELL_RETURNABILITY_2026-12-14.md) extends the single-deletion model to arbitrary sets of simultaneous internal vertex deletions using node-split max flow. Three pinned historical real laser logs, 270 ordered queries; robustness to two internal deletions: Intel Research Lab 90/90; MIT CSAIL 18/90; Örebro 42/90. Retrospective restricted cuts among later occupied labels are separately reported. No physical obstacle or causal safety claim.
+
+
+## 2026-12-14 — Three-site robust return distance
+
+[Cross-site replacement-distance benchmark](docs/CROSS_SITE_REPLACEMENT_DISTANCE_2026-12-14.md) replays the pinned Intel, MIT and Örebro processed laser logs with identical grid settings and retained endpoint pairs (270 ordered queries). Exact single internal cell deletion with protected endpoints: Intel Research Lab 90/90; MIT CSAIL 48/90; Örebro 90/90. Separate nominal, worst-case and later observation graph budgets; all failures retained. [Rooted cut analysis](docs/SINGLE_CELL_RETURNABILITY_2026-12-14.md) and [Örebro study](docs/OREBRO_REPLACEMENT_DISTANCE_2026-12-14.md) describe the model and provenance. No independent new data, physical return, calibrated collision risk or native Gazebo/CI claim.
+
+
+## Shared C01–C04 exploratory integration — 2026-12-11
+
+[Executed offline integration and cross-site transfer results](../../docs/C01_C04_INTEGRATED_OFFLINE_RESULTS_2026-12-11.md): 180 paired queries × 8 methods per study. Combined proxy reduces geometric peak but does not reduce paths touching later-observed occupied cells. C02-inspired occupancy recalibration is not native pose calibration; final-quarter coverage fails. Full synchronized native integration remains open.
+
+## Planner-contract follow-up — 2026-12-11
+
+Exact score-breakpoint relaxation replaces grid rounding; finite-domain, bounds and cost contracts are tightened. See [mathematical assumptions and remaining validation gates](C04_CONTRACT_AND_EVIDENCE_2026-12-11.md). 21 focused Python tests passed on hash-identical source; actual two-site raw replay matched 60 archived anchor rows. A new 180-pair exploratory analysis lowered the mean peak score but did not reduce later observed occupied-path counts (Intel 38/38, MIT 35/40). See the linked report. No new physical return is claimed.
+
 ## Latest authentic-data audit — 2026-12-10
 
 Executed on the same pinned Intel Research Lab and MIT CSAIL mirror LiDAR files as C03. Compares prior reachable space, observed-block-only and common-free-only graphs using earlier robot pose anchors and three occupancy thresholds. Checks graph inclusion and cell partition. Report and standalone hash-checking script included. Offline connectivity diagnostic only: no independently calibrated map truth, no measured physical return outcome, no causal intervention or original module integration. CLI/CI and data terms pending. [PR #312](https://github.com/panagiotagrosdouli/DynNav/pull/312)
@@ -230,3 +309,7 @@ The current evidence supports the claim that recoverability-related metrics can 
 ## Citation
 
 Academic use should report the repository commit, experiment command, trusted-base definition, recoverability formula, threshold policy, relaxation rule, map parameters, and random seed.
+
+[C04 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c04)
+
+[Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)

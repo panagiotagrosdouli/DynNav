@@ -1,0 +1,76 @@
+{
+  "run": 49300308130,
+  "revision": "f2bd868e22609e954b80ee30cb47f7026350839a",
+  "artifact": 16757482660,
+  "digest": "sha256:1e6f8f73650e1712088767c1bf67034bf43a4efc6942714db1525e1ed157489a",
+  "frames": [
+    {
+      "path": "C06_scene_0.png",
+      "sim_time_s": 0.008,
+      "sha256": "8da2ff1e4f21d633752ef75c8dff945d590531a37d42e19bf4e2909e424e30aa",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C06_scene_1.png",
+      "sim_time_s": 1.2,
+      "sha256": "663e50d8b96f16574d05f58dc30393f17d3e5dc4922808a640b2488e59edff14",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C06_scene_2.png",
+      "sim_time_s": 2.2,
+      "sha256": "ceb3f7119d0edd0224f20db0f3670aed10f4eb5d0564f4f30018c20d2bd5ebea",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C06_scene_3.png",
+      "sim_time_s": 3.2,
+      "sha256": "09a789e6ea4b36e989fe267a93858e036df1bbb24e516d3d246b709f1092c0f6",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C06_scene_final.png",
+      "sim_time_s": 5.8,
+      "sha256": "53a07fcd8bd486a781421d9a128e797c90fe78f510fec3e8b7bbae546a75b6a9",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    }
+  ],
+  "commissioning": {
+    "id": "C06",
+    "name": "Relay",
+    "valid": true,
+    "world_pose_samples": 102,
+    "wheel_odometry_samples": 102,
+    "imu_samples": 109,
+    "sensor_counts": {
+      "scan": 27
+    },
+    "displacement_m": 0.6553913539667285,
+    "yaw_change_rad": 0.49295107170110775,
+    "c05_states": [],
+    "c05_synthetic_risk_stop_max_speed_m_s": null,
+    "contribution_algorithm_wired": false,
+    "physical_robot_trials": 0
+  },
+  "bag_messages": 4096,
+  "mcap_sha256": "f101ea25618fe2afdf9e8de76698858108d6d8cdc6bc46fee2169f1f93ef3121",
+  "topics": {
+    "/model/c06/imu": 140,
+    "/model/c06/scene_camera": 35,
+    "/model/c06/scan": 35,
+    "/model/c06/ground_truth": 133,
+    "/model/c06/odometry": 133,
+    "/model/c06/cmd_vel": 56
+  },
+  "duration_ns": 9498156746
+}

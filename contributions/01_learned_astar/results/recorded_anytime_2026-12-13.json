@@ -1,0 +1,755 @@
+{
+  "status": "recorded_anytime_isolated_js",
+  "sites": [
+    {
+      "site": "MIT third floor",
+      "map": {
+        "scans": 663,
+        "beams": 120003,
+        "grid": [
+          221,
+          214
+        ],
+        "free_cells": 18378,
+        "largest_component": 17674,
+        "origin_cells": [
+          2212,
+          -158
+        ]
+      },
+      "storage": {
+        "maxBytes": 32768,
+        "minimumBytes": 1208,
+        "initialCacheSlots": 64,
+        "currentBytes": 9912,
+        "peakTypedBytes": 9912,
+        "deniedPromotions": 0
+      },
+      "groups": [
+        {
+          "k": 4,
+          "warmMask": 32787,
+          "priorObjective": 8612,
+          "runs": {
+            "cold": [
+              {
+                "budget": 150000,
+                "certified": false,
+                "best": {
+                  "mask": 1043,
+                  "indices": [
+                    0,
+                    1,
+                    4,
+                    10
+                  ],
+                  "objective": 7605
+                },
+                "globalLowerBound": 3741,
+                "absoluteGap": 3864,
+                "totalCandidates": 1820,
+                "completedCandidates": 5,
+                "prunedCandidates": 54,
+                "unresolvedCandidates": 1761,
+                "work": 150000,
+                "calls": 242,
+                "slices": 242,
+                "visited": 123,
+                "warmObjective": null
+              },
+              {
+                "budget": 300000,
+                "certified": false,
+                "best": {
+                  "mask": 5123,
+                  "indices": [
+                    0,
+                    1,
+                    10,
+                    12
+                  ],
+                  "objective": 7284
+                },
+                "globalLowerBound": 3741,
+                "absoluteGap": 3543,
+                "totalCandidates": 1820,
+                "completedCandidates": 6,
+                "prunedCandidates": 270,
+                "unresolvedCandidates": 1544,
+                "work": 300000,
+                "calls": 401,
+                "slices": 402,
+                "visited": 485,
+                "warmObjective": null
+              },
+              {
+                "budget": 600000,
+                "certified": false,
+                "best": {
+                  "mask": 4146,
+                  "indices": [
+                    1,
+                    4,
+                    5,
+                    12
+                  ],
+                  "objective": 6764
+                },
+                "globalLowerBound": 3741,
+                "absoluteGap": 3023,
+                "totalCandidates": 1820,
+                "completedCandidates": 9,
+                "prunedCandidates": 605,
+                "unresolvedCandidates": 1206,
+                "work": 600000,
+                "calls": 881,
+                "slices": 883,
+                "visited": 981,
+                "warmObjective": null
+              }
+            ],
+            "warm": [
+              {
+                "budget": 150000,
+                "certified": false,
+                "best": {
+                  "mask": 1043,
+                  "indices": [
+                    0,
+                    1,
+                    4,
+                    10
+                  ],
+                  "objective": 7605
+                },
+                "globalLowerBound": 3741,
+                "absoluteGap": 3864,
+                "totalCandidates": 1820,
+                "completedCandidates": 5,
+                "prunedCandidates": 59,
+                "unresolvedCandidates": 1756,
+                "work": 150000,
+                "calls": 246,
+                "slices": 246,
+                "visited": 133,
+                "warmObjective": 8612
+              },
+              {
+                "budget": 300000,
+                "certified": false,
+                "best": {
+                  "mask": 5123,
+                  "indices": [
+                    0,
+                    1,
+                    10,
+                    12
+                  ],
+                  "objective": 7284
+                },
+                "globalLowerBound": 3741,
+                "absoluteGap": 3543,
+                "totalCandidates": 1820,
+                "completedCandidates": 6,
+                "prunedCandidates": 271,
+                "unresolvedCandidates": 1543,
+                "work": 300000,
+                "calls": 406,
+                "slices": 407,
+                "visited": 487,
+                "warmObjective": 8612
+              },
+              {
+                "budget": 600000,
+                "certified": false,
+                "best": {
+                  "mask": 4146,
+                  "indices": [
+                    1,
+                    4,
+                    5,
+                    12
+                  ],
+                  "objective": 6764
+                },
+                "globalLowerBound": 3741,
+                "absoluteGap": 3023,
+                "totalCandidates": 1820,
+                "completedCandidates": 9,
+                "prunedCandidates": 606,
+                "unresolvedCandidates": 1205,
+                "work": 600000,
+                "calls": 885,
+                "slices": 887,
+                "visited": 983,
+                "warmObjective": 8612
+              }
+            ]
+          }
+        },
+        {
+          "k": 8,
+          "warmMask": 38102,
+          "priorObjective": 5308,
+          "runs": {
+            "cold": [
+              {
+                "budget": 150000,
+                "certified": false,
+                "best": {
+                  "mask": 4223,
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    12
+                  ],
+                  "objective": 5171
+                },
+                "globalLowerBound": 3741,
+                "absoluteGap": 1430,
+                "totalCandidates": 12870,
+                "completedCandidates": 4,
+                "prunedCandidates": 99,
+                "unresolvedCandidates": 12767,
+                "work": 150000,
+                "calls": 310,
+                "slices": 310,
+                "visited": 199,
+                "warmObjective": null
+              },
+              {
+                "budget": 300000,
+                "certified": false,
+                "best": {
+                  "mask": 4223,
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    12
+                  ],
+                  "objective": 5171
+                },
+                "globalLowerBound": 3741,
+                "absoluteGap": 1430,
+                "totalCandidates": 12870,
+                "completedCandidates": 4,
+                "prunedCandidates": 484,
+                "unresolvedCandidates": 12382,
+                "work": 300000,
+                "calls": 576,
+                "slices": 577,
+                "visited": 623,
+                "warmObjective": null
+              },
+              {
+                "budget": 600000,
+                "certified": false,
+                "best": {
+                  "mask": 5239,
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    4,
+                    5,
+                    6,
+                    10,
+                    12
+                  ],
+                  "objective": 4852
+                },
+                "globalLowerBound": 3741,
+                "absoluteGap": 1111,
+                "totalCandidates": 12870,
+                "completedCandidates": 7,
+                "prunedCandidates": 950,
+                "unresolvedCandidates": 11913,
+                "work": 600000,
+                "calls": 1225,
+                "slices": 1227,
+                "visited": 1248,
+                "warmObjective": null
+              }
+            ],
+            "warm": [
+              {
+                "budget": 150000,
+                "certified": false,
+                "best": {
+                  "mask": 4223,
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    12
+                  ],
+                  "objective": 5171
+                },
+                "globalLowerBound": 3741,
+                "absoluteGap": 1430,
+                "totalCandidates": 12870,
+                "completedCandidates": 1,
+                "prunedCandidates": 110,
+                "unresolvedCandidates": 12759,
+                "work": 150000,
+                "calls": 284,
+                "slices": 284,
+                "visited": 211,
+                "warmObjective": 5308
+              },
+              {
+                "budget": 300000,
+                "certified": false,
+                "best": {
+                  "mask": 4223,
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    12
+                  ],
+                  "objective": 5171
+                },
+                "globalLowerBound": 3741,
+                "absoluteGap": 1430,
+                "totalCandidates": 12870,
+                "completedCandidates": 1,
+                "prunedCandidates": 495,
+                "unresolvedCandidates": 12374,
+                "work": 300000,
+                "calls": 552,
+                "slices": 553,
+                "visited": 633,
+                "warmObjective": 5308
+              },
+              {
+                "budget": 600000,
+                "certified": false,
+                "best": {
+                  "mask": 5239,
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    4,
+                    5,
+                    6,
+                    10,
+                    12
+                  ],
+                  "objective": 4852
+                },
+                "globalLowerBound": 3741,
+                "absoluteGap": 1111,
+                "totalCandidates": 12870,
+                "completedCandidates": 4,
+                "prunedCandidates": 962,
+                "unresolvedCandidates": 11904,
+                "work": 600000,
+                "calls": 1198,
+                "slices": 1200,
+                "visited": 1263,
+                "warmObjective": 5308
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "site": "Orebro",
+      "map": {
+        "scans": 237,
+        "beams": 21567,
+        "grid": [
+          235,
+          264
+        ],
+        "free_cells": 10846,
+        "largest_component": 10578,
+        "origin_cells": [
+          -136,
+          -80
+        ]
+      },
+      "storage": {
+        "maxBytes": 32768,
+        "minimumBytes": 784,
+        "initialCacheSlots": 64,
+        "currentBytes": 7440,
+        "peakTypedBytes": 7440,
+        "deniedPromotions": 0
+      },
+      "groups": [
+        {
+          "k": 4,
+          "warmMask": 786,
+          "priorObjective": 6550,
+          "runs": {
+            "cold": [
+              {
+                "budget": 150000,
+                "certified": false,
+                "best": {
+                  "mask": 53,
+                  "indices": [
+                    0,
+                    2,
+                    4,
+                    5
+                  ],
+                  "objective": 6645
+                },
+                "globalLowerBound": 3927,
+                "absoluteGap": 2718,
+                "totalCandidates": 1820,
+                "completedCandidates": 5,
+                "prunedCandidates": 138,
+                "unresolvedCandidates": 1677,
+                "work": 150000,
+                "calls": 261,
+                "slices": 261,
+                "visited": 185,
+                "warmObjective": null
+              },
+              {
+                "budget": 300000,
+                "certified": false,
+                "best": {
+                  "mask": 54,
+                  "indices": [
+                    1,
+                    2,
+                    4,
+                    5
+                  ],
+                  "objective": 6107
+                },
+                "globalLowerBound": 3927,
+                "absoluteGap": 2180,
+                "totalCandidates": 1820,
+                "completedCandidates": 6,
+                "prunedCandidates": 593,
+                "unresolvedCandidates": 1221,
+                "work": 300000,
+                "calls": 486,
+                "slices": 487,
+                "visited": 557,
+                "warmObjective": null
+              },
+              {
+                "budget": 600000,
+                "certified": false,
+                "best": {
+                  "mask": 54,
+                  "indices": [
+                    1,
+                    2,
+                    4,
+                    5
+                  ],
+                  "objective": 6107
+                },
+                "globalLowerBound": 4087,
+                "absoluteGap": 2020,
+                "totalCandidates": 1820,
+                "completedCandidates": 6,
+                "prunedCandidates": 964,
+                "unresolvedCandidates": 850,
+                "work": 600000,
+                "calls": 987,
+                "slices": 989,
+                "visited": 917,
+                "warmObjective": null
+              }
+            ],
+            "warm": [
+              {
+                "budget": 150000,
+                "certified": false,
+                "best": {
+                  "mask": 786,
+                  "indices": [
+                    1,
+                    4,
+                    8,
+                    9
+                  ],
+                  "objective": 6550
+                },
+                "globalLowerBound": 3927,
+                "absoluteGap": 2623,
+                "totalCandidates": 1820,
+                "completedCandidates": 0,
+                "prunedCandidates": 237,
+                "unresolvedCandidates": 1583,
+                "work": 150000,
+                "calls": 228,
+                "slices": 228,
+                "visited": 269,
+                "warmObjective": 6550
+              },
+              {
+                "budget": 300000,
+                "certified": false,
+                "best": {
+                  "mask": 54,
+                  "indices": [
+                    1,
+                    2,
+                    4,
+                    5
+                  ],
+                  "objective": 6107
+                },
+                "globalLowerBound": 3927,
+                "absoluteGap": 2180,
+                "totalCandidates": 1820,
+                "completedCandidates": 2,
+                "prunedCandidates": 817,
+                "unresolvedCandidates": 1001,
+                "work": 300000,
+                "calls": 472,
+                "slices": 473,
+                "visited": 673,
+                "warmObjective": 6550
+              },
+              {
+                "budget": 600000,
+                "certified": false,
+                "best": {
+                  "mask": 54,
+                  "indices": [
+                    1,
+                    2,
+                    4,
+                    5
+                  ],
+                  "objective": 6107
+                },
+                "globalLowerBound": 4087,
+                "absoluteGap": 2020,
+                "totalCandidates": 1820,
+                "completedCandidates": 2,
+                "prunedCandidates": 987,
+                "unresolvedCandidates": 831,
+                "work": 600000,
+                "calls": 968,
+                "slices": 970,
+                "visited": 947,
+                "warmObjective": 6550
+              }
+            ]
+          }
+        },
+        {
+          "k": 8,
+          "warmMask": 18290,
+          "priorObjective": 5144,
+          "runs": {
+            "cold": [
+              {
+                "budget": 150000,
+                "certified": false,
+                "best": {
+                  "mask": 831,
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    8,
+                    9
+                  ],
+                  "objective": 4861
+                },
+                "globalLowerBound": 3927,
+                "absoluteGap": 934,
+                "totalCandidates": 12870,
+                "completedCandidates": 3,
+                "prunedCandidates": 78,
+                "unresolvedCandidates": 12789,
+                "work": 150000,
+                "calls": 493,
+                "slices": 493,
+                "visited": 119,
+                "warmObjective": null
+              },
+              {
+                "budget": 300000,
+                "certified": false,
+                "best": {
+                  "mask": 831,
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    8,
+                    9
+                  ],
+                  "objective": 4861
+                },
+                "globalLowerBound": 3927,
+                "absoluteGap": 934,
+                "totalCandidates": 12870,
+                "completedCandidates": 3,
+                "prunedCandidates": 253,
+                "unresolvedCandidates": 12614,
+                "work": 300000,
+                "calls": 777,
+                "slices": 778,
+                "visited": 345,
+                "warmObjective": null
+              },
+              {
+                "budget": 600000,
+                "certified": false,
+                "best": {
+                  "mask": 831,
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    8,
+                    9
+                  ],
+                  "objective": 4861
+                },
+                "globalLowerBound": 3927,
+                "absoluteGap": 934,
+                "totalCandidates": 12870,
+                "completedCandidates": 3,
+                "prunedCandidates": 570,
+                "unresolvedCandidates": 12297,
+                "work": 600000,
+                "calls": 1484,
+                "slices": 1486,
+                "visited": 702,
+                "warmObjective": null
+              }
+            ],
+            "warm": [
+              {
+                "budget": 150000,
+                "certified": false,
+                "best": {
+                  "mask": 831,
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    8,
+                    9
+                  ],
+                  "objective": 4861
+                },
+                "globalLowerBound": 3927,
+                "absoluteGap": 934,
+                "totalCandidates": 12870,
+                "completedCandidates": 2,
+                "prunedCandidates": 42,
+                "unresolvedCandidates": 12826,
+                "work": 150000,
+                "calls": 501,
+                "slices": 501,
+                "visited": 95,
+                "warmObjective": 5144
+              },
+              {
+                "budget": 300000,
+                "certified": false,
+                "best": {
+                  "mask": 831,
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    8,
+                    9
+                  ],
+                  "objective": 4861
+                },
+                "globalLowerBound": 3927,
+                "absoluteGap": 934,
+                "totalCandidates": 12870,
+                "completedCandidates": 2,
+                "prunedCandidates": 251,
+                "unresolvedCandidates": 12617,
+                "work": 300000,
+                "calls": 785,
+                "slices": 786,
+                "visited": 339,
+                "warmObjective": 5144
+              },
+              {
+                "budget": 600000,
+                "certified": false,
+                "best": {
+                  "mask": 831,
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    8,
+                    9
+                  ],
+                  "objective": 4861
+                },
+                "globalLowerBound": 3927,
+                "absoluteGap": 934,
+                "totalCandidates": 12870,
+                "completedCandidates": 2,
+                "prunedCandidates": 569,
+                "unresolvedCandidates": 12299,
+                "work": 600000,
+                "calls": 1490,
+                "slices": 1492,
+                "visited": 699,
+                "warmObjective": 5144
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "synthetic": {
+    "checks": 1730,
+    "selectorChecks": 360
+  }
+}

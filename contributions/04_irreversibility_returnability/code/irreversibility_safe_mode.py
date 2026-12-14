@@ -14,7 +14,7 @@ Coord = Tuple[int, int]
 class SafeModeConfig:
     # Search for minimal feasible tau in [tau0, tau_max]
     tau_max: float = 1.0
-    tau_step: float = 0.01  # resolution of relaxation search
+    tau_step: float = 0.01  # legacy parameter, validated but exact search no longer uses a step
     # If required tau gap is too large, we can choose to stop instead
     max_tau_gap: float = 0.25
     # If even at tau_max no path, stop
@@ -135,30 +135,24 @@ def run_irreversibility_with_safe_mode(
     tau_max = float(cfg.tau_max)
     tau_step = float(cfg.tau_step)
 
-    # build candidate taus (inclusive)
-    if tau_step <= 0:
-        raise ValueError("tau_step must be > 0")
-
-    # Always include the explicit tau_max endpoint: np.arange can omit it
-    # whenever the interval is not an exact integer multiple of tau_step.
-    taus = np.arange(tau0, tau_max + 1e-12, tau_step)
-    taus = np.unique(np.append(taus[taus <= tau_max], tau_max))
+    # Feasibility changes only at a score present on a free cell. Binary search
+    # those exact breakpoints, then use A* for a shortest feasible route.
+    candidates = np.unique(I_grid[free_mask & (I_grid > tau0) & (I_grid <= tau_max)])
     best_tau = None
     best_res = None
-
-    for tau in taus:
+    lo, hi = 0, len(candidates) - 1
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        tau = float(candidates[mid])
         res = astar_irreversibility_constrained(
-            free_mask=free_mask,
-            irreversibility_grid=I_grid,
-            start=start,
-            goal=goal,
-            tau=float(tau),
-            step_cost=float(step_cost),
+            free_mask=free_mask, irreversibility_grid=I_grid,
+            start=start, goal=goal, tau=tau, step_cost=step_cost,
         )
         if res.success:
-            best_tau = float(tau)
-            best_res = res
-            break
+            best_tau, best_res = tau, res
+            hi = mid - 1
+        else:
+            lo = mid + 1
 
     if best_res is None:
         # 3) still infeasible even at tau_max

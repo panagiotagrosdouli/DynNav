@@ -1,5 +1,53 @@
 # Contribution 22 — Curriculum RL Training and Strategy Evaluation
 
+## Recorded Gazebo motion · C22
+
+![C22 Gazebo](robot/rendered.gif)
+
+### What was implemented and measured — Mentor
+
+| Stage | Evidence |
+|---|---|
+| Method | Train PPO with a scheduled relative target radius, using the same bounded simulator protocol and independent world-pose evaluation. |
+| Execution and result | 144 on-policy transitions; 0/3 evaluation episodes within 8 cm; mean terminal error 0.376 m. |
+| Limitations | One seed and shared simulator state; no demonstrated curriculum advantage. |
+
+**Files:** [implementation or weights](../../robots/ppo/C22.npz) · [measured report](../../robots/ppo/training.json) · [run 49315460241](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49315460241) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/) · [tests](tests/).
+
+**Data and reproduction:** [c20_c22_real_dingo_training_2026-12-14.json](../../evidence/c20_c22_real_dingo_training_2026-12-14.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
+Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
+
+Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 4000 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759992743)
+
+## New executed authentic-data experiments — 2026-12-14
+
+Matched 480 gradient updates per model, 3 seeds, uniform vs curriculum. Curriculum did not outperform uniform; this is supervised command prediction.
+
+[Evidence 1](../../evidence/c20_c22_real_dingo_training_2026-12-14.json) · [C01–C26 evidence inventory](../../docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
+## Mentor — dedicated C22 research robot
+
+![Mentor robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Learn over progressively harder worlds. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c22/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Mentor trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.598 m, 101 world pose samples, 101 wheel odometry messages and 108 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16754710237)
+
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -248,3 +296,7 @@ upgraded into learned-policy evidence. No curriculum benefit is established by
 the update regression tests. The `REVERSE` strategy now explicitly raises
 `NotImplementedError`; its goal-expansion semantics are still unsupported rather
 than silently doing nothing.
+
+[C22 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c22)
+
+[Experimental results and limitations](../../docs/PHASE2_RESULTS.md)
