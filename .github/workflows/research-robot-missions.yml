@@ -34,6 +34,7 @@ jobs:
           set -eo pipefail
           source /opt/ros/jazzy/setup.bash
           set -u
+          git config --global --add safe.directory "$PWD"
           out="$PWD/results/research_missions"
           mkdir -p "$out"
           python3 scripts/research_missions/plan_world.py --out "$out"
