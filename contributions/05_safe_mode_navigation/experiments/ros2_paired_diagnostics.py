@@ -42,7 +42,7 @@ def main():
                                            self.watchdog, clock=self.steady)
             self.watchdog()
 
-        def publish_receipt(self, receipt):
+        def publish_receipt(self, receipt, input_ids=None):
             decision = receipt.decision
             msg = String()
             msg.data = json.dumps({
@@ -51,6 +51,8 @@ def main():
                 "policy_reason": decision.reason,
                 "consumed_pair": decision.consumed_pair,
                 "context_id": args.context_id,
+                "input_sequences": input_ids,
+                "last_accepted_sequences": self.ingress.last_ids,
                 "freshness_basis": "LOCAL_RECEIPT_NOT_SOURCE_AGE",
                 "actuation_commanded": False,
             }, allow_nan=False, sort_keys=True)
@@ -60,7 +62,8 @@ def main():
             pair = Pair(msg.context_id, msg.risk_sequence, msg.return_sequence,
                         msg.risk_valid, msg.return_valid, msg.risk_proxy,
                         msg.return_cost, msg.unreachable_cost)
-            self.publish_receipt(self.ingress.receive(pair, time.monotonic()))
+            self.publish_receipt(self.ingress.receive(pair, time.monotonic()),
+                                 (msg.risk_sequence, msg.return_sequence))
 
         def watchdog(self):
             self.publish_receipt(self.ingress.poll(time.monotonic()))
