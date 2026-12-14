@@ -112,3 +112,7 @@ considering physical commissioning.
 ## Dedicated ROS 2 navigation candidate
 
 [Shared dedicated robot bringup](../../../scripts/dedicated_robot/README.md) generates the C01 Atlas SDF/URDF, sensor bridge, TF, SLAM and Nav2 configuration from this robot's own model. C01 selects the native learned ERGO planner. Dedicated runtime validation is pending; no physical robot is claimed.
+
+## Preliminary mechanical CAD
+
+[Parametric STEP and STL generator](../../../robots/mechanical/README.md) now defines packaging CAD for Atlas and the entire C01–C26 fleet. The design is not released for fabrication: motor/caster mounts, actual component selection, structural checks, wiring and physical tests remain open. The CAD variant is separate from the current Gazebo model.
