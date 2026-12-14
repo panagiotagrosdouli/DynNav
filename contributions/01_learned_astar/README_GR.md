@@ -20,9 +20,12 @@
 
 [Εκτελεσμένο συγκριτικό benchmark](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49342205127/artifacts/16783918277): 128 ζευγαρωμένα ερωτήματα σε δύο διαφορετικά πλέγματα (οι δύο αποθηκευμένοι χάρτες TurtleBot3 είναι ίδιοι), 1.536 χρονομετρημένες αναζητήσεις, όλες με επιτυχή έλεγχο BFS. Διάμεση διαφορά χρόνου learned−Manhattan +4,5185 μs στο TurtleBot3 και +9,1795 μs στο G1, μηδενική διάμεση διαφορά επεκτάσεων. Δεν τεκμηριώνεται πλεονέκτημα χρόνου.
 
+
+**Νέα επαλήθευση shadow mode:** [Jazzy CI](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49344765007) — 30 native tests, 10 action checks, 3 costmap tests και πραγματική εκτέλεση του shadow client σε σταθερό συνθετικό πλέγμα. [Native Gazebo ERGO](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670692/artifacts/16786421757): αποτυχία lifecycle startup πριν από αποστολή στόχου, παρότι φορτώθηκε ο planner. [Ξεχωριστή επανάληψη Python FollowPath](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49343704651/artifacts/16785677194): νέα αποτυχία progress checker. Δεν τεκμηριώνεται επιτυχής πλήρης C01 πλοήγηση ή φυσική δοκιμή.
+
 ## Shadow planning με καταγραφή costmap
 
-[Οδηγός commissioning](NATIVE_NAV2_COMMISSIONING.md) — καταγραφή του master costmap πριν και μετά τα αιτήματα σχεδιασμού, SHA-256 και ανεξάρτητος BFS. Εκκρεμεί επαλήθευση στο νέο CI· δεν τεκμηριώνεται φυσική κίνηση ή ταυτότητα του εσωτερικού στιγμιοτύπου.
+[Οδηγός commissioning](NATIVE_NAV2_COMMISSIONING.md) — καταγραφή του master costmap πριν και μετά τα αιτήματα σχεδιασμού, SHA-256 και ανεξάρτητος BFS. Η δοκιμή του shadow client σε απομονωμένο Jazzy πέρασε· δεν τεκμηριώνεται φυσική κίνηση ή ταυτότητα του εσωτερικού στιγμιοτύπου.
 
 ## Νευρωνική ευρετική σε πραγματικές σαρώσεις δύο χώρων
 

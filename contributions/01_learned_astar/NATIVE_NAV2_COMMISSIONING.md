@@ -94,3 +94,7 @@ external snapshots cannot prove identical internal planner snapshots or exclude
 transient changes between reads; the internal-map identity flag remains false.
 The probe deliberately does not claim physical execution or hardware safety. Do not run while another
 navigation action is active. No hardware run is authorized by this code.
+
+## Native shadow and Gazebo evidence update
+
+**Native shadow update:** [Jazzy CI](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49344765007) passed 30 native tests, 10 action checks, three costmap tests and the actual shadow client on a synthetic fixed grid. [Native Gazebo ERGO readiness](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670692/artifacts/16786421757) failed before any goal: the plugin configured, but lifecycle manager failed to transition the controller and planner_server / bt_navigator remained inactive. The [separate Python FollowPath repeat](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49343704651/artifacts/16785677194) also failed (controller progress). No successful C01 full-stack motion or physical trial is asserted.

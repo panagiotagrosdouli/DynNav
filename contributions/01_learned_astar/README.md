@@ -18,9 +18,12 @@ The C01 ERGO learned tie-break planner is now merged through [PR #424](https://g
 
 The synthetic action test starts only the planner server; no motion controller or physical robot is involved. No runtime advantage is claimed. The previous Atlas 8/8 waypoint result is a separate bounded Gazebo experiment. Full navigation and actual hardware trials remain distinct gates.
 
+
+**Native shadow update:** [Jazzy CI](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49344765007) passed 30 native tests, 10 action checks, three costmap tests and the actual shadow client on a synthetic fixed grid. [Native Gazebo ERGO readiness](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670692/artifacts/16786421757) failed before any goal: the plugin configured, but lifecycle manager failed to transition the controller and planner_server / bt_navigator remained inactive. The [separate Python FollowPath repeat](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49343704651/artifacts/16785677194) also failed (controller progress). No successful C01 full-stack motion or physical trial is asserted.
+
 ## Shadow planning with raw costmap evidence
 
-[Commissioning guide](NATIVE_NAV2_COMMISSIONING.md) — proposed external master-costmap capture, SHA-256 and independent BFS verification around both planning requests; no movement or internal snapshot identity claim. New live CI verification pending.
+[Commissioning guide](NATIVE_NAV2_COMMISSIONING.md) — proposed external master-costmap capture, SHA-256 and independent BFS verification around both planning requests; no movement or internal snapshot identity claim. The isolated live Jazzy shadow-client test passed; physical commissioning remains open.
 
 ## Native paired archived-map benchmark
 
