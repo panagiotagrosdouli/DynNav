@@ -30,6 +30,8 @@ jobs:
       - name: Software controls
         run: |
           python "$E/test_audit_mrclam_full.py"
+          python "$E/test_native_external.py"
+          python "$E/test_audit_mrclam_official.py"
           python contributions/03_belief_risk_planning/code/test_c02_route_gate.py
           node --input-type=module -e "import {controls} from './contributions/02_uncertainty_calibration/experiments/c02_full_delayed_replay.mjs'; console.log(controls())"
       - name: Full recorded-source training, run one
@@ -45,9 +47,15 @@ jobs:
         run: |
           node "$E/replay_c02_full_delayed.mjs" "$RUNNER_TEMP/mrclam" "$RUNNER_TEMP/c02-evidence/delayed-parity.json"
           python "$E/audit_mrclam_full.py" --run "$RUNNER_TEMP/c02-run1" --repeat "$RUNNER_TEMP/c02-run2" --classical "$R/mrclam_full_matched_classical_2026-12-13.json" --manifest "$R/mrclam_three_way_uncertainty.json" --out "$RUNNER_TEMP/c02-evidence/audit.json"
+      - name: Native external holdouts and classical parity
+        run: |
+          /usr/bin/time -v -o "$RUNNER_TEMP/c02-evidence/external-time.txt" python "$E/eval_mrclam_native_external.py" --run "$RUNNER_TEMP/c02-run1" --data-root "$RUNNER_TEMP/mrclam-external" --out "$RUNNER_TEMP/c02-evidence/external" --download
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: c02-full-native-aggregate-evidence
-          path: ${{ runner.temp }}/c02-evidence/
+          path: |
+            ${{ runner.temp }}/c02-evidence/
+            ${{ runner.temp }}/c02-run1/*.pt
+            ${{ runner.temp }}/c02-run2/*.pt
           if-no-files-found: warn

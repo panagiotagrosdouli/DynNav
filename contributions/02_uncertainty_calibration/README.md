@@ -1,5 +1,29 @@
 # DynNav C02 — Uncertainty Estimation and Calibration
 
+## 2026-12-14 — C02 closure continuation (software controls, not certification)
+
+The full native workflow at PR #376, run [49161505302](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49161505302), returned failure with job 151231251416, no recorded steps, and its log endpoint returned 404 BlobNotFound. This is not a recorded numerical test failure. Local DNS for github.com, api.github.com and raw.githubusercontent.com was unavailable. No native raw-source training or native external replay ran in this work session.
+
+- C02.1: [official archive audit](experiments/audit_mrclam_official.py) accepts original ZIPs supplied by a researcher, checks 30 pinned mirror member identities by byte size and Git blob SHA-1, records archive/member SHA-256, rejects missing/ambiguous/mismatching files and never extracts or redistributes raw observations. Five fixture tests passed locally. The [official MR.CLAM documentation](https://asrl.utias.utoronto.ca/datasets/mrclam/) identifies logged linear/angular commands, Vicon reference poses (100 Hz) and NTP synchronization (reported mean error about 1 ms). This is source documentation, not verification of the bytes or clocks in the retained mirrors. The official page requests citation of Leung et al. (2011, DOI 10.1177/0278364911398404); explicit redistribution rights remain unverified.
+- C02.7: the full training checkpoint now also retains the training-only log-linear normalizer and regression coefficients. No model selection or training settings changed.
+- C02.8: [native external evaluator](experiments/eval_mrclam_native_external.py) evaluates the same robot-ID Dataset1 fold on Dataset2/3 using checkpoint hashes, frozen normalizers, fixed MC dropout seed rule (training seed + 2000, 32 passes over each robot/horizon batch), unchanged Dataset1 calibration quantiles and no fitting on holdout errors. All four methods, two calibration policies, three nominal coverage levels, both horizons and all five robots per session are retained, including negative outcomes. Existing Node external replay is invoked to check classical delayed-policy parity. This is a new exploratory extension of the existing frozen protocol: the sessions have already been used for classical analysis; they are not untouched independent confirmation for publication. Batch MC dropout is not streaming inference.
+- C02.10: external scoring time and process resource use are captured by the updated workflow; this is not ROS2, A* or hardware end-to-end latency. The workflow retains trained checkpoints and aggregate results, with no raw input upload.
+- Local software controls: 8 native frozen-prediction tests + 5 archive fixture tests passed on Python 3.13.5, PyTorch 2.10.0+cpu, NumPy 2.3.5. Git blob identities of both implementations and both test files matched local tested bytes. No external-data outcomes or new real performance numbers are claimed.
+
+Reproduction after acquiring the official ZIP files (keep raw inputs private):
+
+```bash
+E=contributions/02_uncertainty_calibration/experiments
+python "$E/test_audit_mrclam_official.py"
+python "$E/test_native_external.py"
+python "$E/audit_mrclam_official.py" --dataset1 /path/to/official1.zip --dataset2 /path/to/official2.zip --dataset3 /path/to/official3.zip --out /tmp/official_audit.json
+python "$E/eval_mrclam_neural_robust_full.py" --data-root /path/to/pinned/dataset1 --out /tmp/c02-full --download
+python "$E/eval_mrclam_native_external.py" --run /tmp/c02-full --data-root /path/to/pinned/external --out /tmp/c02-external --download
+```
+
+All prior acceptance gates remain in force. C02.1 official bytes/terms, C02.2–C02.6 independent confirmation and dependence/label-clock assumptions, C02.7–C02.8 actual native execution and independent sites, C02.9 paired map/trajectory and verified ROS2 fallback, and C02.10 deployed timing remain open. No stage is certified by this change or by a merge.
+
+
 **Author:** Panagiota Grosdouli  
 **Research programme:** DynNav — Integrated Research Framework for Autonomous, Adaptive, Risk-Aware and Recoverability-Aware Robotics  
 **Living research dossier · Evidence snapshot: 13 December 2026**
