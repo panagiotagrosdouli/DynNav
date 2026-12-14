@@ -10,6 +10,19 @@
 
 The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
 
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Odysseus trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.596 m, 101 world pose samples, 101 wheel odometry messages and 108 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753839005)
+
+![Native planned route and observed Gazebo trajectory](robot/native_mission_observed.svg)
+
+**Native mission: FAIL.** Wheel-odometry waypoints 10/10; independent final error 0.616 m (0.250 m acceptance threshold). [Observed evidence](robot/native_mission_observed.json).
+
+
 
 ## 2026-12-14 — Multi-cell returnability and minimum cuts
 

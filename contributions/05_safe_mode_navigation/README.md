@@ -10,6 +10,15 @@
 
 The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
 
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Sentinel trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.302 m, 101 world pose samples, 101 wheel odometry messages and 108 IMU messages. This is executed simulation, not physical robot data. The original C05 controller used declared synthetic risk inputs.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753839005)
+
+
 
 ## 2026-12-14 — New Freiburg FR079 real scan replay
 

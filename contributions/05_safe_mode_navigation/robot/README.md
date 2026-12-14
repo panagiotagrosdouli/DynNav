@@ -13,3 +13,11 @@
 **Research gate:** Measure actual stop response and clearance.
 
 Run from the repository root using the [fleet guide](../../../robots/README.md). [Fleet CI and visual trace artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml). A schematic is not a simulator screenshot; the workflow retains actual odometry/world-pose traces separately.
+
+## Observed ROS 2 / Gazebo commissioning — 2026-12-14
+
+![Measured Sentinel trajectory and speed from Gazebo](measured_commissioning.svg)
+
+**PASS** — displacement 0.3020 m, yaw change 0.1150 rad, 101 world-pose samples, 101 wheel odometry messages, 108 IMU messages. Original C05 state machine exercised all three states under declared synthetic risk; not a LiDAR-triggered obstacle trial. The plot is derived from the downsampled actual Gazebo world poses logged by CI; no artificial replacement trajectory.
+
+[Observed trace and report](measured_commissioning.json) · [Exact CI job](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/job/151662471262) · [Raw artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753839005). Source revision: `f7f8b4ec4c8e1d27caa84d7075e6b39c2fb7da7a`. These are simulated sensor measurements, not physical robot data.
