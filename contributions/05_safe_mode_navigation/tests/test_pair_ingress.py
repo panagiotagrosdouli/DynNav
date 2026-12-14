@@ -1,7 +1,10 @@
 """Isolate transport semantics from the policy using a recording supervisor."""
 from dataclasses import replace
+from pathlib import Path
+import sys
 
 import pytest
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "code"))
 from pair_ingress import Pair, PairIngress
 
 
