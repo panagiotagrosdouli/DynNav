@@ -1,0 +1,605 @@
+{
+  "scope": "Retrospective audit of archived summary counts; no new raw-data execution, independent sessions, or coverage guarantee.",
+  "rows": [
+    {
+      "horizon_s": 1,
+      "method": "fixed",
+      "nominal": 0.9,
+      "n": 7351,
+      "covered": 6556,
+      "pooled_coverage": 0.8918514487824786,
+      "macro_coverage": 0.891607120252746,
+      "worst_robot": 1,
+      "worst_coverage": 0.8382053025152957,
+      "robots_below_nominal": 3,
+      "mean_radius_m": 0.057734986634274024,
+      "robots": [
+        {
+          "robot": 1,
+          "n": 1471,
+          "covered": 1233,
+          "radius_m": 0.0610321684166633,
+          "coverage": 0.8382053025152957
+        },
+        {
+          "robot": 2,
+          "n": 1484,
+          "covered": 1341,
+          "radius_m": 0.0613447754947409,
+          "coverage": 0.9036388140161725
+        },
+        {
+          "robot": 3,
+          "n": 1481,
+          "covered": 1322,
+          "radius_m": 0.05643910778972397,
+          "coverage": 0.8926401080351114
+        },
+        {
+          "robot": 4,
+          "n": 1433,
+          "covered": 1243,
+          "radius_m": 0.043371756231545135,
+          "coverage": 0.8674110258199581
+        },
+        {
+          "robot": 5,
+          "n": 1482,
+          "covered": 1417,
+          "radius_m": 0.06603095469436959,
+          "coverage": 0.956140350877193
+        }
+      ]
+    },
+    {
+      "horizon_s": 1,
+      "method": "fixed",
+      "nominal": 0.95,
+      "n": 7351,
+      "covered": 6963,
+      "pooled_coverage": 0.9472180655693103,
+      "macro_coverage": 0.947056552811864,
+      "worst_robot": 4,
+      "worst_coverage": 0.9260293091416608,
+      "robots_below_nominal": 3,
+      "mean_radius_m": 0.06727312580124968,
+      "robots": [
+        {
+          "robot": 1,
+          "n": 1471,
+          "covered": 1374,
+          "radius_m": 0.06755187325974162,
+          "coverage": 0.9340584636301835
+        },
+        {
+          "robot": 2,
+          "n": 1484,
+          "covered": 1416,
+          "radius_m": 0.06795792966276877,
+          "coverage": 0.954177897574124
+        },
+        {
+          "robot": 3,
+          "n": 1481,
+          "covered": 1403,
+          "radius_m": 0.06741555726165781,
+          "coverage": 0.9473328831870358
+        },
+        {
+          "robot": 4,
+          "n": 1433,
+          "covered": 1327,
+          "radius_m": 0.06480434855053928,
+          "coverage": 0.9260293091416608
+        },
+        {
+          "robot": 5,
+          "n": 1482,
+          "covered": 1443,
+          "radius_m": 0.06855553495473657,
+          "coverage": 0.9736842105263158
+        }
+      ]
+    },
+    {
+      "horizon_s": 1,
+      "method": "fixed",
+      "nominal": 0.99,
+      "n": 7351,
+      "covered": 7278,
+      "pooled_coverage": 0.9900693783158754,
+      "macro_coverage": 0.9900748047292451,
+      "worst_robot": 3,
+      "worst_coverage": 0.986495611073599,
+      "robots_below_nominal": 3,
+      "mean_radius_m": 0.07215348388459425,
+      "robots": [
+        {
+          "robot": 1,
+          "n": 1471,
+          "covered": 1452,
+          "radius_m": 0.07216953995647979,
+          "coverage": 0.9870836165873556
+        },
+        {
+          "robot": 2,
+          "n": 1484,
+          "covered": 1469,
+          "radius_m": 0.0720752808638992,
+          "coverage": 0.9898921832884097
+        },
+        {
+          "robot": 3,
+          "n": 1481,
+          "covered": 1461,
+          "radius_m": 0.07182722385279652,
+          "coverage": 0.986495611073599
+        },
+        {
+          "robot": 4,
+          "n": 1433,
+          "covered": 1421,
+          "radius_m": 0.07197146825770477,
+          "coverage": 0.9916259595254711
+        },
+        {
+          "robot": 5,
+          "n": 1482,
+          "covered": 1475,
+          "radius_m": 0.07271789299484589,
+          "coverage": 0.99527665317139
+        }
+      ]
+    },
+    {
+      "horizon_s": 1,
+      "method": "learned",
+      "nominal": 0.9,
+      "n": 7351,
+      "covered": 6582,
+      "pooled_coverage": 0.8953883825329887,
+      "macro_coverage": 0.8950619638994164,
+      "worst_robot": 4,
+      "worst_coverage": 0.8506629448709002,
+      "robots_below_nominal": 3,
+      "mean_radius_m": 0.03567193451339466,
+      "robots": [
+        {
+          "robot": 1,
+          "n": 1471,
+          "covered": 1282,
+          "radius_m": 0.0344151398950093,
+          "coverage": 0.8715159755268524
+        },
+        {
+          "robot": 2,
+          "n": 1484,
+          "covered": 1318,
+          "radius_m": 0.03691511539443252,
+          "coverage": 0.8881401617250674
+        },
+        {
+          "robot": 3,
+          "n": 1481,
+          "covered": 1357,
+          "radius_m": 0.0347861433475486,
+          "coverage": 0.9162727886563133
+        },
+        {
+          "robot": 4,
+          "n": 1433,
+          "covered": 1219,
+          "radius_m": 0.032844679351690394,
+          "coverage": 0.8506629448709002
+        },
+        {
+          "robot": 5,
+          "n": 1482,
+          "covered": 1406,
+          "radius_m": 0.03929351198945735,
+          "coverage": 0.9487179487179487
+        }
+      ]
+    },
+    {
+      "horizon_s": 1,
+      "method": "learned",
+      "nominal": 0.95,
+      "n": 7351,
+      "covered": 6996,
+      "pooled_coverage": 0.9517072507141885,
+      "macro_coverage": 0.9515180301312196,
+      "worst_robot": 4,
+      "worst_coverage": 0.9197487787857641,
+      "robots_below_nominal": 2,
+      "mean_radius_m": 0.038897241221422636,
+      "robots": [
+        {
+          "robot": 1,
+          "n": 1471,
+          "covered": 1415,
+          "radius_m": 0.037443268324195145,
+          "coverage": 0.9619306594153637
+        },
+        {
+          "robot": 2,
+          "n": 1484,
+          "covered": 1390,
+          "radius_m": 0.0399176913481839,
+          "coverage": 0.9366576819407008
+        },
+        {
+          "robot": 3,
+          "n": 1481,
+          "covered": 1441,
+          "radius_m": 0.037484396453654964,
+          "coverage": 0.9729912221471978
+        },
+        {
+          "robot": 4,
+          "n": 1433,
+          "covered": 1318,
+          "radius_m": 0.03814704528132663,
+          "coverage": 0.9197487787857641
+        },
+        {
+          "robot": 5,
+          "n": 1482,
+          "covered": 1432,
+          "radius_m": 0.04145587821665166,
+          "coverage": 0.9662618083670715
+        }
+      ]
+    },
+    {
+      "horizon_s": 1,
+      "method": "learned",
+      "nominal": 0.99,
+      "n": 7351,
+      "covered": 7268,
+      "pooled_coverage": 0.9887090191810638,
+      "macro_coverage": 0.9886597929719507,
+      "worst_robot": 4,
+      "worst_coverage": 0.9790648988136776,
+      "robots_below_nominal": 2,
+      "mean_radius_m": 0.078198526239554,
+      "robots": [
+        {
+          "robot": 1,
+          "n": 1471,
+          "covered": 1465,
+          "radius_m": 0.06951645510339743,
+          "coverage": 0.9959211420802175
+        },
+        {
+          "robot": 2,
+          "n": 1484,
+          "covered": 1453,
+          "radius_m": 0.05779939991442378,
+          "coverage": 0.97911051212938
+        },
+        {
+          "robot": 3,
+          "n": 1481,
+          "covered": 1478,
+          "radius_m": 0.11054654413634288,
+          "coverage": 0.9979743416610398
+        },
+        {
+          "robot": 4,
+          "n": 1433,
+          "covered": 1403,
+          "radius_m": 0.08571307099255718,
+          "coverage": 0.9790648988136776
+        },
+        {
+          "robot": 5,
+          "n": 1482,
+          "covered": 1469,
+          "radius_m": 0.06765053229325291,
+          "coverage": 0.9912280701754386
+        }
+      ]
+    },
+    {
+      "horizon_s": 3,
+      "method": "fixed",
+      "nominal": 0.9,
+      "n": 2428,
+      "covered": 2170,
+      "pooled_coverage": 0.8937397034596376,
+      "macro_coverage": 0.8934662765753781,
+      "worst_robot": 1,
+      "worst_coverage": 0.8429752066115702,
+      "robots_below_nominal": 4,
+      "mean_radius_m": 0.17627896411769797,
+      "robots": [
+        {
+          "robot": 1,
+          "n": 484,
+          "covered": 408,
+          "radius_m": 0.18031600676520976,
+          "coverage": 0.8429752066115702
+        },
+        {
+          "robot": 2,
+          "n": 492,
+          "covered": 440,
+          "radius_m": 0.17552757884916592,
+          "coverage": 0.8943089430894309
+        },
+        {
+          "robot": 3,
+          "n": 491,
+          "covered": 437,
+          "radius_m": 0.17259011166590732,
+          "coverage": 0.890020366598778
+        },
+        {
+          "robot": 4,
+          "n": 470,
+          "covered": 413,
+          "radius_m": 0.1549881156451676,
+          "coverage": 0.8787234042553191
+        },
+        {
+          "robot": 5,
+          "n": 491,
+          "covered": 472,
+          "radius_m": 0.19712148600494953,
+          "coverage": 0.9613034623217923
+        }
+      ]
+    },
+    {
+      "horizon_s": 3,
+      "method": "fixed",
+      "nominal": 0.95,
+      "n": 2428,
+      "covered": 2286,
+      "pooled_coverage": 0.9415156507413509,
+      "macro_coverage": 0.9413102437052661,
+      "worst_robot": 1,
+      "worst_coverage": 0.9008264462809917,
+      "robots_below_nominal": 3,
+      "mean_radius_m": 0.19797758983330663,
+      "robots": [
+        {
+          "robot": 1,
+          "n": 484,
+          "covered": 436,
+          "radius_m": 0.1965070540827477,
+          "coverage": 0.9008264462809917
+        },
+        {
+          "robot": 2,
+          "n": 492,
+          "covered": 472,
+          "radius_m": 0.19936295178525668,
+          "coverage": 0.959349593495935
+        },
+        {
+          "robot": 3,
+          "n": 491,
+          "covered": 461,
+          "radius_m": 0.19560696447941078,
+          "coverage": 0.9389002036659878
+        },
+        {
+          "robot": 4,
+          "n": 470,
+          "covered": 438,
+          "radius_m": 0.19314626436317892,
+          "coverage": 0.9319148936170213
+        },
+        {
+          "robot": 5,
+          "n": 491,
+          "covered": 479,
+          "radius_m": 0.20503429297512724,
+          "coverage": 0.9755600814663951
+        }
+      ]
+    },
+    {
+      "horizon_s": 3,
+      "method": "fixed",
+      "nominal": 0.99,
+      "n": 2428,
+      "covered": 2407,
+      "pooled_coverage": 0.9913509060955519,
+      "macro_coverage": 0.9913310668995343,
+      "worst_robot": 1,
+      "worst_coverage": 0.9834710743801653,
+      "robots_below_nominal": 2,
+      "mean_radius_m": 0.21560410031371263,
+      "robots": [
+        {
+          "robot": 1,
+          "n": 484,
+          "covered": 476,
+          "radius_m": 0.215946706315468,
+          "coverage": 0.9834710743801653
+        },
+        {
+          "robot": 2,
+          "n": 492,
+          "covered": 486,
+          "radius_m": 0.214819667777835,
+          "coverage": 0.9878048780487805
+        },
+        {
+          "robot": 3,
+          "n": 491,
+          "covered": 488,
+          "radius_m": 0.21581389869839,
+          "coverage": 0.9938900203665988
+        },
+        {
+          "robot": 4,
+          "n": 470,
+          "covered": 466,
+          "radius_m": 0.21521834804611845,
+          "coverage": 0.9914893617021276
+        },
+        {
+          "robot": 5,
+          "n": 491,
+          "covered": 491,
+          "radius_m": 0.21621186418681845,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "horizon_s": 3,
+      "method": "learned",
+      "nominal": 0.9,
+      "n": 2428,
+      "covered": 2172,
+      "pooled_coverage": 0.8945634266886326,
+      "macro_coverage": 0.8941226921637601,
+      "worst_robot": 4,
+      "worst_coverage": 0.8489361702127659,
+      "robots_below_nominal": 3,
+      "mean_radius_m": 0.1148522275510198,
+      "robots": [
+        {
+          "robot": 1,
+          "n": 484,
+          "covered": 422,
+          "radius_m": 0.1105385944108449,
+          "coverage": 0.871900826446281
+        },
+        {
+          "robot": 2,
+          "n": 492,
+          "covered": 423,
+          "radius_m": 0.11726709045925035,
+          "coverage": 0.8597560975609756
+        },
+        {
+          "robot": 3,
+          "n": 491,
+          "covered": 467,
+          "radius_m": 0.11391717922599083,
+          "coverage": 0.9511201629327902
+        },
+        {
+          "robot": 4,
+          "n": 470,
+          "covered": 399,
+          "radius_m": 0.10960114380892996,
+          "coverage": 0.8489361702127659
+        },
+        {
+          "robot": 5,
+          "n": 491,
+          "covered": 461,
+          "radius_m": 0.12264612566785613,
+          "coverage": 0.9389002036659878
+        }
+      ]
+    },
+    {
+      "horizon_s": 3,
+      "method": "learned",
+      "nominal": 0.95,
+      "n": 2428,
+      "covered": 2295,
+      "pooled_coverage": 0.9452224052718287,
+      "macro_coverage": 0.945019292527911,
+      "worst_robot": 2,
+      "worst_coverage": 0.9024390243902439,
+      "robots_below_nominal": 2,
+      "mean_radius_m": 0.1297126855682177,
+      "robots": [
+        {
+          "robot": 1,
+          "n": 484,
+          "covered": 461,
+          "radius_m": 0.1208526795184457,
+          "coverage": 0.9524793388429752
+        },
+        {
+          "robot": 2,
+          "n": 492,
+          "covered": 444,
+          "radius_m": 0.12434069821395052,
+          "coverage": 0.9024390243902439
+        },
+        {
+          "robot": 3,
+          "n": 491,
+          "covered": 484,
+          "radius_m": 0.14751527373962395,
+          "coverage": 0.9857433808553971
+        },
+        {
+          "robot": 4,
+          "n": 470,
+          "covered": 431,
+          "radius_m": 0.12540326451343992,
+          "coverage": 0.9170212765957447
+        },
+        {
+          "robot": 5,
+          "n": 491,
+          "covered": 475,
+          "radius_m": 0.13015182571073142,
+          "coverage": 0.9674134419551935
+        }
+      ]
+    },
+    {
+      "horizon_s": 3,
+      "method": "learned",
+      "nominal": 0.99,
+      "n": 2428,
+      "covered": 2406,
+      "pooled_coverage": 0.9909390444810544,
+      "macro_coverage": 0.9908938291422296,
+      "worst_robot": 4,
+      "worst_coverage": 0.9829787234042553,
+      "robots_below_nominal": 3,
+      "mean_radius_m": 0.22174812609232025,
+      "robots": [
+        {
+          "robot": 1,
+          "n": 484,
+          "covered": 483,
+          "radius_m": 0.21999881825857706,
+          "coverage": 0.9979338842975206
+        },
+        {
+          "robot": 2,
+          "n": 492,
+          "covered": 484,
+          "radius_m": 0.17868697959317342,
+          "coverage": 0.983739837398374
+        },
+        {
+          "robot": 3,
+          "n": 491,
+          "covered": 491,
+          "radius_m": 0.26479852892561984,
+          "coverage": 1
+        },
+        {
+          "robot": 4,
+          "n": 470,
+          "covered": 462,
+          "radius_m": 0.24018495324481326,
+          "coverage": 0.9829787234042553
+        },
+        {
+          "robot": 5,
+          "n": 491,
+          "covered": 486,
+          "radius_m": 0.205922652602076,
+          "coverage": 0.9898167006109979
+        }
+      ]
+    }
+  ]
+}

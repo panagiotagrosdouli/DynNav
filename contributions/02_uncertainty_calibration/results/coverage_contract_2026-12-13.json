@@ -1,0 +1,24 @@
+{
+  "kind": "exact combinatorial software controls; no recorded or simulated robot observations",
+  "rankChecks": 59022,
+  "distinctChecks": 42,
+  "groupChecks": 86400,
+  "selectionChecks": 135750,
+  "additionalAssertions": 3,
+  "selectiveCounterexample": {
+    "population": 20,
+    "covered": 19,
+    "issued": 1,
+    "coveredIssued": 0
+  },
+  "shiftCounterexample": {
+    "pastScores": 32,
+    "rollingRadius": 0,
+    "nextScore": 1
+  },
+  "minimumFiniteCalibration": {
+    "90": 9,
+    "95": 19,
+    "99": 99
+  }
+}

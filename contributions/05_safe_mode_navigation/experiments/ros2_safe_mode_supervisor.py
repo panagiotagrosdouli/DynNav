@@ -14,13 +14,21 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "code"))
 from risk_feed_watchdog import RiskFeedWatchdog
+from safe_mode_controller import SafeModeConfig, SafeModeController
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--timeout-seconds", type=float, default=2.0)
     parser.add_argument("--input", choices=("scalar", "scan"), default="scalar")
+    parser.add_argument("--emergency-exit-risk", type=float, default=None)
+    parser.add_argument("--emergency-exit-count", type=int, default=None)
     args = parser.parse_args()
+    try:
+        config = SafeModeConfig(emergency_exit_risk=args.emergency_exit_risk,
+                                emergency_exit_count=args.emergency_exit_count)
+    except ValueError as exc:
+        parser.error(str(exc))
     if not math.isfinite(args.timeout_seconds) or args.timeout_seconds <= 0:
         parser.error("timeout-seconds must be finite and positive")
 
@@ -39,7 +47,7 @@ def main():
     class Supervisor(Node):
         def __init__(self):
             super().__init__("c05_safe_mode_ros2_diagnostics_only")
-            self.watchdog = RiskFeedWatchdog(args.timeout_seconds)
+            self.watchdog = RiskFeedWatchdog(args.timeout_seconds, SafeModeController(config))
             # Retain the latest diagnostic for late-joining subscribers.
             qos = QoSProfile(depth=10, durability=DurabilityPolicy.TRANSIENT_LOCAL)
             self.pub = self.create_publisher(String, "/c05/mode_diagnostics", qos)

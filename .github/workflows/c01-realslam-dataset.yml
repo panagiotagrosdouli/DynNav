@@ -1,0 +1,24 @@
+name: C01 RealSLAM dataset software checks
+on:
+  pull_request:
+    paths:
+      - 'contributions/01_learned_astar/dataset/**'
+      - '.github/workflows/c01-realslam-dataset.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dataset-contract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          node contributions/01_learned_astar/dataset/build_tasks.mjs --self-test
+          node --check contributions/01_learned_astar/dataset/audit_m2dgr_plus.mjs
+          python -m py_compile contributions/01_learned_astar/dataset/export_rosbag.py

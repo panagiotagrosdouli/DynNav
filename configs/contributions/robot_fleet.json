@@ -1,0 +1,692 @@
+{
+  "schema_version": 1,
+  "scope": "26 independently named simulated robot models; shared differential-drive architecture; contribution-specific missions prospective unless separately evidenced",
+  "robots": [
+    {
+      "id": "C01",
+      "namespace": "c01",
+      "name": "Atlas",
+      "title": "Learned A* Search",
+      "directory": "contributions/01_learned_astar",
+      "mission": "A* route selection in a maze",
+      "mission_el": "Επιλέγει διαδρομή με learned A* σε λαβύρινθο.",
+      "scenario": "warehouse",
+      "sensors": [
+        "imu",
+        "lidar"
+      ],
+      "length_m": 0.44,
+      "width_m": 0.3,
+      "wheel_radius_m": 0.085,
+      "mass_kg": 3,
+      "color": "#2563eb",
+      "commissioning": {
+        "speed_m_s": 0.13,
+        "yaw_rate_rad_s": 0.22
+      },
+      "recorded_data_candidates": "LILocBench; independent recorded LiDAR maps",
+      "claim_gate": "Compare cost and expansions to Dijkstra.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C02",
+      "namespace": "c02",
+      "name": "Sigma",
+      "title": "Uncertainty Calibration",
+      "directory": "contributions/02_uncertainty_calibration",
+      "mission": "Calibrate localization uncertainty",
+      "mission_el": "Βαθμονομεί την αβεβαιότητα της εκτίμησης θέσης.",
+      "scenario": "drift",
+      "sensors": [
+        "imu",
+        "lidar"
+      ],
+      "length_m": 0.46,
+      "width_m": 0.3,
+      "wheel_radius_m": 0.09,
+      "mass_kg": 3.2,
+      "color": "#0891b2",
+      "commissioning": {
+        "speed_m_s": 0.142,
+        "yaw_rate_rad_s": -0.245
+      },
+      "recorded_data_candidates": "Dingo; independent calibrated sequences",
+      "claim_gate": "Compare predicted intervals with independent pose truth.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C03",
+      "namespace": "c03",
+      "name": "Aegis",
+      "title": "Belief and Risk Planning",
+      "directory": "contributions/03_belief_risk_planning",
+      "mission": "Plan around uncertain obstacles",
+      "mission_el": "Σχεδιάζει διαδρομή λαμβάνοντας υπόψη κίνδυνο.",
+      "scenario": "risk",
+      "sensors": [
+        "imu",
+        "lidar"
+      ],
+      "length_m": 0.48,
+      "width_m": 0.3,
+      "wheel_radius_m": 0.095,
+      "mass_kg": 3.4,
+      "color": "#d97706",
+      "commissioning": {
+        "speed_m_s": 0.154,
+        "yaw_rate_rad_s": 0.27
+      },
+      "recorded_data_candidates": "Dingo LiDAR; SCAND",
+      "claim_gate": "Evaluate belief risk and collision outcomes.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C04",
+      "namespace": "c04",
+      "name": "Odysseus",
+      "title": "Irreversibility and Returnability",
+      "directory": "contributions/04_irreversibility_returnability",
+      "mission": "Preserve a route back to base",
+      "mission_el": "Διατηρεί εφικτή διαδρομή επιστροφής.",
+      "scenario": "return",
+      "sensors": [
+        "imu",
+        "lidar"
+      ],
+      "length_m": 0.5,
+      "width_m": 0.3,
+      "wheel_radius_m": 0.085,
+      "mass_kg": 3.6,
+      "color": "#0d9488",
+      "commissioning": {
+        "speed_m_s": 0.166,
+        "yaw_rate_rad_s": -0.295
+      },
+      "recorded_data_candidates": "Dingo map changes; new physical intervention logs",
+      "claim_gate": "Compare activated closure and safe-return outcomes.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C05",
+      "namespace": "c05",
+      "name": "Sentinel",
+      "title": "Safe-Mode Navigation",
+      "directory": "contributions/05_safe_mode_navigation",
+      "mission": "Switch speed and stop under risk",
+      "mission_el": "Μειώνει ταχύτητα και σταματά σε κρίσιμο κίνδυνο.",
+      "scenario": "stop",
+      "sensors": [
+        "imu",
+        "lidar"
+      ],
+      "length_m": 0.52,
+      "width_m": 0.3,
+      "wheel_radius_m": 0.09,
+      "mass_kg": 3.8,
+      "color": "#dc2626",
+      "commissioning": {
+        "speed_m_s": 0.178,
+        "yaw_rate_rad_s": 0.32
+      },
+      "recorded_data_candidates": "Dingo; commissioned stop trials",
+      "claim_gate": "Measure actual stop response and clearance.",
+      "algorithm_integration": "C05 state machine with declared synthetic risk sequence"
+    },
+    {
+      "id": "C06",
+      "namespace": "c06",
+      "name": "Relay",
+      "title": "Energy and Connectivity",
+      "directory": "contributions/06_energy_connectivity",
+      "mission": "Balance energy and link availability",
+      "mission_el": "Διαχειρίζεται ενέργεια και συνδεσιμότητα.",
+      "scenario": "resources",
+      "sensors": [
+        "imu",
+        "lidar"
+      ],
+      "length_m": 0.44,
+      "width_m": 0.32,
+      "wheel_radius_m": 0.095,
+      "mass_kg": 4,
+      "color": "#65a30d",
+      "commissioning": {
+        "speed_m_s": 0.19,
+        "yaw_rate_rad_s": -0.22
+      },
+      "recorded_data_candidates": "new synchronized battery and wireless logs",
+      "claim_gate": "Measure electrical and radio telemetry; no modeled proxy as real.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C07",
+      "namespace": "c07",
+      "name": "Scout",
+      "title": "Next-Best View",
+      "directory": "contributions/07_next_best_view",
+      "mission": "Explore informative viewpoints",
+      "mission_el": "Εξερευνά θέσεις με υψηλό πληροφοριακό κέρδος.",
+      "scenario": "explore",
+      "sensors": [
+        "imu",
+        "lidar",
+        "rgb"
+      ],
+      "length_m": 0.46,
+      "width_m": 0.32,
+      "wheel_radius_m": 0.085,
+      "mass_kg": 4.2,
+      "color": "#0284c7",
+      "commissioning": {
+        "speed_m_s": 0.13,
+        "yaw_rate_rad_s": 0.245
+      },
+      "recorded_data_candidates": "Dingo; Matterport3D",
+      "claim_gate": "Compare coverage, gain and returnability.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C08",
+      "namespace": "c08",
+      "name": "Guardian",
+      "title": "Security IDS",
+      "directory": "contributions/08_security_ids",
+      "mission": "Detect anomalous robot telemetry offline",
+      "mission_el": "Ανιχνεύει ανωμαλίες τηλεμετρίας σε απομονωμένο έλεγχο.",
+      "scenario": "monitor",
+      "sensors": [
+        "imu",
+        "lidar"
+      ],
+      "length_m": 0.48,
+      "width_m": 0.32,
+      "wheel_radius_m": 0.09,
+      "mass_kg": 3,
+      "color": "#475569",
+      "commissioning": {
+        "speed_m_s": 0.142,
+        "yaw_rate_rad_s": -0.27
+      },
+      "recorded_data_candidates": "ROSPaCe",
+      "claim_gate": "Authorized recorded labels and defensive detection metrics.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C09",
+      "namespace": "c09",
+      "name": "Convoy",
+      "title": "Multi-Robot Navigation",
+      "directory": "contributions/09_multi_robot",
+      "mission": "Coordinate with a second mobile robot",
+      "mission_el": "Συντονίζεται με δεύτερο κινητό ρομπότ.",
+      "scenario": "crossing",
+      "sensors": [
+        "imu",
+        "lidar"
+      ],
+      "length_m": 0.5,
+      "width_m": 0.32,
+      "wheel_radius_m": 0.095,
+      "mass_kg": 3.2,
+      "color": "#7c3aed",
+      "commissioning": {
+        "speed_m_s": 0.154,
+        "yaw_rate_rad_s": 0.295
+      },
+      "recorded_data_candidates": "UTIAS MR.CLAM; Kimera-Multi",
+      "claim_gate": "Independent agents, clearance and deadlocks.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C10",
+      "namespace": "c10",
+      "name": "Agora",
+      "title": "Human, Language, and Ethics",
+      "directory": "contributions/10_human_language_ethics",
+      "mission": "Navigate around human zones",
+      "mission_el": "Κινείται με κοινωνικούς περιορισμούς κοντά σε ανθρώπους.",
+      "scenario": "social",
+      "sensors": [
+        "imu",
+        "lidar",
+        "rgb"
+      ],
+      "length_m": 0.52,
+      "width_m": 0.32,
+      "wheel_radius_m": 0.085,
+      "mass_kg": 3.4,
+      "color": "#db2777",
+      "commissioning": {
+        "speed_m_s": 0.166,
+        "yaw_rate_rad_s": -0.32
+      },
+      "recorded_data_candidates": "SCAND; consented annotated operator instructions",
+      "claim_gate": "Independent human trajectories and clearance.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C11",
+      "namespace": "c11",
+      "name": "Iris",
+      "title": "VLM Navigation Agent",
+      "directory": "contributions/11_vlm_navigation_agent",
+      "mission": "Ground a visual navigation goal",
+      "mission_el": "Αντιστοιχίζει οπτικό στόχο σε αποστολή πλοήγησης.",
+      "scenario": "landmark",
+      "sensors": [
+        "imu",
+        "rgb",
+        "depth"
+      ],
+      "length_m": 0.44,
+      "width_m": 0.34,
+      "wheel_radius_m": 0.09,
+      "mass_kg": 3.6,
+      "color": "#4f46e5",
+      "commissioning": {
+        "speed_m_s": 0.178,
+        "yaw_rate_rad_s": 0.22
+      },
+      "recorded_data_candidates": "RECON; Matterport3D",
+      "claim_gate": "Real identified VLM inference; reject unsafe or ungrounded goals.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C12",
+      "namespace": "c12",
+      "name": "Nimbus",
+      "title": "Diffusion Occupancy",
+      "directory": "contributions/12_diffusion_occupancy",
+      "mission": "Predict future occupancy",
+      "mission_el": "Προβλέπει μελλοντική κατάληψη χώρου.",
+      "scenario": "prediction",
+      "sensors": [
+        "imu",
+        "lidar",
+        "depth"
+      ],
+      "length_m": 0.46,
+      "width_m": 0.34,
+      "wheel_radius_m": 0.095,
+      "mass_kg": 3.8,
+      "color": "#64748b",
+      "commissioning": {
+        "speed_m_s": 0.19,
+        "yaw_rate_rad_s": -0.245
+      },
+      "recorded_data_candidates": "Dingo; SCAND",
+      "claim_gate": "Train and compare occupancy forecasts on held-out data.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C13",
+      "namespace": "c13",
+      "name": "Orion",
+      "title": "Latent World Model",
+      "directory": "contributions/13_latent_world_model",
+      "mission": "Predict action-conditioned motion",
+      "mission_el": "Προβλέπει την κίνηση μετά από ενέργεια.",
+      "scenario": "rollout",
+      "sensors": [
+        "imu",
+        "lidar"
+      ],
+      "length_m": 0.48,
+      "width_m": 0.34,
+      "wheel_radius_m": 0.085,
+      "mass_kg": 4,
+      "color": "#059669",
+      "commissioning": {
+        "speed_m_s": 0.13,
+        "yaw_rate_rad_s": 0.27
+      },
+      "recorded_data_candidates": "RECON; SCAND if action fields verified",
+      "claim_gate": "Compare learned dynamics with kinematic rollouts.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C14",
+      "namespace": "c14",
+      "name": "Socrates",
+      "title": "Causal Risk Attribution",
+      "directory": "contributions/14_causal_risk_attribution",
+      "mission": "Attribute failure causes",
+      "mission_el": "Διερευνά αιτίες αποτυχίας με ελεγχόμενες παρεμβάσεις.",
+      "scenario": "intervention",
+      "sensors": [
+        "imu",
+        "lidar",
+        "rgb"
+      ],
+      "length_m": 0.5,
+      "width_m": 0.34,
+      "wheel_radius_m": 0.09,
+      "mass_kg": 4.2,
+      "color": "#2563eb",
+      "commissioning": {
+        "speed_m_s": 0.142,
+        "yaw_rate_rad_s": -0.295
+      },
+      "recorded_data_candidates": "new controlled physical interventions; recorded logs as descriptive context",
+      "claim_gate": "Require paired interventions for causal claims.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C15",
+      "namespace": "c15",
+      "name": "Pulse",
+      "title": "Neuromorphic Sensing",
+      "directory": "contributions/15_neuromorphic_sensing",
+      "mission": "Process asynchronous visual events",
+      "mission_el": "Επεξεργάζεται πραγματικά ασύγχρονα οπτικά συμβάντα.",
+      "scenario": "events",
+      "sensors": [
+        "imu",
+        "rgb"
+      ],
+      "length_m": 0.52,
+      "width_m": 0.34,
+      "wheel_radius_m": 0.095,
+      "mass_kg": 3,
+      "color": "#0891b2",
+      "commissioning": {
+        "speed_m_s": 0.154,
+        "yaw_rate_rad_s": 0.32
+      },
+      "recorded_data_candidates": "DSEC",
+      "claim_gate": "RGB is a commissioning sensor, not an event camera; use native event recordings.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C16",
+      "namespace": "c16",
+      "name": "Federator",
+      "title": "Federated Navigation Learning",
+      "directory": "contributions/16_federated_nav_learning",
+      "mission": "Train local client and aggregate models",
+      "mission_el": "Εκπαιδεύει τοπικό μοντέλο και συμμετέχει σε ομοσπονδιακή μάθηση.",
+      "scenario": "clients",
+      "sensors": [
+        "imu",
+        "lidar"
+      ],
+      "length_m": 0.44,
+      "width_m": 0.3,
+      "wheel_radius_m": 0.085,
+      "mass_kg": 3.2,
+      "color": "#d97706",
+      "commissioning": {
+        "speed_m_s": 0.166,
+        "yaw_rate_rad_s": -0.22
+      },
+      "recorded_data_candidates": "Kimera-Multi; distinct SCAND robot/site traces if compatible",
+      "claim_gate": "Independent sessions and actual client updates.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C17",
+      "namespace": "c17",
+      "name": "Cartographer",
+      "title": "Topological Semantic Maps",
+      "directory": "contributions/17_topological_semantic_maps",
+      "mission": "Build a semantic topological map",
+      "mission_el": "Δημιουργεί τοπολογικό και σημασιολογικό χάρτη.",
+      "scenario": "mapping",
+      "sensors": [
+        "imu",
+        "lidar",
+        "rgb",
+        "depth"
+      ],
+      "length_m": 0.46,
+      "width_m": 0.3,
+      "wheel_radius_m": 0.09,
+      "mass_kg": 3.4,
+      "color": "#0d9488",
+      "commissioning": {
+        "speed_m_s": 0.178,
+        "yaw_rate_rad_s": 0.245
+      },
+      "recorded_data_candidates": "Matterport3D",
+      "claim_gate": "Evaluate graph connectivity and independent semantic labels.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C18",
+      "namespace": "c18",
+      "name": "Shield",
+      "title": "Formal Safety Shields",
+      "directory": "contributions/18_formal_safety_shields",
+      "mission": "Enforce a formal command safety gate",
+      "mission_el": "Ελέγχει τις εντολές με τυπικούς περιορισμούς ασφάλειας.",
+      "scenario": "shield",
+      "sensors": [
+        "imu",
+        "lidar"
+      ],
+      "length_m": 0.48,
+      "width_m": 0.3,
+      "wheel_radius_m": 0.095,
+      "mass_kg": 3.6,
+      "color": "#dc2626",
+      "commissioning": {
+        "speed_m_s": 0.19,
+        "yaw_rate_rad_s": -0.27
+      },
+      "recorded_data_candidates": "new commissioned dynamics and disturbance logs",
+      "claim_gate": "Verify assumptions and constraint feasibility.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C19",
+      "namespace": "c19",
+      "name": "Hermes",
+      "title": "LLM Mission Planner",
+      "directory": "contributions/19_llm_mission_planner",
+      "mission": "Convert instructions to reviewed missions",
+      "mission_el": "Μετατρέπει γλωσσικές οδηγίες σε ελεγμένες αποστολές.",
+      "scenario": "mission",
+      "sensors": [
+        "imu",
+        "rgb"
+      ],
+      "length_m": 0.5,
+      "width_m": 0.3,
+      "wheel_radius_m": 0.085,
+      "mass_kg": 3.8,
+      "color": "#65a30d",
+      "commissioning": {
+        "speed_m_s": 0.13,
+        "yaw_rate_rad_s": 0.295
+      },
+      "recorded_data_candidates": "new reviewed operator commands; SCAND context only",
+      "claim_gate": "Identified LLM and validated structured outputs; no direct LLM actuation.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C20",
+      "namespace": "c20",
+      "name": "Clarity",
+      "title": "Multimodal Failure Explainer",
+      "directory": "contributions/20_multimodal_failure_explainer",
+      "mission": "Explain an observed failure",
+      "mission_el": "Εξηγεί καταγεγραμμένες αποτυχίες με τεκμήρια.",
+      "scenario": "diagnosis",
+      "sensors": [
+        "imu",
+        "lidar",
+        "rgb"
+      ],
+      "length_m": 0.52,
+      "width_m": 0.3,
+      "wheel_radius_m": 0.09,
+      "mass_kg": 4,
+      "color": "#0284c7",
+      "commissioning": {
+        "speed_m_s": 0.142,
+        "yaw_rate_rad_s": -0.32
+      },
+      "recorded_data_candidates": "RoboCup 2023-2024 ROSbag; new independently labeled navigation failures",
+      "claim_gate": "Independently reviewed cause labels and abstention.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C21",
+      "namespace": "c21",
+      "name": "Pioneer",
+      "title": "PPO Navigation Agent",
+      "directory": "contributions/21_ppo_navigation_agent",
+      "mission": "Learn a navigation policy with PPO",
+      "mission_el": "Μαθαίνει πολιτική πλοήγησης με PPO.",
+      "scenario": "policy",
+      "sensors": [
+        "imu",
+        "lidar"
+      ],
+      "length_m": 0.44,
+      "width_m": 0.32,
+      "wheel_radius_m": 0.095,
+      "mass_kg": 4.2,
+      "color": "#475569",
+      "commissioning": {
+        "speed_m_s": 0.154,
+        "yaw_rate_rad_s": 0.22
+      },
+      "recorded_data_candidates": "RECON; SCAND action trajectories if verified",
+      "claim_gate": "Actual trained policy on held-out worlds; real trajectories separate.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C22",
+      "namespace": "c22",
+      "name": "Mentor",
+      "title": "Curriculum RL",
+      "directory": "contributions/22_curriculum_rl",
+      "mission": "Learn over progressively harder worlds",
+      "mission_el": "Μαθαίνει σε περιβάλλοντα αυξανόμενης δυσκολίας.",
+      "scenario": "curriculum",
+      "sensors": [
+        "imu",
+        "lidar"
+      ],
+      "length_m": 0.46,
+      "width_m": 0.32,
+      "wheel_radius_m": 0.085,
+      "mass_kg": 3,
+      "color": "#7c3aed",
+      "commissioning": {
+        "speed_m_s": 0.166,
+        "yaw_rate_rad_s": -0.245
+      },
+      "recorded_data_candidates": "RECON; SCAND with independently defined difficulty",
+      "claim_gate": "Equal training budgets and held-out evaluation.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C23",
+      "namespace": "c23",
+      "name": "Splat",
+      "title": "Gaussian Splatting Mapper",
+      "directory": "contributions/23_gaussian_splatting_mapper",
+      "mission": "Collect calibrated views for 3DGS",
+      "mission_el": "Συλλέγει βαθμονομημένες λήψεις για Gaussian Splatting.",
+      "scenario": "3dgs",
+      "sensors": [
+        "imu",
+        "rgb",
+        "depth"
+      ],
+      "length_m": 0.48,
+      "width_m": 0.32,
+      "wheel_radius_m": 0.09,
+      "mass_kg": 3.2,
+      "color": "#db2777",
+      "commissioning": {
+        "speed_m_s": 0.178,
+        "yaw_rate_rad_s": 0.27
+      },
+      "recorded_data_candidates": "Matterport3D calibrated images subject to terms",
+      "claim_gate": "Train actual 3DGS and score unseen views/geometry.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C24",
+      "namespace": "c24",
+      "name": "Radiance",
+      "title": "NeRF Uncertainty",
+      "directory": "contributions/24_nerf_uncertainty",
+      "mission": "Estimate neural-map uncertainty",
+      "mission_el": "Εκτιμά αβεβαιότητα νευρωνικού τρισδιάστατου χάρτη.",
+      "scenario": "nerf",
+      "sensors": [
+        "imu",
+        "rgb",
+        "depth"
+      ],
+      "length_m": 0.5,
+      "width_m": 0.32,
+      "wheel_radius_m": 0.095,
+      "mass_kg": 3.4,
+      "color": "#4f46e5",
+      "commissioning": {
+        "speed_m_s": 0.19,
+        "yaw_rate_rad_s": -0.295
+      },
+      "recorded_data_candidates": "Matterport3D calibrated images subject to terms",
+      "claim_gate": "Train identified NeRF models and evaluate calibration.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C25",
+      "namespace": "c25",
+      "name": "Resilient",
+      "title": "Adversarial Attack Simulator",
+      "directory": "contributions/25_adversarial_attack_simulator",
+      "mission": "Evaluate defensive fault recovery",
+      "mission_el": "Αξιολογεί αμυντική ανάκαμψη από ελεγχόμενα σφάλματα.",
+      "scenario": "defense",
+      "sensors": [
+        "imu",
+        "lidar"
+      ],
+      "length_m": 0.52,
+      "width_m": 0.32,
+      "wheel_radius_m": 0.085,
+      "mass_kg": 3.6,
+      "color": "#64748b",
+      "commissioning": {
+        "speed_m_s": 0.13,
+        "yaw_rate_rad_s": 0.32
+      },
+      "recorded_data_candidates": "ROSPaCe; authorized lab logs",
+      "claim_gate": "Authorized isolated faults only; measured versus injected labels.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    },
+    {
+      "id": "C26",
+      "namespace": "c26",
+      "name": "Harmonia",
+      "title": "Swarm Consensus",
+      "directory": "contributions/26_swarm_consensus",
+      "mission": "Estimate shared state by consensus",
+      "mission_el": "Συγκλίνει σε κοινή εκτίμηση κατάστασης με άλλα ρομπότ.",
+      "scenario": "swarm",
+      "sensors": [
+        "imu",
+        "lidar"
+      ],
+      "length_m": 0.44,
+      "width_m": 0.34,
+      "wheel_radius_m": 0.09,
+      "mass_kg": 3.8,
+      "color": "#059669",
+      "commissioning": {
+        "speed_m_s": 0.142,
+        "yaw_rate_rad_s": -0.22
+      },
+      "recorded_data_candidates": "UTIAS MR.CLAM; Kimera-Multi; new message traces",
+      "claim_gate": "Actual transport messages and convergence across independent agents.",
+      "algorithm_integration": "not_wired_in_fleet_commissioning"
+    }
+  ]
+}

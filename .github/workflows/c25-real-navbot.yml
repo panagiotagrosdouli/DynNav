@@ -1,0 +1,29 @@
+# Dataset programme: replay existing recorded-data / native validation workload.
+# Execution success is not scientific or physical validation.
+name: Real NAVBOT25 defensive C08 C25 offline evaluation
+on:
+  pull_request:
+    paths:
+      - 'scripts/authentic_late/navbot_recorded.py'
+      - '.github/workflows/c25-real-navbot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-defensive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas
+      - name: Acquire published flow CSV with source checksum and evaluate defensive alarms
+        run: python scripts/authentic_late/navbot_recorded.py --out results/authentic_navbot
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-navbot-C08-C25-offline-evidence
+          path: results/authentic_navbot/
+          if-no-files-found: warn

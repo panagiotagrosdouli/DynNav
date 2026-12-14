@@ -1,5 +1,48 @@
 # Πλοήγηση πολλαπλών ρομπότ
 
+## Καταγεγραμμένη κίνηση στο Gazebo · C09
+
+![C09 Gazebo](robot/rendered.gif)
+
+### Τι υλοποιήθηκε και τι μετρήθηκε — Convoy
+
+| Στάδιο | Τεκμηρίωση |
+|---|---|
+| Μέθοδος | Αποκεντρωμένος προγραμματισμός χωρικής διαδρομής και εκτέλεση με τροχούς/IMU και έναν εικονικό συνεργάτη. |
+| Εκτέλεση και αποτέλεσμα | 6 σημεία, σφάλμα 0,0585 m. |
+| Περιορισμοί | Δεν έχει επικυρωθεί η χρονική συνεργασία δύο πραγματικά προσομοιωμένων ρομπότ. |
+
+**Αρχεία:** [κώδικας εκτέλεσης](../../scripts/research_missions/run_missions.py) · [μετρήσεις](../../robots/nine_run_49313398996.json) · [run 49313398996](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49313398996) · [SDF](robot/model.sdf) · [code](code/) · [docs](docs/) · [experiments](experiments/) · [results](results/) · [tests](tests/).
+
+**Δεδομένα και αναπαραγωγή:** [c09_c13_mrclam_alignment_excerpt_2026-12-14.json](../../evidence/c09_c13_mrclam_alignment_excerpt_2026-12-14.json) · [c09_mrclam_proximity_forecast_2026-12-10.json](../../evidence/c09_mrclam_proximity_forecast_2026-12-10.json) · [c09_mrclam_recorded_ranges_2026-12-10.json](../../evidence/c09_mrclam_recorded_ranges_2026-12-10.json). [Οδηγίες εκτέλεσης του στόλου](../../robots/README.md#run-one-or-more-robots) · [επαλήθευση καταγραφών](../../scripts/rendered_fleet/extract_verified.py). Το GIF είναι πέντε αυθεντικά καρέ από τον έλεγχο κίνησης, όχι βίντεο της χωριστής αλγοριθμικής αποστολής. Η πλήρης επικύρωση παραμένει ανοικτή.
+
+
+Ανεξάρτητη επαλήθευση των 5 πρωτότυπων καρέ, των SHA-256 και των μηνυμάτων MCAP: [έκθεση επαλήθευσης στόλου](../../robots/rendered_verification_49300308130.json). Η καταγραφή δεν πιστοποιεί πλήρη ερευνητική αποστολή ή φυσικό ρομπότ.
+
+Πέντε αυθεντικά καρέ από την κάμερα παρατήρησης. Ο έλεγχος κίνησης έδωσε scan × 28. Το κοινό αρχείο MCAP της ομάδας περιέχει 4147 μηνύματα. Η καταγραφή αφορά προσομοίωση και δεν πιστοποιεί την ερευνητική αποστολή.
+
+[Καρέ](robot/rendered.png) · [Τροχιά](robot/rendered.csv) · [Μεταδεδομένα](robot/rendered.json) · [Αρχείο ROS](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757622792)
+
+## Το ερευνητικό ρομπότ Convoy (C09)
+
+![Σχεδιαστικό διάγραμμα του Convoy](robot/overview.svg)
+
+**Αποστολή-στόχος:** Συντονίζεται με δεύτερο κινητό ρομπότ. Αισθητήρες: imu, lidar. Ξεχωριστό μοντέλο Gazebo και ROS 2 topics `/model/c09/...`.
+
+[Μοντέλο, λειτουργία και όρια](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo εκτέλεση και τροχιές](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+Η εικόνα είναι σχεδιαστική απεικόνιση. Ο αρχικός έλεγχος εκτελεί κίνηση και καταγράφει πραγματικά μηνύματα του simulator· δεν πιστοποιεί την αποστολή-στόχο ούτε φυσικό ρομπότ.
+
+### Μετρημένη εκτέλεση ROS 2 / Gazebo — 14/12/2026
+
+![Μετρημένη τροχιά και ταχύτητα Convoy](robot/measured_commissioning.svg)
+
+**PASS — έλεγχος κίνησης:** μετατόπιση 0.554 m, 101 δείγματα θέσης, 101 μηνύματα οδομετρίας και 107 IMU. Πρόκειται για πραγματική εκτέλεση προσομοίωσης, όχι καταγραφή φυσικού ρομπότ. Ο έλεγχος κίνησης δεν πιστοποιεί την ερευνητική αποστολή.
+
+[Μετρήσεις JSON](robot/measured_commissioning.json) · [Ακατέργαστα αρχεία εκτέλεσης](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753534888)
+
+
+
 ## Νεότερος έλεγχος πραγματικών δεδομένων — 2026-12-10
 
 Πέντε πραγματικά MR.CLAM ρομπότ και δέκα ζεύγη· όχι εκτελεσμένος συντονισμός. [PR #316](https://github.com/panagiotagrosdouli/DynNav/pull/316)
@@ -23,3 +66,7 @@
 
 
 Η C09 αποτελεί αυτοτελή ερευνητική κατεύθυνση του DynNav. Για τις λεπτομέρειες του υπάρχοντος κώδικα, τις μαθηματικές παραδοχές και τις εντολές εκτέλεσης, βλ. [αγγλική τεχνική τεκμηρίωση](README.md).
+
+[C09 πειραματικά όρια και εκκρεμείς έλεγχοι](../../docs/RESEARCH_PROGRESS_MATRIX.md#c09)
+
+[Αποτελέσματα αποστολής και πειραματικά όρια](../../docs/PHASE2_RESULTS.md)
