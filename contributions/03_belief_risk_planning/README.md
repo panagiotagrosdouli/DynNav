@@ -2,6 +2,8 @@
 
 ## Actual ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2 experiment
 
+**New verified PASS (2026-12-14):** [actual Gazebo/RViz2 recording, bag and mission JSON](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49343704651/artifacts/16786556195). Belief-space A*: cost 14.08, 35 expansions, displacement 0.446425 m, terminal map error 0.099279 m; FollowPath status 4, error 0. All strict checks passed. Covariance is a declared additive model, not measured calibration. Shared simulated TurtleBot3, no physical trials. Earlier failure retained below.
+
 [Actual MP4, GIF and ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324/artifacts/16776837270). The original belief-space A* executed on a live map: 30 expansions, cost 12.6, 0.552 m odometry displacement and 0.113 m terminal map error. Nav2 returned status 6 / error 105: **strict gate failed**. This uses the shared TurtleBot3 platform, not the dedicated fleet SDF. [Method](../../scripts/live_nav2/README.md) · [Evidence](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).
 
 

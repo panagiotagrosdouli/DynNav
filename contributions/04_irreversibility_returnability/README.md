@@ -2,7 +2,9 @@
 
 ## Actual ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2 experiment
 
-[New C04 live experiment](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). Its outcome and actual recording have not yet been verified. This uses the shared TurtleBot3 platform, not the dedicated fleet SDF. [Method](../../scripts/live_nav2/README.md) · [Evidence](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).
+**New verified PASS (2026-12-14):** [actual Gazebo/RViz2 recording, bag and mission JSON](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49343704651/artifacts/16787232764). Both outbound and return legs passed: displacement 0.449423 / 0.468676 m; terminal map error 0.089691 / 0.019024 m; 38 / 11 expansions; status 4 and error 0 for each. The model declares zero additional irreversibility risk on the observed static map; this does not establish safety under topology changes. Shared simulated TurtleBot3, no physical trials. [Earlier failed run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324).
+
+[New C04 live experiment](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). This is the earlier failed run, retained for provenance. This uses the shared TurtleBot3 platform, not the dedicated fleet SDF. [Method](../../scripts/live_nav2/README.md) · [Evidence](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).
 
 
 ## Recorded Gazebo motion · C04

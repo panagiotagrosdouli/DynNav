@@ -16,9 +16,21 @@ This snapshot distinguishes actual desktop recordings from the separate observer
 
 Original source `1fb9515956b53f15bf1ecc9cdc0b138f1c6ff687`. Downloaded archive SHA-256 verified against GitHub: `a62793100ef4261d837f4eb9165e7be0b596decdbf93340c55ebc1d59eeb1b53`. ROS bag: 11,611 messages, 24.884908217 s, including one native research path and 335 velocity messages. All readiness checks passed. Retained controller config: movement radius 0.5 m, allowance 10 s; xy goal tolerance 0.10 m. Current source already proposes a short-path progress checker (0.10 m / 20 s), not tested by this old revision. The independent final pose, displacement and action-success gate must remain intact.
 
+## Verified repeat — C03 and C04 (2026-12-14)
+
+Source revision `662702654a4de32bf31938409b4bccf3a6c9eb49`. Both archives were downloaded and their SHA-256 digests and internal mission MP4/JSON/GIF checksums independently verified. Active controller parameters read back: progress radius 0.10 m, allowance 20 s, goal tolerances 0.10 m and 0.25 rad. Both trials use shared TurtleBot3 and actual Nav2 FollowPath, not physical hardware.
+
+**New verified PASS (2026-12-14):** [actual Gazebo/RViz2 recording, bag and mission JSON](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49343704651/artifacts/16786556195). Belief-space A*: cost 14.08, 35 expansions, displacement 0.446425 m, terminal map error 0.099279 m; FollowPath status 4, error 0. All strict checks passed. Covariance is a declared additive model, not measured calibration. Shared simulated TurtleBot3, no physical trials. Earlier failure retained below.
+
+C03 archive SHA-256 `e5bc63ef503a20f27907b2f0c6af37580f7d6bbd956546acd79bd6ed631a34ac`; bag 3,836 messages over 10.963495034 s.
+
+**New verified PASS (2026-12-14):** [actual Gazebo/RViz2 recording, bag and mission JSON](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49343704651/artifacts/16787232764). Both outbound and return legs passed: displacement 0.449423 / 0.468676 m; terminal map error 0.089691 / 0.019024 m; 38 / 11 expansions; status 4 and error 0 for each. The model declares zero additional irreversibility risk on the observed static map; this does not establish safety under topology changes. Shared simulated TurtleBot3, no physical trials. [Earlier failed run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324).
+
+C04 archive SHA-256 `647c6fce8bc9c3c950df3c35ffe132c3086118ee536fa3358bd642e1b8f1bf94`; bag 7,110 messages over 16.332801004 s. Both legs passed the original displacement >= 0.30 m and final map error <= 0.15 m thresholds, with successful action status. This is bounded commissioning, not a comparative study.
+
 ## Other live pilots
 
-C04 and C07 are tracked in [the same workflow run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). Do not claim completion until the corresponding artifact and gate have been reviewed.
+Earlier C04 and C07 failures are tracked in [the same workflow run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). Do not claim completion until the corresponding artifact and gate have been reviewed.
 
 ## Shared baseline
 

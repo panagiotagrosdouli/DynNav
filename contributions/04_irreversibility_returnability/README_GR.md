@@ -2,7 +2,9 @@
 
 ## Πραγματικό πείραμα ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2
 
-[Νέο live πείραμα C04](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). Η έκβαση και η πραγματική καταγραφή δεν έχουν ακόμη επαληθευτεί. Η κοινή πλατφόρμα TurtleBot3 είναι διαφορετική από το μοντέλο του στόλου. [Μεθοδολογία](../../scripts/live_nav2/README.md) · [Τεκμήρια](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).
+**Νέο επαληθευμένο PASS (14/12/2026):** [πραγματικό Gazebo/RViz2 βίντεο, ROS bag και JSON](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49343704651/artifacts/16787232764). Επιτυχία και στα δύο σκέλη μετάβασης/επιστροφής: μετατόπιση 0,449423 / 0,468676 m, σφάλμα 0,089691 / 0,019024 m, επεκτάσεις 38 / 11, status 4 και error 0 σε κάθε σκέλος. Δηλωμένος μηδενικός πρόσθετος κίνδυνος σε στατικό παρατηρημένο χάρτη· δεν αποδεικνύεται ασφάλεια σε μεταβαλλόμενη τοπολογία. Κοινό προσομοιωμένο TurtleBot3, μηδέν φυσικές δοκιμές. [Προηγούμενη αποτυχία](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324).
+
+[Νέο live πείραμα C04](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). Προηγούμενη αποτυχημένη εκτέλεση, διατηρείται για ιχνηλασιμότητα. Η κοινή πλατφόρμα TurtleBot3 είναι διαφορετική από το μοντέλο του στόλου. [Μεθοδολογία](../../scripts/live_nav2/README.md) · [Τεκμήρια](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).
 
 
 ## Καταγεγραμμένη κίνηση στο Gazebo · C04
