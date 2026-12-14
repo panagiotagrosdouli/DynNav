@@ -1,5 +1,16 @@
 # Returnability-Aware Next-Best-View Exploration
 
+## Scout — dedicated C07 research robot
+
+![Scout robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Explore informative viewpoints. Sensors: imu, lidar, rgb. Dedicated Gazebo model and ROS 2 topics `/model/c07/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+
 ## Latest authentic-data audit — 2026-12-10
 
 Executed 1,316 authentic preprocessed scans across Intel Research Lab and MIT CSAIL. Initial 50% per site fits nonnegative-slope linear calibration; later 50% sequential replay compares optimistic ray score, preceding novelty, prefix mean, rolling 10-scan median, within-site and cross-site calibration. Same 60 sampled beams per scan; prior map only for novelty predictor. Full per-scan evidence and source blob check. No counterfactual views, measured entropy, deployed NBV/returnability, verified sensor calibration or physical trials. Source terms and standalone CLI/CI pending. [PR #315](https://github.com/panagiotagrosdouli/DynNav/pull/315)
@@ -221,3 +232,4 @@ When using this module academically, report the exact commit, candidate set, sco
 [Protocol](RECORDED_SCAN_NOVELTY_PROTOCOL.md) · [Ελληνικά](RECORDED_SCAN_NOVELTY_PROTOCOL_GR.md) · [All measured-derived evaluation rows](../../evidence/c07_intel_recorded_novelty_2026-12-10.json).
 
 Actual offline first calculation: 910 recorded Intel Research Lab FLASER scans; 455 initial, 455 sequential evaluation. 27,300 sampled valid beams in evaluation, 1,896 newly observed grid cells. MAE (cells) 17.466 for optimistic ray novelty prediction, 4.804 for preceding-scan gain, 16.478 for initial-prefix mean. Negative result: optimistic prediction is inferior to both baselines. Four original timestamp inversions retained in provenance and stable timestamp sorting used. Corrected scan poses, processed public mirror, single recorded trajectory; no measured Shannon entropy, independent ground truth, physical action, returnability benefit or alternative-view outcome. No generated observation data. Independent Python replay pending; original source bytes are not redistributed.
+

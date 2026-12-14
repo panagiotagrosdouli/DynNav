@@ -1,5 +1,16 @@
 # Belief-Space and Risk-Aware Planning
 
+## Aegis — dedicated C03 research robot
+
+![Aegis robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Plan around uncertain obstacles. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c03/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+
 ## 2026-12-14 — Shared-cell minimax regret and C02-compatible gate
 
 [Exact shared-cell regret](docs/SHARED_CELL_REGRET_2026-12-14.md) derives a finite-library decision theorem for simple grid routes sharing static scores in a full [0,1] box. 900 pair/alpha comparisons (72,900 ternary assignments) and three additional controls executed in connected JS; geometry-only replay on 12 archived query groups and four illustrative parameters tightens the optimal regret bound in 21/48 conditions and improves actual model regret over the independent-box choice in 10/48. No improvement at alpha=.90 or .95 in this stress test. No new raw replay, calibration, physical safety or ROS evidence.

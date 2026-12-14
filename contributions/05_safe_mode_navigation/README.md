@@ -1,5 +1,16 @@
 # Safe-Mode Navigation
 
+## Sentinel — dedicated C05 research robot
+
+![Sentinel robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Switch speed and stop under risk. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c05/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+
 ## 2026-12-14 — New Freiburg FR079 real scan replay
 
 [Recorded FR079 watchdog study](docs/FR079_RECORDED_WATCHDOG_2026-12-14.md): 4934 real FLASER records from a pinned full CARMEN log; q10/sector/all-min comparators, virtual deadline sensitivity and recorded timestamp gaps. Diagnostic JS only; original archive checksum reconciliation and native ROS/physical validation pending.
@@ -263,3 +274,4 @@ Academic use should report the repository commit, controller configuration, risk
 ## Authentic recorded-data audit (2026-12-10)
 
 The [actual prior workflow](https://github.com/panagiotagrosdouli/DynNav/actions/runs/48420876479) evaluated 480 original recorded front LaserScan messages: 17 NORMAL, 9 SAFE_MODE, 454 EMERGENCY_STOP, 0 invalid frames; 20 regression tests passed. These are replay decisions, not 454 observed physical stops. The [complete retained evidence](../../evidence/c05_recorded_lidar_verified_2026-12-10.json) preserves the original aggregate and log ZIP. The [full-rate follow-up](FULL_RATE_RECORDED_PROTOCOL.md) is proposed in PR #289; its execution is blocked before runner steps, so no new measurements are claimed.
+

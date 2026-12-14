@@ -1,5 +1,16 @@
 # DynNav C01 — Learned Heuristics for Optimal A* Search
 
+## Atlas — dedicated C01 research robot
+
+![Atlas robot design and intended function](robot/overview.svg)
+
+**Intended mission:** A* route selection in a maze. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c01/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+
 **Author:** Panagiota Grosdouli  
 **Research programme:** DynNav — Integrated Research Framework for Autonomous, Adaptive, Risk-Aware and Recoverability-Aware Robotics  
 **Living research dossier · Evidence snapshot: 13 December 2026**
@@ -667,3 +678,4 @@ Recorded update: MIT ALT-8 now fully certified, objective 4,519, at 2,132,954 ne
 Original versus combined off-path bound policy, same revalidated warm mask and budgets within each site, k=8. Final outcomes: MIT third floor: original certified [4519,4519] at 2683753 expansions, combined certified [4519,4519] at 1539240 expansions; Orebro: original certified [4772,4772] at 8479317 expansions, combined certified [4772,4772] at 6651532 expansions. 960 BFS-validated method/task checks on reused recorded test queries. [Protocol](docs/RECORDED_BOUND_ABLATION_2026-12-13.md), [replay](experiments/eval_recorded_bound_ablation.mjs), [results](results/recorded_bound_ablation_2026-12-13.json). Bound policy includes query ordering. No native time/RSS, new independent site, physical or green CI claim.
 
 Complete certification: all four fixed-pool problems now certified. Controlled k=8 original/combined expansions: MIT 2,683,753/1,539,240; Örebro 8,479,317/6,651,532. Identical exact winners under both bound policies; combined expansion reductions 42.65% and 21.56%. Aggregate reduction 26.63%. No elapsed time claim.
+

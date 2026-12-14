@@ -1,5 +1,16 @@
 # C01 · Μαθημένες ευρετικές για βέλτιστη αναζήτηση A*
 
+## Το ερευνητικό ρομπότ Atlas (C01)
+
+![Σχεδιαστικό διάγραμμα του Atlas](robot/overview.svg)
+
+**Αποστολή-στόχος:** Επιλέγει διαδρομή με learned A* σε λαβύρινθο. Αισθητήρες: imu, lidar. Ξεχωριστό μοντέλο Gazebo και ROS 2 topics `/model/c01/...`.
+
+[Μοντέλο, λειτουργία και όρια](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo εκτέλεση και τροχιές](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+Η εικόνα είναι σχεδιαστική απεικόνιση. Ο αρχικός έλεγχος εκτελεί κίνηση και καταγράφει πραγματικά μηνύματα του simulator· δεν πιστοποιεί την αποστολή-στόχο ούτε φυσικό ρομπότ.
+
+
 [English](README.md) · [Οδηγός δημοσίευσης](docs/PUBLICATION_GUIDE.md) · [Πλήρης μελέτη](PAPER_HEADROOM_STUDY_2026-12-12.md) · [Απογραφή αρχείων](docs/file_inventory_2026-12-12.json)
 
 **Κατάσταση:** διερευνητικό ερευνητικό πρωτότυπο. Πειράματα offline σε χάρτες πραγματικών καταγραφών LiDAR, χωρίς επαληθευμένες φυσικές δοκιμές C01, τεκμηριωμένο πλεονέκτημα χρόνου των νέων μεθόδων ή επιτυχές τρέχον CI. Δεν είναι ακόμη έτοιμο για υποβολή.
@@ -64,3 +75,4 @@ node experiments/verify_paper_evidence.mjs results --self-test
 [14 ερευνητικά ερωτήματα](RESEARCH_DOSSIER_2026-12-12.md) · [LILocBench](REAL_DATA_PROTOCOL.md) · [IntelX](AUTHENTIC_INTELX_SPATIAL_HOLDOUT.md) · [ROS replay](REAL_ROS2_EXECUTION_REPORT.md) · [Προσομοίωση κλειστού βρόχου](ROS2_CLOSED_LOOP_EVIDENCE.md) · [Πρωτόκολλο φυσικού ρομπότ](PHYSICAL_ROBOT_PROTOCOL.md) · [Ιστορικό πλήρες ελληνικό README](https://github.com/panagiotagrosdouli/DynNav/blob/28ccb12b79b71cf1bf22dbbcd31eb9f6aed4aa72/contributions/01_learned_astar/README_GR.md).
 
 Για υποβολή απαιτούνται ανεξάρτητοι χώροι, πλήρης βιβλιογραφική σύγκριση, κλειδωμένο πρωτόκολλο, σύγκριση plateau ranking, πραγματικοί χρόνοι εκτέλεσης, ανεξάρτητη αναπαραγωγή και αποκατάσταση CI ([#298](https://github.com/panagiotagrosdouli/DynNav/issues/298)). Δεν διαγράφηκαν αρχεία. Αναλυτικές προτεραιότητες στον [οδηγό δημοσίευσης](docs/PUBLICATION_GUIDE.md).
+

@@ -1,5 +1,16 @@
 # DynNav C02 — Uncertainty Estimation and Calibration
 
+## Sigma — dedicated C02 research robot
+
+![Sigma robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Calibrate localization uncertainty. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c02/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+
 ## 2026-12-14 — C02 closure continuation (software controls, not certification)
 
 The full native workflow at PR #376, run [49161505302](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49161505302), returned failure with job 151231251416, no recorded steps, and its log endpoint returned 404 BlobNotFound. This is not a recorded numerical test failure. Local DNS for github.com, api.github.com and raw.githubusercontent.com was unavailable. No native raw-source training or native external replay ran in this work session.
@@ -548,3 +559,4 @@ This README is the central narrative and status record for C02, following the C0
 - [Repository-wide authentic-data audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md)
 
 The detailed evidence files retain all previously recorded conditions, including 90/99% levels and negative results. Historical results and experimental implementations remain intact; C02.5 adds a separate replay and numerical artifact; C02.6 adds proofs, counterexamples and exact combinatorial checks without changing the existing replay algorithm; C02.7 adds separate native pilots and reports, including the matched robust-group comparison.
+
