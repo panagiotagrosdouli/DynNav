@@ -307,3 +307,5 @@ Contribution 11 establishes the foundation-model semantic navigation layer of Dy
 The upgraded version makes this layer safer by validating VLM outputs before they are passed to downstream planners.
 
 [C11 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c11)
+
+[Experimental results and limitations](../../docs/PHASE2_RESULTS.md)

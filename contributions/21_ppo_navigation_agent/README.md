@@ -291,3 +291,5 @@ superiority, arbitrary-map generalization or ROS/robot closed-loop validation.
 The environment is the retained toy simulator, not Gazebo.
 
 [C21 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c21)
+
+[Experimental results and limitations](../../docs/PHASE2_RESULTS.md)

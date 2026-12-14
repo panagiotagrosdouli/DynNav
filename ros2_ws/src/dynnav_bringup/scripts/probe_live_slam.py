@@ -65,6 +65,7 @@ class Probe(Node):
             known = sum(0 <= v <= 100 for v in msg.data)
             free = sum(v == 0 for v in msg.data)
             if known and free:
+                self.accepted_grid = msg
                 self.map_info = {"width": msg.info.width, "height": msg.info.height,
                                  "resolution_m": msg.info.resolution, "known_cells": known,
                                  "free_cells": free}
@@ -123,6 +124,9 @@ def main():
         report.update(passed=passed, wall_seconds=time.monotonic() - start,
                       scope="Gazebo live SLAM readiness only; no goal or safety claim")
         args.out.parent.mkdir(parents=True, exist_ok=True)
+        if passed:
+            from occupancy_export import save
+            save(node.accepted_grid, args.out.parent)
         args.out.write_text(json.dumps(report, indent=2) + "\n")
         print(json.dumps(report, indent=2))
         return 0 if passed else 1

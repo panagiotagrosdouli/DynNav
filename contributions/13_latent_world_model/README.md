@@ -263,3 +263,5 @@ Contribution 13 establishes the latent predictive-planning layer of DynNav.
 The upgraded version makes the module more research-ready by adding auditable rollout metrics for return, effort, recoverability, and irreversibility.
 
 [C13 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c13)
+
+[Experimental results and limitations](../../docs/PHASE2_RESULTS.md)

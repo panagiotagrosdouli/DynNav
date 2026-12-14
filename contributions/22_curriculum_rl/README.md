@@ -283,3 +283,5 @@ the update regression tests. The `REVERSE` strategy now explicitly raises
 than silently doing nothing.
 
 [C22 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c22)
+
+[Experimental results and limitations](../../docs/PHASE2_RESULTS.md)

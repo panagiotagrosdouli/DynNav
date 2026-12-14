@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/research_fleet"))
 from fleet_common import bridge_config, registry, world
 
-IDS = "C01,C03,C04,C07,C02,C06,C09,C17,C26,C08,C13,C14,C16,C25"
+IDS = "C01,C03,C04,C07,C02,C06,C09,C17,C26,C08,C13,C14,C16,C25,C19"
 STEP = .42
 START = (2, 2)
 OBSTACLE = (4, 2)
@@ -90,6 +90,17 @@ def plans():
     feedback = module("scripts/research_missions/feedback.py","mission_feedback")
     for rid,method in feedback.METHODS.items():
         out[rid]=dict(path=c01.search(grid,START,(2,6)).path,details=dict(method=method))
+    planner=module("contributions/19_llm_mission_planner/llm_mission_planner.py","mission_llm")
+    language=json.loads(Path(__file__).with_name("language.json").read_text())
+    spec=language["test"][0]
+    parser=planner.LLMMissionPlanner()
+    mission=parser._parse_llm_response(spec["instruction"],json.dumps(spec))
+    zones={"dock":(2,6),"office":(6,2)}
+    if not mission or len(mission.waypoints)!=1 or mission.waypoints[0].label not in zones or mission.confidence<.8:
+        raise ValueError("unapproved mission output")
+    target=parser.resolve_to_metric(mission,zones).waypoints[0].metric_xy
+    out["C19"]=dict(path=c01.search(grid,START,target).path,details=dict(
+        method="offline Qwen frozen features and fitted two-zone head",model=language["model"],decision=spec))
     for rid, p in out.items():
         path = p["path"]
         if not path or path[0] != START or any(grid[y,x] != 0 for x,y in path) or any(abs(a[0]-b[0])+abs(a[1]-b[1])!=1 for a,b in zip(path,path[1:])):

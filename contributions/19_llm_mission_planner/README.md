@@ -267,3 +267,5 @@ Contribution 19 establishes the language-to-mission layer of DynNav.
 The upgraded version makes the module stronger by validating whether parsed missions are correct, grounded, and execution-ready.
 
 [C19 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c19)
+
+[Experimental results and limitations](../../docs/PHASE2_RESULTS.md)

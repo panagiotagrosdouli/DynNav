@@ -291,3 +291,5 @@ Contribution 14 establishes the causal failure-analysis layer of DynNav.
 The upgraded version makes the module stronger by evaluating root-cause attribution on known injected failures and measuring counterfactual risk reduction.
 
 [C14 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c14)
+
+[Experimental results and limitations](../../docs/PHASE2_RESULTS.md)

@@ -264,3 +264,5 @@ Contribution 15 establishes the neuromorphic sensing layer of DynNav.
 The upgraded version adds explicit latency evaluation, making the contribution stronger and more experimentally grounded.
 
 [C15 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c15)
+
+[Experimental results and limitations](../../docs/PHASE2_RESULTS.md)

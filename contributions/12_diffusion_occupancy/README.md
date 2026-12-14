@@ -290,3 +290,5 @@ Contribution 12 establishes the probabilistic future-occupancy layer of DynNav.
 The upgraded version makes this layer scientifically stronger by evaluating whether predicted risk maps are probabilistically meaningful, not only visually plausible.
 
 [C12 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c12)
+
+[Experimental results and limitations](../../docs/PHASE2_RESULTS.md)

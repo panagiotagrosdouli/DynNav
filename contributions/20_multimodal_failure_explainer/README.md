@@ -273,3 +273,5 @@ Contribution 20 establishes the failure-explanation layer of DynNav.
 The upgraded version makes the module scientifically stronger by scoring explanation quality rather than only generating reports.
 
 [C20 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c20)
+
+[Experimental results and limitations](../../docs/PHASE2_RESULTS.md)

@@ -284,3 +284,5 @@ Contribution 25 establishes the adversarial robustness-testing layer of DynNav.
 The upgraded version makes the module stronger by measuring attack detection, attack severity, navigation impact, and mitigation response.
 
 [C25 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c25)
+
+[Experimental results and limitations](../../docs/PHASE2_RESULTS.md)
