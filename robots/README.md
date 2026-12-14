@@ -51,3 +51,38 @@ python3 scripts/research_fleet/commission.py --ids C01 --out /tmp/c01-fleet/resu
 Add `--render-sensors` to world generation and `--headless-rendering` to Gazebo server for optional camera/LiDAR sensor streaming; commissioning requires real world pose, wheel odometry and IMU only. For multiple robots, use comma-separated IDs. The workflow retains raw ROS-observed traces and per-robot SVG trajectory plots, not screenshots. Use simulator ground truth only for evaluation. Never treat simulation as real sensor data from a physical robot.
 
 [Workflow runs and artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml) · [Real-data matrix](../configs/contributions/research_to_reality_matrix.json)
+
+## Observed commissioning results — 2026-12-14
+
+All 26 named models passed the bounded actual Gazebo / ROS 2 motion and telemetry check on the exact source revision `f7f8b4ec4c8e1d27caa84d7075e6b39c2fb7da7a`. Each linked robot README now includes an observed trajectory/speed plot and trace JSON. These are simulator measurements and not proof of contribution-specific mission efficacy or physical robot deployment.
+
+[Machine-readable results](MEASURED_COMMISSIONING_2026-12-14.json) · [Successful run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965).
+
+| Robot | Displacement (m) | World pose messages | Visual result |
+|---|---:|---:|---|
+| C01 Atlas | 0.470 | 101 | [Observed plot](../contributions/01_learned_astar/robot/measured_commissioning.svg) |
+| C02 Sigma | 0.512 | 101 | [Observed plot](../contributions/02_uncertainty_calibration/robot/measured_commissioning.svg) |
+| C03 Aegis | 0.554 | 101 | [Observed plot](../contributions/03_belief_risk_planning/robot/measured_commissioning.svg) |
+| C04 Odysseus | 0.596 | 101 | [Observed plot](../contributions/04_irreversibility_returnability/robot/measured_commissioning.svg) |
+| C05 Sentinel | 0.302 | 101 | [Observed plot](../contributions/05_safe_mode_navigation/robot/measured_commissioning.svg) |
+| C06 Relay | 0.685 | 101 | [Observed plot](../contributions/06_energy_connectivity/robot/measured_commissioning.svg) |
+| C07 Scout | 0.470 | 101 | [Observed plot](../contributions/07_next_best_view/robot/measured_commissioning.svg) |
+| C08 Guardian | 0.512 | 101 | [Observed plot](../contributions/08_security_ids/robot/measured_commissioning.svg) |
+| C09 Convoy | 0.554 | 101 | [Observed plot](../contributions/09_multi_robot/robot/measured_commissioning.svg) |
+| C10 Agora | 0.595 | 101 | [Observed plot](../contributions/10_human_language_ethics/robot/measured_commissioning.svg) |
+| C11 Iris | 0.642 | 101 | [Observed plot](../contributions/11_vlm_navigation_agent/robot/measured_commissioning.svg) |
+| C12 Nimbus | 0.684 | 101 | [Observed plot](../contributions/12_diffusion_occupancy/robot/measured_commissioning.svg) |
+| C13 Orion | 0.469 | 101 | [Observed plot](../contributions/13_latent_world_model/robot/measured_commissioning.svg) |
+| C14 Socrates | 0.511 | 101 | [Observed plot](../contributions/14_causal_risk_attribution/robot/measured_commissioning.svg) |
+| C15 Pulse | 0.552 | 101 | [Observed plot](../contributions/15_neuromorphic_sensing/robot/measured_commissioning.svg) |
+| C16 Federator | 0.598 | 101 | [Observed plot](../contributions/16_federated_nav_learning/robot/measured_commissioning.svg) |
+| C17 Cartographer | 0.641 | 101 | [Observed plot](../contributions/17_topological_semantic_maps/robot/measured_commissioning.svg) |
+| C18 Shield | 0.682 | 101 | [Observed plot](../contributions/18_formal_safety_shields/robot/measured_commissioning.svg) |
+| C19 Hermes | 0.468 | 101 | [Observed plot](../contributions/19_llm_mission_planner/robot/measured_commissioning.svg) |
+| C20 Clarity | 0.510 | 101 | [Observed plot](../contributions/20_multimodal_failure_explainer/robot/measured_commissioning.svg) |
+| C21 Pioneer | 0.556 | 101 | [Observed plot](../contributions/21_ppo_navigation_agent/robot/measured_commissioning.svg) |
+| C22 Mentor | 0.598 | 101 | [Observed plot](../contributions/22_curriculum_rl/robot/measured_commissioning.svg) |
+| C23 Splat | 0.640 | 101 | [Observed plot](../contributions/23_gaussian_splatting_mapper/robot/measured_commissioning.svg) |
+| C24 Radiance | 0.681 | 101 | [Observed plot](../contributions/24_nerf_uncertainty/robot/measured_commissioning.svg) |
+| C25 Resilient | 0.468 | 101 | [Observed plot](../contributions/25_adversarial_attack_simulator/robot/measured_commissioning.svg) |
+| C26 Harmonia | 0.513 | 101 | [Observed plot](../contributions/26_swarm_consensus/robot/measured_commissioning.svg) |

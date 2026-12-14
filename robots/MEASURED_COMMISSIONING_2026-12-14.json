@@ -1,0 +1,662 @@
+{
+  "evidence": "CI log-derived verified simulated robot commissioning; full traces in linked artifacts",
+  "run_id": 49292265965,
+  "source_revision": "f7f8b4ec4c8e1d27caa84d7075e6b39c2fb7da7a",
+  "completed_robots": 26,
+  "robots": [
+    {
+      "id": "C01",
+      "name": "Atlas",
+      "report": {
+        "id": "C01",
+        "name": "Atlas",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 107,
+        "sensor_counts": {},
+        "displacement_m": 0.4700958641697194,
+        "yaw_change_rad": 0.4959278232168377,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662471262,
+      "artifact": {
+        "id": 16753839005,
+        "name": "dynnav-fleet-C01-C07",
+        "digest": "sha256:cf1c67ad715079cfe725768ee524c5bac661d49567ed5c8c8bab84d39f9b0624"
+      }
+    },
+    {
+      "id": "C02",
+      "name": "Sigma",
+      "report": {
+        "id": "C02",
+        "name": "Sigma",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 108,
+        "sensor_counts": {},
+        "displacement_m": 0.5123912100138162,
+        "yaw_change_rad": 0.5522693525693732,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662471262,
+      "artifact": {
+        "id": 16753839005,
+        "name": "dynnav-fleet-C01-C07",
+        "digest": "sha256:cf1c67ad715079cfe725768ee524c5bac661d49567ed5c8c8bab84d39f9b0624"
+      }
+    },
+    {
+      "id": "C03",
+      "name": "Aegis",
+      "report": {
+        "id": "C03",
+        "name": "Aegis",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 108,
+        "sensor_counts": {},
+        "displacement_m": 0.5543520624942185,
+        "yaw_change_rad": 0.6085734447143857,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662471262,
+      "artifact": {
+        "id": 16753839005,
+        "name": "dynnav-fleet-C01-C07",
+        "digest": "sha256:cf1c67ad715079cfe725768ee524c5bac661d49567ed5c8c8bab84d39f9b0624"
+      }
+    },
+    {
+      "id": "C04",
+      "name": "Odysseus",
+      "report": {
+        "id": "C04",
+        "name": "Odysseus",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 108,
+        "sensor_counts": {},
+        "displacement_m": 0.5960337023079156,
+        "yaw_change_rad": 0.664688049591744,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662471262,
+      "artifact": {
+        "id": 16753839005,
+        "name": "dynnav-fleet-C01-C07",
+        "digest": "sha256:cf1c67ad715079cfe725768ee524c5bac661d49567ed5c8c8bab84d39f9b0624"
+      }
+    },
+    {
+      "id": "C05",
+      "name": "Sentinel",
+      "report": {
+        "id": "C05",
+        "name": "Sentinel",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 108,
+        "sensor_counts": {},
+        "displacement_m": 0.3019720220729915,
+        "yaw_change_rad": 0.1149897770781097,
+        "c05_states": [
+          "EMERGENCY_STOP",
+          "NORMAL",
+          "SAFE_MODE"
+        ],
+        "c05_synthetic_risk_stop_max_speed_m_s": 6.02917655617102e-10,
+        "contribution_algorithm_wired": true,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662471262,
+      "artifact": {
+        "id": 16753839005,
+        "name": "dynnav-fleet-C01-C07",
+        "digest": "sha256:cf1c67ad715079cfe725768ee524c5bac661d49567ed5c8c8bab84d39f9b0624"
+      }
+    },
+    {
+      "id": "C06",
+      "name": "Relay",
+      "report": {
+        "id": "C06",
+        "name": "Relay",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 107,
+        "sensor_counts": {},
+        "displacement_m": 0.6846632942573357,
+        "yaw_change_rad": 0.4922682246946539,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662471262,
+      "artifact": {
+        "id": 16753839005,
+        "name": "dynnav-fleet-C01-C07",
+        "digest": "sha256:cf1c67ad715079cfe725768ee524c5bac661d49567ed5c8c8bab84d39f9b0624"
+      }
+    },
+    {
+      "id": "C07",
+      "name": "Scout",
+      "report": {
+        "id": "C07",
+        "name": "Scout",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 107,
+        "sensor_counts": {},
+        "displacement_m": 0.4697625616968098,
+        "yaw_change_rad": 0.548049025213107,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662471262,
+      "artifact": {
+        "id": 16753839005,
+        "name": "dynnav-fleet-C01-C07",
+        "digest": "sha256:cf1c67ad715079cfe725768ee524c5bac661d49567ed5c8c8bab84d39f9b0624"
+      }
+    },
+    {
+      "id": "C08",
+      "name": "Guardian",
+      "report": {
+        "id": "C08",
+        "name": "Guardian",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 107,
+        "sensor_counts": {},
+        "displacement_m": 0.5117814072662621,
+        "yaw_change_rad": 0.6041433743149386,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662472071,
+      "artifact": {
+        "id": 16753534888,
+        "name": "dynnav-fleet-C08-C14",
+        "digest": "sha256:1fb962db63382fb6a83ebee504c8182b343e94359e40160adf91d1f4b8dd6554"
+      }
+    },
+    {
+      "id": "C09",
+      "name": "Convoy",
+      "report": {
+        "id": "C09",
+        "name": "Convoy",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 107,
+        "sensor_counts": {},
+        "displacement_m": 0.5535782633642478,
+        "yaw_change_rad": 0.659708197871795,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662472071,
+      "artifact": {
+        "id": 16753534888,
+        "name": "dynnav-fleet-C08-C14",
+        "digest": "sha256:1fb962db63382fb6a83ebee504c8182b343e94359e40160adf91d1f4b8dd6554"
+      }
+    },
+    {
+      "id": "C10",
+      "name": "Agora",
+      "report": {
+        "id": "C10",
+        "name": "Agora",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 108,
+        "sensor_counts": {},
+        "displacement_m": 0.5950490700964196,
+        "yaw_change_rad": 0.7155693968013563,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662472071,
+      "artifact": {
+        "id": 16753534888,
+        "name": "dynnav-fleet-C08-C14",
+        "digest": "sha256:1fb962db63382fb6a83ebee504c8182b343e94359e40160adf91d1f4b8dd6554"
+      }
+    },
+    {
+      "id": "C11",
+      "name": "Iris",
+      "report": {
+        "id": "C11",
+        "name": "Iris",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 108,
+        "sensor_counts": {},
+        "displacement_m": 0.6419382762288542,
+        "yaw_change_rad": 0.48930178074089004,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662472071,
+      "artifact": {
+        "id": 16753534888,
+        "name": "dynnav-fleet-C08-C14",
+        "digest": "sha256:1fb962db63382fb6a83ebee504c8182b343e94359e40160adf91d1f4b8dd6554"
+      }
+    },
+    {
+      "id": "C12",
+      "name": "Nimbus",
+      "report": {
+        "id": "C12",
+        "name": "Nimbus",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 108,
+        "sensor_counts": {},
+        "displacement_m": 0.6837295389552864,
+        "yaw_change_rad": 0.5449643656106397,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662472071,
+      "artifact": {
+        "id": 16753534888,
+        "name": "dynnav-fleet-C08-C14",
+        "digest": "sha256:1fb962db63382fb6a83ebee504c8182b343e94359e40160adf91d1f4b8dd6554"
+      }
+    },
+    {
+      "id": "C13",
+      "name": "Orion",
+      "report": {
+        "id": "C13",
+        "name": "Orion",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 108,
+        "sensor_counts": {},
+        "displacement_m": 0.4692556003798324,
+        "yaw_change_rad": 0.6000538428570429,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662472071,
+      "artifact": {
+        "id": 16753534888,
+        "name": "dynnav-fleet-C08-C14",
+        "digest": "sha256:1fb962db63382fb6a83ebee504c8182b343e94359e40160adf91d1f4b8dd6554"
+      }
+    },
+    {
+      "id": "C14",
+      "name": "Socrates",
+      "report": {
+        "id": "C14",
+        "name": "Socrates",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 106,
+        "sensor_counts": {},
+        "displacement_m": 0.511195041550231,
+        "yaw_change_rad": 0.6556432764956857,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662472071,
+      "artifact": {
+        "id": 16753534888,
+        "name": "dynnav-fleet-C08-C14",
+        "digest": "sha256:1fb962db63382fb6a83ebee504c8182b343e94359e40160adf91d1f4b8dd6554"
+      }
+    },
+    {
+      "id": "C15",
+      "name": "Pulse",
+      "report": {
+        "id": "C15",
+        "name": "Pulse",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 108,
+        "sensor_counts": {},
+        "displacement_m": 0.5521057982050815,
+        "yaw_change_rad": 0.7106635605608994,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662471772,
+      "artifact": {
+        "id": 16752659194,
+        "name": "dynnav-fleet-C15-C20",
+        "digest": "sha256:b7172099250a7403f10f6d64a8ebbbdf67fd9fa2d4fc05577431c42f3bb04196"
+      }
+    },
+    {
+      "id": "C16",
+      "name": "Federator",
+      "report": {
+        "id": "C16",
+        "name": "Federator",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 108,
+        "sensor_counts": {},
+        "displacement_m": 0.5983249461092874,
+        "yaw_change_rad": 0.49584483495476966,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662471772,
+      "artifact": {
+        "id": 16752659194,
+        "name": "dynnav-fleet-C15-C20",
+        "digest": "sha256:b7172099250a7403f10f6d64a8ebbbdf67fd9fa2d4fc05577431c42f3bb04196"
+      }
+    },
+    {
+      "id": "C17",
+      "name": "Cartographer",
+      "report": {
+        "id": "C17",
+        "name": "Cartographer",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 108,
+        "sensor_counts": {},
+        "displacement_m": 0.6408021048302258,
+        "yaw_change_rad": 0.5523323014732069,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662471772,
+      "artifact": {
+        "id": 16752659194,
+        "name": "dynnav-fleet-C15-C20",
+        "digest": "sha256:b7172099250a7403f10f6d64a8ebbbdf67fd9fa2d4fc05577431c42f3bb04196"
+      }
+    },
+    {
+      "id": "C18",
+      "name": "Shield",
+      "report": {
+        "id": "C18",
+        "name": "Shield",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 108,
+        "sensor_counts": {},
+        "displacement_m": 0.6815926120685346,
+        "yaw_change_rad": 0.6084415376729939,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662471772,
+      "artifact": {
+        "id": 16752659194,
+        "name": "dynnav-fleet-C15-C20",
+        "digest": "sha256:b7172099250a7403f10f6d64a8ebbbdf67fd9fa2d4fc05577431c42f3bb04196"
+      }
+    },
+    {
+      "id": "C19",
+      "name": "Hermes",
+      "report": {
+        "id": "C19",
+        "name": "Hermes",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 108,
+        "sensor_counts": {},
+        "displacement_m": 0.46849322152889666,
+        "yaw_change_rad": 0.6642482055678887,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662471772,
+      "artifact": {
+        "id": 16752659194,
+        "name": "dynnav-fleet-C15-C20",
+        "digest": "sha256:b7172099250a7403f10f6d64a8ebbbdf67fd9fa2d4fc05577431c42f3bb04196"
+      }
+    },
+    {
+      "id": "C20",
+      "name": "Clarity",
+      "report": {
+        "id": "C20",
+        "name": "Clarity",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 107,
+        "sensor_counts": {},
+        "displacement_m": 0.5096039307682276,
+        "yaw_change_rad": 0.7200815957079936,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662471772,
+      "artifact": {
+        "id": 16752659194,
+        "name": "dynnav-fleet-C15-C20",
+        "digest": "sha256:b7172099250a7403f10f6d64a8ebbbdf67fd9fa2d4fc05577431c42f3bb04196"
+      }
+    },
+    {
+      "id": "C21",
+      "name": "Pioneer",
+      "report": {
+        "id": "C21",
+        "name": "Pioneer",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 107,
+        "sensor_counts": {},
+        "displacement_m": 0.5559923348542104,
+        "yaw_change_rad": 0.49266329546292165,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662471917,
+      "artifact": {
+        "id": 16754710237,
+        "name": "dynnav-fleet-C21-C26",
+        "digest": "sha256:0812117cdb63e936d4201f1cf8ba241b4b6ce09bfd2404a21c864efed77f2f70"
+      }
+    },
+    {
+      "id": "C22",
+      "name": "Mentor",
+      "report": {
+        "id": "C22",
+        "name": "Mentor",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 108,
+        "sensor_counts": {},
+        "displacement_m": 0.598187259644982,
+        "yaw_change_rad": 0.5482101587087326,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662471917,
+      "artifact": {
+        "id": 16754710237,
+        "name": "dynnav-fleet-C21-C26",
+        "digest": "sha256:0812117cdb63e936d4201f1cf8ba241b4b6ce09bfd2404a21c864efed77f2f70"
+      }
+    },
+    {
+      "id": "C23",
+      "name": "Splat",
+      "report": {
+        "id": "C23",
+        "name": "Splat",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 108,
+        "sensor_counts": {},
+        "displacement_m": 0.6398155518947465,
+        "yaw_change_rad": 0.6042476398415211,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662471917,
+      "artifact": {
+        "id": 16754710237,
+        "name": "dynnav-fleet-C21-C26",
+        "digest": "sha256:0812117cdb63e936d4201f1cf8ba241b4b6ce09bfd2404a21c864efed77f2f70"
+      }
+    },
+    {
+      "id": "C24",
+      "name": "Radiance",
+      "report": {
+        "id": "C24",
+        "name": "Radiance",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 108,
+        "sensor_counts": {},
+        "displacement_m": 0.6811485104706111,
+        "yaw_change_rad": 0.6599474150557679,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662471917,
+      "artifact": {
+        "id": 16754710237,
+        "name": "dynnav-fleet-C21-C26",
+        "digest": "sha256:0812117cdb63e936d4201f1cf8ba241b4b6ce09bfd2404a21c864efed77f2f70"
+      }
+    },
+    {
+      "id": "C25",
+      "name": "Resilient",
+      "report": {
+        "id": "C25",
+        "name": "Resilient",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 108,
+        "sensor_counts": {},
+        "displacement_m": 0.46784991211443266,
+        "yaw_change_rad": 0.7147399991653749,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662471917,
+      "artifact": {
+        "id": 16754710237,
+        "name": "dynnav-fleet-C21-C26",
+        "digest": "sha256:0812117cdb63e936d4201f1cf8ba241b4b6ce09bfd2404a21c864efed77f2f70"
+      }
+    },
+    {
+      "id": "C26",
+      "name": "Harmonia",
+      "report": {
+        "id": "C26",
+        "name": "Harmonia",
+        "valid": true,
+        "world_pose_samples": 101,
+        "wheel_odometry_samples": 101,
+        "imu_samples": 108,
+        "sensor_counts": {},
+        "displacement_m": 0.5131042435441538,
+        "yaw_change_rad": 0.4894179130875708,
+        "c05_states": [],
+        "c05_synthetic_risk_stop_max_speed_m_s": null,
+        "contribution_algorithm_wired": false,
+        "physical_robot_trials": 0
+      },
+      "job_id": 151662471917,
+      "artifact": {
+        "id": 16754710237,
+        "name": "dynnav-fleet-C21-C26",
+        "digest": "sha256:0812117cdb63e936d4201f1cf8ba241b4b6ce09bfd2404a21c864efed77f2f70"
+      }
+    }
+  ]
+}
