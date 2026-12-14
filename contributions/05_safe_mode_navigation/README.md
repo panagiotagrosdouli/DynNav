@@ -1,5 +1,10 @@
 # Safe-Mode Navigation
 
+## 2026-12-14 — New Freiburg FR079 real scan replay
+
+[Recorded FR079 watchdog study](docs/FR079_RECORDED_WATCHDOG_2026-12-14.md): 4934 real FLASER records from a pinned full CARMEN log; q10/sector/all-min comparators, virtual deadline sensitivity and recorded timestamp gaps. Diagnostic JS only; original archive checksum reconciliation and native ROS/physical validation pending.
+
+
 ## 2026-12-14 — Chronological C04–C05 returnability replay
 
 [Three-site chronological supervision](docs/CHRONOLOGICAL_RETURN_SUPERVISION_2026-12-14.md) uses ten cumulative later scan snapshots per site on the pinned Intel, MIT and Örebro logs. Compares optimistic baseline, coverage gate and two-update recovery persistence with three distance budgets. Fixed query endpoints, no future observations in decisions; all abstentions and next-snapshot violations retained. Diagnostic policy only, not native C05 or physical actuation. No new independent dataset or verified Gazebo run.
