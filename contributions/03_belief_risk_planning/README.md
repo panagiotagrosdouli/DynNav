@@ -1,5 +1,9 @@
 # Belief-Space and Risk-Aware Planning
 
+## 2026-12-14 — Matched CVaR objective audit
+
+[Certificate-relative comparison](docs/MATCHED_CVAR_REGRET_2026-12-14.md) joins the archived candidate-library, bounded DFS and layered certificate on all 75 reachable queries (five blocked retained). The comparison quantifies optimization regret at lambda=10 and spatial CVaR90, not physical collision risk. Four software checks and the secondary analysis ran in connected JavaScript; native Node and independent raw replay remain open.
+
 ## 2026-12-14 — Missing-observation sensitivity
 
 [Unrestricted bounds](docs/MISSING_OBSERVATION_BOUNDS_2026-12-14.md) and [differential missingness analysis](docs/DIFFERENTIAL_MISSINGNESS_2026-12-14.md) retain the 40 Intel and 35 MIT matched queries. Without assumptions on unobserved visits, neither site's occupancy contrast has an identified sign. A shared unknown occupancy-rate assumption gives an Intel reduction but a MIT sign change; small differential missingness can eliminate the Intel sign. This is exploratory secondary analysis, not new raw replay or physical safety evidence.
