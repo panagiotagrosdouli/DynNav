@@ -1,0 +1,38 @@
+name: C00 real recorded history information ablation
+on:
+  pull_request:
+    paths:
+      - 'experiments/c00_recorded_history/**'
+      - '.github/workflows/c00-recorded-history.yml'
+      - 'docs/lilocbench_common_sources.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recorded:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]' 'rosbags>=0.10,<0.11'
+      - run: python -m unittest discover -s experiments/c00_recorded_history -p 'test_*.py'
+      - name: Acquire pinned public LILocBench recordings and execute frozen protocol
+        run: |
+          mkdir -p results/c00_recorded
+          git rev-parse HEAD > results/c00_recorded/source_revision.txt
+          python -m pip freeze > results/c00_recorded/dependencies.txt
+          python experiments/c00_recorded_history/evaluate.py --data "$RUNNER_TEMP/c00" --out results/c00_recorded/observational
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: C00-real-recorded-history-ablation
+          path: results/c00_recorded/
+          if-no-files-found: error
