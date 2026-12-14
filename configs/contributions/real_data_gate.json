@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "source_revision": "2b078fd4c6813fc676d285980d387e9b3f6d884b",
+  "policy": "Every track requires authentic source, retained scoped evidence, explicit missing modalities and no substitution of synthetic labels for actual outcomes. Full scientific validation remains unestablished.",
+  "tracks": [
+    {
+      "id": "C00",
+      "dataset": "LILocBench Dingo recorded geometry",
+      "official_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+      "retained_report": "evidence/recorded_dingo_history_planner_2026-12-09.json",
+      "workflow": ".github/workflows/lilocbench-real-data.yml",
+      "evidence_class": "recorded_geometry_synthetic_hazard",
+      "remaining_gate": "Observed action-triggered closure and physical return outcomes; synthetic future closures are not measured causal hazards.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C01",
+      "dataset": "LILocBench + IntelX",
+      "official_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+      "retained_report": "experiments/recorded_pilots/transfer.json",
+      "workflow": ".github/workflows/c01-real-rosbag.yml",
+      "evidence_class": "recorded_maps_and_bags",
+      "remaining_gate": "C01 cross-site training rerun in new dataset-program workflow; two known sites, no external-site confirmation.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C02",
+      "dataset": "MR.CLAM + LILocBench/Dingo",
+      "official_source": "https://asrl.utias.utoronto.ca/datasets/mrclam/",
+      "retained_report": "evidence/c02_real_dingo_intervals_2026-12-10.json",
+      "workflow": ".github/workflows/c02-pytorch-real-replay.yml",
+      "evidence_class": "recorded_pose_partial_calibration",
+      "remaining_gate": "Clock/extrinsic alignment and independent covariance labels; simulator calibration worsened.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C03",
+      "dataset": "LILocBench/Dingo LiDAR + occupancy",
+      "official_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+      "retained_report": "evidence/c03_two_site_lidar_risk_2026-12-10.json",
+      "workflow": ".github/workflows/c03-recorded-lidar-risk.yml",
+      "evidence_class": "recorded_scan_proxy_labels",
+      "remaining_gate": "Independent dynamic obstacle/hazard labels, safety ground truth absent.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C04",
+      "dataset": "LILocBench scene changes + IntelX",
+      "official_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+      "retained_report": "evidence/c04_real_recorded_changes_2026-12-10.json",
+      "workflow": ".github/workflows/c04-recorded-scene-changes.yml",
+      "evidence_class": "recorded_scene_changes_no_causal_labels",
+      "remaining_gate": "No controlled action-triggered closure labels or actual physical return trials.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C05",
+      "dataset": "LILocBench Dingo full-rate LiDAR",
+      "official_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+      "retained_report": "evidence/c05_recorded_lidar_verified_2026-12-10.json",
+      "workflow": ".github/workflows/c05-full-rate-recorded-safety.yml",
+      "evidence_class": "recorded_scan_no_braking_outcomes",
+      "remaining_gate": "Physical stop latency and interventions absent.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C06",
+      "dataset": "MiR100 multimodal RSSI + Dingo motion",
+      "official_source": "https://github.com/GiovanniPettorru/multimodal-RSSI-localization-dataset",
+      "retained_report": "evidence/c06_mir100_rssi_holdout_2026-12-10.json",
+      "workflow": ".github/workflows/c06-real-mir100-rssi.yml",
+      "evidence_class": "recorded_rssi_no_joint_energy",
+      "remaining_gate": "Energy and radio are not jointly measured; synchronized current/voltage needed.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C07",
+      "dataset": "LILocBench + IntelX LiDAR novelty",
+      "official_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+      "retained_report": "evidence/c07_two_site_recorded_novelty_2026-12-10.json",
+      "workflow": ".github/workflows/c07-recorded-scan-novelty.yml",
+      "evidence_class": "recorded_scan_novelty",
+      "remaining_gate": "Executed NBV on live unknown map with return not established.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C08",
+      "dataset": "NAVBOT25 + Dingo odometry",
+      "official_source": "https://zenodo.org/records/18210878",
+      "retained_report": "evidence/c08_c25_real_navbot25_2026-12-14.json",
+      "workflow": ".github/workflows/c25-real-navbot.yml",
+      "evidence_class": "recorded_labeled_flows_partial",
+      "remaining_gate": "Capture/session-disjoint labels and live defensive recovery missing.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C09",
+      "dataset": "UTIAS MR.CLAM",
+      "official_source": "https://asrl.utias.utoronto.ca/datasets/mrclam/",
+      "retained_report": "evidence/c09_mrclam_recorded_ranges_2026-12-10.json",
+      "workflow": ".github/workflows/c09-recorded-mrclam.yml",
+      "evidence_class": "recorded_multi_robot_poses",
+      "remaining_gate": "No deployed multi-robot coordination or collision ground truth.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C10",
+      "dataset": "EWAP + NavWareSet",
+      "official_source": "https://anr-navware.github.io/navwareset/",
+      "retained_report": "evidence/c10_ewap_pedestrian_context_2026-12-10.json",
+      "workflow": ".github/workflows/c10-recorded-ewap.yml",
+      "evidence_class": "recorded_human_motion_no_ethical_labels",
+      "remaining_gate": "Independent consented human-interaction policy and ethical annotations needed.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C11",
+      "dataset": "R2R annotations; licensed RGB required",
+      "official_source": "https://bringmeaspoon.org/",
+      "retained_report": "evidence/c11_r2r_annotation_context_2026-12-10.json",
+      "workflow": ".github/workflows/c11-recorded-r2r.yml",
+      "evidence_class": "recorded_text_visual_evaluation_pending",
+      "remaining_gate": "R2R text is not VLM input; licensed paired images and visual goal truth required.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C12",
+      "dataset": "LILocBench map + NavWareSet / recorded scans",
+      "official_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+      "retained_report": "evidence/c12_navwareset_conditional_diffusion_2026-12-10.json",
+      "workflow": ".github/workflows/c12-real-map-denoiser.yml",
+      "evidence_class": "recorded_geometry_and_scans",
+      "remaining_gate": "Temporal dynamic occupancy targets and independent sessions missing; geometry-only training is limited.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C13",
+      "dataset": "Dingo dynamics + MR.CLAM",
+      "official_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+      "retained_report": "evidence/c13_mrclam_cross_robot_rollout_2026-12-10.json",
+      "workflow": ".github/workflows/c13-real-dingo-dynamics.yml",
+      "evidence_class": "recorded_dynamics",
+      "remaining_gate": "Independent longer-horizon stochastic world-model validation missing.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C14",
+      "dataset": "Dingo odometry + RoboNar candidate",
+      "official_source": "https://huggingface.co/datasets/robonar/robonar",
+      "retained_report": "evidence/c14_robonar_annotation_audit_2026-12-10.json",
+      "workflow": ".github/workflows/c14-real-dingo-hypothetical-scm.yml",
+      "evidence_class": "recorded_context_hypothetical_interventions",
+      "remaining_gate": "Real interventions and independent causal labels absent.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C15",
+      "dataset": "DAVIS native event sample",
+      "official_source": "https://rpg.ifi.uzh.ch/davis_data.html",
+      "retained_report": "evidence/c15_davis_event_activity_2026-12-10.json",
+      "workflow": ".github/workflows/c15-native-events.yml",
+      "evidence_class": "recorded_native_events",
+      "remaining_gate": "Native event-based control and labeled latency/accuracy still needed.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C16",
+      "dataset": "Dingo four sessions + MR.CLAM",
+      "official_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+      "retained_report": "evidence/c16_mrclam_fedavg_robot_holdout_2026-12-10.json",
+      "workflow": ".github/workflows/c16-cross-session-fedavg.yml",
+      "evidence_class": "recorded_sessions_offline_fedavg",
+      "remaining_gate": "Physical distributed client network/privacy and independent site absent.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C17",
+      "dataset": "LILocBench office; Matterport connectivity",
+      "official_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+      "retained_report": "contributions/17_topological_semantic_maps/results/matterport_connectivity.json",
+      "workflow": ".github/workflows/c17-semantic-integrity.yml",
+      "evidence_class": "recorded_geometry_semantic_labels_missing",
+      "remaining_gate": "Calibrated RGB-D and independent semantic labels needed; stub labels not visual grounding.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C18",
+      "dataset": "MR.CLAM groundtruth + Dingo/LiDAR",
+      "official_source": "https://asrl.utias.utoronto.ca/datasets/mrclam/",
+      "retained_report": "evidence/c18_mrclam_recorded_cbf_2026-12-14.json",
+      "workflow": ".github/workflows/c18-ros2-cbf-gate.yml",
+      "evidence_class": "recorded_motion_proxy_cbf",
+      "remaining_gate": "Physical dynamics, obstacle velocity and actuator bounds not established.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C19",
+      "dataset": "R2R human route instructions",
+      "official_source": "https://bringmeaspoon.org/",
+      "retained_report": "evidence/dataset_program_c19_c26_c27_2026-12-14.json",
+      "workflow": ".github/workflows/dataset-program.yml",
+      "evidence_class": "recorded_human_instructions",
+      "remaining_gate": "Text-only known catalog; no image/metric waypoint grounding or deployed LLM.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C20",
+      "dataset": "Dingo + UCI execution failures; RoboNar candidate",
+      "official_source": "https://doi.org/10.24432/C5M89N",
+      "retained_report": "evidence/c20_c22_real_dingo_training_2026-12-14.json",
+      "workflow": ".github/workflows/c20-c25-authentic-dingo.yml",
+      "evidence_class": "recorded_motion_and_manipulation_labels",
+      "remaining_gate": "No independently reviewed multimodal navigation causal labels; manipulation domain differs.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C21",
+      "dataset": "Dingo offline trajectories; live Gazebo rollout",
+      "official_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+      "retained_report": "evidence/c20_c22_real_dingo_training_2026-12-14.json",
+      "workflow": ".github/workflows/c20-c25-authentic-dingo.yml",
+      "evidence_class": "recorded_imitation_not_offline_rl",
+      "remaining_gate": "Both prior live policies failed all three evaluation episodes; real offline RL/reward data needed.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C22",
+      "dataset": "Dingo offline trajectories; curriculum rollout",
+      "official_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+      "retained_report": "evidence/c20_c22_real_dingo_training_2026-12-14.json",
+      "workflow": ".github/workflows/c20-c25-authentic-dingo.yml",
+      "evidence_class": "recorded_supervised_curriculum",
+      "remaining_gate": "No measured advantage; independent difficulty labels and resets needed.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C23",
+      "dataset": "TUM RGB-D freiburg1_xyz",
+      "official_source": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset",
+      "retained_report": "evidence/c23_c24_real_tum_training_2026-12-14.json",
+      "workflow": ".github/workflows/c23-c24-real-rgbd.yml",
+      "evidence_class": "recorded_rgbd_geometry",
+      "remaining_gate": "Production differentiable multi-view 3DGS and independent scene tests not established.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C24",
+      "dataset": "TUM RGB-D freiburg1_xyz",
+      "official_source": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset",
+      "retained_report": "evidence/c23_c24_real_tum_training_2026-12-14.json",
+      "workflow": ".github/workflows/c23-c24-real-rgbd.yml",
+      "evidence_class": "recorded_rgbd_field",
+      "remaining_gate": "No calibration guarantee or online NeRF SLAM; independent scenes required.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C25",
+      "dataset": "NAVBOT25",
+      "official_source": "https://zenodo.org/records/18210878",
+      "retained_report": "evidence/c08_c25_real_navbot25_2026-12-14.json",
+      "workflow": ".github/workflows/c25-real-navbot.yml",
+      "evidence_class": "recorded_labeled_flows_partial",
+      "remaining_gate": "Recall limited, capture split not independently documented, no live mitigation.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C26",
+      "dataset": "MR.CLAM five robot pose streams",
+      "official_source": "https://asrl.utias.utoronto.ca/datasets/mrclam/",
+      "retained_report": "evidence/dataset_program_c19_c26_c27_2026-12-14.json",
+      "workflow": ".github/workflows/dataset-program.yml",
+      "evidence_class": "recorded_multi_robot_scalar_diagnostic",
+      "remaining_gate": "Natural heterogeneity is not fault labels; network consensus and independently labeled faults absent.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    },
+    {
+      "id": "C27",
+      "dataset": "MR.CLAM five robot pose streams",
+      "official_source": "https://asrl.utias.utoronto.ca/datasets/mrclam/",
+      "retained_report": "evidence/dataset_program_c19_c26_c27_2026-12-14.json",
+      "workflow": ".github/workflows/dataset-program.yml",
+      "evidence_class": "recorded_revisits_insufficient_positive_support",
+      "remaining_gate": "Held-out zero positive returns; no meaningful positive-class validation, causal closure labels or theory proof.",
+      "full_real_world_validation": false,
+      "physical_dynnav_trials": 0
+    }
+  ],
+  "new_executions": [
+    {
+      "id": "C11",
+      "script": "scripts/dataset_program/c11_coco_visual.py",
+      "status": "pending",
+      "source": "https://cocodataset.org/dataset/termsofuse.htm"
+    },
+    {
+      "id": "C27",
+      "script": "scripts/dataset_program/c27_session_revisit.py",
+      "status": "pending",
+      "source": "https://asrl.utias.utoronto.ca/datasets/mrclam/"
+    }
+  ]
+}
