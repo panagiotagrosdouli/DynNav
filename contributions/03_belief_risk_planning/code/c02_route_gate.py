@@ -1,7 +1,10 @@
 """Experimental C02 -> C03 candidate gate; not a collision safety certificate."""
 from dataclasses import dataclass
 from math import isfinite
-from risk_tradeoff_analyzer import evaluate_plan
+try:
+    from .risk_tradeoff_analyzer import evaluate_plan
+except ImportError:
+    from risk_tradeoff_analyzer import evaluate_plan
 
 @dataclass(frozen=True)
 class Packet:
