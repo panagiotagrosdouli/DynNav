@@ -86,6 +86,12 @@ def generate(r):
           <min_angle>-3.14159265</min_angle><max_angle>3.14159265</max_angle>
           </horizontal></scan><range><min>0.08</min><max>8</max><resolution>0.01</resolution></range></lidar>
         </sensor>"""))
+    # The original 180-beam sensor yielded a sparsely observed SLAM grid.
+    # This is an explicit simulation sensor variant, not fabricated hardware data.
+    scan=base.find("sensor[@name='scan']")
+    horizontal=scan.find("lidar/scan/horizontal")
+    source_scan_samples=int(horizontal.findtext("samples")) if original else None
+    horizontal.find("samples").text="1080"
     model.append(ET.fromstring(f"""<plugin filename="gz-sim-joint-state-publisher-system"
       name="gz::sim::systems::JointStatePublisher"><topic>{prefix}joint_state</topic>
       <joint_name>left_joint</joint_name><joint_name>right_joint</joint_name></plugin>"""))
@@ -115,6 +121,7 @@ def generate(r):
     manifest=dict(id=r["id"],name=r["name"],source=str(source.relative_to(ROOT)),
                   source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
                   sensors=r["sensors"],added_simulation_lidar=not original,
+                  original_lidar_samples=source_scan_samples, simulation_lidar_samples=1080,
                   bounding_radius_m=radius,planner="c01_ergo" if r["id"]=="C01" else "baseline",
                   contribution_algorithm_selected=r["id"]=="C01",
                   scope="dedicated simulation base-stack candidate; no physical trials",physical_robot_trials=0)

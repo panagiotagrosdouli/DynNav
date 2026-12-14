@@ -53,3 +53,28 @@ no motion goal was sent, no VLM inference claim.
 passed sensors and live SLAM but timed out at navigation lifecycle startup;
 no motion or planner execution claim. These are first-attempt results,
 not evidence of the newly proposed changes.
+
+
+## Dedicated C01/C03 readiness and map coverage failure
+
+The exact merged source `6712c376f83cfce113327e008226ca9183c83252` passed
+actual staged navigation lifecycle and readiness on both
+[Atlas C01](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49356219608/artifacts/16792358340)
+and [Aegis C03](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49356219608/artifacts/16794225125).
+Both missions stopped before sending a motion goal: C01 found no eligible
+observed-free corridor; C03 start lacked conservative clearance. Downloaded
+occupancy arrays were identical in cell counts: 118 x 118, 358 free, 2 occupied,
+13,564 unknown, at 0.05 m resolution. The maximum distance-transform clearance
+to a nonfree cell was 0.3905 m on the archived grid. The C03 controller readback
+matched all four required parameters. This is a map-coverage limitation, not
+evidence of a planner failure or a successful mission.
+
+The new **simulation-only** sensor variant uses 1080 horizontal rays in the
+existing LiDAR geometry rather than 180 (or the explicitly added LiDAR for
+camera-only models). Source SDF files remain unchanged. The generator records
+original and new sample counts. The audit requires 20 received scans, distinct
+timestamps, the expected ray count and valid range returns; the observed map
+coverage is retained separately. This does not classify unknown cells as free,
+change the SLAM min_pass_through setting, shrink clearance, or weaken action
+success gates. Denser scans are a testable hypothesis, not a verified remedy.
+C01/C03/C04/C07 motion attempts additionally retain original MCAP bags.
