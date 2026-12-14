@@ -1,5 +1,16 @@
 # Contribution 26 — Swarm Consensus Navigation and Resilience Evaluation
 
+## Harmonia — dedicated C26 research robot
+
+![Harmonia robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Estimate shared state by consensus. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c26/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -306,3 +317,4 @@ This would connect C26 directly to C08, C16, and C25.
 Contribution 26 establishes the distributed swarm-consensus layer of DynNav.
 
 The upgraded version makes the module stronger by evaluating consensus accuracy, Byzantine resilience, packet-loss robustness, communication overhead, and scalability.
+

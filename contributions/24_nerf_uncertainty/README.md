@@ -1,5 +1,16 @@
 # Contribution 24 — NeRF Uncertainty Maps and Navigation Evaluation
 
+## Radiance — dedicated C24 research robot
+
+![Radiance robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Estimate neural-map uncertainty. Sensors: imu, rgb, depth. Dedicated Gazebo model and ROS 2 topics `/model/c24/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -243,3 +254,4 @@ This would connect C24 directly to C07 and C23 in a closed-loop active perceptio
 Contribution 24 establishes the NeRF uncertainty layer of DynNav.
 
 The upgraded version makes the contribution stronger by evaluating whether NeRF-derived uncertainty is calibrated, OOD-sensitive, useful for exploration, and beneficial for planning safety.
+

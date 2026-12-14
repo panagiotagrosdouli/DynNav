@@ -1,5 +1,16 @@
 # Contribution 22 — Curriculum RL Training and Strategy Evaluation
 
+## Mentor — dedicated C22 research robot
+
+![Mentor robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Learn over progressively harder worlds. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c22/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -248,3 +259,4 @@ upgraded into learned-policy evidence. No curriculum benefit is established by
 the update regression tests. The `REVERSE` strategy now explicitly raises
 `NotImplementedError`; its goal-expansion semantics are still unsupported rather
 than silently doing nothing.
+

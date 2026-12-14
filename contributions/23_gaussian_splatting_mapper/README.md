@@ -1,5 +1,16 @@
 # Contribution 23 — Gaussian Splatting Mapper and Navigation-Map Evaluation
 
+## Splat — dedicated C23 research robot
+
+![Splat robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Collect calibrated views for 3DGS. Sensors: imu, rgb, depth. Dedicated Gazebo model and ROS 2 topics `/model/c23/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -237,3 +248,4 @@ This would connect C23 directly to C07 and C24.
 Contribution 23 establishes the Gaussian-splatting-style mapping layer of DynNav.
 
 The upgraded version makes the module stronger by evaluating the navigation usefulness of the projected occupancy, uncertainty, and frontier layers.
+

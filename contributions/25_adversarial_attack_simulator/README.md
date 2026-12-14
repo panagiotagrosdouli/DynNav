@@ -1,5 +1,16 @@
 # Contribution 25 — Adversarial Attack Simulator and Impact Evaluation
 
+## Resilient — dedicated C25 research robot
+
+![Resilient robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Evaluate defensive fault recovery. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c25/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -249,3 +260,4 @@ This would integrate C25 with C08, C14, C18, and C20.
 Contribution 25 establishes the adversarial robustness-testing layer of DynNav.
 
 The upgraded version makes the module stronger by measuring attack detection, attack severity, navigation impact, and mitigation response.
+

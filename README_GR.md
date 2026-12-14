@@ -1,5 +1,10 @@
 # DynNav
 
+## Στόλος 26 ερευνητικών ρομπότ DynNav — C01–C26
+
+[Δείτε τα 26 ξεχωριστά ρομποτικά μοντέλα, τις αποστολές και τα πειράματα ROS 2/Gazebo](robots/README.md). Κάθε contribution περιλαμβάνει διάγραμμα, SDF, αισθητήρες και τεκμηρίωση. Ο αρχικός έλεγχος μετρά κίνηση στην προσομοίωση, όχι πλήρη επικύρωση όλων των αλγορίθμων ή φυσικών ρομπότ.
+
+
 [Latest repository-wide authentic-data audit / Νεότερος συνολικός έλεγχος](docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md) — new recorded-data evidence and unresolved acquisition gates; original evidence history below is preserved.
 
 ## Ερευνητικό πρόγραμμα πραγματικών δεδομένων (10/12/2026)
@@ -127,3 +132,4 @@ Publication-facing claim σημαίνει implementation, deterministic regressi
 Η ισχυρότερη comparative evidence βάση παραμένει synthetic/geometric. Τα επόμενα hardening βήματα είναι probability-miscalibration και partial-observability/delayed-revelation stress tests, καθώς και ευρύτερο predeclared Gazebo study μόνο αν πρόκειται να διατυπωθεί execution-efficacy claim.
 
 [Repository guide](docs/REPOSITORY_GUIDE.md) · [Claims](CLAIM_EVIDENCE_MATRIX.md) · [Protocol](EXPERIMENT_PROTOCOL_V3.md) · [Failure cases](FAILURE_CASES.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff) · [License](LICENSE)
+

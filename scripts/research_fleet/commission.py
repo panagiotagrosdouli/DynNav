@@ -203,6 +203,15 @@ def main():
     report = dict(evidence="actual ROS 2 commands and Gazebo simulated world pose, wheel odometry and IMU; commissioning, not contribution efficacy", source_revision=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(), render_sensors_required=args.require_render_sensors, failure=failure, robots=summary, physical_robot_trials=0)
     (args.out / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     print("FLEET_RESULT " + json.dumps(report, allow_nan=False), flush=True)
+    for r in robots:
+        d = data[r["id"]]
+        # Log a bounded downsample of the measured world poses for independent visual provenance.
+        points = d["ground_truth"]
+        stride = max(1, len(points) // 25)
+        subset = points[::stride]
+        if points and subset[-1] != points[-1]:
+            subset.append(points[-1])
+        print("FLEET_TRACE " + json.dumps({"id": r["id"], "world_pose_samples": len(points), "rows": subset}, allow_nan=False), flush=True)
     node.destroy_node()
     rclpy.shutdown()
     if not all(r["valid"] for r in summary):
