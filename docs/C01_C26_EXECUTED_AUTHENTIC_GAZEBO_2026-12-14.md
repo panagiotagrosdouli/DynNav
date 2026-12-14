@@ -1,0 +1,36 @@
+# C01–C26 — executed authentic-data and Gazebo evidence inventory
+
+Evidence snapshot: 2026-12-14. This is a scoped inventory of observed runs and retained offline executions on multiple research branches, not a declaration of full scientific validation. Every dedicated robot model passed bounded motion and telemetry commissioning in actual ROS 2 Jazzy / Gazebo Harmonic ([run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965), [README evidence PR](https://github.com/panagiotagrosdouli/DynNav/pull/412)). That run required wheel odometry, independent world pose and IMU only. No physical robot was newly operated by this work. The original C05 controller was exercised with declared synthetic risk. Four contribution-specific missions were executed, and all failed the independent 0.25 m position gate ([run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49293212402)). Renderer/ROS bag pilot tracked separately ([run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49293117320)).
+
+| ID | Real source / evidence | Executed run or retained PR | What it does not establish |
+|---|---|---|---|
+| C01 Learned A* Search | Real recorded LiDAR maps / LILocBench; ROS bag audit | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49288575757) | Original exact A* and real map checks; native Gazebo mission failed independent pose gate |
+| C02 Uncertainty Calibration | Dingo / MR.CLAM | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49289112444) | Native external calibration; no physical safety claim |
+| C03 Belief and Risk Planning | Dingo recorded LiDAR | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49288575820) | Belief-risk evaluation; native Gazebo mission failed independent pose gate |
+| C04 Irreversibility and Returnability | Dingo recorded scene changes | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49288575755) | Descriptive change, no intervention; native Gazebo return missed pose gate |
+| C05 Safe-Mode Navigation | Dingo full-rate LiDAR | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49288575839) | Recorded safe-mode inputs; Gazebo C05 state machine with declared synthetic risk |
+| C06 Energy and Connectivity | MiR100 RSSI | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49258138687) | Real connectivity measurement; no independently calibrated joint energy model |
+| C07 Next-Best View | Recorded LiDAR | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49258138722) | Scan novelty; native Gazebo NBV proxy mission failed pose gate |
+| C08 Security IDS | NAVBOT25 actual TurtleBot3 | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49297647196) | Real scenario labels, offline alarms; capture independence not documented |
+| C09 Multi-Robot Navigation | UTIAS MR.CLAM | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49286749338) | Real pose/range replay; no live multi-robot coordination proof |
+| C10 Human, Language, and Ethics | EWAP pedestrian data | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49288575782) | Recorded human context; no actual robot-human policy trial |
+| C11 VLM Navigation Agent | R2R human annotations | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49288575771) | Annotation replay; no actual VLM inference |
+| C12 Diffusion Occupancy | Original office map geometry | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49288575822) | Actual learned denoiser; full dynamic diffusion evidence separate |
+| C13 Latent World Model | Original Dingo commands/odometry | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49288575812) | Actual GRU training; not full RSSM or closed-loop control |
+| C14 Causal Risk Attribution | Original Dingo odometry | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49288575770) | SCM model counterfactuals, not physical causal interventions |
+| C15 Neuromorphic Sensing | Native DAVIS events | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49288949953) | Real event stream; no physical neuromorphic controller trial |
+| C16 Federated Navigation Learning | Cross-session real data | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49288575800) | Offline FedAvg; no physical network validation |
+| C17 Topological Semantic Maps | Real office geometry | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49288575776) | Topology integrity; independent semantic truth limited |
+| C18 Formal Safety Shields | Archived calibration / recorded motion context; actual ROS 2 gate | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49288575808) | ROS command gate only; independently recorded physical dynamics validation remains open |
+| C19 LLM Mission Planner | R2R human annotated route catalog | [Evidence](https://github.com/panagiotagrosdouli/DynNav/pull/408) | Actually executed text retrieval, not LLM mission control |
+| C20 Multimodal Failure Explainer | UCI physical robot wrench episodes + Dingo motion | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49297297140) | Real labeled manipulation domain and unlabeled navigation discrepancies; no multimodal failure truth |
+| C21 PPO Navigation Agent | Dingo actual historical commands | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49297297140) | Supervised prediction; separate PPO CPU synthetic training run 49288949957 |
+| C22 Curriculum RL | Dingo actual historical commands | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49297297140) | Matched-budget supervised curriculum; not an RL curriculum on real trajectory transitions |
+| C23 Gaussian Splatting Mapper | TUM RGB-D | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49297297347) | Native incremental Gaussian map; not trained differentiable 3DGS |
+| C24 NeRF Uncertainty | TUM RGB-D | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49297297347) | Actual volumetric field training; one scene, no calibration guarantee |
+| C25 Adversarial Attack Simulator | NAVBOT25 actual TurtleBot3 | [Evidence](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49297647196) | Defensive offline classification; no physical mitigation, weak recall |
+| C26 Swarm Consensus | UTIAS MR.CLAM real poses | [Evidence](https://github.com/panagiotagrosdouli/DynNav/pull/408) | Actually executed pose-based consensus diagnostic; hypothetical network edges |
+
+## New late contribution evidence
+
+[Detailed results and provenance](AUTHENTIC_LATE_CONTRIBUTIONS_DEC14.md). Original Dingo checksum verified, TUM archive SHA-256 recorded, NAVBOT25 publisher checksum verified. UCI mirror pinned, original byte equality not independently verified. Real data is not the same as a real physical deployment or a simulation with real sensor recordings as control inputs. Some rows remain contextual/diagnostic and do not establish claim-specific authentic efficacy, especially C18, C19, C20, C21, C22, C23, C25 and C26. Research PRs are not merged; no blanket CI pass claim.

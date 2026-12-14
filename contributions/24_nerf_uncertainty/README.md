@@ -1,5 +1,12 @@
 # Contribution 24 — NeRF Uncertainty Maps and Navigation Evaluation
 
+## New executed authentic-data experiments — 2026-12-14
+
+Actual depth-supervised volumetric field trained twice on 28,722 real TUM rays; held-out PSNR 14.37/14.07 dB, depth RMSE 0.221/0.242 m. No calibrated uncertainty guarantee.
+
+[Evidence 1](../../evidence/c23_c24_real_tum_training_2026-12-14.json) · [C01–C26 evidence inventory](../../docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
