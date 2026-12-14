@@ -45,3 +45,7 @@ Run from the repository root using the [fleet guide](../../../robots/README.md).
 **PASS** — 7/7 waypoints; independent final error 0.0765 m below the unchanged 0.250 m criterion. Wheel/IMU feedback and revised bounded tracker; earlier wheel-only negative result retained. original belief-space A* with declared synthetic additive covariance.
 
 [Observed evidence](native_mission_wheel_imu.json) · [Successful run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299735764) · [Raw artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299735764/artifacts/16757706878). Simulated robot experiment, not physical data or cross-world efficacy.
+
+## Dedicated ROS 2 navigation candidate
+
+[Shared dedicated robot bringup](../../../scripts/dedicated_robot/README.md) generates the C03 Aegis SDF/URDF, sensor bridge, TF, SLAM and Nav2 configuration from this robot's own model. Baseline Nav2 is for common-stack commissioning only; it does not replace or validate this contribution's research algorithm. Dedicated runtime validation is pending; no physical robot is claimed.
