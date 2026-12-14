@@ -78,3 +78,53 @@ coverage is retained separately. This does not classify unknown cells as free,
 change the SLAM min_pass_through setting, shrink clearance, or weaken action
 success gates. Denser scans are a testable hypothesis, not a verified remedy.
 C01/C03/C04/C07 motion attempts additionally retain original MCAP bags.
+
+
+## Observed dedicated closed-loop missions with 1080-ray LiDAR
+
+Independent archive inspection, 2026-12-14, source
+`f65e70876fd0f2f0f57b7d34060b1b3db8d594b3`, run
+[49357881361](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49357881361).
+All three downloaded ZIP SHA-256 digests match the GitHub artifact digests.
+Each measured 20 scans of 1080 samples and the same early observed map
+(118 x 118, 0.05 m resolution; 8,758 free, 249 occupied, 4,917 unknown).
+Earlier 180-ray run had 358 free cells; this is a measured observation, not a
+controlled causal estimate across randomized repeated runs.
+
+| Robot | Strict mission result | Final map error | Odometry displacement |
+|---|---|---:|---:|
+| C01 Atlas | NavigateToPose status 4, error 0; PASS | 0.084577 m | 0.780677 m |
+| C03 Aegis | FollowPath status 4, error 0; PASS | 0.099479 m | 0.787284 m |
+| C04 Odysseus outward | FollowPath status 4, error 0; PASS | 0.096108 m | 0.790596 m |
+| C04 Odysseus return | FollowPath status 6, error 105; FAIL | 0.175206 m | 0.685784 m |
+
+C01 external goal-selection BFS cost was 16; first actual native learned
+planner trace reported cost 16, 17 expansions, 50 neural calls and 1.033 ms.
+Seven native learned planner traces were retained. External snapshot identity
+with internal search is not established by that comparison. C03 belief
+planner cost 36.96, 443 expansions, additive uncertainty 0.5 (not calibrated).
+C04 remains a failed two-leg mission (1/2), static-map declared zero additional
+irreversibility risk; this is not a test of changing topology. Controller logs
+report failure to make progress on the return. No threshold was relaxed.
+
+| Archive | SHA-256 |
+|---|---|
+| [C01](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49357881361/artifacts/16797415018) | `41307f6feed0f94ec639a9d7c3cfa5ef4fed7b5c4e754a0ce19e4fd5ab6dfadb` |
+| [C03](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49357881361/artifacts/16797725335) | `3a0613186b872ea651a43717d6df57d7c68e472448f105623f1decdc0bfe1398` |
+| [C04](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49357881361/artifacts/16797350165) | `c3eb08530ebceacf7e894c767b8428e99246d8335d07226953c584706980c5b3` |
+
+**Evidence boundary:** all three jobs were cancelled after the mission reports
+were written. The recorded MCAP streams lack both final magic and recorder
+metadata.yaml. They are incomplete recordings, not validated complete ROS bags.
+The mission JSON and planner logs independently support the scoped outcomes
+above, not a passing overall CI job, independent world-pose verification,
+comparative speed/safety claims or physical trials.
+
+The new foreground recording supervisor starts separate process groups, waits
+for common-topic subscriptions, bounds mission time and recorder shutdown,
+retains failures, and requires metadata, per-topic positive counts, matching
+total counts and closed MCAP framing before a job can pass. It never uses an
+unbounded shell wait for the bag process. The default PR matrix is limited to
+C01/C03/C04/C07 to prioritize the failed mission/evidence gates; manual dispatch
+still supports all 26. The new recorder requires actual ROS runtime verification;
+its unit fixtures do not prove MCAP contents or real ROS signal handling.
