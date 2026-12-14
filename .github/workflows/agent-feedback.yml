@@ -25,7 +25,9 @@ jobs:
       - name: Install real ROS 2 and Gazebo Harmonic
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends ros-jazzy-ros-gz ros-jazzy-rclpy ros-jazzy-geometry-msgs ros-jazzy-nav-msgs ros-jazzy-sensor-msgs python3-torch
+          apt-get install -y --no-install-recommends ros-jazzy-ros-gz ros-jazzy-rclpy ros-jazzy-geometry-msgs ros-jazzy-nav-msgs ros-jazzy-sensor-msgs python3-venv python3-numpy
+          python3 -m venv --system-site-packages /tmp/ppo
+          /tmp/ppo/bin/pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           source /opt/ros/jazzy/setup.bash
           gz sim --versions
           ros2 pkg prefix ros_gz_bridge
@@ -45,7 +47,7 @@ jobs:
           ros2 run ros_gz_bridge parameter_bridge --ros-args -p config_file:="$out/bridge.yaml" > "$out/bridge.log" 2>&1 &
           bridgepid=$!
           trap 'kill "$bridgepid" "$gzpid" 2>/dev/null || true' EXIT
-          timeout --signal=INT --kill-after=10s 450s python3 scripts/research_fleet/ppo_gazebo.py "$out"
+          timeout --signal=INT --kill-after=10s 450s /tmp/ppo/bin/python scripts/research_fleet/ppo_gazebo.py "$out"
       - name: Print simulator diagnostics on failure
         if: failure()
         run: |

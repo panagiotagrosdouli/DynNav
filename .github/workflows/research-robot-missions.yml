@@ -1,4 +1,4 @@
-name: Nine dedicated ROS 2 planner and feedback missions
+name: Fourteen dedicated ROS 2 planner and feedback missions
 on:
   pull_request:
     paths:

@@ -37,7 +37,7 @@ class Probe(Node):
             self.create_subscription(OccupancyGrid, "/map", self.on_map, map_qos),
         ]
         self.action = ActionClient(self, NavigateToPose, "/navigate_to_pose")
-        self.clients = {name: self.create_client(GetState, f"/{name}/get_state")
+        self.lifecycle_clients = {name: self.create_client(GetState, f"/{name}/get_state")
                         for name in ("planner_server", "controller_server", "bt_navigator")}
         self.pending = {}
         self.states = {}
@@ -70,7 +70,7 @@ class Probe(Node):
                                  "free_cells": free}
 
     def snapshot(self):
-        for name, client in self.clients.items():
+        for name, client in self.lifecycle_clients.items():
             future = self.pending.get(name)
             if future is not None and future.done():
                 try:
@@ -90,7 +90,7 @@ class Probe(Node):
             "tf_map_odom": self.tf.can_transform("map", "odom", Time()),
             "tf_odom_base": self.tf.can_transform("odom", "base_link", Time()),
             "navigate_action_available": self.action.server_is_ready(),
-            "nav2_lifecycle_active": all(self.states.get(n) == "active" for n in self.clients),
+            "nav2_lifecycle_active": all(self.states.get(n) == "active" for n in self.lifecycle_clients),
         }
         return {"checks": checks, "map": self.map_info, "lifecycle": dict(self.states)}
 

@@ -16,7 +16,8 @@ from nav_msgs.msg import Odometry
 from sensor_msgs.msg import Imu
 from rclpy.qos import qos_profile_sensor_data
 
-from plan_world import IDS, ROOT, registry
+from plan_world import IDS, ROOT, registry, module
+from feedback import Feedback, METHODS
 from commission import pose, stamp
 
 
@@ -63,6 +64,9 @@ def main():
     parser.add_argument("--feedback", choices=("wheel", "wheel_imu"), default="wheel_imu")
     args = parser.parse_args()
     plans = json.loads((args.out / "plans.json").read_text())
+    feedback=Feedback(module)
+    if args.feedback!="wheel_imu" and set(plans).intersection(METHODS):
+        raise ValueError("Additional sensor missions require wheel_imu")
     robots = registry(IDS)
     rclpy.init()
     node = rclpy.create_node("dynnav_native_missions")
@@ -149,6 +153,10 @@ def main():
                 heading=wrap(math.atan2(target[1]-p[1],target[0]-p[0])-yaw)
                 v=0. if abs(heading)>.20 else min(.23,.9*error(p,target))
                 w=max(-.6,min(.6,2.0*heading))
+                if rid in METHODS:
+                    wheel=wrap(curr[3]-d["odometry"][0][3])
+                    discrepancy=error(xy_relative(curr,d["odometry"][0]),p)
+                    v=feedback.apply(rid,v,w,curr[4],wheel,yaw,discrepancy,plans[rid]["details"])
                 if rid=="C02":
                     details=plans[rid]["details"]
                     sigma=details["scale"]*(.01+.05*abs(curr[3] if args.feedback=="wheel_imu" else yaw))
