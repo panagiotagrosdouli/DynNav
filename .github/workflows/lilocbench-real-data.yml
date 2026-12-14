@@ -1,0 +1,70 @@
+name: LILocBench real trajectory validation
+
+on:
+  push:
+    branches:
+      - feature/lilocbench-real-run-20261119
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-real-trajectory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install project and test dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Retrieve official LILocBench map and ground truth
+        run: |
+          mkdir -p "$RUNNER_TEMP/lilocbench/map"
+          curl --fail --location --retry 3 --max-time 120 \
+            "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/map_office.zip" \
+            -o "$RUNNER_TEMP/lilocbench/map_office.zip"
+          curl --fail --location --retry 3 --max-time 120 \
+            "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/gt_poses_public/dynamics_0/gt_poses.txt" \
+            -o "$RUNNER_TEMP/lilocbench/gt_poses.txt"
+          unzip -q "$RUNNER_TEMP/lilocbench/map_office.zip" -d "$RUNNER_TEMP/lilocbench/map"
+          find "$RUNNER_TEMP/lilocbench/map" -maxdepth 4 -type f
+      - name: Run observational trajectory replay
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os
+          import yaml
+          root = Path(os.environ['RUNNER_TEMP']) / 'lilocbench'
+          candidates = []
+          for path in (root / 'map').rglob('*.yaml'):
+              data = yaml.safe_load(path.read_text(encoding='utf-8'))
+              if isinstance(data, dict) and 'image' in data and 'resolution' in data:
+                  candidates.append(path)
+          if len(candidates) != 1:
+              raise RuntimeError(f'expected exactly one map YAML, found {candidates}')
+          from scripts.replay_real_trajectory import replay
+          import csv, json
+          summary, rows = replay(candidates[0], root / 'gt_poses.txt')
+          out = Path('results/real_data/lilocbench_replay')
+          out.mkdir(parents=True, exist_ok=True)
+          (out / 'real_map_validation.json').write_text(json.dumps(summary, indent=2, sort_keys=True), encoding='utf-8')
+          with (out / 'trajectory_replay.csv').open('w', newline='', encoding='utf-8') as stream:
+              writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+              writer.writeheader()
+              writer.writerows(rows)
+          print(json.dumps(summary, indent=2, sort_keys=True))
+          PY
+      - name: Run replay regression tests
+        run: python -m pytest -q tests/test_real_trajectory_replay.py
+      - name: Upload diagnostic results (not raw licensed dataset)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lilocbench-map-replay-results
+          path: results/real_data/lilocbench_replay/real_map_validation.json
+          if-no-files-found: warn
+          retention-days: 30

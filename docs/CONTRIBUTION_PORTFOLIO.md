@@ -1,0 +1,34 @@
+# Contribution documentation inventory
+
+Source tree inspected: `e1235efa680c713efc1e397e462ece98fd0f6412`. This is a documentation review, not a fresh audit of every source file or a change to algorithms. Each canonical bilingual README contains its own existing original Gazebo preview, contribution-specific method, result, limitations, code and reproduction links. C27 and Hybrid A* are separately scoped.
+
+| Track | English | Greek | Rendered metadata | Gate |
+|---|---|---|---|---|
+| C01 | [README](../contributions/01_learned_astar/README.md) | [README_GR](../contributions/01_learned_astar/README_GR.md) | [Original frames and bag](../contributions/01_learned_astar/robot/rendered.json) | VERIFIED |
+| C02 | [README](../contributions/02_uncertainty_calibration/README.md) | [README_GR](../contributions/02_uncertainty_calibration/README_GR.md) | [Original frames and bag](../contributions/02_uncertainty_calibration/robot/rendered.json) | VERIFIED |
+| C03 | [README](../contributions/03_belief_risk_planning/README.md) | [README_GR](../contributions/03_belief_risk_planning/README_GR.md) | [Original frames and bag](../contributions/03_belief_risk_planning/robot/rendered.json) | VERIFIED |
+| C04 | [README](../contributions/04_irreversibility_returnability/README.md) | [README_GR](../contributions/04_irreversibility_returnability/README_GR.md) | [Original frames and bag](../contributions/04_irreversibility_returnability/robot/rendered.json) | VERIFIED |
+| C05 | [README](../contributions/05_safe_mode_navigation/README.md) | [README_GR](../contributions/05_safe_mode_navigation/README_GR.md) | [Original frames and bag](../contributions/05_safe_mode_navigation/robot/rendered.json) | VERIFIED |
+| C06 | [README](../contributions/06_energy_connectivity/README.md) | [README_GR](../contributions/06_energy_connectivity/README_GR.md) | [Original frames and bag](../contributions/06_energy_connectivity/robot/rendered.json) | VERIFIED |
+| C07 | [README](../contributions/07_next_best_view/README.md) | [README_GR](../contributions/07_next_best_view/README_GR.md) | [Original frames and bag](../contributions/07_next_best_view/robot/rendered.json) | VERIFIED |
+| C08 | [README](../contributions/08_security_ids/README.md) | [README_GR](../contributions/08_security_ids/README_GR.md) | [Original frames and bag](../contributions/08_security_ids/robot/rendered.json) | VERIFIED |
+| C09 | [README](../contributions/09_multi_robot/README.md) | [README_GR](../contributions/09_multi_robot/README_GR.md) | [Original frames and bag](../contributions/09_multi_robot/robot/rendered.json) | VERIFIED |
+| C10 | [README](../contributions/10_human_language_ethics/README.md) | [README_GR](../contributions/10_human_language_ethics/README_GR.md) | [Original frames and bag](../contributions/10_human_language_ethics/robot/rendered.json) | VERIFIED |
+| C11 | [README](../contributions/11_vlm_navigation_agent/README.md) | [README_GR](../contributions/11_vlm_navigation_agent/README_GR.md) | [Original frames and bag](../contributions/11_vlm_navigation_agent/robot/rendered.json) | VERIFIED |
+| C12 | [README](../contributions/12_diffusion_occupancy/README.md) | [README_GR](../contributions/12_diffusion_occupancy/README_GR.md) | [Original frames and bag](../contributions/12_diffusion_occupancy/robot/rendered.json) | VERIFIED |
+| C13 | [README](../contributions/13_latent_world_model/README.md) | [README_GR](../contributions/13_latent_world_model/README_GR.md) | [Original frames and bag](../contributions/13_latent_world_model/robot/rendered.json) | VERIFIED |
+| C14 | [README](../contributions/14_causal_risk_attribution/README.md) | [README_GR](../contributions/14_causal_risk_attribution/README_GR.md) | [Original frames and bag](../contributions/14_causal_risk_attribution/robot/rendered.json) | VERIFIED |
+| C15 | [README](../contributions/15_neuromorphic_sensing/README.md) | [README_GR](../contributions/15_neuromorphic_sensing/README_GR.md) | [Original frames and bag](../contributions/15_neuromorphic_sensing/robot/rendered.json) | VERIFIED |
+| C16 | [README](../contributions/16_federated_nav_learning/README.md) | [README_GR](../contributions/16_federated_nav_learning/README_GR.md) | [Original frames and bag](../contributions/16_federated_nav_learning/robot/rendered.json) | VERIFIED |
+| C17 | [README](../contributions/17_topological_semantic_maps/README.md) | [README_GR](../contributions/17_topological_semantic_maps/README_GR.md) | [Original frames and bag](../contributions/17_topological_semantic_maps/robot/rendered.json) | VERIFIED |
+| C18 | [README](../contributions/18_formal_safety_shields/README.md) | [README_GR](../contributions/18_formal_safety_shields/README_GR.md) | [Original frames and bag](../contributions/18_formal_safety_shields/robot/rendered.json) | VERIFIED |
+| C19 | [README](../contributions/19_llm_mission_planner/README.md) | [README_GR](../contributions/19_llm_mission_planner/README_GR.md) | [Original frames and bag](../contributions/19_llm_mission_planner/robot/rendered.json) | VERIFIED |
+| C20 | [README](../contributions/20_multimodal_failure_explainer/README.md) | [README_GR](../contributions/20_multimodal_failure_explainer/README_GR.md) | [Original frames and bag](../contributions/20_multimodal_failure_explainer/robot/rendered.json) | VERIFIED |
+| C21 | [README](../contributions/21_ppo_navigation_agent/README.md) | [README_GR](../contributions/21_ppo_navigation_agent/README_GR.md) | [Original frames and bag](../contributions/21_ppo_navigation_agent/robot/rendered.json) | FAILED |
+| C22 | [README](../contributions/22_curriculum_rl/README.md) | [README_GR](../contributions/22_curriculum_rl/README_GR.md) | [Original frames and bag](../contributions/22_curriculum_rl/robot/rendered.json) | FAILED |
+| C23 | [README](../contributions/23_gaussian_splatting_mapper/README.md) | [README_GR](../contributions/23_gaussian_splatting_mapper/README_GR.md) | [Original frames and bag](../contributions/23_gaussian_splatting_mapper/robot/rendered.json) | VERIFIED |
+| C24 | [README](../contributions/24_nerf_uncertainty/README.md) | [README_GR](../contributions/24_nerf_uncertainty/README_GR.md) | [Original frames and bag](../contributions/24_nerf_uncertainty/robot/rendered.json) | VERIFIED |
+| C25 | [README](../contributions/25_adversarial_attack_simulator/README.md) | [README_GR](../contributions/25_adversarial_attack_simulator/README_GR.md) | [Original frames and bag](../contributions/25_adversarial_attack_simulator/robot/rendered.json) | VERIFIED |
+| C26 | [README](../contributions/26_swarm_consensus/README.md) | [README_GR](../contributions/26_swarm_consensus/README_GR.md) | [Original frames and bag](../contributions/26_swarm_consensus/robot/rendered.json) | VERIFIED |
+
+[Shared SLAM recording](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49323193286/artifacts/16772723540) is a baseline-only trial; strict displacement gate failed. [Phase 2 results](PHASE2_RESULTS.md).

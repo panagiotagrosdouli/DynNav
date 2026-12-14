@@ -1,0 +1,1145 @@
+{
+  "contribution": "C06",
+  "date": "2026-12-10",
+  "evidence_class": "authentic_received_packet_cross_day_offline",
+  "source": {
+    "repository": "GiovanniPettorru/multimodal-RSSI-localization-dataset",
+    "ref": "561d4a80b710c77be59cc779a7fe53233394093e",
+    "doi": "10.1016/j.future.2026.108634"
+  },
+  "parameters": {
+    "cell_m": 1,
+    "min_fit_packets_per_cell": 5,
+    "rssi_filter_dbm": [
+      -150,
+      0
+    ],
+    "weak_signal_threshold_dbm": -75,
+    "validation": "leave one entire date out separately for each radio"
+  },
+  "limitations": [
+    "One site and MiR100; later dates can train predictors tested on earlier dates; retrospective generalization, not prospective deployment.",
+    "Positive RSSI excluded without reinterpretation. No transmission denominator, packet delivery probability, latency, throughput, power draw or battery measurements. Weak signal threshold is descriptive, not service guarantee.",
+    "Packets correlated within trajectories. No confidence intervals treating packets as independent. Spatial predictor uses observed position, not inferred robot localization.",
+    "Raw data license not established; no source rows redistributed. Original C06 navigation planner not executed. CLI and CI pending."
+  ],
+  "physical_robot_trials": 0,
+  "files": [
+    {
+      "day": "2024-06-26",
+      "radio": "BLE",
+      "path": "RSSI Dataset/June 26, 2024/26_06_BLE.csv",
+      "sha": "90b775200f2bcb1e2aaabd6f1d7431d023ed093b",
+      "raw_rows": 3345,
+      "valid_rows": 3345,
+      "rejected": {
+        "malformed": 0,
+        "rssi": 0,
+        "position": 0
+      }
+    },
+    {
+      "day": "2024-06-26",
+      "radio": "WiFi",
+      "path": "RSSI Dataset/June 26, 2024/26_06_WiFi.csv",
+      "sha": "dfc793faf37a23dc3a3024e4c8b36dedd1363af7",
+      "raw_rows": 4233,
+      "valid_rows": 3988,
+      "rejected": {
+        "malformed": 0,
+        "rssi": 245,
+        "position": 0
+      }
+    },
+    {
+      "day": "2024-06-28",
+      "radio": "BLE",
+      "path": "RSSI Dataset/June 28, 2024/28_06_BLE_1.csv",
+      "sha": "5968dc182dbb9b41dde38821027d33ad1b546af5",
+      "raw_rows": 2870,
+      "valid_rows": 2870,
+      "rejected": {
+        "malformed": 0,
+        "rssi": 0,
+        "position": 0
+      }
+    },
+    {
+      "day": "2024-06-28",
+      "radio": "BLE",
+      "path": "RSSI Dataset/June 28, 2024/28_06_BLE_2.csv",
+      "sha": "b7c3310a394b0630b622e40533404496b9dd3438",
+      "raw_rows": 8901,
+      "valid_rows": 8901,
+      "rejected": {
+        "malformed": 0,
+        "rssi": 0,
+        "position": 0
+      }
+    },
+    {
+      "day": "2024-06-28",
+      "radio": "WiFi",
+      "path": "RSSI Dataset/June 28, 2024/28_06_WiFi_1.csv",
+      "sha": "35f86d5a86672d0eb653307a17d878a173efc464",
+      "raw_rows": 2621,
+      "valid_rows": 2454,
+      "rejected": {
+        "malformed": 0,
+        "rssi": 167,
+        "position": 0
+      }
+    },
+    {
+      "day": "2024-06-28",
+      "radio": "WiFi",
+      "path": "RSSI Dataset/June 28, 2024/28_06_WiFi_2.csv",
+      "sha": "f429ebfa38ec2caad72147f18ddca3cee40175ae",
+      "raw_rows": 12316,
+      "valid_rows": 11543,
+      "rejected": {
+        "malformed": 0,
+        "rssi": 773,
+        "position": 0
+      }
+    },
+    {
+      "day": "2024-07-03",
+      "radio": "BLE",
+      "path": "RSSI Dataset/July 03, 2024/03_07_BLE.csv",
+      "sha": "dafe5800f94834423eb7d3775c0d4243c00912f7",
+      "raw_rows": 13941,
+      "valid_rows": 13941,
+      "rejected": {
+        "malformed": 0,
+        "rssi": 0,
+        "position": 0
+      }
+    },
+    {
+      "day": "2024-07-03",
+      "radio": "WiFi",
+      "path": "RSSI Dataset/July 03, 2024/03_07_WiFi.csv",
+      "sha": "5b0b42f7ff3d29eb3c25349414a6498923596521",
+      "raw_rows": 18681,
+      "valid_rows": 17609,
+      "rejected": {
+        "malformed": 0,
+        "rssi": 1072,
+        "position": 0
+      }
+    },
+    {
+      "day": "2024-07-05",
+      "radio": "BLE",
+      "path": "RSSI Dataset/July 05, 2024/05_07_BLE.csv",
+      "sha": "02b463a14e2f003829365a3d14abd536be18de91",
+      "raw_rows": 1850,
+      "valid_rows": 1850,
+      "rejected": {
+        "malformed": 0,
+        "rssi": 0,
+        "position": 0
+      }
+    },
+    {
+      "day": "2024-07-05",
+      "radio": "WiFi",
+      "path": "RSSI Dataset/July 05, 2024/05_07_WiFi.csv",
+      "sha": "9a9c60dfb52bbedf897ec2e9e878a9c51d211174",
+      "raw_rows": 2818,
+      "valid_rows": 2637,
+      "rejected": {
+        "malformed": 0,
+        "rssi": 181,
+        "position": 0
+      }
+    }
+  ],
+  "folds": [
+    {
+      "radio": "BLE",
+      "test_day": "2024-06-26",
+      "train_days": [
+        "2024-06-28",
+        "2024-07-03",
+        "2024-07-05"
+      ],
+      "fit_packets": 27562,
+      "test_packets": 3345,
+      "cell_supported_packets": 3255,
+      "unseen_anchor_packets": 0,
+      "models": {
+        "anchor": {
+          "mae_db": 5.9784753363228695,
+          "rmse_db": 7.74210625524886,
+          "weak_signal_confusion": {
+            "tp": 0,
+            "tn": 3198,
+            "fp": 0,
+            "fn": 147
+          },
+          "weak_signal_recall": 0
+        },
+        "spatial": {
+          "mae_db": 4.6952167414050825,
+          "rmse_db": 6.315041242097089,
+          "weak_signal_confusion": {
+            "tp": 0,
+            "tn": 3198,
+            "fp": 0,
+            "fn": 147
+          },
+          "weak_signal_recall": 0
+        }
+      },
+      "trajectories": [
+        {
+          "name": "Traj_A",
+          "n": 1160,
+          "models": {
+            "anchor": {
+              "mae_db": 5.817241379310345,
+              "rmse_db": 7.479396988417236,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 1114,
+                "fp": 0,
+                "fn": 46
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 4.638362068965518,
+              "rmse_db": 6.198077427162672,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 1114,
+                "fp": 0,
+                "fn": 46
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        },
+        {
+          "name": "Traj_B",
+          "n": 870,
+          "models": {
+            "anchor": {
+              "mae_db": 6.336781609195402,
+              "rmse_db": 8.158135351524459,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 828,
+                "fp": 0,
+                "fn": 42
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 4.652873563218391,
+              "rmse_db": 6.376591529981349,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 828,
+                "fp": 0,
+                "fn": 42
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        },
+        {
+          "name": "Traj_C",
+          "n": 1315,
+          "models": {
+            "anchor": {
+              "mae_db": 5.883650190114069,
+              "rmse_db": 7.687083631186258,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 1256,
+                "fp": 0,
+                "fn": 59
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 4.773384030418251,
+              "rmse_db": 6.376048336974655,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 1256,
+                "fp": 0,
+                "fn": 59
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "radio": "BLE",
+      "test_day": "2024-06-28",
+      "train_days": [
+        "2024-06-26",
+        "2024-07-03",
+        "2024-07-05"
+      ],
+      "fit_packets": 19136,
+      "test_packets": 11771,
+      "cell_supported_packets": 11408,
+      "unseen_anchor_packets": 0,
+      "models": {
+        "anchor": {
+          "mae_db": 5.402854472857022,
+          "rmse_db": 7.056954844177131,
+          "weak_signal_confusion": {
+            "tp": 0,
+            "tn": 11479,
+            "fp": 0,
+            "fn": 292
+          },
+          "weak_signal_recall": 0
+        },
+        "spatial": {
+          "mae_db": 4.182992099226913,
+          "rmse_db": 5.575872054055552,
+          "weak_signal_confusion": {
+            "tp": 0,
+            "tn": 11479,
+            "fp": 0,
+            "fn": 292
+          },
+          "weak_signal_recall": 0
+        }
+      },
+      "trajectories": [
+        {
+          "name": "Traj_A",
+          "n": 3462,
+          "models": {
+            "anchor": {
+              "mae_db": 5.983535528596187,
+              "rmse_db": 7.91442167688149,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 3250,
+                "fp": 0,
+                "fn": 212
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 4.837954939341421,
+              "rmse_db": 6.6542923863840935,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 3250,
+                "fp": 0,
+                "fn": 212
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        },
+        {
+          "name": "Traj_B",
+          "n": 3996,
+          "models": {
+            "anchor": {
+              "mae_db": 5.4191691691691695,
+              "rmse_db": 6.925367189594406,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 3949,
+                "fp": 0,
+                "fn": 47
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 4.063563563563563,
+              "rmse_db": 5.244199331320905,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 3949,
+                "fp": 0,
+                "fn": 47
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        },
+        {
+          "name": "Traj_C",
+          "n": 4313,
+          "models": {
+            "anchor": {
+              "mae_db": 4.921632274518896,
+              "rmse_db": 6.418784021479328,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 4280,
+                "fp": 0,
+                "fn": 33
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 3.7679109668444237,
+              "rmse_db": 4.881436846848999,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 4280,
+                "fp": 0,
+                "fn": 33
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "radio": "BLE",
+      "test_day": "2024-07-03",
+      "train_days": [
+        "2024-06-26",
+        "2024-06-28",
+        "2024-07-05"
+      ],
+      "fit_packets": 16966,
+      "test_packets": 13941,
+      "cell_supported_packets": 13359,
+      "unseen_anchor_packets": 0,
+      "models": {
+        "anchor": {
+          "mae_db": 5.878272720751739,
+          "rmse_db": 7.566689370873604,
+          "weak_signal_confusion": {
+            "tp": 0,
+            "tn": 13367,
+            "fp": 0,
+            "fn": 574
+          },
+          "weak_signal_recall": 0
+        },
+        "spatial": {
+          "mae_db": 4.63234344738541,
+          "rmse_db": 6.2142153964381555,
+          "weak_signal_confusion": {
+            "tp": 0,
+            "tn": 13367,
+            "fp": 0,
+            "fn": 574
+          },
+          "weak_signal_recall": 0
+        }
+      },
+      "trajectories": [
+        {
+          "name": "Traj_A",
+          "n": 4232,
+          "models": {
+            "anchor": {
+              "mae_db": 6.41351606805293,
+              "rmse_db": 8.277214950367881,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 3896,
+                "fp": 0,
+                "fn": 336
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 5.2742202268431,
+              "rmse_db": 7.138478860008105,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 3896,
+                "fp": 0,
+                "fn": 336
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        },
+        {
+          "name": "Traj_B",
+          "n": 4587,
+          "models": {
+            "anchor": {
+              "mae_db": 5.978853281011554,
+              "rmse_db": 7.666486571471701,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 4414,
+                "fp": 0,
+                "fn": 173
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 4.633856551122738,
+              "rmse_db": 6.244094659469535,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 4414,
+                "fp": 0,
+                "fn": 173
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        },
+        {
+          "name": "Traj_C",
+          "n": 5122,
+          "models": {
+            "anchor": {
+              "mae_db": 5.345958609918001,
+              "rmse_db": 6.825830078978173,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 5057,
+                "fp": 0,
+                "fn": 65
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 4.100644279578289,
+              "rmse_db": 5.299636590283033,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 5057,
+                "fp": 0,
+                "fn": 65
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "radio": "BLE",
+      "test_day": "2024-07-05",
+      "train_days": [
+        "2024-06-26",
+        "2024-06-28",
+        "2024-07-03"
+      ],
+      "fit_packets": 29057,
+      "test_packets": 1850,
+      "cell_supported_packets": 1825,
+      "unseen_anchor_packets": 0,
+      "models": {
+        "anchor": {
+          "mae_db": 4.946486486486487,
+          "rmse_db": 6.525500912739355,
+          "weak_signal_confusion": {
+            "tp": 0,
+            "tn": 1831,
+            "fp": 0,
+            "fn": 19
+          },
+          "weak_signal_recall": 0
+        },
+        "spatial": {
+          "mae_db": 3.792162162162162,
+          "rmse_db": 4.893362851863737,
+          "weak_signal_confusion": {
+            "tp": 0,
+            "tn": 1831,
+            "fp": 0,
+            "fn": 19
+          },
+          "weak_signal_recall": 0
+        }
+      },
+      "trajectories": [
+        {
+          "name": "Traj_A",
+          "n": 723,
+          "models": {
+            "anchor": {
+              "mae_db": 4.885200553250346,
+              "rmse_db": 6.507576178412537,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 711,
+                "fp": 0,
+                "fn": 12
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 3.8706777316735823,
+              "rmse_db": 5.082276039060264,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 711,
+                "fp": 0,
+                "fn": 12
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        },
+        {
+          "name": "Traj_B",
+          "n": 560,
+          "models": {
+            "anchor": {
+              "mae_db": 5.060714285714286,
+              "rmse_db": 6.674043537680673,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 558,
+                "fp": 0,
+                "fn": 2
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 3.86875,
+              "rmse_db": 4.977224915265821,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 558,
+                "fp": 0,
+                "fn": 2
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        },
+        {
+          "name": "Traj_C",
+          "n": 567,
+          "models": {
+            "anchor": {
+              "mae_db": 4.911816578483245,
+              "rmse_db": 6.398715700062731,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 562,
+                "fp": 0,
+                "fn": 5
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 3.6164021164021163,
+              "rmse_db": 4.552408901643188,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 562,
+                "fp": 0,
+                "fn": 5
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "radio": "WiFi",
+      "test_day": "2024-06-26",
+      "train_days": [
+        "2024-06-28",
+        "2024-07-03",
+        "2024-07-05"
+      ],
+      "fit_packets": 34243,
+      "test_packets": 3988,
+      "cell_supported_packets": 3868,
+      "unseen_anchor_packets": 0,
+      "models": {
+        "anchor": {
+          "mae_db": 6.810180541624875,
+          "rmse_db": 8.926466007673948,
+          "weak_signal_confusion": {
+            "tp": 0,
+            "tn": 3971,
+            "fp": 0,
+            "fn": 17
+          },
+          "weak_signal_recall": 0
+        },
+        "spatial": {
+          "mae_db": 4.831745235707121,
+          "rmse_db": 6.991540955669531,
+          "weak_signal_confusion": {
+            "tp": 0,
+            "tn": 3971,
+            "fp": 0,
+            "fn": 17
+          },
+          "weak_signal_recall": 0
+        }
+      },
+      "trajectories": [
+        {
+          "name": "Traj_A",
+          "n": 1392,
+          "models": {
+            "anchor": {
+              "mae_db": 7.114942528735632,
+              "rmse_db": 9.405229042045352,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 1384,
+                "fp": 0,
+                "fn": 8
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 4.776580459770115,
+              "rmse_db": 7.234401571101374,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 1384,
+                "fp": 0,
+                "fn": 8
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        },
+        {
+          "name": "Traj_B",
+          "n": 1119,
+          "models": {
+            "anchor": {
+              "mae_db": 6.7319034852546915,
+              "rmse_db": 8.789210625179162,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 1115,
+                "fp": 0,
+                "fn": 4
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 4.741733690795353,
+              "rmse_db": 6.801901379549871,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 1115,
+                "fp": 0,
+                "fn": 4
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        },
+        {
+          "name": "Traj_C",
+          "n": 1477,
+          "models": {
+            "anchor": {
+              "mae_db": 6.5822613405551795,
+              "rmse_db": 8.55876970891635,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 1472,
+                "fp": 0,
+                "fn": 5
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 4.951929587000677,
+              "rmse_db": 6.899805223276992,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 1472,
+                "fp": 0,
+                "fn": 5
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "radio": "WiFi",
+      "test_day": "2024-06-28",
+      "train_days": [
+        "2024-06-26",
+        "2024-07-03",
+        "2024-07-05"
+      ],
+      "fit_packets": 24234,
+      "test_packets": 13997,
+      "cell_supported_packets": 13485,
+      "unseen_anchor_packets": 0,
+      "models": {
+        "anchor": {
+          "mae_db": 6.841466028434665,
+          "rmse_db": 8.994016570564387,
+          "weak_signal_confusion": {
+            "tp": 0,
+            "tn": 13928,
+            "fp": 0,
+            "fn": 69
+          },
+          "weak_signal_recall": 0
+        },
+        "spatial": {
+          "mae_db": 4.883582196184896,
+          "rmse_db": 7.1359828472807445,
+          "weak_signal_confusion": {
+            "tp": 0,
+            "tn": 13928,
+            "fp": 0,
+            "fn": 69
+          },
+          "weak_signal_recall": 0
+        }
+      },
+      "trajectories": [
+        {
+          "name": "Traj_A",
+          "n": 4449,
+          "models": {
+            "anchor": {
+              "mae_db": 7.109912339851652,
+              "rmse_db": 9.255762482496475,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 4426,
+                "fp": 0,
+                "fn": 23
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 4.770285457406159,
+              "rmse_db": 7.0176542620646805,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 4426,
+                "fp": 0,
+                "fn": 23
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        },
+        {
+          "name": "Traj_B",
+          "n": 4504,
+          "models": {
+            "anchor": {
+              "mae_db": 6.913854351687389,
+              "rmse_db": 8.95263339806859,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 4486,
+                "fp": 0,
+                "fn": 18
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 4.9718028419182945,
+              "rmse_db": 7.140868792016539,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 4486,
+                "fp": 0,
+                "fn": 18
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        },
+        {
+          "name": "Traj_C",
+          "n": 5044,
+          "models": {
+            "anchor": {
+              "mae_db": 6.5400475812846945,
+              "rmse_db": 8.794440786036139,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 5016,
+                "fp": 0,
+                "fn": 28
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 4.904738302934179,
+              "rmse_db": 7.2344441936775885,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 5016,
+                "fp": 0,
+                "fn": 28
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "radio": "WiFi",
+      "test_day": "2024-07-03",
+      "train_days": [
+        "2024-06-26",
+        "2024-06-28",
+        "2024-07-05"
+      ],
+      "fit_packets": 20622,
+      "test_packets": 17609,
+      "cell_supported_packets": 16746,
+      "unseen_anchor_packets": 0,
+      "models": {
+        "anchor": {
+          "mae_db": 6.345618717701176,
+          "rmse_db": 8.347627772699301,
+          "weak_signal_confusion": {
+            "tp": 0,
+            "tn": 17542,
+            "fp": 0,
+            "fn": 67
+          },
+          "weak_signal_recall": 0
+        },
+        "spatial": {
+          "mae_db": 4.664887273553297,
+          "rmse_db": 6.683837938680911,
+          "weak_signal_confusion": {
+            "tp": 0,
+            "tn": 17542,
+            "fp": 0,
+            "fn": 67
+          },
+          "weak_signal_recall": 0
+        }
+      },
+      "trajectories": [
+        {
+          "name": "Traj_A",
+          "n": 5844,
+          "models": {
+            "anchor": {
+              "mae_db": 6.463039014373717,
+              "rmse_db": 8.463069509153835,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 5821,
+                "fp": 0,
+                "fn": 23
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 4.461755646817249,
+              "rmse_db": 6.421114132900491,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 5821,
+                "fp": 0,
+                "fn": 23
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        },
+        {
+          "name": "Traj_B",
+          "n": 5606,
+          "models": {
+            "anchor": {
+              "mae_db": 6.238672850517303,
+              "rmse_db": 8.191517762518544,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 5584,
+                "fp": 0,
+                "fn": 22
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 4.830003567606136,
+              "rmse_db": 6.88833518439383,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 5584,
+                "fp": 0,
+                "fn": 22
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        },
+        {
+          "name": "Traj_C",
+          "n": 6159,
+          "models": {
+            "anchor": {
+              "mae_db": 6.331547329111869,
+              "rmse_db": 8.378042106826458,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 6137,
+                "fp": 0,
+                "fn": 22
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 4.707338853710018,
+              "rmse_db": 6.739014200042521,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 6137,
+                "fp": 0,
+                "fn": 22
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "radio": "WiFi",
+      "test_day": "2024-07-05",
+      "train_days": [
+        "2024-06-26",
+        "2024-06-28",
+        "2024-07-03"
+      ],
+      "fit_packets": 35594,
+      "test_packets": 2637,
+      "cell_supported_packets": 2599,
+      "unseen_anchor_packets": 0,
+      "models": {
+        "anchor": {
+          "mae_db": 6.482745544178991,
+          "rmse_db": 8.568203250373104,
+          "weak_signal_confusion": {
+            "tp": 0,
+            "tn": 2625,
+            "fp": 0,
+            "fn": 12
+          },
+          "weak_signal_recall": 0
+        },
+        "spatial": {
+          "mae_db": 4.497155858930603,
+          "rmse_db": 6.558450476928514,
+          "weak_signal_confusion": {
+            "tp": 0,
+            "tn": 2625,
+            "fp": 0,
+            "fn": 12
+          },
+          "weak_signal_recall": 0
+        }
+      },
+      "trajectories": [
+        {
+          "name": "Traj_A",
+          "n": 1160,
+          "models": {
+            "anchor": {
+              "mae_db": 6.24396551724138,
+              "rmse_db": 8.426917053969545,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 1154,
+                "fp": 0,
+                "fn": 6
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 4.376293103448276,
+              "rmse_db": 6.647513795034382,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 1154,
+                "fp": 0,
+                "fn": 6
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        },
+        {
+          "name": "Traj_B",
+          "n": 718,
+          "models": {
+            "anchor": {
+              "mae_db": 6.984679665738161,
+              "rmse_db": 9.314453978886315,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 713,
+                "fp": 0,
+                "fn": 5
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 4.841922005571031,
+              "rmse_db": 7.030103396141886,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 713,
+                "fp": 0,
+                "fn": 5
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        },
+        {
+          "name": "Traj_C",
+          "n": 759,
+          "models": {
+            "anchor": {
+              "mae_db": 6.372859025032938,
+              "rmse_db": 8.028687037540575,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 758,
+                "fp": 0,
+                "fn": 1
+              },
+              "weak_signal_recall": 0
+            },
+            "spatial": {
+              "mae_db": 4.355731225296442,
+              "rmse_db": 5.928982431629546,
+              "weak_signal_confusion": {
+                "tp": 0,
+                "tn": 758,
+                "fp": 0,
+                "fn": 1
+              },
+              "weak_signal_recall": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

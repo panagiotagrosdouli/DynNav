@@ -1,0 +1,76 @@
+{
+  "run": 49300308130,
+  "revision": "f2bd868e22609e954b80ee30cb47f7026350839a",
+  "artifact": 16759187229,
+  "digest": "sha256:b17f7cca57ae97870f29d1eca83b463cecdd27d210366bf930a83def3a448f09",
+  "frames": [
+    {
+      "path": "C19_scene_0.png",
+      "sim_time_s": 0.008,
+      "sha256": "db0b8edba43fcd95c5b0e3a5ed90eeb2d3e5e30244fb7663c01f96117153d8b9",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C19_scene_1.png",
+      "sim_time_s": 1.2,
+      "sha256": "96c29097d28adfaf793233a45f4c9110f4d9061a489ada3f354f761e36cb1c64",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C19_scene_2.png",
+      "sim_time_s": 2.2,
+      "sha256": "ed2b44cf28a8d2bd77b1a87a93bef0c67ce2903fab3f5d2fe50c90712c751afa",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C19_scene_3.png",
+      "sim_time_s": 3.2,
+      "sha256": "361687e3116541b97fca474a88e74066da531839c1461e17649491a5f674525b",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C19_scene_final.png",
+      "sim_time_s": 5.6,
+      "sha256": "aad93409d7048c9880652ca2ea727389d865c22f3063dbe879df69cabf0a81ec",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    }
+  ],
+  "commissioning": {
+    "id": "C19",
+    "name": "Hermes",
+    "valid": true,
+    "world_pose_samples": 101,
+    "wheel_odometry_samples": 101,
+    "imu_samples": 106,
+    "sensor_counts": {
+      "rgb": 16
+    },
+    "displacement_m": 0.43224292639160056,
+    "yaw_change_rad": 0.664248225392035,
+    "c05_states": [],
+    "c05_synthetic_risk_stop_max_speed_m_s": null,
+    "contribution_algorithm_wired": false,
+    "physical_robot_trials": 0
+  },
+  "bag_messages": 4015,
+  "mcap_sha256": "aa727cebcdec95e933a36360e178fba935308d81517a574056c09601178f3b36",
+  "topics": {
+    "/model/c19/imu": 135,
+    "/model/c19/rgb": 21,
+    "/model/c19/scene_camera": 34,
+    "/model/c19/ground_truth": 129,
+    "/model/c19/odometry": 129,
+    "/model/c19/cmd_vel": 55
+  },
+  "duration_ns": 9381082711
+}

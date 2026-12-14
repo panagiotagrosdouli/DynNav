@@ -637,7 +637,7 @@
       "evidence_level": "synthetic",
       "limitation": "Hash-based label embeddings are deterministic stubs, not open-vocabulary perception evidence."
     },
-    "existing_results": null
+    "existing_results": "contributions/17_topological_semantic_maps/results"
   },
   {
     "id": "C18",
@@ -682,7 +682,7 @@
     "readme": "contributions/19_llm_mission_planner/README.md",
     "source": null,
     "renderer": "src/dynnav_dashboard/contributions/c19_llm_planner.py",
-    "tests": "tests/test_contribution_experiment_suite.py",
+    "tests": "contributions/19_llm_mission_planner/tests",
     "experiment": {
       "contribution_id": "C19",
       "experiment_id": "c19_mission_plan_quality",
@@ -751,7 +751,7 @@
     "readme": "contributions/21_ppo_navigation_agent/README.md",
     "source": null,
     "renderer": "src/dynnav_dashboard/contributions/c21_ppo.py",
-    "tests": "tests/test_contribution_experiment_suite.py",
+    "tests": "contributions/21_ppo_navigation_agent/tests",
     "experiment": {
       "contribution_id": "C21",
       "experiment_id": "c21_policy_safety",
@@ -789,7 +789,7 @@
     "readme": "contributions/22_curriculum_rl/README.md",
     "source": null,
     "renderer": "src/dynnav_dashboard/contributions/c22_curriculum_rl.py",
-    "tests": "tests/test_contribution_experiment_suite.py",
+    "tests": "contributions/22_curriculum_rl/tests",
     "experiment": {
       "contribution_id": "C22",
       "experiment_id": "c22_curriculum_strategies",

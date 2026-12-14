@@ -30,3 +30,9 @@ def test_proxy_is_finite_and_normalized():
     for distance in np.linspace(.1,10,100):
         risk,p10=mod.proximity_proxy([distance]*8,.1,30.)
         assert 0<=risk<=1
+
+@pytest.mark.parametrize("bounds", [
+    (float("nan"), 30.), (0.1, float("inf")), (-1., 30.), (3., 1.), (1., 1.),
+])
+def test_invalid_range_metadata_fails_closed(bounds):
+    assert mod.proximity_proxy([5.] * 20, *bounds) == (1.0, None)

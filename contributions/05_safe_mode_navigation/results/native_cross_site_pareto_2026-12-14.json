@@ -1,0 +1,256 @@
+{
+  "date": "2026-12-14",
+  "scope": "Actual native Python controller on threshold-equivalent categories derived from pinned real recordings; not ROS2, no watchdog in replay, no timing metrics in this execution, no physical safety.",
+  "provenance": {
+    "controller_blob": "ffdd4f3ddda4175b9a4ce4cea0cf5b25f412d3dc",
+    "watchdog_blob": "99dce0bba5b54c77ed6ada869f24107fa44f8839",
+    "test_fsm_blob": "caaaddae02a0cf45bdf3317994c98c839d682e03",
+    "test_watchdog_blob": "3b1b6e00d363b60039ad0ad5f64d318b99221bc7",
+    "python": "3.13.5",
+    "pytest": "9.0.2",
+    "pytest_passed": 30,
+    "source_verification": "Four full ASCII raw files fetched and independently checked against pinned Git blob SHA-1; connected JS preprocessing only; RLE categories transferred to local Python, category counts verified. Actual controller file and both test files copied byte-identically as verified by Git hash-object.",
+    "category_representatives": {
+      "a": 0.2,
+      "b": 0.6,
+      "c": 0.67,
+      "d": 0.8,
+      "e": 0.92,
+      "f": 1
+    },
+    "limitations": [
+      "External-site mirrors previously used in other contributions, not blind independent data acquisition; FOV assumed 180 deg, raw sensor metadata and original archives not reconciled.",
+      "No timing metrics computed during native execution; Orebro logger stamps not strictly increasing.",
+      "Minimum-range proxy plus coverage gate differs from existing ROS2 q10 scan mode.",
+      "Raw Python reader supplied separately, not executed on raw files locally due DNS/network restrictions."
+    ]
+  },
+  "sites": {
+    "fr079": {
+      "source_blob": "623a2c6ded99c1fb4c0b1ef7697547bec08cf32d",
+      "timestamp_strictly_increasing": true,
+      "coverage_faults": 0,
+      "policies": {
+        "baseline": {
+          "partitions": {
+            "train": {
+              "n": 2960,
+              "NORMAL": 207,
+              "SAFE_MODE": 344,
+              "EMERGENCY_STOP": 2409,
+              "transitions": 21,
+              "stop_entries": 8,
+              "noncritical_stops": 1598,
+              "critical_missed": 0
+            },
+            "holdout": {
+              "n": 1974,
+              "NORMAL": 102,
+              "SAFE_MODE": 191,
+              "EMERGENCY_STOP": 1681,
+              "transitions": 12,
+              "stop_entries": 4,
+              "noncritical_stops": 973,
+              "critical_missed": 0
+            }
+          }
+        },
+        "availability": {
+          "partitions": {
+            "train": {
+              "n": 2960,
+              "NORMAL": 328,
+              "SAFE_MODE": 1698,
+              "EMERGENCY_STOP": 934,
+              "transitions": 123,
+              "stop_entries": 54,
+              "noncritical_stops": 123,
+              "critical_missed": 0
+            },
+            "holdout": {
+              "n": 1974,
+              "NORMAL": 125,
+              "SAFE_MODE": 1027,
+              "EMERGENCY_STOP": 822,
+              "transitions": 110,
+              "stop_entries": 51,
+              "noncritical_stops": 114,
+              "critical_missed": 0
+            }
+          }
+        },
+        "pareto": {
+          "partitions": {
+            "train": {
+              "n": 2960,
+              "NORMAL": 311,
+              "SAFE_MODE": 884,
+              "EMERGENCY_STOP": 1765,
+              "transitions": 47,
+              "stop_entries": 18,
+              "noncritical_stops": 954,
+              "critical_missed": 0
+            },
+            "holdout": {
+              "n": 1974,
+              "NORMAL": 79,
+              "SAFE_MODE": 444,
+              "EMERGENCY_STOP": 1451,
+              "transitions": 24,
+              "stop_entries": 10,
+              "noncritical_stops": 743,
+              "critical_missed": 0
+            }
+          }
+        }
+      }
+    },
+    "intel": {
+      "source_blob": "3017aff0d227860e611cff1370e3d43d3d2488be",
+      "timestamp_strictly_increasing": true,
+      "coverage_faults": 0,
+      "policies": {
+        "baseline": {
+          "partitions": {
+            "all": {
+              "n": 910,
+              "NORMAL": 34,
+              "SAFE_MODE": 119,
+              "EMERGENCY_STOP": 757,
+              "transitions": 25,
+              "stop_entries": 9,
+              "noncritical_stops": 585,
+              "critical_missed": 0
+            }
+          }
+        },
+        "availability": {
+          "partitions": {
+            "all": {
+              "n": 910,
+              "NORMAL": 64,
+              "SAFE_MODE": 592,
+              "EMERGENCY_STOP": 254,
+              "transitions": 112,
+              "stop_entries": 49,
+              "noncritical_stops": 82,
+              "critical_missed": 0
+            }
+          }
+        },
+        "pareto": {
+          "partitions": {
+            "all": {
+              "n": 910,
+              "NORMAL": 44,
+              "SAFE_MODE": 158,
+              "EMERGENCY_STOP": 708,
+              "transitions": 33,
+              "stop_entries": 13,
+              "noncritical_stops": 536,
+              "critical_missed": 0
+            }
+          }
+        }
+      }
+    },
+    "mit": {
+      "source_blob": "70e4652a40b1f28e9f2f221b98655bdeafefc587",
+      "timestamp_strictly_increasing": true,
+      "coverage_faults": 0,
+      "policies": {
+        "baseline": {
+          "partitions": {
+            "all": {
+              "n": 406,
+              "NORMAL": 5,
+              "SAFE_MODE": 10,
+              "EMERGENCY_STOP": 391,
+              "transitions": 4,
+              "stop_entries": 2,
+              "noncritical_stops": 303,
+              "critical_missed": 0
+            }
+          }
+        },
+        "availability": {
+          "partitions": {
+            "all": {
+              "n": 406,
+              "NORMAL": 8,
+              "SAFE_MODE": 243,
+              "EMERGENCY_STOP": 155,
+              "transitions": 70,
+              "stop_entries": 34,
+              "noncritical_stops": 67,
+              "critical_missed": 0
+            }
+          }
+        },
+        "pareto": {
+          "partitions": {
+            "all": {
+              "n": 406,
+              "NORMAL": 5,
+              "SAFE_MODE": 20,
+              "EMERGENCY_STOP": 381,
+              "transitions": 4,
+              "stop_entries": 2,
+              "noncritical_stops": 293,
+              "critical_missed": 0
+            }
+          }
+        }
+      }
+    },
+    "orebro": {
+      "source_blob": "377161a5cec7cdb59786646d859eb4b49c02c2fa",
+      "timestamp_strictly_increasing": false,
+      "coverage_faults": 0,
+      "policies": {
+        "baseline": {
+          "partitions": {
+            "all": {
+              "n": 237,
+              "NORMAL": 63,
+              "SAFE_MODE": 26,
+              "EMERGENCY_STOP": 148,
+              "transitions": 12,
+              "stop_entries": 4,
+              "noncritical_stops": 134,
+              "critical_missed": 0
+            }
+          }
+        },
+        "availability": {
+          "partitions": {
+            "all": {
+              "n": 237,
+              "NORMAL": 83,
+              "SAFE_MODE": 130,
+              "EMERGENCY_STOP": 24,
+              "transitions": 24,
+              "stop_entries": 9,
+              "noncritical_stops": 10,
+              "critical_missed": 0
+            }
+          }
+        },
+        "pareto": {
+          "partitions": {
+            "all": {
+              "n": 237,
+              "NORMAL": 58,
+              "SAFE_MODE": 55,
+              "EMERGENCY_STOP": 124,
+              "transitions": 16,
+              "stop_entries": 6,
+              "noncritical_stops": 110,
+              "critical_missed": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "status": "executed_exhaustive_synthetic_3x3_controls",
+  "masks": 512,
+  "reachable_ordered_pairs": 9096,
+  "identity_pairs": 2304,
+  "unreachable_ordered_pairs_detected_by_BFS": 2424,
+  "query_heuristic_combinations": 18192,
+  "search_executions": 72768,
+  "scope": "All 512 masks, all ordered free endpoints, reachable including start=goal, Manhattan and one component landmark. Unreachable pairs classified by BFS and not passed to reachable-only search. Fixed deterministic synthetic score; not real-data evaluation. Cost, path, exact expansion floor and eager/lazy count agreement checked."
+}

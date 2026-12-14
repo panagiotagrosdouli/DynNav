@@ -5,6 +5,7 @@ const evidence = [
   ["C01–C26 smoke suite", "All tracks have registered controlled smoke experiments; this is not a live pass badge.", "registered", "https://github.com/panagiotagrosdouli/DynNav/blob/main/configs/contributions/experiments.yaml"],
   ["Python CI", "Open GitHub Actions for current run results; this static site does not cache a status.", "linked", "https://github.com/panagiotagrosdouli/DynNav/actions/workflows/ci.yml"],
   ["ROS map lab", "The Streamlit app supports ROS YAML + PGM/PNG intake and a static A* baseline.", "available", "https://github.com/panagiotagrosdouli/DynNav/blob/main/app/pages/05_Belief_Mapping_Lab.py"],
+  ["C01 real-map offline pilot", "LILocBench official occupancy map, five paired A* planner tasks; no learned efficiency gain observed in the original pilot.", "available", "https://github.com/panagiotagrosdouli/DynNav/blob/main/contributions/01_learned_astar/REAL_DATA_PROTOCOL.md"],
   ["LILocBench", "A recorded trajectory has been analyzed; paired DynNav benchmark trials remain open.", "pending", "https://github.com/panagiotagrosdouli/DynNav/blob/main/docs/LILOCBENCH_DYNAMICS_0_ANALYSIS.md"],
   ["Gazebo / physical robot", "Simulation and hardware evidence require their own verified runs and artifacts.", "pending", "https://github.com/panagiotagrosdouli/DynNav/blob/main/docs/GAZEBO_BENCHMARK_PROTOCOL.md"],
 ] as const;
@@ -16,6 +17,8 @@ const pipeline = [
   ["04", "Audit", "Metrics, CSV/JSON artifacts, provenance and SHA-256 digests"],
 ] as const;
 
+// Set NEXT_PUBLIC_DYNNAV_STREAMLIT_URL only after the hosted Streamlit app passes its health check.
+const streamlitHref = process.env.NEXT_PUBLIC_DYNNAV_STREAMLIT_URL || "";
 const researcherHref = `${process.env.DYNNAV_SITE_BASE_PATH ?? ""}/researcher`;
 const mappingLabHref = "https://github.com/panagiotagrosdouli/DynNav/blob/main/app/pages/05_Belief_Mapping_Lab.py";
 
@@ -33,7 +36,7 @@ export default function Home() {
           <a href="#contributions">Contributions</a>
           <a href="#evidence">Evidence</a>
         </div>
-        <a className="nav-cta" href={researcherHref}>Open Researcher</a>
+        <a className="nav-cta" href={streamlitHref || researcherHref}>{streamlitHref ? "Open Streamlit Lab" : "Open Researcher"}</a>
       </nav>
 
       <section className="hero" id="top">
@@ -46,7 +49,7 @@ export default function Home() {
             invalidates the route ahead.
           </p>
           <div className="hero-actions">
-            <a className="button button-primary" href="#contributions">Explore 26 contributions</a>
+            <a className="button button-primary" href={streamlitHref || "#contributions"}>{streamlitHref ? "Launch Interactive Streamlit Lab" : "Explore 26 contributions"}</a>
             <a className="button button-secondary" href="https://github.com/panagiotagrosdouli/DynNav">Inspect the source</a>
           </div>
           <div className="hero-meta" aria-label="Project scope">

@@ -1,0 +1,140 @@
+{
+  "run": 49297647196,
+  "job": 151681219052,
+  "source_revision": "bdd060eb4c0d6eec2893ded038bbcde013966152",
+  "artifacts": [
+    {
+      "id": 16755743645,
+      "name": "real-navbot-C08-C25-offline-evidence",
+      "digest": "sha256:a46950996bb6b71ecf0c872ad81b3183617b0a9d2557ddae90409118b5e3c1c1",
+      "size": 1024,
+      "expired": false
+    }
+  ],
+  "scope": "Verified report summary from successful job; only published flow statistics",
+  "report": {
+    "source": {
+      "doi": "10.5281/zenodo.18210878",
+      "source_file": "NavBot25.csv",
+      "publisher_checksum": "md5:a50f4711395dcf2d69556a0bf8e7e88c",
+      "archive_sha256": "f0f694939068f21a3d1e3c0320d8ecc658e66dc8f169f4a1d6ec90fa88d4de2f",
+      "archive_bytes": 100616844,
+      "license": {
+        "id": "cc-by-4.0"
+      }
+    },
+    "total_rows": 192213,
+    "valid_rows": 192213,
+    "label_counts": {
+      "DoS Attack": 29888,
+      "Normal": 63017,
+      "Port Scanning Attack": 29895,
+      "Pubflood": 4715,
+      "Reverse Shell": 29525,
+      "SSH Bruteforce": 6134,
+      "Subflood": 3125,
+      "UnauthSub Attack": 25914
+    },
+    "normal_fit": 31508,
+    "normal_calibration": 15754,
+    "normal_heldout": 15755,
+    "models": {
+      "duration": {
+        "threshold": 133.44078597795246,
+        "tp": 63038,
+        "fp": 1608,
+        "fn": 66158,
+        "tn": 14147,
+        "recall": 0.4879253227654107,
+        "fpr": 0.10206283719454141,
+        "precision": 0.9751260712186369,
+        "per_label": {
+          "DoS Attack": {
+            "rows": 29888,
+            "alarm_rate": 0.06815444325481798
+          },
+          "Normal": {
+            "rows": 15755,
+            "alarm_rate": 0.10206283719454141
+          },
+          "Port Scanning Attack": {
+            "rows": 29895,
+            "alarm_rate": 0.9999330991804649
+          },
+          "Pubflood": {
+            "rows": 4715,
+            "alarm_rate": 0.00021208907741251324
+          },
+          "Reverse Shell": {
+            "rows": 29525,
+            "alarm_rate": 0.9998306519898391
+          },
+          "SSH Bruteforce": {
+            "rows": 6134,
+            "alarm_rate": 0.19155526573198564
+          },
+          "Subflood": {
+            "rows": 3125,
+            "alarm_rate": 0.00032
+          },
+          "UnauthSub Attack": {
+            "rows": 25914,
+            "alarm_rate": 0.01586015281315119
+          }
+        }
+      },
+      "robust_multivariate": {
+        "threshold": 133.44078597795246,
+        "tp": 63038,
+        "fp": 1608,
+        "fn": 66158,
+        "tn": 14147,
+        "recall": 0.4879253227654107,
+        "fpr": 0.10206283719454141,
+        "precision": 0.9751260712186369,
+        "per_label": {
+          "DoS Attack": {
+            "rows": 29888,
+            "alarm_rate": 0.06815444325481798
+          },
+          "Normal": {
+            "rows": 15755,
+            "alarm_rate": 0.10206283719454141
+          },
+          "Port Scanning Attack": {
+            "rows": 29895,
+            "alarm_rate": 0.9999330991804649
+          },
+          "Pubflood": {
+            "rows": 4715,
+            "alarm_rate": 0.00021208907741251324
+          },
+          "Reverse Shell": {
+            "rows": 29525,
+            "alarm_rate": 0.9998306519898391
+          },
+          "SSH Bruteforce": {
+            "rows": 6134,
+            "alarm_rate": 0.19155526573198564
+          },
+          "Subflood": {
+            "rows": 3125,
+            "alarm_rate": 0.00032
+          },
+          "UnauthSub Attack": {
+            "rows": 25914,
+            "alarm_rate": 0.01586015281315119
+          }
+        }
+      }
+    },
+    "features": [
+      "Flow Duration",
+      "Tot Fwd Pkts",
+      "Tot Bwd Pkts",
+      "Fwd Pkt Len Mean",
+      "Bwd Pkt Len Mean"
+    ],
+    "scope": "defensive offline scenario-associated flow classification; no event-level truth, capture independence, physical mitigation or traffic generation"
+  }
+}

@@ -1,5 +1,72 @@
 # Contribution 12 — Diffusion Occupancy Maps and Probabilistic Risk Evaluation
 
+## Recorded Gazebo motion · C12
+
+![C12 Gazebo](robot/rendered.gif)
+
+### What was implemented and measured — Nimbus
+
+| Stage | Evidence |
+|---|---|
+| Method | Fit a conditional linear noise predictor per diffusion step on 136 adjacent scan pairs; use the learned occupancy proxy in bounded sensor feedback. |
+| Execution and result | 34 C12 test pairs: MSE 0.000982 vs 0.001034 persistence; motion error 0.04011 m. |
+| Limitations | Sparse hit maps and adjacent frames, not full dynamic obstacle avoidance. |
+
+**Files:** [execution code](../../scripts/rendered_fleet/perception.py) · [measured report](../../scripts/rendered_fleet/perception.json) · [run 49317507388](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/) · [tests](tests/).
+
+**Data and reproduction:** [c12_navwareset_conditional_diffusion_2026-12-10.json](../../evidence/c12_navwareset_conditional_diffusion_2026-12-10.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
+Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
+
+Measured scoped feedback gate: terminal error 0.04011 m ([artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388/artifacts/16768972577)). Scope: Learned diffusion-noise proxy; not validated occupancy forecasting.
+
+Five observed camera frames. Motion commissioning recorded depth × 17, scan × 28. The shared batch MCAP contains 4147 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757622792)
+
+## Nimbus — dedicated C12 research robot
+
+![Nimbus robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Predict future occupancy. Sensors: imu, lidar, depth. Dedicated Gazebo model and ROS 2 topics `/model/c12/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Nimbus trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.684 m, 101 world pose samples, 101 wheel odometry messages and 108 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753534888)
+
+
+
+## Latest authentic-data audit — 2026-12-10
+
+Fit a small linear conditional noise estimator per timestep using real measured/annotated person displacement residuals. 20 DDPM steps and 64 samples, chronological 60/40 split with no overlapping training targets/test history. Compare persistence, constant velocity and fitted Gaussian residual baseline on held-out participant-center occupancy at 1/2 s. Source identity check, full learned weights and metrics. Same scene as C10, not whole-map occupancy, no original C12 network or physical deployment. Single seed, exploratory settings, license/calibration and CLI/CI pending. [PR #319](https://github.com/panagiotagrosdouli/DynNav/pull/319)
+
+Remaining gate: Train actual diffusion model using recorded scans and independent later targets; retain checkpoints and calibration metrics.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Estimate or predict occupancy with learned probabilistic models.
+
+**Evidence status:** Real-map denoising workflow exists; it is not evidence of trained diffusion forecasting on independent real sequences.
+
+**Next scientific gate:** Train actual diffusion model using recorded scans and independent later targets; retain checkpoints and calibration metrics.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-12-purple)](.) [![Type](https://img.shields.io/badge/Type-Probabilistic%20Planning-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 
 > **Actual neural training completed:** [REAL_MAP_TRAINING_EVIDENCE.md](REAL_MAP_TRAINING_EVIDENCE.md) documents a source-hash-verified LILocBench real-office occupancy denoising study: PyTorch conditional score network actually trained on 558 static-map tiles and assessed on 372 geographically separated held-out tiles, alongside baseline comparisons and exact CI artifacts. This is static-map restoration using **synthetic observation noise**, NOT future obstacle prediction, calibrated crash risk or C12-controlled physical robot navigation.
@@ -238,3 +305,7 @@ This would connect C12 directly to C02 calibration and C03 risk-aware planning.
 Contribution 12 establishes the probabilistic future-occupancy layer of DynNav.
 
 The upgraded version makes this layer scientifically stronger by evaluating whether predicted risk maps are probabilistically meaningful, not only visually plausible.
+
+[C12 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c12)
+
+[Experimental results and limitations](../../docs/PHASE2_RESULTS.md)

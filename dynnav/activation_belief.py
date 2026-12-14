@@ -132,6 +132,7 @@ def expected_safe_return_probability(
     """
 
     hazard_model.validate(grid)
+    hazard_model.require_independent_hazards("activation-belief return evaluator")
     activation_belief.validate(len(hazard_model.closures))
     total = 0.0
     for active, state_probability in activation_belief.probability_by_active_set.items():

@@ -1,0 +1,78 @@
+{
+  "run": 49300308130,
+  "revision": "f2bd868e22609e954b80ee30cb47f7026350839a",
+  "artifact": 16759992743,
+  "digest": "sha256:32faa293c41da7bd64e30516691f42976a89071eafe18610e9c5a218b2b8cad6",
+  "frames": [
+    {
+      "path": "C24_scene_0.png",
+      "sim_time_s": 0.008,
+      "sha256": "190f27c210fecdea4f683137c31c535041cc31cb40ac36b1cbc9b40897827130",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C24_scene_1.png",
+      "sim_time_s": 1.2,
+      "sha256": "39758f590257f3475259865d14f48b7d99e5c817fba570bb8b42c9ee7d4159d4",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C24_scene_2.png",
+      "sim_time_s": 2.2,
+      "sha256": "46712adfe5e195d9940b9a0ca96fb1b27daa8e5869f3af5a5a759a74d35d7803",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C24_scene_3.png",
+      "sim_time_s": 3.2,
+      "sha256": "4cb87a138f1e58edaab58738be7eec3784c762d5c01e17e6d497c8f9c1c2e86d",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C24_scene_final.png",
+      "sim_time_s": 5.6,
+      "sha256": "1d6029c700279ec3bb2a3c5e16da6c35d1062b09b22a90cf5060b29ae80040a8",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    }
+  ],
+  "commissioning": {
+    "id": "C24",
+    "name": "Radiance",
+    "valid": true,
+    "world_pose_samples": 101,
+    "wheel_odometry_samples": 101,
+    "imu_samples": 110,
+    "sensor_counts": {
+      "rgb": 16,
+      "depth": 16
+    },
+    "displacement_m": 0.6757177945937556,
+    "yaw_change_rad": 0.6616199541319283,
+    "c05_states": [],
+    "c05_synthetic_risk_stop_max_speed_m_s": null,
+    "contribution_algorithm_wired": false,
+    "physical_robot_trials": 0
+  },
+  "bag_messages": 4000,
+  "mcap_sha256": "a0afe2543136f3ce5b31884249005a6dcf02917d9ee3fb675b1e092d968b7a64",
+  "topics": {
+    "/model/c24/imu": 136,
+    "/model/c24/rgb": 21,
+    "/model/c24/scene_camera": 34,
+    "/model/c24/depth": 21,
+    "/model/c24/odometry": 130,
+    "/model/c24/ground_truth": 130,
+    "/model/c24/cmd_vel": 55
+  },
+  "duration_ns": 10527235538
+}

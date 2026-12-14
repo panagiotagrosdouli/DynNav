@@ -1,5 +1,61 @@
 # Contribution 13 — Latent World Model and Imagined Rollout Audit
 
+## Recorded Gazebo motion · C13
+
+![C13 Gazebo](robot/rendered.gif)
+
+### What was implemented and measured — Orion
+
+| Stage | Evidence |
+|---|---|
+| Method | Train a deterministic eight-state tanh transition on observed command/motion streams from C01/C03/C04/C06 and use prediction feedback. |
+| Execution and result | C13 held-out speed MSE 0.000120 vs 0.000579 persistence; 87 nonzero commands modified in route run. |
+| Limitations | Shared short commissioning profile; not a stochastic RSSM or long-horizon validation. |
+
+**Files:** [execution code](../../scripts/research_missions/train_transition.py) · [measured report](../../scripts/research_missions/transition.json) · [run 49315459750](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49315459750) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/) · [tests](tests/).
+
+**Data and reproduction:** [c09_c13_mrclam_alignment_excerpt_2026-12-14.json](../../evidence/c09_c13_mrclam_alignment_excerpt_2026-12-14.json) · [c13_mrclam_cross_robot_rollout_2026-12-10.json](../../evidence/c13_mrclam_cross_robot_rollout_2026-12-10.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
+Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
+
+Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 3961 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759252324)
+
+## Orion — dedicated C13 research robot
+
+![Orion robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Predict action-conditioned motion. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c13/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Orion trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.469 m, 101 world pose samples, 101 wheel odometry messages and 108 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753534888)
+
+
+
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Predict future states conditioned on observed actions.
+
+**Evidence status:** Recorded Dingo dynamics workflow exists; independent sequence transfer and learned latent-model efficacy not established here.
+
+**Next scientific gate:** Train on recorded command-motion pairs and evaluate held-out sequences and rollout error by horizon.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-13-purple)](.) [![Type](https://img.shields.io/badge/Type-Model--Based%20RL-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 
 > **Actual model training from physically recorded robot data:** [REAL_DINGO_TRAINED_DYNAMICS_EVIDENCE.md](REAL_DINGO_TRAINED_DYNAMICS_EVIDENCE.md) reports the successful training and independent chronological testing of an action-conditioned PyTorch GRU on genuine Dingo `Odometry` and `cmd_vel`. The GRU improved heading prediction, but was worse than a persistence baseline for one-step translation. This is **offline learned dynamics**, not a fully trained DreamerV3/RSSM, not validated multi-step imagination, and not C13-controlled physical motion.
@@ -220,3 +276,7 @@ This would connect the world model directly to C04 and C05.
 Contribution 13 establishes the latent predictive-planning layer of DynNav.
 
 The upgraded version makes the module more research-ready by adding auditable rollout metrics for return, effort, recoverability, and irreversibility.
+
+[C13 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c13)
+
+[Experimental results and limitations](../../docs/PHASE2_RESULTS.md)

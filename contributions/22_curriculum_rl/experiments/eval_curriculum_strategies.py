@@ -1,8 +1,9 @@
-"""Curriculum-strategy benchmark for Contribution 22.
+"""Synthetic learning-curve proxy for Contribution 22.
 
-This benchmark compares fixed, adaptive, and reverse curriculum scheduling using
-stage progression, success trend, stability, held-out transfer, and a simple
-sample-efficiency proxy.
+This simulator compares adaptive and fixed scheduler semantics using
+hand-specified success probabilities. It is not PPO training, a learned policy,
+or experimental evidence of curriculum benefit. Reverse curriculum remains
+unsupported until goal-expansion semantics are implemented.
 
 Run from the repository root:
 
@@ -45,7 +46,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args()
 
-    strategies = [CurriculumStrategy.ADAPTIVE, CurriculumStrategy.FIXED, CurriculumStrategy.REVERSE]
+    strategies = [CurriculumStrategy.ADAPTIVE, CurriculumStrategy.FIXED]
     results = [evaluate_curriculum_strategy(s, n_episodes=args.episodes, seed=42) for s in strategies]
     rows = [r.to_dict() for r in results]
     write_csv(args.out, rows)

@@ -17,6 +17,67 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate retained paper evidence and reject corrupted reports
+        run: |
+          mkdir -p results/c01_full_audit
+          node contributions/01_learned_astar/experiments/verify_paper_evidence.mjs contributions/01_learned_astar/results --self-test > results/c01_full_audit/paper_evidence_check.json
+      - name: Exhaustive small-grid plateau correctness controls
+        run: node contributions/01_learned_astar/experiments/test_plateau_exhaustive_3x3.mjs > results/c01_full_audit/plateau_exhaustive_3x3.json
+      - name: Recompute retained Örebro goal-cluster audit
+        run: |
+          node contributions/01_learned_astar/experiments/audit_orebro_goal_clusters.mjs contributions/01_learned_astar/results/orebro_external_pilot_2026-12-12.json > results/c01_full_audit/orebro_goal_cluster_audit.json
+          diff -u contributions/01_learned_astar/results/orebro_goal_cluster_audit_2026-12-12.json results/c01_full_audit/orebro_goal_cluster_audit.json
+      - name: Verify oracle-free planner on all endpoint pairs and small grids
+        run: |
+          node contributions/01_learned_astar/tests/test_optimal_grid_planner.mjs > results/c01_full_audit/oracle_free_exhaustive.json
+          diff -u contributions/01_learned_astar/results/oracle_free_exhaustive_2026-12-12.json results/c01_full_audit/oracle_free_exhaustive.json
+      - name: Verify fragmented and rectangular oracle-free grids
+        run: node contributions/01_learned_astar/tests/test_fragmented_grid_planner.mjs > results/c01_full_audit/fragmented_grid_regression.json
+      - name: Verify query-specific landmark subsets
+        run: node contributions/01_learned_astar/tests/test_landmark_subsets.mjs > results/c01_full_audit/landmark_subset_regression.json
+      - name: Verify progressive exact ALT
+        run: node contributions/01_learned_astar/tests/test_progressive_alt.mjs > results/c01_full_audit/progressive_alt_regression.json
+      - name: Verify lossless adaptive landmark storage
+        run: node contributions/01_learned_astar/tests/test_adaptive_storage.mjs > results/c01_full_audit/adaptive_storage_regression.json
+      - name: Verify certified subset selection and capped planner semantics
+        run: node contributions/01_learned_astar/tests/test_certified_subset_selection.mjs > results/c01_full_audit/certified_subset_regression.json
+      - name: Verify global certified landmark search and budget gaps
+        run: node contributions/01_learned_astar/tests/test_global_certified_landmarks.mjs > results/c01_full_audit/global_certified_landmarks.json
+      - name: Verify learned global ordering and deterministic budget certificates
+        run: node contributions/01_learned_astar/tests/test_learned_global_order.mjs > results/c01_full_audit/learned_global_order.json
+      - name: Verify adaptive sibling policy and tie certificates
+        run: node contributions/01_learned_astar/tests/test_adaptive_branch_policy.mjs > results/c01_full_audit/adaptive_branch_policy.json
+      - name: Verify RL branch ordering and exact certificate invariance
+        run: node contributions/01_learned_astar/tests/test_rl_branch_policy.mjs > results/c01_full_audit/rl_branch_policy.json
+      - name: Verify graph actor-critic and matched no-edge ablation
+        run: node contributions/01_learned_astar/tests/test_graph_actor_critic.mjs > results/c01_full_audit/graph_actor_critic.json
+      - name: Verify anti-collapse graph policy and read-only search telemetry
+        run: node contributions/01_learned_astar/tests/test_anti_collapse_policy.mjs > results/c01_full_audit/anti_collapse_policy.json
+      - name: Verify hybrid counterfactual policy selection and fallback
+        run: node contributions/01_learned_astar/tests/test_hybrid_certified_policy.mjs > results/c01_full_audit/hybrid_certified_policy.json
+      - name: Verify cardinality-aware bounds and strong branching certificates
+        run: node contributions/01_learned_astar/tests/test_cardinality_bound.mjs > results/c01_full_audit/cardinality_bound.json
+      - name: Verify lossless certified bound storage and cache contracts
+        run: node contributions/01_learned_astar/tests/test_bound_storage.mjs > results/c01_full_audit/bound_storage.json
+      - name: Verify native bound-storage benchmark digest equivalence
+        run: node contributions/01_learned_astar/experiments/benchmark_bound_storage_native.mjs 1 > results/c01_full_audit/native_bound_storage_smoke.json
+      - name: Verify native storage policy backend digest equivalence
+        run: node contributions/01_learned_astar/experiments/benchmark_storage_policy_native.mjs 1 > results/c01_full_audit/native_storage_policy_smoke.json
+      - name: Verify online exact storage promotion and typed budget
+        run: node contributions/01_learned_astar/tests/test_online_storage.mjs > results/c01_full_audit/online_storage.json
+      - name: Verify shared typed budget and integrated certified planner
+        run: node contributions/01_learned_astar/tests/test_budgeted_certified_planner.mjs > results/c01_full_audit/budgeted_certified_planner.json
+      - name: Verify resumable A-star and anytime certificates
+        run: node contributions/01_learned_astar/tests/test_anytime_certified_selector.mjs > results/c01_full_audit/anytime_certified.json
+      - name: Verify persistent certified checkpoints and disk resume
+        run: |
+          node contributions/01_learned_astar/tests/test_persistent_certified.mjs > results/c01_full_audit/persistent_certified.json
+          node contributions/01_learned_astar/tests/test_checkpoint_file.mjs > results/c01_full_audit/checkpoint_file.json
+      - name: Verify off-shortest-path mandatory expansion bounds
+        run: node contributions/01_learned_astar/tests/test_off_path_bounds.mjs > results/c01_full_audit/off_path_bounds.json
       - name: Install actual PyTorch and research dependencies
         run: |
           python -m pip install -e ".[dev]"
@@ -142,9 +203,15 @@ jobs:
             --out results/c01_full_audit/benchmarks/historical_cross_contribution_timing.csv \
             --runs 2
       - name: Upload source/model/data/benchmark verification evidence
+        id: upload_c01_full_audit
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: c01-every-file-and-execution-matrix
           path: results/c01_full_audit/
-          if-no-files-found: warn
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain complete evidence if artifact mirror fails
+        if: ${{ always() && steps.upload_c01_full_audit.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label c01-full-audit results/c01_full_audit

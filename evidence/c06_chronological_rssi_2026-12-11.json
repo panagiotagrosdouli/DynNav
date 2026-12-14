@@ -1,0 +1,2222 @@
+{
+  "classification": "actual received-packet forward-date replay on pinned public CSVs, not packet availability or energy measurements",
+  "protocol_commit": "454461b33121afb9944ad66d11b8b5c1aebdd843",
+  "source": {
+    "repository": "GiovanniPettorru/multimodal-RSSI-localization-dataset",
+    "ref": "561d4a80b710c77be59cc779a7fe53233394093e",
+    "doi": "10.1016/j.future.2026.108634"
+  },
+  "prior_archive_blob": "7f2782a5c7ccd5bbc445135edbb82e4ddf4f1871",
+  "prior_folds_exact_match": true,
+  "files": [
+    {
+      "day": "2024-06-26",
+      "radio": "BLE",
+      "path": "RSSI Dataset/June 26, 2024/26_06_BLE.csv",
+      "sha": "90b775200f2bcb1e2aaabd6f1d7431d023ed093b",
+      "raw_rows": 3345,
+      "valid_rows": 3345,
+      "rejected": {
+        "malformed": 0,
+        "rssi": 0,
+        "position": 0
+      }
+    },
+    {
+      "day": "2024-06-26",
+      "radio": "WiFi",
+      "path": "RSSI Dataset/June 26, 2024/26_06_WiFi.csv",
+      "sha": "dfc793faf37a23dc3a3024e4c8b36dedd1363af7",
+      "raw_rows": 4233,
+      "valid_rows": 3988,
+      "rejected": {
+        "malformed": 0,
+        "rssi": 245,
+        "position": 0
+      }
+    },
+    {
+      "day": "2024-06-28",
+      "radio": "BLE",
+      "path": "RSSI Dataset/June 28, 2024/28_06_BLE_1.csv",
+      "sha": "5968dc182dbb9b41dde38821027d33ad1b546af5",
+      "raw_rows": 2870,
+      "valid_rows": 2870,
+      "rejected": {
+        "malformed": 0,
+        "rssi": 0,
+        "position": 0
+      }
+    },
+    {
+      "day": "2024-06-28",
+      "radio": "BLE",
+      "path": "RSSI Dataset/June 28, 2024/28_06_BLE_2.csv",
+      "sha": "b7c3310a394b0630b622e40533404496b9dd3438",
+      "raw_rows": 8901,
+      "valid_rows": 8901,
+      "rejected": {
+        "malformed": 0,
+        "rssi": 0,
+        "position": 0
+      }
+    },
+    {
+      "day": "2024-06-28",
+      "radio": "WiFi",
+      "path": "RSSI Dataset/June 28, 2024/28_06_WiFi_1.csv",
+      "sha": "35f86d5a86672d0eb653307a17d878a173efc464",
+      "raw_rows": 2621,
+      "valid_rows": 2454,
+      "rejected": {
+        "malformed": 0,
+        "rssi": 167,
+        "position": 0
+      }
+    },
+    {
+      "day": "2024-06-28",
+      "radio": "WiFi",
+      "path": "RSSI Dataset/June 28, 2024/28_06_WiFi_2.csv",
+      "sha": "f429ebfa38ec2caad72147f18ddca3cee40175ae",
+      "raw_rows": 12316,
+      "valid_rows": 11543,
+      "rejected": {
+        "malformed": 0,
+        "rssi": 773,
+        "position": 0
+      }
+    },
+    {
+      "day": "2024-07-03",
+      "radio": "BLE",
+      "path": "RSSI Dataset/July 03, 2024/03_07_BLE.csv",
+      "sha": "dafe5800f94834423eb7d3775c0d4243c00912f7",
+      "raw_rows": 13941,
+      "valid_rows": 13941,
+      "rejected": {
+        "malformed": 0,
+        "rssi": 0,
+        "position": 0
+      }
+    },
+    {
+      "day": "2024-07-03",
+      "radio": "WiFi",
+      "path": "RSSI Dataset/July 03, 2024/03_07_WiFi.csv",
+      "sha": "5b0b42f7ff3d29eb3c25349414a6498923596521",
+      "raw_rows": 18681,
+      "valid_rows": 17609,
+      "rejected": {
+        "malformed": 0,
+        "rssi": 1072,
+        "position": 0
+      }
+    },
+    {
+      "day": "2024-07-05",
+      "radio": "BLE",
+      "path": "RSSI Dataset/July 05, 2024/05_07_BLE.csv",
+      "sha": "02b463a14e2f003829365a3d14abd536be18de91",
+      "raw_rows": 1850,
+      "valid_rows": 1850,
+      "rejected": {
+        "malformed": 0,
+        "rssi": 0,
+        "position": 0
+      }
+    },
+    {
+      "day": "2024-07-05",
+      "radio": "WiFi",
+      "path": "RSSI Dataset/July 05, 2024/05_07_WiFi.csv",
+      "sha": "9a9c60dfb52bbedf897ec2e9e878a9c51d211174",
+      "raw_rows": 2818,
+      "valid_rows": 2637,
+      "rejected": {
+        "malformed": 0,
+        "rssi": 181,
+        "position": 0
+      }
+    }
+  ],
+  "physical_robot_trials": 0,
+  "results": [
+    {
+      "radio": "BLE",
+      "train_day": "2024-06-26",
+      "calibration_day": "2024-06-28",
+      "test_day": "2024-07-03",
+      "train_packets": 3345,
+      "calibration_packets": 11771,
+      "test_packets": 13941,
+      "correction": {
+        "anchor": {
+          "0.9": 8,
+          "0.95": 11
+        },
+        "spatial": {
+          "0.9": 9,
+          "0.95": 12
+        }
+      },
+      "variants": {
+        "anchor_point": {
+          "overall": {
+            "n": 13941,
+            "correction_db": 0,
+            "mae_db": 5.865432895775052,
+            "lower_bound_coverage": 0.5262176314468116,
+            "weak_count": 574,
+            "alert_count": 0,
+            "recall": 0,
+            "precision": null,
+            "false_alert_fraction_nonweak": 0,
+            "confusion": {
+              "tp": 0,
+              "tn": 13367,
+              "fp": 0,
+              "fn": 574
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 8626
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 4232,
+              "correction_db": 0,
+              "mae_db": 6.33648393194707,
+              "lower_bound_coverage": 0.45793950850661624,
+              "weak_count": 336,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 3896,
+                "fp": 0,
+                "fn": 336
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3182
+            },
+            {
+              "name": "Traj_B",
+              "n": 4587,
+              "correction_db": 0,
+              "mae_db": 6.016132548506649,
+              "lower_bound_coverage": 0.5567909308916503,
+              "weak_count": 173,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 4414,
+                "fp": 0,
+                "fn": 173
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 2244
+            },
+            {
+              "name": "Traj_C",
+              "n": 5122,
+              "correction_db": 0,
+              "mae_db": 5.341272940257712,
+              "lower_bound_coverage": 0.5552518547442405,
+              "weak_count": 65,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 5057,
+                "fp": 0,
+                "fn": 65
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3200
+            }
+          ]
+        },
+        "anchor_0.9": {
+          "overall": {
+            "n": 13941,
+            "correction_db": 8,
+            "mae_db": 5.865432895775052,
+            "lower_bound_coverage": 0.8558209597589843,
+            "weak_count": 574,
+            "alert_count": 0,
+            "recall": 0,
+            "precision": null,
+            "false_alert_fraction_nonweak": 0,
+            "confusion": {
+              "tp": 0,
+              "tn": 13367,
+              "fp": 0,
+              "fn": 574
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 8626
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 4232,
+              "correction_db": 8,
+              "mae_db": 6.33648393194707,
+              "lower_bound_coverage": 0.7956049149338374,
+              "weak_count": 336,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 3896,
+                "fp": 0,
+                "fn": 336
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3182
+            },
+            {
+              "name": "Traj_B",
+              "n": 4587,
+              "correction_db": 8,
+              "mae_db": 6.016132548506649,
+              "lower_bound_coverage": 0.8641813821669937,
+              "weak_count": 173,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 4414,
+                "fp": 0,
+                "fn": 173
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 2244
+            },
+            {
+              "name": "Traj_C",
+              "n": 5122,
+              "correction_db": 8,
+              "mae_db": 5.341272940257712,
+              "lower_bound_coverage": 0.8980866848887153,
+              "weak_count": 65,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 5057,
+                "fp": 0,
+                "fn": 65
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3200
+            }
+          ]
+        },
+        "anchor_0.95": {
+          "overall": {
+            "n": 13941,
+            "correction_db": 11,
+            "mae_db": 5.865432895775052,
+            "lower_bound_coverage": 0.9299906749874471,
+            "weak_count": 574,
+            "alert_count": 0,
+            "recall": 0,
+            "precision": null,
+            "false_alert_fraction_nonweak": 0,
+            "confusion": {
+              "tp": 0,
+              "tn": 13367,
+              "fp": 0,
+              "fn": 574
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 8626
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 4232,
+              "correction_db": 11,
+              "mae_db": 6.33648393194707,
+              "lower_bound_coverage": 0.8809073724007561,
+              "weak_count": 336,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 3896,
+                "fp": 0,
+                "fn": 336
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3182
+            },
+            {
+              "name": "Traj_B",
+              "n": 4587,
+              "correction_db": 11,
+              "mae_db": 6.016132548506649,
+              "lower_bound_coverage": 0.934597776324395,
+              "weak_count": 173,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 4414,
+                "fp": 0,
+                "fn": 173
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 2244
+            },
+            {
+              "name": "Traj_C",
+              "n": 5122,
+              "correction_db": 11,
+              "mae_db": 5.341272940257712,
+              "lower_bound_coverage": 0.9664193674345959,
+              "weak_count": 65,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 5057,
+                "fp": 0,
+                "fn": 65
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3200
+            }
+          ]
+        },
+        "spatial_point": {
+          "overall": {
+            "n": 13941,
+            "correction_db": 0,
+            "mae_db": 5.451223011261746,
+            "lower_bound_coverage": 0.48920450469837173,
+            "weak_count": 574,
+            "alert_count": 0,
+            "recall": 0,
+            "precision": null,
+            "false_alert_fraction_nonweak": 0,
+            "confusion": {
+              "tp": 0,
+              "tn": 13367,
+              "fp": 0,
+              "fn": 574
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 8626
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 4232,
+              "correction_db": 0,
+              "mae_db": 5.916824196597354,
+              "lower_bound_coverage": 0.41800567107750475,
+              "weak_count": 336,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 3896,
+                "fp": 0,
+                "fn": 336
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3182
+            },
+            {
+              "name": "Traj_B",
+              "n": 4587,
+              "correction_db": 0,
+              "mae_db": 5.611510791366906,
+              "lower_bound_coverage": 0.5223457597558318,
+              "weak_count": 173,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 4414,
+                "fp": 0,
+                "fn": 173
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 2244
+            },
+            {
+              "name": "Traj_C",
+              "n": 5122,
+              "correction_db": 0,
+              "mae_db": 4.922979304959,
+              "lower_bound_coverage": 0.5183522061694651,
+              "weak_count": 65,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 5057,
+                "fp": 0,
+                "fn": 65
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3200
+            }
+          ]
+        },
+        "spatial_0.9": {
+          "overall": {
+            "n": 13941,
+            "correction_db": 9,
+            "mae_db": 5.451223011261746,
+            "lower_bound_coverage": 0.8771967577648663,
+            "weak_count": 574,
+            "alert_count": 715,
+            "recall": 0.078397212543554,
+            "precision": 0.06293706293706294,
+            "false_alert_fraction_nonweak": 0.05012343831824643,
+            "confusion": {
+              "tp": 45,
+              "tn": 12697,
+              "fp": 670,
+              "fn": 529
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 8626
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 4232,
+              "correction_db": 9,
+              "mae_db": 5.916824196597354,
+              "lower_bound_coverage": 0.8208884688090737,
+              "weak_count": 336,
+              "alert_count": 258,
+              "recall": 0.08333333333333333,
+              "precision": 0.10852713178294573,
+              "false_alert_fraction_nonweak": 0.059034907597535935,
+              "confusion": {
+                "tp": 28,
+                "tn": 3666,
+                "fp": 230,
+                "fn": 308
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3182
+            },
+            {
+              "name": "Traj_B",
+              "n": 4587,
+              "correction_db": 9,
+              "mae_db": 5.611510791366906,
+              "lower_bound_coverage": 0.8840200566819272,
+              "weak_count": 173,
+              "alert_count": 173,
+              "recall": 0.07514450867052024,
+              "precision": 0.07514450867052024,
+              "false_alert_fraction_nonweak": 0.03624830086089714,
+              "confusion": {
+                "tp": 13,
+                "tn": 4254,
+                "fp": 160,
+                "fn": 160
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 2244
+            },
+            {
+              "name": "Traj_C",
+              "n": 5122,
+              "correction_db": 9,
+              "mae_db": 4.922979304959,
+              "lower_bound_coverage": 0.9176103084732526,
+              "weak_count": 65,
+              "alert_count": 284,
+              "recall": 0.06153846153846154,
+              "precision": 0.014084507042253521,
+              "false_alert_fraction_nonweak": 0.0553687957286929,
+              "confusion": {
+                "tp": 4,
+                "tn": 4777,
+                "fp": 280,
+                "fn": 61
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3200
+            }
+          ]
+        },
+        "spatial_0.95": {
+          "overall": {
+            "n": 13941,
+            "correction_db": 12,
+            "mae_db": 5.451223011261746,
+            "lower_bound_coverage": 0.9364464529086866,
+            "weak_count": 574,
+            "alert_count": 2907,
+            "recall": 0.2857142857142857,
+            "precision": 0.0564155486756106,
+            "false_alert_fraction_nonweak": 0.20520685269694022,
+            "confusion": {
+              "tp": 164,
+              "tn": 10624,
+              "fp": 2743,
+              "fn": 410
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 8626
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 4232,
+              "correction_db": 12,
+              "mae_db": 5.916824196597354,
+              "lower_bound_coverage": 0.8896502835538752,
+              "weak_count": 336,
+              "alert_count": 1024,
+              "recall": 0.30952380952380953,
+              "precision": 0.1015625,
+              "false_alert_fraction_nonweak": 0.23613963039014374,
+              "confusion": {
+                "tp": 104,
+                "tn": 2976,
+                "fp": 920,
+                "fn": 232
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3182
+            },
+            {
+              "name": "Traj_B",
+              "n": 4587,
+              "correction_db": 12,
+              "mae_db": 5.611510791366906,
+              "lower_bound_coverage": 0.9415740135164595,
+              "weak_count": 173,
+              "alert_count": 785,
+              "recall": 0.24855491329479767,
+              "precision": 0.05477707006369427,
+              "false_alert_fraction_nonweak": 0.16810149524241053,
+              "confusion": {
+                "tp": 43,
+                "tn": 3672,
+                "fp": 742,
+                "fn": 130
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 2244
+            },
+            {
+              "name": "Traj_C",
+              "n": 5122,
+              "correction_db": 12,
+              "mae_db": 4.922979304959,
+              "lower_bound_coverage": 0.9705193283873487,
+              "weak_count": 65,
+              "alert_count": 1098,
+              "recall": 0.26153846153846155,
+              "precision": 0.015482695810564663,
+              "false_alert_fraction_nonweak": 0.2137631006525608,
+              "confusion": {
+                "tp": 17,
+                "tn": 3976,
+                "fp": 1081,
+                "fn": 48
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3200
+            }
+          ]
+        }
+      }
+    },
+    {
+      "radio": "BLE",
+      "train_day": "2024-06-26",
+      "calibration_day": "2024-06-28",
+      "test_day": "2024-07-05",
+      "train_packets": 3345,
+      "calibration_packets": 11771,
+      "test_packets": 1850,
+      "correction": {
+        "anchor": {
+          "0.9": 8,
+          "0.95": 11
+        },
+        "spatial": {
+          "0.9": 9,
+          "0.95": 12
+        }
+      },
+      "variants": {
+        "anchor_point": {
+          "overall": {
+            "n": 1850,
+            "correction_db": 0,
+            "mae_db": 4.962162162162162,
+            "lower_bound_coverage": 0.6291891891891892,
+            "weak_count": 19,
+            "alert_count": 0,
+            "recall": 0,
+            "precision": null,
+            "false_alert_fraction_nonweak": 0,
+            "confusion": {
+              "tp": 0,
+              "tn": 1831,
+              "fp": 0,
+              "fn": 19
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 1272
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 723,
+              "correction_db": 0,
+              "mae_db": 4.853388658367911,
+              "lower_bound_coverage": 0.5850622406639004,
+              "weak_count": 12,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 711,
+                "fp": 0,
+                "fn": 12
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 574
+            },
+            {
+              "name": "Traj_B",
+              "n": 560,
+              "correction_db": 0,
+              "mae_db": 5.116071428571429,
+              "lower_bound_coverage": 0.675,
+              "weak_count": 2,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 558,
+                "fp": 0,
+                "fn": 2
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 331
+            },
+            {
+              "name": "Traj_C",
+              "n": 567,
+              "correction_db": 0,
+              "mae_db": 4.9488536155202825,
+              "lower_bound_coverage": 0.6402116402116402,
+              "weak_count": 5,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 562,
+                "fp": 0,
+                "fn": 5
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 367
+            }
+          ]
+        },
+        "anchor_0.9": {
+          "overall": {
+            "n": 1850,
+            "correction_db": 8,
+            "mae_db": 4.962162162162162,
+            "lower_bound_coverage": 0.952972972972973,
+            "weak_count": 19,
+            "alert_count": 0,
+            "recall": 0,
+            "precision": null,
+            "false_alert_fraction_nonweak": 0,
+            "confusion": {
+              "tp": 0,
+              "tn": 1831,
+              "fp": 0,
+              "fn": 19
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 1272
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 723,
+              "correction_db": 8,
+              "mae_db": 4.853388658367911,
+              "lower_bound_coverage": 0.9349930843706777,
+              "weak_count": 12,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 711,
+                "fp": 0,
+                "fn": 12
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 574
+            },
+            {
+              "name": "Traj_B",
+              "n": 560,
+              "correction_db": 8,
+              "mae_db": 5.116071428571429,
+              "lower_bound_coverage": 0.9589285714285715,
+              "weak_count": 2,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 558,
+                "fp": 0,
+                "fn": 2
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 331
+            },
+            {
+              "name": "Traj_C",
+              "n": 567,
+              "correction_db": 8,
+              "mae_db": 4.9488536155202825,
+              "lower_bound_coverage": 0.9700176366843033,
+              "weak_count": 5,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 562,
+                "fp": 0,
+                "fn": 5
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 367
+            }
+          ]
+        },
+        "anchor_0.95": {
+          "overall": {
+            "n": 1850,
+            "correction_db": 11,
+            "mae_db": 4.962162162162162,
+            "lower_bound_coverage": 0.981081081081081,
+            "weak_count": 19,
+            "alert_count": 0,
+            "recall": 0,
+            "precision": null,
+            "false_alert_fraction_nonweak": 0,
+            "confusion": {
+              "tp": 0,
+              "tn": 1831,
+              "fp": 0,
+              "fn": 19
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 1272
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 723,
+              "correction_db": 11,
+              "mae_db": 4.853388658367911,
+              "lower_bound_coverage": 0.9737206085753803,
+              "weak_count": 12,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 711,
+                "fp": 0,
+                "fn": 12
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 574
+            },
+            {
+              "name": "Traj_B",
+              "n": 560,
+              "correction_db": 11,
+              "mae_db": 5.116071428571429,
+              "lower_bound_coverage": 0.9857142857142858,
+              "weak_count": 2,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 558,
+                "fp": 0,
+                "fn": 2
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 331
+            },
+            {
+              "name": "Traj_C",
+              "n": 567,
+              "correction_db": 11,
+              "mae_db": 4.9488536155202825,
+              "lower_bound_coverage": 0.9858906525573192,
+              "weak_count": 5,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 562,
+                "fp": 0,
+                "fn": 5
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 367
+            }
+          ]
+        },
+        "spatial_point": {
+          "overall": {
+            "n": 1850,
+            "correction_db": 0,
+            "mae_db": 4.425135135135135,
+            "lower_bound_coverage": 0.5681081081081081,
+            "weak_count": 19,
+            "alert_count": 0,
+            "recall": 0,
+            "precision": null,
+            "false_alert_fraction_nonweak": 0,
+            "confusion": {
+              "tp": 0,
+              "tn": 1831,
+              "fp": 0,
+              "fn": 19
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 1272
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 723,
+              "correction_db": 0,
+              "mae_db": 4.260027662517289,
+              "lower_bound_coverage": 0.5366528354080221,
+              "weak_count": 12,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 711,
+                "fp": 0,
+                "fn": 12
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 574
+            },
+            {
+              "name": "Traj_B",
+              "n": 560,
+              "correction_db": 0,
+              "mae_db": 4.619642857142857,
+              "lower_bound_coverage": 0.5982142857142857,
+              "weak_count": 2,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 558,
+                "fp": 0,
+                "fn": 2
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 331
+            },
+            {
+              "name": "Traj_C",
+              "n": 567,
+              "correction_db": 0,
+              "mae_db": 4.443562610229277,
+              "lower_bound_coverage": 0.5784832451499118,
+              "weak_count": 5,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 562,
+                "fp": 0,
+                "fn": 5
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 367
+            }
+          ]
+        },
+        "spatial_0.9": {
+          "overall": {
+            "n": 1850,
+            "correction_db": 9,
+            "mae_db": 4.425135135135135,
+            "lower_bound_coverage": 0.9540540540540541,
+            "weak_count": 19,
+            "alert_count": 82,
+            "recall": 0,
+            "precision": 0,
+            "false_alert_fraction_nonweak": 0.04478427089022392,
+            "confusion": {
+              "tp": 0,
+              "tn": 1749,
+              "fp": 82,
+              "fn": 19
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 1272
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 723,
+              "correction_db": 9,
+              "mae_db": 4.260027662517289,
+              "lower_bound_coverage": 0.9474412171507607,
+              "weak_count": 12,
+              "alert_count": 35,
+              "recall": 0,
+              "precision": 0,
+              "false_alert_fraction_nonweak": 0.04922644163150492,
+              "confusion": {
+                "tp": 0,
+                "tn": 676,
+                "fp": 35,
+                "fn": 12
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 574
+            },
+            {
+              "name": "Traj_B",
+              "n": 560,
+              "correction_db": 9,
+              "mae_db": 4.619642857142857,
+              "lower_bound_coverage": 0.95,
+              "weak_count": 2,
+              "alert_count": 16,
+              "recall": 0,
+              "precision": 0,
+              "false_alert_fraction_nonweak": 0.02867383512544803,
+              "confusion": {
+                "tp": 0,
+                "tn": 542,
+                "fp": 16,
+                "fn": 2
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 331
+            },
+            {
+              "name": "Traj_C",
+              "n": 567,
+              "correction_db": 9,
+              "mae_db": 4.443562610229277,
+              "lower_bound_coverage": 0.9664902998236331,
+              "weak_count": 5,
+              "alert_count": 31,
+              "recall": 0,
+              "precision": 0,
+              "false_alert_fraction_nonweak": 0.05516014234875445,
+              "confusion": {
+                "tp": 0,
+                "tn": 531,
+                "fp": 31,
+                "fn": 5
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 367
+            }
+          ]
+        },
+        "spatial_0.95": {
+          "overall": {
+            "n": 1850,
+            "correction_db": 12,
+            "mae_db": 4.425135135135135,
+            "lower_bound_coverage": 0.9794594594594594,
+            "weak_count": 19,
+            "alert_count": 366,
+            "recall": 0.3157894736842105,
+            "precision": 0.01639344262295082,
+            "false_alert_fraction_nonweak": 0.19661387220098306,
+            "confusion": {
+              "tp": 6,
+              "tn": 1471,
+              "fp": 360,
+              "fn": 13
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 1272
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 723,
+              "correction_db": 12,
+              "mae_db": 4.260027662517289,
+              "lower_bound_coverage": 0.9737206085753803,
+              "weak_count": 12,
+              "alert_count": 165,
+              "recall": 0.4166666666666667,
+              "precision": 0.030303030303030304,
+              "false_alert_fraction_nonweak": 0.2250351617440225,
+              "confusion": {
+                "tp": 5,
+                "tn": 551,
+                "fp": 160,
+                "fn": 7
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 574
+            },
+            {
+              "name": "Traj_B",
+              "n": 560,
+              "correction_db": 12,
+              "mae_db": 4.619642857142857,
+              "lower_bound_coverage": 0.9803571428571428,
+              "weak_count": 2,
+              "alert_count": 97,
+              "recall": 0.5,
+              "precision": 0.010309278350515464,
+              "false_alert_fraction_nonweak": 0.17204301075268819,
+              "confusion": {
+                "tp": 1,
+                "tn": 462,
+                "fp": 96,
+                "fn": 1
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 331
+            },
+            {
+              "name": "Traj_C",
+              "n": 567,
+              "correction_db": 12,
+              "mae_db": 4.443562610229277,
+              "lower_bound_coverage": 0.9858906525573192,
+              "weak_count": 5,
+              "alert_count": 104,
+              "recall": 0,
+              "precision": 0,
+              "false_alert_fraction_nonweak": 0.18505338078291814,
+              "confusion": {
+                "tp": 0,
+                "tn": 458,
+                "fp": 104,
+                "fn": 5
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 367
+            }
+          ]
+        }
+      }
+    },
+    {
+      "radio": "WiFi",
+      "train_day": "2024-06-26",
+      "calibration_day": "2024-06-28",
+      "test_day": "2024-07-03",
+      "train_packets": 3988,
+      "calibration_packets": 13997,
+      "test_packets": 17609,
+      "correction": {
+        "anchor": {
+          "0.9": 10,
+          "0.95": 12
+        },
+        "spatial": {
+          "0.9": 10,
+          "0.95": 13
+        }
+      },
+      "variants": {
+        "anchor_point": {
+          "overall": {
+            "n": 17609,
+            "correction_db": 0,
+            "mae_db": 6.591458913055824,
+            "lower_bound_coverage": 0.5894712930887614,
+            "weak_count": 67,
+            "alert_count": 0,
+            "recall": 0,
+            "precision": null,
+            "false_alert_fraction_nonweak": 0,
+            "confusion": {
+              "tp": 0,
+              "tn": 17542,
+              "fp": 0,
+              "fn": 67
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 9757
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 5844,
+              "correction_db": 0,
+              "mae_db": 6.648186173853525,
+              "lower_bound_coverage": 0.5716974674880219,
+              "weak_count": 23,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 5821,
+                "fp": 0,
+                "fn": 23
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3768
+            },
+            {
+              "name": "Traj_B",
+              "n": 5606,
+              "correction_db": 0,
+              "mae_db": 6.468783446307528,
+              "lower_bound_coverage": 0.5870495897252943,
+              "weak_count": 22,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 5584,
+                "fp": 0,
+                "fn": 22
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 2618
+            },
+            {
+              "name": "Traj_C",
+              "n": 6159,
+              "correction_db": 0,
+              "mae_db": 6.649293716512421,
+              "lower_bound_coverage": 0.6085403474590031,
+              "weak_count": 22,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 6137,
+                "fp": 0,
+                "fn": 22
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3371
+            }
+          ]
+        },
+        "anchor_0.9": {
+          "overall": {
+            "n": 17609,
+            "correction_db": 10,
+            "mae_db": 6.591458913055824,
+            "lower_bound_coverage": 0.9507638139587711,
+            "weak_count": 67,
+            "alert_count": 0,
+            "recall": 0,
+            "precision": null,
+            "false_alert_fraction_nonweak": 0,
+            "confusion": {
+              "tp": 0,
+              "tn": 17542,
+              "fp": 0,
+              "fn": 67
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 9757
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 5844,
+              "correction_db": 10,
+              "mae_db": 6.648186173853525,
+              "lower_bound_coverage": 0.9484941820670774,
+              "weak_count": 23,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 5821,
+                "fp": 0,
+                "fn": 23
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3768
+            },
+            {
+              "name": "Traj_B",
+              "n": 5606,
+              "correction_db": 10,
+              "mae_db": 6.468783446307528,
+              "lower_bound_coverage": 0.9514805565465573,
+              "weak_count": 22,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 5584,
+                "fp": 0,
+                "fn": 22
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 2618
+            },
+            {
+              "name": "Traj_C",
+              "n": 6159,
+              "correction_db": 10,
+              "mae_db": 6.649293716512421,
+              "lower_bound_coverage": 0.9522649780808573,
+              "weak_count": 22,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 6137,
+                "fp": 0,
+                "fn": 22
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3371
+            }
+          ]
+        },
+        "anchor_0.95": {
+          "overall": {
+            "n": 17609,
+            "correction_db": 12,
+            "mae_db": 6.591458913055824,
+            "lower_bound_coverage": 0.9739337838605259,
+            "weak_count": 67,
+            "alert_count": 0,
+            "recall": 0,
+            "precision": null,
+            "false_alert_fraction_nonweak": 0,
+            "confusion": {
+              "tp": 0,
+              "tn": 17542,
+              "fp": 0,
+              "fn": 67
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 9757
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 5844,
+              "correction_db": 12,
+              "mae_db": 6.648186173853525,
+              "lower_bound_coverage": 0.9721081451060917,
+              "weak_count": 23,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 5821,
+                "fp": 0,
+                "fn": 23
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3768
+            },
+            {
+              "name": "Traj_B",
+              "n": 5606,
+              "correction_db": 12,
+              "mae_db": 6.468783446307528,
+              "lower_bound_coverage": 0.9764537995005351,
+              "weak_count": 22,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 5584,
+                "fp": 0,
+                "fn": 22
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 2618
+            },
+            {
+              "name": "Traj_C",
+              "n": 6159,
+              "correction_db": 12,
+              "mae_db": 6.649293716512421,
+              "lower_bound_coverage": 0.9733723006981653,
+              "weak_count": 22,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 6137,
+                "fp": 0,
+                "fn": 22
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3371
+            }
+          ]
+        },
+        "spatial_point": {
+          "overall": {
+            "n": 17609,
+            "correction_db": 0,
+            "mae_db": 5.848202623658357,
+            "lower_bound_coverage": 0.5548299165199614,
+            "weak_count": 67,
+            "alert_count": 0,
+            "recall": 0,
+            "precision": null,
+            "false_alert_fraction_nonweak": 0,
+            "confusion": {
+              "tp": 0,
+              "tn": 17542,
+              "fp": 0,
+              "fn": 67
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 9757
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 5844,
+              "correction_db": 0,
+              "mae_db": 5.570499657768652,
+              "lower_bound_coverage": 0.5321697467488022,
+              "weak_count": 23,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 5821,
+                "fp": 0,
+                "fn": 23
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3768
+            },
+            {
+              "name": "Traj_B",
+              "n": 5606,
+              "correction_db": 0,
+              "mae_db": 5.982875490545844,
+              "lower_bound_coverage": 0.5640385301462718,
+              "weak_count": 22,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 5584,
+                "fp": 0,
+                "fn": 22
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 2618
+            },
+            {
+              "name": "Traj_C",
+              "n": 6159,
+              "correction_db": 0,
+              "mae_db": 5.98912161065108,
+              "lower_bound_coverage": 0.5679493424257185,
+              "weak_count": 22,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 6137,
+                "fp": 0,
+                "fn": 22
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3371
+            }
+          ]
+        },
+        "spatial_0.9": {
+          "overall": {
+            "n": 17609,
+            "correction_db": 10,
+            "mae_db": 5.848202623658357,
+            "lower_bound_coverage": 0.9399738769947186,
+            "weak_count": 67,
+            "alert_count": 103,
+            "recall": 0.014925373134328358,
+            "precision": 0.009708737864077669,
+            "false_alert_fraction_nonweak": 0.005814616349333029,
+            "confusion": {
+              "tp": 1,
+              "tn": 17440,
+              "fp": 102,
+              "fn": 66
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 9757
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 5844,
+              "correction_db": 10,
+              "mae_db": 5.570499657768652,
+              "lower_bound_coverage": 0.936858316221766,
+              "weak_count": 23,
+              "alert_count": 38,
+              "recall": 0.043478260869565216,
+              "precision": 0.02631578947368421,
+              "false_alert_fraction_nonweak": 0.00635629616904312,
+              "confusion": {
+                "tp": 1,
+                "tn": 5784,
+                "fp": 37,
+                "fn": 22
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3768
+            },
+            {
+              "name": "Traj_B",
+              "n": 5606,
+              "correction_db": 10,
+              "mae_db": 5.982875490545844,
+              "lower_bound_coverage": 0.9464859079557617,
+              "weak_count": 22,
+              "alert_count": 43,
+              "recall": 0,
+              "precision": 0,
+              "false_alert_fraction_nonweak": 0.007700573065902579,
+              "confusion": {
+                "tp": 0,
+                "tn": 5541,
+                "fp": 43,
+                "fn": 22
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 2618
+            },
+            {
+              "name": "Traj_C",
+              "n": 6159,
+              "correction_db": 10,
+              "mae_db": 5.98912161065108,
+              "lower_bound_coverage": 0.9370027601883423,
+              "weak_count": 22,
+              "alert_count": 22,
+              "recall": 0,
+              "precision": 0,
+              "false_alert_fraction_nonweak": 0.0035848134267557437,
+              "confusion": {
+                "tp": 0,
+                "tn": 6115,
+                "fp": 22,
+                "fn": 22
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3371
+            }
+          ]
+        },
+        "spatial_0.95": {
+          "overall": {
+            "n": 17609,
+            "correction_db": 13,
+            "mae_db": 5.848202623658357,
+            "lower_bound_coverage": 0.9747288318473508,
+            "weak_count": 67,
+            "alert_count": 408,
+            "recall": 0.07462686567164178,
+            "precision": 0.012254901960784314,
+            "false_alert_fraction_nonweak": 0.022973435184129518,
+            "confusion": {
+              "tp": 5,
+              "tn": 17139,
+              "fp": 403,
+              "fn": 62
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 9757
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 5844,
+              "correction_db": 13,
+              "mae_db": 5.570499657768652,
+              "lower_bound_coverage": 0.973990417522245,
+              "weak_count": 23,
+              "alert_count": 126,
+              "recall": 0.21739130434782608,
+              "precision": 0.03968253968253968,
+              "false_alert_fraction_nonweak": 0.020786806390654528,
+              "confusion": {
+                "tp": 5,
+                "tn": 5700,
+                "fp": 121,
+                "fn": 18
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3768
+            },
+            {
+              "name": "Traj_B",
+              "n": 5606,
+              "correction_db": 13,
+              "mae_db": 5.982875490545844,
+              "lower_bound_coverage": 0.9769889404209775,
+              "weak_count": 22,
+              "alert_count": 136,
+              "recall": 0,
+              "precision": 0,
+              "false_alert_fraction_nonweak": 0.024355300859598854,
+              "confusion": {
+                "tp": 0,
+                "tn": 5448,
+                "fp": 136,
+                "fn": 22
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 2618
+            },
+            {
+              "name": "Traj_C",
+              "n": 6159,
+              "correction_db": 13,
+              "mae_db": 5.98912161065108,
+              "lower_bound_coverage": 0.9733723006981653,
+              "weak_count": 22,
+              "alert_count": 146,
+              "recall": 0,
+              "precision": 0,
+              "false_alert_fraction_nonweak": 0.023790125468469935,
+              "confusion": {
+                "tp": 0,
+                "tn": 5991,
+                "fp": 146,
+                "fn": 22
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 3371
+            }
+          ]
+        }
+      }
+    },
+    {
+      "radio": "WiFi",
+      "train_day": "2024-06-26",
+      "calibration_day": "2024-06-28",
+      "test_day": "2024-07-05",
+      "train_packets": 3988,
+      "calibration_packets": 13997,
+      "test_packets": 2637,
+      "correction": {
+        "anchor": {
+          "0.9": 10,
+          "0.95": 12
+        },
+        "spatial": {
+          "0.9": 10,
+          "0.95": 13
+        }
+      },
+      "variants": {
+        "anchor_point": {
+          "overall": {
+            "n": 2637,
+            "correction_db": 0,
+            "mae_db": 6.505119453924915,
+            "lower_bound_coverage": 0.5456958665149791,
+            "weak_count": 12,
+            "alert_count": 0,
+            "recall": 0,
+            "precision": null,
+            "false_alert_fraction_nonweak": 0,
+            "confusion": {
+              "tp": 0,
+              "tn": 2625,
+              "fp": 0,
+              "fn": 12
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 1534
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 1160,
+              "correction_db": 0,
+              "mae_db": 6.391379310344828,
+              "lower_bound_coverage": 0.5853448275862069,
+              "weak_count": 6,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 1154,
+                "fp": 0,
+                "fn": 6
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 751
+            },
+            {
+              "name": "Traj_B",
+              "n": 718,
+              "correction_db": 0,
+              "mae_db": 6.825905292479109,
+              "lower_bound_coverage": 0.5013927576601671,
+              "weak_count": 5,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 713,
+                "fp": 0,
+                "fn": 5
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 321
+            },
+            {
+              "name": "Traj_C",
+              "n": 759,
+              "correction_db": 0,
+              "mae_db": 6.375494071146245,
+              "lower_bound_coverage": 0.5270092226613966,
+              "weak_count": 1,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 758,
+                "fp": 0,
+                "fn": 1
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 462
+            }
+          ]
+        },
+        "anchor_0.9": {
+          "overall": {
+            "n": 2637,
+            "correction_db": 10,
+            "mae_db": 6.505119453924915,
+            "lower_bound_coverage": 0.9351535836177475,
+            "weak_count": 12,
+            "alert_count": 0,
+            "recall": 0,
+            "precision": null,
+            "false_alert_fraction_nonweak": 0,
+            "confusion": {
+              "tp": 0,
+              "tn": 2625,
+              "fp": 0,
+              "fn": 12
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 1534
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 1160,
+              "correction_db": 10,
+              "mae_db": 6.391379310344828,
+              "lower_bound_coverage": 0.9396551724137931,
+              "weak_count": 6,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 1154,
+                "fp": 0,
+                "fn": 6
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 751
+            },
+            {
+              "name": "Traj_B",
+              "n": 718,
+              "correction_db": 10,
+              "mae_db": 6.825905292479109,
+              "lower_bound_coverage": 0.924791086350975,
+              "weak_count": 5,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 713,
+                "fp": 0,
+                "fn": 5
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 321
+            },
+            {
+              "name": "Traj_C",
+              "n": 759,
+              "correction_db": 10,
+              "mae_db": 6.375494071146245,
+              "lower_bound_coverage": 0.9380764163372859,
+              "weak_count": 1,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 758,
+                "fp": 0,
+                "fn": 1
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 462
+            }
+          ]
+        },
+        "anchor_0.95": {
+          "overall": {
+            "n": 2637,
+            "correction_db": 12,
+            "mae_db": 6.505119453924915,
+            "lower_bound_coverage": 0.9643534319302237,
+            "weak_count": 12,
+            "alert_count": 0,
+            "recall": 0,
+            "precision": null,
+            "false_alert_fraction_nonweak": 0,
+            "confusion": {
+              "tp": 0,
+              "tn": 2625,
+              "fp": 0,
+              "fn": 12
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 1534
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 1160,
+              "correction_db": 12,
+              "mae_db": 6.391379310344828,
+              "lower_bound_coverage": 0.9672413793103448,
+              "weak_count": 6,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 1154,
+                "fp": 0,
+                "fn": 6
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 751
+            },
+            {
+              "name": "Traj_B",
+              "n": 718,
+              "correction_db": 12,
+              "mae_db": 6.825905292479109,
+              "lower_bound_coverage": 0.9554317548746518,
+              "weak_count": 5,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 713,
+                "fp": 0,
+                "fn": 5
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 321
+            },
+            {
+              "name": "Traj_C",
+              "n": 759,
+              "correction_db": 12,
+              "mae_db": 6.375494071146245,
+              "lower_bound_coverage": 0.9683794466403162,
+              "weak_count": 1,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 758,
+                "fp": 0,
+                "fn": 1
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 462
+            }
+          ]
+        },
+        "spatial_point": {
+          "overall": {
+            "n": 2637,
+            "correction_db": 0,
+            "mae_db": 5.595183921122488,
+            "lower_bound_coverage": 0.5039817974971559,
+            "weak_count": 12,
+            "alert_count": 0,
+            "recall": 0,
+            "precision": null,
+            "false_alert_fraction_nonweak": 0,
+            "confusion": {
+              "tp": 0,
+              "tn": 2625,
+              "fp": 0,
+              "fn": 12
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 1534
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 1160,
+              "correction_db": 0,
+              "mae_db": 5.2375,
+              "lower_bound_coverage": 0.5086206896551724,
+              "weak_count": 6,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 1154,
+                "fp": 0,
+                "fn": 6
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 751
+            },
+            {
+              "name": "Traj_B",
+              "n": 718,
+              "correction_db": 0,
+              "mae_db": 6.218662952646239,
+              "lower_bound_coverage": 0.5222841225626741,
+              "weak_count": 5,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 713,
+                "fp": 0,
+                "fn": 5
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 321
+            },
+            {
+              "name": "Traj_C",
+              "n": 759,
+              "correction_db": 0,
+              "mae_db": 5.5520421607378125,
+              "lower_bound_coverage": 0.4795783926218709,
+              "weak_count": 1,
+              "alert_count": 0,
+              "recall": 0,
+              "precision": null,
+              "false_alert_fraction_nonweak": 0,
+              "confusion": {
+                "tp": 0,
+                "tn": 758,
+                "fp": 0,
+                "fn": 1
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 462
+            }
+          ]
+        },
+        "spatial_0.9": {
+          "overall": {
+            "n": 2637,
+            "correction_db": 10,
+            "mae_db": 5.595183921122488,
+            "lower_bound_coverage": 0.9268107698141828,
+            "weak_count": 12,
+            "alert_count": 14,
+            "recall": 0,
+            "precision": 0,
+            "false_alert_fraction_nonweak": 0.005333333333333333,
+            "confusion": {
+              "tp": 0,
+              "tn": 2611,
+              "fp": 14,
+              "fn": 12
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 1534
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 1160,
+              "correction_db": 10,
+              "mae_db": 5.2375,
+              "lower_bound_coverage": 0.9353448275862069,
+              "weak_count": 6,
+              "alert_count": 7,
+              "recall": 0,
+              "precision": 0,
+              "false_alert_fraction_nonweak": 0.006065857885615251,
+              "confusion": {
+                "tp": 0,
+                "tn": 1147,
+                "fp": 7,
+                "fn": 6
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 751
+            },
+            {
+              "name": "Traj_B",
+              "n": 718,
+              "correction_db": 10,
+              "mae_db": 6.218662952646239,
+              "lower_bound_coverage": 0.915041782729805,
+              "weak_count": 5,
+              "alert_count": 4,
+              "recall": 0,
+              "precision": 0,
+              "false_alert_fraction_nonweak": 0.005610098176718092,
+              "confusion": {
+                "tp": 0,
+                "tn": 709,
+                "fp": 4,
+                "fn": 5
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 321
+            },
+            {
+              "name": "Traj_C",
+              "n": 759,
+              "correction_db": 10,
+              "mae_db": 5.5520421607378125,
+              "lower_bound_coverage": 0.924901185770751,
+              "weak_count": 1,
+              "alert_count": 3,
+              "recall": 0,
+              "precision": 0,
+              "false_alert_fraction_nonweak": 0.00395778364116095,
+              "confusion": {
+                "tp": 0,
+                "tn": 755,
+                "fp": 3,
+                "fn": 1
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 462
+            }
+          ]
+        },
+        "spatial_0.95": {
+          "overall": {
+            "n": 2637,
+            "correction_db": 13,
+            "mae_db": 5.595183921122488,
+            "lower_bound_coverage": 0.9647326507394767,
+            "weak_count": 12,
+            "alert_count": 89,
+            "recall": 0,
+            "precision": 0,
+            "false_alert_fraction_nonweak": 0.0339047619047619,
+            "confusion": {
+              "tp": 0,
+              "tn": 2536,
+              "fp": 89,
+              "fn": 12
+            },
+            "unknown_anchor": 0,
+            "cell_supported": 1534
+          },
+          "trajectories": [
+            {
+              "name": "Traj_A",
+              "n": 1160,
+              "correction_db": 13,
+              "mae_db": 5.2375,
+              "lower_bound_coverage": 0.971551724137931,
+              "weak_count": 6,
+              "alert_count": 28,
+              "recall": 0,
+              "precision": 0,
+              "false_alert_fraction_nonweak": 0.024263431542461005,
+              "confusion": {
+                "tp": 0,
+                "tn": 1126,
+                "fp": 28,
+                "fn": 6
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 751
+            },
+            {
+              "name": "Traj_B",
+              "n": 718,
+              "correction_db": 13,
+              "mae_db": 6.218662952646239,
+              "lower_bound_coverage": 0.9526462395543176,
+              "weak_count": 5,
+              "alert_count": 33,
+              "recall": 0,
+              "precision": 0,
+              "false_alert_fraction_nonweak": 0.04628330995792426,
+              "confusion": {
+                "tp": 0,
+                "tn": 680,
+                "fp": 33,
+                "fn": 5
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 321
+            },
+            {
+              "name": "Traj_C",
+              "n": 759,
+              "correction_db": 13,
+              "mae_db": 5.5520421607378125,
+              "lower_bound_coverage": 0.9657444005270093,
+              "weak_count": 1,
+              "alert_count": 28,
+              "recall": 0,
+              "precision": 0,
+              "false_alert_fraction_nonweak": 0.036939313984168866,
+              "confusion": {
+                "tp": 0,
+                "tn": 730,
+                "fp": 28,
+                "fn": 1
+              },
+              "unknown_anchor": 0,
+              "cell_supported": 462
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

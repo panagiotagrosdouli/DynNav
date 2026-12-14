@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {study} from '../experiments/eval_hybrid_certified_policy.mjs';
+import {hybridDecision} from '../code/hybrid_certified_policy.mjs';
+const a=study({small:true}),b=study({small:true});
+assert.deepEqual(a,b);assert.equal(a.exactChecks,16);assert.equal(a.budgetChecks,48);
+const constant=v=>({hidden:0,mu:[0],sigma:[1],V:[0,v]});
+const models={index:[constant(.2),constant(.15)],reverse:[constant(.1),constant(-.1)]};
+assert.equal(hybridDecision(models,[0],.05).selected,'index');
+assert.equal(hybridDecision(models,[0],.2).selected,'greedy_completion');
+assert.throws(()=>hybridDecision(models,[0],-1));
+for(const r of a.tests)assert.equal(r.runs.gated.best.mask,r.full.mask);
+console.log(JSON.stringify({status:'passed',exactChecks:a.exactChecks,budgetChecks:a.budgetChecks,deterministicReplay:true},null,2));
