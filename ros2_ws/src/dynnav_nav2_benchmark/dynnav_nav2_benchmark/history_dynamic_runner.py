@@ -5,12 +5,14 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import sys
 import time
 from pathlib import Path
 
 import rclpy
 from nav2_simple_commander.robot_navigator import BasicNavigator
 from rclpy.time import Time
+from rclpy.utilities import remove_ros_args
 from ros_gz_interfaces.srv import SetEntityPose, SpawnEntity
 from std_msgs.msg import String
 from tf2_ros import Buffer, TransformException, TransformListener
@@ -298,17 +300,23 @@ def _trial(
     }
 
 
-def main(argv: list[str] | None = None) -> int:
+def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--scenario", type=Path, required=True)
     parser.add_argument("--blocker-sdf", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--repetitions", type=int, default=1)
     parser.add_argument("--reset-settle-s", type=float, default=2.0)
-    args, ros_arguments = parser.parse_known_args(argv)
+    raw_argv = sys.argv if argv is None else argv
+    return parser.parse_args(remove_ros_args(args=raw_argv)[1:])
+
+
+def main(argv: list[str] | None = None) -> int:
+    raw_argv = sys.argv if argv is None else [sys.argv[0], *argv]
+    args = _parse_args(raw_argv)
     suite = load_history_execution_suite(args.scenario)
     args.output.mkdir(parents=True, exist_ok=True)
-    rclpy.init(args=ros_arguments)
+    rclpy.init(args=raw_argv)
     nav = BasicNavigator(node_name="dynnav_history_execution_benchmark")
     tf_buffer = Buffer(node=nav)
     tf_listener = TransformListener(tf_buffer, nav, spin_thread=False)
