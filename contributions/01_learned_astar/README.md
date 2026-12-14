@@ -18,6 +18,10 @@ The C01 ERGO learned tie-break planner is now merged through [PR #424](https://g
 
 The synthetic action test starts only the planner server; no motion controller or physical robot is involved. No runtime advantage is claimed. The previous Atlas 8/8 waypoint result is a separate bounded Gazebo experiment. Full navigation and actual hardware trials remain distinct gates.
 
+## Native paired archived-map benchmark
+
+[Protocol and reproduction](docs/NATIVE_PAIRED_MAP_BENCHMARK.md) — a separate production C++ search-core comparison on retained Gazebo rasters, with independent BFS, 64 paired queries per unique grid and six timing repetitions per method. Results pending; no performance claim.
+
 ## Cross-site neural training on authentic LiDAR
 
 New executed [cross-site evidence](CROSS_SITE_NEURAL_EVIDENCE.md): 1,316 recorded scans across Intel and MIT CSAIL, 2,560 computed training labels, 96 held-out generated queries. The independent 11–16–16–1 neural primary heuristic was suboptimal on 32/96; Manhattan-primary neural tie-breaking matched all 96 BFS costs. The original PyTorch network was not executed. No measured latency, physical robot trials or verified footprint clearance.

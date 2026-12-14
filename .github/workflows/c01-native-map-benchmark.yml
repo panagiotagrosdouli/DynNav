@@ -1,0 +1,33 @@
+name: C01 native paired map benchmark
+on:
+  pull_request:
+    paths:
+      - 'contributions/01_learned_astar/experiments/native_map_benchmark.*'
+      - 'ros2_ws/src/dynnav_nav2_cpp/include/dynnav_nav2_cpp/c01_*.hpp'
+      - '.github/workflows/c01-native-map-benchmark.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile production search and run paired benchmark
+        run: |
+          python -m pip install 'Pillow==11.3.0'
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror -Iros2_ws/src/dynnav_nav2_cpp/include contributions/01_learned_astar/experiments/native_map_benchmark.cpp -o /tmp/c01-native-map
+          python contributions/01_learned_astar/experiments/native_map_benchmark.py --binary /tmp/c01-native-map --output results/c01-native-map
+      - name: Retain raw paired observations and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c01-native-paired-map-benchmark
+          path: results/c01-native-map
+          if-no-files-found: warn
