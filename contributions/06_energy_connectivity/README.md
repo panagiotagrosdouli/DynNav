@@ -1,5 +1,9 @@
 # Energy and Connectivity-Aware Planning
 
+## Chronological radio evaluation — 2026-12-11
+
+[Executed forward-date received-RSSI analysis](CHRONOLOGICAL_RSSI_EVIDENCE_2026-12-11.md), 69,138 accepted real received packets across ten files, four radio-date test groups. Spatial MAE improves but weak-signal recall remains poor; no electrical energy or delivery-rate claim.
+
 ## Recorded Gazebo motion · C06
 
 ![C06 Gazebo](robot/rendered.gif)

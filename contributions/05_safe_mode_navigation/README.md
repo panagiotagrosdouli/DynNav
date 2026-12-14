@@ -1,5 +1,9 @@
 # Safe-Mode Navigation
 
+## Recorded timestamp watchdog follow-up — 2026-12-11
+
+[Executed 20-variant replay](RECORDED_TIME_GAP_EVIDENCE_2026-12-11.md) on 1,316 real LiDAR scans; prior site summaries reproduced exactly. Recorded sampling gaps strongly affect watchdog stop-time diagnostics. No native ROS watchdog or physical braking validation.
+
 ## Recorded Gazebo motion · C05
 
 ![C05 Gazebo](robot/rendered.gif)
