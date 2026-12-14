@@ -1,0 +1,31 @@
+# C18 — Shield research robot
+
+![Shield model and intended architecture](overview.svg)
+
+**Intended contribution-specific mission:** Enforce a formal command safety gate. Ελέγχει τις εντολές με τυπικούς περιορισμούς ασφάλειας.
+
+**Model:** [SDF](model.sdf). Differential-drive chassis 0.48 × 0.30 m, sensors imu, lidar. Separate ROS 2 / Gazebo topics under `/model/c18/` (cmd_vel, odometry, ground_truth, imu and configured rendering sensors).
+
+**Commissioning:** isolated velocity/turn profile with independent simulator world-pose measurements; the original contribution algorithm is not yet connected to this commissioning driver. The intended mission is not the commissioning pass criterion.
+
+**Authentic dataset candidates:** new commissioned dynamics and disturbance logs. See the parent contribution for retained evidence; this robot directory does not assert acquisition or physical deployment.
+
+**Research gate:** Verify assumptions and constraint feasibility.
+
+Run from the repository root using the [fleet guide](../../../robots/README.md). [Fleet CI and visual trace artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml). A schematic is not a simulator screenshot; the workflow retains actual odometry/world-pose traces separately.
+
+## Observed ROS 2 / Gazebo commissioning — 2026-12-14
+
+![Measured Shield trajectory and speed from Gazebo](measured_commissioning.svg)
+
+**PASS** — displacement 0.6816 m, yaw change 0.6084 rad, 101 world-pose samples, 101 wheel odometry messages, 108 IMU messages. Bounded commissioning profile, not execution of the original contribution-specific algorithm. The plot is derived from the downsampled actual Gazebo world poses logged by CI; no artificial replacement trajectory.
+
+[Observed trace and report](measured_commissioning.json) · [Exact CI job](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/job/151662471772) · [Raw artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16752659194). Source revision: `f7f8b4ec4c8e1d27caa84d7075e6b39c2fb7da7a`. These are simulated sensor measurements, not physical robot data.
+
+## Executed contribution mission — 2026-12-14
+
+![Observed actual simulated mission](lidar_safety_mission.svg)
+
+**PASS** — 167 actual Gazebo LiDAR scans; conservative minimum body clearance 0.2710 m; final command 0.000 m/s. 146 CBF command corrections in straight approach; not a general formal safety theorem.
+
+[Observed evidence](lidar_safety_mission.json) · [Successful run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300150589) · [Raw artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300150589/artifacts/16759771206). Simulated robot experiment, not physical data or cross-world efficacy.

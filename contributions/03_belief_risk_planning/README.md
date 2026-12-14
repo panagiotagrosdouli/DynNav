@@ -1,5 +1,38 @@
 # Belief-Space and Risk-Aware Planning
 
+### Executed native research mission in Gazebo — 2026-12-14
+
+![Observed Gazebo mission](robot/native_mission_wheel_imu.svg)
+
+**PASS** — 7/7 waypoints; independent final position error 0.076 m with unchanged 0.250 m gate. Wheel/IMU feedback and revised tracker; prior failure retained.
+
+[Observed evidence](robot/native_mission_wheel_imu.json) · [ROS 2/Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299735764)
+
+
+## Aegis — dedicated C03 research robot
+
+![Aegis robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Plan around uncertain obstacles. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c03/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Aegis trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.554 m, 101 world pose samples, 101 wheel odometry messages and 108 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753839005)
+
+![Native planned route and observed Gazebo trajectory](robot/native_mission_observed.svg)
+
+**Native mission: FAIL.** Wheel-odometry waypoints 7/7; independent final error 0.283 m (0.250 m acceptance threshold). [Observed evidence](robot/native_mission_observed.json).
+
+
+
 ## 2026-12-14 — Shared-cell minimax regret and C02-compatible gate
 
 [Exact shared-cell regret](docs/SHARED_CELL_REGRET_2026-12-14.md) derives a finite-library decision theorem for simple grid routes sharing static scores in a full [0,1] box. 900 pair/alpha comparisons (72,900 ternary assignments) and three additional controls executed in connected JS; geometry-only replay on 12 archived query groups and four illustrative parameters tightens the optimal regret bound in 21/48 conditions and improves actual model regret over the independent-box choice in 10/48. No improvement at alpha=.90 or .95 in this stress test. No new raw replay, calibration, physical safety or ROS evidence.

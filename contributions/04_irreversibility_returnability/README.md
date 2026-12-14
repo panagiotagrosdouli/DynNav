@@ -1,5 +1,38 @@
 # Irreversibility, Returnability, and Recoverability
 
+### Executed native research mission in Gazebo — 2026-12-14
+
+![Observed Gazebo mission](robot/native_mission_wheel_imu.svg)
+
+**PASS** — 10/10 waypoints; independent final position error 0.053 m with unchanged 0.250 m gate. Wheel/IMU feedback and revised tracker; prior failure retained.
+
+[Observed evidence](robot/native_mission_wheel_imu.json) · [ROS 2/Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299735764)
+
+
+## Odysseus — dedicated C04 research robot
+
+![Odysseus robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Preserve a route back to base. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c04/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Odysseus trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.596 m, 101 world pose samples, 101 wheel odometry messages and 108 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753839005)
+
+![Native planned route and observed Gazebo trajectory](robot/native_mission_observed.svg)
+
+**Native mission: FAIL.** Wheel-odometry waypoints 10/10; independent final error 0.616 m (0.250 m acceptance threshold). [Observed evidence](robot/native_mission_observed.json).
+
+
+
 ## 2026-12-14 — Multi-cell returnability and minimum cuts
 
 [Exact internal minimum-cut study](docs/MULTICELL_RETURNABILITY_2026-12-14.md) extends the single-deletion model to arbitrary sets of simultaneous internal vertex deletions using node-split max flow. Three pinned historical real laser logs, 270 ordered queries; robustness to two internal deletions: Intel Research Lab 90/90; MIT CSAIL 18/90; Örebro 42/90. Retrospective restricted cuts among later occupied labels are separately reported. No physical obstacle or causal safety claim.

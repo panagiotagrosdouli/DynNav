@@ -1,5 +1,34 @@
 # Contribution 11 — VLM Navigation Agent with Goal Validation
 
+### Actual Gazebo Harmonic rendering and ROS bag — 2026-12-14
+
+![Iris actual Gazebo overhead camera frame](robot/gazebo_scene.png)
+
+**PASS — rendered sensor commissioning.** Sensor counts during the motion check: rgb: 16, depth: 16. MCAP bag: 3235 messages for the batch. The PNG is from an independent simulator observer camera, with SHA-256 verified on decoded bytes. Not a physical robot photograph or validation of the full autonomous mission.
+
+[Image and sensor provenance](robot/gazebo_rendered_evidence.json) · [ROS bag and full artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16757656729)
+
+
+## Iris — dedicated C11 research robot
+
+![Iris robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Ground a visual navigation goal. Sensors: imu, rgb, depth. Dedicated Gazebo model and ROS 2 topics `/model/c11/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Iris trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.642 m, 101 world pose samples, 101 wheel odometry messages and 108 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753534888)
+
+
+
 ## Latest authentic-data audit — 2026-12-10
 
 Two complete pinned author Touchdown JSONL splits (CC BY 4.0). Fit ridge predictors on dev, score on test: route transitions and normalized spatial target click. No route-ID overlap, explicit panorama overlap subsets, source blob checks and per-route numerical results. No real images consumed, no VLM inference, C11 goal validator, physical navigation or official VLN success metrics. Standalone CLI/CI pending. Raw instructions not redistributed. [PR #318](https://github.com/panagiotagrosdouli/DynNav/pull/318)

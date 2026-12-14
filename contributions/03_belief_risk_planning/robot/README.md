@@ -1,0 +1,39 @@
+# C03 — Aegis research robot
+
+![Aegis model and intended architecture](overview.svg)
+
+**Intended contribution-specific mission:** Plan around uncertain obstacles. Σχεδιάζει διαδρομή λαμβάνοντας υπόψη κίνδυνο.
+
+**Model:** [SDF](model.sdf). Differential-drive chassis 0.48 × 0.30 m, sensors imu, lidar. Separate ROS 2 / Gazebo topics under `/model/c03/` (cmd_vel, odometry, ground_truth, imu and configured rendering sensors).
+
+**Commissioning:** isolated velocity/turn profile with independent simulator world-pose measurements; the original contribution algorithm is not yet connected to this commissioning driver. The intended mission is not the commissioning pass criterion.
+
+**Authentic dataset candidates:** Dingo LiDAR; SCAND. See the parent contribution for retained evidence; this robot directory does not assert acquisition or physical deployment.
+
+**Research gate:** Evaluate belief risk and collision outcomes.
+
+Run from the repository root using the [fleet guide](../../../robots/README.md). [Fleet CI and visual trace artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml). A schematic is not a simulator screenshot; the workflow retains actual odometry/world-pose traces separately.
+
+## Observed ROS 2 / Gazebo commissioning — 2026-12-14
+
+![Measured Aegis trajectory and speed from Gazebo](measured_commissioning.svg)
+
+**PASS** — displacement 0.5544 m, yaw change 0.6086 rad, 101 world-pose samples, 101 wheel odometry messages, 108 IMU messages. Bounded commissioning profile, not execution of the original contribution-specific algorithm. The plot is derived from the downsampled actual Gazebo world poses logged by CI; no artificial replacement trajectory.
+
+[Observed trace and report](measured_commissioning.json) · [Exact CI job](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/job/151662471262) · [Raw artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753839005). Source revision: `f7f8b4ec4c8e1d27caa84d7075e6b39c2fb7da7a`. These are simulated sensor measurements, not physical robot data.
+
+## Native contribution mission: observed negative result
+
+![Native route versus observed Gazebo trajectory](native_mission_observed.svg)
+
+**FAIL at the original 0.25 m independent world-position acceptance threshold.** The controller's wheel-odometry waypoints reached 7/7, but the actual simulated final position error was 0.2830 m. original belief-space A* with declared synthetic additive covariance. This is a genuine executed negative result, not a successful mission or physical robot test. The gap indicates a tracking/odometry discrepancy; its cause has not yet been isolated.
+
+[Observed mission trace](native_mission_observed.json) · [Exact run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49293212402)
+
+## Executed contribution mission — 2026-12-14
+
+![Observed actual simulated mission](native_mission_wheel_imu.svg)
+
+**PASS** — 7/7 waypoints; independent final error 0.0765 m below the unchanged 0.250 m criterion. Wheel/IMU feedback and revised bounded tracker; earlier wheel-only negative result retained. original belief-space A* with declared synthetic additive covariance.
+
+[Observed evidence](native_mission_wheel_imu.json) · [Successful run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299735764) · [Raw artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299735764/artifacts/16757706878). Simulated robot experiment, not physical data or cross-world efficacy.

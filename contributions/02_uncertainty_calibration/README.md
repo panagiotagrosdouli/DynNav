@@ -1,5 +1,25 @@
 # DynNav C02 — Uncertainty Estimation and Calibration
 
+## Sigma — dedicated C02 research robot
+
+![Sigma robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Calibrate localization uncertainty. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c02/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Sigma trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.512 m, 101 world pose samples, 101 wheel odometry messages and 108 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753839005)
+
+
+
 ## 2026-12-14 — C02 closure continuation (software controls, not certification)
 
 The full native workflow at PR #376, run [49161505302](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49161505302), returned failure with job 151231251416, no recorded steps, and its log endpoint returned 404 BlobNotFound. This is not a recorded numerical test failure. Local DNS for github.com, api.github.com and raw.githubusercontent.com was unavailable. No native raw-source training or native external replay ran in this work session.

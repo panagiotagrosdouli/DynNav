@@ -5,6 +5,33 @@
 32 πραγματικά TUM RGB-D frames εκπαίδευσης, 12 αξιολόγησης, 1.163 Gaussian centers από 1.920 σημεία· RMSE 0,0614 m έναντι 0,0604 m. Όχι πλήρες differentiable 3DGS.
 
 [Τεκμήριο 1](../../evidence/c23_c24_real_tum_training_2026-12-14.json) · [Συνολική απογραφή](../../docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
+### Πραγματική λήψη Gazebo Harmonic και ROS bag — 14/12/2026
+
+![Εικόνα του Splat από τον πραγματικό renderer Gazebo](robot/gazebo_scene.png)
+
+**PASS — έλεγχος rendering και αισθητήρων.** Αισθητήρες: rgb: 16 μηνύματα, depth: 16 μηνύματα κατά τον έλεγχο κίνησης. ROS bag MCAP: 3235 μηνύματα για την ομάδα. Το PNG προέρχεται από ανεξάρτητη κάμερα παρατήρησης του simulator και επαληθεύτηκε με SHA-256. Δεν είναι φωτογραφία φυσικού ρομπότ ούτε απόδειξη πλήρους αυτόνομης αποστολής.
+
+[Τεκμηρίωση PNG και αισθητήρων](robot/gazebo_rendered_evidence.json) · [ROS bag και πλήρη αρχεία](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16757656729)
+
+
+## Το ερευνητικό ρομπότ Splat (C23)
+
+![Σχεδιαστικό διάγραμμα του Splat](robot/overview.svg)
+
+**Αποστολή-στόχος:** Συλλέγει βαθμονομημένες λήψεις για Gaussian Splatting. Αισθητήρες: imu, rgb, depth. Ξεχωριστό μοντέλο Gazebo και ROS 2 topics `/model/c23/...`.
+
+[Μοντέλο, λειτουργία και όρια](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo εκτέλεση και τροχιές](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+Η εικόνα είναι σχεδιαστική απεικόνιση. Ο αρχικός έλεγχος εκτελεί κίνηση και καταγράφει πραγματικά μηνύματα του simulator· δεν πιστοποιεί την αποστολή-στόχο ούτε φυσικό ρομπότ.
+
+### Μετρημένη εκτέλεση ROS 2 / Gazebo — 14/12/2026
+
+![Μετρημένη τροχιά και ταχύτητα Splat](robot/measured_commissioning.svg)
+
+**PASS — έλεγχος κίνησης:** μετατόπιση 0.640 m, 101 δείγματα θέσης, 101 μηνύματα οδομετρίας και 108 IMU. Πρόκειται για πραγματική εκτέλεση προσομοίωσης, όχι καταγραφή φυσικού ρομπότ. Ο έλεγχος κίνησης δεν πιστοποιεί την ερευνητική αποστολή.
+
+[Μετρήσεις JSON](robot/measured_commissioning.json) · [Ακατέργαστα αρχεία εκτέλεσης](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16754710237)
+
 
 
 [English — πλήρης τεχνική τεκμηρίωση](README.md)

@@ -1,5 +1,25 @@
 # Contribution 16 — Federated Navigation Learning
 
+## Federator — dedicated C16 research robot
+
+![Federator robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Train local client and aggregate models. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c16/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Federator trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.598 m, 101 world pose samples, 101 wheel odometry messages and 108 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16752659194)
+
+
+
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update

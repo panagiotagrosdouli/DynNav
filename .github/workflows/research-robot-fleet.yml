@@ -1,0 +1,83 @@
+name: C01-C26 actual ROS 2 Gazebo robot fleet commissioning
+on:
+  pull_request:
+    paths:
+      - 'robots/**'
+      - 'scripts/research_fleet/**'
+      - 'configs/contributions/robot_fleet.json'
+      - 'contributions/*/robot/**'
+      - '.github/workflows/research-robot-fleet.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fleet:
+    name: Fleet ${{ matrix.batch }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container: ros:jazzy-ros-base-noble
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - batch: C01-C07
+            ids: C01,C02,C03,C04,C05,C06,C07
+          - batch: C08-C14
+            ids: C08,C09,C10,C11,C12,C13,C14
+          - batch: C15-C20
+            ids: C15,C16,C17,C18,C19,C20
+          - batch: C21-C26
+            ids: C21,C22,C23,C24,C25,C26
+    defaults:
+      run:
+        shell: bash
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      QT_QPA_PLATFORM: offscreen
+      ROS_DOMAIN_ID: "43"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Validate all 26 robot model and topic contracts
+        run: python3 -m unittest discover -s scripts/research_fleet -p 'test_*.py'
+      - name: Install real ROS 2 and Gazebo Harmonic
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ros-jazzy-ros-gz ros-jazzy-rclpy ros-jazzy-geometry-msgs ros-jazzy-nav-msgs ros-jazzy-sensor-msgs
+          source /opt/ros/jazzy/setup.bash
+          gz sim --versions
+          ros2 pkg prefix ros_gz_bridge
+      - name: Run real simulator and ROS bridge, retain raw world and wheel poses
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          set -u
+          git config --global --add safe.directory "$PWD"
+          out="$PWD/results/research_fleet/${{ matrix.batch }}"
+          mkdir -p "$out"
+          python3 scripts/research_fleet/build_world.py --ids "${{ matrix.ids }}" --out "$out"
+          gz sim --versions > "$out/gazebo_versions.txt"
+          git rev-parse HEAD > "$out/source_revision.txt"
+          gz sim -r -s "$out/world.sdf" > "$out/gazebo.log" 2>&1 &
+          gzpid=$!
+          ros2 run ros_gz_bridge parameter_bridge --ros-args -p config_file:="$out/bridge.yaml" > "$out/bridge.log" 2>&1 &
+          bridgepid=$!
+          trap 'kill "$bridgepid" "$gzpid" 2>/dev/null || true' EXIT
+          timeout --signal=INT --kill-after=10s 180s python3 scripts/research_fleet/commission.py --ids "${{ matrix.ids }}" --out "$out"
+      - name: Print simulator diagnostics on failure
+        if: failure()
+        run: |
+          out="$PWD/results/research_fleet/${{ matrix.batch }}"
+          for log in "$out/gazebo.log" "$out/bridge.log"; do
+            if test -f "$log"; then tail -150 "$log"; fi
+          done
+      - name: Retain observed data and per-robot trajectory visuals
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dynnav-fleet-${{ matrix.batch }}
+          path: results/research_fleet/${{ matrix.batch }}
+          if-no-files-found: warn
+          retention-days: 14

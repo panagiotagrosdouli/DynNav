@@ -5,6 +5,24 @@
 Δύο πραγματικές εκπαιδεύσεις volumetric radiance field με 28.722 ακτίνες TUM· PSNR 14,37/14,07 dB, RMSE βάθους 0,221/0,242 m. Δεν τεκμηριώνεται βαθμονόμηση αβεβαιότητας.
 
 [Τεκμήριο 1](../../evidence/c23_c24_real_tum_training_2026-12-14.json) · [Συνολική απογραφή](../../docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
+## Το ερευνητικό ρομπότ Radiance (C24)
+
+![Σχεδιαστικό διάγραμμα του Radiance](robot/overview.svg)
+
+**Αποστολή-στόχος:** Εκτιμά αβεβαιότητα νευρωνικού τρισδιάστατου χάρτη. Αισθητήρες: imu, rgb, depth. Ξεχωριστό μοντέλο Gazebo και ROS 2 topics `/model/c24/...`.
+
+[Μοντέλο, λειτουργία και όρια](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo εκτέλεση και τροχιές](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+Η εικόνα είναι σχεδιαστική απεικόνιση. Ο αρχικός έλεγχος εκτελεί κίνηση και καταγράφει πραγματικά μηνύματα του simulator· δεν πιστοποιεί την αποστολή-στόχο ούτε φυσικό ρομπότ.
+
+### Μετρημένη εκτέλεση ROS 2 / Gazebo — 14/12/2026
+
+![Μετρημένη τροχιά και ταχύτητα Radiance](robot/measured_commissioning.svg)
+
+**PASS — έλεγχος κίνησης:** μετατόπιση 0.681 m, 101 δείγματα θέσης, 101 μηνύματα οδομετρίας και 108 IMU. Πρόκειται για πραγματική εκτέλεση προσομοίωσης, όχι καταγραφή φυσικού ρομπότ. Ο έλεγχος κίνησης δεν πιστοποιεί την ερευνητική αποστολή.
+
+[Μετρήσεις JSON](robot/measured_commissioning.json) · [Ακατέργαστα αρχεία εκτέλεσης](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16754710237)
+
 
 
 [English — πλήρης τεχνική τεκμηρίωση](README.md)

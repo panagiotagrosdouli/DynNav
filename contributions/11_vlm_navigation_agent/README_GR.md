@@ -1,5 +1,34 @@
 # Πλοήγηση με μοντέλα όρασης-γλώσσας
 
+### Πραγματική λήψη Gazebo Harmonic και ROS bag — 14/12/2026
+
+![Εικόνα του Iris από τον πραγματικό renderer Gazebo](robot/gazebo_scene.png)
+
+**PASS — έλεγχος rendering και αισθητήρων.** Αισθητήρες: rgb: 16 μηνύματα, depth: 16 μηνύματα κατά τον έλεγχο κίνησης. ROS bag MCAP: 3235 μηνύματα για την ομάδα. Το PNG προέρχεται από ανεξάρτητη κάμερα παρατήρησης του simulator και επαληθεύτηκε με SHA-256. Δεν είναι φωτογραφία φυσικού ρομπότ ούτε απόδειξη πλήρους αυτόνομης αποστολής.
+
+[Τεκμηρίωση PNG και αισθητήρων](robot/gazebo_rendered_evidence.json) · [ROS bag και πλήρη αρχεία](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16757656729)
+
+
+## Το ερευνητικό ρομπότ Iris (C11)
+
+![Σχεδιαστικό διάγραμμα του Iris](robot/overview.svg)
+
+**Αποστολή-στόχος:** Αντιστοιχίζει οπτικό στόχο σε αποστολή πλοήγησης. Αισθητήρες: imu, rgb, depth. Ξεχωριστό μοντέλο Gazebo και ROS 2 topics `/model/c11/...`.
+
+[Μοντέλο, λειτουργία και όρια](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo εκτέλεση και τροχιές](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+Η εικόνα είναι σχεδιαστική απεικόνιση. Ο αρχικός έλεγχος εκτελεί κίνηση και καταγράφει πραγματικά μηνύματα του simulator· δεν πιστοποιεί την αποστολή-στόχο ούτε φυσικό ρομπότ.
+
+### Μετρημένη εκτέλεση ROS 2 / Gazebo — 14/12/2026
+
+![Μετρημένη τροχιά και ταχύτητα Iris](robot/measured_commissioning.svg)
+
+**PASS — έλεγχος κίνησης:** μετατόπιση 0.642 m, 101 δείγματα θέσης, 101 μηνύματα οδομετρίας και 108 IMU. Πρόκειται για πραγματική εκτέλεση προσομοίωσης, όχι καταγραφή φυσικού ρομπότ. Ο έλεγχος κίνησης δεν πιστοποιεί την ερευνητική αποστολή.
+
+[Μετρήσεις JSON](robot/measured_commissioning.json) · [Ακατέργαστα αρχεία εκτέλεσης](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753534888)
+
+
+
 ## Νεότερος έλεγχος πραγματικών δεδομένων — 2026-12-10
 
 Πραγματικές ανθρώπινες οδηγίες Touchdown, κειμενικά μοντέλα· όχι εικόνες ή VLM. [PR #318](https://github.com/panagiotagrosdouli/DynNav/pull/318)

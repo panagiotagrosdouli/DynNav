@@ -5,6 +5,24 @@
 Πραγματική offline επιβλεπόμενη εκπαίδευση από εντολές Dingo, τρία seeds· όχι PPO σε καταγραφές. Το baseline τελευταίας εντολής υπερέχει.
 
 [Τεκμήριο 1](../../evidence/c20_c22_real_dingo_training_2026-12-14.json) · [Συνολική απογραφή](../../docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
+## Το ερευνητικό ρομπότ Pioneer (C21)
+
+![Σχεδιαστικό διάγραμμα του Pioneer](robot/overview.svg)
+
+**Αποστολή-στόχος:** Μαθαίνει πολιτική πλοήγησης με PPO. Αισθητήρες: imu, lidar. Ξεχωριστό μοντέλο Gazebo και ROS 2 topics `/model/c21/...`.
+
+[Μοντέλο, λειτουργία και όρια](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo εκτέλεση και τροχιές](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+Η εικόνα είναι σχεδιαστική απεικόνιση. Ο αρχικός έλεγχος εκτελεί κίνηση και καταγράφει πραγματικά μηνύματα του simulator· δεν πιστοποιεί την αποστολή-στόχο ούτε φυσικό ρομπότ.
+
+### Μετρημένη εκτέλεση ROS 2 / Gazebo — 14/12/2026
+
+![Μετρημένη τροχιά και ταχύτητα Pioneer](robot/measured_commissioning.svg)
+
+**PASS — έλεγχος κίνησης:** μετατόπιση 0.556 m, 101 δείγματα θέσης, 101 μηνύματα οδομετρίας και 107 IMU. Πρόκειται για πραγματική εκτέλεση προσομοίωσης, όχι καταγραφή φυσικού ρομπότ. Ο έλεγχος κίνησης δεν πιστοποιεί την ερευνητική αποστολή.
+
+[Μετρήσεις JSON](robot/measured_commissioning.json) · [Ακατέργαστα αρχεία εκτέλεσης](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16754710237)
+
 
 
 [English — πλήρης τεχνική τεκμηρίωση](README.md)

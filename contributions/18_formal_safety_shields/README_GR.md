@@ -1,5 +1,34 @@
 # C18 — Τυπικές ασπίδες ασφαλείας
 
+### Εκτελεσμένη ερευνητική αποστολή Gazebo — 2026-12-14
+
+![Observed Gazebo mission](robot/lidar_safety_mission.svg)
+
+**PASS** — 167 σαρώσεις LiDAR από τον simulator, ελάχιστη συντηρητική απόσταση αμαξώματος 0.271 m, τελική εντολή 0 m/s. Ευθύγραμμη προσέγγιση στατικού τοίχου, όχι γενική πιστοποίηση ασφάλειας.
+
+[Μετρημένα αποτελέσματα](robot/lidar_safety_mission.json) · [ROS 2/Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300150589)
+
+
+## Το ερευνητικό ρομπότ Shield (C18)
+
+![Σχεδιαστικό διάγραμμα του Shield](robot/overview.svg)
+
+**Αποστολή-στόχος:** Ελέγχει τις εντολές με τυπικούς περιορισμούς ασφάλειας. Αισθητήρες: imu, lidar. Ξεχωριστό μοντέλο Gazebo και ROS 2 topics `/model/c18/...`.
+
+[Μοντέλο, λειτουργία και όρια](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo εκτέλεση και τροχιές](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+Η εικόνα είναι σχεδιαστική απεικόνιση. Ο αρχικός έλεγχος εκτελεί κίνηση και καταγράφει πραγματικά μηνύματα του simulator· δεν πιστοποιεί την αποστολή-στόχο ούτε φυσικό ρομπότ.
+
+### Μετρημένη εκτέλεση ROS 2 / Gazebo — 14/12/2026
+
+![Μετρημένη τροχιά και ταχύτητα Shield](robot/measured_commissioning.svg)
+
+**PASS — έλεγχος κίνησης:** μετατόπιση 0.682 m, 101 δείγματα θέσης, 101 μηνύματα οδομετρίας και 108 IMU. Πρόκειται για πραγματική εκτέλεση προσομοίωσης, όχι καταγραφή φυσικού ρομπότ. Ο έλεγχος κίνησης δεν πιστοποιεί την ερευνητική αποστολή.
+
+[Μετρήσεις JSON](robot/measured_commissioning.json) · [Ακατέργαστα αρχεία εκτέλεσης](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16752659194)
+
+
+
 [English — πλήρης τεχνική τεκμηρίωση](README.md)
 
 ## Πραγματικά δεδομένα — ενημέρωση 10/12/2026
