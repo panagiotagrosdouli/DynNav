@@ -1,0 +1,1307 @@
+{
+  "protocol": "Exploratory quality gate using trailing 32 command gaps and current command age. Matched prior windows; gate is output-only, no filtering of adaptation history. Causal command thinning is a controlled sensitivity study, not new independent data. Connector returned blobs with matching ASCII lengths and parsed row counts; native CLI hashes bytes but was not run.",
+  "source_repo": "ChengeYang/Probabilistic-Robotics-Algorithms",
+  "source_commit": "b597045a9dd86bbb93799607691d7cc3f4e7d8b8",
+  "model_blob": "6af29b3ef28a2e048f7824d2984e07a2d36774af",
+  "sources": [
+    {
+      "session": 4,
+      "files": [
+        {
+          "path": "0.Dataset0/Groundtruth.dat",
+          "sha": "0a58f51ae0b4dafbfaea747ea3563980993fec86",
+          "bytes": 4812695,
+          "n": 87676
+        },
+        {
+          "path": "0.Dataset0/Odometry.dat",
+          "sha": "a06f50cb27783a9d6ee56de446a23662ff410c54",
+          "bytes": 3275871,
+          "n": 95818
+        }
+      ]
+    },
+    {
+      "session": 9,
+      "files": [
+        {
+          "path": "0.Dataset1/Groundtruth.dat",
+          "sha": "a3fee36036087ce31443ea1b530150176835d379",
+          "bytes": 7206122,
+          "n": 125925
+        },
+        {
+          "path": "0.Dataset1/Odometry.dat",
+          "sha": "cdd1e34d7eb20bd08037fa1464485f6d1417e80d",
+          "bytes": 393408,
+          "n": 11524
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "name": "dense",
+      "age": 0.05,
+      "median": 0.025,
+      "max": 0.15
+    },
+    {
+      "name": "sparse_tolerant",
+      "age": 0.1,
+      "median": 0.15,
+      "max": 0.35
+    }
+  ],
+  "baseline_checks": 32,
+  "results": [
+    {
+      "session": 4,
+      "horizon_s": 1,
+      "delay_s": 5,
+      "cap_m": 0.25,
+      "eligible": 1386,
+      "windows": 1376,
+      "baseline": {
+        "fixed": {
+          "n": 1376,
+          "issued": 1376,
+          "covered": 1344,
+          "acceptance": 1,
+          "conditional_coverage": 0.9767441860465116,
+          "covered_all": 0.9767441860465116,
+          "mean_radius_m": 0.06741555726165809,
+          "p95_radius_m": 0.0674155572616589
+        },
+        "frozen": {
+          "n": 1376,
+          "issued": 1376,
+          "covered": 1338,
+          "acceptance": 1,
+          "conditional_coverage": 0.9723837209302325,
+          "covered_all": 0.9723837209302325,
+          "mean_radius_m": 0.0295193465094509,
+          "p95_radius_m": 0.07244770862573906
+        },
+        "adaptive": {
+          "n": 1376,
+          "issued": 1376,
+          "covered": 1310,
+          "acceptance": 1,
+          "conditional_coverage": 0.9520348837209303,
+          "covered_all": 0.9520348837209303,
+          "mean_radius_m": 0.028577170867445302,
+          "p95_radius_m": 0.0827298306274723
+        },
+        "selected": {
+          "n": 1376,
+          "issued": 1339,
+          "covered": 1301,
+          "acceptance": 0.9731104651162791,
+          "conditional_coverage": 0.9716206123973115,
+          "covered_all": 0.9454941860465116,
+          "mean_radius_m": 0.03019057739310719,
+          "p95_radius_m": 0.07244770862573906
+        }
+      },
+      "gates": [
+        {
+          "profile": "dense",
+          "quality_pass": 1293,
+          "reason_counts_nonexclusive": {
+            "cold": 0,
+            "age": 4,
+            "median": 67,
+            "max": 15
+          },
+          "adaptive_quality": {
+            "n": 1376,
+            "issued": 1293,
+            "covered": 1238,
+            "acceptance": 0.9396802325581395,
+            "conditional_coverage": 0.9574632637277649,
+            "covered_all": 0.8997093023255814,
+            "mean_radius_m": 0.02789132257436831,
+            "p95_radius_m": 0.07675822892368957
+          },
+          "selective_quality": {
+            "n": 1376,
+            "issued": 1268,
+            "covered": 1237,
+            "acceptance": 0.9215116279069767,
+            "conditional_coverage": 0.9755520504731862,
+            "covered_all": 0.8989825581395349,
+            "mean_radius_m": 0.029625182668427757,
+            "p95_radius_m": 0.07244770862573906
+          },
+          "frozen_quality": {
+            "n": 1376,
+            "issued": 1293,
+            "covered": 1263,
+            "acceptance": 0.9396802325581395,
+            "conditional_coverage": 0.9767981438515081,
+            "covered_all": 0.9178779069767442,
+            "mean_radius_m": 0.028940653742212937,
+            "p95_radius_m": 0.07244770862573906
+          }
+        },
+        {
+          "profile": "sparse_tolerant",
+          "quality_pass": 1371,
+          "reason_counts_nonexclusive": {
+            "cold": 0,
+            "age": 0,
+            "median": 0,
+            "max": 5
+          },
+          "adaptive_quality": {
+            "n": 1376,
+            "issued": 1371,
+            "covered": 1306,
+            "acceptance": 0.9963662790697675,
+            "conditional_coverage": 0.9525893508388038,
+            "covered_all": 0.9491279069767442,
+            "mean_radius_m": 0.028555685862961824,
+            "p95_radius_m": 0.0827298306274723
+          },
+          "selective_quality": {
+            "n": 1376,
+            "issued": 1334,
+            "covered": 1296,
+            "acceptance": 0.9694767441860465,
+            "conditional_coverage": 0.9715142428785607,
+            "covered_all": 0.9418604651162791,
+            "mean_radius_m": 0.030169789204101464,
+            "p95_radius_m": 0.07244770862573906
+          },
+          "frozen_quality": {
+            "n": 1376,
+            "issued": 1371,
+            "covered": 1333,
+            "acceptance": 0.9963662790697675,
+            "conditional_coverage": 0.9722830051057623,
+            "covered_all": 0.96875,
+            "mean_radius_m": 0.029496671382863066,
+            "p95_radius_m": 0.07244770862573906
+          }
+        }
+      ]
+    },
+    {
+      "session": 4,
+      "horizon_s": 1,
+      "delay_s": 30,
+      "cap_m": 0.25,
+      "eligible": 1386,
+      "windows": 1376,
+      "baseline": {
+        "fixed": {
+          "n": 1376,
+          "issued": 1376,
+          "covered": 1344,
+          "acceptance": 1,
+          "conditional_coverage": 0.9767441860465116,
+          "covered_all": 0.9767441860465116,
+          "mean_radius_m": 0.06741555726165809,
+          "p95_radius_m": 0.0674155572616589
+        },
+        "frozen": {
+          "n": 1376,
+          "issued": 1376,
+          "covered": 1338,
+          "acceptance": 1,
+          "conditional_coverage": 0.9723837209302325,
+          "covered_all": 0.9723837209302325,
+          "mean_radius_m": 0.0295193465094509,
+          "p95_radius_m": 0.07244770862573906
+        },
+        "adaptive": {
+          "n": 1376,
+          "issued": 1376,
+          "covered": 1303,
+          "acceptance": 1,
+          "conditional_coverage": 0.9469476744186046,
+          "covered_all": 0.9469476744186046,
+          "mean_radius_m": 0.028289447412664596,
+          "p95_radius_m": 0.07760642642099504
+        },
+        "selected": {
+          "n": 1376,
+          "issued": 1314,
+          "covered": 1273,
+          "acceptance": 0.9549418604651163,
+          "conditional_coverage": 0.9687975646879756,
+          "covered_all": 0.9251453488372093,
+          "mean_radius_m": 0.029853834782170942,
+          "p95_radius_m": 0.07244770862573906
+        }
+      },
+      "gates": [
+        {
+          "profile": "dense",
+          "quality_pass": 1293,
+          "reason_counts_nonexclusive": {
+            "cold": 0,
+            "age": 4,
+            "median": 67,
+            "max": 15
+          },
+          "adaptive_quality": {
+            "n": 1376,
+            "issued": 1293,
+            "covered": 1231,
+            "acceptance": 0.9396802325581395,
+            "conditional_coverage": 0.9520494972931168,
+            "covered_all": 0.8946220930232558,
+            "mean_radius_m": 0.027513321952668007,
+            "p95_radius_m": 0.07244770862573906
+          },
+          "selective_quality": {
+            "n": 1376,
+            "issued": 1243,
+            "covered": 1213,
+            "acceptance": 0.903343023255814,
+            "conditional_coverage": 0.9758648431214803,
+            "covered_all": 0.8815406976744186,
+            "mean_radius_m": 0.029227290657096006,
+            "p95_radius_m": 0.07244770862573906
+          },
+          "frozen_quality": {
+            "n": 1376,
+            "issued": 1293,
+            "covered": 1263,
+            "acceptance": 0.9396802325581395,
+            "conditional_coverage": 0.9767981438515081,
+            "covered_all": 0.9178779069767442,
+            "mean_radius_m": 0.028940653742212937,
+            "p95_radius_m": 0.07244770862573906
+          }
+        },
+        {
+          "profile": "sparse_tolerant",
+          "quality_pass": 1371,
+          "reason_counts_nonexclusive": {
+            "cold": 0,
+            "age": 0,
+            "median": 0,
+            "max": 5
+          },
+          "adaptive_quality": {
+            "n": 1376,
+            "issued": 1371,
+            "covered": 1299,
+            "acceptance": 0.9963662790697675,
+            "conditional_coverage": 0.9474835886214442,
+            "covered_all": 0.9440406976744186,
+            "mean_radius_m": 0.02826606672905048,
+            "p95_radius_m": 0.07760642642099504
+          },
+          "selective_quality": {
+            "n": 1376,
+            "issued": 1309,
+            "covered": 1268,
+            "acceptance": 0.9513081395348837,
+            "conditional_coverage": 0.9686783804430863,
+            "covered_all": 0.9215116279069767,
+            "mean_radius_m": 0.02983136330991096,
+            "p95_radius_m": 0.07244770862573906
+          },
+          "frozen_quality": {
+            "n": 1376,
+            "issued": 1371,
+            "covered": 1333,
+            "acceptance": 0.9963662790697675,
+            "conditional_coverage": 0.9722830051057623,
+            "covered_all": 0.96875,
+            "mean_radius_m": 0.029496671382863066,
+            "p95_radius_m": 0.07244770862573906
+          }
+        }
+      ]
+    },
+    {
+      "session": 4,
+      "horizon_s": 3,
+      "delay_s": 5,
+      "cap_m": 0.75,
+      "eligible": 462,
+      "windows": 462,
+      "baseline": {
+        "fixed": {
+          "n": 462,
+          "issued": 462,
+          "covered": 447,
+          "acceptance": 1,
+          "conditional_coverage": 0.9675324675324676,
+          "covered_all": 0.9675324675324676,
+          "mean_radius_m": 0.19560696447941087,
+          "p95_radius_m": 0.1956069644794121
+        },
+        "frozen": {
+          "n": 462,
+          "issued": 462,
+          "covered": 447,
+          "acceptance": 1,
+          "conditional_coverage": 0.9675324675324676,
+          "covered_all": 0.9675324675324676,
+          "mean_radius_m": 0.1288058966890028,
+          "p95_radius_m": 0.2853225376916067
+        },
+        "adaptive": {
+          "n": 462,
+          "issued": 462,
+          "covered": 445,
+          "acceptance": 1,
+          "conditional_coverage": 0.9632034632034632,
+          "covered_all": 0.9632034632034632,
+          "mean_radius_m": 0.11432389051909614,
+          "p95_radius_m": 0.2865813278471839
+        },
+        "selected": {
+          "n": 462,
+          "issued": 428,
+          "covered": 415,
+          "acceptance": 0.9264069264069265,
+          "conditional_coverage": 0.969626168224299,
+          "covered_all": 0.8982683982683982,
+          "mean_radius_m": 0.12911679050131158,
+          "p95_radius_m": 0.2853225376916067
+        }
+      },
+      "gates": [
+        {
+          "profile": "dense",
+          "quality_pass": 434,
+          "reason_counts_nonexclusive": {
+            "cold": 0,
+            "age": 3,
+            "median": 24,
+            "max": 4
+          },
+          "adaptive_quality": {
+            "n": 462,
+            "issued": 434,
+            "covered": 420,
+            "acceptance": 0.9393939393939394,
+            "conditional_coverage": 0.967741935483871,
+            "covered_all": 0.9090909090909091,
+            "mean_radius_m": 0.1118677769713778,
+            "p95_radius_m": 0.2865813278471839
+          },
+          "selective_quality": {
+            "n": 462,
+            "issued": 404,
+            "covered": 393,
+            "acceptance": 0.8744588744588745,
+            "conditional_coverage": 0.9727722772277227,
+            "covered_all": 0.8506493506493507,
+            "mean_radius_m": 0.12764026069423343,
+            "p95_radius_m": 0.2853225376916067
+          },
+          "frozen_quality": {
+            "n": 462,
+            "issued": 434,
+            "covered": 422,
+            "acceptance": 0.9393939393939394,
+            "conditional_coverage": 0.9723502304147466,
+            "covered_all": 0.9134199134199135,
+            "mean_radius_m": 0.12702395045591544,
+            "p95_radius_m": 0.2853225376916067
+          }
+        },
+        {
+          "profile": "sparse_tolerant",
+          "quality_pass": 462,
+          "reason_counts_nonexclusive": {
+            "cold": 0,
+            "age": 0,
+            "median": 0,
+            "max": 0
+          },
+          "adaptive_quality": {
+            "n": 462,
+            "issued": 462,
+            "covered": 445,
+            "acceptance": 1,
+            "conditional_coverage": 0.9632034632034632,
+            "covered_all": 0.9632034632034632,
+            "mean_radius_m": 0.11432389051909614,
+            "p95_radius_m": 0.2865813278471839
+          },
+          "selective_quality": {
+            "n": 462,
+            "issued": 428,
+            "covered": 415,
+            "acceptance": 0.9264069264069265,
+            "conditional_coverage": 0.969626168224299,
+            "covered_all": 0.8982683982683982,
+            "mean_radius_m": 0.12911679050131158,
+            "p95_radius_m": 0.2853225376916067
+          },
+          "frozen_quality": {
+            "n": 462,
+            "issued": 462,
+            "covered": 447,
+            "acceptance": 1,
+            "conditional_coverage": 0.9675324675324676,
+            "covered_all": 0.9675324675324676,
+            "mean_radius_m": 0.1288058966890028,
+            "p95_radius_m": 0.2853225376916067
+          }
+        }
+      ]
+    },
+    {
+      "session": 4,
+      "horizon_s": 3,
+      "delay_s": 30,
+      "cap_m": 0.75,
+      "eligible": 462,
+      "windows": 462,
+      "baseline": {
+        "fixed": {
+          "n": 462,
+          "issued": 462,
+          "covered": 447,
+          "acceptance": 1,
+          "conditional_coverage": 0.9675324675324676,
+          "covered_all": 0.9675324675324676,
+          "mean_radius_m": 0.19560696447941087,
+          "p95_radius_m": 0.1956069644794121
+        },
+        "frozen": {
+          "n": 462,
+          "issued": 462,
+          "covered": 447,
+          "acceptance": 1,
+          "conditional_coverage": 0.9675324675324676,
+          "covered_all": 0.9675324675324676,
+          "mean_radius_m": 0.1288058966890028,
+          "p95_radius_m": 0.2853225376916067
+        },
+        "adaptive": {
+          "n": 462,
+          "issued": 462,
+          "covered": 445,
+          "acceptance": 1,
+          "conditional_coverage": 0.9632034632034632,
+          "covered_all": 0.9632034632034632,
+          "mean_radius_m": 0.11525711437350282,
+          "p95_radius_m": 0.2865813278471839
+        },
+        "selected": {
+          "n": 462,
+          "issued": 420,
+          "covered": 407,
+          "acceptance": 0.9090909090909091,
+          "conditional_coverage": 0.969047619047619,
+          "covered_all": 0.8809523809523809,
+          "mean_radius_m": 0.12943827997609153,
+          "p95_radius_m": 0.2853225376916067
+        }
+      },
+      "gates": [
+        {
+          "profile": "dense",
+          "quality_pass": 434,
+          "reason_counts_nonexclusive": {
+            "cold": 0,
+            "age": 3,
+            "median": 24,
+            "max": 4
+          },
+          "adaptive_quality": {
+            "n": 462,
+            "issued": 434,
+            "covered": 420,
+            "acceptance": 0.9393939393939394,
+            "conditional_coverage": 0.967741935483871,
+            "covered_all": 0.9090909090909091,
+            "mean_radius_m": 0.11274098339400061,
+            "p95_radius_m": 0.2853225376916067
+          },
+          "selective_quality": {
+            "n": 462,
+            "issued": 396,
+            "covered": 385,
+            "acceptance": 0.8571428571428571,
+            "conditional_coverage": 0.9722222222222222,
+            "covered_all": 0.8333333333333334,
+            "mean_radius_m": 0.12795140549461462,
+            "p95_radius_m": 0.2853225376916067
+          },
+          "frozen_quality": {
+            "n": 462,
+            "issued": 434,
+            "covered": 422,
+            "acceptance": 0.9393939393939394,
+            "conditional_coverage": 0.9723502304147466,
+            "covered_all": 0.9134199134199135,
+            "mean_radius_m": 0.12702395045591544,
+            "p95_radius_m": 0.2853225376916067
+          }
+        },
+        {
+          "profile": "sparse_tolerant",
+          "quality_pass": 462,
+          "reason_counts_nonexclusive": {
+            "cold": 0,
+            "age": 0,
+            "median": 0,
+            "max": 0
+          },
+          "adaptive_quality": {
+            "n": 462,
+            "issued": 462,
+            "covered": 445,
+            "acceptance": 1,
+            "conditional_coverage": 0.9632034632034632,
+            "covered_all": 0.9632034632034632,
+            "mean_radius_m": 0.11525711437350282,
+            "p95_radius_m": 0.2865813278471839
+          },
+          "selective_quality": {
+            "n": 462,
+            "issued": 420,
+            "covered": 407,
+            "acceptance": 0.9090909090909091,
+            "conditional_coverage": 0.969047619047619,
+            "covered_all": 0.8809523809523809,
+            "mean_radius_m": 0.12943827997609153,
+            "p95_radius_m": 0.2853225376916067
+          },
+          "frozen_quality": {
+            "n": 462,
+            "issued": 462,
+            "covered": 447,
+            "acceptance": 1,
+            "conditional_coverage": 0.9675324675324676,
+            "covered_all": 0.9675324675324676,
+            "mean_radius_m": 0.1288058966890028,
+            "p95_radius_m": 0.2853225376916067
+          }
+        }
+      ]
+    },
+    {
+      "session": 9,
+      "horizon_s": 1,
+      "delay_s": 5,
+      "cap_m": 0.25,
+      "eligible": 1386,
+      "windows": 1138,
+      "baseline": {
+        "fixed": {
+          "n": 1138,
+          "issued": 1138,
+          "covered": 1013,
+          "acceptance": 1,
+          "conditional_coverage": 0.8901581722319859,
+          "covered_all": 0.8901581722319859,
+          "mean_radius_m": 0.0674155572616589,
+          "p95_radius_m": 0.0674155572616589
+        },
+        "frozen": {
+          "n": 1138,
+          "issued": 1138,
+          "covered": 89,
+          "acceptance": 1,
+          "conditional_coverage": 0.07820738137082602,
+          "covered_all": 0.07820738137082602,
+          "mean_radius_m": 0.012555841176255819,
+          "p95_radius_m": 0.07244770862573906
+        },
+        "adaptive": {
+          "n": 1138,
+          "issued": 1138,
+          "covered": 1041,
+          "acceptance": 1,
+          "conditional_coverage": 0.9147627416520211,
+          "covered_all": 0.9147627416520211,
+          "mean_radius_m": 0.5071498372703623,
+          "p95_radius_m": 3.178099555264252
+        },
+        "selected": {
+          "n": 1138,
+          "issued": 907,
+          "covered": 853,
+          "acceptance": 0.79701230228471,
+          "conditional_coverage": 0.9404630650496141,
+          "covered_all": 0.7495606326889279,
+          "mean_radius_m": 0.05816233427353045,
+          "p95_radius_m": 0.18103691416351736
+        }
+      },
+      "gates": [
+        {
+          "profile": "dense",
+          "quality_pass": 0,
+          "reason_counts_nonexclusive": {
+            "cold": 3,
+            "age": 565,
+            "median": 1135,
+            "max": 40
+          },
+          "adaptive_quality": {
+            "n": 1138,
+            "issued": 0,
+            "covered": 0,
+            "acceptance": 0,
+            "conditional_coverage": null,
+            "covered_all": 0,
+            "mean_radius_m": null,
+            "p95_radius_m": null
+          },
+          "selective_quality": {
+            "n": 1138,
+            "issued": 0,
+            "covered": 0,
+            "acceptance": 0,
+            "conditional_coverage": null,
+            "covered_all": 0,
+            "mean_radius_m": null,
+            "p95_radius_m": null
+          },
+          "frozen_quality": {
+            "n": 1138,
+            "issued": 0,
+            "covered": 0,
+            "acceptance": 0,
+            "conditional_coverage": null,
+            "covered_all": 0,
+            "mean_radius_m": null,
+            "p95_radius_m": null
+          }
+        },
+        {
+          "profile": "sparse_tolerant",
+          "quality_pass": 1129,
+          "reason_counts_nonexclusive": {
+            "cold": 3,
+            "age": 0,
+            "median": 0,
+            "max": 6
+          },
+          "adaptive_quality": {
+            "n": 1138,
+            "issued": 1129,
+            "covered": 1032,
+            "acceptance": 0.992091388400703,
+            "conditional_coverage": 0.9140832595217007,
+            "covered_all": 0.9068541300527241,
+            "mean_radius_m": 0.5100465813253968,
+            "p95_radius_m": 3.178099555264252
+          },
+          "selective_quality": {
+            "n": 1138,
+            "issued": 904,
+            "covered": 850,
+            "acceptance": 0.7943760984182777,
+            "conditional_coverage": 0.9402654867256637,
+            "covered_all": 0.7469244288224957,
+            "mean_radius_m": 0.05823590412119472,
+            "p95_radius_m": 0.18103691416351736
+          },
+          "frozen_quality": {
+            "n": 1138,
+            "issued": 1129,
+            "covered": 86,
+            "acceptance": 0.992091388400703,
+            "conditional_coverage": 0.07617360496014172,
+            "covered_all": 0.07557117750439367,
+            "mean_radius_m": 0.012452836173634376,
+            "p95_radius_m": 0.07244770862573906
+          }
+        }
+      ]
+    },
+    {
+      "session": 9,
+      "horizon_s": 1,
+      "delay_s": 30,
+      "cap_m": 0.25,
+      "eligible": 1386,
+      "windows": 1138,
+      "baseline": {
+        "fixed": {
+          "n": 1138,
+          "issued": 1138,
+          "covered": 1013,
+          "acceptance": 1,
+          "conditional_coverage": 0.8901581722319859,
+          "covered_all": 0.8901581722319859,
+          "mean_radius_m": 0.0674155572616589,
+          "p95_radius_m": 0.0674155572616589
+        },
+        "frozen": {
+          "n": 1138,
+          "issued": 1138,
+          "covered": 89,
+          "acceptance": 1,
+          "conditional_coverage": 0.07820738137082602,
+          "covered_all": 0.07820738137082602,
+          "mean_radius_m": 0.012555841176255819,
+          "p95_radius_m": 0.07244770862573906
+        },
+        "adaptive": {
+          "n": 1138,
+          "issued": 1138,
+          "covered": 993,
+          "acceptance": 1,
+          "conditional_coverage": 0.8725834797891037,
+          "covered_all": 0.8725834797891037,
+          "mean_radius_m": 0.4890227685578236,
+          "p95_radius_m": 3.178099555264252
+        },
+        "selected": {
+          "n": 1138,
+          "issued": 885,
+          "covered": 771,
+          "acceptance": 0.7776801405975395,
+          "conditional_coverage": 0.8711864406779661,
+          "covered_all": 0.6775043936731108,
+          "mean_radius_m": 0.05871433957610922,
+          "p95_radius_m": 0.18103691416351736
+        }
+      },
+      "gates": [
+        {
+          "profile": "dense",
+          "quality_pass": 0,
+          "reason_counts_nonexclusive": {
+            "cold": 3,
+            "age": 565,
+            "median": 1135,
+            "max": 40
+          },
+          "adaptive_quality": {
+            "n": 1138,
+            "issued": 0,
+            "covered": 0,
+            "acceptance": 0,
+            "conditional_coverage": null,
+            "covered_all": 0,
+            "mean_radius_m": null,
+            "p95_radius_m": null
+          },
+          "selective_quality": {
+            "n": 1138,
+            "issued": 0,
+            "covered": 0,
+            "acceptance": 0,
+            "conditional_coverage": null,
+            "covered_all": 0,
+            "mean_radius_m": null,
+            "p95_radius_m": null
+          },
+          "frozen_quality": {
+            "n": 1138,
+            "issued": 0,
+            "covered": 0,
+            "acceptance": 0,
+            "conditional_coverage": null,
+            "covered_all": 0,
+            "mean_radius_m": null,
+            "p95_radius_m": null
+          }
+        },
+        {
+          "profile": "sparse_tolerant",
+          "quality_pass": 1129,
+          "reason_counts_nonexclusive": {
+            "cold": 3,
+            "age": 0,
+            "median": 0,
+            "max": 6
+          },
+          "adaptive_quality": {
+            "n": 1138,
+            "issued": 1129,
+            "covered": 984,
+            "acceptance": 0.992091388400703,
+            "conditional_coverage": 0.8715677590788308,
+            "covered_all": 0.8646748681898067,
+            "mean_radius_m": 0.49176572721031336,
+            "p95_radius_m": 3.178099555264252
+          },
+          "selective_quality": {
+            "n": 1138,
+            "issued": 882,
+            "covered": 768,
+            "acceptance": 0.7750439367311072,
+            "conditional_coverage": 0.8707482993197279,
+            "covered_all": 0.6748681898066784,
+            "mean_radius_m": 0.058781225032580806,
+            "p95_radius_m": 0.18103691416351736
+          },
+          "frozen_quality": {
+            "n": 1138,
+            "issued": 1129,
+            "covered": 86,
+            "acceptance": 0.992091388400703,
+            "conditional_coverage": 0.07617360496014172,
+            "covered_all": 0.07557117750439367,
+            "mean_radius_m": 0.012452836173634376,
+            "p95_radius_m": 0.07244770862573906
+          }
+        }
+      ]
+    },
+    {
+      "session": 9,
+      "horizon_s": 3,
+      "delay_s": 5,
+      "cap_m": 0.75,
+      "eligible": 462,
+      "windows": 371,
+      "baseline": {
+        "fixed": {
+          "n": 371,
+          "issued": 371,
+          "covered": 247,
+          "acceptance": 1,
+          "conditional_coverage": 0.6657681940700808,
+          "covered_all": 0.6657681940700808,
+          "mean_radius_m": 0.19560696447941112,
+          "p95_radius_m": 0.1956069644794121
+        },
+        "frozen": {
+          "n": 371,
+          "issued": 371,
+          "covered": 28,
+          "acceptance": 1,
+          "conditional_coverage": 0.07547169811320754,
+          "covered_all": 0.07547169811320754,
+          "mean_radius_m": 0.05482661490990174,
+          "p95_radius_m": 0.2853225376916067
+        },
+        "adaptive": {
+          "n": 371,
+          "issued": 371,
+          "covered": 335,
+          "acceptance": 1,
+          "conditional_coverage": 0.9029649595687331,
+          "covered_all": 0.9029649595687331,
+          "mean_radius_m": 2.076453608353395,
+          "p95_radius_m": 9.779996902441901
+        },
+        "selected": {
+          "n": 371,
+          "issued": 115,
+          "covered": 97,
+          "acceptance": 0.30997304582210244,
+          "conditional_coverage": 0.8434782608695652,
+          "covered_all": 0.261455525606469,
+          "mean_radius_m": 0.18292708977946154,
+          "p95_radius_m": 0.22199465782045738
+        }
+      },
+      "gates": [
+        {
+          "profile": "dense",
+          "quality_pass": 0,
+          "reason_counts_nonexclusive": {
+            "cold": 1,
+            "age": 183,
+            "median": 370,
+            "max": 9
+          },
+          "adaptive_quality": {
+            "n": 371,
+            "issued": 0,
+            "covered": 0,
+            "acceptance": 0,
+            "conditional_coverage": null,
+            "covered_all": 0,
+            "mean_radius_m": null,
+            "p95_radius_m": null
+          },
+          "selective_quality": {
+            "n": 371,
+            "issued": 0,
+            "covered": 0,
+            "acceptance": 0,
+            "conditional_coverage": null,
+            "covered_all": 0,
+            "mean_radius_m": null,
+            "p95_radius_m": null
+          },
+          "frozen_quality": {
+            "n": 371,
+            "issued": 0,
+            "covered": 0,
+            "acceptance": 0,
+            "conditional_coverage": null,
+            "covered_all": 0,
+            "mean_radius_m": null,
+            "p95_radius_m": null
+          }
+        },
+        {
+          "profile": "sparse_tolerant",
+          "quality_pass": 369,
+          "reason_counts_nonexclusive": {
+            "cold": 1,
+            "age": 0,
+            "median": 0,
+            "max": 1
+          },
+          "adaptive_quality": {
+            "n": 371,
+            "issued": 369,
+            "covered": 333,
+            "acceptance": 0.9946091644204852,
+            "conditional_coverage": 0.9024390243902439,
+            "covered_all": 0.8975741239892183,
+            "mean_radius_m": 2.084752399977242,
+            "p95_radius_m": 9.779996902441901
+          },
+          "selective_quality": {
+            "n": 371,
+            "issued": 115,
+            "covered": 97,
+            "acceptance": 0.30997304582210244,
+            "conditional_coverage": 0.8434782608695652,
+            "covered_all": 0.261455525606469,
+            "mean_radius_m": 0.18292708977946154,
+            "p95_radius_m": 0.22199465782045738
+          },
+          "frozen_quality": {
+            "n": 371,
+            "issued": 369,
+            "covered": 27,
+            "acceptance": 0.9946091644204852,
+            "conditional_coverage": 0.07317073170731707,
+            "covered_all": 0.07277628032345014,
+            "mean_radius_m": 0.05432510286099953,
+            "p95_radius_m": 0.2853225376916067
+          }
+        }
+      ]
+    },
+    {
+      "session": 9,
+      "horizon_s": 3,
+      "delay_s": 30,
+      "cap_m": 0.75,
+      "eligible": 462,
+      "windows": 371,
+      "baseline": {
+        "fixed": {
+          "n": 371,
+          "issued": 371,
+          "covered": 247,
+          "acceptance": 1,
+          "conditional_coverage": 0.6657681940700808,
+          "covered_all": 0.6657681940700808,
+          "mean_radius_m": 0.19560696447941112,
+          "p95_radius_m": 0.1956069644794121
+        },
+        "frozen": {
+          "n": 371,
+          "issued": 371,
+          "covered": 28,
+          "acceptance": 1,
+          "conditional_coverage": 0.07547169811320754,
+          "covered_all": 0.07547169811320754,
+          "mean_radius_m": 0.05482661490990174,
+          "p95_radius_m": 0.2853225376916067
+        },
+        "adaptive": {
+          "n": 371,
+          "issued": 371,
+          "covered": 324,
+          "acceptance": 1,
+          "conditional_coverage": 0.8733153638814016,
+          "covered_all": 0.8733153638814016,
+          "mean_radius_m": 1.9823776114288965,
+          "p95_radius_m": 9.779996902441901
+        },
+        "selected": {
+          "n": 371,
+          "issued": 103,
+          "covered": 79,
+          "acceptance": 0.2776280323450135,
+          "conditional_coverage": 0.7669902912621359,
+          "covered_all": 0.21293800539083557,
+          "mean_radius_m": 0.17784262999481232,
+          "p95_radius_m": 0.2174846380912687
+        }
+      },
+      "gates": [
+        {
+          "profile": "dense",
+          "quality_pass": 0,
+          "reason_counts_nonexclusive": {
+            "cold": 1,
+            "age": 183,
+            "median": 370,
+            "max": 9
+          },
+          "adaptive_quality": {
+            "n": 371,
+            "issued": 0,
+            "covered": 0,
+            "acceptance": 0,
+            "conditional_coverage": null,
+            "covered_all": 0,
+            "mean_radius_m": null,
+            "p95_radius_m": null
+          },
+          "selective_quality": {
+            "n": 371,
+            "issued": 0,
+            "covered": 0,
+            "acceptance": 0,
+            "conditional_coverage": null,
+            "covered_all": 0,
+            "mean_radius_m": null,
+            "p95_radius_m": null
+          },
+          "frozen_quality": {
+            "n": 371,
+            "issued": 0,
+            "covered": 0,
+            "acceptance": 0,
+            "conditional_coverage": null,
+            "covered_all": 0,
+            "mean_radius_m": null,
+            "p95_radius_m": null
+          }
+        },
+        {
+          "profile": "sparse_tolerant",
+          "quality_pass": 369,
+          "reason_counts_nonexclusive": {
+            "cold": 1,
+            "age": 0,
+            "median": 0,
+            "max": 1
+          },
+          "adaptive_quality": {
+            "n": 371,
+            "issued": 369,
+            "covered": 322,
+            "acceptance": 0.9946091644204852,
+            "conditional_coverage": 0.8726287262872628,
+            "covered_all": 0.8679245283018868,
+            "mean_radius_m": 1.9901665060504425,
+            "p95_radius_m": 9.779996902441901
+          },
+          "selective_quality": {
+            "n": 371,
+            "issued": 103,
+            "covered": 79,
+            "acceptance": 0.2776280323450135,
+            "conditional_coverage": 0.7669902912621359,
+            "covered_all": 0.21293800539083557,
+            "mean_radius_m": 0.17784262999481232,
+            "p95_radius_m": 0.2174846380912687
+          },
+          "frozen_quality": {
+            "n": 371,
+            "issued": 369,
+            "covered": 27,
+            "acceptance": 0.9946091644204852,
+            "conditional_coverage": 0.07317073170731707,
+            "covered_all": 0.07277628032345014,
+            "mean_radius_m": 0.05432510286099953,
+            "p95_radius_m": 0.2853225376916067
+          }
+        }
+      ]
+    }
+  ],
+  "ablation": [
+    {
+      "horizon_s": 1,
+      "original_command_rows": 95818,
+      "thinned_command_rows": 10901,
+      "original_windows": 1376,
+      "thinned_windows": 1069,
+      "matched_windows": 1069,
+      "mean_error_original_m": 0.013578730120419597,
+      "mean_error_thinned_m": 0.01007324061687287,
+      "original": {
+        "fixed": {
+          "n": 1069,
+          "issued": 1069,
+          "covered": 1044,
+          "acceptance": 1,
+          "conditional_coverage": 0.9766136576239476,
+          "covered_all": 0.9766136576239476,
+          "mean_radius_m": 0.06741555726165921,
+          "p95_radius_m": 0.0674155572616589
+        },
+        "frozen": {
+          "n": 1069,
+          "issued": 1069,
+          "covered": 1035,
+          "acceptance": 1,
+          "conditional_coverage": 0.9681945743685687,
+          "covered_all": 0.9681945743685687,
+          "mean_radius_m": 0.029437910562953105,
+          "p95_radius_m": 0.07244770862573906
+        },
+        "adaptive": {
+          "n": 1069,
+          "issued": 1069,
+          "covered": 1018,
+          "acceptance": 1,
+          "conditional_coverage": 0.9522918615528532,
+          "covered_all": 0.9522918615528532,
+          "mean_radius_m": 0.030385889311061533,
+          "p95_radius_m": 0.08708792914530429
+        },
+        "selected": {
+          "n": 1069,
+          "issued": 1031,
+          "covered": 996,
+          "acceptance": 0.9644527595884004,
+          "conditional_coverage": 0.9660523763336566,
+          "covered_all": 0.9317118802619271,
+          "mean_radius_m": 0.029402833411709742,
+          "p95_radius_m": 0.07244770862573906
+        }
+      },
+      "thinned": {
+        "fixed": {
+          "n": 1069,
+          "issued": 1069,
+          "covered": 1065,
+          "acceptance": 1,
+          "conditional_coverage": 0.9962581852198317,
+          "covered_all": 0.9962581852198317,
+          "mean_radius_m": 0.06741555726165921,
+          "p95_radius_m": 0.0674155572616589
+        },
+        "frozen": {
+          "n": 1069,
+          "issued": 1069,
+          "covered": 1029,
+          "acceptance": 1,
+          "conditional_coverage": 0.9625818521983162,
+          "covered_all": 0.9625818521983162,
+          "mean_radius_m": 0.025763090158513323,
+          "p95_radius_m": 0.07244770862573906
+        },
+        "adaptive": {
+          "n": 1069,
+          "issued": 1069,
+          "covered": 1021,
+          "acceptance": 1,
+          "conditional_coverage": 0.9550982226379794,
+          "covered_all": 0.9550982226379794,
+          "mean_radius_m": 0.026415540383796024,
+          "p95_radius_m": 0.08741004707522361
+        },
+        "selected": {
+          "n": 1069,
+          "issued": 1035,
+          "covered": 998,
+          "acceptance": 0.9681945743685687,
+          "conditional_coverage": 0.9642512077294686,
+          "covered_all": 0.9335827876520112,
+          "mean_radius_m": 0.026229709948275507,
+          "p95_radius_m": 0.07244770862573906
+        }
+      }
+    },
+    {
+      "horizon_s": 3,
+      "original_command_rows": 95818,
+      "thinned_command_rows": 10901,
+      "original_windows": 462,
+      "thinned_windows": 365,
+      "matched_windows": 365,
+      "mean_error_original_m": 0.0500554927338521,
+      "mean_error_thinned_m": 0.038812076384360496,
+      "original": {
+        "fixed": {
+          "n": 365,
+          "issued": 365,
+          "covered": 350,
+          "acceptance": 1,
+          "conditional_coverage": 0.958904109589041,
+          "covered_all": 0.958904109589041,
+          "mean_radius_m": 0.19560696447941112,
+          "p95_radius_m": 0.1956069644794121
+        },
+        "frozen": {
+          "n": 365,
+          "issued": 365,
+          "covered": 351,
+          "acceptance": 1,
+          "conditional_coverage": 0.9616438356164384,
+          "covered_all": 0.9616438356164384,
+          "mean_radius_m": 0.13021715837085754,
+          "p95_radius_m": 0.2853225376916067
+        },
+        "adaptive": {
+          "n": 365,
+          "issued": 365,
+          "covered": 350,
+          "acceptance": 1,
+          "conditional_coverage": 0.958904109589041,
+          "covered_all": 0.958904109589041,
+          "mean_radius_m": 0.12445186744459388,
+          "p95_radius_m": 0.308069376500793
+        },
+        "selected": {
+          "n": 365,
+          "issued": 332,
+          "covered": 320,
+          "acceptance": 0.9095890410958904,
+          "conditional_coverage": 0.963855421686747,
+          "covered_all": 0.8767123287671232,
+          "mean_radius_m": 0.13153434666700578,
+          "p95_radius_m": 0.2853225376916067
+        }
+      },
+      "thinned": {
+        "fixed": {
+          "n": 365,
+          "issued": 365,
+          "covered": 363,
+          "acceptance": 1,
+          "conditional_coverage": 0.9945205479452055,
+          "covered_all": 0.9945205479452055,
+          "mean_radius_m": 0.19560696447941112,
+          "p95_radius_m": 0.1956069644794121
+        },
+        "frozen": {
+          "n": 365,
+          "issued": 365,
+          "covered": 349,
+          "acceptance": 1,
+          "conditional_coverage": 0.9561643835616438,
+          "covered_all": 0.9561643835616438,
+          "mean_radius_m": 0.1151704025201994,
+          "p95_radius_m": 0.2853225376916067
+        },
+        "adaptive": {
+          "n": 365,
+          "issued": 365,
+          "covered": 350,
+          "acceptance": 1,
+          "conditional_coverage": 0.958904109589041,
+          "covered_all": 0.958904109589041,
+          "mean_radius_m": 0.11546082244799177,
+          "p95_radius_m": 0.308069376500793
+        },
+        "selected": {
+          "n": 365,
+          "issued": 332,
+          "covered": 318,
+          "acceptance": 0.9095890410958904,
+          "conditional_coverage": 0.9578313253012049,
+          "covered_all": 0.8712328767123287,
+          "mean_radius_m": 0.11621142042707065,
+          "p95_radius_m": 0.28607585722186735
+        }
+      }
+    }
+  ],
+  "prefix_checks": 16,
+  "residual_checks": 16
+}

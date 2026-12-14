@@ -1,0 +1,95 @@
+name: C20 synchronized navigation failure evidence
+on:
+  pull_request:
+    paths:
+      - 'scripts/rendered_fleet/failure_*.py'
+      - 'tests/test_c20_navigation_evidence.py'
+      - '.github/workflows/c20-navigation-failure.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        batch: [0, 1, 2, 3, 4, 5]
+    defaults:
+      run:
+        shell: bash
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      QT_QPA_PLATFORM: offscreen
+      ROS_DOMAIN_ID: '59'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install proven Jazzy Harmonic rendering runtime
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ros-jazzy-ros-gz ros-jazzy-rclpy ros-jazzy-geometry-msgs ros-jazzy-nav-msgs ros-jazzy-sensor-msgs libegl-mesa0 libgl1-mesa-dri
+      - name: Capture actual Clarity RGB LiDAR wheel commands and independent world poses
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          git config --global --add safe.directory "$PWD"
+          out="$PWD/results/c20-failure/batch-${{ matrix.batch }}"
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/source_revision.txt"
+          gz sim --versions > "$out/gazebo_versions.txt"
+          python3 scripts/rendered_fleet/failure_capture.py build --batch ${{ matrix.batch }} --out "$out"
+          gz sim -r -s --headless-rendering "$out/world.sdf" > "$out/gazebo.log" 2>&1 &
+          gzpid=$!
+          ros2 run ros_gz_bridge parameter_bridge --ros-args -p config_file:="$out/bridge.yaml" > "$out/bridge.log" 2>&1 &
+          bridgepid=$!
+          trap 'kill "$bridgepid" "$gzpid" 2>/dev/null || true' EXIT
+          timeout --signal=INT --kill-after=10s 230s python3 scripts/rendered_fleet/failure_capture.py capture --batch ${{ matrix.batch }} --out "$out"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: batch-${{ matrix.batch }}
+          path: results/c20-failure/batch-${{ matrix.batch }}
+          if-no-files-found: error
+          retention-days: 30
+  evaluate:
+    needs: capture
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: batch-*
+          path: results/c20-failure
+      - name: Install identified CLIP runtime and test evaluator
+        run: |
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install transformers==4.51.3 Pillow 'numpy<2' pytest
+          python -m pytest -q tests/test_c20_navigation_evidence.py
+          mkdir -p /tmp/clip
+          for f in config.json tokenizer.json tokenizer_config.json preprocessor_config.json pytorch_model.bin; do
+            curl -fsSL --retry 2 "https://huggingface.co/openai/clip-vit-base-patch32/resolve/main/$f" -o "/tmp/clip/$f"
+          done
+      - name: Check revision fit train-only heads calibrate and evaluate held-out batches
+        run: |
+          for f in results/c20-failure/batch-*/source_revision.txt; do
+            test "$(cat "$f")" = "$(git rev-parse HEAD)"
+          done
+          python scripts/rendered_fleet/failure_evaluate.py results/c20-failure /tmp/clip results/c20-evaluation
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c20-navigation-failure-evaluation
+          path: results/c20-evaluation/
+          if-no-files-found: warn
+          retention-days: 30

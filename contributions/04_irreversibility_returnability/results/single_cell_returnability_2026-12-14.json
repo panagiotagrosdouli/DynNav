@@ -1,0 +1,3531 @@
+{
+  "scope": "Exact connectivity under any single internal vertex deletion of prior four-connected point-cell graph, endpoints protected; no probabilistic closure, footprint, causal trigger or physical return claim. Exploratory replay of historical pinned preprocessed LiDAR mirrors and archived endpoints; later labels used only for evaluation.",
+  "source_revision": "115cb02be6de1f5c77c01af3593ba6b52e799231",
+  "source": "evidence/c04_two_site_route_minimax_2026-12-11.json",
+  "source_blob": "e3c82ccce7a3a482abe6ce1fd005e2c13afbfae6",
+  "tests": {
+    "grid_masks": 511,
+    "ordered_pairs": 9216,
+    "vertex_deletion_checks": 25856
+  },
+  "sites": [
+    {
+      "site": "Intel Research Lab",
+      "scans": 910,
+      "prior_free": 6666,
+      "labels": {
+        "free": 1833,
+        "occupied": 88,
+        "unknown": 4745
+      },
+      "attempted": 90,
+      "reachable": 90,
+      "robust": {
+        "pairs": 90,
+        "shortest_later_occupied": 38,
+        "minimax_later_occupied": 38,
+        "observed_block_connected": 90
+      },
+      "fragile": {
+        "pairs": 0,
+        "shortest_later_occupied": 0,
+        "minimax_later_occupied": 0,
+        "observed_block_connected": 0
+      },
+      "distinct_mandatory_cells": 0,
+      "distinct_cut_labels": {
+        "free": 0,
+        "occupied": 0,
+        "unknown": 0
+      },
+      "fragile_with_both_endpoint_degrees_at_least_two": 0,
+      "max_mandatory_cells": 0,
+      "rows": [
+        {
+          "base": "2,-1",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "2,-1",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "2,-1",
+          "goal": "18,8",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "2,-1",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "2,-1",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "2,-1",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "2,-1",
+          "goal": "29,4",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "2,-1",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "2,-1",
+          "goal": "10,1",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-29,-36",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-29,-36",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-29,-36",
+          "goal": "18,8",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-29,-36",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-29,-36",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-29,-36",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-29,-36",
+          "goal": "29,4",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-29,-36",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-29,-36",
+          "goal": "10,1",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "23,-37",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "23,-37",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "23,-37",
+          "goal": "18,8",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "23,-37",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "23,-37",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "23,-37",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "23,-37",
+          "goal": "29,4",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "23,-37",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "23,-37",
+          "goal": "10,1",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "18,8",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "18,8",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "18,8",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "18,8",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "18,8",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "18,8",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "18,8",
+          "goal": "29,4",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "18,8",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "18,8",
+          "goal": "10,1",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-4,-21",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-4,-21",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-4,-21",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-4,-21",
+          "goal": "18,8",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-4,-21",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-4,-21",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-4,-21",
+          "goal": "29,4",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-4,-21",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-4,-21",
+          "goal": "10,1",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "44,-10",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "44,-10",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "44,-10",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "44,-10",
+          "goal": "18,8",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "44,-10",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "44,-10",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "44,-10",
+          "goal": "29,4",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "44,-10",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "44,-10",
+          "goal": "10,1",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "8,-9",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "8,-9",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "8,-9",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "8,-9",
+          "goal": "18,8",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "8,-9",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "8,-9",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "8,-9",
+          "goal": "29,4",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "8,-9",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "8,-9",
+          "goal": "10,1",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "29,4",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "29,4",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "29,4",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "29,4",
+          "goal": "18,8",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "29,4",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "29,4",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "29,4",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "29,4",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "29,4",
+          "goal": "10,1",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "30,-46",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "30,-46",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "30,-46",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "30,-46",
+          "goal": "18,8",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "30,-46",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "30,-46",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "30,-46",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "30,-46",
+          "goal": "29,4",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "30,-46",
+          "goal": "10,1",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "10,1",
+          "goal": "2,-1",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "10,1",
+          "goal": "-29,-36",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "10,1",
+          "goal": "23,-37",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "10,1",
+          "goal": "18,8",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "10,1",
+          "goal": "-4,-21",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "10,1",
+          "goal": "44,-10",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "10,1",
+          "goal": "8,-9",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "10,1",
+          "goal": "29,4",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": true,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "10,1",
+          "goal": "30,-46",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        }
+      ]
+    },
+    {
+      "site": "MIT CSAIL",
+      "scans": 406,
+      "prior_free": 9786,
+      "labels": {
+        "free": 1549,
+        "occupied": 95,
+        "unknown": 8142
+      },
+      "attempted": 90,
+      "reachable": 90,
+      "robust": {
+        "pairs": 48,
+        "shortest_later_occupied": 13,
+        "minimax_later_occupied": 18,
+        "observed_block_connected": 48
+      },
+      "fragile": {
+        "pairs": 42,
+        "shortest_later_occupied": 22,
+        "minimax_later_occupied": 22,
+        "observed_block_connected": 42
+      },
+      "distinct_mandatory_cells": 4,
+      "distinct_cut_labels": {
+        "free": 4,
+        "occupied": 0,
+        "unknown": 0
+      },
+      "fragile_with_both_endpoint_degrees_at_least_two": 42,
+      "max_mandatory_cells": 4,
+      "rows": [
+        {
+          "base": "-8,46",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-8,46",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-8,46",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-8,46",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 2,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-8,46",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-8,46",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-8,46",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-8,46",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-8,46",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 3,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-10,77",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-10,77",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-10,77",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-10,77",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 2,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-10,77",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-10,77",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-10,77",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-10,77",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-10,77",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 3,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-7,36",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-7,36",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-7,36",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-7,36",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 2,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-7,36",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-7,36",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-7,36",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-7,36",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-7,36",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-12,24",
+            "-11,24",
+            "-10,24",
+            "-10,25"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 3,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-32,26",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-32,26",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-32,26",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-32,26",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 2,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-32,26",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-32,26",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-32,26",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-32,26",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-32,26",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 3,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-45,27",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 2,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-45,27",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 2,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-45,27",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 2,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-45,27",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 2,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-45,27",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 2,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-45,27",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 2,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-45,27",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 2,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-45,27",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 2,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-45,27",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 3,
+          "base_degree": 2,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 2,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-55,-45",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-55,-45",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-55,-45",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-55,-45",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 3,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 2,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-6,-71",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-6,-71",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-6,-71",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "-6,-71",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 3,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "62,-77",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "62,-77",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "62,-77",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "62,-77",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "62,-77",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 2,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "62,-77",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "62,-77",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "62,-77",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "62,-77",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 3,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "80,-64",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "80,-64",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "80,-64",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "80,-64",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "80,-64",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 2,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "80,-64",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "80,-64",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "80,-64",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "80,-64",
+          "goal": "8,-37",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 3,
+          "base_degree": 4,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "8,-37",
+          "goal": "-8,46",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 3,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": true,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "8,-37",
+          "goal": "-10,77",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 3,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "8,-37",
+          "goal": "-7,36",
+          "prior_connected": true,
+          "single_internal_cell_robust": false,
+          "mandatory_cells": [
+            "-10,25",
+            "-10,24",
+            "-11,24",
+            "-12,24"
+          ],
+          "cut_labels": {
+            "free": 4,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 3,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "8,-37",
+          "goal": "-32,26",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 3,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": true
+        },
+        {
+          "base": "8,-37",
+          "goal": "-45,27",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 2,
+          "base_degree": 3,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "8,-37",
+          "goal": "-55,-45",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 3,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "8,-37",
+          "goal": "-6,-71",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 3,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "8,-37",
+          "goal": "62,-77",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 3,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        },
+        {
+          "base": "8,-37",
+          "goal": "80,-64",
+          "prior_connected": true,
+          "single_internal_cell_robust": true,
+          "mandatory_cells": [],
+          "cut_labels": {
+            "free": 0,
+            "occupied": 0,
+            "unknown": 0
+          },
+          "goal_degree": 4,
+          "base_degree": 3,
+          "observed_block_connected": true,
+          "common_free_connected": false,
+          "shortest_path_observed_occupied": false,
+          "minimax_path_observed_occupied": false
+        }
+      ]
+    }
+  ]
+}

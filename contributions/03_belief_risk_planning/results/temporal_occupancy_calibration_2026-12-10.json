@@ -1,0 +1,107 @@
+{
+  "method": "Three chronological splits 50/25/25, first split occupancy, second split fixed five-bin calibration, last split untouched test. Fixed prior Beta(1,1); three observations and decisive later labels; five bins and 10 pseudo-observations toward calibration prevalence.",
+  "sources": {
+    "mirror": "YoloPopo/SLAM-Scan-Matching",
+    "ref": "5a09426d33afbf64db3a18c85d98af24d18ae11c",
+    "original_catalog": "https://www.ipb.uni-bonn.de/datasets/",
+    "mirror_terms": "repository software license does not establish original dataset license; raw data not redistributed"
+  },
+  "sites": [
+    {
+      "site": "Intel Research Lab",
+      "path": "DataSet/intel.json",
+      "sha": "3017aff0d227860e611cff1370e3d43d3d2488be",
+      "bytes": 3738613,
+      "scan_counts": [
+        455,
+        227,
+        228
+      ],
+      "map_cells": [
+        9039,
+        4732,
+        11789
+      ],
+      "calibration_pairs": 2114,
+      "test_pairs": 0,
+      "status": "blocked_empty_split"
+    },
+    {
+      "site": "MIT CSAIL",
+      "path": "DataSet/csail.json",
+      "sha": "70e4652a40b1f28e9f2f221b98655bdeafefc587",
+      "bytes": 3293303,
+      "scan_counts": [
+        203,
+        101,
+        102
+      ],
+      "map_cells": [
+        16728,
+        9290,
+        8549
+      ],
+      "calibration_pairs": 2000,
+      "test_pairs": 44,
+      "status": "evaluated",
+      "calibration_prevalence": 0.05044955044955045,
+      "bins": [
+        {
+          "lower": 0,
+          "upper": 0.2,
+          "n": 1152,
+          "occupied": 69,
+          "fitted": 0.05981454002108047
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.4,
+          "n": 504,
+          "occupied": 23,
+          "fitted": 0.04572859047567219
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.6,
+          "n": 174,
+          "occupied": 6,
+          "fitted": 0.03535051904617122
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.8,
+          "n": 111,
+          "occupied": 1,
+          "fitted": 0.012433847144590945
+        },
+        {
+          "lower": 0.8,
+          "upper": 1,
+          "n": 59,
+          "occupied": 1,
+          "fitted": 0.02180428267384789
+        }
+      ],
+      "calibration": {
+        "n": 2000,
+        "occupied": 100,
+        "raw_brier": 0.12242092829440539,
+        "constant_brier": 0.04750020209560606,
+        "calibrated_brier": 0.04729378270604947
+      },
+      "test": {
+        "n": 44,
+        "occupied": 0,
+        "raw_brier": 0.040898268398268406,
+        "constant_brier": 0.0025451571405617356,
+        "calibrated_brier": 0.0024289847166739415
+      }
+    }
+  ],
+  "limitations": [
+    "Executed JavaScript function on full mirror JSON contents; connector blob SHA and ASCII length matched manifest, not independently rehashed in this execution.",
+    "Different temporal segments may contain same cells; labels are correlated and not independent occupancy ground truth.",
+    "Exploratory settings, no physical route execution or calibration guarantee. No path replanning with the calibrated scores.",
+    "Empty split preserved rather than tuning boundaries post hoc."
+  ]
+}

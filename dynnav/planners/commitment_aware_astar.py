@@ -10,6 +10,7 @@ from enum import Enum
 from dynnav.commitment_hazard import CommitmentHazardModel
 from dynnav.planners.grid_map import GridCell, GridMap, manhattan
 from dynnav.recoverability_belief import TopologyHazardBelief, exact_safe_return_probability
+from dynnav.recoverability_joint import JointTopologyHazardBelief, exact_joint_safe_return_probability
 
 AugmentedState = tuple[GridCell, frozenset[int]]
 
@@ -70,7 +71,10 @@ def _hazard_from_active(
     model: CommitmentHazardModel,
     active: frozenset[int],
     current: GridCell,
-) -> TopologyHazardBelief:
+) -> TopologyHazardBelief | JointTopologyHazardBelief:
+    if model.joint_realization_probability is not None:
+        return model.joint_belief_for_active_closures(active)
+
     probabilities: dict[GridCell, float] = {}
     for index in active:
         closure = model.closures[index]
@@ -95,6 +99,14 @@ def _return_probability(
     max_hazard_cells: int,
 ) -> float:
     hazard = _hazard_from_active(model, active, cell)
+    if isinstance(hazard, JointTopologyHazardBelief):
+        return exact_joint_safe_return_probability(
+            grid,
+            cell,
+            safe_cells,
+            hazard,
+            max_hazard_cells=max_hazard_cells,
+        )
     return exact_safe_return_probability(
         grid,
         cell,

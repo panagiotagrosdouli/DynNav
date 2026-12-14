@@ -1,0 +1,28 @@
+schema_version: 1
+name: sandbox_no_hazard_commissioning
+scope: exploratory commissioning only, not comparative efficacy
+seed: 20261209
+world_name: default
+robot_entity: turtlebot3_waffle
+frame_id: map
+observation_frame: base_link
+start: {x: -2.0, y: -0.5, yaw: 0.0}
+queries:
+  - {id: short_forward, goal: {x: -1.5, y: -0.5, yaw: 0.0}}
+  - {id: original_goal, goal: {x: 1.75, y: 1.0, yaw: 0.0}}
+planners: [NavFn, DynNavShortest]
+repetitions: 1
+reset_tolerance_m: 0.4
+settling_duration_s: 1.0
+settling_radius_m: 0.02
+tf_max_age_s: 0.25
+goal_tolerance_m: 0.25
+execution_timeout_s: 75.0
+wall_timeout_s: 150.0
+notes:
+  - No blockers spawned, no hazard model, no history triggers.
+  - Stock Nav2 controller and same sandbox map; two planners share base parameters.
+  - Short forward query is a new post-outcome engineering diagnostic; original goal is unchanged.
+  - TF observation gaps retained as diagnostics, not used to invent transitions.
+  - Navigation success requires actual successful NavigateToPose and final fresh TF within goal tolerance.
+  - Retain all attempts including failures; no statistical generalization.

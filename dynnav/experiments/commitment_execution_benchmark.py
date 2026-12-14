@@ -65,21 +65,32 @@ def _realize_after_commitment(
 ) -> tuple[GridMap, int]:
     """Realize one latent closure world, then apply only activated events.
 
-    A seed generates one random draw for every declared closure index regardless
-    of which events a planner activates. Therefore different planners evaluated
-    with the same seed see the same latent outcome for each shared event. This
-    preserves common-random-numbers pairing when active event subsets differ.
+    A seed generates one random draw for every distinct closure cell, in
+    first-declaration order, independently of the activated trigger subset.
+    Repeated triggers for the same cell share one event and one latent draw.
+    Models with unique closure cells retain the original seeded sequence.
     """
+    model.require_independent_hazards("independent closure execution simulator")
     rng = random.Random(seed)
-    draws = [rng.random() for _ in model.closures]
-    obstacles = set(grid.obstacles)
-    realized = 0
-    for index, closure in enumerate(model.closures):
-        if index not in active or closure.closure_cell == current:
-            continue
-        if draws[index] < closure.closure_probability:
-            obstacles.add(closure.closure_cell)
-            realized += 1
+    draws: dict[GridCell, float] = {}
+    probabilities: dict[GridCell, float] = {}
+    for closure in model.closures:
+        cell = closure.closure_cell
+        if cell in probabilities:
+            if probabilities[cell] != closure.closure_probability:
+                raise ValueError("conflicting probabilities for shared closure cell")
+        else:
+            probabilities[cell] = closure.closure_probability
+            draws[cell] = rng.random()
+    if any(type(index) is not int or not 0 <= index < len(model.closures) for index in active):
+        raise ValueError("active closure indices are out of range")
+    active_cells = {model.closures[index].closure_cell for index in active}
+    realized_cells = {
+        cell for cell in active_cells
+        if cell != current and draws[cell] < probabilities[cell]
+    }
+    obstacles = set(grid.obstacles) | realized_cells
+    realized = len(realized_cells)
     updated = GridMap.from_obstacles(
         grid.width,
         grid.height,
@@ -92,6 +103,7 @@ def _realize_after_commitment(
 
 def _state_only_marginal_hazard(model: CommitmentHazardModel) -> TopologyHazardBelief:
     """Drop trigger history while preserving each closure cell's marginal p."""
+    model.require_independent_hazards("state-only marginal baseline")
     return TopologyHazardBelief(
         {
             closure.closure_cell: closure.closure_probability

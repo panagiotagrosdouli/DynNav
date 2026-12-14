@@ -1,0 +1,96 @@
+{
+  "status": "descriptive_four_recorded_site_synthesis",
+  "landmarks": 16,
+  "sites": [
+    {
+      "site": "MIT CSAIL",
+      "scope": "exposed development",
+      "queries": 72,
+      "classic": 215.91666666666666,
+      "learned": [
+        {
+          "name": "opposite-site model",
+          "mean": 207.01388888888889
+        }
+      ],
+      "euclidean": 209.59722222222223,
+      "best_cheap": {
+        "name": "high_degree",
+        "mean": 205.11111111111111,
+        "saving_pct": 5.004502765984819
+      }
+    },
+    {
+      "site": "Intel Research Lab",
+      "scope": "exposed development",
+      "queries": 72,
+      "classic": 101.26388888888889,
+      "learned": [
+        {
+          "name": "opposite-site model",
+          "mean": 82.40277777777777
+        }
+      ],
+      "euclidean": 79.29166666666667,
+      "best_cheap": {
+        "name": "euclidean",
+        "mean": 79.29166666666667,
+        "saving_pct": 21.697983815663147
+      }
+    },
+    {
+      "site": "Orebro (corrected CARMEN FLASER mirror)",
+      "scope": "exposed corrected-log pilot",
+      "queries": 96,
+      "classic": 177.66666666666666,
+      "learned": [
+        {
+          "name": "learned_Intel Research Lab",
+          "mean": 165.21875
+        },
+        {
+          "name": "learned_MIT CSAIL",
+          "mean": 162.17708333333334
+        }
+      ],
+      "euclidean": 159.8125,
+      "best_cheap": {
+        "name": "euclidean",
+        "mean": 159.8125,
+        "saving_pct": 10.04924953095685,
+        "wins": 34,
+        "losses": 10,
+        "calls": 0
+      },
+      "oracle": 144.55208333333334
+    },
+    {
+      "site": "Freiburg Building 079",
+      "scope": "exposed raw-pose sensitivity",
+      "queries": 96,
+      "classic": 162.86458333333334,
+      "learned": [
+        {
+          "name": "learned_Intel Research Lab",
+          "mean": 159.34375
+        },
+        {
+          "name": "learned_MIT CSAIL",
+          "mean": 160.08333333333334
+        }
+      ],
+      "euclidean": 146.0625,
+      "best_cheap": {
+        "name": "euclidean",
+        "mean": 146.0625,
+        "saving_pct": 10.316597377678283,
+        "calls": 0,
+        "wins": 30,
+        "losses": 13
+      },
+      "oracle": 130.03125
+    }
+  ],
+  "queries": 336,
+  "limits": "Different reconstruction quality; exposed datasets and post-hoc controls. Best observed cheap comparator is descriptive, not prospective selection. No pooled inference across sites or universal claim."
+}

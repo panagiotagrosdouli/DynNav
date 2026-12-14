@@ -1,0 +1,108 @@
+{
+  "source": "contributions/01_learned_astar/results/native_cross_site_trials.csv",
+  "source_blob": "27e8a192510ec32fda53992c0179d450905537ab",
+  "source_commit": "be48157afdfa4632ecbf980e2c0788b7a4de4fd2",
+  "analysis": "Executed paired secondary audit of native PyTorch archived trial CSV, no new timing or model fitting. 5000 goal-cluster bootstrap draws per fold, 12 goal clusters, descriptive percentile intervals conditional on the two recorded maps. Not population inference across sites or hardware.",
+  "results": [
+    {
+      "fold": 0,
+      "n": 48,
+      "goal_clusters": 12,
+      "methods": {
+        "manhattan": {
+          "mean_expansions": 3947.25,
+          "median_ms": 1.6083815000000001,
+          "p95_ms": 14.347936399999998,
+          "mean_ms": 4.797059145833333,
+          "optimal": 48,
+          "max_cost_excess": 0,
+          "mean_cost_excess": 0
+        },
+        "raw": {
+          "mean_expansions": 3996.8541666666665,
+          "median_ms": 8.982978500000002,
+          "p95_ms": 22.28217295,
+          "mean_ms": 12.408902979166664,
+          "optimal": 44,
+          "max_cost_excess": 2,
+          "mean_cost_excess": 0.16666666666666666
+        },
+        "tie": {
+          "mean_expansions": 3912.8125,
+          "median_ms": 9.01719,
+          "p95_ms": 26.722516799999998,
+          "mean_ms": 13.030253437499994,
+          "optimal": 48,
+          "max_cost_excess": 0,
+          "mean_cost_excess": 0
+        }
+      },
+      "paired": {
+        "tie_expansions_delta": -34.4375,
+        "tie_ms_delta": 8.233194291666663,
+        "expansions_lower": 24,
+        "tie_faster": 0,
+        "goal_cluster_bootstrap_95": {
+          "expansions": [
+            -64.37604166666667,
+            -11.541666666666666
+          ],
+          "ms": [
+            7.222837460416666,
+            9.477482797916663
+          ]
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "n": 48,
+      "goal_clusters": 12,
+      "methods": {
+        "manhattan": {
+          "mean_expansions": 186.0625,
+          "median_ms": 0.1494455,
+          "p95_ms": 0.8873903999999992,
+          "mean_ms": 0.3021732083333334,
+          "optimal": 48,
+          "max_cost_excess": 0,
+          "mean_cost_excess": 0
+        },
+        "raw": {
+          "mean_expansions": 78.3125,
+          "median_ms": 6.271773,
+          "p95_ms": 7.2478878,
+          "mean_ms": 6.2729582708333345,
+          "optimal": 44,
+          "max_cost_excess": 4,
+          "mean_cost_excess": 0.20833333333333334
+        },
+        "tie": {
+          "mean_expansions": 117.6875,
+          "median_ms": 6.1145705,
+          "p95_ms": 7.1216073,
+          "mean_ms": 6.135031020833334,
+          "optimal": 48,
+          "max_cost_excess": 0,
+          "mean_cost_excess": 0
+        }
+      },
+      "paired": {
+        "tie_expansions_delta": -68.375,
+        "tie_ms_delta": 5.8328578124999995,
+        "expansions_lower": 21,
+        "tie_faster": 0,
+        "goal_cluster_bootstrap_95": {
+          "expansions": [
+            -152.35677083333331,
+            -12.957291666666682
+          ],
+          "ms": [
+            5.679138438541667,
+            5.979688102083333
+          ]
+        }
+      }
+    }
+  ]
+}

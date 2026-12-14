@@ -1,0 +1,704 @@
+{
+  "source": "Actual GitHub Actions job log JSON (artifact upload unavailable)",
+  "run_id": 48392786282,
+  "job_id": 148620913862,
+  "source_commit": "d5664ae0ed39f5a11f611d82157faf4921878fbd",
+  "focused_tests_passed": 35,
+  "artifact_upload": "failed: GitHub Actions artifact storage quota",
+  "earlier_strict_failure_runs": [
+    48392185549,
+    48392445186
+  ],
+  "reports": [
+    {
+      "direct_dynamic_tf_records": 1598,
+      "evidence_class": "offline_recorded_causal_mapping_to_grid_astar",
+      "physical_robot_trials": 0,
+      "protocol": "strict_original",
+      "queries": [],
+      "rejected_tf_nearest_prior_examples": [
+        {
+          "bag_gap_ms": 71.523222,
+          "header_gap_ms": -28.520117
+        },
+        {
+          "bag_gap_ms": 2.978096,
+          "header_gap_ms": -97.024485
+        },
+        {
+          "bag_gap_ms": 34.558845,
+          "header_gap_ms": -65.540427
+        },
+        {
+          "bag_gap_ms": 66.669778,
+          "header_gap_ms": -33.410307
+        },
+        {
+          "bag_gap_ms": 98.483125,
+          "header_gap_ms": -1.527206
+        },
+        {
+          "bag_gap_ms": 30.86173,
+          "header_gap_ms": -69.195812
+        },
+        {
+          "bag_gap_ms": 62.934485,
+          "header_gap_ms": -37.14702
+        },
+        {
+          "bag_gap_ms": 95.61,
+          "header_gap_ms": -4.423199
+        },
+        {
+          "bag_gap_ms": 27.481806,
+          "header_gap_ms": -72.599843
+        },
+        {
+          "bag_gap_ms": 60.255765,
+          "header_gap_ms": -39.802439
+        }
+      ],
+      "scan_counts": {
+        "rejected_pose": 1,
+        "rejected_tf": 119,
+        "selected": 120
+      },
+      "scanner_normal_z_max": null,
+      "scanner_normal_z_min": null,
+      "source_sha256": "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58",
+      "status": "blocked_no_recorded_scans_mapped",
+      "tf_bag_tolerance_ms": 100,
+      "tf_header_tolerance_ms": 100
+    },
+    {
+      "action_triggered_hazard_model_used": false,
+      "actuation_commanded": false,
+      "beam_stride": 10,
+      "clock_synchronization_validated": false,
+      "direct_dynamic_tf_records": 1598,
+      "evidence_class": "offline_recorded_causal_mapping_to_grid_astar",
+      "frame": "odom",
+      "free_threshold": 0.35,
+      "ground_truth_map_validation": false,
+      "independent_bfs_reference": true,
+      "map_origin_xy_m": [
+        138.38069669388614,
+        -39.31307403489555
+      ],
+      "map_shape": [
+        200,
+        200
+      ],
+      "maximum_scanner_tilt_deg": 5,
+      "observed_cells": 4469,
+      "physical_robot_trials": 0,
+      "point_robot_only": true,
+      "pose_tolerance_ms": 100,
+      "processed_beams": 9672,
+      "protocol": "post_outcome_exploratory_wider_tf_bag_window",
+      "queries": [
+        {
+          "current_scan_index": 400,
+          "goal": [
+            85,
+            104
+          ],
+          "length_m": 6.4,
+          "nodes_expanded": 193,
+          "past_scan_index": 200,
+          "path": [
+            [
+              96,
+              125
+            ],
+            [
+              95,
+              125
+            ],
+            [
+              94,
+              125
+            ],
+            [
+              93,
+              125
+            ],
+            [
+              92,
+              125
+            ],
+            [
+              91,
+              125
+            ],
+            [
+              90,
+              125
+            ],
+            [
+              89,
+              125
+            ],
+            [
+              88,
+              125
+            ],
+            [
+              87,
+              125
+            ],
+            [
+              87,
+              124
+            ],
+            [
+              87,
+              123
+            ],
+            [
+              87,
+              122
+            ],
+            [
+              87,
+              121
+            ],
+            [
+              87,
+              120
+            ],
+            [
+              87,
+              119
+            ],
+            [
+              86,
+              119
+            ],
+            [
+              86,
+              118
+            ],
+            [
+              86,
+              117
+            ],
+            [
+              85,
+              117
+            ],
+            [
+              85,
+              116
+            ],
+            [
+              85,
+              115
+            ],
+            [
+              85,
+              114
+            ],
+            [
+              85,
+              113
+            ],
+            [
+              85,
+              112
+            ],
+            [
+              85,
+              111
+            ],
+            [
+              85,
+              110
+            ],
+            [
+              85,
+              109
+            ],
+            [
+              85,
+              108
+            ],
+            [
+              85,
+              107
+            ],
+            [
+              85,
+              106
+            ],
+            [
+              85,
+              105
+            ],
+            [
+              85,
+              104
+            ]
+          ],
+          "start": [
+            96,
+            125
+          ],
+          "status": "planned",
+          "steps": 32
+        },
+        {
+          "current_scan_index": 800,
+          "goal": [
+            110,
+            147
+          ],
+          "length_m": 4.2,
+          "nodes_expanded": 73,
+          "past_scan_index": 600,
+          "path": [
+            [
+              125,
+              141
+            ],
+            [
+              124,
+              141
+            ],
+            [
+              123,
+              141
+            ],
+            [
+              122,
+              141
+            ],
+            [
+              121,
+              141
+            ],
+            [
+              120,
+              141
+            ],
+            [
+              119,
+              141
+            ],
+            [
+              118,
+              141
+            ],
+            [
+              117,
+              141
+            ],
+            [
+              117,
+              142
+            ],
+            [
+              117,
+              143
+            ],
+            [
+              117,
+              144
+            ],
+            [
+              117,
+              145
+            ],
+            [
+              117,
+              146
+            ],
+            [
+              117,
+              147
+            ],
+            [
+              116,
+              147
+            ],
+            [
+              115,
+              147
+            ],
+            [
+              114,
+              147
+            ],
+            [
+              113,
+              147
+            ],
+            [
+              112,
+              147
+            ],
+            [
+              111,
+              147
+            ],
+            [
+              110,
+              147
+            ]
+          ],
+          "start": [
+            125,
+            141
+          ],
+          "status": "planned",
+          "steps": 21
+        },
+        {
+          "current_scan_index": 1200,
+          "goal": [
+            136,
+            136
+          ],
+          "length_m": 6.4,
+          "nodes_expanded": 199,
+          "past_scan_index": 1000,
+          "path": [
+            [
+              117,
+              149
+            ],
+            [
+              118,
+              149
+            ],
+            [
+              119,
+              149
+            ],
+            [
+              119,
+              148
+            ],
+            [
+              120,
+              148
+            ],
+            [
+              121,
+              148
+            ],
+            [
+              121,
+              147
+            ],
+            [
+              122,
+              147
+            ],
+            [
+              123,
+              147
+            ],
+            [
+              124,
+              147
+            ],
+            [
+              125,
+              147
+            ],
+            [
+              125,
+              146
+            ],
+            [
+              126,
+              146
+            ],
+            [
+              127,
+              146
+            ],
+            [
+              127,
+              145
+            ],
+            [
+              128,
+              145
+            ],
+            [
+              128,
+              144
+            ],
+            [
+              129,
+              144
+            ],
+            [
+              130,
+              144
+            ],
+            [
+              130,
+              143
+            ],
+            [
+              130,
+              142
+            ],
+            [
+              131,
+              142
+            ],
+            [
+              132,
+              142
+            ],
+            [
+              133,
+              142
+            ],
+            [
+              133,
+              141
+            ],
+            [
+              133,
+              140
+            ],
+            [
+              134,
+              140
+            ],
+            [
+              135,
+              140
+            ],
+            [
+              136,
+              140
+            ],
+            [
+              136,
+              139
+            ],
+            [
+              136,
+              138
+            ],
+            [
+              136,
+              137
+            ],
+            [
+              136,
+              136
+            ]
+          ],
+          "start": [
+            117,
+            149
+          ],
+          "status": "planned",
+          "steps": 32
+        },
+        {
+          "current_scan_index": 1600,
+          "goal": [
+            101,
+            137
+          ],
+          "length_m": 6.2,
+          "nodes_expanded": 183,
+          "past_scan_index": 1400,
+          "path": [
+            [
+              89,
+              118
+            ],
+            [
+              90,
+              118
+            ],
+            [
+              91,
+              118
+            ],
+            [
+              92,
+              118
+            ],
+            [
+              93,
+              118
+            ],
+            [
+              94,
+              118
+            ],
+            [
+              94,
+              119
+            ],
+            [
+              95,
+              119
+            ],
+            [
+              95,
+              120
+            ],
+            [
+              96,
+              120
+            ],
+            [
+              96,
+              121
+            ],
+            [
+              96,
+              122
+            ],
+            [
+              97,
+              122
+            ],
+            [
+              97,
+              123
+            ],
+            [
+              98,
+              123
+            ],
+            [
+              98,
+              124
+            ],
+            [
+              98,
+              125
+            ],
+            [
+              99,
+              125
+            ],
+            [
+              99,
+              126
+            ],
+            [
+              100,
+              126
+            ],
+            [
+              100,
+              127
+            ],
+            [
+              100,
+              128
+            ],
+            [
+              101,
+              128
+            ],
+            [
+              101,
+              129
+            ],
+            [
+              101,
+              130
+            ],
+            [
+              101,
+              131
+            ],
+            [
+              101,
+              132
+            ],
+            [
+              101,
+              133
+            ],
+            [
+              101,
+              134
+            ],
+            [
+              101,
+              135
+            ],
+            [
+              101,
+              136
+            ],
+            [
+              101,
+              137
+            ]
+          ],
+          "start": [
+            89,
+            118
+          ],
+          "status": "planned",
+          "steps": 31
+        },
+        {
+          "current_scan_index": 2000,
+          "goal": [
+            94,
+            101
+          ],
+          "length_m": 0.4,
+          "nodes_expanded": 3,
+          "past_scan_index": 1800,
+          "path": [
+            [
+              94,
+              103
+            ],
+            [
+              94,
+              102
+            ],
+            [
+              94,
+              101
+            ]
+          ],
+          "start": [
+            94,
+            103
+          ],
+          "status": "planned",
+          "steps": 2
+        }
+      ],
+      "query_counts": {
+        "planned": 5
+      },
+      "query_policy": "every 20 mapped scans, goal at base position 10 mapped scans earlier",
+      "resolution_m": 0.2,
+      "scan_counts": {
+        "mapped": 119,
+        "rejected_pose": 1,
+        "selected": 120
+      },
+      "scan_deskew_performed": false,
+      "scan_stride": 20,
+      "source_sha256": "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58",
+      "status": "mapping_executed",
+      "tf_bag_tolerance_ms": 200,
+      "tf_calibration_validated": false,
+      "tf_header_tolerance_ms": 100,
+      "traversable_cells": 3781,
+      "unknown_and_uncertain_blocked": true
+    }
+  ]
+}

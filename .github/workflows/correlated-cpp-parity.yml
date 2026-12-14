@@ -1,0 +1,47 @@
+name: Correlated C++ Python parity
+on:
+  pull_request:
+    paths:
+      - "ros2_ws/src/dynnav_nav2_cpp/**"
+      - "scripts/check_correlated_cpp_parity.py"
+      - "dynnav/commitment_hazard.py"
+      - "dynnav/recoverability_joint.py"
+      - "dynnav/planners/commitment_aware_astar.py"
+      - "dynnav/planners/commitment_safe_return_astar.py"
+      - ".github/workflows/correlated-cpp-parity.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -e ".[dev]"
+      - name: Compile actual C++ history search and test driver
+        run: |
+          g++ --version
+          g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror -O2 \
+            -I ros2_ws/src/dynnav_nav2_cpp/include \
+            ros2_ws/src/dynnav_nav2_cpp/src/history_grid_search.cpp \
+            ros2_ws/src/dynnav_nav2_cpp/test/correlated_parity_driver.cpp -o /tmp/correlated_parity
+      - name: Execute Python and C++ parity comparison
+        run: python -m scripts.check_correlated_cpp_parity /tmp/correlated_parity --output results/correlated_cpp_parity.json
+      - name: Upload parity evidence
+        id: upload_evidence
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: correlated-cpp-parity
+          path: results/correlated_cpp_parity.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain verified complete evidence if artifact mirror fails
+        if: ${{ always() && steps.upload_evidence.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label cpp-parity results/correlated_cpp_parity.json
