@@ -1,5 +1,14 @@
 # Safe-Mode Navigation
 
+### Actual Gazebo Harmonic rendering and ROS bag — 2026-12-14
+
+![Sentinel actual Gazebo overhead camera frame](robot/gazebo_scene.png)
+
+**PASS — rendered sensor commissioning.** Sensor counts during the motion check: scan: 27. MCAP bag: 2739 messages for the batch. The PNG is from an independent simulator observer camera, with SHA-256 verified on decoded bytes. Not a physical robot photograph or validation of the full autonomous mission.
+
+[Image and sensor provenance](robot/gazebo_rendered_evidence.json) · [ROS bag and full artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16759785742)
+
+
 ## Sentinel — dedicated C05 research robot
 
 ![Sentinel robot design and intended function](robot/overview.svg)

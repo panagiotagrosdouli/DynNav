@@ -86,3 +86,31 @@ All 26 named models passed the bounded actual Gazebo / ROS 2 motion and telemetr
 | C24 Radiance | 0.681 | 101 | [Observed plot](../contributions/24_nerf_uncertainty/robot/measured_commissioning.svg) |
 | C25 Resilient | 0.468 | 101 | [Observed plot](../contributions/25_adversarial_attack_simulator/robot/measured_commissioning.svg) |
 | C26 Harmonia | 0.513 | 101 | [Observed plot](../contributions/26_swarm_consensus/robot/measured_commissioning.svg) |
+
+## Actual rendered pilot — 4 robots
+
+### C11 Iris
+
+![Actual simulated robot camera frame](../contributions/11_vlm_navigation_agent/robot/gazebo_scene.png)
+
+[ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16757656729)
+
+### C23 Splat
+
+![Actual simulated robot camera frame](../contributions/23_gaussian_splatting_mapper/robot/gazebo_scene.png)
+
+[ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16757656729)
+
+### C01 Atlas
+
+![Actual simulated robot camera frame](../contributions/01_learned_astar/robot/gazebo_scene.png)
+
+[ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16759785742)
+
+### C05 Sentinel
+
+![Actual simulated robot camera frame](../contributions/05_safe_mode_navigation/robot/gazebo_scene.png)
+
+[ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16759785742)
+
+[Verified provenance](RENDERED_PILOT_2026-12-14.json). Simulated imagery, not physical robot data.

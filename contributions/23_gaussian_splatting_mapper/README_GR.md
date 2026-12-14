@@ -1,5 +1,14 @@
 # C23 — Χαρτογράφηση με Gaussian Splatting
 
+### Πραγματική λήψη Gazebo Harmonic και ROS bag — 14/12/2026
+
+![Εικόνα του Splat από τον πραγματικό renderer Gazebo](robot/gazebo_scene.png)
+
+**PASS — έλεγχος rendering και αισθητήρων.** Αισθητήρες: rgb: 16 μηνύματα, depth: 16 μηνύματα κατά τον έλεγχο κίνησης. ROS bag MCAP: 3235 μηνύματα για την ομάδα. Το PNG προέρχεται από ανεξάρτητη κάμερα παρατήρησης του simulator και επαληθεύτηκε με SHA-256. Δεν είναι φωτογραφία φυσικού ρομπότ ούτε απόδειξη πλήρους αυτόνομης αποστολής.
+
+[Τεκμηρίωση PNG και αισθητήρων](robot/gazebo_rendered_evidence.json) · [ROS bag και πλήρη αρχεία](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16757656729)
+
+
 ## Το ερευνητικό ρομπότ Splat (C23)
 
 ![Σχεδιαστικό διάγραμμα του Splat](robot/overview.svg)
