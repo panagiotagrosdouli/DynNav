@@ -42,3 +42,7 @@ existing ROS/Gazebo model is a separate prototype. No purchase, hardware
 connection, fabrication or physical movement is asserted.
 
 [Dedicated ROS 2 simulation](../../scripts/dedicated_robot/README.md).
+
+## Candidate electrical and drivetrain components
+
+[Preliminary engineering screening](../electrical/README.md) records real manufacturer part candidates and analytic torque/speed/energy models for all 26 configurations. The motor envelope in the preliminary CAD is too small in height for the candidate 37 mm diameter motor and requires revision before fabrication. No physical build or wiring approval is implied.
