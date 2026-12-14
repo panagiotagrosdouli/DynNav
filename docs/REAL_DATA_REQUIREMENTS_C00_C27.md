@@ -20,7 +20,7 @@ Do not equate any source with full end-to-end validation.
   [checkpoint](https://huggingface.co/openai/clip-vit-base-patch32/tree/8092f5b35a22023f7a822152e20837ac59cb91a3).
   This is visual recognition, not robot camera trajectory or metric goal
   grounding. Unknown pretraining overlap; annotations not exhaustive.
-  First acquisition hashes are recorded, not independently publisher-pinned.
+  The initial HTTPS hostname certificate check failed before inference. Revised acquisition uses full archives checked against independently published TensorFlow Datasets SHA-256 and exact sizes; no TLS verification is disabled. Individual image hashes are also retained.
   Do not retain or redistribute raw image bytes.
 - **C27:** MR.CLAM Dataset 4 robot 3 for fitting and Dataset 9 robot 3
   (barrier session) for test. Public mirror pinned by Git blob and byte
@@ -48,3 +48,7 @@ intervention labels. Raw third-party data are not committed.
 [New workflow](../.github/workflows/real-data-coverage.yml) checks the complete
 inventory and runs the two actual source acquisition experiments. Results
 remain pending until independently inspected.
+
+## First observed C27 execution
+
+[Run 49392785737](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49392785737), [artifact 16808382974](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49392785737/artifacts/16808382974), ZIP SHA-256 independently verified `8ab9ae3981f116944c538b83359b54a3a07c4b607da0df446733ccb3dbdd3d10`. 87,676 and 125,925 original pose rows; 30 fit windows (one positive) and 25 test windows (four positive). Test Brier scores prevalence 0.150444, distance 0.155819, motion history 0.123523; ROC AUC 0.50, 0.714286 and 0.869048 respectively. Very sparse positive labels and same robot/site preclude a generalization or causal claim. C11 failed acquisition, not inference. New C11 acquisition remains pending.

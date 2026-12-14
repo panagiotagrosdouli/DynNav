@@ -10,22 +10,50 @@ import json
 from pathlib import Path
 from urllib.request import urlopen
 import zipfile
+from urllib.error import URLError
 
 import numpy as np
 
 MODEL="openai/clip-vit-base-patch32"
 REVISION="8092f5b35a22023f7a822152e20837ac59cb91a3"
-ANNOTATIONS="https://images.cocodataset.org/annotations/annotations_trainval2017.zip"
+ANNOTATIONS="http://images.cocodataset.org/annotations/annotations_trainval2017.zip"
+ANNOTATION_BYTES=252907541
+ANNOTATION_SHA256="113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268"
+IMAGES="http://images.cocodataset.org/zips/val2017.zip"
+IMAGE_BYTES=815585330
+IMAGE_SHA256="4f7e2ccb2866ec5041993c9cf2a952bbed69647b115d0f74da7ce8f4bef82f05"
+CHECKSUM_SOURCE="https://github.com/tensorflow/datasets/blob/master/tensorflow_datasets/url_checksums/coco.txt"
 CLASSES=("chair","couch","bed","dining table","toilet","tv")
 PER_CLASS=12
 
 
-def download(url, limit):
-    with urlopen(url,timeout=120) as stream:
-        raw=stream.read(limit+1)
-    if not raw or len(raw)>limit:
-        raise ValueError("empty or oversized source")
-    return raw
+def download_verified(url, target, expected_bytes, expected_sha):
+    # Both the official HTTP archive and a candidate Google Cloud HTTPS
+    # endpoint are allowed only with the independent frozen TFDS checksum.
+    # Never disable TLS verification and never process unverified bytes.
+    candidates=[url.replace("http://images.cocodataset.org/","https://storage.googleapis.com/images.cocodataset.org/"),url]
+    failures=[]
+    for source in candidates:
+        try:
+            digest=hashlib.sha256()
+            count=0
+            with urlopen(source,timeout=120) as stream, target.open("wb") as out:
+                while True:
+                    block=stream.read(1024*1024)
+                    if not block:
+                        break
+                    count+=len(block)
+                    if count>expected_bytes:
+                        raise ValueError("archive exceeds pinned bytes")
+                    digest.update(block)
+                    out.write(block)
+            if count!=expected_bytes or digest.hexdigest()!=expected_sha:
+                raise ValueError("archive identity mismatch")
+            return source
+        except (OSError,ValueError,URLError) as exc:
+            failures.append(f"{source}: {exc}")
+            target.unlink(missing_ok=True)
+    raise RuntimeError("Pinned archive acquisition failed: "+"; ".join(failures))
 
 
 def select(annotations):
@@ -63,22 +91,30 @@ def main():
     from transformers import CLIPModel,CLIPProcessor
 
     torch.set_num_threads(2)
-    raw=download(ANNOTATIONS,300_000_000)
-    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+    import tempfile
+    temp=tempfile.TemporaryDirectory()
+    annotation_path=Path(temp.name)/"annotations.zip"
+    image_path=Path(temp.name)/"val2017.zip"
+    annotation_source=download_verified(ANNOTATIONS,annotation_path,ANNOTATION_BYTES,ANNOTATION_SHA256)
+    with zipfile.ZipFile(annotation_path) as archive:
         ann=archive.read("annotations/instances_val2017.json")
     data=json.loads(ann)
     selected=select(data)
-    manifest={"annotation_url":ANNOTATIONS,"annotation_archive_sha256":hashlib.sha256(raw).hexdigest(),
+    manifest={"annotation_url":annotation_source,"annotation_archive_sha256":ANNOTATION_SHA256,
+              "image_archive_sha256":IMAGE_SHA256,"independent_checksum_source":CHECKSUM_SOURCE,
               "annotation_member_sha256":hashlib.sha256(ann).hexdigest(),
               "model":MODEL,"revision":REVISION,"classes":CLASSES,"per_class":PER_CLASS,
               "terms":"https://cocodataset.org/dataset/termsofuse.htm",
               "selection":[dict(category=c,image_id=i["id"],file_name=i["file_name"],
                                license_id=i["license"],flickr_url=i.get("flickr_url"))
                            for c,i in selected]}
-    # Acquisition provenance is retained before model evaluation. First download
-    # hashes are observed, not pre-verified against an independent publisher hash.
+    # Acquisition provenance is retained before model evaluation; archives
+    # are checked against independent published TFDS checksums.
     (args.out/"selection.json").write_text(json.dumps(manifest,indent=2)+"\n")
-    del raw,ann,data
+    del ann,data
+    manifest["image_archive_url"]=download_verified(IMAGES,image_path,IMAGE_BYTES,IMAGE_SHA256)
+    (args.out/"selection.json").write_text(json.dumps(manifest,indent=2)+"\n")
+    image_archive=zipfile.ZipFile(image_path)
     model=CLIPModel.from_pretrained(MODEL,revision=REVISION).eval()
     processor=CLIPProcessor.from_pretrained(MODEL,revision=REVISION)
     prompts=["a photo of a "+c for c in CLASSES]
@@ -91,8 +127,10 @@ def main():
             filename=image["file_name"]
             if filename!=f"{image['id']:012d}.jpg":
                 raise ValueError("unexpected source filename")
-            url="https://images.cocodataset.org/val2017/"+filename
-            content=download(url,20_000_000)
+            member="val2017/"+filename
+            if image_archive.getinfo(member).file_size>20_000_000:
+                raise ValueError("oversized image member")
+            content=image_archive.read(member)
             with Image.open(io.BytesIO(content)) as im:
                 if im.size!=(image["width"],image["height"]):
                     raise ValueError("image geometry mismatch")
@@ -121,6 +159,8 @@ def main():
                 random_expected_top1=1/len(CLASSES),per_class=metrics,predictions=rows)
     (args.out/"c11_coco.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
     print(json.dumps({k:v for k,v in result.items() if k not in ("source_manifest","predictions")}))
+    image_archive.close()
+    temp.cleanup()
     return 0 if result["passed"] else 1
 
 
