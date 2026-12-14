@@ -33,6 +33,7 @@ class ResourcesNode(Node):
         self.integrator = DischargeIntegrator(self.get_parameter("max_gap_s").value)
         self.battery_at = self.rssi_at = self.battery_stamp = None
         self.power = self.rssi = None
+        self.rssi_received_count = 0
         self.pub = self.create_publisher(String, "telemetry", 10)
         self.battery_sub = self.create_subscription(
             BatteryState, self.get_parameter("battery_topic").value,
@@ -54,6 +55,7 @@ class ResourcesNode(Node):
         self.battery_at = time.monotonic() if self.power is not None else None
 
     def on_rssi(self, msg):
+        self.rssi_received_count += 1
         self.rssi = valid_rssi(msg.data)
         self.rssi_at = time.monotonic() if self.rssi is not None else None
 
@@ -71,6 +73,7 @@ class ResourcesNode(Node):
                     rssi_dbm=self.rssi if rssi_fresh else None,
                     battery_fresh=battery_fresh, rssi_receipt_fresh=rssi_fresh,
                     rssi_source_timestamp_available=False,
+                    rssi_received_count=self.rssi_received_count,
                     actuation_commanded=False, mission_feasibility_established=False)
         msg = String()
         msg.data = json.dumps(data, allow_nan=False)
