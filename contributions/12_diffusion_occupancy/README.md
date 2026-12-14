@@ -4,6 +4,10 @@
 
 ![C12 Gazebo](robot/rendered.gif)
 
+Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
+
+Measured scoped feedback gate: terminal error 0.04011 m ([artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388/artifacts/16768972577)). Scope: Learned diffusion-noise proxy; not validated occupancy forecasting.
+
 Five observed camera frames. Motion commissioning recorded depth × 17, scan × 28. The shared batch MCAP contains 4147 messages. This simulation checks motion and sensors only.
 
 [Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757622792)

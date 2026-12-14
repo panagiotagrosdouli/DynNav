@@ -4,6 +4,10 @@
 
 ![C19 Gazebo](robot/rendered.gif)
 
+Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
+
+Measured scoped feedback gate: terminal error 0.07311 m ([artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317506900/artifacts/16768258358)). Scope: Offline Qwen frozen features and fitted two-zone head; precomputed decision, not live LLM inference.
+
 Five observed camera frames. Motion commissioning recorded rgb × 16. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
 
 [Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759187229)

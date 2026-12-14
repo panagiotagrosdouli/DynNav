@@ -4,6 +4,10 @@
 
 ![C10 Gazebo](robot/rendered.gif)
 
+Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
+
+Measured scoped feedback gate: terminal error 0.04038 m ([artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388/artifacts/16768972577)). Scope: LiDAR response conditioned on fixed safer preference; no live language/ethics validation.
+
 Five observed camera frames. Motion commissioning recorded scan × 28, rgb × 16. The shared batch MCAP contains 4147 messages. This simulation checks motion and sensors only.
 
 [Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757622792)

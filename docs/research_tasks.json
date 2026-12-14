@@ -1,1134 +1,1430 @@
 {
- "main": "30a66a805e42c06e22e338391c9bb58072a88b3a",
- "fleet": "23ca631ebf945f6232655a64dc305258106602c0",
- "tracks": [
-  {
-   "id": "C01",
-   "directory": "contributions/01_learned_astar",
-   "status": {
-    "acquisition": "VERIFIED",
-    "evaluation": "VERIFIED",
-    "training": "VERIFIED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "PARTIALLY_IMPLEMENTED",
-    "scientific_validation": "PARTIALLY_IMPLEMENTED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "VERIFIED",
-    "original_algorithm_authentic": "PARTIALLY_IMPLEMENTED",
-    "rendering": "VERIFIED",
-    "baseline": "VERIFIED"
-   },
-   "code_files": 127,
-   "review_candidates": [
-    "contributions/01_learned_astar/code/train_heuristic_demo.py",
-    "contributions/01_learned_astar/dataset/build_tasks.mjs",
-    "contributions/01_learned_astar/experiments/ros2_isolated_closed_loop.py",
-    "contributions/01_learned_astar/experiments/test_plateau_exhaustive_3x3.mjs",
-    "contributions/01_learned_astar/results/autotune_heuristic.py",
-    "contributions/01_learned_astar/tests/test_anytime_certified_selector.mjs",
-    "contributions/01_learned_astar/tests/test_fragmented_grid_planner.mjs",
-    "contributions/01_learned_astar/tests/test_real_ros_map_eval.py",
-    "contributions/01_learned_astar/tests/test_validate_physical_evidence.py"
-   ],
-   "candidate_reports": [
-    "experiments/recorded_pilots/atlas.json",
-    "evidence/c01_c04_offline_intel_trials_2026-12-11.json",
-    "evidence/c01_c04_offline_mit_trials_2026-12-11.json",
-    "evidence/c01_c04_offline_summary_2026-12-11.json",
-    "evidence/c01_c04_source_and_contract_audit_2026-12-11.json",
-    "evidence/c01_c04_transfer_intel_trials_2026-12-11.json",
-    "evidence/c01_c04_transfer_mit_trials_2026-12-11.json",
-    "evidence/c01_c04_transfer_summary_2026-12-11.json",
-    "evidence/c01_real_map_verified_2026-12-10.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/01_learned_astar/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
+  "main": "30a66a805e42c06e22e338391c9bb58072a88b3a",
+  "fleet": "23ca631ebf945f6232655a64dc305258106602c0",
+  "tracks": [
+    {
+      "id": "C01",
+      "directory": "contributions/01_learned_astar",
+      "status": {
+        "acquisition": "VERIFIED",
+        "evaluation": "VERIFIED",
+        "training": "VERIFIED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "PARTIALLY_IMPLEMENTED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "VERIFIED",
+        "original_algorithm_authentic": "PARTIALLY_IMPLEMENTED",
+        "rendering": "VERIFIED",
+        "baseline": "VERIFIED"
+      },
+      "code_files": 127,
+      "review_candidates": [
+        "contributions/01_learned_astar/code/train_heuristic_demo.py",
+        "contributions/01_learned_astar/dataset/build_tasks.mjs",
+        "contributions/01_learned_astar/experiments/ros2_isolated_closed_loop.py",
+        "contributions/01_learned_astar/experiments/test_plateau_exhaustive_3x3.mjs",
+        "contributions/01_learned_astar/results/autotune_heuristic.py",
+        "contributions/01_learned_astar/tests/test_anytime_certified_selector.mjs",
+        "contributions/01_learned_astar/tests/test_fragmented_grid_planner.mjs",
+        "contributions/01_learned_astar/tests/test_real_ros_map_eval.py",
+        "contributions/01_learned_astar/tests/test_validate_physical_evidence.py"
+      ],
+      "candidate_reports": [
+        "experiments/recorded_pilots/atlas.json",
+        "evidence/c01_c04_offline_intel_trials_2026-12-11.json",
+        "evidence/c01_c04_offline_mit_trials_2026-12-11.json",
+        "evidence/c01_c04_offline_summary_2026-12-11.json",
+        "evidence/c01_c04_source_and_contract_audit_2026-12-11.json",
+        "evidence/c01_c04_transfer_intel_trials_2026-12-11.json",
+        "evidence/c01_c04_transfer_mit_trials_2026-12-11.json",
+        "evidence/c01_c04_transfer_summary_2026-12-11.json",
+        "evidence/c01_real_map_verified_2026-12-10.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/01_learned_astar/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        },
+        "native_mission_observed": {
+          "path": "contributions/01_learned_astar/robot/native_mission_observed.json",
+          "run": 49293212402,
+          "valid": false
+        },
+        "native_mission_wheel_imu": {
+          "path": "contributions/01_learned_astar/robot/native_mission_wheel_imu.json",
+          "run": 49299735764,
+          "valid": true
+        },
+        "gazebo_rendered_evidence": {
+          "path": "contributions/01_learned_astar/robot/gazebo_rendered_evidence.json",
+          "run": 49299634657,
+          "valid": null
+        }
+      },
+      "next_step": "Train on independently sourced real maps; evaluate disjoint sites, cost optimality, expansions and latency.",
+      "rendered_record": "contributions/01_learned_astar/robot/rendered.json",
+      "closed_loop_report": "robots/fourteen_run_49315459750.json",
+      "scoped_mission_gate": "VERIFIED",
+      "terminal_error_m": 0.0573655213310598,
+      "transfer": "experiments/recorded_pilots/transfer.json",
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16759591702,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      }
     },
-    "native_mission_observed": {
-     "path": "contributions/01_learned_astar/robot/native_mission_observed.json",
-     "run": 49293212402,
-     "valid": false
+    {
+      "id": "C02",
+      "directory": "contributions/02_uncertainty_calibration",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "BLOCKED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "BLOCKED"
+      },
+      "code_files": 49,
+      "review_candidates": [
+        "contributions/02_uncertainty_calibration/code/build_learned_uncertainty_grid.py",
+        "contributions/02_uncertainty_calibration/experiments/eval_mrclam_neural_upper_bound.mjs",
+        "contributions/02_uncertainty_calibration/experiments/eval_mrclam_pytorch_drift.py",
+        "contributions/02_uncertainty_calibration/experiments/eval_uncertainty_calibration.py"
+      ],
+      "candidate_reports": [
+        "evidence/c02_mrclam_cross_robot_coverage_2026-12-10.json",
+        "evidence/c02_real_dingo_intervals_2026-12-10.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/02_uncertainty_calibration/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        }
+      },
+      "next_step": "Validate clocks and extrinsics, obtain independent sequences and covariance outputs; assess coverage and sharpness.",
+      "rendered_record": "contributions/02_uncertainty_calibration/robot/rendered.json",
+      "closed_loop_report": "robots/fourteen_run_49315459750.json",
+      "scoped_mission_gate": "VERIFIED",
+      "terminal_error_m": 0.06601059195899495,
+      "diagnostics": "experiments/recorded_pilots/replay_missions.json",
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16759591702,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      }
     },
-    "native_mission_wheel_imu": {
-     "path": "contributions/01_learned_astar/robot/native_mission_wheel_imu.json",
-     "run": 49299735764,
-     "valid": true
+    {
+      "id": "C03",
+      "directory": "contributions/03_belief_risk_planning",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "BLOCKED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "BLOCKED"
+      },
+      "code_files": 40,
+      "review_candidates": [
+        "contributions/03_belief_risk_planning/code/test_c02_route_gate.py",
+        "contributions/03_belief_risk_planning/experiments/eval_temporal_occupancy_calibration.mjs",
+        "contributions/03_belief_risk_planning/experiments/ros2_isolated_risk_closed_loop.py",
+        "contributions/03_belief_risk_planning/experiments/ros2_risk_plan_roundtrip_test.py",
+        "contributions/03_belief_risk_planning/experiments/run_risk_budget_demo.py"
+      ],
+      "candidate_reports": [
+        "evidence/c03_two_site_lidar_risk_2026-12-10.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/03_belief_risk_planning/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        },
+        "native_mission_observed": {
+          "path": "contributions/03_belief_risk_planning/robot/native_mission_observed.json",
+          "run": 49293212402,
+          "valid": false
+        },
+        "native_mission_wheel_imu": {
+          "path": "contributions/03_belief_risk_planning/robot/native_mission_wheel_imu.json",
+          "run": 49299735764,
+          "valid": true
+        }
+      },
+      "next_step": "Acquire independent occupancy and hazard labels, validate frame/time calibration and evaluate safety separately.",
+      "rendered_record": "contributions/03_belief_risk_planning/robot/rendered.json",
+      "closed_loop_report": "robots/fourteen_run_49315459750.json",
+      "scoped_mission_gate": "VERIFIED",
+      "terminal_error_m": 0.07598651251486682,
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16759591702,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      }
     },
-    "gazebo_rendered_evidence": {
-     "path": "contributions/01_learned_astar/robot/gazebo_rendered_evidence.json",
-     "run": 49299634657,
-     "valid": null
-    }
-   },
-   "next_step": "Train on independently sourced real maps; evaluate disjoint sites, cost optimality, expansions and latency.",
-   "rendered_record": "contributions/01_learned_astar/robot/rendered.json",
-   "closed_loop_report": "robots/fourteen_run_49315459750.json",
-   "scoped_mission_gate": "VERIFIED",
-   "terminal_error_m": 0.0573655213310598,
-   "transfer": "experiments/recorded_pilots/transfer.json"
-  },
-  {
-   "id": "C02",
-   "directory": "contributions/02_uncertainty_calibration",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "BLOCKED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "PARTIALLY_IMPLEMENTED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "BLOCKED"
-   },
-   "code_files": 49,
-   "review_candidates": [
-    "contributions/02_uncertainty_calibration/code/build_learned_uncertainty_grid.py",
-    "contributions/02_uncertainty_calibration/experiments/eval_mrclam_neural_upper_bound.mjs",
-    "contributions/02_uncertainty_calibration/experiments/eval_mrclam_pytorch_drift.py",
-    "contributions/02_uncertainty_calibration/experiments/eval_uncertainty_calibration.py"
-   ],
-   "candidate_reports": [
-    "evidence/c02_mrclam_cross_robot_coverage_2026-12-10.json",
-    "evidence/c02_real_dingo_intervals_2026-12-10.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/02_uncertainty_calibration/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
-    }
-   },
-   "next_step": "Validate clocks and extrinsics, obtain independent sequences and covariance outputs; assess coverage and sharpness.",
-   "rendered_record": "contributions/02_uncertainty_calibration/robot/rendered.json",
-   "closed_loop_report": "robots/fourteen_run_49315459750.json",
-   "scoped_mission_gate": "VERIFIED",
-   "terminal_error_m": 0.06601059195899495,
-   "diagnostics": "experiments/recorded_pilots/replay_missions.json"
-  },
-  {
-   "id": "C03",
-   "directory": "contributions/03_belief_risk_planning",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "BLOCKED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "PARTIALLY_IMPLEMENTED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "BLOCKED"
-   },
-   "code_files": 40,
-   "review_candidates": [
-    "contributions/03_belief_risk_planning/code/test_c02_route_gate.py",
-    "contributions/03_belief_risk_planning/experiments/eval_temporal_occupancy_calibration.mjs",
-    "contributions/03_belief_risk_planning/experiments/ros2_isolated_risk_closed_loop.py",
-    "contributions/03_belief_risk_planning/experiments/ros2_risk_plan_roundtrip_test.py",
-    "contributions/03_belief_risk_planning/experiments/run_risk_budget_demo.py"
-   ],
-   "candidate_reports": [
-    "evidence/c03_two_site_lidar_risk_2026-12-10.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/03_belief_risk_planning/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
+    {
+      "id": "C04",
+      "directory": "contributions/04_irreversibility_returnability",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "BLOCKED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "BLOCKED"
+      },
+      "code_files": 41,
+      "review_candidates": [],
+      "candidate_reports": [
+        "evidence/c01_c04_offline_intel_trials_2026-12-11.json",
+        "evidence/c01_c04_offline_mit_trials_2026-12-11.json",
+        "evidence/c01_c04_offline_summary_2026-12-11.json",
+        "evidence/c01_c04_source_and_contract_audit_2026-12-11.json",
+        "evidence/c01_c04_transfer_intel_trials_2026-12-11.json",
+        "evidence/c01_c04_transfer_mit_trials_2026-12-11.json",
+        "evidence/c01_c04_transfer_summary_2026-12-11.json",
+        "evidence/c04_native_contract_tests_2026-12-11.json",
+        "evidence/c04_real_recorded_changes_2026-12-10.json",
+        "evidence/c04_secondary_eligibility_audit_2026-12-11.json",
+        "evidence/c04_two_site_returnability_2026-12-10.json",
+        "evidence/c04_two_site_route_minimax_2026-12-11.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/04_irreversibility_returnability/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        },
+        "native_mission_observed": {
+          "path": "contributions/04_irreversibility_returnability/robot/native_mission_observed.json",
+          "run": 49293212402,
+          "valid": false
+        },
+        "native_mission_wheel_imu": {
+          "path": "contributions/04_irreversibility_returnability/robot/native_mission_wheel_imu.json",
+          "run": 49299735764,
+          "valid": true
+        }
+      },
+      "next_step": "Compare verified recorded changes, independent map truth and controlled physical interventions; measure actual return success.",
+      "rendered_record": "contributions/04_irreversibility_returnability/robot/rendered.json",
+      "closed_loop_report": "robots/fourteen_run_49315459750.json",
+      "scoped_mission_gate": "VERIFIED",
+      "terminal_error_m": 0.05412723626700534,
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16759591702,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      }
     },
-    "native_mission_observed": {
-     "path": "contributions/03_belief_risk_planning/robot/native_mission_observed.json",
-     "run": 49293212402,
-     "valid": false
+    {
+      "id": "C05",
+      "directory": "contributions/05_safe_mode_navigation",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "BLOCKED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "BLOCKED"
+      },
+      "code_files": 37,
+      "review_candidates": [
+        "contributions/05_safe_mode_navigation/experiments/compare_paired_supervisor.py",
+        "contributions/05_safe_mode_navigation/experiments/eval_safe_mode_thresholds.py",
+        "contributions/05_safe_mode_navigation/experiments/ros2_mission_pair_roundtrip.py",
+        "contributions/05_safe_mode_navigation/experiments/ros2_paired_roundtrip.py",
+        "contributions/05_safe_mode_navigation/experiments/ros2_safe_mode_roundtrip.py",
+        "contributions/05_safe_mode_navigation/tests/test_c04_c05_integration.py",
+        "contributions/05_safe_mode_navigation/tests/test_mission_pair_producer.py",
+        "contributions/05_safe_mode_navigation/tests/test_paired_supervisor.py"
+      ],
+      "candidate_reports": [
+        "evidence/c05_recorded_lidar_verified_2026-12-10.json",
+        "evidence/c05_two_site_lidar_supervisor_2026-12-10.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/05_safe_mode_navigation/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        },
+        "lidar_safety_mission": {
+          "path": "contributions/05_safe_mode_navigation/robot/lidar_safety_mission.json",
+          "run": 49300150589,
+          "valid": true
+        },
+        "gazebo_rendered_evidence": {
+          "path": "contributions/05_safe_mode_navigation/robot/gazebo_rendered_evidence.json",
+          "run": 49299634657,
+          "valid": null
+        }
+      },
+      "next_step": "Measure actual supervisor command/odometry stop latency with calibrated sensors and commissioned hardware.",
+      "rendered_record": "contributions/05_safe_mode_navigation/robot/rendered.json",
+      "closed_loop_report": "robots/lidar_run_49312365778.json",
+      "scoped_mission_gate": "VERIFIED",
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16757482660,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      }
     },
-    "native_mission_wheel_imu": {
-     "path": "contributions/03_belief_risk_planning/robot/native_mission_wheel_imu.json",
-     "run": 49299735764,
-     "valid": true
-    }
-   },
-   "next_step": "Acquire independent occupancy and hazard labels, validate frame/time calibration and evaluate safety separately.",
-   "rendered_record": "contributions/03_belief_risk_planning/robot/rendered.json",
-   "closed_loop_report": "robots/fourteen_run_49315459750.json",
-   "scoped_mission_gate": "VERIFIED",
-   "terminal_error_m": 0.07598651251486682
-  },
-  {
-   "id": "C04",
-   "directory": "contributions/04_irreversibility_returnability",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "BLOCKED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "PARTIALLY_IMPLEMENTED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "BLOCKED"
-   },
-   "code_files": 41,
-   "review_candidates": [],
-   "candidate_reports": [
-    "evidence/c01_c04_offline_intel_trials_2026-12-11.json",
-    "evidence/c01_c04_offline_mit_trials_2026-12-11.json",
-    "evidence/c01_c04_offline_summary_2026-12-11.json",
-    "evidence/c01_c04_source_and_contract_audit_2026-12-11.json",
-    "evidence/c01_c04_transfer_intel_trials_2026-12-11.json",
-    "evidence/c01_c04_transfer_mit_trials_2026-12-11.json",
-    "evidence/c01_c04_transfer_summary_2026-12-11.json",
-    "evidence/c04_native_contract_tests_2026-12-11.json",
-    "evidence/c04_real_recorded_changes_2026-12-10.json",
-    "evidence/c04_secondary_eligibility_audit_2026-12-11.json",
-    "evidence/c04_two_site_returnability_2026-12-10.json",
-    "evidence/c04_two_site_route_minimax_2026-12-11.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/04_irreversibility_returnability/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
+    {
+      "id": "C06",
+      "directory": "contributions/06_energy_connectivity",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "BLOCKED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "BLOCKED"
+      },
+      "code_files": 18,
+      "review_candidates": [
+        "contributions/06_energy_connectivity/experiments/eval_energy_connectivity.py"
+      ],
+      "candidate_reports": [
+        "evidence/c06_four_day_mir100_rssi_2026-12-10.json",
+        "evidence/c06_mir100_rssi_holdout_2026-12-10.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/06_energy_connectivity/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        }
+      },
+      "next_step": "Acquire synchronized current, voltage and wireless telemetry; compare joules and link availability.",
+      "rendered_record": "contributions/06_energy_connectivity/robot/rendered.json",
+      "closed_loop_report": "robots/fourteen_run_49315459750.json",
+      "scoped_mission_gate": "VERIFIED",
+      "terminal_error_m": 0.06722170017190468,
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16757482660,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      }
     },
-    "native_mission_observed": {
-     "path": "contributions/04_irreversibility_returnability/robot/native_mission_observed.json",
-     "run": 49293212402,
-     "valid": false
+    {
+      "id": "C07",
+      "directory": "contributions/07_next_best_view",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "BLOCKED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "BLOCKED"
+      },
+      "code_files": 6,
+      "review_candidates": [
+        "contributions/07_next_best_view/experiments/eval_real_office_partial_observation_nbv.py",
+        "contributions/07_next_best_view/tests/test_real_office_partial_nbv.py"
+      ],
+      "candidate_reports": [
+        "evidence/c07_intel_recorded_novelty_2026-12-10.json",
+        "evidence/c07_two_site_recorded_novelty_2026-12-10.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/07_next_best_view/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        },
+        "native_mission_observed": {
+          "path": "contributions/07_next_best_view/robot/native_mission_observed.json",
+          "run": 49293212402,
+          "valid": false
+        },
+        "native_mission_wheel_imu": {
+          "path": "contributions/07_next_best_view/robot/native_mission_wheel_imu.json",
+          "run": 49299735764,
+          "valid": true
+        }
+      },
+      "next_step": "Replay real partial scans and held-out observations; measure information gain, coverage and executed return.",
+      "rendered_record": "contributions/07_next_best_view/robot/rendered.json",
+      "closed_loop_report": "robots/fourteen_run_49315459750.json",
+      "scoped_mission_gate": "VERIFIED",
+      "terminal_error_m": 0.06083459597512579,
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16757482660,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      }
     },
-    "native_mission_wheel_imu": {
-     "path": "contributions/04_irreversibility_returnability/robot/native_mission_wheel_imu.json",
-     "run": 49299735764,
-     "valid": true
-    }
-   },
-   "next_step": "Compare verified recorded changes, independent map truth and controlled physical interventions; measure actual return success.",
-   "rendered_record": "contributions/04_irreversibility_returnability/robot/rendered.json",
-   "closed_loop_report": "robots/fourteen_run_49315459750.json",
-   "scoped_mission_gate": "VERIFIED",
-   "terminal_error_m": 0.05412723626700534
-  },
-  {
-   "id": "C05",
-   "directory": "contributions/05_safe_mode_navigation",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "BLOCKED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "PARTIALLY_IMPLEMENTED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "BLOCKED"
-   },
-   "code_files": 37,
-   "review_candidates": [
-    "contributions/05_safe_mode_navigation/experiments/compare_paired_supervisor.py",
-    "contributions/05_safe_mode_navigation/experiments/eval_safe_mode_thresholds.py",
-    "contributions/05_safe_mode_navigation/experiments/ros2_mission_pair_roundtrip.py",
-    "contributions/05_safe_mode_navigation/experiments/ros2_paired_roundtrip.py",
-    "contributions/05_safe_mode_navigation/experiments/ros2_safe_mode_roundtrip.py",
-    "contributions/05_safe_mode_navigation/tests/test_c04_c05_integration.py",
-    "contributions/05_safe_mode_navigation/tests/test_mission_pair_producer.py",
-    "contributions/05_safe_mode_navigation/tests/test_paired_supervisor.py"
-   ],
-   "candidate_reports": [
-    "evidence/c05_recorded_lidar_verified_2026-12-10.json",
-    "evidence/c05_two_site_lidar_supervisor_2026-12-10.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/05_safe_mode_navigation/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
+    {
+      "id": "C08",
+      "directory": "contributions/08_security_ids",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "BLOCKED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "BLOCKED"
+      },
+      "code_files": 23,
+      "review_candidates": [
+        "contributions/08_security_ids/code/cusum_detector.py",
+        "contributions/08_security_ids/experiments/eval_dingo_injection_sensitivity.py",
+        "contributions/08_security_ids/experiments/eval_ids_response_policy.py",
+        "contributions/08_security_ids/experiments/eval_real_dingo_odometry_synthetic_attack.py"
+      ],
+      "candidate_reports": [
+        "evidence/c08_c25_real_navbot25_2026-12-14.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/08_security_ids/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        }
+      },
+      "next_step": "Acquire authorized isolated labeled fault traces; measure false alarms, detection delay and recovery.",
+      "rendered_record": "contributions/08_security_ids/robot/rendered.json",
+      "scoped_mission_gate": "VERIFIED",
+      "closed_loop_report": "robots/fourteen_run_49315459750.json",
+      "terminal_error_m": 0.06656847252919267,
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16757482660,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      }
     },
-    "lidar_safety_mission": {
-     "path": "contributions/05_safe_mode_navigation/robot/lidar_safety_mission.json",
-     "run": 49300150589,
-     "valid": true
+    {
+      "id": "C09",
+      "directory": "contributions/09_multi_robot",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "BLOCKED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "BLOCKED"
+      },
+      "code_files": 20,
+      "review_candidates": [
+        "contributions/09_multi_robot/code/multi_robot_safe_mode_demo.py"
+      ],
+      "candidate_reports": [
+        "evidence/c09_c13_mrclam_alignment_excerpt_2026-12-14.json",
+        "evidence/c09_mrclam_proximity_forecast_2026-12-10.json",
+        "evidence/c09_mrclam_recorded_ranges_2026-12-10.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/09_multi_robot/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        }
+      },
+      "next_step": "Acquire synchronized multi-robot poses and messages; evaluate collisions, deadlocks and coordination latency.",
+      "rendered_record": "contributions/09_multi_robot/robot/rendered.json",
+      "closed_loop_report": "robots/fourteen_run_49315459750.json",
+      "scoped_mission_gate": "VERIFIED",
+      "terminal_error_m": 0.05836565793230708,
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16757622792,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      }
     },
-    "gazebo_rendered_evidence": {
-     "path": "contributions/05_safe_mode_navigation/robot/gazebo_rendered_evidence.json",
-     "run": 49299634657,
-     "valid": null
-    }
-   },
-   "next_step": "Measure actual supervisor command/odometry stop latency with calibrated sensors and commissioned hardware.",
-   "rendered_record": "contributions/05_safe_mode_navigation/robot/rendered.json",
-   "closed_loop_report": "robots/lidar_run_49312365778.json",
-   "scoped_mission_gate": "VERIFIED"
-  },
-  {
-   "id": "C06",
-   "directory": "contributions/06_energy_connectivity",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "BLOCKED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "PARTIALLY_IMPLEMENTED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "BLOCKED"
-   },
-   "code_files": 18,
-   "review_candidates": [
-    "contributions/06_energy_connectivity/experiments/eval_energy_connectivity.py"
-   ],
-   "candidate_reports": [
-    "evidence/c06_four_day_mir100_rssi_2026-12-10.json",
-    "evidence/c06_mir100_rssi_holdout_2026-12-10.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/06_energy_connectivity/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
-    }
-   },
-   "next_step": "Acquire synchronized current, voltage and wireless telemetry; compare joules and link availability.",
-   "rendered_record": "contributions/06_energy_connectivity/robot/rendered.json",
-   "closed_loop_report": "robots/fourteen_run_49315459750.json",
-   "scoped_mission_gate": "VERIFIED",
-   "terminal_error_m": 0.06722170017190468
-  },
-  {
-   "id": "C07",
-   "directory": "contributions/07_next_best_view",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "BLOCKED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "PARTIALLY_IMPLEMENTED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "BLOCKED"
-   },
-   "code_files": 6,
-   "review_candidates": [
-    "contributions/07_next_best_view/experiments/eval_real_office_partial_observation_nbv.py",
-    "contributions/07_next_best_view/tests/test_real_office_partial_nbv.py"
-   ],
-   "candidate_reports": [
-    "evidence/c07_intel_recorded_novelty_2026-12-10.json",
-    "evidence/c07_two_site_recorded_novelty_2026-12-10.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/07_next_best_view/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
+    {
+      "id": "C10",
+      "directory": "contributions/10_human_language_ethics",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "BLOCKED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "BLOCKED"
+      },
+      "code_files": 39,
+      "review_candidates": [
+        "contributions/10_human_language_ethics/demos/rrt_demo.py",
+        "contributions/10_human_language_ethics/demos/run_ids_cost_shaping_demo.py",
+        "contributions/10_human_language_ethics/demos/run_real_human_preference_demo.py",
+        "contributions/10_human_language_ethics/demos/self_healing_demo.py"
+      ],
+      "candidate_reports": [
+        "evidence/c10_ewap_pedestrian_context_2026-12-10.json",
+        "evidence/c10_navwareset_proximity_2026-12-10.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/10_human_language_ethics/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        }
+      },
+      "next_step": "Use licensed or consented human-motion/instruction data, independent annotations and appropriate approval.",
+      "rendered_record": "contributions/10_human_language_ethics/robot/rendered.json",
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16757622792,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "scoped_mission_gate": "VERIFIED",
+      "latest_scoped_evidence": {
+        "run": 49317507388,
+        "artifact": 16768972577,
+        "terminal_error_m": 0.04037754369564883,
+        "frames": 29,
+        "modulated": 55,
+        "scope": "LiDAR response conditioned on fixed safer preference; no live language/ethics validation",
+        "source_revision": "1e280812fb575c4eafb341993a9e3a840f35d20c"
+      }
     },
-    "native_mission_observed": {
-     "path": "contributions/07_next_best_view/robot/native_mission_observed.json",
-     "run": 49293212402,
-     "valid": false
+    {
+      "id": "C11",
+      "directory": "contributions/11_vlm_navigation_agent",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "VERIFIED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "BLOCKED"
+      },
+      "code_files": 9,
+      "review_candidates": [
+        "contributions/11_vlm_navigation_agent/experiments/eval_vlm_planner.py",
+        "contributions/11_vlm_navigation_agent/tests/test_actual_http_transport.py"
+      ],
+      "candidate_reports": [
+        "evidence/c11_r2r_annotation_context_2026-12-10.json",
+        "evidence/c11_touchdown_text_baseline_2026-12-10.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/11_vlm_navigation_agent/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        },
+        "gazebo_rendered_evidence": {
+          "path": "contributions/11_vlm_navigation_agent/robot/gazebo_rendered_evidence.json",
+          "run": 49299634657,
+          "valid": null
+        }
+      },
+      "next_step": "Acquire licensed RGB and goal labels; run identified VLM and report grounding and rejection accuracy.",
+      "rendered_record": "contributions/11_vlm_navigation_agent/robot/rendered.json",
+      "training_scope": "CLIP-based visibility head",
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16757622792,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "scoped_mission_gate": "VERIFIED",
+      "latest_scoped_evidence": {
+        "run": 49317507388,
+        "artifact": 16768588170,
+        "terminal_error_m": 0.0438952450270253,
+        "frames": 12,
+        "modulated": 36,
+        "scope": "Frozen CLIP marker visibility feedback; not general VLM navigation",
+        "source_revision": "1e280812fb575c4eafb341993a9e3a840f35d20c"
+      }
     },
-    "native_mission_wheel_imu": {
-     "path": "contributions/07_next_best_view/robot/native_mission_wheel_imu.json",
-     "run": 49299735764,
-     "valid": true
-    }
-   },
-   "next_step": "Replay real partial scans and held-out observations; measure information gain, coverage and executed return.",
-   "rendered_record": "contributions/07_next_best_view/robot/rendered.json",
-   "closed_loop_report": "robots/fourteen_run_49315459750.json",
-   "scoped_mission_gate": "VERIFIED",
-   "terminal_error_m": 0.06083459597512579
-  },
-  {
-   "id": "C08",
-   "directory": "contributions/08_security_ids",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "BLOCKED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "PARTIALLY_IMPLEMENTED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "BLOCKED"
-   },
-   "code_files": 23,
-   "review_candidates": [
-    "contributions/08_security_ids/code/cusum_detector.py",
-    "contributions/08_security_ids/experiments/eval_dingo_injection_sensitivity.py",
-    "contributions/08_security_ids/experiments/eval_ids_response_policy.py",
-    "contributions/08_security_ids/experiments/eval_real_dingo_odometry_synthetic_attack.py"
-   ],
-   "candidate_reports": [
-    "evidence/c08_c25_real_navbot25_2026-12-14.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/08_security_ids/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
-    }
-   },
-   "next_step": "Acquire authorized isolated labeled fault traces; measure false alarms, detection delay and recovery.",
-   "rendered_record": "contributions/08_security_ids/robot/rendered.json",
-   "scoped_mission_gate": "VERIFIED",
-   "closed_loop_report": "robots/fourteen_run_49315459750.json",
-   "terminal_error_m": 0.06656847252919267
-  },
-  {
-   "id": "C09",
-   "directory": "contributions/09_multi_robot",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "BLOCKED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "PARTIALLY_IMPLEMENTED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "BLOCKED"
-   },
-   "code_files": 20,
-   "review_candidates": [
-    "contributions/09_multi_robot/code/multi_robot_safe_mode_demo.py"
-   ],
-   "candidate_reports": [
-    "evidence/c09_c13_mrclam_alignment_excerpt_2026-12-14.json",
-    "evidence/c09_mrclam_proximity_forecast_2026-12-10.json",
-    "evidence/c09_mrclam_recorded_ranges_2026-12-10.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/09_multi_robot/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
-    }
-   },
-   "next_step": "Acquire synchronized multi-robot poses and messages; evaluate collisions, deadlocks and coordination latency.",
-   "rendered_record": "contributions/09_multi_robot/robot/rendered.json",
-   "closed_loop_report": "robots/fourteen_run_49315459750.json",
-   "scoped_mission_gate": "VERIFIED",
-   "terminal_error_m": 0.05836565793230708
-  },
-  {
-   "id": "C10",
-   "directory": "contributions/10_human_language_ethics",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "BLOCKED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "BLOCKED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "BLOCKED"
-   },
-   "code_files": 39,
-   "review_candidates": [
-    "contributions/10_human_language_ethics/demos/rrt_demo.py",
-    "contributions/10_human_language_ethics/demos/run_ids_cost_shaping_demo.py",
-    "contributions/10_human_language_ethics/demos/run_real_human_preference_demo.py",
-    "contributions/10_human_language_ethics/demos/self_healing_demo.py"
-   ],
-   "candidate_reports": [
-    "evidence/c10_ewap_pedestrian_context_2026-12-10.json",
-    "evidence/c10_navwareset_proximity_2026-12-10.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/10_human_language_ethics/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
-    }
-   },
-   "next_step": "Use licensed or consented human-motion/instruction data, independent annotations and appropriate approval.",
-   "rendered_record": "contributions/10_human_language_ethics/robot/rendered.json"
-  },
-  {
-   "id": "C11",
-   "directory": "contributions/11_vlm_navigation_agent",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "VERIFIED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "BLOCKED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "BLOCKED"
-   },
-   "code_files": 9,
-   "review_candidates": [
-    "contributions/11_vlm_navigation_agent/experiments/eval_vlm_planner.py",
-    "contributions/11_vlm_navigation_agent/tests/test_actual_http_transport.py"
-   ],
-   "candidate_reports": [
-    "evidence/c11_r2r_annotation_context_2026-12-10.json",
-    "evidence/c11_touchdown_text_baseline_2026-12-10.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/11_vlm_navigation_agent/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
+    {
+      "id": "C12",
+      "directory": "contributions/12_diffusion_occupancy",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "VERIFIED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "BLOCKED"
+      },
+      "code_files": 7,
+      "review_candidates": [
+        "contributions/12_diffusion_occupancy/experiments/eval_risk_map_quality.py",
+        "contributions/12_diffusion_occupancy/experiments/train_real_map_static_denoiser.py"
+      ],
+      "candidate_reports": [
+        "evidence/c12_navwareset_conditional_diffusion_2026-12-10.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/12_diffusion_occupancy/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        }
+      },
+      "next_step": "Train actual diffusion model using recorded scans and independent later targets; retain checkpoints and calibration metrics.",
+      "rendered_record": "contributions/12_diffusion_occupancy/robot/rendered.json",
+      "training_scope": "conditional scan denoiser",
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16757622792,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "scoped_mission_gate": "VERIFIED",
+      "latest_scoped_evidence": {
+        "run": 49317507388,
+        "artifact": 16768972577,
+        "terminal_error_m": 0.04010940099085386,
+        "frames": 33,
+        "modulated": 62,
+        "scope": "Learned diffusion-noise proxy; not validated occupancy forecasting",
+        "source_revision": "1e280812fb575c4eafb341993a9e3a840f35d20c"
+      }
     },
-    "gazebo_rendered_evidence": {
-     "path": "contributions/11_vlm_navigation_agent/robot/gazebo_rendered_evidence.json",
-     "run": 49299634657,
-     "valid": null
-    }
-   },
-   "next_step": "Acquire licensed RGB and goal labels; run identified VLM and report grounding and rejection accuracy.",
-   "rendered_record": "contributions/11_vlm_navigation_agent/robot/rendered.json",
-   "training_scope": "CLIP-based visibility head"
-  },
-  {
-   "id": "C12",
-   "directory": "contributions/12_diffusion_occupancy",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "VERIFIED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "BLOCKED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "BLOCKED"
-   },
-   "code_files": 7,
-   "review_candidates": [
-    "contributions/12_diffusion_occupancy/experiments/eval_risk_map_quality.py",
-    "contributions/12_diffusion_occupancy/experiments/train_real_map_static_denoiser.py"
-   ],
-   "candidate_reports": [
-    "evidence/c12_navwareset_conditional_diffusion_2026-12-10.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/12_diffusion_occupancy/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
-    }
-   },
-   "next_step": "Train actual diffusion model using recorded scans and independent later targets; retain checkpoints and calibration metrics.",
-   "rendered_record": "contributions/12_diffusion_occupancy/robot/rendered.json",
-   "training_scope": "conditional scan denoiser"
-  },
-  {
-   "id": "C13",
-   "directory": "contributions/13_latent_world_model",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "VERIFIED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "PARTIALLY_IMPLEMENTED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "BLOCKED"
-   },
-   "code_files": 6,
-   "review_candidates": [],
-   "candidate_reports": [
-    "evidence/c09_c13_mrclam_alignment_excerpt_2026-12-14.json",
-    "evidence/c13_mrclam_cross_robot_rollout_2026-12-10.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/13_latent_world_model/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
-    }
-   },
-   "next_step": "Train on recorded command-motion pairs and evaluate held-out sequences and rollout error by horizon.",
-   "rendered_record": "contributions/13_latent_world_model/robot/rendered.json",
-   "scoped_mission_gate": "VERIFIED",
-   "closed_loop_report": "robots/fourteen_run_49315459750.json",
-   "terminal_error_m": 0.0716657151455666,
-   "training_scope": "deterministic latent transition"
-  },
-  {
-   "id": "C14",
-   "directory": "contributions/14_causal_risk_attribution",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "BLOCKED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "PARTIALLY_IMPLEMENTED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "BLOCKED"
-   },
-   "code_files": 8,
-   "review_candidates": [
-    "contributions/14_causal_risk_attribution/experiments/eval_paired_counterfactuals.py",
-    "contributions/14_causal_risk_attribution/experiments/eval_real_dingo_hypothetical_scm.py",
-    "contributions/14_causal_risk_attribution/experiments/eval_root_cause_attribution.py"
-   ],
-   "candidate_reports": [
-    "evidence/c14_robonar_annotation_audit_2026-12-10.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/14_causal_risk_attribution/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
-    }
-   },
-   "next_step": "Acquire documented interventions and independent outcome labels; state identification assumptions and test confounding.",
-   "rendered_record": "contributions/14_causal_risk_attribution/robot/rendered.json",
-   "scoped_mission_gate": "VERIFIED",
-   "closed_loop_report": "robots/fourteen_run_49315459750.json",
-   "terminal_error_m": 0.06732444045989734
-  },
-  {
-   "id": "C15",
-   "directory": "contributions/15_neuromorphic_sensing",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "VERIFIED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "BLOCKED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "BLOCKED"
-   },
-   "code_files": 8,
-   "review_candidates": [
-    "contributions/15_neuromorphic_sensing/experiments/eval_neuromorphic_latency.py"
-   ],
-   "candidate_reports": [
-    "evidence/c15_davis_event_activity_2026-12-10.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/15_neuromorphic_sensing/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
-    }
-   },
-   "next_step": "Acquire native events with timestamps and reference labels; measure latency and accuracy.",
-   "rendered_record": "contributions/15_neuromorphic_sensing/robot/rendered.json",
-   "training_scope": "simulated event depth proxy"
-  },
-  {
-   "id": "C16",
-   "directory": "contributions/16_federated_nav_learning",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "VERIFIED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "PARTIALLY_IMPLEMENTED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "BLOCKED"
-   },
-   "code_files": 8,
-   "review_candidates": [
-    "contributions/16_federated_nav_learning/federated_nav.py"
-   ],
-   "candidate_reports": [
-    "evidence/c16_mrclam_fedavg_robot_holdout_2026-12-10.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/16_federated_nav_learning/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
-    }
-   },
-   "next_step": "Acquire distinct client recordings; measure actual training updates, communication and held-out generalization.",
-   "rendered_record": "contributions/16_federated_nav_learning/robot/rendered.json",
-   "scoped_mission_gate": "VERIFIED",
-   "closed_loop_report": "robots/fourteen_run_49315459750.json",
-   "terminal_error_m": 0.06719147413728015,
-   "training_scope": "client-partitioned yaw regression"
-  },
-  {
-   "id": "C17",
-   "directory": "contributions/17_topological_semantic_maps",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "BLOCKED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "PARTIALLY_IMPLEMENTED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "BLOCKED"
-   },
-   "code_files": 7,
-   "review_candidates": [
-    "contributions/17_topological_semantic_maps/experiments/eval_real_office_geometric_topology.py"
-   ],
-   "candidate_reports": [
-    "contributions/17_topological_semantic_maps/results/matterport_connectivity.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/17_topological_semantic_maps/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
-    }
-   },
-   "next_step": "Acquire RGB/depth, calibrated poses and independent semantic labels; evaluate graph edges and geometry.",
-   "rendered_record": "contributions/17_topological_semantic_maps/robot/rendered.json",
-   "closed_loop_report": "robots/fourteen_run_49315459750.json",
-   "scoped_mission_gate": "VERIFIED",
-   "terminal_error_m": 0.07467793297551127
-  },
-  {
-   "id": "C18",
-   "directory": "contributions/18_formal_safety_shields",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "BLOCKED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "PARTIALLY_IMPLEMENTED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "BLOCKED"
-   },
-   "code_files": 7,
-   "review_candidates": [],
-   "candidate_reports": [
-    "evidence/c18_mrclam_recorded_cbf_2026-12-14.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/18_formal_safety_shields/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
+    {
+      "id": "C13",
+      "directory": "contributions/13_latent_world_model",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "VERIFIED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "BLOCKED"
+      },
+      "code_files": 6,
+      "review_candidates": [],
+      "candidate_reports": [
+        "evidence/c09_c13_mrclam_alignment_excerpt_2026-12-14.json",
+        "evidence/c13_mrclam_cross_robot_rollout_2026-12-10.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/13_latent_world_model/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        }
+      },
+      "next_step": "Train on recorded command-motion pairs and evaluate held-out sequences and rollout error by horizon.",
+      "rendered_record": "contributions/13_latent_world_model/robot/rendered.json",
+      "scoped_mission_gate": "VERIFIED",
+      "closed_loop_report": "robots/fourteen_run_49315459750.json",
+      "terminal_error_m": 0.0716657151455666,
+      "training_scope": "deterministic latent transition",
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16759252324,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      }
     },
-    "lidar_safety_mission": {
-     "path": "contributions/18_formal_safety_shields/robot/lidar_safety_mission.json",
-     "run": 49300150589,
-     "valid": true
-    }
-   },
-   "next_step": "Measure dynamics, actuator bounds and disturbances; validate assumptions and feasibility in commissioned tests.",
-   "rendered_record": "contributions/18_formal_safety_shields/robot/rendered.json",
-   "closed_loop_report": "robots/lidar_run_49312365778.json",
-   "scoped_mission_gate": "VERIFIED"
-  },
-  {
-   "id": "C19",
-   "directory": "contributions/19_llm_mission_planner",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "VERIFIED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "BLOCKED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "BLOCKED"
-   },
-   "code_files": 4,
-   "review_candidates": [],
-   "candidate_reports": [],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/19_llm_mission_planner/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
-    }
-   },
-   "next_step": "Use real operator commands with independently reviewed labels and identified model; no direct actuation.",
-   "rendered_record": "contributions/19_llm_mission_planner/robot/rendered.json",
-   "training_scope": "Qwen two-zone head"
-  },
-  {
-   "id": "C20",
-   "directory": "contributions/20_multimodal_failure_explainer",
-   "status": {
-    "acquisition": "VERIFIED",
-    "evaluation": "VERIFIED",
-    "training": "VERIFIED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "BLOCKED",
-    "scientific_validation": "PARTIALLY_IMPLEMENTED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "VERIFIED",
-    "original_algorithm_authentic": "PARTIALLY_IMPLEMENTED",
-    "rendering": "VERIFIED",
-    "baseline": "VERIFIED"
-   },
-   "code_files": 4,
-   "review_candidates": [
-    "contributions/20_multimodal_failure_explainer/multimodal_failure_explainer.py"
-   ],
-   "candidate_reports": [
-    "experiments/recorded_pilots/clarity.json",
-    "evidence/c20_c22_real_dingo_training_2026-12-14.json",
-    "evidence/c20_uci_recorded_failure_2026-12-14.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/20_multimodal_failure_explainer/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
-    }
-   },
-   "next_step": "Use recorded failure logs with independent cause review; evaluate factual attribution and abstention.",
-   "rendered_record": "contributions/20_multimodal_failure_explainer/robot/rendered.json",
-   "diagnostics": "experiments/recorded_pilots/replay_missions.json",
-   "training_scope": "visibility head and UCI classifier"
-  },
-  {
-   "id": "C21",
-   "directory": "contributions/21_ppo_navigation_agent",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "VERIFIED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "PARTIALLY_IMPLEMENTED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "BLOCKED"
-   },
-   "code_files": 5,
-   "review_candidates": [],
-   "candidate_reports": [],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/21_ppo_navigation_agent/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
-    }
-   },
-   "next_step": "Acquire real observation/action/reward trajectories; offline or commissioned physical RL with held-out episodes.",
-   "rendered_record": "contributions/21_ppo_navigation_agent/robot/rendered.json",
-   "training_scope": "Gazebo PPO",
-   "scoped_mission_gate": "FAILED",
-   "policy_report": "robots/ppo/training.json"
-  },
-  {
-   "id": "C22",
-   "directory": "contributions/22_curriculum_rl",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "VERIFIED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "PARTIALLY_IMPLEMENTED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "BLOCKED"
-   },
-   "code_files": 6,
-   "review_candidates": [
-    "contributions/22_curriculum_rl/experiments/compare_actual_ppo.py",
-    "contributions/22_curriculum_rl/experiments/eval_curriculum_strategies.py"
-   ],
-   "candidate_reports": [
-    "evidence/c20_c22_real_dingo_training_2026-12-14.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/22_curriculum_rl/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
-    }
-   },
-   "next_step": "Acquire real trajectories and task difficulty labels; compare matched training budgets and disjoint recordings.",
-   "rendered_record": "contributions/22_curriculum_rl/robot/rendered.json",
-   "training_scope": "Gazebo curriculum PPO",
-   "scoped_mission_gate": "FAILED",
-   "policy_report": "robots/ppo/training.json"
-  },
-  {
-   "id": "C23",
-   "directory": "contributions/23_gaussian_splatting_mapper",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "VERIFIED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "BLOCKED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "VERIFIED"
-   },
-   "code_files": 3,
-   "review_candidates": [
-    "contributions/23_gaussian_splatting_mapper/experiments/eval_gs_mapping_quality.py",
-    "contributions/23_gaussian_splatting_mapper/gs_mapping_evaluator.py"
-   ],
-   "candidate_reports": [
-    "evidence/c23_c24_real_tum_training_2026-12-14.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/23_gaussian_splatting_mapper/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
+    {
+      "id": "C14",
+      "directory": "contributions/14_causal_risk_attribution",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "BLOCKED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "BLOCKED"
+      },
+      "code_files": 8,
+      "review_candidates": [
+        "contributions/14_causal_risk_attribution/experiments/eval_paired_counterfactuals.py",
+        "contributions/14_causal_risk_attribution/experiments/eval_real_dingo_hypothetical_scm.py",
+        "contributions/14_causal_risk_attribution/experiments/eval_root_cause_attribution.py"
+      ],
+      "candidate_reports": [
+        "evidence/c14_robonar_annotation_audit_2026-12-10.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/14_causal_risk_attribution/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        }
+      },
+      "next_step": "Acquire documented interventions and independent outcome labels; state identification assumptions and test confounding.",
+      "rendered_record": "contributions/14_causal_risk_attribution/robot/rendered.json",
+      "scoped_mission_gate": "VERIFIED",
+      "closed_loop_report": "robots/fourteen_run_49315459750.json",
+      "terminal_error_m": 0.06732444045989734,
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16759252324,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      }
     },
-    "gazebo_rendered_evidence": {
-     "path": "contributions/23_gaussian_splatting_mapper/robot/gazebo_rendered_evidence.json",
-     "run": 49299634657,
-     "valid": null
+    {
+      "id": "C15",
+      "directory": "contributions/15_neuromorphic_sensing",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "VERIFIED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "BLOCKED"
+      },
+      "code_files": 8,
+      "review_candidates": [
+        "contributions/15_neuromorphic_sensing/experiments/eval_neuromorphic_latency.py"
+      ],
+      "candidate_reports": [
+        "evidence/c15_davis_event_activity_2026-12-10.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/15_neuromorphic_sensing/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        }
+      },
+      "next_step": "Acquire native events with timestamps and reference labels; measure latency and accuracy.",
+      "rendered_record": "contributions/15_neuromorphic_sensing/robot/rendered.json",
+      "training_scope": "simulated event depth proxy",
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16759252324,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "scoped_mission_gate": "VERIFIED",
+      "latest_scoped_evidence": {
+        "run": 49317507388,
+        "artifact": 16768972577,
+        "terminal_error_m": 0.04081758084538656,
+        "frames": 12,
+        "modulated": 33,
+        "scope": "Frame-difference event proxy; not physical event-camera validation",
+        "source_revision": "1e280812fb575c4eafb341993a9e3a840f35d20c"
+      }
+    },
+    {
+      "id": "C16",
+      "directory": "contributions/16_federated_nav_learning",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "VERIFIED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "BLOCKED"
+      },
+      "code_files": 8,
+      "review_candidates": [
+        "contributions/16_federated_nav_learning/federated_nav.py"
+      ],
+      "candidate_reports": [
+        "evidence/c16_mrclam_fedavg_robot_holdout_2026-12-10.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/16_federated_nav_learning/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        }
+      },
+      "next_step": "Acquire distinct client recordings; measure actual training updates, communication and held-out generalization.",
+      "rendered_record": "contributions/16_federated_nav_learning/robot/rendered.json",
+      "scoped_mission_gate": "VERIFIED",
+      "closed_loop_report": "robots/fourteen_run_49315459750.json",
+      "terminal_error_m": 0.06719147413728015,
+      "training_scope": "client-partitioned yaw regression",
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16759252324,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      }
+    },
+    {
+      "id": "C17",
+      "directory": "contributions/17_topological_semantic_maps",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "BLOCKED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "BLOCKED"
+      },
+      "code_files": 7,
+      "review_candidates": [
+        "contributions/17_topological_semantic_maps/experiments/eval_real_office_geometric_topology.py"
+      ],
+      "candidate_reports": [
+        "contributions/17_topological_semantic_maps/results/matterport_connectivity.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/17_topological_semantic_maps/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        }
+      },
+      "next_step": "Acquire RGB/depth, calibrated poses and independent semantic labels; evaluate graph edges and geometry.",
+      "rendered_record": "contributions/17_topological_semantic_maps/robot/rendered.json",
+      "closed_loop_report": "robots/fourteen_run_49315459750.json",
+      "scoped_mission_gate": "VERIFIED",
+      "terminal_error_m": 0.07467793297551127,
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16759187229,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      }
+    },
+    {
+      "id": "C18",
+      "directory": "contributions/18_formal_safety_shields",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "BLOCKED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "BLOCKED"
+      },
+      "code_files": 7,
+      "review_candidates": [],
+      "candidate_reports": [
+        "evidence/c18_mrclam_recorded_cbf_2026-12-14.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/18_formal_safety_shields/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        },
+        "lidar_safety_mission": {
+          "path": "contributions/18_formal_safety_shields/robot/lidar_safety_mission.json",
+          "run": 49300150589,
+          "valid": true
+        }
+      },
+      "next_step": "Measure dynamics, actuator bounds and disturbances; validate assumptions and feasibility in commissioned tests.",
+      "rendered_record": "contributions/18_formal_safety_shields/robot/rendered.json",
+      "closed_loop_report": "robots/lidar_run_49312365778.json",
+      "scoped_mission_gate": "VERIFIED",
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16759187229,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      }
+    },
+    {
+      "id": "C19",
+      "directory": "contributions/19_llm_mission_planner",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "VERIFIED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "BLOCKED"
+      },
+      "code_files": 4,
+      "review_candidates": [],
+      "candidate_reports": [],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/19_llm_mission_planner/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        }
+      },
+      "next_step": "Use real operator commands with independently reviewed labels and identified model; no direct actuation.",
+      "rendered_record": "contributions/19_llm_mission_planner/robot/rendered.json",
+      "training_scope": "Qwen two-zone head",
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16759187229,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "scoped_mission_gate": "VERIFIED",
+      "latest_scoped_evidence": {
+        "run": 49317506900,
+        "artifact": 16768258358,
+        "terminal_error_m": 0.07311,
+        "frames": null,
+        "modulated": null,
+        "scope": "Offline Qwen frozen features and fitted two-zone head; precomputed decision, not live LLM inference",
+        "source_revision": "1e280812fb575c4eafb341993a9e3a840f35d20c"
+      }
+    },
+    {
+      "id": "C20",
+      "directory": "contributions/20_multimodal_failure_explainer",
+      "status": {
+        "acquisition": "VERIFIED",
+        "evaluation": "VERIFIED",
+        "training": "VERIFIED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "PARTIALLY_IMPLEMENTED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "VERIFIED",
+        "original_algorithm_authentic": "PARTIALLY_IMPLEMENTED",
+        "rendering": "VERIFIED",
+        "baseline": "VERIFIED"
+      },
+      "code_files": 4,
+      "review_candidates": [
+        "contributions/20_multimodal_failure_explainer/multimodal_failure_explainer.py"
+      ],
+      "candidate_reports": [
+        "experiments/recorded_pilots/clarity.json",
+        "evidence/c20_c22_real_dingo_training_2026-12-14.json",
+        "evidence/c20_uci_recorded_failure_2026-12-14.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/20_multimodal_failure_explainer/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        }
+      },
+      "next_step": "Use recorded failure logs with independent cause review; evaluate factual attribution and abstention.",
+      "rendered_record": "contributions/20_multimodal_failure_explainer/robot/rendered.json",
+      "diagnostics": "experiments/recorded_pilots/replay_missions.json",
+      "training_scope": "visibility head and UCI classifier",
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16759187229,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "scoped_mission_gate": "VERIFIED",
+      "latest_scoped_evidence": {
+        "run": 49317507388,
+        "artifact": 16768588170,
+        "terminal_error_m": 0.0428755690992384,
+        "frames": 14,
+        "modulated": 44,
+        "scope": "CLIP marker feedback; not navigation failure classification or explanation",
+        "source_revision": "1e280812fb575c4eafb341993a9e3a840f35d20c"
+      }
+    },
+    {
+      "id": "C21",
+      "directory": "contributions/21_ppo_navigation_agent",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "VERIFIED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "BLOCKED"
+      },
+      "code_files": 5,
+      "review_candidates": [],
+      "candidate_reports": [],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/21_ppo_navigation_agent/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        }
+      },
+      "next_step": "Acquire real observation/action/reward trajectories; offline or commissioned physical RL with held-out episodes.",
+      "rendered_record": "contributions/21_ppo_navigation_agent/robot/rendered.json",
+      "training_scope": "Gazebo PPO",
+      "scoped_mission_gate": "FAILED",
+      "policy_report": "robots/ppo/training.json",
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16759992743,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      }
+    },
+    {
+      "id": "C22",
+      "directory": "contributions/22_curriculum_rl",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "VERIFIED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "BLOCKED"
+      },
+      "code_files": 6,
+      "review_candidates": [
+        "contributions/22_curriculum_rl/experiments/compare_actual_ppo.py",
+        "contributions/22_curriculum_rl/experiments/eval_curriculum_strategies.py"
+      ],
+      "candidate_reports": [
+        "evidence/c20_c22_real_dingo_training_2026-12-14.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/22_curriculum_rl/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        }
+      },
+      "next_step": "Acquire real trajectories and task difficulty labels; compare matched training budgets and disjoint recordings.",
+      "rendered_record": "contributions/22_curriculum_rl/robot/rendered.json",
+      "training_scope": "Gazebo curriculum PPO",
+      "scoped_mission_gate": "FAILED",
+      "policy_report": "robots/ppo/training.json",
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16759992743,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      }
+    },
+    {
+      "id": "C23",
+      "directory": "contributions/23_gaussian_splatting_mapper",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "VERIFIED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "VERIFIED"
+      },
+      "code_files": 3,
+      "review_candidates": [
+        "contributions/23_gaussian_splatting_mapper/experiments/eval_gs_mapping_quality.py",
+        "contributions/23_gaussian_splatting_mapper/gs_mapping_evaluator.py"
+      ],
+      "candidate_reports": [
+        "evidence/c23_c24_real_tum_training_2026-12-14.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/23_gaussian_splatting_mapper/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        },
+        "gazebo_rendered_evidence": {
+          "path": "contributions/23_gaussian_splatting_mapper/robot/gazebo_rendered_evidence.json",
+          "run": 49299634657,
+          "valid": null
+        }
+      },
+      "next_step": "Acquire licensed multiview RGB and poses; train actual 3DGS, retain checkpoint and evaluate held-out rendering/geometry.",
+      "rendered_record": "contributions/23_gaussian_splatting_mapper/robot/rendered.json",
+      "training_scope": "Gazebo known-pose RGB-D only",
+      "reconstruction": "robots/rgbd/C23.json",
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16759992743,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "scoped_mission_gate": "VERIFIED",
+      "latest_scoped_evidence": {
+        "run": 49317507388,
+        "artifact": 16768972577,
+        "terminal_error_m": 0.03990578331769434,
+        "frames": 18,
+        "modulated": 56,
+        "scope": "Gaussian point coverage feedback; not full Gaussian splatting reconstruction",
+        "source_revision": "1e280812fb575c4eafb341993a9e3a840f35d20c"
+      }
+    },
+    {
+      "id": "C24",
+      "directory": "contributions/24_nerf_uncertainty",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "VERIFIED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "VERIFIED"
+      },
+      "code_files": 3,
+      "review_candidates": [
+        "contributions/24_nerf_uncertainty/nerf_uncertainty_evaluator.py"
+      ],
+      "candidate_reports": [
+        "evidence/c23_c24_real_tum_training_2026-12-14.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/24_nerf_uncertainty/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        }
+      },
+      "next_step": "Acquire calibrated multiview imagery; train actual NeRF and evaluate held-out uncertainty versus error.",
+      "rendered_record": "contributions/24_nerf_uncertainty/robot/rendered.json",
+      "training_scope": "Gazebo known-pose RGB-D only",
+      "reconstruction": "robots/rgbd/C24.json",
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16759992743,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      },
+      "scoped_mission_gate": "VERIFIED",
+      "latest_scoped_evidence": {
+        "run": 49317507388,
+        "artifact": 16768972577,
+        "terminal_error_m": 0.041157111550962355,
+        "frames": 11,
+        "modulated": 34,
+        "scope": "Neural-field disagreement feedback; not full NeRF reconstruction",
+        "source_revision": "1e280812fb575c4eafb341993a9e3a840f35d20c"
+      }
+    },
+    {
+      "id": "C25",
+      "directory": "contributions/25_adversarial_attack_simulator",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "BLOCKED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "BLOCKED"
+      },
+      "code_files": 3,
+      "review_candidates": [],
+      "candidate_reports": [
+        "evidence/c08_c25_real_navbot25_2026-12-14.json"
+      ],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/25_adversarial_attack_simulator/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        }
+      },
+      "next_step": "Acquire authorized isolated recordings and evaluate detection and safe recovery; no external attacks.",
+      "rendered_record": "contributions/25_adversarial_attack_simulator/robot/rendered.json",
+      "scoped_mission_gate": "VERIFIED",
+      "closed_loop_report": "robots/fourteen_run_49315459750.json",
+      "terminal_error_m": 0.0719414830330795,
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16760042933,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      }
+    },
+    {
+      "id": "C26",
+      "directory": "contributions/26_swarm_consensus",
+      "status": {
+        "acquisition": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "training": "BLOCKED",
+        "ros2": "PARTIALLY_IMPLEMENTED",
+        "gazebo": "VERIFIED",
+        "mission": "PARTIALLY_IMPLEMENTED",
+        "scientific_validation": "BLOCKED",
+        "physical_validation": "BLOCKED",
+        "documentation": "PARTIALLY_IMPLEMENTED",
+        "ci": "BLOCKED",
+        "dataset_validation": "BLOCKED",
+        "original_algorithm_authentic": "BLOCKED",
+        "rendering": "VERIFIED",
+        "baseline": "BLOCKED"
+      },
+      "code_files": 3,
+      "review_candidates": [],
+      "candidate_reports": [],
+      "prior_simulation": {
+        "measured_commissioning": {
+          "path": "contributions/26_swarm_consensus/robot/measured_commissioning.json",
+          "run": 49292265965,
+          "valid": true
+        }
+      },
+      "next_step": "Acquire real distributed message and robot traces; evaluate agreement, convergence and fault recovery.",
+      "rendered_record": "contributions/26_swarm_consensus/robot/rendered.json",
+      "closed_loop_report": "robots/fourteen_run_49315459750.json",
+      "scoped_mission_gate": "VERIFIED",
+      "terminal_error_m": 0.07023255756813072,
+      "rendered_archive_verification": {
+        "run": 49300308130,
+        "artifact": 16760042933,
+        "report": "robots/rendered_verification_49300308130.json",
+        "frames": 5,
+        "status": "VERIFIED",
+        "scope": "Independent archive, PNG and MCAP verification; not mission completion"
+      }
     }
-   },
-   "next_step": "Acquire licensed multiview RGB and poses; train actual 3DGS, retain checkpoint and evaluate held-out rendering/geometry.",
-   "rendered_record": "contributions/23_gaussian_splatting_mapper/robot/rendered.json",
-   "training_scope": "Gazebo known-pose RGB-D only",
-   "reconstruction": "robots/rgbd/C23.json"
-  },
-  {
-   "id": "C24",
-   "directory": "contributions/24_nerf_uncertainty",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "VERIFIED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "BLOCKED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "VERIFIED"
-   },
-   "code_files": 3,
-   "review_candidates": [
-    "contributions/24_nerf_uncertainty/nerf_uncertainty_evaluator.py"
-   ],
-   "candidate_reports": [
-    "evidence/c23_c24_real_tum_training_2026-12-14.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/24_nerf_uncertainty/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
-    }
-   },
-   "next_step": "Acquire calibrated multiview imagery; train actual NeRF and evaluate held-out uncertainty versus error.",
-   "rendered_record": "contributions/24_nerf_uncertainty/robot/rendered.json",
-   "training_scope": "Gazebo known-pose RGB-D only",
-   "reconstruction": "robots/rgbd/C24.json"
-  },
-  {
-   "id": "C25",
-   "directory": "contributions/25_adversarial_attack_simulator",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "BLOCKED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "PARTIALLY_IMPLEMENTED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "BLOCKED"
-   },
-   "code_files": 3,
-   "review_candidates": [],
-   "candidate_reports": [
-    "evidence/c08_c25_real_navbot25_2026-12-14.json"
-   ],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/25_adversarial_attack_simulator/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
-    }
-   },
-   "next_step": "Acquire authorized isolated recordings and evaluate detection and safe recovery; no external attacks.",
-   "rendered_record": "contributions/25_adversarial_attack_simulator/robot/rendered.json",
-   "scoped_mission_gate": "VERIFIED",
-   "closed_loop_report": "robots/fourteen_run_49315459750.json",
-   "terminal_error_m": 0.0719414830330795
-  },
-  {
-   "id": "C26",
-   "directory": "contributions/26_swarm_consensus",
-   "status": {
-    "acquisition": "BLOCKED",
-    "evaluation": "BLOCKED",
-    "training": "BLOCKED",
-    "ros2": "PARTIALLY_IMPLEMENTED",
-    "gazebo": "VERIFIED",
-    "mission": "PARTIALLY_IMPLEMENTED",
-    "scientific_validation": "BLOCKED",
-    "physical_validation": "BLOCKED",
-    "documentation": "PARTIALLY_IMPLEMENTED",
-    "ci": "BLOCKED",
-    "dataset_validation": "BLOCKED",
-    "original_algorithm_authentic": "BLOCKED",
-    "rendering": "VERIFIED",
-    "baseline": "BLOCKED"
-   },
-   "code_files": 3,
-   "review_candidates": [],
-   "candidate_reports": [],
-   "prior_simulation": {
-    "measured_commissioning": {
-     "path": "contributions/26_swarm_consensus/robot/measured_commissioning.json",
-     "run": 49292265965,
-     "valid": true
-    }
-   },
-   "next_step": "Acquire real distributed message and robot traces; evaluate agreement, convergence and fault recovery.",
-   "rendered_record": "contributions/26_swarm_consensus/robot/rendered.json",
-   "closed_loop_report": "robots/fourteen_run_49315459750.json",
-   "scoped_mission_gate": "VERIFIED",
-   "terminal_error_m": 0.07023255756813072
+  ],
+  "evidence_scope": "VERIFIED applies only to the scoped output linked in this row. BLOCKED means no independent verification here. Physical trials remain unverified.",
+  "integrated_sources": [
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416
+  ],
+  "ci_evidence": {
+    "scope": "Historical exact-revision CI; does not certify Phase 2 head",
+    "main_revision": "245e5597c5fe42407939772dc6753a2357672aa5",
+    "documentation_pass_run": 49319028706,
+    "ci_pass_run": 49319028824,
+    "live_slam_failed_run": 49317505964,
+    "live_slam_offline_repair_report": "evidence/slam_goal_geometry_replay_49317505964.json"
   }
- ],
- "evidence_scope": "VERIFIED applies only to the scoped output linked in this row. BLOCKED means no independent verification here. Physical trials remain unverified.",
- "integrated_sources": [
-  409,
-  410,
-  411,
-  412,
-  413,
-  414,
-  415,
-  416
- ]
 }

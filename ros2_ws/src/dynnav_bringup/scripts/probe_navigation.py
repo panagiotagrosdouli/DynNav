@@ -8,11 +8,12 @@ import time
 
 
 def choose_goal(data, width, height, resolution, origin, start,
-                clearance=0.25, distances=(0.8, 0.6)):
-    """Select a deterministic short goal through observed free map cells.
+                clearance=0.25, distances=(0.8, 0.6, 0.5, 0.45, 0.4)):
+    """Select a straight observed-free swept disk in map coordinates.
 
-    origin = (x, y, yaw); start = (x, y), both in map frame.
-    A square clearance stencil is deliberately conservative, not a safety proof.
+    Unknown cells and space outside the map are forbidden. Sampling inflates
+    the radius by half the sample spacing, covering every point of the segment.
+    This is a geometric commissioning gate, not a dynamic safety guarantee.
     """
     if (width <= 0 or height <= 0 or len(data) != width * height
             or not math.isfinite(resolution) or resolution <= 0
@@ -21,27 +22,35 @@ def choose_goal(data, width, height, resolution, origin, start,
         raise ValueError("invalid map geometry")
     ox, oy, yaw = origin
     c, s = math.cos(yaw), math.sin(yaw)
-    radius = math.ceil(clearance / resolution) + 1
 
-    def free(x, y):
+    def free(x, y, radius):
         dx, dy = x - ox, y - oy
-        i = math.floor((c * dx + s * dy) / resolution)
-        j = math.floor((-s * dx + c * dy) / resolution)
-        if i-radius < 0 or j-radius < 0 or i+radius >= width or j+radius >= height:
+        u, v = c * dx + s * dy, -s * dx + c * dy
+        if (u-radius <= 0 or v-radius <= 0 or
+                u+radius >= width*resolution or v+radius >= height*resolution):
             return False
-        return all(data[b * width + a] == 0
-                   for b in range(j-radius, j+radius+1)
-                   for a in range(i-radius, i+radius+1))
+        for j in range(max(0, math.floor((v-radius)/resolution)-1),
+                       min(height-1, math.floor((v+radius)/resolution))+1):
+            for i in range(max(0, math.floor((u-radius)/resolution)-1),
+                           min(width-1, math.floor((u+radius)/resolution))+1):
+                if data[j*width+i] == 0:
+                    continue
+                du = max(i*resolution-u, 0, u-(i+1)*resolution)
+                dv = max(j*resolution-v, 0, v-(j+1)*resolution)
+                if du*du + dv*dv <= radius*radius:
+                    return False
+        return True
 
     for distance in distances:
         if not math.isfinite(distance) or distance <= 0:
             raise ValueError("invalid candidate distance")
         steps = max(1, math.ceil(distance / (resolution / 2)))
+        radius = clearance + distance/(2*steps)
         for k in range(8):
             angle = k * math.pi / 4
             dx, dy = distance * math.cos(angle), distance * math.sin(angle)
-            if all(free(start[0] + dx * t / steps, start[1] + dy * t / steps)
-                   for t in range(steps + 1)):
+            if all(free(start[0]+dx*t/steps, start[1]+dy*t/steps, radius)
+                   for t in range(steps+1)):
                 return start[0]+dx, start[1]+dy, angle
     return None
 
