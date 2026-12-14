@@ -171,26 +171,29 @@ class ExperimentService:
                 return self._snapshot(state)
             if state.evidence_status != "configured":
                 raise ValueError("terminal experiments are immutable; create a new specification to rerun")
-            state.evidence_status = "queued"
-            state.message = "Experiment queued for execution."
-            self._event(state, "queued", state.message)
+            return self._queue_locked(state)
+
+    def _queue_locked(self, state: _State) -> ExperimentStatus:
+        state.evidence_status = "queued"
+        state.message = "Experiment queued for execution."
+        self._event(state, "queued", state.message)
+        self._persist_state(state)
+        try:
+            state.future = self._executor.submit(self._execute, state)
+        except RuntimeError as exc:
+            state.evidence_status = "failed"
+            state.finished_at = utcnow()
+            state.message = f"Execution could not be queued: {exc}"
+            self._event(state, "failed", state.message)
             self._persist_state(state)
-            try:
-                state.future = self._executor.submit(self._execute, state)
-            except RuntimeError as exc:
-                state.evidence_status = "failed"
-                state.finished_at = utcnow()
-                state.message = f"Execution could not be queued: {exc}"
-                self._event(state, "failed", state.message)
-                self._persist_state(state)
-            return self._snapshot(state)
+        return self._snapshot(state)
 
     def run_sync(self, specification: ExperimentSpecification) -> ExperimentStatus:
         status = self.register(specification)
         state = self._require_state(status.experiment_id)
-        if status.evidence_status == "configured":
-            self.start(status.experiment_id)
         with state.lock:
+            if state.evidence_status == "configured":
+                self._queue_locked(state)
             future = state.future
         if future is not None:
             try:

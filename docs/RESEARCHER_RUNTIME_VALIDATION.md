@@ -30,3 +30,7 @@ Remaining product gates: persistent session storage and safe artifact reload,
 authentication and per-user authorization/quotas before remote deployment,
 restart/multi-worker design, complete browser tests for other dashboard
 pages and web surfaces, and separate research workflows for C00–C27.
+
+## Additional preflight failures
+
+The initial paper job rejected three G1–G5-only references in the shared bibliography. The check now requires every citation in either draft to resolve and every shared entry to be used in at least one draft; it reports the extension-only entries explicitly. This does not validate DOI metadata or establish novelty. The web portal's catalog check found stale generated metadata; regenerate the committed catalog from the canonical registry and tracked paths, retaining its strict check. Both repairs require rerun evidence.

@@ -277,7 +277,7 @@
       "evidence_level": "synthetic",
       "limitation": "Candidate views are hand-authored fixtures rather than sensor-derived frontiers."
     },
-    "existing_results": null
+    "existing_results": "contributions/07_next_best_view/results"
   },
   {
     "id": "C08",
