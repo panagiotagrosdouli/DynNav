@@ -1,0 +1,56 @@
+name: Actual Gazebo LiDAR safety missions C05 C18
+on:
+  pull_request:
+    paths:
+      - 'scripts/research_safety_missions/**'
+      - '.github/workflows/research-lidar-safety.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  safety:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    container: ros:jazzy-ros-base-noble
+    defaults:
+      run:
+        shell: bash
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      QT_QPA_PLATFORM: offscreen
+      ROS_DOMAIN_ID: "46"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install real ROS2 Gazebo rendering runtime
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ros-jazzy-ros-gz ros-jazzy-rclpy ros-jazzy-geometry-msgs ros-jazzy-nav-msgs ros-jazzy-sensor-msgs python3-numpy libegl-mesa0 libgl1-mesa-dri
+      - name: Drive C05 and C18 using actual simulated LiDAR
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          set -u
+          git config --global --add safe.directory "$PWD"
+          out="$PWD/results/research_safety_missions"
+          mkdir -p "$out"
+          python3 scripts/research_safety_missions/build_safety_world.py --out "$out"
+          gz sim -v 3 -r -s --headless-rendering "$out/world.sdf" > "$out/gazebo.log" 2>&1 &
+          gzpid=$!
+          ros2 run ros_gz_bridge parameter_bridge --ros-args -p config_file:="$out/bridge.yaml" > "$out/bridge.log" 2>&1 &
+          bridgepid=$!
+          trap 'kill "$bridgepid" "$gzpid" 2>/dev/null || true' EXIT
+          timeout --signal=INT --kill-after=10s 215s python3 scripts/research_safety_missions/run_safety.py --out "$out"
+      - name: Print diagnostics
+        if: failure()
+        run: |
+          for f in results/research_safety_missions/gazebo.log results/research_safety_missions/bridge.log; do
+            if test -f "$f"; then tail -100 "$f"; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dynnav-lidar-safety-missions
+          path: results/research_safety_missions/
+          if-no-files-found: warn
