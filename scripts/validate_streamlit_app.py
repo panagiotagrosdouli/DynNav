@@ -35,6 +35,7 @@ REQUIRED_PAGES = {
     "app/pages/15_Real_Robot_Data.py",
     "app/pages/16_Complete_Project.py",
     "app/pages/17_Recorded_Sensors.py",
+    "app/pages/18_History_Conditioned_Lab.py",
 }
 
 REQUIRED_APP_ASSETS = {
