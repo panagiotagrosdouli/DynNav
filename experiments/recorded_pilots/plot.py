@@ -25,3 +25,5 @@ b.set_title('C20  /  Holdout accuracy by task')
 b.legend(loc='lower left',ncol=2,frameon=False)
 plt.rcParams['svg.fonttype']='none'
 fig.savefig('results.svg')
+svg = Path('results.svg')
+svg.write_text(''.join(line.rstrip()+'\n' for line in svg.read_text().splitlines()))
