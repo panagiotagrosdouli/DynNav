@@ -1,0 +1,184 @@
+{
+  "source": "evidence/c03_two_site_lidar_risk_2026-12-10.json",
+  "source_revision": "82818e9348a1930861159a8ad33daa63daf23c07",
+  "scope": "Secondary sensitivity analysis of archived recorded-LiDAR derived route counts. q_r and q_d are visit-weighted-within-route, equally weighted across matched queries via unknown-fraction weights, assumed unknown occupied rates, not estimated probabilities. Bounds are deterministic over a specified assumption strip, not confidence intervals. No independent ground truth or collision data.",
+  "self_checks": 5,
+  "sites": [
+    {
+      "site": "Intel Research Lab",
+      "attempted": 40,
+      "valid": 40,
+      "risk": {
+        "known": 0.005229621295998666,
+        "unknown": 0.7808378667093654,
+        "steps": 42.45
+      },
+      "distance": {
+        "known": 0.011389889933513083,
+        "unknown": 0.7762314130403916,
+        "steps": 41.5
+      },
+      "intercept": -0.006160268637514417,
+      "shared_slope": 0.004606453668973831,
+      "shared_bounds": [
+        -0.006160268637514417,
+        -0.0015538149685405678
+      ],
+      "shared_zero_crossing": null,
+      "strict_sign_loss_epsilon": 0.0020017419321571753,
+      "sensitivity": [
+        {
+          "epsilon": 0,
+          "bounds": [
+            -0.006160268637514417,
+            -0.0015538149685405678
+          ]
+        },
+        {
+          "epsilon": 0.001,
+          "bounds": [
+            -0.0069365000505548086,
+            -0.000777583555500172
+          ]
+        },
+        {
+          "epsilon": 0.005,
+          "bounds": [
+            -0.010041425702716374,
+            0.002327342096661411
+          ]
+        },
+        {
+          "epsilon": 0.01,
+          "bounds": [
+            -0.013922582767918332,
+            0.00620849916186339
+          ]
+        },
+        {
+          "epsilon": 0.05,
+          "bounds": [
+            -0.044971839289534,
+            0.037257755683479
+          ]
+        },
+        {
+          "epsilon": 0.1,
+          "bounds": [
+            -0.08378340994155357,
+            0.07606932633549857
+          ]
+        },
+        {
+          "epsilon": 0.25,
+          "bounds": [
+            -0.20021812189761232,
+            0.19250403829155727
+          ]
+        },
+        {
+          "epsilon": 0.5,
+          "bounds": [
+            -0.3942759751577102,
+            0.3865618915516552
+          ]
+        },
+        {
+          "epsilon": 1,
+          "bounds": [
+            -0.782391681677906,
+            0.774677598071851
+          ]
+        }
+      ]
+    },
+    {
+      "site": "MIT CSAIL",
+      "attempted": 40,
+      "valid": 35,
+      "risk": {
+        "known": 0.013042170801143484,
+        "unknown": 0.6994675912605709,
+        "steps": 207.0857142857143
+      },
+      "distance": {
+        "known": 0.006187605028948169,
+        "unknown": 0.7203562763304462,
+        "steps": 206.74285714285713
+      },
+      "intercept": 0.006854565772195315,
+      "shared_slope": -0.02088868506987529,
+      "shared_bounds": [
+        -0.014034119297679948,
+        0.006854565772195315
+      ],
+      "shared_zero_crossing": 0.32814730794523095,
+      "strict_sign_loss_epsilon": null,
+      "sensitivity": [
+        {
+          "epsilon": 0,
+          "bounds": [
+            -0.014034119297679948,
+            0.006854565772195315
+          ]
+        },
+        {
+          "epsilon": 0.001,
+          "bounds": [
+            -0.014733586888940553,
+            0.007554033363455885
+          ]
+        },
+        {
+          "epsilon": 0.005,
+          "bounds": [
+            -0.017531457253982752,
+            0.010351903728498169
+          ]
+        },
+        {
+          "epsilon": 0.01,
+          "bounds": [
+            -0.021028795210285667,
+            0.013849241684801023
+          ]
+        },
+        {
+          "epsilon": 0.05,
+          "bounds": [
+            -0.04900749886070854,
+            0.04182794533522386
+          ]
+        },
+        {
+          "epsilon": 0.1,
+          "bounds": [
+            -0.08398087842373703,
+            0.07680132489825241
+          ]
+        },
+        {
+          "epsilon": 0.25,
+          "bounds": [
+            -0.1889010171128227,
+            0.18172146358733804
+          ]
+        },
+        {
+          "epsilon": 0.5,
+          "bounds": [
+            -0.36376791492796545,
+            0.35658836140248074
+          ]
+        },
+        {
+          "epsilon": 1,
+          "bounds": [
+            -0.7135017105582508,
+            0.7063221570327662
+          ]
+        }
+      ]
+    }
+  ]
+}
