@@ -1,5 +1,15 @@
 # Contribution 27 — Recoverability Theory for Autonomous Navigation
 
+## Simulation evidence boundary
+
+C27 has no dedicated robot, video or registered mission. See [C04's executed returnability experiments](../04_irreversibility_returnability/README.md) and [shared ROS 2 SLAM/Gazebo recording](../../README.md#ros-2-slam-gazebo-and-rviz2) for related work, not C27 validation.
+
+
+[Ελληνικά](README_GR.md)
+
+**Authentic-data boundary:** C27 is a theory proposal, not a registered experiment or independently proven theory. Actual recorded topology observations in C04 do not prove the general C27 claims. Formal results must declare assumptions, and empirical claims require genuine observations and independent evaluation.
+
+
 ## One-sentence contribution
 
 Contribution 27 is a **research proposal / theory track** that treats recoverability as a first-class navigation quantity: not merely whether the robot is currently collision-free, but how much feasible future ability to return, recover, or switch to an acceptable fallback remains after its decisions.

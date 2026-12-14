@@ -1,5 +1,9 @@
 # C05 — Safe Mode Navigation
 
+## Historical synthetic benchmark only
+
+The numerical risk reductions below concern a synthetic benchmark, not measured physical risk. See [real-recording watchdog replay](RECORDED_TIME_GAP_EVIDENCE_2026-12-11.md) for the executed actual-data evidence and its limits.
+
 ## Claim
 
 Safe-mode navigation reduces operational risk by switching to a conservative navigation strategy when elevated risk is detected.
@@ -37,6 +41,6 @@ The reduction was achieved by selecting longer and more conservative trajectorie
 
 ## Supported Conclusion
 
-Contribution 05 successfully demonstrates risk reduction through adaptive safe-mode behavior.
+The synthetic benchmark demonstrates reduction in its defined proxy risk through adaptive safe-mode behavior; real physical risk reduction is not established.
 
 The mechanism should be interpreted as a safety-efficiency trade-off rather than a universally superior navigation policy.

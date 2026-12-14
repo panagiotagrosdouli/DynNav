@@ -1,0 +1,39 @@
+# Requested native replay on the commissioning PR; original validation steps unchanged.
+# Dataset programme: replay this existing authentic-data workload on the dataset-program PR.
+# Job success is execution evidence, not proof of scientific or physical validation.
+name: C10 recorded EWAP pedestrian context replay
+
+on:
+  pull_request:
+    paths:
+      - "contributions/10_human_language_ethics/**"
+      - "evidence/c10_ewap_pedestrian_context_2026-12-10.json"
+      - ".github/workflows/c10-recorded-ewap.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  recorded-context:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay pinned annotations and verify every result
+        run: python contributions/10_human_language_ethics/experiments/eval_recorded_ewap.py --download --data-dir /tmp/c10-ewap --output results/c10_ewap/report.json
+      - name: Retain verified derived report
+        id: upload
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: c10-recorded-ewap
+          path: results/c10_ewap/report.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain verified evidence if artifact mirror fails
+        if: ${{ steps.upload.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label c10-recorded-ewap results/c10_ewap

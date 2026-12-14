@@ -1,0 +1,125 @@
+name: Recorded Dingo LiDAR and Odometry evidence
+
+on:
+  push:
+    branches: [feature/recorded-dingo-time-alignment-20261119]
+  pull_request:
+    paths:
+      - "scripts/combine_recorded_dingo_sensors.py"
+      - "scripts/analyze_recorded_sensor_timing.py"
+      - "scripts/audit_recorded_dingo_header_tf.py"
+      - "scripts/audit_dingo_odometry_frame_bridge.py"
+      - "scripts/project_dingo_lidar_odom_offline.py"
+      - "scripts/fit_dingo_odometry_to_ground_truth.py"
+      - "tests/test_dingo_odometry_gt_alignment.py"
+      - "tests/test_dingo_lidar_odom_projection.py"
+      - "tests/test_dingo_odometry_frame_bridge.py"
+      - "tests/test_recorded_dingo_header_tf.py"
+      - "tests/test_recorded_sensor_timing.py"
+      - "app/pages/17_Recorded_Sensors.py"
+      - "src/dynnav_dashboard/recorded_sensor_evidence.py"
+      - "tests/test_recorded_sensor_evidence.py"
+      - ".github/workflows/recorded-dingo-sensor-evidence.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  observed-sensors:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install project and bag decoder
+        run: python -m pip install -e ".[dashboard,dev]" "rosbags>=0.10,<0.11"
+      - name: Verify real-sensor report contracts
+        run: python -m pytest -q tests/test_recorded_sensor_evidence.py tests/test_recorded_sensor_timing.py tests/test_recorded_dingo_header_tf.py tests/test_dingo_odometry_frame_bridge.py
+      - name: Download genuine LILocBench Dingo bag (not redistributed)
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import urllib.request, shutil, hashlib
+          path = Path("/tmp/dynnav-dingo-dynamics0.bag")
+          url = "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/bagfiles_no_cams/dynamics_0.bag"
+          with urllib.request.urlopen(url, timeout=180) as response, path.open("wb") as output:
+              shutil.copyfileobj(response, output)
+          digest = hashlib.file_digest(path.open("rb"), "sha256").hexdigest()
+          assert path.stat().st_size == 38063988, "Official bag size mismatch"
+          assert digest == "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58", "Official bag hash mismatch"
+          print("Verified official Dingo bag SHA256", digest)
+          PY
+      - name: Process authentic LaserScan offline (C05)
+        run: |
+          python contributions/05_safe_mode_navigation/experiments/eval_recorded_dingo_lidar_safe_mode.py \
+            /tmp/dynnav-dingo-dynamics0.bag --max-scans 500 --stride 10 \
+            --output-dir results/real_data/recorded_sensors/c05
+      - name: Process authentic Odometry offline (C06)
+        run: |
+          python contributions/06_energy_connectivity/experiments/eval_real_dingo_odometry_resources.py \
+            /tmp/dynnav-dingo-dynamics0.bag \
+            --output results/real_data/recorded_sensors/c06/summary.json \
+            --joules-per-meter 20 --battery-budget-j 1000 --reserve-j 150
+      - name: Combine provenance and reject unsupported physical efficacy claims
+        run: |
+          python scripts/combine_recorded_dingo_sensors.py \
+            --lidar results/real_data/recorded_sensors/c05/summary.json \
+            --odometry results/real_data/recorded_sensors/c06/summary.json \
+            --output results/real_data/recorded_sensors/combined_summary.json
+      - name: Audit real bag-record LiDAR/Odometry timestamp proximity
+        run: |
+          python scripts/analyze_recorded_sensor_timing.py \
+            /tmp/dynnav-dingo-dynamics0.bag \
+            --tolerance-ms 100 \
+            --output results/real_data/recorded_sensors/timing_summary.json
+      - name: Audit original sensor header stamps and TF frame graph
+        run: |
+          python scripts/audit_recorded_dingo_header_tf.py \
+            /tmp/dynnav-dingo-dynamics0.bag \
+            --output results/real_data/recorded_sensors/header_tf_summary.json
+      - name: Audit candidate odometry pose frame relation with real header times
+        run: |
+          python scripts/audit_dingo_odometry_frame_bridge.py \
+            /tmp/dynnav-dingo-dynamics0.bag \
+            --tolerance-ms 100 \
+            --output results/real_data/recorded_sensors/odometry_frame_bridge.json
+      - name: Project sampled observed LaserScan points into odom frame under explicit assumptions
+        run: |
+          python scripts/project_dingo_lidar_odom_offline.py \
+            /tmp/dynnav-dingo-dynamics0.bag \
+            --output results/real_data/recorded_sensors/odom_projection_preflight.json
+      - name: Retrieve original LILocBench ground-truth trajectory
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import urllib.request, hashlib
+          path = Path("/tmp/dynnav-dingo-dynamics0-gt.txt")
+          url = "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/gt_poses_public/dynamics_0/gt_poses.txt"
+          with urllib.request.urlopen(url, timeout=180) as response:
+              path.write_bytes(response.read())
+          assert hashlib.sha256(path.read_bytes()).hexdigest() == "606f9392c1a992c9acdb5e680a9108ef7647ba8943d747435c90dfa56feaa38f"
+          PY
+      - name: Fit candidate odometry-to-GT XY alignment with held-out evaluation
+        run: |
+          python scripts/fit_dingo_odometry_to_ground_truth.py \
+            /tmp/dynnav-dingo-dynamics0.bag \
+            /tmp/dynnav-dingo-dynamics0-gt.txt \
+            --tolerance-s 0.1 \
+            --output results/real_data/recorded_sensors/odom_gt_alignment.json
+      - name: Retain only aggregate sensor report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dingo-real-lidar-odometry-aggregate
+          path: |
+            results/real_data/recorded_sensors/combined_summary.json
+            results/real_data/recorded_sensors/timing_summary.json
+            results/real_data/recorded_sensors/header_tf_summary.json
+            results/real_data/recorded_sensors/odometry_frame_bridge.json
+            results/real_data/recorded_sensors/odom_projection_preflight.json
+            results/real_data/recorded_sensors/odom_gt_alignment.json
+          if-no-files-found: warn
+          retention-days: 30

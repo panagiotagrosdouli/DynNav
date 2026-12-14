@@ -1,0 +1,2569 @@
+{
+  "evidence": "exploratory_new_training_recorded_map_transfer",
+  "train_map": {
+    "scans": 910,
+    "beams": 81900,
+    "grid": [
+      310,
+      273
+    ],
+    "free_cells": 14500,
+    "largest_component": 8017,
+    "origin_cells": [
+      -230,
+      -168
+    ]
+  },
+  "train_queries": [
+    {
+      "s": 58250,
+      "t": 44905,
+      "cost": 58,
+      "eligible_buckets": 26
+    },
+    {
+      "s": 38062,
+      "t": 50816,
+      "cost": 85,
+      "eligible_buckets": 42
+    },
+    {
+      "s": 50191,
+      "t": 29671,
+      "cost": 126,
+      "eligible_buckets": 57
+    },
+    {
+      "s": 41432,
+      "t": 54804,
+      "cost": 85,
+      "eligible_buckets": 9
+    },
+    {
+      "s": 55458,
+      "t": 45485,
+      "cost": 85,
+      "eligible_buckets": 12
+    },
+    {
+      "s": 46416,
+      "t": 47703,
+      "cost": 53,
+      "eligible_buckets": 21
+    },
+    {
+      "s": 55095,
+      "t": 59463,
+      "cost": 42,
+      "eligible_buckets": 19
+    },
+    {
+      "s": 61953,
+      "t": 56945,
+      "cost": 66,
+      "eligible_buckets": 45
+    },
+    {
+      "s": 34976,
+      "t": 53873,
+      "cost": 74,
+      "eligible_buckets": 9
+    },
+    {
+      "s": 47693,
+      "t": 38019,
+      "cost": 95,
+      "eligible_buckets": 49
+    },
+    {
+      "s": 43014,
+      "t": 48609,
+      "cost": 33,
+      "eligible_buckets": 7
+    },
+    {
+      "s": 53624,
+      "t": 48295,
+      "cost": 78,
+      "eligible_buckets": 25
+    },
+    {
+      "s": 45812,
+      "t": 34055,
+      "cost": 65,
+      "eligible_buckets": 19
+    },
+    {
+      "s": 57297,
+      "t": 36535,
+      "cost": 75,
+      "eligible_buckets": 63
+    },
+    {
+      "s": 48926,
+      "t": 53832,
+      "cost": 78,
+      "eligible_buckets": 34
+    },
+    {
+      "s": 56400,
+      "t": 53224,
+      "cost": 86,
+      "eligible_buckets": 72
+    }
+  ],
+  "pair_count": 768,
+  "training_seed": 39148,
+  "order_seed": 1001,
+  "initialization_seed": 9012,
+  "feature_mean": [
+    -0.08440104166666658,
+    -0.028515624999999975,
+    0.31687957240397435,
+    0.37054687499999917,
+    0.3005273437499999,
+    0.9409179687499852,
+    0.05908203124999994,
+    0.053023726851851874,
+    0.25976562499999883,
+    0.37434895833333187,
+    0.36565104166666634,
+    0.003802083333333339
+  ],
+  "feature_scale": [
+    0.25398138177941587,
+    0.22990347785724993,
+    0.15775349352097953,
+    0.18822903516124784,
+    0.15331423861708335,
+    0.13876268162780922,
+    0.1387626816278099,
+    0.10710375016872785,
+    0.4385059236411253,
+    0.18744886274594533,
+    0.1953198314596223,
+    0.010926954241372806
+  ],
+  "models": [
+    {
+      "kind": "linear",
+      "epochs": 30,
+      "before": 0.6931471805599448,
+      "after": 0.30403328110953354,
+      "weights": {
+        "W": [
+          -0.2649704856400212,
+          0.024841981496615238,
+          2.8157710949116694,
+          -0.004812798102420661,
+          3.618989859600129,
+          -0.3487536194415442,
+          0.34875361944154265,
+          0.2167707772631105,
+          0.18151630384335543,
+          0,
+          0,
+          0.08290584212519586
+        ]
+      }
+    },
+    {
+      "kind": "mlp8",
+      "epochs": 30,
+      "before": 0.6942670484041855,
+      "after": 0.22147060009510164,
+      "weights": {
+        "A": [
+          [
+            0.12214208657919974,
+            -0.0117674464322328,
+            -0.1951999557678773,
+            0.0226576700461444,
+            -0.21593016952270283,
+            0.10079025119889265,
+            0.01171360855909943,
+            -0.0790938421143937,
+            -0.09749145038200466,
+            0.025152368717701167,
+            0.01306309466121078,
+            -0.10323621877960179,
+            -0.0892516264882806
+          ],
+          [
+            0.25498679535378493,
+            0.06669920556725707,
+            0.31810465229810975,
+            -0.00814067340526972,
+            0.30980210908546824,
+            0.15883570129855282,
+            -0.2206562011751858,
+            -0.04989472218011299,
+            0.0020839779158782433,
+            -0.07398385084247051,
+            -0.23255347054820832,
+            -0.28306999987588716,
+            0.111602274169982
+          ],
+          [
+            -0.2457289080917694,
+            -0.21742752936908633,
+            -0.6332788063536876,
+            0.7399594184388985,
+            -0.9156185235637087,
+            0.23949358607886923,
+            -0.14233882529615302,
+            0.05756534116050058,
+            0.0964847099204295,
+            0.7507302353724445,
+            -0.34778365157766755,
+            -0.13289121831685882,
+            0.42056226193133234
+          ],
+          [
+            0.18743595350417044,
+            0.08028857546958769,
+            0.6127900882171988,
+            -0.7320532954513167,
+            0.982457423889549,
+            -0.022400263415386246,
+            0.0023301646081602236,
+            0.5016468962271428,
+            0.4923862340887099,
+            -0.7212652861687762,
+            0.21156599307929175,
+            -0.005061827946107089,
+            0.14184041434064731
+          ],
+          [
+            -0.027206805909933497,
+            0.018620916995501818,
+            0.07791130904609828,
+            0.036415553676210625,
+            0.14395788711434754,
+            -0.05943905055737139,
+            -0.028480304533209537,
+            0.0010360445842969926,
+            0.0582277552791237,
+            0.027335182511584264,
+            -0.035138472041231765,
+            -0.03380092932246084,
+            0.04451605247506911
+          ],
+          [
+            -0.06192409124525257,
+            -0.021993923020744533,
+            0.14443292406697023,
+            -0.0056565358606770755,
+            0.1709189861241058,
+            -0.050261731596595555,
+            0.04727650567505873,
+            0.024672963382134566,
+            -0.03459357738615828,
+            0.0004678811807325096,
+            0.01591256999215925,
+            0.026134532887511726,
+            -0.005607362441735482
+          ],
+          [
+            0.3059510812145243,
+            0.16701462424020685,
+            0.9171910046986256,
+            -1.0915554189391123,
+            1.2575486439586374,
+            -0.19727186571800914,
+            0.21601904540306316,
+            0.15838476406487503,
+            -0.07292579491799293,
+            -1.083320432735796,
+            0.3014727339810328,
+            0.03324779538905116,
+            -0.3684519957153971
+          ],
+          [
+            -0.021967338125889576,
+            -0.07539390466018848,
+            0.6702194143510717,
+            -0.6543574622853923,
+            0.9859059722102167,
+            0.09676463364586797,
+            -0.1333490208414397,
+            -0.34944480965566577,
+            -0.05027798387287724,
+            -0.6436332425582845,
+            0.4228272208967197,
+            -0.17655352557566445,
+            -0.5830792469531041
+          ]
+        ],
+        "B": [
+          -0.36642992191690543,
+          0.6378289990698713,
+          -1.6388699873883004,
+          1.7806474688265352,
+          0.17198514965372821,
+          0.2663569713649932,
+          2.2647679468470376,
+          1.8379839239621831
+        ]
+      }
+    }
+  ],
+  "test_map": {
+    "scans": 663,
+    "beams": 120003,
+    "grid": [
+      221,
+      214
+    ],
+    "free_cells": 18378,
+    "largest_component": 17674,
+    "origin_cells": [
+      2212,
+      -158
+    ]
+  },
+  "queries": 96,
+  "certified": 384,
+  "summary": [
+    {
+      "kind": "euclidean",
+      "mean_expansions": 205.10416666666666,
+      "saving_vs_euclidean_pct": 0,
+      "calls": 0
+    },
+    {
+      "kind": "classic",
+      "mean_expansions": 227.21875,
+      "saving_vs_euclidean_pct": -10.782122905027936,
+      "calls": 0
+    },
+    {
+      "kind": "linear",
+      "mean_expansions": 222.61458333333334,
+      "saving_vs_euclidean_pct": -8.537328593194516,
+      "calls": 21765
+    },
+    {
+      "kind": "mlp8",
+      "mean_expansions": 218.86458333333334,
+      "saving_vs_euclidean_pct": -6.708989334687665,
+      "calls": 22259
+    }
+  ],
+  "rows": [
+    {
+      "s": 13137,
+      "t": 25234,
+      "cost": 113,
+      "methods": {
+        "euclidean": {
+          "expanded": 114,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 114,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 114,
+          "calls": 206
+        },
+        "mlp8": {
+          "expanded": 114,
+          "calls": 206
+        }
+      }
+    },
+    {
+      "s": 23965,
+      "t": 25234,
+      "cost": 73,
+      "methods": {
+        "euclidean": {
+          "expanded": 94,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 94,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 94,
+          "calls": 136
+        },
+        "mlp8": {
+          "expanded": 107,
+          "calls": 144
+        }
+      }
+    },
+    {
+      "s": 24498,
+      "t": 25234,
+      "cost": 206,
+      "methods": {
+        "euclidean": {
+          "expanded": 233,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 233,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 234,
+          "calls": 380
+        },
+        "mlp8": {
+          "expanded": 364,
+          "calls": 386
+        }
+      }
+    },
+    {
+      "s": 9421,
+      "t": 25234,
+      "cost": 171,
+      "methods": {
+        "euclidean": {
+          "expanded": 172,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 172,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 172,
+          "calls": 278
+        },
+        "mlp8": {
+          "expanded": 172,
+          "calls": 280
+        }
+      }
+    },
+    {
+      "s": 35164,
+      "t": 25234,
+      "cost": 60,
+      "methods": {
+        "euclidean": {
+          "expanded": 61,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 61,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 61,
+          "calls": 112
+        },
+        "mlp8": {
+          "expanded": 61,
+          "calls": 112
+        }
+      }
+    },
+    {
+      "s": 7147,
+      "t": 25234,
+      "cost": 127,
+      "methods": {
+        "euclidean": {
+          "expanded": 128,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 128,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 128,
+          "calls": 188
+        },
+        "mlp8": {
+          "expanded": 128,
+          "calls": 206
+        }
+      }
+    },
+    {
+      "s": 31366,
+      "t": 25234,
+      "cost": 244,
+      "methods": {
+        "euclidean": {
+          "expanded": 454,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 461,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 462,
+          "calls": 494
+        },
+        "mlp8": {
+          "expanded": 678,
+          "calls": 528
+        }
+      }
+    },
+    {
+      "s": 36312,
+      "t": 25234,
+      "cost": 78,
+      "methods": {
+        "euclidean": {
+          "expanded": 79,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 79,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 79,
+          "calls": 14
+        },
+        "mlp8": {
+          "expanded": 79,
+          "calls": 14
+        }
+      }
+    },
+    {
+      "s": 9016,
+      "t": 26870,
+      "cost": 258,
+      "methods": {
+        "euclidean": {
+          "expanded": 670,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 852,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 854,
+          "calls": 619
+        },
+        "mlp8": {
+          "expanded": 684,
+          "calls": 512
+        }
+      }
+    },
+    {
+      "s": 24569,
+      "t": 26870,
+      "cost": 111,
+      "methods": {
+        "euclidean": {
+          "expanded": 208,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 212,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 220,
+          "calls": 236
+        },
+        "mlp8": {
+          "expanded": 256,
+          "calls": 96
+        }
+      }
+    },
+    {
+      "s": 31804,
+      "t": 26870,
+      "cost": 142,
+      "methods": {
+        "euclidean": {
+          "expanded": 143,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 143,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 143,
+          "calls": 162
+        },
+        "mlp8": {
+          "expanded": 143,
+          "calls": 152
+        }
+      }
+    },
+    {
+      "s": 4732,
+      "t": 26870,
+      "cost": 190,
+      "methods": {
+        "euclidean": {
+          "expanded": 325,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 326,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 328,
+          "calls": 276
+        },
+        "mlp8": {
+          "expanded": 333,
+          "calls": 317
+        }
+      }
+    },
+    {
+      "s": 14479,
+      "t": 26870,
+      "cost": 167,
+      "methods": {
+        "euclidean": {
+          "expanded": 184,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 186,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 188,
+          "calls": 255
+        },
+        "mlp8": {
+          "expanded": 180,
+          "calls": 245
+        }
+      }
+    },
+    {
+      "s": 34346,
+      "t": 26870,
+      "cost": 88,
+      "methods": {
+        "euclidean": {
+          "expanded": 89,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 89,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 89,
+          "calls": 142
+        },
+        "mlp8": {
+          "expanded": 89,
+          "calls": 126
+        }
+      }
+    },
+    {
+      "s": 37546,
+      "t": 26870,
+      "cost": 156,
+      "methods": {
+        "euclidean": {
+          "expanded": 157,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 157,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 157,
+          "calls": 164
+        },
+        "mlp8": {
+          "expanded": 157,
+          "calls": 160
+        }
+      }
+    },
+    {
+      "s": 10738,
+      "t": 26870,
+      "cost": 200,
+      "methods": {
+        "euclidean": {
+          "expanded": 255,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 393,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 395,
+          "calls": 417
+        },
+        "mlp8": {
+          "expanded": 231,
+          "calls": 291
+        }
+      }
+    },
+    {
+      "s": 13129,
+      "t": 42100,
+      "cost": 199,
+      "methods": {
+        "euclidean": {
+          "expanded": 298,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 237,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 228,
+          "calls": 263
+        },
+        "mlp8": {
+          "expanded": 301,
+          "calls": 336
+        }
+      }
+    },
+    {
+      "s": 7850,
+      "t": 42100,
+      "cost": 250,
+      "methods": {
+        "euclidean": {
+          "expanded": 357,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 682,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 673,
+          "calls": 456
+        },
+        "mlp8": {
+          "expanded": 384,
+          "calls": 409
+        }
+      }
+    },
+    {
+      "s": 20513,
+      "t": 42100,
+      "cost": 191,
+      "methods": {
+        "euclidean": {
+          "expanded": 292,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 312,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 256,
+          "calls": 280
+        },
+        "mlp8": {
+          "expanded": 334,
+          "calls": 293
+        }
+      }
+    },
+    {
+      "s": 11398,
+      "t": 42100,
+      "cost": 244,
+      "methods": {
+        "euclidean": {
+          "expanded": 383,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 454,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 445,
+          "calls": 414
+        },
+        "mlp8": {
+          "expanded": 412,
+          "calls": 395
+        }
+      }
+    },
+    {
+      "s": 24768,
+      "t": 42100,
+      "cost": 180,
+      "methods": {
+        "euclidean": {
+          "expanded": 500,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 577,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 579,
+          "calls": 342
+        },
+        "mlp8": {
+          "expanded": 459,
+          "calls": 396
+        }
+      }
+    },
+    {
+      "s": 5013,
+      "t": 42100,
+      "cost": 297,
+      "methods": {
+        "euclidean": {
+          "expanded": 465,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 787,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 778,
+          "calls": 539
+        },
+        "mlp8": {
+          "expanded": 484,
+          "calls": 468
+        }
+      }
+    },
+    {
+      "s": 34795,
+      "t": 42100,
+      "cost": 45,
+      "methods": {
+        "euclidean": {
+          "expanded": 46,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 46,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 46,
+          "calls": 88
+        },
+        "mlp8": {
+          "expanded": 46,
+          "calls": 88
+        }
+      }
+    },
+    {
+      "s": 27253,
+      "t": 42100,
+      "cost": 113,
+      "methods": {
+        "euclidean": {
+          "expanded": 189,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 202,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 193,
+          "calls": 222
+        },
+        "mlp8": {
+          "expanded": 193,
+          "calls": 210
+        }
+      }
+    },
+    {
+      "s": 30183,
+      "t": 9820,
+      "cost": 187,
+      "methods": {
+        "euclidean": {
+          "expanded": 230,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 234,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 232,
+          "calls": 291
+        },
+        "mlp8": {
+          "expanded": 234,
+          "calls": 286
+        }
+      }
+    },
+    {
+      "s": 35878,
+      "t": 9820,
+      "cost": 186,
+      "methods": {
+        "euclidean": {
+          "expanded": 256,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 260,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 258,
+          "calls": 255
+        },
+        "mlp8": {
+          "expanded": 260,
+          "calls": 306
+        }
+      }
+    },
+    {
+      "s": 34310,
+      "t": 9820,
+      "cost": 182,
+      "methods": {
+        "euclidean": {
+          "expanded": 216,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 213,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 211,
+          "calls": 228
+        },
+        "mlp8": {
+          "expanded": 196,
+          "calls": 314
+        }
+      }
+    },
+    {
+      "s": 7712,
+      "t": 9820,
+      "cost": 114,
+      "methods": {
+        "euclidean": {
+          "expanded": 173,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 173,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 172,
+          "calls": 198
+        },
+        "mlp8": {
+          "expanded": 172,
+          "calls": 96
+        }
+      }
+    },
+    {
+      "s": 7656,
+      "t": 9820,
+      "cost": 58,
+      "methods": {
+        "euclidean": {
+          "expanded": 63,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 63,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 62,
+          "calls": 86
+        },
+        "mlp8": {
+          "expanded": 62,
+          "calls": 80
+        }
+      }
+    },
+    {
+      "s": 31678,
+      "t": 9820,
+      "cost": 158,
+      "methods": {
+        "euclidean": {
+          "expanded": 189,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 193,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 191,
+          "calls": 221
+        },
+        "mlp8": {
+          "expanded": 187,
+          "calls": 266
+        }
+      }
+    },
+    {
+      "s": 21032,
+      "t": 9820,
+      "cost": 110,
+      "methods": {
+        "euclidean": {
+          "expanded": 113,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 113,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 111,
+          "calls": 184
+        },
+        "mlp8": {
+          "expanded": 111,
+          "calls": 186
+        }
+      }
+    },
+    {
+      "s": 36880,
+      "t": 9820,
+      "cost": 302,
+      "methods": {
+        "euclidean": {
+          "expanded": 378,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 380,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 378,
+          "calls": 527
+        },
+        "mlp8": {
+          "expanded": 380,
+          "calls": 447
+        }
+      }
+    },
+    {
+      "s": 5453,
+      "t": 11445,
+      "cost": 72,
+      "methods": {
+        "euclidean": {
+          "expanded": 273,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 273,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 272,
+          "calls": 161
+        },
+        "mlp8": {
+          "expanded": 299,
+          "calls": 183
+        }
+      }
+    },
+    {
+      "s": 12275,
+      "t": 11445,
+      "cost": 64,
+      "methods": {
+        "euclidean": {
+          "expanded": 65,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 65,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 65,
+          "calls": 106
+        },
+        "mlp8": {
+          "expanded": 65,
+          "calls": 106
+        }
+      }
+    },
+    {
+      "s": 22229,
+      "t": 11445,
+      "cost": 262,
+      "methods": {
+        "euclidean": {
+          "expanded": 263,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 263,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 263,
+          "calls": 240
+        },
+        "mlp8": {
+          "expanded": 263,
+          "calls": 326
+        }
+      }
+    },
+    {
+      "s": 14472,
+      "t": 11445,
+      "cost": 81,
+      "methods": {
+        "euclidean": {
+          "expanded": 82,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 82,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 82,
+          "calls": 76
+        },
+        "mlp8": {
+          "expanded": 82,
+          "calls": 78
+        }
+      }
+    },
+    {
+      "s": 19542,
+      "t": 11445,
+      "cost": 219,
+      "methods": {
+        "euclidean": {
+          "expanded": 220,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 220,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 220,
+          "calls": 186
+        },
+        "mlp8": {
+          "expanded": 220,
+          "calls": 270
+        }
+      }
+    },
+    {
+      "s": 7866,
+      "t": 11445,
+      "cost": 73,
+      "methods": {
+        "euclidean": {
+          "expanded": 526,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 529,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 528,
+          "calls": 382
+        },
+        "mlp8": {
+          "expanded": 529,
+          "calls": 384
+        }
+      }
+    },
+    {
+      "s": 28475,
+      "t": 11445,
+      "cost": 328,
+      "methods": {
+        "euclidean": {
+          "expanded": 329,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 329,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 329,
+          "calls": 310
+        },
+        "mlp8": {
+          "expanded": 329,
+          "calls": 340
+        }
+      }
+    },
+    {
+      "s": 6756,
+      "t": 11445,
+      "cost": 83,
+      "methods": {
+        "euclidean": {
+          "expanded": 694,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 694,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 694,
+          "calls": 402
+        },
+        "mlp8": {
+          "expanded": 694,
+          "calls": 404
+        }
+      }
+    },
+    {
+      "s": 5024,
+      "t": 32744,
+      "cost": 256,
+      "methods": {
+        "euclidean": {
+          "expanded": 257,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 257,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 257,
+          "calls": 336
+        },
+        "mlp8": {
+          "expanded": 257,
+          "calls": 332
+        }
+      }
+    },
+    {
+      "s": 36351,
+      "t": 32744,
+      "cost": 87,
+      "methods": {
+        "euclidean": {
+          "expanded": 89,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 89,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 114,
+          "calls": 158
+        },
+        "mlp8": {
+          "expanded": 114,
+          "calls": 158
+        }
+      }
+    },
+    {
+      "s": 6576,
+      "t": 32744,
+      "cost": 250,
+      "methods": {
+        "euclidean": {
+          "expanded": 251,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 251,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 251,
+          "calls": 360
+        },
+        "mlp8": {
+          "expanded": 251,
+          "calls": 358
+        }
+      }
+    },
+    {
+      "s": 11228,
+      "t": 32744,
+      "cost": 240,
+      "methods": {
+        "euclidean": {
+          "expanded": 241,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 241,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 241,
+          "calls": 350
+        },
+        "mlp8": {
+          "expanded": 241,
+          "calls": 326
+        }
+      }
+    },
+    {
+      "s": 20130,
+      "t": 32744,
+      "cost": 94,
+      "methods": {
+        "euclidean": {
+          "expanded": 95,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 95,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 95,
+          "calls": 104
+        },
+        "mlp8": {
+          "expanded": 95,
+          "calls": 110
+        }
+      }
+    },
+    {
+      "s": 30316,
+      "t": 32744,
+      "cost": 14,
+      "methods": {
+        "euclidean": {
+          "expanded": 15,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 15,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 15,
+          "calls": 18
+        },
+        "mlp8": {
+          "expanded": 15,
+          "calls": 18
+        }
+      }
+    },
+    {
+      "s": 28567,
+      "t": 32744,
+      "cost": 41,
+      "methods": {
+        "euclidean": {
+          "expanded": 42,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 42,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 42,
+          "calls": 66
+        },
+        "mlp8": {
+          "expanded": 42,
+          "calls": 66
+        }
+      }
+    },
+    {
+      "s": 21787,
+      "t": 32744,
+      "cost": 159,
+      "methods": {
+        "euclidean": {
+          "expanded": 160,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 160,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 160,
+          "calls": 246
+        },
+        "mlp8": {
+          "expanded": 160,
+          "calls": 258
+        }
+      }
+    },
+    {
+      "s": 37901,
+      "t": 23763,
+      "cost": 110,
+      "methods": {
+        "euclidean": {
+          "expanded": 113,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 280,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 193,
+          "calls": 254
+        },
+        "mlp8": {
+          "expanded": 213,
+          "calls": 247
+        }
+      }
+    },
+    {
+      "s": 21455,
+      "t": 23763,
+      "cost": 132,
+      "methods": {
+        "euclidean": {
+          "expanded": 154,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 187,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 183,
+          "calls": 270
+        },
+        "mlp8": {
+          "expanded": 309,
+          "calls": 151
+        }
+      }
+    },
+    {
+      "s": 21081,
+      "t": 23763,
+      "cost": 42,
+      "methods": {
+        "euclidean": {
+          "expanded": 43,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 43,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 43,
+          "calls": 70
+        },
+        "mlp8": {
+          "expanded": 43,
+          "calls": 72
+        }
+      }
+    },
+    {
+      "s": 32876,
+      "t": 23763,
+      "cost": 115,
+      "methods": {
+        "euclidean": {
+          "expanded": 180,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 187,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 235,
+          "calls": 206
+        },
+        "mlp8": {
+          "expanded": 237,
+          "calls": 215
+        }
+      }
+    },
+    {
+      "s": 44956,
+      "t": 23763,
+      "cost": 145,
+      "methods": {
+        "euclidean": {
+          "expanded": 537,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 878,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 827,
+          "calls": 419
+        },
+        "mlp8": {
+          "expanded": 820,
+          "calls": 460
+        }
+      }
+    },
+    {
+      "s": 44308,
+      "t": 23763,
+      "cost": 139,
+      "methods": {
+        "euclidean": {
+          "expanded": 541,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 692,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 613,
+          "calls": 505
+        },
+        "mlp8": {
+          "expanded": 628,
+          "calls": 505
+        }
+      }
+    },
+    {
+      "s": 35617,
+      "t": 23763,
+      "cost": 134,
+      "methods": {
+        "euclidean": {
+          "expanded": 152,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 152,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 150,
+          "calls": 252
+        },
+        "mlp8": {
+          "expanded": 145,
+          "calls": 268
+        }
+      }
+    },
+    {
+      "s": 34928,
+      "t": 23763,
+      "cost": 161,
+      "methods": {
+        "euclidean": {
+          "expanded": 197,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 197,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 195,
+          "calls": 294
+        },
+        "mlp8": {
+          "expanded": 190,
+          "calls": 310
+        }
+      }
+    },
+    {
+      "s": 36092,
+      "t": 39865,
+      "cost": 33,
+      "methods": {
+        "euclidean": {
+          "expanded": 34,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 36,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 34,
+          "calls": 26
+        },
+        "mlp8": {
+          "expanded": 34,
+          "calls": 36
+        }
+      }
+    },
+    {
+      "s": 36442,
+      "t": 39865,
+      "cost": 225,
+      "methods": {
+        "euclidean": {
+          "expanded": 226,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 226,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 226,
+          "calls": 316
+        },
+        "mlp8": {
+          "expanded": 226,
+          "calls": 372
+        }
+      }
+    },
+    {
+      "s": 6135,
+      "t": 39865,
+      "cost": 290,
+      "methods": {
+        "euclidean": {
+          "expanded": 291,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 291,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 291,
+          "calls": 318
+        },
+        "mlp8": {
+          "expanded": 291,
+          "calls": 290
+        }
+      }
+    },
+    {
+      "s": 8997,
+      "t": 39865,
+      "cost": 270,
+      "methods": {
+        "euclidean": {
+          "expanded": 271,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 271,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 271,
+          "calls": 296
+        },
+        "mlp8": {
+          "expanded": 271,
+          "calls": 274
+        }
+      }
+    },
+    {
+      "s": 18632,
+      "t": 39865,
+      "cost": 133,
+      "methods": {
+        "euclidean": {
+          "expanded": 134,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 134,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 134,
+          "calls": 126
+        },
+        "mlp8": {
+          "expanded": 134,
+          "calls": 138
+        }
+      }
+    },
+    {
+      "s": 26142,
+      "t": 39865,
+      "cost": 99,
+      "methods": {
+        "euclidean": {
+          "expanded": 100,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 100,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 100,
+          "calls": 78
+        },
+        "mlp8": {
+          "expanded": 100,
+          "calls": 78
+        }
+      }
+    },
+    {
+      "s": 20974,
+      "t": 39865,
+      "cost": 213,
+      "methods": {
+        "euclidean": {
+          "expanded": 214,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 214,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 214,
+          "calls": 308
+        },
+        "mlp8": {
+          "expanded": 214,
+          "calls": 340
+        }
+      }
+    },
+    {
+      "s": 33848,
+      "t": 39865,
+      "cost": 77,
+      "methods": {
+        "euclidean": {
+          "expanded": 78,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 86,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 78,
+          "calls": 108
+        },
+        "mlp8": {
+          "expanded": 78,
+          "calls": 118
+        }
+      }
+    },
+    {
+      "s": 36643,
+      "t": 11174,
+      "cost": 319,
+      "methods": {
+        "euclidean": {
+          "expanded": 320,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 331,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 320,
+          "calls": 384
+        },
+        "mlp8": {
+          "expanded": 320,
+          "calls": 486
+        }
+      }
+    },
+    {
+      "s": 25541,
+      "t": 11174,
+      "cost": 183,
+      "methods": {
+        "euclidean": {
+          "expanded": 184,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 195,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 184,
+          "calls": 302
+        },
+        "mlp8": {
+          "expanded": 184,
+          "calls": 236
+        }
+      }
+    },
+    {
+      "s": 27262,
+      "t": 11174,
+      "cost": 144,
+      "methods": {
+        "euclidean": {
+          "expanded": 145,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 156,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 145,
+          "calls": 212
+        },
+        "mlp8": {
+          "expanded": 145,
+          "calls": 258
+        }
+      }
+    },
+    {
+      "s": 12964,
+      "t": 11174,
+      "cost": 30,
+      "methods": {
+        "euclidean": {
+          "expanded": 31,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 31,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 31,
+          "calls": 44
+        },
+        "mlp8": {
+          "expanded": 31,
+          "calls": 44
+        }
+      }
+    },
+    {
+      "s": 20536,
+      "t": 11174,
+      "cost": 320,
+      "methods": {
+        "euclidean": {
+          "expanded": 321,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 332,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 321,
+          "calls": 396
+        },
+        "mlp8": {
+          "expanded": 321,
+          "calls": 478
+        }
+      }
+    },
+    {
+      "s": 30584,
+      "t": 11174,
+      "cost": 166,
+      "methods": {
+        "euclidean": {
+          "expanded": 167,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 178,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 167,
+          "calls": 226
+        },
+        "mlp8": {
+          "expanded": 167,
+          "calls": 270
+        }
+      }
+    },
+    {
+      "s": 16246,
+      "t": 11174,
+      "cost": 40,
+      "methods": {
+        "euclidean": {
+          "expanded": 144,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 147,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 144,
+          "calls": 96
+        },
+        "mlp8": {
+          "expanded": 144,
+          "calls": 96
+        }
+      }
+    },
+    {
+      "s": 45407,
+      "t": 11174,
+      "cost": 249,
+      "methods": {
+        "euclidean": {
+          "expanded": 250,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 261,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 250,
+          "calls": 254
+        },
+        "mlp8": {
+          "expanded": 250,
+          "calls": 382
+        }
+      }
+    },
+    {
+      "s": 35192,
+      "t": 32140,
+      "cost": 56,
+      "methods": {
+        "euclidean": {
+          "expanded": 59,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 57,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 65,
+          "calls": 94
+        },
+        "mlp8": {
+          "expanded": 65,
+          "calls": 94
+        }
+      }
+    },
+    {
+      "s": 25770,
+      "t": 32140,
+      "cost": 70,
+      "methods": {
+        "euclidean": {
+          "expanded": 72,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 73,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 71,
+          "calls": 108
+        },
+        "mlp8": {
+          "expanded": 71,
+          "calls": 106
+        }
+      }
+    },
+    {
+      "s": 17968,
+      "t": 32140,
+      "cost": 94,
+      "methods": {
+        "euclidean": {
+          "expanded": 95,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 95,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 95,
+          "calls": 90
+        },
+        "mlp8": {
+          "expanded": 95,
+          "calls": 92
+        }
+      }
+    },
+    {
+      "s": 37907,
+      "t": 32140,
+      "cost": 75,
+      "methods": {
+        "euclidean": {
+          "expanded": 76,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 76,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 76,
+          "calls": 114
+        },
+        "mlp8": {
+          "expanded": 76,
+          "calls": 140
+        }
+      }
+    },
+    {
+      "s": 7890,
+      "t": 32140,
+      "cost": 228,
+      "methods": {
+        "euclidean": {
+          "expanded": 229,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 229,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 229,
+          "calls": 290
+        },
+        "mlp8": {
+          "expanded": 229,
+          "calls": 256
+        }
+      }
+    },
+    {
+      "s": 37459,
+      "t": 32140,
+      "cost": 39,
+      "methods": {
+        "euclidean": {
+          "expanded": 40,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 40,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 40,
+          "calls": 72
+        },
+        "mlp8": {
+          "expanded": 40,
+          "calls": 72
+        }
+      }
+    },
+    {
+      "s": 16920,
+      "t": 32140,
+      "cost": 170,
+      "methods": {
+        "euclidean": {
+          "expanded": 171,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 171,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 171,
+          "calls": 222
+        },
+        "mlp8": {
+          "expanded": 171,
+          "calls": 214
+        }
+      }
+    },
+    {
+      "s": 20092,
+      "t": 32140,
+      "cost": 176,
+      "methods": {
+        "euclidean": {
+          "expanded": 184,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 245,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 262,
+          "calls": 272
+        },
+        "mlp8": {
+          "expanded": 198,
+          "calls": 278
+        }
+      }
+    },
+    {
+      "s": 2743,
+      "t": 34302,
+      "cost": 203,
+      "methods": {
+        "euclidean": {
+          "expanded": 741,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 773,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 746,
+          "calls": 214
+        },
+        "mlp8": {
+          "expanded": 771,
+          "calls": 224
+        }
+      }
+    },
+    {
+      "s": 35824,
+      "t": 34302,
+      "cost": 32,
+      "methods": {
+        "euclidean": {
+          "expanded": 33,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 33,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 33,
+          "calls": 52
+        },
+        "mlp8": {
+          "expanded": 33,
+          "calls": 52
+        }
+      }
+    },
+    {
+      "s": 32214,
+      "t": 34302,
+      "cost": 196,
+      "methods": {
+        "euclidean": {
+          "expanded": 277,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 285,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 275,
+          "calls": 341
+        },
+        "mlp8": {
+          "expanded": 299,
+          "calls": 384
+        }
+      }
+    },
+    {
+      "s": 26846,
+      "t": 34302,
+      "cost": 106,
+      "methods": {
+        "euclidean": {
+          "expanded": 107,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 107,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 107,
+          "calls": 190
+        },
+        "mlp8": {
+          "expanded": 107,
+          "calls": 190
+        }
+      }
+    },
+    {
+      "s": 35167,
+      "t": 34302,
+      "cost": 23,
+      "methods": {
+        "euclidean": {
+          "expanded": 24,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 24,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 24,
+          "calls": 42
+        },
+        "mlp8": {
+          "expanded": 24,
+          "calls": 42
+        }
+      }
+    },
+    {
+      "s": 22856,
+      "t": 34302,
+      "cost": 112,
+      "methods": {
+        "euclidean": {
+          "expanded": 113,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 227,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 119,
+          "calls": 207
+        },
+        "mlp8": {
+          "expanded": 125,
+          "calls": 211
+        }
+      }
+    },
+    {
+      "s": 31724,
+      "t": 34302,
+      "cost": 92,
+      "methods": {
+        "euclidean": {
+          "expanded": 120,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 120,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 138,
+          "calls": 158
+        },
+        "mlp8": {
+          "expanded": 136,
+          "calls": 158
+        }
+      }
+    },
+    {
+      "s": 31980,
+      "t": 34302,
+      "cost": 182,
+      "methods": {
+        "euclidean": {
+          "expanded": 255,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 271,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 261,
+          "calls": 307
+        },
+        "mlp8": {
+          "expanded": 278,
+          "calls": 360
+        }
+      }
+    },
+    {
+      "s": 33912,
+      "t": 42960,
+      "cost": 72,
+      "methods": {
+        "euclidean": {
+          "expanded": 73,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 73,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 73,
+          "calls": 88
+        },
+        "mlp8": {
+          "expanded": 73,
+          "calls": 90
+        }
+      }
+    },
+    {
+      "s": 42085,
+      "t": 42960,
+      "cost": 31,
+      "methods": {
+        "euclidean": {
+          "expanded": 32,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 32,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 32,
+          "calls": 24
+        },
+        "mlp8": {
+          "expanded": 32,
+          "calls": 24
+        }
+      }
+    },
+    {
+      "s": 11141,
+      "t": 42960,
+      "cost": 225,
+      "methods": {
+        "euclidean": {
+          "expanded": 226,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 226,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 226,
+          "calls": 184
+        },
+        "mlp8": {
+          "expanded": 226,
+          "calls": 258
+        }
+      }
+    },
+    {
+      "s": 21530,
+      "t": 42960,
+      "cost": 144,
+      "methods": {
+        "euclidean": {
+          "expanded": 145,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 145,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 145,
+          "calls": 118
+        },
+        "mlp8": {
+          "expanded": 145,
+          "calls": 136
+        }
+      }
+    },
+    {
+      "s": 38338,
+      "t": 42960,
+      "cost": 54,
+      "methods": {
+        "euclidean": {
+          "expanded": 55,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 55,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 55,
+          "calls": 52
+        },
+        "mlp8": {
+          "expanded": 55,
+          "calls": 52
+        }
+      }
+    },
+    {
+      "s": 7899,
+      "t": 42960,
+      "cost": 313,
+      "methods": {
+        "euclidean": {
+          "expanded": 314,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 314,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 314,
+          "calls": 328
+        },
+        "mlp8": {
+          "expanded": 314,
+          "calls": 320
+        }
+      }
+    },
+    {
+      "s": 42986,
+      "t": 42960,
+      "cost": 40,
+      "methods": {
+        "euclidean": {
+          "expanded": 41,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 41,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 41,
+          "calls": 66
+        },
+        "mlp8": {
+          "expanded": 41,
+          "calls": 66
+        }
+      }
+    },
+    {
+      "s": 13178,
+      "t": 42960,
+      "cost": 264,
+      "methods": {
+        "euclidean": {
+          "expanded": 265,
+          "calls": 0
+        },
+        "classic": {
+          "expanded": 265,
+          "calls": 0
+        },
+        "linear": {
+          "expanded": 265,
+          "calls": 198
+        },
+        "mlp8": {
+          "expanded": 265,
+          "calls": 248
+        }
+      }
+    }
+  ],
+  "limitations": "Computed pair labels on recorded-derived map; sampled with replacement; fixed exposed MIT third-floor tasks, not blind confirmation; no timing, physical trials, native PyTorch or architecture-superiority claim.",
+  "source_blobs": [
+    "3017aff0d227860e611cff1370e3d43d3d2488be",
+    "e6dc6aaceb44eaca7b628e59cfff9646ef15205b",
+    "b82db4f3a31068090cafd682236c9bada97764c6"
+  ]
+}

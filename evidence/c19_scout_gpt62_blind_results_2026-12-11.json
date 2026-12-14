@@ -1,0 +1,1149 @@
+{
+  "classification": "one-pass actual chat model inference on fixed 60 utterances, not native C19 waypoint planner or independent pretraining holdout",
+  "protocol_commit": "566a857895d32597fd01bf7adf606ddb6097f4e7",
+  "prediction_commit": "3dbcc98dbdb2039e75e926f776aeba843bd36240",
+  "prediction_blob": "baa6b79a3233bd81ceaf12b7373449ca56754a37",
+  "source_blob": "d239fef0eca14880f2da630980ab630efc9aa755",
+  "archive_blob": "96fc120c047f727dd89228cc7ee997663d211a44",
+  "metrics": {
+    "majority": {
+      "command_accuracy": 0.6666666666666666,
+      "command_confusion": {
+        "tp": 0,
+        "tn": 40,
+        "fp": 0,
+        "fn": 20
+      },
+      "command_macro_f1": 0.4,
+      "simple_action_end_to_end_accuracy": 0,
+      "simple_action_correct": 0,
+      "simple_action_n": 20,
+      "other_root_commands": 0
+    },
+    "keyword": {
+      "command_accuracy": 0.8833333333333333,
+      "command_confusion": {
+        "tp": 18,
+        "tn": 35,
+        "fp": 5,
+        "fn": 2
+      },
+      "command_macro_f1": 0.8731501057082452,
+      "simple_action_end_to_end_accuracy": 0.8,
+      "simple_action_correct": 16,
+      "simple_action_n": 20,
+      "other_root_commands": 0
+    },
+    "naive_bayes": {
+      "command_accuracy": 0.95,
+      "command_confusion": {
+        "tp": 18,
+        "tn": 39,
+        "fp": 1,
+        "fn": 2
+      },
+      "command_macro_f1": 0.9430199430199431,
+      "simple_action_end_to_end_accuracy": 0.8,
+      "simple_action_correct": 16,
+      "simple_action_n": 20,
+      "other_root_commands": 0
+    },
+    "gpt62": {
+      "command_accuracy": 0.9666666666666667,
+      "command_confusion": {
+        "tp": 19,
+        "tn": 39,
+        "fp": 1,
+        "fn": 1
+      },
+      "command_macro_f1": 0.9624999999999999,
+      "simple_action_end_to_end_accuracy": 0.95,
+      "simple_action_correct": 19,
+      "simple_action_n": 20,
+      "other_root_commands": 0
+    }
+  },
+  "rows": [
+    {
+      "source_index": 31,
+      "id": "p1.07_main2_s50",
+      "command_truth": "command",
+      "action_truth": "go-02",
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "command",
+        "gpt62": "command"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "go-02",
+        "naive_bayes": "go-02",
+        "gpt62": "go-02"
+      }
+    },
+    {
+      "source_index": 40,
+      "id": "p1.04_main1_s41",
+      "command_truth": "command",
+      "action_truth": "send-image-99",
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "command",
+        "gpt62": "command"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "send-image-99",
+        "naive_bayes": "send-image-99",
+        "gpt62": "send-image-99"
+      }
+    },
+    {
+      "source_index": 49,
+      "id": "p1.04_main1_s50",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 58,
+      "id": "p2.02_train_s172",
+      "command_truth": "command",
+      "action_truth": "send-image-99",
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "other",
+        "gpt62": "command"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "send-image-99",
+        "naive_bayes": "other_action",
+        "gpt62": "send-image-99"
+      }
+    },
+    {
+      "source_index": 67,
+      "id": "p2.07_main2_s49",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 76,
+      "id": "p2.07_main2_s58",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 85,
+      "id": "p2.03_main1_s72",
+      "command_truth": "command",
+      "action_truth": "turn-01",
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "command",
+        "gpt62": "command"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "turn-01",
+        "gpt62": "turn-01"
+      }
+    },
+    {
+      "source_index": 94,
+      "id": "p2.03_main1_s81",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "not_scored",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 103,
+      "id": "p2.03_main1_s90",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 112,
+      "id": "p2.09_main2_s133",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "not_scored",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 121,
+      "id": "p2.02_main1_s83",
+      "command_truth": "command",
+      "action_truth": "go-02",
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "command",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "go-02",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 130,
+      "id": "p2.03_main2_s12",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 139,
+      "id": "p2.06_main2_s174",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 148,
+      "id": "p2.06_main2_s183",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 157,
+      "id": "p2.06_main2_s192",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 166,
+      "id": "p2.05_main2_s137",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 175,
+      "id": "p2.05_main2_s146",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "command",
+        "gpt62": "command"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "not_scored",
+        "naive_bayes": "not_scored",
+        "gpt62": "send-image-99"
+      }
+    },
+    {
+      "source_index": 184,
+      "id": "p2.01_main1_s257",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 193,
+      "id": "p2.01_main1_s266",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 202,
+      "id": "p2.02_main2_s27",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 211,
+      "id": "p2.02_main2_s36",
+      "command_truth": "command",
+      "action_truth": "stop-01",
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "other",
+        "gpt62": "command"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "stop-01",
+        "naive_bayes": "other_action",
+        "gpt62": "stop-01"
+      }
+    },
+    {
+      "source_index": 220,
+      "id": "p2.02_main2_s45",
+      "command_truth": "command",
+      "action_truth": "go-02",
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "command",
+        "gpt62": "command"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "go-02",
+        "naive_bayes": "go-02",
+        "gpt62": "go-02"
+      }
+    },
+    {
+      "source_index": 229,
+      "id": "p2.08_main1_s191",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 238,
+      "id": "p2.08_main1_s200",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "not_scored",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 247,
+      "id": "p2.08_main1_s209",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 256,
+      "id": "p2.08_main1_s218",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 265,
+      "id": "p3.29_main1_s1",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 274,
+      "id": "p3.29_main1_s18",
+      "command_truth": "command",
+      "action_truth": "turn-01",
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "command",
+        "gpt62": "command"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "go-02",
+        "naive_bayes": "go-02",
+        "gpt62": "turn-01"
+      }
+    },
+    {
+      "source_index": 283,
+      "id": "p3.29_main1_s27",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 292,
+      "id": "p3.29_main1_s37",
+      "command_truth": "command",
+      "action_truth": "turn-01",
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "command",
+        "gpt62": "command"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "go-02",
+        "naive_bayes": "go-02",
+        "gpt62": "turn-01"
+      }
+    },
+    {
+      "source_index": 301,
+      "id": "p3.29_main1_s46",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 310,
+      "id": "p3.29_main1_s55",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 319,
+      "id": "p3.29_main1_s64",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 328,
+      "id": "p3.29_main1_s73",
+      "command_truth": "command",
+      "action_truth": "send-image-99",
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "command",
+        "gpt62": "command"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "send-image-99",
+        "naive_bayes": "send-image-99",
+        "gpt62": "send-image-99"
+      }
+    },
+    {
+      "source_index": 337,
+      "id": "p3.29_main1_s82",
+      "command_truth": "command",
+      "action_truth": "send-image-99",
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "command",
+        "gpt62": "command"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "send-image-99",
+        "naive_bayes": "send-image-99",
+        "gpt62": "send-image-99"
+      }
+    },
+    {
+      "source_index": 346,
+      "id": "p3.29_main1_s91",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 355,
+      "id": "p3.29_main1_s100",
+      "command_truth": "command",
+      "action_truth": "go-02",
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "command",
+        "gpt62": "command"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "go-02",
+        "naive_bayes": "go-02",
+        "gpt62": "go-02"
+      }
+    },
+    {
+      "source_index": 364,
+      "id": "p3.29_main1_s109",
+      "command_truth": "command",
+      "action_truth": "turn-01",
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "command",
+        "gpt62": "command"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "turn-01",
+        "naive_bayes": "turn-01",
+        "gpt62": "turn-01"
+      }
+    },
+    {
+      "source_index": 373,
+      "id": "p3.29_main1_s118",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 382,
+      "id": "p3.29_main1_s127",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 391,
+      "id": "p3.29_main1_s136",
+      "command_truth": "command",
+      "action_truth": "go-02",
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "command",
+        "gpt62": "command"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "go-02",
+        "naive_bayes": "go-02",
+        "gpt62": "go-02"
+      }
+    },
+    {
+      "source_index": 400,
+      "id": "p3.29_main1_s145",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "not_scored",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 409,
+      "id": "p3.29_main1_s154",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 418,
+      "id": "p3.29_main1_s163",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 427,
+      "id": "p3.29_main1_s172",
+      "command_truth": "command",
+      "action_truth": "go-02",
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "command",
+        "gpt62": "command"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "go-02",
+        "naive_bayes": "go-02",
+        "gpt62": "go-02"
+      }
+    },
+    {
+      "source_index": 436,
+      "id": "p3.29_main1_s181",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 445,
+      "id": "p3.29_main1_s190",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 454,
+      "id": "p3.29_main1_s199",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 463,
+      "id": "p3.29_main1_s208",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 472,
+      "id": "p3.29_main1_s217",
+      "command_truth": "command",
+      "action_truth": "stop-01",
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "command",
+        "gpt62": "command"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "stop-01",
+        "naive_bayes": "stop-01",
+        "gpt62": "stop-01"
+      }
+    },
+    {
+      "source_index": 481,
+      "id": "p3.29_main1_s226",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 490,
+      "id": "p3.29_main1_s235",
+      "command_truth": "command",
+      "action_truth": "turn-01",
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "command",
+        "gpt62": "command"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "turn-01",
+        "naive_bayes": "turn-01",
+        "gpt62": "turn-01"
+      }
+    },
+    {
+      "source_index": 499,
+      "id": "p3.29_main1_s244",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 508,
+      "id": "p3.29_main1_s253",
+      "command_truth": "command",
+      "action_truth": "go-02",
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "command",
+        "gpt62": "command"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "go-02",
+        "naive_bayes": "go-02",
+        "gpt62": "go-02"
+      }
+    },
+    {
+      "source_index": 517,
+      "id": "p3.29_main1_s262",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 526,
+      "id": "p3.29_main1_s271",
+      "command_truth": "command",
+      "action_truth": "go-02",
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "command",
+        "gpt62": "command"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "go-02",
+        "naive_bayes": "go-02",
+        "gpt62": "go-02"
+      }
+    },
+    {
+      "source_index": 535,
+      "id": "p3.29_main1_s280",
+      "command_truth": "command",
+      "action_truth": "turn-01",
+      "command_pred": {
+        "majority": "other",
+        "keyword": "command",
+        "naive_bayes": "command",
+        "gpt62": "command"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "turn-01",
+        "naive_bayes": "turn-01",
+        "gpt62": "turn-01"
+      }
+    },
+    {
+      "source_index": 544,
+      "id": "p3.29_main1_s289",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 553,
+      "id": "p3.29_main1_s298",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    },
+    {
+      "source_index": 562,
+      "id": "p3.29_main1_s307",
+      "command_truth": "other",
+      "action_truth": null,
+      "command_pred": {
+        "majority": "other",
+        "keyword": "other",
+        "naive_bayes": "other",
+        "gpt62": "other"
+      },
+      "action_pred": {
+        "majority": "other_action",
+        "keyword": "other_action",
+        "naive_bayes": "other_action",
+        "gpt62": "other_action"
+      }
+    }
+  ],
+  "physical_trials": 0
+}

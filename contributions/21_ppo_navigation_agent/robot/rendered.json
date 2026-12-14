@@ -1,0 +1,76 @@
+{
+  "run": 49300308130,
+  "revision": "f2bd868e22609e954b80ee30cb47f7026350839a",
+  "artifact": 16759992743,
+  "digest": "sha256:32faa293c41da7bd64e30516691f42976a89071eafe18610e9c5a218b2b8cad6",
+  "frames": [
+    {
+      "path": "C21_scene_0.png",
+      "sim_time_s": 0.008,
+      "sha256": "ccfda5df80c509d4807eb0ae2e2205bfa226d09bb5728796bbcf09f3020b5919",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C21_scene_1.png",
+      "sim_time_s": 1.2,
+      "sha256": "9aea27811c070f5f9aeb320ce94fa65dd1643b712e4024ea764a2b87c3e2230c",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C21_scene_2.png",
+      "sim_time_s": 2.2,
+      "sha256": "6b3f801a02e19830ce57f7728e5d8f6adc2c98113156ed3f5c1994b80c740544",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C21_scene_3.png",
+      "sim_time_s": 3.2,
+      "sha256": "ed21e3e8286e1d0b76b7101a1cfe79e265e26f02a933f61570e20fb201d00ee9",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C21_scene_final.png",
+      "sim_time_s": 5.8,
+      "sha256": "2aaf7eaee15d411071eca9d18657fa520df541c8abe34529c78509c3844bfd9e",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    }
+  ],
+  "commissioning": {
+    "id": "C21",
+    "name": "Pioneer",
+    "valid": true,
+    "world_pose_samples": 101,
+    "wheel_odometry_samples": 101,
+    "imu_samples": 110,
+    "sensor_counts": {
+      "scan": 27
+    },
+    "displacement_m": 0.5513020400850762,
+    "yaw_change_rad": 0.49101594588599656,
+    "c05_states": [],
+    "c05_synthetic_risk_stop_max_speed_m_s": null,
+    "contribution_algorithm_wired": false,
+    "physical_robot_trials": 0
+  },
+  "bag_messages": 4000,
+  "mcap_sha256": "a0afe2543136f3ce5b31884249005a6dcf02917d9ee3fb675b1e092d968b7a64",
+  "topics": {
+    "/model/c21/imu": 136,
+    "/model/c21/scene_camera": 34,
+    "/model/c21/scan": 34,
+    "/model/c21/ground_truth": 130,
+    "/model/c21/odometry": 130,
+    "/model/c21/cmd_vel": 55
+  },
+  "duration_ns": 10527235538
+}

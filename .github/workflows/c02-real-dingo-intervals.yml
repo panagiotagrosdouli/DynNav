@@ -1,0 +1,74 @@
+name: C02 authentic Dingo residual calibration
+
+on:
+  pull_request:
+    paths:
+      - "contributions/02_uncertainty_calibration/**"
+      - ".github/workflows/c02-real-dingo-intervals.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  recorded-calibration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev]" "rosbags>=0.10,<0.11"
+      - name: Verify split isolation and fail-closed input
+        run: python -m pytest -q contributions/02_uncertainty_calibration/tests/test_real_dingo_intervals.py
+      - name: Retrieve official observations without redistributing raw files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from shutil import copyfileobj
+          from urllib.request import urlopen
+          from dynnav.recorded_dingo_adapter import DINGO_SOURCE, dingo_provenance
+          from scripts.analyze_lilocbench_ground_truth import SOURCE_URL
+          for url, path in [(DINGO_SOURCE, Path("/tmp/c02.bag")), (SOURCE_URL, Path("/tmp/c02_gt.txt"))]:
+              with urlopen(url, timeout=180) as source, path.open("wb") as target:
+                  copyfileobj(source, target)
+          dingo_provenance().verify_source(Path("/tmp/c02.bag"))
+          PY
+      - name: Evaluate observed residual coverage on untouched later recording
+        run: |
+          python contributions/02_uncertainty_calibration/experiments/eval_real_dingo_intervals.py /tmp/c02.bag /tmp/c02_gt.txt --output results/c02_real_intervals/report.json
+      - name: Verify evidence and split contracts, not assumed scientific benefit
+        run: |
+          python - <<'PY'
+          import json, math
+          from pathlib import Path
+          a = json.loads(Path("results/c02_real_intervals/report.json").read_text())
+          assert a["evidence_class"] == "real_recorded_candidate_xy_residual_interval_evaluation"
+          s = a["split_indices"]
+          assert s["fit"][0] == 0 and s["fit"][1] == s["calibration"][0]
+          assert s["calibration"][1] == s["test"][0]
+          assert s["test"][1] == a["pairing"]["matched_unique_ground_truth_pairs"]
+          assert s["test"][1] > 1000
+          for methods in a["methods"].values():
+              for row in methods.values():
+                  assert math.isfinite(row["radius_m"]) and row["radius_m"] >= 0
+                  assert row["test_count"] == s["test"][1] - s["test"][0]
+                  assert row["empirical_coverage"] == row["covered"] / row["test_count"]
+          assert a["physical_robot_trials"] == 0
+          PY
+      - name: Upload aggregate actual-data results
+        id: upload
+        continue-on-error: true
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c02-authentic-dingo-residual-intervals
+          path: results/c02_real_intervals/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain complete aggregate if artifact mirror fails
+        if: ${{ always() && steps.upload.outcome == 'failure' }}
+        run: |
+          test -s results/c02_real_intervals/report.json
+          python scripts/archive_ci_evidence.py --label c02-real-intervals results/c02_real_intervals

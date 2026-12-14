@@ -20,8 +20,14 @@ jobs:
       - name: Proxy instrumentation smoke (not a learned-neural experiment)
         run: python contributions/01_learned_astar/experiments/ergo_pilot.py --episodes 8 --out results/ergo_ci_proxy
       - uses: actions/upload-artifact@v4
+        id: upload_c01_ergo
+        continue-on-error: true
         if: always()
         with:
           name: c01-ergo-proxy-smoke
           path: results/ergo_ci_proxy/
-          if-no-files-found: warn
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain complete evidence if artifact mirror fails
+        if: ${{ always() && steps.upload_c01_ergo.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label c01-ergo results/ergo_ci_proxy

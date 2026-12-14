@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-14",
+  "scope": "Actual pinned recorded range values, JavaScript reproduction of min/coverage and q10 formulas, no native Python or ROS2 execution in this audit",
+  "provenance": "All four full ASCII Git blobs retrieved and independently SHA-1 checked (Git blob header included); no retuning. Float32 rounding applied to q10 inputs and bounds, linear quantile interpolation. Minimum uses existing offline coverage and angle assumptions. Range bounds 0.05–8 m assumed; not sensor metadata; no independent collision labels.",
+  "assumed_range_m": [
+    0.05,
+    8
+  ],
+  "critical_threshold": 0.95,
+  "sites": {
+    "fr079": {
+      "sha": "623a2c6ded99c1fb4c0b1ef7697547bec08cf32d",
+      "n": 4934,
+      "min_critical": 1519,
+      "q10_critical": 837,
+      "min_only_critical": 682,
+      "q10_only_critical": 0,
+      "coverage_faults": 0,
+      "q10_empty": 0,
+      "mean_abs_difference": 0.11989866146452109
+    },
+    "intel": {
+      "sha": "3017aff0d227860e611cff1370e3d43d3d2488be",
+      "n": 910,
+      "min_critical": 172,
+      "q10_critical": 120,
+      "min_only_critical": 52,
+      "q10_only_critical": 0,
+      "coverage_faults": 0,
+      "q10_empty": 0,
+      "mean_abs_difference": 0.11023662934285824
+    },
+    "mit": {
+      "sha": "70e4652a40b1f28e9f2f221b98655bdeafefc587",
+      "n": 406,
+      "min_critical": 88,
+      "q10_critical": 37,
+      "min_only_critical": 51,
+      "q10_only_critical": 0,
+      "coverage_faults": 0,
+      "q10_empty": 0,
+      "mean_abs_difference": 0.11830870262507748
+    },
+    "orebro": {
+      "sha": "377161a5cec7cdb59786646d859eb4b49c02c2fa",
+      "n": 237,
+      "min_critical": 14,
+      "q10_critical": 9,
+      "min_only_critical": 5,
+      "q10_only_critical": 0,
+      "coverage_faults": 0,
+      "q10_empty": 0,
+      "mean_abs_difference": 0.1364962051682666
+    }
+  }
+}

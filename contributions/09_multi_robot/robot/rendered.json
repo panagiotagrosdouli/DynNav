@@ -1,0 +1,76 @@
+{
+  "run": 49300308130,
+  "revision": "f2bd868e22609e954b80ee30cb47f7026350839a",
+  "artifact": 16757622792,
+  "digest": "sha256:4beb7fb27cf27a3b41a7e50232d11a93ec45bea09ae0df8f9780161fcd62b834",
+  "frames": [
+    {
+      "path": "C09_scene_0.png",
+      "sim_time_s": 0.008,
+      "sha256": "472777553d2605ecc149246a912c7c3955cf01cf6b7e106cf6216e9dd847e094",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C09_scene_1.png",
+      "sim_time_s": 1.2,
+      "sha256": "d757c42477854ed7e71db1c1e11cea23342d8f84905831fecaeeeddc76135915",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C09_scene_2.png",
+      "sim_time_s": 2.2,
+      "sha256": "b01be1ac36811e2454b8ee21d9e6c8d6881bc090cfca3c5d80c52c9d005d6cd6",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C09_scene_3.png",
+      "sim_time_s": 3.2,
+      "sha256": "94b51dcd25e2e996d00db32998152443cd4ce68e8f771b5fe0ac2b4b7613ed56",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C09_scene_final.png",
+      "sim_time_s": 6.0,
+      "sha256": "214c23c94122e3edcd68c0118f1a35a6c3b792db2d7943528275fe664d7cdce0",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    }
+  ],
+  "commissioning": {
+    "id": "C09",
+    "name": "Convoy",
+    "valid": true,
+    "world_pose_samples": 101,
+    "wheel_odometry_samples": 101,
+    "imu_samples": 110,
+    "sensor_counts": {
+      "scan": 28
+    },
+    "displacement_m": 0.5486769387760092,
+    "yaw_change_rad": 0.6597323162703905,
+    "c05_states": [],
+    "c05_synthetic_risk_stop_max_speed_m_s": null,
+    "contribution_algorithm_wired": false,
+    "physical_robot_trials": 0
+  },
+  "bag_messages": 4147,
+  "mcap_sha256": "53a726fff77202baff74c955884952800d0faac6e648568acefc25b96c2c9f08",
+  "topics": {
+    "/model/c09/imu": 140,
+    "/model/c09/scene_camera": 35,
+    "/model/c09/scan": 35,
+    "/model/c09/ground_truth": 134,
+    "/model/c09/odometry": 134,
+    "/model/c09/cmd_vel": 55
+  },
+  "duration_ns": 9662827548
+}

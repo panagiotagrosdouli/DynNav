@@ -1,5 +1,72 @@
 # Contribution 20 — Multimodal Failure Explainer and Report Quality Evaluation
 
+## Real measured wrench diagnostic — 2026-12-11
+
+[UCI five-task replay](../../evidence/c20_wrench_diagnosis_2026-12-11.json): 463 measured examples, 251 unique signals; within-task duplicate grouping and two contradictory rows excluded. Force-only 3NN 55.32–97.44% accuracy across tasks. Not navigation failure explanation or causal attribution.
+
+## Recorded Gazebo motion · C20
+
+![C20 Gazebo](robot/rendered.gif)
+
+### What was implemented and measured — Clarity
+
+| Stage | Evidence |
+|---|---|
+| Method | Fit a frozen CLIP/telemetry marker classifier; separate navigation-failure capture workflow records synchronized camera, LiDAR and motion with grouped splits. |
+| Execution and result | 15/16 held-out marker appearances correct; Brier 0.0664; scoped motion error 0.04288 m. Separate failure workflow not yet verified. |
+| Limitations | Marker appearance is not a causal explanation; independent review and completed failure-run evaluation remain open. |
+
+**Files:** [implementation or weights](../../scripts/rendered_fleet/failure_capture.py) · [measured report](../../scripts/rendered_fleet/visual_probe.json) · [run 49317507388](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/).
+
+**Data and reproduction:** [clarity.json](../../experiments/recorded_pilots/clarity.json) · [c20_c22_real_dingo_training_2026-12-14.json](../../evidence/c20_c22_real_dingo_training_2026-12-14.json) · [c20_uci_recorded_failure_2026-12-14.json](../../evidence/c20_uci_recorded_failure_2026-12-14.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
+Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
+
+Measured scoped feedback gate: terminal error 0.04288 m ([artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388/artifacts/16768588170)). Scope: CLIP marker feedback; not navigation failure classification or explanation.
+
+Five observed camera frames. Motion commissioning recorded scan × 27, rgb × 16. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759187229)
+
+## New executed authentic-data experiments — 2026-12-14
+
+463 labeled real manipulation episodes, 6,945 wrench samples; Dingo 2,305 aligned motion/command steps. Real manipulation labels are not navigation failure labels; Dingo discrepancies are unlabeled.
+
+[Evidence 1](../../evidence/c20_uci_recorded_failure_2026-12-14.json) · [Evidence 2](../../evidence/c20_c22_real_dingo_training_2026-12-14.json) · [C01–C26 evidence inventory](../../docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
+## Clarity — dedicated C20 research robot
+
+![Clarity robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Explain an observed failure. Sensors: imu, lidar, rgb. Dedicated Gazebo model and ROS 2 topics `/model/c20/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Clarity trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.510 m, 101 world pose samples, 101 wheel odometry messages and 107 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16752659194)
+
+
+
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Generate explanations grounded in actual execution evidence.
+
+**Evidence status:** Historical demonstrations are not validated explanations of real failures.
+
+**Next scientific gate:** Use recorded failure logs with independent cause review; evaluate factual attribution and abstention.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/Module-20-purple)](.) [![Type](https://img.shields.io/badge/Type-XAI%20%2F%20Diagnostics-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 
 ## Plain-language summary
@@ -225,3 +292,7 @@ This would directly test whether automated explanations improve human debugging 
 Contribution 20 establishes the failure-explanation layer of DynNav.
 
 The upgraded version makes the module scientifically stronger by scoring explanation quality rather than only generating reports.
+
+[C20 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c20)
+
+[Experimental results and limitations](../../docs/PHASE2_RESULTS.md)

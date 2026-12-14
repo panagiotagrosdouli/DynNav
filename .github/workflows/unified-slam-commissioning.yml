@@ -1,0 +1,81 @@
+name: Unified Gazebo live SLAM commissioning
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "ros2_ws/src/dynnav_bringup/**"
+      - "ros2_ws/src/dynnav_nav2_cpp/**"
+      - ".github/workflows/unified-slam-commissioning.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  readiness:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        planner: [baseline, dynnav]
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      QT_QPA_PLATFORM: offscreen
+      ROS_DOMAIN_ID: "76"
+      PLANNER: ${{ matrix.planner }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-rosdep python3-pytest
+          rosdep init 2>/dev/null || true
+          rosdep update
+          rosdep install --from-paths ros2_ws/src/dynnav_bringup ros2_ws/src/dynnav_nav2_cpp --ignore-src --rosdistro jazzy -r -y
+      - name: Build and verify planner configuration
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --base-paths ros2_ws/src/dynnav_bringup ros2_ws/src/dynnav_nav2_cpp --packages-select dynnav_bringup dynnav_nav2_cpp
+          source install/setup.bash
+          python3 -m pytest -q ros2_ws/src/dynnav_bringup/test/test_planner_config.py ros2_ws/src/dynnav_bringup/test/test_probe_navigation.py
+          ros2 launch dynnav_bringup dynnav_turtlebot3.launch.py --show-args
+      - name: Run live SLAM readiness and save map
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          out="$PWD/results/unified_slam/$PLANNER"
+          mkdir -p "$out"
+          git -c safe.directory="$PWD" rev-parse HEAD > "$out/git_sha.txt"
+          dpkg-query -W -f='${binary:Package}\t${Version}\n' 'ros-jazzy-*' | sort > "$out/ros_packages.tsv"
+          gz sim --versions > "$out/gazebo_versions.txt"
+          timeout --signal=INT --kill-after=20s 8m ros2 launch dynnav_bringup dynnav_turtlebot3.launch.py slam:=True headless:=True use_rviz:=False planner:="$PLANNER" > "$out/launch.log" 2>&1 &
+          pid=$!
+          trap 'kill -TERM "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
+          python3 ros2_ws/src/dynnav_bringup/scripts/probe_live_slam.py --timeout 180 --out "$out/readiness.json"
+          kill -0 "$pid"
+          test -s "$out/occupancy.json"
+          test -s "$out/map.yaml"
+          test -s "$out/map.pgm"
+          cp /tmp/dynnav_sim_*/nav2_params.yaml "$out/nav2_params.yaml"
+          (cd "$out"; sha256sum occupancy.json map.yaml map.pgm nav2_params.yaml readiness.json > sha256.txt)
+          navigation_rc=0
+          python3 ros2_ws/src/dynnav_bringup/scripts/probe_navigation.py --simulation-only --out "$out/navigation.json" --timeout 90 || navigation_rc=$?
+          if test -s "$out/navigation.json"; then
+            (cd "$out"; sha256sum navigation.json >> sha256.txt)
+          fi
+          test "$navigation_rc" -eq 0
+          kill -0 "$pid"
+      - name: Retain evidence or failure logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unified-slam-${{ matrix.planner }}
+          path: results/unified_slam/${{ matrix.planner }}
+          if-no-files-found: warn
