@@ -56,7 +56,7 @@ jobs:
           apt-get install -y --no-install-recommends ros-jazzy-std-msgs ros-jazzy-sensor-msgs python3-numpy
       - name: Reproduce recorded proxy divergence using the native ROS scan function
         run: |
-          python3 contributions/05_safe_mode_navigation/experiments/audit_recorded_proxy_divergence.py --cache /tmp/c05-data --output /tmp/c05-evidence/proxy_divergence.json --expected contributions/05_safe_mode_navigation/results/recorded_proxy_divergence_2026-12-14.json
+          python3 contributions/05_safe_mode_navigation/experiments/audit_recorded_proxy_divergence.py --cache /tmp/c05-data --output /tmp/c05-evidence/proxy_divergence.json --expected contributions/05_safe_mode_navigation/results/recorded_proxy_divergence_2026-12-14.json --expected-partitioned contributions/05_safe_mode_navigation/results/recorded_proxy_divergence_partitioned_2026-12-14.json
       - name: Replay all pinned FR079 risks over actual middleware
         run: |
           set -eo pipefail
