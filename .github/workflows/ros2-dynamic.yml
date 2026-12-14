@@ -1,5 +1,7 @@
 name: ROS 2 dynamic route-invalidation benchmark
 
+# PR-triggered commissioning uses one repetition; efficacy requires a separate frozen study.
+
 on:
   push:
     branches:
