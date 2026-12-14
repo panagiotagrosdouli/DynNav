@@ -1,0 +1,27 @@
+{
+  "scope": "Offline replay of actual SLAM map; no new motion, no navigation pass or safety certification",
+  "source_run": 49317505964,
+  "source_artifact": 16769377139,
+  "source_revision": "aac9d81b08d00d11a39af67dbe0ec9d5984bcb31",
+  "occupancy_sha256": "2128704768053932a6f4bc2791271dfdb74d9cb974104f1e4f40836a38278302",
+  "map_yaml_sha256": "1a7a8f9ffba558b501ca4baef4c326ebf898819bb28ef7d4ed9782aaa067a237",
+  "verified_all_recorded_hashes": true,
+  "width": 111,
+  "height": 102,
+  "resolution_m": 0.05000000074505806,
+  "start": [
+    2.2371907111862907e-7,
+    3.3227224807923385e-16
+  ],
+  "previous_goal": null,
+  "new_goal": [
+    0.5000002237190712,
+    3.3227224807923385e-16,
+    0
+  ],
+  "clearance_m": 0.25,
+  "minimum_odom_displacement_gate_unchanged_m": 0.3,
+  "terminal_error_gate_unchanged_m": 0.25,
+  "local_geometry_tests_passed": 8,
+  "unresolved": "Separate DynNav lifecycle service timeout; live navigation must be rerun and pass."
+}

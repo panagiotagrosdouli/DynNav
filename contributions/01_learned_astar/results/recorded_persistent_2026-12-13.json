@@ -1,0 +1,533 @@
+{
+  "status": "recorded_checkpoint_roundtrip_isolated_js",
+  "sites": [
+    {
+      "site": "MIT third floor",
+      "map": {
+        "scans": 663,
+        "beams": 120003,
+        "grid": [
+          221,
+          214
+        ],
+        "free_cells": 18378,
+        "largest_component": 17674,
+        "origin_cells": [
+          2212,
+          -158
+        ]
+      },
+      "groups": [
+        {
+          "k": 4,
+          "curve": [
+            {
+              "budget": 150000,
+              "certified": false,
+              "best": {
+                "mask": 1043,
+                "indices": [
+                  0,
+                  1,
+                  4,
+                  10
+                ],
+                "objective": 7605
+              },
+              "globalLowerBound": 3741,
+              "absoluteGap": 3864,
+              "totalCandidates": 1820,
+              "completedCandidates": 5,
+              "prunedCandidates": 59,
+              "unresolvedCandidates": 1756,
+              "work": 150000,
+              "calls": 246,
+              "slices": 246,
+              "visited": 133,
+              "warmObjective": 8612,
+              "checkpointCharacters": 854419,
+              "activeSearch": true
+            },
+            {
+              "budget": 300000,
+              "certified": false,
+              "best": {
+                "mask": 5123,
+                "indices": [
+                  0,
+                  1,
+                  10,
+                  12
+                ],
+                "objective": 7284
+              },
+              "globalLowerBound": 3741,
+              "absoluteGap": 3543,
+              "totalCandidates": 1820,
+              "completedCandidates": 6,
+              "prunedCandidates": 271,
+              "unresolvedCandidates": 1543,
+              "work": 300000,
+              "calls": 406,
+              "slices": 407,
+              "visited": 487,
+              "warmObjective": 8612,
+              "checkpointCharacters": 866397,
+              "activeSearch": true
+            },
+            {
+              "budget": 600000,
+              "certified": false,
+              "best": {
+                "mask": 4146,
+                "indices": [
+                  1,
+                  4,
+                  5,
+                  12
+                ],
+                "objective": 6764
+              },
+              "globalLowerBound": 3741,
+              "absoluteGap": 3023,
+              "totalCandidates": 1820,
+              "completedCandidates": 9,
+              "prunedCandidates": 606,
+              "unresolvedCandidates": 1205,
+              "work": 600000,
+              "calls": 885,
+              "slices": 887,
+              "visited": 983,
+              "warmObjective": 8612,
+              "checkpointCharacters": 855089,
+              "activeSearch": true
+            },
+            {
+              "budget": 1200000,
+              "certified": true,
+              "best": {
+                "mask": 5154,
+                "indices": [
+                  1,
+                  5,
+                  10,
+                  12
+                ],
+                "objective": 6394
+              },
+              "globalLowerBound": 6394,
+              "absoluteGap": 0,
+              "totalCandidates": 1820,
+              "completedCandidates": 11,
+              "prunedCandidates": 1809,
+              "unresolvedCandidates": 0,
+              "work": 1196751,
+              "calls": 1645,
+              "slices": 1648,
+              "visited": 2643,
+              "warmObjective": 8612,
+              "checkpointCharacters": 95641,
+              "activeSearch": false
+            }
+          ]
+        },
+        {
+          "k": 8,
+          "curve": [
+            {
+              "budget": 150000,
+              "certified": false,
+              "best": {
+                "mask": 4223,
+                "indices": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  12
+                ],
+                "objective": 5171
+              },
+              "globalLowerBound": 3741,
+              "absoluteGap": 1430,
+              "totalCandidates": 12870,
+              "completedCandidates": 1,
+              "prunedCandidates": 110,
+              "unresolvedCandidates": 12759,
+              "work": 150000,
+              "calls": 284,
+              "slices": 284,
+              "visited": 211,
+              "warmObjective": 5308,
+              "checkpointCharacters": 855170,
+              "activeSearch": true
+            },
+            {
+              "budget": 300000,
+              "certified": false,
+              "best": {
+                "mask": 4223,
+                "indices": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  12
+                ],
+                "objective": 5171
+              },
+              "globalLowerBound": 3741,
+              "absoluteGap": 1430,
+              "totalCandidates": 12870,
+              "completedCandidates": 1,
+              "prunedCandidates": 495,
+              "unresolvedCandidates": 12374,
+              "work": 300000,
+              "calls": 552,
+              "slices": 553,
+              "visited": 633,
+              "warmObjective": 5308,
+              "checkpointCharacters": 867619,
+              "activeSearch": true
+            },
+            {
+              "budget": 600000,
+              "certified": false,
+              "best": {
+                "mask": 5239,
+                "indices": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5,
+                  6,
+                  10,
+                  12
+                ],
+                "objective": 4852
+              },
+              "globalLowerBound": 3741,
+              "absoluteGap": 1111,
+              "totalCandidates": 12870,
+              "completedCandidates": 4,
+              "prunedCandidates": 962,
+              "unresolvedCandidates": 11904,
+              "work": 600000,
+              "calls": 1198,
+              "slices": 1200,
+              "visited": 1263,
+              "warmObjective": 5308,
+              "checkpointCharacters": 863966,
+              "activeSearch": true
+            },
+            {
+              "budget": 1200000,
+              "certified": false,
+              "best": {
+                "mask": 5491,
+                "indices": [
+                  0,
+                  1,
+                  4,
+                  5,
+                  6,
+                  8,
+                  10,
+                  12
+                ],
+                "objective": 4677
+              },
+              "globalLowerBound": 3741,
+              "absoluteGap": 936,
+              "totalCandidates": 12870,
+              "completedCandidates": 5,
+              "prunedCandidates": 2998,
+              "unresolvedCandidates": 9867,
+              "work": 1200000,
+              "calls": 2335,
+              "slices": 2338,
+              "visited": 3399,
+              "warmObjective": 5308,
+              "checkpointCharacters": 851695,
+              "activeSearch": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": "Orebro",
+      "map": {
+        "scans": 237,
+        "beams": 21567,
+        "grid": [
+          235,
+          264
+        ],
+        "free_cells": 10846,
+        "largest_component": 10578,
+        "origin_cells": [
+          -136,
+          -80
+        ]
+      },
+      "groups": [
+        {
+          "k": 4,
+          "curve": [
+            {
+              "budget": 150000,
+              "certified": false,
+              "best": {
+                "mask": 786,
+                "indices": [
+                  1,
+                  4,
+                  8,
+                  9
+                ],
+                "objective": 6550
+              },
+              "globalLowerBound": 3927,
+              "absoluteGap": 2623,
+              "totalCandidates": 1820,
+              "completedCandidates": 0,
+              "prunedCandidates": 237,
+              "unresolvedCandidates": 1583,
+              "work": 150000,
+              "calls": 228,
+              "slices": 228,
+              "visited": 269,
+              "warmObjective": 6550,
+              "checkpointCharacters": 1119499,
+              "activeSearch": true
+            },
+            {
+              "budget": 300000,
+              "certified": false,
+              "best": {
+                "mask": 54,
+                "indices": [
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "objective": 6107
+              },
+              "globalLowerBound": 3927,
+              "absoluteGap": 2180,
+              "totalCandidates": 1820,
+              "completedCandidates": 2,
+              "prunedCandidates": 817,
+              "unresolvedCandidates": 1001,
+              "work": 300000,
+              "calls": 472,
+              "slices": 473,
+              "visited": 673,
+              "warmObjective": 6550,
+              "checkpointCharacters": 1132383,
+              "activeSearch": true
+            },
+            {
+              "budget": 600000,
+              "certified": false,
+              "best": {
+                "mask": 54,
+                "indices": [
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "objective": 6107
+              },
+              "globalLowerBound": 4087,
+              "absoluteGap": 2020,
+              "totalCandidates": 1820,
+              "completedCandidates": 2,
+              "prunedCandidates": 987,
+              "unresolvedCandidates": 831,
+              "work": 600000,
+              "calls": 968,
+              "slices": 970,
+              "visited": 947,
+              "warmObjective": 6550,
+              "checkpointCharacters": 1112351,
+              "activeSearch": true
+            },
+            {
+              "budget": 1200000,
+              "certified": true,
+              "best": {
+                "mask": 54,
+                "indices": [
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "objective": 6107
+              },
+              "globalLowerBound": 6107,
+              "absoluteGap": 0,
+              "totalCandidates": 1820,
+              "completedCandidates": 2,
+              "prunedCandidates": 1818,
+              "unresolvedCandidates": 0,
+              "work": 834601,
+              "calls": 1277,
+              "slices": 1280,
+              "visited": 1347,
+              "warmObjective": 6550,
+              "checkpointCharacters": 125123,
+              "activeSearch": false
+            }
+          ]
+        },
+        {
+          "k": 8,
+          "curve": [
+            {
+              "budget": 150000,
+              "certified": false,
+              "best": {
+                "mask": 831,
+                "indices": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  8,
+                  9
+                ],
+                "objective": 4861
+              },
+              "globalLowerBound": 3927,
+              "absoluteGap": 934,
+              "totalCandidates": 12870,
+              "completedCandidates": 2,
+              "prunedCandidates": 42,
+              "unresolvedCandidates": 12826,
+              "work": 150000,
+              "calls": 501,
+              "slices": 501,
+              "visited": 95,
+              "warmObjective": 5144,
+              "checkpointCharacters": 1125504,
+              "activeSearch": true
+            },
+            {
+              "budget": 300000,
+              "certified": false,
+              "best": {
+                "mask": 831,
+                "indices": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  8,
+                  9
+                ],
+                "objective": 4861
+              },
+              "globalLowerBound": 3927,
+              "absoluteGap": 934,
+              "totalCandidates": 12870,
+              "completedCandidates": 2,
+              "prunedCandidates": 251,
+              "unresolvedCandidates": 12617,
+              "work": 300000,
+              "calls": 785,
+              "slices": 786,
+              "visited": 339,
+              "warmObjective": 5144,
+              "checkpointCharacters": 1131691,
+              "activeSearch": true
+            },
+            {
+              "budget": 600000,
+              "certified": false,
+              "best": {
+                "mask": 831,
+                "indices": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  8,
+                  9
+                ],
+                "objective": 4861
+              },
+              "globalLowerBound": 3927,
+              "absoluteGap": 934,
+              "totalCandidates": 12870,
+              "completedCandidates": 2,
+              "prunedCandidates": 569,
+              "unresolvedCandidates": 12299,
+              "work": 600000,
+              "calls": 1490,
+              "slices": 1492,
+              "visited": 699,
+              "warmObjective": 5144,
+              "checkpointCharacters": 1131330,
+              "activeSearch": true
+            },
+            {
+              "budget": 1200000,
+              "certified": false,
+              "best": {
+                "mask": 831,
+                "indices": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  8,
+                  9
+                ],
+                "objective": 4861
+              },
+              "globalLowerBound": 3927,
+              "absoluteGap": 934,
+              "totalCandidates": 12870,
+              "completedCandidates": 2,
+              "prunedCandidates": 1266,
+              "unresolvedCandidates": 11602,
+              "work": 1200000,
+              "calls": 2675,
+              "slices": 2678,
+              "visited": 1554,
+              "warmObjective": 5144,
+              "checkpointCharacters": 1128951,
+              "activeSearch": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "synthetic": {
+    "checks": 360,
+    "restores": 360,
+    "activeRestores": 127,
+    "rejections": 36
+  }
+}

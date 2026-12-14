@@ -1,0 +1,203 @@
+{
+  "run": 49297297140,
+  "job": 151679989555,
+  "source_revision": "cb7e65ebaa2eda435f7b722f23f73f30f0b03175",
+  "artifacts": [
+    {
+      "id": 16756187715,
+      "name": "authentic-dingo-C20-C22",
+      "digest": "sha256:544f21dec2d21127f68485e955a7f38f60625519cdd76d36b04d14e8d661c44b",
+      "size": 54226,
+      "expired": false
+    }
+  ],
+  "scope": "Verified report summary from successful job log; full reports and trained artifacts linked",
+  "report": {
+    "source": {
+      "url": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/bagfiles_no_cams/dynamics_0.bag",
+      "sha256": "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58",
+      "odom_messages": 2328,
+      "command_messages": 6866,
+      "aligned_steps": 2305
+    },
+    "splits": {
+      "train": [
+        0,
+        1498
+      ],
+      "validation": [
+        1498,
+        1844
+      ],
+      "test": [
+        1844,
+        2305
+      ]
+    },
+    "samples": {
+      "train": 1490,
+      "validation": 338,
+      "test": 453
+    },
+    "C20": {
+      "train_95th_percentile_disagreement_m_s": 0.03874357044696808,
+      "test_discrepancies": 8,
+      "test_steps": 461,
+      "adapter_audit": {
+        "original_rule_based_report_requires_location_and_failure_type": true,
+        "causal_disabled": true,
+        "vlm_disabled": true,
+        "original_root_cause_count": 0,
+        "original_report_not_retained_as_truth": true
+      },
+      "scope": "real command/odometry discrepancies; no labeled failure, causal truth or multimodal VLM validation"
+    },
+    "C21_C22": {
+      "scope": "actual offline supervised command prediction, NOT PPO and NOT a closed-loop navigation policy; existing PPO simulation is separate",
+      "seeds": {
+        "2026": {
+          "uniform": {
+            "test": {
+              "linear_rmse_m_s": 0.019117480143904686,
+              "angular_rmse_rad_s": 0.10973028093576431
+            },
+            "validation_mse": [
+              0.0996968001127243,
+              0.07135087996721268,
+              0.05499762296676636,
+              0.047547996044158936,
+              0.045795559883117676,
+              0.04463164135813713,
+              0.04243388772010803,
+              0.04559676721692085,
+              0.04117577522993088,
+              0.04382118210196495,
+              0.040055762976408005,
+              0.04279524087905884
+            ],
+            "gradient_steps": 480
+          },
+          "curriculum": {
+            "test": {
+              "linear_rmse_m_s": 0.020153140649199486,
+              "angular_rmse_rad_s": 0.11275755614042282
+            },
+            "validation_mse": [
+              0.7453516125679016,
+              0.33278927206993103,
+              0.06970218569040298,
+              0.06772047281265259,
+              0.05003144592046738,
+              0.04562224820256233,
+              0.04425808787345886,
+              0.04760320112109184,
+              0.04076281562447548,
+              0.049061138182878494,
+              0.039336737245321274,
+              0.04223237186670303
+            ],
+            "gradient_steps": 480
+          }
+        },
+        "2027": {
+          "uniform": {
+            "test": {
+              "linear_rmse_m_s": 0.01961059682071209,
+              "angular_rmse_rad_s": 0.10894066095352173
+            },
+            "validation_mse": [
+              0.09252811223268509,
+              0.06714954227209091,
+              0.06186501681804657,
+              0.0535711832344532,
+              0.05457324534654617,
+              0.04745623841881752,
+              0.04481279104948044,
+              0.045950181782245636,
+              0.042195387184619904,
+              0.042595986276865005,
+              0.044568732380867004,
+              0.04037047550082207
+            ],
+            "gradient_steps": 480
+          },
+          "curriculum": {
+            "test": {
+              "linear_rmse_m_s": 0.019995776936411858,
+              "angular_rmse_rad_s": 0.11171207576990128
+            },
+            "validation_mse": [
+              0.3959122598171234,
+              0.3245796859264374,
+              0.07858926802873611,
+              0.07299269735813141,
+              0.05957885459065437,
+              0.050067801028490067,
+              0.044734492897987366,
+              0.0453132800757885,
+              0.04096902534365654,
+              0.040457990020513535,
+              0.04224427044391632,
+              0.0408075749874115
+            ],
+            "gradient_steps": 480
+          }
+        },
+        "2028": {
+          "uniform": {
+            "test": {
+              "linear_rmse_m_s": 0.018982036039233208,
+              "angular_rmse_rad_s": 0.11105023324489594
+            },
+            "validation_mse": [
+              0.08834760636091232,
+              0.06032288074493408,
+              0.05669824033975601,
+              0.05208798125386238,
+              0.05312817916274071,
+              0.04785780981183052,
+              0.04346518591046333,
+              0.04294890910387039,
+              0.04345611110329628,
+              0.04615366831421852,
+              0.04300561919808388,
+              0.04545772075653076
+            ],
+            "gradient_steps": 480
+          },
+          "curriculum": {
+            "test": {
+              "linear_rmse_m_s": 0.01956302672624588,
+              "angular_rmse_rad_s": 0.11632584035396576
+            },
+            "validation_mse": [
+              0.5183355212211609,
+              0.22600699961185455,
+              0.05700922757387161,
+              0.06077617034316063,
+              0.04700364172458649,
+              0.0499923937022686,
+              0.043261993676424026,
+              0.040972158312797546,
+              0.04294624552130699,
+              0.04635312035679817,
+              0.04242352396249771,
+              0.043466806411743164
+            ],
+            "gradient_steps": 480
+          }
+        }
+      },
+      "last_command_persistence": {
+        "linear_rmse_m_s": 0.003444137517362833,
+        "angular_rmse_rad_s": 0.07880032807588577
+      },
+      "training_mean": {
+        "linear_rmse_m_s": 0.11264915019273758,
+        "angular_rmse_rad_s": 0.21306318044662476
+      },
+      "difficulty": "mean absolute past angular velocity; fixed equal update budgets",
+      "physical_robot_trials": 0
+    }
+  }
+}

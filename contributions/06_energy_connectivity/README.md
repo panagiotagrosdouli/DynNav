@@ -1,5 +1,74 @@
 # Energy and Connectivity-Aware Planning
 
+## Chronological radio evaluation — 2026-12-11
+
+[Executed forward-date received-RSSI analysis](CHRONOLOGICAL_RSSI_EVIDENCE_2026-12-11.md), 69,138 accepted real received packets across ten files, four radio-date test groups. Spatial MAE improves but weak-signal recall remains poor; no electrical energy or delivery-rate claim.
+
+## Recorded Gazebo motion · C06
+
+![C06 Gazebo](robot/rendered.gif)
+
+### What was implemented and measured — Relay
+
+| Stage | Evidence |
+|---|---|
+| Method | Choose a feasible goal using modeled energy and radio constraints, execute with wheel/IMU feedback; assess recorded MiR100 RSSI separately. |
+| Execution and result | 3 waypoints; terminal error 0.0714 m. |
+| Limitations | No synchronized measured voltage/current and radio energy validation. |
+
+**Files:** [execution code](../../scripts/research_missions/run_missions.py) · [measured report](../../robots/nine_run_49313398996.json) · [run 49313398996](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49313398996) · [SDF](robot/model.sdf) · [assets](assets/) · [code](code/) · [docs](docs/) · [experiments](experiments/) · [results](results/) · [tests](tests/).
+
+**Data and reproduction:** [c06_four_day_mir100_rssi_2026-12-10.json](../../evidence/c06_four_day_mir100_rssi_2026-12-10.json) · [c06_mir100_rssi_holdout_2026-12-10.json](../../evidence/c06_mir100_rssi_holdout_2026-12-10.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
+
+
+Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
+
+Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 4096 messages. This simulation checks motion and sensors only.
+
+[Frame](robot/rendered.png) · [Trajectory](robot/rendered.csv) · [Metadata](robot/rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757482660)
+
+## Relay — dedicated C06 research robot
+
+![Relay robot design and intended function](robot/overview.svg)
+
+**Intended mission:** Balance energy and link availability. Sensors: imu, lidar. Dedicated Gazebo model and ROS 2 topics `/model/c06/...`.
+
+[Robot architecture, operation and limits](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo runs and trajectory artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
+
+The image is a design schematic. Initial commissioning measures simulator motion and messages, not validation of the intended mission or a physical robot.
+
+### Measured ROS 2 / Gazebo execution — 2026-12-14
+
+![Measured Relay trajectory and speed](robot/measured_commissioning.svg)
+
+**PASS — motion commissioning:** displacement 0.685 m, 101 world pose samples, 101 wheel odometry messages and 107 IMU messages. This is executed simulation, not physical robot data. The motion check does not establish contribution mission efficacy.
+
+[Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753839005)
+
+
+
+## Latest authentic-data audit — 2026-12-10
+
+Processed ten pinned original BLE and WiFi CSV files from four dates. Eight leave-one-date-out folds, separate radio models, anchor median vs 1 m spatial cell median, test MAE/RMSE and observed weak-signal classifications per trajectory. Includes exclusions and exact source Git blob identities. Retrospective within-site evaluation, no packet transmission denominator, electrical measurements, planner execution or physical intervention. Source data terms and standalone CLI/CI pending. [PR #314](https://github.com/panagiotagrosdouli/DynNav/pull/314)
+
+Remaining gate: Acquire synchronized current, voltage and wireless telemetry; compare joules and link availability.
+
+Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
+
+
+[Ελληνικά](README_GR.md)
+
+## Authentic data — 2026-12-10 update
+
+**Research objective:** Plan under energy and communication constraints.
+
+**Evidence status:** Recorded Dingo odometry evaluation exists; motion-derived resource proxies are not measured energy or radio performance.
+
+**Next scientific gate:** Acquire synchronized current, voltage and wireless telemetry; compare joules and link availability.
+
+Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
+
+
 [![Module](https://img.shields.io/badge/DynNav-Contribution%2006-6f42c1)](.)
 [![Topic](https://img.shields.io/badge/Topic-Resource--Aware%20Planning-0366d6)](.)
 [![Status](https://img.shields.io/badge/Status-Research%20Prototype-2ea44f)](.)
@@ -11,6 +80,8 @@
 </p>
 
 <p align="center"><em>Conceptual overview. The figure is not experimental evidence, a collision-safety guarantee, or a formal mission-assurance certificate.</em></p>
+
+> **Executed physical-world recorded data study:** [REAL_DINGO_ODOMETRY_RESOURCE_EVIDENCE.md](REAL_DINGO_ODOMETRY_RESOURCE_EVIDENCE.md) reports actual Dingo odometry measurements, a separately labelled hypothetical J/m energy estimate, the verified CI run and the explicit lack of genuine battery/RSSI/SNR telemetry. This is offline analysis, **not physical C06 robot control**.
 
 This contribution studies navigation under two operational constraints that geometric planners usually omit: **finite energy** and **limited communication quality**. It evaluates candidate routes using explicit resource margins and returns an auditable mission verdict rather than treating battery and connectivity as informal penalties.
 
@@ -191,3 +262,13 @@ C06 provides resource constraints to risk-aware planning, safe-mode supervision,
 ## Citation and reproducibility
 
 When using this module academically, report the exact commit, route definitions, battery budget, reserve requirement, energy coefficient, connectivity threshold, support assumptions, and benchmark command.
+
+## Authentic recorded RSSI — 2026-12-10
+
+[Greek summary](REAL_MIR100_RSSI_PROTOCOL_GR.md) · [Full protocol](REAL_MIR100_RSSI_PROTOCOL.md) · [Retained actual results](../../evidence/c06_mir100_rssi_holdout_2026-12-10.json).
+
+Four original MiR100 CSV recordings were retrieved and evaluated without generated measurements. Fit on June 26, 2024 and evaluate on July 5, 2024, in the same laboratory. 12,246 source packets, 11,820 accepted (7,333 fit, 4,487 held out); 426 WiFi values outside [-150, 0] dBm excluded and counted without sign correction. BLE MAE: 4.962 baseline, 4.425 spatial; WiFi MAE: 6.505 baseline, 5.595 spatial (dB). This is an exploratory cross-day prediction comparison, not measured link availability, physical route selection or an energy-aware mission. Original raw-file license not established; raw recordings are not redistributed. The independent Python rerun is pending CI. The measured electrical-energy track remains blocked on source acquisition.
+
+[C06 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c06)
+
+[Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)

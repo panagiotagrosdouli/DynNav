@@ -1,0 +1,40 @@
+# Requested native replay on the commissioning PR; original validation steps unchanged.
+# Dataset programme: replay this existing authentic-data workload on the dataset-program PR.
+# Job success is execution evidence, not proof of scientific or physical validation.
+name: C16 offline cross-session FedAvg
+on:
+  pull_request:
+    paths:
+      - "contributions/16_federated_nav_learning/**"
+      - ".github/workflows/c16-cross-session-fedavg.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cross-session:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "rosbags>=0.10,<0.11" numpy pytest
+      - run: python -m pytest -q contributions/16_federated_nav_learning/tests
+      - name: Fetch four official noncommercial research recordings
+        run: |
+          mkdir -p /tmp/c16_sessions
+          for name in static_0 dynamics_0 lt_changes_0 lt_changes_dynamics_0; do
+            curl --fail --location --retry 2 --max-time 300 \
+              "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/bagfiles_no_cams/$name.bag" \
+              --output "/tmp/c16_sessions/$name.bag"
+          done
+      - name: Fit on three sessions and evaluate an untouched fourth session
+        run: |
+          python contributions/16_federated_nav_learning/experiments/eval_cross_session_fedavg.py \
+            /tmp/c16_sessions --output-dir results/c16_cross_session --rounds 60
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c16-cross-session-offline-models
+          path: results/c16_cross_session/
+          if-no-files-found: error

@@ -1,0 +1,135 @@
+[
+  {
+    "id": 16760042933,
+    "name": "rendered-fleet-C25-C26",
+    "size_in_bytes": 300012,
+    "url": "https://api.github.com/repos/panagiotagrosdouli/DynNav/actions/artifacts/16760042933",
+    "archive_download_url": "https://api.github.com/repos/panagiotagrosdouli/DynNav/actions/artifacts/16760042933/zip",
+    "expired": false,
+    "created_at": "2026-12-14T13:52:49Z",
+    "expires_at": "2026-12-28T13:52:48Z",
+    "updated_at": "2026-12-14T13:52:49Z",
+    "digest": "sha256:96f613630b48f6e58ce52d233932f1faac0878301a57830c3ef76ff3ed947d43",
+    "workflow_run": {
+      "id": 49300308130,
+      "repository_id": 1097490310,
+      "head_repository_id": 1097490310,
+      "head_branch": "research/fleet-rendered-sensors-dec14",
+      "head_sha": "f2bd868e22609e954b80ee30cb47f7026350839a"
+    }
+  },
+  {
+    "id": 16759992743,
+    "name": "rendered-fleet-C21-C24",
+    "size_in_bytes": 1058794,
+    "url": "https://api.github.com/repos/panagiotagrosdouli/DynNav/actions/artifacts/16759992743",
+    "archive_download_url": "https://api.github.com/repos/panagiotagrosdouli/DynNav/actions/artifacts/16759992743/zip",
+    "expired": false,
+    "created_at": "2026-12-14T13:51:29Z",
+    "expires_at": "2026-12-28T13:51:27Z",
+    "updated_at": "2026-12-14T13:51:29Z",
+    "digest": "sha256:32faa293c41da7bd64e30516691f42976a89071eafe18610e9c5a218b2b8cad6",
+    "workflow_run": {
+      "id": 49300308130,
+      "repository_id": 1097490310,
+      "head_repository_id": 1097490310,
+      "head_branch": "research/fleet-rendered-sensors-dec14",
+      "head_sha": "f2bd868e22609e954b80ee30cb47f7026350839a"
+    }
+  },
+  {
+    "id": 16759591702,
+    "name": "rendered-fleet-C01-C04",
+    "size_in_bytes": 551650,
+    "url": "https://api.github.com/repos/panagiotagrosdouli/DynNav/actions/artifacts/16759591702",
+    "archive_download_url": "https://api.github.com/repos/panagiotagrosdouli/DynNav/actions/artifacts/16759591702/zip",
+    "expired": false,
+    "created_at": "2026-12-14T13:46:10Z",
+    "expires_at": "2026-12-28T13:46:08Z",
+    "updated_at": "2026-12-14T13:46:10Z",
+    "digest": "sha256:a368b988422ccc81e9a09dd43f0ddcd732d875997c16f58bb4793481d736a663",
+    "workflow_run": {
+      "id": 49300308130,
+      "repository_id": 1097490310,
+      "head_repository_id": 1097490310,
+      "head_branch": "research/fleet-rendered-sensors-dec14",
+      "head_sha": "f2bd868e22609e954b80ee30cb47f7026350839a"
+    }
+  },
+  {
+    "id": 16759252324,
+    "name": "rendered-fleet-C13-C16",
+    "size_in_bytes": 606202,
+    "url": "https://api.github.com/repos/panagiotagrosdouli/DynNav/actions/artifacts/16759252324",
+    "archive_download_url": "https://api.github.com/repos/panagiotagrosdouli/DynNav/actions/artifacts/16759252324/zip",
+    "expired": false,
+    "created_at": "2026-12-14T13:48:18Z",
+    "expires_at": "2026-12-28T13:48:17Z",
+    "updated_at": "2026-12-14T13:48:18Z",
+    "digest": "sha256:3ca93b0ab0ddaa750085419ff21dc7b36296857ced479f8f7b8a4959996b5b5d",
+    "workflow_run": {
+      "id": 49300308130,
+      "repository_id": 1097490310,
+      "head_repository_id": 1097490310,
+      "head_branch": "research/fleet-rendered-sensors-dec14",
+      "head_sha": "f2bd868e22609e954b80ee30cb47f7026350839a"
+    }
+  },
+  {
+    "id": 16759187229,
+    "name": "rendered-fleet-C17-C20",
+    "size_in_bytes": 890332,
+    "url": "https://api.github.com/repos/panagiotagrosdouli/DynNav/actions/artifacts/16759187229",
+    "archive_download_url": "https://api.github.com/repos/panagiotagrosdouli/DynNav/actions/artifacts/16759187229/zip",
+    "expired": false,
+    "created_at": "2026-12-14T13:50:31Z",
+    "expires_at": "2026-12-28T13:50:29Z",
+    "updated_at": "2026-12-14T13:50:31Z",
+    "digest": "sha256:b17f7cca57ae97870f29d1eca83b463cecdd27d210366bf930a83def3a448f09",
+    "workflow_run": {
+      "id": 49300308130,
+      "repository_id": 1097490310,
+      "head_repository_id": 1097490310,
+      "head_branch": "research/fleet-rendered-sensors-dec14",
+      "head_sha": "f2bd868e22609e954b80ee30cb47f7026350839a"
+    }
+  },
+  {
+    "id": 16757622792,
+    "name": "rendered-fleet-C09-C12",
+    "size_in_bytes": 1045609,
+    "url": "https://api.github.com/repos/panagiotagrosdouli/DynNav/actions/artifacts/16757622792",
+    "archive_download_url": "https://api.github.com/repos/panagiotagrosdouli/DynNav/actions/artifacts/16757622792/zip",
+    "expired": false,
+    "created_at": "2026-12-14T13:47:46Z",
+    "expires_at": "2026-12-28T13:47:45Z",
+    "updated_at": "2026-12-14T13:47:46Z",
+    "digest": "sha256:4beb7fb27cf27a3b41a7e50232d11a93ec45bea09ae0df8f9780161fcd62b834",
+    "workflow_run": {
+      "id": 49300308130,
+      "repository_id": 1097490310,
+      "head_repository_id": 1097490310,
+      "head_branch": "research/fleet-rendered-sensors-dec14",
+      "head_sha": "f2bd868e22609e954b80ee30cb47f7026350839a"
+    }
+  },
+  {
+    "id": 16757482660,
+    "name": "rendered-fleet-C05-C08",
+    "size_in_bytes": 592347,
+    "url": "https://api.github.com/repos/panagiotagrosdouli/DynNav/actions/artifacts/16757482660",
+    "archive_download_url": "https://api.github.com/repos/panagiotagrosdouli/DynNav/actions/artifacts/16757482660/zip",
+    "expired": false,
+    "created_at": "2026-12-14T13:46:23Z",
+    "expires_at": "2026-12-28T13:46:21Z",
+    "updated_at": "2026-12-14T13:46:23Z",
+    "digest": "sha256:1e6f8f73650e1712088767c1bf67034bf43a4efc6942714db1525e1ed157489a",
+    "workflow_run": {
+      "id": 49300308130,
+      "repository_id": 1097490310,
+      "head_repository_id": 1097490310,
+      "head_branch": "research/fleet-rendered-sensors-dec14",
+      "head_sha": "f2bd868e22609e954b80ee30cb47f7026350839a"
+    }
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "run": 49300308130,
+  "revision": "f2bd868e22609e954b80ee30cb47f7026350839a",
+  "artifact": 16757622792,
+  "digest": "sha256:4beb7fb27cf27a3b41a7e50232d11a93ec45bea09ae0df8f9780161fcd62b834",
+  "frames": [
+    {
+      "path": "C10_scene_0.png",
+      "sim_time_s": 0.008,
+      "sha256": "2b9140fd662b7e7d39b09f7b0bc2159da74b0a1f2a08d8c29086cca627d8a777",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C10_scene_1.png",
+      "sim_time_s": 1.2,
+      "sha256": "726b8e95a42689453261bdefc62224b904ba5068cd70d97d9eee51e45b0eccb7",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C10_scene_2.png",
+      "sim_time_s": 2.2,
+      "sha256": "6b630387350e63dffef7c3cdb88032e42f5be3d66716af951a5d691d1fbe7cb0",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C10_scene_3.png",
+      "sim_time_s": 3.2,
+      "sha256": "7c1712e24018e2045b98d24540aeb334809a3beab410bbc4a357ff1a6972d513",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    },
+    {
+      "path": "C10_scene_final.png",
+      "sim_time_s": 5.8,
+      "sha256": "2c0b4373f37c9e89882c70693cdf16e31654098e3ab410ef822478b0c0596829",
+      "width": 320,
+      "height": 240,
+      "encoding": "rgb8"
+    }
+  ],
+  "commissioning": {
+    "id": "C10",
+    "name": "Agora",
+    "valid": true,
+    "world_pose_samples": 101,
+    "wheel_odometry_samples": 101,
+    "imu_samples": 110,
+    "sensor_counts": {
+      "scan": 28,
+      "rgb": 16
+    },
+    "displacement_m": 0.5898461821880959,
+    "yaw_change_rad": 0.7158508867656498,
+    "c05_states": [],
+    "c05_synthetic_risk_stop_max_speed_m_s": null,
+    "contribution_algorithm_wired": false,
+    "physical_robot_trials": 0
+  },
+  "bag_messages": 4147,
+  "mcap_sha256": "53a726fff77202baff74c955884952800d0faac6e648568acefc25b96c2c9f08",
+  "topics": {
+    "/model/c10/imu": 140,
+    "/model/c10/rgb": 21,
+    "/model/c10/scene_camera": 35,
+    "/model/c10/scan": 35,
+    "/model/c10/ground_truth": 134,
+    "/model/c10/odometry": 134,
+    "/model/c10/cmd_vel": 55
+  },
+  "duration_ns": 9662827548
+}

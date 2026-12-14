@@ -1,0 +1,44 @@
+{
+  "scope": "Actual final overhead Gazebo camera rendered pixels; not physical robot image, not contribution efficacy",
+  "run": 49299634657,
+  "job": 151688199579,
+  "source_revision": "87128ca470df9d4c3a8167d519c3f637b9aac4cc",
+  "scene": {
+    "id": "C01",
+    "bytes": 2136,
+    "chunks": 1,
+    "path": "C01_scene_final.png",
+    "sim_time_s": 5.4,
+    "sha256": "1d62f3d6b57350f5501fa399dec5b1a880904e6bd05d1446e2355b82bec8e001",
+    "width": 320,
+    "height": 240,
+    "encoding": "rgb8"
+  },
+  "sha256_verified_against_decoded_bytes": true,
+  "rosbag": {
+    "storage": "mcap",
+    "batch_messages": 2739,
+    "artifact": {
+      "id": 16759785742,
+      "name": "rendered-fleet-C01-C05",
+      "digest": "sha256:d1195f4c4796c213de71505198518151bd98291cd8db25e1fe475af1cf01b6b4"
+    }
+  },
+  "robot": {
+    "id": "C01",
+    "name": "Atlas",
+    "valid": true,
+    "world_pose_samples": 101,
+    "wheel_odometry_samples": 102,
+    "imu_samples": 107,
+    "sensor_counts": {
+      "scan": 27
+    },
+    "displacement_m": 0.4700958641697194,
+    "yaw_change_rad": 0.4959278232168377,
+    "c05_states": [],
+    "c05_synthetic_risk_stop_max_speed_m_s": null,
+    "contribution_algorithm_wired": false,
+    "physical_robot_trials": 0
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "commands": [
+    "python -m pip install --target .deps torch>=2.5,<2.8 --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple",
+    "PYTHONPATH=.deps:dynnav-checkout/contributions/01_learned_astar/code python - <<'PY'\nimport runpy, sys, torch\ntorch.manual_seed(13)\nsys.argv=['train_heuristic_from_npz.py','--np','dynnav-checkout/contributions/01_learned_astar/models/heuristic_logs.npz','--out','dynnav-checkout/results/c01_heuristic_trained_seed13.pt','--epochs','15','--lr','0.001','--batch_size','128']\nrunpy.run_path('dynnav-checkout/contributions/01_learned_astar/code/train_heuristic_from_npz.py',run_name='__main__')\nPY",
+    "PYTHONPATH=.deps python dynnav-checkout/contributions/01_learned_astar/experiments/eval_astar_learned.py --trials 8 --min-goal-distance 8 --seed-offset 21 --model dynnav-checkout/results/c01_heuristic_trained_seed13.pt --out dynnav-checkout/results/c01_learned_astar_trained_eval.csv"
+  ],
+  "contribution_id": "C01",
+  "date": "2026-11-29",
+  "evaluation": {
+    "learned_model": "trained_model_from_this_run",
+    "metrics": {
+      "classic_expansions": {
+        "mean": 306.25,
+        "sample_stdev": 225.5201923173558
+      },
+      "classic_path_len": {
+        "mean": 33.375,
+        "sample_stdev": 13.783400990218011
+      },
+      "classic_runtime_ms": {
+        "mean": 0.6151373749503364,
+        "sample_stdev": 0.45011000106840265
+      },
+      "classic_success": {
+        "mean": 1.0,
+        "sample_stdev": 0.0
+      },
+      "delta_path": {
+        "mean": 0.0,
+        "sample_stdev": 0.0
+      },
+      "expansion_ratio": {
+        "mean": 0.7575244162959331,
+        "sample_stdev": 0.16743341436596837
+      },
+      "learned_expansions": {
+        "mean": 224.625,
+        "sample_stdev": 159.932965868293
+      },
+      "learned_path_len": {
+        "mean": 33.375,
+        "sample_stdev": 13.783400990218011
+      },
+      "learned_runtime_ms": {
+        "mean": 12.765411749910527,
+        "sample_stdev": 7.367881673154317
+      },
+      "learned_success": {
+        "mean": 1.0,
+        "sample_stdev": 0.0
+      },
+      "runtime_ratio": {
+        "mean": 23.423272051913933,
+        "sample_stdev": 4.81718592625795
+      }
+    },
+    "min_goal_distance": 8,
+    "per_trial_csv_sha256": "6bc03cd9dc4114096ae95956a8b12743f8c9c2dcb7c468ec5574caee878e5d56",
+    "runner": "contributions/01_learned_astar/experiments/eval_astar_learned.py",
+    "seeds": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "trials": 8
+  },
+  "evidence_class": "actual_cpu_model_training_and_inference_on_synthetic_grid_data",
+  "limitations": [
+    "Training labels are from the committed synthetic planner dataset.",
+    "Evaluation is 8 random synthetic-grid trials; no external or recorded robot map was used.",
+    "Train/evaluation independence is not established because both arise from repository synthetic-grid generation.",
+    "Expansion reduction in this small smoke does not imply runtime improvement; measured neural inference was slower.",
+    "No physical robot, Gazebo, Nav2, or generalization claim."
+  ],
+  "repository": "panagiotagrosdouli/DynNav",
+  "runtime": {
+    "cpu_count": 9,
+    "device": "cpu",
+    "numpy": "2.5.5",
+    "python": "3.12.14",
+    "torch": "2.7.1+cpu"
+  },
+  "source_revision": "f3b8229d80a7fcf7fd95f10a8cf48e2905313366",
+  "training": {
+    "batch_size": 128,
+    "dataset": "contributions/01_learned_astar/models/heuristic_logs.npz",
+    "dataset_rows": 12114,
+    "dataset_sha256": "10717d7ee5e1b170c617e119e4613637ffaeea3d880b7350d6424c38b1dc9918",
+    "epoch_mse": [
+      287.5403,
+      0.7755,
+      0.0303,
+      0.0215,
+      0.0186,
+      0.0161,
+      0.0134,
+      0.0116,
+      0.0096,
+      0.0072,
+      0.0047,
+      0.0028,
+      0.0019,
+      0.0015,
+      0.0013
+    ],
+    "epochs": 15,
+    "input_dimension": 11,
+    "learning_rate": 0.001,
+    "script": "contributions/01_learned_astar/code/train_heuristic_from_npz.py",
+    "torch_seed": 13,
+    "trained_model_sha256": "73ca5acbda141827414dbf0f9e04dab323dbe04dfc823e68debdfa3e2d168554"
+  }
+}

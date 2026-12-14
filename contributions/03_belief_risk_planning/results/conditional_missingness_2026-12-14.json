@@ -1,0 +1,178 @@
+{
+  "source": "evidence/c03_two_site_lidar_risk_2026-12-10.json",
+  "source_blob": "588eaa898c0622e0c73eadf7c87d22466a5c316d",
+  "source_revision": "82818e9348a1930861159a8ad33daa63daf23c07",
+  "scope": "Exploratory conditional partial identification of route-weighted occupied-visit fraction; hypothetical upper cap q on the weighted unknown-visit occupancy of each method separately. Not a calibrated probability, confidence interval, physical collision result or independent confirmation.",
+  "self_tests": 1,
+  "q1_previous_bound_parity": true,
+  "sites": [
+    {
+      "site": "Intel Research Lab",
+      "valid": 40,
+      "attempted": 40,
+      "observed_occupied_visit_fraction": {
+        "distance": 0.011389889933513083,
+        "risk": 0.005229621295998666
+      },
+      "unknown_visit_fraction": {
+        "distance": 0.7762314130403916,
+        "risk": 0.7808378667093654
+      },
+      "delta_if_all_unknown_free": -0.006160268637514417,
+      "robust_sign_under_independent_caps": "reduction",
+      "max_common_cap_before_sign_unidentified": 0.007889305706286043,
+      "conditional_bounds": [
+        {
+          "q": 0,
+          "lower": -0.006160268637514417,
+          "upper": -0.006160268637514417
+        },
+        {
+          "q": 0.01,
+          "lower": -0.013922582767918332,
+          "upper": 0.001648110029579237
+        },
+        {
+          "q": 0.025,
+          "lower": -0.025566053963524207,
+          "upper": 0.01336067803021972
+        },
+        {
+          "q": 0.05,
+          "lower": -0.044971839289534,
+          "upper": 0.03288162469795385
+        },
+        {
+          "q": 0.1,
+          "lower": -0.08378340994155357,
+          "upper": 0.07192351803342213
+        },
+        {
+          "q": 0.25,
+          "lower": -0.20021812189761232,
+          "upper": 0.18904919803982692
+        },
+        {
+          "q": 0.5,
+          "lower": -0.3942759751577102,
+          "upper": 0.3842586647171683
+        },
+        {
+          "q": 1,
+          "lower": -0.782391681677906,
+          "upper": 0.774677598071851
+        }
+      ],
+      "shared_q_diagnostic": [
+        {
+          "q": 0,
+          "delta": -0.006160268637514417
+        },
+        {
+          "q": 0.05,
+          "delta": -0.0059299459540657256
+        },
+        {
+          "q": 0.1,
+          "delta": -0.005699623270617034
+        },
+        {
+          "q": 0.25,
+          "delta": -0.005008655220270959
+        },
+        {
+          "q": 0.5,
+          "delta": -0.0038570418030275016
+        },
+        {
+          "q": 1,
+          "delta": -0.001553814968540586
+        }
+      ]
+    },
+    {
+      "site": "MIT CSAIL",
+      "valid": 35,
+      "attempted": 40,
+      "observed_occupied_visit_fraction": {
+        "distance": 0.006187605028948169,
+        "risk": 0.013042170801143484
+      },
+      "unknown_visit_fraction": {
+        "distance": 0.7203562763304462,
+        "risk": 0.6994675912605709
+      },
+      "delta_if_all_unknown_free": 0.006854565772195315,
+      "robust_sign_under_independent_caps": "increase",
+      "max_common_cap_before_sign_unidentified": 0.009515521690340555,
+      "conditional_bounds": [
+        {
+          "q": 0,
+          "lower": 0.006854565772195315,
+          "upper": 0.006854565772195315
+        },
+        {
+          "q": 0.01,
+          "lower": -0.00034899699110914773,
+          "upper": 0.013849241684801023
+        },
+        {
+          "q": 0.025,
+          "lower": -0.01115434113606584,
+          "upper": 0.024341255553709588
+        },
+        {
+          "q": 0.05,
+          "lower": -0.029163248044326996,
+          "upper": 0.04182794533522386
+        },
+        {
+          "q": 0.1,
+          "lower": -0.06518106186084931,
+          "upper": 0.07680132489825241
+        },
+        {
+          "q": 0.25,
+          "lower": -0.17323450331041623,
+          "upper": 0.18172146358733804
+        },
+        {
+          "q": 0.5,
+          "lower": -0.3533235723930278,
+          "upper": 0.35658836140248074
+        },
+        {
+          "q": 1,
+          "lower": -0.7135017105582508,
+          "upper": 0.7063221570327662
+        }
+      ],
+      "shared_q_diagnostic": [
+        {
+          "q": 0,
+          "delta": 0.006854565772195315
+        },
+        {
+          "q": 0.05,
+          "delta": 0.00581013151870155
+        },
+        {
+          "q": 0.1,
+          "delta": 0.004765697265207786
+        },
+        {
+          "q": 0.25,
+          "delta": 0.001632394504726492
+        },
+        {
+          "q": 0.5,
+          "delta": -0.0035897767627423305
+        },
+        {
+          "q": 1,
+          "delta": -0.014034119297679976
+        }
+      ]
+    }
+  ]
+}

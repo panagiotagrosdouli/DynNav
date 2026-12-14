@@ -1,0 +1,47 @@
+{
+  "evidence_class": "synthetic_cpp_python_fixed_model_parity",
+  "infeasible_searches": 42,
+  "law_codes": {
+    "0": "independent",
+    "1": "explicit_product",
+    "2": "positive",
+    "3": "negative"
+  },
+  "live_nav2_request_tested": false,
+  "oracle_comparisons": 416,
+  "path_equality_required": false,
+  "physical_robot_trials": 0,
+  "search_comparisons": 576,
+  "source_commit": "c546f63a80d0ebb9fec1e6f4451f3d7269e2b04d",
+  "successful_searches": 534,
+  "source": "Actual workflow log records",
+  "run_id": 48406460106,
+  "job_id": 148669964070,
+  "compiler": "GCC 13.3.0",
+  "flags": "-std=c++17 -Wall -Wextra -Wpedantic -Werror -O2",
+  "artifact_upload": "failed: storage quota",
+  "max_absolute_oracle_error": 0,
+  "max_absolute_cost_error": 0,
+  "ros2_ci": {
+    "run_id": 48406459980,
+    "job_id": 148669964988,
+    "build": "passed",
+    "colcon_summary": "18 tests, 0 errors, 0 failures, 0 skipped",
+    "gtest_functions": {
+      "grid": 4,
+      "history": 10,
+      "plugin_discovery": 1
+    },
+    "live_correlated_request_tested": false
+  },
+  "raw_files": [
+    {
+      "path": "width_5.json",
+      "rows": 480
+    },
+    {
+      "path": "width_6.json",
+      "rows": 512
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+# Requested matched-budget CPU learning replay; original tests unchanged.
+name: C21-C22 actual CPU learning
+
+on:
+  pull_request:
+    paths:
+      - "contributions/21_ppo_navigation_agent/**"
+      - "contributions/22_curriculum_rl/**"
+      - ".github/workflows/c21-c22-actual-learning.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  learning:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        contribution: [C21, C22]
+    env:
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      CONTRIBUTION: ${{ matrix.contribution }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CPU learning dependencies
+        run: |
+          python -m pip install -e ".[dev]"
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Verify C21 optimizer updates
+        if: matrix.contribution == 'C21'
+        run: python -m pytest -q contributions/21_ppo_navigation_agent/tests
+      - name: Train C21 and evaluate held-out policies
+        if: matrix.contribution == 'C21'
+        run: |
+          python contributions/21_ppo_navigation_agent/experiments/train_ppo_cpu.py --updates 20 --eval-seeds 16 --output results/actual-learning/C21
+      - name: Verify C22 curriculum contracts and actual updates
+        if: matrix.contribution == 'C22'
+        run: python -m pytest -q contributions/22_curriculum_rl/tests
+      - name: Train C22 adaptive and fixed-target policies at matched budgets
+        if: matrix.contribution == 'C22'
+        run: |
+          python contributions/22_curriculum_rl/experiments/compare_actual_ppo.py --step-budget 4096 --training-seeds 41 42 43 --eval-seeds 1000 1001 1002 1003 1004 1005 1006 1007 --output results/actual-learning/C22
+      - name: Verify required training outputs
+        run: |
+          test -s "results/actual-learning/$CONTRIBUTION/training.csv"
+          test -s "results/actual-learning/$CONTRIBUTION/heldout.csv"
+          if [ "$CONTRIBUTION" = C21 ]; then
+            test -s results/actual-learning/C21/manifest.json
+            test -s results/actual-learning/C21/checkpoint.npz
+          else
+            test -s results/actual-learning/C22/summary.json
+            for seed in 41 42 43; do
+              for strategy in adaptive fixed_target; do
+                test -s "results/actual-learning/C22/${strategy}_seed_${seed}.npz"
+              done
+            done
+          fi
+      - name: Upload actual learning evidence
+        id: upload_learning
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: actual-learning-${{ matrix.contribution }}
+          path: results/actual-learning/${{ matrix.contribution }}/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain complete learning bundle if artifact mirror fails
+        if: ${{ always() && steps.upload_learning.outcome == 'failure' }}
+        run: python scripts/archive_ci_evidence.py --label "actual-learning-$CONTRIBUTION" "results/actual-learning/$CONTRIBUTION"

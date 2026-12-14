@@ -1,0 +1,117 @@
+{
+  "method": "Frozen inference only, archived Dataset1 MLP fold holding out robot 3, 95% bound, no new fitting/calibration. Same constant-twist extraction and causal 100ms odometry limit. Both external sessions included, mirror attributes to robot3.",
+  "source_repo": "ChengeYang/Probabilistic-Robotics-Algorithms",
+  "source_commit": "b597045a9dd86bbb93799607691d7cc3f4e7d8b8",
+  "model_blob": "ee57eb4a9e21c9cbeda49383f530b92ec9e98b55",
+  "results": [
+    {
+      "session": "Dataset4 Robot3 (mirror attribution)",
+      "dir": "0.Dataset0",
+      "blobs": [
+        "0a58f51ae0b4dafbfaea747ea3563980993fec86",
+        "a06f50cb27783a9d6ee56de446a23662ff410c54"
+      ],
+      "bytes": [
+        4812695,
+        3275871
+      ],
+      "groundtruth_rows": 87676,
+      "odometry_rows": 95818,
+      "start_timestamp": 1248297556.136,
+      "end_timestamp": 1248298943.412,
+      "results": [
+        {
+          "horizon_s": 1,
+          "n": 1376,
+          "neural_covered": 1316,
+          "neural_coverage": 0.9563953488372093,
+          "fixed_covered": 1344,
+          "fixed_coverage": 0.9767441860465116,
+          "neural_mean_upper_m": 0.02698618884593276,
+          "fixed_mean_upper_m": 0.0674155572616589,
+          "train_robots": [
+            1,
+            2,
+            5
+          ],
+          "cal_robot": 4,
+          "original_test_robot": 3
+        },
+        {
+          "horizon_s": 3,
+          "n": 462,
+          "neural_covered": 449,
+          "neural_coverage": 0.9718614718614719,
+          "fixed_covered": 447,
+          "fixed_coverage": 0.9675324675324676,
+          "neural_mean_upper_m": 0.1186238255062951,
+          "fixed_mean_upper_m": 0.1956069644794121,
+          "train_robots": [
+            1,
+            2,
+            5
+          ],
+          "cal_robot": 4,
+          "original_test_robot": 3
+        }
+      ]
+    },
+    {
+      "session": "Dataset9 Robot3 (mirror attribution)",
+      "dir": "0.Dataset1",
+      "blobs": [
+        "a3fee36036087ce31443ea1b530150176835d379",
+        "cdd1e34d7eb20bd08037fa1464485f6d1417e80d"
+      ],
+      "bytes": [
+        7206122,
+        393408
+      ],
+      "groundtruth_rows": 125925,
+      "odometry_rows": 11524,
+      "start_timestamp": 1288971842.054,
+      "end_timestamp": 1288973229.049,
+      "results": [
+        {
+          "horizon_s": 1,
+          "n": 1138,
+          "neural_covered": 678,
+          "neural_coverage": 0.5957820738137083,
+          "fixed_covered": 1012,
+          "fixed_coverage": 0.8892794376098418,
+          "neural_mean_upper_m": 0.03663206530791658,
+          "fixed_mean_upper_m": 0.0674155572616589,
+          "train_robots": [
+            1,
+            2,
+            5
+          ],
+          "cal_robot": 4,
+          "original_test_robot": 3
+        },
+        {
+          "horizon_s": 3,
+          "n": 371,
+          "neural_covered": 35,
+          "neural_coverage": 0.09433962264150944,
+          "fixed_covered": 247,
+          "fixed_coverage": 0.6657681940700808,
+          "neural_mean_upper_m": 0.06873653618026697,
+          "fixed_mean_upper_m": 0.1956069644794121,
+          "train_robots": [
+            1,
+            2,
+            5
+          ],
+          "cal_robot": 4,
+          "original_test_robot": 3
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No independent comparison to original archive; Dataset9 mirror odometry appears downsampled (100ms gate retained).",
+    "External recordings one robot per session, not a population coverage guarantee.",
+    "Separate JavaScript MLP, not the original PyTorch network. No physical deployment."
+  ]
+}

@@ -1,0 +1,111 @@
+name: Exploratory correlated Gazebo pilot
+on:
+  pull_request:
+    paths:
+      - "ros2_ws/src/dynnav_nav2_benchmark/**"
+      - "ros2_ws/src/dynnav_nav2_benchmark/config/sandbox_correlated_two_event_pilot.yaml"
+      - "ros2_ws/src/dynnav_nav2_cpp/**"
+      - ".github/workflows/correlated-gazebo-pilot.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -e ".[dev]"
+      - name: Lint and test multi-event contracts
+        run: |
+          ruff check ros2_ws/src/dynnav_nav2_benchmark
+          PYTHONPATH=ros2_ws/src/dynnav_nav2_benchmark python -m pytest -q ros2_ws/src/dynnav_nav2_benchmark/test/test_reset_settling.py ros2_ws/src/dynnav_nav2_benchmark/test/test_joint_pilot_config.py ros2_ws/src/dynnav_nav2_benchmark/test/test_multi_hazard_runtime.py
+  gazebo:
+    needs: contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    container: ros:jazzy-ros-base-noble
+    defaults:
+      run:
+        shell: bash
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ROS and Gazebo
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-rosdep python3-pil
+          rosdep init 2>/dev/null || true
+          rosdep update
+          rosdep install --from-paths ros2_ws/src/dynnav_nav2_cpp ros2_ws/src/dynnav_nav2_benchmark --ignore-src --rosdistro jazzy -r -y
+      - name: Build production planner and pilot runner
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --base-paths ros2_ws/src/dynnav_nav2_cpp ros2_ws/src/dynnav_nav2_benchmark --build-base /tmp/joint_gz/build --install-base /tmp/joint_gz/install --packages-select dynnav_nav2_cpp dynnav_nav2_benchmark
+      - name: Run actual paired exploratory pilot
+        run: |
+          set -o pipefail
+          source /opt/ros/jazzy/setup.bash
+          source /tmp/joint_gz/install/setup.bash
+          mkdir -p /tmp/dynnav_joint_pilot
+          export DYNNAV_REAL_GZ="$(command -v gz)"
+          mkdir -p /tmp/joint_gz/bin
+          cat > /tmp/joint_gz/bin/gz <<'EOF'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          if [[ "${1:-}" == "sim" ]]; then
+            sdf="${!#}"
+            if [[ "$sdf" == /tmp/nav2_*.sdf ]]; then
+              for _ in $(seq 1 200); do
+                if [[ -s "$sdf" ]] && grep -q '</sdf>' "$sdf"; then
+                  break
+                fi
+                sleep 0.05
+              done
+              if [[ ! -s "$sdf" ]] || ! grep -q '</sdf>' "$sdf"; then
+                echo "Timed out waiting for Nav2-generated world SDF: $sdf" >&2
+                exit 66
+              fi
+            fi
+          fi
+          exec "$DYNNAV_REAL_GZ" "$@"
+          EOF
+          chmod +x /tmp/joint_gz/bin/gz
+          export PATH="/tmp/joint_gz/bin:$PATH"
+
+          timeout --signal=INT --kill-after=20s 15m ros2 launch dynnav_nav2_benchmark tb3_joint_history_gazebo_pilot.launch.py 2>&1 | tee /tmp/dynnav_joint_pilot/launch.log
+          test -s /tmp/dynnav_joint_pilot/results.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          data=json.loads(Path('/tmp/dynnav_joint_pilot/results.json').read_text())
+          rows=data["trials"]
+          assert len(rows)==3
+          assert {r["planner"] for r in rows}=={"DynNavShortest","DynNavIndependent","DynNavCorrelated"}
+          assert len({r["latent_draw"] for r in rows})==1
+          assert len({tuple(r["latent_events"]) for r in rows})==1
+          print("JOINT_GAZEBO_META "+json.dumps({"rows":len(rows),"valid":sum(r["valid_trial"] for r in rows),"invalid":sum(not r["valid_trial"] for r in rows),"source_commit":"${{ github.sha }}"}))
+          assert all(r["valid_trial"] for r in rows), [(r["planner"],r.get("invalid_reason")) for r in rows]
+          PY
+      - name: Upload complete evidence
+        id: upload_joint_pilot
+        continue-on-error: true
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: correlated-gazebo-pilot
+          path: /tmp/dynnav_joint_pilot
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain complete pilot bundle if artifact mirror fails
+        if: ${{ always() && steps.upload_joint_pilot.outcome == 'failure' }}
+        run: |
+          test -s /tmp/dynnav_joint_pilot/results.json
+          test -s /tmp/dynnav_joint_pilot/launch.log
+          mkdir -p results/ci_joint_pilot
+          cp -a /tmp/dynnav_joint_pilot/. results/ci_joint_pilot/
+          python3 scripts/archive_ci_evidence.py --label correlated-gazebo-pilot results/ci_joint_pilot
