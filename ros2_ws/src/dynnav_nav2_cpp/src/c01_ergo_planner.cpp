@@ -55,8 +55,11 @@ public:
     }
     const auto t0=std::chrono::steady_clock::now();
     const auto r=c01::search(data,w,h,sy*w+sx,gy*w+gx,learned_,cancel);
-    if (r.cancelled || r.path.empty() || (cancel && cancel())) {
-      throw nav2_core::PlannerException("C01 cancelled or no valid observed-free path");
+    if (r.cancelled || (cancel && cancel())) {
+      throw nav2_core::PlannerCancelled("C01 planning cancelled");
+    }
+    if (r.path.empty()) {
+      throw nav2_core::NoValidPathCouldBeFound("C01 no valid observed-free path");
     }
     nav_msgs::msg::Path path;
     path.header.frame_id=frame;path.header.stamp=node->now();
@@ -79,7 +82,14 @@ public:
     // Preserve cell-center transitions; connect exact start and goal within their free cells.
     auto first=start;first.header=path.header;
     auto last=goal;last.header=path.header;
-    path.poses.insert(path.poses.begin(),first);path.poses.push_back(last);
+    const auto distinct=[](const auto& a, const auto& b) {
+      return std::hypot(a.pose.position.x-b.pose.position.x,
+                        a.pose.position.y-b.pose.position.y)>1e-9;
+    };
+    if (distinct(first,path.poses.front())) {path.poses.insert(path.poses.begin(),first);}
+    else {path.poses.front()=first;}
+    if (distinct(last,path.poses.back())) {path.poses.push_back(last);}
+    else {path.poses.back()=last;}
     for (std::size_t i=0;i+1<path.poses.size();++i) {
       const auto& a=path.poses[i].pose.position;const auto& b=path.poses[i+1].pose.position;
       if (std::hypot(b.x-a.x,b.y-a.y)>1e-9) {

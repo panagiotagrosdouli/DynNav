@@ -61,7 +61,7 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument("slam", default_value="True", choices=bool_choices),
         DeclareLaunchArgument("planner", default_value="baseline",
-                              choices=["dynnav", "baseline"]),
+                              choices=["dynnav", "baseline", "c01_ergo", "c01_manhattan", "c01_shadow"]),
         DeclareLaunchArgument("headless", default_value="False", choices=bool_choices),
         DeclareLaunchArgument("use_rviz", default_value="True", choices=bool_choices),
         DeclareLaunchArgument("map", default_value=str(nav2 / "maps" / "tb3_sandbox.yaml")),

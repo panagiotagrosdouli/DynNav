@@ -52,3 +52,38 @@ physical trials following PHYSICAL_ROBOT_PROTOCOL.md. Do not send velocity or
 navigation commands from CI. Record actual failures and preserve original bags.
 Hardware platform/firmware, measured footprint, limits, independent emergency
 stop, map calibration and operator approval remain missing.
+
+
+## Native action and full Nav2 simulation candidate
+
+The native CI adds ten ComputePathToPose requests on a fixed synthetic grid,
+including BFS parity, reverse direction, same cell, occupied and unknown goals.
+It retains actual planner logs and JSON even on failure. The unified simulation
+workflow now includes c01_ergo and c01_manhattan under the default GridBased ID
+and requires a real planner trace in addition to the existing strict navigation
+gate. These are not verified until the exact-head runs complete successfully.
+The short-goal commissioning missions are not a randomized comparative study.
+
+Simulation-only launch mode: `planner:=c01_ergo` or `planner:=c01_manhattan`.
+Use the existing isolated Gazebo workflow; never run it on a hardware ROS network.
+
+## Onsite planning-only shadow mode
+
+Generate a separate parameter candidate from the operator-reviewed full platform
+configuration without changing the existing default planner:
+
+```bash
+python3 contributions/01_learned_astar/experiments/c01_shadow_config.py \
+  /path/to/reviewed_nav2.yaml /path/to/new_shadow_nav2.yaml
+```
+
+The operator must review and load the candidate in the actual ROS stack with
+motors inhibited, verify TF and localization and record the costmap and
+planner_server logs. The explicit planning client is
+experiments/c01_shadow_probe.py; inspect --help. It sends ComputePathToPose only,
+never FollowPath, NavigateToPose or velocity commands. The start and goal are
+operator-verified coordinates, not arbitrary examples. Preserve the two paths,
+action status and wall latency; inspect actual C01 log identity and map snapshots.
+The live costmap may change between calls; the client deliberately does not
+claim matched-map parity or physical execution. Do not run while another
+navigation action is active. No hardware run is authorized by this code.
