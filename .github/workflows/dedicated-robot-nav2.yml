@@ -35,7 +35,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        id: ${{ fromJSON(inputs.robot_ids || '["C01","C03","C04","C07"]') }}
+        id: ${{ fromJSON(inputs.robot_ids || '["C05"]') }}
     env:
       ROS_DOMAIN_ID: '76'
       ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
@@ -85,6 +85,9 @@ jobs:
             C03|C04|C07)
               python3 scripts/dedicated_robot/record_mission.py --out "$out" --path-topic /dynnav/research_path -- \
                 python3 scripts/live_nav2/mission.py --id "${{ matrix.id }}" --platform "dedicated ${{ matrix.id }} SDF" --base-frame base_footprint --clearance "$clearance" --out "$out/mission"
+              ;;
+            C05)
+              python3 scripts/dedicated_robot/c05_live_diagnostics.py --out "$out/c05"
               ;;
             *)
               echo "Base-stack readiness only; contribution-specific research mission not integrated."
