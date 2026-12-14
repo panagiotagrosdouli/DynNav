@@ -38,7 +38,7 @@ jobs:
           source install/setup.bash
           export PYTHONPATH="$PWD/install/dynnav_c07_next_best_view/lib/dynnav_c07_next_best_view:$PYTHONPATH"
           mkdir -p results/c07_ros2_recorded
-          git rev-parse HEAD > results/c07_ros2_recorded/git_sha.txt
+          git -c safe.directory="$PWD" rev-parse HEAD > results/c07_ros2_recorded/git_sha.txt
           python3 contributions/07_next_best_view/experiments/ros2_recorded_frontier.py --download --data-dir /tmp/c07_recordings --out results/c07_ros2_recorded/offline.json
           ros2 launch dynnav_c07_next_best_view next_best_view.launch.py base_x:=0.0 base_y:=0.0 > results/c07_ros2_recorded/node.log 2>&1 &
           pid=$!

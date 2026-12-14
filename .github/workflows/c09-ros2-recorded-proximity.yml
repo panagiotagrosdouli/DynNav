@@ -38,7 +38,7 @@ jobs:
           source install/setup.bash
           export PYTHONPATH="$PWD/install/dynnav_c09_multi_robot/lib/dynnav_c09_multi_robot:$PYTHONPATH"
           mkdir -p results/c09_ros2_recorded
-          git rev-parse HEAD > results/c09_ros2_recorded/git_sha.txt
+          git -c safe.directory="$PWD" rev-parse HEAD > results/c09_ros2_recorded/git_sha.txt
           python3 contributions/09_multi_robot/experiments/ros2_recorded_proximity.py --download --data-dir /tmp/c09_recordings --out results/c09_ros2_recorded/offline.json
           ros2 launch dynnav_c09_multi_robot multi_robot.launch.py robot_count:=5 > results/c09_ros2_recorded/node.log 2>&1 &
           pid=$!

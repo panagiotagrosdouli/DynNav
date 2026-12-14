@@ -2,6 +2,8 @@
 
 [Start here — project map](docs/START_HERE.md) · [Five-minute project tour](docs/PROJECT_TOUR.md) · [Contributing](CONTRIBUTING.md)
 
+[Whole DynNav audit — C00–C27, repository inventory and completion gates](docs/audits/FULL_DYNNAV_AUDIT_2026-12-14.md)
+
 [Dataset execution programme C01–C27 — actual sources, replay jobs, results and open gates](docs/DATASET_EXECUTION_PROGRAM.md)
 
 **Panagiota Grosdouli** · [Ελληνικά](README_GR.md) · [IEEE manuscript](paper/dynnav_r/main.tex) · [Repository guide](docs/REPOSITORY_GUIDE.md)

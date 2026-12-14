@@ -50,7 +50,7 @@ jobs:
           source /opt/ros/jazzy/setup.bash
           source install/setup.bash
           mkdir -p results/c06_ros2_realdata
-          git rev-parse HEAD > results/c06_ros2_realdata/git_sha.txt
+          git -c safe.directory="$PWD" rev-parse HEAD > results/c06_ros2_realdata/git_sha.txt
           python3 - <<'PY'
           from urllib.request import urlopen
           from pathlib import Path

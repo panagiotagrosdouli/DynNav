@@ -1,5 +1,7 @@
 # DynNav — Έρευνα αυτόνομης ρομποτικής και ανακτησιμότητας
 
+[Συνολικός τεχνικός και επιστημονικός έλεγχος DynNav C00–C27](docs/audits/FULL_DYNNAV_AUDIT_2026-12-14.md) · [Μηχανολογικό CAD](robots/mechanical/README.md) · [Dedicated ROS 2 stack](scripts/dedicated_robot/README.md)
+
 [Πρόγραμμα datasets C01–C27 — πραγματικές πηγές, εκτελέσεις, αποτελέσματα και εκκρεμότητες](docs/DATASET_EXECUTION_PROGRAM.md)
 
 **Panagiota Grosdouli** · [English](README.md) · [Επιστημονικό άρθρο IEEE](paper/dynnav_r/main.tex) · [Οδηγός αποθετηρίου](docs/REPOSITORY_GUIDE.md)
