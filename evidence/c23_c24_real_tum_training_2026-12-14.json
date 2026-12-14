@@ -1,0 +1,101 @@
+{
+  "run": 49297297347,
+  "job": 151679990202,
+  "source_revision": "cb7e65ebaa2eda435f7b722f23f73f30f0b03175",
+  "artifacts": [
+    {
+      "id": 16756695900,
+      "name": "real-tum-C23-C24-mapping-models",
+      "digest": "sha256:19fb526b2710cb965597e981756139a3dc0f959ca2c833b37d11566a736edd49",
+      "size": 89156,
+      "expired": false
+    }
+  ],
+  "scope": "Verified report summary from successful job log; full reports and trained artifacts linked",
+  "report": {
+    "source": "TUM RGB-D freiburg1_xyz (real Kinect recording)",
+    "archive_sha256": "a0236d97b8c30cd93b653656d2b6c293ff7c982a4130ef2a1a8beecdb124ef98",
+    "archive_bytes": 448204271,
+    "calibration": {
+      "fx": 525,
+      "fy": 525,
+      "cx": 319.5,
+      "cy": 239.5,
+      "depth_factor": 5000,
+      "association_tolerance_s": 0.02,
+      "calibration": "TUM default registered RGB-D pinhole, no undistortion"
+    },
+    "train_frames": 32,
+    "test_frames": 12,
+    "heldout_policy": "chronological final block, one selected frame gap, one scene only",
+    "C23": {
+      "scope": "original incremental Gaussian geometry mapper; not differentiable 3DGS renderer or learned Gaussian model",
+      "train_points": 1920,
+      "test_points": 10564,
+      "native_gaussians": {
+        "points": 1163,
+        "heldout_nearest_rmse_m": 0.06144195030655913,
+        "heldout_median_m": 0.024423164938759866,
+        "fraction_within_5cm": 0.8471223021582733
+      },
+      "raw_training_point_cloud": {
+        "points": 1920,
+        "heldout_nearest_rmse_m": 0.06042162925909512,
+        "heldout_median_m": 0.020603041430000107,
+        "fraction_within_5cm": 0.853369935630443
+      }
+    },
+    "C24": {
+      "scope": "actual small depth-supervised volumetric radiance field trained on recorded RGB-D; no full NeRF SLAM or uncertainty calibration claim",
+      "train_rays": 28722,
+      "heldout_rays": 10564,
+      "seeds": [
+        {
+          "seed": 2026,
+          "training_loss": [
+            0.18982632458209991,
+            0.13434456288814545,
+            0.06378886103630066,
+            0.07247763872146606,
+            0.057151779532432556,
+            0.047801703214645386,
+            0.06467674672603607,
+            0.04139244183897972,
+            0.03966449201107025,
+            0.04724679887294769,
+            0.04002855718135834
+          ],
+          "test_rays": 4096,
+          "rgb_mse": 0.03652692213654518,
+          "psnr_db": 14.373869211477864,
+          "constant_color_mse": 0.10782278329133987,
+          "depth_rmse_m": 0.22086304426193237,
+          "dropout_error_correlation": 0.23435662217944153
+        },
+        {
+          "seed": 2027,
+          "training_loss": [
+            0.16747209429740906,
+            0.10390317440032959,
+            0.06002720445394516,
+            0.056383371353149414,
+            0.06513849645853043,
+            0.0591830238699913,
+            0.06080077588558197,
+            0.03919224441051483,
+            0.037627529352903366,
+            0.04568714275956154,
+            0.036063313484191895
+          ],
+          "test_rays": 4096,
+          "rgb_mse": 0.03918013721704483,
+          "psnr_db": 14.069340473484024,
+          "constant_color_mse": 0.10782278329133987,
+          "depth_rmse_m": 0.2421610802412033,
+          "dropout_error_correlation": 0.24520073955003527
+        }
+      ]
+    },
+    "physical_robot_trials": 0
+  }
+}

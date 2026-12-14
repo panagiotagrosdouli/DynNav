@@ -9,3 +9,10 @@ C20 also has executed, separate UCI Robot Execution Failures evidence: 463 physi
 C23/C24: TUM RGB-D freiburg1_xyz source archive; original Gaussian geometry integration with independent held-out frame geometry comparison, and actual small depth-supervised volumetric field training with held-out RGB/depth measurements. Not full production Gaussian splatting or physical robot deployment. [Workflow](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/c23-c24-real-rgbd.yml).
 
 C08/C25: published NAVBOT25 physical TurtleBot3 flow labels, offline defensive anomaly detection only, verified publisher checksum on acquisition. The merged CSV does not certify independent capture boundaries. No packet replay, generated traffic or mitigation claim. [Workflow](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/c25-real-navbot.yml).
+
+## Observed results (successful runs)
+
+- [Dingo C20–C22](../evidence/c20_c22_real_dingo_training_2026-12-14.json): 2,305 aligned steps; 1,490/338/453 train/validation/test histories; eight held-out unlabeled discrepancies in 461 test steps. Three seeds and two schedules, 480 actual gradient updates each. Mean uniform/curriculum linear RMSE 0.01924/0.01990 m/s; command persistence 0.00344 m/s. Curriculum did not beat uniform; both learned models lost to persistence. Not PPO.
+- [TUM C23–C24](../evidence/c23_c24_real_tum_training_2026-12-14.json): downloaded 448204271 bytes, SHA-256 a0236d97b8c30cd93b653656d2b6c293ff7c982a4130ef2a1a8beecdb124ef98; 32 train and 12 held-out frames. C23 native Gaussian map 1163 centers vs 1920 sampled points, nearest-neighbor RMSE 0.06144 vs 0.06042 m. C24 actual 2-seed volumetric field training, held-out PSNR 14.37 / 14.07 dB, depth RMSE 0.221 / 0.242 m; weak descriptive dropout/error correlation, no calibration guarantee.
+
+These are one-recording/one-scene diagnostics, with negative results retained. Full checkpoints and raw-derived reports are in the linked Actions artifacts; third-party raw datasets are not committed.
