@@ -52,3 +52,22 @@ remain pending until independently inspected.
 ## First observed C27 execution
 
 [Run 49392785737](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49392785737), [artifact 16808382974](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49392785737/artifacts/16808382974), ZIP SHA-256 independently verified `8ab9ae3981f116944c538b83359b54a3a07c4b607da0df446733ccb3dbdd3d10`. 87,676 and 125,925 original pose rows; 30 fit windows (one positive) and 25 test windows (four positive). Test Brier scores prevalence 0.150444, distance 0.155819, motion history 0.123523; ROC AUC 0.50, 0.714286 and 0.869048 respectively. Very sparse positive labels and same robot/site preclude a generalization or causal claim. C11 failed acquisition, not inference. New C11 acquisition remains pending.
+
+
+## Verified C11 image inference and sequential programme
+
+[Run 49394235769](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49394235769) at
+`3ba205a1e607d6002cc523c3609ddaf05f579bc6` passed all three jobs. C11
+[artifact 16810495880](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49394235769/artifacts/16810495880)
+independently downloaded SHA-256
+`dc4cf47f3ecd677602bcc17c5c11f41ef83163edec942c86518599c80a973838`.
+72 checksum-verified COCO photos: top-1 45/72 (62.5%), top-3 63/72
+(87.5%), balanced random top-1 1/6. Per-class top-1 chair 3/12,
+couch 8/12, bed 10/12, dining table 12/12, toilet 11/12, tv 1/12.
+Pretraining overlap unknown; this is frozen CLIP recognition, not C11
+waypoint planner, metric grounding, or robot navigation.
+
+Sequential programme: [C00 recorded history study](../experiments/c00_recorded_history/README.md)
+executed and inspected; next [C01 external real-map protocol](../contributions/01_learned_astar/docs/EXTERNAL_REAL_MAP_PROTOCOL.md).
+Each contribution gets its own scoped protocol, execution and report review.
+Do not promote other tracks on the basis of these two completed pilots.

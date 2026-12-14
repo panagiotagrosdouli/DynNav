@@ -42,3 +42,26 @@ registered source; raw source recordings not redistributed.
 fixtures, downloads verified originals, then executes the frozen protocol.
 Results pending, including potential lack of observational support.
 Next C01 after reviewing this experiment and preserving its outcome.
+
+
+## Verified execution — 2026-12-14
+
+[Run 49394147471](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49394147471), source
+`7e30ceaf8b7aecc9e9e6c86515c956c53827ecab`, independently downloaded
+[artifact 16809652561](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49394147471/artifacts/16809652561)
+SHA-256 `c286d1be124577bf84005ccc871b50dd1d0f6de37d87a1a9d9b529775dde7efe`.
+8,940 original scans; 479 and 1,304 mapped scans after prespecified selection,
+38,918 and 106,528 processed beams. Fit: 3,822 cell-window rows, 126 positives.
+Test: 8,055 rows, 250 positives. These are correlated cell-window observations.
+
+| Method | Brier | Log loss |
+|---|---:|---:|
+| Global | .0300780804 | .1384025614 |
+| Cell-only | .0292475394 | .1292589390 |
+| History-only | .0285257874 | .1280314879 |
+| Cell+history | .0290168983 | .1259003232 |
+
+Cell+history improves both scores relative to cell-only, but history-only
+has the lowest Brier. No iid confidence interval, causal or physical claim.
+The test session is at the same site, and the original C00 planner was not
+executed in this observational study. Preserve negative comparison.
