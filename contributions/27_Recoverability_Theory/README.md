@@ -11,7 +11,7 @@
 <!-- dynnav-research-video:start -->
 ### Dedicated ROS 2 / Gazebo recording
 
-Theory track: no dedicated robot or independently verified C27 video. A separate reference experiment is required; see [C04](../04_irreversibility_returnability/README.md) for related but distinct evidence.
+Theory track: no 27th robot. The [C27 live-map reference](reference/research.py) uses the C04 hardware model solely as a reference platform, with a different read-only protocol and its own [ROS 2/Gazebo video workflow](../../.github/workflows/c27-live-reference.yml). It evaluates hypothetical independent future closures on an original live SLAM grid against a separate connected-component oracle. The displayed path is visualization only; unknown cells are forbidden. Original MP4/GIF and runtime evidence are pending. This does not prove physical return feasibility or general recoverability theory.
 <!-- dynnav-research-video:end -->
 
 

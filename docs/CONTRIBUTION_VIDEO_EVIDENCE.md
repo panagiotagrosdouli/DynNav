@@ -1,6 +1,6 @@
 # Original contribution simulation video evidence
 
-The dedicated ROS 2 Jazzy / Gazebo Harmonic / Nav2 matrix selects C01–C26. Video mode records original X11 frames during the scoped mission or diagnostic. C24–C26 have scoped mission candidates, pending runtime verification; C27 is theory, not a 27th robot. A video does not prove algorithmic success.
+The dedicated ROS 2 Jazzy / Gazebo Harmonic / Nav2 matrix selects C01–C26. Video mode records original X11 frames during the scoped mission or diagnostic. C24–C26 have scoped mission candidates, pending runtime verification; C27 is theory, not a 27th robot; its separate [reference workflow](../.github/workflows/c27-live-reference.yml) captures a live-map, read-only experiment on the C04 platform. Scope `theory_reference` and the C27 identity must agree; the publisher places its GIF and manifest in `reference/`, never under a fabricated robot model. A video does not prove algorithmic success.
 
 Use the dedicated-robot-nav2 workflow with record_video=true. Every job retains its original MP4, GIF excerpt, logs, reports and video_evidence.json when capture succeeds. Failed missions remain failed. Startup failures before recording have no video evidence.
 
