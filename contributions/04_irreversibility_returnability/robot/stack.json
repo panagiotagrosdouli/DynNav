@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "C04",
+  "robot": "Odysseus",
+  "model": "c04",
+  "simulation_only": true,
+  "source_sdf": "model.sdf",
+  "scenario": "scenario.json",
+  "rviz": "robot.rviz",
+  "native_ros_launch": "simulation.launch.py",
+  "original_sensors": [
+    "imu",
+    "lidar"
+  ],
+  "simulation_added_lidar": false,
+  "nav2": {
+    "planner": "baseline",
+    "base_frame": "base_footprint",
+    "track_unknown_space": true,
+    "goal_xy_tolerance_m": 0.1,
+    "goal_yaw_tolerance_rad": 0.25,
+    "progress_radius_m": 0.1,
+    "progress_timeout_s": 20,
+    "max_velocity": [
+      0.2,
+      0,
+      0.6
+    ],
+    "min_velocity": [
+      -0.15,
+      0,
+      -0.6
+    ]
+  },
+  "slam": {
+    "base_frame": "base_footprint",
+    "odom_frame": "odom",
+    "map_frame": "map",
+    "scan_topic": "/scan",
+    "use_sim_time": true,
+    "min_laser_range": 0.08,
+    "max_laser_range": 8
+  },
+  "mission": {
+    "name": "Preserve a route back to base",
+    "mode": "native_navigation",
+    "claim_gate": "Compare activated closure and safe-return outcomes.",
+    "physical_robot_trials": 0
+  }
+}

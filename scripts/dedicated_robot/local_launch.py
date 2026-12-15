@@ -1,0 +1,21 @@
+"""Individual ROS 2 launch with bundle provenance validation."""
+from pathlib import Path
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration
+from stack_config import verify_bundle
+
+HERE=Path(__file__).resolve().parent
+
+
+def make_launch(robot_id, robot_dir):
+    def setup(context):
+        b=verify_bundle(robot_id,robot_dir,LaunchConfiguration("bundle").perform(context))
+        return [IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(str(HERE/"dedicated.launch.py")),
+            launch_arguments={"bundle":str(b),"rviz":LaunchConfiguration("rviz"),
+                              "rviz_config":str(robot_dir/"robot.rviz")}.items())]
+    return LaunchDescription([
+        DeclareLaunchArgument("bundle",default_value=str(robot_dir/"generated/research")),
+        DeclareLaunchArgument("rviz",default_value="True"),OpaqueFunction(function=setup)])

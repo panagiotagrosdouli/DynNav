@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "C26",
+  "robot": "Harmonia",
+  "scenario": "swarm",
+  "world_name": "c26_swarm_scene",
+  "mission": "Estimate shared state by consensus",
+  "scope": "static simulation scene only; no dynamic hazards, semantic inference, radio model, learning or multi-agent behavior implied",
+  "fixtures": [
+    {
+      "name": "c26_swarm_marker_a",
+      "center_xy_m": [
+        -1.8,
+        -1.8
+      ],
+      "size_xyz_m": [
+        0.3,
+        0.3,
+        0.9
+      ],
+      "rgba": [
+        0.18,
+        0.4,
+        0.82,
+        1
+      ]
+    },
+    {
+      "name": "c26_swarm_marker_b",
+      "center_xy_m": [
+        1.8,
+        -1.8
+      ],
+      "size_xyz_m": [
+        0.3,
+        0.3,
+        0.9
+      ],
+      "rgba": [
+        0.92,
+        0.48,
+        0.12,
+        1
+      ]
+    },
+    {
+      "name": "c26_swarm_marker_c",
+      "center_xy_m": [
+        0,
+        -2.1
+      ],
+      "size_xyz_m": [
+        0.3,
+        0.3,
+        0.9
+      ],
+      "rgba": [
+        0.14,
+        0.65,
+        0.36,
+        1
+      ]
+    }
+  ]
+}

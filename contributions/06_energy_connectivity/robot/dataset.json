@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "C06",
+  "robot": "Relay",
+  "model": "c06",
+  "dataset": "MiR100 multimodal RSSI + Dingo motion",
+  "official_source": "https://github.com/GiovanniPettorru/multimodal-RSSI-localization-dataset",
+  "source_terms": "Publisher license/access review required before raw acquisition or redistribution.",
+  "evidence_class": "recorded_rssi_no_joint_energy",
+  "retained_report": {
+    "path": "evidence/c06_mir100_rssi_holdout_2026-12-10.json",
+    "git_blob": "b81c9a4c5db555e91c8d34fd664cf58490e105d2",
+    "scope": "Historical report, not necessarily exact run archive."
+  },
+  "observed_run": {
+    "id": 49477155195,
+    "url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49477155195",
+    "workflow": ".github/workflows/c06-real-mir100-rssi.yml",
+    "head_sha": "40c4e988401ec4b7a24b8358c8c125fdd62d2526",
+    "status": "completed",
+    "conclusion": "success",
+    "scope": "cross-day recorded RSSI prediction",
+    "archive_reviewed_in_prior_ledger": false
+  },
+  "replay_workflow": ".github/workflows/c06-real-mir100-rssi.yml",
+  "prospective_holdout": "day/area",
+  "primary_metrics": [
+    "measured Wh",
+    "RSSI",
+    "prediction error",
+    "reserve violations"
+  ],
+  "remaining_gate": "Energy and radio are not jointly measured; synchronized current/voltage needed.",
+  "full_real_world_validation": false,
+  "physical_dynnav_trials": 0,
+  "raw_data_committed": false,
+  "new_independent_replay": {
+    "path": "contributions/06_energy_connectivity/robot/recorded_mir100_independent_replay.json",
+    "git_blob": "180e56b269533280815a276d0a82ab20d61eb59c"
+  }
+}

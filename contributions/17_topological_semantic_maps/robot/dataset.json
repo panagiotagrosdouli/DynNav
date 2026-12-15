@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "C17",
+  "robot": "Cartographer",
+  "model": "c17",
+  "dataset": "LILocBench office; Matterport connectivity",
+  "official_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+  "source_terms": "Publisher license/access review required before raw acquisition or redistribution.",
+  "evidence_class": "recorded_geometry_semantic_labels_missing",
+  "retained_report": {
+    "path": "contributions/17_topological_semantic_maps/results/matterport_connectivity.json",
+    "git_blob": "aff44e2353ae468ffab554aff7b6344cd7e6a325",
+    "scope": "Historical report, not necessarily exact run archive."
+  },
+  "observed_run": {
+    "id": 49477154822,
+    "url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49477154822",
+    "workflow": ".github/workflows/c17-exact-connectivity.yml",
+    "head_sha": "40c4e988401ec4b7a24b8358c8c125fdd62d2526",
+    "status": "completed",
+    "conclusion": "success",
+    "scope": "exact static connectivity on real office map",
+    "archive_reviewed_in_prior_ledger": false
+  },
+  "replay_workflow": ".github/workflows/c17-semantic-integrity.yml",
+  "prospective_holdout": "building/view",
+  "primary_metrics": [
+    "reachability",
+    "semantic retrieval",
+    "edge correctness"
+  ],
+  "remaining_gate": "Calibrated RGB-D and independent semantic labels needed; stub labels not visual grounding.",
+  "full_real_world_validation": false,
+  "physical_dynnav_trials": 0,
+  "raw_data_committed": false
+}

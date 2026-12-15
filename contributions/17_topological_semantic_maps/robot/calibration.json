@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "C17",
+  "robot": "Cartographer",
+  "simulation_design": {
+    "scope": "SDF/registry design values, not measured hardware",
+    "chassis_length_m": 0.46,
+    "chassis_width_m": 0.3,
+    "wheel_radius_m": 0.09,
+    "chassis_mass_kg": 3.4,
+    "original_sensors": [
+      "imu",
+      "lidar",
+      "rgb",
+      "depth"
+    ],
+    "model_git_blob": "d7735aae839e5246677e201d178908d438d0ae8c"
+  },
+  "physical_calibration": {
+    "status": "missing_measured_hardware_evidence",
+    "measurements": null,
+    "physical_robot_trials": 0,
+    "required": [
+      "measured geometry/wheel track",
+      "encoder scale and odometry residuals",
+      "IMU bias/noise",
+      "sensor extrinsics and clock alignment",
+      "measured velocity/acceleration/braking bounds",
+      "lidar calibration and uncertainty",
+      "rgb calibration and uncertainty",
+      "depth calibration and uncertainty",
+      "RGB-D registration and independent semantics"
+    ]
+  },
+  "recorded_platform_calibration": "source-specific review required; no automatic transfer to DynNav robot"
+}

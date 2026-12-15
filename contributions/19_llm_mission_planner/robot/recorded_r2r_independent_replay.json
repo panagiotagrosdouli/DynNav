@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "id": "C19",
+  "scope": "Independent execution of the frozen R2R text retrieval protocol using two complete pinned mirror files fetched via GitHub. File length and GitHub-reported blob identity match the reference; raw cryptographic hash was not independently recomputed. Human-authored instructions; not an LLM, visual grounding, actuation or physical navigation experiment.",
+  "sources": [
+    {
+      "group": "r2r",
+      "repository": "zzxslp/XL-VLN",
+      "revision": "c283ff0d0310caa4cd93a3ea31b8cf52ff1b6740",
+      "path": "data/R2R_val_seen_en.json",
+      "git_blob": "a13f832bb944603e3235df92992834e1ddcae355",
+      "bytes": 292756
+    },
+    {
+      "group": "r2r",
+      "repository": "zzxslp/XL-VLN",
+      "revision": "c283ff0d0310caa4cd93a3ea31b8cf52ff1b6740",
+      "path": "data/R2R_val_unseen_en.json",
+      "git_blob": "bd509e93e160481614205910d1c259590ff8fbf4",
+      "bytes": 665674
+    }
+  ],
+  "development_documents": 1017,
+  "excluded_development_routes": 1,
+  "development_buildings": 56,
+  "test_buildings": 11,
+  "random_expected_recall_at_1": 0.0140485312899106,
+  "metrics": {
+    "raw_term_frequency": {
+      "queries": 783,
+      "recall_at_1": 0.09578544061302682,
+      "recall_at_5": 0.2796934865900383,
+      "mrr": 0.19661186732089783
+    },
+    "development_fitted_tfidf": {
+      "queries": 783,
+      "recall_at_1": 0.12643678160919541,
+      "recall_at_5": 0.3563218390804598,
+      "mrr": 0.24728758005137508
+    }
+  },
+  "per_building": [
+    {
+      "scan": "8194nk5LbLH",
+      "method": "raw_term_frequency",
+      "queries": 15,
+      "candidates": 15,
+      "top1": 5,
+      "top5": 11,
+      "reciprocal_rank": 7.709523809523809
+    },
+    {
+      "scan": "8194nk5LbLH",
+      "method": "development_fitted_tfidf",
+      "queries": 15,
+      "candidates": 15,
+      "top1": 8,
+      "top5": 12,
+      "reciprocal_rank": 9.66111111111111
+    },
+    {
+      "scan": "EU6Fwq7SyZv",
+      "method": "raw_term_frequency",
+      "queries": 64,
+      "candidates": 64,
+      "top1": 9,
+      "top5": 22,
+      "reciprocal_rank": 16.215101537591142
+    },
+    {
+      "scan": "EU6Fwq7SyZv",
+      "method": "development_fitted_tfidf",
+      "queries": 64,
+      "candidates": 64,
+      "top1": 15,
+      "top5": 31,
+      "reciprocal_rank": 22.583502964690744
+    },
+    {
+      "scan": "QUCTc6BB5sX",
+      "method": "raw_term_frequency",
+      "queries": 93,
+      "candidates": 93,
+      "top1": 6,
+      "top5": 17,
+      "reciprocal_rank": 13.499884101607073
+    },
+    {
+      "scan": "QUCTc6BB5sX",
+      "method": "development_fitted_tfidf",
+      "queries": 93,
+      "candidates": 93,
+      "top1": 14,
+      "top5": 39,
+      "reciprocal_rank": 26.31233992781684
+    },
+    {
+      "scan": "TbHJrupSAjP",
+      "method": "raw_term_frequency",
+      "queries": 100,
+      "candidates": 100,
+      "top1": 7,
+      "top5": 25,
+      "reciprocal_rank": 16.86463925693919
+    },
+    {
+      "scan": "TbHJrupSAjP",
+      "method": "development_fitted_tfidf",
+      "queries": 100,
+      "candidates": 100,
+      "top1": 10,
+      "top5": 32,
+      "reciprocal_rank": 21.23355673365222
+    },
+    {
+      "scan": "X7HyMhZNoso",
+      "method": "raw_term_frequency",
+      "queries": 98,
+      "candidates": 98,
+      "top1": 11,
+      "top5": 31,
+      "reciprocal_rank": 21.385253448879904
+    },
+    {
+      "scan": "X7HyMhZNoso",
+      "method": "development_fitted_tfidf",
+      "queries": 98,
+      "candidates": 98,
+      "top1": 7,
+      "top5": 33,
+      "reciprocal_rank": 21.59832777211154
+    },
+    {
+      "scan": "2azQ1b91cZZ",
+      "method": "raw_term_frequency",
+      "queries": 100,
+      "candidates": 100,
+      "top1": 12,
+      "top5": 31,
+      "reciprocal_rank": 22.535039183569967
+    },
+    {
+      "scan": "2azQ1b91cZZ",
+      "method": "development_fitted_tfidf",
+      "queries": 100,
+      "candidates": 100,
+      "top1": 17,
+      "top5": 45,
+      "reciprocal_rank": 30.680867569459313
+    },
+    {
+      "scan": "zsNo4HB9uLZ",
+      "method": "raw_term_frequency",
+      "queries": 100,
+      "candidates": 100,
+      "top1": 6,
+      "top5": 21,
+      "reciprocal_rank": 14.318762327995337
+    },
+    {
+      "scan": "zsNo4HB9uLZ",
+      "method": "development_fitted_tfidf",
+      "queries": 100,
+      "candidates": 100,
+      "top1": 9,
+      "top5": 22,
+      "reciprocal_rank": 18.17675926847609
+    },
+    {
+      "scan": "oLBMNvg9in8",
+      "method": "raw_term_frequency",
+      "queries": 100,
+      "candidates": 100,
+      "top1": 12,
+      "top5": 30,
+      "reciprocal_rank": 21.32759631521467
+    },
+    {
+      "scan": "oLBMNvg9in8",
+      "method": "development_fitted_tfidf",
+      "queries": 100,
+      "candidates": 100,
+      "top1": 12,
+      "top5": 36,
+      "reciprocal_rank": 23.829040347698086
+    },
+    {
+      "scan": "Z6MFQCViBuw",
+      "method": "raw_term_frequency",
+      "queries": 60,
+      "candidates": 60,
+      "top1": 2,
+      "top5": 9,
+      "reciprocal_rank": 7.009362095978198
+    },
+    {
+      "scan": "Z6MFQCViBuw",
+      "method": "development_fitted_tfidf",
+      "queries": 60,
+      "candidates": 60,
+      "top1": 1,
+      "top5": 9,
+      "reciprocal_rank": 6.230408361331341
+    },
+    {
+      "scan": "x8F5xyUWy9e",
+      "method": "raw_term_frequency",
+      "queries": 47,
+      "candidates": 47,
+      "top1": 4,
+      "top5": 17,
+      "reciprocal_rank": 10.748596701630376
+    },
+    {
+      "scan": "x8F5xyUWy9e",
+      "method": "development_fitted_tfidf",
+      "queries": 47,
+      "candidates": 47,
+      "top1": 6,
+      "top5": 15,
+      "reciprocal_rank": 11.23692779054608
+    },
+    {
+      "scan": "pLe4wQe7qrG",
+      "method": "raw_term_frequency",
+      "queries": 6,
+      "candidates": 6,
+      "top1": 1,
+      "top5": 5,
+      "reciprocal_rank": 2.3333333333333335
+    },
+    {
+      "scan": "pLe4wQe7qrG",
+      "method": "development_fitted_tfidf",
+      "queries": 6,
+      "candidates": 6,
+      "top1": 0,
+      "top5": 5,
+      "reciprocal_rank": 2.083333333333333
+    }
+  ],
+  "matches_retained_reference": true,
+  "physical_robot_trials": 0
+}

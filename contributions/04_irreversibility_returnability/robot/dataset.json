@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "C04",
+  "robot": "Odysseus",
+  "model": "c04",
+  "dataset": "LILocBench scene changes + IntelX",
+  "official_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+  "source_terms": "Publisher license/access review required before raw acquisition or redistribution.",
+  "evidence_class": "recorded_scene_changes_no_causal_labels",
+  "retained_report": {
+    "path": "evidence/c04_real_recorded_changes_2026-12-10.json",
+    "git_blob": "b3b41fe24e5e078ac21591aff0896c243f7bf368",
+    "scope": "Historical report, not necessarily exact run archive."
+  },
+  "observed_run": {
+    "id": 49477155302,
+    "url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49477155302",
+    "workflow": ".github/workflows/c04-recorded-scene-changes.yml",
+    "head_sha": "40c4e988401ec4b7a24b8358c8c125fdd62d2526",
+    "status": "completed",
+    "conclusion": "success",
+    "scope": "recorded scene topology comparison",
+    "archive_reviewed_in_prior_ledger": false
+  },
+  "replay_workflow": ".github/workflows/c04-recorded-scene-changes.yml",
+  "prospective_holdout": "paired intervention and sequence",
+  "primary_metrics": [
+    "return reachability",
+    "threshold gap",
+    "return success"
+  ],
+  "remaining_gate": "No controlled action-triggered closure labels or actual physical return trials.",
+  "full_real_world_validation": false,
+  "physical_dynnav_trials": 0,
+  "raw_data_committed": false
+}

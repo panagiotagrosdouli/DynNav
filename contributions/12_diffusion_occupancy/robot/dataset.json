@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "C12",
+  "robot": "Nimbus",
+  "model": "c12",
+  "dataset": "LILocBench map + NavWareSet / recorded scans",
+  "official_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+  "source_terms": "Publisher license/access review required before raw acquisition or redistribution.",
+  "evidence_class": "recorded_geometry_and_scans",
+  "retained_report": {
+    "path": "evidence/c12_navwareset_conditional_diffusion_2026-12-10.json",
+    "git_blob": "ad68b0982c0bbc53c77d7ffa056ea2c488a35787",
+    "scope": "Historical report, not necessarily exact run archive."
+  },
+  "observed_run": {
+    "id": 49477155054,
+    "url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49477155054",
+    "workflow": ".github/workflows/c12-real-map-denoiser.yml",
+    "head_sha": "40c4e988401ec4b7a24b8358c8c125fdd62d2526",
+    "status": "completed",
+    "conclusion": "success",
+    "scope": "diffusion denoising with real-map geometry and synthetic corruption",
+    "archive_reviewed_in_prior_ledger": false
+  },
+  "replay_workflow": ".github/workflows/c12-real-map-denoiser.yml",
+  "prospective_holdout": "temporal sequence/site",
+  "primary_metrics": [
+    "Brier score",
+    "NLL",
+    "temporal IoU"
+  ],
+  "remaining_gate": "Temporal dynamic occupancy targets and independent sessions missing; geometry-only training is limited.",
+  "full_real_world_validation": false,
+  "physical_dynnav_trials": 0,
+  "raw_data_committed": false
+}

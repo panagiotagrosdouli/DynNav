@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "C11",
+  "robot": "Iris",
+  "model": "c11",
+  "dataset": "R2R annotations; licensed RGB required",
+  "official_source": "https://bringmeaspoon.org/",
+  "source_terms": "Publisher license/access review required before raw acquisition or redistribution.",
+  "evidence_class": "recorded_text_visual_evaluation_pending",
+  "retained_report": {
+    "path": "evidence/c11_r2r_annotation_context_2026-12-10.json",
+    "git_blob": "3a215ecc14f7f4b9d1cbc21756c360e186ef48ed",
+    "scope": "Historical report, not necessarily exact run archive."
+  },
+  "observed_run": {
+    "id": 49477155172,
+    "url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49477155172",
+    "workflow": ".github/workflows/real-data-coverage.yml",
+    "head_sha": "40c4e988401ec4b7a24b8358c8c125fdd62d2526",
+    "status": "completed",
+    "conclusion": "success",
+    "scope": "frozen CLIP real photos, recognition only",
+    "archive_reviewed_in_prior_ledger": false
+  },
+  "replay_workflow": ".github/workflows/c11-recorded-r2r.yml",
+  "prospective_holdout": "building and paired image-instruction",
+  "primary_metrics": [
+    "grounding accuracy",
+    "invalid goal rejection"
+  ],
+  "remaining_gate": "R2R text is not VLM input; licensed paired images and visual goal truth required.",
+  "full_real_world_validation": false,
+  "physical_dynnav_trials": 0,
+  "raw_data_committed": false
+}

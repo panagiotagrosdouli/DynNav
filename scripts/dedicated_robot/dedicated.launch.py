@@ -17,6 +17,7 @@ def setup(context):
         raise RuntimeError("isolated simulation only")
     b=Path(LaunchConfiguration("bundle").perform(context)).resolve()
     nav2=Path(get_package_share_directory("nav2_bringup"))
+    rviz_config=LaunchConfiguration("rviz_config").perform(context)
     return [
         ExecuteProcess(cmd=["gz","sim","-r","-s",str(b/"world.sdf")],output="screen"),
         Node(package="ros_gz_bridge",executable="parameter_bridge",parameters=[{"config_file":str(b/"bridge.yaml")}],output="screen"),
@@ -26,11 +27,12 @@ def setup(context):
         IncludeLaunchDescription(PythonLaunchDescriptionSource(str(nav2/"launch/bringup_launch.py")),
             launch_arguments={"slam":"True","use_sim_time":"True","autostart":"False",
                               "use_composition":"False","params_file":str(b/"nav2.yaml"),"map":""}.items()),
-        Node(package="rviz2",executable="rviz2",arguments=["-d",str(Path(__file__).with_name("robot.rviz"))],
+        Node(package="rviz2",executable="rviz2",arguments=["-d",rviz_config],
              parameters=[{"use_sim_time":True}],condition=IfCondition(LaunchConfiguration("rviz")),output="screen"),
     ]
 
 
 def generate_launch_description():
     return LaunchDescription([DeclareLaunchArgument("bundle"),DeclareLaunchArgument("rviz",default_value="False"),
+                              DeclareLaunchArgument("rviz_config",default_value=str(Path(__file__).with_name("robot.rviz"))),
                               OpaqueFunction(function=setup)])

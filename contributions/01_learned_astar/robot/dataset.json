@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "C01",
+  "robot": "Atlas",
+  "model": "c01",
+  "dataset": "LILocBench + IntelX",
+  "official_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+  "source_terms": "Publisher license/access review required before raw acquisition or redistribution.",
+  "evidence_class": "recorded_maps_and_bags",
+  "retained_report": {
+    "path": "experiments/recorded_pilots/transfer.json",
+    "git_blob": "85468cc56e171351656281bc9d054b9bd7090220",
+    "scope": "Historical report, not necessarily exact run archive."
+  },
+  "observed_run": {
+    "id": 49397310407,
+    "url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49397310407",
+    "workflow": ".github/workflows/c01-external-real-map.yml",
+    "head_sha": "2dd5015d2f5512b4e5dfd32c4c2c8a2c505ebafd",
+    "status": "completed",
+    "conclusion": "success",
+    "scope": "frozen production C++ A* on third published derived map",
+    "archive_reviewed_in_prior_ledger": true,
+    "archive_id": 16809774370,
+    "archive_sha256": "5319d90df5f18cbc76098904d9768db2194b99bcb95e7755a0660c0d4aa8f4b6"
+  },
+  "replay_workflow": ".github/workflows/c01-real-rosbag.yml",
+  "prospective_holdout": "site",
+  "primary_metrics": [
+    "path optimality",
+    "expansions",
+    "latency"
+  ],
+  "remaining_gate": "C01 cross-site training rerun in new dataset-program workflow; two known sites, no external-site confirmation.",
+  "full_real_world_validation": false,
+  "physical_dynnav_trials": 0,
+  "raw_data_committed": false
+}

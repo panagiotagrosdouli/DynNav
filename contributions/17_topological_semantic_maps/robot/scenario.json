@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "C17",
+  "robot": "Cartographer",
+  "scenario": "mapping",
+  "world_name": "c17_mapping_rooms",
+  "mission": "Build a semantic topological map",
+  "scope": "static simulation scene only; no dynamic hazards, semantic inference, radio model, learning or multi-agent behavior implied",
+  "fixtures": [
+    {
+      "name": "c17_room_wall_a",
+      "center_xy_m": [
+        -1.8,
+        -1.45
+      ],
+      "size_xyz_m": [
+        0.15,
+        1.8,
+        1.2
+      ],
+      "rgba": [
+        0.18,
+        0.4,
+        0.82,
+        1
+      ]
+    },
+    {
+      "name": "c17_room_wall_b",
+      "center_xy_m": [
+        0.5,
+        -1.9
+      ],
+      "size_xyz_m": [
+        1.5,
+        0.15,
+        1.2
+      ],
+      "rgba": [
+        0.92,
+        0.48,
+        0.12,
+        1
+      ]
+    },
+    {
+      "name": "c17_room_wall_c",
+      "center_xy_m": [
+        2.2,
+        -1.3
+      ],
+      "size_xyz_m": [
+        0.15,
+        1.1,
+        1.2
+      ],
+      "rgba": [
+        0.14,
+        0.65,
+        0.36,
+        1
+      ]
+    }
+  ]
+}

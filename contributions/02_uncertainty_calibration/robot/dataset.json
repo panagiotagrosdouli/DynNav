@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "C02",
+  "robot": "Sigma",
+  "model": "c02",
+  "dataset": "MR.CLAM + LILocBench/Dingo",
+  "official_source": "https://asrl.utias.utoronto.ca/datasets/mrclam/",
+  "source_terms": "Publisher license/access review required before raw acquisition or redistribution.",
+  "evidence_class": "recorded_pose_partial_calibration",
+  "retained_report": {
+    "path": "evidence/c02_real_dingo_intervals_2026-12-10.json",
+    "git_blob": "840771f4c8d0480b4295ee18bf7fb4ddc88dfd90",
+    "scope": "Historical report, not necessarily exact run archive."
+  },
+  "observed_run": {
+    "id": 49477155148,
+    "url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49477155148",
+    "workflow": ".github/workflows/c02-cross-session-calibration.yml",
+    "head_sha": "40c4e988401ec4b7a24b8358c8c125fdd62d2526",
+    "status": "completed",
+    "conclusion": "success",
+    "scope": "relative displacement interval session holdout",
+    "archive_reviewed_in_prior_ledger": true,
+    "archive_id": 16849233516,
+    "archive_sha256": "d6e5c6399ff77562b54c092673eac89cf37ce290a334ffab7596ba06674dcf85"
+  },
+  "replay_workflow": ".github/workflows/c02-pytorch-real-replay.yml",
+  "prospective_holdout": "robot/session/calibration split",
+  "primary_metrics": [
+    "coverage",
+    "interval width",
+    "error",
+    "abstention"
+  ],
+  "remaining_gate": "Clock/extrinsic alignment and independent covariance labels; simulator calibration worsened.",
+  "full_real_world_validation": false,
+  "physical_dynnav_trials": 0,
+  "raw_data_committed": false
+}

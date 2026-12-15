@@ -7,6 +7,12 @@ on:
       - 'ros2_ws/src/dynnav_bringup/scripts/start_staged_simulation.py'
       - 'ros2_ws/src/dynnav_bringup/scripts/probe_navigation.py'
       - 'contributions/*/robot/model.sdf'
+      - 'contributions/*/robot/scenario.json'
+      - 'contributions/*/robot/stack.json'
+      - 'contributions/*/robot/simulation.launch.py'
+      - 'contributions/*/robot/robot.rviz'
+      - 'contributions/*/robot/prepare.py'
+      - 'contributions/*/robot/research.py'
       - 'configs/contributions/robot_fleet.json'
       - '.github/workflows/dedicated-robot-nav2.yml'
   workflow_dispatch:
@@ -15,6 +21,10 @@ on:
         description: JSON array of contribution IDs (one isolated job each)
         required: true
         default: '["C01","C02","C03","C04","C05","C06","C07","C08","C09","C10","C11","C12","C13","C14","C15","C16","C17","C18","C19","C20","C21","C22","C23","C24","C25","C26"]'
+      research_scene:
+        description: Use individual static scenes (readiness only; no research mission)
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -24,7 +34,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - run: python3 -m pip install PyYAML numpy
+      - run: python3 -m pip install PyYAML numpy scipy Pillow 'pydantic>=2.7,<3'
       - run: python3 -m unittest discover -s scripts/dedicated_robot -p 'test_*.py'
   simulation:
     needs: contracts
@@ -35,7 +45,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        id: ${{ fromJSON(inputs.robot_ids || '["C08","C09","C10"]') }}
+        id: ${{ fromJSON(inputs.robot_ids || '["C11","C12","C13","C14","C19"]') }}
     env:
       ROS_DOMAIN_ID: '76'
       ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
@@ -53,7 +63,7 @@ jobs:
       - name: Install ROS 2 Jazzy and build native planner
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-rosdep python3-yaml python3-numpy python3-scipy ros-jazzy-rmw-cyclonedds-cpp ros-jazzy-ros-gz ros-jazzy-nav2-bringup ros-jazzy-slam-toolbox ros-jazzy-robot-state-publisher ros-jazzy-rviz2 ros-jazzy-rosbag2-storage-mcap
+          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-rosdep python3-yaml python3-numpy python3-scipy python3-pil python3-venv ros-jazzy-rmw-cyclonedds-cpp ros-jazzy-ros-gz ros-jazzy-nav2-bringup ros-jazzy-slam-toolbox ros-jazzy-robot-state-publisher ros-jazzy-rviz2 ros-jazzy-rosbag2-storage-mcap
           rosdep init 2>/dev/null || true
           rosdep update
           rosdep install --from-paths ros2_ws/src/dynnav_nav2_cpp --ignore-src --rosdistro jazzy -r -y
@@ -67,8 +77,11 @@ jobs:
           out="$PWD/results/dedicated/${{ matrix.id }}"
           mkdir -p "$out"
           git -c safe.directory="$PWD" rev-parse HEAD > "$out/source_revision.txt"
-          python3 scripts/dedicated_robot/build.py --id "${{ matrix.id }}" --out "$out/bundle" --nav2-params "$(ros2 pkg prefix nav2_bringup)/share/nav2_bringup/params/nav2_params.yaml" --slam-params "$(ros2 pkg prefix slam_toolbox)/share/slam_toolbox/config/mapper_params_online_sync.yaml"
-          timeout --signal=INT --kill-after=20s 15m ros2 launch "$PWD/scripts/dedicated_robot/dedicated.launch.py" bundle:="$out/bundle" > "$out/launch.log" 2>&1 &
+          scene_flags=()
+          if [[ "${{ inputs.research_scene }}" == "true" ]]; then scene_flags+=(--scenario); fi
+          python3 scripts/dedicated_robot/build.py --id "${{ matrix.id }}" --out "$out/bundle" --nav2-params "$(ros2 pkg prefix nav2_bringup)/share/nav2_bringup/params/nav2_params.yaml" --slam-params "$(ros2 pkg prefix slam_toolbox)/share/slam_toolbox/config/mapper_params_online_sync.yaml" "${scene_flags[@]}"
+          local_launch=$(python3 -c 'import json,sys; from pathlib import Path; r=json.load(open("configs/contributions/robot_fleet.json"))["robots"]; print(Path(next(x["directory"] for x in r if x["id"]==sys.argv[1]))/"robot/simulation.launch.py")' "${{ matrix.id }}")
+          timeout --signal=INT --kill-after=20s 15m ros2 launch "$PWD/$local_launch" bundle:="$out/bundle" rviz:=False > "$out/launch.log" 2>&1 &
           pid=$!
           trap 'kill -TERM "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
           python3 ros2_ws/src/dynnav_bringup/scripts/start_staged_simulation.py --simulation-only --out "$out/startup.json"
@@ -76,6 +89,10 @@ jobs:
           kill -0 "$pid"
           python3 scripts/dedicated_robot/scan_audit.py --expected-samples 1080 --out "$out/scan_audit.json"
           clearance=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["bounding_radius_m"])' "$out/bundle/manifest.json")
+          if [[ "${{ inputs.research_scene }}" == "true" ]]; then
+            echo "Individual scene readiness only; no contribution mission attempted."
+            exit 0
+          fi
           case "${{ matrix.id }}" in
             C01)
               python3 scripts/dedicated_robot/record_mission.py --out "$out" --path-topic /plan -- \
@@ -97,6 +114,17 @@ jobs:
               ;;
             C09)
               python3 scripts/dedicated_robot/c09_live_pair.py --out "$out/c09" --clearance "$clearance"
+              ;;
+            C11)
+              python3 -m venv --system-site-packages /tmp/dynnav-c11-venv
+              /tmp/dynnav-c11-venv/bin/python -m pip install 'pydantic>=2.7,<3'
+              /tmp/dynnav-c11-venv/bin/python "$(dirname "$local_launch")/research.py" --out "$out/research" --clearance "$clearance"
+              ;;
+            C12|C13|C14|C19)
+              python3 "$(dirname "$local_launch")/research.py" --out "$out/research" --clearance "$clearance"
+              ;;
+            C15|C17|C18)
+              python3 scripts/dedicated_robot/c15_c17_c18_live.py --id "${{ matrix.id }}" --out "$out/research" --clearance "$clearance"
               ;;
             C05)
               python3 scripts/dedicated_robot/c05_live_diagnostics.py --out "$out/c05"

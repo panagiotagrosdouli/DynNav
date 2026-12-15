@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "C15",
+  "robot": "Pulse",
+  "model": "c15",
+  "dataset": "DAVIS native event sample",
+  "official_source": "https://rpg.ifi.uzh.ch/davis_data.html",
+  "source_terms": "Publisher license/access review required before raw acquisition or redistribution.",
+  "evidence_class": "recorded_native_events",
+  "retained_report": {
+    "path": "evidence/c15_davis_event_activity_2026-12-10.json",
+    "git_blob": "15613d388a3f734ad82eb62e73d96dea4547b5fc",
+    "scope": "Historical report, not necessarily exact run archive."
+  },
+  "observed_run": {
+    "id": 49477155128,
+    "url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49477155128",
+    "workflow": ".github/workflows/c15-native-events.yml",
+    "head_sha": "40c4e988401ec4b7a24b8358c8c125fdd62d2526",
+    "status": "completed",
+    "conclusion": "success",
+    "scope": "native DAVIS event audit",
+    "archive_reviewed_in_prior_ledger": false
+  },
+  "replay_workflow": ".github/workflows/c15-native-events.yml",
+  "prospective_holdout": "event sequence",
+  "primary_metrics": [
+    "detection latency",
+    "recall",
+    "false positives"
+  ],
+  "remaining_gate": "Native event-based control and labeled latency/accuracy still needed.",
+  "full_real_world_validation": false,
+  "physical_dynnav_trials": 0,
+  "raw_data_committed": false
+}

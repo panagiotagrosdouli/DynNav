@@ -71,3 +71,6 @@ neural_uncertainty/*.save
 #joint_*.png
 #connectivity_*.png
 #heatmap_*.png
+
+# Per-contribution generated simulation bundles (reproducible, not source)
+/contributions/*/robot/generated/

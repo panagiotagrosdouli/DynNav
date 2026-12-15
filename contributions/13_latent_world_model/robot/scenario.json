@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "C13",
+  "robot": "Orion",
+  "scenario": "rollout",
+  "world_name": "c13_rollout_course",
+  "mission": "Predict action-conditioned motion",
+  "scope": "static simulation scene only; no dynamic hazards, semantic inference, radio model, learning or multi-agent behavior implied",
+  "fixtures": [
+    {
+      "name": "c13_turn_boundary",
+      "center_xy_m": [
+        -1.6,
+        -1.4
+      ],
+      "size_xyz_m": [
+        0.22,
+        1.6,
+        0.9
+      ],
+      "rgba": [
+        0.18,
+        0.4,
+        0.82,
+        1
+      ]
+    },
+    {
+      "name": "c13_terminal_marker",
+      "center_xy_m": [
+        1.8,
+        -1.9
+      ],
+      "size_xyz_m": [
+        0.3,
+        0.3,
+        0.6
+      ],
+      "rgba": [
+        0.92,
+        0.48,
+        0.12,
+        1
+      ]
+    }
+  ]
+}

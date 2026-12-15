@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "C18",
+  "robot": "Shield",
+  "model": "c18",
+  "dataset": "MR.CLAM groundtruth + Dingo/LiDAR",
+  "official_source": "https://asrl.utias.utoronto.ca/datasets/mrclam/",
+  "source_terms": "Publisher license/access review required before raw acquisition or redistribution.",
+  "evidence_class": "recorded_motion_proxy_cbf",
+  "retained_report": {
+    "path": "evidence/c18_mrclam_recorded_cbf_2026-12-14.json",
+    "git_blob": "d406d256d65d86f5c3f0727e4bfa609c865d63ca",
+    "scope": "Historical report, not necessarily exact run archive."
+  },
+  "observed_run": {
+    "id": 49477154893,
+    "url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49477154893",
+    "workflow": ".github/workflows/dataset-program.yml",
+    "head_sha": "40c4e988401ec4b7a24b8358c8c125fdd62d2526",
+    "status": "completed",
+    "conclusion": "success",
+    "scope": "native recorded pose diagnostic, no actuator validation",
+    "archive_reviewed_in_prior_ledger": false
+  },
+  "replay_workflow": ".github/workflows/c18-ros2-cbf-gate.yml",
+  "prospective_holdout": "dynamics session/scenario",
+  "primary_metrics": [
+    "constraint robustness",
+    "interventions",
+    "stopping distance"
+  ],
+  "remaining_gate": "Physical dynamics, obstacle velocity and actuator bounds not established.",
+  "full_real_world_validation": false,
+  "physical_dynnav_trials": 0,
+  "raw_data_committed": false
+}

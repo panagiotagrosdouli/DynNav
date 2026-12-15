@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "C16",
+  "robot": "Federator",
+  "model": "c16",
+  "dataset": "Dingo four sessions + MR.CLAM",
+  "official_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+  "source_terms": "Publisher license/access review required before raw acquisition or redistribution.",
+  "evidence_class": "recorded_sessions_offline_fedavg",
+  "retained_report": {
+    "path": "evidence/c16_mrclam_fedavg_robot_holdout_2026-12-10.json",
+    "git_blob": "76a39388ce55608b7554ab7cf6ea4022fed4537c",
+    "scope": "Historical report, not necessarily exact run archive."
+  },
+  "observed_run": {
+    "id": 49477154953,
+    "url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49477154953",
+    "workflow": ".github/workflows/c16-cross-session-fedavg.yml",
+    "head_sha": "40c4e988401ec4b7a24b8358c8c125fdd62d2526",
+    "status": "completed",
+    "conclusion": "success",
+    "scope": "offline cross-session FedAvg",
+    "archive_reviewed_in_prior_ledger": false
+  },
+  "replay_workflow": ".github/workflows/c16-cross-session-fedavg.yml",
+  "prospective_holdout": "robot client",
+  "primary_metrics": [
+    "held-out client error",
+    "bytes",
+    "fairness"
+  ],
+  "remaining_gate": "Physical distributed client network/privacy and independent site absent.",
+  "full_real_world_validation": false,
+  "physical_dynnav_trials": 0,
+  "raw_data_committed": false
+}

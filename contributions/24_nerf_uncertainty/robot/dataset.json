@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "C24",
+  "robot": "Radiance",
+  "model": "c24",
+  "dataset": "TUM RGB-D freiburg1_xyz",
+  "official_source": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset",
+  "source_terms": "Publisher license/access review required before raw acquisition or redistribution.",
+  "evidence_class": "recorded_rgbd_field",
+  "retained_report": {
+    "path": "evidence/c23_c24_real_tum_training_2026-12-14.json",
+    "git_blob": "8f562debbfa3f10a81c9e5d6c9b7e2f54f91b8ea",
+    "scope": "Historical report, not necessarily exact run archive."
+  },
+  "observed_run": {
+    "id": 49477155248,
+    "url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49477155248",
+    "workflow": ".github/workflows/c23-c24-real-rgbd.yml",
+    "head_sha": "40c4e988401ec4b7a24b8358c8c125fdd62d2526",
+    "status": "completed",
+    "conclusion": "success",
+    "scope": "real RGB-D field training, limited scenes",
+    "archive_reviewed_in_prior_ledger": false
+  },
+  "replay_workflow": ".github/workflows/c23-c24-real-rgbd.yml",
+  "prospective_holdout": "view/scene/calibration split",
+  "primary_metrics": [
+    "render error",
+    "coverage",
+    "OOD AUROC"
+  ],
+  "remaining_gate": "No calibration guarantee or online NeRF SLAM; independent scenes required.",
+  "full_real_world_validation": false,
+  "physical_dynnav_trials": 0,
+  "raw_data_committed": false
+}

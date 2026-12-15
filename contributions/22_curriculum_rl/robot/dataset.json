@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "C22",
+  "robot": "Mentor",
+  "model": "c22",
+  "dataset": "Dingo offline trajectories; curriculum rollout",
+  "official_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+  "source_terms": "Publisher license/access review required before raw acquisition or redistribution.",
+  "evidence_class": "recorded_supervised_curriculum",
+  "retained_report": {
+    "path": "evidence/c20_c22_real_dingo_training_2026-12-14.json",
+    "git_blob": "83a6c150e88229e47ffe46183f2538e56af8accb",
+    "scope": "Historical report, not necessarily exact run archive."
+  },
+  "observed_run": {
+    "id": 49477155084,
+    "url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49477155084",
+    "workflow": ".github/workflows/c20-c25-authentic-dingo.yml",
+    "head_sha": "40c4e988401ec4b7a24b8358c8c125fdd62d2526",
+    "status": "completed",
+    "conclusion": "success",
+    "scope": "offline Dingo curriculum, no superiority established",
+    "archive_reviewed_in_prior_ledger": false
+  },
+  "replay_workflow": ".github/workflows/c20-c25-authentic-dingo.yml",
+  "prospective_holdout": "difficulty/site/matched training budget",
+  "primary_metrics": [
+    "sample efficiency",
+    "held-out success",
+    "variance"
+  ],
+  "remaining_gate": "No measured advantage; independent difficulty labels and resets needed.",
+  "full_real_world_validation": false,
+  "physical_dynnav_trials": 0,
+  "raw_data_committed": false
+}

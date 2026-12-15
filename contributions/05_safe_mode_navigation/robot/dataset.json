@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "C05",
+  "robot": "Sentinel",
+  "model": "c05",
+  "dataset": "LILocBench Dingo full-rate LiDAR",
+  "official_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+  "source_terms": "Publisher license/access review required before raw acquisition or redistribution.",
+  "evidence_class": "recorded_scan_no_braking_outcomes",
+  "retained_report": {
+    "path": "evidence/c05_recorded_lidar_verified_2026-12-10.json",
+    "git_blob": "43a551de0abf29356133affc9beb256a787e257e",
+    "scope": "Historical report, not necessarily exact run archive."
+  },
+  "observed_run": {
+    "id": 49477155058,
+    "url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49477155058",
+    "workflow": ".github/workflows/c05-full-rate-recorded-safety.yml",
+    "head_sha": "40c4e988401ec4b7a24b8358c8c125fdd62d2526",
+    "status": "completed",
+    "conclusion": "success",
+    "scope": "full-rate recorded LiDAR safety diagnostics",
+    "archive_reviewed_in_prior_ledger": false
+  },
+  "replay_workflow": ".github/workflows/c05-full-rate-recorded-safety.yml",
+  "prospective_holdout": "session/braking trial",
+  "primary_metrics": [
+    "stop latency",
+    "false stops",
+    "recovery"
+  ],
+  "remaining_gate": "Physical stop latency and interventions absent.",
+  "full_real_world_validation": false,
+  "physical_dynnav_trials": 0,
+  "raw_data_committed": false
+}

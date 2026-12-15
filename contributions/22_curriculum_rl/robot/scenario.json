@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "C22",
+  "robot": "Mentor",
+  "scenario": "curriculum",
+  "world_name": "c22_curriculum_course",
+  "mission": "Learn over progressively harder worlds",
+  "scope": "static simulation scene only; no dynamic hazards, semantic inference, radio model, learning or multi-agent behavior implied",
+  "fixtures": [
+    {
+      "name": "c22_stage_easy",
+      "center_xy_m": [
+        -2,
+        -1.5
+      ],
+      "size_xyz_m": [
+        0.3,
+        0.4,
+        0.8
+      ],
+      "rgba": [
+        0.18,
+        0.4,
+        0.82,
+        1
+      ]
+    },
+    {
+      "name": "c22_stage_medium",
+      "center_xy_m": [
+        0.1,
+        -2
+      ],
+      "size_xyz_m": [
+        0.7,
+        0.4,
+        0.8
+      ],
+      "rgba": [
+        0.92,
+        0.48,
+        0.12,
+        1
+      ]
+    },
+    {
+      "name": "c22_stage_hard",
+      "center_xy_m": [
+        2,
+        -1.5
+      ],
+      "size_xyz_m": [
+        0.4,
+        1,
+        0.8
+      ],
+      "rgba": [
+        0.14,
+        0.65,
+        0.36,
+        1
+      ]
+    }
+  ]
+}
