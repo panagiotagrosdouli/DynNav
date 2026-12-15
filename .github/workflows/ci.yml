@@ -212,6 +212,26 @@ jobs:
       - name: Build researcher workspace
         run: npm run build
 
+  vercel-demo:
+    name: Vercel grid demo build and planner tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: vercel_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: vercel_app/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build
+
   markdown:
     name: Markdown inventory and local links
     runs-on: ${{ fromJSON(vars.DYNNAV_SELF_HOSTED == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && '["self-hosted","linux","x64","dynnav"]' || '["ubuntu-latest"]') }}

@@ -86,10 +86,10 @@ if source_mode == "Upload a real ROS occupancy map":
 
     with st.sidebar:
         st.header("Route on uploaded map")
-        start_x = st.slider("Start cell x", 0, grid.width - 1, min(grid.width - 2, max(0, grid.width // 10)))
-        start_y = st.slider("Start cell y", 0, grid.height - 1, min(grid.height - 2, max(0, grid.height // 2)))
-        goal_x = st.slider("Goal cell x", 0, grid.width - 1, min(grid.width - 1, max(0, grid.width * 9 // 10)))
-        goal_y = st.slider("Goal cell y", 0, grid.height - 1, min(grid.height - 1, max(0, grid.height // 2)))
+        start_x = st.slider("Start cell x", 0, grid.width - 1, max(0, min(grid.width - 2, grid.width // 10))) if grid.width > 1 else 0
+        start_y = st.slider("Start cell y", 0, grid.height - 1, max(0, min(grid.height - 2, grid.height // 2))) if grid.height > 1 else 0
+        goal_x = st.slider("Goal cell x", 0, grid.width - 1, min(grid.width - 1, grid.width * 9 // 10)) if grid.width > 1 else 0
+        goal_y = st.slider("Goal cell y", 0, grid.height - 1, min(grid.height - 1, grid.height // 2)) if grid.height > 1 else 0
 
     start, goal = (start_x, start_y), (goal_x, goal_y)
     route = None

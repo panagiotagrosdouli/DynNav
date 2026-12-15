@@ -5,6 +5,16 @@ on:
   pull_request:
     paths:
       - "app/**"
+      - "requirements.txt"
+      - "Dockerfile"
+      - "dynnav/**"
+      - "docs/audits/REAL_DATA_REPLAY_2026-12-15.json"
+      - "evidence/**"
+      - "experiments/recorded_pilots/**"
+      - "paper/dynnav_r/evidence_manifest.json"
+      - "CLAIM_EVIDENCE_MATRIX.md"
+      - "tests/test_recorded_programme.py"
+      - "tests/test_streamlit_runtime.py"
       - "src/dynnav_dashboard/real_data_evidence.py"
       - "src/dynnav_dashboard/**"
       - "scripts/validate_streamlit_app.py"
@@ -19,6 +29,16 @@ on:
     branches: [main]
     paths:
       - "app/**"
+      - "requirements.txt"
+      - "Dockerfile"
+      - "dynnav/**"
+      - "docs/audits/REAL_DATA_REPLAY_2026-12-15.json"
+      - "evidence/**"
+      - "experiments/recorded_pilots/**"
+      - "paper/dynnav_r/evidence_manifest.json"
+      - "CLAIM_EVIDENCE_MATRIX.md"
+      - "tests/test_recorded_programme.py"
+      - "tests/test_streamlit_runtime.py"
       - "src/dynnav_dashboard/**"
       - "scripts/validate_streamlit_app.py"
       - "tests/test_streamlit_lab_smoke.py"
@@ -34,7 +54,7 @@ permissions:
 jobs:
   dashboard:
     runs-on: ${{ fromJSON(vars.DYNNAV_SELF_HOSTED == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && '["self-hosted","linux","x64","dynnav"]' || '["ubuntu-latest"]') }}
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/src
 
@@ -47,7 +67,9 @@ jobs:
           cache: pip
 
       - name: Install dashboard and development dependencies
-        run: python -m pip install -e ".[dashboard,dev]"
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install -e ".[dev,researcher]"
 
       - name: Validate dashboard structure and renderers
         run: python scripts/validate_streamlit_app.py
@@ -68,6 +90,9 @@ jobs:
 
       - name: Dashboard smoke tests
         run: pytest -q tests/test_streamlit_lab_smoke.py tests/test_real_data_streamlit_evidence.py tests/test_project_atlas.py tests/test_recorded_sensor_evidence.py tests/test_recorded_sensor_timing.py tests/test_recorded_sensor_timing_report.py tests/test_recorded_dingo_header_tf.py tests/test_recorded_header_tf_evidence.py tests/test_dingo_odometry_frame_bridge.py tests/test_recorded_odom_bridge_evidence.py tests/test_dingo_lidar_odom_projection.py tests/test_odom_projection_evidence.py tests/test_dingo_odometry_gt_alignment.py tests/test_real_trajectory_alignment_evidence.py tests/test_streamlit_history_lab.py tests/test_publication_evidence.py --maxfail=1
+
+      - name: Execute each Streamlit page and validate real-data catalogue
+        run: python -m pytest -q tests/test_streamlit_runtime.py tests/test_recorded_programme.py
 
       - name: Headless startup smoke test
         run: |
