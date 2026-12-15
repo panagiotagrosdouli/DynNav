@@ -19,8 +19,11 @@ def template():
         "bt_navigator":{"ros__parameters":{}},
         "planner_server":{"ros__parameters":{"planner_plugins":["GridBased"],"GridBased":{"plugin":"baseline_fixture"}}},
         "controller_server":{"ros__parameters":{"general_goal_checker":{},
-            "progress_checker":{"plugin":"nav2_controller::SimpleProgressChecker"}}},
-        "velocity_smoother":{"ros__parameters":{}},
+            "progress_checker":{"plugin":"nav2_controller::SimpleProgressChecker"},
+            "controller_plugins":["FollowPath"],"FollowPath":{"plugin":"nav2_mppi_controller::MPPIController",
+            "motion_model":"DiffDrive","vx_max":.5,"vx_min":-.35,"vy_max":.5,"wz_max":1.9,
+            "ax_max":3.,"ax_min":-3.,"az_max":3.5,"critics":["CostCritic"],"CostCritic":{"enabled":True}}}},
+        "velocity_smoother":{"ros__parameters":{"max_accel":[2.5,0.,3.2],"max_decel":[-2.5,0.,-3.2]}},
     }
 
 
@@ -50,6 +53,28 @@ class LocalStackTest(unittest.TestCase):
                 self.assertTrue(all(type(x) is float for x in p["velocity_smoother"]["ros__parameters"]["min_velocity"]))
                 self.assertIs(type(p["controller_server"]["ros__parameters"]["progress_checker"]["movement_time_allowance"]),float)
                 self.assertIs(type(p["slam_toolbox"]["ros__parameters"]["max_laser_range"]),float)
+
+    def test_mppi_prediction_matches_smoother_without_relaxing_gates(self):
+        for r in registry(",".join(f"C{i:02d}" for i in range(1,27))):
+            with self.subTest(id=r["id"]):
+                _,_,_,m=generate(r)
+                original=template()
+                p=parameters(r,m,original,{"slam_toolbox":{"ros__parameters":{}}})
+                c=p["controller_server"]["ros__parameters"]
+                v=p["velocity_smoother"]["ros__parameters"]
+                ctrl=c["FollowPath"]
+                self.assertEqual([ctrl["vx_min"],ctrl["vx_max"],ctrl["vy_max"],ctrl["wz_max"]],
+                    [v["min_velocity"][0],v["max_velocity"][0],0.,v["max_velocity"][2]])
+                self.assertEqual([ctrl["ax_min"],ctrl["ax_max"],ctrl["az_max"]],[-2.5,2.5,3.2])
+                self.assertTrue(ctrl["CostCritic"]["enabled"])
+                self.assertEqual(c["general_goal_checker"]["xy_goal_tolerance"],.10)
+                self.assertEqual(c["general_goal_checker"]["yaw_goal_tolerance"],.25)
+                self.assertEqual(c["progress_checker"]["required_movement_radius"],.10)
+                self.assertEqual(c["progress_checker"]["movement_time_allowance"],20.)
+                self.assertEqual(original["controller_server"]["ros__parameters"]["FollowPath"]["vx_max"],.5)
+                original["controller_server"]["ros__parameters"]["FollowPath"]["motion_model"]="Omni"
+                with self.assertRaises(ValueError):
+                    parameters(r,m,original,{"slam_toolbox":{"ros__parameters":{}}})
 
     def test_generated_bundle_hash_and_wrong_robot(self):
         r=registry("C01")[0]
