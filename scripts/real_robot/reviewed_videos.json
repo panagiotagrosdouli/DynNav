@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "review_scope": "Thirteen original downloaded ZIPs, verified manifest hashes and representative frames. No physical deployment or algorithmic superiority claim.",
+  "review_scope": "Seventeen distinct contribution recordings independently checked against original ZIP manifest hashes and representative frames. Additional successful repeats of C03 and C04 are kept separately from earlier failed recordings.",
   "artifacts": [
     {
       "id": "C01",
@@ -192,6 +192,70 @@
         "preview.gif": "22a87038334147919ea0ef5031425b19e163d38b538bd78ccec317cdef3a837f",
         "video_metadata.json": "37d020bc564388810b3f87a113e862dbe0750f10e975beb9d09e688ce239a7a1",
         "windows.txt": "12263519df25dfacb9dde1ac49b89d0216fa64927297aceaa151b4bf7ce4172f"
+      }
+    },
+    {
+      "id": "C13",
+      "artifact_id": 16936850195,
+      "duration_seconds": 4.875,
+      "exit_code": 0,
+      "run_id": 49654238684,
+      "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+      "artifact_name": "dedicated-C13",
+      "scope": "scoped_experiment",
+      "sha256": {
+        "mission.mp4": "b0d56b0590a8e17a2279b58e1838ecf72d2c065ce86c6f4b72503f34eef3db98",
+        "preview.gif": "533b522b75b9b52e3eb8269d4ca2e380e172a3109933770fc3657fc757e82dea",
+        "video_metadata.json": "7461d45613509b542bfe0c62dd1fd872ee3a18ab0dc6a5708bc48efd091882c8",
+        "windows.txt": "2ba96faa81093e8930144539413360d7f0d9a8d2efc2781d9d7133553ff70046"
+      }
+    },
+    {
+      "id": "C14",
+      "artifact_id": 16935820754,
+      "duration_seconds": 5,
+      "exit_code": 0,
+      "run_id": 49654238684,
+      "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+      "artifact_name": "dedicated-C14",
+      "scope": "scoped_experiment",
+      "sha256": {
+        "mission.mp4": "441ab18f8c59274498cfef05ae29b7e98f7b702f7d067ad9fea81669b87b3a1c",
+        "preview.gif": "206357ecd3981271a11c73cb046003396f1f632104dcc3d3bf79d42d40ea93c6",
+        "video_metadata.json": "ea924fe58f4cc806f6a5b9d2249427c4b20e177489034144ab3d5ec518c69c94",
+        "windows.txt": "b8af9a7d4b8b3c3b6e657b92c76e4b01aa118c5b66e48ccbffa8c74faf9dd02f"
+      }
+    },
+    {
+      "id": "C15",
+      "artifact_id": 16936676173,
+      "duration_seconds": 6.5,
+      "exit_code": 0,
+      "run_id": 49654238684,
+      "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+      "artifact_name": "dedicated-C15",
+      "scope": "scoped_experiment",
+      "sha256": {
+        "mission.mp4": "d43fd9ef3e2d3ac7bebbf8439e33f436bda9253dee0339d3f5ab8a0011236fb9",
+        "preview.gif": "14c46dc0fddafc10f7019fa4b77f2c941e3f475cd081a050f285252036692b3a",
+        "video_metadata.json": "fd9d4cb23e8dcbdc8e8b4755c74af5149f6efe45fd7fe827f6eaebf4328d2ed6",
+        "windows.txt": "ffdff0b64d698ee4349d2c2af5ba3dfdadda08e79c651af05f49fe6f630c5ac1"
+      }
+    },
+    {
+      "id": "C16",
+      "artifact_id": 16935331838,
+      "duration_seconds": 17.5,
+      "exit_code": 0,
+      "run_id": 49654238684,
+      "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+      "artifact_name": "dedicated-C16",
+      "scope": "scoped_experiment",
+      "sha256": {
+        "mission.mp4": "c09b96fe85a2acd275757a211d154ff988cf6a0a74a6ac63a6c24d1cb5536ddd",
+        "preview.gif": "a62c72f8672df1a57f4bafb6a4bd4a58064e5de0fa2f4faec990de5ac5f29b2f",
+        "video_metadata.json": "c484ce24dddfdf7240f4713e0ada0ae4ad828eea0da8abf571b2affc8f94f03c",
+        "windows.txt": "1fa1b9c6e19a40e50834e10732cead7253e040699ed8881023073131c834e1d8"
       }
     },
     {

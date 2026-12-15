@@ -313,3 +313,7 @@ Academic use should report the repository commit, experiment command, risk metri
 [C03 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c03)
 
 [Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)
+
+### Subsequent successful scoped repeat
+
+[Original successful repeat artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49655654133/artifacts/16933429879) · [earlier failed recording](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16933522956) · [retained comparison](../../evidence/c03_c04_simulation_repeat_2026-12-15.json). Both outcomes retained; simulation only, not a causal or physical validation claim.
