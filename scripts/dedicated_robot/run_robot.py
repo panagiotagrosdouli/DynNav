@@ -13,10 +13,12 @@ import uuid
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 BRINGUP = ROOT / "ros2_ws/src/dynnav_bringup/scripts"
-MISSION_IDS = frozenset([*(f"C{i:02d}" for i in range(1, 11)), "C11", "C12", "C13", "C14", "C15", "C16", "C17", "C18", "C19", "C20", "C21"])
+MISSION_IDS = frozenset([*(f"C{i:02d}" for i in range(1, 11)), "C11", "C12", "C13", "C14", "C15", "C16", "C17", "C18", "C19", "C20", "C21", "C22"])
 
 
-def mission_command(robot_id, out, clearance):
+def mission_command(robot_id, out, clearance, fixed_target=False):
+    if fixed_target and robot_id != "C22":
+        raise ValueError("fixed target is C22 only")
     py = sys.executable
     if robot_id == "C01":
         return [py, str(HERE / "record_mission.py"), "--out", str(out),
@@ -35,11 +37,11 @@ def mission_command(robot_id, out, clearance):
                "C08": ("c08_c10_scan_policies.py", "policy"),
                "C09": ("c09_live_pair.py", "c09"),
                "C10": ("c08_c10_scan_policies.py", "policy")}
-    if robot_id == "C21":
+    if robot_id in {"C21", "C22"}:
         from build import registry
         script = ROOT / registry(robot_id)[0]["directory"] / "robot/research.py"
-        return [py, str(script), "--out", str(out / "c21"), "--clearance", str(clearance),
-                "--bundle", str(out / "bundle")]
+        return [py, str(script), "--out", str(out / robot_id.lower()), "--clearance", str(clearance),
+                "--bundle", str(out / "bundle")] + (["--strategy", "fixed_target"] if fixed_target else [])
     if robot_id in {"C11", "C12", "C13", "C14", "C16", "C19", "C20"}:
         from build import registry
         script = ROOT / registry(robot_id)[0]["directory"] / "robot/research.py"
@@ -86,8 +88,11 @@ def main(robot_id):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--prepare-only", action="store_true", help="generate bundle without starting ROS")
     mode.add_argument("--check-only", action="store_true", help="check startup, then stop without motion")
-    mode.add_argument("--mission", action="store_true", help="run existing scoped probe/mission and exit; C01-C21 only")
+    mode.add_argument("--mission", action="store_true", help="run existing scoped probe/mission and exit; C01-C22 only")
+    parser.add_argument("--fixed-target", action="store_true", help="C22 mission fixed-target baseline")
     args = parser.parse_args()
+    if args.fixed_target and (robot_id != "C22" or not args.mission):
+        parser.error("--fixed-target requires C22 --mission")
     if args.mission and args.scenario:
         parser.error("existing mission gates are frozen to the commissioning world; use readiness or manual simulation for research scenes")
     if args.mission and robot_id not in MISSION_IDS:
@@ -140,7 +145,7 @@ def main(robot_id):
                      "--out", str(out / "bundle"),
                      "--nav2-params", str(package_file("nav2_bringup", "params/nav2_params.yaml")),
                      "--slam-params", str(package_file("slam_toolbox", "config/mapper_params_online_sync.yaml"))] + (["--scenario"] if args.scenario else [])
-                    + (["--ppo-control"] if robot_id == "C21" and args.mission else []),
+                    + (["--ppo-control"] if robot_id in {"C21", "C22"} and args.mission else []),
                     out / "build.log", 60)
             if args.prepare_only:
                 return 0
@@ -165,7 +170,7 @@ def main(robot_id):
                     start(["gz", "sim", "-g"], out / "gazebo_gui.log")
                 if args.mission:
                     clearance = json.loads((out / "bundle/manifest.json").read_text())["bounding_radius_m"]
-                    checked(mission_command(robot_id, out, clearance), out / "mission.log", 600)
+                    checked(mission_command(robot_id, out, clearance, args.fixed_target), out / "mission.log", 600)
                     if robot_id == "C01":
                         import re
                         traces = re.findall(r"^.*C01 planner=GridBased learned=1 .*neural_calls=[1-9][0-9]*.*$",
