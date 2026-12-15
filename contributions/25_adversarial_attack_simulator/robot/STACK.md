@@ -9,7 +9,7 @@ generator and launch implementation, not a copied TurtleBot3 platform.
 
 Original sensors: imu, lidar.
 The base Nav2 planner is baseline.
-Research mission wiring: **not_integrated** (not a new result).
+Research mission wiring: **scoped_diagnostic** (not a new result).
 Research claim gate: Authorized isolated faults only; measured versus injected labels.
 
 ## Run in ROS 2 Jazzy / Gazebo Harmonic
@@ -33,7 +33,9 @@ the earlier common geometry. Generated files are not versioned; explicit
 The second command regenerates a uniquely located bundle and runs the
 isolated stack with staged startup. It does not send an autonomous goal.
 
-A dedicated research mission is not yet wired; normal launch is base-stack commissioning only.
+Run the candidate with `python3 contributions/25_adversarial_attack_simulator/robot/launch.py --headless --mission --out /tmp/c25-mission`.
+
+A passive subscriber retains 30 original simulated LiDAR scans and evaluates the native scan-change detector and local missing/stale-input abstention fixtures. No sensor/network injection, physical actuation, labeled attack detection or measured recovery latency. Recorded NAVBOT25 evidence remains separate. Runtime verification pending.
 
 See [recorded evidence and limitations](README.md). These are simulation
 models, not manufactured or certified physical robots. New configuration

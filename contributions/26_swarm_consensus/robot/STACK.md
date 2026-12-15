@@ -9,7 +9,7 @@ generator and launch implementation, not a copied TurtleBot3 platform.
 
 Original sensors: imu, lidar.
 The base Nav2 planner is baseline.
-Research mission wiring: **not_integrated** (not a new result).
+Research mission wiring: **scoped_diagnostic** (not a new result).
 Research claim gate: Actual transport messages and convergence across independent agents.
 
 ## Run in ROS 2 Jazzy / Gazebo Harmonic
@@ -33,7 +33,9 @@ the earlier common geometry. Generated files are not versioned; explicit
 The second command regenerates a uniquely located bundle and runs the
 isolated stack with staged startup. It does not send an autonomous goal.
 
-A dedicated research mission is not yet wired; normal launch is base-stack commissioning only.
+Run the candidate with `python3 contributions/26_swarm_consensus/robot/launch.py --headless --mission --out /tmp/c26-mission`.
+
+Four distinct stationary simulated model instances supply world-frame pose observations to four ROS 2 nodes. Twelve synchronous ring-neighbor message rounds test mean conservation and convergence. Evaluation-only ground truth never feeds navigation. No Byzantine tolerance, independent-process network or coordinated motion claim. Recorded MR.CLAM evidence remains separate. Runtime verification pending.
 
 See [recorded evidence and limitations](README.md). These are simulation
 models, not manufactured or certified physical robots. New configuration

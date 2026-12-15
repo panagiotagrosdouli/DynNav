@@ -43,7 +43,7 @@
   },
   "mission": {
     "name": "Evaluate defensive fault recovery",
-    "mode": "not_integrated",
+    "mode": "scoped_diagnostic",
     "claim_gate": "Authorized isolated faults only; measured versus injected labels.",
     "physical_robot_trials": 0
   }
