@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"scripts/research_fleet"))
 from fleet_common import registry, world  # noqa: E402
 from scenario import append_scenario
+from stack_config import read_stack
 
 
 def pose(e):
@@ -73,6 +74,7 @@ def make_urdf(model):
 
 def generate(r, research_scene=False):
     source=ROOT/r["directory"]/"robot/model.sdf"
+    cfg,stack_hash=read_stack(r,source.with_name("stack.json"))
     root=ET.fromstring(world([r],True))
     w=root.find("world")
     model=w.find("model[@name='"+r["namespace"]+"']")
@@ -151,7 +153,8 @@ def generate(r, research_scene=False):
                   bounding_radius_m=radius,planner="c01_ergo" if r["id"]=="C01" else "baseline",
                   contribution_algorithm_selected=r["id"]=="C01",
                   scope="dedicated simulation base-stack candidate; no physical trials",physical_robot_trials=0)
-    manifest.update(world_variant="commissioning",world_name=w.get("name"))
+    manifest.update(world_variant="commissioning",world_name=w.get("name"),stack_sha256=stack_hash,
+                    mission_mode=cfg["mission"]["mode"])
     if research_scene:
         scene=source.with_name("scenario.json")
         manifest.update(append_scenario(w,r,scene))
@@ -160,48 +163,51 @@ def generate(r, research_scene=False):
 
 
 def parameters(r,m,nav2,slam):
+    cfg,_=read_stack(r,ROOT/r["directory"]/"robot/stack.json")
+    n=cfg["nav2"]
     p=copy.deepcopy(nav2)
     for name in ("global_costmap","local_costmap"):
         v=p[name][name]["ros__parameters"]
-        v["robot_base_frame"]="base_footprint"
+        v["robot_base_frame"]=n["base_frame"]
         v.pop("footprint",None)
         v["robot_radius"]=m["bounding_radius_m"]
-        v["track_unknown_space"]=name=="global_costmap"
-    p["bt_navigator"]["ros__parameters"]["robot_base_frame"]="base_footprint"
+        v["track_unknown_space"]=n["track_unknown_space"] and name=="global_costmap"
+    p["bt_navigator"]["ros__parameters"]["robot_base_frame"]=n["base_frame"]
     for name in ("behavior_server","collision_monitor","docking_server"):
         if name in p:
             v=p[name]["ros__parameters"]
             for key in ("robot_base_frame","base_frame_id","base_frame"):
                 if key in v:
-                    v[key]="base_footprint"
-    if r["id"]=="C01":
+                    v[key]=n["base_frame"]
+    if n["planner"]=="c01_ergo":
         v=p["planner_server"]["ros__parameters"]
         v["planner_plugins"]=["GridBased"]
         v["GridBased"]={"plugin":"dynnav_nav2_cpp::C01ErgoPlanner","learned":True}
     controller=p["controller_server"]["ros__parameters"]
     checker=controller["general_goal_checker"]
-    checker.update(xy_goal_tolerance=.10,yaw_goal_tolerance=.25)
+    checker.update(xy_goal_tolerance=n["goal_xy_tolerance_m"],yaw_goal_tolerance=n["goal_yaw_tolerance_rad"])
     for name in controller.get("progress_checker_plugins",["progress_checker"]):
         cfg=controller[name]
         if cfg.get("plugin","").endswith("SimpleProgressChecker"):
-            cfg.update(required_movement_radius=.10,movement_time_allowance=20.)
+            cfg.update(required_movement_radius=n["progress_radius_m"],movement_time_allowance=n["progress_timeout_s"])
     v=p["velocity_smoother"]["ros__parameters"]
-    v["max_velocity"]=[.20,0.,.60]
-    v["min_velocity"]=[-.15,0.,-.60]
+    v["max_velocity"]=n["max_velocity"]
+    v["min_velocity"]=n["min_velocity"]
     s=copy.deepcopy(slam)
-    s["slam_toolbox"]["ros__parameters"].update(base_frame="base_footprint",odom_frame="odom",map_frame="map",scan_topic="/scan",use_sim_time=True,min_laser_range=.08,max_laser_range=8.)
+    stack,_=read_stack(r,ROOT/r["directory"]/"robot/stack.json")
+    s["slam_toolbox"]["ros__parameters"].update(stack["slam"])
     p.update(s)
     return p
 
 
-def main():
+def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--id",required=True)
     parser.add_argument("--out",type=Path,required=True)
     parser.add_argument("--scenario",action="store_true",help="use the individual static research scene")
     parser.add_argument("--nav2-params",type=Path,required=True)
     parser.add_argument("--slam-params",type=Path,required=True)
-    args=parser.parse_args()
+    args=parser.parse_args(argv)
     import yaml
     robots=registry(args.id)
     if len(robots)!=1:
@@ -210,9 +216,12 @@ def main():
     sdf,description,bridge,m=generate(r,research_scene=args.scenario)
     p=parameters(r,m,yaml.safe_load(args.nav2_params.read_text()),yaml.safe_load(args.slam_params.read_text()))
     args.out.mkdir(parents=True,exist_ok=False)
-    for name,data in (("world.sdf",sdf),("robot.urdf",description),("bridge.yaml",json.dumps(bridge,indent=2)),
-                      ("manifest.json",json.dumps(m,indent=2)),("nav2.yaml",yaml.safe_dump(p,sort_keys=False))):
+    files=dict([("world.sdf",sdf),("robot.urdf",description),("bridge.yaml",json.dumps(bridge,indent=2)),
+                ("nav2.yaml",yaml.safe_dump(p,sort_keys=False))])
+    for name,data in files.items():
         (args.out/name).write_text(data+"\n")
+    m["bundle_sha256"]={name:hashlib.sha256((args.out/name).read_bytes()).hexdigest() for name in files}
+    (args.out/"manifest.json").write_text(json.dumps(m,indent=2)+"\n")
 
 
 if __name__=="__main__":

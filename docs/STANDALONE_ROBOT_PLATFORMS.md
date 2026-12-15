@@ -126,3 +126,45 @@ python3 contributions/26_swarm_consensus/robot/launch.py --scenario --prepare-on
 The manual dedicated robot CI workflow supports a `research_scene` input for
 readiness-only checks; results retain the generated bundle and logs. These are
 candidate scene definitions, not newly observed simulation outcomes.
+
+## Configuration owned by each contribution
+
+Each `robot/` now includes `stack.json` (Nav2, SLAM and sensor contract),
+`robot.rviz`, `simulation.launch.py`, `prepare.py` and `STACK.md`.
+The build reads local parameters and preserves the existing commissioning values.
+The native ROS 2 entry point rejects another robot's bundle, stale source hashes,
+and corrupted generated files before including the shared launch. Generated files
+are placed in each robot's own `generated/research/` or `generated/commissioning/`
+when using `prepare.py`; they are not checked into Git. This is a source-tree
+launch, not a separate installed ROS package for each robot.
+
+| ID | Robot | Local stack instructions |
+|---|---|---|
+| C01 | Atlas | [STACK.md](../contributions/01_learned_astar/robot/STACK.md) |
+| C02 | Sigma | [STACK.md](../contributions/02_uncertainty_calibration/robot/STACK.md) |
+| C03 | Aegis | [STACK.md](../contributions/03_belief_risk_planning/robot/STACK.md) |
+| C04 | Odysseus | [STACK.md](../contributions/04_irreversibility_returnability/robot/STACK.md) |
+| C05 | Sentinel | [STACK.md](../contributions/05_safe_mode_navigation/robot/STACK.md) |
+| C06 | Relay | [STACK.md](../contributions/06_energy_connectivity/robot/STACK.md) |
+| C07 | Scout | [STACK.md](../contributions/07_next_best_view/robot/STACK.md) |
+| C08 | Guardian | [STACK.md](../contributions/08_security_ids/robot/STACK.md) |
+| C09 | Convoy | [STACK.md](../contributions/09_multi_robot/robot/STACK.md) |
+| C10 | Agora | [STACK.md](../contributions/10_human_language_ethics/robot/STACK.md) |
+| C11 | Iris | [STACK.md](../contributions/11_vlm_navigation_agent/robot/STACK.md) |
+| C12 | Nimbus | [STACK.md](../contributions/12_diffusion_occupancy/robot/STACK.md) |
+| C13 | Orion | [STACK.md](../contributions/13_latent_world_model/robot/STACK.md) |
+| C14 | Socrates | [STACK.md](../contributions/14_causal_risk_attribution/robot/STACK.md) |
+| C15 | Pulse | [STACK.md](../contributions/15_neuromorphic_sensing/robot/STACK.md) |
+| C16 | Federator | [STACK.md](../contributions/16_federated_nav_learning/robot/STACK.md) |
+| C17 | Cartographer | [STACK.md](../contributions/17_topological_semantic_maps/robot/STACK.md) |
+| C18 | Shield | [STACK.md](../contributions/18_formal_safety_shields/robot/STACK.md) |
+| C19 | Hermes | [STACK.md](../contributions/19_llm_mission_planner/robot/STACK.md) |
+| C20 | Clarity | [STACK.md](../contributions/20_multimodal_failure_explainer/robot/STACK.md) |
+| C21 | Pioneer | [STACK.md](../contributions/21_ppo_navigation_agent/robot/STACK.md) |
+| C22 | Mentor | [STACK.md](../contributions/22_curriculum_rl/robot/STACK.md) |
+| C23 | Splat | [STACK.md](../contributions/23_gaussian_splatting_mapper/robot/STACK.md) |
+| C24 | Radiance | [STACK.md](../contributions/24_nerf_uncertainty/robot/STACK.md) |
+| C25 | Resilient | [STACK.md](../contributions/25_adversarial_attack_simulator/robot/STACK.md) |
+| C26 | Harmonia | [STACK.md](../contributions/26_swarm_consensus/robot/STACK.md) |
+
+New launch and bundle identity tests are provided; runtime results are pending.

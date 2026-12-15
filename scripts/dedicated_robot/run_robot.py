@@ -133,7 +133,9 @@ def main(robot_id):
                     out / "build.log", 60)
             if args.prepare_only:
                 return 0
-            launch = start(["ros2", "launch", str(HERE / "dedicated.launch.py"),
+            from build import registry
+            local = ROOT / registry(robot_id)[0]["directory"] / "robot/simulation.launch.py"
+            launch = start(["ros2", "launch", str(local),
                             f"bundle:={out / 'bundle'}", f"rviz:={not args.headless}"], out / "launch.log")
             try:
                 checked([sys.executable, str(BRINGUP / "start_staged_simulation.py"),

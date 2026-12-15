@@ -8,6 +8,10 @@ on:
       - 'ros2_ws/src/dynnav_bringup/scripts/probe_navigation.py'
       - 'contributions/*/robot/model.sdf'
       - 'contributions/*/robot/scenario.json'
+      - 'contributions/*/robot/stack.json'
+      - 'contributions/*/robot/simulation.launch.py'
+      - 'contributions/*/robot/robot.rviz'
+      - 'contributions/*/robot/prepare.py'
       - 'configs/contributions/robot_fleet.json'
       - '.github/workflows/dedicated-robot-nav2.yml'
   workflow_dispatch:
@@ -75,7 +79,8 @@ jobs:
           scene_flags=()
           if [[ "${{ inputs.research_scene }}" == "true" ]]; then scene_flags+=(--scenario); fi
           python3 scripts/dedicated_robot/build.py --id "${{ matrix.id }}" --out "$out/bundle" --nav2-params "$(ros2 pkg prefix nav2_bringup)/share/nav2_bringup/params/nav2_params.yaml" --slam-params "$(ros2 pkg prefix slam_toolbox)/share/slam_toolbox/config/mapper_params_online_sync.yaml" "${scene_flags[@]}"
-          timeout --signal=INT --kill-after=20s 15m ros2 launch "$PWD/scripts/dedicated_robot/dedicated.launch.py" bundle:="$out/bundle" > "$out/launch.log" 2>&1 &
+          local_launch=$(python3 -c 'import json,sys; from pathlib import Path; r=json.load(open("configs/contributions/robot_fleet.json"))["robots"]; print(Path(next(x["directory"] for x in r if x["id"]==sys.argv[1]))/"robot/simulation.launch.py")' "${{ matrix.id }}")
+          timeout --signal=INT --kill-after=20s 15m ros2 launch "$PWD/$local_launch" bundle:="$out/bundle" rviz:=False > "$out/launch.log" 2>&1 &
           pid=$!
           trap 'kill -TERM "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
           python3 ros2_ws/src/dynnav_bringup/scripts/start_staged_simulation.py --simulation-only --out "$out/startup.json"

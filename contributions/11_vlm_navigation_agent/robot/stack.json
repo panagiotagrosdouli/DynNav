@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "C11",
+  "robot": "Iris",
+  "model": "c11",
+  "simulation_only": true,
+  "source_sdf": "model.sdf",
+  "scenario": "scenario.json",
+  "rviz": "robot.rviz",
+  "native_ros_launch": "simulation.launch.py",
+  "original_sensors": [
+    "imu",
+    "rgb",
+    "depth"
+  ],
+  "simulation_added_lidar": true,
+  "nav2": {
+    "planner": "baseline",
+    "base_frame": "base_footprint",
+    "track_unknown_space": true,
+    "goal_xy_tolerance_m": 0.1,
+    "goal_yaw_tolerance_rad": 0.25,
+    "progress_radius_m": 0.1,
+    "progress_timeout_s": 20,
+    "max_velocity": [
+      0.2,
+      0,
+      0.6
+    ],
+    "min_velocity": [
+      -0.15,
+      0,
+      -0.6
+    ]
+  },
+  "slam": {
+    "base_frame": "base_footprint",
+    "odom_frame": "odom",
+    "map_frame": "map",
+    "scan_topic": "/scan",
+    "use_sim_time": true,
+    "min_laser_range": 0.08,
+    "max_laser_range": 8
+  },
+  "mission": {
+    "name": "Ground a visual navigation goal",
+    "mode": "not_integrated",
+    "claim_gate": "Real identified VLM inference; reject unsafe or ungrounded goals.",
+    "physical_robot_trials": 0
+  }
+}
