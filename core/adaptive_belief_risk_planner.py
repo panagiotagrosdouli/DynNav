@@ -14,7 +14,10 @@ import argparse
 from pathlib import Path
 from typing import Dict, Any, Optional
 
-from adaptive_risk_policy import AdaptiveRiskPolicy, RiskContext
+if __package__:
+    from .adaptive_risk_policy import AdaptiveRiskPolicy, RiskContext
+else:
+    from adaptive_risk_policy import AdaptiveRiskPolicy, RiskContext
 
 
 # ---------------------------------------------------------------------------
@@ -43,27 +46,13 @@ def run_belief_risk_planner(
     import math
     import csv
 
-    csv_path = Path("belief_risk_lambda_sweep.csv")
-    if not csv_path.exists():
-        raise FileNotFoundError(
-            f"Could not find {csv_path}. "
-            "Make sure sweep_lambda_fused_risk.py has been run "
-            "and the CSV is in the project root."
-        )
-
-    # --- cache για να μην ξαναδιαβάζουμε το CSV κάθε φορά ---
-    # βάζουμε attribute στη function για να αποθηκεύσουμε τα rows
-    if not hasattr(run_belief_risk_planner, "_cached_rows"):
-        rows = []
-        with csv_path.open("r") as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                rows.append(row)
-        if not rows:
-            raise RuntimeError(f"{csv_path} is empty.")
-        run_belief_risk_planner._cached_rows = rows  # type: ignore
-    else:
-        rows = run_belief_risk_planner._cached_rows  # type: ignore
+    csv_path = Path(config_path) if config_path else Path(__file__).resolve().parents[1] / "contributions/03_belief_risk_planning/results/belief_risk_lambda_sweep.csv"
+    with csv_path.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    if not rows:
+        raise ValueError(f"{csv_path} is empty")
+    if not math.isfinite(lambda_value) or lambda_value < 0:
+        raise ValueError("invalid lambda")
 
     # helper για να βρούμε τιμή με fallback σε πολλά πιθανά column names
     def get_with_fallback(row: Dict[str, str], candidates, default: float) -> float:
@@ -73,7 +62,7 @@ def run_belief_risk_planner(
                     return float(row[key])
                 except ValueError:
                     continue
-        return float(default)
+        raise ValueError(f"missing numeric metric: {candidates}")
 
     # προσπαθούμε να εντοπίσουμε ποια στήλη είναι το λ
     possible_lambda_cols = ["lambda", "lambda_value", "lambda_fused", "lam"]
@@ -122,7 +111,7 @@ def run_belief_risk_planner(
 
     geom_length = get_with_fallback(
         best_row,
-        ["geom_length", "path_length", "length_cells", "L_geom"],
+        ["geom_length", "geometric_length", "path_length", "length_cells", "L_geom"],
         default=0.0,
     )
     num_cells = int(
@@ -135,7 +124,10 @@ def run_belief_risk_planner(
 
     # εδώ δεν έχουμε πραγματικό distance_to_goal από το sweep → βάζουμε 0.0
     distance_to_goal = 0.0
-    success = True  # το sweep λογικά είναι πάνω σε επιτυχημένες διαδρομές
+    status = best_row.get("found_path", best_row.get("success", "")).strip().lower()
+    if status not in {"true", "false", "1", "0"}:
+        raise ValueError("missing or invalid recorded success flag")
+    success = status in {"true", "1"}
 
     return {
         "fused_risk": fused_risk,
@@ -177,7 +169,7 @@ def run_adaptive_experiments(
     eta : float
         Step size for the lambda update.
     config_path : Optional[str]
-        Optional config file for the underlying planner.
+        Optional recorded lambda-sweep CSV path.
     """
     policy = AdaptiveRiskPolicy(
         lambda_init=lambda_init,
@@ -237,7 +229,7 @@ def run_adaptive_experiments(
             lambda_after = policy.update(
                 realized_risk=fused_risk,
                 context=context,
-            )
+            ) if success else lambda_before
 
             writer.writerow(
                 {
@@ -306,7 +298,7 @@ def parse_args() -> argparse.Namespace:
         "--config",
         type=str,
         default=None,
-        help="Optional config file path for the planner.",
+        help="Optional recorded lambda-sweep CSV path.",
     )
     parser.add_argument(
         "--output_csv",

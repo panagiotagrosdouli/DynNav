@@ -6,6 +6,7 @@ It updates the lambda weight based on realized fused risk
 (e.g. integrated uncertainty along the planned path).
 """
 
+import math
 from dataclasses import dataclass
 from typing import Optional
 
@@ -71,6 +72,8 @@ class AdaptiveRiskPolicy:
         min_distance_for_relaxation : float
             Distance threshold under which the pure target_risk is used.
         """
+        if not all(math.isfinite(v) for v in (lambda_init, lambda_min, lambda_max, target_risk, eta, min_distance_for_relaxation)) or not 0 <= lambda_min <= lambda_init <= lambda_max or min(target_risk, eta, min_distance_for_relaxation) < 0:
+            raise ValueError("invalid adaptive risk configuration")
         self.lambda_value = lambda_init
         self.lambda_min = lambda_min
         self.lambda_max = lambda_max
@@ -95,6 +98,8 @@ class AdaptiveRiskPolicy:
         if not self.adaptive_target_distance or context is None:
             return self.base_target_risk
 
+        if not math.isfinite(context.distance_to_goal):
+            raise ValueError("distance to goal must be finite")
         d = max(context.distance_to_goal, 0.0)
 
         if d <= self.min_distance_for_relaxation:
@@ -126,6 +131,8 @@ class AdaptiveRiskPolicy:
         float
             Updated lambda value (clamped within [lambda_min, lambda_max]).
         """
+        if not math.isfinite(realized_risk) or realized_risk < 0:
+            raise ValueError("realized risk must be finite and nonnegative")
         target = self._compute_effective_target(context)
         error = realized_risk - target
 

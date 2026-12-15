@@ -1,5 +1,13 @@
 import numpy as np
-from security_monitor import InnovationMonitor, MonitorConfig
+from importlib import import_module
+
+_monitor = import_module("contributions.08_security_ids.code.security_monitor")
+InnovationMonitor = _monitor.InnovationMonitor
+MonitorConfig = _monitor.MonitorConfig
+
+
+def wrap_angle(angle):
+    return (angle + np.pi) % (2 * np.pi) - np.pi
 
 
 class UKF:
@@ -41,14 +49,14 @@ class UKF:
           u = [vx, vy, yaw_rate] in world frame
         """
         u = np.asarray(u, dtype=float).reshape(-1)
-        if u.shape[0] != 3:
+        if u.shape[0] != 3 or not np.all(np.isfinite(u)) or not np.isfinite(dt) or dt < 0:
             raise ValueError("u must be [vx, vy, yaw_rate]")
 
         vx, vy, yaw_rate = float(u[0]), float(u[1]), float(u[2])
 
         self.x[0] += vx * dt
         self.x[1] += vy * dt
-        self.x[2] += yaw_rate * dt
+        self.x[2] = wrap_angle(self.x[2] + yaw_rate * dt)
 
         self.P = self.P + self.Q * dt
 
@@ -62,8 +70,10 @@ class UKF:
         z = np.asarray(z, dtype=float).reshape(3)
         H = np.eye(3)
         S = H @ self.P @ H.T + self.R_vo
-        K = self.P @ H.T @ np.linalg.inv(S)
+        if not np.all(np.isfinite(z)):
+            raise ValueError("invalid VO measurement")
         y = z - H @ self.x
+        y[2] = wrap_angle(y[2])
 
         # IDS: innovation gating
         info = self.mon_vo.update(y, S, meta={"sensor": "vo"})
@@ -77,15 +87,22 @@ class UKF:
         if info["triggered"]:
             self.security_alert = True
 
+        S = H @ self.P @ H.T + self.R_vo
+        K = np.linalg.solve(S, H @ self.P).T
         self.x = self.x + K @ y
-        self.P = (np.eye(3) - K @ H) @ self.P
+        self.x[2] = wrap_angle(self.x[2])
+        A = np.eye(3) - K @ H
+        self.P = A @ self.P @ A.T + K @ self.R_vo @ K.T
+        self.P = (self.P + self.P.T) / 2
 
     def update_imu(self, yaw_meas):
         yaw_meas = float(yaw_meas)
         H = np.array([[0.0, 0.0, 1.0]])
         S = H @ self.P @ H.T + self.R_imu
         K = self.P @ H.T @ np.linalg.inv(S)
-        y = yaw_meas - float(H @ self.x)
+        if not np.isfinite(yaw_meas):
+            raise ValueError("invalid yaw measurement")
+        y = wrap_angle(yaw_meas - self.x[2])
 
         info = self.mon_imu.update(np.array([y], dtype=float), S, meta={"sensor": "imu"})
         self.last_imu_ids = info
@@ -96,5 +113,10 @@ class UKF:
         if info["triggered"]:
             self.security_alert = True
 
-        self.x = self.x + (K.flatten() * y)
-        self.P = (np.eye(3) - K @ H) @ self.P
+        S = H @ self.P @ H.T + self.R_imu
+        K = np.linalg.solve(S, H @ self.P).T
+        self.x = self.x + K.flatten() * y
+        self.x[2] = wrap_angle(self.x[2])
+        A = np.eye(3) - K @ H
+        self.P = A @ self.P @ A.T + K @ self.R_imu @ K.T
+        self.P = (self.P + self.P.T) / 2
