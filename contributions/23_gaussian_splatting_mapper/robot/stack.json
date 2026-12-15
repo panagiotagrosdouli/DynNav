@@ -44,7 +44,7 @@
   },
   "mission": {
     "name": "Collect calibrated views for 3DGS",
-    "mode": "not_integrated",
+    "mode": "scoped_diagnostic",
     "claim_gate": "Train actual 3DGS and score unseen views/geometry.",
     "physical_robot_trials": 0
   }

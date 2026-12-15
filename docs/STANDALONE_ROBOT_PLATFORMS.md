@@ -58,7 +58,7 @@ are retained in a printed unique temporary directory.
 | C20 | Clarity | [launch.py](../contributions/20_multimodal_failure_explainer/robot/launch.py) | Synchronized simulated LiDAR/odometry/RGB and declared missing-input explanation |
 | C21 | Pioneer | [launch.py](../contributions/21_ppo_navigation_agent/robot/launch.py) | Bounded on-policy PPO simulation pilot with exclusive command bridge |
 | C22 | Mentor | [launch.py](../contributions/22_curriculum_rl/robot/launch.py) | Matched-budget goal-distance curriculum and fixed-target PPO pilot |
-| C23 | Splat | [launch.py](../contributions/23_gaussian_splatting_mapper/robot/launch.py) | Base stack only; research mission open |
+| C23 | Splat | [launch.py](../contributions/23_gaussian_splatting_mapper/robot/launch.py) | Live RGB-D Gaussian geometry diagnostic |
 | C24 | Radiance | [launch.py](../contributions/24_nerf_uncertainty/robot/launch.py) | Base stack only; research mission open |
 | C25 | Resilient | [launch.py](../contributions/25_adversarial_attack_simulator/robot/launch.py) | Base stack only; research mission open |
 | C26 | Harmonia | [launch.py](../contributions/26_swarm_consensus/robot/launch.py) | Base stack only; research mission open |
@@ -66,7 +66,7 @@ are retained in a printed unique temporary directory.
 C01 selects native ERGO; C03/C04/C07 submit contribution-native paths to
 FollowPath in mission mode. C02/C05/C06/C08/C09/C10 run existing scoped
 diagnostic or evaluation probes, not a proof of closed-loop research efficacy.
-C23–C26 reject mission mode instead of labeling baseline Nav2 as their algorithm.
+C24–C26 reject mission mode instead of labeling baseline Nav2 as their algorithm.
 The base stack uses baseline Nav2 for C02–C26. Missing algorithm integrations,
 sensor-specific validity and physical hardware remain open. No new runtime results
 are asserted by adding these launchers. See [existing evidence and scope](../scripts/dedicated_robot/README.md).
@@ -231,3 +231,5 @@ C20 Clarity: `--mission` is a read-only synchronized sensor-context and declared
 C21 Pioneer uses a C21-only exclusive simulation command bridge in mission mode. A short on-policy PPO rollout and genuine CPU gradient update are attempted with LiDAR, wheel odometry and Gazebo world pose; no Nav2 goal is sent. The initial/trained/heuristic comparison is shadow-only on training observations. No independent held-out or physical navigation result is claimed. See the C21 stack guide for dependency installation. Runtime validation is pending.
 
 C22 Mentor runs two fresh simulation arms with the same initial PPO weights and 24 training transitions / three update calls each; the fixed scheduler changes only goal distance, not world geometry. Both have eight deterministic evaluation transitions at a new relative heading, but different resulting start states and no held-out world. See C22 STACK.md for local runs and comparison. Runtime validation pending.
+
+C23 Splat: `--mission` collects synchronized simulated RGB and metric depth, applies the nominal SDF camera model and baseline, integrates a sparse training pixel set into the original Gaussian geometry mapper and measures same-frame withheld-pixel nearest-neighbour geometry against the raw point cloud. It does not train a differentiable renderer, validate novel views or publish navigation goals. Runtime validation pending.
