@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - run: python3 -m pip install PyYAML numpy
+      - run: python3 -m pip install PyYAML numpy scipy
       - run: python3 -m unittest discover -s scripts/dedicated_robot -p 'test_*.py'
   simulation:
     needs: contracts
@@ -35,7 +35,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        id: ${{ fromJSON(inputs.robot_ids || '["C08","C09","C10"]') }}
+        id: ${{ fromJSON(inputs.robot_ids || '["C15","C17","C18"]') }}
     env:
       ROS_DOMAIN_ID: '76'
       ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
@@ -97,6 +97,9 @@ jobs:
               ;;
             C09)
               python3 scripts/dedicated_robot/c09_live_pair.py --out "$out/c09" --clearance "$clearance"
+              ;;
+            C15|C17|C18)
+              python3 scripts/dedicated_robot/c15_c17_c18_live.py --id "${{ matrix.id }}" --out "$out/research" --clearance "$clearance"
               ;;
             C05)
               python3 scripts/dedicated_robot/c05_live_diagnostics.py --out "$out/c05"

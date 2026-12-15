@@ -25,6 +25,8 @@ class StandaloneTest(unittest.TestCase):
                 self.assertTrue(__import__("pathlib").Path(cmd[1]).is_file())
                 self.assertNotIn("TurtleBot3", " ".join(cmd))
         for i in range(11, 27):
+            if f"C{i:02d}" in MISSION_IDS:
+                continue
             with self.assertRaises(ValueError):
                 mission_command(f"C{i:02d}", ROOT / "unused", 0.4)
 
