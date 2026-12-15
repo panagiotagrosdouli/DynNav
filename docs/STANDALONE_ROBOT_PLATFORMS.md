@@ -221,3 +221,7 @@ C06 independently reproduced four SHA-256 verified original MiR100 recordings; s
 | C24 Radiance | [DATASET.md](../contributions/24_nerf_uncertainty/robot/DATASET.md) |
 | C25 Resilient | [DATASET.md](../contributions/25_adversarial_attack_simulator/robot/DATASET.md) |
 | C26 Harmonia | [DATASET.md](../contributions/26_swarm_consensus/robot/DATASET.md) |
+
+## C16 recorded-model transfer
+
+C16 now has a local read-only diagnostic using exact frozen MR.CLAM model parameters on timestamped simulated wheel odometry. It checks the source Git blob and reports source SHA-256, nonoverlapping one-second prediction windows, baselines, and odometry errors. This is not a deployed federation or a dynamic robot trial; runtime validation remains pending.

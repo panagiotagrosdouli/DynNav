@@ -43,7 +43,7 @@
   },
   "mission": {
     "name": "Train local client and aggregate models",
-    "mode": "not_integrated",
+    "mode": "scoped_diagnostic",
     "claim_gate": "Independent sessions and actual client updates.",
     "physical_robot_trials": 0
   }
