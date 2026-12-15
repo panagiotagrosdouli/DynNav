@@ -1,0 +1,43 @@
+{
+  "run_id": 49654238684,
+  "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+  "review_scope": "Downloaded original ZIPs, checked all manifest SHA-256 values and inspected representative frames; not proof of algorithmic superiority.",
+  "artifacts": [
+    {
+      "id": "C01",
+      "artifact_id": 16932339002,
+      "exit_code": 0,
+      "duration_seconds": 11.375
+    },
+    {
+      "id": "C02",
+      "artifact_id": 16933847725,
+      "exit_code": 0,
+      "duration_seconds": 11.875
+    },
+    {
+      "id": "C03",
+      "artifact_id": 16933522956,
+      "exit_code": 1,
+      "duration_seconds": 32.25
+    },
+    {
+      "id": "C04",
+      "artifact_id": 16932713677,
+      "exit_code": 1,
+      "duration_seconds": 38.125
+    },
+    {
+      "id": "C05",
+      "artifact_id": 16933802930,
+      "exit_code": 0,
+      "duration_seconds": 10.5
+    },
+    {
+      "id": "C06",
+      "artifact_id": 16934846962,
+      "exit_code": 0,
+      "duration_seconds": 8.625
+    }
+  ]
+}
