@@ -53,8 +53,10 @@ if __name__ == "__main__":
 
     # === Load VLA config ===
     cfg_path = 'vla_config.json'
-    with open(cfg_path, encoding='utf-8') as f:
-        cfg = json.load(f)
+    cfg = {'priority': 'combined', 'region': 'full'}
+    if os.path.isfile(cfg_path):
+        with open(cfg_path, encoding='utf-8') as f:
+            cfg.update(json.load(f))
     print('Offline visualization only: smoothed waypoints are NOT collision-checked.')
     priority = cfg.get("priority", "combined")
     region = cfg.get("region", "full")

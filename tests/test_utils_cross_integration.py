@@ -38,13 +38,13 @@ def test_bad_trust_fails_closed():
 def test_memory_row_col_and_atomic_validation():
     memory = FailureMemoryMap((2,4),decay=.5)
     memory.update_episode([(1,3),(1,3)],True)
-    assert memory.M[1,3] == 1
+    assert memory.M[1,3] == 2
     old = memory.M.copy()
     with pytest.raises(ValueError):
         memory.update_episode([(0,0),(-1,0)],True)
     assert np.array_equal(old,memory.M)
     memory.update_episode([],False)
-    assert memory.M[1,3] == .5
+    assert memory.M[1,3] == 1
 
 
 def test_c09_memory_planner_rejects_occupied_start():
@@ -89,3 +89,9 @@ def test_uncertainty_proxy_rejects_missing_coverage(tmp_path):
     with pytest.raises(ValueError):
         add_uncertainty(source,tmp_path/"output.csv")
     assert not (tmp_path/"output.csv").exists()
+
+
+def test_trajectory_rmse():
+    from utils.ukf_fusion_vo import rmse, compute_yaw_from_xy
+    assert rmse([0,2],[0,0]) == pytest.approx(np.sqrt(2))
+    assert np.allclose(compute_yaw_from_xy([0,-1,-2],[0,.01,0]), [np.pi-.01,np.pi-.01,np.pi+.01], atol=.001)

@@ -61,7 +61,10 @@ def rmse(a: np.ndarray, b: np.ndarray) -> float:
     """
     Υπολογισμός Root Mean Square Error μεταξύ δύο διαδρομών.
     """
-    return np.sqrt(np.mean((a - b) ** 2))
+    a,b = np.asarray(a,dtype=float),np.asarray(b,dtype=float)
+    if a.shape != b.shape or not a.size or not np.all(np.isfinite(a)) or not np.all(np.isfinite(b)):
+        raise ValueError('RMSE requires matching finite nonempty arrays')
+    return float(np.sqrt(np.mean((a-b)**2)))
 
 
 if __name__ == "__main__":
@@ -175,13 +178,13 @@ if __name__ == "__main__":
     # ==========================================================
     # 10. Υπολογισμός RMSE ως προς το smoothed VO reference
     # ==========================================================
-    rmse_vo_vs_ref = rmse(xs_vo + 0j, xs_ref + 0j) + rmse(ys_vo + 0j, ys_ref + 0j)
-    rmse_odom_vs_ref = rmse(x_odom + 0j, xs_ref + 0j) + rmse(y_odom + 0j, ys_ref + 0j)
-    rmse_ukf_vs_ref = rmse(x_est + 0j, xs_ref + 0j) + rmse(y_est + 0j, ys_ref + 0j)
+    rmse_vo_vs_ref = np.hypot(rmse(xs_vo, xs_ref), rmse(ys_vo, ys_ref))
+    rmse_odom_vs_ref = np.hypot(rmse(x_odom, xs_ref), rmse(y_odom, ys_ref))
+    rmse_ukf_vs_ref = np.hypot(rmse(x_est, xs_ref), rmse(y_est, ys_ref))
 
-    print(f"[STATS] RMSE VO vs smoothed ref (x+y):   {rmse_vo_vs_ref:.4f}")
-    print(f"[STATS] RMSE Odom vs smoothed ref (x+y): {rmse_odom_vs_ref:.4f}")
-    print(f"[STATS] RMSE UKF vs smoothed ref (x+y):  {rmse_ukf_vs_ref:.4f}")
+    print(f"[STATS] RMSE VO vs smoothed ref (2-D Euclidean):   {rmse_vo_vs_ref:.4f}")
+    print(f"[STATS] RMSE Odom vs smoothed ref (2-D Euclidean): {rmse_odom_vs_ref:.4f}")
+    print(f"[STATS] RMSE UKF vs smoothed ref (2-D Euclidean):  {rmse_ukf_vs_ref:.4f}")
 
     # ==========================================================
     # 11. Plot σύγκρισης
@@ -212,7 +215,7 @@ if __name__ == "__main__":
     plt.axis("equal")
     plt.xlabel("X (VO units)")
     plt.ylabel("Y (VO units)")
-    plt.title("UKF Fusion on Real VO Trajectory (x-z projection)")
+    plt.title("Synthetic sensor fusion with VO-derived reference")
     plt.legend()
     plt.grid(True)
 
@@ -222,5 +225,5 @@ if __name__ == "__main__":
 
     plt.show()
 
-    print("UKF fusion on real VO completed.")
+    print("Synthetic sensor fusion demo completed.")
 

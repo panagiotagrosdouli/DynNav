@@ -15,15 +15,15 @@ class FailureMemoryMap:
         self.decay = float(decay)
 
     def update_episode(self, trajectory_cells, failed: bool, weight=1.0):
-        """Add one increment per distinct visited cell; validate before mutation."""
+        """Preserve one increment per visit; validate the full trajectory before mutation."""
         if not np.isfinite(weight) or weight < 0:
             raise ValueError("invalid failure weight")
-        cells = set()
+        cells = []
         if failed:
             for row, col in trajectory_cells:
                 if not all(isinstance(v, Integral) for v in (row,col)) or not (0 <= row < self.M.shape[0] and 0 <= col < self.M.shape[1]):
                     raise ValueError("trajectory cell outside memory map")
-                cells.add((row,col))
+                cells.append((row,col))
         self.M *= self.decay
         for cell in cells:
             self.M[cell] += weight
