@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import json
 import os
 
-from multiobj_planner import load_vla_config
+from utils.trajectory_math import moving_average
 
 
 def load_replan_path(csv_path: str):
@@ -25,12 +25,7 @@ def moving_average_smooth(x: np.ndarray, window: int) -> np.ndarray:
     """
     Απλό 1D smoothing με moving average.
     """
-    if window < 2:
-        return x.copy()
-    if window % 2 == 0:
-        window += 1
-    kernel = np.ones(window) / window
-    return np.convolve(x, kernel, mode="same")
+    return moving_average(x, window)
 
 
 def pick_window_from_priority(priority: str) -> int:
@@ -57,7 +52,10 @@ if __name__ == "__main__":
     df_wp, xs, zs = load_replan_path(replan_csv)
 
     # === Load VLA config ===
-    cfg = load_vla_config()
+    cfg_path = 'vla_config.json'
+    with open(cfg_path, encoding='utf-8') as f:
+        cfg = json.load(f)
+    print('Offline visualization only: smoothed waypoints are NOT collision-checked.')
     priority = cfg.get("priority", "combined")
     region = cfg.get("region", "full")
     print(f"[VLA-SMOOTH] Using VLA config: priority={priority}, region={region}")

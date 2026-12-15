@@ -23,13 +23,15 @@ class SelfTrustManager:
         alpha_drift: float = 0.4,   # πόσο μετρά το drift mismatch
         safe_threshold: float = 0.5
     ):
+        if not all(np.isfinite(v) and 0 <= v <= 1 for v in (alpha_calib, alpha_drift, safe_threshold)):
+            raise ValueError('trust weights and threshold must be in [0,1]')
         self.alpha_calib = alpha_calib
         self.alpha_drift = alpha_drift
         self.safe_threshold = safe_threshold
         self.states = {}
 
     def register_robot(self, robot_id: int):
-        self.states[robot_id] = SelfTrustState(robot_id=robot_id)
+        self.states.setdefault(robot_id, SelfTrustState(robot_id=robot_id))
 
     def update(
         self,
@@ -54,6 +56,9 @@ class SelfTrustManager:
 
         st = self.states[robot_id]
 
+        if not all(np.isfinite(v) and v >= 0 for v in (calibration_error, expected_drift, observed_drift)) or calibration_error > 1:
+            st.S, st.safe_mode = 0.0, True
+            return st.S, st.safe_mode
         drift_mismatch = max(0.0, (observed_drift - expected_drift))
         drift_mismatch = min(drift_mismatch, 1.0)
 

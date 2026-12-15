@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from ukf_fusion import UKF  # κλάση UKF που ήδη έχεις
+from utils.trajectory_math import moving_average as _moving_average
 
 
 def load_vo_trajectory(csv_path: str = "vo_trajectory.csv"):
@@ -30,10 +30,19 @@ def compute_yaw_from_xy(xs: np.ndarray, ys: np.ndarray) -> np.ndarray:
     Επιστρέφει:
         yaws: numpy array με yaw (rad) για κάθε σημείο.
     """
+    xs, ys = np.asarray(xs, dtype=float), np.asarray(ys, dtype=float)
+    if xs.ndim != 1 or xs.shape != ys.shape or not len(xs) or not np.all(np.isfinite(xs)) or not np.all(np.isfinite(ys)):
+        raise ValueError('expected matching nonempty finite coordinate arrays')
     dx = np.diff(xs, prepend=xs[0])
     dy = np.diff(ys, prepend=ys[0])
     yaws = np.arctan2(dy, dx)
-    return yaws
+    moving = np.flatnonzero(np.hypot(dx,dy) > 1e-12)
+    if moving.size:
+        yaws[:moving[0]] = yaws[moving[0]]
+        for i in range(moving[0]+1, len(yaws)):
+            if np.hypot(dx[i],dy[i]) <= 1e-12:
+                yaws[i] = yaws[i-1]
+    return np.unwrap(yaws)
 
 
 def moving_average(x: np.ndarray, window: int = 31) -> np.ndarray:
@@ -45,12 +54,7 @@ def moving_average(x: np.ndarray, window: int = 31) -> np.ndarray:
     Επιστρέφει:
         smoothed: numpy array με φιλτραρισμένες τιμές.
     """
-    if window < 3:
-        return x.copy()
-    if window % 2 == 0:
-        window += 1  # κάν' το περιττό
-    kernel = np.ones(window) / window
-    return np.convolve(x, kernel, mode="same")
+    return _moving_average(x, window)
 
 
 def rmse(a: np.ndarray, b: np.ndarray) -> float:
@@ -129,6 +133,8 @@ if __name__ == "__main__":
     # ==========================================================
     # 8. UKF fusion (VO + Odom + IMU)
     # ==========================================================
+    from core.ukf_fusion import UKF
+    print('Synthetic derived odometry/IMU and smoothed VO reference: not independent ground truth.')
     ukf = UKF()
     x_est, y_est = [], []
 

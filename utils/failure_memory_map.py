@@ -1,35 +1,35 @@
-# failure_memory_map.py
+"""Decaying historical failure evidence; coordinates are (row, column)."""
 from __future__ import annotations
+
+from numbers import Integral
 import numpy as np
 
-class FailureMemoryMap:
-    """
-    Persistent grid that accumulates failure evidence over episodes.
-    M in [0, +inf). You can cap/normalize when used in planning.
-    """
 
-    def __init__(self, shape, decay: float = 0.98):
+class FailureMemoryMap:
+    def __init__(self, shape, decay=0.98):
+        if len(shape) != 2 or any(not isinstance(n, Integral) or n <= 0 for n in shape):
+            raise ValueError("shape must have two positive dimensions")
+        if not np.isfinite(decay) or not 0 <= decay <= 1:
+            raise ValueError("decay must be in [0,1]")
         self.M = np.zeros(shape, dtype=float)
         self.decay = float(decay)
 
-    def update_episode(self, trajectory_cells, failed: bool, weight: float = 1.0):
-        """
-        trajectory_cells: list of (x,y)
-        failed: whether the episode failed
-        weight: update magnitude
-        """
-        # mild forgetting
+    def update_episode(self, trajectory_cells, failed: bool, weight=1.0):
+        """Add one increment per distinct visited cell; validate before mutation."""
+        if not np.isfinite(weight) or weight < 0:
+            raise ValueError("invalid failure weight")
+        cells = set()
+        if failed:
+            for row, col in trajectory_cells:
+                if not all(isinstance(v, Integral) for v in (row,col)) or not (0 <= row < self.M.shape[0] and 0 <= col < self.M.shape[1]):
+                    raise ValueError("trajectory cell outside memory map")
+                cells.add((row,col))
         self.M *= self.decay
-
-        if not failed:
-            return
-
-        # add failure mass along trajectory (or subset)
-        for (x,y) in trajectory_cells:
-            self.M[x,y] += weight
+        for cell in cells:
+            self.M[cell] += weight
 
     def normalized(self, eps=1e-9):
-        m = self.M
-        if m.max() < eps:
-            return np.zeros_like(m)
-        return m / (m.max() + eps)
+        if not np.isfinite(eps) or eps <= 0:
+            raise ValueError("eps must be positive")
+        maximum = float(self.M.max())
+        return np.zeros_like(self.M) if maximum < eps else self.M / maximum

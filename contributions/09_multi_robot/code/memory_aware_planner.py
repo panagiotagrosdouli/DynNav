@@ -5,7 +5,7 @@ import heapq
 import numpy as np
 from typing import Dict, Tuple, List, Optional
 
-from failure_memory_map import FailureMemoryMap
+from utils.failure_memory_map import FailureMemoryMap
 
 @dataclass
 class MemoryWeights:
@@ -18,8 +18,13 @@ def manhattan(a, b):
 
 class MemoryAwareAStar:
     def __init__(self, occ, risk, memory: FailureMemoryMap, start, goal, w: MemoryWeights):
-        assert occ.shape == risk.shape == memory.M.shape
-        self.occ = occ.astype(np.uint8)
+        if occ.ndim != 2 or occ.shape != risk.shape or occ.shape != memory.M.shape:
+            raise ValueError('occupancy, risk and memory shapes must agree')
+        if np.any(~np.isfinite(risk[occ == 0])) or np.any(risk[occ == 0] < 0):
+            raise ValueError('invalid free-cell risk')
+        if not all(np.isfinite(v) and v >= 0 for v in (w.alpha_L,w.beta_R,w.delta_M)):
+            raise ValueError('invalid memory planner weights')
+        self.occ = occ != 0
         self.risk = risk.astype(float)
         self.mem = memory
         self.start = start
@@ -37,7 +42,10 @@ class MemoryAwareAStar:
         return float(manhattan((x,y), self.goal))*self.w.alpha_L
 
     def plan(self):
-        INF = 1e18
+        for row,col in (self.start,self.goal):
+            if not (0 <= row < self.H and 0 <= col < self.W) or self.occ[row,col]:
+                return [], {'success': False, 'expansions': 0, 'reason': 'invalid endpoint'}
+        INF = float('inf')
         memN = self.mem.normalized()
 
         g: Dict[Tuple[int,int], float] = {self.start: 0.0}
