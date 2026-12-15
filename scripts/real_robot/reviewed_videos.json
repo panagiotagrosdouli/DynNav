@@ -1,0 +1,79 @@
+{
+  "run_id": 49654238684,
+  "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+  "review_scope": "Downloaded original ZIPs, checked all manifest SHA-256 values and inspected representative frames; not proof of algorithmic superiority.",
+  "artifacts": [
+    {
+      "id": "C01",
+      "artifact_id": 16932339002,
+      "exit_code": 0,
+      "duration_seconds": 11.375,
+      "sha256": {
+        "mission.mp4": "b8db3086e44d243afc26b8abb8a01cdb3dea0cebf99530874035d3daa0a129a9",
+        "preview.gif": "56f9dbd27de471bba3b405d78ec9a0afc44124a5ebde1cbff5b0fff42a783772",
+        "video_metadata.json": "b24a4466add25f0e11f4b1ddd304476c33dd1ab9a1650b028ac2d0c950bfa447",
+        "windows.txt": "73eafd375a1855d9261ad7ba77cc87576e23ac808a039ca8f78bffbcbe2978ef"
+      }
+    },
+    {
+      "id": "C02",
+      "artifact_id": 16933847725,
+      "exit_code": 0,
+      "duration_seconds": 11.875,
+      "sha256": {
+        "mission.mp4": "15193b956c913ae155836481f5a6d8df4a89d99d3964d91344ac499dd6f4a340",
+        "preview.gif": "5390f16f17170be8bc29457b88a86bc8247ad1ffe41f27b1a8e1b4d5df8b874f",
+        "video_metadata.json": "5c4938586ff777e6565a61bdb10899d407b0eeefb4558fb069e12f4158ce3ec8",
+        "windows.txt": "893a65da65b9a1055c41056d3d7c541491349f1f7c0d60d426fe9fa86bcb389d"
+      }
+    },
+    {
+      "id": "C03",
+      "artifact_id": 16933522956,
+      "exit_code": 1,
+      "duration_seconds": 32.25,
+      "sha256": {
+        "mission.mp4": "ea02c2e58c55e57fa8781848a78dc85f9f2d0b31af093627a85ef46d95c955ae",
+        "preview.gif": "798ce4065e2a5793ef410d8ec0b1a792130bc3205c50257fdf48142cc14a5b53",
+        "video_metadata.json": "484970156fe7aa1c9db5e1fafe90094c09ff5d69a71af1c599f514291d714c47",
+        "windows.txt": "8f1e40bc6607cbc8514fb3e387c36f83b0a04a0373058a06d2b9f37af45b7819"
+      }
+    },
+    {
+      "id": "C04",
+      "artifact_id": 16932713677,
+      "exit_code": 1,
+      "duration_seconds": 38.125,
+      "sha256": {
+        "mission.mp4": "b0641f9b13d6b0fb015d11a282ce3984a3bbb862dd762d1143724e6722e9eae0",
+        "preview.gif": "330f99dcb53977d416394e798c677b4ebf9872a2ae70b1e03bed867cc6c7a397",
+        "video_metadata.json": "a0c48ad7cb959316bd222d149c9a7d0d44c44fa184bb5db01a837d44e07f53ac",
+        "windows.txt": "07dcece47fd605109e8bd6acdbceb78f1209bbd744d4c118899031996b6540f6"
+      }
+    },
+    {
+      "id": "C05",
+      "artifact_id": 16933802930,
+      "exit_code": 0,
+      "duration_seconds": 10.5,
+      "sha256": {
+        "mission.mp4": "b81528669a1cafc084b84f1e52a99812af91acc92832d36740847dac1bd78038",
+        "preview.gif": "9708b030a70b5d90dd6699edee7a6144a0493e05c01b6c173e748424c4b16146",
+        "video_metadata.json": "2c9b30e5aac7c84a0771ff8a3e3327dc890854ebfc9fe13f731f9f7557765627",
+        "windows.txt": "c7d106dd19fb20c523a9acb5016eea6fe5233525087b42359b838e5877d53455"
+      }
+    },
+    {
+      "id": "C06",
+      "artifact_id": 16934846962,
+      "exit_code": 0,
+      "duration_seconds": 8.625,
+      "sha256": {
+        "mission.mp4": "cd33345c8fa74609304dfa5fcb89725b5fcfd0e17fb8d8dfb6285a7345faa7c2",
+        "preview.gif": "98044d5770a471658bd436128e2a19a4c9127ced8eb4f21fe86b4e83963f5e26",
+        "video_metadata.json": "061dc39b61e392bde0ab616282882a7f61086ef5fe625272a86e5cab3a69936c",
+        "windows.txt": "d58ecb9ee066b996d79115444f5b5156c086c5b70f7ddc54da572f0bb4925144"
+      }
+    }
+  ]
+}

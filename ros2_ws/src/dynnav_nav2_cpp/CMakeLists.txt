@@ -16,6 +16,7 @@ find_package(nav2_costmap_2d REQUIRED)
 find_package(nav_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
+find_package(sensor_msgs REQUIRED)
 find_package(nav2_util REQUIRED)
 find_package(pluginlib REQUIRED)
 find_package(tf2_ros REQUIRED)
@@ -53,6 +54,10 @@ ament_target_dependencies(dynnav_global_planner
   tf2_ros
   tf2_geometry_msgs
 )
+
+add_executable(recorded_sensor_receiver src/recorded_sensor_receiver.cpp)
+ament_target_dependencies(recorded_sensor_receiver rclcpp sensor_msgs nav_msgs std_msgs)
+install(TARGETS recorded_sensor_receiver DESTINATION lib/${PROJECT_NAME})
 
 pluginlib_export_plugin_description_file(nav2_core dynnav_global_planner_plugin.xml)
 
