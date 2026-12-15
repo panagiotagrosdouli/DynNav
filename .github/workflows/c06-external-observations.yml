@@ -1,0 +1,34 @@
+name: C06 independent authentic radio and AGV discharge data
+on:
+  pull_request:
+    paths:
+      - 'scripts/real_robot/c06_external_observations.py'
+      - 'scripts/real_robot/test_c06_external_observations.py'
+      - '.github/workflows/c06-external-observations.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'rosbags>=0.10,<0.11'
+      - run: python -m unittest discover -s scripts/real_robot -p test_c06_external_observations.py
+      - name: Acquire checksum-pinned public datasets and evaluate separate scopes
+        run: |
+          mkdir -p results/c06_external_observations
+          git rev-parse HEAD > results/c06_external_observations/source_revision.txt
+          python scripts/real_robot/c06_external_observations.py --data "$RUNNER_TEMP/c06-external" --out results/c06_external_observations
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c06-external-real-radio-and-agv-discharge
+          path: results/c06_external_observations/
+          if-no-files-found: warn
