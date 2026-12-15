@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import heapq
+from modules.planning.grid_contract import plan_astar
 import numpy as np
 
 class AStar:
@@ -21,25 +21,7 @@ class AStar:
         return result
 
     def plan(self, start, goal):
-        pq = []
-        heapq.heappush(pq, (0, start))
-        came = {start: None}
-        cost = {start: 0}
-
-        while pq:
-            _, current = heapq.heappop(pq)
-
-            if current == goal:
-                return self.extract_path(came, current)
-
-            for n in self.neighbors(current):
-                new_cost = cost[current] + 1
-                if n not in cost or new_cost < cost[n]:
-                    cost[n] = new_cost
-                    priority = new_cost + self.heuristic(n, goal)
-                    heapq.heappush(pq, (priority, n))
-                    came[n] = current
-        return None
+        return plan_astar(self.grid, start, goal)
 
     def extract_path(self, came, current):
         path = []

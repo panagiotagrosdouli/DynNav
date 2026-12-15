@@ -1,0 +1,7 @@
+# Whole-programme evidence integration
+
+This change reconciles the 28 historical records, 28 source contracts, 28 replay requests and 21 distinct GitHub Actions run receipts at PR #475 head `3d611275f89634a80e051a7ede37dc53deed1e2b`. All 21 run paths and head revisions were checked through the GitHub API; they were queued at observation. The [snapshot](REAL_DATA_RERUN_SNAPSHOT_2026-12-16.json) is historical, not live. The Streamlit page links to each live workflow and exports a joined inventory. Shared workflow conclusions cannot establish per-track outcomes, and retained-file digests are not raw dataset or archived-run digests.
+
+The common gate rejects missing/duplicate tracks, mismatched reports, unsupported physical validation claims and mismatched workflow receipts. CI checks existing triggers; Docker rendering does not require the .github tree. The dashboard dependency and Docker packaging changes overlap PR #463; no algorithm or historical result is changed here. New tests and dashboard execution remain subject to verification.
+
+C00–C27 still require separate scientific work: independent labels, held-out environments, comparison of actual algorithms, physical actuation and safety checks where applicable. Existing [ledger](REAL_DATA_REPLAY_2026-12-15.md) retains the individual scientific blockers.

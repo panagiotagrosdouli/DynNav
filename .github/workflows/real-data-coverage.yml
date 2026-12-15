@@ -6,6 +6,9 @@ on:
       - 'configs/contributions/full_recorded_validation.json'
       - 'scripts/dataset_program/**'
       - 'configs/contributions/real_data_gate.json'
+      - 'src/dynnav_dashboard/revalidation.py'
+      - 'docs/audits/REAL_DATA_RERUN_SNAPSHOT_2026-12-16.json'
+      - 'tests/test_revalidation_contract.py'
       - '.github/workflows/real-data-coverage.yml'
   workflow_dispatch:
 permissions:

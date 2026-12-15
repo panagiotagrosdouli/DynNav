@@ -1,0 +1,39 @@
+name: Independent original NYU semantic and RoboNar expert annotation evidence
+on:
+  pull_request:
+    paths:
+      - 'scripts/real_robot/independent_semantic_failure.py'
+      - '.github/workflows/independent-semantic-failure.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [robonar, nyu]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: matrix.mode == 'nyu'
+        run: pip install 'numpy<3' 'scipy<2' 'h5py<4' 'scikit-learn<2'
+      - name: Acquire original public research dataset and evaluate
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          mkdir -p "results/independent-$MODE"
+          git rev-parse HEAD > "results/independent-$MODE/source_revision.txt"
+          python scripts/real_robot/independent_semantic_failure.py --mode "$MODE" --data "$RUNNER_TEMP/original-$MODE" --out "results/independent-$MODE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: independent-original-${{ matrix.mode }}
+          path: results/independent-${{ matrix.mode }}/
+          if-no-files-found: warn

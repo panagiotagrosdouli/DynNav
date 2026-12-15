@@ -15,6 +15,10 @@ class AdaptiveTauConfig:
     local_radius: int = 0
     eps: float = 1e-9
 
+    def __post_init__(self):
+        if not 0 <= self.tau_min <= self.tau_max <= 1 or self.local_radius < 0:
+            raise ValueError("invalid tau configuration")
+
 
 def clip(x: float, lo: float, hi: float) -> float:
     return max(lo, min(hi, x))
@@ -23,6 +27,8 @@ def clip(x: float, lo: float, hi: float) -> float:
 def local_mean_I(I_grid: np.ndarray, s: Coord, r: int) -> float:
     y, x = s
     h, w = I_grid.shape
+    if r < 0 or not (0 <= y < h and 0 <= x < w):
+        raise ValueError("invalid local neighborhood")
     y0, y1 = max(0, y - r), min(h, y + r + 1)
     x0, x1 = max(0, x - r), min(w, x + r + 1)
     patch = I_grid[y0:y1, x0:x1]
@@ -34,10 +40,9 @@ def compute_self_trust(I_grid: np.ndarray, start: Coord, cfg: AdaptiveTauConfig)
     Simple, interpretable proxy:
       trust S in [0,1], higher = more confident environment is recoverable.
     """
-    if cfg.local_radius > 0:
-        I0 = local_mean_I(I_grid, start, cfg.local_radius)
-    else:
-        I0 = float(I_grid[start])
+    I0 = local_mean_I(I_grid, start, cfg.local_radius)
+    if not np.isfinite(I0):
+        raise ValueError("irreversibility estimate must be finite")
     S = 1.0 - clip(I0, 0.0, 1.0)
     return clip(S, 0.0, 1.0)
 
@@ -47,6 +52,8 @@ def adaptive_tau_from_trust(S: float, cfg: AdaptiveTauConfig) -> float:
     If trust is low (S small), request more permissive threshold (higher tau).
     tau_request = tau_min + (1-S)*(tau_max - tau_min)
     """
+    if not np.isfinite(S):
+        raise ValueError("trust must be finite")
     S = clip(float(S), 0.0, 1.0)
     tau = cfg.tau_min + (1.0 - S) * (cfg.tau_max - cfg.tau_min)
     return clip(float(tau), cfg.tau_min, cfg.tau_max)

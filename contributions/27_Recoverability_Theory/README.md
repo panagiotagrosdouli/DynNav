@@ -210,3 +210,7 @@ Several of these steps now exist elsewhere in DynNav for the current history-con
 ## Claim boundary
 
 C27 currently contributes a structured research agenda, terminology, candidate formulations, and falsification criteria. It does not currently contribute an independently validated algorithm, benchmark result, hardware result, or formal theorem from this directory alone.
+
+## Independent physical return evidence gate
+
+[Paired physical trial intake](../../docs/INDEPENDENT_REAL_WORLD_GAP_PROGRAMME.md) retains observed outcomes and censoring, without inferring a theorem or unreachable state from an unattempted or unsuccessful return. No new physical return trial.

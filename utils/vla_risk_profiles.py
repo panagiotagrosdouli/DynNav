@@ -13,7 +13,7 @@ Language-level intents -> planner weight profiles.
 χαρτογραφείται σε διαφορετικά βάρη / παραμέτρους.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 
 @dataclass
@@ -80,7 +80,7 @@ def get_planner_profile(intent: str) -> PlannerWeights:
     """
     intent = intent.strip().lower()
     if intent in INTENT_PROFILES:
-        return INTENT_PROFILES[intent]
+        return replace(INTENT_PROFILES[intent])
 
     # default ουδέτερο profile
     return PlannerWeights(

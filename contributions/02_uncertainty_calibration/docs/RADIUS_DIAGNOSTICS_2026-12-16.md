@@ -1,0 +1,5 @@
+# C02 held-out radius diagnostics
+
+The original pinned LILocBench fit/calibration session and distinct test session, time windows, proxy, calibration levels and existing output columns remain unchanged. New per-method metrics include upper-quantile pinball loss, mean and maximum exceedance, and coverage and radius by a speed stratum defined solely from the fit session. Empty strata are reported with n=0. These are descriptive correlated observations, not independent samples or safety certification.
+
+A positive scalar multiplier cancels in normalized split-quantile calibration: multiplying both calibration and test scales by c yields the same radius after dividing calibration residuals by c. Report the maximum numerical discrepancy rather than claiming an independent interval gain. Negative input scales/errors and invalid coverage multipliers are rejected. Zero-scale flooring remains for compatibility. No historical metrics or data are overwritten. The new real-data run requires artifact inspection; unit fixtures are synthetic and not empirical evidence.

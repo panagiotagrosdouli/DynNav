@@ -215,6 +215,23 @@ def parameters(r,m,nav2,slam):
     v=p["velocity_smoother"]["ros__parameters"]
     v["max_velocity"]=[float(x) for x in n["max_velocity"]]
     v["min_velocity"]=[float(x) for x in n["min_velocity"]]
+    # MPPI must predict velocities the downstream smoother can actually deliver.
+    # Preserve the frozen goal/progress gates and all obstacle critics.
+    for plugin_id in controller.get("controller_plugins", []):
+        plugin = controller[plugin_id]
+        if plugin.get("plugin") != "nav2_mppi_controller::MPPIController":
+            continue
+        if plugin.get("motion_model") != "DiffDrive":
+            raise ValueError("dedicated differential-drive model requires MPPI DiffDrive")
+        lo, hi = v["min_velocity"], v["max_velocity"]
+        if lo[1] != 0. or hi[1] != 0. or lo[2] != -hi[2]:
+            raise ValueError("unexpected dedicated differential-drive velocity contract")
+        plugin.update(vx_min=lo[0], vx_max=hi[0], vy_max=0., wz_max=hi[2])
+        # Do not increase acceleration capability above the supplied smoother.
+        if "max_accel" in v and "max_decel" in v:
+            plugin["ax_max"] = min(float(plugin["ax_max"]), float(v["max_accel"][0]))
+            plugin["ax_min"] = max(float(plugin["ax_min"]), float(v["max_decel"][0]))
+            plugin["az_max"] = min(float(plugin["az_max"]), float(v["max_accel"][2]), -float(v["max_decel"][2]))
     s=copy.deepcopy(slam)
     stack,_=read_stack(r,ROOT/r["directory"]/"robot/stack.json")
     slam_values=dict(stack["slam"])

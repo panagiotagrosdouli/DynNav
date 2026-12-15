@@ -6,11 +6,19 @@ from dataclasses import dataclass
 class EWMAConfig:
     lam: float = 0.05  # smoothing in (0,1]
 
+    def __post_init__(self):
+        if not np.isfinite(self.lam) or not 0 < self.lam <= 1:
+            raise ValueError('EWMA lambda must be in (0, 1]')
+
 
 @dataclass
 class CUSUMConfig:
     k: float = 1.5     # reference value (drift); larger -> less sensitive
     h: float = 20.0    # threshold on cumulative sum (alarm when g>=h)
+
+    def __post_init__(self):
+        if not np.isfinite(self.k) or self.k < 0 or not np.isfinite(self.h) or self.h <= 0:
+            raise ValueError('invalid CUSUM configuration')
 
 
 class EWMADetector:
@@ -27,6 +35,8 @@ class EWMADetector:
 
     def update(self, x: float) -> float:
         x = float(x)
+        if not np.isfinite(x) or x < 0:
+            raise ValueError('score must be finite and nonnegative')
         if self.s is None:
             self.s = x
         else:
@@ -50,6 +60,8 @@ class CUSUMDetector:
 
     def update(self, x: float) -> float:
         x = float(x)
+        if not np.isfinite(x) or x < 0:
+            raise ValueError('score must be finite and nonnegative')
         self.g = max(0.0, self.g + (x - self.cfg.k))
         return float(self.g)
 
@@ -63,10 +75,15 @@ def nis_from_innovation(nu: np.ndarray, S: np.ndarray) -> float:
     nu: (m,) or (m,1)
     S:  (m,m)
     """
-    nu = np.asarray(nu, dtype=float).reshape(-1, 1)
+    nu = np.asarray(nu, dtype=float).reshape(-1)
     S = np.asarray(S, dtype=float)
+    if not nu.size or S.shape != (nu.size, nu.size) or not np.all(np.isfinite(nu)) or not np.all(np.isfinite(S)):
+        raise ValueError('invalid innovation or covariance')
+    if not np.allclose(S, S.T, rtol=1e-8, atol=1e-12):
+        raise ValueError('innovation covariance must be symmetric')
     try:
-        Sinv = np.linalg.inv(S)
-    except np.linalg.LinAlgError:
-        Sinv = np.linalg.pinv(S)
-    return float((nu.T @ Sinv @ nu).squeeze())
+        L = np.linalg.cholesky(S)
+    except np.linalg.LinAlgError as exc:
+        raise ValueError('innovation covariance must be positive definite') from exc
+    whitened = np.linalg.solve(L, nu)
+    return float(whitened @ whitened)

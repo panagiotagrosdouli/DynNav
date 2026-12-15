@@ -15,14 +15,12 @@ class FrontierExplorer:
         unknown = (self.grid == -1)
         free = (self.grid == 0)
 
-        frontier = np.zeros_like(self.grid)
-
-        for y in range(1, self.grid.shape[0]-1):
-            for x in range(1, self.grid.shape[1]-1):
-                if free[y, x]:
-                    if np.any(unknown[y-1:y+2, x-1:x+2]):
-                        frontier[y, x] = 1
-
+        frontier = np.zeros_like(free)
+        frontier[1:, :] |= unknown[:-1, :]
+        frontier[:-1, :] |= unknown[1:, :]
+        frontier[:, 1:] |= unknown[:, :-1]
+        frontier[:, :-1] |= unknown[:, 1:]
+        frontier &= free
         clusters, n = label(frontier)
         frontier_list = []
 

@@ -16,6 +16,8 @@ import numpy as np
 from PIL import Image
 import yaml
 
+from independent_grid_oracle import shortest_distance
+
 REPO="Ekumen-OS/beluga-demos"
 REVISION="c94656855a5ad2a494d89e23f320e77d18d7284a"
 BASE="localization/beluga_demo_lidar_localization/maps/magazino_hallway/"
@@ -90,6 +92,7 @@ def check_rows(rows,free):
             raise ValueError("invalid endpoints")
         groups[q,rep,mode]=a
     queries=[]
+    independent_costs={}
     for q in range(64):
         pairs=[[groups[q,i,m] for i in range(6)] for m in (0,1)]
         all_rows=pairs[0]+pairs[1]
@@ -99,10 +102,16 @@ def check_rows(rows,free):
             if len({(r["expansions"],r["neural_calls"]) for r in group})!=1:
                 raise ValueError("nondeterministic search statistics")
         a,b=pairs[0][0],pairs[1][0]
+        key=(min(a["start"],a["goal"]),max(a["start"],a["goal"]))
+        if key not in independent_costs:
+            independent_costs[key]=shortest_distance(free,*key)
+        if independent_costs[key]!=a["bfs_cost"]:
+            raise ValueError("native BFS disagrees with independent Python oracle")
         if b["bfs_cost"]>=0 and b["neural_calls"]<=0:
             raise ValueError("learned search did not evaluate checkpoint")
         queries.append(dict(query=q,start_xy=[a["start"]%w,a["start"]//w],
             goal_xy=[a["goal"]%w,a["goal"]//w],bfs_cost=a["bfs_cost"],
+            independent_bfs_cost=independent_costs[key],
             baseline_expansions=a["expansions"],learned_expansions=b["expansions"],
             learned_calls=b["neural_calls"],
             baseline_median_ns=statistics.median(r["elapsed_ns"] for r in pairs[0]),
@@ -114,7 +123,8 @@ def check_rows(rows,free):
         delta=[q["learned_"+k]-q["baseline_"+k] for q in reachable]
         return dict(median_delta=statistics.median(delta),lower=sum(d<0 for d in delta),
                     equal=sum(d==0 for d in delta),higher=sum(d>0 for d in delta))
-    return dict(timed_rows=len(rows),reachable_queries=len(reachable),
+    return dict(timed_rows=len(rows),independently_checked_queries=len(queries),
+        independent_oracle="Python four-connected BFS; outside timed search",reachable_queries=len(reachable),
         unreachable_queries=len(queries)-len(reachable),
         distinct_endpoint_pairs=len({(tuple(q["start_xy"]),tuple(q["goal_xy"])) for q in queries}),
         reachable_latency_ns=summarize("median_ns"),
@@ -174,7 +184,7 @@ def main():
                 raise ValueError("native benchmark failed: "+name)
             info.update(check_rows(list(csv.DictReader(io.StringIO(run.stdout.decode()))),free))
         report["passed"]=True
-    except (OSError,ValueError,RuntimeError,subprocess.TimeoutExpired) as exc:
+    except (OSError,ValueError,RuntimeError,AssertionError,subprocess.TimeoutExpired) as exc:
         report["blocker"]=f"{type(exc).__name__}: {exc}"
     finally:
         (args.out/"summary.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")

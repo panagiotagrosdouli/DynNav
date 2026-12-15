@@ -1,0 +1,31 @@
+name: Real NaviTrace independent image and instruction grounding
+on:
+  pull_request:
+    paths:
+      - 'scripts/real_robot/navitrace_grounding.py'
+      - '.github/workflows/real-navitrace-grounding.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  grounding:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'huggingface_hub<2' 'pyarrow<25' 'pillow<13' 'numpy<3' 'scikit-learn<2'
+      - run: |
+          mkdir -p results/real-navitrace
+          git rev-parse HEAD > results/real-navitrace/source_revision.txt
+          python scripts/real_robot/navitrace_grounding.py --data "$RUNNER_TEMP/navitrace" --out results/real-navitrace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-navitrace-grounding
+          path: results/real-navitrace/
+          if-no-files-found: warn

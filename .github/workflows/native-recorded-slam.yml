@@ -1,0 +1,58 @@
+name: Original Dingo native ROS2 SLAM Toolbox mapping
+on:
+  pull_request:
+    paths:
+      - 'scripts/real_robot/replay_native_slam.py'
+      - 'scripts/real_robot/test_native_slam.py'
+      - '.github/workflows/native-recorded-slam.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mapping:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    timeout-minutes: 30
+    env:
+      ROS_DOMAIN_ID: '179'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+      OPENBLAS_NUM_THREADS: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install native ROS2 and SLAM Toolbox
+        run: |
+          bash scripts/ci/apt_install_retry.sh python3-venv python3-yaml python3-numpy ros-jazzy-slam-toolbox ros-jazzy-tf2-msgs ros-jazzy-rosgraph-msgs ros-jazzy-rmw-cyclonedds-cpp
+          python3 -m venv --system-site-packages /tmp/native-slam-venv
+          /tmp/native-slam-venv/bin/python -m pip install -e . 'rosbags>=0.10,<0.11'
+          /tmp/native-slam-venv/bin/python -m unittest discover -s scripts/real_robot -p test_native_slam.py
+      - name: Retrieve pinned original physical Dingo ROS1 bag
+        run: |
+          mkdir -p results/native_recorded_slam
+          git -c safe.directory="$PWD" rev-parse HEAD > results/native_recorded_slam/source_revision.txt
+          /tmp/native-slam-venv/bin/python - <<'PY'
+          from urllib.request import urlopen
+          from shutil import copyfileobj
+          from pathlib import Path
+          from dynnav.recorded_dingo_adapter import DINGO_SOURCE,DINGO_BYTES,dingo_provenance
+          p=Path('/tmp/dingo-dynamics-0.bag')
+          with urlopen(DINGO_SOURCE,timeout=180) as src,p.open('wb') as dst:
+              copyfileobj(src,dst)
+          assert p.stat().st_size==DINGO_BYTES
+          print(dingo_provenance().verify_source(p))
+          PY
+      - name: Replay original observations through native SLAM
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          /tmp/native-slam-venv/bin/python scripts/real_robot/replay_native_slam.py --bag /tmp/dingo-dynamics-0.bag --out results/native_recorded_slam
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-recorded-dingo-slam
+          path: results/native_recorded_slam/
+          if-no-files-found: warn

@@ -313,3 +313,7 @@ The upgraded version makes the module scientifically stronger by scoring explana
 [C20 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c20)
 
 [Experimental results and limitations](../../docs/PHASE2_RESULTS.md)
+
+## Independent original expert failure annotations
+
+[Pinned RoboNar](https://huggingface.co/datasets/robonar/robonar/blob/94a16bbea48bfacf8f0c9d0735a93f9e269db6cf/annotations.json) provides expert reasons and recovery descriptions. [New original-byte acquisition and holdout diagnostic](../../.github/workflows/independent-semantic-failure.yml) pending. Sensor pairing, explanation model and causal interventions remain unvalidated.

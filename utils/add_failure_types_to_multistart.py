@@ -1,7 +1,7 @@
 # add_failure_types_to_multistart.py
 import pandas as pd
 
-from failure_taxonomy import classify_failure_reason
+from core.failure_taxonomy import classify_failure_reason
 
 
 def main():
