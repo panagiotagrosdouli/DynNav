@@ -28,3 +28,7 @@ optimizer, executed robot route, or calibrated collision risk. No physical
 DynNav trials. Actual environmental changes may include sensor/mapping errors.
 Raw original recordings are not redistributed. The source license is
 CC-BY-NC-SA-4.0 as registered. [Workflow](../../.github/workflows/c03-cross-session-route-risk.yml).
+
+## Executed result
+
+[Run 49477501636](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49477501636), artifact 16849503578, independently verified ZIP SHA-256 `db8a3ec0be33065fdd70735dd60aa37181c912d05028a7bcf1a5f04bbc00d6ff`. 3,822 training rows, 168 paired queries over 21 decision windows. Shortest/proximity/history: 49/18/35 routes with at least one later observed occupied cell; respective mean steps 44.4643/45.8571/44.4762, unknown cells 3229/3328/3205. Observed occupied fractions lower bounds 0.018474/0.003505/0.011643; upper bounds 0.450736/0.435488/0.440578 within the scored path-cell sets. Proximity outperformed history descriptively on these metrics; no actual collision outcome or independent safety claim. Unknowns large, correlated rows, shared site.
