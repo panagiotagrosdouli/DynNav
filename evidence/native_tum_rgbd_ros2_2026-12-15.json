@@ -1,0 +1,34 @@
+{
+  "run_id": 49658702315,
+  "artifact_id": 16935621816,
+  "source_revision": "1b707df124fa7fdf0e3543933496ff88622d7f22",
+  "artifact_report_sha256": "492f7b0783494a952d1654d66f0f2844df888cf9f50594f8f9482b69f21f5562",
+  "passed": true,
+  "source": "https://cvg.cit.tum.de/rgbd/dataset/freiburg1/rgbd_dataset_freiburg1_xyz.tgz",
+  "sequence": "freiburg1_xyz",
+  "license": "CC-BY-3.0",
+  "source_sha256": "a0236d97b8c30cd93b653656d2b6c293ff7c982a4130ef2a1a8beecdb124ef98",
+  "physical_dynnav_trials": 0,
+  "actuation_commanded": false,
+  "scope": "physical Kinect data, actual ROS2 nodes and DDS, derived point clouds, adjacent-frame ORB/PnP baseline; no closed-loop SLAM or physical DynNav deployment",
+  "calibration": "TUM recommended ROS-default registered pinhole; no independent extrinsic or clock validation",
+  "groundtruth_policy": "nearest actual pose within 20 ms, evaluation only; never supplied to PnP",
+  "transport_passed": true,
+  "original_pairs_received": 48,
+  "point_clouds_received": 48,
+  "motion_attempts": 47,
+  "motion_estimates": 47,
+  "motion_groundtruth_evaluated": 47,
+  "metrics": {
+    "translation_rmse_m": 0.009082882377232636,
+    "rotation_rmse_deg": 0.5482520424939629
+  },
+  "independent_artifact_review": {
+    "zip_crc_valid": true,
+    "unique_rgb_stamps": 48,
+    "unique_depth_stamps": 48,
+    "point_count_total": 172666,
+    "max_rgb_depth_numeric_stamp_difference_ns": 16062000,
+    "rmse_recalculated_from_all_47_rows": true
+  }
+}
