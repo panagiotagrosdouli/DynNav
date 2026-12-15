@@ -72,7 +72,9 @@ def make_urdf(model):
     return ET.tostring(root,encoding="unicode")
 
 
-def generate(r, research_scene=False):
+def generate(r, research_scene=False,ppo_control=False):
+    if ppo_control and (r["id"]!="C21" or research_scene):
+        raise ValueError("PPO control is restricted to C21 commissioning missions")
     source=ROOT/r["directory"]/"robot/model.sdf"
     cfg,stack_hash=read_stack(r,source.with_name("stack.json"))
     root=ET.fromstring(world([r],True))
@@ -136,7 +138,9 @@ def generate(r, research_scene=False):
     def add(ros,gz,rt,gt,direction="GZ_TO_ROS"):
         bridge.append(dict(ros_topic_name=ros,gz_topic_name=gz,ros_type_name=rt,gz_type_name=gt,direction=direction))
     add("/clock","/clock","rosgraph_msgs/msg/Clock","gz.msgs.Clock")
-    add("/cmd_vel",prefix+"cmd_vel","geometry_msgs/msg/Twist","gz.msgs.Twist","ROS_TO_GZ")
+    add("/c21/ppo_cmd_vel" if ppo_control else "/cmd_vel",prefix+"cmd_vel","geometry_msgs/msg/Twist","gz.msgs.Twist","ROS_TO_GZ")
+    if ppo_control:
+        add("/c21/ground_truth",prefix+"ground_truth","nav_msgs/msg/Odometry","gz.msgs.Odometry")
     add("/sim/odom",prefix+"odometry","nav_msgs/msg/Odometry","gz.msgs.Odometry")
     add("/sim/scan",prefix+"scan","sensor_msgs/msg/LaserScan","gz.msgs.LaserScan")
     add("/sim/imu",prefix+"imu","sensor_msgs/msg/Imu","gz.msgs.IMU")
@@ -154,7 +158,7 @@ def generate(r, research_scene=False):
                   contribution_algorithm_selected=r["id"]=="C01",
                   scope="dedicated simulation base-stack candidate; no physical trials",physical_robot_trials=0)
     manifest.update(world_variant="commissioning",world_name=w.get("name"),stack_sha256=stack_hash,
-                    mission_mode=cfg["mission"]["mode"])
+                    mission_mode=cfg["mission"]["mode"],ppo_control=bool(ppo_control))
     if research_scene:
         scene=source.with_name("scenario.json")
         manifest.update(append_scenario(w,r,scene))
@@ -208,6 +212,7 @@ def main(argv=None):
     parser.add_argument("--id",required=True)
     parser.add_argument("--out",type=Path,required=True)
     parser.add_argument("--scenario",action="store_true",help="use the individual static research scene")
+    parser.add_argument("--ppo-control",action="store_true",help="exclusive C21 commissioning command bridge")
     parser.add_argument("--nav2-params",type=Path,required=True)
     parser.add_argument("--slam-params",type=Path,required=True)
     args=parser.parse_args(argv)
@@ -216,7 +221,7 @@ def main(argv=None):
     if len(robots)!=1:
         parser.error("one robot per isolated graph")
     r=robots[0]
-    sdf,description,bridge,m=generate(r,research_scene=args.scenario)
+    sdf,description,bridge,m=generate(r,research_scene=args.scenario,ppo_control=args.ppo_control)
     p=parameters(r,m,yaml.safe_load(args.nav2_params.read_text()),yaml.safe_load(args.slam_params.read_text()))
     args.out.mkdir(parents=True,exist_ok=False)
     files=dict([("world.sdf",sdf),("robot.urdf",description),("bridge.yaml",json.dumps(bridge,indent=2)),
