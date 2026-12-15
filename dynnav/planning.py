@@ -54,6 +54,11 @@ class RiskAwareAStar(NavigationPolicy):
         goal: Pose,
     ) -> tuple[Trajectory, PlanningMetrics]:
         """Plan a risk-aware trajectory from start to goal."""
+        # Reject occupied endpoints, including positions outside the map.
+        if grid.probability(start) >= 0.98 or grid.probability(goal) >= 0.98:
+            traj = Trajectory((start,), float("inf"), 1.0, 0.0)
+            return traj, PlanningMetrics(0, 0, False, 1.0)
+
         frontier: list[tuple[float, int, Pose]] = [(0.0, 0, start)]
         came_from: dict[Pose, Pose | None] = {start: None}
         cost_so_far: dict[Pose, float] = {start: 0.0}

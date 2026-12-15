@@ -8,6 +8,7 @@ from pathlib import Path
 from dynnav_dashboard.contributions import RENDERERS
 from dynnav_dashboard.registry import load_contribution_registry
 from dynnav_dashboard.real_data_evidence import load_lilocbench_evidence
+from dynnav_dashboard.recorded_programme import load_recorded_programme
 from dynnav_dashboard.recorded_sensor_evidence import parse_report
 from dynnav_dashboard.recorded_sensor_timing import parse_timing_report
 from dynnav_dashboard.recorded_header_tf_evidence import parse_header_tf
@@ -128,6 +129,11 @@ def main() -> int:
         )
     except (OSError, ValueError, KeyError, TypeError) as exc:
         failures.append(f'held-out GT alignment evidence invalid: {exc}')
+
+    try:
+        load_recorded_programme()
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        failures.append(f"recorded-data programme invalid: {exc}")
 
     registry = load_contribution_registry()
     expected_ids = [f"C{i:02d}" for i in range(1, 27)]

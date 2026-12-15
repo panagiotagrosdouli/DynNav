@@ -50,7 +50,9 @@ docker run --rm -p 8501:8501 \
   dynnav-streamlit
 ```
 
-The Docker image contains the synthetic Streamlit laboratory only. It does not install or validate ROS2, Nav2, Gazebo, GPU drivers, or robot hardware interfaces.
+The Docker image contains the interactive synthetic laboratory and retained real-data / publication evidence readers. It does not install or validate ROS2, Nav2, Gazebo, GPU drivers, or robot hardware interfaces.
+
+The Real Robot Data page also indexes the C00–C27 recorded-data audit, links original workflow runs, and provides retained report downloads. It does not claim that replay success establishes physical robot execution.
 
 ## Page map
 
@@ -69,7 +71,8 @@ The Docker image contains the synthetic Streamlit laboratory only. It does not i
 | Results & Reports | Upload, filter, replay, compare, and export manifests |
 | Documentation | Browse curated repository Markdown safely |
 | System Status | Inspect runtime, dependencies, and available capabilities |
-| Publication Evidence | Browse pinned paper measurements, claim boundaries, and Gazebo integration evidence |\n| Real Robot Data | Inspect the measured LILocBench map/trajectory replay, provenance, and limitations |
+| Publication Evidence | Browse pinned paper measurements, claim boundaries, and Gazebo integration evidence |
+| Real Robot Data | Inspect the measured LILocBench map/trajectory replay, provenance, and limitations |
 | History-Conditioned Lab | Recompute exact same-endpoint safe-return probabilities for executed paths that activate different hazards |
 | Recorded Sensors | Validate and inspect offline LILocBench real LiDAR + odometry summary artifacts (C05/C06) |
 
@@ -148,7 +151,7 @@ Entry point:
 app/dashboard.py
 ```
 
-The dashboard requires Python 3.10+ and the `dashboard` optional dependency group. No secret is required for the synthetic simulations. Copy `.streamlit/secrets.toml.example` only when adding optional external integrations, and never commit real credentials.
+The dashboard requires Python 3.10+ and the `dashboard` optional dependency group. Streamlit Community Cloud installs the canonical package using the root `requirements.txt`; set the entry point to `app/dashboard.py`. No secret is required for the synthetic simulations. Use the host's secret manager if optional external integrations are added; never commit real credentials.
 
 Community-hosted deployments may provide ephemeral filesystems. Use browser downloads for experiment persistence, and do not assume data written to `results/` survives a restart.
 

@@ -64,12 +64,14 @@ CONTRIBUTIONS = {
 }
 
 st.title("🧭 DynNav | Research & Real-Data Portal")
-st.page_link("pages/15_Real_Robot_Data.py", label="🛰️ Open validated real-robot dataset evidence")
+st.page_link("pages/15_Real_Robot_Data.py", label="🛰️ Real robot trajectories and dataset evidence C00–C27")
+st.page_link("pages/17_Recorded_Sensors.py", label="📡 Recorded LiDAR, odometry and TF")
+st.page_link("pages/14_Publication_Evidence.py", label="📑 Publication and retained experiments")
 st.caption(
     "Explore the complete navigation loop or open any contribution and change its parameters interactively."
 )
 st.info(
-    "Synthetic research visualization only. The graphics explain algorithms and controlled simulations; "
+    "The interactive playground below is synthetic. The linked evidence pages separately display recorded real data and retained experiments. These graphics explain algorithms and controlled simulations; "
     "they are not ROS 2, hardware, field-validation, or certified-safety evidence."
 )
 
@@ -165,7 +167,7 @@ if not rollout.frames:
     st.error("The simulation produced no frames for this scenario.")
     st.stop()
 
-frame_index = st.slider("Simulation step", 0, len(rollout.frames) - 1, 0)
+frame_index = st.slider("Simulation step", 0, len(rollout.frames) - 1, 0) if len(rollout.frames) > 1 else 0
 frame = rollout.frames[frame_index]
 robot_x, robot_y = frame.robot
 local_risk = float(frame.risk_snapshot[robot_y, robot_x])

@@ -37,3 +37,29 @@ def test_uncertainty_propagation_bounds() -> None:
     updated = propagate_uncertainty(np.array([[0.0, 1.0]]), process_noise=0.2)
     assert updated.min() >= 0.0
     assert updated.max() <= 1.0
+
+
+def test_planner_rejects_occupied_and_out_of_bounds_endpoints() -> None:
+    occupancy = np.zeros((3, 3))
+    occupancy[0, 0] = 0.98
+    grid = GridMap(occupancy)
+    valid = Pose(1, 1)
+    occupied = Pose(0, 0)
+    outside = Pose(-1, 1)
+    for start, goal in (
+        (occupied, valid), (valid, occupied), (outside, valid),
+        (valid, outside), (occupied, occupied), (outside, outside),
+    ):
+        trajectory, metrics = RiskAwareAStar().plan(grid, start, goal)
+        assert not metrics.path_found
+        assert metrics.expanded_nodes == 0
+        assert trajectory.cost == float("inf")
+
+
+def test_planner_accepts_stationary_free_endpoint() -> None:
+    grid = GridMap(np.zeros((3, 3)))
+    pose = Pose(1, 1)
+    trajectory, metrics = RiskAwareAStar().plan(grid, pose, pose)
+    assert metrics.path_found
+    assert trajectory.poses == (pose,)
+    assert trajectory.cost == 0.0

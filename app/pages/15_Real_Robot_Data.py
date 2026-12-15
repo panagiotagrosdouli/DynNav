@@ -8,9 +8,42 @@ import pandas as pd
 import streamlit as st
 
 from dynnav_dashboard.real_data_evidence import load_lilocbench_evidence
+from dynnav_dashboard.recorded_programme import MANIFEST, REPOSITORY, ROOT, load_recorded_programme
 
-st.set_page_config(page_title="DynNav | Real Robot Data", page_icon="🛰️", layout="wide")
-st.title("🛰️ Real Robot Data | LILocBench")
+st.set_page_config(page_title="DynNav | Real Robot Data C00–C27", page_icon="🛰️", layout="wide")
+st.title("🛰️ Real Robot Data | C00–C27")
+st.subheader("Recorded-data research programme")
+try:
+    programme = load_recorded_programme()
+except (OSError, ValueError, TypeError, KeyError) as exc:
+    st.error(f"Cannot load the recorded-data catalogue: {exc}")
+else:
+    tracks = programme["tracks"]
+    st.caption(f"Retained audit date: {programme['date']}. {programme['scope']}")
+    a, b, c = st.columns(3)
+    a.metric("Research tracks indexed", len(tracks))
+    b.metric("Scoped successful replays", sum(row["execution"] == "success" for row in tracks))
+    c.metric("Tracks with full real-world validation", sum(row["full_real_world_validation"] for row in tracks))
+    st.dataframe(pd.DataFrame([
+        {"Track": row["id"], "Dataset": row["dataset"], "Execution": row["execution"],
+         "Scope": row["scope"], "Remaining gate": row["remaining_gate"]}
+        for row in tracks
+    ]), hide_index=True, use_container_width=True)
+    selected_id = st.selectbox("Inspect a recorded-data contribution", [row["id"] for row in tracks])
+    selected = next(row for row in tracks if row["id"] == selected_id)
+    st.write(selected["scope"])
+    st.warning(selected["remaining_gate"])
+    st.link_button("Original workflow run", f"{REPOSITORY}/actions/runs/{selected['run_id']}")
+    st.link_button("Retained report on GitHub", f"{REPOSITORY}/blob/main/{selected['retained_report']}")
+    report_path = ROOT / selected["retained_report"]
+    st.download_button("Download retained report", report_path.read_bytes(), report_path.name)
+    with st.expander("Provenance and validation boundary"):
+        st.json(selected)
+    st.download_button("Download C00–C27 audit manifest", MANIFEST.read_bytes(), MANIFEST.name, mime="application/json")
+    st.caption("Successful scoped replay is not physical DynNav execution. Shared runs and reports are not independent datasets.")
+
+st.divider()
+st.subheader("LILocBench measured trajectory")
 st.caption("Observed Clearpath Dingo ground-truth positions on the official ROS occupancy map.")
 st.warning(
     "Measured trajectory and occupancy-map checks only. The recorded route was NOT executed by "
