@@ -1,0 +1,49 @@
+name: Dedicated C01-C26 real-data contracts
+on:
+  pull_request:
+    paths:
+      - 'contributions/*/robot/dataset.json'
+      - 'contributions/*/robot/calibration.json'
+      - 'contributions/*/robot/dataset.py'
+      - 'scripts/dedicated_robot/local_dataset.py'
+      - 'scripts/dedicated_robot/test_local_dataset.py'
+      - 'configs/contributions/real_data_gate.json'
+      - 'docs/audits/REAL_DATA_REPLAY_2026-12-15.json'
+      - '.github/workflows/dedicated-real-data-contracts.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: python3 -m unittest discover -s scripts/dedicated_robot -p test_local_dataset.py
+      - run: |
+          python3 - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          for r in json.loads(Path("configs/contributions/robot_fleet.json").read_text())["robots"]:
+              subprocess.run(["python3",r["directory"]+"/robot/dataset.py","--out",f"results/local_data/{r['id']}.json"],check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-data-contracts-not-new-experiments
+          path: results/local_data/
+          if-no-files-found: warn
+  actual-c06-source-replay:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: python3 contributions/06_energy_connectivity/experiments/eval_real_mir100_rssi.py --download --data-dir /tmp/c06-mir100-source --output results/c06_real_rssi/report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: C06-original-source-replay
+          path: results/c06_real_rssi/
+          if-no-files-found: warn

@@ -180,3 +180,44 @@ New launch and bundle identity tests are provided; runtime results are pending.
 These are read-only simulation diagnostics, not successful research-efficacy gates. C11 uses real simulated RGB and declared response fixtures, not a VLM. C12 uses a historical untrained score stub known to ignore conditioning; no dynamic prediction claim. C13 uses random weights and hypothetical actions. C14 uses a declared scalar proxy and modeled, not actual, interventions. C19 uses declared geometric zone names and keyword fallback, not LLM inference or execution. Each retains observation arrays, timestamps and JSON. Runtime validation is pending.
 
 For C11, the native validator imports the DynNav researcher package (Pydantic 2). Use a Jazzy-compatible system Python virtual environment with ROS system packages visible: `python3 -m venv --system-site-packages .venv`, `source .venv/bin/activate`, then `python -m pip install 'pydantic>=2.7,<3'`. Install `python3-venv` and `python3-pil` if absent. No external VLM service is contacted by this diagnostic.
+
+## Real datasets and physical calibration gates
+
+Every C01–C26 robot owns `dataset.json`, `calibration.json`, `dataset.py` and `DATASET.md`.
+The 20 distinct historical Actions runs covering the 26 tracks were checked as completed/successful;
+shared run IDs do not denote independent experiments. Retained reports are not necessarily exact run artifacts.
+The local entry point verifies identities and evidence blob hashes; it does not execute the original dataset.
+Use the observed workflow at its recorded revision for acquisition/replay, and review publisher data terms.
+Physical calibration is explicitly missing; simulation parameters are not measured hardware values.
+The optional `--calibration-manifest` checks original measurement artifact hashes and metadata, not calibration accuracy.
+The manifest must include id, physical_robot_id, operator, ISO measurement_date, and measurements with role (exact required string), measurement, method, units, uncertainty and artifacts with relative path and SHA-256.
+C06 independently reproduced four SHA-256 verified original MiR100 recordings; see its local report.
+
+| Robot | Dataset documentation |
+|---|---|
+| C01 Atlas | [DATASET.md](../contributions/01_learned_astar/robot/DATASET.md) |
+| C02 Sigma | [DATASET.md](../contributions/02_uncertainty_calibration/robot/DATASET.md) |
+| C03 Aegis | [DATASET.md](../contributions/03_belief_risk_planning/robot/DATASET.md) |
+| C04 Odysseus | [DATASET.md](../contributions/04_irreversibility_returnability/robot/DATASET.md) |
+| C05 Sentinel | [DATASET.md](../contributions/05_safe_mode_navigation/robot/DATASET.md) |
+| C06 Relay | [DATASET.md](../contributions/06_energy_connectivity/robot/DATASET.md) |
+| C07 Scout | [DATASET.md](../contributions/07_next_best_view/robot/DATASET.md) |
+| C08 Guardian | [DATASET.md](../contributions/08_security_ids/robot/DATASET.md) |
+| C09 Convoy | [DATASET.md](../contributions/09_multi_robot/robot/DATASET.md) |
+| C10 Agora | [DATASET.md](../contributions/10_human_language_ethics/robot/DATASET.md) |
+| C11 Iris | [DATASET.md](../contributions/11_vlm_navigation_agent/robot/DATASET.md) |
+| C12 Nimbus | [DATASET.md](../contributions/12_diffusion_occupancy/robot/DATASET.md) |
+| C13 Orion | [DATASET.md](../contributions/13_latent_world_model/robot/DATASET.md) |
+| C14 Socrates | [DATASET.md](../contributions/14_causal_risk_attribution/robot/DATASET.md) |
+| C15 Pulse | [DATASET.md](../contributions/15_neuromorphic_sensing/robot/DATASET.md) |
+| C16 Federator | [DATASET.md](../contributions/16_federated_nav_learning/robot/DATASET.md) |
+| C17 Cartographer | [DATASET.md](../contributions/17_topological_semantic_maps/robot/DATASET.md) |
+| C18 Shield | [DATASET.md](../contributions/18_formal_safety_shields/robot/DATASET.md) |
+| C19 Hermes | [DATASET.md](../contributions/19_llm_mission_planner/robot/DATASET.md) |
+| C20 Clarity | [DATASET.md](../contributions/20_multimodal_failure_explainer/robot/DATASET.md) |
+| C21 Pioneer | [DATASET.md](../contributions/21_ppo_navigation_agent/robot/DATASET.md) |
+| C22 Mentor | [DATASET.md](../contributions/22_curriculum_rl/robot/DATASET.md) |
+| C23 Splat | [DATASET.md](../contributions/23_gaussian_splatting_mapper/robot/DATASET.md) |
+| C24 Radiance | [DATASET.md](../contributions/24_nerf_uncertainty/robot/DATASET.md) |
+| C25 Resilient | [DATASET.md](../contributions/25_adversarial_attack_simulator/robot/DATASET.md) |
+| C26 Harmonia | [DATASET.md](../contributions/26_swarm_consensus/robot/DATASET.md) |
