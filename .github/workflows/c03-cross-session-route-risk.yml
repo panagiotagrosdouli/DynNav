@@ -1,0 +1,36 @@
+name: C03 real cross-session route-risk evaluation
+on:
+  pull_request:
+    paths:
+      - 'contributions/03_belief_risk_planning/experiments/*cross_session_route_risk.py'
+      - '.github/workflows/c03-cross-session-route-risk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recorded:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]' 'rosbags>=0.10,<0.11'
+      - run: python -m unittest discover -s contributions/03_belief_risk_planning/experiments -p test_cross_session_route_risk.py
+      - run: |
+          mkdir -p results/c03_cross_session
+          git rev-parse HEAD > results/c03_cross_session/source_revision.txt
+          python -m pip freeze > results/c03_cross_session/dependencies.txt
+          python contributions/03_belief_risk_planning/experiments/eval_cross_session_route_risk.py --data "$RUNNER_TEMP/c03" --out results/c03_cross_session/evaluation
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: C03-real-cross-session-route-risk
+          path: results/c03_cross_session/
+          if-no-files-found: error
