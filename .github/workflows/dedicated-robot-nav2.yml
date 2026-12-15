@@ -78,7 +78,7 @@ jobs:
           mkdir -p "$out"
           git -c safe.directory="$PWD" rev-parse HEAD > "$out/source_revision.txt"
           scene_flags=()
-          if [[ "${{ inputs.research_scene }}" == "true" ]]; then scene_flags+=(--scenario); fi
+          if [[ "${{ inputs.research_scene }}" == "true" ]]; then scene_flags+=(--scenario); elif [[ "${{ matrix.id }}" == "C21" ]]; then scene_flags+=(--ppo-control); fi
           python3 scripts/dedicated_robot/build.py --id "${{ matrix.id }}" --out "$out/bundle" --nav2-params "$(ros2 pkg prefix nav2_bringup)/share/nav2_bringup/params/nav2_params.yaml" --slam-params "$(ros2 pkg prefix slam_toolbox)/share/slam_toolbox/config/mapper_params_online_sync.yaml" "${scene_flags[@]}"
           local_launch=$(python3 -c 'import json,sys; from pathlib import Path; r=json.load(open("configs/contributions/robot_fleet.json"))["robots"]; print(Path(next(x["directory"] for x in r if x["id"]==sys.argv[1]))/"robot/simulation.launch.py")' "${{ matrix.id }}")
           timeout --signal=INT --kill-after=20s 15m ros2 launch "$PWD/$local_launch" bundle:="$out/bundle" rviz:=False > "$out/launch.log" 2>&1 &
@@ -122,6 +122,11 @@ jobs:
               ;;
             C12|C13|C14|C16|C19|C20)
               python3 "$(dirname "$local_launch")/research.py" --out "$out/research" --clearance "$clearance"
+              ;;
+            C21)
+              python3 -m venv --system-site-packages /tmp/dynnav-c21-venv
+              /tmp/dynnav-c21-venv/bin/python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+              /tmp/dynnav-c21-venv/bin/python "$(dirname "$local_launch")/research.py" --out "$out/research" --clearance "$clearance" --bundle "$out/bundle"
               ;;
             C15|C17|C18)
               python3 scripts/dedicated_robot/c15_c17_c18_live.py --id "${{ matrix.id }}" --out "$out/research" --clearance "$clearance"

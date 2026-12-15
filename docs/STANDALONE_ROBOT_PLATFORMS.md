@@ -56,7 +56,7 @@ are retained in a printed unique temporary directory.
 | C18 | Shield | [launch.py](../contributions/18_formal_safety_shields/robot/launch.py) | Live LiDAR point-velocity CBF shadow diagnostic |
 | C19 | Hermes | [launch.py](../contributions/19_llm_mission_planner/robot/launch.py) | Live SLAM geometric zones + offline mission parser |
 | C20 | Clarity | [launch.py](../contributions/20_multimodal_failure_explainer/robot/launch.py) | Synchronized simulated LiDAR/odometry/RGB and declared missing-input explanation |
-| C21 | Pioneer | [launch.py](../contributions/21_ppo_navigation_agent/robot/launch.py) | Base stack only; research mission open |
+| C21 | Pioneer | [launch.py](../contributions/21_ppo_navigation_agent/robot/launch.py) | Bounded on-policy PPO simulation pilot with exclusive command bridge |
 | C22 | Mentor | [launch.py](../contributions/22_curriculum_rl/robot/launch.py) | Base stack only; research mission open |
 | C23 | Splat | [launch.py](../contributions/23_gaussian_splatting_mapper/robot/launch.py) | Base stack only; research mission open |
 | C24 | Radiance | [launch.py](../contributions/24_nerf_uncertainty/robot/launch.py) | Base stack only; research mission open |
@@ -66,7 +66,7 @@ are retained in a printed unique temporary directory.
 C01 selects native ERGO; C03/C04/C07 submit contribution-native paths to
 FollowPath in mission mode. C02/C05/C06/C08/C09/C10 run existing scoped
 diagnostic or evaluation probes, not a proof of closed-loop research efficacy.
-C21–C26 reject mission mode instead of labeling baseline Nav2 as their algorithm.
+C22–C26 reject mission mode instead of labeling baseline Nav2 as their algorithm.
 The base stack uses baseline Nav2 for C02–C26. Missing algorithm integrations,
 sensor-specific validity and physical hardware remain open. No new runtime results
 are asserted by adding these launchers. See [existing evidence and scope](../scripts/dedicated_robot/README.md).
@@ -227,3 +227,5 @@ C06 independently reproduced four SHA-256 verified original MiR100 recordings; s
 C16 now has a local read-only diagnostic using exact frozen MR.CLAM model parameters on timestamped simulated wheel odometry. It checks the source Git blob and reports source SHA-256, nonoverlapping one-second prediction windows, baselines, and odometry errors. This is not a deployed federation or a dynamic robot trial; runtime validation remains pending.
 
 C20 Clarity: `--mission` is a read-only synchronized sensor-context and declared missing-input explainer diagnostic. It abstains on actual failure and cause labels, disables VLM and SCM, and retains raw observations and JSON. It is not a recorded-data model transfer, a genuine failure event, or a physical validation; CI runtime is pending.
+
+C21 Pioneer uses a C21-only exclusive simulation command bridge in mission mode. A short on-policy PPO rollout and genuine CPU gradient update are attempted with LiDAR, wheel odometry and Gazebo world pose; no Nav2 goal is sent. The initial/trained/heuristic comparison is shadow-only on training observations. No independent held-out or physical navigation result is claimed. See the C21 stack guide for dependency installation. Runtime validation is pending.
