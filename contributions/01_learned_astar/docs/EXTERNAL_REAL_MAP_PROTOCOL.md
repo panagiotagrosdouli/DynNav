@@ -30,4 +30,21 @@ terms before redistribution.
   navigation or claim of speedup. Report negative timing results.
 
 [Workflow](../../../.github/workflows/c01-external-real-map.yml).
-Execution pending on this revision.
+## Verified result
+
+[Run 49397310407](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49397310407),
+[artifact 16809774370](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49397310407/artifacts/16809774370),
+exact source `2dd5015d2f5512b4e5dfd32c4c2c8a2c505ebafd`.
+Downloaded ZIP SHA-256 verified
+`5319d90df5f18cbc76098904d9768db2194b99bcb95e7755a0660c0d4aa8f4b6`.
+
+| Grid | Free cells | Reachable queries | Learned minus Manhattan median latency | Expansions lower/equal/higher |
+|---|---:|---:|---:|---:|
+| 5 cm | 138477 | 64/64 | +31.84925 µs | 23/38/3 |
+| 25 cm | 4886 | 64/64 | +14.53975 µs | 18/19/27 |
+
+1,536 timed rows, exact BFS parity, zero median expansion difference in both
+representations. No speed advantage. One actual map, two resolutions.
+Source PGM SHA-256
+`d9c845f716c125b2b7da7dcc2ca75fc2296eba4f5b422373b96d640e420ecffa`.
+No physical trials, no retraining, no independent site population estimate.

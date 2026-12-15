@@ -1,3 +1,4 @@
+# Whole-programme authentic-data replay, 2026-12-15; existing evidence limits and gates unchanged.
 name: Real data coverage C00-C27 and new independent pilots
 on:
   pull_request:
