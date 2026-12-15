@@ -11,6 +11,7 @@ def wrap_angle(angle):
 
 
 class UKF:
+    """Legacy linear Kalman fusion with innovation monitoring (not a sigma-point UKF)."""
     def __init__(self):
         # State: [x, y, yaw]
         self.x = np.zeros(3, dtype=float)
@@ -99,7 +100,6 @@ class UKF:
         yaw_meas = float(yaw_meas)
         H = np.array([[0.0, 0.0, 1.0]])
         S = H @ self.P @ H.T + self.R_imu
-        K = self.P @ H.T @ np.linalg.inv(S)
         if not np.isfinite(yaw_meas):
             raise ValueError("invalid yaw measurement")
         y = wrap_angle(yaw_meas - self.x[2])

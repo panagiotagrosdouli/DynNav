@@ -66,3 +66,16 @@ def test_smoothing_no_unchecked_shortcut():
     path = np.array([[0., 0.], [0., 1.], [1., 1.]])
     assert np.array_equal(shortcut_smoothing(path), path)
     assert np.array_equal(shortcut_smoothing(path, segment_is_free=lambda a, b: False), path)
+
+
+def test_adaptive_filter_wraps_yaw_and_uses_current_noise():
+    from core.ukf_fusion import UKF
+
+    f = UKF()
+    f.x[2] = math.pi - .01
+    f.update_imu(-math.pi + .01)
+    assert abs(abs(f.x[2]) - math.pi) < .03
+    f.update_vo([100., 0., f.x[2]])
+    assert f.vo_scale_last > 1
+    assert f.x[0] < 100 * .1 / (.1 + .05)
+    assert np.allclose(f.P, f.P.T)

@@ -4,9 +4,8 @@ adaptive_belief_risk_planner.py
 Wrapper around the belief–risk planner that adapts the lambda weight
 using an online feedback policy.
 
-NOTE:
-You need to connect this script to your existing belief_risk_planner
-implementation by implementing `run_belief_risk_planner` below.
+This adapter replays a retained lambda sweep; it does not execute a live planner.
+Scenario IDs label replay iterations, not independent trials.
 """
 
 import csv
@@ -59,7 +58,9 @@ def run_belief_risk_planner(
         for key in candidates:
             if key in row and row[key] != "":
                 try:
-                    return float(row[key])
+                    value = float(row[key])
+                    if math.isfinite(value) and value >= 0:
+                        return value
                 except ValueError:
                     continue
         raise ValueError(f"missing numeric metric: {candidates}")
@@ -84,6 +85,8 @@ def run_belief_risk_planner(
         try:
             lam_row = float(row[lambda_col])
         except ValueError:
+            continue
+        if not math.isfinite(lam_row) or lam_row < 0:
             continue
         diff = abs(lam_row - lambda_value)
         if diff < best_diff:
@@ -122,7 +125,7 @@ def run_belief_risk_planner(
         )
     )
 
-    # εδώ δεν έχουμε πραγματικό distance_to_goal από το sweep → βάζουμε 0.0
+    # The sweep has no distance-to-goal measurement; disable distance relaxation.
     distance_to_goal = 0.0
     status = best_row.get("found_path", best_row.get("success", "")).strip().lower()
     if status not in {"true", "false", "1", "0"}:
@@ -177,6 +180,7 @@ def run_adaptive_experiments(
         lambda_max=lambda_max,
         target_risk=target_risk,
         eta=eta,
+        adaptive_target_distance=False,
     )
 
     output_csv.parent.mkdir(parents=True, exist_ok=True)
