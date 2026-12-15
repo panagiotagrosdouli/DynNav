@@ -97,7 +97,6 @@ jobs:
           rviz=False
           export DYNNAV_VIDEO_ID="${{ matrix.id }}" DYNNAV_VIDEO_ARM="${{ matrix.arm }}"
           export DYNNAV_VIDEO_SCOPE=scoped_experiment
-          case "$DYNNAV_VIDEO_ID" in C24|C25|C26) DYNNAV_VIDEO_SCOPE=base_readiness_only;; esac
           if [[ "${{ inputs.research_scene }}" == "true" ]]; then DYNNAV_VIDEO_SCOPE=individual_scene_readiness_only; fi
           source scripts/dedicated_robot/capture_desktop.sh
           cleanup() {
@@ -156,8 +155,13 @@ jobs:
               /tmp/dynnav-c11-venv/bin/python -m pip install 'pydantic>=2.7,<3'
               /tmp/dynnav-c11-venv/bin/python "$(dirname "$local_launch")/research.py" --out "$out/research" --clearance "$clearance"
               ;;
-            C12|C13|C14|C16|C19|C20|C23)
+            C12|C13|C14|C16|C19|C20|C23|C25|C26)
               python3 "$(dirname "$local_launch")/research.py" --out "$out/research" --clearance "$clearance"
+              ;;
+            C24)
+              python3 -m venv --system-site-packages /tmp/dynnav-c24-venv
+              /tmp/dynnav-c24-venv/bin/python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+              /tmp/dynnav-c24-venv/bin/python "$(dirname "$local_launch")/research.py" --out "$out/research" --clearance "$clearance"
               ;;
             C21|C22)
               python3 -m venv --system-site-packages /tmp/dynnav-c21-venv

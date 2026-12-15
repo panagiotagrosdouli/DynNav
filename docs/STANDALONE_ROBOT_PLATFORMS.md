@@ -59,14 +59,14 @@ are retained in a printed unique temporary directory.
 | C21 | Pioneer | [launch.py](../contributions/21_ppo_navigation_agent/robot/launch.py) | Bounded on-policy PPO simulation pilot with exclusive command bridge |
 | C22 | Mentor | [launch.py](../contributions/22_curriculum_rl/robot/launch.py) | Matched-budget goal-distance curriculum and fixed-target PPO pilot |
 | C23 | Splat | [launch.py](../contributions/23_gaussian_splatting_mapper/robot/launch.py) | Live RGB-D Gaussian geometry diagnostic |
-| C24 | Radiance | [launch.py](../contributions/24_nerf_uncertainty/robot/launch.py) | Base stack only; research mission open |
-| C25 | Resilient | [launch.py](../contributions/25_adversarial_attack_simulator/robot/launch.py) | Base stack only; research mission open |
-| C26 | Harmonia | [launch.py](../contributions/26_swarm_consensus/robot/launch.py) | Base stack only; research mission open |
+| C24 | Radiance | [launch.py](../contributions/24_nerf_uncertainty/robot/launch.py) | Live RGB-D two-seed trained volumetric field; same-frame holdout |
+| C25 | Resilient | [launch.py](../contributions/25_adversarial_attack_simulator/robot/launch.py) | Passive scan-change and input-availability diagnostic |
+| C26 | Harmonia | [launch.py](../contributions/26_swarm_consensus/robot/launch.py) | Four-model read-only ring consensus over ROS 2 topics |
 
 C01 selects native ERGO; C03/C04/C07 submit contribution-native paths to
 FollowPath in mission mode. C02/C05/C06/C08/C09/C10 run existing scoped
 diagnostic or evaluation probes, not a proof of closed-loop research efficacy.
-C24–C26 reject mission mode instead of labeling baseline Nav2 as their algorithm.
+C24–C26 now expose separate scoped research probes in mission mode; runtime validation remains pending. C24 requires PyTorch CPU in the active Python environment. C26 uses four passive instances only in the commissioning world.
 The base stack uses baseline Nav2 for C02–C26. Missing algorithm integrations,
 sensor-specific validity and physical hardware remain open. No new runtime results
 are asserted by adding these launchers. See [existing evidence and scope](../scripts/dedicated_robot/README.md).

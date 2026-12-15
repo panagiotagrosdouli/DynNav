@@ -27,7 +27,7 @@ class ScenarioTest(unittest.TestCase):
                 names.add(w.get("name"))
                 hashes.add(m["scenario_sha256"])
                 self.assertEqual(len(w.findall("model"))-len(old.findall("model")),
-                                 m["scenario_fixture_count"])
+                                 m["scenario_fixture_count"] - (3 if r["id"]=="C26" else 0))
                 scene=json.loads((ROOT/r["directory"]/"robot/scenario.json").read_text())
                 for fixture in scene["fixtures"]:
                     model=w.find("model[@name='"+fixture["name"]+"']")
