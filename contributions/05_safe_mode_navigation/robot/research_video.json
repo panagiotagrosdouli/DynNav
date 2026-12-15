@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "contribution": "C05",
+  "arm": "default",
+  "scope": "scoped_experiment",
+  "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+  "run_id": "49654238684",
+  "experiment_exit_code": 0,
+  "duration_seconds": 10.5,
+  "capture": "original Gazebo and RViz X11 screen recording",
+  "physical_robot_trials": 0,
+  "sha256": {
+    "mission.mp4": "b81528669a1cafc084b84f1e52a99812af91acc92832d36740847dac1bd78038",
+    "preview.gif": "9708b030a70b5d90dd6699edee7a6144a0493e05c01b6c173e748424c4b16146",
+    "video_metadata.json": "2c9b30e5aac7c84a0771ff8a3e3327dc890854ebfc9fe13f731f9f7557765627",
+    "windows.txt": "c7d106dd19fb20c523a9acb5016eea6fe5233525087b42359b838e5877d53455"
+  },
+  "artifact_url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16933802930"
+}
