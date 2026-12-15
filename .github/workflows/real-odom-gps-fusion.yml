@@ -1,0 +1,43 @@
+name: Original same-robot odometry GPS sensor fusion
+on:
+  pull_request:
+    paths:
+      - 'scripts/real_robot/recorded_odom_gps_fusion.py'
+      - 'scripts/real_robot/test_recorded_odom_gps_fusion.py'
+      - '.github/workflows/real-odom-gps-fusion.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fusion:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    timeout-minutes: 25
+    env:
+      ROS_DOMAIN_ID: '180'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: |
+          bash scripts/ci/apt_install_retry.sh python3-venv python3-numpy ros-jazzy-rmw-cyclonedds-cpp ros-jazzy-geometry-msgs
+          python3 -m venv --system-site-packages /tmp/fusion-venv
+          /tmp/fusion-venv/bin/pip install 'rosbags>=0.10,<0.11'
+          /tmp/fusion-venv/bin/python -m unittest discover -s scripts/real_robot -p test_recorded_odom_gps_fusion.py
+      - name: Evaluate original paired wheel odometry and GPS recordings
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          mkdir -p results/recorded-fusion
+          git -c safe.directory="$PWD" rev-parse HEAD > results/recorded-fusion/source_revision.txt
+          /tmp/fusion-venv/bin/python scripts/real_robot/recorded_odom_gps_fusion.py --data /tmp/original-fusion --out results/recorded-fusion
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-odometry-gps-fusion
+          path: results/recorded-fusion/
+          if-no-files-found: warn
