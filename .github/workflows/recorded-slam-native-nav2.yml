@@ -1,0 +1,59 @@
+name: Native Nav2 planning on real recorded Dingo SLAM map
+on:
+  pull_request:
+    paths:
+      - 'scripts/real_robot/recorded_slam_nav2.py'
+      - '.github/workflows/recorded-slam-native-nav2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  planning:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    timeout-minutes: 30
+    env:
+      ROS_DOMAIN_ID: '181'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+      GH_TOKEN: ${{ github.token }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Build actual C++ Nav2 planner plugin
+        run: |
+          bash scripts/ci/apt_install_retry.sh gh python3-colcon-common-extensions python3-rosdep python3-pytest python3-scipy python3-numpy python3-yaml ros-jazzy-nav2-planner ros-jazzy-tf2-ros ros-jazzy-rmw-cyclonedds-cpp
+          rosdep init 2>/dev/null || true
+          rosdep update
+          rosdep install --from-paths ros2_ws/src/dynnav_nav2_cpp --ignore-src --rosdistro jazzy -r -y
+          source /opt/ros/jazzy/setup.bash
+          colcon build --base-paths ros2_ws/src/dynnav_nav2_cpp --packages-select dynnav_nav2_cpp
+      - name: Retrieve exact original SLAM map artifact
+        run: |
+          mkdir -p results/recorded-slam-nav2
+          git -c safe.directory="$PWD" rev-parse HEAD > results/recorded-slam-nav2/source_revision.txt
+          gh api repos/panagiotagrosdouli/DynNav/actions/artifacts/16937209327/zip > /tmp/recorded-slam.zip
+          python3 - <<'PY'
+          import zipfile,hashlib
+          from pathlib import Path
+          with zipfile.ZipFile('/tmp/recorded-slam.zip') as z:
+              raw=z.read('slam_map.npz')
+              assert hashlib.sha256(raw).hexdigest()=='a731723f2d5ce8cfd68824725067dab946789da279c20098283ce760b28602f1'
+              Path('/tmp/slam_map.npz').write_bytes(raw)
+          PY
+      - name: Real map C++ ComputePathToPose vs independent BFS
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          python3 scripts/real_robot/recorded_slam_nav2.py --map /tmp/slam_map.npz --out results/recorded-slam-nav2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recorded-slam-native-nav2-plans
+          path: results/recorded-slam-nav2/
+          if-no-files-found: warn
