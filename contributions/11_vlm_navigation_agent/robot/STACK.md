@@ -44,3 +44,5 @@ Live RGB + native VLM transport/validation fixtures. See the diagnostic scope in
 See [recorded evidence and limitations](README.md). These are simulation
 models, not manufactured or certified physical robots. New configuration
 files and launchers require runtime validation.
+
+For C11, the native validator imports the DynNav researcher package (Pydantic 2). Use a Jazzy-compatible system Python virtual environment with ROS system packages visible: `python3 -m venv --system-site-packages .venv`, `source .venv/bin/activate`, then `python -m pip install 'pydantic>=2.7,<3'`. Install `python3-venv` and `python3-pil` if absent. No external VLM service is contacted by this diagnostic.

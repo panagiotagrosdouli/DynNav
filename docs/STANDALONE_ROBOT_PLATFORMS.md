@@ -178,3 +178,5 @@ New launch and bundle identity tests are provided; runtime results are pending.
 - [C19 Hermes](../contributions/19_llm_mission_planner/robot/research.py): Live SLAM geometric zones + offline mission parser.
 
 These are read-only simulation diagnostics, not successful research-efficacy gates. C11 uses real simulated RGB and declared response fixtures, not a VLM. C12 uses a historical untrained score stub known to ignore conditioning; no dynamic prediction claim. C13 uses random weights and hypothetical actions. C14 uses a declared scalar proxy and modeled, not actual, interventions. C19 uses declared geometric zone names and keyword fallback, not LLM inference or execution. Each retains observation arrays, timestamps and JSON. Runtime validation is pending.
+
+For C11, the native validator imports the DynNav researcher package (Pydantic 2). Use a Jazzy-compatible system Python virtual environment with ROS system packages visible: `python3 -m venv --system-site-packages .venv`, `source .venv/bin/activate`, then `python -m pip install 'pydantic>=2.7,<3'`. Install `python3-venv` and `python3-pil` if absent. No external VLM service is contacted by this diagnostic.
