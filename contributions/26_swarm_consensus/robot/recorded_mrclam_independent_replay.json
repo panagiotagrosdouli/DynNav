@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "id": "C26",
+  "scope": "Independent execution of frozen median/MAD group-speed prediction using five complete MR.CLAM pose files from a pinned mirror. Connector Git blob identities and lengths checked; independent raw cryptographic checksums not recomputed. Offline recorded motion, not BFT deployment, fault labels, communication or swarm control.",
+  "sources": [
+    {
+      "group": "mrclam",
+      "repository": "1988kramer/UTIAS-practice",
+      "revision": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+      "path": "MRCLAM_Dataset1/Robot1_Groundtruth.dat",
+      "git_blob": "637aaf3a208a87d7825ed56aa8ee67bd058e52ab",
+      "bytes": 4582218
+    },
+    {
+      "group": "mrclam",
+      "repository": "1988kramer/UTIAS-practice",
+      "revision": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+      "path": "MRCLAM_Dataset1/Robot2_Groundtruth.dat",
+      "git_blob": "9df50a46074d8dc541148fa4e40c8e4385a56bff",
+      "bytes": 4877839
+    },
+    {
+      "group": "mrclam",
+      "repository": "1988kramer/UTIAS-practice",
+      "revision": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+      "path": "MRCLAM_Dataset1/Robot3_Groundtruth.dat",
+      "git_blob": "f4ac198ed36495f26f5902ced5731d104eba4317",
+      "bytes": 5000487
+    },
+    {
+      "group": "mrclam",
+      "repository": "1988kramer/UTIAS-practice",
+      "revision": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+      "path": "MRCLAM_Dataset1/Robot4_Groundtruth.dat",
+      "git_blob": "20777318eae36b45b5dce5fb9c2bc0c0878b47c8",
+      "bytes": 5126974
+    },
+    {
+      "group": "mrclam",
+      "repository": "1988kramer/UTIAS-practice",
+      "revision": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+      "path": "MRCLAM_Dataset1/Robot5_Groundtruth.dat",
+      "git_blob": "105db567b2a40a6dfaadca537e02cf42915edee0",
+      "bytes": 4801688
+    }
+  ],
+  "source_time_bounds_s": [
+    [
+      1248272263.325,
+      1248273763.314
+    ],
+    [
+      1248272263.325,
+      1248273763.319
+    ],
+    [
+      1248272263.325,
+      1248273763.319
+    ],
+    [
+      1248272263.325,
+      1248273763.319
+    ],
+    [
+      1248272263.325,
+      1248273763.319
+    ]
+  ],
+  "raw_pose_rows": [
+    81877,
+    86988,
+    89106,
+    91537,
+    85606
+  ],
+  "time_range_s": [
+    1248272264,
+    1248273763
+  ],
+  "train_snapshots": 748,
+  "test_snapshots": 742,
+  "test_removed_votes": 796,
+  "metrics": {
+    "mean": {
+      "mae_m_s": 0.0032840305854278423,
+      "rmse_m_s": 0.004508704547078352
+    },
+    "median": {
+      "mae_m_s": 0.011095271752573412,
+      "rmse_m_s": 0.013945805587958873
+    },
+    "mad_filtered_median": {
+      "mae_m_s": 0.0124133193410914,
+      "rmse_m_s": 0.015357796103701466
+    },
+    "train_mean": {
+      "mae_m_s": 0.012376628895811433,
+      "rmse_m_s": 0.015625631189721035
+    }
+  },
+  "matches_retained_reference": true,
+  "physical_robot_trials": 0
+}
