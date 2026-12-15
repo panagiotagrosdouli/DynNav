@@ -77,3 +77,52 @@ model contracts. CI runtime evidence is separate: [dedicated robot workflow](../
 ## Additional live research adapters (candidate, not validated yet)
 
 C15 consumes actual simulated RGB messages, converts them to grayscale and invokes the original DVS simulator and untrained SNN. Zero events on a static scene are valid; no native event sensor or latency/accuracy claim. C17 extracts observed-free connected tile components from live SLAM, calls the native topological graph planner, and checks every component against independent grid connectivity; labels are geometric, no semantic or collision-free navigation claim. C18 transforms live LiDAR returns into the base frame, evaluates the native CBF on a reduced set of measured points and independently checks the instantaneous inequalities for hypothetical commands; no command is published or safety guarantee made. Raw/derived observations and JSON are retained. The wrapper and CI expose these probes; they are not yet runtime-verified.
+
+## Per-robot Gazebo research scenes
+
+Each robot has a checked `robot/scenario.json` containing named static scene fixtures,
+unique world name, identity and research scope. Use `--scenario` with the individual
+launcher to generate that scene, URDF, bridge and complete Nav2/SLAM parameters.
+The original commissioning world remains the default; existing evidence and mission
+thresholds are unchanged. Existing `--mission` checks reject the scenario option
+until independent scene-specific protocols are defined. The new scenes do not imply
+moving obstacles, working semantic models, communication simulation or swarm control.
+
+```bash
+python3 contributions/01_learned_astar/robot/launch.py --scenario
+python3 contributions/17_topological_semantic_maps/robot/launch.py --scenario --headless --check-only
+python3 contributions/26_swarm_consensus/robot/launch.py --scenario --prepare-only --out /tmp/harmonia-scene
+```
+
+| Robot | Scene configuration |
+|---|---|
+| C01 Atlas | [c01_warehouse](../contributions/01_learned_astar/robot/scenario.json) |
+| C02 Sigma | [c02_localization_landmarks](../contributions/02_uncertainty_calibration/robot/scenario.json) |
+| C03 Aegis | [c03_risk_corridor](../contributions/03_belief_risk_planning/robot/scenario.json) |
+| C04 Odysseus | [c04_return_route](../contributions/04_irreversibility_returnability/robot/scenario.json) |
+| C05 Sentinel | [c05_stopping_course](../contributions/05_safe_mode_navigation/robot/scenario.json) |
+| C06 Relay | [c06_resource_stations](../contributions/06_energy_connectivity/robot/scenario.json) |
+| C07 Scout | [c07_viewpoint_exploration](../contributions/07_next_best_view/robot/scenario.json) |
+| C08 Guardian | [c08_monitoring_course](../contributions/08_security_ids/robot/scenario.json) |
+| C09 Convoy | [c09_crossing_aisles](../contributions/09_multi_robot/robot/scenario.json) |
+| C10 Agora | [c10_social_zones](../contributions/10_human_language_ethics/robot/scenario.json) |
+| C11 Iris | [c11_visual_landmarks](../contributions/11_vlm_navigation_agent/robot/scenario.json) |
+| C12 Nimbus | [c12_occupancy_prediction](../contributions/12_diffusion_occupancy/robot/scenario.json) |
+| C13 Orion | [c13_rollout_course](../contributions/13_latent_world_model/robot/scenario.json) |
+| C14 Socrates | [c14_intervention_fixtures](../contributions/14_causal_risk_attribution/robot/scenario.json) |
+| C15 Pulse | [c15_contrast_course](../contributions/15_neuromorphic_sensing/robot/scenario.json) |
+| C16 Federator | [c16_client_scene](../contributions/16_federated_nav_learning/robot/scenario.json) |
+| C17 Cartographer | [c17_mapping_rooms](../contributions/17_topological_semantic_maps/robot/scenario.json) |
+| C18 Shield | [c18_safety_envelope](../contributions/18_formal_safety_shields/robot/scenario.json) |
+| C19 Hermes | [c19_mission_landmarks](../contributions/19_llm_mission_planner/robot/scenario.json) |
+| C20 Clarity | [c20_diagnostic_scene](../contributions/20_multimodal_failure_explainer/robot/scenario.json) |
+| C21 Pioneer | [c21_policy_obstacles](../contributions/21_ppo_navigation_agent/robot/scenario.json) |
+| C22 Mentor | [c22_curriculum_course](../contributions/22_curriculum_rl/robot/scenario.json) |
+| C23 Splat | [c23_multiview_objects](../contributions/23_gaussian_splatting_mapper/robot/scenario.json) |
+| C24 Radiance | [c24_neural_field_scene](../contributions/24_nerf_uncertainty/robot/scenario.json) |
+| C25 Resilient | [c25_defensive_monitoring](../contributions/25_adversarial_attack_simulator/robot/scenario.json) |
+| C26 Harmonia | [c26_swarm_scene](../contributions/26_swarm_consensus/robot/scenario.json) |
+
+The manual dedicated robot CI workflow supports a `research_scene` input for
+readiness-only checks; results retain the generated bundle and logs. These are
+candidate scene definitions, not newly observed simulation outcomes.

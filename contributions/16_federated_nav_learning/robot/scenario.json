@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "C16",
+  "robot": "Federator",
+  "scenario": "clients",
+  "world_name": "c16_client_scene",
+  "mission": "Train local client and aggregate models",
+  "scope": "static simulation scene only; no dynamic hazards, semantic inference, radio model, learning or multi-agent behavior implied",
+  "fixtures": [
+    {
+      "name": "c16_client_zone_a",
+      "center_xy_m": [
+        -1.9,
+        -1.8
+      ],
+      "size_xyz_m": [
+        0.5,
+        0.35,
+        0.8
+      ],
+      "rgba": [
+        0.18,
+        0.4,
+        0.82,
+        1
+      ]
+    },
+    {
+      "name": "c16_client_zone_b",
+      "center_xy_m": [
+        1.9,
+        -1.8
+      ],
+      "size_xyz_m": [
+        0.35,
+        0.5,
+        0.8
+      ],
+      "rgba": [
+        0.92,
+        0.48,
+        0.12,
+        1
+      ]
+    }
+  ]
+}

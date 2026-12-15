@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "C06",
+  "robot": "Relay",
+  "scenario": "resources",
+  "world_name": "c06_resource_stations",
+  "mission": "Balance energy and link availability",
+  "scope": "static simulation scene only; no dynamic hazards, semantic inference, radio model, learning or multi-agent behavior implied",
+  "fixtures": [
+    {
+      "name": "c06_charge_station",
+      "center_xy_m": [
+        -2.1,
+        -1.9
+      ],
+      "size_xyz_m": [
+        0.5,
+        0.5,
+        0.6
+      ],
+      "rgba": [
+        0.18,
+        0.4,
+        0.82,
+        1
+      ]
+    },
+    {
+      "name": "c06_relay_marker",
+      "center_xy_m": [
+        2.1,
+        -1.8
+      ],
+      "size_xyz_m": [
+        0.3,
+        0.3,
+        1.4
+      ],
+      "rgba": [
+        0.92,
+        0.48,
+        0.12,
+        1
+      ]
+    }
+  ]
+}

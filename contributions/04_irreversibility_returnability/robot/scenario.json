@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "C04",
+  "robot": "Odysseus",
+  "scenario": "return",
+  "world_name": "c04_return_route",
+  "mission": "Preserve a route back to base",
+  "scope": "static simulation scene only; no dynamic hazards, semantic inference, radio model, learning or multi-agent behavior implied",
+  "fixtures": [
+    {
+      "name": "c04_return_partition",
+      "center_xy_m": [
+        -1.5,
+        -1.4
+      ],
+      "size_xyz_m": [
+        0.15,
+        1.6,
+        1.2
+      ],
+      "rgba": [
+        0.18,
+        0.4,
+        0.82,
+        1
+      ]
+    },
+    {
+      "name": "c04_return_bypass",
+      "center_xy_m": [
+        0.7,
+        -1.9
+      ],
+      "size_xyz_m": [
+        1.4,
+        0.15,
+        1.2
+      ],
+      "rgba": [
+        0.92,
+        0.48,
+        0.12,
+        1
+      ]
+    }
+  ]
+}

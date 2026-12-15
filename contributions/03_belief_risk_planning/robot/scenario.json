@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "C03",
+  "robot": "Aegis",
+  "scenario": "risk",
+  "world_name": "c03_risk_corridor",
+  "mission": "Plan around uncertain obstacles",
+  "scope": "static simulation scene only; no dynamic hazards, semantic inference, radio model, learning or multi-agent behavior implied",
+  "fixtures": [
+    {
+      "name": "c03_risk_proxy_a",
+      "center_xy_m": [
+        -1.7,
+        -0.9
+      ],
+      "size_xyz_m": [
+        0.45,
+        0.65,
+        0.8
+      ],
+      "rgba": [
+        0.18,
+        0.4,
+        0.82,
+        1
+      ]
+    },
+    {
+      "name": "c03_risk_proxy_b",
+      "center_xy_m": [
+        0.5,
+        -1.8
+      ],
+      "size_xyz_m": [
+        0.7,
+        0.35,
+        0.8
+      ],
+      "rgba": [
+        0.92,
+        0.48,
+        0.12,
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "C11",
+  "robot": "Iris",
+  "scenario": "landmark",
+  "world_name": "c11_visual_landmarks",
+  "mission": "Ground a visual navigation goal",
+  "scope": "static simulation scene only; no dynamic hazards, semantic inference, radio model, learning or multi-agent behavior implied",
+  "fixtures": [
+    {
+      "name": "c11_blue_landmark",
+      "center_xy_m": [
+        -1.7,
+        -1.5
+      ],
+      "size_xyz_m": [
+        0.55,
+        0.3,
+        1.5
+      ],
+      "rgba": [
+        0.18,
+        0.4,
+        0.82,
+        1
+      ]
+    },
+    {
+      "name": "c11_orange_landmark",
+      "center_xy_m": [
+        1.8,
+        -1.7
+      ],
+      "size_xyz_m": [
+        0.45,
+        0.4,
+        1.2
+      ],
+      "rgba": [
+        0.92,
+        0.48,
+        0.12,
+        1
+      ]
+    },
+    {
+      "name": "c11_green_landmark",
+      "center_xy_m": [
+        -0.3,
+        -2.2
+      ],
+      "size_xyz_m": [
+        0.4,
+        0.35,
+        1.1
+      ],
+      "rgba": [
+        0.14,
+        0.65,
+        0.36,
+        1
+      ]
+    }
+  ]
+}

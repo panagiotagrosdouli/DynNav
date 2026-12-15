@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "C21",
+  "robot": "Pioneer",
+  "scenario": "policy",
+  "world_name": "c21_policy_obstacles",
+  "mission": "Learn a navigation policy with PPO",
+  "scope": "static simulation scene only; no dynamic hazards, semantic inference, radio model, learning or multi-agent behavior implied",
+  "fixtures": [
+    {
+      "name": "c21_policy_block_a",
+      "center_xy_m": [
+        -1.5,
+        -1.4
+      ],
+      "size_xyz_m": [
+        0.5,
+        0.7,
+        0.8
+      ],
+      "rgba": [
+        0.18,
+        0.4,
+        0.82,
+        1
+      ]
+    },
+    {
+      "name": "c21_policy_block_b",
+      "center_xy_m": [
+        1.8,
+        -1.5
+      ],
+      "size_xyz_m": [
+        0.6,
+        0.4,
+        0.8
+      ],
+      "rgba": [
+        0.92,
+        0.48,
+        0.12,
+        1
+      ]
+    },
+    {
+      "name": "c21_policy_block_c",
+      "center_xy_m": [
+        0.2,
+        -2.1
+      ],
+      "size_xyz_m": [
+        0.4,
+        0.4,
+        0.8
+      ],
+      "rgba": [
+        0.14,
+        0.65,
+        0.36,
+        1
+      ]
+    }
+  ]
+}

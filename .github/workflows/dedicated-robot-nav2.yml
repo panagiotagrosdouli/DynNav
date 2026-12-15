@@ -7,6 +7,7 @@ on:
       - 'ros2_ws/src/dynnav_bringup/scripts/start_staged_simulation.py'
       - 'ros2_ws/src/dynnav_bringup/scripts/probe_navigation.py'
       - 'contributions/*/robot/model.sdf'
+      - 'contributions/*/robot/scenario.json'
       - 'configs/contributions/robot_fleet.json'
       - '.github/workflows/dedicated-robot-nav2.yml'
   workflow_dispatch:
@@ -15,6 +16,10 @@ on:
         description: JSON array of contribution IDs (one isolated job each)
         required: true
         default: '["C01","C02","C03","C04","C05","C06","C07","C08","C09","C10","C11","C12","C13","C14","C15","C16","C17","C18","C19","C20","C21","C22","C23","C24","C25","C26"]'
+      research_scene:
+        description: Use individual static scenes (readiness only; no research mission)
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -67,7 +72,9 @@ jobs:
           out="$PWD/results/dedicated/${{ matrix.id }}"
           mkdir -p "$out"
           git -c safe.directory="$PWD" rev-parse HEAD > "$out/source_revision.txt"
-          python3 scripts/dedicated_robot/build.py --id "${{ matrix.id }}" --out "$out/bundle" --nav2-params "$(ros2 pkg prefix nav2_bringup)/share/nav2_bringup/params/nav2_params.yaml" --slam-params "$(ros2 pkg prefix slam_toolbox)/share/slam_toolbox/config/mapper_params_online_sync.yaml"
+          scene_flags=()
+          if [[ "${{ inputs.research_scene }}" == "true" ]]; then scene_flags+=(--scenario); fi
+          python3 scripts/dedicated_robot/build.py --id "${{ matrix.id }}" --out "$out/bundle" --nav2-params "$(ros2 pkg prefix nav2_bringup)/share/nav2_bringup/params/nav2_params.yaml" --slam-params "$(ros2 pkg prefix slam_toolbox)/share/slam_toolbox/config/mapper_params_online_sync.yaml" "${scene_flags[@]}"
           timeout --signal=INT --kill-after=20s 15m ros2 launch "$PWD/scripts/dedicated_robot/dedicated.launch.py" bundle:="$out/bundle" > "$out/launch.log" 2>&1 &
           pid=$!
           trap 'kill -TERM "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
@@ -76,6 +83,10 @@ jobs:
           kill -0 "$pid"
           python3 scripts/dedicated_robot/scan_audit.py --expected-samples 1080 --out "$out/scan_audit.json"
           clearance=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["bounding_radius_m"])' "$out/bundle/manifest.json")
+          if [[ "${{ inputs.research_scene }}" == "true" ]]; then
+            echo "Individual scene readiness only; no contribution mission attempted."
+            exit 0
+          fi
           case "${{ matrix.id }}" in
             C01)
               python3 scripts/dedicated_robot/record_mission.py --out "$out" --path-topic /plan -- \

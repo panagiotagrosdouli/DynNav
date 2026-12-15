@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"scripts/research_fleet"))
 from fleet_common import registry, world  # noqa: E402
+from scenario import append_scenario
 
 
 def pose(e):
@@ -70,7 +71,7 @@ def make_urdf(model):
     return ET.tostring(root,encoding="unicode")
 
 
-def generate(r):
+def generate(r, research_scene=False):
     source=ROOT/r["directory"]/"robot/model.sdf"
     root=ET.fromstring(world([r],True))
     w=root.find("world")
@@ -150,6 +151,10 @@ def generate(r):
                   bounding_radius_m=radius,planner="c01_ergo" if r["id"]=="C01" else "baseline",
                   contribution_algorithm_selected=r["id"]=="C01",
                   scope="dedicated simulation base-stack candidate; no physical trials",physical_robot_trials=0)
+    manifest.update(world_variant="commissioning",world_name=w.get("name"))
+    if research_scene:
+        scene=source.with_name("scenario.json")
+        manifest.update(append_scenario(w,r,scene))
     ET.indent(root)
     return ET.tostring(root,encoding="unicode"),make_urdf(model),bridge,manifest
 
@@ -193,6 +198,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--id",required=True)
     parser.add_argument("--out",type=Path,required=True)
+    parser.add_argument("--scenario",action="store_true",help="use the individual static research scene")
     parser.add_argument("--nav2-params",type=Path,required=True)
     parser.add_argument("--slam-params",type=Path,required=True)
     args=parser.parse_args()
@@ -201,7 +207,7 @@ def main():
     if len(robots)!=1:
         parser.error("one robot per isolated graph")
     r=robots[0]
-    sdf,description,bridge,m=generate(r)
+    sdf,description,bridge,m=generate(r,research_scene=args.scenario)
     p=parameters(r,m,yaml.safe_load(args.nav2_params.read_text()),yaml.safe_load(args.slam_params.read_text()))
     args.out.mkdir(parents=True,exist_ok=False)
     for name,data in (("world.sdf",sdf),("robot.urdf",description),("bridge.yaml",json.dumps(bridge,indent=2)),

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "C19",
+  "robot": "Hermes",
+  "scenario": "mission",
+  "world_name": "c19_mission_landmarks",
+  "mission": "Convert instructions to reviewed missions",
+  "scope": "static simulation scene only; no dynamic hazards, semantic inference, radio model, learning or multi-agent behavior implied",
+  "fixtures": [
+    {
+      "name": "c19_pickup_marker",
+      "center_xy_m": [
+        -1.9,
+        -1.6
+      ],
+      "size_xyz_m": [
+        0.5,
+        0.5,
+        0.8
+      ],
+      "rgba": [
+        0.18,
+        0.4,
+        0.82,
+        1
+      ]
+    },
+    {
+      "name": "c19_delivery_marker",
+      "center_xy_m": [
+        1.9,
+        -1.6
+      ],
+      "size_xyz_m": [
+        0.5,
+        0.5,
+        0.8
+      ],
+      "rgba": [
+        0.92,
+        0.48,
+        0.12,
+        1
+      ]
+    }
+  ]
+}

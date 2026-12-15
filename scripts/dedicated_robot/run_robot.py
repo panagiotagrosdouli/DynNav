@@ -71,12 +71,15 @@ def stop_group(process):
 def main(robot_id):
     parser = argparse.ArgumentParser(description=f"{robot_id} dedicated Gazebo/ROS 2/Nav2 simulation")
     parser.add_argument("--out", type=Path, help="new directory for generated files and logs")
+    parser.add_argument("--scenario", action="store_true", help="use the contribution-specific static research scene")
     parser.add_argument("--headless", action="store_true", help="omit Gazebo GUI and RViz2")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--prepare-only", action="store_true", help="generate bundle without starting ROS")
     mode.add_argument("--check-only", action="store_true", help="check startup, then stop without motion")
     mode.add_argument("--mission", action="store_true", help="run existing scoped probe/mission and exit; C01-C10, C15, C17, C18 only")
     args = parser.parse_args()
+    if args.mission and args.scenario:
+        parser.error("existing mission gates are frozen to the commissioning world; use readiness or manual simulation for research scenes")
     if args.mission and robot_id not in MISSION_IDS:
         parser.error("no dedicated contribution mission is wired; use normal launch for base-stack commissioning")
     if os.environ.get("ROS_DISTRO") != "jazzy":
@@ -126,7 +129,7 @@ def main(robot_id):
             checked([sys.executable, str(HERE / "build.py"), "--id", robot_id,
                      "--out", str(out / "bundle"),
                      "--nav2-params", str(package_file("nav2_bringup", "params/nav2_params.yaml")),
-                     "--slam-params", str(package_file("slam_toolbox", "config/mapper_params_online_sync.yaml"))],
+                     "--slam-params", str(package_file("slam_toolbox", "config/mapper_params_online_sync.yaml"))] + (["--scenario"] if args.scenario else []),
                     out / "build.log", 60)
             if args.prepare_only:
                 return 0

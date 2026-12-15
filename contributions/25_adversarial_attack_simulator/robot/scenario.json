@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "C25",
+  "robot": "Resilient",
+  "scenario": "defense",
+  "world_name": "c25_defensive_monitoring",
+  "mission": "Evaluate defensive fault recovery",
+  "scope": "static simulation scene only; no dynamic hazards, semantic inference, radio model, learning or multi-agent behavior implied",
+  "fixtures": [
+    {
+      "name": "c25_benign_reference_a",
+      "center_xy_m": [
+        -1.7,
+        -1.2
+      ],
+      "size_xyz_m": [
+        0.4,
+        0.5,
+        1
+      ],
+      "rgba": [
+        0.18,
+        0.4,
+        0.82,
+        1
+      ]
+    },
+    {
+      "name": "c25_benign_reference_b",
+      "center_xy_m": [
+        1.7,
+        -1.6
+      ],
+      "size_xyz_m": [
+        0.4,
+        0.5,
+        1
+      ],
+      "rgba": [
+        0.92,
+        0.48,
+        0.12,
+        1
+      ]
+    }
+  ]
+}
