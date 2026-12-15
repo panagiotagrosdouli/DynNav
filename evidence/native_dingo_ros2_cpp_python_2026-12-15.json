@@ -1,0 +1,32 @@
+{
+  "run_id": 49657154654,
+  "artifact_id": 16934118719,
+  "source_revision": "d7799535087b615126e84a771236dd550f678b94",
+  "passed": true,
+  "evidence_class": "original_physical_recording_replayed_on_ros2",
+  "source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/bagfiles_no_cams/dynamics_0.bag",
+  "license": "CC-BY-NC-SA-4.0",
+  "source_sha256": "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58",
+  "physical_dynnav_trials": 0,
+  "actuation_commanded": false,
+  "clock_alignment_validated": false,
+  "localization_accuracy_validated": false,
+  "timing_scope": "acknowledged transport, not real-time playback",
+  "digest_scope": "all ROS2 representable fields, canonical NaN, FNV-1a noncryptographic parity",
+  "receiver_stop": {
+    "returncode": 0,
+    "escalation": "SIGINT"
+  },
+  "cpp_receipt_sha256": "be4eace0c042f6b300803fff0163422d6ccc67b307153afde9b800b772980037",
+  "observed_counts": {
+    "scan": 2400,
+    "odom": 2328
+  },
+  "expected_counts": {
+    "scan": 2400,
+    "odom": 2328
+  },
+  "valid_scan_returns": 1927893,
+  "invalid_or_out_of_range_returns": 18507,
+  "review": "Downloaded actual artifact; verified C++ receipt file SHA256 and Python expected list count 4728."
+}
