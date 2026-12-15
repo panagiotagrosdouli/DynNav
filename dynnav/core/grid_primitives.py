@@ -47,7 +47,12 @@ class GridMap:
             raise ValueError("occupancy must be a 2-D array")
         if not np.isfinite(self.resolution) or self.resolution <= 0.0:
             raise ValueError("resolution must be finite and positive")
-        self.occupancy = np.clip(self.occupancy.astype(float), 0.0, 1.0)
+        occupancy = self.occupancy.astype(float)
+        if not np.all(np.isfinite(occupancy)):
+            raise ValueError("occupancy must contain only finite probabilities")
+        if not occupancy.size:
+            raise ValueError("occupancy must be non-empty")
+        self.occupancy = np.clip(occupancy, 0.0, 1.0)
 
     @property
     def shape(self) -> tuple[int, int]:

@@ -63,3 +63,14 @@ def test_planner_accepts_stationary_free_endpoint() -> None:
     assert metrics.path_found
     assert trajectory.poses == (pose,)
     assert trajectory.cost == 0.0
+
+
+def test_invalid_occupancy_and_planner_parameters():
+    import pytest
+
+    for occupancy in (np.array([[np.nan]]), np.array([[np.inf]]), np.empty((0, 2))):
+        with pytest.raises(ValueError):
+            GridMap(occupancy)
+    for kwargs in ({"risk_weight": -1}, {"returnability_weight": float("nan")}, {"alpha": 1}, {"max_expansions": 0}):
+        with pytest.raises(ValueError):
+            RiskAwareAStar(**kwargs)

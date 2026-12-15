@@ -18,13 +18,13 @@ from typing import Dict, List, Tuple
 APP_TITLE: str = "DynNav · Autonomous Navigation Research Dashboard"
 APP_ICON: str = "🛰️"
 APP_TAGLINE: str = (
-    "Uncertainty-aware · Risk-sensitive · Learning-augmented · Formally verified"
+    "Uncertainty-aware · Risk-sensitive · Learning-augmented · Research prototypes"
 )
 AUTHOR: str = "Panagiota Grosdouli"
 AFFILIATION: str = "Democritus University of Thrace — ECE"
 REPO_URL: str = (
     "https://github.com/panagiotagrosdouli/"
-    "DynNav-Dynamic-Navigation-Rerouting-in-Unknown-Environments"
+    "DynNav"
 )
 
 # ---------------------------------------------------------------------------
@@ -155,7 +155,7 @@ class ResearchModule:
 RESEARCH_MODULES: List[ResearchModule] = [
     ResearchModule(
         "01", "Learned A* Heuristics", "Planning",
-        "Neural heuristic reduces node expansions ~35%.",
+        "Evaluate learned heuristic guidance against matched search baselines.",
         "Faster search without sacrificing optimality is essential for "
         "real-time replanning on resource-constrained robots."),
     ResearchModule(

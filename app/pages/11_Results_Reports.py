@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import io
 import json
+import math
 import zipfile
 from dataclasses import replace
 
@@ -9,6 +10,7 @@ import pandas as pd
 import streamlit as st
 
 from dynnav_dashboard.config import DEFAULT_SCENARIO
+from dynnav_dashboard.experiment_manifest import export_manifest, validate_manifest
 from dynnav_dashboard.simulation import build_environment, plan_astar, plan_risk_aware
 
 st.set_page_config(page_title="DynNav Results & Reports", page_icon="📊", layout="wide")
@@ -24,8 +26,7 @@ if source == "Upload manifest":
     if uploaded:
         try:
             payload = json.load(uploaded)
-            if not isinstance(payload, dict) or not isinstance(payload.get("runs"), list):
-                raise ValueError("manifest must contain a runs array")
+            validate_manifest(payload)
             st.success("Manifest structure validated.")
         except (ValueError, json.JSONDecodeError) as exc:
             st.error(f"Invalid manifest: {exc}")
@@ -35,7 +36,13 @@ if not payload:
     st.warning("No experiment is available. Run Experiment Studio or upload a manifest.")
     st.stop()
 
+try:
+    validate_manifest(payload)
+except ValueError as exc:
+    st.error(f"Invalid manifest: {exc}")
+    st.stop()
 runs = pd.DataFrame(payload["runs"])
+runs["cost"] = pd.to_numeric(runs["cost"], errors="coerce").replace([float("inf"), -float("inf")], float("nan"))
 required = {"planner", "seed", "risk_weight", "success", "cost", "runtime_ms", "avg_risk", "max_risk"}
 missing = sorted(required - set(runs.columns))
 if missing:
@@ -87,7 +94,7 @@ if st.button("Replay and compare", type="primary"):
     compared = pd.DataFrame(
         [
             {"metric": "success", "recorded": bool(recorded["success"]), "replayed": bool(replay.success)},
-            {"metric": "cost", "recorded": float(recorded["cost"]), "replayed": float(replay.cost)},
+            {"metric": "cost", "recorded": float(recorded["cost"]) if pd.notna(recorded["cost"]) else None, "replayed": float(replay.cost)},
             {"metric": "runtime_ms", "recorded": float(recorded["runtime_ms"]), "replayed": float(replay.runtime_ms)},
             {"metric": "avg_risk", "recorded": float(recorded["avg_risk"]), "replayed": float(replay.avg_risk)},
             {"metric": "max_risk", "recorded": float(recorded["max_risk"]), "replayed": float(replay.max_risk)},
@@ -101,8 +108,10 @@ if st.button("Replay and compare", type="primary"):
         b = getattr(replay, metric)
         if isinstance(a, bool):
             equal = bool(a) == bool(b)
+        elif metric == "cost" and not recorded["success"] and not replay.success:
+            equal = pd.isna(a) and math.isinf(float(b))
         else:
-            equal = abs(float(a) - float(b)) <= 1e-9
+            equal = math.isclose(float(a), float(b), rel_tol=0.0, abs_tol=1e-9)
         if not equal:
             differences.append(metric)
     if differences:
@@ -111,7 +120,7 @@ if st.button("Replay and compare", type="primary"):
         st.success("Deterministic planner outputs reproduced. Runtime may vary by machine and process load.")
 
 csv_data = filtered.to_csv(index=False)
-json_data = json.dumps(payload, indent=2)
+json_data = export_manifest(payload)
 report = "# DynNav Experiment Report\n\n" + f"Run ID: `{payload.get('run_id', 'unknown')}`\n\n" + filtered.describe(include="all").to_markdown() + "\n"
 
 bundle = io.BytesIO()

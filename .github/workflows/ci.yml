@@ -243,6 +243,17 @@ jobs:
           python-version: "3.12"
       - name: Audit every Markdown file
         run: python scripts/audit_markdown.py --root . --json-out results/markdown_audit.json
+      - name: Parse tracked source and configuration files folder by folder
+        run: |
+          python -m pip install pyyaml
+          python scripts/audit_all_folders.py
+      - name: Upload folder integrity report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: folder-integrity
+          path: results/manifests/folder_integrity.json
+          if-no-files-found: warn
       - name: Inventory tracked folders and static Python dependencies
         run: python scripts/audit_repository_dependencies.py --output results/repository_dependency_audit.json
       - name: Upload repository dependency audit
