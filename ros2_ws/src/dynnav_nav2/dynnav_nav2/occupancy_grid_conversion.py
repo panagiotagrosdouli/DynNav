@@ -23,7 +23,10 @@ class OccupancyGridSpec:
             raise ValueError("width and height must be positive")
         if len(self.data) != self.width * self.height:
             raise ValueError("data length must equal width * height")
-        if any(not isinstance(value, Integral) or isinstance(value, bool) or not -1 <= value <= 100 for value in self.data):
+        if any(
+            not isinstance(value, Integral) or isinstance(value, bool) or not -1 <= value <= 100
+            for value in self.data
+        ):
             raise ValueError("occupancy must contain integer values in [-1, 100]")
         if not 0 <= self.occupied_threshold <= 100:
             raise ValueError("occupied_threshold must be in [0, 100]")
@@ -80,7 +83,9 @@ def occupancy_grid_spec_to_grid_map(spec: OccupancyGridSpec) -> GridMap:
     )
 
 
-def occupancy_grid_msg_to_spec(msg, occupied_threshold: int = 65, unknown_is_obstacle: bool = False) -> OccupancyGridSpec:
+def occupancy_grid_msg_to_spec(
+    msg, occupied_threshold: int = 65, unknown_is_obstacle: bool = False
+) -> OccupancyGridSpec:
     """Convert a nav_msgs/OccupancyGrid message into a ROS-free spec."""
     spec = OccupancyGridSpec(
         width=int(msg.info.width),
