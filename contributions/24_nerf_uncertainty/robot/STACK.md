@@ -9,7 +9,7 @@ generator and launch implementation, not a copied TurtleBot3 platform.
 
 Original sensors: imu, rgb, depth. A LiDAR is added only in the navigation simulation variant.
 The base Nav2 planner is baseline.
-Research mission wiring: **not_integrated** (not a new result).
+Research mission wiring: **scoped_diagnostic** (not a new result).
 Research claim gate: Train identified NeRF models and evaluate calibration.
 
 ## Run in ROS 2 Jazzy / Gazebo Harmonic
@@ -33,7 +33,7 @@ the earlier common geometry. Generated files are not versioned; explicit
 The second command regenerates a uniquely located bundle and runs the
 isolated stack with staged startup. It does not send an autonomous goal.
 
-A dedicated research mission is not yet wired; normal launch is base-stack commissioning only.
+Install CPU PyTorch in the ROS 2 Python environment (for example a virtual environment with `--system-site-packages`). Run `python3 contributions/24_nerf_uncertainty/robot/launch.py --headless --mission --out /tmp/radiance-mission`. The shared C23 collector uses C24's own SDF calibration and writes the RGB/depth observation arrays. The evaluator trains two fresh instances of the existing `scripts/authentic_late/rgbd_mapping.py` Field, saving checkpoints, split ray coordinates, RGB/depth predictions, errors and MC-dropout dispersion. A disjoint RGB pixel split and constant RGB/depth baselines are used; training and test remain from one view. Unobserved pixels are NaN, not zero uncertainty. Nominal intrinsics, nearest-pixel color association and depth visibility remain approximations. No transfer from TUM, multiview NeRF SLAM, uncertainty calibration or navigation advantage is claimed. No commands are published. Runtime validation pending.
 
 See [recorded evidence and limitations](README.md). These are simulation
 models, not manufactured or certified physical robots. New configuration

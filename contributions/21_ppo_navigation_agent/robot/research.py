@@ -62,6 +62,23 @@ def weights(agent):
     return result
 
 
+def feedback_issue(state, now, subscriptions, publishers, clearance):
+    """Report the exact unchanged feedback and clearance gate that fails."""
+    if subscriptions != 1 or publishers != 1:
+        return "exclusive command route"
+    if not all(k in state for k in ("odom","scan","truth")):
+        return "missing feedback"
+    if any(now-state[k][2] >= 2 for k in ("odom","scan","truth")):
+        return "stale feedback"
+    if max(x[0] for x in state.values())-min(x[0] for x in state.values()) > 350_000_000:
+        return "feedback timestamp skew"
+    if state["scan"][1] is None:
+        return "invalid scan"
+    if state["scan"][1] <= clearance+.20:
+        return "conservative clearance"
+    return None
+
+
 def main(robot_id="C21", scheduler_factory=None):
     if robot_id not in ("C21", "C22") or (robot_id == "C22") != (scheduler_factory is not None):
         raise ValueError("invalid pilot identity")
@@ -166,21 +183,43 @@ def main(robot_id="C21", scheduler_factory=None):
 
     signal.signal(signal.SIGTERM, interrupt)
 
-    def ready():
-        now = time.monotonic()
-        return (all(k in state and now-state[k][2] < 2 for k in ("odom","scan","truth"))
-                and max(x[0] for x in state.values())-min(x[0] for x in state.values()) <= 350_000_000
-                and pub.get_subscription_count() == 1 and node.count_publishers(topic) == 1)
+    def issue():
+        return feedback_issue(state, time.monotonic(), pub.get_subscription_count(),
+                              node.count_publishers(topic), args.clearance)
 
-    def guard():
-        if not ready() or state["scan"][1] is None or state["scan"][1] <= args.clearance+.20:
-            raise RuntimeError("feedback, exclusive command route or conservative clearance gate failed")
+    def travel_guard():
         if "origin" in report and math.dist(state["odom"][1][:2], report["origin"]) > (1.5 if scheduler else 1.0):
             raise RuntimeError("odometry travel bound exceeded")
 
+    def guard():
+        problem=issue()
+        if problem:
+            raise RuntimeError(problem+" gate failed")
+        travel_guard()
+
+    def reacquire(previous):
+        # The optimizer does not spin ROS callbacks. Do not resume movement
+        # using queued pre-update sensor messages. Publish zero throughout.
+        started=time.monotonic()
+        until=started+10
+        while rclpy.ok() and time.monotonic()<until:
+            publish()
+            rclpy.spin_once(node,timeout_sec=.05)
+            problem=issue()
+            if "scan" in state and state["scan"][0]>previous["scan"]:
+                if state["scan"][1] is None or state["scan"][1]<=args.clearance+.20:
+                    raise RuntimeError("invalid or unsafe scan during stationary reacquisition")
+            if "odom" in state:
+                travel_guard()
+            if problem is None and all(state[k][0]>previous[k] and state[k][2]>=started for k in previous):
+                return dict(wait_wall_s=time.monotonic()-started,
+                            before_stamps_ns=previous,
+                            after_stamps_ns={k:state[k][0] for k in previous})
+        raise RuntimeError("stationary post-update feedback reacquisition timeout: "+str(issue()))
+
     try:
         until = time.monotonic()+30
-        while rclpy.ok() and time.monotonic()<until and not ready():
+        while rclpy.ok() and time.monotonic()<until and issue() in ("missing feedback", "exclusive command route", "stale feedback", "feedback timestamp skew"):
             rclpy.spin_once(node, timeout_sec=.05)
         guard()
         origin = state["odom"][1][:2]
@@ -248,6 +287,8 @@ def main(robot_id="C21", scheduler_factory=None):
                 bootstrap = agent.critic.forward(nxt)
                 adv, ret = agent.buffer.compute_gae(bootstrap,cfg.gamma,cfg.gae_lambda)
                 previous = weights(agent)
+                pre_update_stamps = {key:x[0] for key,x in state.items()}
+                publish()
                 losses = agent.update(adv,ret)
                 after = weights(agent)
                 if not all(np.isfinite(a).all() for a in after.values()):
@@ -261,6 +302,8 @@ def main(robot_id="C21", scheduler_factory=None):
                 if scheduler:
                     scheduler.record_episode(bool(nxt[2] <= .08))
             report["blocks"].append(entry)
+            if training and block+1 < train_blocks + int(scheduler is not None):
+                entry["stationary_reacquisition"] = reacquire(pre_update_stamps)
         after = weights(agent)
         delta = {key:float(np.linalg.norm(after[key]-v)) for key,v in before_weights.items()}
         np.savez(args.out/"checkpoint.npz", **after)
@@ -281,7 +324,9 @@ def main(robot_id="C21", scheduler_factory=None):
                       checkpoint_sha256=hashlib.sha256((args.out/"checkpoint.npz").read_bytes()).hexdigest())
         json.dumps(report, allow_nan=False)
     except (Exception, KeyboardInterrupt) as exc:
-        report.update(passed=False, failure=f"{type(exc).__name__}: {exc}")
+        report.update(passed=False, failure=f"{type(exc).__name__}: {exc}",
+                      last_feedback={key:dict(stamp_ns=v[0],value=v[1],wall_age_s=time.monotonic()-v[2]) for key,v in state.items()},
+                      command_subscriptions=pub.get_subscription_count(),command_publishers=node.count_publishers(topic))
     finally:
         try:
             for _ in range(5):

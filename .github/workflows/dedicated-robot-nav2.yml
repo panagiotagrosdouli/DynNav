@@ -64,8 +64,16 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Install ROS 2 Jazzy and build native planner
         run: |
-          apt-get update
-          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-rosdep python3-yaml python3-numpy python3-scipy python3-pil python3-venv ros-jazzy-rmw-cyclonedds-cpp ros-jazzy-ros-gz ros-jazzy-nav2-bringup ros-jazzy-slam-toolbox ros-jazzy-robot-state-publisher ros-jazzy-rviz2 ros-jazzy-rosbag2-storage-mcap
+          # Refresh package indices on each bounded retry; never ignore install failure.
+          installed=0
+          for attempt in 1 2 3; do
+            if apt-get -o Acquire::Retries=2 update && apt-get -o Acquire::Retries=2 install -y --no-install-recommends python3-colcon-common-extensions python3-rosdep python3-yaml python3-numpy python3-scipy python3-pil python3-venv ros-jazzy-rmw-cyclonedds-cpp ros-jazzy-ros-gz ros-jazzy-nav2-bringup ros-jazzy-slam-toolbox ros-jazzy-robot-state-publisher ros-jazzy-rviz2 ros-jazzy-rosbag2-storage-mcap; then
+              installed=1
+              break
+            fi
+            if [ "$attempt" -lt 3 ]; then sleep "$((attempt * 10))"; fi
+          done
+          test "$installed" -eq 1
           rosdep init 2>/dev/null || true
           rosdep update
           rosdep install --from-paths ros2_ws/src/dynnav_nav2_cpp --ignore-src --rosdistro jazzy -r -y
@@ -122,8 +130,13 @@ jobs:
               /tmp/dynnav-c11-venv/bin/python -m pip install 'pydantic>=2.7,<3'
               /tmp/dynnav-c11-venv/bin/python "$(dirname "$local_launch")/research.py" --out "$out/research" --clearance "$clearance"
               ;;
-            C12|C13|C14|C16|C19|C20|C23)
+            C12|C13|C14|C16|C19|C20|C23|C25)
               python3 "$(dirname "$local_launch")/research.py" --out "$out/research" --clearance "$clearance"
+              ;;
+            C24)
+              python3 -m venv --system-site-packages /tmp/dynnav-c24-venv
+              /tmp/dynnav-c24-venv/bin/python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+              /tmp/dynnav-c24-venv/bin/python "$(dirname "$local_launch")/research.py" --out "$out/research" --clearance "$clearance"
               ;;
             C21|C22)
               python3 -m venv --system-site-packages /tmp/dynnav-c21-venv
@@ -143,6 +156,22 @@ jobs:
               ;;
           esac
           kill -0 "$pid"
+      - name: Print scoped diagnostic summary even on failure
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for p in Path("results/dedicated").glob("*/research/research.json"):
+              try:
+                  d=json.loads(p.read_text())
+                  print(json.dumps({"path":str(p),"id":d.get("id"),"passed":d.get("passed"),
+                                    "failure":d.get("failure"),"checks":d.get("checks"),
+                                    "training_steps":len(d.get("steps",[])),
+                                    "completed_blocks":len(d.get("blocks",[]))},allow_nan=False))
+              except (OSError,ValueError) as exc:
+                  print(f"{p}: unreadable diagnostic: {exc}")
+          PY
       - name: Retain evidence including failed runs
         if: always()
         uses: actions/upload-artifact@v4

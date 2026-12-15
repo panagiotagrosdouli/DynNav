@@ -9,7 +9,7 @@ generator and launch implementation, not a copied TurtleBot3 platform.
 
 Original sensors: imu, lidar.
 The base Nav2 planner is baseline.
-Research mission wiring: **not_integrated** (not a new result).
+Research mission wiring: **scoped_diagnostic** (not a new result).
 Research claim gate: Authorized isolated faults only; measured versus injected labels.
 
 ## Run in ROS 2 Jazzy / Gazebo Harmonic
@@ -33,7 +33,7 @@ the earlier common geometry. Generated files are not versioned; explicit
 The second command regenerates a uniquely located bundle and runs the
 isolated stack with staged startup. It does not send an autonomous goal.
 
-A dedicated research mission is not yet wired; normal launch is base-stack commissioning only.
+Run `python3 contributions/25_adversarial_attack_simulator/robot/launch.py --headless --mission --out /tmp/resilient-mission`. The shared passive collector retains 12 actual scans and their timestamps. A local fail-closed health gate audits scan geometry, valid returns and freshness. Separate in-memory missing-observation and stale-observation fixtures test a three-consecutive-valid-observation recovery latch versus immediate release. Decisions, declared labels, latency in replay observations and clean-reference availability are recorded. The recovery gate permits data use only, not movement authorization. No network traffic, sensor modification, controller change or command publication. No independently labeled genuine faults, attack detection efficacy or physical recovery claim. Runtime validation pending.
 
 See [recorded evidence and limitations](README.md). These are simulation
 models, not manufactured or certified physical robots. New configuration
