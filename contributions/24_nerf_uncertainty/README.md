@@ -316,3 +316,7 @@ The upgraded version makes the contribution stronger by evaluating whether NeRF-
 [C24 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c24)
 
 [Experimental results and limitations](../../docs/PHASE2_RESULTS.md)
+
+### Earlier base readiness recording (not a NeRF experiment)
+
+[Original two-second readiness-only recording](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16937172863), archive CRC and manifest SHA-256 verified. Excluded from contribution-specific recording count; newer C24 scoped experiment required.

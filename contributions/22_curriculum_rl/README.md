@@ -12,6 +12,8 @@
 ### Dedicated ROS 2 / Gazebo recording
 
 [Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+
+[Reviewed original recording](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16935683277) (37.75s, exit 1): failed curriculum execution, retained without relabeling. Original archive CRC and all four media SHA-256 verified. GIF embedding pending.
 <!-- dynnav-research-video:end -->
 
 
