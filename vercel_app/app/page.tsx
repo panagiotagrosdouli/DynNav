@@ -50,8 +50,9 @@ export default function HomePage() {
         }}
       >
         <a
-          href="https://github.com/panagiotagrosdouli/DynNav-Dynamic-Navigation-Rerouting-in-Unknown-Environments"
+          href="https://github.com/panagiotagrosdouli/DynNav"
           target="_blank"
+          rel="noopener noreferrer"
           style={{
             padding: "12px 24px",
             background: "#2563eb",

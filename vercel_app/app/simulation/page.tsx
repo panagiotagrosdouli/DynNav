@@ -1,59 +1,54 @@
 "use client";
 
 import { useState } from "react";
+import { findPath } from "../../lib/grid-planner.mjs";
 
 const SIZE = 10;
 const TOTAL = SIZE * SIZE;
 const START = 0;
 const GOAL = TOTAL - 1;
 const INITIAL_OBSTACLES = [12, 13, 14, 24, 34, 44, 54, 55, 56, 67, 77, 78, 79];
-const BASE_PATH = [0, 1, 2, 3, 4, 5, 15, 25, 35, 45, 46, 47, 48, 58, 68, 69, 79, 89, 99];
-const ALT_PATH = [0, 10, 20, 30, 40, 50, 60, 70, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 99];
 
 export default function SimulationPage() {
   const [obstacles, setObstacles] = useState(INITIAL_OBSTACLES);
-  const [path, setPath] = useState(BASE_PATH);
+  const [path, setPath] = useState(() => findPath(SIZE, INITIAL_OBSTACLES, START, GOAL));
   const [replans, setReplans] = useState(0);
   const [status, setStatus] = useState("Path Found");
   const [log, setLog] = useState(["System initialized", "A* route computed", "Waiting for environment changes"]);
 
-  function addLog(message) {
+  function addLog(message: string) {
     setLog((items) => [message, ...items].slice(0, 5));
   }
 
-  function toggleObstacle(cell) {
+  function updateObstacles(nextObstacles: number[], message: string) {
+    const nextPath = findPath(SIZE, nextObstacles, START, GOAL);
+    const changed = nextPath.length !== path.length || nextPath.some((cell, index) => cell !== path[index]);
+    setObstacles(nextObstacles);
+    setPath(nextPath);
+    if (changed) setReplans((value) => value + 1);
+    setStatus(nextPath.length === 0 ? "No Path" : changed ? "Re-routed" : "Path Found");
+    addLog(message + (nextPath.length === 0 ? ": no feasible route" : changed ? ": new route computed" : ": route unchanged"));
+  }
+
+  function toggleObstacle(cell: number) {
     if (cell === START || cell === GOAL) return;
     const exists = obstacles.includes(cell);
     const nextObstacles = exists ? obstacles.filter((item) => item !== cell) : [...obstacles, cell];
-    setObstacles(nextObstacles);
-
-    if (!exists && path.includes(cell)) {
-      setPath(ALT_PATH);
-      setReplans((value) => value + 1);
-      setStatus("Re-routed");
-      addLog(`Dynamic obstacle at cell ${cell}: new route computed`);
-    } else {
-      addLog(exists ? `Obstacle removed from cell ${cell}` : `Obstacle added at cell ${cell}`);
-    }
+    updateObstacles(nextObstacles, exists ? `Obstacle removed from cell ${cell}` : `Obstacle added at cell ${cell}`);
   }
 
   function injectObstacle() {
     const target = path.find((cell) => cell !== START && cell !== GOAL && !obstacles.includes(cell));
-    if (!target) {
-      setStatus("No Path");
+    if (target === undefined) {
       addLog("No available path cell for dynamic obstacle injection");
       return;
     }
-    setObstacles([...obstacles, target]);
-    setPath(ALT_PATH);
-    setReplans((value) => value + 1);
-    setStatus("Re-routed");
-    addLog(`Dynamic obstacle injected at cell ${target}`);
+    updateObstacles([...obstacles, target], `Dynamic obstacle injected at cell ${target}`);
   }
 
   function reset() {
     setObstacles(INITIAL_OBSTACLES);
-    setPath(BASE_PATH);
+    setPath(findPath(SIZE, INITIAL_OBSTACLES, START, GOAL));
     setReplans(0);
     setStatus("Path Found");
     setLog(["Scenario reset", "A* route computed", "Waiting for environment changes"]);
@@ -81,12 +76,12 @@ export default function SimulationPage() {
         </aside>
 
         <section style={{ padding: "2rem 3rem" }}>
-          <h1 style={{ fontSize: "2.4rem", marginBottom: "0.3rem" }}>Live Simulation</h1>
-          <p style={{ color: "#64748b", maxWidth: 980 }}>Streamlit-style Vercel dashboard for DynNav with grid navigation, obstacle handling, path visualization and re-routing metrics.</p>
+          <h1 style={{ fontSize: "2.4rem", marginBottom: "0.3rem" }}>Interactive Grid Simulation</h1>
+          <p style={{ color: "#64748b", maxWidth: 980 }}>Synthetic browser demonstration of unit-cost A* with editable obstacles. This is not a ROS 2, physical robot, or research benchmark result.</p>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(150px, 1fr))", gap: "1rem", marginTop: "1.5rem" }}>
             <Card label="Status" value={status} />
-            <Card label="Path Length" value={String(path.length)} />
+            <Card label="Path Length (steps)" value={path.length ? String(path.length - 1) : "—"} />
             <Card label="Obstacles" value={String(obstacles.length)} />
             <Card label="Re-routing Events" value={String(replans)} />
           </div>
@@ -102,7 +97,7 @@ export default function SimulationPage() {
                   const isPath = path.includes(cell);
                   const background = isStart ? "#16a34a" : isGoal ? "#dc2626" : isObstacle ? "#020617" : isPath ? "#2563eb" : "#e2e8f0";
                   return (
-                    <button key={cell} onClick={() => toggleObstacle(cell)} style={{ width: 38, height: 38, borderRadius: 8, border: "1px solid #cbd5e1", background, color: "white", fontWeight: 700, cursor: "pointer" }}>
+                    <button key={cell} aria-label={`Cell ${cell}: ${isStart ? "start" : isGoal ? "goal" : isObstacle ? "obstacle" : isPath ? "path" : "free"}`} aria-pressed={isObstacle} disabled={isStart || isGoal} onClick={() => toggleObstacle(cell)} style={{ width: 38, height: 38, borderRadius: 8, border: "1px solid #cbd5e1", background, color: "white", fontWeight: 700, cursor: "pointer" }}>
                       {isStart ? "S" : isGoal ? "G" : isPath && !isObstacle ? "•" : ""}
                     </button>
                   );
@@ -123,7 +118,7 @@ export default function SimulationPage() {
   );
 }
 
-function Card({ label, value }) {
+function Card({ label, value }: { label: string; value: string }) {
   return (
     <div style={{ background: "white", border: "1px solid #e2e8f0", borderRadius: 16, padding: "1rem" }}>
       <p style={{ color: "#64748b", margin: 0 }}>{label}</p>
@@ -132,7 +127,7 @@ function Card({ label, value }) {
   );
 }
 
-function Legend({ color, text }) {
+function Legend({ color, text }: { color: string; text: string }) {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 10 }}>
       <span style={{ width: 14, height: 14, borderRadius: 4, background: color, display: "inline-block" }} />
