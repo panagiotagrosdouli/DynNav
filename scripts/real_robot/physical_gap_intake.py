@@ -122,7 +122,7 @@ def rl(rows,sources):
     # Strict independent-site grouping; a single site is not called independent.
     sites=sorted({r["site_id"] for r in rows})
     if len(sites)<3:raise ValueError("three distinct sites required for independent train/validation/test intake")
-    folds={s:{"train":[k for k in sites if k!=s],"heldout":s} for s in sites}
+    folds={s:{"train":[k for k in sites if k not in (s,sites[(i+1)%len(sites)])],"validation":sites[(i+1)%len(sites)],"test":s} for i,s in enumerate(sites)}
     # Logged returns are not off-policy performance estimates.
     return dict(episodes=summaries,site_holdout_folds=folds,policy_trained=False,
                 scope="Logged action/reward and complete-episode integrity. No PPO, curriculum advantage or counterfactual policy return established.")
