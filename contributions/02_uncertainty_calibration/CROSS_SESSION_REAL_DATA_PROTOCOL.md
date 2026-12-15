@@ -24,3 +24,7 @@ Execution success is not a calibration improvement or safety certificate.
 No physical DynNav trial, covariance validation or new model training claim.
 
 [Workflow](../../.github/workflows/c02-cross-session-calibration.yml).
+
+## Executed result
+
+[Run 49477155148](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49477155148), artifact 16849233516, independently verified ZIP SHA-256 `d6e5c6399ff77562b54c092673eac89cf37ce290a334ffab7596ba06674dcf85`. 8,675 recorded odom rows, 11,894 GT rows, 39 fit, 39 calibration, one purged, 217 test windows. Mean test residual 0.013676906 m. At nominal 95%, fixed radius coverage 214/217, mean radius .040051323 m; raw/global normalized 215/217, .047324333 m; bin scale 216/217, .072399974 m. Raw and global normalized radii coincide algebraically because constant scale cancels in the normalized quantile. Fixed radius closest to nominal and narrowest at all three levels. No adaptive superiority or coverage guarantee.

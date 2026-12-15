@@ -1,0 +1,36 @@
+name: C04 real temporal returnability bounds
+on:
+  pull_request:
+    paths:
+      - 'contributions/04_irreversibility_returnability/experiments/*temporal_returnability.py'
+      - '.github/workflows/c04-temporal-real-returnability.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recorded:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]' 'rosbags>=0.10,<0.11'
+      - run: python -m unittest discover -s contributions/04_irreversibility_returnability/experiments -p test_temporal_returnability.py
+      - run: |
+          mkdir -p results/c04_temporal
+          git rev-parse HEAD > results/c04_temporal/source_revision.txt
+          python -m pip freeze > results/c04_temporal/dependencies.txt
+          python contributions/04_irreversibility_returnability/experiments/eval_temporal_returnability.py --data "$RUNNER_TEMP/c04" --out results/c04_temporal/evaluation
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: C04-real-temporal-returnability
+          path: results/c04_temporal/
+          if-no-files-found: error
