@@ -1,5 +1,20 @@
 # Contribution 25 — Adversarial Attack Simulator and Impact Evaluation
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [NAVBOT25](https://zenodo.org/records/18210878).
+- **Evaluation:** Offline defensive detection with source checksum; no external traffic generation.
+- **Retained evidence:** [report](../../evidence/c08_c25_real_navbot25_2026-12-14.json) · [replay workflow](../../.github/workflows/c25-real-navbot.yml).
+- **Open scientific gate:** Recall limited, capture split not independently documented, no live mitigation.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 ## Recorded Gazebo motion · C25
 
 ![C25 Gazebo](robot/rendered.gif)

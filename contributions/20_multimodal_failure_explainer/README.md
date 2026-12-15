@@ -1,5 +1,20 @@
 # Contribution 20 — Multimodal Failure Explainer and Report Quality Evaluation
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [Dingo + UCI execution failures; RoboNar candidate](https://doi.org/10.24432/C5M89N).
+- **Evaluation:** Actual recorded command-motion discrepancies and labeled manipulation episodes; separate simulator failure capture.
+- **Retained evidence:** [report](../../evidence/c20_c22_real_dingo_training_2026-12-14.json) · [replay workflow](../../.github/workflows/c20-c25-authentic-dingo.yml).
+- **Open scientific gate:** No independently reviewed multimodal navigation causal labels; manipulation domain differs.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 ## Real measured wrench diagnostic — 2026-12-11
 
 [UCI five-task replay](../../evidence/c20_wrench_diagnosis_2026-12-11.json): 463 measured examples, 251 unique signals; within-task duplicate grouping and two contradictory rows excluded. Force-only 3NN 55.32–97.44% accuracy across tasks. Not navigation failure explanation or causal attribution.

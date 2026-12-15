@@ -1,5 +1,20 @@
 # Contribution 27 — Recoverability Theory for Autonomous Navigation
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [MR.CLAM five robot pose streams](https://asrl.utias.utoronto.ca/datasets/mrclam/).
+- **Evaluation:** New observed-return logistic pilot, disjoint robot identities, actual later observations.
+- **Retained evidence:** [report](../../evidence/dataset_program_c19_c26_c27_2026-12-14.json) · [replay workflow](../../.github/workflows/dataset-program.yml).
+- **Open scientific gate:** Held-out zero positive returns; no meaningful positive-class validation, causal closure labels or theory proof.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+Theory track: no dedicated robot or independently verified C27 video. A separate reference experiment is required; see [C04](../04_irreversibility_returnability/README.md) for related but distinct evidence.
+<!-- dynnav-research-video:end -->
+
+
 ## Simulation evidence boundary
 
 C27 has no dedicated robot, video or registered mission. See [C04's executed returnability experiments](../04_irreversibility_returnability/README.md) and [shared ROS 2 SLAM/Gazebo recording](../../README.md#real-ros-2-jazzy--gazebo--rviz2-experiments) for related work, not C27 validation.

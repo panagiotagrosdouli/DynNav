@@ -1,5 +1,20 @@
 # Contribution 22 — Curriculum RL Training and Strategy Evaluation
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [Dingo offline trajectories; curriculum rollout](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/).
+- **Evaluation:** Matched-budget supervised curriculum and separate on-policy simulation scheduling.
+- **Retained evidence:** [report](../../evidence/c20_c22_real_dingo_training_2026-12-14.json) · [replay workflow](../../.github/workflows/c20-c25-authentic-dingo.yml).
+- **Open scientific gate:** No measured advantage; independent difficulty labels and resets needed.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 ## Recorded Gazebo motion · C22
 
 ![C22 Gazebo](robot/rendered.gif)

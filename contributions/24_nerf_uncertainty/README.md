@@ -1,5 +1,20 @@
 # Contribution 24 — NeRF Uncertainty Maps and Navigation Evaluation
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [TUM RGB-D freiburg1_xyz](https://cvg.cit.tum.de/data/datasets/rgbd-dataset).
+- **Evaluation:** Actual depth-supervised volumetric field training, held-out color/depth; dropout uncertainty diagnostic.
+- **Retained evidence:** [report](../../evidence/c23_c24_real_tum_training_2026-12-14.json) · [replay workflow](../../.github/workflows/c23-c24-real-rgbd.yml).
+- **Open scientific gate:** No calibration guarantee or online NeRF SLAM; independent scenes required.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 ## Recorded Gazebo motion · C24
 
 ![C24 Gazebo](robot/rendered.gif)
