@@ -1,5 +1,20 @@
 # Contribution 11 — VLM Navigation Agent with Goal Validation
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [R2R annotations; licensed RGB required](https://bringmeaspoon.org/).
+- **Evaluation:** Replay actual human language annotations; prior separate CLIP marker pilot on simulated RGB.
+- **Retained evidence:** [report](../../evidence/c11_r2r_annotation_context_2026-12-10.json) · [replay workflow](../../.github/workflows/c11-recorded-r2r.yml).
+- **Open scientific gate:** R2R text is not VLM input; licensed paired images and visual goal truth required.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 ## Recorded Gazebo motion · C11
 
 ![C11 Gazebo](robot/rendered.gif)

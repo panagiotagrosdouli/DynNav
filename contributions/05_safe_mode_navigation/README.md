@@ -1,5 +1,20 @@
 # Safe-Mode Navigation
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [LILocBench Dingo full-rate LiDAR](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/).
+- **Evaluation:** Evaluate 2400 actual scans with safe-mode controller; retain all states and missing-sector cases.
+- **Retained evidence:** [report](../../evidence/c05_recorded_lidar_verified_2026-12-10.json) · [replay workflow](../../.github/workflows/c05-full-rate-recorded-safety.yml).
+- **Open scientific gate:** Physical stop latency and interventions absent.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 ## Recorded timestamp watchdog follow-up — 2026-12-11
 
 [Executed 20-variant replay](RECORDED_TIME_GAP_EVIDENCE_2026-12-11.md) on 1,316 real LiDAR scans; prior site summaries reproduced exactly. Recorded sampling gaps strongly affect watchdog stop-time diagnostics. No native ROS watchdog or physical braking validation.

@@ -1,5 +1,20 @@
 # Contribution 08 — Security, Intrusion Detection, and Trust-Aware Response
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [NAVBOT25 + Dingo odometry](https://zenodo.org/records/18210878).
+- **Evaluation:** Offline defensive alarms, actual labeled flows and separately declared counterfactual faults.
+- **Retained evidence:** [report](../../evidence/c08_c25_real_navbot25_2026-12-14.json) · [replay workflow](../../.github/workflows/c25-real-navbot.yml).
+- **Open scientific gate:** Capture/session-disjoint labels and live defensive recovery missing.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 ## Recorded Gazebo motion · C08
 
 ![C08 Gazebo](robot/rendered.gif)

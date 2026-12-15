@@ -1,5 +1,20 @@
 # Contribution 19 — LLM Mission Planner and Mission-Plan Validation
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [R2R human route instructions](https://bringmeaspoon.org/).
+- **Evaluation:** New actual 783-query paraphrase retrieval on 11 unseen buildings; additional bounded Qwen generation job.
+- **Retained evidence:** [report](../../evidence/dataset_program_c19_c26_c27_2026-12-14.json) · [replay workflow](../../.github/workflows/dataset-program.yml).
+- **Open scientific gate:** Text-only known catalog; no image/metric waypoint grounding or deployed LLM.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 ## Real dialogue and blind-label GPT-6.2 follow-up — 2026-12-11
 
 [SCOUT baselines](../../evidence/c19_scout_dialogue_2026-12-11.json): 569 human-robot dialogue utterances, 13 participant-prefix groups; [GPT-6.2](../../evidence/c19_scout_gpt62_blind_results_2026-12-11.json) 58/60 command, 19/20 simple action end-to-end, one false command and one missed. Predictions frozen before gold scoring. Not native C19 integration, composite mission planning or actuation; model pretraining exposure unknown.

@@ -5,6 +5,7 @@ on:
     paths:
       - 'robots/**'
       - 'scripts/research_fleet/**'
+      - 'scripts/ci/**'
       - 'configs/contributions/robot_fleet.json'
       - 'contributions/*/robot/**'
       - '.github/workflows/research-robot-fleet.yml'
@@ -12,6 +13,7 @@ on:
     paths:
       - 'robots/**'
       - 'scripts/research_fleet/**'
+      - 'scripts/ci/**'
       - 'configs/contributions/robot_fleet.json'
       - 'contributions/*/robot/**'
       - '.github/workflows/research-robot-fleet.yml'
@@ -52,8 +54,7 @@ jobs:
         run: python3 -m unittest discover -s scripts/research_fleet -p 'test_*.py'
       - name: Install real ROS 2 and Gazebo Harmonic
         run: |
-          apt-get update
-          apt-get install -y --no-install-recommends ros-jazzy-ros-gz ros-jazzy-rclpy ros-jazzy-geometry-msgs ros-jazzy-nav-msgs ros-jazzy-sensor-msgs
+          bash scripts/ci/apt_install_retry.sh ros-jazzy-ros-gz ros-jazzy-rclpy ros-jazzy-geometry-msgs ros-jazzy-nav-msgs ros-jazzy-sensor-msgs
           source /opt/ros/jazzy/setup.bash
           gz sim --versions
           ros2 pkg prefix ros_gz_bridge

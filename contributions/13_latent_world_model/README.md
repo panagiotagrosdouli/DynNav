@@ -1,5 +1,20 @@
 # Contribution 13 — Latent World Model and Imagined Rollout Audit
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [Dingo dynamics + MR.CLAM](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/).
+- **Evaluation:** Actual recorded action-conditioned dynamics training and held-out rollout comparison.
+- **Retained evidence:** [report](../../evidence/c13_mrclam_cross_robot_rollout_2026-12-10.json) · [replay workflow](../../.github/workflows/c13-real-dingo-dynamics.yml).
+- **Open scientific gate:** Independent longer-horizon stochastic world-model validation missing.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 ## Recorded Gazebo motion · C13
 
 ![C13 Gazebo](robot/rendered.gif)

@@ -1,5 +1,20 @@
 # DynNav C01 — Learned Heuristics for Optimal A* Search
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [LILocBench + IntelX](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/).
+- **Evaluation:** Real maps and recorded bags; learned tie-break vs Dijkstra/A*/ALT; train/test swapped by site.
+- **Retained evidence:** [report](../../experiments/recorded_pilots/transfer.json) · [replay workflow](../../.github/workflows/c01-real-rosbag.yml).
+- **Open scientific gate:** C01 cross-site training rerun in new dataset-program workflow; two known sites, no external-site confirmation.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 ## C01 Atlas — native ROS 2 / Nav2 integration (2026-12-14)
 
 [![C01 native ROS 2 evidence](https://img.shields.io/badge/C01_native_ROS_2-10%2F10_action_checks_passed-22863a)](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670615)

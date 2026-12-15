@@ -1,5 +1,20 @@
 # Contribution 26 — Swarm Consensus Navigation and Resilience Evaluation
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [MR.CLAM five robot pose streams](https://asrl.utias.utoronto.ca/datasets/mrclam/).
+- **Evaluation:** New genuine group-motion prediction diagnostic; compare mean vs median/MAD; native algorithm scalar replay requested.
+- **Retained evidence:** [report](../../evidence/dataset_program_c19_c26_c27_2026-12-14.json) · [replay workflow](../../.github/workflows/dataset-program.yml).
+- **Open scientific gate:** Natural heterogeneity is not fault labels; network consensus and independently labeled faults absent.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 ## Recorded Gazebo motion · C26
 
 ![C26 Gazebo](robot/rendered.gif)

@@ -1,5 +1,20 @@
 # Contribution 15 — Neuromorphic Sensing for Low-Latency Obstacle Detection
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [DAVIS native event sample](https://rpg.ifi.uzh.ch/davis_data.html).
+- **Evaluation:** Decode native asynchronous event timestamps and activity; compare separate simulator benchmark.
+- **Retained evidence:** [report](../../evidence/c15_davis_event_activity_2026-12-10.json) · [replay workflow](../../.github/workflows/c15-native-events.yml).
+- **Open scientific gate:** Native event-based control and labeled latency/accuracy still needed.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 ## Real event-driven LIF follow-up — 2026-12-11
 
 [Actual DAVIS replay](../../evidence/c15_davis_lif_2026-12-11.json): 50,000 events, four time windows, explicit spiking state and learned readout. Markov has lower Brier at every horizon. Not native trained SNN or hardware timing.

@@ -1,5 +1,20 @@
 # Contribution 18 — Formal Safety Shields
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [MR.CLAM groundtruth + Dingo/LiDAR](https://asrl.utias.utoronto.ca/datasets/mrclam/).
+- **Evaluation:** Recorded instantaneous point-velocity CBF diagnostic; new original Python replay requested.
+- **Retained evidence:** [report](../../evidence/c18_mrclam_recorded_cbf_2026-12-14.json) · [replay workflow](../../.github/workflows/c18-ros2-cbf-gate.yml).
+- **Open scientific gate:** Physical dynamics, obstacle velocity and actuator bounds not established.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 ## Recorded Gazebo motion · C18
 
 ![C18 Gazebo](robot/rendered.gif)

@@ -1,5 +1,20 @@
 # DynNav C02 — Uncertainty Estimation and Calibration
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [MR.CLAM + LILocBench/Dingo](https://asrl.utias.utoronto.ca/datasets/mrclam/).
+- **Evaluation:** Recorded pose/odometry; fit and evaluate calibration; coverage, NLL, sharpness.
+- **Retained evidence:** [report](../../evidence/c02_real_dingo_intervals_2026-12-10.json) · [replay workflow](../../.github/workflows/c02-pytorch-real-replay.yml).
+- **Open scientific gate:** Clock/extrinsic alignment and independent covariance labels; simulator calibration worsened.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 ## Three-way physical-robot uncertainty calibration
 
 New executed [MR.CLAM evidence](MRCLAM_THREE_WAY_UNCERTAINTY_EVIDENCE.md): 7,351 one-second and 2,428 three-second held-out windows, five cyclic three-train/one-calibration/one-test robot folds. Calibrated conditional 95% pooled coverage 95.17% / 94.52%, mean radii 0.03890 / 0.12971 m. Fixed calibrated coverage 94.72% / 94.15%, radii 0.06727 / 0.19798 m. Some individual robots fall below nominal coverage; horizons/folds share the recording. Independent log-linear model, not original PyTorch or validated sensor covariance.
