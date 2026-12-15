@@ -315,3 +315,7 @@ than silently doing nothing.
 [C22 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c22)
 
 [Experimental results and limitations](../../docs/PHASE2_RESULTS.md)
+
+## Real logged control candidate
+
+[FrodoBots-Mini-4K](https://huggingface.co/datasets/BitRobot/FrodoBots-Mini-4K) and [new robot-disjoint command/response evaluation](../../.github/workflows/frodobots-logged-controls.yml) pending. No source-logged reward or curriculum advantage claim. [Episode and independent site intake](../../docs/INDEPENDENT_REAL_WORLD_GAP_PROGRAMME.md) defines the next gate.
