@@ -1,5 +1,20 @@
 # Energy and Connectivity-Aware Planning
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [MiR100 multimodal RSSI + Dingo motion](https://github.com/GiovanniPettorru/multimodal-RSSI-localization-dataset).
+- **Evaluation:** Cross-day RSSI prediction; separate recorded resource-motion proxy.
+- **Retained evidence:** [report](../../evidence/c06_mir100_rssi_holdout_2026-12-10.json) · [replay workflow](../../.github/workflows/c06-real-mir100-rssi.yml).
+- **Open scientific gate:** Energy and radio are not jointly measured; synchronized current/voltage needed.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 ## Chronological radio evaluation — 2026-12-11
 
 [Executed forward-date received-RSSI analysis](CHRONOLOGICAL_RSSI_EVIDENCE_2026-12-11.md), 69,138 accepted real received packets across ten files, four radio-date test groups. Spatial MAE improves but weak-signal recall remains poor; no electrical energy or delivery-rate claim.

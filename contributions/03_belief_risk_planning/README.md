@@ -1,5 +1,20 @@
 # Belief-Space and Risk-Aware Planning
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [LILocBench/Dingo LiDAR + occupancy](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/).
+- **Evaluation:** Replay observed ranges with native risk/belief planner; route and risk scores.
+- **Retained evidence:** [report](../../evidence/c03_two_site_lidar_risk_2026-12-10.json) · [replay workflow](../../.github/workflows/c03-recorded-lidar-risk.yml).
+- **Open scientific gate:** Independent dynamic obstacle/hazard labels, safety ground truth absent.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 ## Actual ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2 experiment
 
 **New verified PASS (2026-12-14):** [actual Gazebo/RViz2 recording, bag and mission JSON](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49343704651/artifacts/16786556195). Belief-space A*: cost 14.08, 35 expansions, displacement 0.446425 m, terminal map error 0.099279 m; FollowPath status 4, error 0. All strict checks passed. Covariance is a declared additive model, not measured calibration. Shared simulated TurtleBot3, no physical trials. Earlier failure retained below.

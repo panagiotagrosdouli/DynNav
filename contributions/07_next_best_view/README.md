@@ -1,5 +1,20 @@
 # Returnability-Aware Next-Best-View Exploration
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [LILocBench + IntelX LiDAR novelty](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/).
+- **Evaluation:** Replay partial and later recorded observations, score novelty.
+- **Retained evidence:** [report](../../evidence/c07_two_site_recorded_novelty_2026-12-10.json) · [replay workflow](../../.github/workflows/c07-recorded-scan-novelty.yml).
+- **Open scientific gate:** Executed NBV on live unknown map with return not established.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 ## Actual ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2 experiment
 
 [New C07 live experiment](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). Its outcome and actual recording have not yet been verified. This uses the shared TurtleBot3 platform, not the dedicated fleet SDF. [Method](../../scripts/live_nav2/README.md) · [Evidence](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).

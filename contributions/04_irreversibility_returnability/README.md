@@ -1,5 +1,20 @@
 # Irreversibility, Returnability, and Recoverability
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [LILocBench scene changes + IntelX](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/).
+- **Evaluation:** Actual recorded changes; native returnability paths and minimax comparisons.
+- **Retained evidence:** [report](../../evidence/c04_real_recorded_changes_2026-12-10.json) · [replay workflow](../../.github/workflows/c04-recorded-scene-changes.yml).
+- **Open scientific gate:** No controlled action-triggered closure labels or actual physical return trials.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 ## Actual ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2 experiment
 
 **New verified PASS (2026-12-14):** [actual Gazebo/RViz2 recording, bag and mission JSON](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49343704651/artifacts/16787232764). Both outbound and return legs passed: displacement 0.449423 / 0.468676 m; terminal map error 0.089691 / 0.019024 m; 38 / 11 expansions; status 4 and error 0 for each. The model declares zero additional irreversibility risk on the observed static map; this does not establish safety under topology changes. Shared simulated TurtleBot3, no physical trials. [Earlier failed run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324).
