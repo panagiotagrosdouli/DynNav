@@ -76,3 +76,12 @@ def test_metrics_and_grid_boundaries():
     assert not DiscreteGrid.from_obstacles(2,2).passable((-1,0))
     with pytest.raises(ValueError):
         GridMap(np.array([[float("nan")]]))
+
+
+def test_unchanged_free_route_is_retained():
+    grid = GridMap(np.zeros((1, 4)))
+    planner = RiskAwareAStar()
+    start, goal = Pose(0, 0), Pose(3, 0)
+    active, _ = planner.plan(grid, start, goal)
+    updated, replanned = DynamicRerouter(planner).maybe_replan(grid, Pose(1, 0), goal, active)
+    assert updated == active and not replanned

@@ -64,7 +64,12 @@ class Ros2Adapter:
         mode: str = "nominal",
     ) -> Ros2NavigationCommand:
         """Convert a trajectory into a middleware-neutral navigation command."""
-        if not math.isfinite(trajectory.cost) or not trajectory.poses or not 0.0 <= trajectory.risk <= 1.0 or not 0.0 <= trajectory.recoverability <= 1.0:
+        if (
+            not math.isfinite(trajectory.cost)
+            or not trajectory.poses
+            or not 0.0 <= trajectory.risk <= 1.0
+            or not 0.0 <= trajectory.recoverability <= 1.0
+        ):
             return Ros2NavigationCommand(mode="stop", target=None, reason="invalid_trajectory")
         if mode.lower() in {"stop", "safe_stop", "mission_abort", "reroute", "replan"}:
             return Ros2NavigationCommand(mode=mode, target=None, reason="motion_not_authorized")
