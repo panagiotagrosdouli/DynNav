@@ -37,6 +37,11 @@ def get_neighbors(pos, grid):
             nbrs.append((nx, ny))
     return nbrs
 
+def valid_endpoints(grid, start, goal):
+    h, w = grid.shape
+    return all(0 <= r < h and 0 <= c < w and grid[r, c] == 0 for r, c in (start, goal))
+
+
 def reconstruct(came_from, start, goal):
     if goal not in came_from:
         return None
@@ -50,6 +55,8 @@ def reconstruct(came_from, start, goal):
 
 # ---------------- BFS ----------------
 def bfs(grid, start, goal):
+    if not valid_endpoints(grid, start, goal):
+        return None, 0
     q = deque([start])
     came_from = {start: start}
     visited = {start}
@@ -68,6 +75,8 @@ def bfs(grid, start, goal):
 
 # --------------- Dijkstra ---------------
 def dijkstra(grid, start, goal):
+    if not valid_endpoints(grid, start, goal):
+        return None, 0
     pq = [(0, start)]
     came_from = {start: start}
     cost = {start: 0}
@@ -93,6 +102,8 @@ def heuristic(a, b):
     return abs(a[0]-b[0]) + abs(a[1]-b[1])
 
 def greedy(grid, start, goal):
+    if not valid_endpoints(grid, start, goal):
+        return None, 0
     pq = [(heuristic(start, goal), start)]
     came_from = {start: start}
     visited = {start}
@@ -111,6 +122,8 @@ def greedy(grid, start, goal):
 
 # --------------- A* ---------------
 def astar(grid, start, goal):
+    if not valid_endpoints(grid, start, goal):
+        return None, 0
     pq = [(heuristic(start, goal), 0, start)]
     came_from = {start: start}
     g = {start: 0}

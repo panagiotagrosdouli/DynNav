@@ -1,3 +1,5 @@
+import math
+
 class AbstractPlanner:
     def __init__(self):
         self.max_linear_velocity = 0.6
@@ -7,10 +9,12 @@ class AbstractPlanner:
         self.lambda_risk = 1.0
 
     def update_parameters(self, risk_scale, uncertainty_scale, lambda_risk, safe_mode):
+        if not all(math.isfinite(v) for v in (risk_scale, uncertainty_scale, lambda_risk)) or risk_scale <= 0 or uncertainty_scale <= 0 or lambda_risk < 0:
+            raise ValueError("invalid planner parameter scale")
         self.obstacle_inflation_radius = min(0.4 * risk_scale, 1.0)
 
-        self.max_linear_velocity = max(0.1, 0.6 / risk_scale)
-        self.max_angular_velocity = max(0.2, 1.0 / risk_scale)
+        self.max_linear_velocity = min(0.6, max(0.1, 0.6 / risk_scale))
+        self.max_angular_velocity = min(1.0, max(0.2, 1.0 / risk_scale))
 
         self.goal_tolerance = min(0.15 * uncertainty_scale, 0.5)
 
