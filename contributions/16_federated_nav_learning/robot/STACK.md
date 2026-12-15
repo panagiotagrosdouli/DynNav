@@ -9,7 +9,7 @@ generator and launch implementation, not a copied TurtleBot3 platform.
 
 Original sensors: imu, lidar.
 The base Nav2 planner is baseline.
-Research mission wiring: **not_integrated** (not a new result).
+Research mission wiring: **scoped_diagnostic** (not a new result).
 Research claim gate: Independent sessions and actual client updates.
 
 ## Run in ROS 2 Jazzy / Gazebo Harmonic
@@ -33,7 +33,11 @@ the earlier common geometry. Generated files are not versioned; explicit
 The second command regenerates a uniquely located bundle and runs the
 isolated stack with staged startup. It does not send an autonomous goal.
 
-A dedicated research mission is not yet wired; normal launch is base-stack commissioning only.
+The read-only local `research.py` uses the frozen MR.CLAM model weights from the real-recorded C13/C16 experiment and evaluates next-second odometry predictions against subsequent simulated wheel odometry. It retains timestamps, positions, individual predictions and baseline errors; no commands are issued. The robot may be stationary. No frame alignment, independent ground truth, network federation or transfer efficacy is claimed.
+
+```bash
+python3 contributions/16_federated_nav_learning/robot/launch.py --headless --mission
+```
 
 See [recorded evidence and limitations](README.md). These are simulation
 models, not manufactured or certified physical robots. New configuration

@@ -51,7 +51,7 @@ are retained in a printed unique temporary directory.
 | C13 | Orion | [launch.py](../contributions/13_latent_world_model/robot/launch.py) | Live LiDAR posterior + untrained RSSM rollouts |
 | C14 | Socrates | [launch.py](../contributions/14_causal_risk_attribution/robot/launch.py) | Live scan-change proxy + hypothetical SCM queries |
 | C15 | Pulse | [launch.py](../contributions/15_neuromorphic_sensing/robot/launch.py) | Live RGB to frame-derived DVS/SNN diagnostic |
-| C16 | Federator | [launch.py](../contributions/16_federated_nav_learning/robot/launch.py) | Base stack only; research mission open |
+| C16 | Federator | [launch.py](../contributions/16_federated_nav_learning/robot/launch.py) | Frozen MR.CLAM model transfer to simulated wheel odometry |
 | C17 | Cartographer | [launch.py](../contributions/17_topological_semantic_maps/robot/launch.py) | Live SLAM geometric graph connectivity diagnostic |
 | C18 | Shield | [launch.py](../contributions/18_formal_safety_shields/robot/launch.py) | Live LiDAR point-velocity CBF shadow diagnostic |
 | C19 | Hermes | [launch.py](../contributions/19_llm_mission_planner/robot/launch.py) | Live SLAM geometric zones + offline mission parser |
@@ -66,7 +66,7 @@ are retained in a printed unique temporary directory.
 C01 selects native ERGO; C03/C04/C07 submit contribution-native paths to
 FollowPath in mission mode. C02/C05/C06/C08/C09/C10 run existing scoped
 diagnostic or evaluation probes, not a proof of closed-loop research efficacy.
-C16, C21–C26 reject mission mode instead of labeling baseline Nav2 as their algorithm.
+C21–C26 reject mission mode instead of labeling baseline Nav2 as their algorithm.
 The base stack uses baseline Nav2 for C02–C26. Missing algorithm integrations,
 sensor-specific validity and physical hardware remain open. No new runtime results
 are asserted by adding these launchers. See [existing evidence and scope](../scripts/dedicated_robot/README.md).
@@ -221,5 +221,9 @@ C06 independently reproduced four SHA-256 verified original MiR100 recordings; s
 | C24 Radiance | [DATASET.md](../contributions/24_nerf_uncertainty/robot/DATASET.md) |
 | C25 Resilient | [DATASET.md](../contributions/25_adversarial_attack_simulator/robot/DATASET.md) |
 | C26 Harmonia | [DATASET.md](../contributions/26_swarm_consensus/robot/DATASET.md) |
+
+## C16 recorded-model transfer
+
+C16 now has a local read-only diagnostic using exact frozen MR.CLAM model parameters on timestamped simulated wheel odometry. It checks the source Git blob and reports source SHA-256, nonoverlapping one-second prediction windows, baselines, and odometry errors. This is not a deployed federation or a dynamic robot trial; runtime validation remains pending.
 
 C20 Clarity: `--mission` is a read-only synchronized sensor-context and declared missing-input explainer diagnostic. It abstains on actual failure and cause labels, disables VLM and SCM, and retains raw observations and JSON. It is not a recorded-data model transfer, a genuine failure event, or a physical validation; CI runtime is pending.
