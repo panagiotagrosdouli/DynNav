@@ -49,6 +49,13 @@ def _as_1d(values: ArrayLike, name: str) -> np.ndarray:
     return arr
 
 
+def _nonnegative(values: ArrayLike, name: str) -> np.ndarray:
+    arr = _as_1d(values, name)
+    if np.any(arr < 0):
+        raise ValueError(f"{name} must be nonnegative.")
+    return arr
+
+
 def absolute_error(prediction: ArrayLike, target: ArrayLike) -> np.ndarray:
     pred = _as_1d(prediction, "prediction")
     tgt = _as_1d(target, "target")
@@ -87,10 +94,12 @@ def spearman_corr(x: ArrayLike, y: ArrayLike) -> float:
 
 
 def coverage(abs_error: ArrayLike, sigma: ArrayLike, k: float) -> float:
-    err = _as_1d(abs_error, "abs_error")
-    sig = np.maximum(_as_1d(sigma, "sigma"), 1e-12)
+    err = _nonnegative(abs_error, "abs_error")
+    sig = np.maximum(_nonnegative(sigma, "sigma"), 1e-12)
     if err.shape != sig.shape:
         raise ValueError("abs_error and sigma must have the same shape.")
+    if not np.isfinite(k) or k < 0:
+        raise ValueError("coverage multiplier must be finite and nonnegative")
     return float(np.mean(err <= k * sig))
 
 
@@ -100,8 +109,8 @@ def ece_abs_error(abs_error: ArrayLike, sigma: ArrayLike, n_bins: int = 10) -> f
     The metric bins examples by predicted sigma and compares mean predicted sigma
     with mean observed absolute error in each bin.
     """
-    err = _as_1d(abs_error, "abs_error")
-    sig = np.maximum(_as_1d(sigma, "sigma"), 1e-12)
+    err = _nonnegative(abs_error, "abs_error")
+    sig = np.maximum(_nonnegative(sigma, "sigma"), 1e-12)
     if err.shape != sig.shape:
         raise ValueError("abs_error and sigma must have the same shape.")
     if n_bins < 1:
@@ -136,8 +145,8 @@ class GlobalScaleCalibrator:
     scale: float = 1.0
 
     def fit(self, abs_error: ArrayLike, sigma: ArrayLike) -> "GlobalScaleCalibrator":
-        err = _as_1d(abs_error, "abs_error")
-        sig = np.maximum(_as_1d(sigma, "sigma"), 1e-12)
+        err = _nonnegative(abs_error, "abs_error")
+        sig = np.maximum(_nonnegative(sigma, "sigma"), 1e-12)
         if err.shape != sig.shape:
             raise ValueError("abs_error and sigma must have the same shape.")
         self.scale = float(np.median(err / sig))
@@ -146,8 +155,13 @@ class GlobalScaleCalibrator:
         return self
 
     def transform(self, sigma: ArrayLike) -> np.ndarray:
-        sig = np.maximum(_as_1d(sigma, "sigma"), 1e-12)
-        return self.scale * sig
+        sig = np.maximum(_nonnegative(sigma, "sigma"), 1e-12)
+        if not np.isfinite(self.scale) or self.scale <= 0:
+            raise ValueError("calibration scale must be finite and positive")
+        calibrated = self.scale * sig
+        if not np.all(np.isfinite(calibrated)):
+            raise ValueError("calibrated scales must be finite")
+        return calibrated
 
 
 @dataclass
@@ -159,8 +173,8 @@ class QuantileBinCalibrator:
     scales_: np.ndarray | None = None
 
     def fit(self, abs_error: ArrayLike, sigma: ArrayLike) -> "QuantileBinCalibrator":
-        err = _as_1d(abs_error, "abs_error")
-        sig = np.maximum(_as_1d(sigma, "sigma"), 1e-12)
+        err = _nonnegative(abs_error, "abs_error")
+        sig = np.maximum(_nonnegative(sigma, "sigma"), 1e-12)
         if err.shape != sig.shape:
             raise ValueError("abs_error and sigma must have the same shape.")
         if self.n_bins < 1:
@@ -188,17 +202,19 @@ class QuantileBinCalibrator:
     def transform(self, sigma: ArrayLike) -> np.ndarray:
         if self.edges_ is None or self.scales_ is None:
             raise RuntimeError("QuantileBinCalibrator must be fitted before transform().")
-        sig = np.maximum(_as_1d(sigma, "sigma"), 1e-12)
+        sig = np.maximum(_nonnegative(sigma, "sigma"), 1e-12)
         calibrated = np.empty_like(sig, dtype=float)
         for idx, value in enumerate(sig):
             bin_idx = int(np.searchsorted(self.edges_[1:-1], value, side="right"))
             calibrated[idx] = value * self.scales_[bin_idx]
+        if not np.all(np.isfinite(calibrated)) or np.any(calibrated <= 0):
+            raise ValueError("calibrated scales must be finite and positive")
         return calibrated
 
 
 def evaluate_calibration(prediction: ArrayLike, target: ArrayLike, sigma: ArrayLike, n_bins: int = 10) -> CalibrationReport:
     err = absolute_error(prediction, target)
-    sig = np.maximum(_as_1d(sigma, "sigma"), 1e-12)
+    sig = np.maximum(_nonnegative(sigma, "sigma"), 1e-12)
     if err.shape != sig.shape:
         raise ValueError("sigma must have the same shape as prediction and target.")
 
