@@ -8,6 +8,7 @@ real-time replay, localization error measurement, or robot motion trial.
 from __future__ import annotations
 
 import argparse
+from array import array
 import csv
 import hashlib
 import json
@@ -62,8 +63,8 @@ class Digest:
             self.scalar(value, size)
 
     def header(self, h):
-        self.integer(h.stamp.sec & 0xffffffff, 4)
-        self.integer(h.stamp.nanosec, 4)
+        self.integer(int(getattr(h.stamp,"sec",getattr(h.stamp,"secs",-1))) & 0xffffffff, 4)
+        self.integer(int(getattr(h.stamp,"nanosec",getattr(h.stamp,"nsecs",-1))), 4)
         self.string(h.frame_id)
 
 
@@ -102,8 +103,8 @@ def convert(kind, source, cls):
     if kind == "scan":
         for key in SCAN_FIELDS:
             setattr(m, key, float(getattr(source,key)))
-        m.ranges = [float(v) for v in source.ranges]
-        m.intensities = [float(v) for v in source.intensities]
+        m.ranges = array("f", source.ranges)
+        m.intensities = array("f", source.intensities)
     elif kind == "odom":
         m.child_frame_id = source.child_frame_id
         for src, dst in ((source.pose.pose.position,m.pose.pose.position),
@@ -187,8 +188,11 @@ def main():
                 connections = [c for c in reader.connections if c.id in selected]
                 for connection, bag_ns, raw in reader.messages(connections=connections):
                     kind = selected[connection.id]
-                    m = convert(kind,reader.deserialize(raw,connection.msgtype),types[kind])
+                    source = reader.deserialize(raw,connection.msgtype)
+                    m = convert(kind,source,types[kind])
                     checksum = field_digest(kind,m)
+                    if field_digest(kind,source)!=checksum:
+                        raise ValueError("ROS1 to ROS2 field conversion mismatch")
                     pubs[kind].publish(m)
                     before = counts[kind]
                     wait(node,lambda:len(acknowledgements[kind])>before,5,process)

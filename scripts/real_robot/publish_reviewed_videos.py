@@ -20,7 +20,8 @@ def main():
         if (report["contribution"]!=row["id"] or report["run_id"]!=str(reviewed["run_id"])
                 or report["source_revision"]!=reviewed["source_revision"]
                 or report["experiment_exit_code"]!=row["exit_code"]
-                or report["duration_seconds"]!=row["duration_seconds"]):
+                or report["duration_seconds"]!=row["duration_seconds"]
+                or report["sha256"]!=row["sha256"]):
             raise ValueError("reviewed manifest mismatch: "+row["id"])
         url=f"https://github.com/panagiotagrosdouli/DynNav/actions/runs/{reviewed['run_id']}/artifacts/{row['artifact_id']}"
         print(publish(directory,url,ROOT))

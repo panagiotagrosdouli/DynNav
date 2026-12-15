@@ -1,5 +1,8 @@
 # DynNav — Autonomous Robotics & Recoverability Research
 
+**Whole-repository engineering validation (2026-12-15):** [audit and open acceptance gates](docs/audits/WHOLE_REPO_ROBOTICS_VALIDATION_2026-12-15.md) · [C00–C27 authentic-data registry](configs/contributions/real_data_gate.json) · [native C++/Python ROS 2 original sensor replay](.github/workflows/native-recorded-sensor-replay.yml) · [supervised physical capture protocol](scripts/real_robot/README.md). Recorded third-party data, Gazebo and physical DynNav trials remain distinct.
+
+
 [Start here — project map](docs/START_HERE.md) · [Five-minute project tour](docs/PROJECT_TOUR.md) · [Contributing](CONTRIBUTING.md)
 
 [Whole DynNav audit — C00–C27, repository inventory and completion gates](docs/audits/FULL_DYNNAV_AUDIT_2026-12-14.md)
