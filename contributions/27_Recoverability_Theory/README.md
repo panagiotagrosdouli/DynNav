@@ -11,9 +11,11 @@
 <!-- dynnav-research-video:start -->
 ### Dedicated ROS 2 / Gazebo recording
 
-Theory track: no 27th robot. The [C27 live-map reference](reference/research.py) uses the C04 hardware model solely as a reference platform, with a different read-only protocol and its own [ROS 2/Gazebo video workflow](../../.github/workflows/c27-live-reference.yml). It evaluates hypothetical independent future closures on an original live SLAM grid against a separate connected-component oracle. The displayed path is visualization only; unknown cells are forbidden. Original reference runtime and MP4/GIF verified; see artifact below. This does not prove physical return feasibility or general recoverability theory.
+![C27 original simulation excerpt](reference/research_video.gif)
 
-[Verified original MP4 and GIF artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49655654052/artifacts/16933229733) (10.25 s; exit 0, scoped execution only). All four manifest hashes checked. Embedded preview publication pending.
+[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49655654052/artifacts/16933229733) · [Video provenance](reference/research_video.json)
+
+Scope: theory reference; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
 
