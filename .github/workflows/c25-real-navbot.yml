@@ -5,6 +5,7 @@ name: Real NAVBOT25 defensive C08 C25 offline evaluation
 on:
   pull_request:
     paths:
+      - 'configs/contributions/full_recorded_validation.json'
       - 'scripts/authentic_late/navbot_recorded.py'
       - '.github/workflows/c25-real-navbot.yml'
   workflow_dispatch:

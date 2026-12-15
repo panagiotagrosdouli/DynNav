@@ -2,6 +2,7 @@ name: C02 real cross-session uncertainty calibration
 on:
   pull_request:
     paths:
+      - 'configs/contributions/full_recorded_validation.json'
       - 'contributions/02_uncertainty_calibration/experiments/*cross_session_calibration.py'
       - '.github/workflows/c02-cross-session-calibration.yml'
   workflow_dispatch:

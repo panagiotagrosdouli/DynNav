@@ -3,6 +3,7 @@ name: C17 exact static connectivity audit
 on:
   pull_request:
     paths:
+      - 'configs/contributions/full_recorded_validation.json'
       - "contributions/17_topological_semantic_maps/**"
       - ".github/workflows/c17-exact-connectivity.yml"
   workflow_dispatch:

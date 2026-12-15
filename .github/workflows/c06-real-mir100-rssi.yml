@@ -6,6 +6,7 @@ name: C06 authentic MiR100 cross-day RSSI prediction
 on:
   pull_request:
     paths:
+      - 'configs/contributions/full_recorded_validation.json'
       - "contributions/06_energy_connectivity/**"
       - "evidence/c06_mir100_rssi_holdout_2026-12-10.json"
       - ".github/workflows/c06-real-mir100-rssi.yml"

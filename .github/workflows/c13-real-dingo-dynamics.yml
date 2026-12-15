@@ -7,6 +7,7 @@ name: C13 genuine Dingo recorded action-conditioned dynamics training
 on:
   pull_request:
     paths:
+      - 'configs/contributions/full_recorded_validation.json'
       - "contributions/13_latent_world_model/**"
       - ".github/workflows/c13-real-dingo-dynamics.yml"
   workflow_dispatch:

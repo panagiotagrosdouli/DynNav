@@ -5,6 +5,7 @@ name: Real TUM RGB-D C23 C24 mapping and field training
 on:
   pull_request:
     paths:
+      - 'configs/contributions/full_recorded_validation.json'
       - 'scripts/authentic_late/rgbd_mapping.py'
       - '.github/workflows/c23-c24-real-rgbd.yml'
   workflow_dispatch:

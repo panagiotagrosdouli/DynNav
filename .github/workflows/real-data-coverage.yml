@@ -3,6 +3,7 @@ name: Real data coverage C00-C27 and new independent pilots
 on:
   pull_request:
     paths:
+      - 'configs/contributions/full_recorded_validation.json'
       - 'scripts/dataset_program/**'
       - 'configs/contributions/real_data_gate.json'
       - '.github/workflows/real-data-coverage.yml'

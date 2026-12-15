@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "request": "2026-12-15-full-recorded-revalidation",
+  "purpose": "Opt-in PR-wide reexecution of the 20 preexisting authentic-data workflows covering C01-C26. No success asserted by this request. Historical/offline/synthetic components remain explicitly scoped; no full physical validation or hardware calibration claim.",
+  "expected_tracks": [
+    {
+      "id": "C01",
+      "workflow": ".github/workflows/c01-external-real-map.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C02",
+      "workflow": ".github/workflows/c02-cross-session-calibration.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C03",
+      "workflow": ".github/workflows/c03-cross-session-route-risk.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C04",
+      "workflow": ".github/workflows/c04-recorded-scene-changes.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C05",
+      "workflow": ".github/workflows/c05-full-rate-recorded-safety.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C06",
+      "workflow": ".github/workflows/c06-real-mir100-rssi.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C07",
+      "workflow": ".github/workflows/c07-recorded-scan-novelty.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C08",
+      "workflow": ".github/workflows/c25-real-navbot.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C09",
+      "workflow": ".github/workflows/c09-recorded-mrclam.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C10",
+      "workflow": ".github/workflows/c10-recorded-ewap.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C11",
+      "workflow": ".github/workflows/real-data-coverage.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C12",
+      "workflow": ".github/workflows/c12-real-map-denoiser.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C13",
+      "workflow": ".github/workflows/c13-real-dingo-dynamics.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C14",
+      "workflow": ".github/workflows/c14-real-dingo-hypothetical-scm.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C15",
+      "workflow": ".github/workflows/c15-native-events.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C16",
+      "workflow": ".github/workflows/c16-cross-session-fedavg.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C17",
+      "workflow": ".github/workflows/c17-exact-connectivity.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C18",
+      "workflow": ".github/workflows/dataset-program.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C19",
+      "workflow": ".github/workflows/dataset-program.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C20",
+      "workflow": ".github/workflows/c20-c25-authentic-dingo.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C21",
+      "workflow": ".github/workflows/c20-c25-authentic-dingo.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C22",
+      "workflow": ".github/workflows/c20-c25-authentic-dingo.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C23",
+      "workflow": ".github/workflows/c23-c24-real-rgbd.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C24",
+      "workflow": ".github/workflows/c23-c24-real-rgbd.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C25",
+      "workflow": ".github/workflows/c25-real-navbot.yml",
+      "status": "requested_not_verified"
+    },
+    {
+      "id": "C26",
+      "workflow": ".github/workflows/dataset-program.yml",
+      "status": "requested_not_verified"
+    }
+  ],
+  "expected_distinct_workflows": 20,
+  "physical_dynnav_trials": 0
+}

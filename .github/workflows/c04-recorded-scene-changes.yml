@@ -7,6 +7,7 @@ name: C04 authentic recorded environment changes
 on:
   pull_request:
     paths:
+      - 'configs/contributions/full_recorded_validation.json'
       - "contributions/04_irreversibility_returnability/**"
       - ".github/workflows/c04-recorded-scene-changes.yml"
   workflow_dispatch:

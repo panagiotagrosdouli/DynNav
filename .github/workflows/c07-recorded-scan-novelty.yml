@@ -6,6 +6,7 @@ name: C07 authentic recorded LiDAR novelty evaluation
 on:
   pull_request:
     paths:
+      - 'configs/contributions/full_recorded_validation.json'
       - "contributions/07_next_best_view/**"
       - "evidence/c07_intel_recorded_novelty_2026-12-10.json"
       - ".github/workflows/c07-recorded-scan-novelty.yml"
