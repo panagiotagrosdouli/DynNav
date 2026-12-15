@@ -645,3 +645,7 @@ The C++ Nav2 history search now accepts explicit joint distributions and a hard 
 
 
 [Previous README snapshot](https://github.com/panagiotagrosdouli/DynNav/blob/cf2692c9c29716fe2b2269c34a413d9b1e8350a7/README.md).
+
+## Independent real-world gap programme
+
+[Public-source acquisition, independent evaluation and physical-intake protocols](docs/INDEPENDENT_REAL_WORLD_GAP_PROGRAMME.md) cover C00–C27. New experiments are pending and cannot replace physical verification.

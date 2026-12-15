@@ -11,7 +11,9 @@
 <!-- dynnav-research-video:start -->
 ### Dedicated ROS 2 / Gazebo recording
 
-[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). Original capture verified; see artifact below. Existing commissioning clips below are not replaced or relabeled.
+
+[Verified original MP4 and GIF artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16934918474) (8.625 s; exit 0, scoped execution only). All four manifest hashes checked. Embedded preview publication pending.
 <!-- dynnav-research-video:end -->
 
 
@@ -341,3 +343,7 @@ The upgraded version makes this layer safer by validating VLM outputs before the
 [C11 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c11)
 
 [Experimental results and limitations](../../docs/PHASE2_RESULTS.md)
+
+## Independent real-image grounding candidate
+
+[NaviTrace public validation](https://huggingface.co/datasets/leggedrobotics/navitrace) has real images and expert annotations. [New country-disjoint endpoint baseline](../../.github/workflows/real-navitrace-grounding.yml) uses no hidden test labels. Pending execution; no VLM or metric navigation validation claim.

@@ -12,7 +12,10 @@ Layer που συνδυάζει:
 from dataclasses import dataclass
 from typing import Optional
 
-from user_preferences import HumanPreference
+if __package__:
+    from .user_preferences import HumanPreference
+else:
+    from user_preferences import HumanPreference
 
 
 @dataclass

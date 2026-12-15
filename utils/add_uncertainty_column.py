@@ -1,20 +1,24 @@
-import pandas as pd
+"""Create a labelled heuristic uncertainty proxy from a coverage CSV."""
+import argparse
 import numpy as np
+import pandas as pd
 
-INPUT_CSV = "coverage_grid.csv"
-OUTPUT_CSV = "coverage_grid_with_uncertainty.csv"
 
-df = pd.read_csv(INPUT_CSV)
+def add_uncertainty(input_csv, output_csv):
+    df = pd.read_csv(input_csv)
+    if "covered" not in df:
+        raise ValueError("missing covered column")
+    values = pd.to_numeric(df["covered"], errors="raise").to_numpy()
+    if not np.all(np.isfinite(values)) or np.any((values < 0) | (values > 1)):
+        raise ValueError("coverage must be finite in [0,1]")
+    df["uncertainty"] = np.where(values >= .5,.2,.8)
+    df.to_csv(output_csv,index=False)
 
-if "covered" not in df.columns:
-    raise RuntimeError("Το coverage_grid.csv δεν έχει στήλη 'covered'")
 
-# Βασικό μοντέλο:
-# covered = 1 → uncertainty ~ 0.2
-# covered = 0 → uncertainty ~ 0.8
-uncertainty = np.where(df["covered"] >= 0.5, 0.2, 0.8)
-
-df["uncertainty"] = uncertainty
-
-df.to_csv(OUTPUT_CSV, index=False)
-print(f"Saved new CSV with uncertainty → {OUTPUT_CSV}")
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input",default="coverage_grid.csv")
+    parser.add_argument("--output",default="coverage_grid_with_uncertainty.csv")
+    args = parser.parse_args()
+    add_uncertainty(args.input,args.output)
+    print("Saved heuristic proxy, not calibrated uncertainty:",args.output)

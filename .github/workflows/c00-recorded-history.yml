@@ -2,7 +2,10 @@ name: C00 real recorded history information ablation
 on:
   pull_request:
     paths:
+      - 'configs/contributions/full_recorded_validation.json'
       - 'experiments/c00_recorded_history/**'
+      - 'dynnav/planning.py'
+      - 'dynnav/planners/commitment_aware_astar.py'
       - '.github/workflows/c00-recorded-history.yml'
       - 'docs/lilocbench_common_sources.json'
   workflow_dispatch:
@@ -29,7 +32,7 @@ jobs:
           mkdir -p results/c00_recorded
           git rev-parse HEAD > results/c00_recorded/source_revision.txt
           python -m pip freeze > results/c00_recorded/dependencies.txt
-          python experiments/c00_recorded_history/evaluate.py --data "$RUNNER_TEMP/c00" --out results/c00_recorded/observational
+          python experiments/c00_recorded_history/evaluate.py --data "$RUNNER_TEMP/c00" --out results/c00_recorded/observational --route-report results/c00_recorded/route_evaluation.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

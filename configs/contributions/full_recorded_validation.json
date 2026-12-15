@@ -1,8 +1,13 @@
 {
   "schema": 1,
-  "request": "2026-12-15-full-recorded-revalidation",
-  "purpose": "Opt-in PR-wide reexecution of the 20 preexisting authentic-data workflows covering C01-C26. No success asserted by this request. Historical/offline/synthetic components remain explicitly scoped; no full physical validation or hardware calibration claim.",
+  "request": "2026-12-16-c00-c27-authentic-revalidation",
+  "purpose": "Re-execute all 28 tracks on pinned recorded sources using 21 distinct workflows. Request only: no new success, complete real-world validation or physical actuation asserted. Retain all failed and inconclusive outcomes.",
   "expected_tracks": [
+    {
+      "id": "C00",
+      "workflow": ".github/workflows/c00-recorded-history.yml",
+      "status": "requested_not_verified"
+    },
     {
       "id": "C01",
       "workflow": ".github/workflows/c01-external-real-map.yml",
@@ -132,8 +137,13 @@
       "id": "C26",
       "workflow": ".github/workflows/dataset-program.yml",
       "status": "requested_not_verified"
+    },
+    {
+      "id": "C27",
+      "workflow": ".github/workflows/real-data-coverage.yml",
+      "status": "requested_not_verified"
     }
   ],
-  "expected_distinct_workflows": 20,
+  "expected_distinct_workflows": 21,
   "physical_dynnav_trials": 0
 }

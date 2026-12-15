@@ -16,10 +16,10 @@ def base_world(unc_grid: np.ndarray):
 # --------------------------------------------------
 def world_bottleneck(I_grid: np.ndarray, wall_I=0.95, door_I=0.6, thickness=2):
     h, w = I_grid.shape
-    I = I_grid.copy()
+    I = np.asarray(I_grid, dtype=float).copy()
 
-    wall_cols = (w // 2 - thickness, w // 2 + thickness)
-    door_rows = (h // 2 - 2, h // 2 + 2)
+    wall_cols = (max(0, w // 2 - thickness), min(w, w // 2 + thickness))
+    door_rows = (max(0, h // 2 - 2), min(h, h // 2 + 2))
 
     for c in range(wall_cols[0], wall_cols[1]):
         for r in range(h):
@@ -43,17 +43,19 @@ def world_bottleneck(I_grid: np.ndarray, wall_I=0.95, door_I=0.6, thickness=2):
 # 2) Cul-de-sac world (trap)
 # --------------------------------------------------
 def world_culdesac(I_grid: np.ndarray, trap_I=0.9):
-    I = I_grid.copy()
+    I = np.asarray(I_grid, dtype=float).copy()
     h, w = I.shape
 
     # vertical corridor
+    if not h or not w:
+        return I, {"type": "culdesac", "trap_I": trap_I}
     x = w // 2
     for r in range(h // 4, 3 * h // 4):
         I[r, x] = trap_I
 
     # dead-end pocket
-    for r in range(3 * h // 4, 3 * h // 4 + 4):
-        for c in range(x - 3, x + 3):
+    for r in range(3 * h // 4, min(h, 3 * h // 4 + 4)):
+        for c in range(max(0, x - 3), min(w, x + 3)):
             I[r, c] = trap_I
 
     meta = {
@@ -67,7 +69,7 @@ def world_culdesac(I_grid: np.ndarray, trap_I=0.9):
 # 3) Noisy corridor (gradual irreversibility)
 # --------------------------------------------------
 def world_noisy_corridor(I_grid: np.ndarray, I_min=0.3, I_max=0.9):
-    I = I_grid.copy()
+    I = np.asarray(I_grid, dtype=float).copy()
     h, w = I.shape
 
     x0 = w // 3

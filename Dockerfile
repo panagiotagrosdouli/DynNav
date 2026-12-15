@@ -15,7 +15,8 @@ COPY app ./app
 COPY configs ./configs
 COPY scripts ./scripts
 COPY docs ./docs
-COPY CLAIM_EVIDENCE_MATRIX.md CORE_CONTRIBUTION.md ./
+COPY CLAIM_EVIDENCE_MATRIX.md ./CLAIM_EVIDENCE_MATRIX.md
+COPY CORE_CONTRIBUTION.md ./CORE_CONTRIBUTION.md
 COPY paper/dynnav_r/evidence_manifest.json ./paper/dynnav_r/evidence_manifest.json
 COPY evidence ./evidence
 COPY experiments/recorded_pilots ./experiments/recorded_pilots

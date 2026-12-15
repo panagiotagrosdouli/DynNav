@@ -323,3 +323,7 @@ The environment is the retained toy simulator, not Gazebo.
 [C21 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c21)
 
 [Experimental results and limitations](../../docs/PHASE2_RESULTS.md)
+
+## Real logged control candidate
+
+[FrodoBots-Mini-4K](https://huggingface.co/datasets/BitRobot/FrodoBots-Mini-4K) provides actual commands and wheel RPM; [new three-ride original control evaluation](../../.github/workflows/frodobots-logged-controls.yml) pending. No source reward or offline RL training claim. [Logged reward and episode intake](../../docs/INDEPENDENT_REAL_WORLD_GAP_PROGRAMME.md) explicitly rejects relabelled rewards under its source-reward protocol.

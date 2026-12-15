@@ -29,14 +29,19 @@ def path_length(points: np.ndarray) -> float:
     return float(seg_lengths.sum())
 
 
-def shortcut_smoothing(points: np.ndarray, iterations: int = 200) -> np.ndarray:
+def shortcut_smoothing(points: np.ndarray, iterations: int = 200, *, segment_is_free=None, assume_free_space=False) -> np.ndarray:
     """
     Απλό shortcut smoothing:
       - επιλέγει τυχαία ζεύγη (i, j)
       - αντικαθιστά το ενδιάμεσο κομμάτι με ευθεία από p_i σε p_j
-      *χωρίς* collision checking (υποθέτουμε ελεύθερο χώρο).
+      Only shortens with an explicit segment collision check or an explicit
+      free-space assumption. Otherwise preserves the original path.
     """
-    pts = points.copy()
+    pts = np.asarray(points, dtype=float).copy()
+    if pts.ndim != 2 or pts.shape[1] != 2 or not np.all(np.isfinite(pts)):
+        raise ValueError("expected finite Nx2 path")
+    if segment_is_free is None and not assume_free_space:
+        return pts  # no obstacle model: do not introduce unchecked shortcuts
     n = len(pts)
     if n <= 2:
         return pts
@@ -46,6 +51,8 @@ def shortcut_smoothing(points: np.ndarray, iterations: int = 200) -> np.ndarray:
     for _ in range(iterations):
         i, j = sorted(rng.integers(0, n, size=2))
         if j <= i + 1:
+            continue
+        if segment_is_free is not None and not segment_is_free(pts[i], pts[j]):
             continue
         # shortcut: κρατάμε μέχρι i, και από j και μετά
         pts = np.vstack([pts[: i + 1], pts[j:]])

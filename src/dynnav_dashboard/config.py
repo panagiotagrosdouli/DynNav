@@ -23,8 +23,7 @@ APP_TAGLINE: str = (
 AUTHOR: str = "Panagiota Grosdouli"
 AFFILIATION: str = "Democritus University of Thrace — ECE"
 REPO_URL: str = (
-    "https://github.com/panagiotagrosdouli/"
-    "DynNav"
+    "https://github.com/panagiotagrosdouli/DynNav"
 )
 
 # ---------------------------------------------------------------------------

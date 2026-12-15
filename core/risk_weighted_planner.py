@@ -48,13 +48,20 @@ def astar_risk_weighted(
     where geo = step_cost * (#steps)
 
     risk_agg="sum": risk = sum(I_grid[y,x] along path)
-    risk_agg="max": risk = max(I_grid[y,x] along path)   (proxy ordering)
+    risk_agg="max": risk = max(I_grid[y,x] along path)   (exact threshold enumeration)
 
     INTERNAL coordinate convention: (y, x).
     """
-    if lam < 0:
-        raise ValueError("lam must be >= 0")
-
+    free_mask = np.asarray(free_mask, dtype=bool)
+    I_grid = np.asarray(I_grid, dtype=float)
+    if free_mask.ndim != 2 or free_mask.shape != I_grid.shape:
+        raise ValueError("free mask and risk grid must have matching 2-D shapes")
+    if not np.isfinite(lam) or lam < 0 or not np.isfinite(step_cost) or step_cost <= 0:
+        raise ValueError("lambda must be finite and nonnegative; step cost positive")
+    if np.any(~np.isfinite(I_grid[free_mask])) or np.any(I_grid[free_mask] < 0):
+        raise ValueError("free cells must have finite nonnegative risk")
+    if risk_agg not in ("sum", "max"):
+        raise ValueError("risk_agg must be sum or max")
     h, w = free_mask.shape
     sy, sx = start
     gy, gx = goal
@@ -67,86 +74,60 @@ def astar_risk_weighted(
     if not free_mask[gy, gx]:
         return RiskAStarResult(False, [], float("inf"), 0, "goal not free")
 
-    open_heap: List[Tuple[float, int, Coord]] = []
-    tie = 0
+    # For max aggregation, search each distinct allowed maximum risk.
+    # A shortest geometric path under each threshold suffices for the
+    # global minimum of length + lambda * maximum cell risk.
+    if risk_agg == "max":
+        best = None
+        expansions = 0
+        for threshold in np.unique(I_grid[free_mask]):
+            if threshold < max(I_grid[start], I_grid[goal]):
+                continue
+            allowed = free_mask & (I_grid <= threshold)
+            candidate = astar_risk_weighted(allowed, I_grid, start, goal, 0.0, step_cost, "sum")
+            expansions += candidate.expansions
+            if candidate.success:
+                cost = candidate.cost + lam * max(float(I_grid[cell]) for cell in candidate.path)
+                if best is None or cost < best.cost:
+                    best = RiskAStarResult(True, candidate.path, cost, 0, "ok")
+        if best is None:
+            return RiskAStarResult(False, [], float("inf"), expansions, "no path (soft risk)")
+        best.expansions = expansions
+        return best
 
-    g_cost: Dict[Coord, float] = {start: 0.0}
-    came_from: Dict[Coord, Coord] = {}
-
-    max_risk: Dict[Coord, float] = {start: float(I_grid[sy, sx])}
-
-    def heuristic(n: Coord) -> float:
-        return step_cost * manhattan(n, goal)
-
-    heapq.heappush(open_heap, (g_cost[start] + heuristic(start), tie, start))
-    tie += 1
-
+    g = {start: lam * float(I_grid[start])}
+    parents = {}
+    queue = [(g[start] + step_cost * manhattan(start, goal), g[start], start)]
     expansions = 0
-    visited = set()
-
-    while open_heap:
-        _, _, cur = heapq.heappop(open_heap)
-
-        if cur in visited:
+    while queue:
+        _, current_cost, cur = heapq.heappop(queue)
+        if current_cost > g[cur]:
             continue
-        visited.add(cur)
         expansions += 1
-
         if cur == goal:
-            path = reconstruct_path(came_from, start, goal)
-            geo = step_cost * (len(path) - 1)
-
-            if risk_agg == "sum":
-                risk_val = float(np.sum([I_grid[y, x] for (y, x) in path]))
-            elif risk_agg == "max":
-                risk_val = float(np.max([I_grid[y, x] for (y, x) in path]))
-            else:
-                return RiskAStarResult(False, [], float("inf"), expansions, "invalid risk_agg")
-
-            total = geo + lam * risk_val
-            return RiskAStarResult(True, path, total, expansions, "ok")
-
-        cy, cx = cur
-        neighs = [(cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)]
-
-        for ny, nx in neighs:
-            if not (0 <= ny < h and 0 <= nx < w):
+            return RiskAStarResult(True, reconstruct_path(parents, start, goal), current_cost, expansions, "ok")
+        y, x = cur
+        for ny, nx in ((y-1,x), (y+1,x), (y,x-1), (y,x+1)):
+            if not (0 <= ny < h and 0 <= nx < w and free_mask[ny, nx]):
                 continue
-            if not free_mask[ny, nx]:
-                continue
-
             nxt = (ny, nx)
-            new_geo = g_cost[cur] + step_cost
-
-            if risk_agg == "sum":
-                new_g = new_geo + lam * float(I_grid[ny, nx])
-                if nxt not in g_cost or new_g < g_cost[nxt]:
-                    g_cost[nxt] = new_g
-                    came_from[nxt] = cur
-                    heapq.heappush(open_heap, (new_g + heuristic(nxt), tie, nxt))
-                    tie += 1
-
-            elif risk_agg == "max":
-                new_max = max(max_risk[cur], float(I_grid[ny, nx]))
-                new_g_proxy = new_geo + lam * new_max
-                old = g_cost.get(nxt, float("inf"))
-                if new_g_proxy < old:
-                    g_cost[nxt] = new_g_proxy
-                    max_risk[nxt] = new_max
-                    came_from[nxt] = cur
-                    heapq.heappush(open_heap, (new_g_proxy + heuristic(nxt), tie, nxt))
-                    tie += 1
-
-            else:
-                return RiskAStarResult(False, [], float("inf"), expansions, "invalid risk_agg")
-
+            new_cost = current_cost + step_cost + lam * float(I_grid[nxt])
+            if new_cost < g.get(nxt, float("inf")):
+                g[nxt] = new_cost
+                parents[nxt] = cur
+                heapq.heappush(queue, (new_cost + step_cost * manhattan(nxt, goal), new_cost, nxt))
     return RiskAStarResult(False, [], float("inf"), expansions, "no path (soft risk)")
 
 
 # =========================
 # Risk-budget wrapper (NEW)
 # =========================
-from risk_cost_utils import path_risk_sum, path_length_l2
+def path_risk_sum(path, risk_grid):
+    return sum(float(risk_grid[y, x]) for x, y in path)
+
+
+def path_length_l2(path):
+    return sum(float(np.hypot(b[0]-a[0], b[1]-a[1])) for a, b in zip(path, path[1:]))
 
 
 def _adapter_plan_with_lambda(start, goal, lam, risk_grid):
@@ -156,7 +137,7 @@ def _adapter_plan_with_lambda(start, goal, lam, risk_grid):
     Returns path as (x, y).
     """
     I_grid = risk_grid
-    free_mask = np.ones_like(I_grid, dtype=bool)
+    free_mask = np.isfinite(I_grid)
 
     sx, sy = start
     gx, gy = goal
@@ -208,7 +189,8 @@ def plan_under_risk_budget(
         L = path_length_l2(path)
 
         if R <= float(B):
-            best = {"path": path, "L": L, "R": R, "B": float(B), "lambda": lam, "iters": k + 1}
+            if best is None or (L, R) < (best["L"], best["R"]):
+                best = {"path": path, "L": L, "R": R, "B": float(B), "lambda": lam, "iters": k + 1}
             lam = max(0.0, lam * 0.7)
         else:
             lam = max(0.0, lam + float(eta) * (R - float(B)))

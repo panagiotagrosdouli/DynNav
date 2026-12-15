@@ -330,3 +330,7 @@ Academic use should report the repository commit, experiment command, trusted-ba
 [C04 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c04)
 
 [Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)
+
+## Physical return outcome gate
+
+[Paired physical trial intake](../../docs/INDEPENDENT_REAL_WORLD_GAP_PROGRAMME.md) distinguishes observed success/failure from censored trials and requires matched setup and independent reviewer declarations. No new physical return trial; failed controller is not proof of topological irreversibility.

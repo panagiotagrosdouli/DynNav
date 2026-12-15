@@ -38,3 +38,10 @@ jobs:
       - name: Compare all 96 queries without suppressing discrepancies
         run: |
           python contributions/01_learned_astar/experiments/verify_native_cross_site.py --report "$RUNNER_TEMP/c01-result/report.json" --reference contributions/01_learned_astar/results/native_cross_site_trials.csv --checkpoints "$RUNNER_TEMP/c01-result" >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain native source-replay checkpoints and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: C01-native-source-replay
+          path: ${{ runner.temp }}/c01-result/
+          if-no-files-found: warn

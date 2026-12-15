@@ -1,0 +1,32 @@
+name: Original FrodoBots logged control and wheel response
+on:
+  pull_request:
+    paths:
+      - 'scripts/real_robot/frodobots_logged_controls.py'
+      - '.github/workflows/frodobots-logged-controls.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'huggingface_hub<2' 'pyarrow<25' 'numpy<3' 'scikit-learn<2'
+      - name: Acquire three deterministic original source shards and compare wheel response
+        run: |
+          mkdir -p results/frodobots-controls
+          git rev-parse HEAD > results/frodobots-controls/source_revision.txt
+          python scripts/real_robot/frodobots_logged_controls.py --data "$RUNNER_TEMP/frodobots" --out results/frodobots-controls
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frodobots-original-logged-controls
+          path: results/frodobots-controls/
+          if-no-files-found: warn
