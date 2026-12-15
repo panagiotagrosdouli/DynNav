@@ -46,6 +46,10 @@ class LocalStackTest(unittest.TestCase):
                 self.assertFalse(p["local_costmap"]["local_costmap"]["ros__parameters"]["track_unknown_space"])
                 self.assertEqual(p["slam_toolbox"]["ros__parameters"],c["slam"])
                 self.assertEqual(p["velocity_smoother"]["ros__parameters"]["max_velocity"],c["nav2"]["max_velocity"])
+                self.assertTrue(all(type(x) is float for x in p["velocity_smoother"]["ros__parameters"]["max_velocity"]))
+                self.assertTrue(all(type(x) is float for x in p["velocity_smoother"]["ros__parameters"]["min_velocity"]))
+                self.assertIs(type(p["controller_server"]["ros__parameters"]["progress_checker"]["movement_time_allowance"]),float)
+                self.assertIs(type(p["slam_toolbox"]["ros__parameters"]["max_laser_range"]),float)
 
     def test_generated_bundle_hash_and_wrong_robot(self):
         r=registry("C01")[0]

@@ -189,13 +189,16 @@ def parameters(r,m,nav2,slam):
     for name in controller.get("progress_checker_plugins",["progress_checker"]):
         cfg=controller[name]
         if cfg.get("plugin","").endswith("SimpleProgressChecker"):
-            cfg.update(required_movement_radius=n["progress_radius_m"],movement_time_allowance=n["progress_timeout_s"])
+            cfg.update(required_movement_radius=n["progress_radius_m"],movement_time_allowance=float(n["progress_timeout_s"]))
     v=p["velocity_smoother"]["ros__parameters"]
-    v["max_velocity"]=n["max_velocity"]
-    v["min_velocity"]=n["min_velocity"]
+    v["max_velocity"]=[float(x) for x in n["max_velocity"]]
+    v["min_velocity"]=[float(x) for x in n["min_velocity"]]
     s=copy.deepcopy(slam)
     stack,_=read_stack(r,ROOT/r["directory"]/"robot/stack.json")
-    s["slam_toolbox"]["ros__parameters"].update(stack["slam"])
+    slam_values=dict(stack["slam"])
+    for key in ("min_laser_range","max_laser_range"):
+        slam_values[key]=float(slam_values[key])
+    s["slam_toolbox"]["ros__parameters"].update(slam_values)
     p.update(s)
     return p
 
