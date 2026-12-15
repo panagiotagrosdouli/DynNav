@@ -1,4 +1,4 @@
-import heapq
+from modules.planning.grid_contract import plan_astar
 import numpy as np
 
 class AStar:
@@ -16,29 +16,4 @@ class AStar:
                                and occ[n[1],n[0]] == 0]
 
     def plan(self, occ, start, goal):
-        pq = []
-        heapq.heappush(pq, (0,start))
-        parent = {start: None}
-        g = {start: 0}
-
-        while pq:
-            _, cur = heapq.heappop(pq)
-
-            if cur == goal:
-                break
-
-            for n in self.neighbors(cur, occ):
-                ng = g[cur] + 1
-                if n not in g or ng < g[n]:
-                    g[n] = ng
-                    f = ng + self.h(n, goal)
-                    heapq.heappush(pq, (f,n))
-                    parent[n] = cur
-
-        # reconstruct
-        path = []
-        cur = goal
-        while cur:
-            path.append(cur)
-            cur = parent[cur]
-        return path[::-1]
+        return plan_astar(occ, start, goal)

@@ -42,7 +42,7 @@ def plot_planners(save_path="data/plots/planners.png"):
     plt.legend()
     plt.title("Planner Paths Comparison")
 
-    os.makedirs(os.path.dirname(save_path), exist_ok=True)
+    os.makedirs(os.path.dirname(save_path) or '.', exist_ok=True)
     plt.savefig(save_path, dpi=300)
     plt.close()
     return save_path

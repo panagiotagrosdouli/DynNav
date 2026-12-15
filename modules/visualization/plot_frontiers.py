@@ -18,7 +18,7 @@ def plot_frontiers(save_path="data/plots/frontiers.png"):
         plt.scatter(pts[:,1], pts[:,0], s=4, color='red')
 
     plt.title("Frontier Cells")
-    os.makedirs(os.path.dirname(save_path), exist_ok=True)
+    os.makedirs(os.path.dirname(save_path) or '.', exist_ok=True)
     plt.savefig(save_path, dpi=300)
     plt.close()
     return save_path
