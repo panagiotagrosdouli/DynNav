@@ -17,7 +17,7 @@ Theory track: no 27th robot. The [C27 live-map reference](reference/research.py)
 
 ## Simulation evidence boundary
 
-C27 has no dedicated robot, video or registered mission. See [C04's executed returnability experiments](../04_irreversibility_returnability/README.md) and [shared ROS 2 SLAM/Gazebo recording](../../README.md#real-ros-2-jazzy--gazebo--rviz2-experiments) for related work, not C27 validation.
+C27 has no dedicated robot or verified video yet; the new live-map reference experiment is a candidate, not an independently validated mission. See [C04's executed returnability experiments](../04_irreversibility_returnability/README.md) and [shared ROS 2 SLAM/Gazebo recording](../../README.md#real-ros-2-jazzy--gazebo--rviz2-experiments) for related work, not C27 validation.
 
 
 [Ελληνικά](README_GR.md)
@@ -33,7 +33,7 @@ Contribution 27 is a **research proposal / theory track** that treats recoverabi
 
 **Status: Research proposal and future implementation.**
 
-This directory currently contains conceptual documentation only. It is **not** part of the canonical C01–C26 experiment registry, does not currently have its own benchmark runner, and must not be cited as independently validated theory or as a formal safety guarantee.
+This directory contains conceptual documentation and a new scoped reference experiment candidate. It is **not** part of the canonical C01–C26 experiment registry, does not currently have a validated benchmark runner, and must not be cited as independently validated theory or as a formal safety guarantee.
 
 The broader DynNav repository now contains a much more concrete, experimentally developed recoverability line under `dynnav/`, `ros2_ws/`, `results/`, and `paper/`. That work should not be retroactively treated as proof of every concept listed in this proposal. Instead, C27 should be read as an umbrella theory direction whose ideas may be instantiated by specific models and experiments elsewhere in the repository.
 

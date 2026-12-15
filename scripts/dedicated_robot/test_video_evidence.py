@@ -74,6 +74,21 @@ class VideoEvidenceTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 record(self.artifact, "C27", "default", "scoped_experiment", 0)
 
+    def test_explicit_theory_reference_publication(self):
+        directory = self.root / "contributions/27_Recoverability_Theory"
+        (directory / "reference").mkdir(parents=True)
+        readme = directory / "README.md"
+        readme.write_text(self.original)
+        with patch.dict(os.environ, {"GITHUB_RUN_ID": "42"}):
+            record(self.artifact, "C27", "default", "theory_reference", 0)
+        publish(self.artifact, self.url, self.root)
+        self.assertIn("reference/research_video.gif", readme.read_text())
+        self.assertTrue((directory / "reference/research_video.json").exists())
+        self.assertFalse((directory / "robot").exists())
+        with patch.dict(os.environ, {"GITHUB_RUN_ID": "42"}):
+            with self.assertRaises(ValueError):
+                record(self.artifact, "C01", "default", "theory_reference", 0)
+
     def test_no_provenance_no_record(self):
         with patch.dict(os.environ, {"GITHUB_RUN_ID": ""}):
             with self.assertRaises(ValueError):
