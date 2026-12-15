@@ -31,9 +31,9 @@ jobs:
       - name: Install actual ROS2 SLAM and original-bag decoder
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends ros-jazzy-slam-toolbox ros-jazzy-tf2-msgs ros-jazzy-lifecycle-msgs ros-jazzy-rosgraph-msgs python3-venv python3-numpy python3-scipy python3-yaml python3-pip
+          apt-get install -y --no-install-recommends ros-jazzy-slam-toolbox ros-jazzy-tf2-msgs ros-jazzy-lifecycle-msgs ros-jazzy-rosgraph-msgs python3-venv python3-numpy python3-scipy python3-yaml python3-pip python3-pil
           python3 -m venv --system-site-packages /tmp/real-slam-venv
-          /tmp/real-slam-venv/bin/pip install 'rosbags>=0.10,<0.11'
+          /tmp/real-slam-venv/bin/pip install -e . 'rosbags>=0.10,<0.11'
       - name: Replay real source sensors and measure native SLAM output
         run: |
           source /opt/ros/jazzy/setup.bash
