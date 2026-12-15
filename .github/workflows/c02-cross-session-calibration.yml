@@ -4,6 +4,9 @@ on:
     paths:
       - 'configs/contributions/full_recorded_validation.json'
       - 'contributions/02_uncertainty_calibration/experiments/*cross_session_calibration.py'
+      - 'contributions/02_uncertainty_calibration/code/**'
+      - 'experiments/lilocbench_common_core.py'
+      - 'tests/test_c02_radius_scores.py'
       - '.github/workflows/c02-cross-session-calibration.yml'
   workflow_dispatch:
 permissions:
@@ -23,6 +26,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -e '.[dev]' 'rosbags>=0.10,<0.11'
+      - run: python -m pytest -q tests/test_c02_radius_scores.py
       - run: python -m unittest discover -s contributions/02_uncertainty_calibration/experiments -p test_cross_session_calibration.py
       - run: |
           mkdir -p results/c02_cross_session
