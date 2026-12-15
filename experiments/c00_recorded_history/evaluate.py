@@ -168,6 +168,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data",type=Path,required=True)
     parser.add_argument("--out",type=Path,required=True)
+    parser.add_argument("--route-report",type=Path,default=None)
     args=parser.parse_args()
     args.out.mkdir(parents=True,exist_ok=False)
     files,sources,license_id=acquire(args.data)
@@ -193,9 +194,12 @@ def main():
         meta=OccupancyGridMetadata(w,h,.2,float(lower[0]),float(lower[1]),"public_gt")
         report["geometry"]=dict(width=w,height=h,resolution_m=.2,origin_xy_m=lower.tolist())
         arrays=[]
+        route_windows=None
         report["sessions"]={}
         for seq in SEQUENCES:
             windows,counts,summaries=reconstruct_windows(files[seq+"_bag"],read_poses(files[seq+"_gt"]),meta)
+            if seq==SEQUENCES[1]:
+                route_windows=windows
             rows=examples(windows)
             arrays.append(rows)
             report["sessions"][seq]=dict(scan_counts=counts,windows=summaries,n=len(rows),
@@ -227,6 +231,15 @@ def main():
     finally:
         (args.out/"report.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
         print(json.dumps({k:v for k,v in report.items() if k not in ("sessions","per_test_window")}),flush=True)
+    if report["passed"] and args.route_report is not None:
+        from route_evaluation import evaluate_routes
+        try:
+            routes=evaluate_routes(train,route_windows)
+        except (ValueError,RuntimeError) as exc:
+            routes=dict(passed=False,blocker=f"{type(exc).__name__}: {exc}",physical_dynnav_trials=0)
+        routes.update(sources=sources,geometry=report["geometry"],fit_session=SEQUENCES[0],test_session=SEQUENCES[1])
+        args.route_report.write_text(json.dumps(routes,indent=2,allow_nan=False)+"\n")
+        return 0 if routes["passed"] else 1
     return 0 if report["passed"] else 1
 
 
