@@ -9,3 +9,7 @@ Dataset: R2R human route instructions. Historical run completed successfully; sc
 Prospective holdout: building/instruction episode. Metrics: task completion; forbidden goals; invalid plan rate. Remaining gate: Text-only known catalog; no image/metric waypoint grounding or deployed LLM.
 
 Reproduce the observed workflow at its recorded revision and review publisher data terms. Raw third-party data are not stored in Git. Simulation design settings are not measured hardware calibration. Required measurement evidence: measured geometry/wheel track; encoder scale and odometry residuals; IMU bias/noise; sensor extrinsics and clock alignment; measured velocity/acceleration/braking bounds; rgb calibration and uncertainty; reviewed mission and metric map labels.
+
+## Independent reanalysis
+
+[Recorded-data replay report](recorded_r2r_independent_replay.json) reproduces the retained numerical reference from complete pinned source files. Connector-reported Git blob IDs and file lengths were checked; raw hashes were not independently recomputed. This is a scoped offline diagnostic, not native ROS actuation, real hardware calibration or full validation.

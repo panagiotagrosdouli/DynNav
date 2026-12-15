@@ -32,5 +32,9 @@
   "remaining_gate": "Text-only known catalog; no image/metric waypoint grounding or deployed LLM.",
   "full_real_world_validation": false,
   "physical_dynnav_trials": 0,
-  "raw_data_committed": false
+  "raw_data_committed": false,
+  "new_independent_replay": {
+    "path": "contributions/19_llm_mission_planner/robot/recorded_r2r_independent_replay.json",
+    "git_blob": "af16535879f1fe8f676fbc553342a075af1738be"
+  }
 }

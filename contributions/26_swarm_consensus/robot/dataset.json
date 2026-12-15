@@ -32,5 +32,9 @@
   "remaining_gate": "Natural heterogeneity is not fault labels; network consensus and independently labeled faults absent.",
   "full_real_world_validation": false,
   "physical_dynnav_trials": 0,
-  "raw_data_committed": false
+  "raw_data_committed": false,
+  "new_independent_replay": {
+    "path": "contributions/26_swarm_consensus/robot/recorded_mrclam_independent_replay.json",
+    "git_blob": "b6551c9aed4adc68e44b97bf23be65c5e7057812"
+  }
 }
