@@ -9,7 +9,7 @@ generator and launch implementation, not a copied TurtleBot3 platform.
 
 Original sensors: imu, lidar.
 The base Nav2 planner is baseline.
-Research mission wiring: **not_integrated** (not a new result).
+Research mission wiring: **scoped_diagnostic** (not a new result).
 Research claim gate: Actual trained policy on held-out worlds; real trajectories separate.
 
 ## Run in ROS 2 Jazzy / Gazebo Harmonic
@@ -33,7 +33,7 @@ the earlier common geometry. Generated files are not versioned; explicit
 The second command regenerates a uniquely located bundle and runs the
 isolated stack with staged startup. It does not send an autonomous goal.
 
-A dedicated research mission is not yet wired; normal launch is base-stack commissioning only.
+Install CPU PyTorch in the ROS-compatible Python environment (for example a system-site-packages venv) before running `python3 contributions/21_ppo_navigation_agent/robot/launch.py --headless --mission`. The mission builds an exclusive C21-only command bridge (normal Nav2 command routing is disconnected for the pilot), receives wheel odometry, LiDAR and independent Gazebo world pose, and attempts 16 bounded on-policy transitions plus one real PPO update. It logs the actual transition data, rewards, GAE, losses, weight deltas and checkpoint. Initial/trained and heuristic commands are compared in shadow on the same captured observations, NOT in closed-loop paired trials. No held-out worlds, real-data transfer, collision guarantee, Nav2 efficacy comparison or physical trial is claimed. Runtime validation is pending.
 
 See [recorded evidence and limitations](README.md). These are simulation
 models, not manufactured or certified physical robots. New configuration

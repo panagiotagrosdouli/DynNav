@@ -43,7 +43,7 @@
   },
   "mission": {
     "name": "Learn a navigation policy with PPO",
-    "mode": "not_integrated",
+    "mode": "scoped_diagnostic",
     "claim_gate": "Actual trained policy on held-out worlds; real trajectories separate.",
     "physical_robot_trials": 0
   }

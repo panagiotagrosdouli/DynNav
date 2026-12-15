@@ -46,6 +46,8 @@ jobs:
       max-parallel: 4
       matrix:
         id: ${{ fromJSON(inputs.robot_ids || '["C01","C02","C03","C04","C05","C06","C07","C08","C09","C10","C11","C12","C13","C14","C15","C16","C17","C18","C19","C20","C21","C22","C23","C24","C25","C26"]') }}
+        arm: [default]
+        include: ${{ contains(fromJSON(inputs.robot_ids || '["C01","C02","C03","C04","C05","C06","C07","C08","C09","C10","C11","C12","C13","C14","C15","C16","C17","C18","C19","C20","C21","C22","C23","C24","C25","C26"]'), 'C22') && inputs.research_scene != true && fromJSON('[{"id":"C22","arm":"fixed_target"}]') || fromJSON('[]') }}
     env:
       ROS_DOMAIN_ID: '76'
       ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
@@ -78,7 +80,7 @@ jobs:
           mkdir -p "$out"
           git -c safe.directory="$PWD" rev-parse HEAD > "$out/source_revision.txt"
           scene_flags=()
-          if [[ "${{ inputs.research_scene }}" == "true" ]]; then scene_flags+=(--scenario); fi
+          if [[ "${{ inputs.research_scene }}" == "true" ]]; then scene_flags+=(--scenario); elif [[ "${{ matrix.id }}" == "C21" || "${{ matrix.id }}" == "C22" ]]; then scene_flags+=(--ppo-control); fi
           python3 scripts/dedicated_robot/build.py --id "${{ matrix.id }}" --out "$out/bundle" --nav2-params "$(ros2 pkg prefix nav2_bringup)/share/nav2_bringup/params/nav2_params.yaml" --slam-params "$(ros2 pkg prefix slam_toolbox)/share/slam_toolbox/config/mapper_params_online_sync.yaml" "${scene_flags[@]}"
           local_launch=$(python3 -c 'import json,sys; from pathlib import Path; r=json.load(open("configs/contributions/robot_fleet.json"))["robots"]; print(Path(next(x["directory"] for x in r if x["id"]==sys.argv[1]))/"robot/simulation.launch.py")' "${{ matrix.id }}")
           timeout --signal=INT --kill-after=20s 15m ros2 launch "$PWD/$local_launch" bundle:="$out/bundle" rviz:=False > "$out/launch.log" 2>&1 &
@@ -120,8 +122,15 @@ jobs:
               /tmp/dynnav-c11-venv/bin/python -m pip install 'pydantic>=2.7,<3'
               /tmp/dynnav-c11-venv/bin/python "$(dirname "$local_launch")/research.py" --out "$out/research" --clearance "$clearance"
               ;;
-            C12|C13|C14|C16|C19)
+            C12|C13|C14|C16|C19|C20)
               python3 "$(dirname "$local_launch")/research.py" --out "$out/research" --clearance "$clearance"
+              ;;
+            C21|C22)
+              python3 -m venv --system-site-packages /tmp/dynnav-c21-venv
+              /tmp/dynnav-c21-venv/bin/python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+              strategy_flags=()
+              if [[ "${{ matrix.arm }}" == "fixed_target" ]]; then strategy_flags+=(--strategy fixed_target); fi
+              /tmp/dynnav-c21-venv/bin/python "$(dirname "$local_launch")/research.py" --out "$out/research" --clearance "$clearance" --bundle "$out/bundle" "${strategy_flags[@]}"
               ;;
             C15|C17|C18)
               python3 scripts/dedicated_robot/c15_c17_c18_live.py --id "${{ matrix.id }}" --out "$out/research" --clearance "$clearance"
@@ -138,6 +147,29 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: dedicated-${{ matrix.id }}
+          name: dedicated-${{ matrix.id }}${{ matrix.arm == 'fixed_target' && '-fixed-target' || '' }}
           path: results/dedicated/${{ matrix.id }}/
           if-no-files-found: warn
+
+  compare-c22:
+    if: ${{ inputs.research_scene != true && contains(fromJSON(inputs.robot_ids || '["C01","C02","C03","C04","C05","C06","C07","C08","C09","C10","C11","C12","C13","C14","C15","C16","C17","C18","C19","C20","C21","C22","C23","C24","C25","C26"]'), 'C22') }}
+    needs: simulation
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: dedicated-C22
+          path: mentor-curriculum
+      - uses: actions/download-artifact@v4
+        with:
+          name: dedicated-C22-fixed-target
+          path: mentor-fixed
+      - run: python3 -m pip install numpy
+      - run: python3 contributions/22_curriculum_rl/robot/compare_reports.py mentor-curriculum/research mentor-fixed/research --out mentor-comparison.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dedicated-C22-comparison
+          path: mentor-comparison.json

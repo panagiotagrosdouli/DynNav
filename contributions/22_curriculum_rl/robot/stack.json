@@ -43,7 +43,7 @@
   },
   "mission": {
     "name": "Learn over progressively harder worlds",
-    "mode": "not_integrated",
+    "mode": "scoped_diagnostic",
     "claim_gate": "Equal training budgets and held-out evaluation.",
     "physical_robot_trials": 0
   }

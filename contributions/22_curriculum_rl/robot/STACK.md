@@ -9,7 +9,7 @@ generator and launch implementation, not a copied TurtleBot3 platform.
 
 Original sensors: imu, lidar.
 The base Nav2 planner is baseline.
-Research mission wiring: **not_integrated** (not a new result).
+Research mission wiring: **scoped_diagnostic** (not a new result).
 Research claim gate: Equal training budgets and held-out evaluation.
 
 ## Run in ROS 2 Jazzy / Gazebo Harmonic
@@ -33,7 +33,15 @@ the earlier common geometry. Generated files are not versioned; explicit
 The second command regenerates a uniquely located bundle and runs the
 isolated stack with staged startup. It does not send an autonomous goal.
 
-A dedicated research mission is not yet wired; normal launch is base-stack commissioning only.
+Install CPU PyTorch in the ROS-compatible Python environment (system-site-packages venv). Run the two arms as independent fresh launches:
+
+```bash
+python3 contributions/22_curriculum_rl/robot/launch.py --headless --mission --out /tmp/mentor-curriculum
+python3 contributions/22_curriculum_rl/robot/launch.py --headless --mission --fixed-target --out /tmp/mentor-fixed
+python3 contributions/22_curriculum_rl/robot/compare_reports.py /tmp/mentor-curriculum/c22 /tmp/mentor-fixed/c22 --out /tmp/mentor-comparison.json
+```
+
+Each arm attempts three eight-transition on-policy PPO blocks with one update per block (24 transitions, three optimizer calls), then eight deterministic evaluation transitions on a new goal heading in the same static commissioning world. Curriculum distances are 0.18/0.36/0.54 m; fixed target uses 0.54 m throughout. Both use identical initial weights and random seed; goals are relative to the actual current pose, no resets within an arm. The evaluation heading is 0.45 rad relative to the current heading. No dynamic obstacles, noise curriculum, held-out world, physical trials, or causal advantage is claimed. Gazebo feedback and command exclusivity gates are inherited from C21. Execution and CI are pending.
 
 See [recorded evidence and limitations](README.md). These are simulation
 models, not manufactured or certified physical robots. New configuration
