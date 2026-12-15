@@ -9,7 +9,7 @@ generator and launch implementation, not a copied TurtleBot3 platform.
 
 Original sensors: imu, lidar, rgb.
 The base Nav2 planner is baseline.
-Research mission wiring: **not_integrated** (not a new result).
+Research mission wiring: **scoped_diagnostic** (not a new result).
 Research claim gate: Independently reviewed cause labels and abstention.
 
 ## Run in ROS 2 Jazzy / Gazebo Harmonic
@@ -33,7 +33,7 @@ the earlier common geometry. Generated files are not versioned; explicit
 The second command regenerates a uniquely located bundle and runs the
 isolated stack with staged startup. It does not send an autonomous goal.
 
-A dedicated research mission is not yet wired; normal launch is base-stack commissioning only.
+Run the read-only diagnostic with `python3 contributions/20_multimodal_failure_explainer/robot/launch.py --headless --mission`. It retains a synchronized simulated LiDAR, wheel-odometry and RGB snapshot (maximum timestamp span 250 ms), raw arrays and a JSON report. Normal observation abstains from claiming a failure; the native rule-based explainer is exercised on an explicitly declared missing-scan input counterfactual. No sensor is disabled and no commands are issued. VLM and SCM paths are disabled; no independent causal labels, calibrated confidence, real-data model transfer or physical failure validation are claimed. Runtime validation is pending.
 
 See [recorded evidence and limitations](README.md). These are simulation
 models, not manufactured or certified physical robots. New configuration

@@ -55,7 +55,7 @@ are retained in a printed unique temporary directory.
 | C17 | Cartographer | [launch.py](../contributions/17_topological_semantic_maps/robot/launch.py) | Live SLAM geometric graph connectivity diagnostic |
 | C18 | Shield | [launch.py](../contributions/18_formal_safety_shields/robot/launch.py) | Live LiDAR point-velocity CBF shadow diagnostic |
 | C19 | Hermes | [launch.py](../contributions/19_llm_mission_planner/robot/launch.py) | Live SLAM geometric zones + offline mission parser |
-| C20 | Clarity | [launch.py](../contributions/20_multimodal_failure_explainer/robot/launch.py) | Base stack only; research mission open |
+| C20 | Clarity | [launch.py](../contributions/20_multimodal_failure_explainer/robot/launch.py) | Synchronized simulated LiDAR/odometry/RGB and declared missing-input explanation |
 | C21 | Pioneer | [launch.py](../contributions/21_ppo_navigation_agent/robot/launch.py) | Base stack only; research mission open |
 | C22 | Mentor | [launch.py](../contributions/22_curriculum_rl/robot/launch.py) | Base stack only; research mission open |
 | C23 | Splat | [launch.py](../contributions/23_gaussian_splatting_mapper/robot/launch.py) | Base stack only; research mission open |
@@ -66,7 +66,7 @@ are retained in a printed unique temporary directory.
 C01 selects native ERGO; C03/C04/C07 submit contribution-native paths to
 FollowPath in mission mode. C02/C05/C06/C08/C09/C10 run existing scoped
 diagnostic or evaluation probes, not a proof of closed-loop research efficacy.
-C16, C20–C26 reject mission mode instead of labeling baseline Nav2 as their algorithm.
+C16, C21–C26 reject mission mode instead of labeling baseline Nav2 as their algorithm.
 The base stack uses baseline Nav2 for C02–C26. Missing algorithm integrations,
 sensor-specific validity and physical hardware remain open. No new runtime results
 are asserted by adding these launchers. See [existing evidence and scope](../scripts/dedicated_robot/README.md).
@@ -221,3 +221,5 @@ C06 independently reproduced four SHA-256 verified original MiR100 recordings; s
 | C24 Radiance | [DATASET.md](../contributions/24_nerf_uncertainty/robot/DATASET.md) |
 | C25 Resilient | [DATASET.md](../contributions/25_adversarial_attack_simulator/robot/DATASET.md) |
 | C26 Harmonia | [DATASET.md](../contributions/26_swarm_consensus/robot/DATASET.md) |
+
+C20 Clarity: `--mission` is a read-only synchronized sensor-context and declared missing-input explainer diagnostic. It abstains on actual failure and cause labels, disables VLM and SCM, and retains raw observations and JSON. It is not a recorded-data model transfer, a genuine failure event, or a physical validation; CI runtime is pending.

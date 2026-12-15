@@ -44,7 +44,7 @@
   },
   "mission": {
     "name": "Explain an observed failure",
-    "mode": "not_integrated",
+    "mode": "scoped_diagnostic",
     "claim_gate": "Independently reviewed cause labels and abstention.",
     "physical_robot_trials": 0
   }
