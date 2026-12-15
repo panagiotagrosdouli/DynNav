@@ -44,7 +44,7 @@
   },
   "mission": {
     "name": "Predict future occupancy",
-    "mode": "not_integrated",
+    "mode": "scoped_diagnostic",
     "claim_gate": "Train and compare occupancy forecasts on held-out data.",
     "physical_robot_trials": 0
   }

@@ -12,6 +12,7 @@ on:
       - 'contributions/*/robot/simulation.launch.py'
       - 'contributions/*/robot/robot.rviz'
       - 'contributions/*/robot/prepare.py'
+      - 'contributions/*/robot/research.py'
       - 'configs/contributions/robot_fleet.json'
       - '.github/workflows/dedicated-robot-nav2.yml'
   workflow_dispatch:
@@ -33,7 +34,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - run: python3 -m pip install PyYAML numpy scipy
+      - run: python3 -m pip install PyYAML numpy scipy Pillow
       - run: python3 -m unittest discover -s scripts/dedicated_robot -p 'test_*.py'
   simulation:
     needs: contracts
@@ -44,7 +45,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        id: ${{ fromJSON(inputs.robot_ids || '["C15","C17","C18"]') }}
+        id: ${{ fromJSON(inputs.robot_ids || '["C11","C12","C13","C14","C19"]') }}
     env:
       ROS_DOMAIN_ID: '76'
       ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
@@ -62,7 +63,7 @@ jobs:
       - name: Install ROS 2 Jazzy and build native planner
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-rosdep python3-yaml python3-numpy python3-scipy ros-jazzy-rmw-cyclonedds-cpp ros-jazzy-ros-gz ros-jazzy-nav2-bringup ros-jazzy-slam-toolbox ros-jazzy-robot-state-publisher ros-jazzy-rviz2 ros-jazzy-rosbag2-storage-mcap
+          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-rosdep python3-yaml python3-numpy python3-scipy python3-pil ros-jazzy-rmw-cyclonedds-cpp ros-jazzy-ros-gz ros-jazzy-nav2-bringup ros-jazzy-slam-toolbox ros-jazzy-robot-state-publisher ros-jazzy-rviz2 ros-jazzy-rosbag2-storage-mcap
           rosdep init 2>/dev/null || true
           rosdep update
           rosdep install --from-paths ros2_ws/src/dynnav_nav2_cpp --ignore-src --rosdistro jazzy -r -y
@@ -113,6 +114,9 @@ jobs:
               ;;
             C09)
               python3 scripts/dedicated_robot/c09_live_pair.py --out "$out/c09" --clearance "$clearance"
+              ;;
+            C11|C12|C13|C14|C19)
+              python3 "$(dirname "$local_launch")/research.py" --out "$out/research" --clearance "$clearance"
               ;;
             C15|C17|C18)
               python3 scripts/dedicated_robot/c15_c17_c18_live.py --id "${{ matrix.id }}" --out "$out/research" --clearance "$clearance"

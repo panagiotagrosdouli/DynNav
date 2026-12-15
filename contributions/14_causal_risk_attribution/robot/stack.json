@@ -44,7 +44,7 @@
   },
   "mission": {
     "name": "Attribute failure causes",
-    "mode": "not_integrated",
+    "mode": "scoped_diagnostic",
     "claim_gate": "Require paired interventions for causal claims.",
     "physical_robot_trials": 0
   }

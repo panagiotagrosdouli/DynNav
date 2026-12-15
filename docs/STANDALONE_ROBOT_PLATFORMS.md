@@ -46,15 +46,15 @@ are retained in a printed unique temporary directory.
 | C08 | Guardian | [launch.py](../contributions/08_security_ids/robot/launch.py) | Scoped diagnostic/policy probe |
 | C09 | Convoy | [launch.py](../contributions/09_multi_robot/robot/launch.py) | Baseline motion + passive-peer forecast |
 | C10 | Agora | [launch.py](../contributions/10_human_language_ethics/robot/launch.py) | Scoped diagnostic/policy probe |
-| C11 | Iris | [launch.py](../contributions/11_vlm_navigation_agent/robot/launch.py) | Base stack only; research mission open |
-| C12 | Nimbus | [launch.py](../contributions/12_diffusion_occupancy/robot/launch.py) | Base stack only; research mission open |
-| C13 | Orion | [launch.py](../contributions/13_latent_world_model/robot/launch.py) | Base stack only; research mission open |
-| C14 | Socrates | [launch.py](../contributions/14_causal_risk_attribution/robot/launch.py) | Base stack only; research mission open |
+| C11 | Iris | [launch.py](../contributions/11_vlm_navigation_agent/robot/launch.py) | Live RGB + native VLM transport/validation fixtures |
+| C12 | Nimbus | [launch.py](../contributions/12_diffusion_occupancy/robot/launch.py) | Live LiDAR polar-bin untrained diffusion diagnostic |
+| C13 | Orion | [launch.py](../contributions/13_latent_world_model/robot/launch.py) | Live LiDAR posterior + untrained RSSM rollouts |
+| C14 | Socrates | [launch.py](../contributions/14_causal_risk_attribution/robot/launch.py) | Live scan-change proxy + hypothetical SCM queries |
 | C15 | Pulse | [launch.py](../contributions/15_neuromorphic_sensing/robot/launch.py) | Live RGB to frame-derived DVS/SNN diagnostic |
 | C16 | Federator | [launch.py](../contributions/16_federated_nav_learning/robot/launch.py) | Base stack only; research mission open |
 | C17 | Cartographer | [launch.py](../contributions/17_topological_semantic_maps/robot/launch.py) | Live SLAM geometric graph connectivity diagnostic |
 | C18 | Shield | [launch.py](../contributions/18_formal_safety_shields/robot/launch.py) | Live LiDAR point-velocity CBF shadow diagnostic |
-| C19 | Hermes | [launch.py](../contributions/19_llm_mission_planner/robot/launch.py) | Base stack only; research mission open |
+| C19 | Hermes | [launch.py](../contributions/19_llm_mission_planner/robot/launch.py) | Live SLAM geometric zones + offline mission parser |
 | C20 | Clarity | [launch.py](../contributions/20_multimodal_failure_explainer/robot/launch.py) | Base stack only; research mission open |
 | C21 | Pioneer | [launch.py](../contributions/21_ppo_navigation_agent/robot/launch.py) | Base stack only; research mission open |
 | C22 | Mentor | [launch.py](../contributions/22_curriculum_rl/robot/launch.py) | Base stack only; research mission open |
@@ -66,7 +66,7 @@ are retained in a printed unique temporary directory.
 C01 selects native ERGO; C03/C04/C07 submit contribution-native paths to
 FollowPath in mission mode. C02/C05/C06/C08/C09/C10 run existing scoped
 diagnostic or evaluation probes, not a proof of closed-loop research efficacy.
-C11–C14, C16, C19–C26 reject mission mode instead of labeling baseline Nav2 as their algorithm.
+C16, C20–C26 reject mission mode instead of labeling baseline Nav2 as their algorithm.
 The base stack uses baseline Nav2 for C02–C26. Missing algorithm integrations,
 sensor-specific validity and physical hardware remain open. No new runtime results
 are asserted by adding these launchers. See [existing evidence and scope](../scripts/dedicated_robot/README.md).
@@ -168,3 +168,13 @@ launch, not a separate installed ROS package for each robot.
 | C26 | Harmonia | [STACK.md](../contributions/26_swarm_consensus/robot/STACK.md) |
 
 New launch and bundle identity tests are provided; runtime results are pending.
+
+## Contribution-owned diagnostics C11–C14 and C19
+
+- [C11 Iris](../contributions/11_vlm_navigation_agent/robot/research.py): Live RGB + native VLM transport/validation fixtures.
+- [C12 Nimbus](../contributions/12_diffusion_occupancy/robot/research.py): Live LiDAR polar-bin untrained diffusion diagnostic.
+- [C13 Orion](../contributions/13_latent_world_model/robot/research.py): Live LiDAR posterior + untrained RSSM rollouts.
+- [C14 Socrates](../contributions/14_causal_risk_attribution/robot/research.py): Live scan-change proxy + hypothetical SCM queries.
+- [C19 Hermes](../contributions/19_llm_mission_planner/robot/research.py): Live SLAM geometric zones + offline mission parser.
+
+These are read-only simulation diagnostics, not successful research-efficacy gates. C11 uses real simulated RGB and declared response fixtures, not a VLM. C12 uses a historical untrained score stub known to ignore conditioning; no dynamic prediction claim. C13 uses random weights and hypothetical actions. C14 uses a declared scalar proxy and modeled, not actual, interventions. C19 uses declared geometric zone names and keyword fallback, not LLM inference or execution. Each retains observation arrays, timestamps and JSON. Runtime validation is pending.

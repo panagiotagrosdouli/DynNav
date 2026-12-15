@@ -43,7 +43,7 @@
   },
   "mission": {
     "name": "Convert instructions to reviewed missions",
-    "mode": "not_integrated",
+    "mode": "scoped_diagnostic",
     "claim_gate": "Identified LLM and validated structured outputs; no direct LLM actuation.",
     "physical_robot_trials": 0
   }

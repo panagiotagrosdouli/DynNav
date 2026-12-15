@@ -9,7 +9,7 @@ generator and launch implementation, not a copied TurtleBot3 platform.
 
 Original sensors: imu, rgb, depth. A LiDAR is added only in the navigation simulation variant.
 The base Nav2 planner is baseline.
-Research mission wiring: **not_integrated** (not a new result).
+Research mission wiring: **scoped_diagnostic** (not a new result).
 Research claim gate: Real identified VLM inference; reject unsafe or ungrounded goals.
 
 ## Run in ROS 2 Jazzy / Gazebo Harmonic
@@ -33,7 +33,13 @@ the earlier common geometry. Generated files are not versioned; explicit
 The second command regenerates a uniquely located bundle and runs the
 isolated stack with staged startup. It does not send an autonomous goal.
 
-A dedicated research mission is not yet wired; normal launch is base-stack commissioning only.
+The local [research.py](research.py) runs a read-only scoped diagnostic on the original commissioning world:
+
+```bash
+python3 contributions/11_vlm_navigation_agent/robot/launch.py --headless --mission
+```
+
+Live RGB + native VLM transport/validation fixtures. See the diagnostic scope in [the standalone guide](../../../docs/STANDALONE_ROBOT_PLATFORMS.md#contribution-owned-diagnostics-c11c14-and-c19). No new runtime or efficacy result is claimed.
 
 See [recorded evidence and limitations](README.md). These are simulation
 models, not manufactured or certified physical robots. New configuration

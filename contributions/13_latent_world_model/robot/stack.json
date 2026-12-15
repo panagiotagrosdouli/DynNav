@@ -43,7 +43,7 @@
   },
   "mission": {
     "name": "Predict action-conditioned motion",
-    "mode": "not_integrated",
+    "mode": "scoped_diagnostic",
     "claim_gate": "Compare learned dynamics with kinematic rollouts.",
     "physical_robot_trials": 0
   }

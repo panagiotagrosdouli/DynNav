@@ -9,7 +9,7 @@ generator and launch implementation, not a copied TurtleBot3 platform.
 
 Original sensors: imu, lidar, rgb.
 The base Nav2 planner is baseline.
-Research mission wiring: **not_integrated** (not a new result).
+Research mission wiring: **scoped_diagnostic** (not a new result).
 Research claim gate: Require paired interventions for causal claims.
 
 ## Run in ROS 2 Jazzy / Gazebo Harmonic
@@ -33,7 +33,13 @@ the earlier common geometry. Generated files are not versioned; explicit
 The second command regenerates a uniquely located bundle and runs the
 isolated stack with staged startup. It does not send an autonomous goal.
 
-A dedicated research mission is not yet wired; normal launch is base-stack commissioning only.
+The local [research.py](research.py) runs a read-only scoped diagnostic on the original commissioning world:
+
+```bash
+python3 contributions/14_causal_risk_attribution/robot/launch.py --headless --mission
+```
+
+Live scan-change proxy + hypothetical SCM queries. See the diagnostic scope in [the standalone guide](../../../docs/STANDALONE_ROBOT_PLATFORMS.md#contribution-owned-diagnostics-c11c14-and-c19). No new runtime or efficacy result is claimed.
 
 See [recorded evidence and limitations](README.md). These are simulation
 models, not manufactured or certified physical robots. New configuration

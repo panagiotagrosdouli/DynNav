@@ -44,7 +44,7 @@
   },
   "mission": {
     "name": "Ground a visual navigation goal",
-    "mode": "not_integrated",
+    "mode": "scoped_diagnostic",
     "claim_gate": "Real identified VLM inference; reject unsafe or ungrounded goals.",
     "physical_robot_trials": 0
   }

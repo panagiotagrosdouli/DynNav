@@ -13,7 +13,7 @@ import uuid
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 BRINGUP = ROOT / "ros2_ws/src/dynnav_bringup/scripts"
-MISSION_IDS = frozenset([*(f"C{i:02d}" for i in range(1, 11)), "C15", "C17", "C18"])
+MISSION_IDS = frozenset([*(f"C{i:02d}" for i in range(1, 11)), "C11", "C12", "C13", "C14", "C15", "C17", "C18", "C19"])
 
 
 def mission_command(robot_id, out, clearance):
@@ -35,6 +35,11 @@ def mission_command(robot_id, out, clearance):
                "C08": ("c08_c10_scan_policies.py", "policy"),
                "C09": ("c09_live_pair.py", "c09"),
                "C10": ("c08_c10_scan_policies.py", "policy")}
+    if robot_id in {"C11", "C12", "C13", "C14", "C19"}:
+        from build import registry
+        script = ROOT / registry(robot_id)[0]["directory"] / "robot/research.py"
+        return [py, str(script), "--out", str(out / robot_id.lower()),
+                "--clearance", str(clearance)]
     if robot_id in {"C15", "C17", "C18"}:
         return [py, str(HERE / "c15_c17_c18_live.py"), "--id", robot_id,
                 "--out", str(out / robot_id.lower()), "--clearance", str(clearance)]
@@ -76,7 +81,7 @@ def main(robot_id):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--prepare-only", action="store_true", help="generate bundle without starting ROS")
     mode.add_argument("--check-only", action="store_true", help="check startup, then stop without motion")
-    mode.add_argument("--mission", action="store_true", help="run existing scoped probe/mission and exit; C01-C10, C15, C17, C18 only")
+    mode.add_argument("--mission", action="store_true", help="run existing scoped probe/mission and exit; C01-C15, C17-C19 only")
     args = parser.parse_args()
     if args.mission and args.scenario:
         parser.error("existing mission gates are frozen to the commissioning world; use readiness or manual simulation for research scenes")
