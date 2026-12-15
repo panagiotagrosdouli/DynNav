@@ -626,3 +626,11 @@ Validate clocks and extrinsics, obtain independent sequences and covariance outp
 [C02 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c02)
 
 [Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)
+
+## Same-session real sensor fusion candidate
+
+The original Maidana [RSSI localization experiment 1](https://doi.org/10.5281/zenodo.1219249), already acquired and decoded in [run 49660680230](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49660680230), contains six physical sessions with wheel odometry, GPS, IMU and radio messages. The new [fusion workflow](../../.github/workflows/real-odom-gps-fusion.yml) uses strictly prior recorded wheel poses and actual GPS fixes, a fixed chronological 40% geometric alignment prefix, fixed illustrative covariance, and scores each subsequent GPS fix before assimilating it. It compares odometry-only and GPS persistence on the same observations, and verifies fused output receipt over native ROS2 DDS. It does not claim independent ground truth, absolute localization, calibrated time/extrinsics, IMU fusion or physical DynNav deployment. Execution completed successfully in the original pinned run; see verified results below.
+
+### Verified original fusion results
+
+[Actual native run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49663679216/artifacts/16938288182) processed six original sessions, 759 paired fixes and 459 causal next-fix predictions, all 459 received via ROS 2 DDS. Pooled next-GPS-fix RMSE: 0.34219 m (fusion), 0.64653 m (odometry only), 0.45263 m (GPS persistence). Fusion improves over odometry-only in six sessions and over persistence in five; C_w is worse than persistence. [Retained result and source hashes](../../evidence/native_odom_gps_fusion_verified_2026-12-16.json). No independent absolute ground-truth, IMU fusion, calibrated clock/extrinsics or physical DynNav deployment claim.

@@ -1,0 +1,97 @@
+{
+  "passed": true,
+  "run_id": 49663679216,
+  "artifact_id": 16938288182,
+  "source_revision": "9ecfc7f84f5534208eeb74276ff03ed6d91f42e2",
+  "report_sha256": "30bfc237ff5c7c44dc0634381958ab7ddf73d1cc9468d3e546d4f5693e971ffb",
+  "source": "https://zenodo.org/records/1219249/files/experiment_1.zip?download=1",
+  "published_md5": "bb6f569e5ebe5f303d167ee888636631",
+  "source_sha256": "c18798d068cab4f67e17b4659964da08cf3881c1e66835d083ebc45e6a88a202",
+  "license": "CC-BY-4.0",
+  "paired_fixes": 759,
+  "prediction_fixes": 459,
+  "dds_received": 459,
+  "sessions": [
+    {
+      "source_member": "experiment_1/A_w/A_w.bag",
+      "paired_fixes": 127,
+      "prediction_fixes": 77,
+      "dds_received": 77,
+      "bag_sha256": "be5f576a07ac4ae6dd2619aaea3d80e51164c3839ffee9b4f09423825f68fab0",
+      "rmse_m": {
+        "fused_prior": 0.24920449166895736,
+        "odom_only": 0.3325897262712252,
+        "gps_persistence": 0.40837997101702517
+      }
+    },
+    {
+      "source_member": "experiment_1/A_wo/A_wo.bag",
+      "paired_fixes": 131,
+      "prediction_fixes": 79,
+      "dds_received": 79,
+      "bag_sha256": "e806ea160ec4be835dedfe2ba4645d89ea02d16b4b2e953334fd6f8cad4c73fb",
+      "rmse_m": {
+        "fused_prior": 0.3580241775897383,
+        "odom_only": 0.6837589908408226,
+        "gps_persistence": 0.4910860723780205
+      }
+    },
+    {
+      "source_member": "experiment_1/B_w/B_w.bag",
+      "paired_fixes": 127,
+      "prediction_fixes": 77,
+      "dds_received": 77,
+      "bag_sha256": "d2c2eae8e9cecfeedff6711e8a306dfc4e0a47b82ae3903598b1e7aea81d457b",
+      "rmse_m": {
+        "fused_prior": 0.34633492486028283,
+        "odom_only": 0.4816154562760141,
+        "gps_persistence": 0.4066974492921495
+      }
+    },
+    {
+      "source_member": "experiment_1/B_wo/B_wo.bag",
+      "paired_fixes": 124,
+      "prediction_fixes": 75,
+      "dds_received": 75,
+      "bag_sha256": "6f89f53ebe1a7807face149e848cbbfe22f5c62a04b607a5b9859691f6b931ae",
+      "rmse_m": {
+        "fused_prior": 0.31278600057700395,
+        "odom_only": 0.8171712423084576,
+        "gps_persistence": 0.5098777957304974
+      }
+    },
+    {
+      "source_member": "experiment_1/C_w/C_w.bag",
+      "paired_fixes": 124,
+      "prediction_fixes": 75,
+      "dds_received": 75,
+      "bag_sha256": "d80c850212a61d86cead3f90dcb95994d4efe8be1539ae25a1210983d57bbded",
+      "rmse_m": {
+        "fused_prior": 0.4218916273484606,
+        "odom_only": 0.7088512277402947,
+        "gps_persistence": 0.4134911723747452
+      }
+    },
+    {
+      "source_member": "experiment_1/C_wo/C_wo.bag",
+      "paired_fixes": 126,
+      "prediction_fixes": 76,
+      "dds_received": 76,
+      "bag_sha256": "ca90d042c1cdaaf5e0772502e6a214ee525a511f9f0e1a0cdf87de2d0b1b4370",
+      "rmse_m": {
+        "fused_prior": 0.3425102820805503,
+        "odom_only": 0.7325563749847175,
+        "gps_persistence": 0.47417648003455737
+      }
+    }
+  ],
+  "pooled_next_fix_rmse_m": {
+    "fused_prior": 0.34219308849792884,
+    "odom_only": 0.6465340705848055,
+    "gps_persistence": 0.4526346842872827
+  },
+  "physical_dynnav_trials": 0,
+  "absolute_accuracy_validated": false,
+  "clock_calibration_validated": false,
+  "scope": "Same-session causal prediction relative to subsequent recorded GPS observation, not independent absolute ground truth or physical DynNav trial. One session C_w is worse than GPS persistence. Independent ZIP CRC and all per-session and pooled RMSE recalculated from downloaded report."
+}
