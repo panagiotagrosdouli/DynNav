@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "C03",
+  "robot": "Aegis",
+  "model": "c03",
+  "dataset": "LILocBench/Dingo LiDAR + occupancy",
+  "official_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+  "source_terms": "Publisher license/access review required before raw acquisition or redistribution.",
+  "evidence_class": "recorded_scan_proxy_labels",
+  "retained_report": {
+    "path": "evidence/c03_two_site_lidar_risk_2026-12-10.json",
+    "git_blob": "588eaa898c0622e0c73eadf7c87d22466a5c316d",
+    "scope": "Historical report, not necessarily exact run archive."
+  },
+  "observed_run": {
+    "id": 49477501636,
+    "url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49477501636",
+    "workflow": ".github/workflows/c03-cross-session-route-risk.yml",
+    "head_sha": "f61ba407acac9f2b67c1d42a2f198620941071b1",
+    "status": "completed",
+    "conclusion": "success",
+    "scope": "paired route scores against later scan observations",
+    "archive_reviewed_in_prior_ledger": true,
+    "archive_id": 16849503578,
+    "archive_sha256": "db8a3ec0be33065fdd70735dd60aa37181c912d05028a7bcf1a5f04bbc00d6ff"
+  },
+  "replay_workflow": ".github/workflows/c03-recorded-lidar-risk.yml",
+  "prospective_holdout": "dynamic sequence",
+  "primary_metrics": [
+    "path length",
+    "risk tail",
+    "latency"
+  ],
+  "remaining_gate": "Independent dynamic obstacle/hazard labels, safety ground truth absent.",
+  "full_real_world_validation": false,
+  "physical_dynnav_trials": 0,
+  "raw_data_committed": false
+}

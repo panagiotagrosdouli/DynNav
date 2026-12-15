@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "C11",
+  "robot": "Iris",
+  "simulation_design": {
+    "scope": "SDF/registry design values, not measured hardware",
+    "chassis_length_m": 0.44,
+    "chassis_width_m": 0.34,
+    "wheel_radius_m": 0.09,
+    "chassis_mass_kg": 3.6,
+    "original_sensors": [
+      "imu",
+      "rgb",
+      "depth"
+    ],
+    "model_git_blob": "fe8606f792fd4cbfed8515b035cad06c2e48df12"
+  },
+  "physical_calibration": {
+    "status": "missing_measured_hardware_evidence",
+    "measurements": null,
+    "physical_robot_trials": 0,
+    "required": [
+      "measured geometry/wheel track",
+      "encoder scale and odometry residuals",
+      "IMU bias/noise",
+      "sensor extrinsics and clock alignment",
+      "measured velocity/acceleration/braking bounds",
+      "rgb calibration and uncertainty",
+      "depth calibration and uncertainty",
+      "RGB-depth registration and metric goal truth"
+    ]
+  },
+  "recorded_platform_calibration": "source-specific review required; no automatic transfer to DynNav robot"
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "C24",
+  "robot": "Radiance",
+  "simulation_design": {
+    "scope": "SDF/registry design values, not measured hardware",
+    "chassis_length_m": 0.5,
+    "chassis_width_m": 0.32,
+    "wheel_radius_m": 0.095,
+    "chassis_mass_kg": 3.4,
+    "original_sensors": [
+      "imu",
+      "rgb",
+      "depth"
+    ],
+    "model_git_blob": "96ab64ebc23cee97a1fb7a4ea42377c8603b861a"
+  },
+  "physical_calibration": {
+    "status": "missing_measured_hardware_evidence",
+    "measurements": null,
+    "physical_robot_trials": 0,
+    "required": [
+      "measured geometry/wheel track",
+      "encoder scale and odometry residuals",
+      "IMU bias/noise",
+      "sensor extrinsics and clock alignment",
+      "measured velocity/acceleration/braking bounds",
+      "rgb calibration and uncertainty",
+      "depth calibration and uncertainty",
+      "calibrated RGB-D and held-out render uncertainty"
+    ]
+  },
+  "recorded_platform_calibration": "source-specific review required; no automatic transfer to DynNav robot"
+}

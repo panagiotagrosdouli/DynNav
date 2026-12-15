@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "C04",
+  "robot": "Odysseus",
+  "simulation_design": {
+    "scope": "SDF/registry design values, not measured hardware",
+    "chassis_length_m": 0.5,
+    "chassis_width_m": 0.3,
+    "wheel_radius_m": 0.085,
+    "chassis_mass_kg": 3.6,
+    "original_sensors": [
+      "imu",
+      "lidar"
+    ],
+    "model_git_blob": "4b14b8aa552562fb9e8cd7c0d70d890c0c99346c"
+  },
+  "physical_calibration": {
+    "status": "missing_measured_hardware_evidence",
+    "measurements": null,
+    "physical_robot_trials": 0,
+    "required": [
+      "measured geometry/wheel track",
+      "encoder scale and odometry residuals",
+      "IMU bias/noise",
+      "sensor extrinsics and clock alignment",
+      "measured velocity/acceleration/braking bounds",
+      "lidar calibration and uncertainty",
+      "controlled closure and physical return outcomes"
+    ]
+  },
+  "recorded_platform_calibration": "source-specific review required; no automatic transfer to DynNav robot"
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "C23",
+  "robot": "Splat",
+  "simulation_design": {
+    "scope": "SDF/registry design values, not measured hardware",
+    "chassis_length_m": 0.48,
+    "chassis_width_m": 0.32,
+    "wheel_radius_m": 0.09,
+    "chassis_mass_kg": 3.2,
+    "original_sensors": [
+      "imu",
+      "rgb",
+      "depth"
+    ],
+    "model_git_blob": "4c7bab45eef11c5f7894116294e29b1dd0fef1b9"
+  },
+  "physical_calibration": {
+    "status": "missing_measured_hardware_evidence",
+    "measurements": null,
+    "physical_robot_trials": 0,
+    "required": [
+      "measured geometry/wheel track",
+      "encoder scale and odometry residuals",
+      "IMU bias/noise",
+      "sensor extrinsics and clock alignment",
+      "measured velocity/acceleration/braking bounds",
+      "rgb calibration and uncertainty",
+      "depth calibration and uncertainty",
+      "calibrated RGB-D and held-out camera views"
+    ]
+  },
+  "recorded_platform_calibration": "source-specific review required; no automatic transfer to DynNav robot"
+}

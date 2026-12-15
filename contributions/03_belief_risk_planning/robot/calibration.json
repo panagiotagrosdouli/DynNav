@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "C03",
+  "robot": "Aegis",
+  "simulation_design": {
+    "scope": "SDF/registry design values, not measured hardware",
+    "chassis_length_m": 0.48,
+    "chassis_width_m": 0.3,
+    "wheel_radius_m": 0.095,
+    "chassis_mass_kg": 3.4,
+    "original_sensors": [
+      "imu",
+      "lidar"
+    ],
+    "model_git_blob": "4b15f543248409a458ccdfdcdc292c36362b7cd9"
+  },
+  "physical_calibration": {
+    "status": "missing_measured_hardware_evidence",
+    "measurements": null,
+    "physical_robot_trials": 0,
+    "required": [
+      "measured geometry/wheel track",
+      "encoder scale and odometry residuals",
+      "IMU bias/noise",
+      "sensor extrinsics and clock alignment",
+      "measured velocity/acceleration/braking bounds",
+      "lidar calibration and uncertainty",
+      "independently labelled dynamic obstacles"
+    ]
+  },
+  "recorded_platform_calibration": "source-specific review required; no automatic transfer to DynNav robot"
+}

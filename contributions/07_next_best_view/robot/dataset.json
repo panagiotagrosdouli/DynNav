@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "C07",
+  "robot": "Scout",
+  "model": "c07",
+  "dataset": "LILocBench + IntelX LiDAR novelty",
+  "official_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+  "source_terms": "Publisher license/access review required before raw acquisition or redistribution.",
+  "evidence_class": "recorded_scan_novelty",
+  "retained_report": {
+    "path": "evidence/c07_two_site_recorded_novelty_2026-12-10.json",
+    "git_blob": "2810f7fefb52f71bd54d889cc28508981ed40324",
+    "scope": "Historical report, not necessarily exact run archive."
+  },
+  "observed_run": {
+    "id": 49477154940,
+    "url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49477154940",
+    "workflow": ".github/workflows/c07-recorded-scan-novelty.yml",
+    "head_sha": "40c4e988401ec4b7a24b8358c8c125fdd62d2526",
+    "status": "completed",
+    "conclusion": "success",
+    "scope": "recorded LiDAR novelty",
+    "archive_reviewed_in_prior_ledger": false
+  },
+  "replay_workflow": ".github/workflows/c07-recorded-scan-novelty.yml",
+  "prospective_holdout": "trajectory/site",
+  "primary_metrics": [
+    "coverage",
+    "information gain",
+    "returnability"
+  ],
+  "remaining_gate": "Executed NBV on live unknown map with return not established.",
+  "full_real_world_validation": false,
+  "physical_dynnav_trials": 0,
+  "raw_data_committed": false
+}

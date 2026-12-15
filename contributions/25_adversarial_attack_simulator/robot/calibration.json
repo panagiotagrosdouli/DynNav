@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "C25",
+  "robot": "Resilient",
+  "simulation_design": {
+    "scope": "SDF/registry design values, not measured hardware",
+    "chassis_length_m": 0.52,
+    "chassis_width_m": 0.32,
+    "wheel_radius_m": 0.085,
+    "chassis_mass_kg": 3.6,
+    "original_sensors": [
+      "imu",
+      "lidar"
+    ],
+    "model_git_blob": "6a6e5a8b18630566d44c1ee6a423cecd9b4b1fd8"
+  },
+  "physical_calibration": {
+    "status": "missing_measured_hardware_evidence",
+    "measurements": null,
+    "physical_robot_trials": 0,
+    "required": [
+      "measured geometry/wheel track",
+      "encoder scale and odometry residuals",
+      "IMU bias/noise",
+      "sensor extrinsics and clock alignment",
+      "measured velocity/acceleration/braking bounds",
+      "lidar calibration and uncertainty",
+      "clean capture labels, no physical fault injection"
+    ]
+  },
+  "recorded_platform_calibration": "source-specific review required; no automatic transfer to DynNav robot"
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "C08",
+  "robot": "Guardian",
+  "model": "c08",
+  "dataset": "NAVBOT25 + Dingo odometry",
+  "official_source": "https://zenodo.org/records/18210878",
+  "source_terms": "Publisher license/access review required before raw acquisition or redistribution.",
+  "evidence_class": "recorded_labeled_flows_partial",
+  "retained_report": {
+    "path": "evidence/c08_c25_real_navbot25_2026-12-14.json",
+    "git_blob": "6defa7c2931ce3383602b112b016b543d419be7f",
+    "scope": "Historical report, not necessarily exact run archive."
+  },
+  "observed_run": {
+    "id": 49477155132,
+    "url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49477155132",
+    "workflow": ".github/workflows/c25-real-navbot.yml",
+    "head_sha": "40c4e988401ec4b7a24b8358c8c125fdd62d2526",
+    "status": "completed",
+    "conclusion": "success",
+    "scope": "offline defensive labeled flow evaluation",
+    "archive_reviewed_in_prior_ledger": false
+  },
+  "replay_workflow": ".github/workflows/c25-real-navbot.yml",
+  "prospective_holdout": "capture/session",
+  "primary_metrics": [
+    "precision",
+    "recall",
+    "false alarms",
+    "detection latency"
+  ],
+  "remaining_gate": "Capture/session-disjoint labels and live defensive recovery missing.",
+  "full_real_world_validation": false,
+  "physical_dynnav_trials": 0,
+  "raw_data_committed": false
+}

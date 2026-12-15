@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "C13",
+  "robot": "Orion",
+  "model": "c13",
+  "dataset": "Dingo dynamics + MR.CLAM",
+  "official_source": "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/",
+  "source_terms": "Publisher license/access review required before raw acquisition or redistribution.",
+  "evidence_class": "recorded_dynamics",
+  "retained_report": {
+    "path": "evidence/c13_mrclam_cross_robot_rollout_2026-12-10.json",
+    "git_blob": "fc5d5788fab38d1acde6757c79b088ff15402104",
+    "scope": "Historical report, not necessarily exact run archive."
+  },
+  "observed_run": {
+    "id": 49477154812,
+    "url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49477154812",
+    "workflow": ".github/workflows/c13-real-dingo-dynamics.yml",
+    "head_sha": "40c4e988401ec4b7a24b8358c8c125fdd62d2526",
+    "status": "completed",
+    "conclusion": "success",
+    "scope": "recorded action-conditioned dynamics training",
+    "archive_reviewed_in_prior_ledger": false
+  },
+  "replay_workflow": ".github/workflows/c13-real-dingo-dynamics.yml",
+  "prospective_holdout": "chronological block with history gap and external robot",
+  "primary_metrics": [
+    "rollout error",
+    "horizon error",
+    "OOD failure"
+  ],
+  "remaining_gate": "Independent longer-horizon stochastic world-model validation missing.",
+  "full_real_world_validation": false,
+  "physical_dynnav_trials": 0,
+  "raw_data_committed": false
+}

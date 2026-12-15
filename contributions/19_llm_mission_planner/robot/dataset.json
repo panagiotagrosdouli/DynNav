@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "C19",
+  "robot": "Hermes",
+  "model": "c19",
+  "dataset": "R2R human route instructions",
+  "official_source": "https://bringmeaspoon.org/",
+  "source_terms": "Publisher license/access review required before raw acquisition or redistribution.",
+  "evidence_class": "recorded_human_instructions",
+  "retained_report": {
+    "path": "evidence/dataset_program_c19_c26_c27_2026-12-14.json",
+    "git_blob": "5dc9b44b59ad88d9dbe278138c48b4a803dae6af",
+    "scope": "Historical report, not necessarily exact run archive."
+  },
+  "observed_run": {
+    "id": 49477154893,
+    "url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49477154893",
+    "workflow": ".github/workflows/dataset-program.yml",
+    "head_sha": "40c4e988401ec4b7a24b8358c8c125fdd62d2526",
+    "status": "completed",
+    "conclusion": "success",
+    "scope": "Qwen/R2R generation, text only",
+    "archive_reviewed_in_prior_ledger": false
+  },
+  "replay_workflow": ".github/workflows/dataset-program.yml",
+  "prospective_holdout": "building/instruction episode",
+  "primary_metrics": [
+    "task completion",
+    "forbidden goals",
+    "invalid plan rate"
+  ],
+  "remaining_gate": "Text-only known catalog; no image/metric waypoint grounding or deployed LLM.",
+  "full_real_world_validation": false,
+  "physical_dynnav_trials": 0,
+  "raw_data_committed": false
+}

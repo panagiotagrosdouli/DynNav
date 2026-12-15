@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "C10",
+  "robot": "Agora",
+  "model": "c10",
+  "dataset": "EWAP + NavWareSet",
+  "official_source": "https://anr-navware.github.io/navwareset/",
+  "source_terms": "Publisher license/access review required before raw acquisition or redistribution.",
+  "evidence_class": "recorded_human_motion_no_ethical_labels",
+  "retained_report": {
+    "path": "evidence/c10_ewap_pedestrian_context_2026-12-10.json",
+    "git_blob": "a83b38bc2ae8ba61c40aac3b31ee72fa6c50802a",
+    "scope": "Historical report, not necessarily exact run archive."
+  },
+  "observed_run": {
+    "id": 49477155260,
+    "url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49477155260",
+    "workflow": ".github/workflows/c10-recorded-ewap.yml",
+    "head_sha": "40c4e988401ec4b7a24b8358c8c125fdd62d2526",
+    "status": "completed",
+    "conclusion": "success",
+    "scope": "recorded pedestrian context",
+    "archive_reviewed_in_prior_ledger": false
+  },
+  "replay_workflow": ".github/workflows/c10-recorded-ewap.yml",
+  "prospective_holdout": "person/site/session",
+  "primary_metrics": [
+    "minimum separation",
+    "compliance",
+    "false yield"
+  ],
+  "remaining_gate": "Independent consented human-interaction policy and ethical annotations needed.",
+  "full_real_world_validation": false,
+  "physical_dynnav_trials": 0,
+  "raw_data_committed": false
+}
