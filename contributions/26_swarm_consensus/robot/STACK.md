@@ -9,7 +9,7 @@ generator and launch implementation, not a copied TurtleBot3 platform.
 
 Original sensors: imu, lidar.
 The base Nav2 planner is baseline.
-Research mission wiring: **not_integrated** (not a new result).
+Research mission wiring: **scoped_diagnostic** (not a new result).
 Research claim gate: Actual transport messages and convergence across independent agents.
 
 ## Run in ROS 2 Jazzy / Gazebo Harmonic
@@ -33,7 +33,7 @@ the earlier common geometry. Generated files are not versioned; explicit
 The second command regenerates a uniquely located bundle and runs the
 isolated stack with staged startup. It does not send an autonomous goal.
 
-A dedicated research mission is not yet wired; normal launch is base-stack commissioning only.
+Run `python3 contributions/26_swarm_consensus/robot/launch.py --headless --mission --out /tmp/harmonia-mission`. Mission mode uses a separate `--swarm-consensus` bundle: one original model and three passive peer instances with distinct pose topics, no command bridge. Four independent processes exchange round-tagged estimates via DDS over a declared four-node ring; each update averages its own and two neighbor states. Each agent writes its own initial and final measured simulated pose, received messages and estimate trace. The supervisor checks identity, observation skew, stationary bound, recurrence, mean preservation and final centroid error. This is a fixed-topology average consensus diagnostic, not native centralized BFT proposal selection, authenticated or lossy networking, physical communication, multirobot SLAM or navigation. Normal launch retains the original single model and baseline bridge. Runtime validation pending.
 
 See [recorded evidence and limitations](README.md). These are simulation
 models, not manufactured or certified physical robots. New configuration

@@ -13,7 +13,7 @@ import uuid
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 BRINGUP = ROOT / "ros2_ws/src/dynnav_bringup/scripts"
-MISSION_IDS = frozenset([*(f"C{i:02d}" for i in range(1, 11)), "C11", "C12", "C13", "C14", "C15", "C16", "C17", "C18", "C19", "C20", "C21", "C22", "C23", "C24", "C25"])
+MISSION_IDS = frozenset([*(f"C{i:02d}" for i in range(1, 11)), "C11", "C12", "C13", "C14", "C15", "C16", "C17", "C18", "C19", "C20", "C21", "C22", "C23", "C24", "C25", "C26"])
 
 
 def mission_command(robot_id, out, clearance, fixed_target=False):
@@ -37,7 +37,7 @@ def mission_command(robot_id, out, clearance, fixed_target=False):
                "C08": ("c08_c10_scan_policies.py", "policy"),
                "C09": ("c09_live_pair.py", "c09"),
                "C10": ("c08_c10_scan_policies.py", "policy")}
-    if robot_id in {"C21", "C22"}:
+    if robot_id in {"C21", "C22", "C26"}:
         from build import registry
         script = ROOT / registry(robot_id)[0]["directory"] / "robot/research.py"
         return [py, str(script), "--out", str(out / robot_id.lower()), "--clearance", str(clearance),
@@ -88,7 +88,7 @@ def main(robot_id):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--prepare-only", action="store_true", help="generate bundle without starting ROS")
     mode.add_argument("--check-only", action="store_true", help="check startup, then stop without motion")
-    mode.add_argument("--mission", action="store_true", help="run existing scoped probe/mission and exit; C01-C25 only")
+    mode.add_argument("--mission", action="store_true", help="run existing scoped probe/mission and exit; C01-C26")
     parser.add_argument("--fixed-target", action="store_true", help="C22 mission fixed-target baseline")
     args = parser.parse_args()
     if args.fixed_target and (robot_id != "C22" or not args.mission):
@@ -145,7 +145,8 @@ def main(robot_id):
                      "--out", str(out / "bundle"),
                      "--nav2-params", str(package_file("nav2_bringup", "params/nav2_params.yaml")),
                      "--slam-params", str(package_file("slam_toolbox", "config/mapper_params_online_sync.yaml"))] + (["--scenario"] if args.scenario else [])
-                    + (["--ppo-control"] if robot_id in {"C21", "C22"} and args.mission else []),
+                    + (["--ppo-control"] if robot_id in {"C21", "C22"} and args.mission else [])
+                    + (["--swarm-consensus"] if robot_id == "C26" and args.mission else []),
                     out / "build.log", 60)
             if args.prepare_only:
                 return 0

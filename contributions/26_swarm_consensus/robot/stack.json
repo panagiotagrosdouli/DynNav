@@ -43,7 +43,7 @@
   },
   "mission": {
     "name": "Estimate shared state by consensus",
-    "mode": "not_integrated",
+    "mode": "scoped_diagnostic",
     "claim_gate": "Actual transport messages and convergence across independent agents.",
     "physical_robot_trials": 0
   }
