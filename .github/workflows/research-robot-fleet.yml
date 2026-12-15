@@ -52,8 +52,16 @@ jobs:
         run: python3 -m unittest discover -s scripts/research_fleet -p 'test_*.py'
       - name: Install real ROS 2 and Gazebo Harmonic
         run: |
-          apt-get update
-          apt-get install -y --no-install-recommends ros-jazzy-ros-gz ros-jazzy-rclpy ros-jazzy-geometry-msgs ros-jazzy-nav-msgs ros-jazzy-sensor-msgs
+          # Refresh package indices on each bounded retry; never ignore install failure.
+          installed=0
+          for attempt in 1 2 3; do
+            if apt-get -o Acquire::Retries=2 update && apt-get -o Acquire::Retries=2 install -y --no-install-recommends ros-jazzy-ros-gz ros-jazzy-rclpy ros-jazzy-geometry-msgs ros-jazzy-nav-msgs ros-jazzy-sensor-msgs; then
+              installed=1
+              break
+            fi
+            if [ "$attempt" -lt 3 ]; then sleep "$((attempt * 10))"; fi
+          done
+          test "$installed" -eq 1
           source /opt/ros/jazzy/setup.bash
           gz sim --versions
           ros2 pkg prefix ros_gz_bridge

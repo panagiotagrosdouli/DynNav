@@ -24,6 +24,20 @@ class PioneerTest(unittest.TestCase):
         a=np.array([0,0,1.,0,1]); b=np.array([0,0,.9,0,1])
         self.assertGreater(c21.reward(a,b,[.1,0],2.,.3),0)
 
+    def test_feedback_gates_are_unchanged(self):
+        state={"scan":(1000000000,1.0,10.),"odom":(1000000000,[0,0,0,0],10.),
+               "truth":(1000000000,[0,0],10.)}
+        self.assertIsNone(c21.feedback_issue(state,11.,1,1,.3))
+        self.assertEqual(c21.feedback_issue(state,12.,1,1,.3),"stale feedback")
+        self.assertEqual(c21.feedback_issue(state,11.,0,1,.3),"exclusive command route")
+        self.assertEqual(c21.feedback_issue({},11.,1,1,.3),"missing feedback")
+        bad=dict(state,scan=(1000000000,.5,10.))
+        self.assertEqual(c21.feedback_issue(bad,11.,1,1,.3),"conservative clearance")
+        bad=dict(state,scan=(1000000000,None,10.))
+        self.assertEqual(c21.feedback_issue(bad,11.,1,1,.3),"invalid scan")
+        skew=dict(state,scan=(1350000001,1.,10.))
+        self.assertEqual(c21.feedback_issue(skew,11.,1,1,.3),"feedback timestamp skew")
+
     def test_exclusive_bridge(self):
         r=registry("C21")[0]
         _,_,normal,m=generate(r)
