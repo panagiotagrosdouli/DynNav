@@ -28,3 +28,10 @@ def test_bad_row_rejected(field, value):
     data["runs"][0][field] = value
     with pytest.raises(ValueError):
         validate_manifest(data)
+
+
+def test_missing_cost_rejected():
+    data = example()
+    del data["runs"][0]["cost"]
+    with pytest.raises(ValueError, match="missing cost"):
+        validate_manifest(data)

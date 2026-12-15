@@ -24,7 +24,9 @@ def validate_manifest(payload: Any) -> dict:
                 raise ValueError(f"run {index}: invalid {key}")
             if key in ("avg_risk", "max_risk") and value > 1:
                 raise ValueError(f"run {index}: {key} must be in [0, 1]")
-        cost = row.get("cost")
+        if "cost" not in row:
+            raise ValueError(f"run {index}: missing cost")
+        cost = row["cost"]
         if not row["success"] and (cost is None or cost == math.inf):
             continue  # accept historical Python JSON Infinity; export as null
         if type(cost) not in (int, float) or not math.isfinite(cost) or cost < 0:

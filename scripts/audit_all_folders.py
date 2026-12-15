@@ -57,7 +57,7 @@ def inventory(root: Path, paths: list[str]) -> dict:
             else:
                 continue
             folders[folder]["parsed_direct_files"] += 1
-        except (OSError, UnicodeError, SyntaxError, ValueError, ET.ParseError, yaml.YAMLError) as exc:
+        except (OSError, UnicodeError, SyntaxError, ValueError, TypeError, ET.ParseError, yaml.YAMLError) as exc:
             findings.append({"path": name, "kind": "parse error", "detail": str(exc)})
     for name, manifests in sorted(packages.items()):
         if len(manifests) > 1:
