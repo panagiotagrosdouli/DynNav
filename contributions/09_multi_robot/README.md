@@ -11,9 +11,11 @@
 <!-- dynnav-research-video:start -->
 ### Dedicated ROS 2 / Gazebo recording
 
-[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). Original capture verified; see artifact below. Existing commissioning clips below are not replaced or relabeled.
+![C09 original simulation excerpt](robot/research_video.gif)
 
-[Verified original MP4 and GIF artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16934996570) (12.625 s; exit 0, scoped execution only). All four manifest hashes checked. Embedded preview publication pending.
+[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16934996570) · [Video provenance](robot/research_video.json)
+
+Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
 

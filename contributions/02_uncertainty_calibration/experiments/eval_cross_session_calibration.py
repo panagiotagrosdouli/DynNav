@@ -22,6 +22,7 @@ from lilocbench_common_core import windows, upper_quantile
 from evaluate import acquire, read_poses
 from uncertainty_calibrator import GlobalScaleCalibrator, QuantileBinCalibrator, ece_abs_error
 from scripts.audit_recorded_dingo_header_tf import stamp_ns
+from radius_scores import radius_diagnostics, motion_strata
 
 
 def yaw(q):
@@ -83,6 +84,10 @@ def evaluate(train_session,test):
                 global_scale=float(global_scale.scale),bin_edges=bins.edges_.tolist(),
                 bin_scales=bins.scales_.tolist(),test_mae_m=float(test[:,4].mean()),methods={})
     predictions={}
+    threshold,strata=motion_strata(np.hypot(fit[:,1],fit[:,2]),np.hypot(test[:,1],test[:,2]))
+    result["diagnostic_protocol"]=dict(speed_boundary_m_s=threshold,
+        boundary_source="fit session median",score="upper quantile pinball loss in metres",
+        interval_scope="descriptive held-out residual magnitude; no exchangeability guarantee")
     for name,p in test_scales.items():
         result["methods"][name]=dict(test_magnitude_ece_m=ece_abs_error(test[:,4],p),
                                        test_magnitude_mean_m=float(p.mean()))
@@ -95,10 +100,19 @@ def evaluate(train_session,test):
         for name,r in radii.items():
             if not np.isfinite(r).all() or np.any(r<0):
                 raise ValueError("invalid radius")
-            covered=test[:,4]<=r
-            result["methods"][name][str(level)]=dict(covered=int(covered.sum()),coverage=float(covered.mean()),
-                mean_radius_m=float(r.mean()),nominal_gap=float(covered.mean()-level))
+            diagnostics=radius_diagnostics(test[:,4],r,level)
+            diagnostics["nominal_gap"]=diagnostics["coverage"]-level
+            diagnostics["by_motion_stratum"]={
+                key:radius_diagnostics(test[mask,4],r[mask],level) if mask.any() else {"n":0}
+                for key,mask in strata.items()}
+            result["methods"][name][str(level)]=diagnostics
             predictions[f"{name}_{level}"]=r
+    # A positive global multiplier cancels in normalized split-quantile
+    # calibration; do not treat these as independent interval improvements.
+    result["global_scale_radius_equivalence"]={
+        str(level):float(np.max(np.abs(predictions[f"raw_proxy_{level}"]-
+                                       predictions[f"global_scale_{level}"])))
+        for level in (.5,.9,.95)}
     return result,predictions
 
 

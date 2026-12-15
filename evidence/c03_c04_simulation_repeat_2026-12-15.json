@@ -1,0 +1,35 @@
+{
+  "scope": "Actual simulated repeats; not physical trials or a causal comparison of controller settings",
+  "run_id": 49655654133,
+  "source_revision": "83752ca58e18755d0f634da5a2b86f8629713655",
+  "C03": {
+    "artifact_id": 16933429879,
+    "previous_failed_artifact_id": 16933522956,
+    "final_error_m": 0.09616624917901934,
+    "odom_displacement_m": 0.820170357564202,
+    "action_status": 4,
+    "error_code": 0
+  },
+  "C04": {
+    "artifact_id": 16933479980,
+    "previous_failed_artifact_id": 16932713677,
+    "video_sha256": {
+      "mission.mp4": "2d922182a21ba90bfe1f1223d6ba33bfbb00b1a0f508e3eee3385135f4d0cb7e",
+      "preview.gif": "5d7a0581e3596936b44b575220846c3d3421923b3570ece7a2f92947a9adbe3d",
+      "video_metadata.json": "d7c2e04596f17855f95e72c53f4630fb1ed1b041e977c451bd7741926e7e4355",
+      "windows.txt": "83258074dbb64f27f1246ae5de7a736294c671c2291f735a7eb27f47325e191a"
+    },
+    "legs": [
+      {
+        "action_status": 4,
+        "final_error_m": 0.12540695736166893,
+        "odom_displacement_m": 0.7875369384239804
+      },
+      {
+        "action_status": 4,
+        "final_error_m": 0.09905657294528177,
+        "odom_displacement_m": 0.8161794565919338
+      }
+    ]
+  }
+}

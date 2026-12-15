@@ -1,6 +1,10 @@
 import numpy as np
 import math
 
+def wrap_angle(angle):
+    return (angle + math.pi) % (2 * math.pi) - math.pi
+
+
 class EKF2D:
     def __init__(self):
         # State: [x, y, theta]
@@ -24,13 +28,17 @@ class EKF2D:
         dt = timestep
         """
 
+        if not all(math.isfinite(value) for value in (v, w, dt)) or dt < 0:
+            raise ValueError("finite controls and nonnegative dt required")
+        if dt == 0:
+            return
         theta = self.x[2, 0]
 
         # Μη γραμμικό μοντέλο κίνησης διαφορικού ρομπότ
         if abs(w) < 1e-6:
             dx = v * dt * math.cos(theta)
             dy = v * dt * math.sin(theta)
-            dtheta = 0.0
+            dtheta = w * dt
         else:
             dx = (v / w) * (math.sin(theta + w * dt) - math.sin(theta))
             dy = (v / w) * (-math.cos(theta + w * dt) + math.cos(theta))
@@ -39,12 +47,12 @@ class EKF2D:
         # Ενημέρωση κατάστασης
         self.x[0, 0] += dx
         self.x[1, 0] += dy
-        self.x[2, 0] += dtheta
+        self.x[2, 0] = wrap_angle(self.x[2, 0] + dtheta)
 
         # Jacobian ως προς την κατάσταση (F)
         F = np.eye(3)
-        F[0, 2] = -v * dt * math.sin(theta)
-        F[1, 2] =  v * dt * math.cos(theta)
+        F[0, 2] = -dy
+        F[1, 2] = dx
 
         # Ενημέρωση covariance
         self.P = F @ self.P @ F.T + self.Q
@@ -54,6 +62,8 @@ class EKF2D:
         c in [0, 1]  (0 = πολύ κακή VO μέτρηση, 1 = πολύ καλή)
         Προσαρμόζουμε το R_vo ανάλογα.
         """
+        if not math.isfinite(float(c)):
+            raise ValueError("confidence must be finite")
         c = max(0.0, min(1.0, float(c)))  # clamp [0,1]
 
         # base noise (κακή περίπτωση) - μεγαλύτερο
@@ -70,32 +80,44 @@ class EKF2D:
         Update using VO pose measurement.
         z = [x_vo, y_vo, theta_vo]
         """
-        z = np.array([[x_vo], [y_vo], [theta_vo]])
+        z = np.array([[x_vo], [y_vo], [theta_vo]], dtype=float)
+        if not np.all(np.isfinite(z)):
+            raise ValueError("VO measurement must be finite")
 
         # Measurement model: h(x) = x (identity)
         H = np.eye(3)
 
         y = z - H @ self.x
+        y[-1, 0] = wrap_angle(y[-1, 0])
         S = H @ self.P @ H.T + self.R_vo
-        K = self.P @ H.T @ np.linalg.inv(S)
+        K = np.linalg.solve(S, H @ self.P).T
 
         # Update state & covariance
         self.x = self.x + K @ y
-        self.P = (np.eye(3) - K @ H) @ self.P
+        self.x[2, 0] = wrap_angle(self.x[2, 0])
+        A = np.eye(3) - K @ H
+        self.P = A @ self.P @ A.T + K @ self.R_vo @ K.T
+        self.P = (self.P + self.P.T) / 2
 
     def update_imu_yaw(self, yaw):
         """
         IMU yaw measurement (μόνο γωνία)
         """
+        if not math.isfinite(yaw):
+            raise ValueError("yaw must be finite")
         z = np.array([[yaw]])
         H = np.array([[0.0, 0.0, 1.0]])  # μετράμε μόνο θ
 
         y = z - H @ self.x
+        y[-1, 0] = wrap_angle(y[-1, 0])
         S = H @ self.P @ H.T + self.R_imu
-        K = self.P @ H.T @ np.linalg.inv(S)
+        K = np.linalg.solve(S, H @ self.P).T
 
         self.x = self.x + K @ y
-        self.P = (np.eye(3) - K @ H) @ self.P
+        self.x[2, 0] = wrap_angle(self.x[2, 0])
+        A = np.eye(3) - K @ H
+        self.P = A @ self.P @ A.T + K @ self.R_imu @ K.T
+        self.P = (self.P + self.P.T) / 2
 
     def get_state(self):
         return float(self.x[0, 0]), float(self.x[1, 0]), float(self.x[2, 0])
