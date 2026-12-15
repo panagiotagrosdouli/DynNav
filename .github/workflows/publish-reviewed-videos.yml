@@ -1,43 +1,35 @@
 name: Publish reviewed original Gazebo previews
 on:
-  pull_request:
+  push:
+    branches: [main]
     paths:
       - 'scripts/real_robot/reviewed_videos.json'
+      - 'scripts/real_robot/retrieve_reviewed_videos.py'
+      - 'scripts/real_robot/publish_reviewed_videos.py'
       - '.github/workflows/publish-reviewed-videos.yml'
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
 jobs:
   publish:
-    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/native-replay-and-reviewed-videos'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
       contents: write
       actions: read
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 49654238684
-          pattern: 'dedicated-C0[1-9]'
-          path: /tmp/reviewed-dynnav-artifacts
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 49654238684
-          pattern: 'dedicated-C1[0-2]'
-          path: /tmp/reviewed-dynnav-artifacts
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 49655654052
-          name: C27-theory-reference
-          path: /tmp/reviewed-dynnav-artifacts/C27-theory-reference
-      - name: Verify and stage reviewed previews
+          ref: ${{ github.sha }}
+      - run: python3 -m unittest discover -s scripts/real_robot -p test_retrieve_reviewed_videos.py
+      - name: Download exact reviewed artifact IDs and verify their identity
+        run: python3 scripts/real_robot/retrieve_reviewed_videos.py --out /tmp/reviewed-dynnav-artifacts
+      - name: Verify and stage reviewed original previews
         run: |
           python3 scripts/real_robot/publish_reviewed_videos.py --artifacts /tmp/reviewed-dynnav-artifacts
           git add -- 'contributions/*/README.md' 'contributions/*/robot/research_video.gif' 'contributions/*/robot/research_video.json' 'contributions/27_Recoverability_Theory/reference/research_video.gif' 'contributions/27_Recoverability_Theory/reference/research_video.json'
@@ -45,5 +37,10 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Embed thirteen reviewed original Gazebo recordings with exact outcome and provenance"
-          git push origin HEAD:refs/heads/evidence/native-replay-and-reviewed-videos
+          git commit -m "Embed reviewed original Gazebo recordings with exact outcome and provenance"
+          branch="evidence/reviewed-gifs-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git push origin "HEAD:refs/heads/$branch"
+          echo "Review branch: $branch" >> "$GITHUB_STEP_SUMMARY"
+          gh pr create --repo panagiotagrosdouli/DynNav --base main --head "$branch" \
+            --title "Embed independently reviewed Gazebo recording previews" \
+            --body "Exact reviewed artifact IDs and pinned media hashes verified. Original failures preserved. No generated motion or physical validation claim. Review the binary previews and provenance before merge."
