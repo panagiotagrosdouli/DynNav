@@ -4,7 +4,9 @@ from dataclasses import dataclass
 from typing import Tuple, Optional, Dict
 import numpy as np
 
-from irreversibility_planner import astar_irreversibility_constrained
+from importlib import import_module
+
+astar_irreversibility_constrained = import_module('contributions.04_irreversibility_returnability.code.irreversibility_planner').astar_irreversibility_constrained
 
 Coord = Tuple[int, int]
 
@@ -43,6 +45,8 @@ def find_min_feasible_tau(
     if cfg is None:
         cfg = MinimaxTauConfig()
 
+    if not 0 <= cfg.tau_lo <= cfg.tau_hi <= 1 or not np.isfinite(cfg.tol) or cfg.tol <= 0 or cfg.max_iters < 0 or not np.isfinite(cfg.margin) or cfg.margin < 0:
+        raise ValueError('invalid minimax configuration')
     lo = float(cfg.tau_lo)
     hi = float(cfg.tau_hi)
 
@@ -69,7 +73,7 @@ def find_min_feasible_tau(
     )
     if res_lo.success:
         tau_star = lo
-        tau_req = min(1.0, tau_star + cfg.margin)
+        tau_req = min(cfg.tau_hi, tau_star + cfg.margin)
         return MinimaxTauResult(True, tau_star, tau_req, 0, "feasible at tau_lo")
 
     it = 0
@@ -90,5 +94,5 @@ def find_min_feasible_tau(
         it += 1
 
     tau_star = hi  # minimal feasible approx
-    tau_req = min(1.0, tau_star + cfg.margin)
-    return MinimaxTauResult(True, float(tau_star), float(tau_req), it, "ok")
+    tau_req = min(cfg.tau_hi, tau_star + cfg.margin)
+    return MinimaxTauResult(True, float(tau_star), float(tau_req), it, "ok" if hi - lo <= cfg.tol else "feasible upper bound; iteration limit reached")

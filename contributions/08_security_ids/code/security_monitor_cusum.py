@@ -61,5 +61,6 @@ class SecurityMonitorCUSUM:
         return IDSState(nis=float(nis), ewma=float(ew), cusum=float(cu), alarm=bool(alarm))
 
     def update_from_innovation(self, sensor: str, nu: np.ndarray, S: np.ndarray) -> IDSState:
+        # Invalid covariance must not become a low score via pseudoinverse.
         nis = nis_from_innovation(nu, S)
         return self.update_from_nis(sensor, nis)
