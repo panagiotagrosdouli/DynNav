@@ -1,5 +1,20 @@
 # Contribution 14 — Causal Risk Attribution and Root-Cause Evaluation
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [Dingo odometry + RoboNar candidate](https://huggingface.co/datasets/robonar/robonar).
+- **Evaluation:** Real motion context with explicitly hypothetical SCM contrasts.
+- **Retained evidence:** [report](../../evidence/c14_robonar_annotation_audit_2026-12-10.json) · [replay workflow](../../.github/workflows/c14-real-dingo-hypothetical-scm.yml).
+- **Open scientific gate:** Real interventions and independent causal labels absent.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 > **Executed C14 corrected SCM and real-recorded-data diagnostic:** [REAL_DINGO_PAIRED_SCM_AUDIT.md](REAL_DINGO_PAIRED_SCM_AUDIT.md) documents the paired-exogenous-noise counterfactual fix, DAG validation tests, negative 40% synthetic known-root top-1 accuracy, and actual Dingo odometry speed-change analysis with strictly **hypothetical** SCM interventions. No real causally identified robot hazard or physical C14-controlled navigation is claimed.
 
 ## Recorded Gazebo motion · C14

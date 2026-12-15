@@ -1,5 +1,20 @@
 # Contribution 12 — Diffusion Occupancy Maps and Probabilistic Risk Evaluation
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [LILocBench map + NavWareSet / recorded scans](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/).
+- **Evaluation:** Fit actual denoiser on office geometry; compare recorded sparse occupancy prediction to persistence.
+- **Retained evidence:** [report](../../evidence/c12_navwareset_conditional_diffusion_2026-12-10.json) · [replay workflow](../../.github/workflows/c12-real-map-denoiser.yml).
+- **Open scientific gate:** Temporal dynamic occupancy targets and independent sessions missing; geometry-only training is limited.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 ## Recorded Gazebo motion · C12
 
 ![C12 Gazebo](robot/rendered.gif)

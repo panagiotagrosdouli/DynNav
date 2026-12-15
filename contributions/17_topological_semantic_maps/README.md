@@ -1,5 +1,20 @@
 # Contribution 17 — Topological Semantic Maps
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [LILocBench office; Matterport connectivity](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/).
+- **Evaluation:** Build topology from actual occupancy, validate route integrity; semantic labels separate.
+- **Retained evidence:** [report](../../contributions/17_topological_semantic_maps/results/matterport_connectivity.json) · [replay workflow](../../.github/workflows/c17-semantic-integrity.yml).
+- **Open scientific gate:** Calibrated RGB-D and independent semantic labels needed; stub labels not visual grounding.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 > **Exact geometry audit:** [EXACT_CONNECTIVITY_PROTOCOL.md](EXACT_CONNECTIVITY_PROTOCOL.md) adds exhaustive connected/disconnected free-cell pair verification, adjacency checks and JSON reload at three fixed scales. Nine local fixture tests passed; the new authentic-map replay remains pending.
 
 ## Recorded Gazebo motion · C17

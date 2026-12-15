@@ -1,5 +1,20 @@
 # Contribution 10 — Human-Aware and Ethics-Guided Navigation
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [EWAP + NavWareSet](https://anr-navware.github.io/navwareset/).
+- **Evaluation:** Recorded pedestrian trajectories/context; evaluate proximity and ethical policy separately.
+- **Retained evidence:** [report](../../evidence/c10_ewap_pedestrian_context_2026-12-10.json) · [replay workflow](../../.github/workflows/c10-recorded-ewap.yml).
+- **Open scientific gate:** Independent consented human-interaction policy and ethical annotations needed.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 ## Recorded Gazebo motion · C10
 
 ![C10 Gazebo](robot/rendered.gif)

@@ -1,5 +1,20 @@
 # Contribution 16 — Federated Navigation Learning
 
+## Authentic recorded-data and ROS 2 evidence
+
+- **Recorded source:** [Dingo four sessions + MR.CLAM](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/).
+- **Evaluation:** FedAvg fit on three sessions, evaluate fourth; cross-robot diagnostic separate.
+- **Retained evidence:** [report](../../evidence/c16_mrclam_fedavg_robot_holdout_2026-12-10.json) · [replay workflow](../../.github/workflows/c16-cross-session-fedavg.yml).
+- **Open scientific gate:** Physical distributed client network/privacy and independent site absent.
+- **Boundary:** Recorded-data replay and generated Gazebo observations are separate; neither is a new physical DynNav trial.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+<!-- dynnav-research-video:end -->
+
+
 ## Recorded Gazebo motion · C16
 
 ![C16 Gazebo](robot/rendered.gif)
