@@ -1,3 +1,4 @@
+# Real ROS2 recorded-data revalidation, 2026-12-15; existing checks unchanged.
 name: C05 ROS2 actual hysteresis and emergency state evidence
 
 on:

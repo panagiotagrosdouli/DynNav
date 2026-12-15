@@ -1,0 +1,45 @@
+name: C02 real recorded session calibration over ROS2 DDS
+on:
+  pull_request:
+    paths:
+      - 'contributions/02_uncertainty_calibration/experiments/ros2_real_session_calibration.py'
+      - '.github/workflows/c02-ros2-real-session-calibration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recorded:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      ROS_DOMAIN_ID: '76'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3-venv python3-numpy python3-scipy python3-pil python3-pip ros-jazzy-std-msgs
+          python3 -m venv --system-site-packages /tmp/real-c02-venv
+          /tmp/real-c02-venv/bin/pip install -e . 'rosbags>=0.10,<0.11'
+      - name: Run held-out source observations through separate native ROS2 DDS worker
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source /tmp/real-c02-venv/bin/activate
+          mkdir -p results/c02_real_dds
+          git -c safe.directory="$PWD" rev-parse HEAD > results/c02_real_dds/source_revision.txt
+          python -m pip freeze > results/c02_real_dds/dependencies.txt
+          python contributions/02_uncertainty_calibration/experiments/ros2_real_session_calibration.py --data /tmp/c02-data --out results/c02_real_dds/evaluation
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: C02-real-recorded-DDS-session-calibration
+          path: results/c02_real_dds/
+          if-no-files-found: error
