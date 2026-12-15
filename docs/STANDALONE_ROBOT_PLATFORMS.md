@@ -60,13 +60,13 @@ are retained in a printed unique temporary directory.
 | C22 | Mentor | [launch.py](../contributions/22_curriculum_rl/robot/launch.py) | Matched-budget goal-distance curriculum and fixed-target PPO pilot |
 | C23 | Splat | [launch.py](../contributions/23_gaussian_splatting_mapper/robot/launch.py) | Live RGB-D Gaussian geometry diagnostic |
 | C24 | Radiance | [launch.py](../contributions/24_nerf_uncertainty/robot/launch.py) | Live RGB-D small volumetric field training and pixel uncertainty diagnostic |
-| C25 | Resilient | [launch.py](../contributions/25_adversarial_attack_simulator/robot/launch.py) | Base stack only; research mission open |
+| C25 | Resilient | [launch.py](../contributions/25_adversarial_attack_simulator/robot/launch.py) | Passive scan health and offline recovery gate diagnostic |
 | C26 | Harmonia | [launch.py](../contributions/26_swarm_consensus/robot/launch.py) | Base stack only; research mission open |
 
 C01 selects native ERGO; C03/C04/C07 submit contribution-native paths to
 FollowPath in mission mode. C02/C05/C06/C08/C09/C10 run existing scoped
 diagnostic or evaluation probes, not a proof of closed-loop research efficacy.
-C25–C26 reject mission mode instead of labeling baseline Nav2 as their algorithm.
+C26 rejects mission mode instead of labeling baseline Nav2 as their algorithm.
 The base stack uses baseline Nav2 for C02–C26. Missing algorithm integrations,
 sensor-specific validity and physical hardware remain open. No new runtime results
 are asserted by adding these launchers. See [existing evidence and scope](../scripts/dedicated_robot/README.md).
@@ -235,3 +235,5 @@ C22 Mentor runs two fresh simulation arms with the same initial PPO weights and 
 C23 Splat: `--mission` collects synchronized simulated RGB and metric depth, applies the nominal SDF camera model and baseline, integrates a sparse training pixel set into the original Gaussian geometry mapper and measures same-frame withheld-pixel nearest-neighbour geometry against the raw point cloud. It does not train a differentiable renderer, validate novel views or publish navigation goals. Runtime validation pending.
 
 C24 Radiance: `--mission` passively collects one synchronized RGB-D pair with nominal SDF camera offsets, trains two instances of the existing small depth-supervised volumetric Field on disjoint RGB pixel sets, and records same-frame held-out RGB/depth errors, constant baselines and MC-dropout dispersion. It is not multiview NeRF SLAM, calibrated spatial uncertainty, transfer from TUM, or physical validation. CPU PyTorch is needed in the Python environment that can import ROS 2. Runtime validation pending.
+
+C25 Resilient: `--mission` records 12 distinct live simulated LiDAR scans, evaluates a fail-closed data-health gate and replays separate declared missing/stale observation fixtures in memory. Recovery requires three consecutive healthy observations, compared with immediate release. No network traffic, sensor modification, command publication or actual fault recovery is performed. Measured observations are not independently labeled normal or faulty. Runtime validation pending.
