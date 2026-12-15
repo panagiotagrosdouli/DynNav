@@ -125,6 +125,24 @@ def generate(r, research_scene=False,ppo_control=False):
         peer_drive.find("frame_id").text="c09_peer/odom"
         peer_drive.find("child_frame_id").text="c09_peer/base_footprint"
         w.append(peer)
+    if r["id"]=="C26" and not research_scene:
+        # Distinct passive model instances. Evaluation-only bridge is started
+        # by the C26 probe, not the Nav2 stack. No peer command topics bridged.
+        for i,(x,y) in enumerate(((-1.5,1.5),(-1.5,-1.5),(1.5,-1.5)),1):
+            name=f"c26_peer{i}"
+            peer=copy.deepcopy(model)
+            peer.set("name",name)
+            peer.find("pose").text=f"{x} {y} 0.015 0 0 0"
+            for link in peer.findall("link"):
+                for sensor in link.findall("sensor"):
+                    link.remove(sensor)
+            for e in peer.iter():
+                if e.text:
+                    e.text=e.text.replace("/model/c26/","/model/"+name+"/").replace("c26/",name+"/")
+            peer_drive=peer.find("plugin[@name='gz::sim::systems::DiffDrive']")
+            peer_drive.find("frame_id").text=name+"/odom"
+            peer_drive.find("child_frame_id").text=name+"/base_footprint"
+            w.append(peer)
     if r["id"]=="C10":
         # Person-sized static proxy; its identity is a scenario label, not a
         # perception result. Front LiDAR observes the actual cylinder surface.

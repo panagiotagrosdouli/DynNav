@@ -11,7 +11,9 @@
 <!-- dynnav-research-video:start -->
 ### Dedicated ROS 2 / Gazebo recording
 
-[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification.
+
+**Scoped live ROS 2 implementation candidate:** [research.py](robot/research.py). Live synchronized RGB-D is projected into rays using nominal SDF camera alignment. Two depth-supervised volumetric fields are trained and evaluated on reserved image columns. Same-frame holdout only; no novel-view or calibrated-uncertainty claim. The actual recorded TUM RGB-D study remains separate. Requires CPU PyTorch in the active Python environment. Runtime verification pending. Existing commissioning clips below are not replaced or relabeled.
 <!-- dynnav-research-video:end -->
 
 

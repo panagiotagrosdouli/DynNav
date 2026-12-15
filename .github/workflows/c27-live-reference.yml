@@ -1,0 +1,78 @@
+name: C27 live SLAM theory reference and original video
+on:
+  pull_request:
+    paths:
+      - 'contributions/27_Recoverability_Theory/reference/**'
+      - '.github/workflows/c27-live-reference.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install numpy scipy
+      - run: python3 -m unittest discover -s contributions/27_Recoverability_Theory/reference -p 'test_*.py'
+  simulation:
+    needs: contracts
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    timeout-minutes: 30
+    env:
+      ROS_DOMAIN_ID: '76'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+      OPENBLAS_NUM_THREADS: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      QT_QPA_PLATFORM: offscreen
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install original ROS 2 and desktop capture dependencies
+        run: |
+          bash scripts/ci/apt_install_retry.sh python3-yaml python3-numpy python3-scipy ros-jazzy-rmw-cyclonedds-cpp ros-jazzy-ros-gz ros-jazzy-nav2-bringup ros-jazzy-slam-toolbox ros-jazzy-robot-state-publisher ros-jazzy-rviz2 xvfb x11-utils openbox wmctrl ffmpeg
+      - name: Run independent C27 reference experiment on C04 platform
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          out="$PWD/results/c27_reference"
+          mkdir -p "$out"
+          git -c safe.directory="$PWD" rev-parse HEAD > "$out/source_revision.txt"
+          refdir="$PWD/contributions/27_Recoverability_Theory/reference"
+          platform="$PWD/contributions/04_irreversibility_returnability/robot"
+          python3 scripts/dedicated_robot/build.py --id C04 --out "$out/bundle" --nav2-params "$(ros2 pkg prefix nav2_bringup)/share/nav2_bringup/params/nav2_params.yaml" --slam-params "$(ros2 pkg prefix slam_toolbox)/share/slam_toolbox/config/mapper_params_online_sync.yaml"
+          PYTHONPATH="$PWD/scripts/dedicated_robot" python3 -c 'from stack_config import verify_bundle; from pathlib import Path; import sys; verify_bundle("C04",Path(sys.argv[1]),sys.argv[2])' "$platform" "$out/bundle"
+          pid= recpid= guipid= wmpid= xvfbpid=
+          export DYNNAV_VIDEO_ID=C27 DYNNAV_VIDEO_ARM=default DYNNAV_VIDEO_SCOPE=theory_reference
+          source scripts/dedicated_robot/capture_desktop.sh
+          cleanup() {
+            local rc=$? capture_rc=0
+            trap - EXIT
+            capture_finish "$rc" || capture_rc=$?
+            if [[ -n "$pid" ]]; then kill -TERM "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; fi
+            capture_display_stop
+            if [[ "$rc" == 0 && "$capture_rc" != 0 ]]; then rc=$capture_rc; fi
+            exit "$rc"
+          }
+          trap cleanup EXIT
+          capture_display_start
+          timeout --signal=INT --kill-after=20s 15m ros2 launch "$PWD/scripts/dedicated_robot/dedicated.launch.py" bundle:="$out/bundle" rviz:=True rviz_config:="$refdir/reference.rviz" > "$out/launch.log" 2>&1 &
+          pid=$!
+          python3 ros2_ws/src/dynnav_bringup/scripts/start_staged_simulation.py --simulation-only --out "$out/startup.json"
+          python3 ros2_ws/src/dynnav_bringup/scripts/probe_live_slam.py --timeout 90 --out "$out/readiness.json"
+          python3 scripts/dedicated_robot/scan_audit.py --expected-samples 1080 --out "$out/scan_audit.json"
+          capture_start
+          python3 "$refdir/research.py" --out "$out/research"
+          kill -0 "$pid"
+      - name: Retain original C27 evidence including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: C27-theory-reference
+          path: results/c27_reference/
+          if-no-files-found: warn

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 START = "<!-- dynnav-research-video:start -->"
 END = "<!-- dynnav-research-video:end -->"
 RUN_PATTERN = r"https://github\.com/panagiotagrosdouli/DynNav/actions/runs/([0-9]+)/artifacts/([0-9]+)"
-SCOPES = {"scoped_experiment", "base_readiness_only", "individual_scene_readiness_only"}
+SCOPES = {"scoped_experiment", "base_readiness_only", "individual_scene_readiness_only", "theory_reference"}
 FILES = ("mission.mp4", "preview.gif", "video_metadata.json", "windows.txt")
 
 
@@ -21,7 +21,8 @@ def digest(path):
 
 
 def record(out, rid, arm, scope, exit_code):
-    if not re.fullmatch(r"C(?:0[1-9]|1[0-9]|2[0-6])", rid) or scope not in SCOPES:
+    if (not re.fullmatch(r"C(?:0[1-9]|1[0-9]|2[0-7])", rid) or scope not in SCOPES
+            or (rid == "C27") != (scope == "theory_reference")):
         raise ValueError("invalid contribution or scope")
     if arm not in {"default", "fixed_target"} or (arm == "fixed_target" and rid != "C22"):
         raise ValueError("invalid experiment arm")
@@ -70,9 +71,14 @@ def publish(artifact, url, root=ROOT):
             raise ValueError("not a GIF")
     robots = json.loads((root / "configs/contributions/robot_fleet.json").read_text())["robots"]
     robot = next((r for r in robots if r["id"] == report["contribution"]), None)
-    if robot is None:
-        raise ValueError("no registered robot for this contribution")
-    directory = root / robot["directory"]
+    if report["contribution"] == "C27" and report["scope"] == "theory_reference":
+        directory = root / "contributions/27_Recoverability_Theory"
+        relative = "reference"
+    elif robot is not None and report["scope"] != "theory_reference":
+        directory = root / robot["directory"]
+        relative = "robot"
+    else:
+        raise ValueError("no registered robot or explicit C27 reference")
     readme = directory / "README.md"
     old = readme.read_text()
     if old.count(START) != 1 or old.count(END) != 1 or old.index(START) > old.index(END):
@@ -81,13 +87,13 @@ def publish(artifact, url, root=ROOT):
     result = "exit 0 (execution only)" if report["experiment_exit_code"] == 0 else f'failed (exit {report["experiment_exit_code"]})'
     body = (
         f"{START}\n### Dedicated ROS 2 / Gazebo recording\n\n"
-        f"![{report['contribution']} original simulation excerpt](robot/research_video.gif)\n\n"
+        f"![{report['contribution']} original simulation excerpt]({relative}/research_video.gif)\n\n"
         f"[Full MP4, metadata and experiment artifact]({url}) · "
-        "[Video provenance](robot/research_video.json)\n\n"
+        f"[Video provenance]({relative}/research_video.json)\n\n"
         f"Scope: {scope}; {result}. Original simulation footage, not a physical robot or proof of efficacy.\n"
         f"{END}"
     )
-    target = directory / "robot"
+    target = directory / relative
     shutil.copyfile(artifact / "preview.gif", target / "research_video.gif")
     report["artifact_url"] = url
     (target / "research_video.json").write_text(json.dumps(report, indent=2) + "\n")

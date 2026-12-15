@@ -11,7 +11,9 @@
 <!-- dynnav-research-video:start -->
 ### Dedicated ROS 2 / Gazebo recording
 
-[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification.
+
+**Scoped live ROS 2 implementation candidate:** [research.py](robot/research.py). A passive subscriber retains 30 original simulated LiDAR scans and evaluates the native scan-change detector and local missing/stale-input abstention fixtures. No sensor/network injection, physical actuation, labeled attack detection or measured recovery latency. Recorded NAVBOT25 evidence remains separate. Runtime verification pending. Existing commissioning clips below are not replaced or relabeled.
 <!-- dynnav-research-video:end -->
 
 
