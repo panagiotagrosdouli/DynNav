@@ -61,12 +61,12 @@ are retained in a printed unique temporary directory.
 | C23 | Splat | [launch.py](../contributions/23_gaussian_splatting_mapper/robot/launch.py) | Live RGB-D Gaussian geometry diagnostic |
 | C24 | Radiance | [launch.py](../contributions/24_nerf_uncertainty/robot/launch.py) | Live RGB-D small volumetric field training and pixel uncertainty diagnostic |
 | C25 | Resilient | [launch.py](../contributions/25_adversarial_attack_simulator/robot/launch.py) | Passive scan health and offline recovery gate diagnostic |
-| C26 | Harmonia | [launch.py](../contributions/26_swarm_consensus/robot/launch.py) | Base stack only; research mission open |
+| C26 | Harmonia | [launch.py](../contributions/26_swarm_consensus/robot/launch.py) | Four-model passive DDS ring average-consensus diagnostic |
 
 C01 selects native ERGO; C03/C04/C07 submit contribution-native paths to
 FollowPath in mission mode. C02/C05/C06/C08/C09/C10 run existing scoped
 diagnostic or evaluation probes, not a proof of closed-loop research efficacy.
-C26 rejects mission mode instead of labeling baseline Nav2 as their algorithm.
+All C01–C26 now have scoped mission routes; readiness and implementation do not constitute scientific validation.
 The base stack uses baseline Nav2 for C02–C26. Missing algorithm integrations,
 sensor-specific validity and physical hardware remain open. No new runtime results
 are asserted by adding these launchers. See [existing evidence and scope](../scripts/dedicated_robot/README.md).
@@ -237,5 +237,7 @@ C23 Splat: `--mission` collects synchronized simulated RGB and metric depth, app
 C24 Radiance: `--mission` passively collects one synchronized RGB-D pair with nominal SDF camera offsets, trains two instances of the existing small depth-supervised volumetric Field on disjoint RGB pixel sets, and records same-frame held-out RGB/depth errors, constant baselines and MC-dropout dispersion. It is not multiview NeRF SLAM, calibrated spatial uncertainty, transfer from TUM, or physical validation. CPU PyTorch is needed in the Python environment that can import ROS 2. Runtime validation pending.
 
 C25 Resilient: `--mission` records 12 distinct live simulated LiDAR scans, evaluates a fail-closed data-health gate and replays separate declared missing/stale observation fixtures in memory. Recovery requires three consecutive healthy observations, compared with immediate release. No network traffic, sensor modification, command publication or actual fault recovery is performed. Measured observations are not independently labeled normal or faulty. Runtime validation pending.
+
+C26 Harmonia: `--mission` generates four distinct stationary models, disables all ROS-to-Gazebo motion command bridges and connects only their separate simulated world pose streams. Four independent ROS 2 Python processes initialize from their own pose and exchange round-tagged estimates with their ring neighbors through DDS. After 20 rounds, a supervisor audits every received estimate, arithmetic recurrence, mean preservation, timestamps and convergence. No radio-link measurement, Byzantine consensus, fault injection, coordinated motion or physical validation. Runtime validation pending.
 
 Validation follow-up: the failed C22 fixed-target artifact (run 49568291313, artifact 16901334910) retained eight completed transitions and one PPO update before the combined feedback/clearance guard failed. The revised pilot preserves the original 2 s freshness, 350 ms synchronization, clearance + 0.20 m and travel bounds, logs separate gate reasons, and waits stationary for fresh feedback after an optimizer block before the next block. This is a proposed robustness fix, not a confirmed diagnosis or successful rerun. CI apt installation now retries with freshly updated package indices and reports failures without bypassing them.
