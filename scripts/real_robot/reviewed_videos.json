@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "review_scope": "Seventeen distinct contribution recordings independently checked against original ZIP manifest hashes and representative frames. Additional successful repeats of C03 and C04 are kept separately from earlier failed recordings.",
+  "review_scope": "Twenty-one distinct contribution recordings independently checked against original ZIP manifest hashes and representative frames. C17-C20 short stationary diagnostic clips do not visually demonstrate navigation or learned behavior. Successful C03/C04 repeats retained separately from earlier failed recordings.",
   "artifacts": [
     {
       "id": "C01",
@@ -256,6 +256,70 @@
         "preview.gif": "a62c72f8672df1a57f4bafb6a4bd4a58064e5de0fa2f4faec990de5ac5f29b2f",
         "video_metadata.json": "c484ce24dddfdf7240f4713e0ada0ae4ad828eea0da8abf571b2affc8f94f03c",
         "windows.txt": "1fa1b9c6e19a40e50834e10732cead7253e040699ed8881023073131c834e1d8"
+      }
+    },
+    {
+      "id": "C17",
+      "artifact_id": 16937655223,
+      "duration_seconds": 3,
+      "exit_code": 0,
+      "run_id": 49654238684,
+      "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+      "artifact_name": "dedicated-C17",
+      "scope": "scoped_experiment",
+      "sha256": {
+        "mission.mp4": "d4937c74be67d48528ff0c4db9ba786d86c757d66eda2cefaa998ddc0ca32359",
+        "preview.gif": "001599c2bbb2925076d19296dc43a0bc60fc94eebb57f72acc7afecadf77b586",
+        "video_metadata.json": "4bbf6045ec6c8dc4fe1b9ffe4bd9f8ef24f7e9555127c2ece33869b06908f6f2",
+        "windows.txt": "e284502a1963e9c894f9b0ccc426ad8ec082a73c2984b8168928d31f2c05a837"
+      }
+    },
+    {
+      "id": "C18",
+      "artifact_id": 16937536364,
+      "duration_seconds": 3,
+      "exit_code": 0,
+      "run_id": 49654238684,
+      "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+      "artifact_name": "dedicated-C18",
+      "scope": "scoped_experiment",
+      "sha256": {
+        "mission.mp4": "5737a18f2a78d663b76280dc09a751c034e8d7c4a740b49c015114d0762b0e78",
+        "preview.gif": "f33da4dc34109dbb0568420f23fb3b735ab17248d35bd0f3088d5e4358d92ffe",
+        "video_metadata.json": "3469f96e3e98c7e6d03c2a750f83f6639d17a52166c2adffe6ec4c0985c0acd2",
+        "windows.txt": "bbf53b4ec166e4d18a9e755bf07142fe3acb3cf6fb3751ead5dd128577c4d38d"
+      }
+    },
+    {
+      "id": "C19",
+      "artifact_id": 16935133288,
+      "duration_seconds": 3,
+      "exit_code": 0,
+      "run_id": 49654238684,
+      "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+      "artifact_name": "dedicated-C19",
+      "scope": "scoped_experiment",
+      "sha256": {
+        "mission.mp4": "bd99f28d22423cb74a1cd9342bee8bd058dc79291ed537e194713b26c8fc18e6",
+        "preview.gif": "b5194629a25f71de1474bfa5037219466813afe7aed3afde203c308c491484ae",
+        "video_metadata.json": "34227ef2d621cbb8962694426bb00ab8b3ab99156d49ea35c587e095f76fbc69",
+        "windows.txt": "d180b323672efcbac5980fdd7c6b0f783decd4ccd69a8c4f9ca2bc7619e63d2d"
+      }
+    },
+    {
+      "id": "C20",
+      "artifact_id": 16935966865,
+      "duration_seconds": 2.625,
+      "exit_code": 0,
+      "run_id": 49654238684,
+      "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+      "artifact_name": "dedicated-C20",
+      "scope": "scoped_experiment",
+      "sha256": {
+        "mission.mp4": "cf38598a79dbee71907da262ce72916091ac557552d6f0c5221f5deccf5e3b91",
+        "preview.gif": "79a7eb9650956a85bbfabf8eb1d3c68f16681c9bb29c413732331a114733cdeb",
+        "video_metadata.json": "918b8def172ce0b4af6e9d80b11a794c49bc1c272e3961e7c0ffbcbbceef7683",
+        "windows.txt": "b019984d658b70baa7233123ce8f4ff5dc1afaf2a7ebeba7687d424ff9ab1c09"
       }
     },
     {

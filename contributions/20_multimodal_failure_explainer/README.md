@@ -11,7 +11,9 @@
 <!-- dynnav-research-video:start -->
 ### Dedicated ROS 2 / Gazebo recording
 
-[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). Original capture verified; see artifact below. Existing commissioning clips below are not replaced or relabeled.
+
+[Reviewed original recording](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16935966865) (2.625 s; read-only multimodal observation; no actual failure or causal attribution established). SHA-256 and ZIP integrity verified. Short clip shows stationary simulator state; consult research.json for the executed diagnostic. GIF embedding pending.
 <!-- dynnav-research-video:end -->
 
 
