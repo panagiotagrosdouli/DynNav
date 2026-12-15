@@ -1,56 +1,46 @@
+"""Finite-budget RRT on an integer occupancy grid."""
 import numpy as np
 
+from modules.planning.grid_contract import free, reconstruct, segment_free, steer
+
+
 class RRT:
-    def __init__(self, step=5, max_iter=2000):
-        self.step = step
-        self.max_iter = max_iter
+    def __init__(self, step=5, max_iter=2000, seed=None):
+        if not np.isfinite(step) or step <= 0 or max_iter < 0:
+            raise ValueError("invalid RRT parameters")
+        self.step, self.max_iter = step, max_iter
+        self.rng = np.random.default_rng(seed)
 
     def distance(self, a, b):
-        return np.linalg.norm(np.array(a) - np.array(b))
+        return float(np.linalg.norm(np.asarray(a)-np.asarray(b)))
 
     def steer(self, from_node, to_node):
-        from_pt = np.array(from_node)
-        to_pt = np.array(to_node)
-
-        direction = to_pt - from_pt
-        dist = np.linalg.norm(direction)
-        direction = direction / (dist + 1e-6)
-
-        return tuple((from_pt + direction*self.step).astype(int))
+        return steer(from_node, to_node, self.step)
 
     def nearest(self, nodes, rnd):
-        dists = [self.distance(n, rnd) for n in nodes]
-        return nodes[np.argmin(dists)]
+        return min(nodes, key=lambda n: self.distance(n, rnd))
 
     def is_collision_free(self, occ, p):
-        return occ[p[1], p[0]] == 0
+        return free(occ, p)
 
     def plan(self, occ_grid, start, goal):
-        nodes = [start]
-        parent = {start: None}
-
-        for _ in range(self.max_iter):
-            rnd = (np.random.randint(0, occ_grid.shape[1]), 
-                   np.random.randint(0, occ_grid.shape[0]))
-
-            nearest_node = self.nearest(nodes, rnd)
-            new_node = self.steer(nearest_node, rnd)
-
-            if not self.is_collision_free(occ_grid, new_node):
+        if not free(occ_grid, start) or not free(occ_grid, goal):
+            return None
+        if start == goal:
+            return [start]
+        nodes, parent = [start], {start: None}
+        h, w = occ_grid.shape
+        for i in range(self.max_iter):
+            rnd = goal if i % 10 == 0 else (int(self.rng.integers(w)), int(self.rng.integers(h)))
+            near = self.nearest(nodes, rnd)
+            new = self.steer(near, rnd)
+            if new in parent or not segment_free(occ_grid, near, new):
                 continue
-
-            nodes.append(new_node)
-            parent[new_node] = nearest_node
-
-            if self.distance(new_node, goal) < self.step:
-                parent[goal] = new_node
-                break
-
-        # reconstruct path
-        path = []
-        cur = goal
-        while cur is not None:
-            path.append(cur)
-            cur = parent[cur]
-        return path[::-1]
-
+            nodes.append(new)
+            parent[new] = near
+            if new == goal:
+                return reconstruct(parent, goal)
+            if self.distance(new, goal) <= self.step and segment_free(occ_grid, new, goal):
+                parent[goal] = new
+                return reconstruct(parent, goal)
+        return None
