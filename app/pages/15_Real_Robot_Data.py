@@ -9,6 +9,7 @@ import streamlit as st
 
 from dynnav_dashboard.real_data_evidence import load_lilocbench_evidence
 from dynnav_dashboard.recorded_programme import MANIFEST, REPOSITORY, ROOT, load_recorded_programme
+from dynnav_dashboard.revalidation import load_revalidation
 
 st.set_page_config(page_title="DynNav | Real Robot Data C00–C27", page_icon="🛰️", layout="wide")
 st.title("🛰️ Real Robot Data | C00–C27")
@@ -41,6 +42,32 @@ else:
         st.json(selected)
     st.download_button("Download C00–C27 audit manifest", MANIFEST.read_bytes(), MANIFEST.name, mime="application/json")
     st.caption("Successful scoped replay is not physical DynNav execution. Shared runs and reports are not independent datasets.")
+
+st.divider()
+st.subheader("C00–C27 authentic-data rerun receipts")
+try:
+    reruns = load_revalidation()
+except (OSError, ValueError, TypeError, KeyError) as exc:
+    st.error(f"Cannot reconcile the programme contracts: {exc}")
+else:
+    st.caption(f"Historical snapshot: {reruns['observed_date']} · head {reruns['head_sha'][:12]}. Not live status.")
+    st.caption(reruns["scope"])
+    st.metric("Distinct requested workflows with receipts", reruns["workflow_count"])
+    st.dataframe(pd.DataFrame([
+        {"Track": row["id"], "Evidence class": row["evidence_class"],
+         "Rerun status at snapshot": row["rerun_status"],
+         "Workflow conclusion": row["rerun_conclusion"] or "not completed",
+         "Historical archive inspected": row["historical_archive_reviewed"],
+         "Remaining gate": row["remaining_gate"]}
+        for row in reruns["tracks"]
+    ]), hide_index=True, use_container_width=True)
+    choice = st.selectbox("Inspect a rerun receipt", [row["id"] for row in reruns["tracks"]])
+    receipt = next(row for row in reruns["tracks"] if row["id"] == choice)
+    st.link_button("Open actual rerun (live status on GitHub)", f"{REPOSITORY}/actions/runs/{receipt['rerun_id']}")
+    st.link_button("Declared dataset source (may differ from exact replay inputs)", receipt["declared_source"])
+    st.caption("A shared workflow conclusion is not a per-algorithm scientific pass. Retained-report hashes identify repository files, not raw dataset or archived run hashes.")
+    st.download_button("Download reconciled evidence inventory", json.dumps(reruns, indent=2, allow_nan=False),
+                       "c00_c27_revalidation_inventory.json", mime="application/json")
 
 st.divider()
 st.subheader("LILocBench measured trajectory")
