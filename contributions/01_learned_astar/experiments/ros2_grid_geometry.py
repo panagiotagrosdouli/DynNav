@@ -63,14 +63,16 @@ def grid_from_occupancy(flat, width: int, height: int, *,
         raise ValueError("lethal threshold must be in [1,100]")
     if not 0 <= inflation_cells <= 20:
         raise ValueError("inflation radius must be in [0,20] cells")
-    raw = np.asarray(flat, dtype=np.int16).reshape(height, width)
-    if np.any(raw < -1) or np.any(raw > 100):
+    # Validate before casting: narrowing to int16 could wrap corrupt values.
+    raw = np.asarray(flat)
+    if raw.ndim != 1 or raw.dtype.kind not in "iu" or np.any(raw < -1) or np.any(raw > 100):
         raise ValueError("invalid OccupancyGrid probability")
+    raw = raw.reshape(height, width)
     blocked = np.logical_or(raw < 0, raw >= lethal_threshold)
     grid = blocked.copy()
     for dy in range(-inflation_cells, inflation_cells+1):
         for dx in range(-inflation_cells, inflation_cells+1):
-            if dx*dx+dy*dy > inflation_cells*inflation_cells:
+            if abs(dx) >= width or abs(dy) >= height or dx*dx+dy*dy > inflation_cells*inflation_cells:
                 continue
             dst_y = slice(max(0,dy), height+min(0,dy))
             dst_x = slice(max(0,dx), width+min(0,dx))
@@ -93,6 +95,6 @@ def validated_plan(grid: np.ndarray, start: Node, goal: Node, planner):
             raise AssertionError("wrong planning endpoints")
         if any(abs(a[0]-b[0])+abs(a[1]-b[1]) != 1 for a,b in zip(path,path[1:])):
             raise AssertionError("nonadjacent path")
-        if any(grid[y,x] != 0 for x,y in path):
+        if any(not (0 <= x < width and 0 <= y < height) or grid[y,x] != 0 for x,y in path):
             raise AssertionError("path intersects an obstacle")
     return path, expansions

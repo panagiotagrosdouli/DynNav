@@ -64,3 +64,20 @@ def test_validated_path_checks_blocked_and_wrong_endpoints():
         mod.validated_plan(grid, (0,0), (3,0), astar)
     with pytest.raises(AssertionError):
         mod.validated_plan(grid, (0,0), (2,0), lambda *_: ([(0,0),(2,0)],2))
+
+
+@pytest.mark.parametrize("bad", [65536, 65535, -65536, 0.5, float("nan")])
+def test_invalid_occupancy_cannot_wrap_or_truncate(bad):
+    with pytest.raises(ValueError):
+        mod.grid_from_occupancy([bad], 1, 1)
+
+
+def test_inflation_larger_than_map():
+    assert mod.grid_from_occupancy([100,0],2,1,inflation_cells=20).tolist()==[[1,1]]
+
+
+def test_path_cannot_wrap_negative_indices():
+    grid=np.zeros((3,3),dtype=np.uint8)
+    path=[(0,0),(-1,0),(-1,1),(0,1)]
+    with pytest.raises(AssertionError):
+        mod.validated_plan(grid,(0,0),(0,1),lambda *_:(path,4))
