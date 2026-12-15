@@ -15,14 +15,18 @@ Generic wrapper για οποιονδήποτε risk-aware planner στο repo.
 - Προσπαθεί:
   1) Να γράψει lambda_effective σε attribute του planner (self.lambda_weight).
   2) Να καλέσει plan(...) με keyword για το λ (lambda_weight / risk_weight / lambda_risk).
-  3) Αν όλα αυτά δεν ταιριάξουν στο signature, καλεί plan() χωρίς λ
-     αλλά o planner έχει ήδη self.lambda_weight αν υπάρχει.
+  3) Reject unsupported planners rather than silently dropping the risk weight.
 """
 
 from typing import Any, Tuple
+import inspect
 
-from user_preferences import parse_human_preference, HumanPreference
-from human_risk_policy import HumanRiskPolicy, HumanRiskConfig
+if __package__:
+    from .user_preferences import parse_human_preference, HumanPreference
+    from .human_risk_policy import HumanRiskPolicy, HumanRiskConfig
+else:
+    from user_preferences import parse_human_preference, HumanPreference
+    from human_risk_policy import HumanRiskPolicy, HumanRiskConfig
 
 
 class HumanAwarePlannerWrapper:
@@ -104,7 +108,7 @@ class HumanAwarePlannerWrapper:
         - Υπολογίζει lambda_effective.
         - Αν ο planner έχει attribute 'lambda_weight', το ορίζει.
         - Προσπαθεί να καλέσει plan(...) με keyword για το λ.
-        - Αν δεν ταιριάξει το signature, κάνει fallback σε απλή κλήση plan().
+        - Rejects planners that expose no supported risk-weight interface.
 
         Επιστρέφει:
             (result, lambda_effective)
@@ -112,29 +116,15 @@ class HumanAwarePlannerWrapper:
         """
         lambda_eff = self.compute_lambda_effective(lambda_robot)
 
-        # 1) Γράφουμε το λ ως attribute αν υπάρχει
+        # Select a declared API before calling; never hide a planner's internal
+        # TypeError or claim that a weight was applied when it was ignored.
+        parameters = inspect.signature(self.planner.plan).parameters
+        for key in ("lambda_weight", "risk_weight", "lambda_risk"):
+            if key in parameters:
+                if key in kwargs:
+                    raise ValueError(f"{key} is controlled by the human preference wrapper")
+                return self.planner.plan(*args, **{key: lambda_eff}, **kwargs), lambda_eff
         if hasattr(self.planner, "lambda_weight"):
-            setattr(self.planner, "lambda_weight", lambda_eff)
-
-        # 2) Προσπαθούμε να το περάσουμε ως keyword σε plan(...)
-        try:
-            return (
-                self.planner.plan(*args, lambda_weight=lambda_eff, **kwargs),
-                lambda_eff,
-            )
-        except TypeError:
-            try:
-                return (
-                    self.planner.plan(*args, risk_weight=lambda_eff, **kwargs),
-                    lambda_eff,
-                )
-            except TypeError:
-                try:
-                    return (
-                        self.planner.plan(*args, lambda_risk=lambda_eff, **kwargs),
-                        lambda_eff,
-                    )
-                except TypeError:
-                    # 3) Τελικό fallback: καλούμε χωρίς λ,
-                    # αλλά ο planner έχει ήδη self.lambda_weight αν το υποστηρίζει.
-                    return self.planner.plan(*args, **kwargs), lambda_eff
+            self.planner.lambda_weight = lambda_eff
+            return self.planner.plan(*args, **kwargs), lambda_eff
+        raise TypeError("underlying planner does not expose a supported risk-weight interface")

@@ -4,7 +4,7 @@ These are historical research prototypes, not the canonical Nav2 implementation.
 
 Grid RRT/RRT* check full edges and final goal connections, reject unknown cells and return None on failure. These are point-grid checks, not footprint or hardware safety validation. Frontier clustering uses four-neighbor unknown adjacency, including boundaries. Pure pursuit here returns a wrapped heading error, not a wheel or curvature command.
 
-Cross-folder consumers include plotting scripts in this directory and the C10 human-preference demo. Continuous PRM, C10 risk integration, other legacy modules, actual ROS 2 execution and physical evidence require separate verification. No recorded evidence has been changed.
+Cross-folder consumers include plotting scripts in this directory and the C10 human-preference demo. Continuous PRM now uses actual neighbor edges, includes the goal, and requires an explicit collision model or free-space assumption; C10 passes a supported risk weight and uses an explicitly synthetic risk field. Other legacy modules, actual ROS 2 execution and physical evidence require separate verification. No recorded evidence has been changed.
 
 Run from repository root:
 
