@@ -18,13 +18,12 @@ from typing import Dict, List, Tuple
 APP_TITLE: str = "DynNav · Autonomous Navigation Research Dashboard"
 APP_ICON: str = "🛰️"
 APP_TAGLINE: str = (
-    "Uncertainty-aware · Risk-sensitive · Learning-augmented · Formally verified"
+    "Uncertainty-aware · Risk-sensitive · Learning-augmented · Research prototypes"
 )
 AUTHOR: str = "Panagiota Grosdouli"
 AFFILIATION: str = "Democritus University of Thrace — ECE"
 REPO_URL: str = (
-    "https://github.com/panagiotagrosdouli/"
-    "DynNav-Dynamic-Navigation-Rerouting-in-Unknown-Environments"
+    "https://github.com/panagiotagrosdouli/DynNav"
 )
 
 # ---------------------------------------------------------------------------
