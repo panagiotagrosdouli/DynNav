@@ -13,7 +13,7 @@ import uuid
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 BRINGUP = ROOT / "ros2_ws/src/dynnav_bringup/scripts"
-MISSION_IDS = frozenset([*(f"C{i:02d}" for i in range(1, 11)), "C11", "C12", "C13", "C14", "C15", "C16", "C17", "C18", "C19", "C20", "C21", "C22", "C23"])
+MISSION_IDS = frozenset([*(f"C{i:02d}" for i in range(1, 11)), "C11", "C12", "C13", "C14", "C15", "C16", "C17", "C18", "C19", "C20", "C21", "C22", "C23", "C24"])
 
 
 def mission_command(robot_id, out, clearance, fixed_target=False):
@@ -42,7 +42,7 @@ def mission_command(robot_id, out, clearance, fixed_target=False):
         script = ROOT / registry(robot_id)[0]["directory"] / "robot/research.py"
         return [py, str(script), "--out", str(out / robot_id.lower()), "--clearance", str(clearance),
                 "--bundle", str(out / "bundle")] + (["--strategy", "fixed_target"] if fixed_target else [])
-    if robot_id in {"C11", "C12", "C13", "C14", "C16", "C19", "C20", "C23"}:
+    if robot_id in {"C11", "C12", "C13", "C14", "C16", "C19", "C20", "C23", "C24"}:
         from build import registry
         script = ROOT / registry(robot_id)[0]["directory"] / "robot/research.py"
         return [py, str(script), "--out", str(out / robot_id.lower()),
@@ -88,7 +88,7 @@ def main(robot_id):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--prepare-only", action="store_true", help="generate bundle without starting ROS")
     mode.add_argument("--check-only", action="store_true", help="check startup, then stop without motion")
-    mode.add_argument("--mission", action="store_true", help="run existing scoped probe/mission and exit; C01-C23 only")
+    mode.add_argument("--mission", action="store_true", help="run existing scoped probe/mission and exit; C01-C24 only")
     parser.add_argument("--fixed-target", action="store_true", help="C22 mission fixed-target baseline")
     args = parser.parse_args()
     if args.fixed_target and (robot_id != "C22" or not args.mission):

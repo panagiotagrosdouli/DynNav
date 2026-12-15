@@ -125,6 +125,11 @@ jobs:
             C12|C13|C14|C16|C19|C20|C23)
               python3 "$(dirname "$local_launch")/research.py" --out "$out/research" --clearance "$clearance"
               ;;
+            C24)
+              python3 -m venv --system-site-packages /tmp/dynnav-c24-venv
+              /tmp/dynnav-c24-venv/bin/python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+              /tmp/dynnav-c24-venv/bin/python "$(dirname "$local_launch")/research.py" --out "$out/research" --clearance "$clearance"
+              ;;
             C21|C22)
               python3 -m venv --system-site-packages /tmp/dynnav-c21-venv
               /tmp/dynnav-c21-venv/bin/python -m pip install torch --index-url https://download.pytorch.org/whl/cpu

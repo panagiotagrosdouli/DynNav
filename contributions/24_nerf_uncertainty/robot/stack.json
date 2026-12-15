@@ -44,7 +44,7 @@
   },
   "mission": {
     "name": "Estimate neural-map uncertainty",
-    "mode": "not_integrated",
+    "mode": "scoped_diagnostic",
     "claim_gate": "Train identified NeRF models and evaluate calibration.",
     "physical_robot_trials": 0
   }

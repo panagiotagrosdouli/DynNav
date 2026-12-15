@@ -124,8 +124,14 @@ def evaluate(rgb, depth, cal):
     return result, arrays
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
+def main(robot_id="C23", evaluator=None, model_path=None, artifact_name="gaussians.npz"):
+    if robot_id not in ("C23", "C24"):
+        raise ValueError("unsupported RGB-D robot")
+    if model_path is None:
+        model_path = HERE / "model.sdf"
+    if evaluator is None:
+        evaluator = lambda rgb, depth, cal, out: evaluate(rgb, depth, cal)
+    p = argparse.ArgumentParser(description=f"{robot_id} passive RGB-D research diagnostic")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--clearance", type=float, required=True)
     args = p.parse_args()
@@ -139,7 +145,7 @@ def main():
     from sensor_msgs.msg import Image
 
     args.out.mkdir(parents=True, exist_ok=True)
-    report = dict(id="C23", passed=False, actuation_commanded=False, physical_robot_trials=0)
+    report = dict(id=robot_id, passed=False, actuation_commanded=False, physical_robot_trials=0)
     frames = {k: deque(maxlen=12) for k in ("rgb", "depth")}
     rejected = {k: 0 for k in frames}
 
@@ -158,7 +164,7 @@ def main():
             rejected[kind] += 1
 
     rclpy.init()
-    node = Node("c23_splat_live_geometry")
+    node = Node(robot_id.lower()+"_live_rgbd")
     try:
         subs = [node.create_subscription(Image, "/"+k, lambda m,k=k:collect(m,k), qos_profile_sensor_data)
                 for k in frames]
@@ -176,9 +182,9 @@ def main():
         report.update(stamps_ns=[a["stamp_ns"],b["stamp_ns"]], synchronization_skew_ns=abs(a["stamp_ns"]-b["stamp_ns"]),
                       source_sha256={k:x["sha256"] for k,x in zip(frames,pair)},
                       source_encoding={k:x["encoding"] for k,x in zip(frames,pair)},
-                      model_sdf_sha256=hashlib.sha256((HERE/"model.sdf").read_bytes()).hexdigest())
-        result, arrays = evaluate(a["array"],b["array"],calibration())
-        np.savez_compressed(args.out/"gaussians.npz", **arrays)
+                      model_sdf_sha256=hashlib.sha256(model_path.read_bytes()).hexdigest())
+        result, arrays = evaluator(a["array"],b["array"],calibration(model_path),args.out)
+        np.savez_compressed(args.out/artifact_name, **arrays)
         report.update(result)
         json.dumps(report, allow_nan=False)
     except Exception as exc:
