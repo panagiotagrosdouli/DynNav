@@ -305,3 +305,7 @@ The upgraded version makes the module stronger by validating whether parsed miss
 [C19 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c19)
 
 [Experimental results and limitations](../../docs/PHASE2_RESULTS.md)
+
+## Independent real-image instruction grounding candidate
+
+[NaviTrace](https://huggingface.co/datasets/leggedrobotics/navitrace) supplies expert image-space instructions and traces. [Country-disjoint endpoint baseline](../../.github/workflows/real-navitrace-grounding.yml) pending execution; not deployed LLM or metric waypoint navigation.

@@ -299,3 +299,7 @@ The upgraded version adds measurable semantic grounding and blocked-transition p
 [C17 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c17)
 
 [Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)
+
+## Independent semantic RGB-D candidate
+
+[Original NYU Depth V2](https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html) supplies real Kinect imagery, raw depth and dense human labels. [New acquisition/evaluation](../../.github/workflows/independent-semantic-failure.yml) freezes the official scene-disjoint split and six-class RGB/depth baseline. Pending execution; metric graph grounding remains open.

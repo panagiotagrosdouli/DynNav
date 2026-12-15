@@ -20,3 +20,7 @@ For C06 require same-session samples, documented discharge-current sign, calibra
 ## All C00-C27
 
 Use [existing gate registry](../configs/contributions/real_data_gate.json) as the current evidence boundary. Freeze splits by independent environment/session/robot as appropriate, log source hashes, compare fixed baselines, retain all failures, report denominator and uncertainty. Unit tests use fixtures only. Do not set full_real_world_validation based on pipeline success. Require physical device access, calibration and approvals before any hardware claim. No new physical trial is asserted.
+
+### Logged control acquisition update
+
+The new [FrodoBots workflow](../.github/workflows/frodobots-logged-controls.yml) selects three distinct robots/countries/shards from pinned metadata and evaluates actual logged commands and measured wheel RPM versus persistence. It downloads only three original shards, does not extract images/audio, and retains checksums. No source reward, offline RL training, or curriculum result is claimed. New source acquisition is pending.

@@ -325,3 +325,7 @@ The upgraded version makes the module stronger by evaluating root-cause attribut
 [C14 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c14)
 
 [Experimental results and limitations](../../docs/PHASE2_RESULTS.md)
+
+## Independent original failure annotation candidate
+
+[Pinned RoboNar original annotations](https://huggingface.co/datasets/robonar/robonar/blob/94a16bbea48bfacf8f0c9d0735a93f9e269db6cf/annotations.json): [byte acquisition and day holdout](../../.github/workflows/independent-semantic-failure.yml) pending. Expert reasons are not identified causal effects. [Paired physical intake](../../docs/INDEPENDENT_REAL_WORLD_GAP_PROGRAMME.md) requires actual matched outcomes.

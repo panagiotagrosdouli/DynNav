@@ -295,3 +295,7 @@ Four original MiR100 CSV recordings were retrieved and evaluated without generat
 - [FRIULBOT](https://github.com/diegotiozzo21/FRIULBOT_DATASET) documents recorded battery voltage/current and wheel odometry in vineyard runs. Acquisition and data/license verification remain open; the source is a candidate, not an executed experiment.
 
 These are **separate physical datasets**, not synchronized energy and RSSI from one robot. No joint resource planner or physical actuation validation is claimed. Direct source downloads were unavailable in the authoring environment; [CI acquisition and evaluation](../../.github/workflows/c06-external-observations.yml) must succeed before reporting empirical results. The existing MiR100 and Dingo results remain separate.
+
+## Simultaneous physical power and radio gate
+
+[Physical gap intake](../../docs/INDEPENDENT_REAL_WORLD_GAP_PROGRAMME.md) accepts only same-source/session voltage, current and RSSI with explicit time basis and gap-aware integration. No qualifying simultaneous session acquired; separate datasets remain separate.

@@ -343,3 +343,7 @@ The upgraded version makes this layer safer by validating VLM outputs before the
 [C11 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c11)
 
 [Experimental results and limitations](../../docs/PHASE2_RESULTS.md)
+
+## Independent real-image grounding candidate
+
+[NaviTrace public validation](https://huggingface.co/datasets/leggedrobotics/navitrace) has real images and expert annotations. [New country-disjoint endpoint baseline](../../.github/workflows/real-navitrace-grounding.yml) uses no hidden test labels. Pending execution; no VLM or metric navigation validation claim.
