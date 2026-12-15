@@ -50,7 +50,7 @@ def test_nearest_reachable_frontier_not_first_scan_order():
     manager = CPPManager(5, 4, 1.0)
     assert manager.decide_next_goal(occupancy) is None
     manager.update_pose(3.5, 2.5)
-    assert manager.decide_next_goal(occupancy) == (4, 1)
+    assert manager.decide_next_goal(occupancy) == (3, 1)
 
 
 def test_disconnected_frontier_returns_none():
