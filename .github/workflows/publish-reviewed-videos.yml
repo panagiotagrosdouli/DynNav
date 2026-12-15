@@ -9,7 +9,7 @@ permissions:
   actions: read
 jobs:
   publish:
-    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'robotics/whole-repo-authentic-sensor-validation'
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'evidence/native-replay-and-reviewed-videos'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -23,16 +23,27 @@ jobs:
         with:
           github-token: ${{ github.token }}
           run-id: 49654238684
-          pattern: dedicated-C0[1-6]
+          pattern: 'dedicated-C0[1-9]'
           path: /tmp/reviewed-dynnav-artifacts
-      - name: Verify and stage reviewed previews without executing artifact code
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49654238684
+          pattern: 'dedicated-C1[0-2]'
+          path: /tmp/reviewed-dynnav-artifacts
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49655654052
+          name: C27-theory-reference
+          path: /tmp/reviewed-dynnav-artifacts/C27-theory-reference
+      - name: Verify and stage reviewed previews
         run: |
           python3 scripts/real_robot/publish_reviewed_videos.py --artifacts /tmp/reviewed-dynnav-artifacts
-          git add -- 'contributions/*/README.md' 'contributions/*/robot/research_video.gif' 'contributions/*/robot/research_video.json'
+          git add -- 'contributions/*/README.md' 'contributions/*/robot/research_video.gif' 'contributions/*/robot/research_video.json' 'contributions/27_Recoverability_Theory/reference/research_video.gif' 'contributions/27_Recoverability_Theory/reference/research_video.json'
           git diff --cached --stat
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Embed six reviewed original Gazebo recordings with exact outcome and provenance"
-          # No force: reject concurrent branch updates. Never write directly to main.
-          git push origin HEAD:refs/heads/robotics/whole-repo-authentic-sensor-validation
+          git commit -m "Embed thirteen reviewed original Gazebo recordings with exact outcome and provenance"
+          git push origin HEAD:refs/heads/evidence/native-replay-and-reviewed-videos

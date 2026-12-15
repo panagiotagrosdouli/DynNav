@@ -1,7 +1,6 @@
 {
-  "run_id": 49654238684,
-  "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
-  "review_scope": "Downloaded original ZIPs, checked all manifest SHA-256 values and inspected representative frames; not proof of algorithmic superiority.",
+  "schema": 2,
+  "review_scope": "Thirteen original downloaded ZIPs, verified manifest hashes and representative frames. No physical deployment or algorithmic superiority claim.",
   "artifacts": [
     {
       "id": "C01",
@@ -13,7 +12,11 @@
         "preview.gif": "56f9dbd27de471bba3b405d78ec9a0afc44124a5ebde1cbff5b0fff42a783772",
         "video_metadata.json": "b24a4466add25f0e11f4b1ddd304476c33dd1ab9a1650b028ac2d0c950bfa447",
         "windows.txt": "73eafd375a1855d9261ad7ba77cc87576e23ac808a039ca8f78bffbcbe2978ef"
-      }
+      },
+      "run_id": 49654238684,
+      "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+      "artifact_name": "dedicated-C01",
+      "scope": "scoped_experiment"
     },
     {
       "id": "C02",
@@ -25,7 +28,11 @@
         "preview.gif": "5390f16f17170be8bc29457b88a86bc8247ad1ffe41f27b1a8e1b4d5df8b874f",
         "video_metadata.json": "5c4938586ff777e6565a61bdb10899d407b0eeefb4558fb069e12f4158ce3ec8",
         "windows.txt": "893a65da65b9a1055c41056d3d7c541491349f1f7c0d60d426fe9fa86bcb389d"
-      }
+      },
+      "run_id": 49654238684,
+      "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+      "artifact_name": "dedicated-C02",
+      "scope": "scoped_experiment"
     },
     {
       "id": "C03",
@@ -37,7 +44,11 @@
         "preview.gif": "798ce4065e2a5793ef410d8ec0b1a792130bc3205c50257fdf48142cc14a5b53",
         "video_metadata.json": "484970156fe7aa1c9db5e1fafe90094c09ff5d69a71af1c599f514291d714c47",
         "windows.txt": "8f1e40bc6607cbc8514fb3e387c36f83b0a04a0373058a06d2b9f37af45b7819"
-      }
+      },
+      "run_id": 49654238684,
+      "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+      "artifact_name": "dedicated-C03",
+      "scope": "scoped_experiment"
     },
     {
       "id": "C04",
@@ -49,7 +60,11 @@
         "preview.gif": "330f99dcb53977d416394e798c677b4ebf9872a2ae70b1e03bed867cc6c7a397",
         "video_metadata.json": "a0c48ad7cb959316bd222d149c9a7d0d44c44fa184bb5db01a837d44e07f53ac",
         "windows.txt": "07dcece47fd605109e8bd6acdbceb78f1209bbd744d4c118899031996b6540f6"
-      }
+      },
+      "run_id": 49654238684,
+      "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+      "artifact_name": "dedicated-C04",
+      "scope": "scoped_experiment"
     },
     {
       "id": "C05",
@@ -61,7 +76,11 @@
         "preview.gif": "9708b030a70b5d90dd6699edee7a6144a0493e05c01b6c173e748424c4b16146",
         "video_metadata.json": "2c9b30e5aac7c84a0771ff8a3e3327dc890854ebfc9fe13f731f9f7557765627",
         "windows.txt": "c7d106dd19fb20c523a9acb5016eea6fe5233525087b42359b838e5877d53455"
-      }
+      },
+      "run_id": 49654238684,
+      "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+      "artifact_name": "dedicated-C05",
+      "scope": "scoped_experiment"
     },
     {
       "id": "C06",
@@ -73,6 +92,122 @@
         "preview.gif": "98044d5770a471658bd436128e2a19a4c9127ced8eb4f21fe86b4e83963f5e26",
         "video_metadata.json": "061dc39b61e392bde0ab616282882a7f61086ef5fe625272a86e5cab3a69936c",
         "windows.txt": "d58ecb9ee066b996d79115444f5b5156c086c5b70f7ddc54da572f0bb4925144"
+      },
+      "run_id": 49654238684,
+      "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+      "artifact_name": "dedicated-C06",
+      "scope": "scoped_experiment"
+    },
+    {
+      "id": "C07",
+      "artifact_id": 16933978007,
+      "duration_seconds": 10.5,
+      "exit_code": 0,
+      "run_id": 49654238684,
+      "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+      "artifact_name": "dedicated-C07",
+      "scope": "scoped_experiment",
+      "sha256": {
+        "mission.mp4": "774265c054db1625a50a10bcc816786e795a1b338b033fcf5b3b8e6e1e423a1c",
+        "preview.gif": "696c5460e9841716f4f5ba509a05e8cf256f78b8017d35578c022f6a6c3b1e70",
+        "video_metadata.json": "12715009f95cc9b2e346fa1189a0eae8ab4be50f3657544c564cfaf9904de476",
+        "windows.txt": "ff8c2f417d9139a81f8057041596902d47a655c8a6c2c7bd161ca2dc7307f8ab"
+      }
+    },
+    {
+      "id": "C08",
+      "artifact_id": 16932339901,
+      "duration_seconds": 8.625,
+      "exit_code": 0,
+      "run_id": 49654238684,
+      "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+      "artifact_name": "dedicated-C08",
+      "scope": "scoped_experiment",
+      "sha256": {
+        "mission.mp4": "0291585bd7cd38af14970be6d40b6e44962f7f18fee7903d9a2055b41360b382",
+        "preview.gif": "d0b04d71cacdd46bf46235bdca0aa5beb13bb499a7f9102875653c0ef31d51d0",
+        "video_metadata.json": "dc30e3e0b4e5a94a8a3db224c8cdeb941342435afa7f02a3791fa88717170250",
+        "windows.txt": "e46356e23ce3f99a78f4781ab64c3d3fd1d0f0bf07f5624fddbb7681c52ee5f9"
+      }
+    },
+    {
+      "id": "C09",
+      "artifact_id": 16934996570,
+      "duration_seconds": 12.625,
+      "exit_code": 0,
+      "run_id": 49654238684,
+      "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+      "artifact_name": "dedicated-C09",
+      "scope": "scoped_experiment",
+      "sha256": {
+        "mission.mp4": "88124044cd497e263914abc4ae37299766624ebff2d4817c6a94509008fe2cbd",
+        "preview.gif": "cd9be6737f7fdf94c69ffe6fdbb66a1e31823db06c897bc06c8558b509c89b32",
+        "video_metadata.json": "145d2ec862c1e393fd05b67dbb3a56613794d3890f61a05502a93ba7d40e7bd3",
+        "windows.txt": "481033f37285e295e48827feeede624c0d75b0e42531e8b47a581673bbfb9858"
+      }
+    },
+    {
+      "id": "C10",
+      "artifact_id": 16935210852,
+      "duration_seconds": 8.375,
+      "exit_code": 0,
+      "run_id": 49654238684,
+      "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+      "artifact_name": "dedicated-C10",
+      "scope": "scoped_experiment",
+      "sha256": {
+        "mission.mp4": "655b16024cb7534eab2b4c39cb75d9047f3eeb979f3bfca45982753c406a1eac",
+        "preview.gif": "69e40695dc4e6c8a99684ce962a892cb278cdb6a2f5240062d0121e84b8a4ccd",
+        "video_metadata.json": "c4aebb9557a25586ae1edca3f7a07800cfc91f0258152f9a883a3c088285c9f5",
+        "windows.txt": "fead1f19f854f70c6b728ffaf1aa1a29c962120031c725b90958a67dfcc40c37"
+      }
+    },
+    {
+      "id": "C11",
+      "artifact_id": 16934918474,
+      "duration_seconds": 8.625,
+      "exit_code": 0,
+      "run_id": 49654238684,
+      "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+      "artifact_name": "dedicated-C11",
+      "scope": "scoped_experiment",
+      "sha256": {
+        "mission.mp4": "840187698ffe02913a66ef7298263982e783dfcf031f6f4b3b4946e960641677",
+        "preview.gif": "13f9766619797f78bf9506e702b70e177f6100572a28a059a57c226eb5fe3355",
+        "video_metadata.json": "ee3e59cfacc05929c18ae45a76b2ff45255222dc775bd0522844e4d8b00a91d3",
+        "windows.txt": "895dd8f2f18c4ab5b8cdc08b3fb942b48eba8d4a4a7ca2e9953bc5c54ec8d35c"
+      }
+    },
+    {
+      "id": "C12",
+      "artifact_id": 16933269165,
+      "duration_seconds": 4.875,
+      "exit_code": 0,
+      "run_id": 49654238684,
+      "source_revision": "d11d685377ba1b13e690813414b7e996734a526d",
+      "artifact_name": "dedicated-C12",
+      "scope": "scoped_experiment",
+      "sha256": {
+        "mission.mp4": "1ddaac87dec99dbb1cf505738edfcea47466b8864593fc1eb6b2328365e7526a",
+        "preview.gif": "22a87038334147919ea0ef5031425b19e163d38b538bd78ccec317cdef3a837f",
+        "video_metadata.json": "37d020bc564388810b3f87a113e862dbe0750f10e975beb9d09e688ce239a7a1",
+        "windows.txt": "12263519df25dfacb9dde1ac49b89d0216fa64927297aceaa151b4bf7ce4172f"
+      }
+    },
+    {
+      "id": "C27",
+      "artifact_id": 16933229733,
+      "duration_seconds": 10.25,
+      "exit_code": 0,
+      "run_id": 49655654052,
+      "source_revision": "83752ca58e18755d0f634da5a2b86f8629713655",
+      "artifact_name": "C27-theory-reference",
+      "scope": "theory_reference",
+      "sha256": {
+        "mission.mp4": "3c6183081fbe83c661e087202bba644d999cf90cfc1b0c723898db27d10fc4c6",
+        "preview.gif": "e7bd9abfcf7654afff1c599aa45d30a51f73bff50e4973cd3ec12955ed17940c",
+        "video_metadata.json": "bc43759a517d70f6c3b5f2f24449dff0a64d3bb2c48cbcde61e8848281c1a1a8",
+        "windows.txt": "e578a9ad7fd64db208cb5a3483fad052ce5e64049391cb54c1aeeccf5c1635bd"
       }
     }
   ]

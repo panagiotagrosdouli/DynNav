@@ -1,4 +1,4 @@
-"""Stage only explicitly reviewed immutable-run artifacts into the relevant READMEs."""
+"""Stage only reviewed artifacts; no code from the downloaded archives is run."""
 import argparse
 import json
 from pathlib import Path
@@ -14,16 +14,22 @@ def main():
     parser.add_argument("--artifacts",required=True,type=Path)
     args=parser.parse_args()
     reviewed=json.loads((ROOT/"scripts/real_robot/reviewed_videos.json").read_text())
+    seen=set()
     for row in reviewed["artifacts"]:
-        directory=args.artifacts/("dedicated-"+row["id"])
+        rid=row["id"]
+        if rid in seen:
+            raise ValueError("duplicate contribution")
+        seen.add(rid)
+        directory=args.artifacts/row["artifact_name"]
         report=json.loads((directory/"video_evidence.json").read_text())
-        if (report["contribution"]!=row["id"] or report["run_id"]!=str(reviewed["run_id"])
-                or report["source_revision"]!=reviewed["source_revision"]
+        if (report["contribution"]!=rid or report["run_id"]!=str(row["run_id"])
+                or report["source_revision"]!=row["source_revision"]
+                or report["scope"]!=row["scope"] or report["arm"]!="default"
                 or report["experiment_exit_code"]!=row["exit_code"]
                 or report["duration_seconds"]!=row["duration_seconds"]
                 or report["sha256"]!=row["sha256"]):
-            raise ValueError("reviewed manifest mismatch: "+row["id"])
-        url=f"https://github.com/panagiotagrosdouli/DynNav/actions/runs/{reviewed['run_id']}/artifacts/{row['artifact_id']}"
+            raise ValueError("reviewed manifest mismatch: "+rid)
+        url=f"https://github.com/panagiotagrosdouli/DynNav/actions/runs/{row['run_id']}/artifacts/{row['artifact_id']}"
         print(publish(directory,url,ROOT))
 
 
