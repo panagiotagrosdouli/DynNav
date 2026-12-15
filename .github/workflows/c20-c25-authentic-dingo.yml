@@ -5,6 +5,7 @@ name: Real Dingo offline C20 C21 C22
 on:
   pull_request:
     paths:
+      - 'configs/contributions/full_recorded_validation.json'
       - 'scripts/authentic_late/**'
       - '.github/workflows/c20-c25-authentic-dingo.yml'
   workflow_dispatch:

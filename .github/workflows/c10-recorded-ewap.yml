@@ -7,6 +7,7 @@ name: C10 recorded EWAP pedestrian context replay
 on:
   pull_request:
     paths:
+      - 'configs/contributions/full_recorded_validation.json'
       - "contributions/10_human_language_ethics/**"
       - "evidence/c10_ewap_pedestrian_context_2026-12-10.json"
       - ".github/workflows/c10-recorded-ewap.yml"

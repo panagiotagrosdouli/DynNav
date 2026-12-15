@@ -6,6 +6,7 @@ name: C09 authentic MR.CLAM range replay
 on:
   pull_request:
     paths:
+      - 'configs/contributions/full_recorded_validation.json'
       - "contributions/09_multi_robot/**"
       - "evidence/c09_mrclam_recorded_ranges_2026-12-10.json"
       - ".github/workflows/c09-recorded-mrclam.yml"

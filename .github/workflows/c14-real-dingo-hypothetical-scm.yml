@@ -7,6 +7,7 @@ name: C14 paired causal SCM and original Dingo odometry proxy study
 on:
   pull_request:
     paths:
+      - 'configs/contributions/full_recorded_validation.json'
       - "contributions/14_causal_risk_attribution/**"
       - ".github/workflows/c14-real-dingo-hypothetical-scm.yml"
   workflow_dispatch:

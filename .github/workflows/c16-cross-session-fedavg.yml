@@ -6,6 +6,7 @@ name: C16 offline cross-session FedAvg
 on:
   pull_request:
     paths:
+      - 'configs/contributions/full_recorded_validation.json'
       - "contributions/16_federated_nav_learning/**"
       - ".github/workflows/c16-cross-session-fedavg.yml"
   workflow_dispatch:

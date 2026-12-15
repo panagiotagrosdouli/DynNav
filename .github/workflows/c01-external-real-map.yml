@@ -2,6 +2,7 @@ name: C01 frozen production ERGO external real-map benchmark
 on:
   pull_request:
     paths:
+      - 'configs/contributions/full_recorded_validation.json'
       - 'contributions/01_learned_astar/experiments/*external_real_map.py'
       - 'contributions/01_learned_astar/experiments/native_map_benchmark.cpp'
       - 'ros2_ws/src/dynnav_nav2_cpp/include/dynnav_nav2_cpp/c01_*.hpp'

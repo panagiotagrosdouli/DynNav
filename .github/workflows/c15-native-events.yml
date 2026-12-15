@@ -6,6 +6,7 @@ name: C15 native DAVIS event stream audit
 on:
   pull_request:
     paths:
+      - 'configs/contributions/full_recorded_validation.json'
       - "contributions/15_neuromorphic_sensing/**"
       - ".github/workflows/c15-native-events.yml"
   workflow_dispatch:

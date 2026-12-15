@@ -2,6 +2,7 @@ name: C03 real cross-session route-risk evaluation
 on:
   pull_request:
     paths:
+      - 'configs/contributions/full_recorded_validation.json'
       - 'contributions/03_belief_risk_planning/experiments/*cross_session_route_risk.py'
       - '.github/workflows/c03-cross-session-route-risk.yml'
   workflow_dispatch:

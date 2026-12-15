@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "scope": "New real-recorded motion-history regression on five MR.CLAM physical robot pose streams from a pinned mirror. C13 is a trained one-step linear autoregression baseline, not an action-conditioned RSSM; C16 is an offline FedAvg optimization with disjoint recorded robot clients, not a deployed federation. Same recording session/site; no network/privacy or physical DynNav trial. Connector-reported Git blob IDs and byte lengths checked; independent raw SHA-256 not recomputed in this execution.",
+  "sources": [
+    {
+      "group": "mrclam",
+      "repository": "1988kramer/UTIAS-practice",
+      "revision": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+      "path": "MRCLAM_Dataset1/Robot1_Groundtruth.dat",
+      "git_blob": "637aaf3a208a87d7825ed56aa8ee67bd058e52ab",
+      "bytes": 4582218
+    },
+    {
+      "group": "mrclam",
+      "repository": "1988kramer/UTIAS-practice",
+      "revision": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+      "path": "MRCLAM_Dataset1/Robot2_Groundtruth.dat",
+      "git_blob": "9df50a46074d8dc541148fa4e40c8e4385a56bff",
+      "bytes": 4877839
+    },
+    {
+      "group": "mrclam",
+      "repository": "1988kramer/UTIAS-practice",
+      "revision": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+      "path": "MRCLAM_Dataset1/Robot3_Groundtruth.dat",
+      "git_blob": "f4ac198ed36495f26f5902ced5731d104eba4317",
+      "bytes": 5000487
+    },
+    {
+      "group": "mrclam",
+      "repository": "1988kramer/UTIAS-practice",
+      "revision": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+      "path": "MRCLAM_Dataset1/Robot4_Groundtruth.dat",
+      "git_blob": "20777318eae36b45b5dce5fb9c2bc0c0878b47c8",
+      "bytes": 5126974
+    },
+    {
+      "group": "mrclam",
+      "repository": "1988kramer/UTIAS-practice",
+      "revision": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+      "path": "MRCLAM_Dataset1/Robot5_Groundtruth.dat",
+      "git_blob": "105db567b2a40a6dfaadca537e02cf42915edee0",
+      "bytes": 4801688
+    }
+  ],
+  "raw_rows": [
+    81877,
+    86988,
+    89106,
+    91537,
+    85606
+  ],
+  "common_time_range_s": [
+    1248272264,
+    1248273763
+  ],
+  "window_samples": [
+    374,
+    375,
+    375,
+    374,
+    375
+  ],
+  "train_robots": [
+    1,
+    2,
+    3
+  ],
+  "validation_robot": 4,
+  "test_robot": 5,
+  "training": {
+    "rounds": 100,
+    "local_gradient_steps": 5,
+    "learning_rate": 0.5,
+    "l2_nonintercept": 0.0001,
+    "weights_initialized_to_zero": true,
+    "pooled_normalization": false,
+    "validation_used_for_selection": false,
+    "features": [
+      "intercept",
+      "previous_vx_m_s",
+      "previous_vy_m_s",
+      "last_vx_m_s",
+      "last_vy_m_s"
+    ],
+    "target": "next one-second displacement divided by one second"
+  },
+  "validation": {
+    "stationary": {
+      "n": 374,
+      "vector_mae_m_s": 0.047925353575117444,
+      "vector_rmse_m_s": 0.05448463138402208
+    },
+    "persistence": {
+      "n": 374,
+      "vector_mae_m_s": 0.009498500598774374,
+      "vector_rmse_m_s": 0.01522355071959063
+    },
+    "centralized": {
+      "n": 374,
+      "vector_mae_m_s": 0.025035514239287262,
+      "vector_rmse_m_s": 0.028752888888320487
+    },
+    "weighted_fedavg": {
+      "n": 374,
+      "vector_mae_m_s": 0.02505787989139679,
+      "vector_rmse_m_s": 0.028777011130014213
+    },
+    "uniform_fedavg": {
+      "n": 374,
+      "vector_mae_m_s": 0.025056013241789354,
+      "vector_rmse_m_s": 0.028774766724759322
+    }
+  },
+  "test": {
+    "stationary": {
+      "n": 375,
+      "vector_mae_m_s": 0.046677783591244804,
+      "vector_rmse_m_s": 0.053746455581216455
+    },
+    "persistence": {
+      "n": 375,
+      "vector_mae_m_s": 0.007409460675840079,
+      "vector_rmse_m_s": 0.011969467682005673
+    },
+    "centralized": {
+      "n": 375,
+      "vector_mae_m_s": 0.02370756249418028,
+      "vector_rmse_m_s": 0.027858957287731086
+    },
+    "weighted_fedavg": {
+      "n": 375,
+      "vector_mae_m_s": 0.023732302731179482,
+      "vector_rmse_m_s": 0.02788468588819958
+    },
+    "uniform_fedavg": {
+      "n": 375,
+      "vector_mae_m_s": 0.02373029681886738,
+      "vector_rmse_m_s": 0.02788232894876141
+    }
+  },
+  "models": {
+    "centralized": [
+      [
+        -0.00002628755827357013,
+        0.20879047596956282,
+        -0.01188187140037771,
+        0.22203005442672813,
+        -0.012774786340153518
+      ],
+      [
+        0.0005126823807056635,
+        -0.012944886116129343,
+        0.29903909255688144,
+        -0.012800128622550762,
+        0.30792395993909727
+      ]
+    ],
+    "weighted_fedavg": [
+      [
+        -0.00002604726734742766,
+        0.20875393654749713,
+        -0.011915360218528171,
+        0.22196618840866467,
+        -0.012802119437702488
+      ],
+      [
+        0.0005132626963164713,
+        -0.012950695248477438,
+        0.29854392636987287,
+        -0.012847167650768536,
+        0.3073544998349486
+      ]
+    ],
+    "uniform_fedavg": [
+      [
+        -0.00002646434089419522,
+        0.20878934356429651,
+        -0.011913196760323815,
+        0.22200250338245414,
+        -0.012800041300531311
+      ],
+      [
+        0.0005141509226435499,
+        -0.012959773883951173,
+        0.2985573304212085,
+        -0.012850925151283395,
+        0.30737276971331073
+      ]
+    ]
+  },
+  "estimated_fedavg_parameter_payload_bytes_per_model": 48000,
+  "actual_network_bytes_measured": false,
+  "physical_dynnav_trials": 0
+}

@@ -1,0 +1,48 @@
+name: Real MR.CLAM cross-robot motion learning
+on:
+  pull_request:
+    paths:
+      - 'scripts/dataset_program/mrclam_cross_robot_learning.mjs'
+      - 'evidence/mrclam_cross_robot_learning_2026-12-15.json'
+      - '.github/workflows/mrclam-cross-robot-learning.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recorded-learning:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/dataset_program/mrclam_cross_robot_learning.mjs
+      - name: Independently match retained metrics and weights
+        run: |
+          python3 - <<'PY'
+          import json,math
+          from pathlib import Path
+          a=json.loads(Path("results/mrclam_cross_robot_learning/report.json").read_text())
+          b=json.loads(Path("evidence/mrclam_cross_robot_learning_2026-12-15.json").read_text())
+          def check(a,b):
+              if isinstance(b,dict):
+                  assert a.keys()==b.keys()
+                  for k in b: check(a[k],b[k])
+              elif isinstance(b,list):
+                  assert len(a)==len(b)
+                  for x,y in zip(a,b): check(x,y)
+              elif isinstance(b,float): assert math.isclose(a,b,abs_tol=1e-10,rel_tol=1e-9)
+              else: assert a==b
+          for k in ("raw_rows","window_samples","validation","test","models","training","train_robots","validation_robot","test_robot"):
+              check(a[k],b[k])
+          assert len(a["sourceHashes"])==5
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mrclam-real-cross-robot-learning
+          path: results/mrclam_cross_robot_learning/
+          if-no-files-found: warn

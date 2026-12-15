@@ -7,6 +7,7 @@ name: C05 full-rate authentic front LiDAR and motion context
 on:
   pull_request:
     paths:
+      - 'configs/contributions/full_recorded_validation.json'
       - "contributions/05_safe_mode_navigation/experiments/eval_full_rate_recorded_safety.py"
       - "contributions/05_safe_mode_navigation/tests/test_full_rate_recorded_safety.py"
       - "contributions/05_safe_mode_navigation/code/safe_mode_controller.py"
