@@ -43,6 +43,20 @@ jobs:
         run: |
           mkdir -p results/quality
           python -m pip_audit --local --skip-editable --format json --output results/quality/python-vulnerabilities.json
+      - name: Summarize reported dependency advisories
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("results/quality/python-vulnerabilities.json")
+          if not p.is_file():
+              raise SystemExit("No vulnerability report generated")
+          data=json.loads(p.read_text())
+          for package in data["dependencies"]:
+              for advisory in package.get("vulns", []):
+                  print(package["name"], package["version"], advisory["id"], "fix versions:", advisory.get("fix_versions", []))
+          PY
       - name: Retain audit findings even on failure
         if: always()
         uses: actions/upload-artifact@v4
