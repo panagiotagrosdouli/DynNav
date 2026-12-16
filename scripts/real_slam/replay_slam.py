@@ -42,6 +42,7 @@ from scripts.audit_recorded_dingo_header_tf import stamp_ns
 from scripts.project_dingo_lidar_odom_offline import rotate
 from record_mission import stop_process
 from occupancy_export import save
+from causal_history import CausalHistory
 
 STRIDE=5
 ODOM_NS=100_000_000
@@ -63,8 +64,8 @@ def quat(v):
 
 def packets(path):
     counts=Counter()
-    odom=None
-    laser=None
+    odom_history=CausalHistory(ODOM_NS,TF_BAG_NS)
+    laser_history=CausalHistory(TF_HEADER_NS,TF_BAG_NS)
     last=-1
     out=[]
     with AnyReader([path]) as reader:
@@ -81,7 +82,7 @@ def packets(path):
                     p=xyz(msg.pose.pose.position)
                     q=quat(msg.pose.pose.orientation)
                     if all(math.isfinite(x) for x in p):
-                        odom=(bag_ns,ns,p,q)
+                        odom_history.add((int(bag_ns),ns,p,q))
                 counts["odom_messages"]+=1
             elif c.topic=="/tf":
                 for tf in msg.transforms:
@@ -92,7 +93,7 @@ def packets(path):
                         p=xyz(tf.transform.translation)
                         q=quat(tf.transform.rotation)
                         if all(math.isfinite(x) for x in p):
-                            laser=(bag_ns,ns,p,q)
+                            laser_history.add((int(bag_ns),ns,p,q))
                             counts["laser_tf_records"]+=1
             else:
                 i=counts["all_scans"]
@@ -105,11 +106,15 @@ def packets(path):
                     counts["invalid_stamp_or_frame"]+=1
                     continue
                 last=ns
-                if odom is None or not (0<=ns-odom[1]<=ODOM_NS and 0<=bag_ns-odom[0]<=TF_BAG_NS):
+                odom,reason=odom_history.select(int(bag_ns),ns)
+                if odom is None:
                     counts["missing_prior_odom"]+=1
+                    counts["odom_"+reason]+=1
                     continue
-                if laser is None or not (0<=ns-laser[1]<=TF_HEADER_NS and 0<=bag_ns-laser[0]<=TF_BAG_NS):
+                laser,reason=laser_history.select(int(bag_ns),ns)
+                if laser is None:
                     counts["missing_prior_laser_tf"]+=1
+                    counts["laser_tf_"+reason]+=1
                     continue
                 if rotate(rotate((0.,0.,1.),laser[3]),odom[3])[2]<math.cos(math.radians(5)):
                     counts["tilt_rejected"]+=1
@@ -122,8 +127,6 @@ def packets(path):
                     continue
                 out.append((ns,bag_ns,msg,odom,laser))
                 counts["accepted"]+=1
-    if len(out)<50:
-        raise ValueError("insufficient causally paired recorded scans: "+str(dict(counts)))
     return out,dict(counts)
 
 
@@ -282,7 +285,7 @@ def main():
         parser.error("isolated replay only")
     args.out.mkdir(parents=True,exist_ok=False)
     report=dict(passed=False,sequence=args.sequence,physical_dynnav_trials=0,
-        actual_ros2_runtime=True,simulator_used=False,ground_truth_fed_to_mapper=False,
+        actual_ros2_runtime=False,slam_process_started=False,simulator_used=False,ground_truth_fed_to_mapper=False,
         scope="installed SLAM Toolbox on causally paired measurements from original physical robot ROS1 bag, republished as actual ROS2 messages",
         scan_stride=STRIDE,max_prior_odom_header_ms=100,max_prior_laser_header_ms=100,
         max_prior_bag_ms=200,clock_sync_validated=False,extrinsics_validated=False,
@@ -294,6 +297,8 @@ def main():
         report.update(sources=sources,source_license=license_id)
         rows,counts=packets(paths[args.sequence+"_bag"])
         report["counts"]=counts
+        if len(rows)<50:
+            raise ValueError("insufficient causally paired recorded scans: "+str(counts))
         # Distro defaults are recorded alongside the exact overrides.
         share=subprocess.check_output(["ros2","pkg","prefix","--share","slam_toolbox"],text=True).strip()
         cfg=yaml.safe_load((Path(share)/"config/mapper_params_online_sync.yaml").read_text())
@@ -311,7 +316,9 @@ def main():
             child=subprocess.Popen(["ros2","launch","slam_toolbox","online_sync_launch.py",
                 "slam_params_file:="+str(config.resolve()),"use_sim_time:=true","autostart:=true"],
                 stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+            report["slam_process_started"]=True
             node.wait_ready(child,rows[0][0])
+            report["actual_ros2_runtime"]=True
             sent=0
             for row in rows:
                 if child.poll() is not None:
