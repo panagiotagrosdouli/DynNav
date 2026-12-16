@@ -123,14 +123,19 @@ class STLMonitor:
         self.violation_log: list[dict] = []
 
     def update(self, state: np.ndarray) -> dict[str, float]:
-        """Append state and evaluate all specs at current time."""
-        self._trajectory.append(state)
-        signal = np.array(self._trajectory)
+        """Append a finite snapshot; caller mutation cannot rewrite history."""
+        state = np.asarray(state, dtype=float)
+        if state.ndim != 1 or not state.size or not np.isfinite(state).all():
+            raise ValueError("STL requires a finite nonempty state vector")
+        if self._trajectory and state.shape != self._trajectory[-1].shape:
+            raise ValueError("STL state shape changed")
+        signal = np.array([*self._trajectory, state])
         t = len(signal) - 1
-        results = {}
-        for name, formula in self.specs:
-            rho = formula.robustness(signal, max(0, t))
-            results[name] = rho
+        results = {name: formula.robustness(signal, max(0, t)) for name, formula in self.specs}
+        if not np.isfinite(self.margin) or not all(np.isfinite(rho) for rho in results.values()):
+            raise ValueError("Nonfinite STL robustness or margin")
+        self._trajectory.append(state.copy())
+        for name, rho in results.items():
             if rho < self.margin:
                 entry = {"t": t, "spec": name, "rho": rho}
                 self.violation_log.append(entry)
@@ -215,9 +220,15 @@ class CBFSafetyFilter:
                 raise ValueError("C18 obstacle coordinate invalid")
             grad = self.dh_dx(pos, obs)
             h = self.h(pos, obs)
-            constraints.append((grad, -self.cfg.alpha * h))
+            bound = -self.cfg.alpha * h
+            if not np.isfinite(grad).all() or not np.isfinite(bound):
+                raise ValueError("Nonfinite CBF constraint")
+            constraints.append((grad, bound))
         def feasible(candidate: np.ndarray) -> bool:
-            return bool(all(float(a @ candidate) >= b - 1e-8 for a,b in constraints))
+            if not np.isfinite(candidate).all():
+                return False
+            values = [float(a @ candidate) - b for a,b in constraints]
+            return bool(all(np.isfinite(v) and v >= -1e-8 for v in values))
         candidates = [desired]
         for a,b in constraints:
             norm2 = float(a @ a)

@@ -16,6 +16,8 @@
 [Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49655654133/artifacts/16940758667) · [Video provenance](robot/research_video.json)
 
 Scope: scoped experiment; failed (exit 1). Original simulation footage, not a physical robot or proof of efficacy.
+
+**Scoped live implementation:** [research.py](robot/research.py). Four stationary simulated model instances and four ROS 2 nodes, intended twelve ring-neighbor rounds. This recording ended before consensus. Topic-name fix is in main; runtime revalidation remains pending. MR.CLAM evidence is separate.
 <!-- dynnav-research-video:end -->
 
 
@@ -373,6 +375,6 @@ The upgraded version makes the module stronger by evaluating consensus accuracy,
 
 [Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)
 
-### Scoped recorded result
+### Observed C26 ROS 2 failure and corrective change
 
-Failed before consensus: ROS 2 rejected numeric topic token. Not a completed consensus experiment.
+[Original failed scoped recording](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49655654133/artifacts/16940758667) terminated before consensus: `InvalidTopicNameException` on `/c26/consensus/0`. ROS 2 topic tokens cannot start with a digit. Use `agent_0` through `agent_3` in both publisher and subscriber names. Initialization is now inside the reporting guard. Added deterministic topic-name regression test. This is a targeted fix, not evidence of convergence until a native rerun succeeds. No physical trials or motion commands.

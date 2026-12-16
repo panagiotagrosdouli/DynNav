@@ -54,3 +54,15 @@ def test_real_map_trainer_requires_actual_torch_to_train():
     # Importing the trainer is dependency-light; PyTorch is only needed for
     # the separately executed model training, not for structure-only checks.
     assert callable(trainer.run)
+
+
+@pytest.mark.parametrize("steps",[4.5,True,0,-1])
+def test_invalid_diffusion_step_count(steps):
+    with pytest.raises(ValueError):
+        trainer.cosine_schedule(steps)
+
+
+@pytest.mark.parametrize("tile_size",[0,7,9,16.0,True])
+def test_invalid_tile_size_rejected_before_map_load(tile_size):
+    with pytest.raises(ValueError,match="Tile size"):
+        trainer.extract_tiles(Path("nonexistent.yaml"),tile_size)

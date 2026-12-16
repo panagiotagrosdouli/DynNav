@@ -16,6 +16,12 @@ NAMES=("c26","c26_peer1","c26_peer2","c26_peer3")
 ROUNDS=12
 
 
+def consensus_topic(i):
+    if type(i) is not int or not 0 <= i < len(NAMES):
+        raise ValueError("invalid agent index")
+    return f"/c26/consensus/agent_{i}"
+
+
 def neighbors(i):
     return ((i-1)%len(NAMES),(i+1)%len(NAMES))
 
@@ -60,10 +66,10 @@ def main():
             self.round=0
             self.inbox={}
             self.receipts=[]
-            self.pub=self.create_publisher(Float64MultiArray,"/c26/consensus/"+str(i),10)
+            self.pub=self.create_publisher(Float64MultiArray,consensus_topic(i),10)
             self.pose_sub=self.create_subscription(Odometry,"/c26/evaluation/"+NAMES[i],
                                                     self.on_pose,qos_profile_sensor_data)
-            self.peer_subs=[self.create_subscription(Float64MultiArray,"/c26/consensus/"+str(j),
+            self.peer_subs=[self.create_subscription(Float64MultiArray,consensus_topic(j),
                               lambda msg,j=j:self.on_peer(j,msg),10) for j in neighbors(i)]
 
         def on_pose(self,msg):
@@ -103,9 +109,7 @@ def main():
                 independent_processes=False)
     rclpy.init()
     executor=SingleThreadedExecutor()
-    agents=[Agent(i) for i in range(len(NAMES))]
-    for a in agents:
-        executor.add_node(a)
+    agents=[]
     bridge=None
 
     def until(predicate,seconds):
@@ -118,6 +122,10 @@ def main():
             raise RuntimeError("consensus phase deadline")
 
     try:
+        for i in range(len(NAMES)):
+            agent=Agent(i)
+            agents.append(agent)
+            executor.add_node(agent)
         with (args.out/"evaluation_bridge.log").open("w") as log:
             bridge=subprocess.Popen(["ros2","run","ros_gz_bridge","parameter_bridge",
                 "--ros-args","-p",f"config_file:={config.resolve()}"],stdout=log,

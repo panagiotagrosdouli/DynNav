@@ -12,6 +12,17 @@ spec.loader.exec_module(c26)
 
 
 class ConsensusTest(unittest.TestCase):
+    def test_ros_topic_tokens(self):
+        names=[c26.consensus_topic(i) for i in range(len(c26.NAMES))]
+        self.assertEqual(len(set(names)),4)
+        for name in names:
+            self.assertRegex(name,r"^/c26/consensus/agent_[0-3]$")
+            for token in name.split("/")[1:]:
+                self.assertRegex(token,r"^[A-Za-z_][A-Za-z0-9_]*$")
+        for invalid in (-1,4,True):
+            with self.assertRaises(ValueError):
+                c26.consensus_topic(invalid)
+
     def test_ring_convergence(self):
         values=np.array([[0,0],[-1.5,1.5],[-1.5,-1.5],[1.5,-1.5]])
         mean=values.mean(axis=0)
