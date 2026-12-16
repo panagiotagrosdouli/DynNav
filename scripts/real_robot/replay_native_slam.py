@@ -24,7 +24,8 @@ sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT/"scripts/dedicated_robot"))
 from record_mission import stop_process
 from replay_native_sensors import convert, field_digest
-from dynnav.recorded_dingo_adapter import DINGO_BYTES,DINGO_SOURCE,ODOM_TOPIC,SCAN_TOPIC,dingo_provenance
+from dynnav.recorded_dingo_adapter import ODOM_TOPIC,SCAN_TOPIC
+from scripts.real_robot.native_slam_sources import SEQUENCES,source_spec,verify_bag
 
 EDGE=("base_link","scan_front_link")
 
@@ -72,7 +73,8 @@ def stamp_ns(s):
     return sec*10**9+nano
 
 
-def run(bag,out,report):
+def run(bag,out,report,source=None):
+    source=source_spec() if source is None else source
     import rclpy
     from rclpy.node import Node
     from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy
@@ -181,7 +183,7 @@ def run(bag,out,report):
                 last=start_ns
                 for c,bag_ns,raw in itertools.chain([first],it):
                     bag_ns=int(bag_ns)
-                    if bag_ns<last or bag_ns-start_ns>300*10**9:
+                    if bag_ns<last or bag_ns-start_ns>source['max_duration_s']*10**9:
                         raise ValueError("invalid or unbounded original replay duration")
                     # Replay real bag-record time at 1x, preserving sensor-header times.
                     pump_until(start_wall+(bag_ns-start_ns)/1e9)
@@ -216,7 +218,7 @@ def run(bag,out,report):
                     rclpy.spin_once(node,timeout_sec=0.)
                 pump_until(time.monotonic()+5.)
                 report["source_duration_s"]=(last-start_ns)/1e9
-        if counts["published_scan"]!=2400 or counts["published_odom"]!=2328:
+        if counts["published_scan"]!=source['scan_count'] or counts["published_odom"]!=source['odom_count']:
             raise ValueError("incomplete original streams")
         if not counts["recorded_extrinsic_tf"]+counts["recorded_extrinsic_tf_static"]:
             raise ValueError("no original sensor extrinsic available")
@@ -237,19 +239,22 @@ def run(bag,out,report):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sequence",choices=tuple(SEQUENCES),default="dynamics_0")
     parser.add_argument("--bag",type=Path,required=True)
     parser.add_argument("--out",type=Path,required=True)
     args=parser.parse_args()
     if os.environ.get("ROS_DOMAIN_ID")!="179" or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")!="LOCALHOST":
         parser.error("isolated recorded replay only")
     args.out.mkdir(parents=True,exist_ok=True)
-    report=dict(passed=False,source=DINGO_SOURCE,source_sha256=None,physical_dynnav_trials=0,
+    source=source_spec(args.sequence)
+    report=dict(passed=False,sequence=args.sequence,source=source['source'],source_sha256=None,
+        source_license=source['license'],expected_scan_count=source['scan_count'],
+        expected_odom_count=source['odom_count'],max_source_duration_s=source['max_duration_s'],physical_dynnav_trials=0,
         actuation_commanded=False,clock_alignment_validated=False,extrinsics_calibrated=False,
         scope="actual native SLAM Toolbox mapping from original LiDAR and odometry, recorded extrinsic TF; odom TF explicitly derived from original pose; no absolute localization accuracy, map ground-truth alignment or physical deployment claim")
     try:
-        if args.bag.stat().st_size!=DINGO_BYTES:raise ValueError("incorrect original recording size")
-        report["source_sha256"]=dingo_provenance().verify_source(args.bag)
-        run(args.bag,args.out,report)
+        report["source_sha256"]=verify_bag(args.bag,source)
+        run(args.bag,args.out,report,source)
     except Exception as exc:report.update(passed=False,failure=f"{type(exc).__name__}: {exc}")
     (args.out/"report.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
     print(json.dumps({k:v for k,v in report.items() if k!="map_updates"},indent=2))
