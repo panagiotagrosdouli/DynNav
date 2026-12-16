@@ -1,0 +1,20 @@
+services:
+  scheduler:
+    build:
+      context: ..
+      dockerfile: orchestrator/Dockerfile
+    restart: unless-stopped
+    init: true
+    read_only: true
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 2.0
+    mem_limit: 512m
+    pids_limit: 64
+    volumes:
+      - state:/state
+      - ..:/repo:ro
+    tmpfs: [/tmp]
+volumes:
+  state:

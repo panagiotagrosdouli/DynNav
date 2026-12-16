@@ -1,0 +1,16 @@
+[Unit]
+Description=DynNav single-host durable task supervisor
+
+[Service]
+Type=simple
+WorkingDirectory=%h/DynNav
+ExecStart=/usr/bin/python3 -m orchestrator run --root %h/DynNav
+Restart=on-failure
+RestartSec=10
+KillMode=control-group
+TimeoutStopSec=15
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=default.target
