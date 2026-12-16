@@ -97,3 +97,21 @@ def test_seeded_reference_dijkstra():
         if r["found"]:
             assert r["path_length"] + r["energy_used"] == expected
             assert r["initial_battery_lower_bound"] - r["quantized_energy_used"] + r["quantized_energy_charged"] == r["final_battery_lower_bound"]
+
+
+@pytest.mark.parametrize("stations", [((0, 0), (False, 0)), ((False, 0), (0, 0)),
+                                      ((1, 0), (True, 0)), ((True, 0), (1, 0)),
+                                      ((0, 0), (0.0, 0)), ((0.0, 0), (0, 0)),
+                                      ((1, 0), (1.0, 0)), ((1.0, 0), (1, 0))])
+def test_station_types_checked_before_deduplication(stations):
+    with pytest.raises(ValueError):
+        energy_astar(np.zeros((1, 3), dtype=int), (0, 0), (2, 0),
+                     iter(stations), BatteryConfig())
+
+
+def test_valid_duplicate_stations_and_generator():
+    grid = np.zeros((1, 5), dtype=int)
+    cfg = BatteryConfig(3, 1, 0, 100)
+    one = energy_astar(grid, (0, 0), (4, 0), [(2, 0)], cfg)
+    duplicate = energy_astar(grid, (0, 0), (4, 0), iter([(2, 0), (np.int64(2), 0)]), cfg)
+    assert duplicate == one
