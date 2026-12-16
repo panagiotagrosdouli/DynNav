@@ -43,3 +43,13 @@
 - C03 spatial trace planner is opt-in. Adapter must provide grid-aligned nonnegative trace noise with provenance and units; do not substitute occupancy or simulator truth for measured covariance. Existing Nav2 integration remains unchanged.
 - C01 callers that mutate a predictor in place must pass a new predictor_version after each update. Static checkpoint identity can be used as version. Do not share a mutable cache across concurrent calls.
 - Agent 03 should independently run the three test paths above and paper build on this PR head, retain CI receipts, and coordinate before integration. No automatic merge.
+
+## Subsequent C02 implementation in the same session
+
+- Added contributions/02_uncertainty_calibration/code/planar_gaussian_metrics.py and its matching test file. Locally executed files exactly match Git blobs 0d9b6c0e34755c491324cc1627c5048c5d181f93 and fb5d723864d58809e543c025567beab171f00069.
+- Cholesky-based Gaussian scores, positive-definite validation, likelihood-optimal scalar covariance calibration, translation ATE and translation-increment RMSE. The latter is not full SE(2) RPE; alignment and real independent ground truth must be supplied externally.
+- python -m pytest -q contributions/02_uncertainty_calibration/tests/test_planar_gaussian_metrics.py : 4 passed in 0.05 s.
+- Combined targeted pytest across C00/C01/C02/C03: 15 passed in 0.15 s; compileall exit 0.
+- Generated disjoint calibration/test checks: 2000 samples each, RNG 42/43. Alpha 3.9993799992082057; test mean NEES 7.940028744132315 -> 1.9853149102371557; NLL 5.807891438475503 -> 4.216673870436093; 95% nominal coverage 0.529 -> 0.9565. Translation ATE unchanged, 2.8178056611718834. Derivation and boundaries in AGENT01_REFERENCE_EXTENSIONS.md. Not a real data result or physical localization improvement.
+- PR #515 remains draft; earlier head c6548fdd87d4eaeeb554dde5f9590523db7a41ff triggered Paper build run 49758019144 and CI run 49758019000; both were queued when inspected. New head requires checks of its own.
+- No changes to shared infrastructure or C08–C27. Remaining C02 tasks: real aligned independent ground truth, session-aware inference and EKF/UKF, full SE(2) RPE. Agent 03: new metrics are offline only; use actual matched positions and covariance, never simulator truth as an online policy input.
