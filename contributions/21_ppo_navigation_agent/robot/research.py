@@ -60,7 +60,7 @@ def feedback_snapshot(state, now, subscriptions, publishers, clearance):
     skew = max(x[0] for x in state.values())-min(x[0] for x in state.values()) if state else None
     nearest = state["scan"][1] if present["scan"] else None
     checks = dict(all_streams_present=all(present.values()),
-                  fresh_wall_receipt=all(v is not None and v < 2 for v in age.values()),
+                  fresh_wall_receipt=all(v is not None and math.isfinite(v) and 0 <= v < 2 for v in age.values()),
                   stamp_skew_within_limit=skew is not None and skew <= 350_000_000,
                   exclusive_subscriber=subscriptions == 1,
                   exclusive_publisher=publishers == 1,
@@ -70,6 +70,12 @@ def feedback_snapshot(state, now, subscriptions, publishers, clearance):
                 command_subscriptions=subscriptions, command_publishers=publishers,
                 nearest_scan_return_m=nearest, required_clearance_m=clearance+.20,
                 max_wall_receipt_age_s=2., max_stamp_skew_ns=350_000_000)
+
+
+def fresh_after_boundary(state, previous_stamps, receipt_boundary):
+    """Require each stream to advance and be received after the zero-command boundary."""
+    return all(key in state and state[key][0] > previous_stamps[key]
+               and state[key][2] >= receipt_boundary for key in ("odom", "scan", "truth"))
 
 
 def weights(agent):
@@ -208,6 +214,29 @@ def main(robot_id="C21", scheduler_factory=None):
                                            travel_bound_m=1.5 if scheduler else 1.0)
             raise RuntimeError("odometry travel bound exceeded")
 
+    def refresh_stopped_feedback():
+        # No nonzero command is issued during this bounded resynchronization.
+        # The same guard must pass before training resumes.
+        previous = {key: state[key][0] for key in ("odom", "scan", "truth")}
+        boundary = time.monotonic()
+        deadline = boundary + 4.
+        publish()
+        while rclpy.ok() and time.monotonic() < deadline:
+            if fresh_after_boundary(state, previous, boundary) and ready():
+                guard()
+                report.setdefault("stopped_feedback_refresh", []).append(
+                    dict(context, wait_wall_s=time.monotonic()-boundary,
+                         previous_stamps_ns=previous,
+                         new_stamps_ns={key:state[key][0] for key in previous}))
+                return
+            publish()
+            rclpy.spin_once(node, timeout_sec=.05)
+        report["guard_failure"] = dict(context, **feedback_snapshot(
+            state, time.monotonic(), pub.get_subscription_count(),
+            node.count_publishers(topic), args.clearance),
+            failed_checks=["post_optimizer_fresh_feedback"])
+        raise RuntimeError("fresh synchronized feedback unavailable after optimizer")
+
     try:
         until = time.monotonic()+30
         while rclpy.ok() and time.monotonic()<until and not ready():
@@ -299,6 +328,9 @@ def main(robot_id="C21", scheduler_factory=None):
                     scheduler.record_episode(bool(nxt[2] <= .08))
             report["blocks"].append(entry)
             context["phase"] = "block_completed"
+            if training and block + 1 < train_blocks + int(scheduler is not None):
+                context["phase"] = "post_optimizer_stopped_refresh"
+                refresh_stopped_feedback()
         after = weights(agent)
         delta = {key:float(np.linalg.norm(after[key]-v)) for key,v in before_weights.items()}
         np.savez(args.out/"checkpoint.npz", **after)
