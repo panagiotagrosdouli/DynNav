@@ -105,3 +105,59 @@ The other 22 SDFs have prior source inventory counts, not execution through this
 - Local runtime checked again: no ros2/gz/gazebo/rviz2/docker/podman/colcon on PATH; no /opt/ros; `git ls-remote https://github.com/panagiotagrosdouli/DynNav.git HEAD` failed with `Could not resolve host: github.com`. No new simulation, hardware actuation, paid infrastructure or recordings.
 - Acceptance criteria for this narrow PR: byte-matched test source, passing unit and synthetic CLI tests, accurate provenance, no claims beyond measured scope, no shared subsystem changes. Agent 12 must review actual PR diff and required checks before merge; simulator validation is expressly not part of this PR's acceptance claim.
 - Next: run the audit on the entire checked-out original fleet, independently review current simulation artifacts after jobs finish, and coordinate actual runtime and geometry changes with Agents 03/09, statistical design with Agent 06, test integration with Agent 07. Do not auto-merge.
+
+## Continuation — continuous autonomous execution protocol (2026-12-16)
+
+Starting Agent 11 branch head `69c731d33c1dbf0753318ae545e75ec98e3897f3`; main rechecked at `d30311f9627a68a01fcbfdcab26ecbe8fc26f185`. PR #521 remains the integration path. No merge, force push, or shared resource edits.
+
+### Red/green regression and complete original fleet audit
+
+- Re-executed the previous 12 tests on exact committed blobs: 12 passed in 2.728 s.
+- Added eight regression cases: SDF root tag, impossible diagonal and rotated inertia, valid degenerate principal-moment boundary, distinct DiffDrive joints, self-loop, disconnected cycle and disconnected link. Before implementation: 20 tests, seven failures, 2.752 s. These failures are retained as evidence of actual defects in the previous audit.
+- Implemented scaled positive-definite inertia and principal-moment triangle checks via positive-semidefinite Q = trace(I)/2 identity - I (dimensionless principal-minor roundoff allowance 1e-12), plus single-root connected acyclic joint graph and distinct drive references for this specific dedicated fleet. No model parameters changed. Not a complete SDFormat validator, nor a general closed-chain robot validator.
+- After implementation: `python -m unittest discover -s tools -p 'test_agent11_simulation_inventory.py' -v`: **20/20 passed, 0 failures/errors, 3.287 s**. Commit `3887c3280b8f82f5ac9c9045c8482662b7d0c5e1` contains both exact locally tested blobs (audit `c4406f1b21222cd9b06efa6c7a32884fdaf39b8e`, tests `2e90dd9035be874c195fd39c4c5837738d5550f6`). Git tree blob hashes verified before fast-forward branch update with expected head.
+- Retrieved remaining 22 original SDFs from pinned main via connector, reconstructed their exact bytes locally and verified each with `git hash-object` against the original blob identities in the table above. Called `audit_model(path, model_namespace)` on all 26 exact original SDFs: **26/26 returned zero structural issues** under the updated scoped checks. This supersedes the earlier four-only executed static audit. Full CLI against a complete checked-out real repository still unexecuted; no simulator or physical trials from this local audit. Local source snapshot and JSON report were at `/tmp/dynnav-agent11/source/` and `audit-v2.json`; ephemeral paths are not durable repository evidence.
+
+| ID | SHA-256 of exact audited original bytes | Issues |
+|---|---|---:|
+| C01 | d37ff5d7f3b3ced3be5a429b4f69a97ea0099d7f2c3af3566e17f149a25d17c1 | 0 |
+| C02 | 4b0e59ecab010bf5830e9e313329a3f71eca228c14b85d050724a031d100544b | 0 |
+| C03 | 5228deba4c6e6a43ed5c0a85ffbe44e65b73631c861e4e9f30973a766e108bcc | 0 |
+| C04 | f9d4ad8e1772a5d805bd97daea695f0250fe351325e948cda2a99d5499d5b91a | 0 |
+| C05 | 0a1fb2aa1fba1af0588ed02ad46553b14caf3a5f0c992240e3977fbcbbaa98dc | 0 |
+| C06 | 6a6058e795adc9586322061199677a7fdaae5c3d9557665dda1d3f7c079c29ee | 0 |
+| C07 | ef8a8019ddaeaf14128ee6ee456c011146c7903250d853e3ffcf8d43a61a8c57 | 0 |
+| C08 | 0714194cca66c4eed52b7a29bb19abac80b01a521d048e62c1bdea1d92b6234b | 0 |
+| C09 | 65df91938f0bad513073166782b39551dbc24f7885bba2060e6a1d7f242138b7 | 0 |
+| C10 | 16fa20e6c9138c2610e1ce035e32bdc597f0658f0e082f17d1a008cc5e499f7a | 0 |
+| C11 | 10eb3577dfc068dd3fbedc4c430a0d04fc380a49d89f04720f8004cff8e680d5 | 0 |
+| C12 | 7eb010beb0d29a2335b540f2a83d43c1d92b4a42961f63df84003de589dd6595 | 0 |
+| C13 | 3deb3ae08e8815a97f2f28e4fde622ea1a5febe5e3e2ecc2e7778fef7a27e367 | 0 |
+| C14 | 8cba824c191cf0dcc5df8d576732b65feed630e4dcb86ac2bc587bdcbd39e850 | 0 |
+| C15 | 7bf110cdb8ec9d751ee76bda3db44cf1c139283ef917daec31f487791efa794b | 0 |
+| C16 | ccd6ff497db71302a114709c47093dbd251bd84b487fde8acdbb1068a644a3cd | 0 |
+| C17 | 98ba42210f34993d1c51fe07c72c9431a164b52e3b63df606e1ba6addb1fae73 | 0 |
+| C18 | e85c55d7b07bb19fa848b2917c3974db6903f031e7626e00f54264f3123587d9 | 0 |
+| C19 | 30b3db6a272a2916e589426c7f79e49003fca5593a9dae8a20869408c439e0e0 | 0 |
+| C20 | a2a8a1abd889637959a24b34d4885a19265b111a9c5b2d68eb1659b74745e9b9 | 0 |
+| C21 | 37a1d67a379ab2bc99306e4eb8ae9273f7166775e32dff56fb08a3d0f7853784 | 0 |
+| C22 | a1ab5a27f4fb299e2f1d0df04f3d375f58334b865212ccf8e43cd68d263f8cd7 | 0 |
+| C23 | 65e8217e81648106b1011691066edbea4af13f7648c1bd068916bf31f568384f | 0 |
+| C24 | d9ce1491903f8c95dff261674dcf85b883ddbdef87f14ea6d970018e73048e89 | 0 |
+| C25 | b93d165cb8755e6b372e8c1878086c5da2f2701e6070e9695c87eb87281e8f98 | 0 |
+| C26 | 0a1e8f897b95d87d18ef2f805eaebe4605e98213aa37a8cd94ea9cad8a4afec8 | 0 |
+
+### Current simulator logs (existing run, not newly launched)
+
+GitHub run [49755347497](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49755347497), source PR #510 head `f8bd77fa0bb6d4db4cb416f1ca4f218fee339135`. Fetched actual C01, C02 and C04 job logs and artifact metadata. Snapshot of jobs: {"completed/success":4,"queued":23,"completed/failure":1}. All three printed passing 20-scan audits (1080 samples each) and reported same map counts: 8758 free, 249 occupied, 4917 unknown. Not independent environment generalization.
+
+- C01 job 153277055719: success; recorded mission_returncode 0, 3088 bag messages, and artifact 16978907829, advertised SHA-256 `5ba568fbbb4d5f601ee7d82dcba8438b52975eb7db10e448f9fa995e0b3a1996`. The workflow has a learned-trace grep gate; exact trace contents not inspected here.
+- C02 job 153277055828: success; baseline navigation status 4/error 0, map terminal error 0.0972606586 m, odometry displacement 0.7509219905 m, 171 odom and 147 truth observations; ground truth not used for navigation. Artifact 16978967904, advertised SHA-256 `0e14871101a5d1491c71b33a17006d7815a935acc5ceb8fd0a74e60368cf13aa`. Not evidence of improved uncertainty calibration.
+- C04 job 153277055712: success; both legs status 4/error 0; final map errors 0.1200856254 and 0.0465467189 m; odometry displacements 0.7808767316 and 0.7211217903 m; 6449 bag messages, 317 cmd_vel, two research paths; recorder SIGINT return 0. Existing mission acceptance at pinned main `scripts/live_nav2/mission.py:359` is terminal error <= 0.15 m with action success/error 0 and displacement >= 0.30 m; separate controller readback xy tolerance 0.10 m, yaw 0.25 rad. The 0.1201 m outbound report is within the existing mission gate but exceeds the separate 0.10 m controller setting; do not silently equate these measures or change thresholds. Static observed-map return, not topology hazard evidence. Artifact 16978613611, advertised SHA-256 `00b87a94cb1fda60a5759554cab0611260ad52949cb176dc76f31a754783989d`. Recorder reports internal metadata/framing verification only.
+- Artifact digests match GitHub upload log declarations, not independently downloaded/rehashed ZIP bytes or decoded MCAP in this session.
+
+### Scheduling, review and next tasks
+
+- Attempted to create hourly Agent 11 automatic resumption. Scheduler rejected creation: "Your current plan allows only 5 scheduled tasks." Tool reported 7 active, limit 5. No Agent 11 automation created, no other user's tasks disabled. Continuous 24/7 execution not supported here; no work claimed after session ends.
+- PR #521 Codex review failed to complete due to Codex code-review usage limit (bot comment). No concrete code finding returned; do not relabel failed review as success or retry unchanged quota failure. Agent 12 may independently review exact updated head subject to required gates. Vercel quota remains external.
+- Next: independently inspect newly finished current C03/C07 and other contribution jobs, their artifacts/MCAP if accessible, and compare with historical evidence. Run real repository CLI/SDFormat and bundle/ROS tests when checkout/ROS infrastructure is available. Coordinate any mechanism changes with Agent 09 and ROS changes with Agent 03; do not modify physical model parameters from static audit alone.
