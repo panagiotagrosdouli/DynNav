@@ -194,8 +194,11 @@ def agent(index,out):
                 rclpy.spin_once(node,timeout_sec=.03)
         else:
             raise RuntimeError("completion barrier deadline")
-        if pose is None or pose["stamp_ns"]<=initial["stamp_ns"]:
-            raise RuntimeError("final pose did not advance")
+        deadline=time.monotonic()+2
+        while rclpy.ok() and pose["stamp_ns"]<=initial["stamp_ns"] and time.monotonic()<deadline:
+            rclpy.spin_once(node,timeout_sec=.05)
+        if not rclpy.ok() or pose["stamp_ns"]<=initial["stamp_ns"] or conflict:
+            raise RuntimeError("final pose or neighbor state invalid")
     except (Exception,KeyboardInterrupt) as exc:
         failure=f"{type(exc).__name__}: {exc}"
     finally:
@@ -246,6 +249,8 @@ def main():
         if bridge.poll() is not None or any(proc.poll()!=0 for proc in children):
             raise RuntimeError("agent failed or timed out; inspect individual logs and reports")
         reports=[json.loads((a.out/f"agent_{i}.json").read_text()) for i in range(N)]
+        if any(row["pid"]!=proc.pid for row,proc in zip(reports,children)):
+            raise ValueError("agent report PID differs from launched process")
         result.update(audit(reports))
     except (Exception,KeyboardInterrupt) as exc:
         result.update(passed=False,failure=f"{type(exc).__name__}: {exc}")
