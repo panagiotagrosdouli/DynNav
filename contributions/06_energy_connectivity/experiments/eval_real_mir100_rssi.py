@@ -52,7 +52,7 @@ def read_recording(raw, item, day):
     return rows
 
 
-def evaluate(train, test):
+def evaluate(train, test, *, diagnostics=None):
     if not train or not test:
         raise ValueError("Both original recording groups are required")
     anchors, cells = defaultdict(list), defaultdict(list)
@@ -63,6 +63,7 @@ def evaluate(train, test):
     cell_medians = {k: median(v) for k, v in cells.items() if len(v) >= 5}
     fallback = median([r[1] for r in train])
     ea, es, counts, routes = [], [], Counter(), defaultdict(Counter)
+    strata = defaultdict(lambda: [0, 0., 0., 0.])
     for a, r, x, y, route in test:
         base = anchor_medians.get(a, fallback)
         key = (a, math.floor(x), math.floor(y))
@@ -72,8 +73,20 @@ def evaluate(train, test):
         counts["weak_packets"] += r < -75
         ea.append(base-r)
         es.append(pred-r)
+        group = "supported_cell" if key in cell_medians else "known_anchor_only" if a in anchors else "unknown_anchor"
+        acc = strata[group]
+        acc[0] += 1
+        acc[1] += abs(base-r)
+        acc[2] += abs(pred-r)
+        acc[3] += pred-r
         routes[route]["packets"] += 1
         routes[route]["below_minus75"] += r < -75
+    if diagnostics is not None:
+        for name in ("supported_cell", "known_anchor_only", "unknown_anchor"):
+            n, aerr, serr, signed = strata[name]
+            diagnostics[name] = dict(n=n, anchor_mae_db=aerr/n if n else None,
+                                     spatial_mae_db=serr/n if n else None,
+                                     spatial_mean_signed_error_db=signed/n if n else None)
     return {
         "train_packets": len(train), "test_packets": len(test),
         "train_anchors": len(anchors), "cell_supported": counts["cell_supported"],
@@ -122,11 +135,14 @@ def main():
         data[(item["radio"], item["split"])] = read_recording(
             path.read_bytes(), item, ref["protocol"][item["split"]+"_day"],
         )
-    result = {radio: evaluate(data[(radio, "train")], data[(radio, "test")])
+    strata = {radio: {} for radio in ("BLE", "WiFi")}
+    result = {radio: evaluate(data[(radio, "train")], data[(radio, "test")], diagnostics=strata[radio])
               for radio in ("BLE", "WiFi")}
     # Never publish a successful replay flag before numerical verification.
     assert_match(result, ref["results"])
-    report = {**ref, "results": result, "independent_python_replay": True}
+    report = {**ref, "results": result, "independent_python_replay": True,
+              "support_strata": strata,
+              "support_scope": "Fit-day support only; packet-weighted errors on received RSSI, not delivery probability, measured energy or independent trials."}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     encoded = json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n"
     args.output.write_text(encoded, encoding="utf-8")

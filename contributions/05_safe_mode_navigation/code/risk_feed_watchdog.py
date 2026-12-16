@@ -4,7 +4,10 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from safe_mode_controller import SafeModeController, SafeModeOutput
+try:
+    from .safe_mode_controller import SafeModeController, SafeModeOutput
+except ImportError:
+    from safe_mode_controller import SafeModeController, SafeModeOutput
 
 
 @dataclass(frozen=True)
@@ -27,8 +30,19 @@ class RiskFeedWatchdog:
         self.controller = controller if controller is not None else SafeModeController()
         self.last_received: float | None = None
         self.stale_latched = False
+        self.last_clock: float | None = None
+
+    def _clock_fault(self, now: float) -> Diagnostic | None:
+        if not math.isfinite(now) or (self.last_clock is not None and now < self.last_clock):
+            self.stale_latched = True
+            return Diagnostic(self.controller.update(float("nan")), "invalid_clock")
+        self.last_clock = now
+        return None
 
     def poll(self, now: float) -> Diagnostic | None:
+        fault = self._clock_fault(now)
+        if fault is not None:
+            return fault
         if self.stale_latched:
             return None
         if self.last_received is None:
@@ -44,6 +58,8 @@ class RiskFeedWatchdog:
         # A late callback must not bypass the watchdog if the timer has
         # not run yet. Reset recovery before consuming this observation.
         expired = self.poll(now)
+        if expired is not None and expired.input_status == "invalid_clock":
+            return (expired,)
         self.last_received = now
         self.stale_latched = False
         output = Diagnostic(self.controller.update(risk), "observation")

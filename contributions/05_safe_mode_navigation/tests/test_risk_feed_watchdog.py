@@ -71,3 +71,20 @@ def test_invalid_observation_does_not_count_as_recovery():
 def test_invalid_timeout(timeout):
     with pytest.raises(ValueError):
         RiskFeedWatchdog(timeout)
+
+
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), -1.0])
+def test_bad_clock_does_not_consume_observation(bad):
+    watchdog = RiskFeedWatchdog(1.0)
+    watchdog.receive(.2, 0.)
+    assert_stop(watchdog.receive(.2, bad)[0], "invalid_clock")
+    assert watchdog.last_received == 0.
+    assert watchdog.receive(.2, .1)[0].output.recovery_counter == 1
+
+
+def test_backward_poll_resets_recovery():
+    watchdog = RiskFeedWatchdog(1.0)
+    watchdog.receive(.2, 10.)
+    watchdog.receive(.2, 10.1)
+    assert_stop(watchdog.poll(10.05), "invalid_clock")
+    assert watchdog.receive(.2, 10.2)[0].output.recovery_counter == 1

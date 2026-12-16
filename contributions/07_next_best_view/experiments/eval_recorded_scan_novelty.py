@@ -108,6 +108,23 @@ def evaluate(scans):
             "mean_observed_gain": total/n, "metrics": metrics}, rows
 
 
+def novelty_diagnostics(rows):
+    """Descriptive held-out errors, without selecting a new viewpoint policy."""
+    if not rows:
+        raise ValueError("held-out scans required")
+    result = {}
+    for name in ("optimistic_ray_score", "previous_gain", "prefix_mean_gain"):
+        errors = [r[name]-r["observed_new_cells"] for r in rows]
+        result[name] = dict(n=len(errors), mean_signed_error_cells=sum(errors)/len(errors),
+                            overprediction=sum(e>0 for e in errors),
+                            underprediction=sum(e<0 for e in errors),
+                            exact=sum(e==0 for e in errors))
+        zero = [r[name] for r in rows if r["observed_new_cells"]==0]
+        result[name]["zero_observed_gain"] = dict(n=len(zero),
+            mean_prediction_cells=sum(zero)/len(zero) if zero else None)
+    return result
+
+
 def compare(actual, expected):
     if isinstance(expected, dict):
         if set(actual) != set(expected):
@@ -151,7 +168,9 @@ def main():
     compare(rows, ref["evaluation_rows"])
     report = {**ref, "source_sha256": hashlib.sha256(raw).hexdigest(),
               "results": result, "evaluation_rows": rows,
-              "independent_python_replay": True}
+              "independent_python_replay": True,
+              "held_out_novelty_diagnostics": novelty_diagnostics(rows),
+              "diagnostic_scope": "Observed scan poses only; no counterfactual viewpoint outcomes or active exploration claim."}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
