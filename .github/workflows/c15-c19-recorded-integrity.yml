@@ -1,0 +1,49 @@
+name: C15-C19 recorded input and safety integrity
+on:
+  pull_request:
+    paths:
+      - "contributions/15_neuromorphic_sensing/**"
+      - "contributions/16_federated_nav_learning/**"
+      - "contributions/17_topological_semantic_maps/**"
+      - "contributions/18_formal_safety_shields/**"
+      - "contributions/19_llm_mission_planner/**"
+      - "tests/test_c15_c19_integrity.py"
+      - "tests/c15_c17_recorded_integrity.test.mjs"
+      - ".github/workflows/c15-c19-recorded-integrity.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m pip install numpy pytest
+      - run: python -m pytest -q tests/test_c15_c19_integrity.py
+      - run: node --test tests/c15_c17_recorded_integrity.test.mjs
+      - name: Replay pinned DAVIS excerpt and compare retained numerical results
+        run: |
+          node contributions/15_neuromorphic_sensing/experiments/eval_davis_event_activity.mjs > /tmp/c15-report.json
+          python - <<'PY'
+          import json, math
+          from pathlib import Path
+          a=json.loads(Path('/tmp/c15-report.json').read_text())['results']
+          b=json.loads(Path('evidence/c15_davis_event_activity_2026-12-10.json').read_text())['results']
+          def compare(a,b):
+              if isinstance(b,dict):
+                  assert a.keys()==b.keys()
+                  for k in b: compare(a[k],b[k])
+              elif isinstance(b,list):
+                  assert len(a)==len(b)
+                  for x,y in zip(a,b): compare(x,y)
+              elif isinstance(b,float): assert math.isclose(a,b,abs_tol=1e-12,rel_tol=1e-10)
+              else: assert a==b
+          compare(a,b)
+          PY
