@@ -39,3 +39,17 @@ Agents 05/06/08: use only measured workload-specific numbers and resource caveat
 Agent 02/11: coordinate AI/simulation profiling later.
 Agent 12: draft PR is the coordination handoff; no shared registry path found in inspected main tree and no matching open coordination issue. Do not merge automatically. No other agent's production module changed. No claim any agent has reviewed or received a message.
 Next: independent review and full checkout; benchmark sparse/obstructed grids, then exact/joint estimator profiling, approximation error and native/ROS matrix. Preserve raw results.
+
+## Continuation — topology sensitivity and coordination update (2026-12-16)
+
+PR #523 open, draft, mergeable, no submitted reviews; Vercel bot reports api-deployments-free-per-day limit. Agent 12 now authorized to merge eligible PRs; Agent 10 does not merge its own work. No deployment/settings changes. Current main still pinned baseline. Local git ls-remote again failed DNS. Source and candidate/runner Git blobs checked against remote prior commit before execution. No new production changes.
+
+Executed python -m benchmarks.agent10.extended in reconstructed subset. Independent algorithmic oracle explicitly partitions remaining vertices, checks escape branch counts and safe connectivity over all 64 free masks x 64 safe masks on 3x2 grid: 4096/4096 passed. This is a separate oracle implementation, not independent researcher reproduction; other score fields still checked by original differential benchmark. Three matched scenarios (12 measured samples, two warmups, alternating order) also passed full state equality, raw wall/CPU samples in benchmarks/agent10/results/2026-12-16-extended.json.
+
+| Scenario | Free cells | Original p50/p95/p99 ms | Candidate p50/p95/p99 ms | Traced peak bytes original/candidate |
+| --- | ---: | --- | --- | --- |
+| Random obstacles, 20x20 | 263 | 44.713/49.626/50.640 | 0.962/1.187/1.327 | 60464/116776 |
+| Partitioned, 30x30 | 840 | 745.469/856.908/877.935 | 3.352/4.734/4.802 | 181072/559396 |
+| Isolated checkerboard, 20x20 | 200 | 1.391/1.614/1.734 | 0.570/0.674/0.717 | 40224/94232 |
+
+Performance depends on connectivity: median ratios 46.5x, 222.4x, 2.44x respectively. Higher peak traced allocations in every scenario; 3.09x original on partitioned grid. Retain all results; no global speedup claim. Same shared CPU runtime, no full checkout, no GPU/ROS/physical validation. Tail sample quantiles remain descriptive. Acceptance remains pending full integration, independent reproduction and Agent 01/07 review. Agent 12 notified via PR comment; no shared registry modification. Next profile exact/joint hazard estimators, validate input corner cases and consider lower-memory implementation only after ownership review.
