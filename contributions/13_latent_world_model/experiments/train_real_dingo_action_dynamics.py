@@ -68,10 +68,11 @@ def body_step(a,b):
            -dx*math.sin(yaw)+dy*math.cos(yaw),
            normalize_angle(b[3]-yaw),dt)
 
-def aligned_steps(odom,commands):
+def aligned_steps(odom,commands,*,return_indices=False):
     times=[v[0] for v in commands]
     seq=[]
-    for a,b in zip(odom,odom[1:]):
+    indices=[]
+    for index,(a,b) in enumerate(zip(odom,odom[1:])):
         dx,dy,dyaw,dt=body_step(a,b)
         if not (.015<=dt<=.4 and math.hypot(dx,dy)<=.40 and abs(dyaw)<=.7):
             continue
@@ -80,16 +81,25 @@ def aligned_steps(odom,commands):
             continue
         _,v,w=commands[i]
         seq.append([dx,dy,dyaw,v,w,dt])
+        indices.append(index)
     out=np.asarray(seq,dtype=np.float32)
     if len(out)<200 or not np.isfinite(out).all():
         raise ValueError("Insufficient validated odom/command alignment")
-    return out
+    return (out,np.asarray(indices,dtype=np.int64)) if return_indices else out
 
-def strict_block_windows(sequence,window=8):
+def strict_block_windows(sequence,window=8,*,source_indices=None):
     """Input all in block; first output never consumes previous block history."""
-    if window<2 or len(sequence)<5*window:
+    sequence=np.asarray(sequence)
+    if sequence.ndim!=2 or sequence.shape[1]!=6 or not np.isfinite(sequence).all():
+        raise ValueError("Expected finite six-column dynamics sequence")
+    if type(window) is not int or window<2 or len(sequence)<5*window:
         raise ValueError("Sequence too short for independent blocks")
     n=len(sequence)
+    if source_indices is None:
+        source_indices=np.arange(n)
+    source_indices=np.asarray(source_indices)
+    if source_indices.shape!=(n,) or not np.issubdtype(source_indices.dtype,np.integer) or np.any(np.diff(source_indices)<=0):
+        raise ValueError("Invalid original interval indices")
     train_end=int(.65*n)
     val_end=int(.80*n)
     pieces={"train":(0,train_end),"validation":(train_end,val_end),"test":(val_end,n)}
@@ -97,6 +107,10 @@ def strict_block_windows(sequence,window=8):
     for name,(start,end) in pieces.items():
         X=[];A=[];Y=[]
         for i in range(start+window,end):
+            # Filtering an invalid interval must not make nonadjacent steps
+            # appear consecutive to the recurrent model.
+            if source_indices[i]-source_indices[i-window]!=window:
+                continue
             X.append(sequence[i-window:i])
             A.append(sequence[i,3:6])
             Y.append(sequence[i,:3])
@@ -123,8 +137,8 @@ def run(bag_path,outdir,epochs=8,seed=2026,window=8):
     torch.manual_seed(seed)
     torch.set_num_threads(min(2,torch.get_num_threads()))
     odom,cmd=read_original_bag(bag_path)
-    seq=aligned_steps(odom,cmd)
-    records,splits=strict_block_windows(seq,window)
+    seq,indices=aligned_steps(odom,cmd,return_indices=True)
+    records,splits=strict_block_windows(seq,window,source_indices=indices)
     xm,xs,am,astd,ym,ys=fit_statistics(records)
     def tensorize(split):
         X,A,Y=records[split]
@@ -192,6 +206,7 @@ def run(bag_path,outdir,epochs=8,seed=2026,window=8):
                 "valid_aligned_steps":len(seq),
                 "split_indices":{k:list(v) for k,v in splits.items()},
                 "window":window,"seed":seed,"epochs":epochs,
+                "windows_require_consecutive_original_intervals":True,
                 "train_windows":len(records["train"][0]),
                 "validation_windows":len(records["validation"][0]),
                 "test_windows":len(records["test"][0]),
@@ -209,8 +224,8 @@ def run(bag_path,outdir,epochs=8,seed=2026,window=8):
             "provenance":provenance,"training_history":losses,
             "heldout_metrics":result,
             "not_proven":"Full learned RSSM / Dreamer latent world model, reliable multi-step future rollouts, C13 command of the original Dingo, physical navigation success or safety."}
-    (outdir/"report.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
-    print(json.dumps(report,indent=2,sort_keys=True))
+    (outdir/"report.json").write_text(json.dumps(report,indent=2,sort_keys=True,allow_nan=False)+"\n")
+    print(json.dumps(report,indent=2,sort_keys=True,allow_nan=False))
     return report
 
 def main():

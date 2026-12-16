@@ -45,17 +45,28 @@ def valid_motion_samples(path):
         distance=math.hypot(second[1]-first[1],second[2]-first[2])
         if distance>.3:
             continue
-        rates.append((second[0],distance/dt))
+        rates.append((second[0],distance/dt,first[0]))
     if len(rates)<200:
         raise ValueError("Insufficient finite speed samples")
     return np.asarray(rates,dtype=np.float64),len(samples)
 
+def consecutive_speed_changes(rates):
+    """Only difference rates whose underlying odometry intervals touch."""
+    rates=np.asarray(rates,dtype=float)
+    if rates.ndim!=2 or rates.shape[1]!=3 or not np.isfinite(rates).all() or len(rates)<2:
+        raise ValueError("Expected finite end-time, speed, start-time rows")
+    if np.any(rates[:,0]<=rates[:,2]) or np.any(np.diff(rates[:,0])<=0):
+        raise ValueError("Invalid speed interval chronology")
+    adjacent=rates[1:,2]==rates[:-1,0]
+    return np.diff(rates[:,1])[adjacent],rates[1:,0][adjacent]
+
 def diagnostic(path,output,n_examples=24):
-    if n_examples<2:
+    if type(n_examples) is not int or n_examples<2:
         raise ValueError("At least two events required")
     rates,n_odom=valid_motion_samples(path)
-    dv=np.diff(rates[:,1])
-    times=rates[1:,0]
+    dv,times=consecutive_speed_changes(rates)
+    if len(dv)<2*n_examples:
+        raise ValueError("Insufficient consecutive speed changes for calibration and evaluation")
     split=len(dv)//2
     first=dv[:split]
     # Calibration of a descriptive magnitude on the FIRST half only;
@@ -90,6 +101,8 @@ def diagnostic(path,output,n_examples=24):
         "source_odometry_topic":ODOM_TOPIC,
         "observed_odometry_messages":n_odom,
         "finite_speed_steps":len(rates),
+        "consecutive_speed_changes":len(dv),
+        "excluded_nonadjacent_rate_pairs":len(rates)-1-len(dv),
         "calibration_steps":split,
         "diagnostic_steps":len(observed),
         "selected_events":len(records),
@@ -104,7 +117,7 @@ def diagnostic(path,output,n_examples=24):
         "cases":records,
     }
     output.parent.mkdir(parents=True,exist_ok=True)
-    output.write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
+    output.write_text(json.dumps(report,indent=2,sort_keys=True,allow_nan=False)+"\n")
     print(json.dumps({k:v for k,v in report.items() if k!="cases"},indent=2))
     return report
 
