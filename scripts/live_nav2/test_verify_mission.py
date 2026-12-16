@@ -10,6 +10,7 @@ def fixture(rid="C04"):
     count = 2 if rid == "C04" else 1
     return {"id": rid, "passed": True, "physical_robot_trials": 0,
             "legs": [dict(hashes, leg=i, passed=True, status=4, error_code=0,
+                          goal_map_xy=[0., 0.], final_map_xy=[.15, 0.],
                           final_error_m=.15, odom_displacement_m=.30) for i in range(count)],
             "planning_attempts": [dict(hashes, leg=i, native_path_validated=True) for i in range(count)]}
 
@@ -63,3 +64,44 @@ class VerifyMissionTest(unittest.TestCase):
                         report[container][index]["leg"] = malformed
                         with self.assertRaises(ValueError):
                             verify(report, "C04", SHA, SHA)
+
+    def test_coordinate_error_consistency(self):
+        for final, error in (([1., 0.], 0.), ([.10, 0.], .15),
+                             ([.1500000001, 0.], .15)):
+            with self.subTest(final=final, error=error):
+                report = fixture()
+                report["legs"][1].update(final_map_xy=final, final_error_m=error)
+                with self.assertRaises(ValueError):
+                    verify(report, "C04", SHA, SHA)
+        report = fixture()
+        report["legs"][1].update(goal_map_xy=[1., 2.], final_map_xy=[1.03, 2.04], final_error_m=.05)
+        verify(report, "C04", SHA, SHA)
+
+    def test_invalid_planar_coordinates(self):
+        for key in ("goal_map_xy", "final_map_xy"):
+            for bad in (None, [], [0.], [0., 0., 0.], [False, 0.], [float("nan"), 0.],
+                        [float("inf"), 0.], [10**400, 0.], ["0", 0.], "00"):
+                with self.subTest(key=key, bad=bad):
+                    report = fixture()
+                    report["legs"][0][key] = bad
+                    with self.assertRaises(ValueError):
+                        verify(report, "C04", SHA, SHA)
+            report = fixture()
+            del report["legs"][0][key]
+            with self.assertRaises(ValueError):
+                verify(report, "C04", SHA, SHA)
+
+    def test_contradictory_planning_failure_marker(self):
+        for value in ("native planner failed", "", None, False):
+            with self.subTest(value=value):
+                report = fixture()
+                report["planning_attempts"][1]["planning_failure"] = value
+                with self.assertRaises(ValueError):
+                    verify(report, "C04", SHA, SHA)
+
+    def test_invalid_record_type(self):
+        for container in ("legs", "planning_attempts"):
+            report = fixture()
+            report[container][0] = None
+            with self.assertRaises(ValueError):
+                verify(report, "C04", SHA, SHA)

@@ -10,6 +10,20 @@ from pathlib import Path
 import re
 
 
+def finite_number(value):
+    if type(value) not in (int, float):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+
+def planar_xy(value):
+    return (isinstance(value, (list, tuple)) and len(value) == 2
+            and all(finite_number(v) for v in value))
+
+
 def verify(report, mission_id, recorded_sha, expected_sha):
     if not re.fullmatch(r"[0-9a-f]{40}", expected_sha) or recorded_sha.strip() != expected_sha:
         raise ValueError("source revision mismatch")
@@ -25,6 +39,10 @@ def verify(report, mission_id, recorded_sha, expected_sha):
     if not isinstance(legs, list) or not isinstance(attempts, list) or len(legs) != count or len(attempts) != count:
         raise ValueError("incorrect mission leg count")
     for i, (leg, attempt) in enumerate(zip(legs, attempts)):
+        if not isinstance(leg, dict) or not isinstance(attempt, dict):
+            raise ValueError(f"leg {i}: invalid report record")
+        if "planning_failure" in attempt:
+            raise ValueError(f"leg {i}: contradictory native planning failure")
         if (type(leg.get("leg")) is not int or type(attempt.get("leg")) is not int
                 or leg["leg"] != i or attempt["leg"] != i
                 or attempt.get("native_path_validated") is not True):
@@ -37,8 +55,16 @@ def verify(report, mission_id, recorded_sha, expected_sha):
             raise ValueError(f"leg {i}: action failed")
         for key, lower, upper in (("final_error_m", 0., .15), ("odom_displacement_m", .30, math.inf)):
             value = leg.get(key)
-            if type(value) not in (int, float) or not math.isfinite(value) or not lower <= value <= upper:
+            if not finite_number(value) or not lower <= value <= upper:
                 raise ValueError(f"leg {i}: strict {key} gate failed")
+        goal, final = leg.get("goal_map_xy"), leg.get("final_map_xy")
+        if not planar_xy(goal) or not planar_xy(final):
+            raise ValueError(f"leg {i}: invalid planar goal/final coordinates")
+        measured_error = math.dist(final, goal)
+        # Numerical agreement only: the independent 0.15 m bound is exact.
+        if (not math.isfinite(measured_error) or measured_error > .15
+                or not math.isclose(measured_error, leg["final_error_m"], rel_tol=0., abs_tol=1e-9)):
+            raise ValueError(f"leg {i}: inconsistent coordinate-derived final error")
 
 
 def main():
