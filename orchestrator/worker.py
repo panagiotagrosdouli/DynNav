@@ -174,6 +174,7 @@ def run_one(queue,worker,root,workspace_root,stop=lambda:False):
         if p.pid is not None: stop_process(p)
     # Only the current, unexpired lease may publish a result; per-attempt workspace is unique.
     result['wall_seconds']=round(time.monotonic()-started,6)
-    if queue.finish(ident,token,ok,result):
-        tmp=workspace/'receipt.tmp';tmp.write_text(json.dumps({'worker_ok':ok,'result':result},indent=2,allow_nan=False));tmp.replace(workspace/'receipt.json')
+    state=queue.finish(ident,token,ok,result,return_state=True)
+    if state is not None:
+        tmp=workspace/'receipt.tmp';tmp.write_text(json.dumps({'worker_ok':state=='done','worker_reported_ok':ok,'task_state':state,'result':result},indent=2,allow_nan=False));tmp.replace(workspace/'receipt.json')
     return True

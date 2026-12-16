@@ -147,11 +147,11 @@ class Queue:
             if c.execute("SELECT stopped FROM control").fetchone()[0]: return False
             return c.execute("UPDATE tasks SET heartbeat=?,lease=?,checkpoint=COALESCE(?,checkpoint) WHERE id=? AND token=? AND state='running' AND cancelled=0 AND lease>? AND agent IN (SELECT id FROM agents WHERE paused=0)", (now,now+lease,checkpoint,id,token,now)).rowcount==1
 
-    def finish(self,id,token,ok,result,*,retry=True):
+    def finish(self,id,token,ok,result,*,retry=True,return_state=False):
         with self.tx() as c:
             now=self.clock()
             r=c.execute("SELECT * FROM tasks WHERE id=? AND token=? AND state='running' AND lease>?", (id,token,now)).fetchone()
-            if not r: return False
+            if not r: return None if return_state else False
             stopped=c.execute("SELECT stopped FROM control").fetchone()[0]
             paused=c.execute("SELECT paused FROM agents WHERE id=?", (r['agent'],)).fetchone()[0]
             ok=ok and not stopped and not paused and not r['cancelled']
@@ -159,7 +159,7 @@ class Queue:
             c.execute("UPDATE tasks SET state=?,result=?,token=NULL,lease=NULL,ready=? WHERE id=?", (state,json.dumps(result,allow_nan=False),now+min(60,2**r['attempts']),id))
             self.event(c,id,state)
             if not ok and r['kind']=='codex': self.quarantine(c,r,now,"unsuccessful external execution")
-            return True
+            return state if return_state else True
 
     def control(self,action,target=None,value=None):
         with self.tx() as c:
