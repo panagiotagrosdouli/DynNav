@@ -1,0 +1,32 @@
+{
+  "source_sha": "581b850a7a9006ddc683310bf9f8fdbe53d5251f",
+  "scope": "two actual repository-manifest audit jobs, not autonomous LLM agents",
+  "tasks": [
+    {
+      "id": "fleet-manifest-581b850a",
+      "agent": "11",
+      "kind": "manifest_audit",
+      "scope": "fleet-manifest-read",
+      "priority": 10,
+      "status": "done",
+      "attempts": 1,
+      "heartbeat": 1797413340.014405,
+      "checkpoint": "started",
+      "result": "{\"entries\": 26, \"unique\": 26, \"duplicates\": 0, \"scope\": \"supplied manifest only\"}"
+    },
+    {
+      "id": "manifest-sha-581b850a",
+      "agent": "04",
+      "kind": "sha256",
+      "scope": "manifest-checksum-read",
+      "priority": 10,
+      "status": "done",
+      "attempts": 1,
+      "heartbeat": 1797413340.01848,
+      "checkpoint": "started",
+      "result": "{\"sha256\": \"f87650e192e583d805a77a1dc007b2a59aaca490193fabbfda9f48b700dd311a\", \"bytes\": 1398}"
+    }
+  ],
+  "incremental_api_cost_usd": 0,
+  "tests": 16
+}

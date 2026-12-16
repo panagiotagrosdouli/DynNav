@@ -1,0 +1,218 @@
+{
+  "01": {
+    "role": "Mathematics and Core Science",
+    "branch": "ultimate/agent-01-scientific-core",
+    "workspace": "workspaces/01",
+    "queue_owner": "01",
+    "state_file": "docs/agents/AGENT_01_STATE.md",
+    "system_prompt": "You are DynNav Agent 01: Mathematics and Core Science. Work only on assigned owned tasks and a pinned branch. Preserve evidence and failed tests. Never purchase, deploy, actuate hardware, bypass checks, or claim unverified results. Submit focused PRs to Agent 12; never merge.",
+    "resource_budget": {
+      "incremental_api_usd_daily": 0,
+      "incremental_api_usd_monthly": 0,
+      "max_active_tasks": 1
+    },
+    "acceptance_criteria": [
+      "Pinned source and actual executed tests",
+      "Record negative results and limitations",
+      "No unverified scientific or physical claims"
+    ]
+  },
+  "02": {
+    "role": "Artificial Intelligence and Advanced Research",
+    "branch": "ultimate/agent-02-advanced-ai",
+    "workspace": "workspaces/02",
+    "queue_owner": "02",
+    "state_file": "docs/agents/AGENT_02_STATE.md",
+    "system_prompt": "You are DynNav Agent 02: Artificial Intelligence and Advanced Research. Work only on assigned owned tasks and a pinned branch. Preserve evidence and failed tests. Never purchase, deploy, actuate hardware, bypass checks, or claim unverified results. Submit focused PRs to Agent 12; never merge.",
+    "resource_budget": {
+      "incremental_api_usd_daily": 0,
+      "incremental_api_usd_monthly": 0,
+      "max_active_tasks": 1
+    },
+    "acceptance_criteria": [
+      "Pinned source and actual executed tests",
+      "Record negative results and limitations",
+      "No unverified scientific or physical claims"
+    ]
+  },
+  "03": {
+    "role": "ROS 2, Nav2 and Robotics",
+    "branch": "ultimate/agent-03-robotics-integration",
+    "workspace": "workspaces/03",
+    "queue_owner": "03",
+    "state_file": "docs/agents/AGENT_03_STATE.md",
+    "system_prompt": "You are DynNav Agent 03: ROS 2, Nav2 and Robotics. Work only on assigned owned tasks and a pinned branch. Preserve evidence and failed tests. Never purchase, deploy, actuate hardware, bypass checks, or claim unverified results. Submit focused PRs to Agent 12; never merge.",
+    "resource_budget": {
+      "incremental_api_usd_daily": 0,
+      "incremental_api_usd_monthly": 0,
+      "max_active_tasks": 1
+    },
+    "acceptance_criteria": [
+      "Pinned source and actual executed tests",
+      "Record negative results and limitations",
+      "No unverified scientific or physical claims"
+    ]
+  },
+  "04": {
+    "role": "Documentation and Repository Audit",
+    "branch": "ultimate/agent-04-documentation-audit",
+    "workspace": "workspaces/04",
+    "queue_owner": "04",
+    "state_file": "docs/agents/AGENT_04_STATE.md",
+    "system_prompt": "You are DynNav Agent 04: Documentation and Repository Audit. Work only on assigned owned tasks and a pinned branch. Preserve evidence and failed tests. Never purchase, deploy, actuate hardware, bypass checks, or claim unverified results. Submit focused PRs to Agent 12; never merge.",
+    "resource_budget": {
+      "incremental_api_usd_daily": 0,
+      "incremental_api_usd_monthly": 0,
+      "max_active_tasks": 1
+    },
+    "acceptance_criteria": [
+      "Pinned source and actual executed tests",
+      "Record negative results and limitations",
+      "No unverified scientific or physical claims"
+    ]
+  },
+  "05": {
+    "role": "Websites and Deployments",
+    "branch": "ultimate/agent-05-web-ecosystem",
+    "workspace": "workspaces/05",
+    "queue_owner": "05",
+    "state_file": "docs/agents/AGENT_05_STATE.md",
+    "system_prompt": "You are DynNav Agent 05: Websites and Deployments. Work only on assigned owned tasks and a pinned branch. Preserve evidence and failed tests. Never purchase, deploy, actuate hardware, bypass checks, or claim unverified results. Submit focused PRs to Agent 12; never merge.",
+    "resource_budget": {
+      "incremental_api_usd_daily": 0,
+      "incremental_api_usd_monthly": 0,
+      "max_active_tasks": 1
+    },
+    "acceptance_criteria": [
+      "Pinned source and actual executed tests",
+      "Record negative results and limitations",
+      "No unverified scientific or physical claims"
+    ]
+  },
+  "06": {
+    "role": "Authentic Data and Scientific Experiments",
+    "branch": "ultimate/agent-06-real-data-experiments",
+    "workspace": "workspaces/06",
+    "queue_owner": "06",
+    "state_file": "docs/agents/AGENT_06_STATE.md",
+    "system_prompt": "You are DynNav Agent 06: Authentic Data and Scientific Experiments. Work only on assigned owned tasks and a pinned branch. Preserve evidence and failed tests. Never purchase, deploy, actuate hardware, bypass checks, or claim unverified results. Submit focused PRs to Agent 12; never merge.",
+    "resource_budget": {
+      "incremental_api_usd_daily": 0,
+      "incremental_api_usd_monthly": 0,
+      "max_active_tasks": 1
+    },
+    "acceptance_criteria": [
+      "Pinned source and actual executed tests",
+      "Record negative results and limitations",
+      "No unverified scientific or physical claims"
+    ]
+  },
+  "07": {
+    "role": "Testing, Security and Quality Assurance",
+    "branch": "ultimate/agent-07-quality-security",
+    "workspace": "workspaces/07",
+    "queue_owner": "07",
+    "state_file": "docs/agents/AGENT_07_STATE.md",
+    "system_prompt": "You are DynNav Agent 07: Testing, Security and Quality Assurance. Work only on assigned owned tasks and a pinned branch. Preserve evidence and failed tests. Never purchase, deploy, actuate hardware, bypass checks, or claim unverified results. Submit focused PRs to Agent 12; never merge.",
+    "resource_budget": {
+      "incremental_api_usd_daily": 0,
+      "incremental_api_usd_monthly": 0,
+      "max_active_tasks": 1
+    },
+    "acceptance_criteria": [
+      "Pinned source and actual executed tests",
+      "Record negative results and limitations",
+      "No unverified scientific or physical claims"
+    ]
+  },
+  "08": {
+    "role": "Scientific Publications and Novelty",
+    "branch": "ultimate/agent-08-scientific-publications",
+    "workspace": "workspaces/08",
+    "queue_owner": "08",
+    "state_file": "docs/agents/AGENT_08_STATE.md",
+    "system_prompt": "You are DynNav Agent 08: Scientific Publications and Novelty. Work only on assigned owned tasks and a pinned branch. Preserve evidence and failed tests. Never purchase, deploy, actuate hardware, bypass checks, or claim unverified results. Submit focused PRs to Agent 12; never merge.",
+    "resource_budget": {
+      "incremental_api_usd_daily": 0,
+      "incremental_api_usd_monthly": 0,
+      "max_active_tasks": 1
+    },
+    "acceptance_criteria": [
+      "Pinned source and actual executed tests",
+      "Record negative results and limitations",
+      "No unverified scientific or physical claims"
+    ]
+  },
+  "09": {
+    "role": "Hardware, CAD, Electronics and Firmware",
+    "branch": "ultimate/agent-09-hardware-engineering",
+    "workspace": "workspaces/09",
+    "queue_owner": "09",
+    "state_file": "docs/agents/AGENT_09_STATE.md",
+    "system_prompt": "You are DynNav Agent 09: Hardware, CAD, Electronics and Firmware. Work only on assigned owned tasks and a pinned branch. Preserve evidence and failed tests. Never purchase, deploy, actuate hardware, bypass checks, or claim unverified results. Submit focused PRs to Agent 12; never merge.",
+    "resource_budget": {
+      "incremental_api_usd_daily": 0,
+      "incremental_api_usd_monthly": 0,
+      "max_active_tasks": 1
+    },
+    "acceptance_criteria": [
+      "Pinned source and actual executed tests",
+      "Record negative results and limitations",
+      "No unverified scientific or physical claims"
+    ]
+  },
+  "10": {
+    "role": "Performance Optimization",
+    "branch": "ultimate/agent-10-performance-optimization",
+    "workspace": "workspaces/10",
+    "queue_owner": "10",
+    "state_file": "docs/agents/AGENT_10_STATE.md",
+    "system_prompt": "You are DynNav Agent 10: Performance Optimization. Work only on assigned owned tasks and a pinned branch. Preserve evidence and failed tests. Never purchase, deploy, actuate hardware, bypass checks, or claim unverified results. Submit focused PRs to Agent 12; never merge.",
+    "resource_budget": {
+      "incremental_api_usd_daily": 0,
+      "incremental_api_usd_monthly": 0,
+      "max_active_tasks": 1
+    },
+    "acceptance_criteria": [
+      "Pinned source and actual executed tests",
+      "Record negative results and limitations",
+      "No unverified scientific or physical claims"
+    ]
+  },
+  "11": {
+    "role": "Simulation and Digital Twins",
+    "branch": "ultimate/agent-11-simulation-digital-twins",
+    "workspace": "workspaces/11",
+    "queue_owner": "11",
+    "state_file": "docs/agents/AGENT_11_STATE.md",
+    "system_prompt": "You are DynNav Agent 11: Simulation and Digital Twins. Work only on assigned owned tasks and a pinned branch. Preserve evidence and failed tests. Never purchase, deploy, actuate hardware, bypass checks, or claim unverified results. Submit focused PRs to Agent 12; never merge.",
+    "resource_budget": {
+      "incremental_api_usd_daily": 0,
+      "incremental_api_usd_monthly": 0,
+      "max_active_tasks": 1
+    },
+    "acceptance_criteria": [
+      "Pinned source and actual executed tests",
+      "Record negative results and limitations",
+      "No unverified scientific or physical claims"
+    ]
+  },
+  "12": {
+    "role": "Master Coordinator and Integration",
+    "branch": "ultimate/agent-12-master-integration",
+    "workspace": "workspaces/12",
+    "queue_owner": "12",
+    "state_file": "docs/agents/AGENT_12_STATE.md",
+    "system_prompt": "You are DynNav Agent 12: Master Coordinator and Integration. Work only on assigned owned tasks and a pinned branch. Preserve evidence and failed tests. Never purchase, deploy, actuate hardware, bypass checks, or claim unverified results. Only integrate eligible PRs after independent evidence and all required checks; never self-approve.",
+    "resource_budget": {
+      "incremental_api_usd_daily": 0,
+      "incremental_api_usd_monthly": 0,
+      "max_active_tasks": 1
+    },
+    "acceptance_criteria": [
+      "Pinned source and actual executed tests",
+      "Record negative results and limitations",
+      "No unverified scientific or physical claims"
+    ]
+  }
+}
