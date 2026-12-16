@@ -2,6 +2,7 @@
 import hmac
 import json
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from .monitor_status import project_status
 
 HTML='''<!doctype html><meta charset="utf-8"><title>DynNav execution monitor</title>
 <style>body{font:16px system-ui;max-width:1100px;margin:2rem auto;padding:1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}button,input,select{margin:.3rem;padding:.5rem}th,td{text-align:left;padding:.4rem;border-bottom:1px solid #ccc}</style>
@@ -15,8 +16,10 @@ async function refresh(){try{const s=await req('/api/status');el('status').textC
 el('refresh').onclick=refresh;el('apply').onclick=async()=>{try{await req('/api/control',{action:el('action').value,target:el('target').value,value:Number(el('priority').value)});await refresh()}catch(e){el('status').textContent=e.message}};'''
 
 
-def server(queue,token,port=8765):
+def server(queue,token,port=8765,*,monitor_token=None):
     if not token or len(token)<24 or not token.isascii(): raise ValueError('Use a random ASCII operator token of at least 24 characters')
+    if monitor_token is not None and (len(monitor_token)<32 or not monitor_token.isascii() or hmac.compare_digest(token,monitor_token)):
+        raise ValueError('Use a separate random ASCII monitor token of at least 32 characters')
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args): pass  # do not log headers or user-controlled paths
         def reply(self,status,data,ctype='application/json'):
@@ -26,6 +29,12 @@ def server(queue,token,port=8765):
             value=self.headers.get('Authorization','')
             return hmac.compare_digest(value.encode(),('Bearer '+token).encode())
         def do_GET(self):
+            if self.path=='/api/monitor-status':
+                if monitor_token is None or not hmac.compare_digest(self.headers.get('Authorization','').encode(),('Bearer '+monitor_token).encode()):
+                    return self.reply(401,{'error':'Unauthorized'})
+                try: data=project_status(queue.snapshot())
+                except (ValueError,TypeError,KeyError): return self.reply(503,{'error':'Monitor status unavailable'})
+                return self.reply(200,data)
             if self.path=='/': return self.reply(200,HTML,'text/html; charset=utf-8')
             if self.path=='/dashboard.js': return self.reply(200,JS,'application/javascript')
             if not self.auth(): return self.reply(401,{'error':'Unauthorized'})

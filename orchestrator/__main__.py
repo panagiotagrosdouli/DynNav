@@ -63,9 +63,9 @@ def main():
     if args.command=='submit':
         task=json.loads(args.task.read_text()); return print(json.dumps({'submitted':q.submit(**task)}))
     if args.command=='control': return q.control(args.action,args.target,args.value)
-    if args.command=='dashboard': return server(q,os.environ.get('DYNNAV_OPERATOR_TOKEN'),args.port).serve_forever()
+    if args.command=='dashboard': return server(q,os.environ.get('DYNNAV_OPERATOR_TOKEN'),args.port,monitor_token=os.environ.get('DYNNAV_MONITOR_TOKEN')).serve_forever()
     if args.command=='run':
-        if any(os.environ.get(k) for k in ('DYNNAV_MERGE_TOKEN','DYNNAV_GITHUB_READ_TOKEN','DYNNAV_OPERATOR_TOKEN','OPENAI_API_KEY','GH_TOKEN','GITHUB_TOKEN')): p.error('Worker environment must not contain external write/API credentials')
+        if any(os.environ.get(k) for k in ('DYNNAV_MERGE_TOKEN','DYNNAV_GITHUB_READ_TOKEN','DYNNAV_OPERATOR_TOKEN','DYNNAV_MONITOR_TOKEN','OPENAI_API_KEY','GH_TOKEN','GITHUB_TOKEN')): p.error('Worker environment must not contain external write/API credentials')
         stop=threading.Event()
         for sig in (signal.SIGINT,signal.SIGTERM): signal.signal(sig,lambda *a:stop.set())
         def loop(index):
