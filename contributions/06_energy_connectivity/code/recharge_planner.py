@@ -92,7 +92,7 @@ def energy_astar(
                 or (risk_grid < 0).any() or (risk_grid > 1).any()):
             raise ValueError("risk grid must match grid and be finite in [0, 1]")
     H, W = grid.shape
-    station_set = set(stations)
+    stations = tuple(stations)
 
     def in_bounds(x, y):
         return 0 <= x < W and 0 <= y < H
@@ -100,10 +100,12 @@ def energy_astar(
     def free(x, y):
         return int(grid[y, x]) == 0
 
-    for cell in (start, goal, *station_set):
+    for cell in (start, goal, *stations):
         if (len(cell) != 2 or any(not isinstance(v, (int, np.integer)) or isinstance(v, bool) for v in cell)
                 or not in_bounds(*cell) or not free(*cell)):
             raise ValueError("start, goal and stations must be free integer grid cells")
+
+    station_set = set(stations)
 
     def step_energy(x, y) -> float:
         if mode == "shortest":
