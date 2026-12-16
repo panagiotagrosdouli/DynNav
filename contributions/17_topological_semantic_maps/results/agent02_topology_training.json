@@ -1,0 +1,110 @@
+{
+  "protocol": "equal building weight; 160 full batch steps; learning rate .3; L2 .01; train only",
+  "models": {
+    "distance_logistic": {
+      "key": "distance",
+      "mu": [
+        2.08006131635789
+      ],
+      "sd": [
+        0.5378410573810053
+      ],
+      "weights": [
+        -3.207521775433746,
+        -1.3979130446603072
+      ],
+      "initial_loss": 0.6931471805599639,
+      "final_loss": 0.13551021567948887,
+      "epochs": 160,
+      "learning_rate": 0.3,
+      "l2": 0.01,
+      "training_buildings": [
+        "connectivity/17DRP5sb8fy_connectivity.json",
+        "connectivity/5LpN3gDmAk7_connectivity.json",
+        "connectivity/8WUmhLawc2A_connectivity.json",
+        "connectivity/EU6Fwq7SyZv_connectivity.json",
+        "connectivity/Pm6F8kyY3z2_connectivity.json",
+        "connectivity/ULsKaCPVFJR_connectivity.json"
+      ]
+    },
+    "geometry_logistic": {
+      "key": "geometry",
+      "mu": [
+        2.08006131635789,
+        0.478890944951855,
+        1.6718651314823512,
+        1.9701290669217535,
+        3.2470462737649437,
+        3.5338841370703196
+      ],
+      "sd": [
+        0.5378410573810053,
+        0.6238633075032968,
+        0.509102879872731,
+        0.5609155995850195,
+        0.9329523596147353,
+        0.9159896725028572
+      ],
+      "weights": [
+        -3.4768836627227606,
+        -0.3318651417204318,
+        -0.0957724729842977,
+        -0.15861520900185008,
+        -0.2616719083358632,
+        -0.4670531368370525,
+        -0.49307343946876425
+      ],
+      "initial_loss": 0.6931471805599639,
+      "final_loss": 0.11340691359750087,
+      "epochs": 160,
+      "learning_rate": 0.3,
+      "l2": 0.01,
+      "training_buildings": [
+        "connectivity/17DRP5sb8fy_connectivity.json",
+        "connectivity/5LpN3gDmAk7_connectivity.json",
+        "connectivity/8WUmhLawc2A_connectivity.json",
+        "connectivity/EU6Fwq7SyZv_connectivity.json",
+        "connectivity/Pm6F8kyY3z2_connectivity.json",
+        "connectivity/ULsKaCPVFJR_connectivity.json"
+      ]
+    }
+  },
+  "training": [
+    {
+      "path": "connectivity/17DRP5sb8fy_connectivity.json",
+      "viewpoints": 44,
+      "reference_edges": 83,
+      "unordered_pairs": 946
+    },
+    {
+      "path": "connectivity/5LpN3gDmAk7_connectivity.json",
+      "viewpoints": 140,
+      "reference_edges": 380,
+      "unordered_pairs": 9730
+    },
+    {
+      "path": "connectivity/8WUmhLawc2A_connectivity.json",
+      "viewpoints": 95,
+      "reference_edges": 200,
+      "unordered_pairs": 4465
+    },
+    {
+      "path": "connectivity/EU6Fwq7SyZv_connectivity.json",
+      "viewpoints": 78,
+      "reference_edges": 166,
+      "unordered_pairs": 3003
+    },
+    {
+      "path": "connectivity/Pm6F8kyY3z2_connectivity.json",
+      "viewpoints": 34,
+      "reference_edges": 72,
+      "unordered_pairs": 561
+    },
+    {
+      "path": "connectivity/ULsKaCPVFJR_connectivity.json",
+      "viewpoints": 101,
+      "reference_edges": 173,
+      "unordered_pairs": 5050
+    }
+  ]
+}

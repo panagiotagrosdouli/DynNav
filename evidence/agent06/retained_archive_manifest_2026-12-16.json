@@ -1,0 +1,29 @@
+{
+  "scope": "Original author-owned retained synthetic and Gazebo simulation archives downloaded before expiration; no physical validation.",
+  "archives": [
+    {
+      "file": "agent06-reviewer-p0.zip",
+      "artifact_id": 10857728526,
+      "run_id": 36122469824,
+      "expires_at": "2026-12-24T10:09:53Z",
+      "sha256": "e065873facb23770ad7f0d667a9b70638fa67f95f2163e5695af741c6d0d7175",
+      "bytes": 274464
+    },
+    {
+      "file": "agent06-primary-retained.zip",
+      "artifact_id": 10865996586,
+      "run_id": 36139174706,
+      "expires_at": "2026-12-24T13:09:21Z",
+      "sha256": "0c9c9cf46f4fd81034f6e91381cd298b1ff0071d5658c50cada4a22afc624958",
+      "bytes": 340716
+    },
+    {
+      "file": "agent06-gazebo-release.zip",
+      "artifact_id": 10870492158,
+      "run_id": 36145870641,
+      "expires_at": "2026-12-24T14:11:56Z",
+      "sha256": "e6dcb43fcbd725a3698d89bd5c6418099471c3321552123cfbadef894abef991",
+      "bytes": 42173
+    }
+  ]
+}

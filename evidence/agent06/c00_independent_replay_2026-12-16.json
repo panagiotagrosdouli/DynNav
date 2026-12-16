@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "scope": "Independent exact success-set enumeration on frozen synthetic cases; not physical or external holdout evidence.",
+  "pinned_main": "581b850a7a9006ddc683310bf9f8fdbe53d5251f",
+  "agent01_pr": 515,
+  "agent01_head": "7ad3cc2ae48e2c307062ca441c4ab4c38b638f1b",
+  "source_blobs": {
+    "protocol": "a397a811fb9d9e338bb0de70bf6015e550cf0818",
+    "reference": "687bfd2f1a73bc83616d6a94ba398ffb65ed82fd",
+    "retained_summary": "63a86a39a36381be986ecfefabfd235b53c663e0",
+    "independent_verifier": "671f830ef24efed76c331d074d3b9e687ca5c370"
+  },
+  "environment": "Python 3.13.5, isolated selected-file mirror; exact source and protocol Git blob hashes checked before execution.",
+  "commands": [
+    "python -m dynnav.experiments.budgeted_recovery_protocol --out run1",
+    "python verify_c00.py run1/trials.csv",
+    "python verify_c00.py mutant.csv"
+  ],
+  "replay": {
+    "exit_code": 0,
+    "rows": 1200,
+    "expected_csv_sha256": "062265956cbc1fed5db500d098d7d6f68a6b54347602e0dd047ff435506d8cea",
+    "actual_csv_sha256": "062265956cbc1fed5db500d098d7d6f68a6b54347602e0dd047ff435506d8cea",
+    "summary_budget_4": {
+      "fork": {
+        "mean_gaps": [
+          0.046675407925407926,
+          0.032814685314685316
+        ],
+        "positive_gaps": [
+          16,
+          14
+        ],
+        "bootstrap_percentile_95": [
+          [
+            0.026979895104895103,
+            0.07037296037296037
+          ],
+          [
+            0.016775932400932402,
+            0.05015442890442891
+          ]
+        ]
+      },
+      "bottleneck": {
+        "mean_gaps": [
+          0.0059375,
+          0.0025
+        ],
+        "positive_gaps": [
+          2,
+          1
+        ],
+        "bootstrap_percentile_95": [
+          [
+            0,
+            0.0165625
+          ],
+          [
+            0,
+            0.007500000000000001
+          ]
+        ]
+      },
+      "cycle": {
+        "mean_gaps": [
+          0.03190830003330003,
+          0.046315767565767565
+        ],
+        "positive_gaps": [
+          12,
+          19
+        ],
+        "bootstrap_percentile_95": [
+          [
+            0.015884115884115885,
+            0.048926802364302364
+          ],
+          [
+            0.026376817626817626,
+            0.06837419524919525
+          ]
+        ]
+      }
+    }
+  },
+  "independent_check": {
+    "exit_code": 0,
+    "rows": 1200,
+    "expected_cases": 1200,
+    "unique_cases": 1200,
+    "probability_comparisons": 3600,
+    "mismatches": [],
+    "stdout_sha256": "5f0864f54d867238b823960a0cff746f4f06632fb61fed0fec82c4d3dee97577"
+  },
+  "negative_control": {
+    "exit_code": 1,
+    "mutant_csv_sha256": "5d28f083d67e526f30c171103a9764a83db04e79b33310a53c6d18a2142ccb33",
+    "mismatches": [
+      {
+        "key": [
+          "fork",
+          0,
+          1
+        ],
+        "field": "adaptive",
+        "actual": "1",
+        "expected": "0"
+      }
+    ],
+    "stdout_sha256": "1bb7fdc432937caa3d30a54e2116d06651bbe3d056127bfc9aab4c7559f1cd30"
+  },
+  "limitations": [
+    "Identical frozen generator and cases, not independent holdout; static hidden worlds, known integer costs, no in-recovery changes or physical safety evidence.",
+    "Separate algorithm verifies probabilities, not state counts, timing or the entire PR.",
+    "Bootstrap intervals are descriptive, unadjusted; bottleneck intervals include zero.",
+    "No new source datasets or robot trials."
+  ],
+  "physical_robot_trials": 0
+}
