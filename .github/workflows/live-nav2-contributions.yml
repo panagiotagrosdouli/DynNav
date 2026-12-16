@@ -4,10 +4,12 @@ on:
     branches: [main]
     paths:
       - 'scripts/live_nav2/**'
+      - 'ros2_ws/src/dynnav_bringup/scripts/**'
       - '.github/workflows/live-nav2-contributions.yml'
   pull_request:
     paths:
       - 'scripts/live_nav2/**'
+      - 'ros2_ws/src/dynnav_bringup/scripts/**'
       - '.github/workflows/live-nav2-contributions.yml'
   workflow_dispatch:
 permissions:
@@ -27,6 +29,7 @@ jobs:
         shell: bash
     env:
       ROS_DOMAIN_ID: '76'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
       LIBGL_ALWAYS_SOFTWARE: '1'
       QT_QPA_PLATFORM: xcb
       OPENBLAS_NUM_THREADS: '1'
