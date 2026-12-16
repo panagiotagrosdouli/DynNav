@@ -43,6 +43,27 @@ class GaussianMetricsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             MOD.fit_covariance_scale(truth, truth, np.tile(np.eye(2), (2, 1, 1)))
 
+    def test_finite_aggregate_despite_overflowing_raw_sum(self):
+        estimate = np.tile([1., 0.], (4, 1))
+        truth = np.zeros_like(estimate)
+        covariance = np.tile(np.eye(2) * 1e-308, (4, 1, 1))
+        with np.errstate(over="raise", invalid="raise"):
+            r = MOD.evaluate_planar_gaussian(estimate, truth, covariance)
+            scale = MOD.fit_covariance_scale(estimate, truth, covariance)
+        self.assertTrue(math.isclose(r['mean_nees'], 1e308, rel_tol=1e-12))
+        self.assertTrue(math.isclose(r['mean_nll'], 5e307, rel_tol=1e-12))
+        self.assertTrue(math.isclose(scale, 5e307, rel_tol=1e-12))
+
+    def test_large_finite_covariance_and_translation_rmse(self):
+        estimate = np.tile([1e200, 0.], (4, 1))
+        truth = np.zeros_like(estimate)
+        covariance = np.tile(np.eye(2) * 1e308, (4, 1, 1))
+        with np.errstate(over="raise", invalid="raise"):
+            r = MOD.evaluate_planar_gaussian(estimate, truth, covariance)
+        self.assertTrue(math.isclose(r['ate_translation_rmse'], 1e200, rel_tol=1e-12))
+        self.assertTrue(math.isclose(r['mean_nees'], 1e92, rel_tol=1e-12))
+        self.assertEqual(r['increment_translation_rmse'], 0.)
+
     def test_disjoint_generated_samples(self):
         # Calibration and test RNGs are disjoint; no physical-data claim.
         cal = np.random.default_rng(42).normal(0, 2, (2000, 2))
