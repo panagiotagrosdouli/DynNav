@@ -378,3 +378,7 @@ The upgraded version makes the module stronger by evaluating consensus accuracy,
 ### Observed C26 ROS 2 failure and corrective change
 
 [Original failed scoped recording](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49655654133/artifacts/16940758667) terminated before consensus: `InvalidTopicNameException` on `/c26/consensus/0`. ROS 2 topic tokens cannot start with a digit. Use `agent_0` through `agent_3` in both publisher and subscriber names. Initialization is now inside the reporting guard. Added deterministic topic-name regression test. This is a targeted fix, not evidence of convergence until a native rerun succeeds. No physical trials or motion commands.
+
+### Independent-process recorded-data DDS experiment (pending)
+
+[New ROS 2 Jazzy workflow](../../.github/workflows/c26-recorded-dds-ring.yml) acquires all five original pinned MR.CLAM ground-truth pose files, verifies source blob identities and lengths, records SHA-256, selects 12 common timestamps using only prior observations within 250 ms, and starts five separate ROS 2 processes. Each agent receives only its own initial data and exchanges round states over DDS. Twenty ring rounds are checked against a separate centralized oracle; a controlled omitted message tests bounded failure instead of silently reporting convergence. No hardware/network fault labels, BFT guarantee or physical motion are asserted. Native execution pending.

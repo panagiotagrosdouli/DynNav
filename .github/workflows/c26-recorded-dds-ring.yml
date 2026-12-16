@@ -1,0 +1,37 @@
+name: C26 independent ROS2 DDS replay of physical MRCLAM poses
+on:
+  pull_request:
+    paths:
+      - 'scripts/real_robot/c26_recorded_dds_ring.py'
+      - '.github/workflows/c26-recorded-dds-ring.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    timeout-minutes: 15
+    env:
+      ROS_DOMAIN_ID: '182'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: |
+          bash scripts/ci/apt_install_retry.sh python3-numpy ros-jazzy-rmw-cyclonedds-cpp ros-jazzy-std-msgs
+          source /opt/ros/jazzy/setup.bash
+          mkdir -p results/c26-recorded-dds
+          git -c safe.directory="$PWD" rev-parse HEAD > results/c26-recorded-dds/source_revision.txt
+          python3 scripts/real_robot/c26_recorded_dds_ring.py --out results/c26-recorded-dds
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c26-recorded-independent-dds-ring
+          path: results/c26-recorded-dds/
+          if-no-files-found: warn
