@@ -65,5 +65,25 @@ class MissionContractTests(unittest.TestCase):
                               approved_graph={"start": {"unknown"}}, start_zone="start")
 
 
+    def test_oversized_numeric_fields_rejected_as_value_error(self):
+        huge = 10 ** 400
+        for steps, confidence, kwargs in (
+                ([step()], huge, {}),
+                ([step(action="inspect", duration_s=huge)], .9, {}),
+                ([step()], .9, {"min_confidence": huge}),
+                ([step()], .9, {"max_dwell_s": huge})):
+            with self.subTest(kwargs=kwargs, confidence=confidence):
+                with self.assertRaises(ValueError):
+                    validate(steps, confidence=confidence, **kwargs)
+
+    def test_malformed_graph_or_start_rejected_as_value_error(self):
+        raw = json.dumps(dict(confidence=.9, waypoints=[step()]))
+        for graph, start in ((GRAPH, []), (None, "start"),
+                             (["start"], "start"), (GRAPH, None)):
+            with self.subTest(graph=graph, start=start):
+                with self.assertRaisesRegex(ValueError, "graph"):
+                    validate_proposal(raw, approved_graph=graph, start_zone=start)
+
+
 if __name__ == "__main__":
     unittest.main()

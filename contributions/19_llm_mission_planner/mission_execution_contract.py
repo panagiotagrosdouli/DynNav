@@ -39,7 +39,12 @@ def _unique_object(pairs):
 
 
 def _number(value):
-    return type(value) in (float, int) and math.isfinite(value)
+    if type(value) not in (float, int):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
 
 
 def validate_proposal(raw: str, *, approved_graph: Mapping[str, AbstractSet[str]],
@@ -57,10 +62,11 @@ def validate_proposal(raw: str, *, approved_graph: Mapping[str, AbstractSet[str]
             or type(max_steps) is not int or not 1 <= max_steps <= 100
             or not _number(max_dwell_s) or max_dwell_s < 0):
         raise ValueError("Invalid validation configuration")
-    if start_zone not in approved_graph or any(
-            not isinstance(zone, str) or not zone or not isinstance(edges, (set, frozenset))
-            or any(not isinstance(edge, str) or edge not in approved_graph for edge in edges)
-            for zone, edges in approved_graph.items()):
+    if (not isinstance(approved_graph, Mapping) or not isinstance(start_zone, str)
+            or start_zone not in approved_graph or any(
+                not isinstance(zone, str) or not zone or not isinstance(edges, (set, frozenset))
+                or any(not isinstance(edge, str) or edge not in approved_graph for edge in edges)
+                for zone, edges in approved_graph.items())):
         raise ValueError("Invalid approved graph or initial zone")
     def reject_constant(value):
         raise ValueError(f"Nonfinite JSON constant: {value}")
