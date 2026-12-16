@@ -30,18 +30,18 @@ class ExactBeliefPolicyConfig:
     terminal_failure_cost: float = 1_000_000.0
 
     def validate(self) -> None:
-        if self.horizon < 0:
-            raise ValueError("horizon must be non-negative")
-        if self.step_cost <= 0.0:
-            raise ValueError("step_cost must be positive")
-        if self.recoverability_weight < 0.0:
-            raise ValueError("recoverability_weight must be non-negative")
-        if self.belief_round_digits < 6:
-            raise ValueError("belief_round_digits must be at least 6")
-        if self.max_hazards < 0:
-            raise ValueError("max_hazards must be non-negative")
-        if self.terminal_failure_cost <= 0.0:
-            raise ValueError("terminal_failure_cost must be positive")
+        if type(self.horizon) is not int or self.horizon < 0:
+            raise ValueError("horizon must be a non-negative integer")
+        if not math.isfinite(self.step_cost) or self.step_cost <= 0.0:
+            raise ValueError("step_cost must be finite and positive")
+        if not math.isfinite(self.recoverability_weight) or self.recoverability_weight < 0.0:
+            raise ValueError("recoverability_weight must be finite and non-negative")
+        if type(self.belief_round_digits) is not int or self.belief_round_digits < 6:
+            raise ValueError("belief_round_digits must be an integer of at least 6")
+        if type(self.max_hazards) is not int or self.max_hazards < 0:
+            raise ValueError("max_hazards must be a non-negative integer")
+        if not math.isfinite(self.terminal_failure_cost) or self.terminal_failure_cost <= 0.0:
+            raise ValueError("terminal_failure_cost must be finite and positive")
 
 
 @dataclass(frozen=True)
@@ -137,7 +137,12 @@ def exact_finite_horizon_belief_policy(
     initial_belief: ActivationBelief | None = None,
     config: ExactBeliefPolicyConfig | None = None,
 ) -> ExactBeliefPolicyResult:
-    """Solve a small finite-horizon observation-contingent policy exactly.
+    """Enumerate a small finite-horizon observation-contingent policy.
+
+    Memoization rounds belief probabilities; distinct reachable beliefs can
+    share a key. This reference is exact only absent such collisions (and
+    subject to floating-point arithmetic). ``success`` retains the historical
+    objective-below-terminal-penalty criterion, not a probability certificate.
 
     The executed-action objective is the expected sum of geometric step cost and
     post-observation safe-return fragility. Goal states terminate with zero
@@ -148,6 +153,8 @@ def exact_finite_horizon_belief_policy(
     cfg = config or ExactBeliefPolicyConfig()
     cfg.validate()
     grid.validate()
+    if not grid.passable(start) or not grid.passable(goal):
+        raise ValueError("start and goal must be free in-bounds cells")
     hazard_model.validate(grid)
 
     n = len(hazard_model.closures)
@@ -241,6 +248,9 @@ def exact_finite_horizon_belief_policy(
             1,
             cfg.horizon,
         )
+
+    if cfg.horizon == 0:
+        return ExactBeliefPolicyResult(False, None, cfg.terminal_failure_cost, (), 1, 0)
 
     best_action: GridCell | None = None
     best_value = math.inf
