@@ -1,0 +1,80 @@
+{
+  "scope": "Two actual deterministic repository test jobs on byte-matched selected-file Git mirrors; not LLM coding, full checkout, independent human review, production deployment, or physical validation.",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "agents_registered": 12,
+  "tasks": {
+    "c00-exact-recovery": {
+      "agent": 1,
+      "upstream_commit": "6743da5051ab62a620da102250a354c624041349",
+      "mirror_commit": "9ee9103c21fce3b6fea5b3257b6525cf111388ca",
+      "git_blobs": {
+        "dynnav/recovery_policy_reference.py": "687bfd2f1a73bc83616d6a94ba398ffb65ed82fd",
+        "tests/test_recovery_policy_reference.py": "702fe0230f04360c2358e1342e147852a43d09ec"
+      },
+      "command": [
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_recovery_policy_reference.py"
+      ],
+      "actual_log": [
+        "HEAD is now at 9ee9103 Selected-file byte-matched source mirror",
+        "Switched to a new branch 'ultimate/runtime/agent-01/c00-exact-recovery-3160fb74ac1b'",
+        ".....                                                                    [100%]",
+        "5 passed in 0.13s"
+      ],
+      "result": {
+        "branch": "ultimate/runtime/agent-01/c00-exact-recovery-3160fb74ac1b",
+        "source_sha": "9ee9103c21fce3b6fea5b3257b6525cf111388ca",
+        "exit_code": 0,
+        "reason": "command_passed",
+        "latest_commit": "9ee9103c21fce3b6fea5b3257b6525cf111388ca",
+        "elapsed_seconds": 5.243344,
+        "log_sha256": "f2012752842c2130631f341d04f983b02bd08cf2ed3ce5668f25e4c86eebbd7c",
+        "attempt": "3160fb74ac1b412796c1b71fe2ba311d"
+      },
+      "started": 1797413588.414127,
+      "ended": 1797413593.663901
+    },
+    "c04-independent-return-qa": {
+      "agent": 7,
+      "upstream_commit": "4572daf5cbed105363e55fe15956f2442e4af062",
+      "mirror_commit": "5ec16476e8fd2eb44764d8b57f2589321756463b",
+      "git_blobs": {
+        "contributions/04_irreversibility_returnability/code/directed_return.py": "cf5f8583ddd3c9166308dca3b0a7fb05a7e94680",
+        "contributions/04_irreversibility_returnability/tests/test_directed_return.py": "25c4f951c3e8d2709b0853673ab81965e08ddc61"
+      },
+      "command": [
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "contributions/04_irreversibility_returnability/tests/test_directed_return.py"
+      ],
+      "actual_log": [
+        "HEAD is now at 5ec1647 Selected-file byte-matched source mirror",
+        "Switched to a new branch 'ultimate/runtime/agent-07/c04-independent-return-qa-6c76baa52458'",
+        "......                                                                   [100%]",
+        "6 passed in 0.08s"
+      ],
+      "result": {
+        "branch": "ultimate/runtime/agent-07/c04-independent-return-qa-6c76baa52458",
+        "source_sha": "5ec16476e8fd2eb44764d8b57f2589321756463b",
+        "exit_code": 0,
+        "reason": "command_passed",
+        "latest_commit": "5ec16476e8fd2eb44764d8b57f2589321756463b",
+        "elapsed_seconds": 3.368331,
+        "log_sha256": "3f286bfb97f644487ba3bf6a565a6339e9ae86cc11ba6a36355cc0349c40cc5a",
+        "attempt": "6c76baa5245841b08fd108ac567a9aa8"
+      },
+      "started": 1797413588.4246924,
+      "ended": 1797413591.7965367
+    }
+  },
+  "overlap_seconds": 3.3718442916870117,
+  "reserved_worker_seconds": 60,
+  "paid_ai_calls": 0
+}

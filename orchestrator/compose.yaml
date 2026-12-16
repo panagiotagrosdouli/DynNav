@@ -1,0 +1,24 @@
+# Offline verification-only worker host. No API credentials, host Docker socket or network.
+services:
+  worker:
+    build:
+      context: ..
+      dockerfile: orchestrator/Dockerfile
+    restart: unless-stopped
+    init: true
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 4g
+    cpus: 2
+    tmpfs: [/tmp:size=256m]
+    volumes:
+      - ./state:/state
+      - ${DYNNAV_SOURCE:?Set the local authorized source repository path}:/repo:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'

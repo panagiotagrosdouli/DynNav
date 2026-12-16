@@ -1,0 +1,21 @@
+test_eligible_merge_exact_sha_and_confirmation_mock (orchestrator.test_runtime.MergeGateTests.test_eligible_merge_exact_sha_and_confirmation_mock) ... ok
+test_exact_review_and_required_check (orchestrator.test_runtime.MergeGateTests.test_exact_review_and_required_check) ... ok
+test_merge_disabled_or_unverified_protection (orchestrator.test_runtime.MergeGateTests.test_merge_disabled_or_unverified_protection) ... ok
+test_active_emergency_shutdown (orchestrator.test_runtime.RuntimeTests.test_active_emergency_shutdown) ... ok
+test_actual_subprocess_workspaces_and_failure (orchestrator.test_runtime.RuntimeTests.test_actual_subprocess_workspaces_and_failure) ... ok
+test_atomic_claim_and_path_conflict (orchestrator.test_runtime.RuntimeTests.test_atomic_claim_and_path_conflict) ... ok
+test_authenticated_http (orchestrator.test_runtime.RuntimeTests.test_authenticated_http) ... ok
+test_budget_and_controls (orchestrator.test_runtime.RuntimeTests.test_budget_and_controls) ... ok
+test_input_validation (orchestrator.test_runtime.RuntimeTests.test_input_validation) ... ok
+test_lease_fencing_and_recovery (orchestrator.test_runtime.RuntimeTests.test_lease_fencing_and_recovery) ... ok
+test_local_coding_task_contract (orchestrator.test_runtime.RuntimeTests.test_local_coding_task_contract) ... ok
+test_operator_restart_preserves_failure (orchestrator.test_runtime.RuntimeTests.test_operator_restart_preserves_failure) ... ok
+test_parallel_nonoverlap_and_agent_lock (orchestrator.test_runtime.RuntimeTests.test_parallel_nonoverlap_and_agent_lock) ... ok
+test_registration_and_priority_dependencies (orchestrator.test_runtime.RuntimeTests.test_registration_and_priority_dependencies) ... ok
+test_retry_limit_duplicate_id_and_persistence (orchestrator.test_runtime.RuntimeTests.test_retry_limit_duplicate_id_and_persistence) ... ok
+test_timeout_and_stop (orchestrator.test_runtime.RuntimeTests.test_timeout_and_stop) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 4.808s
+
+OK
