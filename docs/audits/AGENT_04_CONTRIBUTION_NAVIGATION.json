@@ -202,6 +202,76 @@
       "missing_relative_targets": [],
       "changed": false,
       "scanned_branch_head": "d1b789be94ec29fb232de8ee5dc36eb5cdd09512"
+    },
+    {
+      "path": "contributions/18_formal_safety_shields/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "ef794cd2cc34b8b2a7c32c9524f9dd8850f76968"
+    },
+    {
+      "path": "contributions/18_formal_safety_shields/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "ef794cd2cc34b8b2a7c32c9524f9dd8850f76968"
+    },
+    {
+      "path": "contributions/19_llm_mission_planner/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "ef794cd2cc34b8b2a7c32c9524f9dd8850f76968"
+    },
+    {
+      "path": "contributions/19_llm_mission_planner/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "ef794cd2cc34b8b2a7c32c9524f9dd8850f76968"
+    },
+    {
+      "path": "contributions/20_multimodal_failure_explainer/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "ef794cd2cc34b8b2a7c32c9524f9dd8850f76968"
+    },
+    {
+      "path": "contributions/20_multimodal_failure_explainer/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "ef794cd2cc34b8b2a7c32c9524f9dd8850f76968"
+    },
+    {
+      "path": "contributions/21_ppo_navigation_agent/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "ef794cd2cc34b8b2a7c32c9524f9dd8850f76968"
+    },
+    {
+      "path": "contributions/21_ppo_navigation_agent/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "ef794cd2cc34b8b2a7c32c9524f9dd8850f76968"
+    },
+    {
+      "path": "contributions/22_curriculum_rl/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "ef794cd2cc34b8b2a7c32c9524f9dd8850f76968"
+    },
+    {
+      "path": "contributions/22_curriculum_rl/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "ef794cd2cc34b8b2a7c32c9524f9dd8850f76968"
     }
   ]
 }
