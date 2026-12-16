@@ -49,3 +49,20 @@ def test_bad_ros_occupancy_value(value):
 
 def test_rotated_cell_center():
     assert grid_cell_to_world((0,0),.5,origin_xy=(2,3),yaw=math.pi/2) == pytest.approx((1.75,3.25))
+
+
+def test_second_session_receipt_and_source_mismatch(tmp_path):
+    from scripts.real_robot.native_slam_sources import source_spec
+
+    _,report=fixture_map(tmp_path)
+    source=source_spec("lt_changes_0")
+    report.update(sequence=source["sequence"],source=source["source"],source_sha256=source["sha256"])
+    receipt=tmp_path/"report.json"
+    receipt.write_text(json.dumps(report))
+    result=evaluate(receipt,tmp_path/"slam_map.npz")
+    assert result["sequence"]=="lt_changes_0"
+    assert result["source_sha256"]==source["sha256"]
+    report["source_sha256"]=DINGO_SHA256
+    receipt.write_text(json.dumps(report))
+    with pytest.raises(ValueError,match="provenance"):
+        evaluate(receipt,tmp_path/"slam_map.npz")
