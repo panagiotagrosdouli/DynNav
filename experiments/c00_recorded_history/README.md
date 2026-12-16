@@ -40,8 +40,7 @@ registered source; raw source recordings not redistributed.
 
 [Workflow](../../.github/workflows/c00-recorded-history.yml) runs regression
 fixtures, downloads verified originals, then executes the frozen protocol.
-Results pending, including potential lack of observational support.
-Next C01 after reviewing this experiment and preserving its outcome.
+The original observational run is retained below; its results are no longer pending. The separate prospective route diagnostic introduced later is described in the [all-track revalidation request](../../docs/audits/C00_C27_AUTHENTIC_REVALIDATION_2026-12-16.md). It executes an empty-hazard C00 control and separate observational risk routes; that request is not evidence of a completed route-diagnostic run. No action-triggered closure labels are available.
 
 
 ## Verified execution — 2026-12-14
