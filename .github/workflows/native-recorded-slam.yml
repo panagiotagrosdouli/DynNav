@@ -4,6 +4,11 @@ on:
     paths:
       - 'scripts/real_robot/replay_native_slam.py'
       - 'scripts/real_robot/test_native_slam.py'
+      - 'scripts/real_robot/plan_native_slam_map.py'
+      - 'ros2_ws/src/dynnav_nav2/dynnav_nav2/**'
+      - 'tests/test_native_slam_map_planning.py'
+      - 'dynnav/planners/astar.py'
+      - 'dynnav/planners/grid_map.py'
       - '.github/workflows/native-recorded-slam.yml'
   workflow_dispatch:
 permissions:
@@ -50,6 +55,9 @@ jobs:
         run: |
           source /opt/ros/jazzy/setup.bash
           /tmp/native-slam-venv/bin/python scripts/real_robot/replay_native_slam.py --bag /tmp/dingo-dynamics-0.bag --out results/native_recorded_slam
+      - name: Evaluate canonical A* on the derived native SLAM map
+        run: |
+          /tmp/native-slam-venv/bin/python -m scripts.real_robot.plan_native_slam_map --slam-dir results/native_recorded_slam
       - uses: actions/upload-artifact@v4
         if: always()
         with:
