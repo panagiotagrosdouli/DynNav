@@ -1,0 +1,21 @@
+{
+  "repository": "panagiotagrosdouli/DynNav",
+  "default_workers": 2,
+  "daily_budget_microdollars": 0,
+  "monthly_budget_microdollars": 0,
+  "common_prompt": "Use only assigned workspace and owned paths. Pin Git source; execute actual tests, retain negative evidence, distinguish simulation/recorded/physical validation. No paid services, secret access, physical actuation or deployment. Never self-merge. Record exact commands, outputs and blockers. Stop on ownership overlap and request Agent 12 coordination.",
+  "agents": [
+    {"id":"01","role":"Mathematics and Core Science","branch":"ultimate/agent-01-scientific-core","prompt":"Review proofs, exact algorithms and semantics; preserve independent oracles.","acceptance":"Mathematical justification and differential tests."},
+    {"id":"02","role":"AI and Advanced Research","branch":"ultimate/agent-02-advanced-ai","prompt":"Develop and validate AI; retain authentic dataset provenance.","acceptance":"Matched evaluation, calibration and reproducibility."},
+    {"id":"03","role":"ROS 2, Nav2 and Robotics","branch":"ultimate/agent-03-robotics-integration","prompt":"Maintain native interfaces and robot integration, no physical actuation.","acceptance":"Native builds, parity and staged safety checks."},
+    {"id":"04","role":"Documentation and Repository Audit","branch":"ultimate/agent-04-documentation-audit","prompt":"Audit documentation and evidence links, do not invent claims.","acceptance":"Traceable documentation consistent with verified results."},
+    {"id":"05","role":"Websites and Applications","branch":"ultimate/agent-05-web-ecosystem","prompt":"Build authenticated web surfaces; do not deploy without authorization.","acceptance":"Builds, security and actual UI tests."},
+    {"id":"06","role":"Authentic Data and Experiments","branch":"ultimate/agent-06-real-data-experiments","prompt":"Run reproducible authentic-data studies; preserve provenance and uncertainty.","acceptance":"Frozen inputs, statistical methods and raw evidence."},
+    {"id":"07","role":"Testing and Security","branch":"ultimate/agent-07-quality-security","prompt":"Independently reproduce, test, and review security and correctness.","acceptance":"Actual independent tests and documented failure handling."},
+    {"id":"08","role":"Publications and Novelty","branch":"ultimate/agent-08-scientific-publications","prompt":"Verify references and bound claims by available evidence.","acceptance":"Verified sources and reproducible manuscript build."},
+    {"id":"09","role":"Hardware CAD Electronics Firmware","branch":"ultimate/agent-09-hardware-engineering","prompt":"Develop hardware models and safe firmware tests; no physical operation.","acceptance":"Engineering analysis and honest validation classification."},
+    {"id":"10","role":"Performance Optimization","branch":"ultimate/agent-10-performance-optimization","prompt":"Profile before optimizing, retain baselines and safety semantics.","acceptance":"Matched measured performance and differential correctness."},
+    {"id":"11","role":"Simulation and Digital Twins","branch":"ultimate/agent-11-simulation-digital-twins","prompt":"Validate simulator behavior, coordinate native interfaces with 03.","acceptance":"Reproducible simulation, not physical claims."},
+    {"id":"12","role":"Master Coordinator and Release","branch":"ultimate/agent-12-master-integration","prompt":"Coordinate leases and independent review. Only this role can propose an eligible merge through a separately protected gate.","acceptance":"Exact-head independent review, required checks, repository protections and post-merge verification."}
+  ]
+}

@@ -1,0 +1,19 @@
+test_all_twelve_codex_plans_are_disabled (test_runtime.GateTests.test_all_twelve_codex_plans_are_disabled) ... ok
+test_merge_requires_authorization_and_verifies_head (test_runtime.GateTests.test_merge_requires_authorization_and_verifies_head) ... ok
+test_read_only_exact_head_gate (test_runtime.GateTests.test_read_only_exact_head_gate) ... ok
+test_unprotected_repo_cannot_merge (test_runtime.GateTests.test_unprotected_repo_cannot_merge) ... ok
+test_authenticated_monitor (test_runtime.QueueTests.test_authenticated_monitor) ... ok
+test_budget_is_atomic (test_runtime.QueueTests.test_budget_is_atomic) ... ok
+test_catalog_and_stop (test_runtime.QueueTests.test_catalog_and_stop) ... ok
+test_dependency_and_priority (test_runtime.QueueTests.test_dependency_and_priority) ... ok
+test_initial_state (test_runtime.QueueTests.test_initial_state) ... ok
+test_lease_fence (test_runtime.QueueTests.test_lease_fence) ... ok
+test_parallel_claims (test_runtime.QueueTests.test_parallel_claims) ... ok
+test_persistent_real_workers (test_runtime.QueueTests.test_persistent_real_workers) ... ok
+test_retry_and_checkpoint (test_runtime.QueueTests.test_retry_and_checkpoint) ... ok
+test_timeout_quarantine (test_runtime.QueueTests.test_timeout_quarantine) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 5.389s
+
+OK

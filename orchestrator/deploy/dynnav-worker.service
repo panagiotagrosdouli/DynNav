@@ -1,0 +1,21 @@
+# Example user service. Copy only after configuring the trusted local catalog.
+[Unit]
+Description=DynNav bounded local task supervisor
+After=default.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/DynNav
+ExecStart=/usr/bin/python3 -m orchestrator.runtime --db %h/.local/state/dynnav/queue.sqlite3 run --catalog %h/.config/dynnav/catalog.json --workspace %h/.local/state/dynnav/workspaces --workers 2
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+KillMode=control-group
+NoNewPrivileges=yes
+UMask=0077
+CPUQuota=200%
+MemoryMax=3G
+TasksMax=64
+
+[Install]
+WantedBy=default.target

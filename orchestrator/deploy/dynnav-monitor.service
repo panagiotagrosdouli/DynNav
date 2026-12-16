@@ -1,0 +1,18 @@
+# Example user service; monitor binds to localhost only.
+[Unit]
+Description=DynNav local authenticated operator console
+
+[Service]
+Type=simple
+WorkingDirectory=%h/DynNav
+EnvironmentFile=%h/.config/dynnav/monitor.env
+ExecStart=/usr/bin/python3 -m orchestrator.monitor --db %h/.local/state/dynnav/queue.sqlite3
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+UMask=0077
+MemoryMax=256M
+TasksMax=32
+
+[Install]
+WantedBy=default.target

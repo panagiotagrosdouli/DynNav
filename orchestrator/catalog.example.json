@@ -1,0 +1,12 @@
+{
+  "runtime-tests": {
+    "agent": "07",
+    "argv": ["/usr/bin/python3", "/absolute/path/to/DynNav/orchestrator/workspace_job.py", "--mirror", "/absolute/path/to/local/DynNav", "--commit", "REPLACE_WITH_EXACT_40_HEX_COMMIT", "--", "/usr/bin/python3", "-m", "unittest", "discover", "-s", "orchestrator/tests", "-v"],
+    "replay_safe": true,
+    "reserve": 0,
+    "timeout": 120,
+    "cpu_seconds": 120,
+    "memory_bytes": 1073741824,
+    "max_log_bytes": 1000000
+  }
+}
