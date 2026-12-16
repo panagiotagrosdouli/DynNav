@@ -11,7 +11,10 @@ import time
 
 import numpy as np
 
-N = 4
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts/dedicated_robot"))
+from consensus_topics import AGENT_COUNT, consensus_topic
+
+N = AGENT_COUNT
 ROUNDS = 20
 MODELS = ["c26","c26_peer1","c26_peer2","c26_peer3"]
 TOL = 1e-4
@@ -41,7 +44,7 @@ def verify_bundle(bundle):
             or any(x["direction"]=="ROS_TO_GZ" for x in b)):
         raise ValueError("verified passive C26 bundle required")
     for i,name in enumerate(MODELS):
-        matches=[x for x in b if x["ros_topic_name"]==f"/c26/consensus/pose/{i}"]
+        matches=[x for x in b if x["ros_topic_name"]==consensus_topic("pose", i)]
         if len(matches)!=1 or matches[0]["gz_topic_name"]!=f"/model/{name}/ground_truth" or matches[0]["direction"]!="GZ_TO_ROS":
             raise ValueError("invalid independent pose bridge")
 
@@ -106,7 +109,7 @@ def agent(index,out):
     rclpy.init()
     node=Node(f"c26_consensus_agent_{index}")
     qos=QoSProfile(depth=64,reliability=ReliabilityPolicy.RELIABLE)
-    pub=node.create_publisher(Float64MultiArray,f"/c26/consensus/state/{index}",qos)
+    pub=node.create_publisher(Float64MultiArray,consensus_topic("state", index),qos)
     pose=None
     cache={}
     states=[]
@@ -131,8 +134,8 @@ def agent(index,out):
             return
         cache.setdefault((int(k),peer),values[1:])
 
-    subs=[node.create_subscription(Odometry,f"/c26/consensus/pose/{index}",on_pose,qos_profile_sensor_data)]
-    subs.extend(node.create_subscription(Float64MultiArray,f"/c26/consensus/state/{peer}",
+    subs=[node.create_subscription(Odometry,consensus_topic("pose", index),on_pose,qos_profile_sensor_data)]
+    subs.extend(node.create_subscription(Float64MultiArray,consensus_topic("state", peer),
                 lambda msg,p=peer:on_state(msg,p),qos) for peer in peers)
 
     def send(k):
@@ -143,7 +146,7 @@ def agent(index,out):
     try:
         until=time.monotonic()+35
         while rclpy.ok() and time.monotonic()<until:
-            if pose is not None and pub.get_subscription_count()==2 and all(node.count_publishers(f"/c26/consensus/state/{p}")==1 for p in peers):
+            if pose is not None and pub.get_subscription_count()==2 and all(node.count_publishers(consensus_topic("state", p))==1 for p in peers):
                 break
             rclpy.spin_once(node,timeout_sec=.05)
         else:

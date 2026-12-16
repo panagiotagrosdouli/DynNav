@@ -13,6 +13,7 @@ sys.path.insert(0,str(ROOT/"scripts/research_fleet"))
 from fleet_common import registry, world  # noqa: E402
 from scenario import append_scenario
 from stack_config import read_stack
+from consensus_topics import consensus_topic
 
 
 def pose(e):
@@ -162,7 +163,7 @@ def generate(r, research_scene=False,ppo_control=False,swarm_consensus=False):
     if not swarm_consensus:
         add(f"/{r['id'].lower()}/ppo_cmd_vel" if ppo_control else "/cmd_vel",prefix+"cmd_vel","geometry_msgs/msg/Twist","gz.msgs.Twist","ROS_TO_GZ")
     for index,name in enumerate(swarm_models):
-        add(f"/c26/consensus/pose/{index}","/model/"+name+"/ground_truth","nav_msgs/msg/Odometry","gz.msgs.Odometry")
+        add(consensus_topic("pose", index),"/model/"+name+"/ground_truth","nav_msgs/msg/Odometry","gz.msgs.Odometry")
     if ppo_control:
         add(f"/{r['id'].lower()}/ground_truth",prefix+"ground_truth","nav_msgs/msg/Odometry","gz.msgs.Odometry")
     add("/sim/odom",prefix+"odometry","nav_msgs/msg/Odometry","gz.msgs.Odometry")

@@ -5,6 +5,7 @@ import unittest
 import xml.etree.ElementTree as ET
 import numpy as np
 from build import ROOT,registry,generate
+from test_c26_topics import TopicContractTest  # collected by unittest with this module
 
 path=ROOT/registry("C26")[0]["directory"]/"robot/research.py"
 spec=importlib.util.spec_from_file_location("local_c26",path)
@@ -55,11 +56,13 @@ class HarmoniaTest(unittest.TestCase):
         world=ET.fromstring(sdf).find("world")
         self.assertEqual(m["swarm_models"],c26.MODELS)
         self.assertFalse(any(x["direction"]=="ROS_TO_GZ" for x in bridge))
+        self.assertEqual({x["ros_topic_name"] for x in bridge if x["ros_topic_name"].startswith("/c26/consensus/")},
+                         {c26.consensus_topic("pose", i) for i in range(c26.N)})
         for i,name in enumerate(c26.MODELS):
             model=world.find(f"model[@name='{name}']")
             self.assertIsNotNone(model)
             self.assertEqual(model.find("plugin[@name='gz::sim::systems::OdometryPublisher']/robot_base_frame").text,name+"/truth")
-            self.assertTrue(any(x["ros_topic_name"]==f"/c26/consensus/pose/{i}" and
+            self.assertTrue(any(x["ros_topic_name"]==f"/c26/consensus/pose/agent_{i}" and
                                 x["gz_topic_name"]==f"/model/{name}/ground_truth" for x in bridge))
         sdf,_,bridge,m=generate(r)
         self.assertFalse(m["swarm_consensus"])
