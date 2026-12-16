@@ -1,0 +1,59 @@
+{
+  "scope": "deterministic selected-file Git fixture, not a full DynNav checkout or AI/model execution",
+  "receipt_blob": "02b3057dbe36024d7ec26cf87355a4bb07b7575a",
+  "fixture_commit": "092a84135c6e94ab5c3e5f825b6cf80168111a64",
+  "tasks": [
+    {
+      "id": "C03-integration-inventory",
+      "agent": 12,
+      "status": "done",
+      "attempts": 1,
+      "exit": 0,
+      "branch": "runtime/agent-12/C03-integration-inventory-0ceb2c6a",
+      "log_sha256": "9271e8ee11dfcbfb0a7ac42b82c1107671485e53fbe08b9a1e8db979542e975d",
+      "stdout": "From /tmp/dynnav-orchestrator-final-e2e/source\n * branch            092a84135c6e94ab5c3e5f825b6cf80168111a64 -> FETCH_HEAD\nSwitched to a new branch 'runtime/agent-12/C03-integration-inventory-0ceb2c6a'\n092a84135c6e94ab5c3e5f825b6cf80168111a64 Exact retained receipt and local audit scripts\naudit_receipt.py\naudit_scope.py\nevidence/c03_verified_live_repeat_2026-12-16.json\n"
+    },
+    {
+      "id": "C03-review-1",
+      "agent": 6,
+      "status": "done",
+      "attempts": 1,
+      "exit": 0,
+      "branch": "runtime/agent-06/C03-review-1-23d712fc",
+      "log_sha256": "3ad87b25f5ab95c3f5ba27684fd3f58e8a19082a5bb96f9b4db70169ff5c38c4",
+      "stdout": "From /tmp/dynnav-orchestrator-final-e2e/source\n * branch            092a84135c6e94ab5c3e5f825b6cf80168111a64 -> FETCH_HEAD\nSwitched to a new branch 'runtime/agent-06/C03-review-1-23d712fc'\n{\n  \"scope\": \"retained receipt arithmetic/identity only, no archive or new ROS run\",\n  \"run\": 49753457201,\n  \"job\": 153270307487,\n  \"artifact\": 16977093749,\n  \"goal_margin_m\": 0.06148439749281975,\n  \"odom_margin_m\": 0.16011484546283428,\n  \"clearance_margin_m\": 0.029289326043080433,\n  \"physical_robot_trials\": 0\n}\n"
+    },
+    {
+      "id": "C03-review-2",
+      "agent": 7,
+      "status": "done",
+      "attempts": 1,
+      "exit": 0,
+      "branch": "runtime/agent-07/C03-review-2-cf19b993",
+      "log_sha256": "792882821fe86d31e243d0fbd15bcf00a211e2ebcb7fbd71eee6bbbf3f15e53c",
+      "stdout": "From /tmp/dynnav-orchestrator-final-e2e/source\n * branch            092a84135c6e94ab5c3e5f825b6cf80168111a64 -> FETCH_HEAD\nSwitched to a new branch 'runtime/agent-07/C03-review-2-cf19b993'\nPASS: identical route lengths, no causal improvement inference, no physical evidence, prior failures retained.\n"
+    }
+  ],
+  "usage": [
+    {
+      "task": "C03-review-1",
+      "started": 1797414238.0547035,
+      "seconds": 15,
+      "actual": 5.199183686000197
+    },
+    {
+      "task": "C03-review-2",
+      "started": 1797414238.0576231,
+      "seconds": 15,
+      "actual": 4.614783059999809
+    },
+    {
+      "task": "C03-integration-inventory",
+      "started": 1797414243.4700253,
+      "seconds": 15,
+      "actual": 4.097527987000376
+    }
+  ],
+  "source_unchanged": true,
+  "paid_api_requests": 0
+}

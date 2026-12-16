@@ -1,0 +1,29 @@
+name: Orchestrator contracts
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'orchestrator/**'
+      - '.github/workflows/orchestrator-contracts.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'orchestrator/**'
+      - '.github/workflows/orchestrator-contracts.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m unittest discover -s orchestrator -p 'test_*.py' -v

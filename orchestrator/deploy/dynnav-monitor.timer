@@ -1,0 +1,7 @@
+[Unit]
+Description=DynNav coordination every 30 minutes on the host
+[Timer]
+OnCalendar=*-*-* *:00,30:00
+Persistent=true
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,7 @@
+{
+  "merge_enabled": false,
+  "publish_enabled": false,
+  "reviewers": [],
+  "required_checks": ["Python 3.10", "Python 3.11", "Python 3.12", "ROS 2 Jazzy / Nav2 plugin", "Website build", "Researcher web build", "Vercel grid demo build and planner tests", "Markdown inventory and local links"],
+  "post_merge_workflows": ["CI", "Documentation integrity"]
+}

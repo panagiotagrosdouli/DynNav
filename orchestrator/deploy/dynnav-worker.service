@@ -1,0 +1,18 @@
+[Unit]
+Description=DynNav local bounded task scheduler
+[Service]
+Type=simple
+WorkingDirectory=%h/DynNav
+ExecStart=/usr/bin/python3 %h/DynNav/orchestrator/runtime.py --db %h/.local/state/dynnav/state.db run --repo %h/DynNav --workspaces %h/.local/state/dynnav/workspaces --workers 2
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+MemoryMax=2G
+CPUQuota=200%
+TasksMax=128
+KillMode=control-group
+TimeoutStopSec=20
+[Install]
+WantedBy=default.target
