@@ -238,6 +238,7 @@
   "notes": [
     "No DynNav project returned in authorized Vercel team project listing. No production or preview change performed.",
     "No raw credentials or unrelated private repository names retained in public inventory.",
-    "Source-level classifications do not imply browser or deployment validation."
+    "Source-level classifications do not imply browser or deployment validation.",
+    "New PR #518 provider comment identifies project dyn-nav and deployment attempt blocked by api-deployments-free-per-day: https://github.com/panagiotagrosdouli/DynNav/pull/518#issuecomment-7764768672. Project source mapping and public HTTP status remain unverified. No manual redeploy or paid upgrade."
   ]
 }

@@ -48,6 +48,26 @@
     {
       "task": "Production deployment",
       "status": "NOT_ATTEMPTED"
+    },
+    {
+      "task": "Researcher API client URL, HTTP errors, timeout and cancellation",
+      "status": "COMPONENT_TEST_PASS",
+      "source_commit": "ddc4f9981a3f75449413325d750600e63996ea4f",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "Exact blobs; real local HTTP test fixture; actual FastAPI integration not verified."
+    },
+    {
+      "task": "Agent 12 integration A12-05",
+      "status": "CI_AND_REVIEW_PENDING",
+      "evidence": "PR #518; dependency A12-04/A12-06; Agent 12 owns registry and merge."
+    },
+    {
+      "task": "Vercel automated PR deployment",
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": "https://github.com/panagiotagrosdouli/DynNav/pull/518#issuecomment-7764768672",
+      "reason": "api-deployments-free-per-day; provider quota, not a build verdict."
     }
   ]
 }
