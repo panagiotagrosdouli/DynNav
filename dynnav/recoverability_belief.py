@@ -18,6 +18,8 @@ from collections import deque
 from collections.abc import Mapping
 from dataclasses import dataclass
 from itertools import product
+from numbers import Real
+import math
 
 from dynnav.planners.grid_map import GridCell, GridMap
 
@@ -34,7 +36,7 @@ class TopologyHazardBelief:
                 raise ValueError(f"hazard cell outside grid: {cell}")
             if cell in grid.obstacles:
                 raise ValueError(f"hazard cell is already a known obstacle: {cell}")
-            if not 0.0 <= probability <= 1.0:
+            if isinstance(probability,bool) or not isinstance(probability,Real) or not math.isfinite(probability) or not 0.0 <= probability <= 1.0:
                 raise ValueError(
                     f"closure probability must be in [0, 1], got {probability!r} for {cell}"
                 )
@@ -77,8 +79,8 @@ def exact_safe_return_probability(
 
     grid.validate()
     hazard.validate(grid)
-    if max_hazard_cells < 0:
-        raise ValueError("max_hazard_cells must be non-negative")
+    if type(max_hazard_cells) is not int or max_hazard_cells < 0:
+        raise ValueError("max_hazard_cells must be a non-negative integer")
 
     hazard_cells = sorted(cell for cell in hazard.closure_probability if cell != start)
     if len(hazard_cells) > max_hazard_cells:
