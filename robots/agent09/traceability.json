@@ -1,0 +1,479 @@
+{
+  "scope": "registry-level preliminary trace; physical trial count zero",
+  "contributions": [
+    {
+      "id": "C00",
+      "name": "Shared reference",
+      "sensor_requirements": [
+        "lidar",
+        "imu",
+        "encoders"
+      ],
+      "claim_gate": "Executed transitions, history, hazard state and independent return-connectivity labels",
+      "additional": "controlled topology experiment; no human exposure to moving obstacles"
+    },
+    {
+      "id": "C01",
+      "name": "Atlas",
+      "simulation_dimensions_m": [
+        0.44,
+        0.3,
+        0.085
+      ],
+      "simulation_chassis_mass_kg": 3,
+      "sensor_requirements": [
+        "imu",
+        "lidar"
+      ],
+      "claim_gate": "Compare cost and expansions to Dijkstra.",
+      "additional": "common base plus independent experimental evidence",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C02",
+      "name": "Sigma",
+      "simulation_dimensions_m": [
+        0.46,
+        0.3,
+        0.09
+      ],
+      "simulation_chassis_mass_kg": 3.2,
+      "sensor_requirements": [
+        "imu",
+        "lidar"
+      ],
+      "claim_gate": "Compare predicted intervals with independent pose truth.",
+      "additional": "independent pose reference",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C03",
+      "name": "Aegis",
+      "simulation_dimensions_m": [
+        0.48,
+        0.3,
+        0.095
+      ],
+      "simulation_chassis_mass_kg": 3.4,
+      "sensor_requirements": [
+        "imu",
+        "lidar"
+      ],
+      "claim_gate": "Evaluate belief risk and collision outcomes.",
+      "additional": "common base plus independent experimental evidence",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C04",
+      "name": "Odysseus",
+      "simulation_dimensions_m": [
+        0.5,
+        0.3,
+        0.085
+      ],
+      "simulation_chassis_mass_kg": 3.6,
+      "sensor_requirements": [
+        "imu",
+        "lidar"
+      ],
+      "claim_gate": "Compare activated closure and safe-return outcomes.",
+      "additional": "common base plus independent experimental evidence",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C05",
+      "name": "Sentinel",
+      "simulation_dimensions_m": [
+        0.52,
+        0.3,
+        0.09
+      ],
+      "simulation_chassis_mass_kg": 3.8,
+      "sensor_requirements": [
+        "imu",
+        "lidar"
+      ],
+      "claim_gate": "Measure actual stop response and clearance.",
+      "additional": "independent stopping/clearance instrumentation",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C06",
+      "name": "Relay",
+      "simulation_dimensions_m": [
+        0.44,
+        0.32,
+        0.095
+      ],
+      "simulation_chassis_mass_kg": 4,
+      "sensor_requirements": [
+        "imu",
+        "lidar"
+      ],
+      "claim_gate": "Measure electrical and radio telemetry; no modeled proxy as real.",
+      "additional": "calibrated power and RF telemetry",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C07",
+      "name": "Scout",
+      "simulation_dimensions_m": [
+        0.46,
+        0.32,
+        0.085
+      ],
+      "simulation_chassis_mass_kg": 4.2,
+      "sensor_requirements": [
+        "imu",
+        "lidar",
+        "rgb"
+      ],
+      "claim_gate": "Compare coverage, gain and returnability.",
+      "additional": "common base plus independent experimental evidence",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C08",
+      "name": "Guardian",
+      "simulation_dimensions_m": [
+        0.48,
+        0.32,
+        0.09
+      ],
+      "simulation_chassis_mass_kg": 3,
+      "sensor_requirements": [
+        "imu",
+        "lidar"
+      ],
+      "claim_gate": "Authorized recorded labels and defensive detection metrics.",
+      "additional": "isolated defensive test network and labeled logs",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C09",
+      "name": "Convoy",
+      "simulation_dimensions_m": [
+        0.5,
+        0.32,
+        0.095
+      ],
+      "simulation_chassis_mass_kg": 3.2,
+      "sensor_requirements": [
+        "imu",
+        "lidar"
+      ],
+      "claim_gate": "Independent agents, clearance and deadlocks.",
+      "additional": "multiple independent agents and clocks",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C10",
+      "name": "Agora",
+      "simulation_dimensions_m": [
+        0.52,
+        0.32,
+        0.085
+      ],
+      "simulation_chassis_mass_kg": 3.4,
+      "sensor_requirements": [
+        "imu",
+        "lidar",
+        "rgb"
+      ],
+      "claim_gate": "Independent human trajectories and clearance.",
+      "additional": "human-subject approval or recorded trajectories",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C11",
+      "name": "Iris",
+      "simulation_dimensions_m": [
+        0.44,
+        0.34,
+        0.09
+      ],
+      "simulation_chassis_mass_kg": 3.6,
+      "sensor_requirements": [
+        "imu",
+        "rgb",
+        "depth"
+      ],
+      "claim_gate": "Real identified VLM inference; reject unsafe or ungrounded goals.",
+      "additional": "identified inference compute and calibrated RGB-D",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C12",
+      "name": "Nimbus",
+      "simulation_dimensions_m": [
+        0.46,
+        0.34,
+        0.095
+      ],
+      "simulation_chassis_mass_kg": 3.8,
+      "sensor_requirements": [
+        "imu",
+        "lidar",
+        "depth"
+      ],
+      "claim_gate": "Train and compare occupancy forecasts on held-out data.",
+      "additional": "synchronized occupancy ground truth",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C13",
+      "name": "Orion",
+      "simulation_dimensions_m": [
+        0.48,
+        0.34,
+        0.085
+      ],
+      "simulation_chassis_mass_kg": 4,
+      "sensor_requirements": [
+        "imu",
+        "lidar"
+      ],
+      "claim_gate": "Compare learned dynamics with kinematic rollouts.",
+      "additional": "common base plus independent experimental evidence",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C14",
+      "name": "Socrates",
+      "simulation_dimensions_m": [
+        0.5,
+        0.34,
+        0.09
+      ],
+      "simulation_chassis_mass_kg": 4.2,
+      "sensor_requirements": [
+        "imu",
+        "lidar",
+        "rgb"
+      ],
+      "claim_gate": "Require paired interventions for causal claims.",
+      "additional": "paired controlled interventions",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C15",
+      "name": "Pulse",
+      "simulation_dimensions_m": [
+        0.52,
+        0.34,
+        0.095
+      ],
+      "simulation_chassis_mass_kg": 3,
+      "sensor_requirements": [
+        "imu",
+        "rgb"
+      ],
+      "claim_gate": "RGB is a commissioning sensor, not an event camera; use native event recordings.",
+      "additional": "native event camera or native recordings; RGB is not a substitute",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C16",
+      "name": "Federator",
+      "simulation_dimensions_m": [
+        0.44,
+        0.3,
+        0.085
+      ],
+      "simulation_chassis_mass_kg": 3.2,
+      "sensor_requirements": [
+        "imu",
+        "lidar"
+      ],
+      "claim_gate": "Independent sessions and actual client updates.",
+      "additional": "independent clients and update transport",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C17",
+      "name": "Cartographer",
+      "simulation_dimensions_m": [
+        0.46,
+        0.3,
+        0.09
+      ],
+      "simulation_chassis_mass_kg": 3.4,
+      "sensor_requirements": [
+        "imu",
+        "lidar",
+        "rgb",
+        "depth"
+      ],
+      "claim_gate": "Evaluate graph connectivity and independent semantic labels.",
+      "additional": "independent semantic labels and calibration",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C18",
+      "name": "Shield",
+      "simulation_dimensions_m": [
+        0.48,
+        0.3,
+        0.095
+      ],
+      "simulation_chassis_mass_kg": 3.6,
+      "sensor_requirements": [
+        "imu",
+        "lidar"
+      ],
+      "claim_gate": "Verify assumptions and constraint feasibility.",
+      "additional": "verified assumptions and separate hardware stop",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C19",
+      "name": "Hermes",
+      "simulation_dimensions_m": [
+        0.5,
+        0.3,
+        0.085
+      ],
+      "simulation_chassis_mass_kg": 3.8,
+      "sensor_requirements": [
+        "imu",
+        "rgb"
+      ],
+      "claim_gate": "Identified LLM and validated structured outputs; no direct LLM actuation.",
+      "additional": "structured goals only, no direct actuation",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C20",
+      "name": "Clarity",
+      "simulation_dimensions_m": [
+        0.52,
+        0.3,
+        0.09
+      ],
+      "simulation_chassis_mass_kg": 4,
+      "sensor_requirements": [
+        "imu",
+        "lidar",
+        "rgb"
+      ],
+      "claim_gate": "Independently reviewed cause labels and abstention.",
+      "additional": "synchronized incident evidence and labels",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C21",
+      "name": "Pioneer",
+      "simulation_dimensions_m": [
+        0.44,
+        0.32,
+        0.095
+      ],
+      "simulation_chassis_mass_kg": 4.2,
+      "sensor_requirements": [
+        "imu",
+        "lidar"
+      ],
+      "claim_gate": "Actual trained policy on held-out worlds; real trajectories separate.",
+      "additional": "trained policy and held-out evaluation",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C22",
+      "name": "Mentor",
+      "simulation_dimensions_m": [
+        0.46,
+        0.32,
+        0.085
+      ],
+      "simulation_chassis_mass_kg": 3,
+      "sensor_requirements": [
+        "imu",
+        "lidar"
+      ],
+      "claim_gate": "Equal training budgets and held-out evaluation.",
+      "additional": "controlled training budgets",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C23",
+      "name": "Splat",
+      "simulation_dimensions_m": [
+        0.48,
+        0.32,
+        0.09
+      ],
+      "simulation_chassis_mass_kg": 3.2,
+      "sensor_requirements": [
+        "imu",
+        "rgb",
+        "depth"
+      ],
+      "claim_gate": "Train actual 3DGS and score unseen views/geometry.",
+      "additional": "calibrated RGB-D and held-out geometry",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C24",
+      "name": "Radiance",
+      "simulation_dimensions_m": [
+        0.5,
+        0.32,
+        0.095
+      ],
+      "simulation_chassis_mass_kg": 3.4,
+      "sensor_requirements": [
+        "imu",
+        "rgb",
+        "depth"
+      ],
+      "claim_gate": "Train identified NeRF models and evaluate calibration.",
+      "additional": "calibrated camera and held-out uncertainty",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C25",
+      "name": "Resilient",
+      "simulation_dimensions_m": [
+        0.52,
+        0.32,
+        0.085
+      ],
+      "simulation_chassis_mass_kg": 3.6,
+      "sensor_requirements": [
+        "imu",
+        "lidar"
+      ],
+      "claim_gate": "Authorized isolated faults only; measured versus injected labels.",
+      "additional": "isolated authorized faults only",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C26",
+      "name": "Harmonia",
+      "simulation_dimensions_m": [
+        0.44,
+        0.34,
+        0.09
+      ],
+      "simulation_chassis_mass_kg": 3.8,
+      "sensor_requirements": [
+        "imu",
+        "lidar"
+      ],
+      "claim_gate": "Actual transport messages and convergence across independent agents.",
+      "additional": "multiple agents and actual transport",
+      "physical_status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "C27",
+      "name": "Theory reference (no dedicated fleet robot)",
+      "sensor_requirements": [
+        "lidar",
+        "imu",
+        "encoders"
+      ],
+      "claim_gate": "Separate proof assumptions and independently observed recovery outcomes; existing replay has zero held-out positive returns",
+      "additional": "shared C04/C00 base; no automatic physical requirement for formal proof"
+    }
+  ]
+}
