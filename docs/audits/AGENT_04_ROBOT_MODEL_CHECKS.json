@@ -1,0 +1,426 @@
+{
+  "baseline_commit": "d30311f9627a68a01fcbfdcab26ecbe8fc26f185",
+  "scope": "Static narrow SDF field extraction; no XML schema validation, simulator execution, hardware or physical mass measurement. Summed masses are explicit model link inertial mass entries, not a weighed prototype.",
+  "robots": [
+    {
+      "id": "C01",
+      "name": "Atlas",
+      "mission": "A* route selection in a maze",
+      "mission_el": "Επιλέγει διαδρομή με learned A* σε λαβύρινθο.",
+      "path": "contributions/01_learned_astar/robot/model.sdf",
+      "blob_sha": "d9f77f481217a32ff751e68bee77a635c3e40f83",
+      "namespace": "c01",
+      "chassis_size_m": [
+        0.44,
+        0.3,
+        0.1
+      ],
+      "registry_mass_kg": 3,
+      "base_link_mass_kg": 3,
+      "sum_explicit_link_masses_kg": 3.56,
+      "wheel_radius_m": 0.085,
+      "sensors": [
+        {
+          "name": "imu",
+          "type": "imu"
+        },
+        {
+          "name": "scan",
+          "type": "gpu_lidar"
+        }
+      ],
+      "topics": [
+        "/model/c01/imu",
+        "/model/c01/scan",
+        "/model/c01/cmd_vel",
+        "/model/c01/odometry",
+        "/model/c01/wheel_tf",
+        "/model/c01/ground_truth",
+        "/model/c01/truth_tf"
+      ],
+      "diff_drive": true,
+      "registry_dimensions_match": true,
+      "registry_wheel_radius_matches": true,
+      "registry_mass_matches_first_link": true
+    },
+    {
+      "id": "C02",
+      "name": "Sigma",
+      "mission": "Calibrate localization uncertainty",
+      "mission_el": "Βαθμονομεί την αβεβαιότητα της εκτίμησης θέσης.",
+      "path": "contributions/02_uncertainty_calibration/robot/model.sdf",
+      "blob_sha": "f7457ad30571f0614d2bf05c2391611a61b702b1",
+      "namespace": "c02",
+      "chassis_size_m": [
+        0.46,
+        0.3,
+        0.1
+      ],
+      "registry_mass_kg": 3.2,
+      "base_link_mass_kg": 3.2,
+      "sum_explicit_link_masses_kg": 3.7600000000000002,
+      "wheel_radius_m": 0.09,
+      "sensors": [
+        {
+          "name": "imu",
+          "type": "imu"
+        },
+        {
+          "name": "scan",
+          "type": "gpu_lidar"
+        }
+      ],
+      "topics": [
+        "/model/c02/imu",
+        "/model/c02/scan",
+        "/model/c02/cmd_vel",
+        "/model/c02/odometry",
+        "/model/c02/wheel_tf",
+        "/model/c02/ground_truth",
+        "/model/c02/truth_tf"
+      ],
+      "diff_drive": true,
+      "registry_dimensions_match": true,
+      "registry_wheel_radius_matches": true,
+      "registry_mass_matches_first_link": true
+    },
+    {
+      "id": "C03",
+      "name": "Aegis",
+      "mission": "Plan around uncertain obstacles",
+      "mission_el": "Σχεδιάζει διαδρομή λαμβάνοντας υπόψη κίνδυνο.",
+      "path": "contributions/03_belief_risk_planning/robot/model.sdf",
+      "blob_sha": "4b15f543248409a458ccdfdcdc292c36362b7cd9",
+      "namespace": "c03",
+      "chassis_size_m": [
+        0.48,
+        0.3,
+        0.1
+      ],
+      "registry_mass_kg": 3.4,
+      "base_link_mass_kg": 3.4,
+      "sum_explicit_link_masses_kg": 3.96,
+      "wheel_radius_m": 0.095,
+      "sensors": [
+        {
+          "name": "imu",
+          "type": "imu"
+        },
+        {
+          "name": "scan",
+          "type": "gpu_lidar"
+        }
+      ],
+      "topics": [
+        "/model/c03/imu",
+        "/model/c03/scan",
+        "/model/c03/cmd_vel",
+        "/model/c03/odometry",
+        "/model/c03/wheel_tf",
+        "/model/c03/ground_truth",
+        "/model/c03/truth_tf"
+      ],
+      "diff_drive": true,
+      "registry_dimensions_match": true,
+      "registry_wheel_radius_matches": true,
+      "registry_mass_matches_first_link": true
+    },
+    {
+      "id": "C04",
+      "name": "Odysseus",
+      "mission": "Preserve a route back to base",
+      "mission_el": "Διατηρεί εφικτή διαδρομή επιστροφής.",
+      "path": "contributions/04_irreversibility_returnability/robot/model.sdf",
+      "blob_sha": "4b14b8aa552562fb9e8cd7c0d70d890c0c99346c",
+      "namespace": "c04",
+      "chassis_size_m": [
+        0.5,
+        0.3,
+        0.1
+      ],
+      "registry_mass_kg": 3.6,
+      "base_link_mass_kg": 3.6,
+      "sum_explicit_link_masses_kg": 4.159999999999999,
+      "wheel_radius_m": 0.085,
+      "sensors": [
+        {
+          "name": "imu",
+          "type": "imu"
+        },
+        {
+          "name": "scan",
+          "type": "gpu_lidar"
+        }
+      ],
+      "topics": [
+        "/model/c04/imu",
+        "/model/c04/scan",
+        "/model/c04/cmd_vel",
+        "/model/c04/odometry",
+        "/model/c04/wheel_tf",
+        "/model/c04/ground_truth",
+        "/model/c04/truth_tf"
+      ],
+      "diff_drive": true,
+      "registry_dimensions_match": true,
+      "registry_wheel_radius_matches": true,
+      "registry_mass_matches_first_link": true
+    },
+    {
+      "id": "C05",
+      "name": "Sentinel",
+      "mission": "Switch speed and stop under risk",
+      "mission_el": "Μειώνει ταχύτητα και σταματά σε κρίσιμο κίνδυνο.",
+      "path": "contributions/05_safe_mode_navigation/robot/model.sdf",
+      "blob_sha": "ec9d58b3c0ecbc08bb87bf7406e3b7885f478521",
+      "namespace": "c05",
+      "chassis_size_m": [
+        0.52,
+        0.3,
+        0.1
+      ],
+      "registry_mass_kg": 3.8,
+      "base_link_mass_kg": 3.8,
+      "sum_explicit_link_masses_kg": 4.359999999999999,
+      "wheel_radius_m": 0.09,
+      "sensors": [
+        {
+          "name": "imu",
+          "type": "imu"
+        },
+        {
+          "name": "scan",
+          "type": "gpu_lidar"
+        }
+      ],
+      "topics": [
+        "/model/c05/imu",
+        "/model/c05/scan",
+        "/model/c05/cmd_vel",
+        "/model/c05/odometry",
+        "/model/c05/wheel_tf",
+        "/model/c05/ground_truth",
+        "/model/c05/truth_tf"
+      ],
+      "diff_drive": true,
+      "registry_dimensions_match": true,
+      "registry_wheel_radius_matches": true,
+      "registry_mass_matches_first_link": true
+    },
+    {
+      "id": "C06",
+      "name": "Relay",
+      "mission": "Balance energy and link availability",
+      "mission_el": "Διαχειρίζεται ενέργεια και συνδεσιμότητα.",
+      "path": "contributions/06_energy_connectivity/robot/model.sdf",
+      "blob_sha": "305d4d5f9b95f8f824824293e9b2eb1ded1e60d2",
+      "namespace": "c06",
+      "chassis_size_m": [
+        0.44,
+        0.32,
+        0.1
+      ],
+      "registry_mass_kg": 4,
+      "base_link_mass_kg": 4,
+      "sum_explicit_link_masses_kg": 4.56,
+      "wheel_radius_m": 0.095,
+      "sensors": [
+        {
+          "name": "imu",
+          "type": "imu"
+        },
+        {
+          "name": "scan",
+          "type": "gpu_lidar"
+        }
+      ],
+      "topics": [
+        "/model/c06/imu",
+        "/model/c06/scan",
+        "/model/c06/cmd_vel",
+        "/model/c06/odometry",
+        "/model/c06/wheel_tf",
+        "/model/c06/ground_truth",
+        "/model/c06/truth_tf"
+      ],
+      "diff_drive": true,
+      "registry_dimensions_match": true,
+      "registry_wheel_radius_matches": true,
+      "registry_mass_matches_first_link": true
+    },
+    {
+      "id": "C07",
+      "name": "Scout",
+      "mission": "Explore informative viewpoints",
+      "mission_el": "Εξερευνά θέσεις με υψηλό πληροφοριακό κέρδος.",
+      "path": "contributions/07_next_best_view/robot/model.sdf",
+      "blob_sha": "37ff963a87d5fc3ae7e6950ceaa1bd3a1f3e0873",
+      "namespace": "c07",
+      "chassis_size_m": [
+        0.46,
+        0.32,
+        0.1
+      ],
+      "registry_mass_kg": 4.2,
+      "base_link_mass_kg": 4.2,
+      "sum_explicit_link_masses_kg": 4.76,
+      "wheel_radius_m": 0.085,
+      "sensors": [
+        {
+          "name": "imu",
+          "type": "imu"
+        },
+        {
+          "name": "scan",
+          "type": "gpu_lidar"
+        },
+        {
+          "name": "rgb",
+          "type": "camera"
+        }
+      ],
+      "topics": [
+        "/model/c07/imu",
+        "/model/c07/scan",
+        "/model/c07/rgb",
+        "/model/c07/cmd_vel",
+        "/model/c07/odometry",
+        "/model/c07/wheel_tf",
+        "/model/c07/ground_truth",
+        "/model/c07/truth_tf"
+      ],
+      "diff_drive": true,
+      "registry_dimensions_match": true,
+      "registry_wheel_radius_matches": true,
+      "registry_mass_matches_first_link": true
+    },
+    {
+      "id": "C08",
+      "name": "Guardian",
+      "mission": "Detect anomalous robot telemetry offline",
+      "mission_el": "Ανιχνεύει ανωμαλίες τηλεμετρίας σε απομονωμένο έλεγχο.",
+      "path": "contributions/08_security_ids/robot/model.sdf",
+      "blob_sha": "0b266916f878aa7a704357050cea3ea48bb0df2f",
+      "namespace": "c08",
+      "chassis_size_m": [
+        0.48,
+        0.32,
+        0.1
+      ],
+      "registry_mass_kg": 3,
+      "base_link_mass_kg": 3,
+      "sum_explicit_link_masses_kg": 3.56,
+      "wheel_radius_m": 0.09,
+      "sensors": [
+        {
+          "name": "imu",
+          "type": "imu"
+        },
+        {
+          "name": "scan",
+          "type": "gpu_lidar"
+        }
+      ],
+      "topics": [
+        "/model/c08/imu",
+        "/model/c08/scan",
+        "/model/c08/cmd_vel",
+        "/model/c08/odometry",
+        "/model/c08/wheel_tf",
+        "/model/c08/ground_truth",
+        "/model/c08/truth_tf"
+      ],
+      "diff_drive": true,
+      "registry_dimensions_match": true,
+      "registry_wheel_radius_matches": true,
+      "registry_mass_matches_first_link": true
+    },
+    {
+      "id": "C09",
+      "name": "Convoy",
+      "mission": "Coordinate with a second mobile robot",
+      "mission_el": "Συντονίζεται με δεύτερο κινητό ρομπότ.",
+      "path": "contributions/09_multi_robot/robot/model.sdf",
+      "blob_sha": "4a7e18857a6c7a7a6c3bae857419ee88fd29802e",
+      "namespace": "c09",
+      "chassis_size_m": [
+        0.5,
+        0.32,
+        0.1
+      ],
+      "registry_mass_kg": 3.2,
+      "base_link_mass_kg": 3.2,
+      "sum_explicit_link_masses_kg": 3.7600000000000002,
+      "wheel_radius_m": 0.095,
+      "sensors": [
+        {
+          "name": "imu",
+          "type": "imu"
+        },
+        {
+          "name": "scan",
+          "type": "gpu_lidar"
+        }
+      ],
+      "topics": [
+        "/model/c09/imu",
+        "/model/c09/scan",
+        "/model/c09/cmd_vel",
+        "/model/c09/odometry",
+        "/model/c09/wheel_tf",
+        "/model/c09/ground_truth",
+        "/model/c09/truth_tf"
+      ],
+      "diff_drive": true,
+      "registry_dimensions_match": true,
+      "registry_wheel_radius_matches": true,
+      "registry_mass_matches_first_link": true
+    },
+    {
+      "id": "C10",
+      "name": "Agora",
+      "mission": "Navigate around human zones",
+      "mission_el": "Κινείται με κοινωνικούς περιορισμούς κοντά σε ανθρώπους.",
+      "path": "contributions/10_human_language_ethics/robot/model.sdf",
+      "blob_sha": "b1938f86678ecb041cf85f116eecb6122686b214",
+      "namespace": "c10",
+      "chassis_size_m": [
+        0.52,
+        0.32,
+        0.1
+      ],
+      "registry_mass_kg": 3.4,
+      "base_link_mass_kg": 3.4,
+      "sum_explicit_link_masses_kg": 3.96,
+      "wheel_radius_m": 0.085,
+      "sensors": [
+        {
+          "name": "imu",
+          "type": "imu"
+        },
+        {
+          "name": "scan",
+          "type": "gpu_lidar"
+        },
+        {
+          "name": "rgb",
+          "type": "camera"
+        }
+      ],
+      "topics": [
+        "/model/c10/imu",
+        "/model/c10/scan",
+        "/model/c10/rgb",
+        "/model/c10/cmd_vel",
+        "/model/c10/odometry",
+        "/model/c10/wheel_tf",
+        "/model/c10/ground_truth",
+        "/model/c10/truth_tf"
+      ],
+      "diff_drive": true,
+      "registry_dimensions_match": true,
+      "registry_wheel_radius_matches": true,
+      "registry_mass_matches_first_link": true
+    }
+  ]
+}
