@@ -5,6 +5,7 @@ import concurrent.futures
 import contextlib
 import fcntl
 import json
+import math
 import os
 import re
 import signal
@@ -21,6 +22,16 @@ if [a['id'] for a in AGENTS]!=list(range(1,13)): raise ValueError('expected twel
 ROLES = [a['role'] for a in AGENTS]
 SHA = re.compile(r"[0-9a-f]{40}")
 ID = re.compile(r"[A-Za-z0-9_-]{1,80}")
+
+def validate_lease(value):
+    if type(value) not in (int, float) or not 0 < value <= 3600 or not math.isfinite(value):
+        raise ValueError('lease must be finite and in (0, 3600] seconds')
+
+
+def validate_workers(value):
+    if type(value) is not int or not 1 <= value <= 12:
+        raise ValueError('workers must be an integer in [1, 12]')
+
 
 class Queue:
     def __init__(self, path):
@@ -82,7 +93,11 @@ class Queue:
             c.execute("INSERT INTO tasks(id,agent,priority,spec,status) VALUES(?,?,?,?,'queued')",(s['id'],s['agent'],s['priority'],json.dumps(s,sort_keys=True)))
             self.event(c,s['id'],'queued')
 
-    def claim(self, daily=3600, monthly=36000, lease_seconds=30, codex=False):
+    def claim(self, daily=3600, monthly=36000, lease_seconds=30, codex=False, workers=2):
+        validate_lease(lease_seconds)
+        validate_workers(workers)
+        if any(type(n) is not int or n < 0 for n in (daily, monthly)) or type(codex) is not bool:
+            raise ValueError('invalid budget or Codex enable flag')
         now=time.time(); day=int(now//86400)*86400; month=calendar.timegm((*time.gmtime(now)[:2],1,0,0,0))
         with self.tx() as c:
             if c.execute('SELECT stopped FROM control').fetchone()[0]: return None
@@ -92,6 +107,7 @@ class Queue:
             used=lambda start:c.execute('SELECT COALESCE(SUM(seconds),0) FROM usage WHERE started>=?',(start,)).fetchone()[0]
             d,m=used(day),used(month)
             active=c.execute("SELECT agent,spec FROM tasks WHERE status IN ('running','recovery')").fetchall()
+            if len(active) >= workers: return None
             for row in c.execute("SELECT t.* FROM tasks t JOIN agents a ON a.id=t.agent WHERE t.status='queued' AND a.paused=0 AND t.not_before<=? ORDER BY priority,id",(now,)).fetchall():
                 s=json.loads(row['spec']); n=s['seconds']
                 if s['kind']=='codex' and not codex: continue
@@ -110,6 +126,7 @@ class Queue:
             return None
 
     def pulse(self, task, lease_seconds=30):
+        validate_lease(lease_seconds)
         now=time.time()
         with self.tx() as c:
             if c.execute('SELECT stopped FROM control').fetchone()[0]: return False
@@ -127,6 +144,12 @@ class Queue:
         with self.tx() as c:
             if action in ('stop','resume-all'):
                 c.execute('UPDATE control SET stopped=?',(int(action=='stop'),))
+                if action == 'stop':
+                    # Fence every in-flight attempt in the same transaction. Resume
+                    # must not revive its lease; an operator verifies orphan death.
+                    for row in c.execute("SELECT id FROM tasks WHERE status='running'").fetchall():
+                        c.execute("UPDATE tasks SET status='recovery' WHERE id=?", (row['id'],))
+                        self.event(c,row['id'],'emergency stop; reconcile before retry')
             elif action in ('pause','resume'):
                 if type(value) is not int or not 1<=value<=12: raise ValueError('agent id')
                 c.execute('UPDATE agents SET paused=? WHERE id=?',(int(action=='pause'),value))
@@ -227,7 +250,7 @@ def execute(q, task, repo, root, codex=False):
 
 
 def supervise(q, repo, root, workers=2, daily=3600, monthly=36000, once=False, codex=False, stopping=None):
-    if not 1<=workers<=12: raise ValueError('workers 1..12')
+    validate_workers(workers)
     root.mkdir(mode=0o700,parents=True,exist_ok=True)
     # Single scheduler process per database; locks are real OS locks, not JSON flags.
     with open(str(q.path)+'.lock','a') as lock:
@@ -244,7 +267,7 @@ def supervise(q, repo, root, workers=2, daily=3600, monthly=36000, once=False, c
                             with q.tx() as c: q.event(c,'scheduler','worker exception: '+type(e).__name__)
                 if q.snapshot()['control'][0]['stopped'] and not active: return
                 while len(active)<workers:
-                    t=q.claim(daily,monthly,codex=codex)
+                    t=q.claim(daily,monthly,codex=codex,workers=workers)
                     if t is None: break
                     active.add(pool.submit(execute,q,t,repo,root,codex))
                 if once and not active: return

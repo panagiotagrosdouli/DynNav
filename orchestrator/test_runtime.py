@@ -47,7 +47,7 @@ class QueueTests(unittest.TestCase):
     def test_concurrent_claim_and_agent_exclusion(self):
         for i in range(12): self.q.add(task(str(i),agent=1+i//3))
         with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
-            claims=[t for t in pool.map(lambda _:self.q.claim(),range(24)) if t]
+            claims=[t for t in pool.map(lambda _:self.q.claim(workers=4),range(24)) if t]
         self.assertEqual(len(claims),4); self.assertEqual(len({t['id'] for t in claims}),4)
         self.assertEqual(len({t['agent'] for t in claims}),4)
 
@@ -66,6 +66,7 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(self.q.snapshot()['tasks'][0]['status'],'recovery')
         with self.assertRaises(ValueError): self.q.control('retry','a')
         self.q.control('reconcile','a'); self.q.control('retry','a')
+        self.q.finish(c,True,{},1)
         again=self.q.claim(); self.assertNotEqual(a['token'],again['token'])
         self.assertFalse(self.q.pulse(a))
 
@@ -73,11 +74,60 @@ class QueueTests(unittest.TestCase):
         self.q.add(task('a',kind='test')); self.q.add(task('b',2))
         self.q.control('pause',1); b=self.q.claim(); self.assertEqual(b['id'],'b')
         self.q.control('stop'); self.assertIsNone(self.q.claim()); self.assertFalse(self.q.pulse(b))
-        self.q.finish(b,False,{},1); self.q.control('resume-all'); self.q.control('resume',1)
+        with self.assertRaises(RuntimeError): self.q.finish(b,False,{},1)
+        self.q.control('reconcile','b'); self.q.control('resume-all'); self.q.control('resume',1)
         for i in range(3):
             a=self.q.claim(); self.assertEqual(a['id'],'a'); self.q.finish(a,False,{},1)
             if i<2: self.q.control('retry','a')
         with self.assertRaises(ValueError): self.q.control('retry','a')
+
+    def test_invalid_leases_and_limits_are_rejected(self):
+        self.q.add(task('a'))
+        for bad in (float('nan'), float('inf'), -1, 0, True, 3601, '30', 10**400):
+            with self.subTest(lease=bad), self.assertRaises(ValueError):
+                self.q.claim(lease_seconds=bad)
+        for bad in (True, 1.5, 0, 13, float('nan')):
+            with self.subTest(workers=bad), self.assertRaises(ValueError):
+                self.q.claim(workers=bad)
+        for bad in (True, -1, float('nan'), 20.5):
+            with self.subTest(budget=bad), self.assertRaises(ValueError):
+                self.q.claim(daily=bad)
+        self.assertEqual(self.q.snapshot()['tasks'][0]['status'],'queued')
+        t=self.q.claim()
+        for bad in (float('nan'), float('inf'), -1, 0, True):
+            with self.subTest(pulse=bad), self.assertRaises(ValueError):
+                self.q.pulse(t,lease_seconds=bad)
+        self.assertTrue(self.q.pulse(t))
+
+    def test_stop_resume_cannot_revive_old_lease(self):
+        self.q.add(task('a',kind='test'))
+        a=self.q.claim()
+        self.q.control('stop'); self.q.control('resume-all')
+        self.assertFalse(self.q.pulse(a))
+        with self.assertRaises(RuntimeError): self.q.finish(a,True,{},1)
+        self.assertIsNone(self.q.claim())
+        self.assertEqual(self.q.snapshot()['tasks'][0]['status'],'recovery')
+        self.q.control('reconcile','a'); self.q.control('retry','a')
+        b=self.q.claim()
+        self.assertNotEqual(a['token'],b['token'])
+        self.assertFalse(self.q.pulse(a))
+        self.q.finish(b,True,{},1)
+
+    def test_quarantined_attempt_occupies_worker_capacity(self):
+        for i in range(3): self.q.add(task(str(i),agent=i+1))
+        a=self.q.claim(lease_seconds=.001,workers=2); time.sleep(.025)
+        b=self.q.claim(workers=2)
+        self.assertIsNotNone(b)
+        self.assertIsNone(self.q.claim(workers=2))
+        self.assertEqual([x['status'] for x in self.q.snapshot()['tasks']],['recovery','running','queued'])
+        self.q.finish(b,True,{},1)
+        self.assertEqual(self.q.claim(workers=2)['id'],'2')
+
+    def test_transactional_global_worker_capacity(self):
+        for i in range(12): self.q.add(task(str(i),agent=i+1))
+        with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
+            claims=[t for t in pool.map(lambda _:self.q.claim(workers=2),range(24)) if t]
+        self.assertEqual(len(claims),2)
 
     def test_auto_retry_only_audit(self):
         self.q.add(task('a')); a=self.q.claim(); self.q.finish(a,False,{},1)
@@ -110,7 +160,7 @@ class QueueTests(unittest.TestCase):
             self.assertTrue(list((self.root/'work').glob('*/repo/started')))
             self.q.control('stop'); f.result(timeout=8)
         self.assertFalse(list((self.root/'work').glob('*/repo/completed')))
-        self.assertEqual(self.q.snapshot()['tasks'][0]['status'],'failed')
+        self.assertEqual(self.q.snapshot()['tasks'][0]['status'],'recovery')
 
     def test_audit_assignment_deduplicates(self):
         repo=self.root/'source'; repo.mkdir(); subprocess.run(['git','init','-q',str(repo)],check=True)
