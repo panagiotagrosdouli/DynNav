@@ -1,0 +1,51 @@
+name: Real physical recordings in ROS2 Jazzy SLAM Toolbox
+on:
+  pull_request:
+    paths:
+      - 'scripts/real_slam/**'
+      - '.github/workflows/real-ros2-slam-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recorded:
+    strategy:
+      fail-fast: false
+      matrix:
+        sequence: [dynamics_0, lt_changes_0]
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      ROS_DOMAIN_ID: '76'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install actual ROS2 SLAM and original-bag decoder
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ros-jazzy-slam-toolbox ros-jazzy-tf2-msgs ros-jazzy-lifecycle-msgs ros-jazzy-rosgraph-msgs python3-venv python3-numpy python3-scipy python3-yaml python3-pip python3-pil
+          python3 -m venv --system-site-packages /tmp/real-slam-venv
+          /tmp/real-slam-venv/bin/pip install -e . 'rosbags>=0.10,<0.11'
+      - name: Replay real source sensors and measure native SLAM output
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source /tmp/real-slam-venv/bin/activate
+          mkdir -p results/real_slam
+          git -c safe.directory="$PWD" rev-parse HEAD > results/real_slam/source_revision.txt
+          dpkg-query -W ros-jazzy-slam-toolbox > results/real_slam/slam_version.txt
+          python -m pip freeze > results/real_slam/dependencies.txt
+          python scripts/real_slam/replay_slam.py --sequence "${{ matrix.sequence }}" --data /tmp/lilocbench --out results/real_slam/replay
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-ROS2-SLAM-${{ matrix.sequence }}
+          path: results/real_slam/
+          if-no-files-found: error
