@@ -11,6 +11,9 @@ on:
       - "configs/contributions/experiments.yaml"
       - "src/dynnav_dashboard/contribution_registry.yaml"
       - "scripts/sync_website_contribution_catalog.py"
+      - "scripts/sync_web_recorded_evidence.py"
+      - "scripts/check_web_evidence_routes.py"
+      - "docs/audits/REAL_DATA_REPLAY_2026-12-15.json"
       - "scripts/build_web_portal.sh"
       - "vercel.json"
       - ".github/workflows/web-portal.yml"
@@ -23,6 +26,9 @@ on:
       - "configs/contributions/experiments.yaml"
       - "src/dynnav_dashboard/contribution_registry.yaml"
       - "scripts/sync_website_contribution_catalog.py"
+      - "scripts/sync_web_recorded_evidence.py"
+      - "scripts/check_web_evidence_routes.py"
+      - "docs/audits/REAL_DATA_REPLAY_2026-12-15.json"
       - "scripts/build_web_portal.sh"
       - "vercel.json"
       - ".github/workflows/web-portal.yml"
@@ -58,6 +64,7 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check pyyaml
           python scripts/sync_website_contribution_catalog.py --check
+          python scripts/sync_web_recorded_evidence.py --check
       - name: Install locked dependencies
         run: |
           npm --prefix website ci --no-audit --no-fund
@@ -78,6 +85,14 @@ jobs:
         run: bash scripts/build_web_portal.sh
       - name: Build standalone Vercel app
         run: npm --prefix vercel_app run build
+      - name: Test standalone grid planner
+        run: npm --prefix vercel_app test
+      - name: Verify all 28 evidence routes on both web surfaces
+        run: |
+          npm --prefix vercel_app run start -- --hostname 127.0.0.1 --port 3100 > /tmp/dynnav-vercel.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/dynnav-vercel.log' EXIT
+          python scripts/check_web_evidence_routes.py
       - name: Verify both portal entry points
         run: |
           test -s .web-dist/index.html
