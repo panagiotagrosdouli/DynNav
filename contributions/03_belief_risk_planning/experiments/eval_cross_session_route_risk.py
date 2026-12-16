@@ -16,6 +16,7 @@ from experiments.c00_recorded_history.evaluate import acquire, read_poses, recon
 from experiments.c00_recorded_history.history_core import examples
 from dynnav.mapping.occupancy_grid import OccupancyGridMetadata
 from eval_real_map_proximity_risk import search, validate_path, sample_connected_pairs
+from experiments.recorded_observation_bounds import observed_cells, paired_fraction_bounds
 
 SEED=20261215
 WEIGHT=8.
@@ -88,7 +89,8 @@ def plan_window(current,previous,model,seed):
 
 
 def score_path(path,later):
-    values=np.asarray([later[y,x] for x,y in path[1:]],dtype=int)
+    cells=observed_cells(path,later)
+    values=np.asarray([later[y,x] for x,y in cells],dtype=int)
     if not len(values) or not np.isin(values,(-1,0,1)).all():
         raise ValueError("invalid path observation")
     unknown=int((values<0).sum())
@@ -161,14 +163,28 @@ def main():
                 route["window"]=int(t)
                 for method in route["methods"].values():
                     method["later"]=score_path(method["path"],later)
+                route["paired_later_fraction_bounds"]={
+                    name:paired_fraction_bounds(route["methods"][name]["path"],
+                        route["methods"]["shortest"]["path"],later)
+                    for name in ("proximity","recorded_history")}
                 report["routes"].append(route)
         if not report["routes"]:
             raise ValueError("no valid paired queries")
         report["metrics"]=aggregate(report["routes"])
+        report["paired_observation_diagnostics"]={}
+        for name in ("proximity","recorded_history"):
+            rows=[r["paired_later_fraction_bounds"][name] for r in report["routes"]]
+            report["paired_observation_diagnostics"][name]=dict(
+                query_count=len(rows),
+                mean_delta_lower=float(np.mean([v["delta_lower"] for v in rows])),
+                mean_delta_upper=float(np.mean([v["delta_upper"] for v in rows])),
+                directions={key:sum(v["direction"]==key for v in rows)
+                            for key in ("lower","higher","equal","unresolved")},
+                scope="mean of per-query identification bounds; conservative across repeated windows; not confidence intervals")
         if not report["metrics"]["shortest"]["occupied"]+report["metrics"]["shortest"]["free"]:
             raise ValueError("no decisive later observations on baseline routes")
         report["passed"]=True
-    except (OSError,ValueError,RuntimeError) as exc:
+    except (OSError,ValueError,RuntimeError,AssertionError) as exc:
         report["blocker"]=f"{type(exc).__name__}: {exc}"
     finally:
         (args.out/"report.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")

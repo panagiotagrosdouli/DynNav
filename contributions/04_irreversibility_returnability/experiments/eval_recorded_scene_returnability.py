@@ -1,6 +1,6 @@
 """C04 offline topology comparison of two genuine LILocBench recordings.
 
-First acquisition: log actual hashes, not a preverified source digest. Both maps
+Require the existing pinned source digests, including direct CLI runs. Both maps
 use public base_link ground truth and recorded direct laser TF. No interventions
 are fabricated and no executed return, certified clock alignment, or safety
 claim is made.
@@ -142,7 +142,16 @@ def compare_topology(before, after, anchors):
                 raise AssertionError("C04 Dijkstra differs from BFS")
             counts[name] = {"base_admissible":True,"reachable_cells":int(reach.sum()),
                             "prior_reachable_cells_now_unreachable":int(((d0>=0)&~reach).sum())}
-        rows.append({"base":base,"status":"evaluated","graphs":counts})
+        lower=counts["common_free_only"]["reachable_cells"] or 0
+        upper=counts["observed_block_only"]["reachable_cells"] or 0
+        initial=counts["prior"]["reachable_cells"]
+        if not 0 <= lower <= upper <= initial:
+            raise AssertionError("return-connectivity nesting violated")
+        rows.append({"base":base,"status":"evaluated","graphs":counts,
+                     "later_base_observation":"free" if later_free[y,x] else
+                         "occupied" if later_blocked[y,x] else "unknown_or_ambiguous",
+                     "prior_graph_reachable_fraction_bounds":[lower/initial,upper/initial],
+                     "prior_graph_loss_fraction_bounds":[1-upper/initial,1-lower/initial]})
     return {"prior_free_cells":int(prior_free.sum()),"later_free_cells":int(later_free.sum()),
             "prior_free_later_occupied_cells":int(lost.sum()),
             "prior_free_later_free_cells":int(strict.sum()),
@@ -158,6 +167,19 @@ def sha(path):
     return h.hexdigest()
 
 
+def verify_sources(files, pins_path):
+    """Require the registered sizes and hashes before parsing source recordings."""
+    pins=json.loads(pins_path.read_text(encoding="utf-8"))["files"]
+    result={}
+    for name,path in files.items():
+        pin=pins[name.replace("changed_","lt_changes_0_")]
+        actual={"sha256":sha(path),"bytes":path.stat().st_size}
+        if actual["sha256"]!=pin["sha256"] or actual["bytes"]!=pin["bytes"]:
+            raise ValueError("original source differs from registered pin: "+name)
+        result[name]=actual
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("mapping_bag","mapping_gt","changed_bag","changed_gt"):
@@ -165,7 +187,7 @@ def main():
     parser.add_argument("--output",type=Path,required=True)
     args = parser.parse_args()
     files = {name:getattr(args,name) for name in ("mapping_bag","mapping_gt","changed_bag","changed_gt")}
-    source = {name:{"sha256":sha(path),"bytes":path.stat().st_size} for name,path in files.items()}
+    source = verify_sources(files,Path(__file__).resolve().parents[3]/"docs/lilocbench_common_sources.json")
     mapping, changed = read_poses(args.mapping_gt), read_poses(args.changed_gt)
     xy = np.asarray([p[1][:2] for p in mapping])
     lower = np.floor(xy.min(axis=0)-10)
@@ -184,6 +206,8 @@ def main():
         "contribution":"C04","evidence_class":"real_recorded_cross_sequence_topology_diagnostic",
         "dataset":"LILocBench","sequences":["mapping","lt_changes_0"],
         "source_license":"CC-BY-NC-SA-4.0","source_hashes_first_acquisition":source,
+        "registered_source_pins_verified":True,
+        "connectivity_bounds_scope":"Restricted to prior-free graph; strict assumes unobserved cells unavailable, optimistic retains them unless observed occupied. Not physical returnability.",
         "public_ground_truth_frame":"base_link poses in common global frame per dataset authors",
         "map_shape":[height,width],"origin_xy_m":lower.tolist(),"resolution_m":.2,
         "scan_stride":20,"beam_stride":10,"nearest_numeric_header_tolerance_ms":100,

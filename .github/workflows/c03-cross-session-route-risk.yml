@@ -4,6 +4,9 @@ on:
     paths:
       - 'configs/contributions/full_recorded_validation.json'
       - 'contributions/03_belief_risk_planning/experiments/*cross_session_route_risk.py'
+      - 'contributions/03_belief_risk_planning/experiments/eval_real_map_proximity_risk.py'
+      - 'experiments/recorded_observation_bounds.py'
+      - 'tests/test_recorded_observation_bounds.py'
       - '.github/workflows/c03-cross-session-route-risk.yml'
   workflow_dispatch:
 permissions:
@@ -23,6 +26,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -e '.[dev]' 'rosbags>=0.10,<0.11'
+      - run: python -m pytest -q tests/test_recorded_observation_bounds.py
       - run: python -m unittest discover -s contributions/03_belief_risk_planning/experiments -p test_cross_session_route_risk.py
       - run: |
           mkdir -p results/c03_cross_session

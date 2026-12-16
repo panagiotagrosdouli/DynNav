@@ -65,6 +65,12 @@ def sample_connected_pairs(grid,count,seed,min_distance):
 
 def search(grid,start,goal,risk,weight):
     """Optimal A* for the chosen nonnegative *additive* risk-weighted edge cost."""
+    grid=np.asarray(grid)
+    risk=np.asarray(risk,dtype=float)
+    if grid.ndim!=2 or not grid.size or not np.isin(grid,(0,1)).all():
+        raise ValueError("expected a nonempty binary occupancy grid")
+    if risk.shape!=grid.shape or not np.isfinite(risk).all() or np.any(risk<0):
+        raise ValueError("risk must match grid and be finite and nonnegative")
     if not math.isfinite(weight) or weight<0:
         raise ValueError("risk weight must be finite and nonnegative")
     h,w=grid.shape
@@ -102,7 +108,7 @@ def search(grid,start,goal,risk,weight):
     return None,len(expanded),math.inf
 
 def validate_path(grid,path,start,goal):
-    if path is None or path[0]!=start or path[-1]!=goal:
+    if not path or path[0]!=start or path[-1]!=goal:
         return False
     return all(0<=x<grid.shape[1] and 0<=y<grid.shape[0] and not grid[y,x] for x,y in path) and all(
         abs(a[0]-b[0])+abs(a[1]-b[1])==1 for a,b in zip(path,path[1:])
