@@ -62,8 +62,10 @@ class SafeModeConfig:
             raise ValueError("risk_off_threshold must be lower than risk_on_threshold for hysteresis.")
         if self.critical_threshold < self.risk_on_threshold:
             raise ValueError("critical_threshold should be >= risk_on_threshold.")
-        if self.activation_steps_required < 1 or self.recovery_steps_required < 1:
-            raise ValueError("activation/recovery step requirements must be >= 1.")
+        for name in ("activation_steps_required", "recovery_steps_required"):
+            count = getattr(self, name)
+            if type(count) is not int or count < 1:
+                raise ValueError(f"{name} must be a positive integer")
         if self.emergency_exit_risk is not None and not (
             math.isfinite(self.emergency_exit_risk) and 0 <= self.emergency_exit_risk < self.critical_threshold
         ):
@@ -72,8 +74,8 @@ class SafeModeConfig:
             type(self.emergency_exit_count) is not int or self.emergency_exit_count < 1
         ):
             raise ValueError("Emergency exit count must be a positive integer")
-        if self.cooldown_steps < 0:
-            raise ValueError("cooldown_steps must be >= 0.")
+        if type(self.cooldown_steps) is not int or self.cooldown_steps < 0:
+            raise ValueError("cooldown_steps must be a nonnegative integer")
 
 
 @dataclass(frozen=True)

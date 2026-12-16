@@ -50,7 +50,7 @@ def local_module(name: str, source_paths: set[str]) -> str | None:
     return None
 
 
-def imports_in_file(path: str, content: str, source_paths: set[str]) -> tuple[list[dict[str, str]], str | None]:
+def imports_in_file(path: str, content: str | bytes, source_paths: set[str]) -> tuple[list[dict[str, str]], str | None]:
     """Return resolvable static imports, with syntax errors reported separately."""
     try:
         tree = ast.parse(content, filename=path)
@@ -106,11 +106,8 @@ def build_report(root: Path, files: list[str]) -> dict:
             digest_groups[hashlib.sha256(path.read_bytes()).hexdigest()].append(name)
         if name not in source_paths:
             continue
-        try:
-            content = path.read_text(encoding="utf-8")
-        except UnicodeDecodeError:
-            parse_errors.append({"file": name, "error": "cannot decode as UTF-8"})
-            continue
+        # Parse bytes so Python honors PEP 263 encoding cookies and UTF-8 BOMs.
+        content = path.read_bytes()
         dependencies, error = imports_in_file(name, content, source_paths)
         if error:
             parse_errors.append({"file": name, "error": error})

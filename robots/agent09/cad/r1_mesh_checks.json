@@ -1,0 +1,20 @@
+[
+  {
+    "file": "bearing_support_0.stl",
+    "triangles": 520,
+    "watertight": true,
+    "winding_consistent": true
+  },
+  {
+    "file": "bearing_support_1.stl",
+    "triangles": 520,
+    "watertight": true,
+    "winding_consistent": true
+  },
+  {
+    "file": "motor_faceplate.stl",
+    "triangles": 3568,
+    "watertight": true,
+    "winding_consistent": true
+  }
+]

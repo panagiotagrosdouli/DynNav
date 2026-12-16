@@ -1,0 +1,216 @@
+{
+  "baseline_source_commit": "d30311f9627a68a01fcbfdcab26ecbe8fc26f185",
+  "execution": "locally reconstructed verified source blobs with empty package initializers; no local git HEAD",
+  "source_blobs": {
+    "dynnav/recoverability.py": "a901172202d78175199debc88d6a1120900416bd",
+    "dynnav/planners/grid_map.py": "f29e849873213cfab3cc358e3f01fad519faa65a"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "compiler": "GCC 14.2.0",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "warmups": 2,
+  "repetitions": 12,
+  "oracle_cases": 6244,
+  "units": "milliseconds",
+  "profile": [
+    {
+      "function_name": "recoverability_map",
+      "calls": 1,
+      "cumulative_seconds": 1.292083918
+    },
+    {
+      "function_name": "analyze_recoverability",
+      "calls": 400,
+      "cumulative_seconds": 1.291386315
+    },
+    {
+      "function_name": "_reachable_without_cell",
+      "calls": 799,
+      "cumulative_seconds": 1.275774393
+    },
+    {
+      "function_name": "neighbors4",
+      "calls": 320000,
+      "cumulative_seconds": 0.902203568
+    },
+    {
+      "function_name": "return_failure_probability",
+      "calls": 400,
+      "cumulative_seconds": 0.644965239
+    },
+    {
+      "function_name": "escape_option_count",
+      "calls": 400,
+      "cumulative_seconds": 0.634665037
+    },
+    {
+      "function_name": "passable",
+      "calls": 1217999,
+      "cumulative_seconds": 0.371849788
+    },
+    {
+      "function_name": "in_bounds",
+      "calls": 2499598,
+      "cumulative_seconds": 0.30291116
+    },
+    {
+      "function_name": "set.add",
+      "calls": 318401,
+      "cumulative_seconds": 0.038357735
+    },
+    {
+      "function_name": "deque.popleft",
+      "calls": 319200,
+      "cumulative_seconds": 0.031180678
+    },
+    {
+      "function_name": "deque.append",
+      "calls": 318401,
+      "cumulative_seconds": 0.030092495
+    },
+    {
+      "function_name": "bottleneck_exposure",
+      "calls": 400,
+      "cumulative_seconds": 0.001465409
+    }
+  ],
+  "cases": {
+    "10": {
+      "original": {
+        "wall": [
+          27.435186,
+          29.632793,
+          26.568568,
+          30.330342,
+          29.635157,
+          36.641505,
+          29.380883,
+          28.598371,
+          28.778183,
+          28.282505,
+          27.502257,
+          29.149924
+        ],
+        "cpu": [
+          27.431904,
+          29.629473,
+          26.564968,
+          28.948493,
+          29.630564,
+          36.637436,
+          29.192486,
+          28.594688,
+          28.773704,
+          28.277718,
+          27.405134,
+          29.146796
+        ],
+        "peak_traced_bytes": 30408
+      },
+      "candidate": {
+        "wall": [
+          0.385963,
+          0.302928,
+          0.377179,
+          0.299673,
+          0.43716,
+          0.383289,
+          0.361125,
+          0.311029,
+          0.385442,
+          0.310889,
+          0.354805,
+          0.299512
+        ],
+        "cpu": [
+          0.385031,
+          0.302319,
+          0.376208,
+          0.299074,
+          0.436127,
+          0.382016,
+          0.360415,
+          0.310371,
+          0.38446,
+          0.310291,
+          0.354085,
+          0.298903
+        ],
+        "peak_traced_bytes": 48200
+      }
+    },
+    "20": {
+      "original": {
+        "wall": [
+          491.39659,
+          474.193299,
+          474.026804,
+          543.021412,
+          521.266961,
+          500.506192,
+          543.116876,
+          544.934605,
+          468.893582,
+          522.984065,
+          491.952388,
+          487.036083
+        ],
+        "cpu": [
+          490.516944,
+          473.588539,
+          472.904859,
+          541.877978,
+          521.017439,
+          500.198954,
+          543.098286,
+          544.325111,
+          468.87679,
+          522.747466,
+          491.927045,
+          486.316254
+        ],
+        "peak_traced_bytes": 122952
+      },
+      "candidate": {
+        "wall": [
+          3.295866,
+          1.440495,
+          2.069323,
+          1.455427,
+          1.834609,
+          1.225981,
+          1.631974,
+          1.243758,
+          1.850906,
+          1.332502,
+          1.713298,
+          1.691075
+        ],
+        "cpu": [
+          3.292583,
+          1.439164,
+          2.067186,
+          1.452724,
+          1.832578,
+          1.224846,
+          1.630928,
+          1.242072,
+          1.849092,
+          1.330813,
+          1.711679,
+          1.688634
+        ],
+        "peak_traced_bytes": 214220
+      }
+    }
+  }
+}

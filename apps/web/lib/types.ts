@@ -48,7 +48,7 @@ export interface ProtocolCompilation {
     name: string;
     status: string;
     arguments: Record<string, unknown>;
-    result_reference: string;
+    result_reference: string | null;
   };
   capability_notices: string[];
 }

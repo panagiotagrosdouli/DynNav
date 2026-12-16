@@ -1,0 +1,22 @@
+digraph power {
+ graph [rankdir=LR,label="R0 logical power and supervision — requirements only; NO WIRING RELEASE",labelloc=t];
+ node [shape=box];
+ pack [label="Protected battery/BMS\nTBD"];
+ protection [label="Rated isolator and protection\nTBD"];
+ cutoff [label="Independent latched motor cutoff\nTBD"];
+ rail [label="12 V regulated motor rail\nregeneration handling TBD"];
+ bridges [label="2 x H bridge\ncurrent and thermal limits"];
+ motor [label="2 x brushed motors"];
+ logic [label="Protected logic conversion"];
+ host [label="Compute / ROS 2"];
+ sensors [label="LiDAR, IMU, optional camera"];
+ mcu [label="MCU + independent watchdog\ninterface TBD"];
+ stop [label="Local physical E-stop"];
+ pack -> protection -> cutoff -> rail -> bridges -> motor;
+ protection -> logic; logic -> host; logic -> sensors; logic -> mcu;
+ stop -> cutoff [label="independent hardware"];
+ mcu -> bridges [label="default-off inhibit + commands",style=dashed];
+ motor -> mcu [label="encoder feedback",style=dashed];
+ host -> mcu [label="validated targets",style=dashed];
+ sensors -> host [style=dashed];
+}

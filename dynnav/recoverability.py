@@ -8,6 +8,7 @@ actually easy to leave after route invalidation.
 
 from __future__ import annotations
 
+import math
 from collections import deque
 from dataclasses import dataclass
 
@@ -24,9 +25,9 @@ class RecoverabilityWeights:
 
     def validate(self) -> None:
         values = (self.escape_deficit, self.bottleneck_exposure, self.return_failure)
-        if any(value < 0.0 for value in values):
-            raise ValueError("recoverability weights must be non-negative")
-        if sum(values) <= 0.0:
+        if any(not math.isfinite(value) or value < 0.0 for value in values):
+            raise ValueError("recoverability weights must be finite and non-negative")
+        if max(values) <= 0.0:
             raise ValueError("at least one recoverability weight must be positive")
 
 
@@ -126,12 +127,15 @@ def analyze_recoverability(
     bottleneck = bottleneck_exposure(grid, cell)
     return_failure = return_failure_probability(grid, cell, safe_cells)
 
-    total_weight = weights.escape_deficit + weights.bottleneck_exposure + weights.return_failure
-    irreversibility = (
-        weights.escape_deficit * escape_deficit
-        + weights.bottleneck_exposure * bottleneck
-        + weights.return_failure * return_failure
-    ) / total_weight
+    # Scale before multiplying or summing. The ratio is unchanged in real
+    # arithmetic, and the scaled denominator is in [1, 3].
+    scale = max(weights.escape_deficit, weights.bottleneck_exposure, weights.return_failure)
+    a, b, c = (
+        weights.escape_deficit / scale,
+        weights.bottleneck_exposure / scale,
+        weights.return_failure / scale,
+    )
+    irreversibility = math.fsum((a * escape_deficit, b * bottleneck, c * return_failure)) / math.fsum((a, b, c))
 
     return RecoverabilityState(
         escape_options=options,
@@ -149,6 +153,8 @@ def recoverability_map(
 ) -> dict[GridCell, RecoverabilityState]:
     """Evaluate every known free cell in the grid."""
 
+    weights = weights or RecoverabilityWeights()
+    weights.validate()
     return {
         (x, y): analyze_recoverability(grid, (x, y), safe_cells, weights)
         for x in range(grid.width)

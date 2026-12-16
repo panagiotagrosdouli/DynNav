@@ -1,0 +1,10 @@
+{
+  "task_id": "a11-c04",
+  "kind": "dedicated-mcap-audit-v1",
+  "archive": "github-actions-artifact-16978613611.zip",
+  "archive_sha256": "00b87a94cb1fda60a5759554cab0611260ad52949cb176dc76f31a754783989d",
+  "source_revision": "f8bd77fa0bb6d4db4cb416f1ca4f218fee339135",
+  "run_id": "49755347497",
+  "artifact_id": 16978613611,
+  "contribution": "C04"
+}

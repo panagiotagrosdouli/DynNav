@@ -29,6 +29,9 @@ class NumericEvidenceTest(unittest.TestCase):
         self.assertEqual(report["primary"]["state_only_failures"], 17862)
         self.assertEqual(report["primary"]["history_failures"], 15985)
         self.assertEqual(report["primary"]["improved"], 36)
+        low, high = report["primary"]["bootstrap_95"]
+        self.assertAlmostEqual(low, -0.109, places=10)
+        self.assertAlmostEqual(high, -0.04983333333333333, places=10)
 
     def test_reject_duplicate_scenario(self):
         self.replace("unavoidable_scenario_tied.csv", "frozen_01,", "frozen_00,")
@@ -56,6 +59,24 @@ class NumericEvidenceTest(unittest.TestCase):
         m["reviewer_measurement_expansion"]["aggregate"]["history_exact"]["return_infeasible_rate"] = 0.5
         path.write_text(json.dumps(m))
         with self.assertRaisesRegex(ValueError, "Primary aggregate mismatch"):
+            check(self.root)
+
+    def test_reject_manifest_interval_change(self):
+        path = self.root / "evidence_manifest.json"
+        m = json.loads(path.read_text())
+        effect = m["reviewer_measurement_expansion"]["aggregate"][
+            "history_vs_state_only_exact_scenario_risk_difference"]
+        effect["bootstrap_95"] = [-0.10, -0.04]
+        path.write_text(json.dumps(m))
+        with self.assertRaisesRegex(ValueError, "Primary bootstrap interval mismatch"):
+            check(self.root)
+
+    def test_reject_bootstrap_seed_change(self):
+        path = self.root / "evidence_manifest.json"
+        m = json.loads(path.read_text())
+        m["reviewer_measurement_expansion"]["generator_seed"] = 20260926
+        path.write_text(json.dumps(m))
+        with self.assertRaisesRegex(ValueError, "Frozen bootstrap seed changed"):
             check(self.root)
 
     def test_reject_timing_change(self):
