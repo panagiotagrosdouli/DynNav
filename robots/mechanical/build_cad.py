@@ -28,7 +28,10 @@ def build(robot, out):
     axle = 40.
     chassis_x = -40.
     track = W + 65.
-    zbase = R + 20.
+    # Body envelope for nominal Pololu 4755 (37 mm diameter, 73 mm axial length).
+    # Shaft, brackets, cable routing and tolerance stack remain unmodeled.
+    motor_envelope = (45., 80., 45.)  # x, y (shaft axis), z in mm
+    zbase = R + 28.
     deck_z = zbase + 65.
     holes = [(x, y) for x in (-L / 2 + 20, 0, L / 2 - 20)
              for y in (-W / 2 + 20, W / 2 - 20)]
@@ -59,8 +62,8 @@ def build(robot, out):
         wheel = (cq.Workplane("XZ").circle(R).extrude(45/2,both=True)
                  .translate((axle,y,R)))
         add(label+"_wheel_envelope",wheel,(.14,.15,.17))
-        motor_y = sign*(track/2-22.5-40)
-        add(label+"_motor_envelope",box(75,70,36,(axle,motor_y,R)),(.62,.64,.66))
+        motor_y = sign*(track/2-22.5-5.-motor_envelope[1]/2)
+        add(label+"_motor_envelope",box(*motor_envelope,(axle,motor_y,R)),(.62,.64,.66))
     caster_x = chassis_x-L/2+65
     add("caster_ball_envelope",cq.Workplane("XY").sphere(35).translate((caster_x,0,35)),(.22,.23,.25))
     add("caster_support_envelope",box(55,55,zbase-72,(caster_x,0,(zbase+68)/2)),(.52,.54,.56))
@@ -72,6 +75,18 @@ def build(robot, out):
     for name,y in (("rgb",55),("depth",-55)):
         if name in robot["sensors"]:
             add(name+"_camera_envelope",box(55,55,45,(chassis_x+L/2-35,y,deck_z+24)),(.19,.22,.28))
+
+    # Measure actual CAD solid distances, not only nominal coordinate gaps.
+    shapes = dict(solids)
+    motor_clearance = {}
+    for label in ("left", "right"):
+        motor = shapes[label+"_motor_envelope"]
+        for neighbor, minimum in (("base_plate", 3.5), (label+"_wheel_envelope", 5.)):
+            other = shapes[neighbor]
+            distance = motor.distance(other)
+            if distance < minimum-1e-6 or motor.intersect(other).Volume() > 1e-6:
+                raise ValueError(f"motor envelope clearance failed: {label}/{neighbor}")
+            motor_clearance[f"{label}_to_{neighbor}"] = distance
 
     for name,part in (("base_plate",lower),("upper_deck",upper)):
         cq.exporters.export(part,str(out/(name+".step")))
@@ -85,6 +100,10 @@ def build(robot, out):
     report=dict(id=robot["id"],name=robot["name"],units="mm",plate_length=L,
         plate_width=W,wheel_radius=R,wheel_track=track,plate_mount_holes=holes,
         solid_count=len(solids),step_valid=True,assembly_bbox=[bb.xlen,bb.ylen,bb.zlen],
+        base_plate_center_height_mm=zbase,motor_body_envelope_mm_xyz=motor_envelope,
+        motor_candidate_nominal_diameter_length_mm=[37.,73.],
+        motor_candidate_source="https://www.pololu.com/product/4755",
+        motor_envelope_clearances_mm=motor_clearance,
         scope="preliminary packaging CAD; not fabrication release; no hardware selected or tested")
     (out/"geometry.json").write_text(json.dumps(report,indent=2)+"\n")
     with (out/"BOM.csv").open("w",newline="") as f:
@@ -92,7 +111,7 @@ def build(robot, out):
         w.writerows([["base plate",1,"prototype geometry","4 mm candidate plate; material/strength TBD"],
             ["upper deck",1,"prototype geometry","3 mm candidate plate; material/strength TBD"],
             ["standoffs",6,"envelope","61.5 mm; thread and fastener selection TBD"],
-            ["geared motor with encoder",2,"unselected","75x70x36 mm envelope only; torque/current/mount TBD"],
+            ["geared motor with encoder",2,"unselected","45x80x45 mm body envelope (axis y); shaft/hub/mount/wiring TBD"],
             ["wheel",2,"unselected",f"radius {R:g} mm, width 45 mm envelope"],
             ["caster",1,"unselected","35 mm radius ball envelope; load and mount TBD"],
             ["battery with BMS",1,"unselected","145x75x38 mm envelope; voltage/current/chemistry TBD"],

@@ -1,0 +1,370 @@
+{
+  "date": "2026-12-16",
+  "scope": "Local preliminary packaging solid generation and limited motor body envelope clearance checks, not fabrication release or physical validation.",
+  "baseline_revision": "d30311f9627a68a01fcbfdcab26ecbe8fc26f185",
+  "registry_original_blob": "5e0b703edffda02fad28a3cb26aafe2b295ab2ee",
+  "registry_subset_blob": "ca185615fe0af15fd0d7caa1401db826dd395bd0",
+  "registry_subset_scope": "All 26 records with exactly the six fields consumed by build_cad.py, extracted from pinned registry; full registry file not locally cloned.",
+  "generator_blob": "2dc18fdb4ff95cfb100592187e3591b4d7895dfd",
+  "cadquery_version": "2.8.0",
+  "command": "python build_cad.py --registry registry_subset.json --out generated",
+  "exit_code": 0,
+  "assemblies_step": 26,
+  "plate_step": 52,
+  "plate_stl": 52,
+  "total_solids": 478,
+  "minimum_plate_clearance_mm": 3.5,
+  "minimum_wheel_clearance_mm": 5,
+  "checked_pairs": 104,
+  "positive_volume_intersections_in_checked_pairs": 0,
+  "physical_trials": 0,
+  "motor_candidate_url": "https://www.pololu.com/product/4755",
+  "motor_body_envelope_mm_xyz": [
+    45,
+    80,
+    45
+  ],
+  "local_archive_sha256": "6d4dffdaa11b38f5ee911f80c3bf63f20fe2cca687f58fc90e91205f95b2dde4",
+  "local_archive_uploaded_to_github": false,
+  "local_full_summary_sha256": "b6aa63a6a9811ece4f221ffb1deb6320983c63d49f2d70e714c060353452b9a0",
+  "robots": [
+    {
+      "id": "C01",
+      "solid_count": 18,
+      "assembly_bbox_mm": [
+        440,
+        410,
+        229.5
+      ],
+      "base_plate_center_height_mm": 113,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C02",
+      "solid_count": 18,
+      "assembly_bbox_mm": [
+        460,
+        410,
+        234.5
+      ],
+      "base_plate_center_height_mm": 118,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C03",
+      "solid_count": 18,
+      "assembly_bbox_mm": [
+        480,
+        410,
+        239.5
+      ],
+      "base_plate_center_height_mm": 123,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C04",
+      "solid_count": 18,
+      "assembly_bbox_mm": [
+        500,
+        410,
+        229.5
+      ],
+      "base_plate_center_height_mm": 113,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C05",
+      "solid_count": 18,
+      "assembly_bbox_mm": [
+        520,
+        410,
+        234.5
+      ],
+      "base_plate_center_height_mm": 118,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C06",
+      "solid_count": 18,
+      "assembly_bbox_mm": [
+        440,
+        430,
+        239.5
+      ],
+      "base_plate_center_height_mm": 123,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C07",
+      "solid_count": 19,
+      "assembly_bbox_mm": [
+        460,
+        430,
+        229.5
+      ],
+      "base_plate_center_height_mm": 113,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C08",
+      "solid_count": 18,
+      "assembly_bbox_mm": [
+        480,
+        430,
+        234.5
+      ],
+      "base_plate_center_height_mm": 118,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C09",
+      "solid_count": 18,
+      "assembly_bbox_mm": [
+        500,
+        430,
+        239.5
+      ],
+      "base_plate_center_height_mm": 123,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C10",
+      "solid_count": 19,
+      "assembly_bbox_mm": [
+        520,
+        430,
+        229.5
+      ],
+      "base_plate_center_height_mm": 113,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C11",
+      "solid_count": 19,
+      "assembly_bbox_mm": [
+        440,
+        450,
+        229.5
+      ],
+      "base_plate_center_height_mm": 118,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C12",
+      "solid_count": 19,
+      "assembly_bbox_mm": [
+        460,
+        450,
+        239.5
+      ],
+      "base_plate_center_height_mm": 123,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C13",
+      "solid_count": 18,
+      "assembly_bbox_mm": [
+        480,
+        450,
+        229.5
+      ],
+      "base_plate_center_height_mm": 113,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C14",
+      "solid_count": 19,
+      "assembly_bbox_mm": [
+        500,
+        450,
+        234.5
+      ],
+      "base_plate_center_height_mm": 118,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C15",
+      "solid_count": 18,
+      "assembly_bbox_mm": [
+        520,
+        450,
+        234.5
+      ],
+      "base_plate_center_height_mm": 123,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C16",
+      "solid_count": 18,
+      "assembly_bbox_mm": [
+        440,
+        410,
+        229.5
+      ],
+      "base_plate_center_height_mm": 113,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C17",
+      "solid_count": 20,
+      "assembly_bbox_mm": [
+        460,
+        410,
+        234.5
+      ],
+      "base_plate_center_height_mm": 118,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C18",
+      "solid_count": 18,
+      "assembly_bbox_mm": [
+        480,
+        410,
+        239.5
+      ],
+      "base_plate_center_height_mm": 123,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C19",
+      "solid_count": 18,
+      "assembly_bbox_mm": [
+        500,
+        410,
+        224.5
+      ],
+      "base_plate_center_height_mm": 113,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C20",
+      "solid_count": 19,
+      "assembly_bbox_mm": [
+        520,
+        410,
+        234.5
+      ],
+      "base_plate_center_height_mm": 118,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C21",
+      "solid_count": 18,
+      "assembly_bbox_mm": [
+        440,
+        430,
+        239.5
+      ],
+      "base_plate_center_height_mm": 123,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C22",
+      "solid_count": 18,
+      "assembly_bbox_mm": [
+        460,
+        430,
+        229.5
+      ],
+      "base_plate_center_height_mm": 113,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C23",
+      "solid_count": 19,
+      "assembly_bbox_mm": [
+        480,
+        430,
+        229.5
+      ],
+      "base_plate_center_height_mm": 118,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C24",
+      "solid_count": 19,
+      "assembly_bbox_mm": [
+        500,
+        430,
+        234.5
+      ],
+      "base_plate_center_height_mm": 123,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C25",
+      "solid_count": 18,
+      "assembly_bbox_mm": [
+        520,
+        430,
+        229.5
+      ],
+      "base_plate_center_height_mm": 113,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    },
+    {
+      "id": "C26",
+      "solid_count": 18,
+      "assembly_bbox_mm": [
+        440,
+        450,
+        234.5
+      ],
+      "base_plate_center_height_mm": 118,
+      "step_valid": true,
+      "plate_clearance_mm": 3.5,
+      "wheel_clearance_mm": 5
+    }
+  ]
+}
