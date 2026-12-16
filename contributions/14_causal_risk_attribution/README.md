@@ -333,3 +333,9 @@ The upgraded version makes the module stronger by evaluating root-cause attribut
 ## Independent original failure annotation candidate
 
 [Pinned RoboNar original annotations](https://huggingface.co/datasets/robonar/robonar/blob/94a16bbea48bfacf8f0c9d0735a93f9e269db6cf/annotations.json): [byte acquisition and day holdout](../../.github/workflows/independent-semantic-failure.yml) pending. Expert reasons are not identified causal effects. [Paired physical intake](../../docs/INDEPENDENT_REAL_WORLD_GAP_PROGRAMME.md) requires actual matched outcomes.
+
+### Verified original independent data result
+
+RoboNar: original source JSON contains 65 episodes, 52 with annotations and 71 events; seven collection-day-disjoint folds, annotation-presence baseline Brier 0.17045. Two plural-key and one timestamp format anomalies retained. Not observed causal interventions or verified recovery. [Original artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49666375719/artifacts/16939498342).
+
+[Retained result hashes and metrics](../../evidence/independent_real_data_verified_2026-12-16.json). Physical DynNav trials: zero.

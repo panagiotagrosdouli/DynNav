@@ -1,0 +1,131 @@
+{
+  "nyu": {
+    "run_id": 49666375719,
+    "artifact_id": 16940761858,
+    "code_revision": "f19e92a64d2c3112758ea33a421566b56e21aeb0",
+    "report_sha256": "a8a9f691afb1f91c15e9de30e0f411e170a9d31331c22a3d68b902261025db34",
+    "passed": true,
+    "source": {
+      "url": "https://horatio.cs.nyu.edu/mit/silberman/nyu_depth_v2/nyu_depth_v2_labeled.mat",
+      "bytes": 2972037809,
+      "sha256": "2d724b0c0ab358aa1ce5df855e5bd14a2279ab7202efe22f32a30d612dcb86aa",
+      "split_sha256": "6e081404491a8bfba2f066beaa9713ef6046f9007aa5f799f2a350506a580cee"
+    },
+    "train_frames": 795,
+    "test_frames": 654,
+    "train_scenes": 249,
+    "test_scenes": 215,
+    "scene_disjoint": true,
+    "train_pixels": 1108452,
+    "test_pixels": 915413,
+    "classes": [
+      "wall",
+      "floor",
+      "ceiling",
+      "door",
+      "chair",
+      "table"
+    ],
+    "majority": {
+      "accuracy": 0.5426654417186559,
+      "mean_iou": 0.09044424028644266
+    },
+    "rgb_depth_position": {
+      "accuracy": 0.7320728458083947,
+      "mean_iou": 0.3090379959389467,
+      "iou": [
+        0.716940862912221,
+        0.6776650168033427,
+        0.04757541326100502,
+        0.0008544269998931966,
+        0.31013205441794817,
+        0.10106020123927008
+      ]
+    },
+    "physical_dynnav_trials": 0,
+    "scope": "Six-class original valid raw-depth pixels, fixed stride 8; not full segmentation benchmark, metric topological graph or physical navigation. Downloaded CRC and report SHA-256 verified; accuracy and mIoU recalculated from confusion matrices."
+  },
+  "robonar": {
+    "run_id": 49666375719,
+    "artifact_id": 16939498342,
+    "code_revision": "f19e92a64d2c3112758ea33a421566b56e21aeb0",
+    "report_sha256": "c7f3f27d917c888eae9d2e89a77c48adcbb9ee8a615f180170b0fc8bf5582dfd",
+    "passed": true,
+    "source": {
+      "url": "https://huggingface.co/datasets/robonar/robonar/resolve/94a16bbea48bfacf8f0c9d0735a93f9e269db6cf/annotations.json",
+      "bytes": 43501,
+      "sha256": "e1451460596cec1522bfd6835b4a318bcadee9ad55364d40d9afafd6f9652f73"
+    },
+    "episodes": 65,
+    "episodes_with_annotation": 52,
+    "annotated_events": 71,
+    "day_disjoint_folds": 7,
+    "brier": 0.1704483032115258,
+    "format_anomalies": {
+      "plural_key": 2,
+      "semicolon_timestamp": 1
+    },
+    "physical_dynnav_trials": 0,
+    "scope": "Original expert annotation audit; Brier is prevalence baseline for presence of annotation, not causal model or verified recovery. CRC and report hash verified; Brier independently recalculated."
+  },
+  "frodobots": {
+    "run_id": 49662933641,
+    "artifact_id": 16937504934,
+    "code_revision": "283ea86a27d2ed91a9cdd26fd7af6577d94e2641",
+    "report_sha256": "b6623a052f840dc577a837b41739cc701592a170157c6ca9141d7b0c4ec5f2c5",
+    "passed": true,
+    "source_repo": "BitRobot/FrodoBots-Mini-4K",
+    "source_revision": "6895fb676592f7bdb8d1b227c091c365a792c5f4",
+    "license": "CC-BY-SA-4.0",
+    "source_files": [
+      {
+        "name": "metadata.parquet",
+        "bytes": 743453,
+        "sha256": "7c88624afafade4a3bebfd1e2b939a4bcaa82b8e6645ef24a6c35e9d00abf7a0"
+      },
+      {
+        "name": "data/minirover-1085.tar",
+        "bytes": 1984788480,
+        "sha256": "a296158752893b4e0e1543470df50c3c89365050d3724f24c0e0f98545880a68"
+      },
+      {
+        "name": "data/minirover-1103.tar",
+        "bytes": 2030305280,
+        "sha256": "1425bcfecf5bbfa55ce672fff0a3010445a6c85f80ee334ed5021623ac55945d"
+      },
+      {
+        "name": "data/minirover-0434.tar",
+        "bytes": 1993615360,
+        "sha256": "7049200908e8ea352f3306dbf232504a97ac97660a001f8ffe4b22b02dad5b1e"
+      }
+    ],
+    "folds": [
+      {
+        "country": "Vietnam",
+        "ride_id": "146490",
+        "test_transitions": 10992,
+        "persistence_rmse": 3.8026029160838006,
+        "command_model_rmse": 3.577432141914035
+      },
+      {
+        "country": "China",
+        "ride_id": "147452",
+        "test_transitions": 390,
+        "persistence_rmse": 7.054731091206153,
+        "command_model_rmse": 6.02203409640222
+      },
+      {
+        "country": "Philippines",
+        "ride_id": "134643",
+        "test_transitions": 334,
+        "persistence_rmse": 7.969815811664426,
+        "command_model_rmse": 8.436008447864692
+      }
+    ],
+    "test_transitions_total": 11716,
+    "reward_available": false,
+    "offline_rl_trained": false,
+    "physical_dynnav_trials": 0,
+    "scope": "Three actual teleoperated rides, distinct robots and countries. One-step wheel RPM model, not policy learning. CRC and report hash verified; retained metrics from original report. Model worse than persistence on Philippines fold."
+  }
+}
