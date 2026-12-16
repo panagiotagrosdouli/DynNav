@@ -32,7 +32,7 @@ def check(pair, args, **kwargs):
     return outcomes[0]
 
 
-def verify():
+def verify(pairs=PAIRS):
     rng = random.Random(20261216)
     count = 0
     for _ in range(250):
@@ -47,7 +47,7 @@ def verify():
         if not sum(weights):
             weights[0] = 1
         joint = JointTopologyHazardBelief(frozenset(cells),{s:w/sum(weights) for s,w in zip(supports,weights)})
-        for pair,hazard in zip(PAIRS,(independent,joint)):
+        for pair,hazard in zip(pairs,(independent,joint)):
             check(pair,(grid,start,safe,hazard))
             check(pair,(grid,start,safe,hazard),max_hazard_cells=0)
             count += 2
@@ -55,15 +55,15 @@ def verify():
     start, safe = (0,0), {(2,0)}
     for p in (0.,.25,.5,1.):
         hazard = TopologyHazardBelief({(0,0):1.,(1,0):p})
-        if check(PAIRS[0],(grid,start,safe,hazard)) != ('value',1-p):
+        if check(pairs[0],(grid,start,safe,hazard)) != ('value',1-p):
             raise AssertionError('series analytic')
         count += 1
     joint = JointTopologyHazardBelief(frozenset({start,(1,0)}),{frozenset():.25,frozenset({start,(1,0)}):.75})
-    if check(PAIRS[1],(grid,start,safe,joint)) != ('value',1.):
+    if check(pairs[1],(grid,start,safe,joint)) != ('value',1.):
         raise AssertionError('conditional analytic')
     count += 1
     impossible = JointTopologyHazardBelief(frozenset({start}),{frozenset({start}):1.})
-    if check(PAIRS[1],(grid,start,safe,impossible))[0] != 'ValueError':
+    if check(pairs[1],(grid,start,safe,impossible))[0] != 'ValueError':
         raise AssertionError('impossible observation')
     return count+1
 

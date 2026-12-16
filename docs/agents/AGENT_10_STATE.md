@@ -99,3 +99,19 @@ Negative performance results: near safe cell, few hazards distant from start, un
 - 64x64 H=1: .017737/6.626084 ms; 2960/1526816 B.
 - 128x128 H=4: .148263/27.13789 ms; 4912/6476912 B.
 All timed and memory runs returned 1.0. Eager whole-grid adjacency causes severe crossover regression where BFS terminates locally. Retain all samples including 67.262725 ms and 90.462451 ms candidate outliers. Do not accept unconditional eager estimator replacement. Hypothesis for next task: lazily cache adjacency only for visited vertices within one query; preserve enumeration/conditioning and validate against exact oracle, matched near and far scenarios. No production changes. No full integration, physical, native or GPU validation. Prior schedule quota unchanged; no repeated scheduling attempt.
+
+## Continuation — corrective lazy adjacency candidate (2026-12-16)
+
+Resumed from 1b3242c07f79a6060df004996592857cbfa12eff, which preserves negative eager crossover evidence. Refactored only Agent 10 benchmark modules; shared probability enumeration and conditioning code unchanged, lazy=False default retained. Lazy=True builds and caches adjacency on first expansion of a vertex in one query, no whole-area preprocessing and no cross-query cache. Prior eager timings reproduce from their historical pinned commit; source hashes changed for hazard_candidate.py and hazard_benchmark.py in this commit. No production module edited. For U distinct expanded vertices across realizations, extra cached graph storage O(U) on a four-neighbor grid; worst case U=V, exponential enumeration complexity unchanged. Assumes stable standard GridMap throughout query.
+
+Executed python -m compileall -q benchmarks/agent10/hazard_candidate.py benchmarks/agent10/hazard_benchmark.py benchmarks/agent10/lazy_benchmark.py and python -m benchmarks.agent10.lazy_benchmark > /tmp/agent10-lazy.json. Passed 1006 lazy and 1006 refactored eager differential/analytic checks against original; same previously used seeded inputs, not new unique scenarios. All matched timed and traced-memory output comparisons exact. Linux 6.18.64 x86_64, Python 3.13.5, shared CPU, two warmups, nine measured repetitions per method, rotating three-method order, separate tracemalloc. Raw CPU and wall arrays transcribed into benchmarks/agent10/results/2026-12-16-lazy.json.
+
+| Case | Original/eager/lazy p50 ms | Original/eager/lazy p95 ms | Peak traced bytes original/eager/lazy |
+| --- | --- | --- | --- |
+| Near64 H0 | .008403/6.410577/.018969 | .024893/6.911185/.021224 | 2056/1526720/2784 |
+| Near64 H1 | .026079/6.574415/.023926 | .035343/43.572905/.040655 | 2984/1526792/2856 |
+| Near128 H4 | .112901/24.533957/.063336 | .157486/77.018397/.083196 | 3768/6477648/3048 |
+| Far independent H10 | 11.820544/2.881700/2.736671 | 14.869491/3.203346/3.399302 | 5888/6736/6872 |
+| Far joint H10 | 17.676425/7.356516/7.485791 | 18.765745/8.507799/8.486742 | 612720/613296/613432 |
+
+Lazy solves severe eager preprocessing regression in tested near queries (near128 387.4x vs eager, 1.78x vs original), but zero-hazard original faster, joint far eager slightly faster, and far independent lazy p95 worse than eager. Preserve all outliers; nine samples are descriptive. No unconditional production selection. Next evaluate direct zero-hazard fast path and larger support/distant-map memory crossover, native parity after coordination. Agent 12 handoff via PR comment. Full integration, independent researcher reproduction, GPU, physical, and ROS2 validation outstanding. Schedule quota blocker unchanged, no retry. Draft pending review.
