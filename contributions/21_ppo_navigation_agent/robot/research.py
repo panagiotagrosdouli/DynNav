@@ -51,6 +51,27 @@ def reward(before, after, command, nearest, clearance):
                  - max(0., clearance+.35-nearest))
 
 
+def feedback_snapshot(state, now, subscriptions, publishers, clearance):
+    """Expose the exact existing guard predicates without relaxing acceptance."""
+    required = ("odom", "scan", "truth")
+    present = {key: key in state for key in required}
+    age = {key: float(now-state[key][2]) if present[key] else None for key in required}
+    stamps = {key: int(state[key][0]) if present[key] else None for key in required}
+    skew = max(x[0] for x in state.values())-min(x[0] for x in state.values()) if state else None
+    nearest = state["scan"][1] if present["scan"] else None
+    checks = dict(all_streams_present=all(present.values()),
+                  fresh_wall_receipt=all(v is not None and v < 2 for v in age.values()),
+                  stamp_skew_within_limit=skew is not None and skew <= 350_000_000,
+                  exclusive_subscriber=subscriptions == 1,
+                  exclusive_publisher=publishers == 1,
+                  usable_scan=nearest is not None,
+                  conservative_clearance=nearest is not None and nearest > clearance+.20)
+    return dict(checks=checks, receipt_age_s=age, stamps_ns=stamps, stamp_skew_ns=skew,
+                command_subscriptions=subscriptions, command_publishers=publishers,
+                nearest_scan_return_m=nearest, required_clearance_m=clearance+.20,
+                max_wall_receipt_age_s=2., max_stamp_skew_ns=350_000_000)
+
+
 def weights(agent):
     result = {}
     for family, network in (("actor", agent.actor), ("critic", agent.critic)):
@@ -172,10 +193,19 @@ def main(robot_id="C21", scheduler_factory=None):
                 and max(x[0] for x in state.values())-min(x[0] for x in state.values()) <= 350_000_000
                 and pub.get_subscription_count() == 1 and node.count_publishers(topic) == 1)
 
+    context = dict(phase="startup", block=None, step=None)
+
     def guard():
-        if not ready() or state["scan"][1] is None or state["scan"][1] <= args.clearance+.20:
-            raise RuntimeError("feedback, exclusive command route or conservative clearance gate failed")
+        snap = feedback_snapshot(state, time.monotonic(), pub.get_subscription_count(),
+                                 node.count_publishers(topic), args.clearance)
+        failed = [name for name, ok in snap["checks"].items() if not ok]
+        if failed:
+            report["guard_failure"] = dict(context, **snap, failed_checks=failed)
+            raise RuntimeError("feedback guard failed: "+", ".join(failed))
         if "origin" in report and math.dist(state["odom"][1][:2], report["origin"]) > (1.5 if scheduler else 1.0):
+            report["guard_failure"] = dict(context, **snap, failed_checks=["odometry_travel_bound"],
+                                           displacement_m=math.dist(state["odom"][1][:2], report["origin"]),
+                                           travel_bound_m=1.5 if scheduler else 1.0)
             raise RuntimeError("odometry travel bound exceeded")
 
     try:
@@ -189,6 +219,7 @@ def main(robot_id="C21", scheduler_factory=None):
         losses = {}
         bootstrap = None
         for block in range(train_blocks + int(scheduler is not None)):
+            context.update(phase="block_start", block=block, step=None)
             training = block < train_blocks
             if scheduler and training:
                 stage = scheduler.current.name
@@ -206,6 +237,7 @@ def main(robot_id="C21", scheduler_factory=None):
             agent.buffer.clear()
             first = len(report["steps"])
             for k in range(block_steps):
+                context.update(phase="before_command", step=k)
                 guard()
                 obs = observation(state["odom"][1], goal, state["scan"][1])
                 if training:
@@ -216,6 +248,7 @@ def main(robot_id="C21", scheduler_factory=None):
                 start = max(x[0] for x in state.values())
                 until = time.monotonic()+4
                 report["actuation_commanded"] = True
+                context["phase"] = "command_transition"
                 try:
                     while rclpy.ok() and time.monotonic()<until:
                         guard()
@@ -227,6 +260,7 @@ def main(robot_id="C21", scheduler_factory=None):
                         raise RuntimeError("bounded transition feedback timeout")
                 finally:
                     publish()
+                context["phase"] = "after_zero_command"
                 guard()
                 nxt = observation(state["odom"][1], goal, state["scan"][1])
                 rew = reward(obs, nxt, cmd, state["scan"][1], args.clearance)
@@ -248,7 +282,10 @@ def main(robot_id="C21", scheduler_factory=None):
                 bootstrap = agent.critic.forward(nxt)
                 adv, ret = agent.buffer.compute_gae(bootstrap,cfg.gamma,cfg.gae_lambda)
                 previous = weights(agent)
+                context["phase"] = "optimizer_update"
+                update_started = time.monotonic()
                 losses = agent.update(adv,ret)
+                entry["optimizer_wall_s"] = time.monotonic()-update_started
                 after = weights(agent)
                 if not all(np.isfinite(a).all() for a in after.values()):
                     raise RuntimeError("nonfinite updated weights")
@@ -261,6 +298,7 @@ def main(robot_id="C21", scheduler_factory=None):
                 if scheduler:
                     scheduler.record_episode(bool(nxt[2] <= .08))
             report["blocks"].append(entry)
+            context["phase"] = "block_completed"
         after = weights(agent)
         delta = {key:float(np.linalg.norm(after[key]-v)) for key,v in before_weights.items()}
         np.savez(args.out/"checkpoint.npz", **after)

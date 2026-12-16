@@ -11,6 +11,24 @@ spec.loader.exec_module(c21)
 
 
 class PioneerTest(unittest.TestCase):
+    def test_feedback_guard_diagnostics(self):
+        state={"odom":(1_000_000_000,[0,0,0,0],9.5),
+               "scan":(1_200_000_000,1.,9.5),"truth":(1_100_000_000,[0,0],9.5)}
+        good=c21.feedback_snapshot(state,10.,1,1,.3)
+        self.assertTrue(all(good["checks"].values()))
+        stale=c21.feedback_snapshot(state,11.5,1,1,.3)
+        self.assertFalse(stale["checks"]["fresh_wall_receipt"])
+        skew=dict(state,truth=(1_400_000_000,[0,0],9.5))
+        self.assertFalse(c21.feedback_snapshot(skew,10.,1,1,.3)["checks"]["stamp_skew_within_limit"])
+        self.assertFalse(c21.feedback_snapshot(state,10.,2,1,.3)["checks"]["exclusive_subscriber"])
+        self.assertFalse(c21.feedback_snapshot(state,10.,1,2,.3)["checks"]["exclusive_publisher"])
+        missing=dict(state);missing.pop("truth")
+        self.assertFalse(c21.feedback_snapshot(missing,10.,1,1,.3)["checks"]["all_streams_present"])
+        invalid=dict(state,scan=(1_200_000_000,None,9.5))
+        self.assertFalse(c21.feedback_snapshot(invalid,10.,1,1,.3)["checks"]["usable_scan"])
+        close=dict(state,scan=(1_200_000_000,.5,9.5))
+        self.assertFalse(c21.feedback_snapshot(close,10.,1,1,.3)["checks"]["conservative_clearance"])
+
     def test_action_and_goal_frame(self):
         np.testing.assert_allclose(c21.observation([0,0,np.pi/2,0],[0,1],3),[1,0,1,0,1],atol=1e-10)
         np.testing.assert_allclose(c21.bounded_command([100,-100]),[.12,-.35])

@@ -1,0 +1,38 @@
+{
+  "scope": "Original simulation reports from matched C22 curriculum/fixed-target attempts; ZIP CRC verified and report hashes independently computed. Both stopped before evaluation. No causal identification of guard failure, no curriculum superiority.",
+  "run_id": 49661401285,
+  "source_revision": "89f226613de873911f21187dec77adf5b0db06ba",
+  "seed": 42,
+  "physical_robot_trials": 0,
+  "arms": [
+    {
+      "strategy": "curriculum",
+      "artifact_id": 16941477653,
+      "report_sha256": "8bfaeaccbc1240be07cfddfb276a94a3d69c5de4b8e1b4da8aa9aa8ea33f6c21",
+      "passed": false,
+      "completed_training_steps": 8,
+      "completed_blocks": 1,
+      "evaluation_steps": 0,
+      "first_goal_m": 0.18,
+      "first_goal_remaining_m": 0.017731592914489745,
+      "first_block_progress_m": 0.16226840708551024,
+      "first_block_return": 1.6101966784388277,
+      "failure": "RuntimeError: feedback, exclusive command route or conservative clearance gate failed"
+    },
+    {
+      "strategy": "fixed_target",
+      "artifact_id": 16941838051,
+      "report_sha256": "e1dce4dabbcdb8b38f570f4c3af04bac4d0d73182d0edf1d12fd6e7e61649d90",
+      "passed": false,
+      "completed_training_steps": 8,
+      "completed_blocks": 1,
+      "evaluation_steps": 0,
+      "first_goal_m": 0.54,
+      "first_goal_remaining_m": 0.35143829501680474,
+      "first_block_progress_m": 0.1885617049831953,
+      "first_block_return": 1.8742931704195966,
+      "failure": "RuntimeError: feedback, exclusive command route or conservative clearance gate failed"
+    }
+  ],
+  "comparison": "First blocks have different goal distances. Their returns/progress are not paired policy evaluation. All original guard thresholds retained; new diagnostics distinguish missing streams, stale wall receipt, timestamp skew, command route exclusivity, invalid scan, and clearance."
+}
