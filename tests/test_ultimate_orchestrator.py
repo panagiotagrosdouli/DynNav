@@ -200,7 +200,7 @@ class Runtime(unittest.TestCase):
 
 def merge_fixture():
     sha='a'*40;base='b'*40;repo={'full_name':REPO}
-    s={'pr':{'number':1,'state':'open','draft':False,'merged':False,'mergeable':True,'mergeable_state':'clean','head':{'sha':sha,'ref':ROLES['08'].branch,'repo':repo},'base':{'sha':base,'ref':'main','repo':repo},'user':{'login':'author'}},'base':{'protected':True,'commit':{'sha':base}},'checks':[{'name':'CI','head_sha':sha,'status':'completed','conclusion':'success'}],'protection':{'required_status_checks':{'strict':True,'contexts':['CI'],'checks':[{'context':'CI','app_id':-1}]},'required_pull_request_reviews':{'required_approving_review_count':1,'dismiss_stale_reviews':True},'enforce_admins':{'enabled':True}},'statuses':[],'reviews':[{'id':1,'state':'APPROVED','user':{'login':'reviewer'},'commit_id':sha}],'diff_sha256':'abc'}
+    s={'pr':{'number':1,'state':'open','draft':False,'merged':False,'mergeable':True,'mergeable_state':'clean','head':{'sha':sha,'ref':ROLES['08'].branch,'repo':repo},'base':{'sha':base,'ref':'main','repo':repo},'user':{'login':'author'}},'base':{'protected':True,'commit':{'sha':base}},'checks':[{'name':'CI','head_sha':sha,'status':'completed','conclusion':'success'}],'protection':{'required_status_checks':{'strict':True,'contexts':['CI'],'checks':[{'context':'CI','app_id':-1}]},'required_pull_request_reviews':{'required_approving_review_count':1,'dismiss_stale_reviews':True,'bypass_pull_request_allowances':{'users':[],'teams':[],'apps':[]}},'enforce_admins':{'enabled':True}},'statuses':[],'reviews':[{'id':1,'state':'APPROVED','user':{'login':'reviewer'},'commit_id':sha}],'diff_sha256':'abc'}
     r={'number':1,'head':sha,'base':base,'diff_sha256':'abc','approved':True,'reviewer':'reviewer'}
     return s,r
 
@@ -221,6 +221,25 @@ class MergeGate(unittest.TestCase):
             elif edit=='omitted_required':s['protection']['required_status_checks']['contexts'].append('other')
             else:required=[]
             self.assertTrue(eligibility(s,r,required),edit)
+    def test_review_bypass_policy_blocks_authorized_merge(self):
+        for allowances in (None, {}, {'users': [], 'teams': []},
+                           {'users': [{'login':'example'}], 'teams': [], 'apps': []},
+                           {'users': [], 'teams': [{'slug':'example'}], 'apps': []},
+                           {'users': [], 'teams': [], 'apps': [{'slug':'example'}]},
+                           {'users': [], 'teams': [], 'apps': None},
+                           {'users': [], 'teams': [], 'apps': [], 'unknown': []}):
+            with self.subTest(allowances=allowances):
+                s,r=merge_fixture()
+                policy=s['protection']['required_pull_request_reviews']
+                if allowances is None:
+                    del policy['bypass_pull_request_allowances']
+                else:
+                    policy['bypass_pull_request_allowances']=allowances
+                self.assertIn('Explicit empty review bypass allowances not verified',eligibility(s,r,['CI']))
+                class Client:
+                    def inspect(self,n):return s
+                    def repo(self,*a,**k):raise AssertionError('unexpected merge transport')
+                self.assertFalse(merge_if_eligible(Client(),1,r,['CI'],authorized=True)['merged'])
     def test_no_live_mutation_by_default(self):
         s,r=merge_fixture()
         class Client:
