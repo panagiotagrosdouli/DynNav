@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / 'scripts/research_missions'))
 from probe_live_slam import Probe
 from occupancy_export import validate_grid
 from atlas_checkpoint import plan as atlas_plan
+from controller_path import adapt as adapt_controller_path
 import rclpy
 from rclpy.action import ActionClient
 from rclpy.qos import QoSProfile, DurabilityPolicy, ReliabilityPolicy
@@ -164,7 +165,18 @@ def plans(rid, grid, start, target=None, base=None):
     if not route or route[0]!=s or route[-1]!=goal or any(not grid.free(c) for c in route) or any(abs(a[0]-b[0])+abs(a[1]-b[1])!=1 for a,b in zip(route,route[1:])):
         raise RuntimeError('invalid native grid path')
     points=[tuple(float(v) for v in grid.point(c)) for c in route]
-    # Keep the start and target on the actual conservative cell centers.
+    # C03 retains the original belief-space result and cost. A separately
+    # validated geometric controller representation removes grid staircases
+    # only inside its one-cell corridor, with the same endpoints.
+    if rid == 'C03' and len(route)>=2:
+        native_points=points
+        points,anchors=adapt_controller_path(route,grid)
+        details.update(controller_path_protocol='conservative_native_corridor_v1',
+                       native_cells=[list(c) for c in route],native_points=native_points,
+                       controller_anchor_cells=[list(c) for c in anchors],
+                       native_length_m=sum(math.dist(a,b) for a,b in zip(native_points,native_points[1:])),
+                       controller_length_m=sum(math.dist(a,b) for a,b in zip(points,points[1:])),
+                       controller_scope='geometric adaptation only; reported belief cost is native grid cost')
     return points,details
 
 
