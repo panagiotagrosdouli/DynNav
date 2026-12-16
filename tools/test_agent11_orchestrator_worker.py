@@ -149,6 +149,26 @@ class WorkerTests(unittest.TestCase):
         with self.assertRaisesRegex(w.AuditError, 'duplicate JSON key'):
             w.strict_json(b'{"a":1,"a":2}')
 
+    def test_nonfinite_json_numeric_overflow(self):
+        for value in (b'1e309', b'-1e309', b'{"nested":[1e999]}',
+                      b'{"value":NaN}', b'Infinity', b'-Infinity'):
+            with self.subTest(value=value):
+                with self.assertRaisesRegex(w.AuditError, 'nonfinite JSON value'):
+                    w.strict_json(value)
+        for value in (b'1e308', b'-1e308', b'1e-300',
+                      b'{"x":[0,1.25,true,null]}',
+                      b'{"x":123456789012345678901234567890}'):
+            with self.subTest(value=value):
+                self.assertEqual(w.strict_json(value), json.loads(value))
+
+    def test_archive_numeric_overflow_rejected(self):
+        self.archive(change=lambda f: f.update({
+            'mission/mission.json':
+            b'{"id":"C03","passed":false,"physical_robot_trials":0,"extra":1e309}'
+        }))
+        with self.assertRaisesRegex(w.AuditError, 'nonfinite JSON value'):
+            self.inspect()
+
     def test_boolean_artifact_id(self):
         self.task['artifact_id'] = True
         with self.assertRaisesRegex(w.AuditError, 'artifact ID'):

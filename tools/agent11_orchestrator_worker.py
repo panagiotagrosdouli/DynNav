@@ -10,6 +10,7 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import math
 import os
 from pathlib import Path, PurePosixPath
 import re
@@ -67,7 +68,13 @@ def strict_json(data):
     def invalid(_value):
         raise AuditError('nonfinite JSON value')
 
-    return json.loads(data, object_pairs_hook=pairs, parse_constant=invalid)
+    def finite_float(value):
+        number = float(value)
+        require(math.isfinite(number), 'nonfinite JSON value')
+        return number
+
+    return json.loads(data, object_pairs_hook=pairs, parse_constant=invalid,
+                      parse_float=finite_float)
 
 
 def validate_task(task):
