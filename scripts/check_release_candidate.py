@@ -69,20 +69,38 @@ def evaluate(fetch, sha):
         if run["status"] != "completed" or run["conclusion"] != "success":
             row["reason"] = "latest candidate run not successful"
             continue
-        jobs = pages(fetch, f"/repos/{REPO}/actions/runs/{run['id']}/attempts/{run['run_attempt']}/jobs", "jobs")
-        names = [j["name"] for j in jobs]
-        by_name = {j["name"]: j for j in jobs}
-        missing = sorted(required - set(names))
-        failed = sorted(j["name"] for j in jobs if j["status"] != "completed" or
+        # Partial reruns only execute a subset of jobs. Keep the latest
+        # execution of each name, but never hide malformed historical receipts
+        # or evidence that a deployment ran in any attempt of this run.
+        attempt_count = run["run_attempt"]
+        if type(attempt_count) is not int or not 1 <= attempt_count <= 100:
+            raise ValueError("Invalid run attempt count")
+        by_name = {}
+        job_attempts = {}
+        duplicate_names = False
+        wrong_sha, unexpected_deploy = set(), set()
+        for attempt in range(1, attempt_count + 1):
+            jobs = pages(fetch, f"/repos/{REPO}/actions/runs/{run['id']}/attempts/{attempt}/jobs", "jobs")
+            if not jobs:
+                raise ValueError(f"Empty job attempt: {run['id']}/{attempt}")
+            names = [j["name"] for j in jobs]
+            duplicate_names |= len(names) != len(set(names))
+            for j in jobs:
+                name = j["name"]
+                if j["head_sha"] != sha:
+                    wrong_sha.add(name)
+                if name in ALLOWED_SKIPPED.get(workflow, set()) and (
+                        j["status"] != "completed" or j["conclusion"] != "skipped"):
+                    unexpected_deploy.add(name)
+                by_name[name] = j
+                job_attempts[name] = attempt
+        missing = sorted(required - set(by_name))
+        failed = sorted(j["name"] for j in by_name.values() if j["status"] != "completed" or
                         (j["conclusion"] != "success" and not (
                             j["name"] in ALLOWED_SKIPPED.get(workflow, set()) and j["conclusion"] == "skipped")))
-        wrong_sha = sorted(j["name"] for j in jobs if j["head_sha"] != sha)
-        unexpected_deploy = sorted(j["name"] for j in jobs if
-                                   j["name"] in ALLOWED_SKIPPED.get(workflow, set())
-                                   and j["conclusion"] != "skipped")
-        row.update(missing_jobs=missing, unsuccessful_jobs=failed, wrong_revision_jobs=wrong_sha,
-                   duplicate_job_names=len(names) != len(by_name),
-                   unexpected_deploy_jobs=unexpected_deploy)
+        row.update(missing_jobs=missing, unsuccessful_jobs=failed, wrong_revision_jobs=sorted(wrong_sha),
+                   duplicate_job_names=duplicate_names, unexpected_deploy_jobs=sorted(unexpected_deploy),
+                   job_attempts=job_attempts)
         row["passed"] = not (missing or failed or wrong_sha or unexpected_deploy or row["duplicate_job_names"])
     return dict(candidate_sha=sha, repository=REPO, passed=all(r["passed"] for r in report.values()),
                 workflows=report, scope="Selected software release gates only. No physical safety, peer-review, publication acceptance or deployment claim.")
