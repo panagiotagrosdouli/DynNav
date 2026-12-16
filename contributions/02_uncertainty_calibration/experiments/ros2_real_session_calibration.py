@@ -161,7 +161,7 @@ def run_worker(model_path):
 
 def run_evaluator(args):
     args.out.mkdir(parents=True,exist_ok=False)
-    report=dict(passed=False,physical_robot_trials=0,actual_ros2_dds=True,raw_or_per_query_data_redistributed=False,
+    report=dict(passed=False,physical_robot_trials=0,actual_ros2_dds=False,raw_or_per_query_data_redistributed=False,
         source="verified physical Dingo recordings",ground_truth_sent_to_worker=False,
         scope="recorded past-motion features to native C02 calibration worker; no sensor covariance claim or motion")
     child=node=None
@@ -208,6 +208,7 @@ def run_evaluator(args):
                 values=np.asarray([node.responses[i]["radii_m"][name] for i in range(len(test))])
                 report["coverage_from_dds"][name]=dict(covered=int((test[:,4]<=values).sum()),
                     n=len(test),mean_radius_m=float(values.mean()))
+            report["actual_ros2_dds"]=bool(node.responses)
             report["passed"]=len(node.responses)==len(test) and child.poll() is None
             report['heldout_truth_sha256']=hashlib.sha256(np.asarray(test[:,4],dtype='<f8').tobytes()).hexdigest()
             report['prediction_transcript_sha256']=hashlib.sha256(json.dumps(node.responses,sort_keys=True,allow_nan=False).encode()).hexdigest()
@@ -217,6 +218,8 @@ def run_evaluator(args):
         if child is not None:
             report["worker_shutdown"]=stop_process(child)
         if node is not None:
+            report["received"]=len(node.responses)
+            report["actual_ros2_dds"]=bool(node.responses)
             node.destroy_node()
             rclpy.try_shutdown()
         if temporary is not None:
