@@ -1,0 +1,260 @@
+{
+  "schema": 1,
+  "pinned_main": "581b850a7a9006ddc683310bf9f8fdbe53d5251f",
+  "coordination_registry_commit": "63dba2e252db450cd88689311dd382d2c622b16b",
+  "registry_blob": "b4bf4c289f32e428d5a984a1711db0e41e4d58aa",
+  "environment": {
+    "python": "3.13.5",
+    "codex_cli": false,
+    "docker": false,
+    "runtime_github_token": false,
+    "openai_api_key": false,
+    "direct_git": "DNS resolution failure",
+    "github_connector": "read/write available",
+    "branch_protection_read": "403 Resource not accessible by integration"
+  },
+  "actions_snapshot": {
+    "queued_total_reported": 343,
+    "in_progress_total_reported": 73
+  },
+  "tests": {
+    "command": "python -m unittest -v orchestrator.test_runtime orchestrator.test_local_codex",
+    "passed": 19,
+    "failed": 0,
+    "exit_code": 0,
+    "stdout_stderr_sha256": "3c86411977e63e7d0fe548ab14e9c67f4c583d52531b764109333af0674d6034",
+    "scope": "local SQLite/concurrent processes, actual local HTTP, simulated GitHub transport, fake local Codex executable with actual isolated Git operations"
+  },
+  "compileall_exit_code": 0,
+  "dashboard_js_syntax_exit_code": 0,
+  "pilot": {
+    "agents": [
+      {
+        "id": "01",
+        "role": "Mathematics and Core Science",
+        "paused": 0
+      },
+      {
+        "id": "02",
+        "role": "AI and Advanced Research",
+        "paused": 0
+      },
+      {
+        "id": "03",
+        "role": "ROS 2 and Robotics",
+        "paused": 0
+      },
+      {
+        "id": "04",
+        "role": "Documentation and Repository Audit",
+        "paused": 0
+      },
+      {
+        "id": "05",
+        "role": "Websites and Deployments",
+        "paused": 0
+      },
+      {
+        "id": "06",
+        "role": "Authentic Data and Experiments",
+        "paused": 0
+      },
+      {
+        "id": "07",
+        "role": "Testing and Defensive Security",
+        "paused": 0
+      },
+      {
+        "id": "08",
+        "role": "Scientific Publications and Novelty",
+        "paused": 0
+      },
+      {
+        "id": "09",
+        "role": "Hardware and Firmware",
+        "paused": 0
+      },
+      {
+        "id": "10",
+        "role": "Performance Optimization",
+        "paused": 0
+      },
+      {
+        "id": "11",
+        "role": "Simulation and Digital Twins",
+        "paused": 0
+      },
+      {
+        "id": "12",
+        "role": "Integration and Release Management",
+        "paused": 0
+      }
+    ],
+    "tasks": [
+      {
+        "id": "c00-independent",
+        "agent": "07",
+        "priority": 0,
+        "resource": "qa",
+        "dependency": "c00-invariants",
+        "state": "done",
+        "attempt": 1,
+        "expires": 1797413772.621563,
+        "heartbeat": 1797413472.621563,
+        "result": "{\"sha256\": \"5f0864f54d867238b823960a0cff746f4f06632fb61fed0fec82c4d3dee97577\", \"bytes\": 334, \"kind\": \"json\", \"api_calls\": 0, \"cost_microusd\": 0, \"json_type\": \"dict\", \"top_level_keys\": [\"csv_sha256\", \"expected_cases\", \"mismatches\", \"probability_comparisons\", \"rows\", \"scope\", \"unique_cases\"]}"
+      },
+      {
+        "id": "c00-invariants",
+        "agent": "01",
+        "priority": 10,
+        "resource": "c00",
+        "dependency": null,
+        "state": "done",
+        "attempt": 1,
+        "expires": 1797413772.4156363,
+        "heartbeat": 1797413472.4156363,
+        "result": "{\"sha256\": \"062265956cbc1fed5db500d098d7d6f68a6b54347602e0dd047ff435506d8cea\", \"bytes\": 29674, \"kind\": \"c00_csv\", \"api_calls\": 0, \"cost_microusd\": 0, \"synthetic_checks\": {\"unique_cases\": 1200, \"scope\": \"probability ordering and budget monotonicity on retained synthetic trials\"}}"
+      },
+      {
+        "id": "c19-retained",
+        "agent": "06",
+        "priority": 10,
+        "resource": "c19",
+        "dependency": null,
+        "state": "done",
+        "attempt": 1,
+        "expires": 1797413772.4178925,
+        "heartbeat": 1797413472.4178925,
+        "result": "{\"sha256\": \"6f9f37200cd47aea553075810aa742b25dd108f41a0be61009a090f52844fe47\", \"bytes\": 12280, \"kind\": \"c19\", \"api_calls\": 0, \"cost_microusd\": 0, \"json_type\": \"dict\", \"top_level_keys\": [\"physical_robot_trials\", \"results\", \"schema\", \"source_revision\", \"sources\"], \"recorded_aggregate_checks\": {\"buildings\": 11, \"totals\": {\"raw_term_frequency\": [783, 75, 219], \"development_fitted_tfidf\": [783, 99, 279]}, \"scope\": \"retained aggregate consistency, not raw-data replay\"}}"
+      }
+    ],
+    "control": [
+      {
+        "id": 1,
+        "stopped": 0,
+        "workers": 2,
+        "attempts": 3,
+        "day_cost": 0,
+        "month_cost": 0
+      }
+    ],
+    "events": [
+      {
+        "seq": 9,
+        "at": 1797413472.625046,
+        "task": "c00-independent",
+        "event": "done: {\"sha256\": \"5f0864f54d867238b823960a0cff746f4f06632fb61fed0fec82c4d3dee97577\", \"bytes\": 334, \"kind\": \"json\", \"api_calls\": 0, \"cost_microusd\": 0, \"json_type\": \"dict\", \"top_level_keys\": [\"csv_sha256\", \"expected_cases\", \"mismatches\", \"probability_comparisons\", \"rows\", \"scope\", \"unique_cases\"]}"
+      },
+      {
+        "seq": 8,
+        "at": 1797413472.6189008,
+        "task": "c00-independent",
+        "event": "claimed"
+      },
+      {
+        "seq": 7,
+        "at": 1797413472.4369566,
+        "task": "c00-invariants",
+        "event": "done: {\"sha256\": \"062265956cbc1fed5db500d098d7d6f68a6b54347602e0dd047ff435506d8cea\", \"bytes\": 29674, \"kind\": \"c00_csv\", \"api_calls\": 0, \"cost_microusd\": 0, \"synthetic_checks\": {\"unique_cases\": 1200, \"scope\": \"probability ordering and budget monotonicity on retained synthetic trials\"}}"
+      },
+      {
+        "seq": 6,
+        "at": 1797413472.4201672,
+        "task": "c19-retained",
+        "event": "done: {\"sha256\": \"6f9f37200cd47aea553075810aa742b25dd108f41a0be61009a090f52844fe47\", \"bytes\": 12280, \"kind\": \"c19\", \"api_calls\": 0, \"cost_microusd\": 0, \"json_type\": \"dict\", \"top_level_keys\": [\"physical_robot_trials\", \"results\", \"schema\", \"source_revision\", \"sources\"], \"recorded_aggregate_checks\": {\"buildings\": 11, \"totals\": {\"raw_term_frequency\": [783, 75, 219], \"development_fitted_tfidf\": [783, 99, 279]}, \"scope\": \"retained aggregate consistency, not raw-data replay\"}}"
+      },
+      {
+        "seq": 5,
+        "at": 1797413472.4160953,
+        "task": "c19-retained",
+        "event": "claimed"
+      },
+      {
+        "seq": 4,
+        "at": 1797413472.4135633,
+        "task": "c00-invariants",
+        "event": "claimed"
+      },
+      {
+        "seq": 3,
+        "at": 1797413471.5878973,
+        "task": "c00-independent",
+        "event": "queued"
+      },
+      {
+        "seq": 2,
+        "at": 1797413470.8530526,
+        "task": "c00-invariants",
+        "event": "queued"
+      },
+      {
+        "seq": 1,
+        "at": 1797413470.1467564,
+        "task": "c19-retained",
+        "event": "queued"
+      }
+    ]
+  },
+  "pilot_status_sha256": "106b10d9dd9703c16f92246a98e66d0b0283224b68cba973446b417e742e3349",
+  "source_git_blob": "5dc9b44b59ad88d9dbe278138c48b4a803dae6af",
+  "files": {
+    ".dockerignore": {
+      "git_blob": "d568de779f32ccc08f9b7909565e2d923e409cd9",
+      "sha256": "80ee86468cef6ffa2d4a139e18becc889dd2e0078f2f1de168154bcd635edaf7"
+    },
+    "Dockerfile": {
+      "git_blob": "985914f42dcfd0790ae1f42d92e7e89ac036b09b",
+      "sha256": "e37e0d6281e8964255e24d3e4bc90981c13f39654d1ebce9cefc1378ba4f799c"
+    },
+    "README.md": {
+      "git_blob": "0a45c27e4714e092a0bde974cf4c12ebd06bc870",
+      "sha256": "ead09a1c50fddf6d0f61596b3cc174bf67958efe615d7545d01a75cd7acbea3e"
+    },
+    "agent_config.py": {
+      "git_blob": "08ef497ed2abe69d91ca82f1f48de61fef5a7fcd",
+      "sha256": "6585817126349ea096b54f4d7c559b9aaad240c3b834e489f2b3757136538865"
+    },
+    "agents.json": {
+      "git_blob": "ef5b776f954602c40ab1c8d4ceb55f3800d966a8",
+      "sha256": "8d4f2cc898f92de3419feb1e7af218fc4250091897e58f234f674bb1edc88032"
+    },
+    "compose.yaml": {
+      "git_blob": "59ff585eddefc69cf1ccb585c1048123b1350391",
+      "sha256": "8f03fb5172e742763ce4b949b54fb1245990bbed263068354547744512299852"
+    },
+    "control_plane.py": {
+      "git_blob": "21ae5f7c10f60635296614e75ea14d43a75f0751",
+      "sha256": "d15ad736afe09954775bd5ccb3f94d32d59635525e3e27b655ef124dde613cee"
+    },
+    "dashboard.html": {
+      "git_blob": "a57f9d75c960da60d2a1529a6987b70911bc3ae6",
+      "sha256": "2cc9cd1ff84d14abcc532bf77ec0fc2d95daa9dcb3621814c6bb15a0f7b0dfba"
+    },
+    "dashboard.js": {
+      "git_blob": "e3d81b1e2d951e2c8b37bb9943701a2df1318fa7",
+      "sha256": "0f7405cc953b87e63a1700349db6fa882983938e317144f79a8e522935de6884"
+    },
+    "local_codex.py": {
+      "git_blob": "e2bc0bc96d9c14c4b00902b0afe08b3e4a0c7a87",
+      "sha256": "b0f37a30061039ff34a52688195c1afc4b067669fb5b3b32b928f2d8ef1bf1d4"
+    },
+    "runtime.py": {
+      "git_blob": "e828b0c8c3493a8839544b148be5ad352c3485a8",
+      "sha256": "1e9dc40dcc7dd85eee4300e553b126b910dc15cd1ad47e341f873ca371a56e6d"
+    },
+    "test_local_codex.py": {
+      "git_blob": "29c52f42d7e9e75d3252988aa2d5c195c95b94ad",
+      "sha256": "eed7d4ff75971698ea7c42b9c1e815419e298dff69c73f47ab450c2f1e84d01b"
+    },
+    "test_runtime.py": {
+      "git_blob": "efc2e32eeb3602333154f9ddc5168b7bd03deef3",
+      "sha256": "7dd7494a5e041a9dc883539b949590e6d7dafa50b5cf607eacb3933a3aba784e"
+    }
+  },
+  "limitations": [
+    "No live model invocation or twelve live agents; three actual offline evidence tasks in bounded local run.",
+    "No live REST merge, persistent host, Docker build, full combined repository CI or Research Studio integration.",
+    "No new automation, purchase, paid API call, deployment, raw-data acquisition or physical validation.",
+    "No automatic conflict resolution or review generation; protected merge gate requires trusted review receipt."
+  ]
+}

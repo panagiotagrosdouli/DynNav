@@ -1,0 +1,24 @@
+test_eligible (orchestrator.test_runtime.MergeTests.test_eligible) ... ok
+test_missing_current_review (orchestrator.test_runtime.MergeTests.test_missing_current_review) ... ok
+test_missing_protection (orchestrator.test_runtime.MergeTests.test_missing_protection) ... ok
+test_no_merge_by_default_and_sha_guard (orchestrator.test_runtime.MergeTests.test_no_merge_by_default_and_sha_guard) ... ok
+test_pending_and_stale (orchestrator.test_runtime.MergeTests.test_pending_and_stale) ... ok
+test_budget_and_input_validation (orchestrator.test_runtime.RuntimeTests.test_budget_and_input_validation) ... ok
+test_concurrent_claim_and_cap (orchestrator.test_runtime.RuntimeTests.test_concurrent_claim_and_cap) ... ok
+test_cross_process_claim (orchestrator.test_runtime.RuntimeTests.test_cross_process_claim) ... ok
+test_dashboard (orchestrator.test_runtime.RuntimeTests.test_dashboard) ... ok
+test_duplicate_task (orchestrator.test_runtime.RuntimeTests.test_duplicate_task) ... ok
+test_priority_dependency (orchestrator.test_runtime.RuntimeTests.test_priority_dependency) ... ok
+test_recovery_and_fencing (orchestrator.test_runtime.RuntimeTests.test_recovery_and_fencing) ... ok
+test_registration (orchestrator.test_runtime.RuntimeTests.test_registration) ... ok
+test_retry_backoff (orchestrator.test_runtime.RuntimeTests.test_retry_backoff) ... ok
+test_role_and_resource_exclusion (orchestrator.test_runtime.RuntimeTests.test_role_and_resource_exclusion) ... ok
+test_stop_pause_and_resume (orchestrator.test_runtime.RuntimeTests.test_stop_pause_and_resume) ... ok
+test_disabled (orchestrator.test_local_codex.LocalCandidateTests.test_disabled) ... ok
+test_isolated_candidate (orchestrator.test_local_codex.LocalCandidateTests.test_isolated_candidate) ... ok
+test_scope_violation (orchestrator.test_local_codex.LocalCandidateTests.test_scope_violation) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 2.755s
+
+OK
