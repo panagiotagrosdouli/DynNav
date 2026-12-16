@@ -77,9 +77,13 @@ def evaluate(fetch, sha):
                         (j["conclusion"] != "success" and not (
                             j["name"] in ALLOWED_SKIPPED.get(workflow, set()) and j["conclusion"] == "skipped")))
         wrong_sha = sorted(j["name"] for j in jobs if j["head_sha"] != sha)
+        unexpected_deploy = sorted(j["name"] for j in jobs if
+                                   j["name"] in ALLOWED_SKIPPED.get(workflow, set())
+                                   and j["conclusion"] != "skipped")
         row.update(missing_jobs=missing, unsuccessful_jobs=failed, wrong_revision_jobs=wrong_sha,
-                   duplicate_job_names=len(names) != len(by_name))
-        row["passed"] = not (missing or failed or wrong_sha or row["duplicate_job_names"])
+                   duplicate_job_names=len(names) != len(by_name),
+                   unexpected_deploy_jobs=unexpected_deploy)
+        row["passed"] = not (missing or failed or wrong_sha or unexpected_deploy or row["duplicate_job_names"])
     return dict(candidate_sha=sha, repository=REPO, passed=all(r["passed"] for r in report.values()),
                 workflows=report, scope="Selected software release gates only. No physical safety, peer-review, publication acceptance or deployment claim.")
 
