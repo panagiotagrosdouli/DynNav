@@ -19,6 +19,9 @@ def compare(curriculum, fixed):
                 or evaluation[0]["goal_angle_offset_rad"] != .45
                 or len(row["steps"]) != 32 or sum(s["training"] for s in row["steps"]) != 24):
             raise ValueError("incomplete or incompatible pilot evidence")
+    protocols=[row.get("feedback_protocol") for row in rows]
+    if protocols[0]!=protocols[1]:
+        raise ValueError("feedback protocols differ")
     if rows[0]["configuration"] != rows[1]["configuration"] or rows[0]["seed"] != rows[1]["seed"]:
         raise ValueError("training configurations differ")
     with np.load(roots[0]/"initial.npz",allow_pickle=False) as a, np.load(roots[1]/"initial.npz",allow_pickle=False) as b:
@@ -29,6 +32,7 @@ def compare(curriculum, fixed):
         ev = row["blocks"][-1]
         metrics[row["strategy"]] = {k:ev[k] for k in ("final_goal_distance_m","progress_m","return_sum","start_odom_xy")}
     return dict(passed=True, matched_training_steps=24, matched_updates=3, matched_initial_weights=True,
+                feedback_protocol=protocols[0],
                 evaluation=metrics, curriculum_minus_fixed_progress_m=metrics["curriculum"]["progress_m"]-metrics["fixed_target"]["progress_m"],
                 scope="Descriptive comparison only; one seed, same world, no within-arm reset, different evaluation start states; no causal or generalization claim.",
                 physical_robot_trials=0)
