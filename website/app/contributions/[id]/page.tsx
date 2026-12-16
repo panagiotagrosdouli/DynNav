@@ -4,19 +4,24 @@ import { notFound } from "next/navigation";
 
 import contributions from "../../../data/contributions.json";
 import authenticStatus from "../../../data/authentic-contributions.json";
+import audit from "../../../data/recorded-evidence.json";
+import { RecordedEvidencePanel } from "../../../components/recorded-evidence-panel";
 
 const repo = "https://github.com/panagiotagrosdouli/DynNav";
 
 type Contribution = (typeof contributions)[number];
 
 export function generateStaticParams() {
-  return contributions.map(({ id }) => ({ id }));
+  return audit.tracks.map(({ id }) => ({ id }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const item = contributions.find((entry) => entry.id === id);
-  if (!item) return { title: "Contribution not found" };
+  if (!item) {
+    const track = audit.tracks.find(row => row.id === id);
+    return { title: track ? `${id} — Recorded-data evidence` : "Contribution not found" };
+  }
   return {
     title: `${item.id} — ${item.title}`,
     description: item.experiment.hypothesis,
@@ -27,7 +32,20 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function ContributionPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const item = contributions.find((entry) => entry.id === id) as Contribution | undefined;
-  if (!item) notFound();
+  if (!item) {
+    if (id !== "C00" && id !== "C27") notFound();
+    return (
+      <main className="detail-page">
+        <nav className="topbar"><Link className="wordmark" href="/#contributions">DynNav</Link></nav>
+        <article className="detail-content">
+          <h1>{id === "C00" ? "C00 — History-conditioned planning" : "C27 — Recoverability Theory"}</h1>
+          <p>Research track outside the C01–C26 controlled smoke registry.</p>
+          <RecordedEvidencePanel id={id} />
+          <Link href="/#contributions">Back to contributions</Link>
+        </article>
+      </main>
+    );
+  }
 
   const experiment = item.experiment;
   const authentic = authenticStatus.contributions.find((entry) => entry.id === item.id);
@@ -59,10 +77,11 @@ export default async function ContributionPage({ params }: { params: Promise<{ i
           <span><strong>Experiment ID</strong><code>{experiment.experiment_id}</code></span>
         </div>
 
+        <RecordedEvidencePanel id={id} />
         {authentic && (
           <section className="detail-panel">
             <h2>Authentic-data status / Πραγματικά δεδομένα</h2>
-            <p><strong>{authentic.title_en} — {authenticStatus.snapshot}</strong></p>
+            <p><strong>{authentic.title_en} — earlier snapshot {authenticStatus.snapshot}</strong></p>
             <p>{authentic.purpose_en}</p>
             <p>{authentic.evidence_en}</p>
             <p><strong>Next scientific gate:</strong> {authentic.next_en}</p>
