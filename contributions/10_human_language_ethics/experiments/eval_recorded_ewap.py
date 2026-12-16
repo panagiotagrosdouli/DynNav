@@ -12,6 +12,8 @@ REFERENCE = Path(__file__).resolve().parents[3] / "evidence/c10_ewap_pedestrian_
 
 
 def analyze(raw, step):
+    if isinstance(step, bool) or not isinstance(step, int) or step <= 0:
+        raise ValueError("Frame step must be a positive integer")
     frames, tracks = {}, set()
     rows = 0
     for line in raw.decode("ascii").splitlines():
@@ -51,12 +53,16 @@ def analyze(raw, step):
             m = metrics[name]
             for i, point in enumerate(pred):
                 error = math.dist(point, truth[i])
+                if not math.isfinite(error) or not math.isfinite(error * error):
+                    raise ValueError("Nonfinite prediction error")
                 m["pos_abs"] += error
                 m["pos_sq"] += error**2
                 if len(ids) < 2:
                     continue
                 d = min(math.dist(point, p) for j, p in enumerate(pred) if j != i)
                 y = min(math.dist(truth[i], p) for j, p in enumerate(truth) if j != i)
+                if not math.isfinite(d) or not math.isfinite(y):
+                    raise ValueError("Nonfinite neighbor distance")
                 m["nn_signed"] += d-y
                 m["nn_abs"] += abs(d-y)
                 m[("tp" if y < 1 else "fp") if d < 1 else ("fn" if y < 1 else "tn")] += 1
@@ -80,9 +86,9 @@ def compare(a, b):
         for k in b:
             compare(a[k], b[k])
     elif isinstance(b, float):
-        if not math.isclose(a, b, rel_tol=1e-10, abs_tol=1e-12):
+        if isinstance(a, bool) or not isinstance(a, (int, float)) or not math.isclose(a, b, rel_tol=1e-10, abs_tol=1e-12):
             raise AssertionError((a, b))
-    elif a != b:
+    elif type(a) is not type(b) or a != b:
         raise AssertionError((a, b))
 
 
