@@ -7,6 +7,8 @@ on:
       - 'scripts/live_nav2/mission.py'
       - 'ros2_ws/src/dynnav_bringup/scripts/start_staged_simulation.py'
       - 'ros2_ws/src/dynnav_bringup/scripts/probe_navigation.py'
+      - 'ros2_ws/src/dynnav_bringup/scripts/probe_live_slam.py'
+      - 'ros2_ws/src/dynnav_bringup/scripts/occupancy_export.py'
       - 'contributions/*/robot/model.sdf'
       - 'contributions/*/robot/scenario.json'
       - 'contributions/*/robot/stack.json'
