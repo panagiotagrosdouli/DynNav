@@ -32,8 +32,11 @@ def main():
     poses=[]
     for t in tables:
         ix=np.searchsorted(t[:,0],ts,side='left')
-        if not ((ix>0)&(ix<len(t))).all(): raise ValueError('missing interpolation bracket')
-        good=t[ix,0]-t[ix-1,0]<=.25
+        if not (ix<len(t)).all(): raise ValueError('missing interpolation bracket')
+        exact=t[ix,0]==ts
+        if not (exact|(ix>0)).all(): raise ValueError('missing interpolation bracket')
+        previous=np.maximum(ix-1,0)
+        good=exact|(t[ix,0]-t[previous,0]<=.25)
         xy=np.stack([np.interp(ts,t[:,0],t[:,j]) for j in (1,2)],axis=1)
         xy[~good]=np.nan
         poses.append(xy)
@@ -67,6 +70,8 @@ def main():
         # Scalar diagnostic only: no route proposal, network, or injected fault.
         proposals=[NavProposal(robot_id=j,path=[],cost=float(s),confidence=1.,timestamp=float(ts[i])) for j,s in enumerate(speed)]
         r=BFTConsensus(5).reach_consensus(proposals)
+        if not math.isfinite(r.agreed_cost):
+            raise ValueError('No valid scalar consensus on recorded pose snapshot')
         detected+=r.n_byzantine_detected
         for key,pred in [('mean',speed.mean()),('median',np.median(speed)),('native_bft_scalar',r.agreed_cost)]:
             errors[key].append(float(pred)-target)
