@@ -17,3 +17,11 @@ Status: PRELIMINARY_ENGINEERING / BLOCKED_EXTERNAL for physical work. Branch ult
 - New actual standalone motor faceplate coupon STEP/STL and dimensioned SVG locally exported and STEP reimported; six STL meshes watertight/consistent winding. CAD source committed, exports remain local.
 - Identified additional shaft reach blocker: 21 mm envelope gap vs 16 mm shaft length. No shaft/hub integration; do not fabricate. Encoder-level compatibility and driver lack of thermal shutdown explicitly recorded.
 - Editable logical power block diagram (DOT), not a schematic, no ERC/DRC.
+
+## Global protocol continuation — R1
+
+- Pinned session start 82b6094cee7089dfe48054be8746b96cb2af0a8c; no shared edits; Agent 12 exclusive merge authority. Main tree lacks identifiable central registry at inspected SHA; PR #520 used for handoff.
+- R1 right-side drivetrain source, four STEP/three STL generated locally, 12-solid STEP round-trip and 66 overlap checks passed; three mesh checks passed. New separate axle and 13 mm coupling engagement each side address nominal reach; no fit or physical approval. See robots/agent09/engineering/drivetrain_r1.md.
+- Nine analytical shaft-load cases executed; equilibrium assertions passed; material acceptance undetermined, all three stall cases exceed conservative reversing coupling torque rating. 0.8 mm faceplate web, rear motor clearance, axle retention, wheel/hub, chassis extension and safety limits unresolved.
+- Supplier sources and exact part identifiers recorded; prices not verified. No purchases, deployment actions, physical tests or merge. PR bot reports automatic Vercel preview quota failure; Agent 05/12 ownership. No integration findings from human/Agent 12 observed yet.
+- Ready for Agent 12 preliminary-source review subject to mandatory checks; no physical operation or fabrication. Next: shaft/hub retention, faceplate redesign, bearing fits/axial location, guarded full mirrored chassis and measured mass/loads; independent electrical safety review. BLOCKED_EXTERNAL for physical commissioning.
