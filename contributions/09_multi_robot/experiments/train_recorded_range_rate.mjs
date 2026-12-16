@@ -31,38 +31,44 @@ export const source={
     {
       "path": "Barcodes.dat",
       "git_blob": "3b4c2f710b2d7894db83dd95fef2abf9e2440632",
-      "ascii_length": 404
+      "ascii_length": 404,
+      "sha256": "11049b54d75d8142297fe6473686dc406e0d74312b1dc679c6f3c3d826328a0b"
     },
     {
       "path": "Robot1_Measurement.dat",
       "git_blob": "8d26fbe13e8b17c22a13b95f4e6638a8e4505b95",
-      "ascii_length": 229138
+      "ascii_length": 229138,
+      "sha256": "3257dd730fe65773e0a093c2aa45da998ab8c790f666d0477f6976d03aef1abf"
     },
     {
       "path": "Robot2_Measurement.dat",
       "git_blob": "1fb2b8f2ab405a52c40c632ec2d650b71eda7a09",
-      "ascii_length": 268178
+      "ascii_length": 268178,
+      "sha256": "af9746edb6d6023aebb4a09105988db9b530391de2de4f9041ecea30977472e6"
     },
     {
       "path": "Robot3_Measurement.dat",
       "git_blob": "43a62f12ec2b11cf5711c5e97678bb280c91321d",
-      "ascii_length": 349898
+      "ascii_length": 349898,
+      "sha256": "2ad96e0d6a4fab5ee165ddb946c554ee0d80aeaf4def12621139b48410fb4a84"
     },
     {
       "path": "Robot4_Measurement.dat",
       "git_blob": "3856cc75b1dbb4c73554d695793b35efc84f1581",
-      "ascii_length": 159858
+      "ascii_length": 159858,
+      "sha256": "4a8cb16e910b963e3614b12e08ad87a392078df61b5e81dc22074658f5e59568"
     },
     {
       "path": "Robot5_Measurement.dat",
       "git_blob": "f92591298b1ebe0f4d7677115ed09a312cdb0225",
-      "ascii_length": 351898
+      "ascii_length": 351898,
+      "sha256": "31813e405d86e6a0de5243bea2ce39035f6daef0a54e0fd8949d14333f8a6593"
     }
   ],
   "license_note": "Official MR.CLAM website invites research use with attribution; redistribution license not established. Pinned mirror identity verified by GitHub blob identifiers and byte lengths; raw files not retained."
 };
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
- const inputs=source.files.map(f=>{const b=fs.readFileSync(path.join(process.argv[2],f.path));if(b.length!==f.ascii_length||crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')!==f.git_blob)throw Error('Source blob mismatch');return b.toString('ascii');});
+ const inputs=source.files.map(f=>{const b=fs.readFileSync(path.join(process.argv[2],f.path));if(b.length!==f.ascii_length||crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')!==f.git_blob||crypto.createHash('sha256').update(b).digest('hex')!==f.sha256)throw Error('Source blob/SHA-256 mismatch');return b.toString('ascii');});
  const sha256=source.files.map((f,i)=>({path:f.path,sha256:crypto.createHash('sha256').update(inputs[i],'ascii').digest('hex')}));
  fs.writeFileSync(process.argv[3],JSON.stringify({source,sha256,...evaluateRanges(inputs)},null,2)+'\n');
 }
