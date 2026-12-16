@@ -60,8 +60,12 @@ class Grid:
         # and the swept disk along adjacent cell-center edges conservatively.
         padded = np.pad(self.raw == 0, 1, constant_values=False)
         self.clear = distance_transform_edt(padded)[1:-1,1:-1]*self.res
-        self.blocked = (self.clear <= clearance + math.sqrt(2)*self.res).astype(np.int32)
+        self.required_clearance = float(clearance + math.sqrt(2)*self.res)
+        self.blocked = (self.clear <= self.required_clearance).astype(np.int32)
         self.hash = hashlib.sha256(self.raw.tobytes()).hexdigest()
+        geometry=dict(shape=list(self.raw.shape),resolution_m=self.res,origin_xy=self.origin.tolist(),yaw_rad=yaw)
+        self.geometry=geometry
+        self.geometry_hash=hashlib.sha256(json.dumps(geometry,sort_keys=True,allow_nan=False).encode()).hexdigest()
 
     def cell(self, xy):
         return tuple(int(v) for v in np.floor(self.rot.T @ (np.array(xy)-self.origin)/self.res))
@@ -72,6 +76,15 @@ class Grid:
     def free(self, c):
         x,y = c
         return 0 <= y < self.blocked.shape[0] and 0 <= x < self.blocked.shape[1] and self.blocked[y,x] == 0
+
+    def describe(self, xy):
+        x,y=self.cell(xy)
+        inside=0<=y<self.raw.shape[0] and 0<=x<self.raw.shape[1]
+        return dict(map_xy=[float(v) for v in xy],cell_xy=[x,y],inside=inside,
+                    occupancy=int(self.raw[y,x]) if inside else None,
+                    center_clearance_m=float(self.clear[y,x]) if inside else None,
+                    required_center_clearance_m=self.required_clearance,
+                    conservative_free=bool(self.free((x,y))))
 
     def reachable(self, start):
         if not self.free(start):
@@ -164,6 +177,12 @@ class Live(Probe):
         self.plan_pub = self.create_publisher(NavPath,'/dynnav/research_path',qos)
         self.follow = ActionClient(self,FollowPath,'/follow_path')
 
+    def on_clock(self,msg):
+        super().on_clock(msg)
+        self.grid=self.accepted_grid
+        if self.odom_time is None:
+            self.odom_xy=None
+
     def on_map(self,msg):
         super().on_map(msg)
         self.grid=self.accepted_grid
@@ -199,7 +218,7 @@ def main():
     args.out.mkdir(parents=True,exist_ok=True)
     rclpy.init()
     node=Live(args.base_frame)
-    report={'id':args.id,'passed':False,'platform':args.platform+' / ROS 2 Jazzy / Gazebo Harmonic / live SLAM Toolbox / Nav2 FollowPath','clearance_m':args.clearance,'base_frame':args.base_frame,'physical_robot_trials':0,'legs':[]}
+    report={'id':args.id,'passed':False,'platform':args.platform+' / ROS 2 Jazzy / Gazebo Harmonic / live SLAM Toolbox / Nav2 FollowPath','clearance_m':args.clearance,'base_frame':args.base_frame,'physical_robot_trials':0,'legs':[],'planning_attempts':[]}
     handle=None
     future=None
     result=None
@@ -258,10 +277,26 @@ def main():
             handle=future=result=None
             start=node.xy()
             odom_start=node.odom_xy
-            grid=Grid(node.grid,args.clearance)
-            points,details=plans(args.id,grid,start,target=base if leg else None,base=base)
+            snapshot=node.grid
+            grid=Grid(snapshot,args.clearance)
+            folder=args.out/f'leg_{leg}_before'
+            folder.mkdir(exist_ok=True)
+            save(snapshot,folder)
+            attempt=dict(leg=leg,map_sha256=grid.hash,map_geometry_sha256=grid.geometry_hash,
+                         geometry=grid.geometry,map_artifacts=folder.name,
+                         map_stamp_ns=snapshot.header.stamp.sec*10**9+snapshot.header.stamp.nanosec,
+                         clock_ns=node.last_clock,start=grid.describe(start),
+                         home=grid.describe(base),target=grid.describe(base) if leg else None,
+                         native_path_validated=False)
+            report['planning_attempts'].append(attempt)
+            try:
+                points,details=plans(args.id,grid,start,target=base if leg else None,base=base)
+            except Exception as exc:
+                attempt['planning_failure']=f'{type(exc).__name__}: {exc}'
+                raise
             if len(points)<2:
                 raise RuntimeError('native path has no motion segment')
+            attempt['native_path_validated']=True
             msg=NavPath()
             msg.header.frame_id='map'
             msg.header.stamp.sec,msg.header.stamp.nanosec=divmod(node.last_clock,10**9)
@@ -275,7 +310,8 @@ def main():
                 msg.poses.append(pose)
             node.plan_pub.publish(msg)
             row=dict(leg=leg,start_map_xy=start,goal_map_xy=points[-1],points=points,
-                     map_sha256=grid.hash,map_resolution_m=grid.res,details=details,passed=False)
+                     map_sha256=grid.hash,map_geometry_sha256=grid.geometry_hash,
+                     map_resolution_m=grid.res,details=details,passed=False)
             report['legs'].append(row)
             (args.out/'mission.json').write_text(json.dumps(report,indent=2,allow_nan=False))
             goal=FollowPath.Goal()
@@ -295,6 +331,14 @@ def main():
             if not wait(lambda: node.xy() is not None and node.odom_xy is not None and node.odom_time is not None and time.monotonic()-node.odom_time<2,5):
                 raise RuntimeError('missing final pose')
             final=node.xy()
+            if node.grid is not None:
+                after=Grid(node.grid,args.clearance)
+                folder=args.out/f'leg_{leg}_after'
+                folder.mkdir(exist_ok=True)
+                save(node.grid,folder)
+                row['final_map_snapshot']=dict(map_sha256=after.hash,map_geometry_sha256=after.geometry_hash,
+                    geometry=after.geometry,map_artifacts=folder.name,final=after.describe(final),
+                    home=after.describe(base),goal=after.describe(points[-1]))
             row.update(status=int(answer.status),error_code=int(answer.result.error_code),
                        error_msg=str(getattr(answer.result,'error_msg','')),final_map_xy=final,final_error_m=math.dist(final,points[-1]),
                        odom_displacement_m=math.dist(node.odom_xy,odom_start))
