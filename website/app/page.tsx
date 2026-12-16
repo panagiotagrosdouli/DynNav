@@ -49,11 +49,11 @@ export default function Home() {
             invalidates the route ahead.
           </p>
           <div className="hero-actions">
-            <a className="button button-primary" href={streamlitHref || "#contributions"}>{streamlitHref ? "Launch Interactive Streamlit Lab" : "Explore 26 contributions"}</a>
+            <a className="button button-primary" href={streamlitHref || "#contributions"}>{streamlitHref ? "Launch Interactive Streamlit Lab" : "Explore C00–C27"}</a>
             <a className="button button-secondary" href="https://github.com/panagiotagrosdouli/DynNav">Inspect the source</a>
           </div>
           <div className="hero-meta" aria-label="Project scope">
-            <div><strong>26</strong><span>numbered contribution tracks</span></div>
+            <div><strong>28</strong><span>research tracks (26 smoke experiments)</span></div>
             <div><strong>4</strong><span>canonical planner objectives</span></div>
             <div><strong>ROS 2</strong><span>Jazzy / Nav2 integration checks in CI</span></div>
           </div>
@@ -178,7 +178,7 @@ export default function Home() {
         </div>
         <p className="boundary-copy">
           C01–C26 smoke suite results are implementation and reproducibility evidence, mostly controlled/synthetic.
-          Public-dataset paired trials, Gazebo dynamic-scene evidence and physical-robot evidence remain separate and pending.
+          Recorded-data audits are available for C00–C27; full real-world validation and physical robot claims require separate evidence.
         </p>
       </section>
 
