@@ -44,6 +44,14 @@ class ExactMapCache:
     """Conservative map-specific cache. Reuse across identical maps and goals only."""
     def __init__(self) -> None:
         self.values: dict[tuple[str, Node, Node], float] = {}
+        self._predictor: Prediction | None = None
+        self._predictor_version: str | None = None
+    def bind(self, predictor: Prediction, version: str | None = None) -> None:
+        """Invalidate scores when predictor identity or explicit model version changes."""
+        if predictor is not self._predictor or version != self._predictor_version:
+            self.values.clear()
+            self._predictor = predictor
+            self._predictor_version = version
     def get(self, digest: str, node: Node, goal: Node) -> float | None:
         return self.values.get((digest,node,goal))
     def put(self, digest: str, node: Node, goal: Node, value: float) -> None:
@@ -51,18 +59,23 @@ class ExactMapCache:
 
 def search(grid: np.ndarray, start: Node, goal: Node, predict: Prediction | None = None,
            *, budget: int = 0, cache: ExactMapCache | None = None,
-           gating: Callable[[Node, Node, np.ndarray], bool] | None = None) -> SearchResult:
+           gating: Callable[[Node, Node, np.ndarray], bool] | None = None,
+           predictor_version: str | None = None) -> SearchResult:
     """Optimal under 4-connected, non-negative unit edges, even with arbitrary predictions.
 
     Neural values are only tie-breakers among equal primary f. Closed nodes need
     no reopening because the primary Manhattan heuristic is consistent.
+    Reusing a mutable predictor requires a new predictor_version after each
+    parameter update; callable identity alone cannot detect in-place changes.
     """
     t0 = time.perf_counter()
     if budget < 0:
         raise ValueError("budget must be non-negative")
     if not valid(grid,start) or not valid(grid,goal):
         raise ValueError("start and goal must be free in-bounds cells")
-    digest = fingerprint(grid) if cache is not None else ""
+    if cache is not None and predict is not None:
+        cache.bind(predict, predictor_version)
+    digest = fingerprint(grid) if cache is not None and predict is not None else ""
     calls = hits = expansions = 0
     neural_time = 0.0
     def tie(n: Node) -> float:
