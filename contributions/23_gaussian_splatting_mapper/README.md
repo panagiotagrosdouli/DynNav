@@ -11,9 +11,11 @@
 <!-- dynnav-research-video:start -->
 ### Dedicated ROS 2 / Gazebo recording
 
-[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+![C23 original simulation excerpt](robot/research_video.gif)
 
-[Reviewed original recording](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16936017743) (3.125s, exit 0): stationary same-frame simulated Gaussian geometry diagnostic. Original archive CRC and all four media SHA-256 verified. GIF embedding pending.
+[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16936017743) · [Video provenance](robot/research_video.json)
+
+Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
 

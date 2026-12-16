@@ -11,9 +11,11 @@
 <!-- dynnav-research-video:start -->
 ### Dedicated ROS 2 / Gazebo recording
 
-[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). Original capture verified; see artifact below. Existing commissioning clips below are not replaced or relabeled.
+![C18 original simulation excerpt](robot/research_video.gif)
 
-[Reviewed original recording](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16937536364) (3 s; read-only safety shield diagnostic, not physical collision avoidance). SHA-256 and ZIP integrity verified. Short clip shows stationary simulator state; consult research.json for the executed diagnostic. GIF embedding pending.
+[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16937536364) · [Video provenance](robot/research_video.json)
+
+Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
 
