@@ -132,6 +132,76 @@
       "missing_relative_targets": [],
       "changed": false,
       "scanned_branch_head": "8e67e066e1177317ffdf84c5172ab6c8aefdfab2"
+    },
+    {
+      "path": "contributions/13_latent_world_model/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "d1b789be94ec29fb232de8ee5dc36eb5cdd09512"
+    },
+    {
+      "path": "contributions/13_latent_world_model/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "d1b789be94ec29fb232de8ee5dc36eb5cdd09512"
+    },
+    {
+      "path": "contributions/14_causal_risk_attribution/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "d1b789be94ec29fb232de8ee5dc36eb5cdd09512"
+    },
+    {
+      "path": "contributions/14_causal_risk_attribution/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "d1b789be94ec29fb232de8ee5dc36eb5cdd09512"
+    },
+    {
+      "path": "contributions/15_neuromorphic_sensing/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "d1b789be94ec29fb232de8ee5dc36eb5cdd09512"
+    },
+    {
+      "path": "contributions/15_neuromorphic_sensing/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "d1b789be94ec29fb232de8ee5dc36eb5cdd09512"
+    },
+    {
+      "path": "contributions/16_federated_nav_learning/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "d1b789be94ec29fb232de8ee5dc36eb5cdd09512"
+    },
+    {
+      "path": "contributions/16_federated_nav_learning/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "d1b789be94ec29fb232de8ee5dc36eb5cdd09512"
+    },
+    {
+      "path": "contributions/17_topological_semantic_maps/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "d1b789be94ec29fb232de8ee5dc36eb5cdd09512"
+    },
+    {
+      "path": "contributions/17_topological_semantic_maps/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "d1b789be94ec29fb232de8ee5dc36eb5cdd09512"
     }
   ]
 }
