@@ -1717,7 +1717,17 @@
     {
       "pr": 511,
       "status": "CHANGES_REQUIRED",
-      "reason": "5 success; known semantic defect, stacked #530 pending"
+      "reason": "5 success; known semantic defect, stacked #530 pending",
+      "latest_observation": {
+        "pr": 511,
+        "head": "85a77c8810cdd39c7f0c396983128dbe88f0e9b9",
+        "draft": false,
+        "success": 5,
+        "pending_or_queued": 0,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "A12-DEFECT-002"
+      }
     },
     {
       "pr": 512,
@@ -1728,112 +1738,399 @@
     {
       "pr": 513,
       "status": "CHANGES_REQUIRED",
-      "reason": "Draft, QA-007-003 reproduced, 7 queued"
+      "reason": "Draft, QA-007-003 reproduced, 7 queued",
+      "latest_observation": {
+        "pr": 513,
+        "head": "fcc1aee4f1e9044f397b840054ce78e967dbbb10",
+        "draft": true,
+        "success": 0,
+        "pending_or_queued": 7,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Draft; CI pending"
+      }
     },
     {
       "pr": 514,
       "status": "CI_PENDING",
-      "reason": "Reconciliation #512/#514 verified at ac38bf4e11c20e67db12bd3cd211d60b04ad2ee1; 15 workflows queued at sample. Agent 07/12 coordinate manifests and exact-head CI; 01/08 review A04-009."
+      "reason": "Reconciliation #512/#514 verified at ac38bf4e11c20e67db12bd3cd211d60b04ad2ee1; 15 workflows queued at sample. Agent 07/12 coordinate manifests and exact-head CI; 01/08 review A04-009.",
+      "latest_observation": {
+        "pr": 514,
+        "head": "ac38bf4e11c20e67db12bd3cd211d60b04ad2ee1",
+        "draft": true,
+        "success": 0,
+        "pending_or_queued": 15,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Draft; CI pending"
+      }
     },
     {
       "pr": 515,
       "status": "CHANGES_REQUIRED",
-      "reason": "Draft, #535, 25 queued"
+      "reason": "Draft, #535, 25 queued",
+      "latest_observation": {
+        "pr": 515,
+        "head": "7ad3cc2ae48e2c307062ca441c4ab4c38b638f1b",
+        "draft": true,
+        "success": 0,
+        "pending_or_queued": 25,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Draft; CI pending"
+      }
     },
     {
       "pr": 516,
       "status": "CI_PENDING",
-      "reason": "Draft, older head checks cancelled, branch advanced"
+      "reason": "Draft, older head checks cancelled, branch advanced",
+      "latest_observation": {
+        "pr": 516,
+        "head": "590b4f9532c8bca087e49b714cfd1f293f7a466d",
+        "draft": true,
+        "success": 0,
+        "pending_or_queued": 5,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Draft; CI pending"
+      }
     },
     {
       "pr": 517,
       "status": "CI_PENDING",
-      "reason": "Draft, 2 pending 1 queued"
+      "reason": "Draft, 2 pending 1 queued",
+      "latest_observation": {
+        "pr": 517,
+        "head": "833cd56e868e144e8fd8a8f887e53047aa68b349",
+        "draft": true,
+        "success": 0,
+        "pending_or_queued": 3,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Draft; CI pending"
+      }
     },
     {
       "pr": 518,
       "status": "CI_PENDING",
-      "reason": "Draft, 4 queued 1 pending"
+      "reason": "Draft, 4 queued 1 pending",
+      "latest_observation": {
+        "pr": 518,
+        "head": "0e8af8daf63fd055b47a3e044d7e1425c1c83ae5",
+        "draft": true,
+        "success": 0,
+        "pending_or_queued": 5,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Draft; CI pending"
+      }
     },
     {
       "pr": 519,
       "status": "CI_PENDING",
-      "reason": "3 queued; no complete review"
+      "reason": "3 queued; no complete review",
+      "latest_observation": {
+        "pr": 519,
+        "head": "b6b46fa8aa78bbeba70d19369b3a142685c5ca69",
+        "draft": false,
+        "success": 0,
+        "pending_or_queued": 3,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "CI pending; current main compatibility and semantic review required"
+      }
     },
     {
       "pr": 520,
       "status": "CI_PENDING",
-      "reason": "Older head cancellations, branch advanced, preliminary hardware"
+      "reason": "Older head cancellations, branch advanced, preliminary hardware",
+      "latest_observation": {
+        "pr": 520,
+        "head": "b53c8964e7bfe9f841048ca7054be44e5ccb47fe",
+        "draft": false,
+        "success": 0,
+        "pending_or_queued": 3,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "CI pending; current main compatibility and semantic review required"
+      }
     },
     {
       "pr": 521,
       "status": "CI_PENDING",
-      "reason": "Older head cancellations, branch advanced, no runtime claim"
+      "reason": "Older head cancellations, branch advanced, no runtime claim",
+      "latest_observation": {
+        "pr": 521,
+        "head": "80527036c8a164cf6e5346f11aaccaa8418184ac",
+        "draft": false,
+        "success": 0,
+        "pending_or_queued": 2,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "CI pending; current main compatibility and semantic review required"
+      }
     },
     {
       "pr": 523,
       "status": "CI_PENDING",
-      "reason": "Draft, earlier head cancelled, branch advanced"
+      "reason": "Draft, earlier head cancelled, branch advanced",
+      "latest_observation": {
+        "pr": 523,
+        "head": "07c1811761ccfaaf78a6a0d190ad96eefd1f6892",
+        "draft": true,
+        "success": 0,
+        "pending_or_queued": 2,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Draft; CI pending"
+      }
     },
     {
       "pr": 525,
       "status": "CI_PENDING",
-      "reason": "7 queued"
+      "reason": "7 queued",
+      "latest_observation": {
+        "pr": 525,
+        "head": "5b989bd6bacbae447080646d9e7d641a049b48e1",
+        "draft": false,
+        "success": 1,
+        "pending_or_queued": 6,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "CI pending; current main compatibility and semantic review required"
+      }
     },
     {
       "pr": 527,
       "status": "CI_PENDING",
-      "reason": "15 queued"
+      "reason": "15 queued",
+      "latest_observation": {
+        "pr": 527,
+        "head": "a1c087242b6fec9377a7073582ec91b2cd527cd3",
+        "draft": false,
+        "success": 0,
+        "pending_or_queued": 15,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "CI pending; current main compatibility and semantic review required"
+      }
     },
     {
       "pr": 530,
       "status": "CI_PENDING",
-      "reason": "Stacked draft, 4 queued; independent review"
+      "reason": "Stacked draft, 4 queued; independent review",
+      "latest_observation": {
+        "pr": 530,
+        "head": "80c8424177620e5058523db9d5121e3eab53a496",
+        "draft": true,
+        "success": 0,
+        "pending_or_queued": 4,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Draft; CI pending"
+      }
     },
     {
       "pr": 531,
       "status": "CI_PENDING",
-      "reason": "7 queued 1 pending"
+      "reason": "7 queued 1 pending",
+      "latest_observation": {
+        "pr": 531,
+        "head": "48bce0494ecae729976bb5fc5aa6183202c983d2",
+        "draft": false,
+        "success": 0,
+        "pending_or_queued": 8,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "CI pending; current main compatibility and semantic review required"
+      }
     },
     {
       "pr": 532,
       "status": "REVIEW_REQUIRED",
-      "reason": "Draft; current checks not read"
+      "reason": "Draft; current checks not read",
+      "latest_observation": {
+        "pr": 532,
+        "head": "62e551c651f729540d6ca56f38ee73979c1c0107",
+        "draft": true,
+        "success": 0,
+        "pending_or_queued": 7,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Draft; CI pending"
+      }
     },
     {
       "pr": 457,
       "status": "CHANGES_REQUIRED",
-      "reason": "Run 49595358545: job 152730618687 C04 second leg failed status 6/error 105, final error 0.18874305247175233 m; job 152730627336 C26 process failed or timed out (root cause unconfirmed); job 152730627492 C22 feedback timestamp skew gate failed. Agent 03 coordinates with 02/11; inspect individual logs and timing before retry."
+      "reason": "Run 49595358545: job 152730618687 C04 second leg failed status 6/error 105, final error 0.18874305247175233 m; job 152730627336 C26 process failed or timed out (root cause unconfirmed); job 152730627492 C22 feedback timestamp skew gate failed. Agent 03 coordinates with 02/11; inspect individual logs and timing before retry.",
+      "latest_observation": {
+        "pr": 457,
+        "head": "049e7aeffbb0421af85f93d29739db5d775bf8c9",
+        "draft": true,
+        "success": 5,
+        "pending_or_queued": 0,
+        "failure": 1,
+        "merge_eligible": false,
+        "reason": "Failed workflow"
+      }
     },
     {
       "pr": 455,
       "status": "CHANGES_REQUIRED",
-      "reason": "Job 152730540700 (run 49595300805): C22 fixed_target feedback timestamp skew gate failed after 8 training steps and 1 completed block. Agent 02 coordinates with 03/11; inspect clocks and actual feedback, retain unchanged acceptance gate."
+      "reason": "Job 152730540700 (run 49595300805): C22 fixed_target feedback timestamp skew gate failed after 8 training steps and 1 completed block. Agent 02 coordinates with 03/11; inspect clocks and actual feedback, retain unchanged acceptance gate.",
+      "latest_observation": {
+        "pr": 455,
+        "head": "2e332efb07230440abec8d1de6b132766bd7ca58",
+        "draft": true,
+        "success": 6,
+        "pending_or_queued": 0,
+        "failure": 1,
+        "merge_eligible": false,
+        "reason": "Failed workflow"
+      }
     },
     {
       "pr": 447,
       "status": "CHANGES_REQUIRED",
-      "reason": "Job 152321064834 run 49480059192: C05 Replay original Dingo LaserScan through actual ROS2 diagnostics failed with rclpy invalid context at wait-set initialization. Agent 06 preserves data/provenance; 03 owns ROS lifecycle diagnosis and regression."
+      "reason": "Job 152321064834 run 49480059192: C05 Replay original Dingo LaserScan through actual ROS2 diagnostics failed with rclpy invalid context at wait-set initialization. Agent 06 preserves data/provenance; 03 owns ROS lifecycle diagnosis and regression.",
+      "latest_observation": {
+        "pr": 447,
+        "head": "efe52166ec4b6cf3b6dbb234ca3a8df751aef6b0",
+        "draft": false,
+        "success": 18,
+        "pending_or_queued": 0,
+        "failure": 1,
+        "merge_eligible": false,
+        "reason": "Failed workflow"
+      }
     },
     {
       "pr": 446,
       "status": "CHANGES_REQUIRED",
-      "reason": "Jobs 152319904056 and 152319904307 run 49479698198: insufficient causally paired recorded scans; missing prior laser TF 479/480 selected and 1308/1308 selected respectively. 03/06 investigate timestamps, frame semantics and source records; do not broaden timing limits post hoc."
+      "reason": "Jobs 152319904056 and 152319904307 run 49479698198: insufficient causally paired recorded scans; missing prior laser TF 479/480 selected and 1308/1308 selected respectively. 03/06 investigate timestamps, frame semantics and source records; do not broaden timing limits post hoc.",
+      "latest_observation": {
+        "pr": 446,
+        "head": "966ceb77e626ed2f7d1f84cbf70aaf1eca821224",
+        "draft": false,
+        "success": 2,
+        "pending_or_queued": 0,
+        "failure": 1,
+        "merge_eligible": false,
+        "reason": "Failed workflow"
+      }
     },
     {
       "pr": 240,
       "status": "CONFLICTING",
-      "reason": "GitHub reports dirty mergeability and stale base; isolate still-needed changes against current main rather than merge legacy PR."
+      "reason": "GitHub reports dirty mergeability and stale base; isolate still-needed changes against current main rather than merge legacy PR.",
+      "latest_observation": {
+        "pr": 240,
+        "head": "f9db19b266a7b6efaa1ef4e379f24e577b0a148d",
+        "draft": false,
+        "success": 0,
+        "pending_or_queued": 0,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "No exact-head PR CI returned"
+      }
     },
     {
       "pr": 213,
       "status": "CONFLICTING",
-      "reason": "GitHub reports dirty mergeability and stale base; isolate still-needed changes against current main rather than merge legacy PR."
+      "reason": "GitHub reports dirty mergeability and stale base; isolate still-needed changes against current main rather than merge legacy PR.",
+      "latest_observation": {
+        "pr": 213,
+        "head": "947b5ac37356c2ebb74a845ecf587fdea43850e3",
+        "draft": false,
+        "success": 4,
+        "pending_or_queued": 0,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Prior confirmed merge conflict; recheck current base"
+      }
     },
     {
       "pr": 536,
       "status": "CI_PENDING",
-      "reason": "7 queued at sampled exact head; no independent Node replay or review yet."
+      "reason": "7 queued at sampled exact head; no independent Node replay or review yet.",
+      "latest_observation": {
+        "pr": 536,
+        "head": "92330d829a29a087cd9ec90dc5a6923189f572a1",
+        "draft": false,
+        "success": 0,
+        "pending_or_queued": 7,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "CI pending; current main compatibility and semantic review required"
+      }
+    },
+    {
+      "pr": 542,
+      "latest_observation": {
+        "pr": 542,
+        "head": "0b0c36c393ac24c4ab7282fb93d196b0969349a6",
+        "draft": false,
+        "success": 0,
+        "pending_or_queued": 5,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "CI pending; current main compatibility and semantic review required"
+      }
+    },
+    {
+      "pr": 541,
+      "latest_observation": {
+        "pr": 541,
+        "head": "2101d03fc0c6f9e702b4e4e85bd6b324be6b3ff8",
+        "draft": true,
+        "success": 0,
+        "pending_or_queued": 4,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Draft; CI pending"
+      }
+    },
+    {
+      "pr": 540,
+      "latest_observation": {
+        "pr": 540,
+        "head": "4572daf5cbed105363e55fe15956f2442e4af062",
+        "draft": false,
+        "success": 0,
+        "pending_or_queued": 9,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "A12-C04-INPUT-001 and CI pending"
+      },
+      "status": "CHANGES_REQUIRED",
+      "reason": "A12-C04-INPUT-001: safe vertex type validation must precede deduplication; see PR comment 7765440154"
+    },
+    {
+      "pr": 538,
+      "latest_observation": {
+        "pr": 538,
+        "head": "2672d0ac6dce2c9a69933fb78b4e80754d94a861",
+        "draft": false,
+        "success": 0,
+        "pending_or_queued": 5,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "CI pending; current main compatibility and semantic review required"
+      }
+    },
+    {
+      "pr": 537,
+      "latest_observation": {
+        "pr": 537,
+        "head": "7a8aef669386733c9121371e673286cfbc655756",
+        "draft": true,
+        "success": 0,
+        "pending_or_queued": 3,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Draft; CI pending"
+      }
     }
   ],
   "supplementary_review": {
@@ -1869,5 +2166,302 @@
     },
     "note": "Sampled at distinct times; no freshness guarantee, do not transfer CI across heads. Seven failed jobs' logs retrieved. No new tests, merges, deployments or retries in this supplementary cycle."
   },
-  "latest_verified_main": "581b850a7a9006ddc683310bf9f8fdbe53d5251f"
+  "latest_verified_main": "581b850a7a9006ddc683310bf9f8fdbe53d5251f",
+  "latest_merge_sweep": {
+    "main": "581b850a7a9006ddc683310bf9f8fdbe53d5251f",
+    "date": "2026-12-16",
+    "open_prs": 28,
+    "rows": [
+      {
+        "pr": 542,
+        "head": "0b0c36c393ac24c4ab7282fb93d196b0969349a6",
+        "draft": false,
+        "success": 0,
+        "pending_or_queued": 5,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "CI pending; current main compatibility and semantic review required"
+      },
+      {
+        "pr": 541,
+        "head": "2101d03fc0c6f9e702b4e4e85bd6b324be6b3ff8",
+        "draft": true,
+        "success": 0,
+        "pending_or_queued": 4,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Draft; CI pending"
+      },
+      {
+        "pr": 540,
+        "head": "4572daf5cbed105363e55fe15956f2442e4af062",
+        "draft": false,
+        "success": 0,
+        "pending_or_queued": 9,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "A12-C04-INPUT-001 and CI pending"
+      },
+      {
+        "pr": 538,
+        "head": "2672d0ac6dce2c9a69933fb78b4e80754d94a861",
+        "draft": false,
+        "success": 0,
+        "pending_or_queued": 5,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "CI pending; current main compatibility and semantic review required"
+      },
+      {
+        "pr": 537,
+        "head": "7a8aef669386733c9121371e673286cfbc655756",
+        "draft": true,
+        "success": 0,
+        "pending_or_queued": 3,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Draft; CI pending"
+      },
+      {
+        "pr": 536,
+        "head": "92330d829a29a087cd9ec90dc5a6923189f572a1",
+        "draft": false,
+        "success": 0,
+        "pending_or_queued": 7,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "CI pending; current main compatibility and semantic review required"
+      },
+      {
+        "pr": 532,
+        "head": "62e551c651f729540d6ca56f38ee73979c1c0107",
+        "draft": true,
+        "success": 0,
+        "pending_or_queued": 7,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Draft; CI pending"
+      },
+      {
+        "pr": 531,
+        "head": "48bce0494ecae729976bb5fc5aa6183202c983d2",
+        "draft": false,
+        "success": 0,
+        "pending_or_queued": 8,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "CI pending; current main compatibility and semantic review required"
+      },
+      {
+        "pr": 530,
+        "head": "80c8424177620e5058523db9d5121e3eab53a496",
+        "draft": true,
+        "success": 0,
+        "pending_or_queued": 4,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Draft; CI pending"
+      },
+      {
+        "pr": 527,
+        "head": "a1c087242b6fec9377a7073582ec91b2cd527cd3",
+        "draft": false,
+        "success": 0,
+        "pending_or_queued": 15,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "CI pending; current main compatibility and semantic review required"
+      },
+      {
+        "pr": 525,
+        "head": "5b989bd6bacbae447080646d9e7d641a049b48e1",
+        "draft": false,
+        "success": 1,
+        "pending_or_queued": 6,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "CI pending; current main compatibility and semantic review required"
+      },
+      {
+        "pr": 523,
+        "head": "07c1811761ccfaaf78a6a0d190ad96eefd1f6892",
+        "draft": true,
+        "success": 0,
+        "pending_or_queued": 2,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Draft; CI pending"
+      },
+      {
+        "pr": 521,
+        "head": "80527036c8a164cf6e5346f11aaccaa8418184ac",
+        "draft": false,
+        "success": 0,
+        "pending_or_queued": 2,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "CI pending; current main compatibility and semantic review required"
+      },
+      {
+        "pr": 520,
+        "head": "b53c8964e7bfe9f841048ca7054be44e5ccb47fe",
+        "draft": false,
+        "success": 0,
+        "pending_or_queued": 3,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "CI pending; current main compatibility and semantic review required"
+      },
+      {
+        "pr": 519,
+        "head": "b6b46fa8aa78bbeba70d19369b3a142685c5ca69",
+        "draft": false,
+        "success": 0,
+        "pending_or_queued": 3,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "CI pending; current main compatibility and semantic review required"
+      },
+      {
+        "pr": 518,
+        "head": "0e8af8daf63fd055b47a3e044d7e1425c1c83ae5",
+        "draft": true,
+        "success": 0,
+        "pending_or_queued": 5,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Draft; CI pending"
+      },
+      {
+        "pr": 517,
+        "head": "833cd56e868e144e8fd8a8f887e53047aa68b349",
+        "draft": true,
+        "success": 0,
+        "pending_or_queued": 3,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Draft; CI pending"
+      },
+      {
+        "pr": 516,
+        "head": "590b4f9532c8bca087e49b714cfd1f293f7a466d",
+        "draft": true,
+        "success": 0,
+        "pending_or_queued": 5,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Draft; CI pending"
+      },
+      {
+        "pr": 515,
+        "head": "7ad3cc2ae48e2c307062ca441c4ab4c38b638f1b",
+        "draft": true,
+        "success": 0,
+        "pending_or_queued": 25,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Draft; CI pending"
+      },
+      {
+        "pr": 514,
+        "head": "ac38bf4e11c20e67db12bd3cd211d60b04ad2ee1",
+        "draft": true,
+        "success": 0,
+        "pending_or_queued": 15,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Draft; CI pending"
+      },
+      {
+        "pr": 513,
+        "head": "fcc1aee4f1e9044f397b840054ce78e967dbbb10",
+        "draft": true,
+        "success": 0,
+        "pending_or_queued": 7,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Draft; CI pending"
+      },
+      {
+        "pr": 511,
+        "head": "85a77c8810cdd39c7f0c396983128dbe88f0e9b9",
+        "draft": false,
+        "success": 5,
+        "pending_or_queued": 0,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "A12-DEFECT-002"
+      },
+      {
+        "pr": 457,
+        "head": "049e7aeffbb0421af85f93d29739db5d775bf8c9",
+        "draft": true,
+        "success": 5,
+        "pending_or_queued": 0,
+        "failure": 1,
+        "merge_eligible": false,
+        "reason": "Failed workflow"
+      },
+      {
+        "pr": 455,
+        "head": "2e332efb07230440abec8d1de6b132766bd7ca58",
+        "draft": true,
+        "success": 6,
+        "pending_or_queued": 0,
+        "failure": 1,
+        "merge_eligible": false,
+        "reason": "Failed workflow"
+      },
+      {
+        "pr": 447,
+        "head": "efe52166ec4b6cf3b6dbb234ca3a8df751aef6b0",
+        "draft": false,
+        "success": 18,
+        "pending_or_queued": 0,
+        "failure": 1,
+        "merge_eligible": false,
+        "reason": "Failed workflow"
+      },
+      {
+        "pr": 446,
+        "head": "966ceb77e626ed2f7d1f84cbf70aaf1eca821224",
+        "draft": false,
+        "success": 2,
+        "pending_or_queued": 0,
+        "failure": 1,
+        "merge_eligible": false,
+        "reason": "Failed workflow"
+      },
+      {
+        "pr": 240,
+        "head": "f9db19b266a7b6efaa1ef4e379f24e577b0a148d",
+        "draft": false,
+        "success": 0,
+        "pending_or_queued": 0,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "No exact-head PR CI returned"
+      },
+      {
+        "pr": 213,
+        "head": "947b5ac37356c2ebb74a845ecf587fdea43850e3",
+        "draft": false,
+        "success": 4,
+        "pending_or_queued": 0,
+        "failure": 0,
+        "merge_eligible": false,
+        "reason": "Prior confirmed merge conflict; recheck current base"
+      }
+    ]
+  },
+  "latest_c04_review": {
+    "pr": 540,
+    "head": "4572daf5cbed105363e55fe15956f2442e4af062",
+    "source_blob": "cf5f8583ddd3c9166308dca3b0a7fb05a7e94680",
+    "finding": "safe vertex frozenset deduplication before validation hides invalid bool/float depending on order",
+    "baseline": "4/8 invalid mixed input cases rejected, 2/2 valid controls",
+    "patched_local": "8/8 rejected, 2/2 valid controls",
+    "patch_blob": "2d370016b49f6f06a1f693bce9bf8f6ba4e62e2f",
+    "handoff": "https://github.com/panagiotagrosdouli/DynNav/pull/540#issuecomment-7765440154"
+  }
 }
