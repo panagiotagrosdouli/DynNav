@@ -118,7 +118,8 @@ jobs:
     name: ROS 2 Jazzy / Nav2 plugin
     runs-on: ${{ fromJSON(vars.DYNNAV_SELF_HOSTED == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && '["self-hosted","linux","x64","dynnav"]' || '["ubuntu-24.04"]') }}
     timeout-minutes: 30
-    container: ros:jazzy-ros-base-noble
+    # Same image digest as successful ROS 2 job 153754232577; no mutable-tag fallback.
+    container: public.ecr.aws/docker/library/ros@sha256:72ddfbf080e5aa3f12270626523dbfd8f38a2becb494ef19d40850196bf33adb
     defaults:
       run:
         shell: bash
