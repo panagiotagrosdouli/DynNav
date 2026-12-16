@@ -76,3 +76,32 @@ A nonzero exit indicates reported structural issues; zero is not a runtime gate.
 6. Share revision-pinned state with Agents 03/04/05/06/08/09/12 for review; no direct inter-agent communication channel was used in this session. Keep all work in the isolated branch; no auto-merge.
 
 **Remaining external dependency:** actual simulator execution and evidence collection on ROS 2 Jazzy/Gazebo Harmonic capable runners. No scientific claim of calibration, physical efficacy, safety certification or full fleet success.
+
+## Continuation — global 12-agent coordination protocol (2026-12-16)
+
+Session starting branch head: `807479d4d6e39e387d8b31af6bccd92150fbc28f`; main was rechecked at `d30311f9627a68a01fcbfdcab26ecbe8fc26f185`. Agent 11 remains Simulation and Digital Twins. Agent 12 alone reviews and merges eligible PRs. No changes to shared registry or any other agent's files.
+
+### Executed tests and reproducible evidence
+
+- Reconstructed the exact audit implementation locally; `git hash-object` matched remote blob `eb84b8d55cbf6988f2e8cf5086b147afaf7ccb15`; Python compilation succeeded.
+- Added `tools/test_agent11_simulation_inventory.py`, commit `81e99002479e568d8311048123c964bd57aacdfb`. Remote and locally executed test blob SHA match: `7667a7dec1f960f223a675c3ea4c542bb9a096d9`.
+- Actual command: `python -m unittest discover -s tools -p 'test_agent11_simulation_inventory.py' -v`. **12 tests passed, 0 failures, 0 errors (3.141 seconds).** Nine model unit tests and three synthetic Git/CLI integration tests. Invalid mass, indefinite inertia, wrong name, missing geometry, invalid drive reference, malformed/missing models, registry duplicate and dirty-tree provenance are covered. Synthetic 26-model fixtures are not real fleet execution.
+- Additionally fetched four original SDF blobs at pinned main, reconstructed their exact bytes locally and verified each with `git hash-object`. Executed `audit_model` directly on each. All four returned empty structural issue lists. This was real original-source static testing, not Gazebo, not the full fleet CLI.
+  
+| Model | Verified original Git blob | SHA-256 of exact audited bytes | Structural issues |
+|---|---|---|---:|
+| C01 | d9f77f481217a32ff751e68bee77a635c3e40f83 | d37ff5d7f3b3ced3be5a429b4f69a97ea0099d7f2c3af3566e17f149a25d17c1 | 0 |
+| C03 | 4b15f543248409a458ccdfdcdc292c36362b7cd9 | 5228deba4c6e6a43ed5c0a85ffbe44e65b73631c861e4e9f30973a766e108bcc | 0 |
+| C04 | 4b14b8aa552562fb9e8cd7c0d70d890c0c99346c | f9d4ad8e1772a5d805bd97daea695f0250fe351325e948cda2a99d5499d5b91a | 0 |
+| C07 | 37ff963a87d5fc3ae7e6950ceaa1bd3a1f3e0873 | ef8a8019ddaeaf14128ee6ee456c011146c7903250d853e3ffcf8d43a61a8c57 | 0 |
+
+The other 22 SDFs have prior source inventory counts, not execution through this XML audit in the current session. No independent reproduction is claimed. The static audit does not replace SDFormat schema validation or mechanical engineering review.
+
+### Coordination and external blockers
+
+- PR [#521](https://github.com/panagiotagrosdouli/DynNav/pull/521) was open and mergeable at start of session, with no human review findings in the retrieved conversation. The Vercel bot reported automatic deployment quota failure `api-deployments-free-per-day`; this is outside Agent 11 scope. No deployment was manually initiated or retried.
+- The specified shared registry `configs/agents/task_registry.json`, `docs/agents/AGENT_12_STATE.md` and `docs/agents/MASTER_EXECUTION_STATE.md` returned HTTP 404 at pinned main; coordination uses the PR conversation, not an assumption of cross-chat communication.
+- GitHub Actions run [49755347497](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49755347497) job snapshot: {"completed/success":3,"queued":24,"in_progress":1}. Do not treat queued or running jobs as passing. No duplicate simulation job triggered.
+- Local runtime checked again: no ros2/gz/gazebo/rviz2/docker/podman/colcon on PATH; no /opt/ros; `git ls-remote https://github.com/panagiotagrosdouli/DynNav.git HEAD` failed with `Could not resolve host: github.com`. No new simulation, hardware actuation, paid infrastructure or recordings.
+- Acceptance criteria for this narrow PR: byte-matched test source, passing unit and synthetic CLI tests, accurate provenance, no claims beyond measured scope, no shared subsystem changes. Agent 12 must review actual PR diff and required checks before merge; simulator validation is expressly not part of this PR's acceptance claim.
+- Next: run the audit on the entire checked-out original fleet, independently review current simulation artifacts after jobs finish, and coordinate actual runtime and geometry changes with Agents 03/09, statistical design with Agent 06, test integration with Agent 07. Do not auto-merge.
