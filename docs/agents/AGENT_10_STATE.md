@@ -115,3 +115,22 @@ Executed python -m compileall -q benchmarks/agent10/hazard_candidate.py benchmar
 | Far joint H10 | 17.676425/7.356516/7.485791 | 18.765745/8.507799/8.486742 | 612720/613296/613432 |
 
 Lazy solves severe eager preprocessing regression in tested near queries (near128 387.4x vs eager, 1.78x vs original), but zero-hazard original faster, joint far eager slightly faster, and far independent lazy p95 worse than eager. Preserve all outliers; nine samples are descriptive. No unconditional production selection. Next evaluate direct zero-hazard fast path and larger support/distant-map memory crossover, native parity after coordination. Agent 12 handoff via PR comment. Full integration, independent researcher reproduction, GPU, physical, and ROS2 validation outstanding. Schedule quota blocker unchanged, no retry. Draft pending review.
+
+## Continuation — exact support reduction and streaming conditioning (2026-12-16)
+
+Resumed from 07c1811761ccfaaf78a6a0d190ad96eefd1f6892. Main now 581b850a7a9006ddc683310bf9f8fdbe53d5251f, 3 commits ahead of pinned baseline; comparison reports only C03 README and live-repeat evidence changes. Relevant grid and oracle blobs unchanged and local hashes verified. PR #523 open draft, no submitted reviews. Existing local reconstructed source subset reused; full integration remains unverified. No new scheduling attempt after previous quota failure.
+
+New isolated support_candidate.py: independent zero-unresolved-hazard fast path calls original reachability predicate; deterministic events p=0 or p=1 restrict product choices to one flag, preserving original sorted event order and multiplication order, validation, declared hazard limit and every positive-mass realization. For U uncertain events among H unresolved hazards, enumeration count becomes 2^U, not polynomial when U=H. Joint streaming uses existing unique immutable support keys after start-open conditioning. Surviving keys never include start, hence removal of start is identity and no aggregation is needed; sum and traversal remain in original order with 0.0+mass to match original accumulation. Avoids a second support mapping; validation unchanged and original joint input still requires support-sized memory. Assumes stable standard input mapping and GridMap. No production changes.
+
+Executed from /tmp/dyn10: python -m compileall -q benchmarks/agent10/support_candidate.py benchmarks/agent10/support_benchmark.py; python -m benchmarks.agent10.support_benchmark > /tmp/agent10-support.json. 1006/1006 existing differential/analytic checks pass for new candidates, including exception string comparisons; repeated scenario family, not unique new cases. All timed and memory outputs matched exactly. Linux 6.18.64 x86_64, Python 3.13.5/GCC 14.2.0, AMD EPYC 9V74 virtual CPU, affinity 0-4, CPU cgroup quota 4, RAM limit 4 GiB. Two warmups, seven measured repetitions, rotating three-method order, wall and CPU time per call. Zero-hazard case uses batches of 100 to mitigate measurement overhead; others single-call samples. Equality check is inside timed loop for every method. Separate tracemalloc runs exclude preallocated input distribution, not total RSS. Raw arrays transcribed from executed JSON in benchmarks/agent10/results/2026-12-16-support.json.
+
+| Case | Original/lazy/support p50 ms | Original/lazy/support peak traced bytes |
+| --- | --- | --- |
+| Zero | .00664634/.00760579/.00647848 | 2056/2784/2056 |
+| Independent H12 U2 | 6.076713/5.248853/.053671 | 2840/4072/4032 |
+| Independent H12 U12 | 28.04631/8.673584/8.707865 | 3888/4408/4368 |
+| Joint H8 | 2.017726/1.132039/1.182365 | 51128/50848/2792 |
+| Joint H10 | 10.999936/8.715117/8.158666 | 273888/273592/3344 |
+| Joint H12 | 43.720973/32.249775/28.737142 | 1327584/1327288/3344 |
+
+Median ratio original/support 113.2x in deterministic-heavy H12 U2, not generalizable; all-uncertain case support slightly slower than lazy, joint H8 support slower than lazy, zero case tiny difference/no robust claim with seven samples. Joint H12 traced incremental allocation reduction 99.75% vs lazy; input distribution excluded, no claim of constant total memory. Independent support peak exceeds original on H12 workloads. No timings on CI shared runner, no integration, independent researcher reproduction, GPU, physical, native or ROS2 validation. Next: differential tests for deliberately invalid distributions and stable floating-point order, large sparse/dense maps, profile other planning code after coordination. Agent 12 handoff via PR comment. Draft pending review.
