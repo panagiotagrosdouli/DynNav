@@ -44,7 +44,11 @@ def _whitened(estimate, truth, covariance):
         raise ValueError("expected matched nonempty (n,2) positions and (n,2,2) covariances")
     if not all(np.isfinite(a).all() for a in (estimate, truth, cov)):
         raise ValueError("positions and covariance must be finite")
-    if not np.allclose(cov, cov.swapaxes(1, 2), rtol=1e-10, atol=1e-12):
+    # Compare each matrix in dimensionless units. A fixed tolerance on raw
+    # entries would silently accept large relative asymmetry at small scales.
+    magnitude = np.max(np.abs(cov), axis=(1, 2), keepdims=True)
+    normalized = cov / np.where(magnitude > 0, magnitude, 1.0)
+    if not np.allclose(normalized, normalized.swapaxes(1, 2), rtol=1e-10, atol=1e-12):
         raise ValueError("covariance must be symmetric")
     transpose = cov.swapaxes(1, 2)
     # Preserve equal subnormal entries; halve unequal operands before addition.
