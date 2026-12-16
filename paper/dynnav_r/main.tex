@@ -111,7 +111,7 @@ For a fixed augmented state, each distinct active closure cell denotes one laten
 \Pr\!\left[\exists\text{ path in }G\setminus C\text{ from }x\text{ to }\Ssafe\right].
 \label{eq:return}
 \end{equation}
-For small active sets, Eq.~\eqref{eq:return} is computed exactly by enumerating closure realizations and testing connectivity. This is a snapshot connectivity probability, not the success probability of an executable feedback policy under further closures, imperfect sensing, or motion constraints.
+For small active sets, Eq.~\eqref{eq:return} is computed exactly by enumerating closure realizations and testing connectivity. This is a snapshot connectivity probability, not the success probability of an executable feedback policy under further closures, imperfect sensing, or motion constraints. Under the same static realized graph, a budget-limited policy with hidden closures cannot outperform the probability of unbudgeted connectivity: every successful return requires a connecting path. Equality need not hold.
 
 \subsection{Why geometric state alone is insufficient}
 A state-only marginal model maps position $x$ and a fixed marginal hazard field to a single return estimate $\widetilde R(x)$. It therefore cannot assign distinct values to two histories that end at the same $x$.
