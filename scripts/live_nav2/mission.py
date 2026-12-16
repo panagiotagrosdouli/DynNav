@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'ros2_ws/src/dynnav_bringup/scripts'))
 sys.path.insert(0, str(ROOT / 'scripts/research_missions'))
 from probe_live_slam import Probe
+from occupancy_export import validate_grid
 from atlas_checkpoint import plan as atlas_plan
 import rclpy
 from rclpy.action import ActionClient
@@ -46,6 +47,7 @@ def load(relative, name):
 
 class Grid:
     def __init__(self, msg, clearance=.25):
+        validate_grid(msg)
         info = msg.info
         self.raw = np.asarray(msg.data, dtype=np.int16).reshape(info.height, info.width)
         self.res = float(info.resolution)
@@ -154,8 +156,7 @@ def plans(rid, grid, start, target=None, base=None):
 
 class Live(Probe):
     def __init__(self, base_frame="base_link"):
-        super().__init__()
-        self.base_frame=base_frame
+        super().__init__(base_frame=base_frame)
         self.grid = None
         self.odom_xy = None
         qos = QoSProfile(depth=1,reliability=ReliabilityPolicy.RELIABLE,
@@ -165,14 +166,12 @@ class Live(Probe):
 
     def on_map(self,msg):
         super().on_map(msg)
-        if self.map_info is not None and msg.info.width*msg.info.height==len(msg.data):
-            self.grid=msg
+        self.grid=self.accepted_grid
 
     def on_odom(self,msg):
         super().on_odom(msg)
         p=msg.pose.pose.position
-        if math.isfinite(p.x) and math.isfinite(p.y):
-            self.odom_xy=(p.x,p.y)
+        self.odom_xy=(p.x,p.y) if self.odom_time is not None else None
 
     def xy(self):
         if not self.tf.can_transform('map',self.base_frame,Time()):
@@ -181,7 +180,8 @@ class Live(Probe):
         stamp=t.header.stamp.sec*10**9+t.header.stamp.nanosec
         if self.last_clock is None or not 0<=self.last_clock-stamp<=2*10**9:
             return None
-        return (t.transform.translation.x,t.transform.translation.y)
+        p=t.transform.translation
+        return (p.x,p.y) if math.isfinite(p.x) and math.isfinite(p.y) else None
 
 
 def main():
@@ -192,7 +192,7 @@ def main():
     parser.add_argument('--base-frame',default='base_link',choices=('base_link','base_footprint'))
     parser.add_argument('--platform',default='shared TurtleBot3 simulation')
     args=parser.parse_args()
-    if os.environ.get('ROS_DOMAIN_ID')!='76':
+    if os.environ.get('ROS_DOMAIN_ID')!='76' or os.environ.get('ROS_AUTOMATIC_DISCOVERY_RANGE')!='LOCALHOST':
         parser.error('isolated simulation domain required')
     if not math.isfinite(args.clearance) or args.clearance < .25:
         parser.error('clearance must be finite and at least 0.25 m')
@@ -201,6 +201,7 @@ def main():
     node=Live(args.base_frame)
     report={'id':args.id,'passed':False,'platform':args.platform+' / ROS 2 Jazzy / Gazebo Harmonic / live SLAM Toolbox / Nav2 FollowPath','clearance_m':args.clearance,'base_frame':args.base_frame,'physical_robot_trials':0,'legs':[]}
     handle=None
+    future=None
     result=None
 
     def wait(pred,timeout):
@@ -252,10 +253,15 @@ def main():
         save(node.grid,args.out)
         base=node.xy()
         for leg in range(2 if args.id=='C04' else 1):
+            if not wait(ready,10):
+                raise RuntimeError('live readiness lost before mission leg')
+            handle=future=result=None
             start=node.xy()
             odom_start=node.odom_xy
             grid=Grid(node.grid,args.clearance)
             points,details=plans(args.id,grid,start,target=base if leg else None,base=base)
+            if len(points)<2:
+                raise RuntimeError('native path has no motion segment')
             msg=NavPath()
             msg.header.frame_id='map'
             msg.header.stamp.sec,msg.header.stamp.nanosec=divmod(node.last_clock,10**9)
@@ -300,9 +306,21 @@ def main():
         report['failure']=str(exc)
         report['readiness']=node.snapshot()
     finally:
-        if handle is not None and handle.accepted and (result is None or not result.done()):
-            cancel=handle.cancel_goal_async()
-            wait(cancel.done,5)
+        try:
+            if handle is None and future is not None:
+                if wait(future.done,5):
+                    handle=future.result()
+                else:
+                    report['goal_response_unresolved']=True
+            if handle is not None and handle.accepted and (result is None or not result.done()):
+                cancel=handle.cancel_goal_async()
+                report['cancel_acknowledged']=bool(wait(cancel.done,5) and cancel.result().goals_canceling)
+                if result is None:
+                    result=handle.get_result_async()
+                if wait(result.done,5):
+                    report['cancel_terminal_status']=int(result.result().status)
+        except Exception as exc:
+            report['cancel_error']=str(exc)
         (args.out/'mission.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
         print(json.dumps(report,allow_nan=False),flush=True)
         node.destroy_node()
