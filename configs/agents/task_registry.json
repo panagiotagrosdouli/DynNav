@@ -1,0 +1,564 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-16",
+  "base_commit": "d30311f9627a68a01fcbfdcab26ecbe8fc26f185",
+  "integration_branch": "ultimate/agent-12-master-integration",
+  "scope": "Initial snapshot; heads changed during discovery; refresh before integration. No agent PR merged.",
+  "ownership": [
+    {
+      "scope": "dynnav/ scientific implementation; contributions/C00–C07 algorithm code",
+      "primary_owner": "Agent 01"
+    },
+    {
+      "scope": "contributions/C08–C27 AI implementation",
+      "primary_owner": "Agent 02"
+    },
+    {
+      "scope": "ROS 2, Nav2, native integration, scripts/live_nav2 and scripts/research_fleet runtime interfaces",
+      "primary_owner": "Agent 03"
+    },
+    {
+      "scope": "README and contribution documentation",
+      "primary_owner": "Agent 04"
+    },
+    {
+      "scope": "Web/API code",
+      "primary_owner": "Agent 05"
+    },
+    {
+      "scope": "Dataset and statistical evidence",
+      "primary_owner": "Agent 06"
+    },
+    {
+      "scope": "Independent QA/security tools",
+      "primary_owner": "Agent 07"
+    },
+    {
+      "scope": "paper/dynnav_r manuscript and bibliography",
+      "primary_owner": "Agent 08"
+    },
+    {
+      "scope": "Hardware CAD/electrical/firmware",
+      "primary_owner": "Agent 09"
+    },
+    {
+      "scope": "Profiling harnesses (implementation owners approve edits)",
+      "primary_owner": "Agent 10"
+    },
+    {
+      "scope": "Gazebo/RViz2 simulator assets (coordinate native interfaces with 03)",
+      "primary_owner": "Agent 11"
+    },
+    {
+      "scope": "Shared release gates, integration branch and coordination registries",
+      "primary_owner": "Agent 12"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "A12-01",
+      "research_contribution": "C00–C07 scientific core",
+      "primary_owner": "Agent 01",
+      "priority": "P1",
+      "dependencies": [
+        "A12-03",
+        "A12-08"
+      ],
+      "expected_deliverable": "Reviewed, revision-pinned C00–C07 scientific core evidence and implementation",
+      "acceptance_criteria": [
+        "Review finite-world assumptions, C03 covariance interface and cache identity; exact-head CI and manuscript build",
+        "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
+      ],
+      "branch": "ultimate/agent-01-scientific-core",
+      "source_commit": "6eb39301a150b1d55185243ea450d63476acbf11",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/515"
+      ],
+      "status": "CI_PENDING",
+      "actual_test_outcomes": "25 queued; agent-reported synthetic checks, not independently replicated",
+      "remaining_blockers": "Review and exact integrated validation incomplete",
+      "next_action": "Review finite-world assumptions, C03 covariance interface and cache identity; exact-head CI and manuscript build"
+    },
+    {
+      "id": "A12-02",
+      "research_contribution": "C08–C27 AI implementations",
+      "primary_owner": "Agent 02",
+      "priority": "P2",
+      "dependencies": [
+        "A12-06"
+      ],
+      "expected_deliverable": "Reviewed, revision-pinned C08–C27 AI implementations evidence and implementation",
+      "acceptance_criteria": [
+        "Inspect pinned diff and state; verify algorithm implementations and authentic dataset contracts",
+        "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
+      ],
+      "branch": "ultimate/agent-02-advanced-ai",
+      "source_commit": "eefd12a9a356d045690e9c6c157e738d7c2b3a02",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/tree/eefd12a9a356d045690e9c6c157e738d7c2b3a02"
+      ],
+      "status": "UNKNOWN",
+      "actual_test_outcomes": "State file not visible; commit exists",
+      "remaining_blockers": "State file not visible; full checkout unavailable",
+      "next_action": "Inspect pinned diff and state; verify algorithm implementations and authentic dataset contracts"
+    },
+    {
+      "id": "A12-03",
+      "research_contribution": "ROS 2, Nav2, C++",
+      "primary_owner": "Agent 03",
+      "priority": "P1",
+      "dependencies": [],
+      "expected_deliverable": "Reviewed, revision-pinned ROS 2, Nav2, C++ evidence and implementation",
+      "acceptance_criteria": [
+        "Fix strict integer leg identifiers; add regressions; inspect latest diff and run exact-revision native/ROS/simulation tests",
+        "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
+      ],
+      "branch": "ultimate/agent-03-robotics-integration",
+      "source_commit": "2f424cc4c984f3dcfa2cad5072c2cdafe059407b",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/513"
+      ],
+      "status": "CHANGES_REQUIRED",
+      "actual_test_outcomes": "7 queued at sampled head; earlier exact blobs: 6/6 unit tests passed; malformed Boolean indices accepted; local proposed patch 6/6 + 8/8 pass",
+      "remaining_blockers": "Review and exact integrated validation incomplete",
+      "next_action": "Fix strict integer leg identifiers; add regressions; inspect latest diff and run exact-revision native/ROS/simulation tests"
+    },
+    {
+      "id": "A12-04",
+      "research_contribution": "Bilingual documentation and evidence boundaries",
+      "primary_owner": "Agent 04",
+      "priority": "P3",
+      "dependencies": [
+        "A12-03",
+        "A12-08",
+        "A12-512"
+      ],
+      "expected_deliverable": "Reviewed, revision-pinned Bilingual documentation and evidence boundaries evidence and implementation",
+      "acceptance_criteria": [
+        "Reconcile C03 README with #512, coordinate C01/03/08 claims; regenerate manifests and pass docs checks",
+        "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
+      ],
+      "branch": "ultimate/agent-04-documentation-audit",
+      "source_commit": "a260f16f8e01744b63453214e0045342990a5508",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/514"
+      ],
+      "status": "CONFLICTING",
+      "actual_test_outcomes": "10 queued, 3 pending at sampled head; state reports limited coverage",
+      "remaining_blockers": "Review and exact integrated validation incomplete",
+      "next_action": "Reconcile C03 README with #512, coordinate C01/03/08 claims; regenerate manifests and pass docs checks"
+    },
+    {
+      "id": "A12-05",
+      "research_contribution": "Web, API, Research Studio",
+      "primary_owner": "Agent 05",
+      "priority": "P2",
+      "dependencies": [
+        "A12-04",
+        "A12-06"
+      ],
+      "expected_deliverable": "Reviewed, revision-pinned Web, API, Research Studio evidence and implementation",
+      "acceptance_criteria": [
+        "Inspect diff; run browser/API/build checks; no deploy without authorization",
+        "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
+      ],
+      "branch": "ultimate/agent-05-web-ecosystem",
+      "source_commit": "986cc14958cce4f435b8745911654da4b848f245",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/tree/986cc14958cce4f435b8745911654da4b848f245"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "actual_test_outcomes": "Agent reports 3/3 grid planner tests; full build/browser not verified",
+      "remaining_blockers": "Review and exact integrated validation incomplete",
+      "next_action": "Inspect diff; run browser/API/build checks; no deploy without authorization"
+    },
+    {
+      "id": "A12-06",
+      "research_contribution": "Datasets, benchmarks, statistics",
+      "primary_owner": "Agent 06",
+      "priority": "P1",
+      "dependencies": [],
+      "expected_deliverable": "Reviewed, revision-pinned Datasets, benchmarks, statistics evidence and implementation",
+      "acceptance_criteria": [
+        "Inspect pinned diff; validate acquisition, hashes, held-out split and statistical reproducibility",
+        "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
+      ],
+      "branch": "ultimate/agent-06-real-data-experiments",
+      "source_commit": "d12528cde65f31aef09eb38190de0e79405b2b57",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/tree/d12528cde65f31aef09eb38190de0e79405b2b57"
+      ],
+      "status": "UNKNOWN",
+      "actual_test_outcomes": "State file not visible; commit exists",
+      "remaining_blockers": "State file not visible; full checkout unavailable",
+      "next_action": "Inspect pinned diff; validate acquisition, hashes, held-out split and statistical reproducibility"
+    },
+    {
+      "id": "A12-07",
+      "research_contribution": "Independent QA and security",
+      "primary_owner": "Agent 07",
+      "priority": "P1",
+      "dependencies": [],
+      "expected_deliverable": "Reviewed, revision-pinned Independent QA and security evidence and implementation",
+      "acceptance_criteria": [
+        "Review encoding fix and verify full suite; assess integration safety/security",
+        "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
+      ],
+      "branch": "ultimate/agent-07-quality-security",
+      "source_commit": "06c081612a44e824794661f3de68ec2d07861279",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/tree/06c081612a44e824794661f3de68ec2d07861279"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "actual_test_outcomes": "Agent reports encoding fix: 3 failed/3 passed baseline; 6 passed patched",
+      "remaining_blockers": "Review and exact integrated validation incomplete",
+      "next_action": "Review encoding fix and verify full suite; assess integration safety/security"
+    },
+    {
+      "id": "A12-08",
+      "research_contribution": "Literature, novelty, manuscript",
+      "primary_owner": "Agent 08",
+      "priority": "P1",
+      "dependencies": [
+        "A12-01",
+        "A12-06"
+      ],
+      "expected_deliverable": "Reviewed, revision-pinned Literature, novelty, manuscript evidence and implementation",
+      "acceptance_criteria": [
+        "Resolve C00 terminology and possible manuscript overlap with Agent 01; validate citations and evidence",
+        "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
+      ],
+      "branch": "ultimate/agent-08-scientific-publications",
+      "source_commit": "fd8e8e33e72376af84a3c5cfbfb9f51c6a40dbdb",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/tree/fd8e8e33e72376af84a3c5cfbfb9f51c6a40dbdb"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "actual_test_outcomes": "State confirms editorial candidate only; paper build not independently verified",
+      "remaining_blockers": "Review and exact integrated validation incomplete",
+      "next_action": "Resolve C00 terminology and possible manuscript overlap with Agent 01; validate citations and evidence"
+    },
+    {
+      "id": "A12-09",
+      "research_contribution": "CAD, PCB, firmware",
+      "primary_owner": "Agent 09",
+      "priority": "P2",
+      "dependencies": [
+        "A12-03"
+      ],
+      "expected_deliverable": "Reviewed, revision-pinned CAD, PCB, firmware evidence and implementation",
+      "acceptance_criteria": [
+        "Inventory models and firmware; check dimensions, electrical constraints, safety; no actuation",
+        "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
+      ],
+      "branch": "ultimate/agent-09-hardware-engineering",
+      "source_commit": "d30311f9627a68a01fcbfdcab26ecbe8fc26f185",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/commit/d30311f9627a68a01fcbfdcab26ecbe8fc26f185"
+      ],
+      "status": "NOT_STARTED_ON_BRANCH",
+      "actual_test_outcomes": "No commits beyond pinned base at observation",
+      "remaining_blockers": "No distinct commit observed; worktrees not visible",
+      "next_action": "Inventory models and firmware; check dimensions, electrical constraints, safety; no actuation"
+    },
+    {
+      "id": "A12-10",
+      "research_contribution": "Profiling and optimization",
+      "primary_owner": "Agent 10",
+      "priority": "P3",
+      "dependencies": [
+        "A12-01",
+        "A12-07"
+      ],
+      "expected_deliverable": "Reviewed, revision-pinned Profiling and optimization evidence and implementation",
+      "acceptance_criteria": [
+        "Measure pinned baseline before optimization; demonstrate correctness parity",
+        "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
+      ],
+      "branch": "ultimate/agent-10-performance-optimization",
+      "source_commit": "d30311f9627a68a01fcbfdcab26ecbe8fc26f185",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/commit/d30311f9627a68a01fcbfdcab26ecbe8fc26f185"
+      ],
+      "status": "NOT_STARTED_ON_BRANCH",
+      "actual_test_outcomes": "No commits beyond pinned base at observation",
+      "remaining_blockers": "No distinct commit observed; worktrees not visible",
+      "next_action": "Measure pinned baseline before optimization; demonstrate correctness parity"
+    },
+    {
+      "id": "A12-11",
+      "research_contribution": "Gazebo, RViz2, digital twins",
+      "primary_owner": "Agent 11",
+      "priority": "P2",
+      "dependencies": [
+        "A12-03",
+        "A12-09"
+      ],
+      "expected_deliverable": "Reviewed, revision-pinned Gazebo, RViz2, digital twins evidence and implementation",
+      "acceptance_criteria": [
+        "Verify isolated simulator configuration and actual simulator smoke tests",
+        "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
+      ],
+      "branch": "ultimate/agent-11-simulation-digital-twins",
+      "source_commit": "d30311f9627a68a01fcbfdcab26ecbe8fc26f185",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/commit/d30311f9627a68a01fcbfdcab26ecbe8fc26f185"
+      ],
+      "status": "NOT_STARTED_ON_BRANCH",
+      "actual_test_outcomes": "No commits beyond pinned base at observation",
+      "remaining_blockers": "No distinct commit observed; worktrees not visible",
+      "next_action": "Verify isolated simulator configuration and actual simulator smoke tests"
+    },
+    {
+      "id": "A12-511",
+      "research_contribution": "Release receipts and C02 evidence",
+      "primary_owner": "Agent 12",
+      "priority": "P1",
+      "dependencies": [],
+      "expected_deliverable": "Reviewed candidate PR #511",
+      "acceptance_criteria": [
+        "Inspect receipt checker and exact-head jobs; verify artifact hash and required gates",
+        "Review exact-head required checks and actual diff before integration"
+      ],
+      "branch": "fix/release-candidate-validation",
+      "source_commit": "85a77c8810cdd39c7f0c396983128dbe88f0e9b9",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/511"
+      ],
+      "status": "CI_PENDING",
+      "actual_test_outcomes": "3 success, 1 queued, 1 running",
+      "remaining_blockers": "Review incomplete; combined revision not tested",
+      "next_action": "Inspect receipt checker and exact-head jobs; verify artifact hash and required gates"
+    },
+    {
+      "id": "A12-512",
+      "research_contribution": "C03 scoped live repeat evidence",
+      "primary_owner": "Agent 04",
+      "priority": "P1",
+      "dependencies": [],
+      "expected_deliverable": "Reviewed candidate PR #512",
+      "acceptance_criteria": [
+        "Review retained evidence and reconcile README with #514",
+        "Review exact-head required checks and actual diff before integration"
+      ],
+      "branch": "docs/c03-verified-live-repeat",
+      "source_commit": "a399d6c58c0987784fe93eeb37cc1c1fe55772db",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/512"
+      ],
+      "status": "CONFLICTING",
+      "actual_test_outcomes": "7 success, 2 queued",
+      "remaining_blockers": "Review incomplete; combined revision not tested",
+      "next_action": "Review retained evidence and reconcile README with #514"
+    },
+    {
+      "id": "A12-455",
+      "research_contribution": "C24 live RGB-D radiance",
+      "primary_owner": "Agent 02",
+      "priority": "P2",
+      "dependencies": [],
+      "expected_deliverable": "Reviewed candidate PR #455",
+      "acceptance_criteria": [
+        "Inspect C23 dependency #454 and run actual runtime validation",
+        "Review exact-head required checks and actual diff before integration"
+      ],
+      "branch": "robotics/c24-live-rgbd-radiance",
+      "source_commit": "2e332efb07230440abec8d1de6b132766bd7ca58",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/455"
+      ],
+      "status": "REQUIRES_HUMAN_REVIEW",
+      "actual_test_outcomes": "Not checked at exact head",
+      "remaining_blockers": "Review incomplete; combined revision not tested",
+      "next_action": "Inspect C23 dependency #454 and run actual runtime validation"
+    },
+    {
+      "id": "A12-457",
+      "research_contribution": "C26 DDS ring consensus",
+      "primary_owner": "Agent 03",
+      "priority": "P2",
+      "dependencies": [
+        "A12-455"
+      ],
+      "expected_deliverable": "Reviewed candidate PR #457",
+      "acceptance_criteria": [
+        "Review C25 #456 and C24 #455 stack; actual DDS runtime evidence",
+        "Review exact-head required checks and actual diff before integration"
+      ],
+      "branch": "robotics/c26-dds-ring-consensus",
+      "source_commit": "049e7aeffbb0421af85f93d29739db5d775bf8c9",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/457"
+      ],
+      "status": "REQUIRES_HUMAN_REVIEW",
+      "actual_test_outcomes": "Not checked at exact head",
+      "remaining_blockers": "Review incomplete; combined revision not tested",
+      "next_action": "Review C25 #456 and C24 #455 stack; actual DDS runtime evidence"
+    },
+    {
+      "id": "A12-447",
+      "research_contribution": "C02 real DDS and recorded replays",
+      "primary_owner": "Agent 06",
+      "priority": "P1",
+      "dependencies": [],
+      "expected_deliverable": "Reviewed candidate PR #447",
+      "acceptance_criteria": [
+        "Verify session-held-out truth isolation, dataset provenance and replay artifacts",
+        "Review exact-head required checks and actual diff before integration"
+      ],
+      "branch": "research/real-ros2-c02-and-recorded-replays",
+      "source_commit": "efe52166ec4b6cf3b6dbb234ca3a8df751aef6b0",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/447"
+      ],
+      "status": "REQUIRES_HUMAN_REVIEW",
+      "actual_test_outcomes": "Not checked at exact head",
+      "remaining_blockers": "Review incomplete; combined revision not tested",
+      "next_action": "Verify session-held-out truth isolation, dataset provenance and replay artifacts"
+    },
+    {
+      "id": "A12-446",
+      "research_contribution": "SLAM Toolbox recorded replay",
+      "primary_owner": "Agent 03",
+      "priority": "P1",
+      "dependencies": [],
+      "expected_deliverable": "Reviewed candidate PR #446",
+      "acceptance_criteria": [
+        "Review causal TF reconstruction; verify native runtime and held-out alignment",
+        "Review exact-head required checks and actual diff before integration"
+      ],
+      "branch": "research/real-ros2-slam-replay",
+      "source_commit": "966ceb77e626ed2f7d1f84cbf70aaf1eca821224",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/446"
+      ],
+      "status": "REQUIRES_HUMAN_REVIEW",
+      "actual_test_outcomes": "Not checked at exact head",
+      "remaining_blockers": "Review incomplete; combined revision not tested",
+      "next_action": "Review causal TF reconstruction; verify native runtime and held-out alignment"
+    },
+    {
+      "id": "A12-240",
+      "research_contribution": "Historical broad research audit",
+      "primary_owner": "Agent 12",
+      "priority": "P2",
+      "dependencies": [],
+      "expected_deliverable": "Reviewed candidate PR #240",
+      "acceptance_criteria": [
+        "Compare 164 changed files against current main; extract only still-needed changes",
+        "Review exact-head required checks and actual diff before integration"
+      ],
+      "branch": "integration/research-audit-2026-11-12",
+      "source_commit": "f9db19b266a7b6efaa1ef4e379f24e577b0a148d",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/240"
+      ],
+      "status": "REQUIRES_HUMAN_REVIEW",
+      "actual_test_outcomes": "Historical PR body reports prior checks; not exact-head verified",
+      "remaining_blockers": "Review incomplete; combined revision not tested",
+      "next_action": "Compare 164 changed files against current main; extract only still-needed changes"
+    },
+    {
+      "id": "A12-213",
+      "research_contribution": "Historical contributions audit",
+      "primary_owner": "Agent 12",
+      "priority": "P2",
+      "dependencies": [],
+      "expected_deliverable": "Reviewed candidate PR #213",
+      "acceptance_criteria": [
+        "Compare 128 changed files against current main; preserve negative results",
+        "Review exact-head required checks and actual diff before integration"
+      ],
+      "branch": "audit/contributions-complete-2026-11-09",
+      "source_commit": "947b5ac37356c2ebb74a845ecf587fdea43850e3",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/213"
+      ],
+      "status": "REQUIRES_HUMAN_REVIEW",
+      "actual_test_outcomes": "Historical PR body reports prior checks; not exact-head verified",
+      "remaining_blockers": "Review incomplete; combined revision not tested",
+      "next_action": "Compare 128 changed files against current main; preserve negative results"
+    },
+    {
+      "id": "A12-DEFECT-001",
+      "research_contribution": "Nav2 mission report strict schema",
+      "primary_owner": "Agent 03",
+      "priority": "P1",
+      "dependencies": [],
+      "expected_deliverable": "Reject Boolean and float leg identifiers",
+      "acceptance_criteria": [
+        "Existing 6 tests pass",
+        "All 8 invalid identifier cases rejected",
+        "Exact-head CI and review pass"
+      ],
+      "branch": "ultimate/agent-03-robotics-integration",
+      "source_commit": "32c90223fcfcf78a3fa50be21d6920e9e6b0ecc6",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/513/files",
+        "docs/agents/AGENT_12_STATE.md"
+      ],
+      "status": "CHANGES_REQUIRED",
+      "actual_test_outcomes": "Exact source blob 36e170066a9066abb1ad53dddb5d17ad8d1f3ecf and test blob f693082228cc9ac5316a3ec6650bd2a6fdc5817c matched local reconstruction. Original 6 passed; Boolean indices accepted. Proposed local patch 6 passed, 8/8 invalid indices rejected.",
+      "remaining_blockers": "Patch only local scratch mirror; latest owner branch not rechecked; no full checkout",
+      "next_action": "Agent 03: add type(leg.get('leg')) is int and type(attempt.get('leg')) is int checks before index comparison; add regression."
+    }
+  ],
+  "risks": [
+    {
+      "id": "R01",
+      "priority": "P0",
+      "risk": "Invalid evidence or unsafe scientific extrapolation",
+      "owner": "01/06/08",
+      "mitigation": "Require source hashes, evidence scope, uncertainty and independent review",
+      "status": "OPEN"
+    },
+    {
+      "id": "R02",
+      "priority": "P1",
+      "risk": "Concurrent branch changes and overlapping C03 README (#512/#514)",
+      "owner": "04",
+      "mitigation": "Re-pin candidate heads; semantic reconcile; one writer",
+      "status": "OPEN"
+    },
+    {
+      "id": "R03",
+      "priority": "P1",
+      "risk": "DNS prevents full checkout; CI queued",
+      "owner": "12",
+      "mitigation": "Network-enabled checkout and exact-head targeted CI; do not dispatch duplicate matrices",
+      "status": "OPEN"
+    },
+    {
+      "id": "R04",
+      "priority": "P1",
+      "risk": "Mission report accepts malformed indices",
+      "owner": "03",
+      "mitigation": "Strict types and regression; keep draft blocked",
+      "status": "OPEN"
+    },
+    {
+      "id": "R05",
+      "priority": "P1",
+      "risk": "Missing authentic datasets and physical hardware validation",
+      "owner": "06/09",
+      "mitigation": "Track issues #291 #294 #297 #423; no synthetic substitution",
+      "status": "OPEN"
+    },
+    {
+      "id": "R06",
+      "priority": "P1",
+      "risk": "Novelty and publication overclaim",
+      "owner": "08",
+      "mitigation": "Check direct prior art and manuscript claims against evidence",
+      "status": "OPEN"
+    },
+    {
+      "id": "R07",
+      "priority": "P2",
+      "risk": "Licensing, secrets and deployment readiness not audited",
+      "owner": "07/05",
+      "mitigation": "Review licenses, dependency vulnerabilities and deployment permissions before release",
+      "status": "OPEN"
+    }
+  ]
+}
