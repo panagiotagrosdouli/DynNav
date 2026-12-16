@@ -254,3 +254,8 @@ input[type="number"]:disabled { color: var(--muted-2); background: transparent; 
 
 .api-connection-notice { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: 8px 18px; color: var(--text); background: var(--panel-2); border-bottom: 1px solid var(--line); line-height: 1.5; }
 .api-connection-notice .button { min-height: 28px; padding: 4px 10px; }
+
+/* Local operator entry, not an administrative control. */
+.primary-nav .operator-monitor-link { display:flex; align-items:center; gap:6px; padding:0 12px; color:var(--cyan); text-decoration:none; white-space:nowrap; font-size:11px; }
+.primary-nav .operator-monitor-link:hover { text-decoration:underline; }
+.primary-nav .operator-monitor-link:focus-visible { outline:2px solid var(--cyan); outline-offset:-2px; }
