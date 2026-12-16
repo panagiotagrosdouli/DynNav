@@ -20,9 +20,10 @@ class ReturnPrefix:
 def _graph(vertex_count, edges, safe):
     if type(vertex_count) is not int or vertex_count <= 0:
         raise ValueError("vertex_count must be a positive integer")
-    safe = frozenset(safe)
+    safe = tuple(safe)
     if not safe or any(type(v) is not int or not 0 <= v < vertex_count for v in safe):
         raise ValueError("safe vertices must be a nonempty subset of the graph")
+    safe = frozenset(safe)
     costs = {}
     reverse = [[] for _ in range(vertex_count)]
     for u, v, cost in edges:
