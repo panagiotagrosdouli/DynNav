@@ -37,6 +37,20 @@ Run the candidate with `python3 contributions/26_swarm_consensus/robot/launch.py
 
 Four distinct stationary simulated model instances supply world-frame pose observations to four ROS 2 nodes. Twelve synchronous ring-neighbor message rounds test mean conservation and convergence. Evaluation-only ground truth never feeds navigation. No Byzantine tolerance, independent-process network or coordinated motion claim. Recorded MR.CLAM evidence remains separate. Runtime verification pending.
 
+A separate independent-process candidate preserves the original 20-round
+ring recurrence and 0.1 mm centroid tolerance from draft PR #457. It uses
+four valid ROS topic names, a read-only Gazebo pose bridge, and a local
+completion-file barrier solely to keep publishers alive until all agents
+finish. The supervisor does not supply estimates. Both modes are separate
+CI outcomes, and neither is a distributed BFT or physical-swarm test.
+
+```bash
+python3 contributions/26_swarm_consensus/robot/launch.py --headless --mission --independent-consensus --out /tmp/c26-independent
+```
+
+Individual PID, state recurrence, received sender states, pose stamps and
+failure diagnostics are retained. The candidate is not yet a verified result.
+
 See [recorded evidence and limitations](README.md). These are simulation
 models, not manufactured or certified physical robots. New configuration
 files and launchers require runtime validation.
