@@ -3,7 +3,7 @@
   "observed_date": "2026-12-16",
   "base_commit": "d30311f9627a68a01fcbfdcab26ecbe8fc26f185",
   "integration_branch": "ultimate/agent-12-master-integration",
-  "scope": "Initial snapshot; heads changed during discovery; refresh before integration. No agent PR merged.",
+  "scope": "Cycle 3 snapshot; all 11 specialist refs inspected, 23 open PRs at discovery; branches may move. No merge or deploy authorized beyond routine eligible PR merge protocol. No active remote process or acquired task lease inferred.",
   "ownership": [
     {
       "scope": "dynnav/ scientific implementation; contributions/C00–C07 algorithm code",
@@ -61,7 +61,7 @@
       "primary_owner": "Agent 01",
       "priority": "P1",
       "dependencies": [
-        "A12-03"
+        "A12-535"
       ],
       "expected_deliverable": "Reviewed, revision-pinned C00–C07 scientific core evidence and implementation",
       "acceptance_criteria": [
@@ -69,14 +69,40 @@
         "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
       ],
       "branch": "ultimate/agent-01-scientific-core",
-      "source_commit": "6eb39301a150b1d55185243ea450d63476acbf11",
+      "source_commit": "f91b4890f850be0f70c1019eec359edbf076ae9f",
       "evidence_location": [
-        "https://github.com/panagiotagrosdouli/DynNav/pull/515"
+        "https://github.com/panagiotagrosdouli/DynNav/pull/515",
+        "https://github.com/panagiotagrosdouli/DynNav/blob/f91b4890f850be0f70c1019eec359edbf076ae9f/docs/agents/AGENT_01_STATE.md"
       ],
-      "status": "CI_PENDING",
-      "actual_test_outcomes": "25 queued; agent-reported synthetic checks, not independently replicated",
-      "remaining_blockers": "Review and exact integrated validation incomplete",
-      "next_action": "Review finite-world assumptions, C03 covariance interface and cache identity; exact-head CI and manuscript build Coordinate scientific terminology with Agent 08 in review; manuscript depends on verified core rather than blocking its implementation."
+      "status": "CHANGES_REQUIRED",
+      "actual_test_outcomes": "25 queued at sampled PR head; Agent 07 reports corrected overflow checks 10/10; new scale-dependent covariance symmetry issue #535 remains open.",
+      "remaining_blockers": "Exact latest-head review/integration incomplete; no duplicate CI dispatch; see actual_test_outcomes.",
+      "next_action": "Resolve #535 in owner branch; retain analytic cases and get Agent 07 exact-blob retest before #515. Review C00/03 contracts separately.",
+      "relevant_files": [
+        "contributions/02_uncertainty_calibration/code/planar_gaussian_metrics.py",
+        "dynnav/recovery_policy_reference.py",
+        "paper/dynnav_r/main.tex"
+      ],
+      "objective": "Resolve #535 in owner branch; retain analytic cases and get Agent 07 exact-blob retest before #515. Review C00/03 contracts separately.",
+      "starting_commit": "f91b4890f850be0f70c1019eec359edbf076ae9f",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/515",
+        "https://github.com/panagiotagrosdouli/DynNav/blob/f91b4890f850be0f70c1019eec359edbf076ae9f/docs/agents/AGENT_01_STATE.md"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     },
     {
       "id": "A12-02",
@@ -92,35 +118,89 @@
         "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
       ],
       "branch": "ultimate/agent-02-advanced-ai",
-      "source_commit": "eefd12a9a356d045690e9c6c157e738d7c2b3a02",
+      "source_commit": "a1c087242b6fec9377a7073582ec91b2cd527cd3",
       "evidence_location": [
-        "https://github.com/panagiotagrosdouli/DynNav/tree/eefd12a9a356d045690e9c6c157e738d7c2b3a02"
+        "https://github.com/panagiotagrosdouli/DynNav/pull/527",
+        "https://github.com/panagiotagrosdouli/DynNav/blob/a1c087242b6fec9377a7073582ec91b2cd527cd3/docs/agents/02/EXECUTION_STATE.md"
       ],
-      "status": "UNKNOWN",
-      "actual_test_outcomes": "State file not visible; commit exists",
-      "remaining_blockers": "State file not visible; full checkout unavailable",
-      "next_action": "Inspect pinned diff and state; verify algorithm implementations and authentic dataset contracts"
+      "status": "CI_PENDING",
+      "actual_test_outcomes": "15 queued; branch state reports corrected diffusion schedule and 78 V8 assertions; Node clean-checkout replay unverified; 2 s threshold recall zero.",
+      "remaining_blockers": "Exact latest-head review/integration incomplete; no duplicate CI dispatch; see actual_test_outcomes.",
+      "next_action": "Review actual C08/09/10/18/19/26 implementation and adverse outcomes; reproduce pinned Node/Python contracts when possible; preserve negative results.",
+      "relevant_files": [
+        "contributions/10_human_language_ethics/experiments/train_navwareset_forecast.mjs",
+        "contributions/10_human_language_ethics/experiments/test_navwareset_forecast_agent02.mjs",
+        "docs/agents/02/EXECUTION_STATE.md"
+      ],
+      "objective": "Review actual C08/09/10/18/19/26 implementation and adverse outcomes; reproduce pinned Node/Python contracts when possible; preserve negative results.",
+      "starting_commit": "a1c087242b6fec9377a7073582ec91b2cd527cd3",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/527",
+        "https://github.com/panagiotagrosdouli/DynNav/blob/a1c087242b6fec9377a7073582ec91b2cd527cd3/docs/agents/02/EXECUTION_STATE.md"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     },
     {
       "id": "A12-03",
       "research_contribution": "ROS 2, Nav2, C++",
       "primary_owner": "Agent 03",
       "priority": "P1",
-      "dependencies": [],
+      "dependencies": [
+        "A12-533"
+      ],
       "expected_deliverable": "Reviewed, revision-pinned ROS 2, Nav2, C++ evidence and implementation",
       "acceptance_criteria": [
         "Fix strict integer leg identifiers; add regressions; inspect latest diff and run exact-revision native/ROS/simulation tests",
         "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
       ],
       "branch": "ultimate/agent-03-robotics-integration",
-      "source_commit": "2f424cc4c984f3dcfa2cad5072c2cdafe059407b",
+      "source_commit": "fcc1aee4f1e9044f397b840054ce78e967dbbb10",
       "evidence_location": [
-        "https://github.com/panagiotagrosdouli/DynNav/pull/513"
+        "https://github.com/panagiotagrosdouli/DynNav/pull/513",
+        "https://github.com/panagiotagrosdouli/DynNav/blob/fcc1aee4f1e9044f397b840054ce78e967dbbb10/docs/agents/AGENT_03_STATE.md"
       ],
       "status": "CHANGES_REQUIRED",
-      "actual_test_outcomes": "7 queued at sampled head; earlier exact blobs: 6/6 unit tests passed; malformed Boolean indices accepted; local proposed patch 6/6 + 8/8 pass",
-      "remaining_blockers": "Review and exact integrated validation incomplete",
-      "next_action": "Correct strict integer leg identifiers; see PR #513 comment 7764909396; retain tests and simulation boundary."
+      "actual_test_outcomes": "7 queued; Agent 12 independent 8/8 strict integer regression PASS; 12/14 synthetic contract checks, exit 1; #533 remains open.",
+      "remaining_blockers": "Exact latest-head review/integration incomplete; no duplicate CI dispatch; see actual_test_outcomes.",
+      "next_action": "Resolve QA-007-003 on owner branch, then triage historical C01/C07 failures with Agent 01/11. Do not change safety thresholds.",
+      "relevant_files": [
+        "scripts/live_nav2/verify_mission.py",
+        "scripts/live_nav2/mission.py",
+        "scripts/live_nav2/test_verify_mission.py"
+      ],
+      "objective": "Resolve QA-007-003 on owner branch, then triage historical C01/C07 failures with Agent 01/11. Do not change safety thresholds.",
+      "starting_commit": "fcc1aee4f1e9044f397b840054ce78e967dbbb10",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/513",
+        "https://github.com/panagiotagrosdouli/DynNav/blob/fcc1aee4f1e9044f397b840054ce78e967dbbb10/docs/agents/AGENT_03_STATE.md"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     },
     {
       "id": "A12-04",
@@ -138,14 +218,40 @@
         "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
       ],
       "branch": "ultimate/agent-04-documentation-audit",
-      "source_commit": "a260f16f8e01744b63453214e0045342990a5508",
+      "source_commit": "ac38bf4e11c20e67db12bd3cd211d60b04ad2ee1",
       "evidence_location": [
-        "https://github.com/panagiotagrosdouli/DynNav/pull/514"
+        "https://github.com/panagiotagrosdouli/DynNav/pull/514",
+        "https://github.com/panagiotagrosdouli/DynNav/blob/ac38bf4e11c20e67db12bd3cd211d60b04ad2ee1/docs/agents/AGENT_04_STATE.md"
       ],
       "status": "CONFLICTING",
-      "actual_test_outcomes": "10 queued, 3 pending at sampled head; state reports limited coverage",
-      "remaining_blockers": "Review and exact integrated validation incomplete",
-      "next_action": "Reconcile C03 README #512/#514; see PR #514 comment 7764910282; preserve historical failures."
+      "actual_test_outcomes": "15 queued; owner reports 3 historical synthetic C00 fixture passes; full documentation checks not verified.",
+      "remaining_blockers": "Exact latest-head review/integration incomplete; no duplicate CI dispatch; see actual_test_outcomes.",
+      "next_action": "Reconcile #512/#514 C03 README, and retain run-level failure vs job-level success. Review risk-independence wording with 01/08.",
+      "relevant_files": [
+        "contributions/03_belief_risk_planning/README.md",
+        "contributions/03_belief_risk_planning/README_GR.md",
+        "docs/MATHEMATICAL_FORMULATION.md"
+      ],
+      "objective": "Reconcile #512/#514 C03 README, and retain run-level failure vs job-level success. Review risk-independence wording with 01/08.",
+      "starting_commit": "ac38bf4e11c20e67db12bd3cd211d60b04ad2ee1",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/514",
+        "https://github.com/panagiotagrosdouli/DynNav/blob/ac38bf4e11c20e67db12bd3cd211d60b04ad2ee1/docs/agents/AGENT_04_STATE.md"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     },
     {
       "id": "A12-05",
@@ -162,14 +268,39 @@
         "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
       ],
       "branch": "ultimate/agent-05-web-ecosystem",
-      "source_commit": "ddc4f9981a3f75449413325d750600e63996ea4f",
+      "source_commit": "0e8af8daf63fd055b47a3e044d7e1425c1c83ae5",
       "evidence_location": [
-        "https://github.com/panagiotagrosdouli/DynNav/pull/518"
+        "https://github.com/panagiotagrosdouli/DynNav/pull/518",
+        "https://github.com/panagiotagrosdouli/DynNav/blob/0e8af8daf63fd055b47a3e044d7e1425c1c83ae5/docs/agents/AGENT_05_STATE.md"
       ],
-      "status": "REVIEW_REQUIRED",
-      "actual_test_outcomes": "Draft PR observed at pinned head; exact-head tests not independently checked in this session",
-      "remaining_blockers": "Draft status, semantic diff and exact-head checks not reviewed",
-      "next_action": "Inspect diff; run browser/API/build checks; no deploy without authorization"
+      "status": "CI_PENDING",
+      "actual_test_outcomes": "4 queued, 1 pending; owner reports local API/filter tests. Vercel free daily deployment quota reported by bot; no redeploy.",
+      "remaining_blockers": "Exact latest-head review/integration incomplete; no duplicate CI dispatch; see actual_test_outcomes.",
+      "next_action": "Review evidence catalogue and API contract; run only justified existing build/browser checks, preserve quota blocker.",
+      "relevant_files": [
+        "vercel_app/",
+        "docs/web/BROWSER_TEST_REPORT.md"
+      ],
+      "objective": "Review evidence catalogue and API contract; run only justified existing build/browser checks, preserve quota blocker.",
+      "starting_commit": "0e8af8daf63fd055b47a3e044d7e1425c1c83ae5",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/518",
+        "https://github.com/panagiotagrosdouli/DynNav/blob/0e8af8daf63fd055b47a3e044d7e1425c1c83ae5/docs/agents/AGENT_05_STATE.md"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     },
     {
       "id": "A12-06",
@@ -183,14 +314,40 @@
         "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
       ],
       "branch": "ultimate/agent-06-real-data-experiments",
-      "source_commit": "ed100c3b8e4848d49e0d1ae9c48b1cfe7f7f0c12",
+      "source_commit": "b6b46fa8aa78bbeba70d19369b3a142685c5ca69",
       "evidence_location": [
-        "https://github.com/panagiotagrosdouli/DynNav/pull/519"
+        "https://github.com/panagiotagrosdouli/DynNav/pull/519",
+        "https://github.com/panagiotagrosdouli/DynNav/blob/b6b46fa8aa78bbeba70d19369b3a142685c5ca69/docs/agents/AGENT_06_STATE.md"
       ],
-      "status": "REVIEW_REQUIRED",
-      "actual_test_outcomes": "Draft PR observed at pinned head; exact-head tests not independently checked in this session",
-      "remaining_blockers": "Draft status, semantic diff and exact-head checks not reviewed",
-      "next_action": "Inspect pinned diff; validate acquisition, hashes, held-out split and statistical reproducibility"
+      "status": "CI_PENDING",
+      "actual_test_outcomes": "3 queued; owner reports byte-identical C19 aggregate replay, 11/11 injected negative controls; raw source not independently verified.",
+      "remaining_blockers": "Exact latest-head review/integration incomplete; no duplicate CI dispatch; see actual_test_outcomes.",
+      "next_action": "Review C19 grouped reanalysis and Agent 08 retained archive pairing; inspect provenance and licensing; C27 positive-class gate open.",
+      "relevant_files": [
+        "scripts/agent06/r2r_cluster_reanalysis.mjs",
+        "scripts/agent06/validate_retained_report.mjs",
+        "evidence/agent06/retained_report_integrity_2026-12-16.json"
+      ],
+      "objective": "Review C19 grouped reanalysis and Agent 08 retained archive pairing; inspect provenance and licensing; C27 positive-class gate open.",
+      "starting_commit": "b6b46fa8aa78bbeba70d19369b3a142685c5ca69",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/519",
+        "https://github.com/panagiotagrosdouli/DynNav/blob/b6b46fa8aa78bbeba70d19369b3a142685c5ca69/docs/agents/AGENT_06_STATE.md"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     },
     {
       "id": "A12-07",
@@ -204,14 +361,39 @@
         "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
       ],
       "branch": "ultimate/agent-07-quality-security",
-      "source_commit": "7a8a37c25013f042b8f357e0e5f1dfbda7bb9e45",
+      "source_commit": "67f1952365e2b830c20b9af31be0e3a3189a9eb7",
       "evidence_location": [
-        "https://github.com/panagiotagrosdouli/DynNav/pull/516"
+        "https://github.com/panagiotagrosdouli/DynNav/pull/516",
+        "https://github.com/panagiotagrosdouli/DynNav/blob/67f1952365e2b830c20b9af31be0e3a3189a9eb7/docs/agents/AGENT_07_STATE.md"
       ],
       "status": "REVIEW_REQUIRED",
-      "actual_test_outcomes": "Draft PR observed at pinned head; exact-head tests not independently checked in this session",
-      "remaining_blockers": "Draft status, semantic diff and exact-head checks not reviewed",
-      "next_action": "Review encoding fix and verify full suite; assess integration safety/security"
+      "actual_test_outcomes": "Earlier sampled PR head 81de7a30b55e993f3804dcaf0bb6da7751d784a1: 1 queued, 3 cancelled; branch advanced. New state reports #526 retest 10/10 and #535 failure. Agent 12 independently reproduced #533.",
+      "remaining_blockers": "Exact latest-head review/integration incomplete; no duplicate CI dispatch; see actual_test_outcomes.",
+      "next_action": "Independently retest owner repairs on #533/#535; review updated PR head and exact CI. Do not edit owner implementation. Review only: no owner code edits.",
+      "relevant_files": [
+        "scripts/agent07/verify_nav2_report.py",
+        "scripts/agent07/verify_gaussian_covariance.py"
+      ],
+      "objective": "Independently retest owner repairs on #533/#535; review updated PR head and exact CI. Do not edit owner implementation. Review only: no owner code edits.",
+      "starting_commit": "67f1952365e2b830c20b9af31be0e3a3189a9eb7",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/516",
+        "https://github.com/panagiotagrosdouli/DynNav/blob/67f1952365e2b830c20b9af31be0e3a3189a9eb7/docs/agents/AGENT_07_STATE.md"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     },
     {
       "id": "A12-08",
@@ -228,14 +410,39 @@
         "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
       ],
       "branch": "ultimate/agent-08-scientific-publications",
-      "source_commit": "242114d36ac9b4bc739933368104a05fee52ea44",
+      "source_commit": "98957677772e1641b086d53950bdb44139a790d6",
       "evidence_location": [
-        "https://github.com/panagiotagrosdouli/DynNav/pull/517"
+        "https://github.com/panagiotagrosdouli/DynNav/pull/517",
+        "https://github.com/panagiotagrosdouli/DynNav/blob/98957677772e1641b086d53950bdb44139a790d6/docs/agents/AGENT_08_STATE.md"
       ],
-      "status": "REVIEW_REQUIRED",
-      "actual_test_outcomes": "Draft PR observed at pinned head; exact-head tests not independently checked in this session",
-      "remaining_blockers": "Draft status, semantic diff and exact-head checks not reviewed",
-      "next_action": "Resolve C00 terminology and possible manuscript overlap with Agent 01; validate citations and evidence"
+      "status": "CI_PENDING",
+      "actual_test_outcomes": "2 pending, 1 queued; owner reports verified 96,000 rows from retained archive and 220 unfavorable paired outcomes; not independently reproduced experiments.",
+      "remaining_blockers": "Exact latest-head review/integration incomplete; no duplicate CI dispatch; see actual_test_outcomes.",
+      "next_action": "Coordinate Agent 06 review of archive audit; keep negative outcomes and prior-art boundaries; compile manuscript on exact head.",
+      "relevant_files": [
+        "paper/dynnav_r/verify_retained_primary_archive.py",
+        "paper/dynnav_r/main.tex"
+      ],
+      "objective": "Coordinate Agent 06 review of archive audit; keep negative outcomes and prior-art boundaries; compile manuscript on exact head.",
+      "starting_commit": "98957677772e1641b086d53950bdb44139a790d6",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/517",
+        "https://github.com/panagiotagrosdouli/DynNav/blob/98957677772e1641b086d53950bdb44139a790d6/docs/agents/AGENT_08_STATE.md"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     },
     {
       "id": "A12-09",
@@ -251,14 +458,39 @@
         "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
       ],
       "branch": "ultimate/agent-09-hardware-engineering",
-      "source_commit": "82b6094cee7089dfe48054be8746b96cb2af0a8c",
+      "source_commit": "398ae6afd5d32c5f68ce837d3038d0ca46b464a8",
       "evidence_location": [
-        "https://github.com/panagiotagrosdouli/DynNav/pull/520"
+        "https://github.com/panagiotagrosdouli/DynNav/pull/520",
+        "https://github.com/panagiotagrosdouli/DynNav/blob/398ae6afd5d32c5f68ce837d3038d0ca46b464a8/docs/agents/AGENT_09_STATE.md"
       ],
       "status": "REVIEW_REQUIRED",
-      "actual_test_outcomes": "Draft PR observed at pinned head; exact-head tests not independently checked in this session",
-      "remaining_blockers": "Draft status, semantic diff and exact-head checks not reviewed",
-      "next_action": "Inventory models and firmware; check dimensions, electrical constraints, safety; no actuation"
+      "actual_test_outcomes": "Earlier sampled PR head ebe6cafd3967e3d4813adb31f9b351db8b37a7b0: 1 queued, 2 cancelled; branch advanced. Owner reports 32 guard checks in each of two builds; stall torque and insertion limits unresolved.",
+      "remaining_blockers": "Exact latest-head review/integration incomplete; no duplicate CI dispatch; see actual_test_outcomes.",
+      "next_action": "Keep hardware preliminary; resolve coupling rating, shaft/hub, faceplate and stackup; independent safety review before fabrication or actuation.",
+      "relevant_files": [
+        "robots/agent09/engineering/drivetrain_r1.md",
+        "robots/agent09/engineering/protocol_and_stackup.md"
+      ],
+      "objective": "Keep hardware preliminary; resolve coupling rating, shaft/hub, faceplate and stackup; independent safety review before fabrication or actuation.",
+      "starting_commit": "398ae6afd5d32c5f68ce837d3038d0ca46b464a8",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/520",
+        "https://github.com/panagiotagrosdouli/DynNav/blob/398ae6afd5d32c5f68ce837d3038d0ca46b464a8/docs/agents/AGENT_09_STATE.md"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     },
     {
       "id": "A12-10",
@@ -275,14 +507,40 @@
         "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
       ],
       "branch": "ultimate/agent-10-performance-optimization",
-      "source_commit": "725da1dc46ce6f3e9c05a0dd8c3c3d6da260290e",
+      "source_commit": "c332d1f2ea91d39251e226b44e9771868af55eb3",
       "evidence_location": [
-        "https://github.com/panagiotagrosdouli/DynNav/pull/523"
+        "https://github.com/panagiotagrosdouli/DynNav/pull/523",
+        "https://github.com/panagiotagrosdouli/DynNav/blob/c332d1f2ea91d39251e226b44e9771868af55eb3/docs/agents/AGENT_10_STATE.md"
       ],
       "status": "REVIEW_REQUIRED",
-      "actual_test_outcomes": "Draft PR observed at pinned head; exact-head tests not independently checked in this session",
-      "remaining_blockers": "Draft status, semantic diff and exact-head checks not reviewed",
-      "next_action": "Measure pinned baseline before optimization; demonstrate correctness parity"
+      "actual_test_outcomes": "Earlier sampled head a4ec65ca3e04d57614ca3ccb1d72fcbef03c7b80: 2 cancelled; branch advanced. Owner reports 6244 exact comparisons; random map tail regression retained.",
+      "remaining_blockers": "Exact latest-head review/integration incomplete; no duplicate CI dispatch; see actual_test_outcomes.",
+      "next_action": "Review compact experimental benchmark and parity with Agent 01/07; no production rewrite or universal speed claim.",
+      "relevant_files": [
+        "benchmarks/agent10/compact_candidate.py",
+        "benchmarks/agent10/compact_benchmark.py",
+        "benchmarks/agent10/results/2026-12-16-compact.json"
+      ],
+      "objective": "Review compact experimental benchmark and parity with Agent 01/07; no production rewrite or universal speed claim.",
+      "starting_commit": "c332d1f2ea91d39251e226b44e9771868af55eb3",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/523",
+        "https://github.com/panagiotagrosdouli/DynNav/blob/c332d1f2ea91d39251e226b44e9771868af55eb3/docs/agents/AGENT_10_STATE.md"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     },
     {
       "id": "A12-11",
@@ -299,14 +557,39 @@
         "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
       ],
       "branch": "ultimate/agent-11-simulation-digital-twins",
-      "source_commit": "807479d4d6e39e387d8b31af6bccd92150fbc28f",
+      "source_commit": "3887c3280b8f82f5ac9c9045c8482662b7d0c5e1",
       "evidence_location": [
-        "https://github.com/panagiotagrosdouli/DynNav/pull/521"
+        "https://github.com/panagiotagrosdouli/DynNav/pull/521",
+        "https://github.com/panagiotagrosdouli/DynNav/blob/3887c3280b8f82f5ac9c9045c8482662b7d0c5e1/docs/agents/AGENT_11_STATE.md"
       ],
       "status": "REVIEW_REQUIRED",
-      "actual_test_outcomes": "Draft PR observed at pinned head; exact-head tests not independently checked in this session",
-      "remaining_blockers": "Draft status, semantic diff and exact-head checks not reviewed",
-      "next_action": "Verify isolated simulator configuration and actual simulator smoke tests"
+      "actual_test_outcomes": "Earlier sampled head 69c731d33c1dbf0753318ae545e75ec98e3897f3: 2 cancelled; branch advanced. Owner reports 4 SDF static XML audits only.",
+      "remaining_blockers": "Exact latest-head review/integration incomplete; no duplicate CI dispatch; see actual_test_outcomes.",
+      "next_action": "Review actual run 49753457201 C01/C07 failure evidence and own fleet static validator; coordinate runtime repair with 03, geometry with 09.",
+      "relevant_files": [
+        "docs/agents/AGENT_11_STATE.md",
+        "configs/contributions/robot_fleet.json"
+      ],
+      "objective": "Review actual run 49753457201 C01/C07 failure evidence and own fleet static validator; coordinate runtime repair with 03, geometry with 09.",
+      "starting_commit": "3887c3280b8f82f5ac9c9045c8482662b7d0c5e1",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/521",
+        "https://github.com/panagiotagrosdouli/DynNav/blob/3887c3280b8f82f5ac9c9045c8482662b7d0c5e1/docs/agents/AGENT_11_STATE.md"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     },
     {
       "id": "A12-511",
@@ -327,9 +610,32 @@
         "https://github.com/panagiotagrosdouli/DynNav/pull/511"
       ],
       "status": "CHANGES_REQUIRED",
-      "actual_test_outcomes": "4/5 PR-event workflows successful, Streamlit queued; release audit job skipped by design. Independent baseline regression 1 failed, 1 passed; patched combined 10 passed.",
+      "actual_test_outcomes": "5/5 sampled PR-event workflows successful; manual audit job previously skipped by design; semantic gate defect remains until #530 reviewed and integrated.",
       "remaining_blockers": "A12-DEFECT-002; stacked repair #530 requires review and CI; review dispatch input provenance",
-      "next_action": "Review stacked PR #530, validate exact-head checks, then reassess #511. No deployment."
+      "next_action": "Review stacked PR #530, validate exact-head checks, then reassess #511. No deployment.",
+      "relevant_files": [
+        "scripts/check_release_candidate.py",
+        "tests/test_release_candidate.py"
+      ],
+      "objective": "Review stacked PR #530, validate exact-head checks, then reassess #511. No deployment.",
+      "starting_commit": "85a77c8810cdd39c7f0c396983128dbe88f0e9b9",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/511"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     },
     {
       "id": "A12-512",
@@ -348,9 +654,32 @@
         "https://github.com/panagiotagrosdouli/DynNav/pull/512"
       ],
       "status": "CONFLICTING",
-      "actual_test_outcomes": "7/9 exact-head PR-event workflows successful; CI and Streamlit queued. Original run 49753457201 in progress; artifact 16977093749 metadata digest matches receipt. Archive not independently downloaded in this session.",
+      "actual_test_outcomes": "8 success, 1 queued (CI) at sampled PR head; run 49753457201 C03 job success, C04 success, C01 and C07 failure; prior artifact metadata digest matched",
       "remaining_blockers": "Review incomplete; combined revision not tested",
-      "next_action": "Review retained evidence and reconcile README with #514"
+      "next_action": "Review retained evidence and reconcile README with #514",
+      "relevant_files": [
+        "contributions/03_belief_risk_planning/README.md",
+        "evidence/c03_verified_live_repeat_2026-12-16.json"
+      ],
+      "objective": "Review retained evidence and reconcile README with #514",
+      "starting_commit": "a399d6c58c0987784fe93eeb37cc1c1fe55772db",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/512"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     },
     {
       "id": "A12-455",
@@ -371,7 +700,29 @@
       "status": "REQUIRES_HUMAN_REVIEW",
       "actual_test_outcomes": "Not checked at exact head",
       "remaining_blockers": "Review incomplete; combined revision not tested",
-      "next_action": "Inspect C23 dependency #454 and run actual runtime validation"
+      "next_action": "Inspect C23 dependency #454 and run actual runtime validation",
+      "objective": "Inspect C23 dependency #454 and run actual runtime validation",
+      "relevant_files": [
+        "contributions/24_neural_radiance_fields/ (verify exact PR paths)"
+      ],
+      "starting_commit": "2e332efb07230440abec8d1de6b132766bd7ca58",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/455"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     },
     {
       "id": "A12-457",
@@ -394,7 +745,29 @@
       "status": "REQUIRES_HUMAN_REVIEW",
       "actual_test_outcomes": "Not checked at exact head",
       "remaining_blockers": "Review incomplete; combined revision not tested",
-      "next_action": "Review C25 #456 and C24 #455 stack; actual DDS runtime evidence"
+      "next_action": "Review C25 #456 and C24 #455 stack; actual DDS runtime evidence",
+      "objective": "Review C25 #456 and C24 #455 stack; actual DDS runtime evidence",
+      "relevant_files": [
+        "contributions/26_swarm_consensus/robot/independent_research.py"
+      ],
+      "starting_commit": "049e7aeffbb0421af85f93d29739db5d775bf8c9",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/457"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     },
     {
       "id": "A12-447",
@@ -415,7 +788,29 @@
       "status": "REQUIRES_HUMAN_REVIEW",
       "actual_test_outcomes": "Not checked at exact head",
       "remaining_blockers": "Review incomplete; combined revision not tested",
-      "next_action": "Verify session-held-out truth isolation, dataset provenance and replay artifacts"
+      "next_action": "Verify session-held-out truth isolation, dataset provenance and replay artifacts",
+      "objective": "Verify session-held-out truth isolation, dataset provenance and replay artifacts",
+      "relevant_files": [
+        "Review actual PR #447 changed filenames before any write"
+      ],
+      "starting_commit": "efe52166ec4b6cf3b6dbb234ca3a8df751aef6b0",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/447"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     },
     {
       "id": "A12-446",
@@ -436,7 +831,29 @@
       "status": "REQUIRES_HUMAN_REVIEW",
       "actual_test_outcomes": "Not checked at exact head",
       "remaining_blockers": "Review incomplete; combined revision not tested",
-      "next_action": "Review causal TF reconstruction; verify native runtime and held-out alignment"
+      "next_action": "Review causal TF reconstruction; verify native runtime and held-out alignment",
+      "objective": "Review causal TF reconstruction; verify native runtime and held-out alignment",
+      "relevant_files": [
+        "Review actual PR #446 changed filenames before any write"
+      ],
+      "starting_commit": "966ceb77e626ed2f7d1f84cbf70aaf1eca821224",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/446"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     },
     {
       "id": "A12-240",
@@ -457,7 +874,29 @@
       "status": "REQUIRES_HUMAN_REVIEW",
       "actual_test_outcomes": "Historical PR body reports prior checks; not exact-head verified",
       "remaining_blockers": "Review incomplete; combined revision not tested",
-      "next_action": "Compare 164 changed files against current main; extract only still-needed changes"
+      "next_action": "Compare 164 changed files against current main; extract only still-needed changes",
+      "objective": "Compare 164 changed files against current main; extract only still-needed changes",
+      "relevant_files": [
+        "Review actual PR #240 changed filenames before any write"
+      ],
+      "starting_commit": "f9db19b266a7b6efaa1ef4e379f24e577b0a148d",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/240"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     },
     {
       "id": "A12-213",
@@ -478,7 +917,29 @@
       "status": "REQUIRES_HUMAN_REVIEW",
       "actual_test_outcomes": "Historical PR body reports prior checks; not exact-head verified",
       "remaining_blockers": "Review incomplete; combined revision not tested",
-      "next_action": "Compare 128 changed files against current main; preserve negative results"
+      "next_action": "Compare 128 changed files against current main; preserve negative results",
+      "objective": "Compare 128 changed files against current main; preserve negative results",
+      "relevant_files": [
+        "Review actual PR #213 changed filenames before any write"
+      ],
+      "starting_commit": "947b5ac37356c2ebb74a845ecf587fdea43850e3",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/213"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     },
     {
       "id": "A12-DEFECT-001",
@@ -493,15 +954,38 @@
         "Exact-head CI and review pass"
       ],
       "branch": "ultimate/agent-03-robotics-integration",
-      "source_commit": "32c90223fcfcf78a3fa50be21d6920e9e6b0ecc6",
+      "source_commit": "fcc1aee4f1e9044f397b840054ce78e967dbbb10",
       "evidence_location": [
         "https://github.com/panagiotagrosdouli/DynNav/pull/513/files",
         "docs/agents/AGENT_12_STATE.md"
       ],
-      "status": "CHANGES_REQUIRED",
-      "actual_test_outcomes": "Exact source blob 36e170066a9066abb1ad53dddb5d17ad8d1f3ecf and test blob f693082228cc9ac5316a3ec6650bd2a6fdc5817c matched local reconstruction. Original 6 passed; Boolean indices accepted. Proposed local patch 6 passed, 8/8 invalid indices rejected.",
-      "remaining_blockers": "Patch only local scratch mirror; latest owner branch not rechecked; no full checkout",
-      "next_action": "Agent 03: add type(leg.get('leg')) is int and type(attempt.get('leg')) is int checks before index comparison; add regression."
+      "status": "FIX_VERIFIED_AT_PINNED_SOURCE",
+      "actual_test_outcomes": "Agent 12 executed 8/8 rejection cases against exact verifier blob 57bcdfe0133f56579c0b95becb7867662ce6face; Python 3.13.5",
+      "remaining_blockers": "Combined PR still blocked by QA-007-003 and CI; not merged",
+      "next_action": "Retain exact integer regression in owner implementation; no separate rewrite",
+      "relevant_files": [
+        "scripts/live_nav2/verify_mission.py"
+      ],
+      "objective": "Retain exact integer regression in owner implementation; no separate rewrite",
+      "starting_commit": "fcc1aee4f1e9044f397b840054ce78e967dbbb10",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/513/files",
+        "docs/agents/AGENT_12_STATE.md"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     },
     {
       "id": "A12-525",
@@ -521,9 +1005,32 @@
         "https://github.com/panagiotagrosdouli/DynNav/pull/525"
       ],
       "status": "CI_PENDING",
-      "actual_test_outcomes": "7 PR-event runs queued; author reports five local tests; diff read, no independent execution in this session",
+      "actual_test_outcomes": "7 queued at sampled PR head; no independent execution in this cycle",
       "remaining_blockers": "CI and full semantic review",
-      "next_action": "Verify exact head, existing soft API parity, and Agent 03 opt-in interface before integration."
+      "next_action": "Verify exact head, existing soft API parity, and Agent 03 opt-in interface before integration.",
+      "relevant_files": [
+        "contributions/07_next_best_view/code/nbv_scoring.py",
+        "contributions/07_next_best_view/tests/test_constrained_nbv.py"
+      ],
+      "objective": "Verify exact head, existing soft API parity, and Agent 03 opt-in interface before integration.",
+      "starting_commit": "5b989bd6bacbae447080646d9e7d641a049b48e1",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/525"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     },
     {
       "id": "A12-DEFECT-002",
@@ -544,9 +1051,301 @@
         "https://github.com/panagiotagrosdouli/DynNav/pull/511#issuecomment-7764908440"
       ],
       "status": "CI_PENDING",
-      "actual_test_outcomes": "Exact original source and existing test blobs matched; baseline 1 fail/1 pass new tests, patched 10/10 combined pass; patched source and new test blobs matched remote",
-      "remaining_blockers": "Stacked draft PR #530; no exact-head CI result yet; initial PR response mergeable=false, must recheck",
-      "next_action": "Review stacked diff, CI, and current base; integrate only after mandatory checks."
+      "actual_test_outcomes": "Exact original source and existing test blobs matched; baseline 1 fail/1 pass new tests, patched 10/10 combined pass; patched source and new test blobs matched remote; 4 exact-head PR runs queued in this cycle",
+      "remaining_blockers": "Stacked draft #530, 4 workflows queued; independent review and input provenance pending",
+      "next_action": "Review stacked diff, CI, and current base; integrate only after mandatory checks.",
+      "relevant_files": [
+        "scripts/check_release_candidate.py",
+        "tests/test_a12_no_deploy.py",
+        ".github/workflows/release-candidate-validation.yml"
+      ],
+      "objective": "Review stacked diff, CI, and current base; integrate only after mandatory checks.",
+      "starting_commit": "80c8424177620e5058523db9d5121e3eab53a496",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/530",
+        "https://github.com/panagiotagrosdouli/DynNav/pull/511#issuecomment-7764908440"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
+    },
+    {
+      "id": "A12-531",
+      "research_contribution": "C06 recharge ledger, feasible arrival and energy accounting",
+      "primary_owner": "Agent 01",
+      "priority": "P1",
+      "dependencies": [],
+      "expected_deliverable": "Focused review or correction with exact-revision evidence",
+      "acceptance_criteria": [
+        "Review conservative quantization, historical energy_used meaning and exact-head tests; no physical inference.",
+        "Preserve all negative results and unchanged scientific/safety gates; review exact CI before merge"
+      ],
+      "branch": "ultimate/agent-01-recharge-ledger",
+      "source_commit": "48bce0494ecae729976bb5fc5aa6183202c983d2",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/531"
+      ],
+      "status": "CI_PENDING",
+      "actual_test_outcomes": "7 queued, 1 pending; state reports 21 local tests, not independent",
+      "remaining_blockers": "Exact-head review or integration pending; no unsupported validation",
+      "next_action": "Review conservative quantization, historical energy_used meaning and exact-head tests; no physical inference.",
+      "relevant_files": [
+        "contributions/06_energy_aware_navigation/ (review actual PR filenames before edits)"
+      ],
+      "objective": "Review conservative quantization, historical energy_used meaning and exact-head tests; no physical inference.",
+      "starting_commit": "48bce0494ecae729976bb5fc5aa6183202c983d2",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/531"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
+    },
+    {
+      "id": "A12-532",
+      "research_contribution": "Simulation clock epoch commissioning",
+      "primary_owner": "Agent 03",
+      "priority": "P1",
+      "dependencies": [],
+      "expected_deliverable": "Focused review or correction with exact-revision evidence",
+      "acceptance_criteria": [
+        "Review clock reset contract and avoid overlapping changes with #513; no physical use.",
+        "Preserve all negative results and unchanged scientific/safety gates; review exact CI before merge"
+      ],
+      "branch": "ultimate/agent-03-clock-epoch",
+      "source_commit": "62e551c651f729540d6ca56f38ee73979c1c0107",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/532"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "actual_test_outcomes": "Draft PR observed, exact CI not retrieved",
+      "remaining_blockers": "Exact-head review or integration pending; no unsupported validation",
+      "next_action": "Review clock reset contract and avoid overlapping changes with #513; no physical use.",
+      "relevant_files": [
+        "Review actual PR #532 filenames before editing"
+      ],
+      "objective": "Review clock reset contract and avoid overlapping changes with #513; no physical use.",
+      "starting_commit": "62e551c651f729540d6ca56f38ee73979c1c0107",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/532"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
+    },
+    {
+      "id": "A12-533",
+      "research_contribution": "QA-007-003 Nav2 contradictory report evidence",
+      "primary_owner": "Agent 03",
+      "priority": "P1",
+      "dependencies": [],
+      "expected_deliverable": "Focused review or correction with exact-revision evidence",
+      "acceptance_criteria": [
+        "Reject inconsistent final_map_xy/goal_map_xy vs final_error_m and planning_failure; update fixtures; run original regressions and independent 14/14 contract.",
+        "Preserve all negative results and unchanged scientific/safety gates; review exact CI before merge"
+      ],
+      "branch": "ultimate/agent-03-robotics-integration",
+      "source_commit": "fcc1aee4f1e9044f397b840054ce78e967dbbb10",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/issues/533",
+        "https://github.com/panagiotagrosdouli/DynNav/issues/533#issuecomment-7765155924"
+      ],
+      "status": "CHANGES_REQUIRED",
+      "actual_test_outcomes": "Agent 12 actual 12/14 checks, exit 1, exact blobs; two contradictory inputs accepted",
+      "remaining_blockers": "Exact-head review or integration pending; no unsupported validation",
+      "next_action": "Reject inconsistent final_map_xy/goal_map_xy vs final_error_m and planning_failure; update fixtures; run original regressions and independent 14/14 contract.",
+      "relevant_files": [
+        "scripts/live_nav2/verify_mission.py",
+        "scripts/live_nav2/test_verify_mission.py",
+        "scripts/agent07/verify_nav2_report.py (read only)"
+      ],
+      "objective": "Reject inconsistent final_map_xy/goal_map_xy vs final_error_m and planning_failure; update fixtures; run original regressions and independent 14/14 contract.",
+      "starting_commit": "fcc1aee4f1e9044f397b840054ce78e967dbbb10",
+      "required_tests": [
+        "python scripts/agent07/verify_nav2_report.py /path/to/verify_mission.py => 14/14, exit 0",
+        "Original mission report regressions including strict integer 8/8; exact head CI"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/issues/533",
+        "https://github.com/panagiotagrosdouli/DynNav/issues/533#issuecomment-7765155924"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
+    },
+    {
+      "id": "A12-535",
+      "research_contribution": "QA-007-004 scale-dependent covariance symmetry",
+      "primary_owner": "Agent 01",
+      "priority": "P2",
+      "dependencies": [],
+      "expected_deliverable": "Focused review or correction with exact-revision evidence",
+      "acceptance_criteria": [
+        "Fix relative symmetry validation, preserve SPD and valid metrics; Agent 07 exact-blob retest.",
+        "Preserve all negative results and unchanged scientific/safety gates; review exact CI before merge"
+      ],
+      "branch": "ultimate/agent-01-scientific-core",
+      "source_commit": "f91b4890f850be0f70c1019eec359edbf076ae9f",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/issues/535"
+      ],
+      "status": "CHANGES_REQUIRED",
+      "actual_test_outcomes": "Agent 07 state reports 448 valid metric assertions pass, 2/4 symmetry rejections on current candidate; independent Agent 12 retest not executed",
+      "remaining_blockers": "Exact-head review or integration pending; no unsupported validation",
+      "next_action": "Fix relative symmetry validation, preserve SPD and valid metrics; Agent 07 exact-blob retest.",
+      "relevant_files": [
+        "contributions/02_uncertainty_calibration/code/planar_gaussian_metrics.py"
+      ],
+      "objective": "Fix relative symmetry validation, preserve SPD and valid metrics; Agent 07 exact-blob retest.",
+      "starting_commit": "f91b4890f850be0f70c1019eec359edbf076ae9f",
+      "required_tests": [
+        "python scripts/agent07/verify_gaussian_covariance.py /path/to/planar_gaussian_metrics.py => all 448 valid assertions and 4/4 symmetry rejections",
+        "Retain overflow regression 10/10 and exact-head CI"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/issues/535"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
+    },
+    {
+      "id": "A12-526",
+      "research_contribution": "QA-007-002 Gaussian overflow",
+      "primary_owner": "Agent 01",
+      "priority": "P2",
+      "dependencies": [],
+      "expected_deliverable": "Focused review or correction with exact-revision evidence",
+      "acceptance_criteria": [
+        "Retain corrected stable reductions and independent regression; #535 remains separate; integration pending.",
+        "Preserve all negative results and unchanged scientific/safety gates; review exact CI before merge"
+      ],
+      "branch": "ultimate/agent-01-scientific-core",
+      "source_commit": "f91b4890f850be0f70c1019eec359edbf076ae9f",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/issues/526",
+        "https://github.com/panagiotagrosdouli/DynNav/issues/526#issuecomment-7765047894"
+      ],
+      "status": "QA_RETEST_REPORTED",
+      "actual_test_outcomes": "Agent 07 state reports 10/10 independent synthetic retest on corrected source; no new execution in Agent 12 cycle",
+      "remaining_blockers": "Exact-head review or integration pending; no unsupported validation",
+      "next_action": "Retain corrected stable reductions and independent regression; #535 remains separate; integration pending.",
+      "relevant_files": [
+        "contributions/02_uncertainty_calibration/code/planar_gaussian_metrics.py"
+      ],
+      "objective": "Retain corrected stable reductions and independent regression; #535 remains separate; integration pending.",
+      "starting_commit": "f91b4890f850be0f70c1019eec359edbf076ae9f",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/issues/526",
+        "https://github.com/panagiotagrosdouli/DynNav/issues/526#issuecomment-7765047894"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
+    },
+    {
+      "id": "A12-LIVE-49753457201",
+      "research_contribution": "C01/C07 failed historical simulation missions",
+      "primary_owner": "Agent 03",
+      "priority": "P1",
+      "dependencies": [
+        "A12-533"
+      ],
+      "expected_deliverable": "Focused review or correction with exact-revision evidence",
+      "acceptance_criteria": [
+        "After #533, review controller progress/geometry and map start clearance with Agent 01/11; keep safety bounds and rerun targeted only when resources verified.",
+        "Preserve all negative results and unchanged scientific/safety gates; review exact CI before merge"
+      ],
+      "branch": "ultimate/agent-03-robotics-integration",
+      "source_commit": "601bee8e57c678f8fd1983332595cbde71bc9b93",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49753457201"
+      ],
+      "status": "CHANGES_REQUIRED",
+      "actual_test_outcomes": "Agent 12 read two original failure logs: C01 status 6/code 105 final error .11583465452526645 m odom .6178721168437176 m; C07 no conservative observed-free clearance at start, no leg. C03/C04 jobs succeeded. No new simulation.",
+      "remaining_blockers": "Exact-head review or integration pending; no unsupported validation",
+      "next_action": "After #533, review controller progress/geometry and map start clearance with Agent 01/11; keep safety bounds and rerun targeted only when resources verified.",
+      "relevant_files": [
+        "scripts/live_nav2/mission.py",
+        "scripts/live_nav2/ (review actual relevant files before edits)"
+      ],
+      "objective": "After #533, review controller progress/geometry and map start clearance with Agent 01/11; keep safety bounds and rerun targeted only when resources verified.",
+      "starting_commit": "601bee8e57c678f8fd1983332595cbde71bc9b93",
+      "required_tests": [
+        "Inspect exact-head required CI and existing regressions relevant to scope",
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49753457201"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     }
   ],
   "risks": [
@@ -577,10 +1376,10 @@
     {
       "id": "R04",
       "priority": "P1",
-      "risk": "Mission report accepts malformed indices",
+      "risk": "Strict integer identifiers fixed at pinned source; contradictory coordinate/planning reports still accepted",
       "owner": "03",
-      "mitigation": "Strict types and regression; keep draft blocked",
-      "status": "OPEN"
+      "mitigation": "Owner repair #533, exact independent contract retest, keep #513 blocked",
+      "status": "PARTIAL_FIX_VERIFIED_OTHER_GATE_OPEN"
     },
     {
       "id": "R05",
@@ -605,11 +1404,378 @@
       "owner": "07/05",
       "mitigation": "Review licenses, dependency vulnerabilities and deployment permissions before release",
       "status": "OPEN"
+    },
+    {
+      "id": "R08",
+      "priority": "P1",
+      "risk": "Scheduler rejected hourly master task: 7 active, plan limit 5; CI backlog; Vercel free deployment quota reported",
+      "owner": "12/05",
+      "mitigation": "No task cancellations, paid changes or duplicate CI; manual bounded coordination until task capacity becomes available",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "R09",
+      "priority": "P1",
+      "risk": "Historical live Nav2 run 49753457201 failed C01 and C07; no combined revision validation",
+      "owner": "03/01/11",
+      "mitigation": "Inspect original logs, preserve strict safety bounds, coordinate one owner repair and targeted checks",
+      "status": "OPEN"
     }
   ],
   "authorization": {
     "date": "2026-12-16",
     "source": "Project owner explicit authorization in current coordination session",
     "merge_authority": "Agent 12 may autonomously merge eligible PRs into main subject to all quality and protection requirements. Agents 01–11 must not merge their own PRs. No unauthorized deployments, purchases, physical actuation, or paid infrastructure."
-  }
+  },
+  "scheduler": {
+    "desired": "Approximately 30 min coordination and daily report",
+    "supported_max_frequency": "hourly",
+    "status": "BLOCKED_EXTERNAL",
+    "attempted": "Hourly Agent 12 condition watch",
+    "error": "too_many_active_automations",
+    "active_count": 7,
+    "plan_limit": 5,
+    "observed_enabled_dynnav_agents": [
+      "03",
+      "05",
+      "06"
+    ],
+    "master_created": false,
+    "daily_report_created": false,
+    "other_tasks_changed": false
+  },
+  "cycle": {
+    "date": "2026-12-16",
+    "starting_main": "d30311f9627a68a01fcbfdcab26ecbe8fc26f185",
+    "starting_coordination_head": "26f9f8b4e34cdd55aefec338b70aad092d22dfc7",
+    "main_merge_count": 0,
+    "observed_workflow_total": 14338,
+    "recent_50": {
+      "queued": 48,
+      "pending": 2
+    },
+    "state_files_found": 11,
+    "resource_limits": [
+      "git DNS failure exit 128",
+      "scheduler plan limit",
+      "Vercel quota reported by bot; billing/runner quota unknown"
+    ],
+    "source_review": "Selected Nav2 verifier and two raw failure logs; no full semantic PR review or combined checkout",
+    "automatic_dispatches": 0
+  },
+  "contribution_acceptance": [
+    {
+      "id": "C00",
+      "primary_owner": "Agent 01",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-01"
+    },
+    {
+      "id": "C01",
+      "primary_owner": "Agent 01",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-LIVE-49753457201"
+    },
+    {
+      "id": "C02",
+      "primary_owner": "Agent 01",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-535"
+    },
+    {
+      "id": "C03",
+      "primary_owner": "Agent 01",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-533"
+    },
+    {
+      "id": "C04",
+      "primary_owner": "Agent 01",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-533"
+    },
+    {
+      "id": "C05",
+      "primary_owner": "Agent 01",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-01"
+    },
+    {
+      "id": "C06",
+      "primary_owner": "Agent 01",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-531"
+    },
+    {
+      "id": "C07",
+      "primary_owner": "Agent 01",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-LIVE-49753457201"
+    },
+    {
+      "id": "C08",
+      "primary_owner": "Agent 02",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-02"
+    },
+    {
+      "id": "C09",
+      "primary_owner": "Agent 02",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-02"
+    },
+    {
+      "id": "C10",
+      "primary_owner": "Agent 02",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-02"
+    },
+    {
+      "id": "C11",
+      "primary_owner": "Agent 02",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-02"
+    },
+    {
+      "id": "C12",
+      "primary_owner": "Agent 02",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-02"
+    },
+    {
+      "id": "C13",
+      "primary_owner": "Agent 02",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-02"
+    },
+    {
+      "id": "C14",
+      "primary_owner": "Agent 02",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-02"
+    },
+    {
+      "id": "C15",
+      "primary_owner": "Agent 02",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-02"
+    },
+    {
+      "id": "C16",
+      "primary_owner": "Agent 02",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-02"
+    },
+    {
+      "id": "C17",
+      "primary_owner": "Agent 02",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-02"
+    },
+    {
+      "id": "C18",
+      "primary_owner": "Agent 02",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-02"
+    },
+    {
+      "id": "C19",
+      "primary_owner": "Agent 02",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-02"
+    },
+    {
+      "id": "C20",
+      "primary_owner": "Agent 02",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-02"
+    },
+    {
+      "id": "C21",
+      "primary_owner": "Agent 02",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-02"
+    },
+    {
+      "id": "C22",
+      "primary_owner": "Agent 02",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-02"
+    },
+    {
+      "id": "C23",
+      "primary_owner": "Agent 02",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-02"
+    },
+    {
+      "id": "C24",
+      "primary_owner": "Agent 02",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-02"
+    },
+    {
+      "id": "C25",
+      "primary_owner": "Agent 02",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-02"
+    },
+    {
+      "id": "C26",
+      "primary_owner": "Agent 02",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-02"
+    },
+    {
+      "id": "C27",
+      "primary_owner": "Agent 02",
+      "combined_revision_gate": "UNRESOLVED",
+      "scope": "No combined checkout validation in this cycle; preserve existing scoped historical evidence",
+      "related_task": "A12-02"
+    }
+  ],
+  "merge_queue": [
+    {
+      "pr": 511,
+      "status": "CHANGES_REQUIRED",
+      "reason": "5 success; known semantic defect, stacked #530 pending"
+    },
+    {
+      "pr": 512,
+      "status": "CI_PENDING",
+      "reason": "8 success, 1 queued; overlap #514"
+    },
+    {
+      "pr": 513,
+      "status": "CHANGES_REQUIRED",
+      "reason": "Draft, QA-007-003 reproduced, 7 queued"
+    },
+    {
+      "pr": 514,
+      "status": "CONFLICTING",
+      "reason": "Draft, C03 README overlap, 15 queued"
+    },
+    {
+      "pr": 515,
+      "status": "CHANGES_REQUIRED",
+      "reason": "Draft, #535, 25 queued"
+    },
+    {
+      "pr": 516,
+      "status": "CI_PENDING",
+      "reason": "Draft, older head checks cancelled, branch advanced"
+    },
+    {
+      "pr": 517,
+      "status": "CI_PENDING",
+      "reason": "Draft, 2 pending 1 queued"
+    },
+    {
+      "pr": 518,
+      "status": "CI_PENDING",
+      "reason": "Draft, 4 queued 1 pending"
+    },
+    {
+      "pr": 519,
+      "status": "CI_PENDING",
+      "reason": "3 queued; no complete review"
+    },
+    {
+      "pr": 520,
+      "status": "CI_PENDING",
+      "reason": "Older head cancellations, branch advanced, preliminary hardware"
+    },
+    {
+      "pr": 521,
+      "status": "CI_PENDING",
+      "reason": "Older head cancellations, branch advanced, no runtime claim"
+    },
+    {
+      "pr": 523,
+      "status": "CI_PENDING",
+      "reason": "Draft, earlier head cancelled, branch advanced"
+    },
+    {
+      "pr": 525,
+      "status": "CI_PENDING",
+      "reason": "7 queued"
+    },
+    {
+      "pr": 527,
+      "status": "CI_PENDING",
+      "reason": "15 queued"
+    },
+    {
+      "pr": 530,
+      "status": "CI_PENDING",
+      "reason": "Stacked draft, 4 queued; independent review"
+    },
+    {
+      "pr": 531,
+      "status": "CI_PENDING",
+      "reason": "7 queued 1 pending"
+    },
+    {
+      "pr": 532,
+      "status": "REVIEW_REQUIRED",
+      "reason": "Draft; current checks not read"
+    },
+    {
+      "pr": 457,
+      "status": "REVIEW_REQUIRED",
+      "reason": "Stacked draft; not reviewed this cycle"
+    },
+    {
+      "pr": 455,
+      "status": "REVIEW_REQUIRED",
+      "reason": "Draft; not reviewed this cycle"
+    },
+    {
+      "pr": 447,
+      "status": "REVIEW_REQUIRED",
+      "reason": "Historical candidate; not reviewed this cycle"
+    },
+    {
+      "pr": 446,
+      "status": "REVIEW_REQUIRED",
+      "reason": "Historical candidate; not reviewed this cycle"
+    },
+    {
+      "pr": 240,
+      "status": "REVIEW_REQUIRED",
+      "reason": "Historical candidate; not reviewed this cycle"
+    },
+    {
+      "pr": 213,
+      "status": "REVIEW_REQUIRED",
+      "reason": "Historical candidate; not reviewed this cycle"
+    }
+  ]
 }
