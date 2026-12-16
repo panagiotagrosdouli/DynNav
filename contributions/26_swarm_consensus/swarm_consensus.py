@@ -282,6 +282,19 @@ class SwarmCoordinator:
         result = self.consensus.reach_consensus(
             [p for p in proposals if p is not None]
         )
+        if result.agreed_path:
+            path = result.agreed_path
+            valid = path[0] == start and path[-1] == goal
+            valid = valid and all(
+                len(cell)==2 and all(isinstance(v,(int,np.integer)) for v in cell)
+                and 0<=cell[0]<grid.shape[0] and 0<=cell[1]<grid.shape[1]
+                and grid[cell[0],cell[1]]<=.5 for cell in path
+            )
+            valid = valid and all(abs(a[0]-b[0])+abs(a[1]-b[1])==1 for a,b in zip(path,path[1:]))
+            if not valid:
+                result.agreed_path=[]
+                result.agreed_cost=np.inf
+                result.method="invalid_selected_path"
         self.history.append({
             "path_len": len(result.agreed_path),
             "cost": round(result.agreed_cost, 3),
