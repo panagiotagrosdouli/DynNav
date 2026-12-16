@@ -32,6 +32,16 @@ try {
     await page.getByRole("link", { name: /Back to Home/ }).click();
     await page.getByRole("link", { name: "Recorded evidence C00–C27" }).click();
     await page.waitForURL("**/evidence");
+    const search = page.getByRole("searchbox", { name: "Search evidence" });
+    await page.getByRole("status").getByText("28 of 28 contribution records shown").waitFor();
+    await search.fill("C00");
+    await page.getByRole("status").getByText("1 of 28 contribution records shown").waitFor();
+    await page.getByRole("article").getByRole("heading", { name: /^C00 ·/ }).waitFor();
+    await search.fill("no-such-evidence-fixture");
+    await page.getByText("No evidence records match these filters.").waitFor();
+    await page.getByRole("button", { name: "Clear filters" }).click();
+    await page.getByRole("status").getByText("28 of 28 contribution records shown").waitFor();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), false, "Evidence catalogue overflow at " + width);
     assert.equal(errors.length, 0, errors.join("\n"));
     console.log(JSON.stringify({ url: base, width, height: 900, commit: process.env.GITHUB_SHA ?? null, browser: browser.version(), result: "PASS", errors }));
     await page.close();
