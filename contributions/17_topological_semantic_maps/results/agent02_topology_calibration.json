@@ -1,0 +1,224 @@
+{
+  "buildings": [
+    "connectivity/Vt2qJdWjCF2_connectivity.json",
+    "connectivity/YVUC4YcDtcY_connectivity.json",
+    "connectivity/cV4RVeZvu5T_connectivity.json",
+    "connectivity/gxdoqLR6rwA_connectivity.json",
+    "connectivity/p5wJjkQkbXX_connectivity.json",
+    "connectivity/r47D5H71a5s_connectivity.json",
+    "connectivity/ur6pFq6Qu1A_connectivity.json"
+  ],
+  "radii": [
+    {
+      "value": 0.5,
+      "macro_f1": 0.0066802583102206405
+    },
+    {
+      "value": 1,
+      "macro_f1": 0.09644888409991867
+    },
+    {
+      "value": 1.5,
+      "macro_f1": 0.3103250242777684
+    },
+    {
+      "value": 2,
+      "macro_f1": 0.5196661305901894
+    },
+    {
+      "value": 2.5,
+      "macro_f1": 0.6042988258541283
+    },
+    {
+      "value": 3,
+      "macro_f1": 0.6262246275102206
+    },
+    {
+      "value": 3.5,
+      "macro_f1": 0.6052019278117252
+    },
+    {
+      "value": 4,
+      "macro_f1": 0.5850885231103797
+    },
+    {
+      "value": 4.5,
+      "macro_f1": 0.5393327428274043
+    },
+    {
+      "value": 5,
+      "macro_f1": 0.4974205037555995
+    },
+    {
+      "value": 6,
+      "macro_f1": 0.3974361323374727
+    },
+    {
+      "value": 8,
+      "macro_f1": 0.2786161217450211
+    }
+  ],
+  "thresholds": {
+    "distance_logistic": [
+      {
+        "value": 0.05,
+        "macro_f1": 0.37918094707216904
+      },
+      {
+        "value": 0.1,
+        "macro_f1": 0.5457729876894846
+      },
+      {
+        "value": 0.15,
+        "macro_f1": 0.603938203844363
+      },
+      {
+        "value": 0.2,
+        "macro_f1": 0.6291816374478467
+      },
+      {
+        "value": 0.25,
+        "macro_f1": 0.6133692147018707
+      },
+      {
+        "value": 0.3,
+        "macro_f1": 0.5764611671265517
+      },
+      {
+        "value": 0.35,
+        "macro_f1": 0.5036794553361106
+      },
+      {
+        "value": 0.4,
+        "macro_f1": 0.410306634552797
+      },
+      {
+        "value": 0.45,
+        "macro_f1": 0.31593287262072395
+      },
+      {
+        "value": 0.5,
+        "macro_f1": 0.23224437023305458
+      },
+      {
+        "value": 0.55,
+        "macro_f1": 0.1483832821990028
+      },
+      {
+        "value": 0.6,
+        "macro_f1": 0.09288263173999003
+      },
+      {
+        "value": 0.65,
+        "macro_f1": 0.04110530825273244
+      },
+      {
+        "value": 0.7,
+        "macro_f1": 0.01585613371749937
+      },
+      {
+        "value": 0.75,
+        "macro_f1": 0.008053221288515407
+      },
+      {
+        "value": 0.8,
+        "macro_f1": 0.0010504201680672268
+      },
+      {
+        "value": 0.85,
+        "macro_f1": 0
+      },
+      {
+        "value": 0.9,
+        "macro_f1": 0
+      },
+      {
+        "value": 0.95,
+        "macro_f1": 0
+      }
+    ],
+    "geometry_logistic": [
+      {
+        "value": 0.05,
+        "macro_f1": 0.33330692587987504
+      },
+      {
+        "value": 0.1,
+        "macro_f1": 0.47231759087303465
+      },
+      {
+        "value": 0.15,
+        "macro_f1": 0.5621445973955742
+      },
+      {
+        "value": 0.2,
+        "macro_f1": 0.62407650715329
+      },
+      {
+        "value": 0.25,
+        "macro_f1": 0.6582528299476044
+      },
+      {
+        "value": 0.3,
+        "macro_f1": 0.684314775815901
+      },
+      {
+        "value": 0.35,
+        "macro_f1": 0.689113205243528
+      },
+      {
+        "value": 0.4,
+        "macro_f1": 0.6945127693460359
+      },
+      {
+        "value": 0.45,
+        "macro_f1": 0.693805500963537
+      },
+      {
+        "value": 0.5,
+        "macro_f1": 0.6626915113871635
+      },
+      {
+        "value": 0.55,
+        "macro_f1": 0.6176156705261382
+      },
+      {
+        "value": 0.6,
+        "macro_f1": 0.5501143991920935
+      },
+      {
+        "value": 0.65,
+        "macro_f1": 0.447341160160156
+      },
+      {
+        "value": 0.7,
+        "macro_f1": 0.317448072126098
+      },
+      {
+        "value": 0.75,
+        "macro_f1": 0.15302105582662032
+      },
+      {
+        "value": 0.8,
+        "macro_f1": 0.024327913826973857
+      },
+      {
+        "value": 0.85,
+        "macro_f1": 0.0010504201680672268
+      },
+      {
+        "value": 0.9,
+        "macro_f1": 0
+      },
+      {
+        "value": 0.95,
+        "macro_f1": 0
+      }
+    ]
+  },
+  "selected_radius_m": 3,
+  "selected_thresholds": {
+    "distance_logistic": 0.2,
+    "geometry_logistic": 0.4
+  }
+}
