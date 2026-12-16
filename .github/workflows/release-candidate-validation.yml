@@ -1,0 +1,51 @@
+name: Release candidate validation
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact SHA of checked-out candidate; required workflows must be dispatched at this same SHA
+        required: true
+        type: string
+  pull_request:
+    paths:
+      - 'scripts/check_release_candidate.py'
+      - 'tests/test_release_candidate.py'
+      - '.github/workflows/release-candidate-validation.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'pytest>=9.0.3,<10'
+      - run: python -m pytest -q tests/test_release_candidate.py
+  audit:
+    if: github.event_name == 'workflow_dispatch'
+    needs: contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Evaluate exact candidate workflow receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+        run: python scripts/check_release_candidate.py --sha "$CANDIDATE_SHA" --output results/release_candidate/receipt.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-candidate-receipt
+          path: results/release_candidate/receipt.json
+          if-no-files-found: warn
