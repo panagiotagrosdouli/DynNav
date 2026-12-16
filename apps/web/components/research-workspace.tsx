@@ -76,7 +76,8 @@ function evidenceLabel(status?: ExperimentStatus["evidence_status"]) {
   return "Configured · unexecuted";
 }
 
-function formatNumber(value: number, digits = 3) {
+function formatNumber(value: number | null | undefined, digits = 3) {
+  if (value == null || !Number.isFinite(value)) return "—";
   return new Intl.NumberFormat("en-US", { maximumFractionDigits: digits }).format(value);
 }
 
@@ -447,7 +448,7 @@ function ResultsBlock({ summary, status }: { summary: Record<string, MetricSumma
     <div className="result-callouts"><div><span>Executed runs</span><strong>{status.completed_runs}</strong></div><div><span>Failed runs</span><strong>{status.failed_runs}</strong></div><div><span>Min. runs per planner</span><strong>{Math.min(...ordered.map((id) => summary[id].trials))}</strong></div><div><span>Artifacts</span><strong>{status.artifacts.length}</strong></div></div>
     <div className="table-scroll"><table><thead><tr><th>Planner</th><th>n</th><th>Success</th><th>Irrev. failure</th><th>Path length</th><th>Cumulative risk</th><th>Planning time</th></tr></thead><tbody>{ordered.map((id) => {
       const row = summary[id];
-      return <tr key={id}><td><span className={`planner-swatch swatch-${id}`} />{plannerNames[id]}</td><td>{row.trials}</td><td>{formatNumber(row.success_rate * 100, 1)}%</td><td>{formatNumber(row.irreversible_failure_rate * 100, 1)}%</td><td>{formatNumber(row.path_length.summary.mean)}</td><td>{formatNumber(row.cumulative_risk.summary.mean)}</td><td>{formatNumber(row.planning_time_ms.summary.mean)} ms</td></tr>;
+      return <tr key={id}><td><span className={`planner-swatch swatch-${id}`} />{plannerNames[id]}</td><td>{row.trials}</td><td>{formatNumber(row.success_rate * 100, 1)}%</td><td>{formatNumber(row.irreversible_failure_rate * 100, 1)}%</td><td>{formatNumber(row.path_length.summary?.mean)}</td><td>{formatNumber(row.cumulative_risk.summary?.mean)}</td><td>{formatNumber(row.planning_time_ms.summary?.mean)} ms</td></tr>;
     })}</tbody></table></div>
     <div className="interpretation-note"><ShieldAlert size={16} /><p><strong>Observation, not causal conclusion.</strong> Review confidence intervals, paired effects, failures, and scenario assumptions in the report before interpreting planner differences.</p></div>
   </article>;
