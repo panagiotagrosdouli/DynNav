@@ -28,7 +28,7 @@ def temporal_partition(sequence,n_clients=6):
     values=np.asarray(sequence,dtype=float)
     if values.ndim!=2 or values.shape[1]!=6 or not np.isfinite(values).all():
         raise ValueError("Expected 6 finite original motion/command features")
-    if n_clients<2 or len(values)<10*n_clients:
+    if type(n_clients) is not int or n_clients<2 or len(values)<10*n_clients:
         raise ValueError("Not enough data for pseudo-client evaluation")
     n=len(values);nt=int(.65*n);nv=int(.80*n)
     training=np.arange(nt)
@@ -83,7 +83,15 @@ def offline_fedavg(X,Y,clients,rounds=60,local_epochs=3,lr=.025,aggregation="wei
     return server.global_model.get_params()
 
 def metric(pred,true):
+    pred=np.asarray(pred,dtype=float)
+    true=np.asarray(true,dtype=float)
+    if pred.ndim!=2 or pred.shape!=true.shape or pred.shape[1]!=3 or len(pred)==0:
+        raise ValueError("Expected matched nonempty Nx3 motion arrays")
+    if not np.isfinite(pred).all() or not np.isfinite(true).all():
+        raise ValueError("Nonfinite motion metrics input")
     difference=pred-true
+    if not np.isfinite(difference**2).all():
+        raise ValueError("Motion error overflow")
     return {
         "translation_rmse_m":float(np.sqrt(np.mean(np.sum(difference[:,:2]**2,axis=1)))),
         "heading_rmse_rad":float(np.sqrt(np.mean(difference[:,2]**2))),
@@ -139,12 +147,12 @@ def run(path,outdir,rounds=60,seed=2026,n_clients=6):
             "chronological_test_metrics":output,
             "caution":"One physically recorded Dingo trajectory, partitioned into artificial temporal shards. This is an offline algorithmic FedAvg exercise, NOT a multi-robot federation or differential privacy guarantee."}
     outdir.mkdir(parents=True,exist_ok=True)
-    (outdir/"report.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
+    (outdir/"report.json").write_text(json.dumps(report,indent=2,sort_keys=True,allow_nan=False)+"\n")
     np.savez(outdir/"model_params.npz",federated_W=fed["W"],federated_b=fed["b"],
              centralized_W=centralized["W"],centralized_b=centralized["b"],
              train_x_mean=norm[0],train_x_std=norm[1],
              train_y_mean=norm[2],train_y_std=norm[3])
-    print(json.dumps(report,indent=2,sort_keys=True))
+    print(json.dumps(report,indent=2,sort_keys=True,allow_nan=False))
     return report
 
 def main():

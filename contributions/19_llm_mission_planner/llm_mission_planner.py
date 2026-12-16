@@ -118,7 +118,7 @@ class LLMMissionPlanner:
         raw = self._query_llm(instruction)
         if raw:
             mission = self._parse_llm_response(instruction, raw)
-            if mission and mission.confidence >= self.cfg.confidence_threshold:
+            if mission and mission.waypoints and all(w.label in self.cfg.known_zones for w in mission.waypoints) and mission.confidence >= self.cfg.confidence_threshold:
                 logger.info("LLM mission parsed: %d waypoints (conf=%.2f)",
                             len(mission.waypoints), mission.confidence)
                 return mission
@@ -129,19 +129,24 @@ class LLMMissionPlanner:
     def resolve_to_metric(self, mission: Mission,
                            zone_map: dict[str, tuple[float, float]]) -> Mission:
         """
-        Attach metric (x, y) coordinates to each waypoint using a zone→coord map.
+        Resolve only exact approved zone labels; unknown labels are not navigation targets.
         """
         for wp in mission.waypoints:
-            if wp.label in zone_map:
-                wp.metric_xy = zone_map[wp.label]
-            else:
-                # Fuzzy match: find closest zone name
-                best = min(zone_map.keys(),
-                           key=lambda z: _edit_distance(z, wp.label),
-                           default=None)
-                if best:
-                    wp.metric_xy = zone_map[best]
-                    logger.debug("Fuzzy matched '%s' → '%s'", wp.label, best)
+            wp.metric_xy = None
+        resolved = []
+        for wp in mission.waypoints:
+            if wp.label not in zone_map:
+                raise ValueError(f"Unknown mission zone: {wp.label}")
+            xy = zone_map[wp.label]
+            try:
+                x, y = xy
+                if any(isinstance(v, (bool, str, bytes)) or not math.isfinite(v) for v in (x, y)):
+                    raise ValueError("Invalid metric coordinate")
+                resolved.append((x, y))
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise ValueError(f"Invalid coordinate for zone: {wp.label}") from exc
+        for wp, xy in zip(mission.waypoints, resolved):
+            wp.metric_xy = xy
         return mission
 
     # ------------------------------------------------------------------
@@ -247,11 +252,10 @@ class LLMMissionPlanner:
         text = instruction.lower()
         found = []
         for zone in self.cfg.known_zones:
-            if zone.replace("_", " ") in text or zone in text:
-                pos = text.find(zone.replace("_", " "))
-                if pos == -1:
-                    pos = text.find(zone)
-                found.append((pos, zone))
+            pattern = r"(?<!\w)(?:" + re.escape(zone.replace("_", " ")) + "|" + re.escape(zone) + r")(?!\w)"
+            match = re.search(pattern, text)
+            if match:
+                found.append((match.start(), zone))
 
         found.sort()
         wps = [
