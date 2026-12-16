@@ -31,11 +31,11 @@ Agent 01 branch comparison: 3 commits ahead at inspection; added spatial_belief_
 | Workflow coverage | Implemented | Actions execution |
 | C01/C03/C04/C07 | Historical scoped evidence with failures retained | Exact-head actual simulation |
 | Native ROS2/C++ | Historical repository-reported builds/tests | New exact-head build, lifecycle, replay |
-| 26 dedicated SDFs | Historical repository-reported commissioning 26/26 | Independent exact-head model and mission validation |
-| CAD / mechanical | Not inspected in this pass | Design inventory, tolerances, qualified review |
-| Electronics / embedded | Not inspected in this pass | Verified specifications, design review, watchdog/E-stop |
+| 26 dedicated SDFs | 26/26 limited static source checks; historical commissioning 26/26 | SDF parser/runtime validation, exact-head missions |
+| CAD / mechanical | Documentation-level inventory reviewed | Actual CAD source/export inspection, tolerance and qualified review |
+| Electronics / embedded | Preliminary sizing documentation reviewed | Independent specifications, design review, watchdog/E-stop |
 | HIL and physical platform | BLOCKED_EXTERNAL | Actual hardware, qualified operator, authorization |
-| Research Studio/API | Not inspected in this pass | Browser/API execution and security review |
+| Research Studio/API | API routes and frontend manifest reviewed | Browser/API execution and security review |
 | Recorded data and independent reproduction | Not newly executed | Original artifact retrieval, independent decoding/reproduction |
 
 ## Environment and next executable tasks
@@ -43,3 +43,14 @@ Agent 01 branch comparison: 3 commits ahead at inspection; added spatial_belief_
 `git ls-remote https://github.com/panagiotagrosdouli/DynNav.git refs/heads/main` failed with DNS resolution error. GitHub connector read/write is functional; no local clone or complete recursive tree. `which ros2 gz colcon docker cmake g++ python` found cmake, g++, Python only; no /opt/ros installation. No physical equipment provided. Do not claim full audit, physical actuation, fabrication readiness, or simulator success.
 
 Next: inspect exact-head CI and actual C01/C03/C04/C07 report artifacts; retain original bags and failures; compare timestamps, goal orientation and path tracking against the unchanged gates; inspect model inventory and CAD/electrical artifacts; validate unified API and browser; review Agent 01/02 interfaces once available. No production deployment or paid service initiated.
+
+## Extended fleet, hardware and security audit
+
+- Fetched all 26 original SDF files at baseline SHA directly from the registry paths. Limited regex-based structural screening (not full XML schema validation) found no mismatch in model namespace, four links, positive mass, diagonal inertial triangle inequalities, zero products of inertia, registered chassis dimensions/mass, wheel collision radius, plugin wheel radius and wheel separation, or registered sensor/control topic namespaces. Summed modeled link masses 3.56–4.76 kg; not measured physical mass. No geometry interference, dynamic stability, motor model or URDF/STEP validation performed.
+- Read the complete measured commissioning JSON: 26 unique IDs, all 26 valid in its historical source f7f8b4ec4c8e1d27caa84d7075e6b39c2fb7da7a; displacement range 0.301972–0.684663 m; 26 empty optional rendered sensor-count dictionaries; only C05 wired its contribution algorithm in this bounded commissioning suite. All physical counts zero. This is report inspection, not new Gazebo execution.
+- Separate dedicated SDF repeat [49365158276](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49365158276), source c78f23340b277b180b2b50a07566bf6c98529064, documented passing C01/C03/C04/C07 and completed MCAP metadata/framing. The preceding run 49357881361 had C04 return failure and incomplete bags. These separate dedicated results do not resolve exact-head shared TurtleBot3 mission failures.
+- Existing mechanical README reports 26 preliminary CadQuery assemblies, 478 solids, STEP round-trip only; source/export inspection not yet performed. Electrical README reports a concrete interference: 36 mm CAD motor envelope height versus nominal 37 mm candidate motor diameter. Do not fabricate or energize the design. Qualified review and component drawings required; manufacturer values not newly verified here.
+- FastAPI route source and web package manifest inspected. Routes manage synthetic experiments and artifacts, not ROS actuation; exposed mutation endpoints have no application authentication visible in this source. External deployment access policy unknown. CORS is not authentication. Browser-to-API execution blocked: public website fetch unsuccessful and no local clone/dependencies. No production changes.
+- Fleet commissioning script created ROS velocity publishers without the live mission's explicit simulator-domain guard. Added pure `simulation_guard.py`, tested `test_simulation_guard.py`, explicit `--simulation-only` CLI and pre-rclpy.init environment validation, updated both known workflow callers and README. Requires domain 43/45 and LOCALHOST discovery, rejects configured static peers/discovery server; not a guarantee of graph isolation or physical safety. No robot motion performed. Code-search found both workflow calls and README; other external callers must supply the new flag/environment. The rendered workflow already had a narrow path filter; do not broaden it without reviewing CI cost and coverage.
+- Local `python -m unittest discover -v` in scratch directory: 11/11 new tests passed (6 report consistency, 5 configuration guard). `python -m py_compile simulation_guard.py test_simulation_guard.py` passed. Locally tested guard/test Git blob hashes: 8b3421bbe2fc62e1110672ab3590ccbd8c35d856 and aa29245b6899319e760102f2239f5ab3e099f535. No ROS runtime tests.
+- Draft PR [#513](https://github.com/panagiotagrosdouli/DynNav/pull/513) opened; no merge. No manual reruns requested. Exact-head CI remains required.
