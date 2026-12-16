@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'contributions/27_Recoverability_Theory/reference/**'
+      - 'ros2_ws/src/dynnav_bringup/scripts/probe_live_slam.py'
+      - 'ros2_ws/src/dynnav_bringup/scripts/occupancy_export.py'
       - '.github/workflows/c27-live-reference.yml'
   workflow_dispatch:
 permissions:
