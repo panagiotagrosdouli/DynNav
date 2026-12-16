@@ -8,7 +8,6 @@ import json
 import math
 from pathlib import Path
 import re
-from statistics import mean
 
 ROOT = Path(__file__).resolve().parent
 
