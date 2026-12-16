@@ -1,0 +1,38 @@
+[
+  {
+    "file": "base.stl",
+    "watertight": true,
+    "winding_consistent": true,
+    "triangles": 3572
+  },
+  {
+    "file": "camera_adapter_blank.stl",
+    "watertight": true,
+    "winding_consistent": true,
+    "triangles": 12
+  },
+  {
+    "file": "cradle_1.stl",
+    "watertight": true,
+    "winding_consistent": true,
+    "triangles": 772
+  },
+  {
+    "file": "deck.stl",
+    "watertight": true,
+    "winding_consistent": true,
+    "triangles": 3572
+  },
+  {
+    "file": "lidar_adapter_blank.stl",
+    "watertight": true,
+    "winding_consistent": true,
+    "triangles": 12
+  },
+  {
+    "file": "motor_face_coupon.stl",
+    "watertight": true,
+    "winding_consistent": true,
+    "triangles": 3568
+  }
+]

@@ -10,3 +10,10 @@ Status: PRELIMINARY_ENGINEERING / BLOCKED_EXTERNAL for physical work. Branch ult
 - Electrical architecture requirements in README; no editable schematic/PCB, ERC/DRC or electrical safety approval.
 - Requirements trace C00-C27 from fleet registry and core/theory notes; 26 originals preserved. Interface proposals for Agents 03/06/11/12 not yet acknowledged.
 - Next: actual hub/motor/caster drawings and loads, mass properties and calibrated traction, CAD mounting and cable features, full 26-model review, choose battery/MCU/IMU/cameras, editable schematic and independent safety review, port guard to target with verified transport/clock semantics. Physical tests BLOCKED_EXTERNAL. No orders, actuation, merge, or certification.
+
+## Follow-up engineering revision
+
+- Manufacturer listed motor/driver prices verified; partial subtotal $211.80 USD excluding logistics and all other equipment. See procurement_review.md.
+- New actual standalone motor faceplate coupon STEP/STL and dimensioned SVG locally exported and STEP reimported; six STL meshes watertight/consistent winding. CAD source committed, exports remain local.
+- Identified additional shaft reach blocker: 21 mm envelope gap vs 16 mm shaft length. No shaft/hub integration; do not fabricate. Encoder-level compatibility and driver lack of thermal shutdown explicitly recorded.
+- Editable logical power block diagram (DOT), not a schematic, no ERC/DRC.
