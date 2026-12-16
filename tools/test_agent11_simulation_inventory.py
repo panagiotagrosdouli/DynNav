@@ -93,6 +93,54 @@ class ModelAuditTests(unittest.TestCase):
         root.find('.//wheel_radius').text = '0'
         self.assertIn('DiffDrive: invalid wheel_radius', self.audit(root)['structural_issues'])
 
+    def test_non_sdf_root(self):
+        root = fixture()
+        root.tag = 'not_sdf'
+        with self.assertRaises(ValueError):
+            self.audit(root)
+
+    def test_impossible_principal_moments(self):
+        root = fixture()
+        root.find('.//izz').text = '3'
+        self.assertIn('base_link: inertia violates principal-moment triangle inequalities',
+                      self.audit(root)['structural_issues'])
+
+    def test_rotated_impossible_inertia(self):
+        root = fixture()
+        root.find('.//ixx').text = '2'
+        root.find('.//iyy').text = '2'
+        root.find('.//ixy').text = '1.1'
+        self.assertTrue(any('triangle' in issue for issue in self.audit(root)['structural_issues']))
+
+    def test_degenerate_triangle_boundary(self):
+        root = fixture()
+        root.find('.//izz').text = '2'
+        self.assertEqual(self.audit(root)['structural_issues'], [])
+
+    def test_duplicate_drive_joint(self):
+        root = fixture()
+        root.find('.//plugin/right_joint').text = 'left_joint'
+        self.assertIn('DiffDrive: left and right joints must be distinct',
+                      self.audit(root)['structural_issues'])
+
+    def test_self_loop(self):
+        root = fixture()
+        root.find('.//joint/child').text = 'base_link'
+        self.assertTrue(any('joint graph' in issue for issue in self.audit(root)['structural_issues']))
+
+    def test_disconnected_cycle(self):
+        root = fixture()
+        model = root.find('model')
+        model.find("joint[@name='left_joint']/parent").text = 'right_wheel'
+        model.find("joint[@name='right_joint']/parent").text = 'left_wheel'
+        self.assertTrue(any('joint graph' in issue for issue in self.audit(root)['structural_issues']))
+
+    def test_disconnected_link(self):
+        root = fixture()
+        model = root.find('model')
+        model.remove(model.find("joint[@name='right_joint']"))
+        self.assertTrue(any('joint graph' in issue for issue in self.audit(root)['structural_issues']))
+
     def test_multiple_models(self):
         root = fixture()
         root.append(fixture().find('model'))

@@ -9,9 +9,36 @@ import subprocess
 import xml.etree.ElementTree as ET
 
 
+def determinant(a, b, c, d, e, f):
+    """Determinant of symmetric [[a,d,e],[d,b,f],[e,f,c]]."""
+    return a * b * c + 2 * d * e * f - a * f**2 - b * e**2 - c * d**2
+
+
+def physical_inertia(values):
+    """Return (positive definite, principal-moment triangle inequalities).
+
+    Scale first to avoid overflow/underflow. A realizable inertia tensor I
+    has positive-semidefinite second moment Q = trace(I)/2 * identity - I.
+    Test all principal minors of Q with a dimensionless roundoff allowance.
+    This checks realizability only, not calibration or mass distribution.
+    """
+    if not all(map(math.isfinite, values)) or not max(map(abs, values)):
+        return False, False
+    scale = max(map(abs, values))
+    a, b, c, d, e, f = (v / scale for v in values)
+    if not (a > 0 and a * b - d**2 > 0 and determinant(a, b, c, d, e, f) > 0):
+        return False, False
+    half_trace = (a + b + c) / 2
+    a, b, c, d, e, f = half_trace - a, half_trace - b, half_trace - c, -d, -e, -f
+    minors = (a, b, c, a*b-d*d, a*c-e*e, b*c-f*f, determinant(a,b,c,d,e,f))
+    return True, min(minors) >= -1e-12
+
+
 def audit_model(path, expected_name):
     raw = path.read_bytes()
     root = ET.fromstring(raw)
+    if root.tag != 'sdf':
+        raise ValueError('expected SDF root')
     models = root.findall('model')
     if len(models) != 1:
         raise ValueError('expected exactly one top-level model')
@@ -38,25 +65,51 @@ def audit_model(path, expected_name):
             if not math.isfinite(mass) or mass <= 0:
                 raise ValueError
             masses.append(mass)
-            ixx, iyy, izz, ixy, ixz, iyz = (
-                float(link.findtext(f'inertial/inertia/{k}', 'nan'))
-                for k in ('ixx', 'iyy', 'izz', 'ixy', 'ixz', 'iyz')
-            )
-            det = (ixx * iyy * izz + 2 * ixy * ixz * iyz
-                   - ixx * iyz**2 - iyy * ixz**2 - izz * ixy**2)
-            if not all(map(math.isfinite, (ixx, iyy, izz, ixy, ixz, iyz, det))):
+            values = tuple(float(link.findtext(f'inertial/inertia/{k}', 'nan'))
+                           for k in ('ixx', 'iyy', 'izz', 'ixy', 'ixz', 'iyz'))
+            positive, realizable = physical_inertia(values)
+            if not positive:
                 raise ValueError
-            if not (ixx > 0 and ixx * iyy - ixy**2 > 0 and det > 0):
-                raise ValueError
+            if not realizable:
+                issues.append(f'{name}: inertia violates principal-moment triangle inequalities')
         except (ValueError, OverflowError):
             issues.append(f'{name}: invalid mass or non-positive-definite inertia')
+    # Dedicated fleet models are single-root articulated trees, not closed-chain robots.
+    parents = {}
+    children = {name: [] for name in names}
+    invalid_graph = not names
     for joint in joints:
-        if joint.findtext('parent') not in names or joint.findtext('child') not in names:
+        parent, child = joint.findtext('parent'), joint.findtext('child')
+        if parent not in names or child not in names:
             issues.append(f"{joint.get('name')}: unresolved joint endpoint")
+            invalid_graph = True
+            continue
+        if parent == child or child in parents:
+            invalid_graph = True
+        parents[child] = parent
+        children[parent].append(child)
+    roots = names - parents.keys()
+    if len(roots) != 1:
+        invalid_graph = True
+    else:
+        stack = list(roots)
+        seen = set()
+        while stack:
+            node = stack.pop()
+            if node in seen:
+                invalid_graph = True
+                continue
+            seen.add(node)
+            stack.extend(children[node])
+        invalid_graph |= seen != names
+    if invalid_graph:
+        issues.append('joint graph: expected one connected acyclic rooted tree')
     drive = model.find("plugin[@name='gz::sim::systems::DiffDrive']")
     if drive is None:
         issues.append('missing DiffDrive declaration')
     else:
+        if drive.findtext('left_joint') == drive.findtext('right_joint'):
+            issues.append('DiffDrive: left and right joints must be distinct')
         for side in ('left_joint', 'right_joint'):
             if drive.findtext(side) not in joint_names:
                 issues.append(f'DiffDrive: unresolved {side}')
