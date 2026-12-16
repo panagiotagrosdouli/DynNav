@@ -142,7 +142,7 @@ class LLMMissionPlanner:
                 x, y = xy
                 if any(isinstance(v, (bool, str, bytes)) or not math.isfinite(v) for v in (x, y)):
                     raise ValueError("Invalid metric coordinate")
-                resolved.append((float(x), float(y)))
+                resolved.append((x, y))
             except (TypeError, ValueError, OverflowError) as exc:
                 raise ValueError(f"Invalid coordinate for zone: {wp.label}") from exc
         for wp, xy in zip(mission.waypoints, resolved):
