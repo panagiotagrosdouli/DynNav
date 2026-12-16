@@ -26,6 +26,9 @@ def lines(path):
     return [s.split() for s in path.read_text().splitlines() if s.strip() and not s.startswith("#")]
 
 def match(a,times):
+    times=np.asarray(times,dtype=float)
+    if times.ndim!=1 or not len(times) or not np.isfinite(times).all() or not np.isfinite(a) or np.any(np.diff(times)<=0):
+        raise ValueError("Invalid timestamp sequence")
     i=np.searchsorted(times,a)
     opts=[j for j in (i-1,i) if 0<=j<len(times)]
     return min(opts,key=lambda j:abs(times[j]-a))
@@ -33,7 +36,12 @@ def match(a,times):
 def frames(root):
     rgb=lines(root/"rgb.txt");depth=lines(root/"depth.txt")
     poses=np.asarray(lines(root/"groundtruth.txt"),float)
+    if not rgb or not depth or poses.ndim!=2 or poses.shape[1]!=8 or not np.isfinite(poses).all():
+        raise ValueError("Invalid RGB-D source tables")
+    rt=np.array([float(x[0]) for x in rgb])
     dt=np.array([float(x[0]) for x in depth])
+    if not np.isfinite(rt).all() or np.any(np.diff(rt)<=0):
+        raise ValueError("RGB timestamps must be strictly increasing")
     # TUM registered RGB-D, default calibration without undistortion.
     fx=fy=525.;cx=319.5;cy=239.5
     u,v=np.meshgrid(np.arange(16,640,16),np.arange(16,480,16))
@@ -42,12 +50,19 @@ def frames(root):
     for idx in np.linspace(0,len(rgb)-1,45,dtype=int):
         t=float(rgb[idx][0]);di=match(t,dt);gi=match(t,poses[:,0])
         if di in used_depth or abs(dt[di]-t)>.02 or abs(poses[gi,0]-t)>.02:continue
-        color=np.asarray(Image.open(root/rgb[idx][1]).convert("RGB"))
-        z=np.asarray(Image.open(root/depth[di][1]),dtype=float)[v,u].ravel()/5000.
-        if color.shape!=(480,640,3):raise ValueError("Unexpected RGB shape")
+        with Image.open(root/rgb[idx][1]) as image:
+            color=np.asarray(image.convert("RGB"))
+        with Image.open(root/depth[di][1]) as image:
+            depth_image=np.asarray(image,dtype=float)
+        if color.shape!=(480,640,3) or depth_image.shape!=(480,640):
+            raise ValueError("Unexpected RGB-D shape")
+        z=depth_image[v,u].ravel()/5000.
         c=color[v,u].reshape(-1,3)/255.
         good=np.isfinite(z)&(z>.15)&(z<5.)
-        q=poses[gi,4:8];R=Rotation.from_quat(q).as_matrix();origin=poses[gi,1:4]
+        q=poses[gi,4:8]
+        if abs(np.linalg.norm(q)-1)>1e-2:
+            raise ValueError("Invalid pose quaternion")
+        R=Rotation.from_quat(q).as_matrix();origin=poses[gi,1:4]
         direction=rays[good]@R.T
         points=origin+direction*z[good,None]
         if len(points)<300:continue
@@ -119,6 +134,8 @@ def nerf(train,test,out):
             o,d,z,c=(x[ix] for x in tr)
             model.train();rgb,depth=render(model,o,d)
             loss=(rgb-c).square().mean()+.25*torch.nn.functional.smooth_l1_loss(depth,z)
+            if not torch.isfinite(loss):
+                raise ValueError("Nonfinite radiance field training loss")
             opt.zero_grad();loss.backward();opt.step()
             if step%50==0 or step==499:history.append(loss.item())
         model.eval();pred=[];truth=[];std=[]
@@ -133,6 +150,8 @@ def nerf(train,test,out):
                 truth.append(torch.cat([c,z[:,None]],1).numpy())
                 std.append(samples.std(0).mean(1).numpy())
         pred=np.concatenate(pred);truth=np.concatenate(truth);std=np.concatenate(std)
+        if not all(np.isfinite(x).all() for x in (pred,truth,std)):
+            raise ValueError("Nonfinite held-out radiance field output")
         err=np.mean((pred[:,:3]-truth[:,:3])**2,axis=1)
         mse=float(np.mean(err))
         # Descriptive correlation only; MC dropout not calibrated probability.
