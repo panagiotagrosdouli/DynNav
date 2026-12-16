@@ -318,10 +318,10 @@
         "https://github.com/panagiotagrosdouli/DynNav/pull/519",
         "https://github.com/panagiotagrosdouli/DynNav/blob/b6b46fa8aa78bbeba70d19369b3a142685c5ca69/docs/agents/AGENT_06_STATE.md"
       ],
-      "status": "CI_PENDING",
+      "status": "MERGED",
       "actual_test_outcomes": "3 queued; owner reports byte-identical C19 aggregate replay, 11/11 injected negative controls; raw source not independently verified.",
-      "remaining_blockers": "Exact latest-head review/integration incomplete; no duplicate CI dispatch; see actual_test_outcomes.",
-      "next_action": "Review C19 grouped reanalysis and Agent 08 retained archive pairing; inspect provenance and licensing; C27 positive-class gate open.",
+      "remaining_blockers": "Integrated main CI pending; scientific scope retained.",
+      "next_action": "Verify post-merge exact main checks.",
       "relevant_files": [
         "scripts/agent06/r2r_cluster_reanalysis.mjs",
         "scripts/agent06/validate_retained_report.mjs",
@@ -346,7 +346,8 @@
         "holder": null,
         "expires_at": null,
         "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
-      }
+      },
+      "merge_commit": "32bfe32d7e456930a7a3368d51e34f46eb9934d5"
     },
     {
       "id": "A12-07",
@@ -1835,8 +1836,8 @@
     },
     {
       "pr": 519,
-      "status": "CI_PENDING",
-      "reason": "3 queued; no complete review",
+      "status": "MERGED",
+      "reason": "3/3 exact-head workflows success; Retained C19 aggregate reanalysis and data gate audit; no new raw-data validation",
       "latest_observation": {
         "pr": 519,
         "head": "b6b46fa8aa78bbeba70d19369b3a142685c5ca69",
@@ -1846,7 +1847,8 @@
         "failure": 0,
         "merge_eligible": false,
         "reason": "CI pending; current main compatibility and semantic review required"
-      }
+      },
+      "merge_commit": "32bfe32d7e456930a7a3368d51e34f46eb9934d5"
     },
     {
       "pr": 520,
@@ -1865,8 +1867,8 @@
     },
     {
       "pr": 521,
-      "status": "CI_PENDING",
-      "reason": "Older head cancellations, branch advanced, no runtime claim",
+      "status": "MERGED",
+      "reason": "2/2 exact-head workflows success; Read-only fleet structure and artifact audit; no calibration or live simulation claim",
       "latest_observation": {
         "pr": 521,
         "head": "80527036c8a164cf6e5346f11aaccaa8418184ac",
@@ -1876,7 +1878,8 @@
         "failure": 0,
         "merge_eligible": false,
         "reason": "CI pending; current main compatibility and semantic review required"
-      }
+      },
+      "merge_commit": "43aeec49403b5dce928822c6b968fbea47fae0d1"
     },
     {
       "pr": 523,
@@ -1949,8 +1952,8 @@
     },
     {
       "pr": 531,
-      "status": "CI_PENDING",
-      "reason": "7 queued 1 pending",
+      "status": "CHANGES_REQUIRED",
+      "reason": "A12-C06-INPUT-001, validate stations before deduplication; see comment 7768135724",
       "latest_observation": {
         "pr": 531,
         "head": "48bce0494ecae729976bb5fc5aa6183202c983d2",
@@ -2148,6 +2151,18 @@
         "merge_eligible": false,
         "reason": "Draft; CI pending"
       }
+    },
+    {
+      "pr": 543,
+      "status": "MERGED",
+      "reason": "3/3 exact-head workflows success; Independent frozen C00 synthetic reproduction; source-head-specific; no physical validation",
+      "merge_commit": "e2f148b562aa349e376cbcca62782d6d38d4d078"
+    },
+    {
+      "pr": 544,
+      "status": "MERGED",
+      "reason": "9/9 exact-head workflows success; Strict integer C05 counter validation; no physical braking certification",
+      "merge_commit": "7a1934bd866f18ea774469fd34b50d1fc8d62e72"
     }
   ],
   "supplementary_review": {
@@ -2183,7 +2198,7 @@
     },
     "note": "Sampled at distinct times; no freshness guarantee, do not transfer CI across heads. Seven failed jobs' logs retrieved. No new tests, merges, deployments or retries in this supplementary cycle."
   },
-  "latest_verified_main": "898c5d8e3939fa7696e7a016abd792ccd40f15c0",
+  "latest_verified_main": "32bfe32d7e456930a7a3368d51e34f46eb9934d5",
   "latest_merge_sweep": {
     "main": "581b850a7a9006ddc683310bf9f8fdbe53d5251f",
     "date": "2026-12-16",
@@ -2542,5 +2557,81 @@
     "open_prs_at_discovery": 41,
     "ci_sample": "83 queued, 10 pending, 7 cancelled of 100",
     "limitations": "No persistent host, live model, full checkout or independent review of all candidates; no change to automation schedules."
+  },
+  "latest_merge_batch": {
+    "date": "2026-12-16",
+    "merges": [
+      {
+        "pr": 543,
+        "head": "bd35e9d119e859d0c9c033fc0d5025cec772c9b0",
+        "merge": "e2f148b562aa349e376cbcca62782d6d38d4d078",
+        "checks": 3,
+        "scope": "Independent frozen C00 synthetic reproduction; source-head-specific; no physical validation"
+      },
+      {
+        "pr": 544,
+        "head": "5db8df3d9728a0ef8f2fed0ba2668c79acf2219f",
+        "merge": "7a1934bd866f18ea774469fd34b50d1fc8d62e72",
+        "checks": 9,
+        "scope": "Strict integer C05 counter validation; no physical braking certification"
+      },
+      {
+        "pr": 521,
+        "head": "fc746b6deba7fe1682d5c9dcbbd0b34468648457",
+        "merge": "43aeec49403b5dce928822c6b968fbea47fae0d1",
+        "checks": 2,
+        "scope": "Read-only fleet structure and artifact audit; no calibration or live simulation claim"
+      },
+      {
+        "pr": 519,
+        "head": "b6b46fa8aa78bbeba70d19369b3a142685c5ca69",
+        "merge": "32bfe32d7e456930a7a3368d51e34f46eb9934d5",
+        "checks": 3,
+        "scope": "Retained C19 aggregate reanalysis and data gate audit; no new raw-data validation"
+      }
+    ],
+    "scope": "All merge results re-fetched, closed and merged=true; exact-head workflow success, reviewed scoped diffs and no intervening path overlap. No local full checkout/retest this cycle, DNS failed. Post-merge integrated CI pending.",
+    "additional_blockers": [
+      {
+        "pr": 565,
+        "reason": "Three pending CI; draft; security review and canonical selection pending"
+      },
+      {
+        "pr": 561,
+        "reason": "7/8 workflows success; CI queued, independent canonical numerical verification recorded by Agent 07"
+      },
+      {
+        "pr": 530,
+        "reason": "4/4 success, draft; independent release-gate review required"
+      },
+      {
+        "pr": 540,
+        "reason": "9/9 success, prior A12-C04-INPUT-001 remains at unchanged head"
+      },
+      {
+        "pr": 531,
+        "reason": "8/8 success, A12-C06-INPUT-001 deduplication before input validation reproduced at expression level; comment 7768135724"
+      },
+      {
+        "pr": 538,
+        "reason": "4/5 success, CI failure"
+      },
+      {
+        "pr": 536,
+        "reason": "7/7 success, independent clean Node replay not verified"
+      },
+      {
+        "pr": 542,
+        "reason": "5/5 success, independent source/calibration review pending"
+      },
+      {
+        "pr": 549,
+        "reason": "7/7 success, source and standalone Node replay review pending"
+      },
+      {
+        "pr": 527,
+        "reason": "16/16 success, broad safety-relevant change requires independent review"
+      }
+    ]
   }
 }
