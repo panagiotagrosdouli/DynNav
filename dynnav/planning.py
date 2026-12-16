@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import heapq
+import math
 from dataclasses import dataclass
 
 from dynnav.core import GridMap, Pose, Trajectory
@@ -46,6 +47,15 @@ class RiskAwareAStar(NavigationPolicy):
     alpha: float = 0.9
     max_expansions: int = 10000
     estimate_recoverability: bool = True
+
+    def __post_init__(self) -> None:
+        for weight in (self.risk_weight, self.returnability_weight):
+            if not math.isfinite(weight) or weight < 0:
+                raise ValueError("planner weights must be finite and nonnegative")
+        if not 0 < self.alpha < 1:
+            raise ValueError("alpha must be in (0, 1)")
+        if self.max_expansions < 1:
+            raise ValueError("max_expansions must be positive")
 
     def plan(
         self,
