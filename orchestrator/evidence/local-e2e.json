@@ -1,0 +1,135 @@
+{
+  "kind": "local orchestration integration test",
+  "remote_source_ref": "a7d1684a48b0b1fd103d24168594adec81c50f96",
+  "local_fixture_commit": "8136276bff4e826c28f8dcfd5abc036bafd0c29a",
+  "source_blob_hashes": {
+    "dynnav/planners/grid_map.py": "f29e849873213cfab3cc358e3f01fad519faa65a",
+    "dynnav/recoverability_belief.py": "6264508f50bcfe17d55c24312bc051c1b0bf7b1f",
+    "dynnav/recoverability_joint.py": "7e08c840bfd31c48377ba55885736da179caa629",
+    "dynnav/recoverability.py": "a901172202d78175199debc88d6a1120900416bd",
+    "benchmarks/agent10/hazard_candidate.py": "9d4d153f44ca22688cc720f7dd1355a2d861e481",
+    "benchmarks/agent10/hazard_benchmark.py": "10809e317694b0b5e7951da0cdc8daab8c990639",
+    "benchmarks/agent10/support_candidate.py": "a9140e1f1171e39331e7ca40be0949582b352236",
+    "benchmarks/agent10/support_benchmark.py": "69b5084b89ba583d8b8f85904faad8f545361f1c",
+    "benchmarks/agent10/run.py": "9bb6d91d70b2c5e2982a2f883f2474833113b2df",
+    "benchmarks/agent10/recoverability_candidate.py": "64dfffed9bcea9e01efc717228290d6e32d21e77"
+  },
+  "local_import_shims": [
+    "dynnav/__init__.py",
+    "dynnav/planners/__init__.py"
+  ],
+  "limitations": "10 remote-matching source files plus 2 local empty import shims; not a full remote checkout. Deterministic work packages, not LLM sessions. No network, commits to remote, merges or paid model calls in workers.",
+  "worker_limit": 2,
+  "elapsed_seconds": 6.556213,
+  "tasks": [
+    {
+      "task": "dependent-source-review",
+      "role": "12",
+      "state": "done",
+      "attempts": 1,
+      "exit": 0,
+      "elapsed_seconds": 2.814987,
+      "checkout_commit": "8136276bff4e826c28f8dcfd5abc036bafd0c29a",
+      "output": "Cloning into '[temporary fixture]/workspaces/12/dependent-source-review/1605f4a601ac4400b6a57b2364606e98/checkout'...\ndone.\nHEAD is now at 8136276 Hash-verified DynNav source subset\nsource_commit=8136276bff4e826c28f8dcfd5abc036bafd0c29a\nsource syntax checks passed: 10\n"
+    },
+    {
+      "task": "performance-differential",
+      "role": "10",
+      "state": "done",
+      "attempts": 1,
+      "exit": 0,
+      "elapsed_seconds": 3.359619,
+      "checkout_commit": "8136276bff4e826c28f8dcfd5abc036bafd0c29a",
+      "output": "Cloning into '[temporary fixture]/workspaces/10/performance-differential/6b12c3f87626499b93eaa740a63abfcc/checkout'...\ndone.\nHEAD is now at 8136276 Hash-verified DynNav source subset\nsource_commit=8136276bff4e826c28f8dcfd5abc036bafd0c29a\ndifferential checks passed: 1006\n"
+    },
+    {
+      "task": "source-integrity",
+      "role": "07",
+      "state": "done",
+      "attempts": 1,
+      "exit": 0,
+      "elapsed_seconds": 3.13045,
+      "checkout_commit": "8136276bff4e826c28f8dcfd5abc036bafd0c29a",
+      "output": "Cloning into '[temporary fixture]/workspaces/07/source-integrity/00c9d0daf1a8457a894d7f4079462165/checkout'...\ndone.\nHEAD is now at 8136276 Hash-verified DynNav source subset\nsource_commit=8136276bff4e826c28f8dcfd5abc036bafd0c29a\nsource blobs verified: 10\n"
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "task": null,
+      "event": "start"
+    },
+    {
+      "seq": 2,
+      "task": "10",
+      "event": "resume"
+    },
+    {
+      "seq": 3,
+      "task": "07",
+      "event": "resume"
+    },
+    {
+      "seq": 4,
+      "task": "12",
+      "event": "resume"
+    },
+    {
+      "seq": 5,
+      "task": "performance-differential",
+      "event": "queued"
+    },
+    {
+      "seq": 6,
+      "task": "source-integrity",
+      "event": "queued"
+    },
+    {
+      "seq": 7,
+      "task": "dependent-source-review",
+      "event": "queued"
+    },
+    {
+      "seq": 8,
+      "task": "performance-differential",
+      "event": "claimed"
+    },
+    {
+      "seq": 9,
+      "task": "source-integrity",
+      "event": "claimed"
+    },
+    {
+      "seq": 10,
+      "task": "source-integrity",
+      "event": "done"
+    },
+    {
+      "seq": 11,
+      "task": "performance-differential",
+      "event": "done"
+    },
+    {
+      "seq": 12,
+      "task": "dependent-source-review",
+      "event": "claimed"
+    },
+    {
+      "seq": 13,
+      "task": "dependent-source-review",
+      "event": "done"
+    },
+    {
+      "seq": 14,
+      "task": null,
+      "event": "stop"
+    }
+  ],
+  "reserved_microdollars": [
+    {
+      "day": "2026-12-16",
+      "amount": 0
+    }
+  ],
+  "scheduler_stopped_on_exit": true
+}
