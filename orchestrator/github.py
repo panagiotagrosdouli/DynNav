@@ -73,6 +73,16 @@ class GitHub:
         return {'pr':again,'files':files,'diff_sha256':hashlib.sha256(canonical.encode()).hexdigest(),'checks':checks,'statuses':statuses,'reviews':reviews,'base':base,'protection':protection}
 
 
+def review_bypass_denied(review_policy):
+    """Require explicit empty allowances; missing or unfamiliar policy fails closed."""
+    if not isinstance(review_policy,dict):
+        return False
+    allowances=review_policy.get('bypass_pull_request_allowances')
+    return (isinstance(allowances,dict)
+            and set(allowances)=={'users','teams','apps'}
+            and all(isinstance(value,list) and not value for value in allowances.values()))
+
+
 def eligibility(s,receipt,required):
     p=s['pr']; sha=p['head']['sha']; reasons=[]
     def need(ok,message):
@@ -86,6 +96,7 @@ def eligibility(s,receipt,required):
     server_checks=status_policy.get('checks') or []
     server_names=set(status_policy.get('contexts') or [])|{c['context'] for c in server_checks}
     need(bool(server_names) and status_policy.get('strict') is True and review_policy.get('required_approving_review_count',0)>=1 and review_policy.get('dismiss_stale_reviews') is True and (protection.get('enforce_admins') or {}).get('enabled') is True,'Strict server-enforced checks and stale-review dismissal not verified')
+    need(review_bypass_denied(review_policy),'Explicit empty review bypass allowances not verified')
     need(server_names.issubset(set(required)),'Configured check policy omits server-required contexts')
     need(receipt.get('number')==p['number'] and receipt.get('head')==sha and receipt.get('base')==p['base']['sha'] and receipt.get('diff_sha256')==s['diff_sha256'] and receipt.get('approved') is True,'Missing exact-diff independent review receipt')
     latest={}
