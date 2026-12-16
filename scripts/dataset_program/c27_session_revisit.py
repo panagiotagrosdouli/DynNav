@@ -12,10 +12,6 @@ from pathlib import Path
 from urllib.request import urlopen
 
 import numpy as np
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
 
 REPO="OriginalPou/Probabilistic-Robotics-Algorithms-Sequential-Analysis-SSM"
 REV="ed4ef56e801cf841752f32c25481542f857d2837"
@@ -84,6 +80,7 @@ def cases(table, diagnostics=None):
 
 
 def metrics(y,p):
+    from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
     return dict(n=len(y),positive=int(y.sum()),brier=float(brier_score_loss(y,p)),
                 roc_auc=float(roc_auc_score(y,p)) if len(set(y))==2 else None,
                 average_precision=float(average_precision_score(y,p)) if len(set(y))==2 else None)
@@ -119,6 +116,9 @@ def main():
     if len(y)<10 or len(yt)<10 or len(set(y))!=2 or len(set(yt))!=2:
         result.update(passed=False,blocker="insufficient two-class support")
     else:
+        from sklearn.linear_model import LogisticRegression
+        from sklearn.pipeline import make_pipeline
+        from sklearn.preprocessing import StandardScaler
         x=np.array([r["features"] for r in train])
         xt=np.array([r["features"] for r in test])
         result["metrics"]["fit_prevalence"]=metrics(yt,np.full(len(yt),y.mean()))
