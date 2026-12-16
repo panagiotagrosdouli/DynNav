@@ -56,8 +56,8 @@ export default function SimulationPage() {
 
   return (
     <main style={{ minHeight: "100vh", background: "#f8fafc", color: "#0f172a", fontFamily: "Arial, sans-serif" }}>
-      <div style={{ display: "grid", gridTemplateColumns: "300px 1fr", minHeight: "100vh" }}>
-        <aside style={{ background: "white", borderRight: "1px solid #e2e8f0", padding: "2rem" }}>
+      <div className="simulation-shell">
+        <aside className="simulation-sidebar">
           <h2 style={{ margin: 0 }}>DynNav Dashboard</h2>
           <p style={{ color: "#64748b", lineHeight: 1.6 }}>Dynamic Navigation & Re-routing in Unknown Environments</p>
 
@@ -75,21 +75,21 @@ export default function SimulationPage() {
           <a href="/" style={{ display: "block", marginTop: "2rem", color: "#2563eb", textDecoration: "none" }}>← Back to Home</a>
         </aside>
 
-        <section style={{ padding: "2rem 3rem" }}>
+        <section className="simulation-content">
           <h1 style={{ fontSize: "2.4rem", marginBottom: "0.3rem" }}>Interactive Grid Simulation</h1>
           <p style={{ color: "#64748b", maxWidth: 980 }}>Synthetic browser demonstration of unit-cost A* with editable obstacles. This is not a ROS 2, physical robot, or research benchmark result.</p>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(150px, 1fr))", gap: "1rem", marginTop: "1.5rem" }}>
+          <div className="simulation-metrics" aria-live="polite">
             <Card label="Status" value={status} />
             <Card label="Path Length (steps)" value={path.length ? String(path.length - 1) : "—"} />
             <Card label="Obstacles" value={String(obstacles.length)} />
             <Card label="Re-routing Events" value={String(replans)} />
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 340px", gap: "1.5rem", marginTop: "1.5rem" }}>
-            <div style={{ background: "white", padding: "1.5rem", borderRadius: 18, border: "1px solid #e2e8f0" }}>
+          <div className="simulation-panels">
+            <div className="simulation-map-panel">
               <h2 style={{ marginTop: 0 }}>Environment Map</h2>
-              <div style={{ display: "grid", gridTemplateColumns: `repeat(${SIZE}, 38px)`, gap: 6 }}>
+              <div className="simulation-grid" role="group" aria-label="Editable occupancy grid">
                 {Array.from({ length: TOTAL }, (_, cell) => {
                   const isStart = cell === START;
                   const isGoal = cell === GOAL;
@@ -97,7 +97,7 @@ export default function SimulationPage() {
                   const isPath = path.includes(cell);
                   const background = isStart ? "#16a34a" : isGoal ? "#dc2626" : isObstacle ? "#020617" : isPath ? "#2563eb" : "#e2e8f0";
                   return (
-                    <button key={cell} aria-label={`Cell ${cell}: ${isStart ? "start" : isGoal ? "goal" : isObstacle ? "obstacle" : isPath ? "path" : "free"}`} aria-pressed={isObstacle} disabled={isStart || isGoal} onClick={() => toggleObstacle(cell)} style={{ width: 38, height: 38, borderRadius: 8, border: "1px solid #cbd5e1", background, color: "white", fontWeight: 700, cursor: "pointer" }}>
+                    <button key={cell} aria-label={`Cell ${cell}: ${isStart ? "start" : isGoal ? "goal" : isObstacle ? "obstacle" : isPath ? "path" : "free"}`} aria-pressed={isObstacle} disabled={isStart || isGoal} onClick={() => toggleObstacle(cell)} className="simulation-cell" style={{ background }}>
                       {isStart ? "S" : isGoal ? "G" : isPath && !isObstacle ? "•" : ""}
                     </button>
                   );
@@ -107,9 +107,11 @@ export default function SimulationPage() {
 
             <div style={{ background: "white", border: "1px solid #e2e8f0", borderRadius: 16, padding: "1rem" }}>
               <h3 style={{ marginTop: 0 }}>Event Log</h3>
+              <div role="log" aria-label="Simulation events" aria-live="polite">
               {log.map((item, index) => (
                 <p key={index} style={{ color: "#475569", margin: "0.6rem 0" }}>• {item}</p>
               ))}
+              </div>
             </div>
           </div>
         </section>
