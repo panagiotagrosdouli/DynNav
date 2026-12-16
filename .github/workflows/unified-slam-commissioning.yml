@@ -46,7 +46,7 @@ jobs:
           source /opt/ros/jazzy/setup.bash
           colcon build --base-paths ros2_ws/src/dynnav_bringup ros2_ws/src/dynnav_nav2_cpp --packages-select dynnav_bringup dynnav_nav2_cpp
           source install/setup.bash
-          python3 -m pytest -q ros2_ws/src/dynnav_bringup/test/test_planner_config.py ros2_ws/src/dynnav_bringup/test/test_probe_navigation.py
+          python3 -m pytest -q ros2_ws/src/dynnav_bringup/test/test_planner_config.py ros2_ws/src/dynnav_bringup/test/test_probe_navigation.py ros2_ws/src/dynnav_bringup/test/test_goal_geometry.py ros2_ws/src/dynnav_bringup/test/test_live_commissioning_integrity.py
           ros2 launch dynnav_bringup dynnav_turtlebot3.launch.py --show-args
       - name: Run live SLAM readiness and save map
         run: |
