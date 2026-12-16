@@ -44,12 +44,15 @@ class Probe(Node):
         self.lifecycle_clients = {name: self.create_client(GetState, f"/{name}/get_state")
                         for name in ("planner_server", "controller_server", "bt_navigator")}
         self.pending = {}
+        self.pending_times = {}
         self.states = {}
         self.state_times = {}
 
     def on_clock(self, msg):
         stamp = msg.clock.sec * 1_000_000_000 + msg.clock.nanosec
-        if self.last_clock is None or stamp < self.last_clock:
+        if self.last_clock is None:
+            self.first_clock = stamp
+        elif stamp < self.last_clock:
             self.first_clock = stamp
             self.clock_progress_time = None
             self.scan_time = self.odom_time = None
@@ -92,6 +95,10 @@ class Probe(Node):
             if not client.service_is_ready():
                 self.states.pop(name, None)
                 self.state_times.pop(name, None)
+                if future is not None:
+                    client.remove_pending_request(future)
+                    self.pending.pop(name, None)
+                    self.pending_times.pop(name, None)
                 continue
             if future is not None and future.done():
                 try:
@@ -100,8 +107,16 @@ class Probe(Node):
                 except Exception:
                     self.states[name] = "unavailable"
                 self.pending.pop(name)
-            elif future is None and client.service_is_ready():
+                self.pending_times.pop(name, None)
+            elif future is not None and now - self.pending_times[name] >= 5:
+                client.remove_pending_request(future)
+                self.pending.pop(name)
+                self.pending_times.pop(name)
+                self.states.pop(name, None)
+                self.state_times.pop(name, None)
+            elif future is None:
                 self.pending[name] = client.call_async(GetState.Request())
+                self.pending_times[name] = now
         checks = {
             "clock_advanced": (self.first_clock is not None and self.last_clock is not None
                                and self.last_clock > self.first_clock and self.clock_progress_time is not None
