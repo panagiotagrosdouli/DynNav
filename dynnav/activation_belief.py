@@ -13,9 +13,11 @@ general POMDP solver.
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from math import isclose, isfinite
+from fractions import Fraction
+from math import fsum, isclose, isfinite, prod
+from sys import float_info
 from types import MappingProxyType
 
 from dynnav.commitment_hazard import CommitmentHazardModel
@@ -28,6 +30,42 @@ def _unit_interval(name: str, value: float) -> float:
     if not isfinite(value) or not 0.0 <= value <= 1.0:
         raise ValueError(f"{name} must be in [0, 1]")
     return value
+
+
+def _posterior_from_products(
+    terms: Iterable[tuple[frozenset[int], tuple[float, ...]]],
+) -> dict[frozenset[int], float]:
+    """Normalize nonnegative likelihood products without premature underflow.
+
+    Use binary64 for normal products and exact rational products of the
+    represented factors if any positive product is zero or subnormal. The
+    returned posterior is still binary64; a sufficiently tiny posterior mass
+    can round to zero. Callers validate probability inputs before invoking this.
+    """
+    positive = []
+    grouped: dict[frozenset[int], list[float]] = {}
+    needs_exact = False
+    for active, factors in terms:
+        if any(factor == 0.0 for factor in factors):
+            continue
+        positive.append((active, factors))
+        joint = prod(factors)
+        needs_exact |= joint < float_info.min
+        grouped.setdefault(active, []).append(joint)
+
+    if not positive:
+        raise ValueError("observation has zero probability under the supplied model")
+    if needs_exact:
+        exact: dict[frozenset[int], Fraction] = {}
+        for active, factors in positive:
+            joint_exact = prod((Fraction(factor) for factor in factors), start=Fraction(1))
+            exact[active] = exact.get(active, Fraction(0)) + joint_exact
+        total_exact = sum(exact.values(), Fraction(0))
+        return {active: float(mass / total_exact) for active, mass in exact.items()}
+
+    masses = {active: fsum(joints) for active, joints in grouped.items()}
+    evidence = fsum(masses.values())
+    return {active: mass / evidence for active, mass in masses.items()}
 
 
 @dataclass(frozen=True)
@@ -118,27 +156,16 @@ class ActivationBelief:
         sensitivity = _unit_interval("detection_sensitivity", detection_sensitivity)
         specificity = _unit_interval("detection_specificity", detection_specificity)
 
-        unnormalized: dict[frozenset[int], float] = {}
+        terms = []
         for active, prior in self.probability_by_active_set.items():
             is_armed = hazard_index in active
             if is_armed:
                 likelihood = sensitivity if observed_armed else 1.0 - sensitivity
             else:
                 likelihood = 1.0 - specificity if observed_armed else specificity
-            joint = prior * likelihood
-            if joint > 0.0:
-                unnormalized[active] = joint
+            terms.append((active, (prior, likelihood)))
 
-        evidence_probability = sum(unnormalized.values())
-        if evidence_probability == 0.0:
-            raise ValueError("observation has zero probability under the supplied model")
-
-        return ActivationBelief(
-            {
-                active: probability / evidence_probability
-                for active, probability in unnormalized.items()
-            }
-        )
+        return ActivationBelief(_posterior_from_products(terms))
 
     def update_after_trigger_execution(
         self,
@@ -149,16 +176,29 @@ class ActivationBelief:
         detection_sensitivity: float,
         detection_specificity: float,
     ) -> ActivationBelief:
-        """Exact Bayes update for known trigger execution and latent arming."""
-        return self.predict_after_trigger_execution(
-            hazard_index,
-            arming_probability=arming_probability,
-        ).condition_on_arming_observation(
-            hazard_index,
-            observed_armed=observed_armed,
-            detection_sensitivity=detection_sensitivity,
-            detection_specificity=detection_specificity,
-        )
+        """Joint prediction and conditioning for known trigger execution.
+
+        Do not round the predicted masses before observing: a transition mass
+        below binary64 range can yield a representable conditional posterior.
+        An explicitly materialized predictive belief still uses binary64.
+        """
+        self.validate(self._validation_count(hazard_index))
+        q = _unit_interval("arming_probability", arming_probability)
+        sensitivity = _unit_interval("detection_sensitivity", detection_sensitivity)
+        specificity = _unit_interval("detection_specificity", detection_specificity)
+        terms = []
+        for active, prior in self.probability_by_active_set.items():
+            transitions = (
+                ((active, 1.0),) if hazard_index in active else
+                ((active, 1.0 - q), (active | {hazard_index}, q))
+            )
+            for next_active, transition in transitions:
+                if hazard_index in next_active:
+                    likelihood = sensitivity if observed_armed else 1.0 - sensitivity
+                else:
+                    likelihood = 1.0 - specificity if observed_armed else specificity
+                terms.append((next_active, (prior, transition, likelihood)))
+        return ActivationBelief(_posterior_from_products(terms))
 
     def update_after_trigger_attempt(
         self,
@@ -192,7 +232,7 @@ class ActivationBelief:
             if not isfinite(value) or not 0.0 <= value <= 1.0:
                 raise ValueError(f"{name} must be in [0, 1]")
 
-        unnormalized: dict[frozenset[int], float] = {}
+        terms = []
         for active, prior in self.probability_by_active_set.items():
             for crossed, crossing_probability in (
                 (False, 1.0 - execution_probability),
@@ -206,18 +246,9 @@ class ActivationBelief:
                 ) if crossed else (
                     1.0 - detection_specificity if observed_crossing else detection_specificity
                 )
-                joint = prior * crossing_probability * observation_probability
-                if joint > 0.0:
-                    unnormalized[next_active] = unnormalized.get(next_active, 0.0) + joint
+                terms.append((next_active, (prior, crossing_probability, observation_probability)))
 
-        evidence_probability = sum(unnormalized.values())
-        if evidence_probability == 0.0:
-            raise ValueError("observation has zero probability under the supplied model")
-        posterior = {
-            active: probability / evidence_probability
-            for active, probability in unnormalized.items()
-        }
-        return ActivationBelief(posterior)
+        return ActivationBelief(_posterior_from_products(terms))
 
     def probability_armed(self, hazard_index: int) -> float:
         """Return the marginal posterior probability that one hazard is armed."""
