@@ -112,12 +112,20 @@ def main(robot_id="C21", scheduler_factory=None):
         p.error("invalid clearance")
     manifest = json.loads((args.bundle/"manifest.json").read_text())
     bridge_bytes = (args.bundle/"bridge.yaml").read_bytes()
+    world_bytes = (args.bundle/"world.sdf").read_bytes()
+    import xml.etree.ElementTree as ET
+    world = ET.fromstring(world_bytes)
+    sensor = world.find(f"world/model[@name='{robot_id.lower()}']/link/sensor[@name='scan']")
+    if sensor is None or float(sensor.findtext("update_rate")) != 10.0:
+        p.error("matched 10 Hz simulation LiDAR protocol required")
     bridge = json.loads(bridge_bytes)
     command_bridges = [b for b in bridge if b["direction"] == "ROS_TO_GZ"]
     if (manifest.get("id") != robot_id or manifest.get("world_variant") != "commissioning" or
             manifest.get("ppo_control") is not True or
+            manifest.get("simulation_lidar_rate_hz") != 10.0 or
             manifest.get("bounding_radius_m") != args.clearance or
             hashlib.sha256(bridge_bytes).hexdigest() != manifest["bundle_sha256"]["bridge.yaml"] or
+            hashlib.sha256(world_bytes).hexdigest() != manifest["bundle_sha256"]["world.sdf"] or
             len(command_bridges) != 1 or command_bridges[0]["ros_topic_name"] != topic or
             command_bridges[0]["gz_topic_name"] != f"/model/{robot_id.lower()}/cmd_vel"):
         p.error("verified exclusive robot command bridge required")
@@ -139,6 +147,9 @@ def main(robot_id="C21", scheduler_factory=None):
     np.savez(args.out/"initial.npz", **before_weights)
     report = dict(id=robot_id, strategy=strategy, passed=False, physical_robot_trials=0, actuation_commanded=False,
                   configuration=asdict(cfg), seed=42, steps=[], blocks=[], scope="Single commissioning-world on-policy pilot; no reset, held-out evaluation, physical trial or Nav2 superiority claim.")
+    report["feedback_protocol"] = dict(id="matched_10hz_lidar_v2", lidar_rate_hz=10.,
+        max_stamp_skew_ns=350_000_000, max_wall_receipt_age_s=2.,
+        transition_duration_ns=DT_NS, world_sha256=hashlib.sha256(world_bytes).hexdigest())
     if scheduler:
         report["scope"] = "Matched-budget single-world goal-distance curriculum pilot; no world resets within an arm or held-out worlds."
     state = {}
