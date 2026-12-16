@@ -41,4 +41,4 @@ def test_response_requires_exact_finite_radii_and_no_actuation():
     for bad in (dict(response,query_id=2),dict(response,actuation_commanded=0),
                 dict(response,radii_m=dict.fromkeys(RADIUS_KEYS,float("nan")))):
         with pytest.raises(ValueError):
-            validate_response(bad)
+            validate_response(bad,request)
