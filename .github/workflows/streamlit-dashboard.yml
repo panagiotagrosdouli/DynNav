@@ -19,6 +19,7 @@ on:
       - "CLAIM_EVIDENCE_MATRIX.md"
       - "tests/test_recorded_programme.py"
       - "tests/test_streamlit_runtime.py"
+      - "tests/test_streamlit_contribution_runtime.py"
       - "src/dynnav_dashboard/real_data_evidence.py"
       - "src/dynnav_dashboard/**"
       - "scripts/validate_streamlit_app.py"
@@ -47,6 +48,7 @@ on:
       - "CLAIM_EVIDENCE_MATRIX.md"
       - "tests/test_recorded_programme.py"
       - "tests/test_streamlit_runtime.py"
+      - "tests/test_streamlit_contribution_runtime.py"
       - "src/dynnav_dashboard/**"
       - "scripts/validate_streamlit_app.py"
       - "tests/test_streamlit_lab_smoke.py"
@@ -131,3 +133,20 @@ jobs:
             results/manifests/streamlit_validation.json
             streamlit.log
           if-no-files-found: warn
+
+  contribution-renderers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      DYNNAV_RENDERER_SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -e ".[dashboard,dev]"
+      - run: python -m pytest -q tests/test_streamlit_contribution_runtime.py
