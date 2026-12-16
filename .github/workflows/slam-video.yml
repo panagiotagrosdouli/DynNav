@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/slam-video.yml'
       - 'scripts/slam_video/**'
+      - 'ros2_ws/src/dynnav_bringup/scripts/**'
 permissions:
   contents: read
 jobs:
@@ -17,6 +18,7 @@ jobs:
         shell: bash
     env:
       ROS_DOMAIN_ID: '76'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
       LIBGL_ALWAYS_SOFTWARE: '1'
       QT_QPA_PLATFORM: xcb
     steps:
