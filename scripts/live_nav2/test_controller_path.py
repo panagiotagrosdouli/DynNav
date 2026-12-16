@@ -40,6 +40,18 @@ class ControllerPathTest(unittest.TestCase):
         corridor={(x+dx,y+dy) for x,y in route for dx,dy in ((0,0),(1,0),(-1,0),(0,1),(0,-1))}
         self.assertTrue(all(c in corridor for a,b in zip(anchors,anchors[1:]) for c in intersected_cells(a,b)))
 
+    def test_c01_reported_route_shape_preserves_endpoints_and_clearance(self):
+        # Relative cell pattern from C01 run 49753457201; synthetic free grid.
+        route=[(1, y) for y in range(1, 10)] + [(2,9),(2,10),(3,10),(3,11),(3,12)]
+        grid=Map()
+        grid.res=.05
+        points,anchors=adapt(route,grid)
+        self.assertEqual((points[0],points[-1]),(grid.point(route[0]),grid.point(route[-1])))
+        self.assertLess(len(anchors),len(route))
+        self.assertTrue(all(math.dist(a,b)<=grid.res+1e-12 for a,b in zip(points,points[1:])))
+        corridor={(x+dx,y+dy) for x,y in route for dx,dy in ((0,0),(1,0),(-1,0),(0,1),(0,-1))}
+        self.assertTrue(all(c in corridor and grid.free(c) for a,b in zip(anchors,anchors[1:]) for c in intersected_cells(a,b)))
+
     def test_invalid_native_path_is_rejected(self):
         for route in ([(1,1)],[(1,1),(2,2)],[(1,1),(2,1)]):
             with self.assertRaises(ValueError):
