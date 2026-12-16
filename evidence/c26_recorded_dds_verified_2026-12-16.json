@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "run_id": 49732703156,
+  "artifact_id": 16969306527,
+  "source_revision": "ea54a797cd27cbe70292c25e6d3a0265eb5af141",
+  "report_sha256": "13b577c767a90c18a0cb54694fa153250639ae14b824c76c1bd3748da0e13338",
+  "source": {
+    "dataset": "MR.CLAM Dataset1",
+    "mirror": "1988kramer/UTIAS-practice",
+    "revision": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+    "robot_pose_rows": [
+      81877,
+      86988,
+      89106,
+      91537,
+      85606
+    ],
+    "source_sha256": [
+      "c6e6f1d4bd241e8612f0947387c8ec1c3a617438e91be38dc2a9cb70a67ff0a9",
+      "6f18dc6de7925577b74dad293e136743556e5cdd4c3b836bbfb9692a93102fd8",
+      "cd389d151679d8053f58675e1f77a49cc56710d8551c5c8f080e8f902c835380",
+      "9ab55e17a7d5e1677efe72bf9fa9409aa87869849fd9c02d9ef2555fb9fb19ac",
+      "473acf3062890783964aeabc1f9564709e3d96bd34538641f8c387b2e316fea6"
+    ],
+    "snapshots": 12,
+    "max_numeric_age_s": 0.042999982833862305
+  },
+  "honest": {
+    "independent_processes": 5,
+    "rounds": 20,
+    "neighbor_messages_received": 200,
+    "per_agent_receipts": [
+      40,
+      40,
+      40,
+      40,
+      40
+    ],
+    "oracle_parity": true,
+    "receipt_parity": true,
+    "max_final_error_m": 0.000013861461749342434
+  },
+  "missing_message": {
+    "passed": true,
+    "suppressed_agent": 0,
+    "suppressed_round": 3,
+    "completed_rounds": [
+      4,
+      3,
+      4,
+      4,
+      3
+    ],
+    "agents_timed_out": 5,
+    "agents_claiming_success": 0
+  },
+  "physical_dynnav_trials": 0,
+  "actuation_commanded": false,
+  "independent_review": "Downloaded artifact ZIP CRC valid; report SHA-256 and source revision verified; final error independently recomputed from full per-agent traces; receipt counts and timeout outcomes inspected.",
+  "scope": "Original physical pose records replayed into five separate localhost DDS processes. Controlled message omission is a software test. No physical network, BFT guarantee, navigation or localization accuracy claim."
+}
