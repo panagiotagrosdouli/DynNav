@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-16",
+  "workflow_run": 49752117361,
+  "source_revision": "dafe5010a1298dbf8669f589734e1f902e9ccea0",
+  "artifact_id": 16978357885,
+  "artifact_sha256": "f40d8e00c247df93aab7d9097b4cf91c57db225f37e3d3b67206553ce676d285",
+  "artifact_crc_verified": true,
+  "source_license": "CC-BY-NC-SA-4.0",
+  "passed": true,
+  "actual_ros2_dds": true,
+  "physical_robot_trials": 0,
+  "ground_truth_sent_to_worker": false,
+  "raw_or_per_query_data_redistributed": false,
+  "fit_calibration_session": "dynamics_0",
+  "test_session": "lt_changes_0",
+  "fit_count": 39,
+  "calibration_count": 39,
+  "purged_count": 1,
+  "test_count": 217,
+  "received": 217,
+  "radii_per_response": 12,
+  "max_radius_difference_m": 0,
+  "heldout_test_mae_m": 0.013676905596350947,
+  "coverage_90": {
+    "fixed_radius": {
+      "covered": 204,
+      "n": 217,
+      "mean_radius_m": 0.026079227821993775
+    },
+    "raw_proxy": {
+      "covered": 208,
+      "n": 217,
+      "mean_radius_m": 0.03222570469602197
+    },
+    "global_scale": {
+      "covered": 208,
+      "n": 217,
+      "mean_radius_m": 0.03222570469602196
+    },
+    "quantile_bin_scale": {
+      "covered": 209,
+      "n": 217,
+      "mean_radius_m": 0.03492370149259956
+    }
+  },
+  "heldout_truth_sha256": "dec250c27e8a5cd685ba480b194c882091627fe756f38c0caef983f223980b41",
+  "prediction_transcript_sha256": "766d08900fcccf967ca220c39cf6ac25f7f86fec58b72f5f08fa732910b4ab50",
+  "scope": "Aggregate receipt transcribed from CRC- and SHA-256-verified artifact. DDS parity with offline prediction on one held-out recorded session; no new run, superiority, distribution-free coverage, sensor covariance, or physical autonomy claim."
+}
