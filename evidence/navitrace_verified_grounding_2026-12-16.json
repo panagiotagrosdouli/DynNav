@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "run_id": 49662933558,
+  "artifact_id": 16938532874,
+  "code_revision": "283ea86a27d2ed91a9cdd26fd7af6577d94e2641",
+  "source_repo": "leggedrobotics/navitrace",
+  "source_revision": "a570aaa0a3798de0e701372a7cde16ec88ce8064",
+  "license": "CC-BY-4.0",
+  "report_sha256": "f10ee34fb5f893cd3b6ab190e42565c1290a868c4e025808d1095ad2f95ebcae",
+  "public_validation_count": 502,
+  "evaluated_wheeled_scenarios": 276,
+  "rejected": {
+    "wheeled_robot_not_suitable": 226
+  },
+  "country_disjoint_test_counts": {
+    "England": 1,
+    "Germany": 12,
+    "Italy": 1,
+    "Japan": 49,
+    "Portugal": 1,
+    "South Korea": 10,
+    "Spain": 2,
+    "Sweden": 2,
+    "Switzerland": 168,
+    "USA": 25,
+    "Vietnam": 5
+  },
+  "mean_endpoint_error_normalized_image_units": {
+    "training_mean": 0.23895070665158036,
+    "text_only": 0.32982898517846004,
+    "image_only": 0.3063410049525248,
+    "image_text": 0.32683015193467313
+  },
+  "physical_dynnav_trials": 0,
+  "independent_review": "ZIP CRC valid; report SHA-256 verified; all 276 endpoint rows independently averaged and held-out fold counts summed.",
+  "scope": "Public validation endpoint retrieval only; strongly imbalanced country groups. Mean baseline outperforms all retrieval methods. Not VLM, official benchmark, metric navigation or physical trials."
+}
