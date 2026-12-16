@@ -1,0 +1,139 @@
+{
+  "scope": "Exploratory synthetic retained-output reanalysis; not new independent external validation.",
+  "bootstrap": {
+    "unit": "scenario",
+    "reps": 10000,
+    "seed": 20261216,
+    "intervals": "marginal percentile"
+  },
+  "input_sha256": [
+    "e065873facb23770ad7f0d667a9b70638fa67f95f2163e5695af741c6d0d7175",
+    "0c9c9cf46f4fd81034f6e91381cd298b1ff0071d5658c50cada4a22afc624958"
+  ],
+  "shared_planner_rows": 24000,
+  "unique_scenario_seed_pairs_union": 30000,
+  "unique_scenarios_union": 96,
+  "strata": {
+    "shared": {
+      "scenarios": 24,
+      "pairs": 6000,
+      "both_infeasible": 4084,
+      "neither_infeasible": 1311,
+      "baseline_only_infeasible": 560,
+      "history_only_infeasible": 45,
+      "baseline_rate": 0.774,
+      "history_rate": 0.6881666666666667,
+      "paired_micro_risk_difference": -0.08583333333333333,
+      "scenario_macro_risk_difference": -0.08583333333333333,
+      "scenario_bootstrap_95": [
+        -0.163,
+        -0.023333333333333334
+      ],
+      "scenario_macro_path_length_difference": 1.5833333333333333,
+      "scenario_improved": 8,
+      "scenario_tied": 16,
+      "scenario_worsened": 0
+    },
+    "p0_only_old_scenarios": {
+      "scenarios": 24,
+      "pairs": 6000,
+      "both_infeasible": 4156,
+      "neither_infeasible": 1263,
+      "baseline_only_infeasible": 555,
+      "history_only_infeasible": 26,
+      "baseline_rate": 0.7851666666666667,
+      "history_rate": 0.697,
+      "paired_micro_risk_difference": -0.08816666666666667,
+      "scenario_macro_risk_difference": -0.08816666666666667,
+      "scenario_bootstrap_95": [
+        -0.164,
+        -0.026833333333333334
+      ],
+      "scenario_macro_path_length_difference": 1.5833333333333333,
+      "scenario_improved": 8,
+      "scenario_tied": 16,
+      "scenario_worsened": 0
+    },
+    "primary_only_novel_scenarios": {
+      "scenarios": 72,
+      "pairs": 18000,
+      "both_infeasible": 11681,
+      "neither_infeasible": 4607,
+      "baseline_only_infeasible": 1537,
+      "history_only_infeasible": 175,
+      "baseline_rate": 0.7343333333333333,
+      "history_rate": 0.6586666666666666,
+      "paired_micro_risk_difference": -0.07566666666666666,
+      "scenario_macro_risk_difference": -0.07566666666666666,
+      "scenario_bootstrap_95": [
+        -0.10866666666666666,
+        -0.044833333333333336
+      ],
+      "scenario_macro_path_length_difference": 1.5555555555555556,
+      "scenario_improved": 28,
+      "scenario_tied": 44,
+      "scenario_worsened": 0
+    },
+    "p0_full": {
+      "scenarios": 24,
+      "pairs": 12000,
+      "both_infeasible": 8240,
+      "neither_infeasible": 2574,
+      "baseline_only_infeasible": 1115,
+      "history_only_infeasible": 71,
+      "baseline_rate": 0.7795833333333333,
+      "history_rate": 0.6925833333333333,
+      "paired_micro_risk_difference": -0.087,
+      "scenario_macro_risk_difference": -0.08700000000000001,
+      "scenario_bootstrap_95": [
+        -0.16366666666666668,
+        -0.025166666666666667
+      ],
+      "scenario_macro_path_length_difference": 1.5833333333333333,
+      "scenario_improved": 8,
+      "scenario_tied": 16,
+      "scenario_worsened": 0
+    },
+    "primary_full": {
+      "scenarios": 96,
+      "pairs": 24000,
+      "both_infeasible": 15765,
+      "neither_infeasible": 5918,
+      "baseline_only_infeasible": 2097,
+      "history_only_infeasible": 220,
+      "baseline_rate": 0.74425,
+      "history_rate": 0.6660416666666666,
+      "paired_micro_risk_difference": -0.07820833333333334,
+      "scenario_macro_risk_difference": -0.07820833333333334,
+      "scenario_bootstrap_95": [
+        -0.11091666666666666,
+        -0.049541666666666664
+      ],
+      "scenario_macro_path_length_difference": 1.5625,
+      "scenario_improved": 36,
+      "scenario_tied": 60,
+      "scenario_worsened": 0
+    },
+    "deduplicated_union": {
+      "scenarios": 96,
+      "pairs": 30000,
+      "both_infeasible": 19921,
+      "neither_infeasible": 7181,
+      "baseline_only_infeasible": 2652,
+      "history_only_infeasible": 246,
+      "baseline_rate": 0.7524333333333333,
+      "history_rate": 0.6722333333333333,
+      "paired_micro_risk_difference": -0.0802,
+      "scenario_macro_risk_difference": -0.0785,
+      "scenario_bootstrap_95": [
+        -0.110875,
+        -0.0498125
+      ],
+      "scenario_macro_path_length_difference": 1.5625,
+      "scenario_improved": 36,
+      "scenario_tied": 60,
+      "scenario_worsened": 0
+    }
+  },
+  "physical_trials": 0
+}

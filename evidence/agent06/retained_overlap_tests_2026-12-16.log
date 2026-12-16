@@ -1,0 +1,11 @@
+test_conflict (test_overlap_audit.OverlapTests.test_conflict) ... ok
+test_duplicates (test_overlap_audit.OverlapTests.test_duplicates) ... ok
+test_invalid_binary (test_overlap_audit.OverlapTests.test_invalid_binary) ... ok
+test_missing_planner (test_overlap_audit.OverlapTests.test_missing_planner) ... ok
+test_partition (test_overlap_audit.OverlapTests.test_partition) ... ok
+test_unfavorable_pair_preserved (test_overlap_audit.OverlapTests.test_unfavorable_pair_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
