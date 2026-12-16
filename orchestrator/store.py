@@ -172,6 +172,16 @@ class Store:
             else: raise ValueError('unsupported control')
             self.event(c,target,'control:'+action)
 
+    def publication_task(self,task):
+        with self.tx() as c:
+            row=c.execute("SELECT spec,state,checkpoint,result FROM tasks WHERE id=?",(task,)).fetchone()
+            if not row or row['state']!='succeeded': raise ValueError('task has no successful local result')
+            return {k:json.loads(row[k]) for k in ('spec','checkpoint','result')}
+
+    def record_publication(self,task,result):
+        with self.tx() as c:
+            self.event(c,task,'github-publication',result)
+
     def record_monitor(self,snapshot):
         with self.tx() as c:
             c.execute('INSERT INTO monitoring VALUES(1,?) ON CONFLICT(id) DO UPDATE SET snapshot=excluded.snapshot',(encoded(snapshot),))

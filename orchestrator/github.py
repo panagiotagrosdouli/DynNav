@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import time
 import urllib.request
+import urllib.parse
 
 REPO='panagiotagrosdouli/DynNav'
 BASE='https://api.github.com/repos/'+REPO
@@ -24,7 +25,10 @@ class GitHub:
         self.opener=urllib.request.build_opener(NoRedirect())
 
     def request(self,path,method='GET',body=None,diff=False):
-        if not path.startswith('/') or path.startswith('//') or '..' in path or '\\' in path:
+        url=urllib.parse.urlsplit(path)
+        if (not path.startswith('/') or path.startswith('//') or url.scheme or url.netloc or url.fragment
+                or any(p in ('.','..') for p in urllib.parse.unquote(url.path).split('/'))
+                or '\\' in path):
             raise ValueError('invalid repository-relative endpoint')
         time.sleep(max(0.,self.interval-(time.monotonic()-self.last)))
         headers={'Authorization':'Bearer '+self.token,'User-Agent':'dynnav-orchestrator',
