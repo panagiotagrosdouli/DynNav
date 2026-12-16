@@ -1,0 +1,15 @@
+test_actual_c11 (test_audit.Checks.test_actual_c11) ... ok
+test_actual_c19 (test_audit.Checks.test_actual_c19) ... ok
+test_actual_c27 (test_audit.Checks.test_actual_c27) ... ok
+test_bad_count (test_audit.Checks.test_bad_count) ... ok
+test_bad_exclusion (test_audit.Checks.test_bad_exclusion) ... ok
+test_bad_image_rank (test_audit.Checks.test_bad_image_rank) ... ok
+test_bad_label (test_audit.Checks.test_bad_label) ... ok
+test_bad_metric (test_audit.Checks.test_bad_metric) ... ok
+test_corrupted_archive (test_audit.Checks.test_corrupted_archive) ... ok
+test_duplicate_image (test_audit.Checks.test_duplicate_image) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.062s
+
+OK

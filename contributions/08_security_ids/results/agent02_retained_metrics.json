@@ -1,0 +1,197 @@
+{
+  "sources": [
+    {
+      "path": "evidence/c08_c25_real_navbot25_2026-12-14.json",
+      "git_blob": "6defa7c2931ce3383602b112b016b543d419be7f"
+    },
+    {
+      "path": "evidence/c13_mrclam_cross_robot_rollout_2026-12-10.json",
+      "git_blob": "fc5d5788fab38d1acde6757c79b088ff15402104"
+    },
+    {
+      "path": "evidence/c16_mrclam_fedavg_robot_holdout_2026-12-10.json",
+      "git_blob": "76a39388ce55608b7554ab7cf6ea4022fed4537c"
+    }
+  ],
+  "C08_C25": {
+    "duration": {
+      "tp": 63038,
+      "fp": 1608,
+      "fn": 66158,
+      "tn": 14147,
+      "precision": 0.9751260712186369,
+      "recall": 0.4879253227654107,
+      "fpr": 0.10206283719454141,
+      "f1": 0.6504060007635084,
+      "balanced_accuracy": 0.6929312427854346,
+      "macro_attack_recall": 0.3251236717210958,
+      "per_scenario_recall": {
+        "DoS Attack": 0.06815444325481798,
+        "Port Scanning Attack": 0.9999330991804649,
+        "Pubflood": 0.00021208907741251324,
+        "Reverse Shell": 0.9998306519898391,
+        "SSH Bruteforce": 0.19155526573198564,
+        "Subflood": 0.00032,
+        "UnauthSub Attack": 0.01586015281315119
+      }
+    },
+    "robust_multivariate": {
+      "tp": 63038,
+      "fp": 1608,
+      "fn": 66158,
+      "tn": 14147,
+      "precision": 0.9751260712186369,
+      "recall": 0.4879253227654107,
+      "fpr": 0.10206283719454141,
+      "f1": 0.6504060007635084,
+      "balanced_accuracy": 0.6929312427854346,
+      "macro_attack_recall": 0.3251236717210958,
+      "per_scenario_recall": {
+        "DoS Attack": 0.06815444325481798,
+        "Port Scanning Attack": 0.9999330991804649,
+        "Pubflood": 0.00021208907741251324,
+        "Reverse Shell": 0.9998306519898391,
+        "SSH Bruteforce": 0.19155526573198564,
+        "Subflood": 0.00032,
+        "UnauthSub Attack": 0.01586015281315119
+      }
+    }
+  },
+  "C13": {
+    "1": {
+      "constant_twist": {
+        "n": 7186,
+        "translation_rmse_m": 0.01467064437425486,
+        "heading_rmse_rad": 0.11425241803153764
+      },
+      "last_motion": {
+        "n": 7186,
+        "translation_rmse_m": 0.010508418495454284,
+        "heading_rmse_rad": 0.10584652621443166
+      },
+      "instantaneous_residual": {
+        "n": 7186,
+        "translation_rmse_m": 0.012492491520598654,
+        "heading_rmse_rad": 0.08288541662100525
+      },
+      "recurrent_history_residual": {
+        "n": 7186,
+        "translation_rmse_m": 0.009470388366687892,
+        "heading_rmse_rad": 0.0712474377729922
+      }
+    },
+    "3": {
+      "constant_twist": {
+        "n": 7186,
+        "translation_rmse_m": 0.05248794753664832,
+        "heading_rmse_rad": 0.43575965387021465
+      },
+      "last_motion": {
+        "n": 7186,
+        "translation_rmse_m": 0.04130554854965951,
+        "heading_rmse_rad": 0.343372014598465
+      },
+      "instantaneous_residual": {
+        "n": 7186,
+        "translation_rmse_m": 0.0416202777605604,
+        "heading_rmse_rad": 0.28837219205320996
+      },
+      "recurrent_history_residual": {
+        "n": 7186,
+        "translation_rmse_m": 0.035954201480122114,
+        "heading_rmse_rad": 0.2907659844710733
+      }
+    },
+    "5": {
+      "constant_twist": {
+        "n": 7186,
+        "translation_rmse_m": 0.11215262817727178,
+        "heading_rmse_rad": 0.7774026925072458
+      },
+      "last_motion": {
+        "n": 7186,
+        "translation_rmse_m": 0.09073951956224649,
+        "heading_rmse_rad": 0.5946230457377771
+      },
+      "instantaneous_residual": {
+        "n": 7186,
+        "translation_rmse_m": 0.08348139036327303,
+        "heading_rmse_rad": 0.503560425688354
+      },
+      "recurrent_history_residual": {
+        "n": 7186,
+        "translation_rmse_m": 0.079539680863081,
+        "heading_rmse_rad": 0.5342358968014956
+      }
+    }
+  },
+  "C16": {
+    "1": {
+      "constant_twist": {
+        "n": 7289,
+        "translation_rmse_m": 0.014666866014595634,
+        "heading_rmse_rad": 0.11412028131791972
+      },
+      "centralized": {
+        "n": 7289,
+        "translation_rmse_m": 0.013992613228948202,
+        "heading_rmse_rad": 0.10879522010226202
+      },
+      "fedavg_weighted": {
+        "n": 7289,
+        "translation_rmse_m": 0.013992613228948202,
+        "heading_rmse_rad": 0.10879522010226202
+      },
+      "fedavg_uniform": {
+        "n": 7289,
+        "translation_rmse_m": 0.01399248855918727,
+        "heading_rmse_rad": 0.10880112815640007
+      }
+    },
+    "5": {
+      "constant_twist": {
+        "n": 7289,
+        "translation_rmse_m": 0.014666866014595634,
+        "heading_rmse_rad": 0.11412028131791972
+      },
+      "centralized": {
+        "n": 7289,
+        "translation_rmse_m": 0.013678961659490039,
+        "heading_rmse_rad": 0.0955071790321283
+      },
+      "fedavg_weighted": {
+        "n": 7289,
+        "translation_rmse_m": 0.013678974444457282,
+        "heading_rmse_rad": 0.09550979564518453
+      },
+      "fedavg_uniform": {
+        "n": 7289,
+        "translation_rmse_m": 0.013678812289919474,
+        "heading_rmse_rad": 0.09552344416887619
+      }
+    },
+    "20": {
+      "constant_twist": {
+        "n": 7289,
+        "translation_rmse_m": 0.014666866014595634,
+        "heading_rmse_rad": 0.11412028131791972
+      },
+      "centralized": {
+        "n": 7289,
+        "translation_rmse_m": 0.013262309539177706,
+        "heading_rmse_rad": 0.08512900566494269
+      },
+      "fedavg_weighted": {
+        "n": 7289,
+        "translation_rmse_m": 0.01326261503177237,
+        "heading_rmse_rad": 0.08513094751807311
+      },
+      "fedavg_uniform": {
+        "n": 7289,
+        "translation_rmse_m": 0.013262342542184427,
+        "heading_rmse_rad": 0.08513438850533593
+      }
+    }
+  },
+  "scope": "Derived metrics from retained aggregate receipts, not newly trained models or independent raw-data evaluation. Shared sessions/folds are correlated; no statistical significance or independent-site generalization."
+}

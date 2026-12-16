@@ -1,0 +1,44 @@
+{
+  "scope": "Structural retained-aggregate verification only; no raw acquisition, independent ground truth or physical validation.",
+  "input_sha256": "6f9f37200cd47aea553075810aa742b25dd108f41a0be61009a090f52844fe47",
+  "checks": {
+    "c19": {
+      "buildings": 11,
+      "totals": {
+        "raw_term_frequency": {
+          "queries": 783,
+          "top1": 75,
+          "top5": 219,
+          "reciprocal_rank": 153.947092112263
+        },
+        "development_fitted_tfidf": {
+          "queries": 783,
+          "top1": 99,
+          "top5": 279,
+          "reciprocal_rank": 193.62617518022668
+        }
+      }
+    },
+    "c27": {
+      "train_cases": 193,
+      "train_positives": 1,
+      "test_cases": 109,
+      "test_positives": 0,
+      "robot_disjoint": true,
+      "positive_class_evaluation_supported": false
+    }
+  },
+  "passed_negative_control_tests": [
+    "aggregate recall tampering",
+    "aggregate MRR tampering",
+    "impossible reciprocal rank",
+    "duplicate pair",
+    "missing pair",
+    "incorrect random baseline",
+    "overlapping robot IDs",
+    "invalid positive counts",
+    "inconsistent model denominator",
+    "inconsistent weighted Brier",
+    "incorrect prevalence baseline"
+  ]
+}

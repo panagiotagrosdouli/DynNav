@@ -1,0 +1,470 @@
+{
+  "baseline_source_commit": "d30311f9627a68a01fcbfdcab26ecbe8fc26f185",
+  "parent_commit": "df4cbf597cd00ba0a922d258faedafff3ae17dd3",
+  "source_blobs": {
+    "dynnav/planners/grid_map.py": "f29e849873213cfab3cc358e3f01fad519faa65a",
+    "dynnav/recoverability_belief.py": "6264508f50bcfe17d55c24312bc051c1b0bf7b1f",
+    "dynnav/recoverability_joint.py": "7e08c840bfd31c48377ba55885736da179caa629",
+    "benchmarks/agent10/hazard_candidate.py": "e41a348ec2d5e55980556ad2a8869e2e34f61162",
+    "benchmarks/agent10/hazard_benchmark.py": "c8e1f01a9234bfc425661cdb03b14406251e22eb"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "compiler": "GCC 14.2.0",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "cpu": "AMD EPYC 9V74",
+    "cpu_quota": "400000 100000",
+    "memory_limit_bytes": 4294967296
+  },
+  "execution": "verified locally reconstructed subset, single-threaded, manual transcription from executed JSON; full clone DNS failure",
+  "checks": 1006,
+  "seed": 20261216,
+  "warmups": 2,
+  "repetitions": 12,
+  "units": "milliseconds",
+  "cases": {
+    "independent_plain": {
+      "value": 0.41829586029052734,
+      "measurements": {
+        "exact_safe_return_probability": {
+          "wall": [
+            12.100668,
+            11.345678,
+            12.1947,
+            11.528073,
+            12.4529,
+            12.729027,
+            13.291946,
+            12.570407,
+            20.575552,
+            18.036039,
+            18.625088,
+            14.151244
+          ],
+          "cpu": [
+            12.09664,
+            11.343193,
+            12.192041,
+            11.523961,
+            12.446239,
+            12.723199,
+            13.232195,
+            12.564344,
+            20.568174,
+            18.028958,
+            18.6167,
+            14.144397
+          ],
+          "peak_traced_bytes": 5888
+        },
+        "exact_independent_candidate": {
+          "wall": [
+            2.798916,
+            2.55664,
+            2.956042,
+            2.752125,
+            2.825265,
+            2.891555,
+            2.653175,
+            2.866087,
+            3.0405,
+            2.863733,
+            3.62975,
+            3.778714
+          ],
+          "cpu": [
+            2.796087,
+            2.554719,
+            2.953841,
+            2.750238,
+            2.821123,
+            2.888704,
+            2.651582,
+            2.864058,
+            3.037364,
+            2.861063,
+            3.624736,
+            3.773496
+          ],
+          "peak_traced_bytes": 6696
+        }
+      },
+      "profile": [
+        {
+          "function": "exact_safe_return_probability",
+          "calls": 1,
+          "cumulative_seconds": 0.043286008
+        },
+        {
+          "function": "_can_reach_safe_region",
+          "calls": 1024,
+          "cumulative_seconds": 0.03023901
+        },
+        {
+          "function": "neighbors4",
+          "calls": 5440,
+          "cumulative_seconds": 0.015213715
+        },
+        {
+          "function": "in_bounds",
+          "calls": 55444,
+          "cumulative_seconds": 0.008033815
+        },
+        {
+          "function": "from_obstacles",
+          "calls": 1024,
+          "cumulative_seconds": 0.008005792
+        },
+        {
+          "function": "passable",
+          "calls": 16256,
+          "cumulative_seconds": 0.005740397
+        },
+        {
+          "function": "validate",
+          "calls": 1025,
+          "cumulative_seconds": 0.005579739
+        },
+        {
+          "function": "<method 'add' of 'set' objects>",
+          "calls": 9599,
+          "cumulative_seconds": 0.000966695
+        }
+      ]
+    },
+    "joint_plain": {
+      "value": 0.06201171875,
+      "measurements": {
+        "exact_joint_safe_return_probability": {
+          "wall": [
+            18.952602,
+            17.289382,
+            17.701178,
+            18.994615,
+            16.48031,
+            17.900885,
+            19.161909,
+            19.962136,
+            17.532679,
+            16.479709,
+            16.251135,
+            17.138905
+          ],
+          "cpu": [
+            18.945398,
+            17.283553,
+            17.694888,
+            18.988031,
+            16.475023,
+            17.716505,
+            19.154888,
+            19.955605,
+            17.527565,
+            16.475404,
+            16.244602,
+            17.132569
+          ],
+          "peak_traced_bytes": 612720
+        },
+        "exact_joint_candidate": {
+          "wall": [
+            8.223775,
+            7.269584,
+            7.255543,
+            11.326359,
+            7.209624,
+            7.114881,
+            8.370947,
+            9.464808,
+            7.202053,
+            7.172027,
+            7.361314,
+            7.358919
+          ],
+          "cpu": [
+            8.217157,
+            7.263082,
+            7.252045,
+            9.94579,
+            7.205106,
+            7.111337,
+            8.366178,
+            9.457606,
+            7.199418,
+            7.16774,
+            7.35659,
+            7.353716
+          ],
+          "peak_traced_bytes": 613304
+        }
+      },
+      "profile": [
+        {
+          "function": "exact_joint_safe_return_probability",
+          "calls": 1,
+          "cumulative_seconds": 0.053642363
+        },
+        {
+          "function": "validate",
+          "calls": 1,
+          "cumulative_seconds": 0.022417864
+        },
+        {
+          "function": "validate_distribution",
+          "calls": 1,
+          "cumulative_seconds": 0.022405595
+        },
+        {
+          "function": "_can_reach_safe_region",
+          "calls": 1024,
+          "cumulative_seconds": 0.020878505
+        },
+        {
+          "function": "_validate_cell_shape",
+          "calls": 5130,
+          "cumulative_seconds": 0.018951169
+        },
+        {
+          "function": "<built-in method builtins.any>",
+          "calls": 5130,
+          "cumulative_seconds": 0.015478661
+        },
+        {
+          "function": "neighbors4",
+          "calls": 5440,
+          "cumulative_seconds": 0.013427399
+        },
+        {
+          "function": "<genexpr>",
+          "calls": 15390,
+          "cumulative_seconds": 0.01305748
+        }
+      ]
+    },
+    "independent_layers": {
+      "value": 0.41829586029052734,
+      "measurements": {
+        "exact_safe_return_probability": {
+          "wall": [
+            22.960973,
+            23.831758,
+            26.678877,
+            22.504244,
+            24.273375,
+            22.863175,
+            24.895414,
+            22.975506,
+            23.628662,
+            21.645648,
+            21.844188,
+            22.946382
+          ],
+          "cpu": [
+            22.953602,
+            23.824294,
+            26.671646,
+            22.499298,
+            24.266319,
+            22.856989,
+            24.834461,
+            22.968665,
+            23.622684,
+            21.639784,
+            21.83944,
+            22.93864
+          ],
+          "peak_traced_bytes": 10112
+        },
+        "exact_independent_candidate": {
+          "wall": [
+            2.711173,
+            2.536129,
+            2.69604,
+            2.586665,
+            2.952408,
+            3.120441,
+            2.540405,
+            2.734779,
+            2.732025,
+            2.93461,
+            2.601978,
+            2.632234
+          ],
+          "cpu": [
+            2.708336,
+            2.533868,
+            2.693374,
+            2.584252,
+            2.948633,
+            3.116772,
+            2.538946,
+            2.732763,
+            2.729809,
+            2.932419,
+            2.599185,
+            2.630281
+          ],
+          "peak_traced_bytes": 6672
+        }
+      },
+      "profile": [
+        {
+          "function": "exact_safe_return_probability",
+          "calls": 1,
+          "cumulative_seconds": 0.053503683
+        },
+        {
+          "function": "from_obstacles",
+          "calls": 1024,
+          "cumulative_seconds": 0.027773653
+        },
+        {
+          "function": "validate",
+          "calls": 1025,
+          "cumulative_seconds": 0.025590549
+        },
+        {
+          "function": "_can_reach_safe_region",
+          "calls": 1024,
+          "cumulative_seconds": 0.021268988
+        },
+        {
+          "function": "in_bounds",
+          "calls": 129244,
+          "cumulative_seconds": 0.015539333
+        },
+        {
+          "function": "neighbors4",
+          "calls": 5440,
+          "cumulative_seconds": 0.012848378
+        },
+        {
+          "function": "passable",
+          "calls": 16256,
+          "cumulative_seconds": 0.005264087
+        },
+        {
+          "function": "<method 'add' of 'set' objects>",
+          "calls": 9599,
+          "cumulative_seconds": 0.001121402
+        }
+      ]
+    },
+    "joint_layers": {
+      "value": 0.06201171875,
+      "measurements": {
+        "exact_joint_safe_return_probability": {
+          "wall": [
+            28.095615,
+            28.716873,
+            46.785231,
+            29.902153,
+            26.523362,
+            27.968674,
+            27.313915,
+            26.617084,
+            29.334615,
+            27.045269,
+            29.070998,
+            28.821181
+          ],
+          "cpu": [
+            28.088398,
+            28.701076,
+            46.776733,
+            29.895898,
+            26.516335,
+            27.96235,
+            27.306588,
+            26.609744,
+            29.326493,
+            27.03873,
+            29.063744,
+            28.814124
+          ],
+          "peak_traced_bytes": 616696
+        },
+        "exact_joint_candidate": {
+          "wall": [
+            6.99478,
+            7.039267,
+            8.388624,
+            8.318057,
+            6.717242,
+            7.634776,
+            6.767767,
+            7.441654,
+            6.977835,
+            6.519071,
+            7.885565,
+            7.39901
+          ],
+          "cpu": [
+            6.990137,
+            7.034713,
+            8.382622,
+            8.31336,
+            6.713997,
+            7.630376,
+            6.761468,
+            7.437901,
+            6.951059,
+            6.516364,
+            7.879235,
+            7.393895
+          ],
+          "peak_traced_bytes": 613304
+        }
+      },
+      "profile": [
+        {
+          "function": "exact_joint_safe_return_probability",
+          "calls": 1,
+          "cumulative_seconds": 0.077954236
+        },
+        {
+          "function": "from_obstacles",
+          "calls": 1024,
+          "cumulative_seconds": 0.030318066
+        },
+        {
+          "function": "validate",
+          "calls": 1026,
+          "cumulative_seconds": 0.027923865
+        },
+        {
+          "function": "validate",
+          "calls": 1,
+          "cumulative_seconds": 0.022889697
+        },
+        {
+          "function": "validate_distribution",
+          "calls": 1,
+          "cumulative_seconds": 0.022858589
+        },
+        {
+          "function": "_can_reach_safe_region",
+          "calls": 1024,
+          "cumulative_seconds": 0.021727948
+        },
+        {
+          "function": "_validate_cell_shape",
+          "calls": 5130,
+          "cumulative_seconds": 0.01947522
+        },
+        {
+          "function": "in_bounds",
+          "calls": 129326,
+          "cumulative_seconds": 0.016557794
+        }
+      ]
+    }
+  }
+}

@@ -29,16 +29,27 @@ def main():
     diagnostic_sub = node.create_subscription(
         String, "/dynnav/paired_diagnostics",
         lambda msg: diagnostics.append(json.loads(msg.data)), qos)
-    report = {"passed": False, "scope": "synthetic middleware; no actuation", "rows": []}
+    report = {"passed": False, "scope": "synthetic middleware; no actuation",
+              "rows": [], "wait_trace": []}
 
-    def wait(predicate, seconds=8):
+    def wait(phase, predicate, sequence=None, seconds=8):
         start = time.monotonic()
-        while rclpy.ok() and time.monotonic()-start < seconds:
-            rclpy.spin_once(node, timeout_sec=0.05)
-            value = predicate()
-            if value:
-                return value
-        raise RuntimeError("timeout awaiting middleware observation")
+        record = {"phase": phase, "sequence": sequence,
+                  "timeout_s": seconds, "status": "interrupted"}
+        report["wait_trace"].append(record)
+        try:
+            while rclpy.ok() and time.monotonic()-start < seconds:
+                rclpy.spin_once(node, timeout_sec=0.05)
+                value = predicate()
+                if value:
+                    record["status"] = "observed"
+                    return value
+            record["status"] = "not_observed"
+            raise RuntimeError(f"timeout awaiting middleware observation: {phase}")
+        finally:
+            record.update(elapsed_s=time.monotonic()-start,
+                          received_pairs=len(pairs),
+                          received_diagnostics=len(diagnostics))
 
     def send(seq, closed=False, issued=True):
         msg = MissionSnapshot()
@@ -74,10 +85,11 @@ def main():
             pub.publish(grid)
         else:
             pub.publish(msg)
-        pair = wait(lambda: next((p for p in pairs if p.risk_sequence == seq), None))
-        diagnostic = wait(lambda: next((d for d in diagnostics
+        pair = wait("pair", lambda: next((p for p in pairs if p.risk_sequence == seq), None),
+                    sequence=seq)
+        diagnostic = wait("consumer_diagnostic", lambda: next((d for d in diagnostics
                           if d.get("input_sequences") == [seq, seq]
-                          and d.get("consumed_pair")), None))
+                          and d.get("consumed_pair")), None), sequence=seq)
         assert diagnostic["actuation_commanded"] is False
         report["rows"].append({"sequence": seq, "risk_valid": pair.risk_valid,
                                "risk_proxy": pair.risk_proxy, "return_valid": pair.return_valid,
@@ -85,11 +97,11 @@ def main():
         return pair, diagnostic
 
     try:
-        wait(lambda: pub.get_subscription_count() > 0
+        wait("discovery", lambda: pub.get_subscription_count() > 0
              and pair_sub.get_publisher_count() > 0
              and diagnostic_sub.get_publisher_count() > 0)
         # Wait for the consumer's startup diagnostic before sending.
-        assert wait(lambda: next((d for d in diagnostics
+        assert wait("startup_diagnostic", lambda: next((d for d in diagnostics
                                  if d["policy_reason"] == "missing_pair"), None))["emergency_stop"]
         for seq in range(1, 4):
             pair, diagnostic = send(seq)
