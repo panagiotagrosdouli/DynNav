@@ -73,10 +73,13 @@ class Queue:
         c.execute("INSERT INTO events(at,task,event,detail) VALUES(?,?,?,?)", (self.clock(), task, event, detail))
 
     def submit(self, id, agent, kind, payload, resource, *, priority=0, deps=(), attempts=2, timeout=120, cost_cents=0):
-        if agent not in ROLES or kind not in {"archive", "git_audit", "codex"} or not isinstance(id,str) or not 1<=len(id)<=128 or not isinstance(resource,str) or not 1<=len(resource)<=256 or type(priority) is not int or not isinstance(payload,dict):
+        if agent not in ROLES or kind not in {"archive", "git_audit", "codex", "simulation_audit"} or not isinstance(id,str) or not 1<=len(id)<=128 or not isinstance(resource,str) or not 1<=len(resource)<=256 or type(priority) is not int or not isinstance(payload,dict):
             raise ValueError("Invalid task identity or kind")
         if any(type(n) is not int for n in (attempts,timeout,cost_cents)) or not 1 <= attempts <= 5 or not 1 <= timeout <= 3600 or cost_cents < 0:
             raise ValueError("Invalid limits")
+        if kind == "simulation_audit":
+            from .simulation import validate_binding
+            validate_binding(id, agent, resource, cost_cents, payload)
         body = json.dumps(payload, sort_keys=True, allow_nan=False)
         if len(body)>32768: raise ValueError("Task payload too large")
         deps = sorted(set(deps))

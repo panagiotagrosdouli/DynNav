@@ -1,0 +1,70 @@
+{
+  "scope": "Independent synthetic source-level regression and archive identity verification, no physical or production validation",
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "owner_retests": [
+    {
+      "id": "QA-007-003",
+      "pr": 513,
+      "commit": "044abdc331be86a4ca70f645e76fdeb8bbd103c6",
+      "source": "903ed3e1ab1ba88ce9b50e07c4e1f619f0cfbc58",
+      "verifier": "c5954fef0ae93265787feea418703b24c88d1a6f",
+      "passed": 14,
+      "total": 14,
+      "exit_code": 0
+    },
+    {
+      "id": "QA-007-004",
+      "pr": 515,
+      "commit": "3a6766bf9b63412cac450106bd9246ae765181dd",
+      "source": "825b724e141c5ea8037a52cf3864fa29b8485bcd",
+      "verifier": "21bd4bbf281d6425436ea2cc2492dcfac1790cee",
+      "analytic_assertions": 448,
+      "symmetry_passed": 4,
+      "symmetry_total": 4,
+      "overflow_regression_passed": 10,
+      "exit_code": 0
+    },
+    {
+      "id": "QA-007-005",
+      "scope": "canonical only",
+      "pr": 561,
+      "commit": "1594acec404273e086331ee1bce3a70a6384510c",
+      "source": "99e6b8eeb9dd66852507c5eababd26632b5bf085",
+      "gridmap": "f29e849873213cfab3cc358e3f01fad519faa65a",
+      "adapted_verifier": "f0cf521b8b955b5d2ebc338c14e0d8fd01c0f930",
+      "passed": 11520,
+      "total": 11520,
+      "invalid_rejected": 6,
+      "invalid_total": 6,
+      "exit_code": 0
+    }
+  ],
+  "archive": {
+    "id": "QA-007-007",
+    "pr": 564,
+    "commit": "cddd8f60d3930cfd2210b0958925ace07cedeb8d",
+    "worker_blob": "7b5059e4e685ac1fe43e896401ff5a63f92b19dc",
+    "config_blob": "326ca91223740b8dfd1e236961f6159e5d8c8c15",
+    "verifier_blob": "6fa5cc9cb2be9d7386b6c8438299a66c7d81d25c",
+    "baseline": {
+      "passed": 2,
+      "total": 4,
+      "exit_code": 1,
+      "failed": [
+        "atomic_replacement",
+        "in_place_update"
+      ],
+      "observed": "original archive SHA-256 matched; member inventory contained updated.txt"
+    },
+    "candidate": {
+      "worker_blob": "f35d275ebd70897151f3792fc84bb43255928e03",
+      "passed": 4,
+      "total": 4,
+      "exit_code": 0,
+      "compile_exit_code": 0,
+      "change": "Bounded private temporary file snapshot; hash and parse same bytes"
+    },
+    "limits": "Synthetic local ZIP fixtures; deterministic mutation injection, not a production incident. No whole runtime test or security certification."
+  }
+}

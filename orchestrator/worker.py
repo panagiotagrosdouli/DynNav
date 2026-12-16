@@ -114,6 +114,9 @@ def execute(task,root,workspace):
     data=json.loads(task['payload'])
     if task['kind']=='archive': return archive_audit(root,data)
     if task['kind']=='git_audit': return git_audit(root,data)
+    if task['kind']=='simulation_audit':
+        from .simulation import simulation_audit
+        return simulation_audit(task, root, data)
     if task['kind']=='codex': return codex_audit(task,root,workspace,data)
     raise ValueError('Unknown task kind')
 

@@ -1,0 +1,241 @@
+{
+  "schema": 1,
+  "scope": "Exploratory secondary analysis of retained aggregate data; no newly acquired raw dataset, independent reproduction, physical or visual grounding claim.",
+  "pinned_main": "d30311f9627a68a01fcbfdcab26ecbe8fc26f185",
+  "input_path": "evidence/dataset_program_c19_c26_c27_2026-12-14.json",
+  "input_git_blob": "5dc9b44b59ad88d9dbe278138c48b4a803dae6af",
+  "protocol_commit": "24d12a160c46812798b5b2c15b970deafba127ac",
+  "script_commit": "c1066f1b376cd3a18ce5bcf8a681bd75c7787241",
+  "execution_environment": "ChatGPT Code Mode JavaScript runtime; no Node process or network filesystem; same pure functions executed here; Node CLI wrapper not executed here.",
+  "actual_status": "completed",
+  "analysis": {
+    "buildings": 11,
+    "queries": 783,
+    "bootstrap_reps": 20000,
+    "seed": 20261216,
+    "per_building": [
+      {
+        "scan": "2azQ1b91cZZ",
+        "n": 100,
+        "baseline": [
+          12,
+          31,
+          22.535039183569967
+        ],
+        "tfidf": [
+          17,
+          45,
+          30.680867569459313
+        ]
+      },
+      {
+        "scan": "8194nk5LbLH",
+        "n": 15,
+        "baseline": [
+          5,
+          11,
+          7.709523809523809
+        ],
+        "tfidf": [
+          8,
+          12,
+          9.66111111111111
+        ]
+      },
+      {
+        "scan": "EU6Fwq7SyZv",
+        "n": 64,
+        "baseline": [
+          9,
+          22,
+          16.215101537591142
+        ],
+        "tfidf": [
+          15,
+          31,
+          22.583502964690744
+        ]
+      },
+      {
+        "scan": "QUCTc6BB5sX",
+        "n": 93,
+        "baseline": [
+          6,
+          17,
+          13.499884101607073
+        ],
+        "tfidf": [
+          14,
+          39,
+          26.31233992781684
+        ]
+      },
+      {
+        "scan": "TbHJrupSAjP",
+        "n": 100,
+        "baseline": [
+          7,
+          25,
+          16.86463925693919
+        ],
+        "tfidf": [
+          10,
+          32,
+          21.23355673365222
+        ]
+      },
+      {
+        "scan": "X7HyMhZNoso",
+        "n": 98,
+        "baseline": [
+          11,
+          31,
+          21.385253448879904
+        ],
+        "tfidf": [
+          7,
+          33,
+          21.59832777211154
+        ]
+      },
+      {
+        "scan": "Z6MFQCViBuw",
+        "n": 60,
+        "baseline": [
+          2,
+          9,
+          7.009362095978198
+        ],
+        "tfidf": [
+          1,
+          9,
+          6.230408361331341
+        ]
+      },
+      {
+        "scan": "oLBMNvg9in8",
+        "n": 100,
+        "baseline": [
+          12,
+          30,
+          21.32759631521467
+        ],
+        "tfidf": [
+          12,
+          36,
+          23.829040347698086
+        ]
+      },
+      {
+        "scan": "pLe4wQe7qrG",
+        "n": 6,
+        "baseline": [
+          1,
+          5,
+          2.3333333333333335
+        ],
+        "tfidf": [
+          0,
+          5,
+          2.083333333333333
+        ]
+      },
+      {
+        "scan": "x8F5xyUWy9e",
+        "n": 47,
+        "baseline": [
+          4,
+          17,
+          10.748596701630376
+        ],
+        "tfidf": [
+          6,
+          15,
+          11.23692779054608
+        ]
+      },
+      {
+        "scan": "zsNo4HB9uLZ",
+        "n": 100,
+        "baseline": [
+          6,
+          21,
+          14.318762327995337
+        ],
+        "tfidf": [
+          9,
+          22,
+          18.17675926847609
+        ]
+      }
+    ],
+    "endpoints": [
+      {
+        "metric": "recall_at_1",
+        "baseline_macro": 0.11871143120940895,
+        "tfidf_macro": 0.14672734366411444,
+        "macro_difference": 0.028015912454705482,
+        "micro_difference": 0.03065134099616858,
+        "cluster_bootstrap_95": [
+          -0.025284377680691042,
+          0.07774921486657932
+        ],
+        "signflip_p": 0.345703125,
+        "positive_buildings": 7,
+        "negative_buildings": 3,
+        "tied_buildings": 1,
+        "holm_p": 0.345703125
+      },
+      {
+        "metric": "recall_at_5",
+        "baseline_macro": 0.3628400930784743,
+        "tfidf_macro": 0.4266315274627976,
+        "macro_difference": 0.06379143438432341,
+        "micro_difference": 0.07662835249042145,
+        "cluster_bootstrap_95": [
+          0.02064316635745208,
+          0.1122721163245357
+        ],
+        "signflip_p": 0.01953125,
+        "positive_buildings": 8,
+        "negative_buildings": 1,
+        "tied_buildings": 2,
+        "holm_p": 0.05859375
+      },
+      {
+        "metric": "mrr",
+        "baseline_macro": 0.23777923997206185,
+        "tfidf_macro": 0.2845099058832384,
+        "macro_difference": 0.046730665911176576,
+        "micro_difference": 0.05067571273047728,
+        "cluster_bootstrap_95": [
+          0.013963503423192079,
+          0.07944855338535245
+        ],
+        "signflip_p": 0.029296875,
+        "positive_buildings": 9,
+        "negative_buildings": 2,
+        "tied_buildings": 0,
+        "holm_p": 0.05859375
+      }
+    ],
+    "c27_support": {
+      "train_cases": 193,
+      "train_positives": 1,
+      "test_cases": 109,
+      "test_positives": 0,
+      "interpretation": "No positive-class validation; no revisit is not physical infeasibility."
+    }
+  },
+  "passed_tests": [
+    "zero signflip",
+    "all-positive signflip",
+    "Holm known answer",
+    "deterministic bootstrap",
+    "constant bootstrap",
+    "duplicate pair rejection",
+    "missing pair rejection",
+    "invalid counts rejection"
+  ],
+  "physical_dynnav_trials": 0
+}

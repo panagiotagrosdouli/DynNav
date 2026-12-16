@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "scope": "Independent local queue reliability and failure isolation tests; no live AI, external execution, cloud, physical validation or live merge",
+  "pinned_main": "581b850a7a9006ddc683310bf9f8fdbe53d5251f",
+  "candidate_pr": 550,
+  "candidate_commit": "e3ff779af7b985f656312a8283cd6865c3668750",
+  "candidate_blob": "8ec6d42ee0c2eb4a9b9163d231d2abab277ee792",
+  "verifier_blob": "34b12f4434b6eee2154097404ba5c29ee2226a49",
+  "python": "3.13.5",
+  "baseline": {
+    "passed": 6,
+    "total": 21,
+    "exit_code": 1,
+    "failed": [
+      "claim lease nan",
+      "heartbeat lease nan",
+      "claim lease inf",
+      "heartbeat lease inf",
+      "claim lease True",
+      "heartbeat lease True",
+      "claim lease 1e+100",
+      "heartbeat lease 1e+100",
+      "capacity nan",
+      "capacity inf",
+      "capacity 1.5",
+      "capacity True",
+      "capacity 5",
+      "explicit recovery confirmation",
+      "workspace failure isolation"
+    ],
+    "nan_diagnostic": {
+      "stored_expiry": null,
+      "finish": false,
+      "next_claim": null,
+      "status": "running"
+    }
+  },
+  "local_candidate": {
+    "blob": "0a798dd515486d5fa040b553439b65b33acecf35",
+    "passed": 21,
+    "total": 21,
+    "exit_code": 0,
+    "changes": [
+      "finite positive lease up to 3600 seconds; preserve fractional valid leases",
+      "strict integer worker limits 1..4",
+      "confirmed_dead must be Boolean True",
+      "move workspace mkdir into worker try block"
+    ]
+  },
+  "local_independent_prototype": {
+    "status": "standalone QA reference, not production repository scheduler",
+    "tests_passed": 18,
+    "tests_total": 18,
+    "git_blob_audit_tasks": [
+      {
+        "agent": "04",
+        "path": "SECURITY.md",
+        "blob": "33bdd9b697b6110b7278de2745a5f3038997f68e",
+        "bytes": 787,
+        "lines": 21,
+        "attempts": 1
+      },
+      {
+        "agent": "07",
+        "path": "dynnav/__init__.py",
+        "blob": "d40610dc914c83c12d749c79282dad59ca8268e4",
+        "bytes": 1254,
+        "lines": 56,
+        "imports": 3,
+        "functions": 0,
+        "attempts": 1
+      }
+    ],
+    "api_calls": 0,
+    "live_ai": false,
+    "live_merge": false,
+    "limitation": "GitHub adapter fixture tests only; Codex and Docker absent; no persistent host or credentials; local archive not pushed to avoid duplicate runtime ownership"
+  },
+  "actions_snapshot": {
+    "queued": 341,
+    "in_progress": 66,
+    "pending": 7
+  },
+  "existing_automations_changed": 0
+}

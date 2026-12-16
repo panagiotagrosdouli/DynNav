@@ -30,6 +30,10 @@ Remove `--once` to process newly submitted tasks continuously while the host and
 
 Optional consistent global flags before the subcommand: `--workers 2`, `--daily-cents 0`, `--monthly-cents 0`, `--agent-budgets /operator-owned/policy.json` (mapping role IDs to integer cents). Policy is pinned in the database; a conflicting process is refused. Reservations are charged conservatively per attempt and are not actual invoices. Paid provider execution is not implemented/enabled; nonzero limits do not authorize billing. The default has two workers and zero external spend.
 
+## Agent 11 simulation evidence adapter (candidate)
+
+The `simulation_audit` task kind accepts only an operator-approved, complete Agent 11 manifest as `payload`, role `11`, zero `cost_cents`, a queue `id` equal to `payload.task_id`, and `resource` equal to `simulation-archive:` followed by the manifest's archive SHA-256. It uses the fixed read-only worker in `tools/agent11_orchestrator_worker.py` through the same supervised, fenced child-process execution path as local audits. Python 3.11+ is required for this handler. Provide the original ZIP in trusted immutable/read-only input storage; the operator remains responsible for authentic artifact identity. No external fetch, model call, arbitrary command or extraction. A completed queue task means the audit completed; `reported_mission_passed:false` remains a failed archived mission. Scientific and physical validation remain `not_assessed`. A new regression exercises twelve simultaneous role leases followed by twelve actual local audit jobs on synthetic inputs, not twelve AI sessions. The candidate must pass its new CI and independent security/Studio review before selection or activation.
+
 ## Dashboard and Studio contract
 
 In a separate local terminal, set a randomly generated operator token without printing or committing it (for example `export DYNNAV_OPERATOR_TOKEN=$(python -c 'import secrets; print(secrets.token_urlsafe(32))')`). Start:

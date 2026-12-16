@@ -1,0 +1,11 @@
+item,manufacturer,part,qty,verified_spec,source,cost,status
+Motor,Pololu,4755,2,"12 V; 37x73 mm; 102.08:1; 6533 CPR; 100 rpm","https://www.pololu.com/product/4755",UNVERIFIED,CANDIDATE
+Motor driver,Pololu,2991,2,"17 A advertised continuous; default sleep input high","https://www.pololu.com/product/2991",UNVERIFIED,CANDIDATE
+Compute,Raspberry Pi,Pi 5,1,"recommended 5 V 5 A USB-C PD","https://www.raspberrypi.com/products/raspberry-pi-5/",UNVERIFIED,CANDIDATE
+LiDAR,SLAMTEC,A2M12,1,"A2 variant; verify scan-plane and connector drawing","https://www.slamtec.com/en/lidar/a2spec",UNVERIFIED,CANDIDATE
+Battery and BMS,TBD,TBD,1,"voltage range; peak current; charging and protection review",TBD,UNVERIFIED,ESSENTIAL_UNSELECTED
+MCU,TBD,TBD,1,"encoder timers; independent watchdog; timestamping",TBD,UNVERIFIED,ESSENTIAL_UNSELECTED
+Hardware cutoff and protection,TBD,TBD,1,"independent latched interruption; ratings TBD",TBD,UNVERIFIED,ESSENTIAL_UNSELECTED
+Wheel hubs bearings caster and mounts,TBD,TBD,1,"load and retention verified against drawings",TBD,UNVERIFIED,ESSENTIAL_UNSELECTED
+IMU,TBD,TBD,1,"synchronized timestamps and calibration",TBD,UNVERIFIED,ESSENTIAL_UNSELECTED
+RGB-D and event sensing,TBD,TBD,1,"contribution-specific; event sensor not RGB proxy",TBD,UNVERIFIED,OPTIONAL_UNSELECTED

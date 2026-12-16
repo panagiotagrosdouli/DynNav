@@ -1,0 +1,418 @@
+{
+  "source": {
+    "official": "https://asrl.utias.utoronto.ca/datasets/mrclam/",
+    "paper": "https://doi.org/10.1177/0278364911398404",
+    "mirror": "1988kramer/UTIAS-practice",
+    "commit": "ed9ec8192b803c90aa0335b6c77850f17e5e8f4c",
+    "files": [
+      {
+        "path": "Barcodes.dat",
+        "git_blob": "3b4c2f710b2d7894db83dd95fef2abf9e2440632",
+        "ascii_length": 404,
+        "sha256": "11049b54d75d8142297fe6473686dc406e0d74312b1dc679c6f3c3d826328a0b"
+      },
+      {
+        "path": "Robot1_Measurement.dat",
+        "git_blob": "8d26fbe13e8b17c22a13b95f4e6638a8e4505b95",
+        "ascii_length": 229138,
+        "sha256": "3257dd730fe65773e0a093c2aa45da998ab8c790f666d0477f6976d03aef1abf"
+      },
+      {
+        "path": "Robot2_Measurement.dat",
+        "git_blob": "1fb2b8f2ab405a52c40c632ec2d650b71eda7a09",
+        "ascii_length": 268178,
+        "sha256": "af9746edb6d6023aebb4a09105988db9b530391de2de4f9041ecea30977472e6"
+      },
+      {
+        "path": "Robot3_Measurement.dat",
+        "git_blob": "43a62f12ec2b11cf5711c5e97678bb280c91321d",
+        "ascii_length": 349898,
+        "sha256": "2ad96e0d6a4fab5ee165ddb946c554ee0d80aeaf4def12621139b48410fb4a84"
+      },
+      {
+        "path": "Robot4_Measurement.dat",
+        "git_blob": "3856cc75b1dbb4c73554d695793b35efc84f1581",
+        "ascii_length": 159858,
+        "sha256": "4a8cb16e910b963e3614b12e08ad87a392078df61b5e81dc22074658f5e59568"
+      },
+      {
+        "path": "Robot5_Measurement.dat",
+        "git_blob": "f92591298b1ebe0f4d7677115ed09a312cdb0225",
+        "ascii_length": 351898,
+        "sha256": "31813e405d86e6a0de5243bea2ce39035f6daef0a54e0fd8949d14333f8a6593"
+      }
+    ],
+    "license_note": "Official MR.CLAM website invites research use with attribution; redistribution license not established. Pinned mirror identity verified by GitHub blob identifiers and byte lengths; raw files not retained."
+  },
+  "source_rows": 33947,
+  "directed_pairs": 20,
+  "cut_s": [
+    1248272273.862,
+    1248273167.4822001,
+    1248273465.3556,
+    1248273763.229001
+  ],
+  "split_counts": [
+    3277,
+    1022,
+    1501
+  ],
+  "excluded": {
+    "duplicate_or_zero_dt": 0,
+    "overlong_gap": 607
+  },
+  "training_rate_gain": 0.15629818950340393,
+  "metrics": {
+    "persistence": {
+      "mae_m": 0.028051299133910777,
+      "rmse_m": 0.05540413571654196,
+      "macro_pair_mae_m": 0.03652188010100802,
+      "radius90_m": 0.09400000000000008,
+      "heldout_coverage": 0.9227181878747501,
+      "range_below_half_m": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1501,
+        "precision": null,
+        "recall": null
+      },
+      "per_pair": {
+        "1->2": {
+          "n": 51,
+          "mae_m": 0.07127450980392154
+        },
+        "1->3": {
+          "n": 11,
+          "mae_m": 0.08709090909090915
+        },
+        "1->4": {
+          "n": 5,
+          "mae_m": 0.02740000000000009
+        },
+        "1->5": {
+          "n": 5,
+          "mae_m": 0.023199999999999932
+        },
+        "2->1": {
+          "n": 130,
+          "mae_m": 0.0457923076923077
+        },
+        "2->3": {
+          "n": 15,
+          "mae_m": 0.05286666666666668
+        },
+        "2->4": {
+          "n": 46,
+          "mae_m": 0.04076086956521741
+        },
+        "2->5": {
+          "n": 28,
+          "mae_m": 0.03560714285714288
+        },
+        "3->1": {
+          "n": 182,
+          "mae_m": 0.04353846153846152
+        },
+        "3->2": {
+          "n": 238,
+          "mae_m": 0.023319327731092424
+        },
+        "3->4": {
+          "n": 420,
+          "mae_m": 0.016099999999999982
+        },
+        "4->1": {
+          "n": 176,
+          "mae_m": 0.014534090909090868
+        },
+        "5->1": {
+          "n": 67,
+          "mae_m": 0.02353731343283586
+        },
+        "5->2": {
+          "n": 52,
+          "mae_m": 0.019923076923076908
+        },
+        "5->3": {
+          "n": 37,
+          "mae_m": 0.023405405405405397
+        },
+        "5->4": {
+          "n": 38,
+          "mae_m": 0.036
+        }
+      }
+    },
+    "training_median": {
+      "mae_m": 1.4988977348434451,
+      "rmse_m": 1.9249316162784642,
+      "macro_pair_mae_m": 1.1976111718780933,
+      "radius90_m": 2.035,
+      "heldout_coverage": 0.704197201865423,
+      "range_below_half_m": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1501,
+        "precision": null,
+        "recall": null
+      },
+      "per_pair": {
+        "1->2": {
+          "n": 51,
+          "mae_m": 0.7739607843137256
+        },
+        "1->3": {
+          "n": 11,
+          "mae_m": 1.7303636363636363
+        },
+        "1->4": {
+          "n": 5,
+          "mae_m": 0.5378000000000001
+        },
+        "1->5": {
+          "n": 5,
+          "mae_m": 2.7618
+        },
+        "2->1": {
+          "n": 130,
+          "mae_m": 1.0488769230769233
+        },
+        "2->3": {
+          "n": 15,
+          "mae_m": 0.9548666666666665
+        },
+        "2->4": {
+          "n": 46,
+          "mae_m": 1.1019130434782611
+        },
+        "2->5": {
+          "n": 28,
+          "mae_m": 0.3284285714285713
+        },
+        "3->1": {
+          "n": 182,
+          "mae_m": 1.8393021978022006
+        },
+        "3->2": {
+          "n": 238,
+          "mae_m": 0.7395294117647059
+        },
+        "3->4": {
+          "n": 420,
+          "mae_m": 2.7048452380952273
+        },
+        "4->1": {
+          "n": 176,
+          "mae_m": 0.6542159090909089
+        },
+        "5->1": {
+          "n": 67,
+          "mae_m": 1.2766343283582084
+        },
+        "5->2": {
+          "n": 52,
+          "mae_m": 1.0896538461538459
+        },
+        "5->3": {
+          "n": 37,
+          "mae_m": 1.3983513513513512
+        },
+        "5->4": {
+          "n": 38,
+          "mae_m": 0.22123684210526287
+        }
+      }
+    },
+    "constant_range_rate": {
+      "mae_m": 0.03380207238249779,
+      "rmse_m": 0.06946450587137323,
+      "macro_pair_mae_m": 0.03932907673209834,
+      "radius90_m": 0.09072857170591497,
+      "heldout_coverage": 0.9080612924716855,
+      "range_below_half_m": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1501,
+        "precision": null,
+        "recall": null
+      },
+      "per_pair": {
+        "1->2": {
+          "n": 51,
+          "mae_m": 0.04530962792863033
+        },
+        "1->3": {
+          "n": 11,
+          "mae_m": 0.11147871669316446
+        },
+        "1->4": {
+          "n": 5,
+          "mae_m": 0.02746503990664433
+        },
+        "1->5": {
+          "n": 5,
+          "mae_m": 0.04032289841224159
+        },
+        "2->1": {
+          "n": 130,
+          "mae_m": 0.03749835337232707
+        },
+        "2->3": {
+          "n": 15,
+          "mae_m": 0.02874965836641987
+        },
+        "2->4": {
+          "n": 46,
+          "mae_m": 0.04561155233933234
+        },
+        "2->5": {
+          "n": 28,
+          "mae_m": 0.03694087265867962
+        },
+        "3->1": {
+          "n": 182,
+          "mae_m": 0.06721754298915004
+        },
+        "3->2": {
+          "n": 238,
+          "mae_m": 0.0282495585798501
+        },
+        "3->4": {
+          "n": 420,
+          "mae_m": 0.02350649239442751
+        },
+        "4->1": {
+          "n": 176,
+          "mae_m": 0.022279427718769656
+        },
+        "5->1": {
+          "n": 67,
+          "mae_m": 0.033128471787227776
+        },
+        "5->2": {
+          "n": 52,
+          "mae_m": 0.026123748072663787
+        },
+        "5->3": {
+          "n": 37,
+          "mae_m": 0.011093095890516436
+        },
+        "5->4": {
+          "n": 38,
+          "mae_m": 0.044290170603528405
+        }
+      }
+    },
+    "trained_shrunk_rate": {
+      "mae_m": 0.027400616952379723,
+      "rmse_m": 0.05252396646338048,
+      "macro_pair_mae_m": 0.03440277318064989,
+      "radius90_m": 0.08751618204974854,
+      "heldout_coverage": 0.9180546302465024,
+      "range_below_half_m": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1501,
+        "precision": null,
+        "recall": null
+      },
+      "per_pair": {
+        "1->2": {
+          "n": 51,
+          "mae_m": 0.0632118658640863
+        },
+        "1->3": {
+          "n": 11,
+          "mae_m": 0.07821507250113235
+        },
+        "1->4": {
+          "n": 5,
+          "mae_m": 0.026308985862610167
+        },
+        "1->5": {
+          "n": 5,
+          "mae_m": 0.025876278020884057
+        },
+        "2->1": {
+          "n": 130,
+          "mae_m": 0.04134660312558471
+        },
+        "2->3": {
+          "n": 15,
+          "mae_m": 0.04361093255827469
+        },
+        "2->4": {
+          "n": 46,
+          "mae_m": 0.0406369404852644
+        },
+        "2->5": {
+          "n": 28,
+          "mae_m": 0.03436009701699468
+        },
+        "3->1": {
+          "n": 182,
+          "mae_m": 0.04517284292821731
+        },
+        "3->2": {
+          "n": 238,
+          "mae_m": 0.02239086204558109
+        },
+        "3->4": {
+          "n": 420,
+          "mae_m": 0.016952900490930938
+        },
+        "4->1": {
+          "n": 176,
+          "mae_m": 0.015173120677645768
+        },
+        "5->1": {
+          "n": 67,
+          "mae_m": 0.02213597000467091
+        },
+        "5->2": {
+          "n": 52,
+          "mae_m": 0.019034013882757606
+        },
+        "5->3": {
+          "n": 37,
+          "mae_m": 0.020103987610401598
+        },
+        "5->4": {
+          "n": 38,
+          "mae_m": 0.03591389781536166
+        }
+      }
+    }
+  },
+  "scope": "One MR.CLAM session; predicts the next recorded range conditional on the specified inter-observation horizon. Future horizon supplied equally to all rate baselines. No collision truth, communications, control or task allocation. Overlapping windows and pairs are correlated.",
+  "sha256": [
+    {
+      "path": "Barcodes.dat",
+      "sha256": "11049b54d75d8142297fe6473686dc406e0d74312b1dc679c6f3c3d826328a0b"
+    },
+    {
+      "path": "Robot1_Measurement.dat",
+      "sha256": "3257dd730fe65773e0a093c2aa45da998ab8c790f666d0477f6976d03aef1abf"
+    },
+    {
+      "path": "Robot2_Measurement.dat",
+      "sha256": "af9746edb6d6023aebb4a09105988db9b530391de2de4f9041ecea30977472e6"
+    },
+    {
+      "path": "Robot3_Measurement.dat",
+      "sha256": "2ad96e0d6a4fab5ee165ddb946c554ee0d80aeaf4def12621139b48410fb4a84"
+    },
+    {
+      "path": "Robot4_Measurement.dat",
+      "sha256": "4a8cb16e910b963e3614b12e08ad87a392078df61b5e81dc22074658f5e59568"
+    },
+    {
+      "path": "Robot5_Measurement.dat",
+      "sha256": "31813e405d86e6a0de5243bea2ce39035f6daef0a54e0fd8949d14333f8a6593"
+    }
+  ]
+}

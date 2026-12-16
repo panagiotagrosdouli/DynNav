@@ -1,0 +1,18 @@
+{
+  "cadquery": "2.8.0",
+  "solid_count": 12,
+  "overlaps": [],
+  "overlap_threshold_mm3": 0.01,
+  "step_valid": true,
+  "motor_engagement_mm": 13,
+  "axle_engagement_mm": 13,
+  "shaft_end_gap_mm": 4,
+  "bearing_centers_mm": [
+    122,
+    150
+  ],
+  "wheel_center_mm": 182.5,
+  "wheel_inner_face_mm": 162.5,
+  "base_extension_mm": 4,
+  "scope": "right-side nominal packaging, not tolerance/retention/strength or full-robot validation"
+}
