@@ -95,3 +95,63 @@ def score_candidates(candidates: Iterable[ViewCandidate], weights: NBVWeights | 
             )
         )
     return rows
+
+
+@dataclass(frozen=True)
+class ConstrainedNBVResult:
+    selected: str | None
+    eligible: tuple[str, ...]
+    rejected: tuple[tuple[str, tuple[str, ...]], ...]
+
+
+def constrained_nbv(
+    candidates: Iterable[ViewCandidate],
+    *,
+    min_returnability: float,
+    max_path_risk: float,
+    min_connectivity: float = 0.0,
+) -> ConstrainedNBVResult:
+    """Maximize classical gain/cost over explicitly admissible candidates.
+
+    Scores must be finite; risk, returnability and connectivity are supplied
+    on [0, 1], not necessarily calibrated probabilities. No feasible view
+    means abstention, not automatic fallback motion. Ties use lexical name.
+    Positive travel cost is required; stationary sensing needs another model.
+    The historic soft scoring API is unchanged.
+    """
+    import math
+
+    for value in (min_returnability, max_path_risk, min_connectivity):
+        if not math.isfinite(value) or not 0 <= value <= 1:
+            raise ValueError("thresholds must be finite and in [0, 1]")
+    accepted: list[tuple[str, float]] = []
+    rejected: list[tuple[str, tuple[str, ...]]] = []
+    seen: set[str] = set()
+    for c in candidates:
+        if not isinstance(c.name, str) or not c.name.strip() or c.name in seen:
+            raise ValueError("candidate names must be nonempty and unique")
+        seen.add(c.name)
+        if (not math.isfinite(c.information_gain) or c.information_gain < 0
+                or not math.isfinite(c.travel_cost) or c.travel_cost <= 0):
+            raise ValueError("gain must be finite and nonnegative; cost finite and positive")
+        for value in (c.path_risk, c.returnability, c.connectivity):
+            if not math.isfinite(value) or not 0 <= value <= 1:
+                raise ValueError("candidate risk, returnability and connectivity must be in [0, 1]")
+        reasons = tuple(reason for failed, reason in (
+            (c.returnability < min_returnability, "returnability"),
+            (c.path_risk > max_path_risk, "path_risk"),
+            (c.connectivity < min_connectivity, "connectivity"),
+        ) if failed)
+        if reasons:
+            rejected.append((c.name, reasons))
+        else:
+            score = classic_nbv_score(c)
+            if not math.isfinite(score):
+                raise ValueError("nonfinite gain/cost score")
+            accepted.append((c.name, score))
+    accepted.sort(key=lambda pair: (-pair[1], pair[0]))
+    return ConstrainedNBVResult(
+        accepted[0][0] if accepted else None,
+        tuple(name for name, _ in accepted),
+        tuple(sorted(rejected)),
+    )
