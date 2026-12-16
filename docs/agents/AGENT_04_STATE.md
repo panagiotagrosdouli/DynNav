@@ -26,3 +26,10 @@
 
 - C08–C27: 40/40 canonical bilingual README files fetched and narrow-scanned in four batches. Together with batch 2: 50/50 files scanned, 0 failed retrievals, 0 language-link additions, 0 missing relative targets flagged. C01 and C03 were separately checked and updated in batch 1. Thus canonical C01–C27 EN/GR navigation has been checked at narrow relative-link level; semantic review remains incomplete. See the [scan](../audits/AGENT_04_CONTRIBUTION_NAVIGATION.json).
 - Next: C00 publication and model review; contribution-specific source, datasets, claims, robot models and broader docs; run existing integrity workflow and regenerate manifests.
+
+## Batches 7–10 — fleet model documentation and live evidence navigation
+
+- All 26 dedicated SDF model files retrieved at the pinned baseline and statically field-scanned; 26/26 dimensions, wheel radii and base-link mass values match the registry. The registry mass excludes wheel/caster link masses. See [fleet table](../../robots/README.md) and [per-model checks](../audits/AGENT_04_ROBOT_MODEL_CHECKS.json).
+- A04-008 (documentation clarification, not a confirmed hardware defect): the registry mass is chassis mass, not total simulated or physical mass. Chassis dimensions are not full envelope dimensions. Owner Agent 04, coordinate with Agent 03 if schema or generated assets change.
+- Added current C01/C03 outcome boundaries to live Nav2 guide and retained video index. No new ROS 2 execution, CAD validation, XML schema validation, physical measurements or simulation tests.
+- Remaining next tasks: full content review and scientific evidence verification for C00–C27, all remaining tracked files, robot interfaces/URDF generation/CAD, data authenticity, website parity, existing CI and generated manifests. No source or license changes.

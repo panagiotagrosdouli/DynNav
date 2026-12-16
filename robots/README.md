@@ -1,5 +1,44 @@
 # DynNav research robot fleet — C01–C26
 
+## Static model specifications / Στατικές προδιαγραφές μοντέλων
+
+At the pinned revision `d30311f9627a68a01fcbfdcab26ecbe8fc26f185`, all 26 dedicated SDF files were retrieved and their chassis box dimensions, explicit link masses, wheel radius, model sensors, topics and differential-drive plugin fields were extracted. The registry agrees with chassis length/width, wheel radius and the first (base) link mass in all 26 files. The registry's `mass_kg` is **chassis/base-link mass**, not total simulated mass. Each model includes additional wheel and caster inertial masses. Chassis collision-box dimensions are not the robot's overall external envelope. These are simulation model parameters, not measured manufactured-robot specifications.
+
+Στο συγκεκριμένο commit, τα πεδία και των 26 μοντέλων SDF ελέγχθηκαν στατικά. Η μάζα του μητρώου αφορά το πλαίσιο (base link), όχι τη συνολική μάζα του μοντέλου· οι διαστάσεις αφορούν το κουτί σύγκρουσης του πλαισίου, όχι τις εξωτερικές διαστάσεις. Δεν πρόκειται για μετρήσεις κατασκευασμένων ρομπότ.
+
+| Robot / Ρομπότ | Chassis L × W × H (m) | Base mass (kg) | Sum of explicit link masses (kg) | Wheel radius (m) | SDF sensor types | Model |
+|---|---|---:|---:|---:|---|---|
+| C01 · Atlas | 0.44 × 0.30 × 0.10 | 3.00 | 3.56 | 0.085 | imu, gpu_lidar | [SDF](../contributions/01_learned_astar/robot/model.sdf) |
+| C02 · Sigma | 0.46 × 0.30 × 0.10 | 3.20 | 3.76 | 0.090 | imu, gpu_lidar | [SDF](../contributions/02_uncertainty_calibration/robot/model.sdf) |
+| C03 · Aegis | 0.48 × 0.30 × 0.10 | 3.40 | 3.96 | 0.095 | imu, gpu_lidar | [SDF](../contributions/03_belief_risk_planning/robot/model.sdf) |
+| C04 · Odysseus | 0.50 × 0.30 × 0.10 | 3.60 | 4.16 | 0.085 | imu, gpu_lidar | [SDF](../contributions/04_irreversibility_returnability/robot/model.sdf) |
+| C05 · Sentinel | 0.52 × 0.30 × 0.10 | 3.80 | 4.36 | 0.090 | imu, gpu_lidar | [SDF](../contributions/05_safe_mode_navigation/robot/model.sdf) |
+| C06 · Relay | 0.44 × 0.32 × 0.10 | 4.00 | 4.56 | 0.095 | imu, gpu_lidar | [SDF](../contributions/06_energy_connectivity/robot/model.sdf) |
+| C07 · Scout | 0.46 × 0.32 × 0.10 | 4.20 | 4.76 | 0.085 | imu, gpu_lidar, camera | [SDF](../contributions/07_next_best_view/robot/model.sdf) |
+| C08 · Guardian | 0.48 × 0.32 × 0.10 | 3.00 | 3.56 | 0.090 | imu, gpu_lidar | [SDF](../contributions/08_security_ids/robot/model.sdf) |
+| C09 · Convoy | 0.50 × 0.32 × 0.10 | 3.20 | 3.76 | 0.095 | imu, gpu_lidar | [SDF](../contributions/09_multi_robot/robot/model.sdf) |
+| C10 · Agora | 0.52 × 0.32 × 0.10 | 3.40 | 3.96 | 0.085 | imu, gpu_lidar, camera | [SDF](../contributions/10_human_language_ethics/robot/model.sdf) |
+| C11 · Iris | 0.44 × 0.34 × 0.10 | 3.60 | 4.16 | 0.090 | imu, camera, depth_camera | [SDF](../contributions/11_vlm_navigation_agent/robot/model.sdf) |
+| C12 · Nimbus | 0.46 × 0.34 × 0.10 | 3.80 | 4.36 | 0.095 | imu, gpu_lidar, depth_camera | [SDF](../contributions/12_diffusion_occupancy/robot/model.sdf) |
+| C13 · Orion | 0.48 × 0.34 × 0.10 | 4.00 | 4.56 | 0.085 | imu, gpu_lidar | [SDF](../contributions/13_latent_world_model/robot/model.sdf) |
+| C14 · Socrates | 0.50 × 0.34 × 0.10 | 4.20 | 4.76 | 0.090 | imu, gpu_lidar, camera | [SDF](../contributions/14_causal_risk_attribution/robot/model.sdf) |
+| C15 · Pulse | 0.52 × 0.34 × 0.10 | 3.00 | 3.56 | 0.095 | imu, camera | [SDF](../contributions/15_neuromorphic_sensing/robot/model.sdf) |
+| C16 · Federator | 0.44 × 0.30 × 0.10 | 3.20 | 3.76 | 0.085 | imu, gpu_lidar | [SDF](../contributions/16_federated_nav_learning/robot/model.sdf) |
+| C17 · Cartographer | 0.46 × 0.30 × 0.10 | 3.40 | 3.96 | 0.090 | imu, gpu_lidar, camera, depth_camera | [SDF](../contributions/17_topological_semantic_maps/robot/model.sdf) |
+| C18 · Shield | 0.48 × 0.30 × 0.10 | 3.60 | 4.16 | 0.095 | imu, gpu_lidar | [SDF](../contributions/18_formal_safety_shields/robot/model.sdf) |
+| C19 · Hermes | 0.50 × 0.30 × 0.10 | 3.80 | 4.36 | 0.085 | imu, camera | [SDF](../contributions/19_llm_mission_planner/robot/model.sdf) |
+| C20 · Clarity | 0.52 × 0.30 × 0.10 | 4.00 | 4.56 | 0.090 | imu, gpu_lidar, camera | [SDF](../contributions/20_multimodal_failure_explainer/robot/model.sdf) |
+| C21 · Pioneer | 0.44 × 0.32 × 0.10 | 4.20 | 4.76 | 0.095 | imu, gpu_lidar | [SDF](../contributions/21_ppo_navigation_agent/robot/model.sdf) |
+| C22 · Mentor | 0.46 × 0.32 × 0.10 | 3.00 | 3.56 | 0.085 | imu, gpu_lidar | [SDF](../contributions/22_curriculum_rl/robot/model.sdf) |
+| C23 · Splat | 0.48 × 0.32 × 0.10 | 3.20 | 3.76 | 0.090 | imu, camera, depth_camera | [SDF](../contributions/23_gaussian_splatting_mapper/robot/model.sdf) |
+| C24 · Radiance | 0.50 × 0.32 × 0.10 | 3.40 | 3.96 | 0.095 | imu, camera, depth_camera | [SDF](../contributions/24_nerf_uncertainty/robot/model.sdf) |
+| C25 · Resilient | 0.52 × 0.32 × 0.10 | 3.60 | 4.16 | 0.085 | imu, gpu_lidar | [SDF](../contributions/25_adversarial_attack_simulator/robot/model.sdf) |
+| C26 · Harmonia | 0.44 × 0.34 × 0.10 | 3.80 | 4.36 | 0.090 | imu, gpu_lidar | [SDF](../contributions/26_swarm_consensus/robot/model.sdf) |
+
+[Machine-readable extraction with per-model blob SHA and topic names](../docs/audits/AGENT_04_ROBOT_MODEL_CHECKS.json) · [Standalone launch and ROS 2 interface guide](../docs/STANDALONE_ROBOT_PLATFORMS.md).
+
+Static inspection does not establish XML schema validity, launch success, calibration, actual actuator performance, computing requirements, mechanical tolerances or physical construction. SDF topics are Gazebo-side declarations, not proof of working ROS 2 bridging. See each contribution and run-specific evidence before claiming integration or mission success.
+
 [Contribution portfolio (EN)](../README.md#research-contributions--c01c26) · [Ελληνικά](../README_GR.md) · [Original rendered archives](rendered_archives.json). Each contribution README embeds its own actual Gazebo clip and describes the separate algorithm-specific result and limitations.
 
 26 dedicated simulated robot models with separate ROS 2 topics and contribution-specific mission designs. Shared differential drive is deliberately reused; chassis dimensions, sensor complements and commissioning profiles vary. These are models, not 26 manufactured robots.

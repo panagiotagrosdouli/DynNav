@@ -1,5 +1,7 @@
 # Standalone C01–C26 robotic platforms
 
+[Static fleet specifications](../robots/README.md) · [Per-model SDF field checks](audits/AGENT_04_ROBOT_MODEL_CHECKS.json). Model dimensions and inertial masses are simulation parameters, not physical measurements.
+
 Each contribution has a dedicated simulated robot and directly runnable entry point.
 The entry point generates its own world SDF, URDF, Gazebo bridge, Nav2 and SLAM
 parameters and manifest from the existing registered robot geometry. The ROS 2

@@ -1,5 +1,7 @@
 # Live contribution-specific ROS 2 / Nav2 experiments
 
+**Evidence update (2026-12-16):** This guide describes a pilot architecture and protocol; later scoped outcomes are indexed in [live video evidence](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md). The latest inspected C01 repeat failed (status 6, error 105) and PR #510's controller adaptation remains a candidate pending exact-revision validation. C03's earlier reported success applies to that earlier run, not the modified controller representation. See [failed C01 repeat audit](../../docs/audits/C01_CONTROLLER_REPEAT_2026-12-16.md). No physical validation is implied.
+
 This is a new, unverified pilot of C01, C03, C04 and C07 on the shared TurtleBot3 platform in ROS 2 Jazzy, Gazebo Harmonic, live SLAM Toolbox and RViz2. Unlike the fleet commissioning clips, each capture runs the corresponding original algorithm on an actual live occupancy grid. The path is sent to Nav2's FollowPath controller, not replaced with the baseline global planner's path. The baseline Nav2 bringup provides the controller and lifecycle infrastructure. No other contribution is claimed integrated with Nav2 by this work.
 
 | Track | Live algorithm and limitations |
