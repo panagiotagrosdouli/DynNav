@@ -30,10 +30,13 @@ def inventory(root: Path, paths: list[str]) -> dict:
             folders[str(parent)]["files"] += 1
         if path.is_symlink():
             checked["symlink"] += 1
-            if not path.resolve().is_relative_to(root.resolve()):
-                findings.append({"path": name, "kind": "external symlink"})
-            elif not path.exists():
-                findings.append({"path": name, "kind": "broken symlink"})
+            try:
+                resolved = path.resolve(strict=True)
+            except (OSError, RuntimeError):
+                findings.append({"path": name, "kind": "broken or cyclic symlink"})
+            else:
+                if not resolved.is_relative_to(root.resolve()):
+                    findings.append({"path": name, "kind": "external symlink"})
             continue
         if not path.is_file():
             findings.append({"path": name, "kind": "missing tracked file"})
