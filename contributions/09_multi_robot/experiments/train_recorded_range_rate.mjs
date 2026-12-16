@@ -14,7 +14,7 @@ export function evaluateRanges(inputs){
  const [tr,cal,te]=groups;if(groups.some(g=>g.length<30))throw Error("insufficient data");
  const sums=tr.reduce((s,x)=>[s[0]+x.cv*x.delta,s[1]+x.cv*x.cv],[0,0]);const gain=sums[0]/(sums[1]+.01*tr.length);
  const median=a=>{const b=[...a].sort((a,b)=>a-b);return (b[Math.floor((b.length-1)/2)]+b[Math.ceil((b.length-1)/2)])/2;};
- const medians=Object.fromEntries([...pairs.keys()].map(k=>[k,median(tr.filter(x=>x.pair===k).map(x=>x.y))]));
+ const medians=Object.fromEntries([...pairs.keys()].flatMap(k=>{const values=tr.filter(x=>x.pair===k).map(x=>x.y);return values.length?[[k,median(values)]]:[];}));
  const fallback=median(tr.map(x=>x.y));const methods={persistence:x=>x.last,training_median:x=>medians[x.pair]??fallback,constant_range_rate:x=>Math.max(0,x.last+x.cv),trained_shrunk_rate:x=>Math.max(0,x.last+gain*x.cv)};
  const avg=a=>a.reduce((s,v)=>s+v,0)/a.length;
  const metrics={};
