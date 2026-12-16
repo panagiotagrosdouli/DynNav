@@ -7,7 +7,9 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import random
 import re
+from statistics import mean
 
 ROOT = Path(__file__).resolve().parent
 
@@ -42,6 +44,24 @@ def failure_count(value, trials):
     count = rate * trials
     require(count == count.to_integral_value(), "Rate is not on the frozen trial grid")
     return int(count)
+
+
+def primary_bootstrap(pairs, trials, seed, expected):
+    """Replay the frozen scenario-level percentile bootstrap from integer counts."""
+    require(seed == 20260925, "Frozen bootstrap seed changed")
+    # Match the source experiment's sorted scenario order and subtraction.
+    deltas = [b / trials - a / trials for a, b in
+              (pairs[key] for key in sorted(pairs))]
+    rng = random.Random(seed)
+    resamples = 10000
+    estimates = sorted(mean(rng.choices(deltas, k=len(deltas)))
+                       for _ in range(resamples))
+    tail = (1.0 - 0.95) / 2.0
+    low = estimates[int(tail * resamples)]
+    high = estimates[int((1.0 - tail) * resamples) - 1]
+    require(len(expected) == 2 and close(low, expected[0])
+            and close(high, expected[1]), "Primary bootstrap interval mismatch")
+    return [low, high]
 
 
 def primary_data(root, manifest):
@@ -83,7 +103,9 @@ def primary_data(root, manifest):
             and close((history-base)/(n*trials), effect["mean"]), "Primary aggregate mismatch")
     require(effect["sample_size"] == n and effect["improved_scenarios"] == improved
             and effect["nonworse_scenarios"] == improved+tied, "Primary scenario counts mismatch")
+    interval = primary_bootstrap(pairs, trials, m["generator_seed"], effect["bootstrap_95"])
     return dict(scenarios=n, paired_seeds_per_scenario=trials, trials_per_planner=n*trials,
+                bootstrap_95=interval,
                 state_only_failures=base, history_failures=history, improved=improved,
                 tied=tied, worse=worse, risk_difference=(history-base)/(n*trials))
 
@@ -157,7 +179,7 @@ def check(root=ROOT):
              "unavoidable_scenario_improved.csv", "unavoidable_difference_ranked.csv")
     return dict(passed=True, primary=counts,
                 sha256={name: hashlib.sha256((root/name).read_bytes()).hexdigest() for name in names},
-                scope="Retained CSV and selected text/table consistency only; no new trials, bootstrap re-estimation, bibliographic metadata review or acceptance claim.")
+                scope="Retained CSV, scenario-level bootstrap replay and selected text/table consistency only; no new trials, raw paired-trial verification, bibliographic metadata review or acceptance claim.")
 
 
 if __name__ == "__main__":
