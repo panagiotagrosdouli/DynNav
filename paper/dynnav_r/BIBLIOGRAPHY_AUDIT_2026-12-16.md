@@ -1,6 +1,6 @@
 # Bibliography identity and claim-placement audit — 2026-12-16
 
-Scope: all 25 records in the shared bibliography were located in publisher,
+Scope: all 27 records in the shared bibliography were located in publisher,
 institutional, proceedings, bibliographic-index or arXiv records. This is
 an identity-level check (title, author identity and date/identifier as
 available), plus a selective review of abstract-level relevance and the
@@ -34,6 +34,9 @@ all numerical claims, every pagination field, citation exhaustiveness or novelty
 | `hakobyan2020wasserstein` | [Record](https://snu.elsevierpure.com/en/publications/wasserstein-distributionally-robust-motion-planning-and-control-w/) | Distributionally robust motion planning with CVaR; extension only. |
 | `lathrop2022wasserstein` | [Record](https://laro.lanl.gov/esploro/outputs/journalArticle/Distributionally-Safe-Path-Planning-Wasserstein-Safe/9916361571503761) | Wasserstein Safe RRT; extension only. |
 | `zhou2025correlated` | [Record](https://arxiv.org/abs/2509.19559v2) | Correlated obstacle fields and Bayesian updates; primary category stat.ML, extension only. |
+
+| `kaelbling1998pomdp` | [Record](https://www.sciencedirect.com/science/article/pii/S000437029800023X) | Publisher metadata and abstract; foundational POMDP belief-state planning; DOI 10.1016/S0004-3702(98)00023-X verified against University of Bologna record. |
+| `blackmore2011chance` | [Record](https://ieeexplore.ieee.org/document/5970128/) | IEEE metadata and abstract, corroborated by MIT institutional record; joint trajectory failure constraints are distinct from snapshot connectivity; DOI 10.1109/TRO.2011.2161160. |
 
 ## Metadata corrections
 
