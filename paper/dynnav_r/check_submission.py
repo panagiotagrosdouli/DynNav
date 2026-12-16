@@ -18,6 +18,12 @@ def check():
 
     keys = re.findall(r"@\w+\s*\{\s*([^,\s]+)\s*,", bib)
     require(bool(keys) and len(keys) == len(set(keys)), "Missing or duplicate BibTeX entries")
+    audit = (ROOT / "BIBLIOGRAPHY_AUDIT_2026-12-16.md").read_text(encoding="utf-8")
+    audited = re.findall(r"^\| `([\w]+)` \| \[Record\]\(https://[^)]+\) \|", audit, re.MULTILINE)
+    require(len(audited) == len(set(audited)) and set(audited) == set(keys),
+            "Bibliography identity audit must cover each reference exactly once")
+    require("note = {Under review}" not in bib, "Unverified publication status")
+    print(f"PASS: {len(audited)} bibliography identity audit records (not live URL checks)")
     cited = {
         key.strip()
         for group in re.findall(r"\\cite(?:\[[^\]]*\])*\{([^}]+)\}", tex)
