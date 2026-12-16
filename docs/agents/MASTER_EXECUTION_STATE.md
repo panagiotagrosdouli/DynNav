@@ -93,3 +93,8 @@ Concurrent coordinator update detected; original write aborted before mutation. 
 - A12-446: Jobs 152319904056 and 152319904307 run 49479698198: insufficient causally paired recorded scans; missing prior laser TF 479/480 selected and 1308/1308 selected respectively. 03/06 investigate timestamps, frame semantics and source records; do not broaden timing limits post hoc.
 
 Registry validation: 29 unique task IDs, all dependencies present, no cycles. Preserve the existing 28 combined-revision gates and prior scheduler failure. No manual dispatch, no active lease assumed. Underlying causes require owner diagnosis; no thresholds relaxed.
+
+
+## Successful main integration — 2026-12-16
+
+PR #512 merged by Agent 12 under explicit owner authorization using expected head a399d6c58c0987784fe93eeb37cc1c1fe55772db and merge commit method. GitHub returned merged=true and SHA 581b850a7a9006ddc683310bf9f8fdbe53d5251f; subsequent main branch and closed PR queries verified this SHA. All 9 PR-event workflows passed at exact head, canonical CI run 49755638488 all 8 jobs success. Diff contained only C03 README and verification receipt. Original C03 job 153270307487 success and artifact 16977093749 metadata SHA256 ce5576cb77367188834854753c2bc7683baac70b4b34bd15dd9ac6530f65e023 matched. Original run C01/C07 failures preserved; independent archive bytes not retrieved in this cycle. Vercel status failure was external deployment rate limit, not a required check; branch endpoint unprotected, rulesets empty, no requested reviews. No protection bypass or manual deployment. #514 includes #512 ancestry, preserved by merge commit. Full post-merge CI and release gates not yet certified.

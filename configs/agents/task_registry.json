@@ -653,10 +653,10 @@
       "evidence_location": [
         "https://github.com/panagiotagrosdouli/DynNav/pull/512"
       ],
-      "status": "RECONCILED_DEFER_SEPARATE_MERGE",
-      "actual_test_outcomes": "8 success, 1 queued (CI) at sampled PR head; run 49753457201 C03 job success, C04 success, C01 and C07 failure; prior artifact metadata digest matched",
-      "remaining_blockers": "Review incomplete; combined revision not tested",
-      "next_action": "Exact #512 head is ancestor of #514 (compare behind 0, ahead 12). Defer duplicate merge; preserve receipt and historical failures; review #514 CI.",
+      "status": "MERGED",
+      "actual_test_outcomes": "All 9 exact-head PR workflows success; canonical CI 8/8 jobs success. Original C03 mission job 153270307487 success, artifact metadata digest matches; C01/C07 original run failures preserved. No independent archive-byte retrieval in this cycle.",
+      "remaining_blockers": "None for scoped documentation merge; full integrated main CI and separate release gates remain pending.",
+      "next_action": "Verify post-merge main CI and re-pin #514; no duplicate C03 merge.",
       "relevant_files": [
         "contributions/03_belief_risk_planning/README.md",
         "evidence/c03_verified_live_repeat_2026-12-16.json"
@@ -679,7 +679,8 @@
         "holder": null,
         "expires_at": null,
         "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
-      }
+      },
+      "merge_commit": "581b850a7a9006ddc683310bf9f8fdbe53d5251f"
     },
     {
       "id": "A12-455",
@@ -1720,8 +1721,9 @@
     },
     {
       "pr": 512,
-      "status": "RECONCILED_DEFER_SEPARATE_MERGE",
-      "reason": "Exact #512 head is ancestor of #514 (compare behind 0, ahead 12). Defer duplicate merge; preserve receipt and historical failures; review #514 CI."
+      "status": "MERGED",
+      "reason": "9/9 exact-head workflows success; reviewed documentation-only changes; original C03 job and artifact digest confirmed; merged with ancestry preserved. Vercel quota failure is external nonrequired status.",
+      "merge_commit": "581b850a7a9006ddc683310bf9f8fdbe53d5251f"
     },
     {
       "pr": 513,
@@ -1866,5 +1868,6 @@
       "536": "7 queued"
     },
     "note": "Sampled at distinct times; no freshness guarantee, do not transfer CI across heads. Seven failed jobs' logs retrieved. No new tests, merges, deployments or retries in this supplementary cycle."
-  }
+  },
+  "latest_verified_main": "581b850a7a9006ddc683310bf9f8fdbe53d5251f"
 }
