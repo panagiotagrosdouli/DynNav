@@ -2633,5 +2633,154 @@
         "reason": "16/16 success, broad safety-relevant change requires independent review"
       }
     ]
+  },
+  "current_coordinated_cycle": {
+    "date": "2026-12-16",
+    "main": "615a4f0617e46235e54a43fa14e1ebc4e767890b",
+    "scope": "Owner instruction: all twelve roles carry distinct work packages, coordinate dependencies, and deliver reviewed candidates for sequential final main merges. This checkpoint supersedes stale observations for these specific PRs only; retains historical registry records. No role process or task lease is asserted.",
+    "execution": {
+      "scheduled_roles": [
+        "03",
+        "05",
+        "06"
+      ],
+      "shared_rotation": [
+        "01",
+        "02",
+        "04",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12"
+      ],
+      "active_independent_ai_workers_verified": 0,
+      "lease_policy": "Verify exclusive write ownership before work. If blocked, record blocker and choose another feasible scoped package; do not duplicate scheduled owner tasks.",
+      "final_merge_policy": "Agent 12 coordinates exact-head/current-main checks, independent review, dependency compatibility, resolved threads and post-merge CI. Owner-authorized manual merges only; no unattended self-merge or live activation. Main currently unprotected; autonomous controller remains disabled.",
+      "paid_budget": 0
+    },
+    "roles": [
+      {
+        "role": "01",
+        "owner": "Agent 01",
+        "pr": 515,
+        "head": "ad5920f93afbba01053d0a67445b3aa7fcd7aaf2",
+        "merge_commit": "4fd2a154128265b03eebc7b99fd97ecf9e0a3833",
+        "observed_status": "Research-reference package merged",
+        "next_action": "Review next C00–C07 mathematical contracts; independently check covariance and recovery model assumptions, coordinate native interfaces with 03; preserve exact rational/analytic negative controls.",
+        "lease": "UNCLAIMED_OR_UNVERIFIED"
+      },
+      {
+        "role": "02",
+        "owner": "Agent 02",
+        "pr": 527,
+        "head": "0cb562f7397a328b27b22cc339d5e5827fe61439",
+        "merge_commit": "f90094cc3912ecf157662f76c3eb79da04589763",
+        "observed_status": "Offline research package merged",
+        "next_action": "Continue C08–C27 data/model validation with 06; preserve adverse 2-second recall and zero-positive C09; do not claim physical validation.",
+        "lease": "UNCLAIMED_OR_UNVERIFIED"
+      },
+      {
+        "role": "03",
+        "owner": "Agent 03",
+        "pr": 513,
+        "head": "044abdc331be86a4ca70f645e76fdeb8bbd103c6",
+        "merge_commit": null,
+        "observed_status": "6/7 workflows, live ROS mission failure",
+        "next_action": "Use existing scheduled role; diagnose C03/C04 status 6/error 105 and C07 geometry with 11; retain exact failed logs and unchanged localization/clearance gates.",
+        "lease": "UNCLAIMED_OR_UNVERIFIED"
+      },
+      {
+        "role": "04",
+        "owner": "Agent 04",
+        "pr": 514,
+        "head": "ac38bf4e11c20e67db12bd3cd211d60b04ad2ee1",
+        "merge_commit": null,
+        "observed_status": "14/15 workflows, live ROS mission failure",
+        "next_action": "Reconcile bilingual documentation with current main and verified mission outcomes; coordinate C07 failure with 03/11; isolate docs-only candidate if safe; do not conceal failed checks.",
+        "lease": "UNCLAIMED_OR_UNVERIFIED"
+      },
+      {
+        "role": "05",
+        "owner": "Agent 05",
+        "pr": 518,
+        "head": "0e8af8daf63fd055b47a3e044d7e1425c1c83ae5",
+        "merge_commit": null,
+        "observed_status": "5/5 workflows, draft with outstanding review",
+        "next_action": "Use existing scheduled role; fix polling recovery and nullable API contract in #518, independent UI/security review; monitor proxy only after runtime selection, never expose credentials.",
+        "lease": "UNCLAIMED_OR_UNVERIFIED"
+      },
+      {
+        "role": "06",
+        "owner": "Agent 06",
+        "pr": 519,
+        "head": "b6b46fa8aa78bbeba70d19369b3a142685c5ca69",
+        "merge_commit": "32bfe32d7e456930a7a3368d51e34f46eb9934d5",
+        "observed_status": "Aggregate-evidence package merged",
+        "next_action": "Preserve original scheduled role; pursue legitimate C11/C27 source access or independent experiment, session-disjoint statistics, exact hashes and negative outcomes.",
+        "lease": "UNCLAIMED_OR_UNVERIFIED"
+      },
+      {
+        "role": "07",
+        "owner": "Agent 07",
+        "pr": 516,
+        "head": "ede3f90322bd6ef4bdab468029848e6ff4045f8b",
+        "merge_commit": "3357bd05c6555aa58336a3a93a609da3bd152dde",
+        "observed_status": "QA package merged; independent next task",
+        "next_action": "Own independent security/regression package: runtime lease fencing, archive identity, resource containment and receipt semantics; do not certify own changes.",
+        "lease": "UNCLAIMED_OR_UNVERIFIED"
+      },
+      {
+        "role": "08",
+        "owner": "Agent 08",
+        "pr": 517,
+        "head": "3a872d9c1f5c9e98156b7c7b5389b58acd0cfc47",
+        "merge_commit": "11c9bb17dfd8628acbd014e1dd5cdd98e571ca37",
+        "observed_status": "Paper package merged",
+        "next_action": "Update manuscript only from pinned scientific evidence; audit novelty/citations and reproducibility with 01/06; retain negative results and no physical claim.",
+        "lease": "UNCLAIMED_OR_UNVERIFIED"
+      },
+      {
+        "role": "09",
+        "owner": "Agent 09",
+        "pr": 520,
+        "head": "50d5a8cde2535ecbfaa5ca5609d2590cdd8071d7",
+        "merge_commit": "99a873e92b36689e79b6db1a817d7621d33b6e25",
+        "observed_status": "Preliminary CAD/firmware merged",
+        "next_action": "Resolve coupling ratings, motor/shaft stackup and safety screening with 03/11; no fabrication/actuation approval.",
+        "lease": "UNCLAIMED_OR_UNVERIFIED"
+      },
+      {
+        "role": "10",
+        "owner": "Agent 10",
+        "pr": 523,
+        "head": "c56680a1acaa81f02ad09cb928851aa943733771",
+        "merge_commit": "615a4f0617e46235e54a43fa14e1ebc4e767890b",
+        "observed_status": "Experimental benchmark package merged",
+        "next_action": "Continue matched performance experiments on corrected code and independent parity controls; historical timings not evidence for new source; no production replacement.",
+        "lease": "UNCLAIMED_OR_UNVERIFIED"
+      },
+      {
+        "role": "11",
+        "owner": "Agent 11",
+        "pr": 551,
+        "head": "4ee9bbe4338ea3283ccfc83c25047cbddc7bc004",
+        "merge_commit": null,
+        "observed_status": "2/3 workflows successful, CI running",
+        "next_action": "Confirm actual 19+ worker tests executed under canonical gate, retain failed mission vs archive integrity, fixed adapter and bounded scheduler handoff to 12.",
+        "lease": "UNCLAIMED_OR_UNVERIFIED"
+      },
+      {
+        "role": "12",
+        "owner": "Agent 12",
+        "pr": 564,
+        "head": "c61445b4e69bcd937b58fc533357d8d46e225f03",
+        "merge_commit": null,
+        "observed_status": "3/3 workflows, draft; architecture/security gates open",
+        "next_action": "Review all 11 role packages; choose one runtime only after #566 comparison; validate #564, #551 and #553 interfaces, containment and review gates; manual owner-authorized merge when ready.",
+        "lease": "UNCLAIMED_OR_UNVERIFIED"
+      }
+    ]
   }
 }
