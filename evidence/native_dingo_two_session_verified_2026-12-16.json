@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-16",
+  "source_revision": "9fe71929fd4edcf29dfc8f55411ec273fd32f17b",
+  "workflow_run": 49738402729,
+  "scope": "Recorded physical Dingo observations replayed through native ROS 2 SLAM Toolbox; deterministic offline point-grid A* on each exported map. No physical DynNav actuation, calibrated extrinsic or global localization accuracy claim.",
+  "physical_dynnav_trials": 0,
+  "independent_checks": [
+    "GitHub artifact ZIP SHA-256 and CRC verified",
+    "Occupancy digest verified against replay and planning receipts",
+    "Every retained path cell is observed-free; every adjacent edge is four-connected"
+  ],
+  "sessions": [
+    {
+      "sequence": "dynamics_0",
+      "artifact_id": 16972930410,
+      "artifact_sha256": "bce8c00f0e56d62097640c3b9b01cbb1b7bcdd75bab9de64857ecb8ca3593e8c",
+      "source_sha256": "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58",
+      "published_scan": 2400,
+      "published_odom": 2328,
+      "recorded_extrinsic_tf": 1598,
+      "map_updates": 165,
+      "shape_rows_cols": [
+        554,
+        412
+      ],
+      "free_cells": 50241,
+      "occupied_cells": 5396,
+      "map_sha256": "0fc2d09610529481c19dd34f4b8a86c3da87d2ea39d4ab4a1c6e39efa220923b",
+      "known_free_component_cells": 45203,
+      "path_cells": 791,
+      "path_length_m": 39.50000058859587
+    },
+    {
+      "sequence": "lt_changes_0",
+      "artifact_id": 16971882101,
+      "artifact_sha256": "cc1148119e49a1ecabdc0813068f16073e61fd80e4e1397d2a7c5887a718a359",
+      "source_sha256": "638f9ee912302bb252a32aeb146fb96337fb5ac7c09556e58aa462b7cb5ca830",
+      "published_scan": 6540,
+      "published_odom": 6347,
+      "recorded_extrinsic_tf": 4356,
+      "map_updates": 441,
+      "shape_rows_cols": [
+        399,
+        598
+      ],
+      "free_cells": 57851,
+      "occupied_cells": 7384,
+      "map_sha256": "47a6f93bcc72cb59a1f5652243e7b2cce3f07dd92580f6a9760976c37902f6c3",
+      "known_free_component_cells": 56773,
+      "path_cells": 721,
+      "path_length_m": 36.0000005364418
+    }
+  ],
+  "limitations": [
+    "Map-derived endpoints differ across sessions; path lengths are not a paired comparative efficacy measure.",
+    "Published message counts are not proof that SLAM processed every message.",
+    "No independent ground-truth map alignment or footprint clearance certification."
+  ]
+}

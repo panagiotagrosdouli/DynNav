@@ -35,3 +35,18 @@ Do not delete duplicate source candidates automatically.
 The new workflow log summary exposes package/advisory IDs even when the
 scanner fails, while keeping its original nonzero exit status and artifact.
 No historical experiments or raw data changed.
+
+
+## Verified follow-up
+
+All six workflows on PR #503 completed successfully, including
+[quality run 49737485724](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49737485724).
+Artifact 16970804263 passed CRC and SHA-256 verification
+(eea6d7865297184e6d0280b0ffb899f7cbf06320b1d9fc66b44bfd730fd98e1a).
+The artifact's recorded checkout was f8a1d001d69d4650dec2b0e6a3e191188463fcea.
+The audit report contains 97 distribution entries, including one skipped
+editable project (dynnav); 96 were scanned, with zero reported advisories.
+Resolved Black 26.12.0 and pytest 9.2.0 have no reported advisories in this
+scan. The only remaining folder finding is the historical duplicate ROS
+package name across separate workspaces. This is not a security certificate
+for DynNav or a scan of all possible extras, ROS, or OS packages.
