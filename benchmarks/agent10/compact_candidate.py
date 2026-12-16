@@ -1,6 +1,8 @@
 """Experimental low-memory structural recoverability; standard GridMap only."""
 from array import array
 
+import math
+
 from dynnav.planners.grid_map import GridMap
 from dynnav.recoverability import RecoverabilityState, RecoverabilityWeights
 
@@ -8,10 +10,10 @@ from dynnav.recoverability import RecoverabilityState, RecoverabilityWeights
 def compact_map(grid: GridMap, safe_cells: set, weights=None):
     cells = [(x, y) for x in range(grid.width) for y in range(grid.height)
              if grid.passable((x, y))]
-    if not cells:
-        return {}
     weights = weights or RecoverabilityWeights()
     weights.validate()
+    if not cells:
+        return {}
     index = {v: i for i, v in enumerate(cells)}
     n = len(cells)
     # Signed 64-bit indices: -1 denotes undiscovered vertices.
@@ -64,7 +66,10 @@ def compact_map(grid: GridMap, safe_cells: set, weights=None):
                 failure[order[i]] = 1
     # Release construction buffers before allocating the public result map.
     del index, discovery, low, order, stack, cursor
-    total = weights.escape_deficit + weights.bottleneck_exposure + weights.return_failure
+    scale = max(weights.escape_deficit, weights.bottleneck_exposure, weights.return_failure)
+    a, b, c = (weights.escape_deficit / scale, weights.bottleneck_exposure / scale,
+               weights.return_failure / scale)
+    total = math.fsum((a, b, c))
     result = {}
     for i, v in enumerate(cells):
         options = branches[i]
@@ -72,7 +77,6 @@ def compact_map(grid: GridMap, safe_cells: set, weights=None):
         degree = degrees[i]
         bottleneck = 1.0 if degree <= 1 else (0.75 if degree == 2 else (0.25 if degree == 3 else 0.0))
         f = float(failure[i])
-        score = (weights.escape_deficit * deficit + weights.bottleneck_exposure * bottleneck
-                 + weights.return_failure * f) / total
+        score = math.fsum((a * deficit, b * bottleneck, c * f)) / total
         result[v] = RecoverabilityState(options, deficit, bottleneck, f, score)
     return result

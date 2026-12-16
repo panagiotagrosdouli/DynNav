@@ -1,4 +1,6 @@
 """Experimental exact structural recoverability map; not a production replacement."""
+import math
+
 from dynnav.planners.grid_map import GridMap
 from dynnav.recoverability import RecoverabilityState, RecoverabilityWeights
 
@@ -6,10 +8,10 @@ from dynnav.recoverability import RecoverabilityState, RecoverabilityWeights
 def linear_map(grid: GridMap, safe_cells: set, weights=None):
     cells = [(x, y) for x in range(grid.width) for y in range(grid.height)
              if grid.passable((x, y))]
-    if not cells:
-        return {}
     weights = weights or RecoverabilityWeights()
     weights.validate()
+    if not cells:
+        return {}
     valid_safe = {s for s in safe_cells if grid.in_bounds(s) and grid.passable(s)}
     adj = {v: grid.neighbors4(v) for v in cells}
     discovery, low, branches, safe_return = {}, {}, {}, {}
@@ -42,7 +44,10 @@ def linear_map(grid: GridMap, safe_cells: set, weights=None):
         failure = 0.0 if any(v in valid_safe for v in members) else 1.0
         for v in members:
             safe_return[v] = failure
-    total = weights.escape_deficit + weights.bottleneck_exposure + weights.return_failure
+    scale = max(weights.escape_deficit, weights.bottleneck_exposure, weights.return_failure)
+    a, b, c = (weights.escape_deficit / scale, weights.bottleneck_exposure / scale,
+               weights.return_failure / scale)
+    total = math.fsum((a, b, c))
     result = {}
     for v in cells:
         options = branches[v]
@@ -50,7 +55,6 @@ def linear_map(grid: GridMap, safe_cells: set, weights=None):
         degree = len(adj[v])
         bottleneck = 1.0 if degree <= 1 else (0.75 if degree == 2 else (0.25 if degree == 3 else 0.0))
         failure = safe_return[v]
-        score = (weights.escape_deficit * deficit + weights.bottleneck_exposure * bottleneck
-                 + weights.return_failure * failure) / total
+        score = math.fsum((a * deficit, b * bottleneck, c * failure)) / total
         result[v] = RecoverabilityState(options, deficit, bottleneck, failure, score)
     return result
