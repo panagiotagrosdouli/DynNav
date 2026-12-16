@@ -25,3 +25,12 @@ Status: PRELIMINARY_ENGINEERING / BLOCKED_EXTERNAL for physical work. Branch ult
 - Nine analytical shaft-load cases executed; equilibrium assertions passed; material acceptance undetermined, all three stall cases exceed conservative reversing coupling torque rating. 0.8 mm faceplate web, rear motor clearance, axle retention, wheel/hub, chassis extension and safety limits unresolved.
 - Supplier sources and exact part identifiers recorded; prices not verified. No purchases, deployment actions, physical tests or merge. PR bot reports automatic Vercel preview quota failure; Agent 05/12 ownership. No integration findings from human/Agent 12 observed yet.
 - Ready for Agent 12 preliminary-source review subject to mandatory checks; no physical operation or fabrication. Next: shaft/hub retention, faceplate redesign, bearing fits/axial location, guarded full mirrored chassis and measured mass/loads; independent electrical safety review. BLOCKED_EXTERNAL for physical commissioning.
+
+## Continuous execution checkpoint
+
+- Starting head ebe6cafd3967e3d4813adb31f9b351db8b37a7b0; main unchanged; PR #520 open, ready for review, mergeable at session start. Latest committed revision is the branch head (avoid self-referential commit hash).
+- Actual GCC 14.2.0 debug UBSan and optimized NDEBUG builds of guard_v2.cpp each passed 32 explicit checks, source and receive timeout, sequence/session/freshness, fault/reset. Intermediate 30-check version passed before tightening source age; no target deployment.
+- Executed stackup.py: six error bounds x 64 corners; five assertions passed. +/-0.75 and +/-1 mm fail max insertion. Minimum grip and manufacturing acceptance unknown.
+- Reproduction commands, evidence limits, next actions in robots/agent09/engineering/protocol_and_stackup.md. R0/R1 and V1 preserved. No shared files modified other than own state.
+- Codex review failed due to usage limit; automatic Vercel preview quota failed. No review finding to repair or paid retry. Agent 12/07/05 notified via PR; no agent acknowledgement assumed.
+- Physical work BLOCKED_EXTERNAL. Scheduled execution, if available, must be bounded and lease-aware, not 24/7 continuous runtime; never overlap or write when exclusive ownership cannot be verified. No paid changes or self-merge.
