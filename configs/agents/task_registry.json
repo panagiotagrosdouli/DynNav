@@ -223,10 +223,10 @@
         "https://github.com/panagiotagrosdouli/DynNav/pull/514",
         "https://github.com/panagiotagrosdouli/DynNav/blob/ac38bf4e11c20e67db12bd3cd211d60b04ad2ee1/docs/agents/AGENT_04_STATE.md"
       ],
-      "status": "CONFLICTING",
+      "status": "CI_PENDING",
       "actual_test_outcomes": "15 queued; owner reports 3 historical synthetic C00 fixture passes; full documentation checks not verified.",
       "remaining_blockers": "Exact latest-head review/integration incomplete; no duplicate CI dispatch; see actual_test_outcomes.",
-      "next_action": "Reconcile #512/#514 C03 README, and retain run-level failure vs job-level success. Review risk-independence wording with 01/08.",
+      "next_action": "Reconciliation #512/#514 verified at ac38bf4e11c20e67db12bd3cd211d60b04ad2ee1; 15 workflows queued at sample. Agent 07/12 coordinate manifests and exact-head CI; 01/08 review A04-009.",
       "relevant_files": [
         "contributions/03_belief_risk_planning/README.md",
         "contributions/03_belief_risk_planning/README_GR.md",
@@ -653,10 +653,10 @@
       "evidence_location": [
         "https://github.com/panagiotagrosdouli/DynNav/pull/512"
       ],
-      "status": "CONFLICTING",
+      "status": "RECONCILED_DEFER_SEPARATE_MERGE",
       "actual_test_outcomes": "8 success, 1 queued (CI) at sampled PR head; run 49753457201 C03 job success, C04 success, C01 and C07 failure; prior artifact metadata digest matched",
       "remaining_blockers": "Review incomplete; combined revision not tested",
-      "next_action": "Review retained evidence and reconcile README with #514",
+      "next_action": "Exact #512 head is ancestor of #514 (compare behind 0, ahead 12). Defer duplicate merge; preserve receipt and historical failures; review #514 CI.",
       "relevant_files": [
         "contributions/03_belief_risk_planning/README.md",
         "evidence/c03_verified_live_repeat_2026-12-16.json"
@@ -697,10 +697,10 @@
       "evidence_location": [
         "https://github.com/panagiotagrosdouli/DynNav/pull/455"
       ],
-      "status": "REQUIRES_HUMAN_REVIEW",
-      "actual_test_outcomes": "Not checked at exact head",
-      "remaining_blockers": "Review incomplete; combined revision not tested",
-      "next_action": "Inspect C23 dependency #454 and run actual runtime validation",
+      "status": "CHANGES_REQUIRED",
+      "actual_test_outcomes": "Job 152730540700 (run 49595300805): C22 fixed_target feedback timestamp skew gate failed after 8 training steps and 1 completed block. Agent 02 coordinates with 03/11; inspect clocks and actual feedback, retain unchanged acceptance gate.",
+      "remaining_blockers": "Observed failure; underlying cause and corrective test not yet verified.",
+      "next_action": "Job 152730540700 (run 49595300805): C22 fixed_target feedback timestamp skew gate failed after 8 training steps and 1 completed block. Agent 02 coordinates with 03/11; inspect clocks and actual feedback, retain unchanged acceptance gate.",
       "objective": "Inspect C23 dependency #454 and run actual runtime validation",
       "relevant_files": [
         "contributions/24_neural_radiance_fields/ (verify exact PR paths)"
@@ -708,7 +708,8 @@
       "starting_commit": "2e332efb07230440abec8d1de6b132766bd7ca58",
       "required_tests": [
         "Inspect exact-head required CI and existing regressions relevant to scope",
-        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria",
+        "Targeted failure reproduction and justified repair; unchanged acceptance criteria; exact-head CI"
       ],
       "expected_evidence": [
         "https://github.com/panagiotagrosdouli/DynNav/pull/455"
@@ -742,10 +743,10 @@
       "evidence_location": [
         "https://github.com/panagiotagrosdouli/DynNav/pull/457"
       ],
-      "status": "REQUIRES_HUMAN_REVIEW",
-      "actual_test_outcomes": "Not checked at exact head",
-      "remaining_blockers": "Review incomplete; combined revision not tested",
-      "next_action": "Review C25 #456 and C24 #455 stack; actual DDS runtime evidence",
+      "status": "CHANGES_REQUIRED",
+      "actual_test_outcomes": "Run 49595358545: job 152730618687 C04 second leg failed status 6/error 105, final error 0.18874305247175233 m; job 152730627336 C26 process failed or timed out (root cause unconfirmed); job 152730627492 C22 feedback timestamp skew gate failed. Agent 03 coordinates with 02/11; inspect individual logs and timing before retry.",
+      "remaining_blockers": "Observed failure; underlying cause and corrective test not yet verified.",
+      "next_action": "Run 49595358545: job 152730618687 C04 second leg failed status 6/error 105, final error 0.18874305247175233 m; job 152730627336 C26 process failed or timed out (root cause unconfirmed); job 152730627492 C22 feedback timestamp skew gate failed. Agent 03 coordinates with 02/11; inspect individual logs and timing before retry.",
       "objective": "Review C25 #456 and C24 #455 stack; actual DDS runtime evidence",
       "relevant_files": [
         "contributions/26_swarm_consensus/robot/independent_research.py"
@@ -753,7 +754,8 @@
       "starting_commit": "049e7aeffbb0421af85f93d29739db5d775bf8c9",
       "required_tests": [
         "Inspect exact-head required CI and existing regressions relevant to scope",
-        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria",
+        "Targeted failure reproduction and justified repair; unchanged acceptance criteria; exact-head CI"
       ],
       "expected_evidence": [
         "https://github.com/panagiotagrosdouli/DynNav/pull/457"
@@ -785,10 +787,10 @@
       "evidence_location": [
         "https://github.com/panagiotagrosdouli/DynNav/pull/447"
       ],
-      "status": "REQUIRES_HUMAN_REVIEW",
-      "actual_test_outcomes": "Not checked at exact head",
-      "remaining_blockers": "Review incomplete; combined revision not tested",
-      "next_action": "Verify session-held-out truth isolation, dataset provenance and replay artifacts",
+      "status": "CHANGES_REQUIRED",
+      "actual_test_outcomes": "Job 152321064834 run 49480059192: C05 Replay original Dingo LaserScan through actual ROS2 diagnostics failed with rclpy invalid context at wait-set initialization. Agent 06 preserves data/provenance; 03 owns ROS lifecycle diagnosis and regression.",
+      "remaining_blockers": "Observed failure; underlying cause and corrective test not yet verified.",
+      "next_action": "Job 152321064834 run 49480059192: C05 Replay original Dingo LaserScan through actual ROS2 diagnostics failed with rclpy invalid context at wait-set initialization. Agent 06 preserves data/provenance; 03 owns ROS lifecycle diagnosis and regression.",
       "objective": "Verify session-held-out truth isolation, dataset provenance and replay artifacts",
       "relevant_files": [
         "Review actual PR #447 changed filenames before any write"
@@ -796,7 +798,8 @@
       "starting_commit": "efe52166ec4b6cf3b6dbb234ca3a8df751aef6b0",
       "required_tests": [
         "Inspect exact-head required CI and existing regressions relevant to scope",
-        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria",
+        "Targeted failure reproduction and justified repair; unchanged acceptance criteria; exact-head CI"
       ],
       "expected_evidence": [
         "https://github.com/panagiotagrosdouli/DynNav/pull/447"
@@ -828,10 +831,10 @@
       "evidence_location": [
         "https://github.com/panagiotagrosdouli/DynNav/pull/446"
       ],
-      "status": "REQUIRES_HUMAN_REVIEW",
-      "actual_test_outcomes": "Not checked at exact head",
-      "remaining_blockers": "Review incomplete; combined revision not tested",
-      "next_action": "Review causal TF reconstruction; verify native runtime and held-out alignment",
+      "status": "CHANGES_REQUIRED",
+      "actual_test_outcomes": "Jobs 152319904056 and 152319904307 run 49479698198: insufficient causally paired recorded scans; missing prior laser TF 479/480 selected and 1308/1308 selected respectively. 03/06 investigate timestamps, frame semantics and source records; do not broaden timing limits post hoc.",
+      "remaining_blockers": "Observed failure; underlying cause and corrective test not yet verified.",
+      "next_action": "Jobs 152319904056 and 152319904307 run 49479698198: insufficient causally paired recorded scans; missing prior laser TF 479/480 selected and 1308/1308 selected respectively. 03/06 investigate timestamps, frame semantics and source records; do not broaden timing limits post hoc.",
       "objective": "Review causal TF reconstruction; verify native runtime and held-out alignment",
       "relevant_files": [
         "Review actual PR #446 changed filenames before any write"
@@ -839,7 +842,8 @@
       "starting_commit": "966ceb77e626ed2f7d1f84cbf70aaf1eca821224",
       "required_tests": [
         "Inspect exact-head required CI and existing regressions relevant to scope",
-        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria"
+        "Record executed commands, outcomes, and any unexecuted tests; do not lower acceptance criteria",
+        "Targeted failure reproduction and justified repair; unchanged acceptance criteria; exact-head CI"
       ],
       "expected_evidence": [
         "https://github.com/panagiotagrosdouli/DynNav/pull/446"
@@ -871,10 +875,10 @@
       "evidence_location": [
         "https://github.com/panagiotagrosdouli/DynNav/pull/240"
       ],
-      "status": "REQUIRES_HUMAN_REVIEW",
+      "status": "CONFLICTING",
       "actual_test_outcomes": "Historical PR body reports prior checks; not exact-head verified",
       "remaining_blockers": "Review incomplete; combined revision not tested",
-      "next_action": "Compare 164 changed files against current main; extract only still-needed changes",
+      "next_action": "GitHub reports dirty mergeability and stale base; isolate still-needed changes against current main rather than merge legacy PR.",
       "objective": "Compare 164 changed files against current main; extract only still-needed changes",
       "relevant_files": [
         "Review actual PR #240 changed filenames before any write"
@@ -914,10 +918,10 @@
       "evidence_location": [
         "https://github.com/panagiotagrosdouli/DynNav/pull/213"
       ],
-      "status": "REQUIRES_HUMAN_REVIEW",
+      "status": "CONFLICTING",
       "actual_test_outcomes": "Historical PR body reports prior checks; not exact-head verified",
       "remaining_blockers": "Review incomplete; combined revision not tested",
-      "next_action": "Compare 128 changed files against current main; preserve negative results",
+      "next_action": "GitHub reports dirty mergeability and stale base; isolate still-needed changes against current main rather than merge legacy PR.",
       "objective": "Compare 128 changed files against current main; preserve negative results",
       "relevant_files": [
         "Review actual PR #213 changed filenames before any write"
@@ -1346,6 +1350,53 @@
         "expires_at": null,
         "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
       }
+    },
+    {
+      "id": "A12-536",
+      "research_contribution": "C15 recorded DAVIS event-activity forecast",
+      "primary_owner": "Agent 02",
+      "priority": "P2",
+      "dependencies": [
+        "A12-06"
+      ],
+      "expected_deliverable": "Focused review of pinned C15 code and real-recorded excerpt receipt",
+      "acceptance_criteria": [
+        "Verify source and license, chronological separation, exact Node replay and retain unfavorable recall; no SNN, hardware latency, safety or cross-scene claim",
+        "Exact-head CI and independent review"
+      ],
+      "branch": "ultimate/agent-02-event-forecast",
+      "source_commit": "92330d829a29a087cd9ec90dc5a6923189f572a1",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/536"
+      ],
+      "status": "CI_PENDING",
+      "actual_test_outcomes": "7 queued; agent-reported V8 assertions not independently rerun",
+      "remaining_blockers": "Clean checkout and independent review pending",
+      "next_action": "Agent 02/06/07 review pinned source, chronological isolation and replay; retain adverse results; no duplicate implementation.",
+      "relevant_files": [
+        "contributions/15_neuromorphic_sensing/experiments/train_leaky_event_forecast.mjs",
+        "contributions/15_neuromorphic_sensing/experiments/test_leaky_event_forecast.mjs",
+        "docs/agents/02/C15_EVENT_FORECAST_STATE.md"
+      ],
+      "objective": "Review C15 direct activity prediction, chronological separation and source provenance",
+      "starting_commit": "d30311f9627a68a01fcbfdcab26ecbe8fc26f185",
+      "required_tests": [
+        "Node replay and node --test on exact source, verify held-out mutation controls",
+        "Exact-head CI"
+      ],
+      "expected_evidence": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/536"
+      ],
+      "authorized_resource_budget": {
+        "incremental_paid_cost": "0; no purchases or paid infrastructure",
+        "compute": "Existing local/available CI only; quota not confirmed; no duplicate dispatch; resource-heavy work requires confirmed available capacity"
+      },
+      "task_lease": {
+        "status": "UNCLAIMED_OR_UNVERIFIED",
+        "holder": null,
+        "expires_at": null,
+        "policy": "Registry assignment is not remote process control. Claim one active write package per agent only after verifying no concurrent work; proposed maximum 60 min bounded session, renew only after persisting checkpoint; no automatic reassignment from elapsed time alone. Review-only tasks may read pinned sources."
+      }
     }
   ],
   "risks": [
@@ -1669,8 +1720,8 @@
     },
     {
       "pr": 512,
-      "status": "CI_PENDING",
-      "reason": "8 success, 1 queued; overlap #514"
+      "status": "RECONCILED_DEFER_SEPARATE_MERGE",
+      "reason": "Exact #512 head is ancestor of #514 (compare behind 0, ahead 12). Defer duplicate merge; preserve receipt and historical failures; review #514 CI."
     },
     {
       "pr": 513,
@@ -1679,8 +1730,8 @@
     },
     {
       "pr": 514,
-      "status": "CONFLICTING",
-      "reason": "Draft, C03 README overlap, 15 queued"
+      "status": "CI_PENDING",
+      "reason": "Reconciliation #512/#514 verified at ac38bf4e11c20e67db12bd3cd211d60b04ad2ee1; 15 workflows queued at sample. Agent 07/12 coordinate manifests and exact-head CI; 01/08 review A04-009."
     },
     {
       "pr": 515,
@@ -1749,33 +1800,71 @@
     },
     {
       "pr": 457,
-      "status": "REVIEW_REQUIRED",
-      "reason": "Stacked draft; not reviewed this cycle"
+      "status": "CHANGES_REQUIRED",
+      "reason": "Run 49595358545: job 152730618687 C04 second leg failed status 6/error 105, final error 0.18874305247175233 m; job 152730627336 C26 process failed or timed out (root cause unconfirmed); job 152730627492 C22 feedback timestamp skew gate failed. Agent 03 coordinates with 02/11; inspect individual logs and timing before retry."
     },
     {
       "pr": 455,
-      "status": "REVIEW_REQUIRED",
-      "reason": "Draft; not reviewed this cycle"
+      "status": "CHANGES_REQUIRED",
+      "reason": "Job 152730540700 (run 49595300805): C22 fixed_target feedback timestamp skew gate failed after 8 training steps and 1 completed block. Agent 02 coordinates with 03/11; inspect clocks and actual feedback, retain unchanged acceptance gate."
     },
     {
       "pr": 447,
-      "status": "REVIEW_REQUIRED",
-      "reason": "Historical candidate; not reviewed this cycle"
+      "status": "CHANGES_REQUIRED",
+      "reason": "Job 152321064834 run 49480059192: C05 Replay original Dingo LaserScan through actual ROS2 diagnostics failed with rclpy invalid context at wait-set initialization. Agent 06 preserves data/provenance; 03 owns ROS lifecycle diagnosis and regression."
     },
     {
       "pr": 446,
-      "status": "REVIEW_REQUIRED",
-      "reason": "Historical candidate; not reviewed this cycle"
+      "status": "CHANGES_REQUIRED",
+      "reason": "Jobs 152319904056 and 152319904307 run 49479698198: insufficient causally paired recorded scans; missing prior laser TF 479/480 selected and 1308/1308 selected respectively. 03/06 investigate timestamps, frame semantics and source records; do not broaden timing limits post hoc."
     },
     {
       "pr": 240,
-      "status": "REVIEW_REQUIRED",
-      "reason": "Historical candidate; not reviewed this cycle"
+      "status": "CONFLICTING",
+      "reason": "GitHub reports dirty mergeability and stale base; isolate still-needed changes against current main rather than merge legacy PR."
     },
     {
       "pr": 213,
-      "status": "REVIEW_REQUIRED",
-      "reason": "Historical candidate; not reviewed this cycle"
+      "status": "CONFLICTING",
+      "reason": "GitHub reports dirty mergeability and stale base; isolate still-needed changes against current main rather than merge legacy PR."
+    },
+    {
+      "pr": 536,
+      "status": "CI_PENDING",
+      "reason": "7 queued at sampled exact head; no independent Node replay or review yet."
     }
-  ]
+  ],
+  "supplementary_review": {
+    "date": "2026-12-16",
+    "base_coordinator_head": "8a68b660e2e5fceca32ba485dc206cec04a84a03",
+    "observed_open_prs": 24,
+    "observed_workflow_total": 14345,
+    "exact_pr_event_ci": {
+      "213": "4 success",
+      "240": "no returned runs",
+      "446": "2 success, 1 failure",
+      "447": "18 success, 1 failure",
+      "455": "6 success, 1 failure",
+      "457": "5 success, 1 failure",
+      "511": "5 success",
+      "512": "8 success, 1 queued",
+      "513": "7 queued",
+      "514": "15 queued",
+      "515": "25 queued",
+      "516": "2 queued, 2 pending",
+      "517": "1 queued, 2 pending",
+      "518": "4 queued, 1 pending",
+      "519": "3 queued",
+      "520": "3 queued",
+      "521": "2 queued at 69c731d3; later head not sampled",
+      "523": "2 queued",
+      "525": "7 queued",
+      "527": "15 queued",
+      "530": "4 queued",
+      "531": "7 queued, 1 pending",
+      "532": "7 queued",
+      "536": "7 queued"
+    },
+    "note": "Sampled at distinct times; no freshness guarantee, do not transfer CI across heads. Seven failed jobs' logs retrieved. No new tests, merges, deployments or retries in this supplementary cycle."
+  }
 }
