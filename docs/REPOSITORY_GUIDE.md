@@ -1,5 +1,7 @@
 # DynNav Repository Guide
 
+**Audit navigation (2026-12-16):** [Revision-pinned coverage](DOCUMENTATION_COVERAGE.json) · [Findings and scope](audits/AGENT_04_INITIAL_AUDIT_2026-12-16.md). File discovery, content inspection and independent experiment reproduction are distinct.
+
 This guide separates the **canonical publication path** from engineering support, exploratory modules, retained artifacts, and historical compatibility code. It exists so a reviewer can understand the repository without assuming that every directory is equally mature or equally relevant to the central research claim.
 
 ## 1. Canonical publication path

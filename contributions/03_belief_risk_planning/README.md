@@ -1,5 +1,9 @@
 # Belief-Space and Risk-Aware Planning
 
+[Ελληνικά](README_GR.md) · [Project README](../../README.md)
+
+**Evidence boundary (2026-12-16):** The December 14 pass applies to that shared-platform simulation run. The later conservative controller-path representation requires its own live validation. A separate failed dedicated run neither invalidates nor generalizes the earlier pass. [Audit](../../docs/audits/AGENT_04_INITIAL_AUDIT_2026-12-16.md).
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [LILocBench/Dingo LiDAR + occupancy](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/).

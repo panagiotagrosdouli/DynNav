@@ -1,5 +1,7 @@
 # DynNav — Start Here
 
+**Current audit:** [Agent 04 evidence review](audits/AGENT_04_INITIAL_AUDIT_2026-12-16.md) · [Pinned repository coverage](DOCUMENTATION_COVERAGE.json). The inventory is exhaustive at the starting revision, not a claim of exhaustive manual review.
+
 > **Navigation guide, not a new scientific claim.** DynNav is a research repository with one canonical publication track, a robotics implementation, interactive labs and a collection of exploratory research modules. Different directories have different validation levels.
 
 For a narrated walkthrough of the problem, algorithm, experiments and integration, see the [five-minute project tour](PROJECT_TOUR.md).
