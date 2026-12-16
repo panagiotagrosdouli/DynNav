@@ -47,7 +47,7 @@ jobs:
           source /opt/ros/jazzy/setup.bash
           colcon build --base-paths ros2_ws/src/dynnav_bringup ros2_ws/src/dynnav_nav2_cpp --packages-select dynnav_bringup dynnav_nav2_cpp
           python3 -m py_compile scripts/live_nav2/mission.py
-          python3 -m unittest discover -s scripts/live_nav2 -p test_mission_grid.py
+          python3 -m unittest discover -s scripts/live_nav2 -p 'test_*.py'
           bash -n scripts/live_nav2/record.sh
       - name: Run contribution algorithm on actual live SLAM map and record Nav2 control
         run: |
