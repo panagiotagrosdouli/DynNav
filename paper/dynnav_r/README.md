@@ -15,6 +15,26 @@ pdflatex main.tex
 
 The build requires IEEEtran, AMS math, booktabs, graphicx, hyperref, microtype, and TikZ packages.
 
+## Numerical preflight
+
+Before compiling, run from this directory:
+
+```bash
+python check_submission.py
+python check_numeric_evidence.py
+python -m unittest -v test_numeric_evidence.py
+```
+
+The numerical preflight reconciles the 96 scenario IDs in both scatter-plot
+partitions and the ranked figure, checks rates against the 250-trial grid,
+recalculates the aggregate failure counts and mean difference, checks the
+primary and scaling tables against the retained manifest, and emits hashes
+of the inspected files. The retained plot data imply 17,862 and 15,985
+failures out of 24,000 trials per planner (36 improved, 60 tied, none worse).
+This is a numerical consistency check, not an independent trial rerun or
+bootstrap reconstruction. Bibliographic metadata and novelty still require
+separate review.
+
 ## Reproduce the core evidence
 
 From the repository root:
