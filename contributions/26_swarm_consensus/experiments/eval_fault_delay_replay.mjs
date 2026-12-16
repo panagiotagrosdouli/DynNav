@@ -7,11 +7,11 @@ export function faultReplay(initial){
   const rng=seed=>{let s=seed>>>0;return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/2**32;}};
   const diameter=points=>Math.max(...points.flatMap(a=>points.map(b=>Math.hypot(a[0]-b[0],a[1]-b[1]))));
   const results=[];
-  for(const faults of [0,1,2])for(const mode of ["bounded_delay","deadline_loss"])for(const seed of Array.from({length:12},(_,i)=>202600+i)){
+  for(const faults of [0,1,2])for(const mode of ["bounded_delay","deadline_loss"])for(const injection of ["alternating","coordinated_bias"])for(const seed of Array.from({length:12},(_,i)=>202600+i)){
     const bad=Array.from({length:faults},(_,i)=>(seed+i)%n),honest=[0,1,2,3].filter(i=>!bad.includes(i));
     const lo=[0,1].map(j=>Math.min(...honest.map(i=>initial[i][j]))),hi=[0,1].map(j=>Math.max(...honest.map(i=>initial[i][j])));
     // A pre-generated delivery schedule gives both methods identical delays and injections.
-    const u=rng(seed),schedule=Array.from({length:20},(_,round)=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>({delay:j===i?0:Math.floor(u()*12)+(mode==="deadline_loss"&&u()<.12?20:0),offset:((i+j+round)%2?1:-1)*10}))));
+    const u=rng(seed),schedule=Array.from({length:20},(_,round)=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>({delay:j===i?0:Math.floor(u()*12)+(mode==="deadline_loss"&&u()<.12?20:0),offset:injection==="coordinated_bias"?10:((i+j+round)%2?1:-1)*10}))));
     for(const method of ["untrimmed_mean","coordinate_trimmed_mean"]){
       let states=initial.map(p=>[...p]),updates=0,abstentions=0,violations=0,trajectory=[diameter(honest.map(i=>states[i]))],delivered=0;
       for(let k=0;k<20;k++){
@@ -26,13 +26,13 @@ export function faultReplay(initial){
         }
         states=next;updates++;trajectory.push(diameter(honest.map(i=>states[i])));
       }
-      results.push({faults,mode,seed,faulty_ids:bad,method,updates,abstentions,delivered_peer_messages:delivered,honest_range_violation_updates:violations,final_honest_diameter_m:trajectory.at(-1),converged:trajectory.at(-1)<=1e-4,diameter_trajectory_m:trajectory});
+      results.push({faults,mode,injection,seed,faulty_ids:bad,method,updates,abstentions,delivered_peer_messages:delivered,honest_range_violation_updates:violations,final_honest_diameter_m:trajectory.at(-1),converged:trajectory.at(-1)<=1e-4,diameter_trajectory_m:trajectory});
     }
   }
   const summary=[];
-  for(const faults of [0,1,2])for(const mode of ["bounded_delay","deadline_loss"])for(const method of ["untrimmed_mean","coordinate_trimmed_mean"]){
-    const rows=results.filter(x=>x.faults===faults&&x.mode===mode&&x.method===method);
-    summary.push({faults,mode,method,trials:rows.length,converged_trials:rows.filter(x=>x.converged).length,range_violation_trials:rows.filter(x=>x.honest_range_violation_updates>0).length,mean_final_diameter_m:rows.reduce((s,x)=>s+x.final_honest_diameter_m,0)/rows.length,abstained_rounds:rows.reduce((s,x)=>s+x.abstentions,0)});
+  for(const faults of [0,1,2])for(const mode of ["bounded_delay","deadline_loss"])for(const injection of ["alternating","coordinated_bias"])for(const method of ["untrimmed_mean","coordinate_trimmed_mean"]){
+    const rows=results.filter(x=>x.faults===faults&&x.mode===mode&&x.injection===injection&&x.method===method);
+    summary.push({faults,mode,injection,method,trials:rows.length,converged_trials:rows.filter(x=>x.converged).length,range_violation_trials:rows.filter(x=>x.honest_range_violation_updates>0).length,mean_final_diameter_m:rows.reduce((s,x)=>s+x.final_honest_diameter_m,0)/rows.length,abstained_rounds:rows.reduce((s,x)=>s+x.abstentions,0)});
   }
   return {results,summary,scope:"Offline deterministic message-delay and injected-fault simulation, initialized from prior passive Gazebo pose artifact. Complete graph and globally synchronized all-honest receipt barrier, not actual network transport or asynchronous BFT. Trim one low and one high per coordinate; no centroid preservation guarantee. Injected fault IDs are synthetic labels."};
 }
