@@ -23,7 +23,7 @@ def valid_number(value):
 
 def render(snapshot):
     """Use recorded fields only; reject unknown schemas and never show raw results."""
-    if snapshot.get("schema_version") != "dynnav-monitor-v1":
+    if not isinstance(snapshot, dict) or snapshot.get("schema_version") != "dynnav-monitor-v1":
         raise ValueError("unsupported schema version")
     observed = snapshot["observed_at"]
     now = time.time()
