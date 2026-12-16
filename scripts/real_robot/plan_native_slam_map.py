@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 
 from dynnav.planners.astar import astar
-from dynnav.recorded_dingo_adapter import DINGO_SHA256, DINGO_SOURCE
+from scripts.real_robot.native_slam_sources import source_spec
 from ros2_ws.src.dynnav_nav2.dynnav_nav2.occupancy_grid_conversion import (
     OccupancyGridSpec,
     occupancy_grid_spec_to_grid_map,
@@ -23,11 +23,13 @@ from ros2_ws.src.dynnav_nav2.dynnav_nav2.occupancy_grid_conversion import (
 from ros2_ws.src.dynnav_nav2.dynnav_nav2.path_conversion import grid_path_to_world
 
 
-def verified_map(report_path, map_path):
-    report = json.loads(Path(report_path).read_text(encoding="utf-8"))
-    if report.get("passed") is not True or report.get("source_sha256") != DINGO_SHA256:
+def verified_map(report_path, map_path, *, report=None):
+    if report is None:
+        report = json.loads(Path(report_path).read_text(encoding="utf-8"))
+    source = source_spec(report.get('sequence', 'dynamics_0'))
+    if report.get("passed") is not True or report.get("source_sha256") != source['sha256']:
         raise ValueError("native SLAM source provenance or replay status invalid")
-    if report.get("source") != DINGO_SOURCE or report.get("actuation_commanded") is not False:
+    if report.get("source") != source['source'] or report.get("actuation_commanded") is not False:
         raise ValueError("unexpected source or actuation claim")
     last = report["map_updates"][-1]
     with np.load(map_path, allow_pickle=False) as archive:
@@ -83,7 +85,9 @@ def select_endpoints(grid):
 
 
 def evaluate(report_path, map_path):
-    grid, resolution, origin, yaw, digest = verified_map(report_path,map_path)
+    report=json.loads(Path(report_path).read_text(encoding='utf-8'))
+    source=source_spec(report.get('sequence','dynamics_0'))
+    grid, resolution, origin, yaw, digest = verified_map(report_path,map_path,report=report)
     start, goal, component_size = select_endpoints(grid)
     h,w = grid.shape
     # Threshold 1 deliberately excludes every nonzero cell, including unknown.
@@ -98,7 +102,7 @@ def evaluate(report_path, map_path):
     if not valid:
         raise RuntimeError("canonical A* did not produce a valid known-free route")
     world = grid_path_to_world(path,resolution,origin_xy=origin,yaw=yaw)
-    return dict(passed=True,source=DINGO_SOURCE,source_sha256=DINGO_SHA256,
+    return dict(passed=True,sequence=source['sequence'],source=source['source'],source_sha256=source['sha256'],
                 map_sha256=digest,shape=[h,w],resolution_m=resolution,
                 query_source="deterministic map-derived endpoints; not executed robot goals",
                 known_free_component_cells=component_size,start_xy=start,goal_xy=goal,

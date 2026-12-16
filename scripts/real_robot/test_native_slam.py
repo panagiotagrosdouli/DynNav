@@ -1,8 +1,12 @@
 """Local deterministic contracts, not recorded-data results."""
 import unittest
+import hashlib
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import numpy as np
 from replay_native_slam import frame,stamp_ns,validate_map,transform_values
+from scripts.real_robot.native_slam_sources import source_spec,verify_bag
 
 
 class ContractTest(unittest.TestCase):
@@ -25,3 +29,26 @@ class ContractTest(unittest.TestCase):
         self.assertEqual(transform_values(p,q),([1.,0.,0.],[0.,0.,0.,1.]))
         q.w=0.
         with self.assertRaises(ValueError):transform_values(p,q)
+
+    def test_pinned_sessions(self):
+        first=source_spec("dynamics_0")
+        second=source_spec("lt_changes_0")
+        self.assertEqual((first["scan_count"],first["odom_count"]),(2400,2328))
+        self.assertEqual((second["scan_count"],second["odom_count"]),(6540,6347))
+        self.assertNotEqual(first["sha256"],second["sha256"])
+        with self.assertRaises(ValueError):
+            source_spec("unknown")
+
+    def test_exact_bytes_and_digest(self):
+        raw=b"synthetic fixture"
+        spec=dict(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+        with TemporaryDirectory() as directory:
+            p=Path(directory)/"source.bag"
+            p.write_bytes(raw)
+            self.assertEqual(verify_bag(p,spec),spec["sha256"])
+            p.write_bytes(b"x"+raw[1:])
+            with self.assertRaises(ValueError):
+                verify_bag(p,spec)
+            p.write_bytes(raw[:-1])
+            with self.assertRaises(ValueError):
+                verify_bag(p,spec)

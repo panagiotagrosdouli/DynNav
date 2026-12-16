@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/real_robot/replay_native_slam.py'
+      - 'scripts/real_robot/native_slam_sources.py'
+      - 'docs/lilocbench_common_sources.json'
       - 'scripts/real_robot/test_native_slam.py'
       - 'scripts/real_robot/plan_native_slam_map.py'
       - 'ros2_ws/src/dynnav_nav2/dynnav_nav2/**'
@@ -17,7 +19,11 @@ jobs:
   mapping:
     runs-on: ubuntu-24.04
     container: ros:jazzy-ros-base-noble
-    timeout-minutes: 30
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        sequence: [dynamics_0, lt_changes_0]
     env:
       ROS_DOMAIN_ID: '179'
       ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
@@ -41,26 +47,20 @@ jobs:
           mkdir -p results/native_recorded_slam
           git -c safe.directory="$PWD" rev-parse HEAD > results/native_recorded_slam/source_revision.txt
           /tmp/native-slam-venv/bin/python - <<'PY'
-          from urllib.request import urlopen
-          from shutil import copyfileobj
           from pathlib import Path
-          from dynnav.recorded_dingo_adapter import DINGO_SOURCE,DINGO_BYTES,dingo_provenance
-          p=Path('/tmp/dingo-dynamics-0.bag')
-          with urlopen(DINGO_SOURCE,timeout=180) as src,p.open('wb') as dst:
-              copyfileobj(src,dst)
-          assert p.stat().st_size==DINGO_BYTES
-          print(dingo_provenance().verify_source(p))
+          from scripts.real_robot.native_slam_sources import acquire
+          print(acquire(Path('/tmp/dingo-original.bag'), '${{ matrix.sequence }}'))
           PY
       - name: Replay original observations through native SLAM
         run: |
           source /opt/ros/jazzy/setup.bash
-          /tmp/native-slam-venv/bin/python scripts/real_robot/replay_native_slam.py --bag /tmp/dingo-dynamics-0.bag --out results/native_recorded_slam
+          /tmp/native-slam-venv/bin/python scripts/real_robot/replay_native_slam.py --sequence '${{ matrix.sequence }}' --bag /tmp/dingo-original.bag --out results/native_recorded_slam
       - name: Evaluate canonical A* on the derived native SLAM map
         run: |
           /tmp/native-slam-venv/bin/python -m scripts.real_robot.plan_native_slam_map --slam-dir results/native_recorded_slam
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: native-recorded-dingo-slam
+          name: ${{ matrix.sequence == 'dynamics_0' && 'native-recorded-dingo-slam' || 'native-recorded-dingo-slam-lt-changes-0' }}
           path: results/native_recorded_slam/
           if-no-files-found: warn
