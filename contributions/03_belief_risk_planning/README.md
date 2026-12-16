@@ -325,3 +325,7 @@ Academic use should report the repository commit, experiment command, risk metri
 ## Command/odometry diagnostic of three original Gazebo runs
 
 Independent local MCAP/CDR inspection verified ZIP CRC, original MCAP SHA-256 and recorded topic counts. In the failed original and post-MPPI-adjustment runs, the last five bag receipt seconds contain zero matched above-threshold commands (97 and 96 pairs); the successful repeat contains 86 active pairs of 96. Active-pair linear speed RMSE was 0.000608, 0.001249 and 0.000891 m/s respectively. These are command-versus-simulated-odometry differences, not independent ground truth or physical actuator latency. The evidence supports investigating controller command selection/termination, not declaring the cause. See [retained results](../../evidence/c03_command_odom_review_2026-12-16.json) and [native CDR reproduction workflow](../../.github/workflows/c03-command-odom-review.yml). The latter is pending. No thresholds changed.
+
+### Further closed-loop failure before path adaptation
+
+The [original C03 artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49733326562/artifacts/16970965592) failed FollowPath with status 6, error 105 and final map error 0.2631295038342534 m. The conservative path adaptation merged in #506 is a candidate correction, not yet validated by this earlier run.

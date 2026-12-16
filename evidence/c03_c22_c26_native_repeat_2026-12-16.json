@@ -1,0 +1,58 @@
+{
+  "run_id": 49733326562,
+  "source_revision": "018bdbbcd43e975ecc701d9dfe6eb6b10ee1e4ec",
+  "physical_dynnav_trials": 0,
+  "review": "Downloaded ZIP CRC and report SHA256 checked; no new execution claimed.",
+  "C26": {
+    "artifact_id": 16972843945,
+    "report_sha256": "e542f43e6a1f04bbbe226f6fa570bcaa14224078fa753a253c57282955d85390",
+    "passed": true,
+    "models": 4,
+    "rounds": 12,
+    "receipts": [
+      24,
+      24,
+      24,
+      24
+    ],
+    "max_error_m": 0.000004114486764521775,
+    "checks": {
+      "distinct_models": true,
+      "every_neighbor_message_received": true,
+      "mean_preserved": true,
+      "converged_within_1cm": true
+    }
+  },
+  "C22": {
+    "limit_ns": 350000000,
+    "arms": [
+      {
+        "strategy": "curriculum",
+        "artifact_id": 16973821575,
+        "report_sha256": "3551fe78c67f9525da3570b6256ed3f07a82bf0b22bd9588101a97b3b4e25b71",
+        "skew_ns": 876000000
+      },
+      {
+        "strategy": "fixed_target",
+        "artifact_id": 16973762916,
+        "report_sha256": "798d346c1d24a9effc31bb09fce4abd6e947b5ccee6440c639b1dde1f0441705",
+        "skew_ns": 888000000
+      }
+    ],
+    "failed_checks": [
+      "stamp_skew_within_limit"
+    ],
+    "block": 1,
+    "step": 0,
+    "completed_steps": 8,
+    "evaluation_steps": 0
+  },
+  "C03": {
+    "artifact_id": 16970965592,
+    "report_sha256": "fb5d866da2655217a3678dcf30d12c289a3344fbf6235d556c41f6936bafe194",
+    "passed": false,
+    "status": 6,
+    "error_code": 105,
+    "final_error_m": 0.2631295038342534
+  }
+}
