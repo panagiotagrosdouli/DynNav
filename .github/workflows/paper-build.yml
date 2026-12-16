@@ -35,6 +35,12 @@ jobs:
       - name: Verify citations and V3 abstract claims
         working-directory: paper/dynnav_r
         run: python check_submission.py
+      - name: Reconcile primary figure data, tables and manifest
+        working-directory: paper/dynnav_r
+        run: |
+          python check_numeric_evidence.py > numeric_evidence_check.json
+          cat numeric_evidence_check.json
+          python -m unittest -v test_numeric_evidence.py
       - name: Install LaTeX toolchain
         run: |
           sudo apt-get update
@@ -71,4 +77,5 @@ jobs:
             paper/dynnav_r/main.pdf
             paper/dynnav_r/source_revision.txt
             paper/dynnav_r/evidence_manifest.json
+            paper/dynnav_r/numeric_evidence_check.json
           if-no-files-found: error
