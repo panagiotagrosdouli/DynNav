@@ -55,3 +55,22 @@ The original C04 and C01 failures remain unresolved until an independently
 reviewed protocol-valid run succeeds. The older #446 branch is not closed or
 merged wholesale. This change does not establish physical navigation or
 repair Vercel deployment. All historical evidence is retained.
+
+
+## Verified follow-up
+
+Both matrix jobs in [run 49738402729](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49738402729)
+completed successfully. Downloaded artifacts 16972930410 and 16971882101
+passed CRC and SHA-256 verification. Recomputed the grid digests and checked
+all path cells and four-connected edges against the exported grids.
+See the [retained two-session evidence](../../evidence/native_dingo_two_session_verified_2026-12-16.json).
+
+| Session | Map updates | Free cells | Occupied cells | Map-derived path length |
+|---|---:|---:|---:|---:|
+| dynamics_0 | 165 | 50241 | 5396 | 39.50 m |
+| lt_changes_0 | 441 | 57851 | 7384 | 36.00 m |
+
+The path lengths describe different map-derived queries, not a paired
+comparison. Dedicated C03 and C22 mission failures and the canceled live
+mission workflow remain unresolved; successful native replay is not
+closed-loop physical validation.
