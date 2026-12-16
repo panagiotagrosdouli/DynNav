@@ -48,6 +48,11 @@ class Queue:
             c.execute("INSERT OR IGNORE INTO policy VALUES(1,?)",(body,))
             if c.execute("SELECT body FROM policy").fetchone()[0]!=body: raise ValueError("Database resource policy differs")
             c.executemany("INSERT OR IGNORE INTO agents(id) VALUES(?)", [(a,) for a in ROLES])
+            # Upgrade only after every old-version process has been stopped.
+            # A legacy failed external attempt has no verified containment receipt.
+            for r in c.execute("SELECT t.* FROM tasks t WHERE t.kind='codex' AND t.state='failed' AND t.attempts>0 AND NOT EXISTS(SELECT 1 FROM quarantines q WHERE q.task=t.id)").fetchall():
+                self.quarantine(c,r,self.clock(),"legacy external failure; containment unverified")
+            c.execute("UPDATE tasks SET cancelled=1 WHERE state='running' AND EXISTS(SELECT 1 FROM quarantines q WHERE q.agent=tasks.agent OR q.resource=tasks.resource)")
 
     @contextlib.contextmanager
     def tx(self):
