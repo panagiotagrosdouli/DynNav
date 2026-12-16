@@ -1,6 +1,8 @@
 """Synthetic model/schema parity tests executed in the native ROS2 environment."""
 import numpy as np
 import pytest
+pytest.importorskip('rclpy')
+pytest.importorskip('rosbags')
 from ros2_real_session_calibration import FrozenModel, validate_request, validate_response, RADIUS_KEYS
 from eval_cross_session_calibration import evaluate
 
