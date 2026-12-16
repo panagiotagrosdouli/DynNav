@@ -8,6 +8,7 @@ objects are consumed through the small attribute surface exposed by
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from typing import Any
 
@@ -51,6 +52,8 @@ class Ros2Adapter:
         if raw.size != width * height:
             raise ValueError("occupancy grid data length must equal width * height")
 
+        if not np.all(np.isfinite(raw)) or np.any((raw < -1) | (raw > 100) | ((raw < 0) & (raw != -1))):
+            raise ValueError("occupancy data must contain -1 or values in [0, 100]")
         occupancy = raw.reshape((height, width))
         occupancy = np.where(occupancy < 0.0, 0.5, np.clip(occupancy / 100.0, 0.0, 1.0))
         return GridMap(occupancy=occupancy, resolution=resolution)
@@ -61,5 +64,14 @@ class Ros2Adapter:
         mode: str = "nominal",
     ) -> Ros2NavigationCommand:
         """Convert a trajectory into a middleware-neutral navigation command."""
+        if (
+            not math.isfinite(trajectory.cost)
+            or not trajectory.poses
+            or not 0.0 <= trajectory.risk <= 1.0
+            or not 0.0 <= trajectory.recoverability <= 1.0
+        ):
+            return Ros2NavigationCommand(mode="stop", target=None, reason="invalid_trajectory")
+        if mode.lower() in {"stop", "safe_stop", "mission_abort", "reroute", "replan"}:
+            return Ros2NavigationCommand(mode=mode, target=None, reason="motion_not_authorized")
         target = trajectory.poses[1] if len(trajectory.poses) > 1 else None
         return Ros2NavigationCommand(mode=mode, target=target)

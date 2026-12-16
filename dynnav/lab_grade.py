@@ -89,7 +89,7 @@ class FieldBundle:
             ("uncertainty", self.uncertainty),
             ("recoverability", self.recoverability),
         ):
-            if np.any(values < 0.0) or np.any(values > 1.0):
+            if not np.all(np.isfinite(values)) or np.any(values < 0.0) or np.any(values > 1.0):
                 raise ValueError(f"{name} must be normalized to [0, 1]")
 
 
@@ -139,6 +139,8 @@ class PlannerRegistry:
 
 def dijkstra_plan(grid: GridMap, start: Pose, goal: Pose) -> tuple[Trajectory, int]:
     """Plan a shortest feasible four-connected path with Dijkstra search."""
+    if grid.probability(start) >= 0.98 or grid.probability(goal) >= 0.98:
+        return Trajectory((start,), float("inf"), 1.0, 0.0), 0
     frontier: list[tuple[float, int, Pose]] = [(0.0, 0, start)]
     came_from: dict[Pose, Pose | None] = {start: None}
     cost_so_far: dict[Pose, float] = {start: 0.0}
@@ -170,6 +172,8 @@ def dijkstra_plan(grid: GridMap, start: Pose, goal: Pose) -> tuple[Trajectory, i
 
 def astar_plan(grid: GridMap, start: Pose, goal: Pose) -> tuple[Trajectory, int]:
     """Plan a shortest feasible path with Manhattan A*."""
+    if grid.probability(start) >= 0.98 or grid.probability(goal) >= 0.98:
+        return Trajectory((start,), float("inf"), 1.0, 0.0), 0
     frontier: list[tuple[float, int, Pose]] = [(0.0, 0, start)]
     came_from: dict[Pose, Pose | None] = {start: None}
     cost_so_far: dict[Pose, float] = {start: 0.0}
@@ -302,7 +306,7 @@ class ReroutingSupervisor:
         if local_recoverability < self.recoverability_threshold:
             reasons.append("recoverability_threshold")
 
-        should = bool(reasons) and not cooldown_active
+        should = path_blocked or (bool(reasons) and not cooldown_active)
         if should:
             self._last_reroute_step = step
         return RerouteDecision(
@@ -331,6 +335,8 @@ class SafetySupervisor:
 
     def decide(self, risk: float, uncertainty: float, recoverability: float) -> SafetyAction:
         """Return safe-stop, slow-down, replan, or nominal behavior."""
+        if not all(0.0 <= value <= 1.0 for value in (risk, uncertainty, recoverability)):
+            return SafetyAction("SAFE_STOP", 0.0, False, "invalid_safety_input")
         if risk >= self.stop_risk or uncertainty >= self.stop_uncertainty:
             return SafetyAction("SAFE_STOP", 0.0, False, "risk_or_uncertainty_stop")
         if recoverability <= self.min_recoverability:

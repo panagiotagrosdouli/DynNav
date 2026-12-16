@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 from dynnav.core.navigation_state import PathEvaluation
@@ -34,7 +35,7 @@ class SelfAwareCostWeights:
 
     def validate(self) -> None:
         for name, value in self.__dict__.items():
-            if value < 0.0:
+            if not math.isfinite(value) or value < 0.0:
                 raise ValueError(f"{name} must be non-negative, got {value!r}")
 
 

@@ -69,16 +69,20 @@ class RiskAwareAStar(NavigationPolicy):
             traj = Trajectory((start,), float("inf"), 1.0, 0.0)
             return traj, PlanningMetrics(0, 0, False, 1.0)
 
-        frontier: list[tuple[float, int, Pose]] = [(0.0, 0, start)]
+        frontier: list[tuple[float, int, float, Pose]] = [(0.0, 0, 0.0, start)]
         came_from: dict[Pose, Pose | None] = {start: None}
         cost_so_far: dict[Pose, float] = {start: 0.0}
         expanded = 0
         push_order = 0
 
+        reached = False
         while frontier and expanded < self.max_expansions:
-            _, _, current = heapq.heappop(frontier)
+            _, _, queued_cost, current = heapq.heappop(frontier)
+            if queued_cost != cost_so_far[current]:
+                continue
             expanded += 1
             if current == goal:
+                reached = True
                 break
 
             for neighbor in grid.neighbors4(current):
@@ -98,10 +102,10 @@ class RiskAwareAStar(NavigationPolicy):
                     cost_so_far[neighbor] = new_cost
                     priority = new_cost + manhattan(neighbor, goal)
                     push_order += 1
-                    heapq.heappush(frontier, (priority, push_order, neighbor))
+                    heapq.heappush(frontier, (priority, push_order, new_cost, neighbor))
                     came_from[neighbor] = current
 
-        if goal not in came_from:
+        if not reached:
             traj = Trajectory((start,), float("inf"), 1.0, 0.0)
             return traj, PlanningMetrics(expanded, 0, False, 1.0)
 
@@ -149,6 +153,8 @@ class RecoverabilityEstimator:
         )
         sample_step = max(1, len(path) // 8)
         sampled_poses = path[::sample_step]
+        if sampled_poses[-1] != path[-1]:
+            sampled_poses.append(path[-1])
         successes = 0
 
         for pose in sampled_poses:
@@ -175,9 +181,19 @@ class DynamicRerouter:
         active: Trajectory,
     ) -> tuple[Trajectory, bool]:
         """Return an updated trajectory and whether replanning occurred."""
+        # Revalidate only the unexecuted suffix against the latest occupancy.
+        # A low risk score from a previous map cannot authorize a blocked route.
+        remaining = active.poses[active.poses.index(current):] if current in active.poses else ()
         if (
-            active.risk <= self.risk_threshold
+            remaining
+            and remaining[-1] == goal
+            and math.isfinite(active.cost)
+            and all(grid.probability(p) < 0.98 for p in remaining)
+            and all(manhattan(a, b) == 1 for a, b in zip(remaining, remaining[1:], strict=False))
+            and active.risk <= self.risk_threshold
+            and mission_risk([grid.probability(p) for p in remaining]) <= self.risk_threshold
             and active.recoverability >= self.recoverability_threshold
+            and RecoverabilityEstimator().score(grid, list(remaining), current) >= self.recoverability_threshold
         ):
             return active, False
         trajectory, _ = self.planner.plan(grid, current, goal)
@@ -194,6 +210,6 @@ class PlannerSwitch:
 
     def select(self, estimated_risk: float) -> NavigationPolicy:
         """Return conservative planner when estimated risk is high."""
-        if estimated_risk >= self.risk_threshold:
+        if not 0.0 <= estimated_risk <= 1.0 or estimated_risk >= self.risk_threshold:
             return self.conservative
         return self.nominal
