@@ -1,0 +1,22 @@
+services:
+  worker:
+    build:
+      context: ..
+      dockerfile: orchestrator/Dockerfile
+      args:
+        WORKER_UID: ${DYNNAV_WORKER_UID:-10001}
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    network_mode: none
+    cpus: 2
+    mem_limit: 1g
+    pids_limit: 128
+    tmpfs: [/tmp]
+    volumes:
+      - ${DYNNAV_STATE_DIR:?Set persistent local state directory}:/state
+      - ${DYNNAV_WORK_DIR:?Set persistent local workspace directory}:/work
+      - ${DYNNAV_INPUT_DIR:?Set approved local inputs directory}:/inputs:ro
+    stop_grace_period: 15s
