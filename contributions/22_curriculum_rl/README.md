@@ -329,3 +329,7 @@ than silently doing nothing.
 FrodoBots-Mini-4K: three physical teleoperated rides, 11,716 evaluated transitions, robot/country-disjoint. Command-conditioned wheel RPM RMSE vs persistence: Vietnam 3.577/3.803, China 6.022/7.055, Philippines 8.436/7.970 (worse). No logged reward or offline RL training. [Original artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49662933641/artifacts/16937504934).
 
 [Retained result hashes and metrics](../../evidence/independent_real_data_verified_2026-12-16.json). Physical DynNav trials: zero.
+
+### Repeated matched-arm failures and guard instrumentation
+
+[Curriculum attempt](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49661401285/artifacts/16941477653) and [fixed-target attempt](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49661401285/artifacts/16941838051) each completed eight training steps and one optimizer block, then failed the combined feedback/command-route/clearance guard before evaluation. [Verified source report hashes and retained outcomes](../../evidence/c22_feedback_guard_repeat_2026-12-16.json). First-block goals differ, so returns cannot establish curriculum advantage. The shared C21/C22 adapter now reports exact failed guard predicates, timestamps, receipt ages, command graph counts, clearance, block/step/phase and optimizer duration. Existing 2 s freshness, 350 ms skew, exclusive command route, clearance and travel gates remain unchanged. No native rerun or physical policy validation is claimed yet.
