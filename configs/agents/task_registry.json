@@ -61,8 +61,7 @@
       "primary_owner": "Agent 01",
       "priority": "P1",
       "dependencies": [
-        "A12-03",
-        "A12-08"
+        "A12-03"
       ],
       "expected_deliverable": "Reviewed, revision-pinned C00–C07 scientific core evidence and implementation",
       "acceptance_criteria": [
@@ -77,7 +76,7 @@
       "status": "CI_PENDING",
       "actual_test_outcomes": "25 queued; agent-reported synthetic checks, not independently replicated",
       "remaining_blockers": "Review and exact integrated validation incomplete",
-      "next_action": "Review finite-world assumptions, C03 covariance interface and cache identity; exact-head CI and manuscript build"
+      "next_action": "Review finite-world assumptions, C03 covariance interface and cache identity; exact-head CI and manuscript build Coordinate scientific terminology with Agent 08 in review; manuscript depends on verified core rather than blocking its implementation."
     },
     {
       "id": "A12-02",
