@@ -15,3 +15,9 @@
 - Scope boundary: no changes to source, license, main, or other agents' branches; do not merge without authorization.
 
 [Machine-readable coverage](../DOCUMENTATION_COVERAGE.json).
+
+## Batch 2 — cross-agent and contribution navigation
+
+- Agent heads pinned; seven full source/test reads and selected workflow lines, not full branch audits. See [review](../audits/AGENT_04_CROSS_AGENT_REVIEW_2026-12-16.md), A04-004–007.
+- C02 and C04–C07: 10/10 READMEs fetched and scanned; 0 language navigation links added; 0 failed retrievals. See [per-file scan](../audits/AGENT_04_CONTRIBUTION_NAVIGATION.json). This is an automated narrow path check, not full content inspection or translation parity. An attempted all-27 contribution scan hit the connector's per-execution call limit; only the completed smaller batch is recorded.
+- Original inventory remains immutable batch-1 coverage; no code changed or tests executed. Next: C08–C27 in small batches, review actual source and claims individually, regenerate documentation manifests and run checks.

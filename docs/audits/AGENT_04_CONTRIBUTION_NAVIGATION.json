@@ -1,0 +1,67 @@
+{
+  "baseline_commit": "d30311f9627a68a01fcbfdcab26ecbe8fc26f185",
+  "scanned_branch_head": "2948f00c499a605f520f3b413eb2adf7f1c2f6ef",
+  "scope": "Narrow automated relative link and language navigation scan of C02 and C04–C07 EN/GR READMEs; not semantic review.",
+  "files": [
+    {
+      "path": "contributions/02_uncertainty_calibration/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false
+    },
+    {
+      "path": "contributions/02_uncertainty_calibration/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false
+    },
+    {
+      "path": "contributions/04_irreversibility_returnability/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false
+    },
+    {
+      "path": "contributions/04_irreversibility_returnability/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false
+    },
+    {
+      "path": "contributions/05_safe_mode_navigation/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false
+    },
+    {
+      "path": "contributions/05_safe_mode_navigation/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false
+    },
+    {
+      "path": "contributions/06_energy_connectivity/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false
+    },
+    {
+      "path": "contributions/06_energy_connectivity/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false
+    },
+    {
+      "path": "contributions/07_next_best_view/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false
+    },
+    {
+      "path": "contributions/07_next_best_view/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false
+    }
+  ]
+}
