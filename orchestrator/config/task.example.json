@@ -1,0 +1,9 @@
+{
+  "id": "example-audit-001",
+  "agent": 12,
+  "priority": 2,
+  "kind": "audit",
+  "sha": "0000000000000000000000000000000000000000",
+  "seconds": 120,
+  "deps": []
+}

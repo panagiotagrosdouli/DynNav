@@ -1,0 +1,22 @@
+test_dry_run_and_unprotected_main (test_runtime.MergeTests.test_dry_run_and_unprotected_main) ... ok
+test_main_checks_exact_head (test_runtime.MergeTests.test_main_checks_exact_head) ... ok
+test_mock_merge_verify_and_expected_head (test_runtime.MergeTests.test_mock_merge_verify_and_expected_head) ... ok
+test_valid_and_fail_closed (test_runtime.MergeTests.test_valid_and_fail_closed) ... ok
+test_audit_assignment_deduplicates (test_runtime.QueueTests.test_audit_assignment_deduplicates) ... ok
+test_auto_retry_only_audit (test_runtime.QueueTests.test_auto_retry_only_audit) ... ok
+test_budget_atomic (test_runtime.QueueTests.test_budget_atomic) ... ok
+test_concurrent_claim_and_agent_exclusion (test_runtime.QueueTests.test_concurrent_claim_and_agent_exclusion) ... ok
+test_dashboard_actual_state_and_auth (test_runtime.QueueTests.test_dashboard_actual_state_and_auth) ... ok
+test_duplicate_and_dependency_validation (test_runtime.QueueTests.test_duplicate_and_dependency_validation) ... ok
+test_emergency_stop_running_process (test_runtime.QueueTests.test_emergency_stop_running_process) ... ok
+test_expiry_quarantine_and_fencing (test_runtime.QueueTests.test_expiry_quarantine_and_fencing) ... ok
+test_priority_and_dependencies (test_runtime.QueueTests.test_priority_and_dependencies) ... ok
+test_publish_checkpoint_exact_tree_and_duplicate (test_runtime.QueueTests.test_publish_checkpoint_exact_tree_and_duplicate) ... ok
+test_real_git_parallel_and_restart (test_runtime.QueueTests.test_real_git_parallel_and_restart) ... ok
+test_registration (test_runtime.QueueTests.test_registration) ... ok
+test_stop_pause_and_retry (test_runtime.QueueTests.test_stop_pause_and_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 12.000s
+
+OK

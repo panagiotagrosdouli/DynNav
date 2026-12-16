@@ -1,0 +1,11 @@
+[Unit]
+Description=DynNav bounded GitHub coordination cycle (read-only by default)
+[Service]
+Type=oneshot
+WorkingDirectory=%h/DynNav
+EnvironmentFile=%h/.config/dynnav/github.env
+ExecStart=/usr/bin/python3 %h/DynNav/orchestrator/host_cycle.py --db %h/.local/state/dynnav/state.db --repo %h/DynNav --workspaces %h/.local/state/dynnav/workspaces --directory %h/.local/state/dynnav/github --policy %h/.config/dynnav/policy.json --refresh
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+TimeoutStartSec=600

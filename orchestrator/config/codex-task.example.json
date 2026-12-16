@@ -1,0 +1,13 @@
+{
+  "id": "example-qa-001",
+  "agent": 7,
+  "priority": 1,
+  "kind": "codex",
+  "sha": "0000000000000000000000000000000000000000",
+  "seconds": 900,
+  "deps": [],
+  "objective": "Review the orchestrator queue contracts and implement one justified regression test or report no change.",
+  "paths": ["orchestrator/test_runtime.py"],
+  "acceptance": "All orchestrator unit tests pass; preserve existing tests; report actual results and limitations.",
+  "commands": [["python3", "-m", "unittest", "discover", "-s", "orchestrator", "-p", "test_*.py", "-v"]]
+}

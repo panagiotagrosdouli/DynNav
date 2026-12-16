@@ -1,0 +1,19 @@
+services:
+  scheduler:
+    build: .
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    volumes:
+      - ${DYNNAV_CHECKOUT:?Set an existing DynNav checkout}:/source:ro
+      - runtime_state:/state
+    mem_limit: 2g
+    cpus: 2.0
+    pids_limit: 128
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: "on-failure:3"
+    stop_grace_period: 20s
+volumes:
+  runtime_state: {}

@@ -1,0 +1,13 @@
+[Unit]
+Description=DynNav authenticated loopback dashboard
+[Service]
+Type=simple
+WorkingDirectory=%h/DynNav
+EnvironmentFile=%h/.config/dynnav/dashboard.env
+ExecStart=/usr/bin/python3 %h/DynNav/orchestrator/dashboard.py --db %h/.local/state/dynnav/state.db --github-snapshot %h/.local/state/dynnav/github/host.json --port 8765
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+[Install]
+WantedBy=default.target
