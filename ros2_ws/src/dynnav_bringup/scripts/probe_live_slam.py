@@ -16,11 +16,15 @@ from rclpy.time import Time
 from rosgraph_msgs.msg import Clock
 from sensor_msgs.msg import LaserScan
 from tf2_ros import Buffer, TransformListener
+from occupancy_export import validate_grid
 
 
 class Probe(Node):
-    def __init__(self):
+    def __init__(self, base_frame="base_link"):
         super().__init__("dynnav_live_slam_probe")
+        self.base_frame = base_frame
+        self.clock_progress_time = None
+        self.accepted_grid = None
         self.first_clock = None
         self.last_clock = None
         self.scan_time = None
@@ -41,57 +45,75 @@ class Probe(Node):
                         for name in ("planner_server", "controller_server", "bt_navigator")}
         self.pending = {}
         self.states = {}
+        self.state_times = {}
 
     def on_clock(self, msg):
         stamp = msg.clock.sec * 1_000_000_000 + msg.clock.nanosec
-        if self.first_clock is None:
+        if self.last_clock is None or stamp < self.last_clock:
             self.first_clock = stamp
+            self.clock_progress_time = None
+            self.scan_time = self.odom_time = None
+            self.map_info = self.accepted_grid = None
+        elif stamp > self.last_clock:
+            self.clock_progress_time = time.monotonic()
         self.last_clock = stamp
 
     def on_scan(self, msg):
-        if msg.header.frame_id and any(math.isfinite(x) and msg.range_min <= x <= msg.range_max
-                                       for x in msg.ranges):
+        self.scan_time = None
+        if (msg.header.frame_id and math.isfinite(msg.range_min) and math.isfinite(msg.range_max)
+                and 0 <= msg.range_min < msg.range_max and any(math.isfinite(x) and msg.range_min <= x <= msg.range_max
+                                       for x in msg.ranges)):
             self.scan_time = time.monotonic()
 
     def on_odom(self, msg):
+        self.odom_time = None
         p = msg.pose.pose.position
         if msg.header.frame_id and msg.child_frame_id and all(math.isfinite(x) for x in (p.x, p.y, p.z)):
             self.odom_time = time.monotonic()
 
     def on_map(self, msg):
-        n = msg.info.width * msg.info.height
-        if (msg.header.frame_id == "map" and n > 0 and len(msg.data) == n
-                and math.isfinite(msg.info.resolution) and msg.info.resolution > 0):
-            known = sum(0 <= v <= 100 for v in msg.data)
-            free = sum(v == 0 for v in msg.data)
-            if known and free:
-                self.accepted_grid = msg
-                self.map_info = {"width": msg.info.width, "height": msg.info.height,
-                                 "resolution_m": msg.info.resolution, "known_cells": known,
-                                 "free_cells": free}
+        self.map_info = self.accepted_grid = None
+        try:
+            validate_grid(msg)
+        except ValueError:
+            return
+        known = sum(0 <= v <= 100 for v in msg.data)
+        free = sum(v == 0 for v in msg.data)
+        if known and free:
+            self.accepted_grid = msg
+            self.map_info = {"width": msg.info.width, "height": msg.info.height,
+                             "resolution_m": msg.info.resolution, "known_cells": known,
+                             "free_cells": free}
 
     def snapshot(self):
+        now = time.monotonic()
         for name, client in self.lifecycle_clients.items():
             future = self.pending.get(name)
+            if not client.service_is_ready():
+                self.states.pop(name, None)
+                self.state_times.pop(name, None)
+                continue
             if future is not None and future.done():
                 try:
                     self.states[name] = future.result().current_state.label
+                    self.state_times[name] = now
                 except Exception:
                     self.states[name] = "unavailable"
                 self.pending.pop(name)
             elif future is None and client.service_is_ready():
                 self.pending[name] = client.call_async(GetState.Request())
-        now = time.monotonic()
         checks = {
             "clock_advanced": (self.first_clock is not None and self.last_clock is not None
-                               and self.last_clock > self.first_clock),
+                               and self.last_clock > self.first_clock and self.clock_progress_time is not None
+                               and now - self.clock_progress_time < 5),
             "fresh_valid_scan": self.scan_time is not None and now - self.scan_time < 5,
             "fresh_valid_odom": self.odom_time is not None and now - self.odom_time < 5,
             "valid_live_map": self.map_info is not None,
             "tf_map_odom": self.tf.can_transform("map", "odom", Time()),
-            "tf_odom_base": self.tf.can_transform("odom", "base_link", Time()),
+            "tf_odom_base": self.tf.can_transform("odom", self.base_frame, Time()),
             "navigate_action_available": self.action.server_is_ready(),
-            "nav2_lifecycle_active": all(self.states.get(n) == "active" for n in self.lifecycle_clients),
+            "nav2_lifecycle_active": all(self.states.get(n) == "active" and now - self.state_times.get(n, -math.inf) < 5
+                                         for n in self.lifecycle_clients),
         }
         return {"checks": checks, "map": self.map_info, "lifecycle": dict(self.states)}
 
