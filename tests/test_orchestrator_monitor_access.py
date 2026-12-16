@@ -1,5 +1,5 @@
 """Verify the monitor bearer cannot use the operator API."""
-import http.client
+from http.client import HTTPConnection
 import json
 import threading
 import unittest
@@ -31,7 +31,7 @@ class MonitorAccess(unittest.TestCase):
         self.addCleanup(http.shutdown)
 
         def request(method, path, token, body=None):
-            conn = http.client.HTTPConnection('127.0.0.1', http.server_port, timeout=5)
+            conn = HTTPConnection('127.0.0.1', http.server_port, timeout=5)
             try:
                 headers = {'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'}
                 conn.request(method, path, body=body, headers=headers)
