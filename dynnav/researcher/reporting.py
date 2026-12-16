@@ -125,7 +125,9 @@ def generate_markdown_report(
             )
         )
 
-    lines.extend(["", "— denotes an undefined mean with no finite observations.", "", "## Exploratory paired comparisons", ""])
+    lines.extend([
+        "", "— denotes an undefined mean with no finite observations.", "", "## Exploratory paired comparisons", ""
+    ])
     comparisons = list(comparisons)
     if comparisons:
         lines.extend(
