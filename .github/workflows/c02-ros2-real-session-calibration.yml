@@ -32,6 +32,7 @@ jobs:
       - name: Test model and message schema contracts
         run: |
           source /opt/ros/jazzy/setup.bash
+          /tmp/real-c02-venv/bin/python -c 'import rclpy, rosbags'
           /tmp/real-c02-venv/bin/python -m pytest -q contributions/02_uncertainty_calibration/experiments/test_ros2_session_calibration_contract.py
       - name: Run held-out source observations through separate native ROS2 DDS worker
         env:
