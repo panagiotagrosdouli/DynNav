@@ -14,6 +14,8 @@
 [Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification.
 
 **Scoped live ROS 2 implementation candidate:** [research.py](robot/research.py). Live synchronized RGB-D is projected into rays using nominal SDF camera alignment. Two depth-supervised volumetric fields are trained and evaluated on reserved image columns. Same-frame holdout only; no novel-view or calibrated-uncertainty claim. The actual recorded TUM RGB-D study remains separate. Requires CPU PyTorch in the active Python environment. Runtime verification pending. Existing commissioning clips below are not replaced or relabeled.
+
+[Reviewed original recording](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49655654133/artifacts/16939954932) (41.625s, exit 0). All four original file hashes and archive CRC verified. GIF embedding pending.
 <!-- dynnav-research-video:end -->
 
 
@@ -320,3 +322,7 @@ The upgraded version makes the contribution stronger by evaluating whether NeRF-
 ### Earlier base readiness recording (not a NeRF experiment)
 
 [Original two-second readiness-only recording](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16937172863), archive CRC and manifest SHA-256 verified. Excluded from contribution-specific recording count; newer C24 scoped experiment required.
+
+### Scoped recorded result
+
+Two-seed live simulated RGB-D field fitting; 4096 training rays, 2966 held-out same-frame rays; PSNR 26.82/26.80 dB, depth RMSE 0.144/0.148 m. No novel-view or physical calibration claim.
