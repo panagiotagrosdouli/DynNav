@@ -51,3 +51,31 @@ Both artifacts source `f8bd77fa0bb6d4db4cb416f1ca4f218fee339135`. C03 4 chunks, 
 - Local runtime Python 3.13.5, git 2.47.3; no Codex CLI, Docker, OPENAI_API_KEY, GH_TOKEN or GITHUB_TOKEN; API GitHub DNS resolution failed. GitHub connector works for explicit repo operations only. No persistent host or 24/7 execution activated. Existing ChatGPT automations untouched; no paid services or quota circumvention. A network-enabled persistent authorized host, installed worker engine, coordinated task leases and credentials/budget verification remain prerequisites. Do not merge this PR as Agent 11.
 
 Latest commit: resolve this branch head when resuming; no self-referential commit hash asserted.
+
+## Continuation — original C07 artifact, 2026-12-16
+
+Resumed from `9272ddc75e46354ee2a308d9ce0ce7b90896410f`. Main observed `9955be8366c8f6cdd5c71d43ba4d04bc8a6f66d3`; compare against previous baseline 581b850a7a9006ddc683310bf9f8fdbe53d5251f shows only exact-belief planner and its boundary test changed. PRs #521 and #551 still open, API reported mergeable=false; reason not established, no rebase/force push/merge attempted. Vercel quota bot persists. Central candidate PRs #564, #565, #558 inspected (drafts, self-reported local pilots, no verified live AI/hosting). Agent 12 must choose one; no competing runtime implemented or combined runtime test claimed here.
+
+### Actual executed C07 worker and scoped replay
+
+Downloaded original [artifact 16984185096](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49755347497/artifacts/16984185096) (job 153277055684, run 49755347497, head f8bd77fa0bb6d4db4cb416f1ca4f218fee339135). Connector metadata gives archive SHA-256 1027e231e33efa02c51f02c07f81bf86cc2c1276422ac5f08f6d2b06ce3ccc25, verified by actual worker. Local worker/test Git blobs still exactly 3571a76a30e7f6d463e7bf48209f11143c76bac7 and c91ac053c43575bcb20b98b7c1db3d53560e0e61, respectively. Added the actual C07 manifest (same task fields as executed locally).
+- `python tools/agent11_orchestrator_worker.py --input-root /mnt/data --task c07.json` exited 0; 2754 records, 6 verified internal hashes, 1 uncompressed chunk with unset CRC, reported mission passed true/returncode 0. Topic counts /clock 1804, /tf 639, /odom 139, /cmd_vel 131, /scan 37, /map 2, /tf_static 1, /dynnav/research_path 1.
+- `python -m unittest discover -s tools -p 'test_agent11_orchestrator_worker.py' -v`: **17/17 passed in 1.590 s**. No worker source change. All three original supported contribution types have now been exercised (C03/C04/C07); no claim about unsupported formats.
+- For extra offline replay, copied the exact C03-specific script from #521 (verified blob d57e55e7c2bd058d268c66ecd9cf2029f5bff740) to a temporary file, replacing the C03 archive hash literal with the C07 digest above and the docstring label with C07 only. Executed `python /tmp/dynnav-a11-worker/c07_replay.py /mnt/data/github-actions-artifact-16984185096.zip` successfully without -O. All eight record counts matched recorder JSON and bag YAML. This is postprocessing of the same observations, not live simulator execution or independent ground truth. Reproduction: fetch the exact script at fc746b6deba7fe1682d5c9dcbbd0b34468648457, perform those two substitutions, then run with the original C07 archive and PyYAML.
+
+| Quantity | Value |
+|---|---:|
+| Mission status / error code (reported) | 4 / 0 |
+| Reported endpoint error, recomputed from reported coordinates (m) | 0.09983489784956483 |
+| Last pose error reconstructed from CDR/TF (m) | 0.09919636338177341 |
+| Matched odometry poses | 139/139 |
+| map→odom transforms | 361 |
+| Max prior TF age (s) | 0.1960000000000015 |
+| Recorded odometry net displacement (m) | 0.6430276885519746 |
+| Recorded odometry sampled path length (m) | 0.7399254150463578 |
+| Native reported polyline length recomputed (m) | 0.800000011920929 |
+| Reported final cell clearance / required (m) | 0.6670832131466311 / 0.4158555762807723 |
+
+Mission reported endpoint/odometry satisfy existing 0.15 m/0.30 m gate; action succeeded. Separate controller readback xy tolerance 0.10 m; both sampled/reported errors under it, not evidence of controller ground-truth accuracy. Map analysis: parsed both original leg_0_before/after occupancy.json files; geometry metadata identical, 118x118, 8758 free/249 occupied/4917 unknown at both endpoints. Compared all 13924 cells: **0 changes, 0 unknown-to-known transitions**, PGM bytes identical. The selected candidate 4 has predicted unknown-neighborhood information_gain=8, both classic and safe selected it; artifact explicitly calls this a neighborhood-count proxy, not measured visibility. No demonstrated exploration gain, superiority over baseline, closed-loop multi-view exploration or physical validity. Retain the successful navigation evidence and this negative exploration observation together. No scientific threshold changed, no new run, no paid calls, no deployment, existing automations untouched.
+
+Fleet CI snapshot: six simulation jobs success (C01,C02,C04,C05,C06,C07), C03 failure, 20 simulation jobs queued; contracts success. Other new artifact types C05/C06 remain unreviewed in this session. Next: coordinate C07 information-gain interpretation with Agents 03/06/08/12; central worker integration after one canonical runtime selected; inspect remaining artifacts as they finish.
