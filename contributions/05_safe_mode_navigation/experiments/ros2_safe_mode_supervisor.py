@@ -34,6 +34,7 @@ def main():
 
     import rclpy
     from rclpy.clock import Clock, ClockType
+    from rclpy.impl.implementation_singleton import rclpy_implementation
     from rclpy.executors import ExternalShutdownException
     from rclpy.node import Node
     from rclpy.qos import DurabilityPolicy, QoSProfile
@@ -97,6 +98,11 @@ def main():
         rclpy.spin(node)
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
+    except rclpy_implementation.RCLError:
+        # Jazzy can invalidate the context between spin's check and WaitSet creation.
+        # Do not suppress a middleware error while the context is still running.
+        if rclpy.ok(context=node.context):
+            raise
     finally:
         node.destroy_node()
         rclpy.try_shutdown()

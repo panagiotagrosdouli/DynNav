@@ -1,0 +1,52 @@
+name: Repository quality and Python dependency audit
+on:
+  pull_request:
+    paths:
+      - "pyproject.toml"
+      - "dynnav/**"
+      - "src/dynnav_dashboard/**"
+      - "scripts/audit_all_folders.py"
+      - "scripts/audit_repository_dependencies.py"
+      - "tests/test_repository_quality_audit.py"
+      - ".github/workflows/repository-quality.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install declared application extras and audit tools
+        run: |
+          python -m pip install -e ".[dev,dashboard,researcher,lilocbench]"
+          python -m pip install "pip-audit>=2.7,<3"
+          mkdir -p results/quality
+          python -m pip list --format=json > results/quality/installed-distributions.json
+          git rev-parse HEAD > results/quality/source-revision.txt
+          python -m pip check
+      - name: Test audit contracts
+        run: python -m pytest -q tests/test_repository_quality_audit.py
+      - name: Inventory tracked source and configurations
+        if: always()
+        run: |
+          python scripts/audit_repository_dependencies.py --output results/quality/dependencies.json
+          python scripts/audit_all_folders.py --output results/quality/folders.json
+      - name: Audit resolved Python distributions for known vulnerabilities
+        if: always()
+        run: |
+          mkdir -p results/quality
+          python -m pip_audit --local --skip-editable --format json --output results/quality/python-vulnerabilities.json
+      - name: Retain audit findings even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: repository-quality
+          path: results/quality/
+          if-no-files-found: warn

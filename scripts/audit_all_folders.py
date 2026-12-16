@@ -30,8 +30,13 @@ def inventory(root: Path, paths: list[str]) -> dict:
             folders[str(parent)]["files"] += 1
         if path.is_symlink():
             checked["symlink"] += 1
-            if not path.exists():
-                findings.append({"path": name, "kind": "broken symlink"})
+            try:
+                resolved = path.resolve(strict=True)
+            except (OSError, RuntimeError):
+                findings.append({"path": name, "kind": "broken or cyclic symlink"})
+            else:
+                if not resolved.is_relative_to(root.resolve()):
+                    findings.append({"path": name, "kind": "external symlink"})
             continue
         if not path.is_file():
             findings.append({"path": name, "kind": "missing tracked file"})
@@ -86,6 +91,9 @@ def main() -> int:
     raw = subprocess.check_output(["git", "ls-files", "-z"], cwd=root)
     paths = sorted(p.decode("utf-8") for p in raw.split(b"\0") if p)
     report = inventory(root, paths)
+    report["source_revision"] = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=root, text=True
+    ).strip()
     output = root / args.output
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

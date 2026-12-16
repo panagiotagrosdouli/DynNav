@@ -15,7 +15,7 @@ import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 
-SOURCE_SUFFIXES = {".py", ".c", ".cpp", ".h", ".hpp", ".js", ".jsx", ".ts", ".tsx"}
+SOURCE_SUFFIXES = {".py", ".c", ".cpp", ".h", ".hpp", ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx"}
 GENERATED_PREFIXES = ("results/", "logs_", "assets/", "pdfs/")
 
 
@@ -93,12 +93,14 @@ def build_report(root: Path, files: list[str]) -> dict:
     source_paths = {p for p in files if p.endswith(".py")}
     links: list[dict] = []
     parse_errors: list[dict] = []
+    missing_paths: list[str] = []
     digest_groups: dict[str, list[str]] = defaultdict(list)
     root_counts = Counter(directory.split("/")[0] for directory in directories if "/" not in directory)
 
     for name in files:
         path = root / name
-        if not path.is_file():
+        if path.is_symlink() or not path.is_file():
+            missing_paths.append(name)
             continue
         if path.suffix in SOURCE_SUFFIXES and not name.startswith(GENERATED_PREFIXES):
             digest_groups[hashlib.sha256(path.read_bytes()).hexdigest()].append(name)
@@ -135,6 +137,7 @@ def build_report(root: Path, files: list[str]) -> dict:
             if len(paths) > 1
         ],
         "python_parse_errors": parse_errors,
+        "missing_or_nonregular_tracked_paths": missing_paths,
         "limitations": [
             "Import resolution is approximate and static; wildcard and dynamic imports are not resolved.",
             "An import edge does not prove that the import is executed in a test or production.",
@@ -152,6 +155,9 @@ def main() -> int:
     args = parser.parse_args()
     root = args.root.resolve()
     report = build_report(root, tracked_files(root))
+    report["source_revision"] = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=root, text=True
+    ).strip()
     output = args.output if args.output.is_absolute() else root / args.output
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")

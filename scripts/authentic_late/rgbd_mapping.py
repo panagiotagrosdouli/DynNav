@@ -11,8 +11,6 @@ import numpy as np
 from PIL import Image
 from scipy.spatial import cKDTree
 from scipy.spatial.transform import Rotation
-import torch
-from torch import nn
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -91,18 +89,21 @@ def gaussian(train,test,out):
     np.savez_compressed(out/"c23_native_gaussian_map.npz",mu=centers,cov=np.asarray([x.cov for x in g.gaussians]),alpha=np.asarray([x.alpha for x in g.gaussians]),color=np.asarray([x.color for x in g.gaussians]))
     return dict(scope="original incremental Gaussian geometry mapper; not differentiable 3DGS renderer or learned Gaussian model",train_points=len(base),test_points=len(held),native_gaussians=metric(centers),raw_training_point_cloud=metric(base))
 
-class Field(nn.Module):
-    def __init__(self):
-        super().__init__()
-        self.net=nn.Sequential(nn.Linear(27,48),nn.ReLU(),nn.Linear(48,48),nn.ReLU(),nn.Dropout(.10),nn.Linear(48,4))
-    def forward(self,p):
-        features=[p]
-        for k in range(4):
-            features.extend((torch.sin((2**k)*math.pi*p),torch.cos((2**k)*math.pi*p)))
-        y=self.net(torch.cat(features,-1))
-        return torch.sigmoid(y[...,:3]),torch.nn.functional.softplus(y[...,3])
-
 def nerf(train,test,out):
+    import torch
+    from torch import nn
+
+    class Field(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.net=nn.Sequential(nn.Linear(27,48),nn.ReLU(),nn.Linear(48,48),nn.ReLU(),nn.Dropout(.10),nn.Linear(48,4))
+        def forward(self,p):
+            features=[p]
+            for k in range(4):
+                features.extend((torch.sin((2**k)*math.pi*p),torch.cos((2**k)*math.pi*p)))
+            y=self.net(torch.cat(features,-1))
+            return torch.sigmoid(y[...,:3]),torch.nn.functional.softplus(y[...,3])
+
     # Rays are parameterized by optical z (directions need not be unit vectors).
     # Delta is multiplied by direction norm for metric density integration.
     def tensor(fr):
@@ -162,6 +163,7 @@ def nerf(train,test,out):
     return dict(scope="actual small depth-supervised volumetric radiance field trained on recorded RGB-D; no full NeRF SLAM or uncertainty calibration claim",train_rays=len(tr[0]),heldout_rays=len(te[0]),seeds=result)
 
 def main():
+    import torch
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("root",type=Path);p.add_argument("--archive",required=True,type=Path);p.add_argument("--out",required=True,type=Path);a=p.parse_args()
     a.out.mkdir(parents=True,exist_ok=True);torch.set_num_threads(2)
     fs,cal=frames(a.root)
