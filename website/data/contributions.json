@@ -493,7 +493,7 @@
       "evidence_level": "synthetic",
       "limitation": "The latent dynamics are untrained fixtures and cannot support world-model accuracy claims."
     },
-    "existing_results": null
+    "existing_results": "contributions/13_latent_world_model/results"
   },
   {
     "id": "C14",
@@ -563,7 +563,7 @@
       "evidence_level": "synthetic",
       "limitation": "Simulated events and Python timing do not establish hardware event-camera latency."
     },
-    "existing_results": null
+    "existing_results": "contributions/15_neuromorphic_sensing/results"
   },
   {
     "id": "C16",
@@ -671,7 +671,7 @@
       "evidence_level": "synthetic",
       "limitation": "Numerical stress tests are not a formal proof and do not cover full robot dynamics."
     },
-    "existing_results": null
+    "existing_results": "contributions/18_formal_safety_shields/results"
   },
   {
     "id": "C19",
@@ -959,6 +959,6 @@
       "evidence_level": "synthetic",
       "limitation": "In-process simulation does not model real network delays, packet ordering, or ROS 2 DDS failure modes."
     },
-    "existing_results": null
+    "existing_results": "contributions/26_swarm_consensus/results"
   }
 ]
