@@ -98,7 +98,7 @@ def main():
     parser.add_argument("--clearance",type=float,default=.25)
     parser.add_argument("--base-frame",default="base_link",choices=("base_link","base_footprint"))
     args = parser.parse_args()
-    if os.environ.get("ROS_DOMAIN_ID") != "76":
+    if os.environ.get("ROS_DOMAIN_ID") != "76" or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE") != "LOCALHOST":
         parser.error("requires isolated commissioning ROS_DOMAIN_ID=76")
     if not math.isfinite(args.clearance) or args.clearance < .25:
         parser.error("clearance must be finite and at least 0.25 m")
@@ -114,7 +114,7 @@ def main():
 
     class NavigationProbe(Probe):
         def __init__(self):
-            super().__init__()
+            super().__init__(base_frame=args.base_frame)
             self.grid = None
             self.odom_xy = None
 
@@ -126,6 +126,7 @@ def main():
         def on_odom(self, msg):
             self.odom_time = None
             super().on_odom(msg)
+            self.odom_xy = None
             if self.odom_time is not None:
                 p = msg.pose.pose.position
                 self.odom_xy = (p.x, p.y)
