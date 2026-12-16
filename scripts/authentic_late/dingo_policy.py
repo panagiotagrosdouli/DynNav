@@ -8,8 +8,6 @@ import math
 from pathlib import Path
 import sys
 import numpy as np
-import torch
-from torch import nn
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -47,6 +45,8 @@ def history_windows(seq,indices,lo,hi,window=8):
     return out
 
 def main():
+    import torch
+    from torch import nn
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("bag",type=Path);p.add_argument("--out",type=Path,required=True)
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
