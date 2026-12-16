@@ -89,3 +89,17 @@ def test_seeded_directed_reference():
             assert row.spent == spent
             assert row.return_cost == expected
             assert row.feasible == (expected is not None and spent + expected <= budget)
+
+
+@pytest.mark.parametrize("safe", [(0, False), (False, 0), (1, True), (True, 1),
+                                  (0, 0.0), (0.0, 0), (1, 1.0), (1.0, 1)])
+def test_safe_vertex_types_checked_before_deduplication(safe):
+    with pytest.raises(ValueError):
+        directed_return_costs(2, [], iter(safe))
+    with pytest.raises(ValueError):
+        certify_outbound_prefixes(2, [], iter(safe), [0], 0)
+
+
+def test_duplicate_valid_safe_vertices_and_generator():
+    assert directed_return_costs(2, [(1, 0, 3)], iter([0, 0])) == (0, 3)
+    assert certify_outbound_prefixes(2, [], iter([0, 0]), [0], 0)[0].feasible
