@@ -19,9 +19,11 @@ at the identical ref and enter its full 40-character SHA.
 
 The gate reads Actions API receipts with read-only permissions. It rejects
 missing, incomplete, failed, canceled, duplicate-name or wrong-SHA jobs;
-the latest manually dispatched run of each workflow must pass. Partial
-fleet matrices cannot pass. It allows only the optional skipped Pages
-deployment. A successful receipt establishes the selected CI software gate,
+the latest manually dispatched run of each workflow must pass. Across partial
+reruns of that run, the latest execution of each job is used, with its attempt
+number recorded. Historical duplicate names within an attempt, wrong-SHA jobs,
+empty attempts, incomplete pagination and any non-skipped Pages deployment
+in any attempt fail closed. Partial fleet matrices cannot pass. A successful receipt establishes the selected CI software gate,
 not full raw-data reproducibility, independent scientific replication,
 bibliography completeness, physical safety or publication readiness.
 The API gate checks run and job metadata, not every produced artifact.
