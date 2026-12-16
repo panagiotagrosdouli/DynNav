@@ -26,6 +26,21 @@ def competing_claim(path,gate,out):
     out.put(None if t is None else t['id'])
 
 
+
+def claim_role_and_hold(path, start, release, out):
+    """Actual process claims a durable role lease; no model or external write."""
+    q = Queue(path, workers=12)
+    if not start.wait(30):
+        raise RuntimeError("Start gate timed out")
+    task = q.claim(str(os.getpid()), lease=120)
+    if task is None:
+        raise RuntimeError("No eligible role")
+    out.put((task["id"], task["agent"], task["token"], os.getpid()))
+    if not release.wait(60):
+        raise RuntimeError("Release gate timed out")
+    if not q.finish(task["id"], task["token"], True, {"validation": "queue fixture"}):
+        raise RuntimeError("Role lease lost")
+
 def crash_claim(path):
     q=Queue(path);q.claim("crashed",lease=30);os._exit(7)
 
@@ -62,6 +77,54 @@ class Runtime(unittest.TestCase):
         gate.set();values=[out.get(timeout=15) for _ in pp]
         for p in pp: p.join(15);self.assertEqual(p.exitcode,0)
         self.assertEqual(values.count('one'),1)
+
+    def test_twelve_role_concurrent_process_claims(self):
+        # A separate database avoids changing the default two-worker policy.
+        path = self.root / "twelve.db"
+        q = Queue(path, workers=12)
+        for agent in ROLES:
+            q.submit("role-" + agent, agent, "archive", {}, "scope-" + agent)
+        # Extra task remains queued while role 01 is leased.
+        q.submit("extra", "01", "archive", {}, "extra-scope", priority=-1)
+        ctx = mp.get_context("spawn")
+        start, release, out = ctx.Event(), ctx.Event(), ctx.Queue()
+        workers = [ctx.Process(target=claim_role_and_hold,
+                               args=(str(path), start, release, out))
+                   for _ in range(12)]
+        launched = []
+        try:
+            for worker in workers:
+                worker.start()
+                launched.append(worker)
+            start.set()
+            claims = [out.get(timeout=30) for _ in launched]
+            self.assertEqual({agent for _, agent, _, _ in claims}, set(ROLES))
+            self.assertEqual({task for task, _, _, _ in claims},
+                             {"role-" + agent for agent in ROLES})
+            self.assertEqual(len({token for _, _, token, _ in claims}), 12)
+            self.assertEqual(len({pid for _, _, _, pid in claims}), 12)
+            self.assertEqual(sum(row["state"] == "running"
+                                 for row in q.snapshot()["tasks"]), 12)
+            self.assertIsNone(q.claim("thirteenth"))
+            release.set()
+            for worker in launched:
+                worker.join(30)
+                self.assertEqual(worker.exitcode, 0)
+            self.assertEqual(sum(row["state"] == "done"
+                                 for row in q.snapshot()["tasks"]), 12)
+            extra = q.claim("remaining")
+            self.assertEqual(extra["id"], "extra")
+            self.assertTrue(q.finish(extra["id"], extra["token"], True, {}))
+            self.assertEqual(q.snapshot()["reserved_cents"], 0)
+        finally:
+            release.set()
+            for worker in launched:
+                if worker.is_alive():
+                    worker.terminate()
+                worker.join(5)
+            out.close()
+            out.join_thread()
+
     def test_fenced_recovery(self):
         now=[1000];q=Queue(self.root/'recovery.db',clock=lambda:now[0]);q.submit('a','08','archive',{},'paper')
         a=q.claim('old',lease=2);now[0]+=3;self.assertIsNone(q.claim('new'));now[0]+=3
