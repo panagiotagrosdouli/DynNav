@@ -60,7 +60,7 @@ def feedback_snapshot(state, now, subscriptions, publishers, clearance):
     skew = max(x[0] for x in state.values())-min(x[0] for x in state.values()) if state else None
     nearest = state["scan"][1] if present["scan"] else None
     checks = dict(all_streams_present=all(present.values()),
-                  fresh_wall_receipt=all(v is not None and v < 2 for v in age.values()),
+                  fresh_wall_receipt=all(v is not None and math.isfinite(v) and 0 <= v < 2 for v in age.values()),
                   stamp_skew_within_limit=skew is not None and skew <= 350_000_000,
                   exclusive_subscriber=subscriptions == 1,
                   exclusive_publisher=publishers == 1,
@@ -70,6 +70,12 @@ def feedback_snapshot(state, now, subscriptions, publishers, clearance):
                 command_subscriptions=subscriptions, command_publishers=publishers,
                 nearest_scan_return_m=nearest, required_clearance_m=clearance+.20,
                 max_wall_receipt_age_s=2., max_stamp_skew_ns=350_000_000)
+
+
+def fresh_after_boundary(state, previous_stamps, receipt_boundary):
+    """Require each stream to advance and be received after the zero-command boundary."""
+    return all(key in state and state[key][0] > previous_stamps[key]
+               and state[key][2] >= receipt_boundary for key in ("odom", "scan", "truth"))
 
 
 def weights(agent):
@@ -106,12 +112,20 @@ def main(robot_id="C21", scheduler_factory=None):
         p.error("invalid clearance")
     manifest = json.loads((args.bundle/"manifest.json").read_text())
     bridge_bytes = (args.bundle/"bridge.yaml").read_bytes()
+    world_bytes = (args.bundle/"world.sdf").read_bytes()
+    import xml.etree.ElementTree as ET
+    world = ET.fromstring(world_bytes)
+    sensor = world.find(f"world/model[@name='{robot_id.lower()}']/link/sensor[@name='scan']")
+    if sensor is None or float(sensor.findtext("update_rate")) != 10.0:
+        p.error("matched 10 Hz simulation LiDAR protocol required")
     bridge = json.loads(bridge_bytes)
     command_bridges = [b for b in bridge if b["direction"] == "ROS_TO_GZ"]
     if (manifest.get("id") != robot_id or manifest.get("world_variant") != "commissioning" or
             manifest.get("ppo_control") is not True or
+            manifest.get("simulation_lidar_rate_hz") != 10.0 or
             manifest.get("bounding_radius_m") != args.clearance or
             hashlib.sha256(bridge_bytes).hexdigest() != manifest["bundle_sha256"]["bridge.yaml"] or
+            hashlib.sha256(world_bytes).hexdigest() != manifest["bundle_sha256"]["world.sdf"] or
             len(command_bridges) != 1 or command_bridges[0]["ros_topic_name"] != topic or
             command_bridges[0]["gz_topic_name"] != f"/model/{robot_id.lower()}/cmd_vel"):
         p.error("verified exclusive robot command bridge required")
@@ -133,6 +147,9 @@ def main(robot_id="C21", scheduler_factory=None):
     np.savez(args.out/"initial.npz", **before_weights)
     report = dict(id=robot_id, strategy=strategy, passed=False, physical_robot_trials=0, actuation_commanded=False,
                   configuration=asdict(cfg), seed=42, steps=[], blocks=[], scope="Single commissioning-world on-policy pilot; no reset, held-out evaluation, physical trial or Nav2 superiority claim.")
+    report["feedback_protocol"] = dict(id="matched_10hz_lidar_v2", lidar_rate_hz=10.,
+        max_stamp_skew_ns=350_000_000, max_wall_receipt_age_s=2.,
+        transition_duration_ns=DT_NS, world_sha256=hashlib.sha256(world_bytes).hexdigest())
     if scheduler:
         report["scope"] = "Matched-budget single-world goal-distance curriculum pilot; no world resets within an arm or held-out worlds."
     state = {}
@@ -207,6 +224,29 @@ def main(robot_id="C21", scheduler_factory=None):
                                            displacement_m=math.dist(state["odom"][1][:2], report["origin"]),
                                            travel_bound_m=1.5 if scheduler else 1.0)
             raise RuntimeError("odometry travel bound exceeded")
+
+    def refresh_stopped_feedback():
+        # No nonzero command is issued during this bounded resynchronization.
+        # The same guard must pass before training resumes.
+        previous = {key: state[key][0] for key in ("odom", "scan", "truth")}
+        boundary = time.monotonic()
+        deadline = boundary + 4.
+        publish()
+        while rclpy.ok() and time.monotonic() < deadline:
+            if fresh_after_boundary(state, previous, boundary) and ready():
+                guard()
+                report.setdefault("stopped_feedback_refresh", []).append(
+                    dict(context, wait_wall_s=time.monotonic()-boundary,
+                         previous_stamps_ns=previous,
+                         new_stamps_ns={key:state[key][0] for key in previous}))
+                return
+            publish()
+            rclpy.spin_once(node, timeout_sec=.05)
+        report["guard_failure"] = dict(context, **feedback_snapshot(
+            state, time.monotonic(), pub.get_subscription_count(),
+            node.count_publishers(topic), args.clearance),
+            failed_checks=["post_optimizer_fresh_feedback"])
+        raise RuntimeError("fresh synchronized feedback unavailable after optimizer")
 
     try:
         until = time.monotonic()+30
@@ -299,6 +339,9 @@ def main(robot_id="C21", scheduler_factory=None):
                     scheduler.record_episode(bool(nxt[2] <= .08))
             report["blocks"].append(entry)
             context["phase"] = "block_completed"
+            if training and block + 1 < train_blocks + int(scheduler is not None):
+                context["phase"] = "post_optimizer_stopped_refresh"
+                refresh_stopped_feedback()
         after = weights(agent)
         delta = {key:float(np.linalg.norm(after[key]-v)) for key,v in before_weights.items()}
         np.savez(args.out/"checkpoint.npz", **after)

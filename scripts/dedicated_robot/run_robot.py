@@ -16,7 +16,9 @@ BRINGUP = ROOT / "ros2_ws/src/dynnav_bringup/scripts"
 MISSION_IDS = frozenset([*(f"C{i:02d}" for i in range(1, 11)), "C11", "C12", "C13", "C14", "C15", "C16", "C17", "C18", "C19", "C20", "C21", "C22", "C23", "C24", "C25", "C26"])
 
 
-def mission_command(robot_id, out, clearance, fixed_target=False):
+def mission_command(robot_id, out, clearance, fixed_target=False, independent_consensus=False):
+    if independent_consensus and robot_id != "C26":
+        raise ValueError("independent consensus is C26 only")
     if fixed_target and robot_id != "C22":
         raise ValueError("fixed target is C22 only")
     py = sys.executable
@@ -42,6 +44,10 @@ def mission_command(robot_id, out, clearance, fixed_target=False):
         script = ROOT / registry(robot_id)[0]["directory"] / "robot/research.py"
         return [py, str(script), "--out", str(out / robot_id.lower()), "--clearance", str(clearance),
                 "--bundle", str(out / "bundle")] + (["--strategy", "fixed_target"] if fixed_target else [])
+    if robot_id == "C26" and independent_consensus:
+        from build import registry
+        script = ROOT / registry(robot_id)[0]["directory"] / "robot/independent_research.py"
+        return [py, str(script), "--out", str(out / "c26_independent"), "--clearance", str(clearance)]
     if robot_id in {"C11", "C12", "C13", "C14", "C16", "C19", "C20", "C23", "C24", "C25", "C26"}:
         from build import registry
         script = ROOT / registry(robot_id)[0]["directory"] / "robot/research.py"
@@ -90,7 +96,10 @@ def main(robot_id):
     mode.add_argument("--check-only", action="store_true", help="check startup, then stop without motion")
     mode.add_argument("--mission", action="store_true", help="run existing scoped probe/mission and exit; C01-C26")
     parser.add_argument("--fixed-target", action="store_true", help="C22 mission fixed-target baseline")
+    parser.add_argument("--independent-consensus", action="store_true", help="C26 independent-process passive diagnostic")
     args = parser.parse_args()
+    if args.independent_consensus and (robot_id != "C26" or not args.mission):
+        parser.error("--independent-consensus requires C26 --mission")
     if args.fixed_target and (robot_id != "C22" or not args.mission):
         parser.error("--fixed-target requires C22 --mission")
     if args.mission and args.scenario:
@@ -170,7 +179,7 @@ def main(robot_id):
                     start(["gz", "sim", "-g"], out / "gazebo_gui.log")
                 if args.mission:
                     clearance = json.loads((out / "bundle/manifest.json").read_text())["bounding_radius_m"]
-                    checked(mission_command(robot_id, out, clearance, args.fixed_target), out / "mission.log", 600)
+                    checked(mission_command(robot_id, out, clearance, args.fixed_target, args.independent_consensus), out / "mission.log", 600)
                     if robot_id == "C01":
                         import re
                         traces = re.findall(r"^.*C01 planner=GridBased learned=1 .*neural_calls=[1-9][0-9]*.*$",

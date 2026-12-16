@@ -97,6 +97,12 @@ def generate(r, research_scene=False,ppo_control=False):
     horizontal=scan.find("lidar/scan/horizontal")
     source_scan_samples=int(horizontal.findtext("samples")) if original else None
     horizontal.find("samples").text="1080"
+    # The 5 Hz pilot loses its 350 ms skew margin after one dropped scan.
+    # Matched new C21/C22 simulation protocol: 10 Hz, same clearance and timing gates.
+    source_scan_rate=float(scan.findtext("update_rate"))
+    if ppo_control:
+        scan.find("update_rate").text="10"
+    simulation_scan_rate=float(scan.findtext("update_rate"))
     model.append(ET.fromstring(f"""<plugin filename="gz-sim-joint-state-publisher-system"
       name="gz::sim::systems::JointStatePublisher"><topic>{prefix}joint_state</topic>
       <joint_name>left_joint</joint_name><joint_name>right_joint</joint_name></plugin>"""))
@@ -172,6 +178,8 @@ def generate(r, research_scene=False,ppo_control=False):
                   source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
                   sensors=r["sensors"],added_simulation_lidar=not original,
                   original_lidar_samples=source_scan_samples, simulation_lidar_samples=1080,
+                  original_lidar_rate_hz=source_scan_rate if original else None,
+                  simulation_lidar_rate_hz=simulation_scan_rate,
                   bounding_radius_m=radius,planner="c01_ergo" if r["id"]=="C01" else "baseline",
                   contribution_algorithm_selected=r["id"]=="C01",
                   scope="dedicated simulation base-stack candidate; no physical trials",physical_robot_trials=0)
