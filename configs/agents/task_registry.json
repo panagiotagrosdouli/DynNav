@@ -120,7 +120,7 @@
       "status": "CHANGES_REQUIRED",
       "actual_test_outcomes": "7 queued at sampled head; earlier exact blobs: 6/6 unit tests passed; malformed Boolean indices accepted; local proposed patch 6/6 + 8/8 pass",
       "remaining_blockers": "Review and exact integrated validation incomplete",
-      "next_action": "Fix strict integer leg identifiers; add regressions; inspect latest diff and run exact-revision native/ROS/simulation tests"
+      "next_action": "Correct strict integer leg identifiers; see PR #513 comment 7764909396; retain tests and simulation boundary."
     },
     {
       "id": "A12-04",
@@ -145,7 +145,7 @@
       "status": "CONFLICTING",
       "actual_test_outcomes": "10 queued, 3 pending at sampled head; state reports limited coverage",
       "remaining_blockers": "Review and exact integrated validation incomplete",
-      "next_action": "Reconcile C03 README with #512, coordinate C01/03/08 claims; regenerate manifests and pass docs checks"
+      "next_action": "Reconcile C03 README #512/#514; see PR #514 comment 7764910282; preserve historical failures."
     },
     {
       "id": "A12-05",
@@ -162,13 +162,13 @@
         "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
       ],
       "branch": "ultimate/agent-05-web-ecosystem",
-      "source_commit": "986cc14958cce4f435b8745911654da4b848f245",
+      "source_commit": "ddc4f9981a3f75449413325d750600e63996ea4f",
       "evidence_location": [
-        "https://github.com/panagiotagrosdouli/DynNav/tree/986cc14958cce4f435b8745911654da4b848f245"
+        "https://github.com/panagiotagrosdouli/DynNav/pull/518"
       ],
       "status": "REVIEW_REQUIRED",
-      "actual_test_outcomes": "Agent reports 3/3 grid planner tests; full build/browser not verified",
-      "remaining_blockers": "Review and exact integrated validation incomplete",
+      "actual_test_outcomes": "Draft PR observed at pinned head; exact-head tests not independently checked in this session",
+      "remaining_blockers": "Draft status, semantic diff and exact-head checks not reviewed",
       "next_action": "Inspect diff; run browser/API/build checks; no deploy without authorization"
     },
     {
@@ -183,13 +183,13 @@
         "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
       ],
       "branch": "ultimate/agent-06-real-data-experiments",
-      "source_commit": "d12528cde65f31aef09eb38190de0e79405b2b57",
+      "source_commit": "ed100c3b8e4848d49e0d1ae9c48b1cfe7f7f0c12",
       "evidence_location": [
-        "https://github.com/panagiotagrosdouli/DynNav/tree/d12528cde65f31aef09eb38190de0e79405b2b57"
+        "https://github.com/panagiotagrosdouli/DynNav/pull/519"
       ],
-      "status": "UNKNOWN",
-      "actual_test_outcomes": "State file not visible; commit exists",
-      "remaining_blockers": "State file not visible; full checkout unavailable",
+      "status": "REVIEW_REQUIRED",
+      "actual_test_outcomes": "Draft PR observed at pinned head; exact-head tests not independently checked in this session",
+      "remaining_blockers": "Draft status, semantic diff and exact-head checks not reviewed",
       "next_action": "Inspect pinned diff; validate acquisition, hashes, held-out split and statistical reproducibility"
     },
     {
@@ -204,13 +204,13 @@
         "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
       ],
       "branch": "ultimate/agent-07-quality-security",
-      "source_commit": "06c081612a44e824794661f3de68ec2d07861279",
+      "source_commit": "7a8a37c25013f042b8f357e0e5f1dfbda7bb9e45",
       "evidence_location": [
-        "https://github.com/panagiotagrosdouli/DynNav/tree/06c081612a44e824794661f3de68ec2d07861279"
+        "https://github.com/panagiotagrosdouli/DynNav/pull/516"
       ],
       "status": "REVIEW_REQUIRED",
-      "actual_test_outcomes": "Agent reports encoding fix: 3 failed/3 passed baseline; 6 passed patched",
-      "remaining_blockers": "Review and exact integrated validation incomplete",
+      "actual_test_outcomes": "Draft PR observed at pinned head; exact-head tests not independently checked in this session",
+      "remaining_blockers": "Draft status, semantic diff and exact-head checks not reviewed",
       "next_action": "Review encoding fix and verify full suite; assess integration safety/security"
     },
     {
@@ -228,13 +228,13 @@
         "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
       ],
       "branch": "ultimate/agent-08-scientific-publications",
-      "source_commit": "fd8e8e33e72376af84a3c5cfbfb9f51c6a40dbdb",
+      "source_commit": "242114d36ac9b4bc739933368104a05fee52ea44",
       "evidence_location": [
-        "https://github.com/panagiotagrosdouli/DynNav/tree/fd8e8e33e72376af84a3c5cfbfb9f51c6a40dbdb"
+        "https://github.com/panagiotagrosdouli/DynNav/pull/517"
       ],
       "status": "REVIEW_REQUIRED",
-      "actual_test_outcomes": "State confirms editorial candidate only; paper build not independently verified",
-      "remaining_blockers": "Review and exact integrated validation incomplete",
+      "actual_test_outcomes": "Draft PR observed at pinned head; exact-head tests not independently checked in this session",
+      "remaining_blockers": "Draft status, semantic diff and exact-head checks not reviewed",
       "next_action": "Resolve C00 terminology and possible manuscript overlap with Agent 01; validate citations and evidence"
     },
     {
@@ -251,13 +251,13 @@
         "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
       ],
       "branch": "ultimate/agent-09-hardware-engineering",
-      "source_commit": "d30311f9627a68a01fcbfdcab26ecbe8fc26f185",
+      "source_commit": "82b6094cee7089dfe48054be8746b96cb2af0a8c",
       "evidence_location": [
-        "https://github.com/panagiotagrosdouli/DynNav/commit/d30311f9627a68a01fcbfdcab26ecbe8fc26f185"
+        "https://github.com/panagiotagrosdouli/DynNav/pull/520"
       ],
-      "status": "NOT_STARTED_ON_BRANCH",
-      "actual_test_outcomes": "No commits beyond pinned base at observation",
-      "remaining_blockers": "No distinct commit observed; worktrees not visible",
+      "status": "REVIEW_REQUIRED",
+      "actual_test_outcomes": "Draft PR observed at pinned head; exact-head tests not independently checked in this session",
+      "remaining_blockers": "Draft status, semantic diff and exact-head checks not reviewed",
       "next_action": "Inventory models and firmware; check dimensions, electrical constraints, safety; no actuation"
     },
     {
@@ -275,13 +275,13 @@
         "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
       ],
       "branch": "ultimate/agent-10-performance-optimization",
-      "source_commit": "d30311f9627a68a01fcbfdcab26ecbe8fc26f185",
+      "source_commit": "725da1dc46ce6f3e9c05a0dd8c3c3d6da260290e",
       "evidence_location": [
-        "https://github.com/panagiotagrosdouli/DynNav/commit/d30311f9627a68a01fcbfdcab26ecbe8fc26f185"
+        "https://github.com/panagiotagrosdouli/DynNav/pull/523"
       ],
-      "status": "NOT_STARTED_ON_BRANCH",
-      "actual_test_outcomes": "No commits beyond pinned base at observation",
-      "remaining_blockers": "No distinct commit observed; worktrees not visible",
+      "status": "REVIEW_REQUIRED",
+      "actual_test_outcomes": "Draft PR observed at pinned head; exact-head tests not independently checked in this session",
+      "remaining_blockers": "Draft status, semantic diff and exact-head checks not reviewed",
       "next_action": "Measure pinned baseline before optimization; demonstrate correctness parity"
     },
     {
@@ -299,13 +299,13 @@
         "Record exact source SHA, commands, actual outcomes and limitations; no unverified validation claims"
       ],
       "branch": "ultimate/agent-11-simulation-digital-twins",
-      "source_commit": "d30311f9627a68a01fcbfdcab26ecbe8fc26f185",
+      "source_commit": "807479d4d6e39e387d8b31af6bccd92150fbc28f",
       "evidence_location": [
-        "https://github.com/panagiotagrosdouli/DynNav/commit/d30311f9627a68a01fcbfdcab26ecbe8fc26f185"
+        "https://github.com/panagiotagrosdouli/DynNav/pull/521"
       ],
-      "status": "NOT_STARTED_ON_BRANCH",
-      "actual_test_outcomes": "No commits beyond pinned base at observation",
-      "remaining_blockers": "No distinct commit observed; worktrees not visible",
+      "status": "REVIEW_REQUIRED",
+      "actual_test_outcomes": "Draft PR observed at pinned head; exact-head tests not independently checked in this session",
+      "remaining_blockers": "Draft status, semantic diff and exact-head checks not reviewed",
       "next_action": "Verify isolated simulator configuration and actual simulator smoke tests"
     },
     {
@@ -313,7 +313,9 @@
       "research_contribution": "Release receipts and C02 evidence",
       "primary_owner": "Agent 12",
       "priority": "P1",
-      "dependencies": [],
+      "dependencies": [
+        "A12-DEFECT-002"
+      ],
       "expected_deliverable": "Reviewed candidate PR #511",
       "acceptance_criteria": [
         "Inspect receipt checker and exact-head jobs; verify artifact hash and required gates",
@@ -324,10 +326,10 @@
       "evidence_location": [
         "https://github.com/panagiotagrosdouli/DynNav/pull/511"
       ],
-      "status": "CI_PENDING",
-      "actual_test_outcomes": "3 success, 1 queued, 1 running",
-      "remaining_blockers": "Review incomplete; combined revision not tested",
-      "next_action": "Inspect receipt checker and exact-head jobs; verify artifact hash and required gates"
+      "status": "CHANGES_REQUIRED",
+      "actual_test_outcomes": "4/5 PR-event workflows successful, Streamlit queued; release audit job skipped by design. Independent baseline regression 1 failed, 1 passed; patched combined 10 passed.",
+      "remaining_blockers": "A12-DEFECT-002; stacked repair #530 requires review and CI; review dispatch input provenance",
+      "next_action": "Review stacked PR #530, validate exact-head checks, then reassess #511. No deployment."
     },
     {
       "id": "A12-512",
@@ -346,7 +348,7 @@
         "https://github.com/panagiotagrosdouli/DynNav/pull/512"
       ],
       "status": "CONFLICTING",
-      "actual_test_outcomes": "7 success, 2 queued",
+      "actual_test_outcomes": "7/9 exact-head PR-event workflows successful; CI and Streamlit queued. Original run 49753457201 in progress; artifact 16977093749 metadata digest matches receipt. Archive not independently downloaded in this session.",
       "remaining_blockers": "Review incomplete; combined revision not tested",
       "next_action": "Review retained evidence and reconcile README with #514"
     },
@@ -500,6 +502,51 @@
       "actual_test_outcomes": "Exact source blob 36e170066a9066abb1ad53dddb5d17ad8d1f3ecf and test blob f693082228cc9ac5316a3ec6650bd2a6fdc5817c matched local reconstruction. Original 6 passed; Boolean indices accepted. Proposed local patch 6 passed, 8/8 invalid indices rejected.",
       "remaining_blockers": "Patch only local scratch mirror; latest owner branch not rechecked; no full checkout",
       "next_action": "Agent 03: add type(leg.get('leg')) is int and type(attempt.get('leg')) is int checks before index comparison; add regression."
+    },
+    {
+      "id": "A12-525",
+      "research_contribution": "C07 hard-admissible next-best-view",
+      "primary_owner": "Agent 01",
+      "priority": "P1",
+      "dependencies": [],
+      "expected_deliverable": "Opt-in finite candidate selection and abstention with explicit thresholds",
+      "acceptance_criteria": [
+        "Review input domains and ranking semantics",
+        "Exact-head required checks pass",
+        "Abstention never authorizes motion; no calibrated or physical safety claim"
+      ],
+      "branch": "ultimate/agent-01-nbv-hard-constraints",
+      "source_commit": "5b989bd6bacbae447080646d9e7d641a049b48e1",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/525"
+      ],
+      "status": "CI_PENDING",
+      "actual_test_outcomes": "7 PR-event runs queued; author reports five local tests; diff read, no independent execution in this session",
+      "remaining_blockers": "CI and full semantic review",
+      "next_action": "Verify exact head, existing soft API parity, and Agent 03 opt-in interface before integration."
+    },
+    {
+      "id": "A12-DEFECT-002",
+      "research_contribution": "Non-deploy release candidate gate",
+      "primary_owner": "Agent 12",
+      "priority": "P1",
+      "dependencies": [],
+      "expected_deliverable": "Reject executed Pages deployment in a non-deploy validation receipt",
+      "acceptance_criteria": [
+        "Original 8 tests and 2 new regressions pass",
+        "Exact-head CI runs both test files",
+        "Review remaining input provenance; no deployment"
+      ],
+      "branch": "ultimate/agent-12-release-no-deploy-gate",
+      "source_commit": "80c8424177620e5058523db9d5121e3eab53a496",
+      "evidence_location": [
+        "https://github.com/panagiotagrosdouli/DynNav/pull/530",
+        "https://github.com/panagiotagrosdouli/DynNav/pull/511#issuecomment-7764908440"
+      ],
+      "status": "CI_PENDING",
+      "actual_test_outcomes": "Exact original source and existing test blobs matched; baseline 1 fail/1 pass new tests, patched 10/10 combined pass; patched source and new test blobs matched remote",
+      "remaining_blockers": "Stacked draft PR #530; no exact-head CI result yet; initial PR response mergeable=false, must recheck",
+      "next_action": "Review stacked diff, CI, and current base; integrate only after mandatory checks."
     }
   ],
   "risks": [
@@ -559,5 +606,10 @@
       "mitigation": "Review licenses, dependency vulnerabilities and deployment permissions before release",
       "status": "OPEN"
     }
-  ]
+  ],
+  "authorization": {
+    "date": "2026-12-16",
+    "source": "Project owner explicit authorization in current coordination session",
+    "merge_authority": "Agent 12 may autonomously merge eligible PRs into main subject to all quality and protection requirements. Agents 01–11 must not merge their own PRs. No unauthorized deployments, purchases, physical actuation, or paid infrastructure."
+  }
 }
