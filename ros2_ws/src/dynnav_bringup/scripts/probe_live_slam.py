@@ -27,6 +27,7 @@ class Probe(Node):
         self.accepted_grid = None
         self.first_clock = None
         self.last_clock = None
+        self.clock_epoch = 0
         self.scan_time = None
         self.odom_time = None
         self.map_info = None
@@ -53,6 +54,7 @@ class Probe(Node):
         if self.last_clock is None:
             self.first_clock = stamp
         elif stamp < self.last_clock:
+            self.clock_epoch += 1
             self.first_clock = stamp
             self.clock_progress_time = None
             self.scan_time = self.odom_time = None
@@ -130,7 +132,8 @@ class Probe(Node):
             "nav2_lifecycle_active": all(self.states.get(n) == "active" and now - self.state_times.get(n, -math.inf) < 5
                                          for n in self.lifecycle_clients),
         }
-        return {"checks": checks, "map": self.map_info, "lifecycle": dict(self.states)}
+        return {"checks": checks, "map": self.map_info, "lifecycle": dict(self.states),
+                "clock_epoch": self.clock_epoch}
 
 
 def main():

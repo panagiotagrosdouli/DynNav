@@ -1,0 +1,17 @@
+# Agent 03 — clock epoch follow-up
+
+Baseline main: d30311f9627a68a01fcbfdcab26ecbe8fc26f185; branch: ultimate/agent-03-clock-epoch. New ownership registry A12-03, ROS 2/Nav2/runtime integration. Coordination: [issue #524](https://github.com/panagiotagrosdouli/DynNav/issues/524), [original Agent 03 state](https://github.com/panagiotagrosdouli/DynNav/blob/ultimate/agent-03-robotics-integration/docs/agents/AGENT_03_STATE.md), [Agent 12 registry](https://github.com/panagiotagrosdouli/DynNav/blob/ultimate/agent-12-master-integration/configs/agents/task_registry.json). Agent 11 branch comparison showed no edits to these runtime paths at inspection. No changes to Gazebo assets, hardware, scientific core, shared CI workflows or other agents' branches.
+
+## Defect and implementation
+
+A backward /clock jump already cleared the base probe's accepted map and sensor reception state, but action waits had no attempt generation guard. A later successful result or recovered clock could combine observations across a simulator reset. NavigationProbe also retained its own grid/odom aliases after the parent reset. Added monotonically incremented observed clock epoch, invalidated aliases, bound controller-parameter and costmap requests, goal response/result and final-pose waits to one epoch, including both C04 legs. Retain epoch start/end in mission reports. Startup and cancellation waits remain bounded in wall time and intentionally epoch-independent; a failed action can still be cancelled. No clearance, controller parameter, status, pose or odometry threshold changed. No claim of unobserved reset detection, fresh source timestamps, hardware safety or actual successful cancellation.
+
+## Executed tests
+
+Reconstructed baseline occupancy_export.py and test_live_commissioning_integrity.py; their Git blob hashes matched pinned source (297a743988d3e9eb9a936fe4d79558c7ec137ea9 and 393081b62db0795560f8bdce5f2982ac959959eb). Baseline `python -m pytest -q test/test_live_commissioning_integrity.py`: 7 passed, 3 skipped (rclpy unavailable). Updated test file includes nine deterministic callback/wall-time fixtures and expanded ROS-gated clock reset test. Same command: 16 passed, 3 skipped. `python -m py_compile scripts/clock_epoch.py test/test_live_commissioning_integrity.py` succeeded. Local tested blob SHA: helper 156b51a760fa8f7ac0a95522ac446f82189b0362, tests c35ed1bfcc49e2c1b553439015aed52cee05da8a. Integrated runtime files edited by exact-source transformations; full runtime execution not performed locally. Existing unified-SLAM workflow explicitly executes this test module, so no shared workflow edits.
+
+## Required acceptance
+
+Agent 12 review exact-head diff and mandatory checks. Agent 07 independent regression review; Agent 11 coordinate actual isolated Jazzy/Harmonic runs (including induced /clock reset without physical hardware). Verify no accepted mission spans an observed clock reset, successful ordinary runs preserve previous acceptance criteria, bounded cancellation after reset, actual C04 leg consistency and retained negative reports. Direct git DNS failure and no ROS/Colcon locally prevent full clone and runtime validation. No new simulation run, robot actuation or deployment. No self-merge.
+
+PR #513 separately repaired A12-DEFECT-001 at fcc1aee4f1e9044f397b840054ce78e967dbbb10; this independent branch deliberately starts from main so it does not duplicate that PR's implementation. Review together for compatibility; old reports are not rewritten.

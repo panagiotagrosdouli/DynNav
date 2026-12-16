@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'ros2_ws/src/dynnav_bringup/scripts'))
 sys.path.insert(0, str(ROOT / 'scripts/research_missions'))
 from probe_live_slam import Probe
+from clock_epoch import require_epoch, wait_until as wait_with_epoch
 from occupancy_export import validate_grid
 from atlas_checkpoint import plan as atlas_plan
 from controller_path import adapt as adapt_controller_path
@@ -237,13 +238,11 @@ def main():
     future=None
     result=None
 
-    def wait(pred,timeout):
-        deadline=time.monotonic()+timeout
-        while rclpy.ok() and time.monotonic()<deadline:
-            rclpy.spin_once(node,timeout_sec=.1)
-            if pred():
-                return True
-        return False
+    def wait(pred,timeout,expected_epoch=None):
+        return wait_with_epoch(pred,timeout,
+                               spin=lambda: rclpy.spin_once(node,timeout_sec=.1),
+                               running=rclpy.ok,monotonic=time.monotonic,
+                               epoch=lambda: node.clock_epoch,expected=expected_epoch)
 
     def ready():
         return (all(node.snapshot()['checks'].values()) and node.grid is not None
@@ -252,6 +251,8 @@ def main():
     try:
         if not wait(ready,180):
             raise RuntimeError('live map, TF or Nav2 lifecycle/action not ready')
+        epoch=node.clock_epoch
+        report['clock_epoch_start']=epoch
         report['readiness']=node.snapshot()
         # Verify the active controller, not merely the generated YAML. The
         # previous archived run used the default 0.5 m / 10 s progress checker.
@@ -268,7 +269,7 @@ def main():
         request = GetParameters.Request()
         request.names = list(expected)
         response = client.call_async(request)
-        if not wait(response.done, 10.):
+        if not wait(response.done, 10., epoch):
             raise RuntimeError('controller parameter readback timed out')
         values = response.result().values
         if len(values) != len(expected):
@@ -286,7 +287,7 @@ def main():
         save(node.grid,args.out)
         base=node.xy()
         for leg in range(2 if args.id=='C04' else 1):
-            if not wait(ready,10):
+            if not wait(ready,10,epoch):
                 raise RuntimeError('live readiness lost before mission leg')
             handle=future=result=None
             start=node.xy()
@@ -322,6 +323,7 @@ def main():
                 yaw=math.atan2(b[1]-a[1],b[0]-a[0])
                 pose.pose.orientation.z,pose.pose.orientation.w=math.sin(yaw/2),math.cos(yaw/2)
                 msg.poses.append(pose)
+            require_epoch(epoch,node.clock_epoch)
             node.plan_pub.publish(msg)
             row=dict(leg=leg,start_map_xy=start,goal_map_xy=points[-1],points=points,
                      map_sha256=grid.hash,map_geometry_sha256=grid.geometry_hash,
@@ -332,17 +334,18 @@ def main():
             goal.path=msg
             goal.controller_id='FollowPath'
             goal.goal_checker_id='general_goal_checker'
+            require_epoch(epoch,node.clock_epoch)
             future=node.follow.send_goal_async(goal)
-            if not wait(future.done,10):
+            if not wait(future.done,10,epoch):
                 raise RuntimeError('FollowPath response timeout')
             handle=future.result()
             if handle is None or not handle.accepted:
                 raise RuntimeError('FollowPath rejected native path')
             result=handle.get_result_async()
-            if not wait(result.done,120):
+            if not wait(result.done,120,epoch):
                 raise RuntimeError('FollowPath timeout')
             answer=result.result()
-            if not wait(lambda: node.xy() is not None and node.odom_xy is not None and node.odom_time is not None and time.monotonic()-node.odom_time<2,5):
+            if not wait(lambda: node.xy() is not None and node.odom_xy is not None and node.odom_time is not None and time.monotonic()-node.odom_time<2,5,epoch):
                 raise RuntimeError('missing final pose')
             final=node.xy()
             row.update(status=int(answer.status),error_code=int(answer.result.error_code),
@@ -379,6 +382,7 @@ def main():
                     report['cancel_terminal_status']=int(result.result().status)
         except Exception as exc:
             report['cancel_error']=str(exc)
+        report['clock_epoch_end']=node.clock_epoch
         (args.out/'mission.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
         print(json.dumps(report,allow_nan=False),flush=True)
         node.destroy_node()
