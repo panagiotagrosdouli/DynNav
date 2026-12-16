@@ -4,6 +4,7 @@ import math
 from fractions import Fraction
 from random import Random
 
+import numpy as np
 import pytest
 
 from dynnav.activation_belief import ActivationBelief
@@ -99,3 +100,18 @@ def test_extreme_and_ordinary_posteriors_against_fraction(mode):
                 assert math.isclose(got.probability_by_active_set.get(state, 0.),
                                     want.get(state, 0.), rel_tol=1e-12,
                                     abs_tol=math.ulp(0.)), (mode, seed, observed, state)
+
+
+@pytest.mark.parametrize("dtype", [np.float16, np.float32, np.float64])
+@pytest.mark.parametrize("small", [1e-300, math.ulp(0.0)])
+@pytest.mark.parametrize("observed", [True, False])
+def test_attempt_scalar_dtype_does_not_narrow_prior(dtype, small, observed):
+    prior = ActivationBelief({frozenset(): 1., frozenset({1}): small})
+    posterior = prior.update_after_trigger_attempt(
+        0, execution_probability=dtype(.5), observed_crossing=observed,
+        detection_sensitivity=dtype(.25 if observed else 1.),
+        detection_specificity=dtype(1. if observed else .25),
+    )
+    rare_state = frozenset({0, 1} if observed else {1})
+    assert posterior.probability_by_active_set.get(rare_state, 0.) == small
+    posterior.validate(2)

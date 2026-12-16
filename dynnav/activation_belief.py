@@ -231,6 +231,11 @@ class ActivationBelief:
         ):
             if not isfinite(value) or not 0.0 <= value <= 1.0:
                 raise ValueError(f"{name} must be in [0, 1]")
+        # Use the same binary64 arithmetic as the other conditional APIs.
+        # NumPy scalar promotion can otherwise erase small Python-float priors.
+        execution_probability = float(execution_probability)
+        detection_sensitivity = float(detection_sensitivity)
+        detection_specificity = float(detection_specificity)
 
         terms = []
         for active, prior in self.probability_by_active_set.items():
