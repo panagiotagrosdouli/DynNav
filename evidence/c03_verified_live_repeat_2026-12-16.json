@@ -1,0 +1,32 @@
+{
+  "run_id": 49753457201,
+  "job_id": 153270307487,
+  "artifact_id": 16977093749,
+  "source_revision": "601bee8e57c678f8fd1983332595cbde71bc9b93",
+  "archive_sha256": "ce5576cb77367188834854753c2bc7683baac70b4b34bd15dd9ac6530f65e023",
+  "archive_crc_verified": true,
+  "file_sha256": {
+    "mission.json": "ef522c88258f2ef0c5b94fbf48d6486dc95d87b099b6f9daaa579150acdaae04",
+    "mission.mp4": "aba2a1ecff6b4ce0970aac9c768bcdc3f3eb9c069c9e19797d4fc9320acf7ecc",
+    "preview.gif": "323c8f445f20e237b59a86c6481f49df59fe148310572256195c3858727b263a"
+  },
+  "manifest_hashes_verified": true,
+  "passed": true,
+  "status": 4,
+  "error_code": 0,
+  "final_error_m": 0.08851560250718024,
+  "final_error_limit_m": 0.15,
+  "odom_displacement_m": 0.46011484546283427,
+  "min_odom_displacement_m": 0.3,
+  "native_length_m": 0.5500000081956387,
+  "controller_length_m": 0.5500000081956387,
+  "native_and_controller_points_identical": true,
+  "final_cell_center_clearance_m": 0.3500000052154064,
+  "required_cell_center_clearance_m": 0.320710679172326,
+  "planner_cost": 14.08,
+  "expansions": 35,
+  "video_duration_s": 9.4,
+  "physical_robot_trials": 0,
+  "review": "Archive downloaded; archive SHA-256, CRC and three manifest hashes checked; final error and route length independently recalculated from reported coordinates. No new run or independent sensor trajectory reconstruction.",
+  "scope": "Shared TurtleBot3 Gazebo live SLAM/Nav2 straight route. Native and controller paths are identical; no causal evidence of improvement on turning paths or physical deployment. Prior failures remain."
+}
