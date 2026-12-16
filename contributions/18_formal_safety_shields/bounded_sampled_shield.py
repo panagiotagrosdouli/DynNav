@@ -26,6 +26,15 @@ def project_velocity(desired, position, obstacles, *, radius, dt, max_axis_speed
                        and not isinstance(s, (bool, np.bool_)) and np.isfinite(s) for s in scalars) or min(radius, dt, max_axis_speed) <= 0
             or min(position_error, obstacle_speed) < 0):
         raise ValueError("Invalid bounded shield input")
+    # This floating-point reference has an explicit, conservative SI input
+    # domain, not a physical operating limit. It bounds subtraction, squared
+    # distances and objective evaluation, and excludes extreme desired/box
+    # ratios where the objective cannot reliably distinguish candidates.
+    if (max(abs(float(s)) for s in scalars) > 1e6
+            or min(radius, dt, max_axis_speed) < 1e-6
+            or any(np.any(np.abs(x) > 1e6) for x in (desired, position, obstacles))
+            or np.max(np.abs(desired)) > 2**20 * max_axis_speed):
+        raise ValueError("Input outside bounded shield numeric domain")
     # All rows represent A u >= b. A small inward margin exceeds the
     # numerical feasibility tolerance; no margin is added to the actuator box.
     a = [np.array([1., 0.]), np.array([-1., 0.]), np.array([0., 1.]), np.array([0., -1.])]
@@ -64,9 +73,12 @@ def project_velocity(desired, position, obstacles, *, radius, dt, max_axis_speed
     u = min(feasible, key=lambda x: float(np.dot(x - desired, x - desired)))
     lower = [min(d, d + dt * (float(row @ u) - obstacle_speed)) - position_error
              for d, row in zip(dists, a[4:])]
-    if any(v < radius - 1e-12 for v in lower):
+    if any(not np.isfinite(v) or v < radius - 1e-12 for v in lower):
+        return None, dict(feasible=False, reason="numeric_certificate_failed", actuation_authorized=False)
+    margin = float(np.min(a @ u - b))
+    correction = float(np.linalg.norm(u - desired))
+    if not np.isfinite(margin) or not np.isfinite(correction):
         return None, dict(feasible=False, reason="numeric_certificate_failed", actuation_authorized=False)
     return u, dict(feasible=True, reason="model_conditional_sampled_interval", actuation_authorized=False,
                    min_separation_lower_bound_m=min(lower) if lower else None,
-                   min_constraint_margin=float(np.min(a @ u - b)),
-                   correction_norm=float(np.linalg.norm(u - desired)))
+                   min_constraint_margin=margin, correction_norm=correction)
