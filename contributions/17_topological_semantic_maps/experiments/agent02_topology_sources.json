@@ -1,0 +1,144 @@
+{
+  "repository": "peteanderson80/Matterport3DSimulator",
+  "revision": "589d091b111333f9e9f9d6cfd021b2eb68435925",
+  "inventory_path": "connectivity/scans.txt",
+  "inventory_blob": "448c0a7bcff978273087acc80811589da37ca4bd",
+  "inventory_bytes": 1080,
+  "inventory_count": 90,
+  "historical_receipt": "contributions/17_topological_semantic_maps/results/matterport_connectivity.json",
+  "historical_revision": "581b850a7a9006ddc683310bf9f8fdbe53d5251f",
+  "selection": "ASCII sorted inventory; indices 0 mod 7 form historical six train and seven calibration buildings; indices 1 mod 7 form 13 newly evaluated test buildings. Fixed before scoring.",
+  "manifest": [
+    {
+      "path": "connectivity/17DRP5sb8fy_connectivity.json",
+      "split": "train",
+      "blob": "c16e26568d4ab1e5c5b7530535b961a69b3154a6",
+      "bytes": 39217
+    },
+    {
+      "path": "connectivity/5LpN3gDmAk7_connectivity.json",
+      "split": "train",
+      "blob": "5dd94ebf0308b790bc1863376f596b66fc1b7ec7",
+      "bytes": 267420
+    },
+    {
+      "path": "connectivity/8WUmhLawc2A_connectivity.json",
+      "split": "train",
+      "blob": "a4dea8586cba46481cb72efd490d3afa0c1900b2",
+      "bytes": 131337
+    },
+    {
+      "path": "connectivity/EU6Fwq7SyZv_connectivity.json",
+      "split": "train",
+      "blob": "5a107eef174f6c4bd2ca871a141aff7bb05ea665",
+      "bytes": 91603
+    },
+    {
+      "path": "connectivity/Pm6F8kyY3z2_connectivity.json",
+      "split": "train",
+      "blob": "1d3a52bc716dd3db1f6641c3c15629537951c8da",
+      "bytes": 21948
+    },
+    {
+      "path": "connectivity/ULsKaCPVFJR_connectivity.json",
+      "split": "train",
+      "blob": "5f755a4bb3ef5a2e9f9dba0bf510ccccd678b710",
+      "bytes": 146717
+    },
+    {
+      "path": "connectivity/Vt2qJdWjCF2_connectivity.json",
+      "split": "calibration",
+      "blob": "414bd1e1f5d7ece82a6378c764553e45b6b55dae",
+      "bytes": 138958
+    },
+    {
+      "path": "connectivity/YVUC4YcDtcY_connectivity.json",
+      "split": "calibration",
+      "blob": "68148b0256a5f926a8e503ff954de8f33198ed36",
+      "bytes": 36393
+    },
+    {
+      "path": "connectivity/cV4RVeZvu5T_connectivity.json",
+      "split": "calibration",
+      "blob": "201961419b39790e9cbf9fd190c2c188ecf2ebdc",
+      "bytes": 121324
+    },
+    {
+      "path": "connectivity/gxdoqLR6rwA_connectivity.json",
+      "split": "calibration",
+      "blob": "ab4253b1f8ac97334b12d183ef624a1a2c843cfc",
+      "bytes": 375624
+    },
+    {
+      "path": "connectivity/p5wJjkQkbXX_connectivity.json",
+      "split": "calibration",
+      "blob": "d2486bd51003652da181b522bf6242580c800998",
+      "bytes": 325457
+    },
+    {
+      "path": "connectivity/r47D5H71a5s_connectivity.json",
+      "split": "calibration",
+      "blob": "d8a49808c2d4f5a1e9e60414b833b8379d61d69b",
+      "bytes": 59240
+    },
+    {
+      "path": "connectivity/ur6pFq6Qu1A_connectivity.json",
+      "split": "calibration",
+      "blob": "6fb06296cd4fca2b27b00f2c66deda1a05994319",
+      "bytes": 205073
+    },
+    {
+      "path": "connectivity/1LXtFkjw3qL_connectivity.json",
+      "split": "test"
+    },
+    {
+      "path": "connectivity/5ZKStnWn8Zo_connectivity.json",
+      "split": "test"
+    },
+    {
+      "path": "connectivity/ARNzJeq3xxb_connectivity.json",
+      "split": "test"
+    },
+    {
+      "path": "connectivity/GdvgFV5R1Z5_connectivity.json",
+      "split": "test"
+    },
+    {
+      "path": "connectivity/PuKPg4mmafe_connectivity.json",
+      "split": "test"
+    },
+    {
+      "path": "connectivity/UwV83HsGsw3_connectivity.json",
+      "split": "test"
+    },
+    {
+      "path": "connectivity/Vvot9Ly1tCj_connectivity.json",
+      "split": "test"
+    },
+    {
+      "path": "connectivity/YmJkqBEsHnH_connectivity.json",
+      "split": "test"
+    },
+    {
+      "path": "connectivity/dhjEzFoUFzH_connectivity.json",
+      "split": "test"
+    },
+    {
+      "path": "connectivity/i5noydFURQK_connectivity.json",
+      "split": "test"
+    },
+    {
+      "path": "connectivity/pLe4wQe7qrG_connectivity.json",
+      "split": "test"
+    },
+    {
+      "path": "connectivity/rPc6DW4iMge_connectivity.json",
+      "split": "test"
+    },
+    {
+      "path": "connectivity/vyrNrziPKCB_connectivity.json",
+      "split": "test"
+    }
+  ],
+  "terms": "Matterport3D terms apply; original source provenance and redistribution terms not independently verified. Public simulator connectivity mirror only. No raw graph files redistributed."
+}
