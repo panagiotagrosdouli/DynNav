@@ -64,6 +64,19 @@ class GaussianMetricsTests(unittest.TestCase):
         self.assertTrue(math.isclose(r['mean_nees'], 1e92, rel_tol=1e-12))
         self.assertEqual(r['increment_translation_rmse'], 0.)
 
+    def test_symmetry_validation_is_scale_invariant(self):
+        estimate = np.tile([1., 0.], (2, 1))
+        truth = np.zeros_like(estimate)
+        for magnitude in (1e-200, 1e-15, 1., 1e150):
+            bad = magnitude * np.array([[1., .9], [0., 1.]])
+            good = magnitude * np.array([[1., .1], [.1, 1.]])
+            for method in (MOD.evaluate_planar_gaussian, MOD.fit_covariance_scale):
+                with self.subTest(magnitude=magnitude, method=method.__name__):
+                    # Even a tiny matrix must not be masked by a larger batch member.
+                    with self.assertRaisesRegex(ValueError, "symmetric"):
+                        method(estimate, truth, np.stack((np.eye(2), bad)))
+                    method(estimate, truth, np.stack((np.eye(2), good)))
+
     def test_disjoint_generated_samples(self):
         # Calibration and test RNGs are disjoint; no physical-data claim.
         cal = np.random.default_rng(42).normal(0, 2, (2000, 2))
