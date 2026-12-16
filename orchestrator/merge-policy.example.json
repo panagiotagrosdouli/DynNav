@@ -1,0 +1,8 @@
+{
+  "enable_merge": false,
+  "non_bypass_credential_confirmed": false,
+  "max_active_ci": 20,
+  "trusted_reviewers": [],
+  "required_checks": {},
+  "enable_publish": false
+}

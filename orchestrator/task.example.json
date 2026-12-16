@@ -1,0 +1,15 @@
+{
+  "id": "nav2-report-check",
+  "agent": "03",
+  "sha": "044abdc331be86a4ca70f645e76fdeb8bbd103c6",
+  "kind": "check",
+  "paths": ["scripts/live_nav2"],
+  "test_dir": "scripts/live_nav2",
+  "pattern": "test_verify_mission.py",
+  "prompt": "Verify mission report consistency and preserve negative cases; no physical execution.",
+  "depends": [],
+  "timeout": 60,
+  "priority": 90,
+  "max_attempts": 2,
+  "api_cost_cents": 0
+}

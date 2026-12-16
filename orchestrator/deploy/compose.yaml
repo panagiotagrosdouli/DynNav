@@ -1,0 +1,21 @@
+# Local Linux Docker host only. No public port, no Docker socket, no paid backend.
+services:
+  worker:
+    build:
+      context: ../..
+      dockerfile: orchestrator/deploy/Dockerfile
+    command: ["--db", "/state/state.db", "run", "--source", "/source", "--workspaces", "/state/workspaces"]
+    user: "${DYNNAV_UID:-10001}:${DYNNAV_GID:-10001}"
+    volumes:
+      - ${DYNNAV_SOURCE:?local repository path required}:/source:ro
+      - ${DYNNAV_STATE:?private local state directory required}:/state:rw
+    network_mode: none
+    read_only: true
+    tmpfs: ["/tmp:size=256m"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    pids_limit: 128
+    mem_limit: 4g
+    cpus: 2
+    restart: unless-stopped
+    stop_grace_period: 30s

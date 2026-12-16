@@ -1,0 +1,28 @@
+[Unit]
+Description=DynNav local persistent workers
+After=local-fs.target
+
+[Service]
+Type=simple
+User=dynnav
+Group=dynnav
+WorkingDirectory=/opt/dynnav
+ExecStart=/usr/bin/python3 -m orchestrator.runtime --db /var/lib/dynnav/state.db run --source /srv/dynnav-source --workspaces /var/lib/dynnav/workspaces
+Restart=on-failure
+RestartSec=10
+KillMode=control-group
+TimeoutStopSec=30
+StateDirectory=dynnav
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateNetwork=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/dynnav
+MemoryMax=4G
+CPUQuota=200%
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target
