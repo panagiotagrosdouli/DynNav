@@ -16,6 +16,7 @@ on:
       - 'contributions/*/robot/robot.rviz'
       - 'contributions/*/robot/prepare.py'
       - 'contributions/*/robot/research.py'
+      - 'contributions/26_swarm_consensus/robot/independent_research.py'
       - 'configs/contributions/robot_fleet.json'
       - '.github/workflows/dedicated-robot-nav2.yml'
   workflow_dispatch:
@@ -157,7 +158,14 @@ jobs:
               /tmp/dynnav-c11-venv/bin/python -m pip install 'pydantic>=2.7,<3'
               /tmp/dynnav-c11-venv/bin/python "$(dirname "$local_launch")/research.py" --out "$out/research" --clearance "$clearance"
               ;;
-            C12|C13|C14|C16|C19|C20|C23|C25|C26)
+            C26)
+              base_rc=0; independent_rc=0
+              python3 "$(dirname "$local_launch")/research.py" --out "$out/research" --clearance "$clearance" || base_rc=$?
+              python3 "$(dirname "$local_launch")/independent_research.py" --out "$out/independent_research" --clearance "$clearance" || independent_rc=$?
+              echo "C26 single-process status=$base_rc independent-process status=$independent_rc"
+              test "$base_rc" -eq 0 && test "$independent_rc" -eq 0 || exit 1
+              ;;
+            C12|C13|C14|C16|C19|C20|C23|C25)
               python3 "$(dirname "$local_launch")/research.py" --out "$out/research" --clearance "$clearance"
               ;;
             C24)
