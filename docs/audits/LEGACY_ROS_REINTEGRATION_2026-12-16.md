@@ -72,3 +72,40 @@ physical autonomy do not follow from transport parity.
 New known-answer unit tests are synthetic regression fixtures. Native DDS,
 Gazebo and held-out source replays must succeed on the new revision before
 they can provide new empirical evidence.
+
+
+## Follow-up from completed CI (same day)
+
+The original PR #502 head 58c549ad63d235760993eca0c084fd64cc685464
+completed 13 of 15 workflows successfully. C02 DDS stopped at a regression
+test (two tests passed; the third omitted the required request argument);
+the real held-out middleware replay did not execute. Supply the request
+argument and preserve the same negative schema tests. Capture the revision
+and dependencies before testing.
+
+C26 dedicated simulation completed both variants. Artifact 16973389803,
+SHA-256 f2c43a93ea3af26ac8a5e887eee18cdf2ba72618dde765e9f780d71cfd517dca,
+contained four distinct agent PIDs (11553–11556), 20 rounds, 160 used
+neighbor messages and four zero exit codes. Independent recomputation from
+the agent traces confirmed every sender receipt, exact ring recurrence and
+maximum final centroid error 6.271128593155909e-10 m. These are passive
+Gazebo process results, not a physical swarm or BFT test.
+
+C22 fixed-target artifact 16974786954, SHA-256
+11bf2ac33c478e184e1e83535c0b33f17ab54f292658c4cde2f10f295debd803,
+failed at block 1 step 0 during command transition after eight completed
+training steps: odometry 52.988 s, scan 52.600 s, truth 52.936 s; 388 ms
+skew exceeded the unchanged 350 ms guard. All other listed checks passed.
+The original post-optimizer refresh does not prevent this active-transition
+failure. A new explicitly versioned matched C21/C22 simulation variant
+increases the declared LiDAR update rate from 5 Hz to 10 Hz, retains 1080
+beams, the same safety gates, velocities, goal/training budgets and reward,
+and requires the same hashed world and feedback protocol across the two
+C22 reports. No historical run is rescored; this is a new candidate protocol,
+not proof that scan loss caused the observed skew or that 10 Hz fixes it.
+
+C03 dedicated live mission failed with error 105; final position errors
+0.287583179054225 m on the original #502 job and 0.27955362870080885 m
+on #504. The latter original launch log reports "Failed to make progress".
+The C03 controller failure remains open; no acceptance threshold changed.
+A canceled C04 job and skipped C22 comparison are not successful evidence.
