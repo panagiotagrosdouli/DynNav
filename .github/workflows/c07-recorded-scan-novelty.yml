@@ -6,6 +6,7 @@ name: C07 authentic recorded LiDAR novelty evaluation
 on:
   pull_request:
     paths:
+      - 'tests/test_c06_c07_recorded_diagnostics.py'
       - 'configs/contributions/full_recorded_validation.json'
       - "contributions/07_next_best_view/**"
       - "evidence/c07_intel_recorded_novelty_2026-12-10.json"
@@ -24,6 +25,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: python -m pip install pytest
+      - run: python -m pytest -q tests/test_c06_c07_recorded_diagnostics.py
       - name: Reproduce actual recorded scan novelty outcomes
         run: |
           python contributions/07_next_best_view/experiments/eval_recorded_scan_novelty.py \

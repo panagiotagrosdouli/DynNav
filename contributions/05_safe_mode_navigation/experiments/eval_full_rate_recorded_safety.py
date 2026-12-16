@@ -40,6 +40,9 @@ def forward_proximity(scan):
     if not (math.isfinite(scan.range_min_m) and math.isfinite(scan.range_max_m)
             and 0 <= scan.range_min_m < scan.range_max_m):
         return 1., None, 0, 0
+    if not (math.isfinite(scan.angle_min_rad) and math.isfinite(scan.angle_increment_rad)
+            and scan.angle_increment_rad != 0):
+        return 1., None, 0, 0
     ranges = np.asarray(scan.ranges_m, dtype=float)
     angles = scan.angle_min_rad + np.arange(len(ranges)) * scan.angle_increment_rad
     angles = np.arctan2(np.sin(angles), np.cos(angles))
@@ -53,13 +56,14 @@ def forward_proximity(scan):
 
 def recorded_motion(dataset, index):
     """Previous two observed odom positions; not actual commanded/stopping speed."""
-    if index is None or index == 0:
+    if index is None or not 0 < index < len(dataset.poses):
         return None
     a, b = dataset.poses[index-1], dataset.poses[index]
     dt = (b.stamp.time_ns-a.stamp.time_ns)/1e9
     if not 0 < dt <= .25:
         return None
-    return math.dist(a.position_xyz_m[:2], b.position_xyz_m[:2])/dt
+    speed = math.dist(a.position_xyz_m[:2], b.position_xyz_m[:2])/dt
+    return speed if math.isfinite(speed) else None
 
 
 def evaluate(dataset):

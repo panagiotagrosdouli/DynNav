@@ -11,6 +11,8 @@ on:
       - "contributions/05_safe_mode_navigation/experiments/eval_full_rate_recorded_safety.py"
       - "contributions/05_safe_mode_navigation/tests/test_full_rate_recorded_safety.py"
       - "contributions/05_safe_mode_navigation/code/safe_mode_controller.py"
+      - "contributions/05_safe_mode_navigation/code/risk_feed_watchdog.py"
+      - "contributions/05_safe_mode_navigation/tests/test_risk_feed_watchdog.py"
       - "contributions/05_safe_mode_navigation/tests/test_safety_finite_state_machine.py"
       - "dynnav/recorded_dingo_adapter.py"
       - "evidence/c05_recorded_lidar_verified_2026-12-10.json"
@@ -33,7 +35,7 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install -e ".[dev]" "rosbags>=0.10,<0.11"
       - name: Verify close-return, missing-sector and controller regressions
-        run: python -m pytest -q contributions/05_safe_mode_navigation/tests/test_full_rate_recorded_safety.py contributions/05_safe_mode_navigation/tests/test_safety_finite_state_machine.py
+        run: python -m pytest -q contributions/05_safe_mode_navigation/tests/test_full_rate_recorded_safety.py contributions/05_safe_mode_navigation/tests/test_safety_finite_state_machine.py contributions/05_safe_mode_navigation/tests/test_risk_feed_watchdog.py
       - name: Fetch and verify official real recording
         run: |
           python - <<'PY'
