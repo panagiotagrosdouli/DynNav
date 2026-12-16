@@ -16,7 +16,12 @@ PLANNER_NAMES = {
 
 
 def _number(value: Any, digits: int = 4) -> str:
-    return f"{float(value):.{digits}f}"
+    return "—" if value is None else f"{float(value):.{digits}f}"
+
+
+def _mean(row: dict[str, Any], metric: str) -> float | None:
+    summary = row[metric]["summary"]
+    return None if summary is None else summary["mean"]
 
 
 def generate_markdown_report(
@@ -41,9 +46,10 @@ def generate_markdown_report(
         "",
         "## Abstract",
         "",
-        f"This report records a paired four-planner comparison over {len(specification.seeds)} deterministic seeds "
+        f"This report records a paired {len(specification.planners)}-planner comparison "
+        f"over {len(specification.seeds)} deterministic seeds "
         f"({len(completed_runs)} completed planner runs; {len(failed_runs)} execution errors). The experiment compares "
-        "geometric, risk-aware, recoverability-aware, and joint objectives on identical seeded scenarios.",
+        "the configured objectives on identical seeded scenarios.",
         "",
         "## Research question",
         "",
@@ -71,18 +77,21 @@ def generate_markdown_report(
             "",
             "### Planner objectives",
             "",
-            "| Planner | λ risk | λ irreversibility | Objective |",
-            "|---|---:|---:|---|",
+            "| Planner | Step cost | λ risk | λ irreversibility | Heuristic weight | Objective |",
+            "|---|---:|---:|---:|---:|---|",
         ]
     )
     for planner in specification.planners:
         name = PLANNER_NAMES[planner.planner_id]
-        objective = "L"
+        objective = "step cost × L"
         if planner.risk_weight:
             objective += " + λ risk × R"
         if planner.irreversibility_weight:
             objective += " + λ irr × I"
-        lines.append(f"| {name} | {planner.risk_weight:g} | {planner.irreversibility_weight:g} | {objective} |")
+        lines.append(
+            f"| {name} | {planner.step_cost:g} | {planner.risk_weight:g} | "
+            f"{planner.irreversibility_weight:g} | {planner.heuristic_weight:g} | {objective} |"
+        )
 
     lines.extend(
         [
@@ -109,14 +118,14 @@ def generate_markdown_report(
                 trials=row["trials"],
                 success=row["success_rate"],
                 failure=row["irreversible_failure_rate"],
-                path=_number(row["path_length"]["summary"]["mean"]),
-                risk=_number(row["cumulative_risk"]["summary"]["mean"]),
-                irr=_number(row["cumulative_irreversibility"]["summary"]["mean"]),
-                time=_number(row["planning_time_ms"]["summary"]["mean"]),
+                path=_number(_mean(row, "path_length")),
+                risk=_number(_mean(row, "cumulative_risk")),
+                irr=_number(_mean(row, "cumulative_irreversibility")),
+                time=_number(_mean(row, "planning_time_ms")),
             )
         )
 
-    lines.extend(["", "## Exploratory paired comparisons", ""])
+    lines.extend(["", "— denotes an undefined mean with no finite observations.", "", "## Exploratory paired comparisons", ""])
     comparisons = list(comparisons)
     if comparisons:
         lines.extend(
