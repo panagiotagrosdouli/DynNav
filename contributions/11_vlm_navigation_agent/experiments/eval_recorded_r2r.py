@@ -19,15 +19,24 @@ def mean(values):
 
 
 def evaluate(raws):
+    if len(raws) != 2:
+        raise ValueError("Expected development and held-out annotation files")
     ids, groups, excluded = set(), [], 0
     for i, raw in enumerate(raws):
         rows = []
-        for obj in json.loads(raw):
+        data = json.loads(raw)
+        if not isinstance(data, list) or not data:
+            raise ValueError("Expected nonempty annotation array")
+        for obj in data:
+            if not isinstance(obj, dict):
+                raise ValueError("Invalid annotation object")
             scan, ident, distance = obj["scan"], obj["path_id"], obj["distance"]
             instructions, path = obj["instructions"], obj["path"]
-            if (not isinstance(scan, str) or not scan or type(ident) is not int or ident in ids
+            if (not isinstance(scan, str) or not scan.strip() or type(ident) is not int or ident in ids
                     or type(distance) not in (int, float) or not math.isfinite(distance) or distance <= 0
-                    or not isinstance(path, list) or not path or not isinstance(instructions, list)
+                    or not isinstance(path, list) or not path
+                    or any(not isinstance(node, str) or not node.strip() for node in path)
+                    or not isinstance(instructions, list)
                     or any(not isinstance(x, str) or not x.strip() for x in instructions)):
                 raise ValueError("Invalid annotation")
             ids.add(ident)
@@ -43,10 +52,15 @@ def evaluate(raws):
         raise ValueError("Frozen schema exclusion not reproduced")
     dev, held = groups
     ds, hs = {x[0] for x in dev}, {x[0] for x in held}
+    if not dev or not held:
+        raise ValueError("Empty development or held-out cohort")
     if ds & hs:
         raise ValueError("Building overlap")
     mx, my = mean(x[1] for x in dev), mean(x[2] for x in dev)
-    slope = sum((x-mx)*(y-my) for _, x, y in dev) / sum((x-mx)**2 for _, x, _ in dev)
+    variance = sum((x-mx)**2 for _, x, _ in dev)
+    if variance <= 0 or not math.isfinite(variance):
+        raise ValueError("Degenerate development word-count variance")
+    slope = sum((x-mx)*(y-my) for _, x, y in dev) / variance
     intercept = my-slope*mx
     center = median(x[2] for x in dev)
     models = {"median": lambda x: center, "word_count": lambda x: max(0, intercept+slope*x)}
@@ -78,9 +92,9 @@ def compare(a, b):
         for key in b:
             compare(a[key], b[key])
     elif isinstance(b, float):
-        if not math.isclose(a, b, rel_tol=1e-10, abs_tol=1e-12):
+        if isinstance(a, bool) or not isinstance(a, (int, float)) or not math.isclose(a, b, rel_tol=1e-10, abs_tol=1e-12):
             raise AssertionError((a, b))
-    elif a != b:
+    elif type(a) is not type(b) or a != b:
         raise AssertionError((a, b))
 
 

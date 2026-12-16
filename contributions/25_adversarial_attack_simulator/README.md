@@ -14,6 +14,8 @@
 [Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification.
 
 **Scoped live ROS 2 implementation candidate:** [research.py](robot/research.py). A passive subscriber retains 30 original simulated LiDAR scans and evaluates the native scan-change detector and local missing/stale-input abstention fixtures. No sensor/network injection, physical actuation, labeled attack detection or measured recovery latency. Recorded NAVBOT25 evidence remains separate. Runtime verification pending. Existing commissioning clips below are not replaced or relabeled.
+
+[Reviewed original recording](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49655654133/artifacts/16941627605) (8.5s, exit 0). All four original file hashes and archive CRC verified. GIF embedding pending.
 <!-- dynnav-research-video:end -->
 
 
@@ -318,3 +320,7 @@ The upgraded version makes the module stronger by measuring attack detection, at
 [C25 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c25)
 
 [Experimental results and limitations](../../docs/PHASE2_RESULTS.md)
+
+### Scoped recorded result
+
+Passive original simulated scan diagnostic; all five checks passed; no actual attack injection, detection efficacy, or actuation claim.

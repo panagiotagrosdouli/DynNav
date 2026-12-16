@@ -23,22 +23,33 @@ def retrieve(out):
     selected=direct[0] if len(direct)==1 else (archives[0] if len(archives)==1 else None)
     if selected is None:raise ValueError("No unambiguous original CSV/archive")
     if int(selected["size"])>1_500_000_000:raise ValueError("Source exceeds bounded acquisition size")
-    file=out/("source.csv" if direct else "source.zip")
+    is_csv = len(direct) == 1
+    file=out/("source.csv" if is_csv else "source.zip")
     url=selected["links"]["self"]
     with urllib.request.urlopen(url,timeout=180) as src,file.open("wb") as target:
-        shutil.copyfileobj(src,target)
+        remaining = int(selected["size"])
+        while remaining:
+            chunk = src.read(min(2**20, remaining))
+            if not chunk:
+                raise ValueError("Truncated source")
+            target.write(chunk)
+            remaining -= len(chunk)
+        if src.read(1):
+            raise ValueError("Source exceeds published size")
     if file.stat().st_size!=selected["size"]:raise ValueError("Archive size mismatch")
     method,expected=selected["checksum"].split(":",1)
     h=hashlib.new(method);sha=hashlib.sha256()
     with file.open("rb") as f:
         for chunk in iter(lambda:f.read(2**20),b""):h.update(chunk);sha.update(chunk)
     if h.hexdigest()!=expected:raise ValueError("Published checksum mismatch")
-    if direct:
+    if is_csv:
         csv=file
     else:
         with zipfile.ZipFile(file) as z:
             names=[n for n in z.namelist() if Path(n).name.lower()=="navbot25.csv"]
             if len(names)!=1:raise ValueError("Expected exactly one merged CSV")
+            if z.getinfo(names[0]).file_size > 1_500_000_000:
+                raise ValueError("Uncompressed source exceeds bounded acquisition size")
             csv=out/"flows.csv"
             # Extract only the published feature CSV, never packet captures or executable files.
             with z.open(names[0]) as src,csv.open("wb") as target:shutil.copyfileobj(src,target)
@@ -49,7 +60,13 @@ def evaluate(csv):
     df.columns=df.columns.str.strip()
     if df.columns.duplicated().any():raise ValueError("Duplicate column names")
     if not set(FEATURES+["Label"])<=set(df.columns):raise ValueError("Original schema not recognized")
+    # Missing labels are not evidence of an anomaly. Fail closed rather than
+    # silently turning NaN into the scenario label "nan".
+    if df["Label"].isna().any():
+        raise ValueError("Missing scenario labels")
     labels=df["Label"].astype(str).str.strip()
+    if labels.eq("").any():
+        raise ValueError("Empty scenario labels")
     raw=df[FEATURES].apply(pd.to_numeric,errors="coerce").to_numpy(float)
     valid=np.isfinite(raw).all(1)&(raw>=0).all(1)
     values=np.log1p(raw[valid]);labels=labels[valid].to_numpy()

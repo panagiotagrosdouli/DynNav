@@ -1,0 +1,27 @@
+name: C08-C10 recorded input integrity
+on:
+  pull_request:
+    paths:
+      - "scripts/authentic_late/navbot_recorded.py"
+      - "contributions/09_multi_robot/**"
+      - "contributions/10_human_language_ethics/**"
+      - "tests/test_c08_c10_recorded_input_integrity.py"
+      - ".github/workflows/c08-c10-recorded-input-integrity.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m pip install numpy pandas
+      - run: python tests/test_c08_c10_recorded_input_integrity.py
+      - run: node --test contributions/09_multi_robot/tests/recorded_range_integrity.test.cjs

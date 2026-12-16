@@ -307,3 +307,9 @@ The upgraded version adds measurable semantic grounding and blocked-transition p
 ## Independent semantic RGB-D candidate
 
 [Original NYU Depth V2](https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html) supplies real Kinect imagery, raw depth and dense human labels. [New acquisition/evaluation](../../.github/workflows/independent-semantic-failure.yml) freezes the official scene-disjoint split and six-class RGB/depth baseline. Pending execution; metric graph grounding remains open.
+
+### Verified original independent data result
+
+NYU Depth V2: original 795 training and 654 test images, 249/215 disjoint scenes. Six-class RGB/depth/position accuracy 73.21%, mIoU 30.90% vs 54.27%/9.04% majority. Door IoU is only 0.0854%; do not use as validated door detector or metric topology. [Original artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49666375719/artifacts/16940761858).
+
+[Retained result hashes and metrics](../../evidence/independent_real_data_verified_2026-12-16.json). Physical DynNav trials: zero.
