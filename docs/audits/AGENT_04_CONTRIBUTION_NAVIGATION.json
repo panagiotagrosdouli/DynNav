@@ -1,7 +1,7 @@
 {
   "baseline_commit": "d30311f9627a68a01fcbfdcab26ecbe8fc26f185",
   "scanned_branch_head": "2948f00c499a605f520f3b413eb2adf7f1c2f6ef",
-  "scope": "Narrow automated relative link and language navigation scan of C02 and C04–C07 EN/GR READMEs; not semantic review.",
+  "scope": "Narrow automated relative link and language navigation scan of listed canonical contribution EN/GR READMEs; not semantic review.",
   "files": [
     {
       "path": "contributions/02_uncertainty_calibration/README.md",
@@ -62,6 +62,76 @@
       "language_link_present": true,
       "missing_relative_targets": [],
       "changed": false
+    },
+    {
+      "path": "contributions/08_security_ids/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "8e67e066e1177317ffdf84c5172ab6c8aefdfab2"
+    },
+    {
+      "path": "contributions/08_security_ids/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "8e67e066e1177317ffdf84c5172ab6c8aefdfab2"
+    },
+    {
+      "path": "contributions/09_multi_robot/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "8e67e066e1177317ffdf84c5172ab6c8aefdfab2"
+    },
+    {
+      "path": "contributions/09_multi_robot/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "8e67e066e1177317ffdf84c5172ab6c8aefdfab2"
+    },
+    {
+      "path": "contributions/10_human_language_ethics/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "8e67e066e1177317ffdf84c5172ab6c8aefdfab2"
+    },
+    {
+      "path": "contributions/10_human_language_ethics/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "8e67e066e1177317ffdf84c5172ab6c8aefdfab2"
+    },
+    {
+      "path": "contributions/11_vlm_navigation_agent/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "8e67e066e1177317ffdf84c5172ab6c8aefdfab2"
+    },
+    {
+      "path": "contributions/11_vlm_navigation_agent/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "8e67e066e1177317ffdf84c5172ab6c8aefdfab2"
+    },
+    {
+      "path": "contributions/12_diffusion_occupancy/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "8e67e066e1177317ffdf84c5172ab6c8aefdfab2"
+    },
+    {
+      "path": "contributions/12_diffusion_occupancy/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "8e67e066e1177317ffdf84c5172ab6c8aefdfab2"
     }
   ]
 }
