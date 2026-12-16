@@ -26,8 +26,10 @@ class MentorTest(unittest.TestCase):
         r=registry("C22")[0]
         _,_,normal,m=generate(r)
         self.assertFalse(m["ppo_control"])
+        self.assertEqual(m["simulation_lidar_rate_hz"],5.)
         _,_,pilot,m=generate(r,ppo_control=True)
         self.assertTrue(m["ppo_control"])
+        self.assertEqual(m["simulation_lidar_rate_hz"],10.)
         self.assertEqual([x["ros_topic_name"] for x in normal if x["direction"]=="ROS_TO_GZ"],["/cmd_vel"])
         self.assertEqual([x["ros_topic_name"] for x in pilot if x["direction"]=="ROS_TO_GZ"],["/c22/ppo_cmd_vel"])
         self.assertTrue(any(x["ros_topic_name"]=="/c22/ground_truth" for x in pilot))
