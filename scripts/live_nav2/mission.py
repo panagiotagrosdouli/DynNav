@@ -63,7 +63,8 @@ class Grid:
         self.required_clearance = float(clearance + math.sqrt(2)*self.res)
         self.blocked = (self.clear <= self.required_clearance).astype(np.int32)
         self.hash = hashlib.sha256(self.raw.tobytes()).hexdigest()
-        geometry=dict(shape=list(self.raw.shape),resolution_m=self.res,origin_xy=self.origin.tolist(),yaw_rad=yaw)
+        geometry=dict(frame='map',shape=list(self.raw.shape),resolution_m=self.res,
+                      origin_xyz=[p.x,p.y,p.z],origin_quaternion=[q.x,q.y,q.z,q.w],yaw_rad=yaw)
         self.geometry=geometry
         self.geometry_hash=hashlib.sha256(json.dumps(geometry,sort_keys=True,allow_nan=False).encode()).hexdigest()
 
@@ -331,6 +332,9 @@ def main():
             if not wait(lambda: node.xy() is not None and node.odom_xy is not None and node.odom_time is not None and time.monotonic()-node.odom_time<2,5):
                 raise RuntimeError('missing final pose')
             final=node.xy()
+            row.update(status=int(answer.status),error_code=int(answer.result.error_code),
+                       error_msg=str(getattr(answer.result,'error_msg','')),final_map_xy=final,final_error_m=math.dist(final,points[-1]),
+                       odom_displacement_m=math.dist(node.odom_xy,odom_start))
             if node.grid is not None:
                 after=Grid(node.grid,args.clearance)
                 folder=args.out/f'leg_{leg}_after'
@@ -339,9 +343,6 @@ def main():
                 row['final_map_snapshot']=dict(map_sha256=after.hash,map_geometry_sha256=after.geometry_hash,
                     geometry=after.geometry,map_artifacts=folder.name,final=after.describe(final),
                     home=after.describe(base),goal=after.describe(points[-1]))
-            row.update(status=int(answer.status),error_code=int(answer.result.error_code),
-                       error_msg=str(getattr(answer.result,'error_msg','')),final_map_xy=final,final_error_m=math.dist(final,points[-1]),
-                       odom_displacement_m=math.dist(node.odom_xy,odom_start))
             row['passed']=(answer.status==GoalStatus.STATUS_SUCCEEDED and row['error_code']==0 and row['final_error_m']<=.15 and row['odom_displacement_m']>=.30)
             if not row['passed']:
                 raise RuntimeError(f"strict independent localization/odometry gate failed: status={row['status']}, code={row['error_code']}, message={row['error_msg']}")
