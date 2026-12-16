@@ -212,6 +212,14 @@ export function ResearchWorkspace() {
     }
   }
 
+  async function resumeMonitoring() {
+    if (busy !== null || !status || !["queued", "running"].includes(status.evidence_status)) return;
+    if (pollTimer.current) clearTimeout(pollTimer.current);
+    setBusy("run");
+    setError(null);
+    await pollExperiment(status.experiment_id);
+  }
+
   async function runExperiment() {
     if (!specification) return;
     setBusy("run");
@@ -399,6 +407,9 @@ export function ResearchWorkspace() {
               </button>
             </div>
             {error && <div className="error-message" role="alert"><TriangleAlert size={14} /> {error}</div>}
+            {busy === null && status && ["queued", "running"].includes(status.evidence_status) && (
+              <button type="button" className="button button-secondary" onClick={() => void resumeMonitoring()}>Resume experiment monitoring</button>
+            )}
           </div>
         </section>
 
