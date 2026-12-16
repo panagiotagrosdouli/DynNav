@@ -1,0 +1,22 @@
+[Unit]
+Description=DynNav loopback operations dashboard
+After=local-fs.target
+
+[Service]
+Type=simple
+User=dynnav
+Group=dynnav
+WorkingDirectory=/opt/dynnav
+EnvironmentFile=/etc/dynnav/dashboard.env
+ExecStart=/usr/bin/python3 -m orchestrator.runtime --db /var/lib/dynnav/state.db dashboard --port 8765
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/dynnav
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,207 @@
+{
+  "repository": "panagiotagrosdouli/DynNav",
+  "max_workers": 2,
+  "lease_seconds": 30,
+  "poll_seconds": 2,
+  "max_log_bytes": 2097152,
+  "memory_mb": 2048,
+  "allow_local_codex": false,
+  "daily_api_cents": 0,
+  "monthly_api_cents": 0,
+  "agents": {
+    "01": {
+      "role": "Mathematics and Core Science",
+      "branch": "ultimate/agent-01-scientific-core",
+      "paths": [
+        "dynnav",
+        "contributions/01_learned_astar/code",
+        "contributions/02_uncertainty_calibration/code",
+        "contributions/03_belief_risk_planning/code",
+        "contributions/04_irreversibility_returnability/code",
+        "contributions/05_safe_mode_navigation/code",
+        "contributions/06_energy_connectivity/code",
+        "contributions/07_nbv_exploration/code",
+        "contributions/07_next_best_view/code"
+      ],
+      "prompt": "Stay within assigned scope and task path allowlist. Inspect pinned source. Preserve existing behavior, evidence, and failed experiments. Execute actual tests; distinguish unit, integration, simulation, recorded-data, physical and independent validation. No purchases, deployment, direct main writes, secret access or acceptance relaxation. Stop if blocked and record exact blocker. Verify assumptions, proofs and exact numerical contracts; distinguish conjectures from theorems.",
+      "acceptance": "Pinned revision, actual test evidence, preserved negative results, scope review and Agent 12 approval before integration.",
+      "max_seconds": 300,
+      "daily_seconds": 1800,
+      "monthly_seconds": 18000
+    },
+    "02": {
+      "role": "Artificial Intelligence and Advanced Research",
+      "branch": "ultimate/agent-02-advanced-ai",
+      "paths": [
+        "contributions/08_security_ids/code",
+        "contributions/09_multi_robot/code",
+        "contributions/10_human_language_ethics/code",
+        "contributions/11_vlm_navigation_agent/code",
+        "contributions/12_diffusion_occupancy/code",
+        "contributions/13_latent_world_model/code",
+        "contributions/14_causal_risk_attribution/code",
+        "contributions/15_neuromorphic_sensing/code",
+        "contributions/16_federated_nav_learning/code",
+        "contributions/17_topological_semantic_maps/code",
+        "contributions/18_formal_safety_shields/code",
+        "contributions/19_llm_mission_planner/code",
+        "contributions/20_multimodal_failure_explainer/code",
+        "contributions/21_ppo_navigation_agent/code",
+        "contributions/22_curriculum_rl/code",
+        "contributions/23_gaussian_splatting_mapper/code",
+        "contributions/24_nerf_uncertainty/code",
+        "contributions/25_adversarial_attack_simulator/code",
+        "contributions/26_swarm_consensus/code",
+        "contributions/27_Recoverability_Theory/code"
+      ],
+      "prompt": "Stay within assigned scope and task path allowlist. Inspect pinned source. Preserve existing behavior, evidence, and failed experiments. Execute actual tests; distinguish unit, integration, simulation, recorded-data, physical and independent validation. No purchases, deployment, direct main writes, secret access or acceptance relaxation. Stop if blocked and record exact blocker. Implement and test C08\u2013C27 algorithms; never train on held-out truth or fabricate metrics.",
+      "acceptance": "Pinned revision, actual test evidence, preserved negative results, scope review and Agent 12 approval before integration.",
+      "max_seconds": 300,
+      "daily_seconds": 1800,
+      "monthly_seconds": 18000
+    },
+    "03": {
+      "role": "ROS 2, Nav2 and Robotics",
+      "branch": "ultimate/agent-03-robotics-integration",
+      "paths": [
+        "ros2_ws",
+        "scripts/live_nav2",
+        "scripts/research_fleet",
+        "contributions/26_swarm_consensus/robot"
+      ],
+      "prompt": "Stay within assigned scope and task path allowlist. Inspect pinned source. Preserve existing behavior, evidence, and failed experiments. Execute actual tests; distinguish unit, integration, simulation, recorded-data, physical and independent validation. No purchases, deployment, direct main writes, secret access or acceptance relaxation. Stop if blocked and record exact blocker. Preserve action, clearance and localization gates; no physical actuation.",
+      "acceptance": "Pinned revision, actual test evidence, preserved negative results, scope review and Agent 12 approval before integration.",
+      "max_seconds": 300,
+      "daily_seconds": 1800,
+      "monthly_seconds": 18000
+    },
+    "04": {
+      "role": "Documentation and Repository Audit",
+      "branch": "ultimate/agent-04-documentation-audit",
+      "paths": [
+        "docs",
+        "README.md",
+        "README_GR.md"
+      ],
+      "prompt": "Stay within assigned scope and task path allowlist. Inspect pinned source. Preserve existing behavior, evidence, and failed experiments. Execute actual tests; distinguish unit, integration, simulation, recorded-data, physical and independent validation. No purchases, deployment, direct main writes, secret access or acceptance relaxation. Stop if blocked and record exact blocker. Keep claims aligned with pinned evidence and preserve negative results.",
+      "acceptance": "Pinned revision, actual test evidence, preserved negative results, scope review and Agent 12 approval before integration.",
+      "max_seconds": 300,
+      "daily_seconds": 1800,
+      "monthly_seconds": 18000
+    },
+    "05": {
+      "role": "Websites and Applications",
+      "branch": "ultimate/agent-05-web-ecosystem",
+      "paths": [
+        "apps",
+        "website",
+        "vercel_app"
+      ],
+      "prompt": "Stay within assigned scope and task path allowlist. Inspect pinned source. Preserve existing behavior, evidence, and failed experiments. Execute actual tests; distinguish unit, integration, simulation, recorded-data, physical and independent validation. No purchases, deployment, direct main writes, secret access or acceptance relaxation. Stop if blocked and record exact blocker. Test app and API boundaries; no deployment; authenticated admin controls only.",
+      "acceptance": "Pinned revision, actual test evidence, preserved negative results, scope review and Agent 12 approval before integration.",
+      "max_seconds": 300,
+      "daily_seconds": 1800,
+      "monthly_seconds": 18000
+    },
+    "06": {
+      "role": "Authentic Data and Experiments",
+      "branch": "ultimate/agent-06-real-data-experiments",
+      "paths": [
+        "datasets",
+        "data",
+        "experiments",
+        "research_experiments"
+      ],
+      "prompt": "Stay within assigned scope and task path allowlist. Inspect pinned source. Preserve existing behavior, evidence, and failed experiments. Execute actual tests; distinguish unit, integration, simulation, recorded-data, physical and independent validation. No purchases, deployment, direct main writes, secret access or acceptance relaxation. Stop if blocked and record exact blocker. Track original provenance, splits, hashes and statistical limitations.",
+      "acceptance": "Pinned revision, actual test evidence, preserved negative results, scope review and Agent 12 approval before integration.",
+      "max_seconds": 300,
+      "daily_seconds": 1800,
+      "monthly_seconds": 18000
+    },
+    "07": {
+      "role": "Testing, Security and QA",
+      "branch": "ultimate/agent-07-quality-security",
+      "paths": [
+        "tests",
+        "test",
+        "scripts/agent07",
+        "tools"
+      ],
+      "prompt": "Stay within assigned scope and task path allowlist. Inspect pinned source. Preserve existing behavior, evidence, and failed experiments. Execute actual tests; distinguish unit, integration, simulation, recorded-data, physical and independent validation. No purchases, deployment, direct main writes, secret access or acceptance relaxation. Stop if blocked and record exact blocker. Run independent regression and defensive review; report failures without weakening gates.",
+      "acceptance": "Pinned revision, actual test evidence, preserved negative results, scope review and Agent 12 approval before integration.",
+      "max_seconds": 300,
+      "daily_seconds": 1800,
+      "monthly_seconds": 18000
+    },
+    "08": {
+      "role": "Scientific Publications and Novelty",
+      "branch": "ultimate/agent-08-scientific-publications",
+      "paths": [
+        "paper",
+        "docs/publications"
+      ],
+      "prompt": "Stay within assigned scope and task path allowlist. Inspect pinned source. Preserve existing behavior, evidence, and failed experiments. Execute actual tests; distinguish unit, integration, simulation, recorded-data, physical and independent validation. No purchases, deployment, direct main writes, secret access or acceptance relaxation. Stop if blocked and record exact blocker. Verify citations and novelty; no fabricated evidence or publication claims.",
+      "acceptance": "Pinned revision, actual test evidence, preserved negative results, scope review and Agent 12 approval before integration.",
+      "max_seconds": 300,
+      "daily_seconds": 1800,
+      "monthly_seconds": 18000
+    },
+    "09": {
+      "role": "Hardware, CAD, Electronics and Firmware",
+      "branch": "ultimate/agent-09-hardware-engineering",
+      "paths": [
+        "robots/mechanical",
+        "robots/electrical",
+        "robots/firmware"
+      ],
+      "prompt": "Stay within assigned scope and task path allowlist. Inspect pinned source. Preserve existing behavior, evidence, and failed experiments. Execute actual tests; distinguish unit, integration, simulation, recorded-data, physical and independent validation. No purchases, deployment, direct main writes, secret access or acceptance relaxation. Stop if blocked and record exact blocker. Validate engineering constraints and document unverified design assumptions; no fabrication/energizing.",
+      "acceptance": "Pinned revision, actual test evidence, preserved negative results, scope review and Agent 12 approval before integration.",
+      "max_seconds": 300,
+      "daily_seconds": 1800,
+      "monthly_seconds": 18000
+    },
+    "10": {
+      "role": "Performance Optimization",
+      "branch": "ultimate/agent-10-performance-optimization",
+      "paths": [
+        "benchmarks",
+        "tools",
+        "analysis"
+      ],
+      "prompt": "Stay within assigned scope and task path allowlist. Inspect pinned source. Preserve existing behavior, evidence, and failed experiments. Execute actual tests; distinguish unit, integration, simulation, recorded-data, physical and independent validation. No purchases, deployment, direct main writes, secret access or acceptance relaxation. Stop if blocked and record exact blocker. Measure pinned baseline and correctness parity; report actual resources only.",
+      "acceptance": "Pinned revision, actual test evidence, preserved negative results, scope review and Agent 12 approval before integration.",
+      "max_seconds": 300,
+      "daily_seconds": 1800,
+      "monthly_seconds": 18000
+    },
+    "11": {
+      "role": "Simulation and Digital Twins",
+      "branch": "ultimate/agent-11-simulation-digital-twins",
+      "paths": [
+        "scripts/dedicated_robot",
+        "tools",
+        "ros2_ws"
+      ],
+      "prompt": "Stay within assigned scope and task path allowlist. Inspect pinned source. Preserve existing behavior, evidence, and failed experiments. Execute actual tests; distinguish unit, integration, simulation, recorded-data, physical and independent validation. No purchases, deployment, direct main writes, secret access or acceptance relaxation. Stop if blocked and record exact blocker. Validate simulator configuration and actual execution; never call simulation physical evidence.",
+      "acceptance": "Pinned revision, actual test evidence, preserved negative results, scope review and Agent 12 approval before integration.",
+      "max_seconds": 300,
+      "daily_seconds": 1800,
+      "monthly_seconds": 18000
+    },
+    "12": {
+      "role": "Master Coordinator and Release",
+      "branch": "ultimate/agent-12-master-integration",
+      "paths": [
+        "orchestrator",
+        "configs/agents",
+        "docs/agents"
+      ],
+      "prompt": "Stay within assigned scope and task path allowlist. Inspect pinned source. Preserve existing behavior, evidence, and failed experiments. Execute actual tests; distinguish unit, integration, simulation, recorded-data, physical and independent validation. No purchases, deployment, direct main writes, secret access or acceptance relaxation. Stop if blocked and record exact blocker. Review exact diffs and mandatory checks independently; no self-approval, bypass or unauthorized deployment.",
+      "acceptance": "Pinned revision, actual test evidence, preserved negative results, scope review and Agent 12 approval before integration.",
+      "max_seconds": 300,
+      "daily_seconds": 1800,
+      "monthly_seconds": 18000
+    }
+  },
+  "max_file_mb": 512
+}
