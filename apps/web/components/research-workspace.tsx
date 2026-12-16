@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import {
   Activity,
   Archive,
@@ -280,6 +282,7 @@ export function ResearchWorkspace() {
             <Icon size={15} /> {label}
           </button>
         ))}
+        <Link href="/agents" className="operator-monitor-link"><Activity size={15} aria-hidden="true" /> Agent operations</Link>
       </nav>
 
       <div className="workspace-grid">
