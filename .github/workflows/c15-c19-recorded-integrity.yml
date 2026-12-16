@@ -47,3 +47,28 @@ jobs:
               else: assert a==b
           compare(a,b)
           PY
+      - name: Replay pinned Matterport graph labels without redistributing raw files
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          from urllib.request import urlopen
+          from urllib.parse import quote
+          manifest=Path('contributions/17_topological_semantic_maps/results/matterport_connectivity.json')
+          m=json.loads(manifest.read_text())
+          root=Path('/tmp/c17-matterport')
+          for item in m['results']:
+              relative=Path(item['path'])
+              dst=root/relative
+              if not dst.resolve().is_relative_to(root.resolve()):
+                  raise ValueError('Unsafe source path')
+              url='https://raw.githubusercontent.com/'+m['source_repo']+'/'+m['source_commit']+'/'+quote(item['path'])
+              with urlopen(url,timeout=120) as stream:
+                  raw=stream.read(item['source_bytes']+1)
+              digest=hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()
+              if len(raw)!=item['source_bytes'] or digest!=item['blob']:
+                  raise ValueError('Source identity mismatch')
+              dst.parent.mkdir(parents=True,exist_ok=True)
+              dst.write_bytes(raw)
+          PY
+          node contributions/17_topological_semantic_maps/experiments/eval_matterport_connectivity.mjs contributions/17_topological_semantic_maps/results/matterport_connectivity.json /tmp/c17-matterport
