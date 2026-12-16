@@ -21,6 +21,7 @@ from __future__ import annotations
 import heapq
 import math
 from dataclasses import dataclass
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
 from typing import Optional
 
 import numpy as np
@@ -38,7 +39,7 @@ class BatteryConfig:
     capacity: float = 100.0      # full battery
     move_cost: float = 1.0       # energy per free step
     risk_coeff: float = 2.0      # extra energy in risky / obstacle-adjacent cells
-    charge_rate: float = 100.0   # full recharge per stop at station
+    charge_rate: float = 100.0   # energy added per station arrival, capped at capacity
 
 
 # ---------------------------------------------------------------------------
@@ -65,22 +66,46 @@ def energy_astar(
     stations  : list of recharge station positions (x, y)
     battery   : BatteryConfig
     mode      : "shortest"        → ignore energy (classic A*)
-                "energy_optimal"  → minimise energy, fail if exhausted
+                "energy_optimal"  → minimize steps + modeled energy; no recharge
                 "recharge_aware"  → allow recharge stops
     risk_grid : optional (H, W) float array, risk ∈ [0,1] per cell
 
     Returns
     -------
-    dict: found, path, path_length, energy_used, recharge_stops, expansions
+    dict: found, path, path_length, energy_used, recharge_stops, expansions.
+    Energy used is cumulative modeled consumption, not net battery depletion.
+    Battery state is conservative at 0.1 energy units: capacity and recharge
+    round down, consumption rounds up. Stations charge only after feasible
+    arrival, once per arrival; charging duration and dynamics are not modeled.
     """
+    grid = np.asarray(grid)
+    if grid.ndim != 2 or not np.isin(grid, [0, 1]).all():
+        raise ValueError("grid must be a binary 2-D array")
+    if mode not in {"shortest", "energy_optimal", "recharge_aware"}:
+        raise ValueError("unknown energy planning mode")
+    for value in (battery.capacity, battery.move_cost, battery.risk_coeff, battery.charge_rate):
+        if not math.isfinite(value) or value < 0:
+            raise ValueError("battery parameters must be finite and nonnegative")
+    if risk_grid is not None:
+        risk_grid = np.asarray(risk_grid, dtype=float)
+        if (risk_grid.shape != grid.shape or not np.isfinite(risk_grid).all()
+                or (risk_grid < 0).any() or (risk_grid > 1).any()):
+            raise ValueError("risk grid must match grid and be finite in [0, 1]")
     H, W = grid.shape
-    station_set = set(stations)
+    stations = tuple(stations)
 
     def in_bounds(x, y):
         return 0 <= x < W and 0 <= y < H
 
     def free(x, y):
         return int(grid[y, x]) == 0
+
+    for cell in (start, goal, *stations):
+        if (len(cell) != 2 or any(not isinstance(v, (int, np.integer)) or isinstance(v, bool) for v in cell)
+                or not in_bounds(*cell) or not free(*cell)):
+            raise ValueError("start, goal and stations must be free integer grid cells")
+
+    station_set = set(stations)
 
     def step_energy(x, y) -> float:
         if mode == "shortest":
@@ -95,8 +120,12 @@ def energy_astar(
 
     # State: (x, y, battery_level)   battery_level quantised to int (×10)
     SCALE = 10
-    init_bat = int(round(battery.capacity * SCALE))
+    def units(value, rounding):
+        return int((Decimal(str(value)) * SCALE).to_integral_value(rounding=rounding))
+
+    init_bat = units(battery.capacity, ROUND_FLOOR)
     max_bat = init_bat
+    charge_units = units(battery.charge_rate, ROUND_FLOOR)
 
     g_cost: dict[tuple[int, int, int], float] = {}
     parent: dict[tuple[int, int, int], Optional[tuple[int, int, int]]] = {}
@@ -108,7 +137,6 @@ def energy_astar(
     open_pq = [(h(start), 0.0, s0)]
     closed: set = set()
     expansions = 0
-    recharge_stops = [0]
 
     while open_pq:
         _, g_curr, state = heapq.heappop(open_pq)
@@ -121,21 +149,32 @@ def energy_astar(
 
         if (x, y) == goal:
             path, node = [], state
-            stops = 0
+            stops, used_units, charged_units = 0, 0, 0
+            consumption = []
             while node is not None:
-                px, py, _ = node
+                px, py, level = node
                 path.append((px, py))
                 pnode = parent[node]
-                if pnode and (px, py) in station_set and (px, py) != start:
-                    stops += 1
+                if pnode is not None:
+                    e = step_energy(px, py)
+                    consumed = units(e, ROUND_CEILING)
+                    charged = level - (pnode[2] - consumed)
+                    consumption.append(e)
+                    used_units += consumed
+                    charged_units += charged
+                    stops += int(charged > 0)
                 node = pnode
             path.reverse()
-            energy_used = battery.capacity - bat / SCALE
+            energy_used = math.fsum(consumption)
             return {
                 "found": True,
                 "path": path,
                 "path_length": len(path) - 1,
-                "energy_used": round(energy_used, 3),
+                "energy_used": energy_used,
+                "quantized_energy_used": used_units / SCALE,
+                "quantized_energy_charged": charged_units / SCALE,
+                "initial_battery_lower_bound": init_bat / SCALE,
+                "final_battery_lower_bound": bat / SCALE,
                 "recharge_stops": stops,
                 "expansions": expansions,
                 "mode": mode,
@@ -147,16 +186,13 @@ def energy_astar(
                 continue
 
             e = step_energy(nx, ny)
-            new_bat = bat - int(round(e * SCALE))
-
-            # Check if at recharge station
+            if not math.isfinite(e):
+                raise ValueError("nonfinite step energy")
+            new_bat = bat - units(e, ROUND_CEILING)
+            if new_bat < 0:
+                continue  # must reach station before receiving energy
             if (nx, ny) in station_set and mode == "recharge_aware":
-                new_bat = max_bat
-
-            if new_bat < 0 and mode != "shortest":
-                continue  # energy exhausted
-
-            new_bat = max(0, min(max_bat, new_bat))
+                new_bat = min(max_bat, new_bat + charge_units)
             neigh_state = (nx, ny, new_bat)
 
             cost_increment = 1.0 if mode == "shortest" else (1.0 + e)
