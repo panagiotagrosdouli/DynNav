@@ -167,3 +167,52 @@ GitHub run [49755347497](https://github.com/panagiotagrosdouli/DynNav/actions/ru
 Job [153277055866](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49755347497/job/153277055866) failed on PR #510 head `f8bd77fa0bb6d4db4cb416f1ca4f218fee339135`. Actual mission JSON printed in logs: FollowPath status 6, error 105, final map error 0.2922759015 m (above existing 0.15 m gate), odometry displacement 0.8890952686 m, cost 36.96, 443 expansions, `conservative_native_corridor_v1`. Native path validation passed. Final map cell was observed-free, center clearance 0.9013878323 m vs required 0.4177337332 m; these are endpoint checks, not proof of entire trajectory clearance. Report lists planner/controller/BT navigator active but aggregate `nav2_lifecycle_active=false` at failure snapshot. Root cause not established; action failure, terminal pose miss and readiness discrepancy need ROS/controller owner investigation. Preserve 2026-12-14 historical pass as a separate outcome.
 
 Recorder stopped SIGINT/0; 10416 messages, 527 cmd_vel, 524 odom, 137 scans, 1 research path. Failed artifact [16980028279](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49755347497/artifacts/16980028279), advertised digest `c5a23cd7ea53e116a6657bbbba4696eb2839f18c45d3a371919212d1457f3980` matches upload log; ZIP and MCAP bytes not independently downloaded/decoded. No thresholds changed, no rerun triggered; coordinate via Agent 03 PR #513 and Agent 12 handoff on #521. This is separate from the static audit acceptance.
+
+## Continuation — archived dedicated C03 failure independently inspected (2026-12-16)
+
+Starting Agent 11 branch checkpoint: `80527036c8a164cf6e5346f11aaccaa8418184ac`. Main advanced to `581b850a7a9006ddc683310bf9f8fdbe53d5251f` (three commits since prior baseline, two changed files: C03 README and `evidence/c03_verified_live_repeat_2026-12-16.json`). That evidence records a separate successful **shared TurtleBot3**, straight 0.55 m route, source `601bee8e57c678f8fd1983332595cbde71bc9b93`, final error 0.0885156 m. It does not resolve dedicated Aegis failure. No overlapping changes to Agent 11 files identified. PR #521 remains open, ready, mergeable; no completed Codex review, no new concrete review finding in retrieved comments. Shared registry/state paths still absent in main tree scan. No automation created (previous quota blocker unchanged).
+
+### Actual archive verification and replay
+
+Downloaded original failed dedicated C03 artifact [16980028279](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49755347497/artifacts/16980028279) via GitHub connector, job 153277055866, source `f8bd77fa0bb6d4db4cb416f1ca4f218fee339135`. Independently computed ZIP SHA-256 `c5a23cd7ea53e116a6657bbbba4696eb2839f18c45d3a371919212d1457f3980` (matches advertised); zipfile.testzip() returned None. Verified six internal hashes: bag/metadata.yaml, bag/bag_0.mcap, mission.mp4, preview.gif, video_metadata.json, windows.txt all match recording/video manifests. MCAP leading/trailing magic matched, four uncompressed chunks, chunk CRCs unset (zero); ZIP CRCs and full-file SHA-256 provide separate integrity checks. Video metadata reports 29.875 s, 239 frames, 1280x720 H.264; no independent visual playback claim.
+
+Executed artifact-specific binary record parser and little-endian ROS CDR pose/command decoding locally (no ROS installation or mcap package). All eight channel message counts match both recorder JSON and ROS bag YAML independently. Decoded odometry poses, map→odom TF, and Twist linear.x/angular.z; not a full decode of every message type. Reconstructed planar map position via latest prior TF at simulated header time with maximum permitted age 0.2 s. This is postprocessing of the same recorded observations, not independent sensor ground truth or new simulator execution. Nearest prior association is not identical to live tf2 interpolation.
+
+| Quantity | Recomputed |
+|---|---:|
+| MCAP messages | 10416 |
+| /odom | 524 |
+| /tf | 2411 |
+| /cmd_vel | 527 |
+| /clock | 6809 |
+| /scan | 137 |
+| /map | 6 |
+| /tf_static | 1 |
+| /dynnav/research_path | 1 |
+| map→odom transforms | 1363 |
+| Matched odometry poses | 523/524 |
+| Maximum accepted transform age (s) | 0.196 |
+| First-to-last odometry displacement (m) | 0.8889220038479186 |
+| Sum of sampled odometry steps (m) | 0.9656133322936117 |
+| Last reconstructed map x,y (m) | 0.7709413451445942, -0.4133238114772455 |
+| Last reconstructed distance to goal (m) | 0.2922692882940803 |
+| Minimum sampled reconstructed goal distance (m) | 0.29202432401747 |
+| Reported endpoint error, independently recomputed from reported coordinates (m) | 0.292275901451499 |
+| Final 5 seconds of recorder wall-log time: command count | 101 |
+| Max absolute linear.x (m/s) in final window | 0.005773585755378008 |
+| Max absolute angular.z (rad/s) in final window | 0.008595242165029049 |
+| Mean absolute linear.x (m/s) in final window | 0.00201419986028623 |
+| Mean absolute angular.z (rad/s) in final window | 0.0022237564371247534 |
+
+Archived launch.log explicitly reports controller_server "Failed to make progress" followed by abort; readiness.json and startup.json had previously passed. Final mission readiness discrepancy remains as previously documented. Recorded commands near the end are small, and no matched pose enters the existing 0.15 m terminal gate. This supports a stalled failed mission, **not** a causal claim about planner, controller, localization, actuator or lifecycle faults. No changes to acceptance criteria, no rerun. No collision/physical safety claim.
+
+Added `tools/agent11_c03_artifact_check.py` commit `c706ed2313afb3a3a64b0ee8111e662422442e63`. Exact locally executed blob `d57e55e7c2bd058d268c66ecd9cf2029f5bff740` equals remote Git blob. Actual command (Python + PyYAML, run without -O):
+```bash
+python tools/agent11_c03_artifact_check.py github-actions-artifact-16980028279.zip
+```
+Executed successfully on downloaded ZIP and compared JSON with initial local analysis; identical results. Script is deliberately hash-pinned to one archive and not a general-purpose MCAP reader. No new unit suite or ROS integration tests claimed in this session. Previous 20/20 static regression tests remain separate.
+
+### Next tasks
+- Share precise failure replay with ROS owner Agent 03 (#513) and integration owner Agent 12 (#521). Evaluate controller/path/TF hypotheses against matched conditions rather than assuming shared TurtleBot3 straight success resolves Aegis turning mission.
+- Existing fleet run 49755347497 snapshot at session start: contracts success; C01/C02/C04 successes; C03 failure; C05 running; remaining 22 queued. Inspect new completed artifacts when available without duplicating CI. Keep static/integration/recorded replay/physical evidence separate.
+- No new simulator run, deployment, paid resources, hardware actuation, automation or self-merge.
