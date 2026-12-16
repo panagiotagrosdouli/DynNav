@@ -1,4 +1,4 @@
-"""Private loopback dashboard for the Agent 09 candidate's /status contract."""
+"""Private loopback dashboard for provisional Agent 12 dynnav-monitor-v1."""
 import argparse
 import base64
 import binascii
@@ -8,11 +8,13 @@ import html
 import json
 import math
 import os
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import urllib.request
 
 LIMIT = 2_000_000
-STATES = {"queued", "running", "quarantined", "done", "failed"}
+STATES = {"queued", "running", "blocked", "done", "failed"}
+MAX_SNAPSHOT_AGE = 60
 
 
 def valid_number(value):
@@ -21,7 +23,15 @@ def valid_number(value):
 
 def render(snapshot):
     """Use recorded fields only; reject unknown schemas and never show raw results."""
-    agents, tasks, events = (snapshot[k] for k in ("agents", "tasks", "events"))
+    if snapshot.get("schema_version") != "dynnav-monitor-v1":
+        raise ValueError("unsupported schema version")
+    observed = snapshot["observed_at"]
+    now = time.time()
+    if not valid_number(observed) or not -5 <= now - observed <= MAX_SNAPSHOT_AGE:
+        raise ValueError("stale or invalid snapshot")
+    agents, tasks, events, quarantines = (snapshot[k] for k in ("agents", "tasks", "events", "quarantines"))
+    if not isinstance(quarantines, list) or len(quarantines) > 2000:
+        raise ValueError("invalid quarantines")
     if not all(isinstance(v, list) for v in (agents, tasks, events)) or len(agents) != 12 or len(tasks) > 2000 or len(events) > 100:
         raise ValueError("unsupported snapshot size")
     ids = {a["id"] for a in agents}
@@ -35,6 +45,14 @@ def render(snapshot):
     for t in tasks:
         if t["agent"] not in ids or t["status"] not in STATES or type(t["attempts"]) is not int or t["attempts"]<0 or (t["heartbeat"] is not None and not valid_number(t["heartbeat"])):
             raise ValueError("invalid task")
+    task_ids = {t["id"] for t in tasks}
+    for q in quarantines:
+        if q["agent"] not in ids or q["task"] not in task_ids or not valid_number(q["at"]):
+            raise ValueError("invalid quarantine record")
+    for t in tasks:
+        mission = t["reported_mission_passed"]
+        if mission is not None and (type(mission) is not bool or t["kind"] != "simulation_audit" or t["status"] != "done"):
+            raise ValueError("invalid mission evidence")
     def esc(v): return html.escape(str(v),quote=True)
     def stamp(v): return datetime.fromtimestamp(v,timezone.utc).isoformat(timespec="seconds") if v is not None else "Not observed"
     def row(values): return "<tr>"+"".join("<td>"+esc(v)+"</td>" for v in values)+"</tr>"
@@ -43,33 +61,29 @@ def render(snapshot):
     roster=[]
     for a in sorted(agents,key=lambda a:a["id"]):
         own=[t for t in tasks if t["agent"]==a["id"]]
-        active=[t for t in own if t["status"] in {"running","quarantined"}]
+        active=[t for t in own if t["status"] == "running"]
+        held=[q for q in quarantines if q["agent"] == a["id"]]
         if len(active)>1: raise ValueError("multiple active leases for one agent")
         last=max((t["heartbeat"] for t in own if t["heartbeat"] is not None),default=None)
-        state=active[0]["status"] if active else ("paused" if a["paused"] else "no active task")
+        state=("quarantined (running lease)" if active else "quarantined") if held else (active[0]["status"] if active else ("paused" if a["paused"] else "no active task"))
         roster.append(row([a["id"],a["role"],a["branch"],state,active[0]["id"] if active else "—",stamp(last),len(own)]))
     history=[]
     for t in tasks:
-        result=t.get("result")
-        safe="Not observed"
-        if isinstance(result,str):
-            try:
-                parsed=json.loads(result)
-                if isinstance(parsed,dict):
-                    safe=json.dumps({k:v for k,v in parsed.items() if k in {"entries","unique","duplicates","bytes"} and valid_number(v)})
-                    if safe=="{}": safe="Recorded; inspect private receipt"
-            except (ValueError,TypeError): safe="Recorded; inspect private receipt"
+        mission=t["reported_mission_passed"]
+        safe="Not observed" if mission is None else ("Archived mission PASS" if mission else "Archived mission FAIL")
         history.append(row([t["id"],t["agent"],t["kind"],t["status"],t["attempts"],stamp(t["heartbeat"]),safe]))
     event_rows=[]
     for event in events:
         if not valid_number(event["ts"]): raise ValueError("invalid event time")
         event_rows.append(row([event["seq"],stamp(event["ts"]),event.get("task") or "—",event["event"]]))
-    paid=snapshot.get("paid_calls"); cost=snapshot.get("incremental_api_cost_usd")
-    cost_text=f"Reported paid calls: {paid}; reported incremental API cost: USD {cost}" if valid_number(paid) and valid_number(cost) else "API usage/cost not reported"
+    cents=snapshot.get("actual_provider_cost_cents")
+    cost_text=f"Recorded provider cost: USD {cents/100:.2f}" if valid_number(cents) else "API usage/cost not reported"
+    quarantine_rows=[row([q["agent"],q["task"],stamp(q["at"])]) for q in quarantines]
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DynNav Operator Monitor</title><style>body{font:15px system-ui;margin:clamp(1rem,3vw,2.5rem);color:#e9edf3;background:#080b10;line-height:1.55}h1{font-size:clamp(1.5rem,4vw,2rem)}section{overflow:auto;margin:1.5rem 0}table{border-collapse:collapse;width:100%;min-width:45rem}td,th{padding:.75rem;text-align:left;border-bottom:1px solid #334154;overflow-wrap:anywhere}caption{text-align:left;font-weight:bold;margin:.5rem 0;color:#5ee4d4}a{color:#5ee4d4}a:focus-visible{outline:2px solid #5ee4d4}p{max-width:85ch}</style></head><body><main><h1>DynNav operator monitor</h1>'
-            '<p>Authenticated, read-only live retrieval of recorded queue state. Reload to refresh. Registered roles do not establish online AI agents. Assigned branches are configuration, not observed checkouts.</p><p>Global stop: '+esc(snapshot['stopped'])+' · '+esc(cost_text)+'</p><p>Model usage, GitHub commit/PR/CI, scientific validation, host resource use and total cost are not measured by this snapshot. No administrative writes are exposed here; use the authorized local runtime CLI.</p>'
+            '<p>Authenticated, read-only live retrieval of recorded queue state. Reload to refresh. Registered roles do not establish online AI agents. Assigned branches are configuration, not observed checkouts.</p><p>Global stop: '+esc(snapshot['stopped'])+' · '+esc(cost_text)+' · Snapshot UTC: '+esc(stamp(observed))+'</p><p>Model usage, GitHub commit/PR/CI, scientific validation, host resource use and total cost are not measured by this snapshot. No administrative writes are exposed here; use the authorized local runtime CLI.</p>'
             +table('Registered roles',['ID','Role','Assigned branch','Queue state','Active task','Last observed heartbeat (UTC)','Tasks'],roster)
             +table('Task records',['Task','Agent','Kind','Status','Attempts','Heartbeat (UTC)','Safe result summary'],history)
+            +table('Quarantines',['Agent','Task','Recorded UTC'],quarantine_rows)
             +table('Recent queue events',['Sequence','Time (UTC)','Task','Event'],event_rows)+'</main></body></html>')
 
 
@@ -78,7 +92,7 @@ def fetch_snapshot(port, token):
     class NoRedirect(urllib.request.HTTPRedirectHandler):
         def redirect_request(self,*args,**kwargs): return None
     opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect())
-    req=urllib.request.Request(f"http://127.0.0.1:{port}/status",headers={"Authorization":"Bearer "+token,"Accept":"application/json"})
+    req=urllib.request.Request(f"http://127.0.0.1:{port}/api/monitor-status",headers={"Authorization":"Bearer "+token,"Accept":"application/json"})
     with opener.open(req,timeout=5) as response:
         data=response.read(LIMIT+1)
     if len(data)>LIMIT: raise ValueError("snapshot exceeds bound")
