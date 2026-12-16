@@ -1,0 +1,17 @@
+{
+  "scope": "Synthetic numerical verification of conditional 2D sampled-data separation, no physical experiments or actuation authorization",
+  "seed": 180026,
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "cases": 240,
+  "feasible": 133,
+  "infeasible": 40,
+  "initial_uncertified": 67,
+  "oracle_mismatch": 0,
+  "worst_objective_gap": 1.7319479184152442e-14,
+  "min_bound_m": 0.40000000199999997,
+  "extra_checks": "One opposing obstacle boundary infeasibility; three malformed input rejection checks",
+  "source_sha256": "000eb65cc828f02149ac96a3d43fdfa3c37cbc0211b424d425c48c07b258e094",
+  "test_sha256": "585150301bf8ab8683066b4f6b8bd242bec5599d408983203140dd8e5d67ae7f"
+}
