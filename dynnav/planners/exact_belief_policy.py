@@ -25,7 +25,7 @@ class ExactBeliefPolicyConfig:
     horizon: int = 12
     step_cost: float = 1.0
     recoverability_weight: float = 8.0
-    belief_round_digits: int = 12
+    belief_round_digits: int | None = 12
     max_hazards: int = 3
     terminal_failure_cost: float = 1_000_000.0
 
@@ -36,8 +36,10 @@ class ExactBeliefPolicyConfig:
             raise ValueError("step_cost must be finite and positive")
         if not math.isfinite(self.recoverability_weight) or self.recoverability_weight < 0.0:
             raise ValueError("recoverability_weight must be finite and non-negative")
-        if type(self.belief_round_digits) is not int or self.belief_round_digits < 6:
-            raise ValueError("belief_round_digits must be an integer of at least 6")
+        if self.belief_round_digits is not None and (
+            type(self.belief_round_digits) is not int or self.belief_round_digits < 6
+        ):
+            raise ValueError("belief_round_digits must be None or an integer of at least 6")
         if type(self.max_hazards) is not int or self.max_hazards < 0:
             raise ValueError("max_hazards must be a non-negative integer")
         if not math.isfinite(self.terminal_failure_cost) or self.terminal_failure_cost <= 0.0:
@@ -54,12 +56,12 @@ class ExactBeliefPolicyResult:
     horizon: int
 
 
-def _key(belief: ActivationBelief, *, digits: int) -> BeliefKey:
+def _key(belief: ActivationBelief, *, digits: int | None) -> BeliefKey:
     return tuple(
         sorted(
             (
                 tuple(sorted(active)),
-                round(float(probability), digits),
+                float(probability) if digits is None else round(float(probability), digits),
             )
             for active, probability in belief.probability_by_active_set.items()
             if probability > 0.0
@@ -102,16 +104,19 @@ def _observation_branches(
     sensitivity: float,
     specificity: float,
 ) -> tuple[tuple[float, ActivationBelief], ...]:
-    armed_probability = belief.probability_armed(hazard_index)
-    positive_probability = (
-        sensitivity * armed_probability
-        + (1.0 - specificity) * (1.0 - armed_probability)
-    )
+    # Compute both evidence masses directly from the categorical belief.
+    # Subtracting a rounded positive marginal from one can erase a rare
+    # negative observation (and 1 - P(armed) can erase inactive mass).
     branches: list[tuple[float, ActivationBelief]] = []
-    for observed_armed, probability in (
-        (True, positive_probability),
-        (False, 1.0 - positive_probability),
-    ):
+    for observed_armed in (True, False):
+        probability = math.fsum(
+            prior * (
+                (sensitivity if observed_armed else 1.0 - sensitivity)
+                if hazard_index in active
+                else (1.0 - specificity if observed_armed else specificity)
+            )
+            for active, prior in belief.probability_by_active_set.items()
+        )
         if probability <= 0.0:
             continue
         posterior = belief.condition_on_arming_observation(
@@ -121,7 +126,13 @@ def _observation_branches(
             detection_specificity=specificity,
         )
         branches.append((probability, posterior))
-    return tuple(branches)
+    total = math.fsum(probability for probability, _ in branches)
+    if total <= 0.0:
+        raise ValueError("observation branches have zero total probability")
+    # The input belief is accepted within a normalization tolerance. Divide
+    # by its represented evidence mass rather than assigning a residual to
+    # either observation. Products below binary64 range can still underflow.
+    return tuple((probability / total, posterior) for probability, posterior in branches)
 
 
 def exact_finite_horizon_belief_policy(
@@ -139,9 +150,11 @@ def exact_finite_horizon_belief_policy(
 ) -> ExactBeliefPolicyResult:
     """Enumerate a small finite-horizon observation-contingent policy.
 
-    Memoization rounds belief probabilities; distinct reachable beliefs can
-    share a key. This reference is exact only absent such collisions (and
-    subject to floating-point arithmetic). ``success`` retains the historical
+    By default memoization rounds belief probabilities; distinct reachable
+    beliefs can share a key. Set ``belief_round_digits=None`` to distinguish
+    represented binary64 belief masses without decimal quantization. This may
+    increase the number of cached states and does not provide exact real
+    arithmetic or prevent probability underflow. ``success`` retains the historical
     objective-below-terminal-penalty criterion, not a probability certificate.
 
     The executed-action objective is the expected sum of geometric step cost and
