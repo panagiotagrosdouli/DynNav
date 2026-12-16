@@ -9,6 +9,33 @@ import math
 import numpy as np
 
 
+def _finite_mean(values):
+    """Scale before reduction: finite means need not have finite raw sums."""
+    magnitude = float(np.max(np.abs(values)))
+    if not math.isfinite(magnitude):
+        raise ValueError("nonfinite values in mean")
+    if magnitude == 0.0:
+        return 0.0
+    result = magnitude * float(np.mean(values / magnitude))
+    if not math.isfinite(result):
+        raise ValueError("nonfinite mean")
+    return result
+
+
+def _translation_rmse(vectors):
+    """Scale before squaring to avoid avoidable overflow/underflow."""
+    magnitude = float(np.max(np.abs(vectors)))
+    if not math.isfinite(magnitude):
+        raise ValueError("nonfinite translation residual")
+    if magnitude == 0.0:
+        return 0.0
+    normalized = vectors / magnitude
+    result = magnitude * math.sqrt(float(np.mean(np.sum(normalized**2, axis=1))))
+    if not math.isfinite(result):
+        raise ValueError("nonfinite translation RMSE")
+    return result
+
+
 def _whitened(estimate, truth, covariance):
     estimate, truth, cov = map(lambda a: np.asarray(a, dtype=float),
                                (estimate, truth, covariance))
@@ -19,7 +46,9 @@ def _whitened(estimate, truth, covariance):
         raise ValueError("positions and covariance must be finite")
     if not np.allclose(cov, cov.swapaxes(1, 2), rtol=1e-10, atol=1e-12):
         raise ValueError("covariance must be symmetric")
-    cov = (cov + cov.swapaxes(1, 2)) * .5
+    transpose = cov.swapaxes(1, 2)
+    # Preserve equal subnormal entries; halve unequal operands before addition.
+    cov = np.where(cov == transpose, cov, cov * .5 + transpose * .5)
     try:
         chol = np.linalg.cholesky(cov)
     except np.linalg.LinAlgError as error:
@@ -36,7 +65,7 @@ def _whitened(estimate, truth, covariance):
 def fit_covariance_scale(estimate, truth, covariance):
     """MLE of scalar alpha>0 in alpha*P, using calibration data only."""
     _, nees, _ = _whitened(estimate, truth, covariance)
-    scale = float(nees.mean()/2)
+    scale = _finite_mean(nees) / 2
     if not math.isfinite(scale) or scale <= 0:
         raise ValueError("no finite positive interior covariance-scale MLE")
     return scale
@@ -55,13 +84,13 @@ def evaluate_planar_gaussian(estimate, truth, covariance, *, scale=1.0, lag=1):
         raise ValueError("lag must be a positive integer smaller than sample count")
     nees = nees/scale
     nll = .5*(2*math.log(2*math.pi)+logdet+2*math.log(scale)+nees)
-    ate = np.sqrt(np.mean(np.sum(residual**2, axis=1)))
+    ate = _translation_rmse(residual)
     increments = residual[lag:]-residual[:-lag]
-    increment_rmse = np.sqrt(np.mean(np.sum(increments**2, axis=1)))
+    increment_rmse = _translation_rmse(increments)
     if not all(np.isfinite(a).all() for a in (nees, nll, ate, increment_rmse)):
         raise ValueError("nonfinite evaluation score")
     return {"n": len(residual), "ate_translation_rmse": float(ate),
             "increment_translation_rmse": float(increment_rmse), "lag_samples": lag,
-            "mean_nees": float(nees.mean()), "mean_nll": float(nll.mean()),
+            "mean_nees": _finite_mean(nees), "mean_nll": _finite_mean(nll),
             "coverage_50": float(np.mean(nees <= -2*math.log(.5))),
             "coverage_95": float(np.mean(nees <= -2*math.log(.05)))}
