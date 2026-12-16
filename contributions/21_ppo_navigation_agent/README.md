@@ -331,3 +331,9 @@ The environment is the retained toy simulator, not Gazebo.
 ## Real logged control candidate
 
 [FrodoBots-Mini-4K](https://huggingface.co/datasets/BitRobot/FrodoBots-Mini-4K) provides actual commands and wheel RPM; [new three-ride original control evaluation](../../.github/workflows/frodobots-logged-controls.yml) pending. No source reward or offline RL training claim. [Logged reward and episode intake](../../docs/INDEPENDENT_REAL_WORLD_GAP_PROGRAMME.md) explicitly rejects relabelled rewards under its source-reward protocol.
+
+### Verified original independent data result
+
+FrodoBots-Mini-4K: three physical teleoperated rides, 11,716 evaluated transitions, robot/country-disjoint. Command-conditioned wheel RPM RMSE vs persistence: Vietnam 3.577/3.803, China 6.022/7.055, Philippines 8.436/7.970 (worse). No logged reward or offline RL training. [Original artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49662933641/artifacts/16937504934).
+
+[Retained result hashes and metrics](../../evidence/independent_real_data_verified_2026-12-16.json). Physical DynNav trials: zero.

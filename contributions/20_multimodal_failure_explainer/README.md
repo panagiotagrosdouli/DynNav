@@ -319,3 +319,9 @@ The upgraded version makes the module scientifically stronger by scoring explana
 ## Independent original expert failure annotations
 
 [Pinned RoboNar](https://huggingface.co/datasets/robonar/robonar/blob/94a16bbea48bfacf8f0c9d0735a93f9e269db6cf/annotations.json) provides expert reasons and recovery descriptions. [New original-byte acquisition and holdout diagnostic](../../.github/workflows/independent-semantic-failure.yml) pending. Sensor pairing, explanation model and causal interventions remain unvalidated.
+
+### Verified original independent data result
+
+RoboNar source acquisition and annotation audit passed: 65 episodes, 71 expert events, seven day-disjoint folds. Brier 0.17045 for annotation-presence baseline, not explanation accuracy or sensor-grounded causal model. [Original artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49666375719/artifacts/16939498342).
+
+[Retained result hashes and metrics](../../evidence/independent_real_data_verified_2026-12-16.json). Physical DynNav trials: zero.
