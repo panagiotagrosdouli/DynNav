@@ -99,7 +99,7 @@ def build_report(root: Path, files: list[str]) -> dict:
 
     for name in files:
         path = root / name
-        if not path.is_file():
+        if path.is_symlink() or not path.is_file():
             missing_paths.append(name)
             continue
         if path.suffix in SOURCE_SUFFIXES and not name.startswith(GENERATED_PREFIXES):
