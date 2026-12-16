@@ -1,6 +1,6 @@
 # Live ROS 2 / Nav2 video evidence — 14 December 2026
 
-**Update (2026-12-16):** [C01 repeat](audits/C01_CONTROLLER_REPEAT_2026-12-16.md) records a failed shared-platform mission (status 6, error 105; final error 0.115835 m; displacement 0.617872 m). The candidate controller adaptation in PR #510 requires a new exact-revision validation; earlier C03/C04 outcomes remain scoped to their original runs. [Initial evidence review](audits/AGENT_04_INITIAL_AUDIT_2026-12-16.md).
+**Update (2026-12-16):** [C01 repeat](audits/C01_CONTROLLER_REPEAT_2026-12-16.md) records a failed shared-platform mission (status 6, error 105; final error 0.115835 m; displacement 0.617872 m). The candidate controller adaptation in PR #510 requires a new exact-revision validation; the December 16 C03 repeat passed (status 4/error 0; final map error 0.088516 m; odometry displacement 0.460115 m). Native and controller paths were identical on the straight 0.550000 m route, so turning-route benefit remains unverified. [Original job](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49753457201/job/153270307487) · [Receipt](../evidence/c03_verified_live_repeat_2026-12-16.json). Earlier C03/C04 outcomes remain scoped to their original runs. [Initial evidence review](audits/AGENT_04_INITIAL_AUDIT_2026-12-16.md).
 
 This snapshot distinguishes actual desktop recordings from the separate observer-camera commissioning videos. The shared platform is TurtleBot3, not the dedicated SDF for each contribution.
 

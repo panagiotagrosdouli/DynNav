@@ -31,3 +31,7 @@ A previously successful C03 run cannot establish success for the changed control
 - Local Git access failed with DNS resolution error; no local clone, clean environment, ROS build or experiment execution was possible in this session.
 
 See [persistent agent state](../agents/AGENT_04_STATE.md).
+
+## Subsequent evidence reconciliation (batch 11)
+
+The initial audit above is historical. The later C03 repeat at source `601bee8e57c678f8fd1983332595cbde71bc9b93` passed on a straight route: [original job](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49753457201/job/153270307487), [retained receipt](../../evidence/c03_verified_live_repeat_2026-12-16.json). Agent 04 independently retrieved the job log and recomputed endpoint error and both path lengths. Native/controller points were identical; turning-route benefit remains open. The six existing controller-path unit tests were subsequently executed on hash-matched files and passed; see the persistent state for command and hashes. No simulation rerun or physical trial was performed.
