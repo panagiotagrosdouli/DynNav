@@ -20,6 +20,32 @@ def load(path,name):
     spec.loader.exec_module(m)
     return m
 
+def history_windows(seq,indices,lo,hi,window=8):
+    """Preserve original interval adjacency after rejected measurements."""
+    seq=np.asarray(seq)
+    indices=np.asarray(indices)
+    if seq.ndim!=2 or seq.shape[1]!=6 or not np.isfinite(seq).all() or np.any(seq[:,5]<=0):
+        raise ValueError("Invalid aligned motion rows")
+    if indices.shape!=(len(seq),) or not np.issubdtype(indices.dtype,np.integer) or np.any(np.diff(indices)<=0):
+        raise ValueError("Invalid original interval indices")
+    if not 0<=lo<hi<=len(seq) or type(window) is not int or window<1:
+        raise ValueError("Invalid temporal split")
+    X=[];Y=[];prev=[];difficulty=[]
+    for i in range(lo+window,hi):
+        if indices[i]-indices[i-window]!=window:
+            continue
+        h=seq[i-window:i]
+        X.append((h[:,:3]/h[:,5:6]).flatten())
+        Y.append(seq[i,3:5])
+        prev.append(seq[i-1,3:5])
+        difficulty.append(float(np.mean(np.abs(h[:,2]/h[:,5]))))
+    if not X:
+        raise ValueError("No consecutive history windows in split")
+    out=tuple(np.asarray(x,dtype=np.float32) for x in (X,Y,prev,difficulty))
+    if not all(np.isfinite(x).all() for x in out):
+        raise ValueError("Nonfinite history features")
+    return out
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("bag",type=Path);p.add_argument("--out",type=Path,required=True)
@@ -29,22 +55,14 @@ def main():
         raise ValueError("Original Dingo bag checksum changed")
     source=load("contributions/13_latent_world_model/experiments/train_real_dingo_action_dynamics.py","native_dingo_reader")
     odom,commands=source.read_original_bag(a.bag)
-    seq=source.aligned_steps(odom,commands)
+    seq,indices=source.aligned_steps(odom,commands,return_indices=True)
     # Predict the historical command from prior body motion only. No current
     # or future command, future odometry, map or goal included in inputs.
     n=len(seq);window=8
     split={"train":(0,int(.65*n)),"validation":(int(.65*n),int(.8*n)),"test":(int(.8*n),n)}
     pieces={}
     for name,(lo,hi) in split.items():
-        X=[];Y=[];prev=[];difficulty=[]
-        for i in range(lo+window,hi):
-            h=seq[i-window:i]
-            X.append((h[:,:3]/h[:,5:6]).flatten())
-            Y.append(seq[i,3:5])
-            prev.append(seq[i-1,3:5])
-            # Difficulty is defined only using past motion (no future labels).
-            difficulty.append(float(np.mean(np.abs(h[:,2]/h[:,5]))))
-        pieces[name]=tuple(np.asarray(x,dtype=np.float32) for x in (X,Y,prev,difficulty))
+        pieces[name]=history_windows(seq,indices,lo,hi,window)
     X,Y,_,D=pieces["train"];mu=X.mean(0);sd=np.maximum(X.std(0),1e-5)
     ym=Y.mean(0);ys=np.maximum(Y.std(0),1e-5)
     torch.set_num_threads(2)
@@ -67,10 +85,14 @@ def main():
                 for _ in range(40):
                     i=rng.choice(pool,64,replace=True)
                     loss=((model(x[i])-y[i])**2).mean()
+                    if not torch.isfinite(loss):
+                        raise ValueError("Nonfinite training loss")
                     opt.zero_grad();loss.backward();opt.step()
                 vx,vy,_,_=pieces["validation"]
                 with torch.no_grad():
                     val=float(((model(torch.tensor((vx-mu)/sd))-torch.tensor((vy-ym)/ys))**2).mean())
+                if not math.isfinite(val):
+                    raise ValueError("Nonfinite validation loss")
                 losses.append(val)
                 if val<bestloss:
                     bestloss=val;best={k:v.detach().clone() for k,v in model.state_dict().items()}
@@ -91,7 +113,7 @@ def main():
         # Original aligned_steps omits absolute timestamp and world pose.
         # Report relative body-motion proxy only; no fabricated scene or cause.
         vx=float(seq[i,0]/seq[i,5]);vy=float(seq[i,1]/seq[i,5])
-        descriptions.append({"aligned_step_index":int(i),"observed_body_velocity_m_s":[vx,vy],"recorded_command_m_s":float(seq[i,3]),"absolute_disagreement_m_s":float(error[i]),"root_cause":None,"status":"unlabeled discrepancy; cause unknown"})
+        descriptions.append({"aligned_step_index":int(i),"original_interval_index":int(indices[i]),"observed_body_velocity_m_s":[vx,vy],"recorded_command_m_s":float(seq[i,3]),"absolute_disagreement_m_s":float(error[i]),"root_cause":None,"status":"unlabeled discrepancy; cause unknown"})
     # Exercise original text report only on a documented diagnostic condition,
     # with explicit missing location/time; do not emit its unsupported advice.
     if not descriptions: raise RuntimeError("No heldout discrepancy events")
@@ -100,7 +122,7 @@ def main():
     raw=engine.explain(event)
     adapter_audit={"original_rule_based_report_requires_location_and_failure_type":True,"causal_disabled":not engine.use_causal,"vlm_disabled":not engine.use_vlm,"original_root_cause_count":len(raw.root_causes),"original_report_not_retained_as_truth":True}
     tx,ty,prev,_=pieces["test"]
-    report={"source":{"url":"https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/bagfiles_no_cams/dynamics_0.bag","sha256":digest,"odom_messages":len(odom),"command_messages":len(commands),"aligned_steps":n},"splits":split,"samples":{k:len(v[0]) for k,v in pieces.items()},"C20":{"train_95th_percentile_disagreement_m_s":threshold,"test_discrepancies":len(ix),"test_steps":hi-lo,"examples":descriptions,"adapter_audit":adapter_audit,"scope":"real command/odometry discrepancies; no labeled failure, causal truth or multimodal VLM validation"},"C21_C22":{"scope":"actual offline supervised command prediction, NOT PPO and NOT a closed-loop navigation policy; existing PPO simulation is separate","seeds":result,"last_command_persistence":score(prev,ty),"training_mean":score(np.broadcast_to(ym,ty.shape),ty),"difficulty":"mean absolute past angular velocity; fixed equal update budgets","physical_robot_trials":0}}
+    report={"source":{"url":"https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/bagfiles_no_cams/dynamics_0.bag","sha256":digest,"odom_messages":len(odom),"command_messages":len(commands),"aligned_steps":n},"splits":split,"windows_require_consecutive_original_intervals":True,"samples":{k:len(v[0]) for k,v in pieces.items()},"C20":{"train_95th_percentile_disagreement_m_s":threshold,"test_discrepancies":len(ix),"test_steps":hi-lo,"examples":descriptions,"adapter_audit":adapter_audit,"scope":"real command/odometry discrepancies; no labeled failure, causal truth or multimodal VLM validation"},"C21_C22":{"scope":"actual offline supervised command prediction, NOT PPO and NOT a closed-loop navigation policy; existing PPO simulation is separate","seeds":result,"last_command_persistence":score(prev,ty),"training_mean":score(np.broadcast_to(ym,ty.shape),ty),"difficulty":"mean absolute past angular velocity; fixed equal update budgets","physical_robot_trials":0}}
     (a.out/"report.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
     print("AUTHENTIC_DINGO_RESULT "+json.dumps({**report,"C20":{k:v for k,v in report["C20"].items() if k!="examples"}},allow_nan=False),flush=True)
 
