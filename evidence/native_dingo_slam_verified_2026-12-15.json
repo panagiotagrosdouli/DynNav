@@ -1,0 +1,26 @@
+{
+  "run_id": 49659260905,
+  "artifact_id": 16937209327,
+  "passed": true,
+  "source_sha256": "df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58",
+  "report_sha256": "500b5b623ea0fe1413d2afbb09afdcd6aaad9a0a337a03af9a0086044150ed56",
+  "map_file_sha256": "a731723f2d5ce8cfd68824725067dab946789da279c20098283ce760b28602f1",
+  "map_updates": 165,
+  "shape": [
+    554,
+    412
+  ],
+  "resolution_m": 0.05000000074505806,
+  "known_cells": 55637,
+  "free_cells": 50241,
+  "occupied_cells": 5396,
+  "grid_sha256": "0fc2d09610529481c19dd34f4b8a86c3da87d2ea39d4ab4a1c6e39efa220923b",
+  "published_scan": 2400,
+  "published_odom": 2328,
+  "recorded_extrinsic_tf": 1598,
+  "source_duration_s": 159.97393721,
+  "physical_dynnav_trials": 0,
+  "actuation_commanded": false,
+  "absolute_accuracy_validated": false,
+  "independent_review": "downloaded ZIP CRC valid; map file and report SHA-256 independently computed; conservative free-cell mask independently calculated: 12530 cells, largest component 5297, 42 components"
+}

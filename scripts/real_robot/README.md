@@ -32,3 +32,11 @@ The required session JSON fields are `source_class` (exactly `operator_attested_
 ## Verified native RGB-D perception and relative visual odometry
 
 The [actual run 49658702315](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49658702315/artifacts/16935621816) completed on the pinned original TUM freiburg1_xyz physical Kinect recording. 48/48 image/depth pairs passed the ROS 2 DDS payload comparison, 48 derived PointCloud2 messages were received (172,666 total points), and 47/47 adjacent-frame ORB/PnP estimates were compared with independent reference poses. Translation RMSE 0.0090828824 m and rotation RMSE 0.5482520 degrees were independently recalculated from the downloaded report. See the [retained evidence](../../evidence/native_tum_rgbd_ros2_2026-12-15.json). These are relative-frame errors on a small single-sequence diagnostic, not global trajectory accuracy, calibrated uncertainty, closed-loop SLAM or physical DynNav trials. No motion commanded.
+
+## Real SLAM map planning-only benchmark
+
+[Actual Dingo SLAM result](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49659260905/artifacts/16937209327) generated 165 occupancy updates, final map 554×412 at 0.05 m, 50,241 free and 5,396 occupied cells. The [retained evidence](../../evidence/native_dingo_slam_verified_2026-12-15.json) records hashes and counts. The new [native Nav2 workflow](../../.github/workflows/recorded-slam-native-nav2.yml) uses this exact pinned artifact, conservatively blocks unknown and nonzero cells, applies a hypothetical 0.25 m clearance and checks 8 deterministic query pairs using actual C++ C01/Manhattan ComputePathToPose actions, independent BFS and external master costmap snapshots. No controller, robot motion, physical footprint calibration or absolute ground-truth map accuracy is claimed. Native action results passed; see verified result below.
+
+### Verified native planning on recorded map
+
+[Actual result](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49664386643/artifacts/16939156993): both planners passed all eight queries (16/16 actions), independent BFS costs agreed and all external costmap snapshots had the same hash. [Retained evidence](../../evidence/native_recorded_slam_nav2_verified_2026-12-16.json). Planning only, no closed-loop robot motion or absolute map accuracy claim.
