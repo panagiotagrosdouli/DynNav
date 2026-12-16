@@ -41,6 +41,7 @@ def make_runner(scenario_config: ScenarioConfig | None = None):
             raise ValueError(f"unknown planner method: {method}") from exc
         scenario = generate_scenario(seed, cfg)
         planner_config = RecoverabilityAStarConfig(
+            step_cost=float(parameters.get("step_cost", 1.0)),
             risk_weight=float(parameters.get("risk_weight", 4.0)),
             irreversibility_weight=float(parameters.get("irreversibility_weight", 4.0)),
             heuristic_weight=float(parameters.get("heuristic_weight", 1.0)),

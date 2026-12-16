@@ -14,6 +14,7 @@ import threading
 import zipfile
 from collections.abc import Callable, Mapping
 from concurrent.futures import CancelledError, Future, ThreadPoolExecutor
+from copy import deepcopy
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -231,7 +232,9 @@ class ExperimentService:
         return snapshot
 
     def get_specification(self, experiment_id: str) -> ExperimentSpecification:
-        return self._require_state(experiment_id).specification
+        state = self._require_state(experiment_id)
+        with state.lock:
+            return state.specification.model_copy(deep=True)
 
     def system_context(self) -> dict[str, Any]:
         commit, dirty = self._git_state()
@@ -245,13 +248,19 @@ class ExperimentService:
 
     def get_artifact_path(self, experiment_id: str, filename: str) -> Path:
         state = self._require_state(experiment_id)
-        allowed = {artifact.filename for artifact in state.artifacts}
-        if filename not in allowed:
-            raise FileNotFoundError(filename)
-        candidate = (self._experiment_dir(experiment_id) / filename).resolve()
-        if candidate.parent != self._experiment_dir(experiment_id).resolve() or not candidate.is_file():
-            raise FileNotFoundError(filename)
-        return candidate
+        with state.lock:
+            artifact = next((item for item in state.artifacts if item.filename == filename), None)
+            if artifact is None:
+                raise FileNotFoundError(filename)
+            directory = self._experiment_dir(experiment_id)
+            candidate = directory / filename
+            if directory.is_symlink() or candidate.is_symlink() or not candidate.is_file():
+                raise FileNotFoundError(filename)
+            if candidate.resolve().parent != directory.resolve():
+                raise FileNotFoundError(filename)
+            if candidate.stat().st_size != artifact.bytes or sha256_file(candidate) != artifact.sha256:
+                raise ValueError("Artifact integrity mismatch")
+            return candidate
 
     def _execute(self, state: _State) -> None:
         with state.lock:
@@ -296,9 +305,11 @@ class ExperimentService:
                                 "risk_weight": planner.risk_weight,
                                 "irreversibility_weight": planner.irreversibility_weight,
                                 "heuristic_weight": planner.heuristic_weight,
+                                "step_cost": planner.step_cost,
                             },
                         )
-                        records.append(record)
+                        if record.seed != seed or record.method != planner.planner_id:
+                            raise ValueError("Runner returned mismatched seed or planner")
                         run = ExperimentRun(
                             run_id=run_id,
                             experiment_id=state.matrix.experiment_id,
@@ -323,6 +334,7 @@ class ExperimentService:
                             },
                         )
                         with state.lock:
+                            records.append(record)
                             state.runs.append(run)
                             state.completed_runs += 1
                             state.message = f"Completed {state.completed_runs}/{state.matrix.total_runs} runs."
@@ -550,10 +562,10 @@ class ExperimentService:
                 current_planner=state.current_planner,
                 current_seed=state.current_seed,
                 message=state.message,
-                events=list(state.events),
-                artifacts=list(state.artifacts),
-                summary=state.summary,
-                comparisons=list(state.comparisons),
+                events=[event.model_copy(deep=True) for event in state.events],
+                artifacts=[artifact.model_copy(deep=True) for artifact in state.artifacts],
+                summary=deepcopy(state.summary),
+                comparisons=[item.model_copy(deep=True) for item in state.comparisons],
             )
 
     def _require_state(self, experiment_id: str) -> _State:

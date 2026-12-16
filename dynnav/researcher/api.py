@@ -155,6 +155,8 @@ def create_app(service: ExperimentService | None = None) -> FastAPI:
             )
         except (KeyError, FileNotFoundError, StopIteration) as exc:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="artifact not found") from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="artifact integrity mismatch") from exc
         return FileResponse(path, media_type=artifact.media_type, filename=filename)
 
     return app

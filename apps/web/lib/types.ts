@@ -63,15 +63,22 @@ export interface Artifact {
   download_url: string;
 }
 
+export interface ContinuousMetricSummary {
+  summary: { mean: number } | null;
+  mean_interval: { lower: number; upper: number; sample_size: number } | null;
+  finite_trials: number;
+  excluded_non_finite: number;
+}
+
 export interface MetricSummary {
   trials: number;
   success_rate: number;
   irreversible_failure_rate: number;
-  path_length: { summary: { mean: number }; mean_interval: { lower: number; upper: number; sample_size: number } };
-  planning_time_ms: { summary: { mean: number }; mean_interval: { lower: number; upper: number; sample_size: number } };
-  cumulative_risk: { summary: { mean: number }; mean_interval: { lower: number; upper: number; sample_size: number } };
-  cumulative_irreversibility: { summary: { mean: number }; mean_interval: { lower: number; upper: number; sample_size: number } };
-  minimum_escape_options: { summary: { mean: number }; mean_interval: { lower: number; upper: number; sample_size: number } };
+  path_length: ContinuousMetricSummary;
+  planning_time_ms: ContinuousMetricSummary;
+  cumulative_risk: ContinuousMetricSummary;
+  cumulative_irreversibility: ContinuousMetricSummary;
+  minimum_escape_options: ContinuousMetricSummary;
 }
 
 export interface ProgressEvent {
