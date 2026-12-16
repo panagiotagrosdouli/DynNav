@@ -10,7 +10,7 @@ type Contribution = (typeof contributionData)[number];
 
 const views = [
   { id: "first-eleven", label: "C00 + C01–C11", matches: (id: string) => Number(id.slice(1)) <= 11 },
-  { id: "all", label: "All C01–C26", matches: () => true },
+  { id: "all", label: "All C01–C26 smoke tracks", matches: () => true },
 ] as const;
 
 const repositoryBase = "https://github.com/panagiotagrosdouli/DynNav";
@@ -53,7 +53,7 @@ export function ContributionExplorer() {
     <section className="contributions" id="contributions">
       <div className="section-heading">
         <p className="eyebrow"><span /> Contribution registry</p>
-        <h2>From the core idea to all 26 research tracks.</h2>
+        <h2>C00–C27: core research, experiments and theory.</h2>
         <p>Titles and maturity come from the canonical project registry. Open a research detail page for its bilingual authentic-data status, experiment contract, limitations, and available repository evidence.</p>
         <p><a href={`${repositoryBase}/blob/main/docs/AUTHENTIC_CONTRIBUTION_INDEX.md`}>Authentic-data status / Πραγματικά δεδομένα ↗</a></p>
       </div>
@@ -85,16 +85,16 @@ export function ContributionExplorer() {
         </label>
       </div>
       <div className="explorer-summary" aria-live="polite">
-        <strong>{visible.length} of 26</strong>
+        <strong>{visible.length} of {contributionData.length}</strong>
         <span>registered tracks shown · filter updates immediately</span>
       </div>
-      {view === "first-eleven" && (
+      {(view === "first-eleven" || view === "all") && (
         <article className="core-card">
           <div className="contribution-card-top"><span className="contribution-id">C00 · CORE</span><span className="maturity-pill">Research hypothesis</span></div>
           <p className="contribution-category">Core research question</p>
           <h3>Dynamic navigation with recoverability</h3>
           <p className="contribution-summary">When a route changes or becomes blocked, can online replanning account for risk while preserving a feasible way to recover?</p>
-          <a href={`${repositoryBase}/blob/main/README.md`}>Project hypothesis and protocol ↗</a>
+          <Link href="/contributions/C00">Core research and recorded evidence ↗</Link>
         </article>
       )}
       <div className="contribution-grid">
@@ -117,6 +117,11 @@ export function ContributionExplorer() {
           </article>
         ))}
       </div>
+      {view === "all" && <article className="core-card">
+        <h3>C27 — Recoverability Theory</h3>
+        <p>Observed-return pilot and remaining theoretical and experimental gates.</p>
+        <Link href="/contributions/C27">Theory and recorded evidence ↗</Link>
+      </article>}
       {visible.length === 0 && <p className="empty-state">No contributions match these filters.</p>}
       <p className="explorer-boundary">
         The registered experiment suite is a collection of controlled smoke benchmarks. A passing run demonstrates implementation and reproducibility only; it is not automatically real-world, Gazebo, formal-safety, or hardware evidence.

@@ -1,9 +1,11 @@
+import Link from "next/link";
+
 export default function HomePage() {
   return (
     <main
       style={{
         minHeight: "100vh",
-        padding: "4rem",
+        padding: "clamp(16px, 5vw, 64px)",
         fontFamily: "Arial, sans-serif",
         background: "#0f172a",
         color: "white"
@@ -46,7 +48,8 @@ export default function HomePage() {
         style={{
           marginTop: "3rem",
           display: "flex",
-          gap: "1rem"
+          gap: "1rem",
+          flexWrap: "wrap"
         }}
       >
         <a
@@ -74,9 +77,11 @@ export default function HomePage() {
             borderRadius: "8px"
           }}
         >
-          Live Demo
+          Synthetic A* Demo
         </a>
+        <Link href="/evidence" style={{padding:"12px 24px",background:"#475569",color:"white",borderRadius:8}}>Recorded evidence C00–C27</Link>
       </div>
+      <p>Browser simulation and recorded-data audits are separate evidence tiers; neither implies physical robot validation.</p>
     </main>
   );
 }
