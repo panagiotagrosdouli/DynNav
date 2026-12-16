@@ -25,7 +25,9 @@ def verify(report, mission_id, recorded_sha, expected_sha):
     if not isinstance(legs, list) or not isinstance(attempts, list) or len(legs) != count or len(attempts) != count:
         raise ValueError("incorrect mission leg count")
     for i, (leg, attempt) in enumerate(zip(legs, attempts)):
-        if leg.get("leg") != i or attempt.get("leg") != i or attempt.get("native_path_validated") is not True:
+        if (type(leg.get("leg")) is not int or type(attempt.get("leg")) is not int
+                or leg["leg"] != i or attempt["leg"] != i
+                or attempt.get("native_path_validated") is not True):
             raise ValueError(f"leg {i}: native path evidence missing")
         for key in ("map_sha256", "map_geometry_sha256"):
             value = leg.get(key)

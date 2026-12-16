@@ -53,3 +53,13 @@ class VerifyMissionTest(unittest.TestCase):
             report[key] = value
             with self.assertRaises(ValueError):
                 verify(report, "C04", SHA, SHA)
+
+    def test_leg_indices_are_strict_integers(self):
+        for container in ("legs", "planning_attempts"):
+            for index in (0, 1):
+                for malformed in (bool(index), float(index)):
+                    with self.subTest(container=container, index=index, malformed=malformed):
+                        report = fixture()
+                        report[container][index]["leg"] = malformed
+                        with self.assertRaises(ValueError):
+                            verify(report, "C04", SHA, SHA)
