@@ -105,6 +105,40 @@ def p0_group(archive, directory, scenario_field, scenarios, seed_count, planners
     return rows, result
 
 
+def expansion_strata(earlier, expanded):
+    """Describe shared versus newly generated scenarios; not independent replication."""
+    shared = {key[0] for key in earlier} & {key[0] for key in expanded}
+    new = {key[0] for key in expanded} - shared
+    if (len(shared), len(new)) != (24, 72):
+        raise ValueError("Expansion scenario partition mismatch")
+    result = {}
+    for name, scenarios in (("shared_scenarios", shared), ("additional_scenarios", new)):
+        paired = collections.Counter()
+        differences = []
+        for scenario in sorted(scenarios):
+            counts = collections.Counter()
+            for seed in range(250):
+                values = tuple(expanded[scenario, str(seed), planner]["return_infeasible"]
+                               for planner in ("state_only_exact", "history_exact"))
+                if any(value not in ("True", "False") for value in values):
+                    raise ValueError("Non-binary expansion outcome")
+                counts[tuple(value == "True" for value in values)] += 1
+            paired.update(counts)
+            differences.append((counts[False, True] - counts[True, False]) / 250)
+        result[name] = {
+            "scenarios": len(scenarios), "paired_trials": 250 * len(scenarios),
+            "state_only_failures": paired[True, True] + paired[True, False],
+            "history_failures": paired[True, True] + paired[False, True],
+            "risk_difference": statistics.mean(differences),
+            "improved": sum(d < 0 for d in differences),
+            "tied": sum(d == 0 for d in differences),
+            "worsened": sum(d > 0 for d in differences),
+            "state_only_only_fails": paired[True, False],
+            "history_only_fails": paired[False, True],
+        }
+    return result
+
+
 def audit(p0_path, gazebo_path, primary_path):
     with checked_archive(p0_path, DIGESTS[0]) as p0, checked_archive(gazebo_path, DIGESTS[1]) as gz, checked_archive(primary_path, DIGESTS[2]) as primary:
         require(all(z.testzip() is None for z in (p0, gz, primary)), "ZIP CRC mismatch")
@@ -146,7 +180,7 @@ def audit(p0_path, gazebo_path, primary_path):
             fields = {"valid_trials": "valid_trial", "irreversible_failures": "operational_irreversible_failure"}
             require(all(counts[p][fields.get(k, k)] == v for k, v in summary[p].items()), "Gazebo summary mismatch")
         require([counts[p]["recovery_feasible"] for p in methods] == [8, 8, 6] and all(counts[p]["navigation_success"] == counts[p]["valid_trial"] == 8 and counts[p]["operational_irreversible_failure"] == 0 for p in methods), "Gazebo manifest mismatch")
-        return {"passed": True, "p0_rows": {"homogeneous": len(hrows), "heterogeneous": len(erows), "geometric": len(grows), "unavoidable": len(urows)}, "p0_total_rows": sum(map(len, (hrows, erows, grows, urows))), "p0_bootstrap_95": ci, "p0_expanded_overlap_rows": len(common), "p0_expanded_overlap_scenario_seed_pairs": len({(s, seed) for s, seed, _ in common}), "gazebo_counts": counts}
+        return {"passed": True, "p0_rows": {"homogeneous": len(hrows), "heterogeneous": len(erows), "geometric": len(grows), "unavoidable": len(urows)}, "p0_total_rows": sum(map(len, (hrows, erows, grows, urows))), "p0_bootstrap_95": ci, "expansion_strata": expansion_strata(earlier, expanded), "p0_expanded_overlap_rows": len(common), "p0_expanded_overlap_scenario_seed_pairs": len({(s, seed) for s, seed, _ in common}), "gazebo_counts": counts}
 
 
 if __name__ == "__main__":
