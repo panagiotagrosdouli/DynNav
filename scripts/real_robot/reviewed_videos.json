@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "review_scope": "Twenty-four distinct contribution-specific recordings verified against original ZIP CRC and video manifest hashes. Earlier failed C03/C04 and C22 retained; C24 readiness-only recording excluded from contribution-specific count.",
+  "review_scope": "27 distinct contribution-specific original recording attempts independently checked against ZIP CRC, four media manifest SHA-256 values and representative frames. Failures C03/C04/C22/C26 retained with nonzero exit; C26 did not reach consensus. C24 scoped recording supersedes earlier readiness-only clip. Recording coverage is not experiment success or physical validation.",
   "artifacts": [
     {
       "id": "C01",
@@ -368,6 +368,54 @@
         "preview.gif": "f3de2b32072c1abcae901142835d711b52c7b8c31e778530fce55fc90ffa7810",
         "video_metadata.json": "0135a2964e31b4c55d1b6d5a307da1702cab15fe8bbb560e9f367bae9fe01f6d",
         "windows.txt": "5b93208fbe55e13af8646d4664f35d83f089071228bd17f372c03e8e7dbc4ac1"
+      }
+    },
+    {
+      "id": "C24",
+      "artifact_id": 16939954932,
+      "duration_seconds": 41.625,
+      "exit_code": 0,
+      "run_id": 49655654133,
+      "source_revision": "83752ca58e18755d0f634da5a2b86f8629713655",
+      "artifact_name": "dedicated-C24",
+      "scope": "scoped_experiment",
+      "sha256": {
+        "mission.mp4": "21db3d1c3df4cd7abf36266b3bcc6574378972ad4443f8f81fb1ea2fabbd7a24",
+        "preview.gif": "23df27e0bcf04df7ed415185b6e8962cb7a06afdc49fc1ecc05a043a4a6aac5b",
+        "video_metadata.json": "c3d15f67d6970f685867c8d3d4ce4c9e911675651e39c88b71a4520de39acd1a",
+        "windows.txt": "c35c5914f16909c365eaeb384442fd2b31f7c8ecc4b3def0dfa6d3eaba8b7f32"
+      }
+    },
+    {
+      "id": "C25",
+      "artifact_id": 16941627605,
+      "duration_seconds": 8.5,
+      "exit_code": 0,
+      "run_id": 49655654133,
+      "source_revision": "83752ca58e18755d0f634da5a2b86f8629713655",
+      "artifact_name": "dedicated-C25",
+      "scope": "scoped_experiment",
+      "sha256": {
+        "mission.mp4": "b5c1c2f6e4a522cd5bbd217402cdcec0f11ac7ac9f442261cc60aaf86034c544",
+        "preview.gif": "bbf95223ecee765556e0b4bc63284e5e879afd677e9d3919003117b4af2e9feb",
+        "video_metadata.json": "da6b2f1ff01582ea0285ef3743a6bcbf9dad6262ce7019c1656e4052d6abc9d2",
+        "windows.txt": "c219f29fdd3cdc4ee91c486c508b804e7d0e0c73e2f96ae1f568d146b73a0f2f"
+      }
+    },
+    {
+      "id": "C26",
+      "artifact_id": 16940758667,
+      "duration_seconds": 3,
+      "exit_code": 1,
+      "run_id": 49655654133,
+      "source_revision": "83752ca58e18755d0f634da5a2b86f8629713655",
+      "artifact_name": "dedicated-C26",
+      "scope": "scoped_experiment",
+      "sha256": {
+        "mission.mp4": "95c23f7d63b80aa4c73f11c426a7783f6db132b980c089e0dda57d26ea03ee65",
+        "preview.gif": "7e96f350861a378fd3d0fd802a87cc095fbafd677ee5823d9c1a661b45e8811e",
+        "video_metadata.json": "13e883a99fc7fd1cb3b3a10736dc7c9d0e1a330266e14d7d5349877e7f728bcd",
+        "windows.txt": "d0c62e17f56b501f9dfabf67c7c53fd30991ab4703efd9ee508c4fe256070eda"
       }
     },
     {
