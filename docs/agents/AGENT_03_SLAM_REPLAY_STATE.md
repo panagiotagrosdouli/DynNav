@@ -1,0 +1,17 @@
+# Agent 03 — A12-446 recorded replay follow-up (2026-12-16)
+
+Branch: ultimate/agent-03-slam-causal-history. Pinned parent: 966ceb77e626ed2f7d1f84cbf70aaf1eca821224 (open PR #446, branch research/real-ros2-slam-replay). Main observed d30311f9627a68a01fcbfdcab26ecbe8fc26f185. Work claim and ownership coordination in issue #524 comment 7765076269; no edits to Agent 06, 07 or 11 paths (compared branches at inspection). Stacked PR must target the existing replay branch, not main, to avoid duplicating its work; Agent 12 owns integration. Original state: [Agent 03](https://github.com/panagiotagrosdouli/DynNav/blob/ultimate/agent-03-robotics-integration/docs/agents/AGENT_03_STATE.md).
+
+## Actual historical failures
+
+Exact-head workflow [49479698198](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49479698198) failed both replay jobs after source acquisition but before mapper launch. Dynamics_0 job 152319904056: 2400 scans, 480 selected, 1 missing prior odom, 479 missing prior laser TF, 1598 recorded laser TF records. Lt_changes_0 job 152319904307: 6540 scans, 1308 selected, 1308 missing prior laser TF, 4356 laser TF records. Zero accepted scans in both. Old report initialized actual_ros2_runtime=true before runtime; this is not evidence that SLAM ran. Existing offline projection app/data/recorded_dingo_odom_projection.json (main pinned) found 1598 dynamic and zero direct static transforms, 119/120 projected scans with nearest-header matching (may be noncausal), maximum accepted absolute TF gap 49.619095 ms. This does not establish eligible causal receipt/header pairing.
+
+## Implemented and tested
+
+Original adapter kept only last received odom/laser record. A newer received record with future header can mask an earlier eligible record. New bounded causal history considers only records already received in bag iteration; chooses maximum eligible header, latest receipt then most recently observed on ties. Original 100 ms header and 200 ms receipt limits and 50 accepted scan gate unchanged; no static transform invented, no future or stale measurements permitted. Structured counts survive insufficient pairing; actual_ros2_runtime starts false and changes only after live lifecycle readiness, separate slam_process_started marker. Source scan stride, mapper parameters, GT isolation and prefix-only fit unchanged. Not established that the defect explains all original data failures.
+
+Executed in isolated local directory: python -m unittest -v test_causal_history: 10/10 passed; python -m py_compile causal_history.py test_causal_history.py: passed. Tested Git blob hashes 7d4dddef74344cd1c57b5de929e59b4bc2972ef4 and 2100dc9365062c97fd64a6e45f53706e692890e6. Synthetic unit fixtures, not a bag replay. Integration edits based on pinned replay blob 680f92c48b0f9fc7fa568a40dacfe63b8e5467ed; ROS runtime and dataset unavailable locally. No CI workflow edits (shared release resources); test command can be run in scripts/real_slam.
+
+## Acceptance and next work
+
+Review exact-head PR and coordinate a single justified native replay after checking capacity; do not broaden timing limits or accept noncausal TF to obtain a pass. Inspect cause-specific counts; if still insufficient, diagnose recorded timestamp/receipt offsets and request independently reviewed protocol amendment only if warranted. Require existing map/pose/held-out gates; independent replay and physical validation remain absent. No actuation, deployment, self-merge or paid changes. Agent 12 to review; Agent 06 data provenance and Agent 07 independent QA. 
