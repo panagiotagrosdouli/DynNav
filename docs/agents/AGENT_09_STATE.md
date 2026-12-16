@@ -38,3 +38,9 @@ Status: PRELIMINARY_ENGINEERING / BLOCKED_EXTERNAL for physical work. Branch ult
 ### Scheduled execution status
 
 Attempted to configure hourly, lease-aware Agent 09 resumption in this chat. Scheduler rejected creation with `too_many_active_automations` (reported current count 7, plan limit 5). No schedule created; no existing tasks altered. Continuous execution is not running. Resume manually until a supported schedule slot and exclusive lease are available. Latest engineering checkpoint 398ae6afd5d32c5f68ce837d3038d0ca46b464a8; this follow-up records the external scheduler blocker only.
+
+## Encoder-monitor checkpoint
+
+- Pinned branch start b53c8964e7bfe9f841048ca7054be44e5ccb47fe; main observed 581b850a7a9006ddc683310bf9f8fdbe53d5251f. PR #520 open; mergeability reported false at start, reason not established; CI checks queued. Agent 12 owns integration; no merge or shared workflow edit.
+- Added host encoder monitor with modulo wrap, diagnostic count-rate screen, latched fault and no-sample tick. Corrected monotonic clock tracking across ticks after inspection. GCC 14.2.0 UBSan and optimized NDEBUG builds each passed 10031 checks (31 explicit + 10000 seeded samples). Tested blob 0d3171516e477c5ec36423d2602062c9b46bbf0c. Commands and limits in robots/agent09/engineering/encoder_monitor.md.
+- No target MCU, guard integration, independent reproduction, encoder measurements or actuation. Physical validation remains BLOCKED_EXTERNAL. Existing scheduler/Codex/Vercel quota blockers not retried. Next: reusable monitor/guard interfaces and joint host tests; Agent 03 contract review, Agent 07/12 independent reproduction.
