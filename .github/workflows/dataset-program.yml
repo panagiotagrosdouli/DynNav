@@ -11,6 +11,8 @@ on:
     paths:
       - 'configs/contributions/full_recorded_validation.json'
       - 'scripts/dataset_program/**'
+      - 'contributions/18_formal_safety_shields/**'
+      - 'contributions/19_llm_mission_planner/**'
       - 'configs/contributions/dataset_program.json'
       - '.github/workflows/dataset-program.yml'
   workflow_dispatch:
