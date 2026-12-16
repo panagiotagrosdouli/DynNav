@@ -10,15 +10,28 @@ from .core import Queue
 
 async def execute(q,job,root,workspaces,timeout=45,lease=60):
     id,token=job['id'],job['token']
-    workspace=Path(workspaces)/token
-    workspace.mkdir(parents=True,mode=0o700,exist_ok=False)
-    env={k:os.environ[k] for k in ('PATH','LANG','LC_ALL','SYSTEMROOT') if k in os.environ}
-    env['PYTHONPATH']=str(Path(__file__).resolve().parents[1])
-    if job['kind']=='github' and 'DYNNAV_GITHUB_READ_TOKEN' in os.environ:
-        env['DYNNAV_GITHUB_READ_TOKEN']=os.environ['DYNNAV_GITHUB_READ_TOKEN']
-    proc=await asyncio.create_subprocess_exec(sys.executable,'-m','orchestrator.worker',cwd=workspace,env=env,
-          stdin=asyncio.subprocess.PIPE,stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.PIPE,start_new_session=True)
-    body=json.dumps(dict(kind=job['kind'],root=str(Path(root).resolve()),payload=json.loads(job['payload']))).encode()
+    # Preparation can fail before any process starts (e.g. stale path or disk error).
+    # Record that attempt without crashing the supervisor or unrelated workers.
+    try:
+        workspace=Path(workspaces)/token
+        workspace.mkdir(parents=True,mode=0o700,exist_ok=False)
+        env={k:os.environ[k] for k in ('PATH','LANG','LC_ALL','SYSTEMROOT') if k in os.environ}
+        env['PYTHONPATH']=str(Path(__file__).resolve().parents[1])
+        if job['kind']=='github' and 'DYNNAV_GITHUB_READ_TOKEN' in os.environ:
+            env['DYNNAV_GITHUB_READ_TOKEN']=os.environ['DYNNAV_GITHUB_READ_TOKEN']
+        body=json.dumps(dict(kind=job['kind'],root=str(Path(root).resolve()),payload=json.loads(job['payload']))).encode()
+    except Exception as exc:
+        q.finish(id,token,False,{'error':type(exc).__name__,'stage':'prepare'})
+        return
+    try:
+        proc=await asyncio.create_subprocess_exec(sys.executable,'-m','orchestrator.worker',cwd=workspace,env=env,
+              stdin=asyncio.subprocess.PIPE,stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.PIPE,start_new_session=True)
+    except (Exception,asyncio.CancelledError) as exc:
+        # No process handle returned: do not infer that no child exists.
+        q.quarantine(id,token,'spawn '+type(exc).__name__)
+        if isinstance(exc,asyncio.CancelledError):
+            raise
+        return
     io=asyncio.create_task(proc.communicate(body))
     end=asyncio.get_running_loop().time()+timeout
     try:

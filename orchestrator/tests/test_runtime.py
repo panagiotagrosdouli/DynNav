@@ -43,6 +43,34 @@ class RuntimeTests(unittest.TestCase):
         row=self.q.snapshot()['tasks'][0]; self.assertEqual(row['status'],'failed'); self.assertEqual(json.loads(row['result'])['exit'],1)
         self.q.control('restart',task='bad'); self.assertEqual(self.q.snapshot()['tasks'][0]['status'],'queued')
 
+    def test_preparation_failure_isolated_from_healthy_worker(self):
+        (self.root/'valid.py').write_text('x=1\n')
+        self.add('bad','01','bad-resource')
+        self.q.add('good','04','audit',{'paths':['valid.py']},'good-resource')
+        bad=self.q.claim(); good=self.q.claim()
+        (self.root/'attempts'/bad['token']).mkdir(parents=True)
+        async def scenario():
+            await asyncio.gather(*(execute(self.q,job,self.root,self.root/'attempts') for job in (bad,good)))
+        asyncio.run(scenario())
+        rows={r['id']:r for r in self.q.snapshot()['tasks']}
+        self.assertEqual(rows['bad']['status'],'failed')
+        self.assertEqual(json.loads(rows['bad']['result']),{'error':'FileExistsError','stage':'prepare'})
+        self.assertEqual(rows['good']['status'],'done')
+        self.assertEqual(json.loads(rows['good']['result'])['files'][0]['path'],'valid.py')
+
+    def test_spawn_failure_quarantines_and_fences_resource(self):
+        self.add('bad','01','shared')
+        self.add('next','04','shared')
+        job=self.q.claim()
+        with patch('orchestrator.scheduler.asyncio.create_subprocess_exec',side_effect=OSError('spawn failed')):
+            asyncio.run(execute(self.q,job,self.root,self.root/'attempts'))
+        self.assertEqual(self.q.snapshot()['tasks'][0]['status'],'quarantined')
+        self.assertIsNone(self.q.claim())
+        self.assertFalse(self.q.finish(job['id'],job['token'],True,{}))
+        self.assertFalse(self.q.quarantine(job['id'],'wrong-token','stale'))
+        self.assertTrue(self.q.recover('bad',worker_confirmed_stopped=True))
+        self.assertEqual(self.q.claim()['id'],'next')
+
     def test_emergency_stop_terminates_process(self):
         self.add('slow'); job=self.q.claim(); original=asyncio.create_subprocess_exec
         async def scenario():

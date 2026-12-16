@@ -130,6 +130,14 @@ class Queue:
             self.log(c,id,status)
             return True
 
+    def quarantine(self,id,token,reason):
+        """Keep the resource fenced when process creation has an uncertain outcome."""
+        with self.tx() as c:
+            changed=c.execute("UPDATE tasks SET status='quarantined' WHERE id=? AND token=? AND status='running'",(id,token)).rowcount
+            if changed:
+                self.log(c,id,'quarantined: '+reason)
+            return bool(changed)
+
     def recover(self,id,*,worker_confirmed_stopped=False):
         if not worker_confirmed_stopped:
             raise ValueError('old worker termination must be verified')
