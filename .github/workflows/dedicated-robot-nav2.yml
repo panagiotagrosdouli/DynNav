@@ -191,6 +191,18 @@ jobs:
               ;;
           esac
           kill -0 "$pid"
+      - name: Summarize failed mission evidence
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('results/dedicated/${{ matrix.id }}')
+          for p in (root/'mission/mission.json',root/'research/research.json',root/'independent_research/research.json'):
+              if p.is_file():
+                  row=json.loads(p.read_text())
+                  print(p, json.dumps({k:row[k] for k in ('passed','failure','guard_failure','feedback_protocol','planning_attempts') if k in row},allow_nan=False))
+          PY
       - name: Retain evidence including failed runs
         if: always()
         uses: actions/upload-artifact@v4
