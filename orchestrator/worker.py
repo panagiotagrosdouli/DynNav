@@ -5,6 +5,7 @@ import multiprocessing as mp
 import os
 import re
 import signal
+import stat
 import shutil
 import subprocess
 import time
@@ -28,17 +29,25 @@ def digest(stream):
 
 def archive_audit(root,payload):
     path=contained(root,payload['path'])
-    with path.open('rb') as f: actual=digest(f)
-    if actual!=payload['sha256']: raise ValueError("Archive SHA-256 mismatch")
-    with zipfile.ZipFile(path) as z:
-        infos=z.infolist()
-        if len(infos)>10000 or sum(i.file_size for i in infos)>512*1024*1024:
-            raise ValueError("Archive exceeds local resource cap")
-        if len({i.filename for i in infos})!=len(infos): raise ValueError("Duplicate ZIP members")
-        files={}
-        for i in infos:
-            if not i.is_dir():
-                with z.open(i) as f: files[i.filename]=digest(f)  # CRC checked by complete read
+    flags=os.O_RDONLY | getattr(os,'O_NOFOLLOW',0) | getattr(os,'O_NONBLOCK',0)
+    with os.fdopen(os.open(path,flags),'rb') as archive:
+        info=os.fstat(archive.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_size>512*1024*1024:
+            raise ValueError("Invalid archive type or size")
+        actual=digest(archive)
+        if actual!=payload['sha256']: raise ValueError("Archive SHA-256 mismatch")
+        archive.seek(0)
+        with zipfile.ZipFile(archive) as z:
+            infos=z.infolist()
+            if len(infos)>10000 or sum(i.file_size for i in infos)>512*1024*1024:
+                raise ValueError("Archive exceeds local resource cap")
+            if len({i.filename for i in infos})!=len(infos): raise ValueError("Duplicate ZIP members")
+            files={}
+            for i in infos:
+                if not i.is_dir():
+                    with z.open(i) as f: files[i.filename]=digest(f)  # CRC checked by complete read
+        archive.seek(0)
+        if digest(archive)!=actual: raise ValueError("Archive changed during audit")
     return {'sha256':actual,'members':files,'validation':'retained archive integrity; no new experiment'}
 
 
