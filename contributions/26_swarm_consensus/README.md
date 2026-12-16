@@ -11,11 +11,11 @@
 <!-- dynnav-research-video:start -->
 ### Dedicated ROS 2 / Gazebo recording
 
-[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification.
+![C26 original simulation excerpt](robot/research_video.gif)
 
-**Scoped live ROS 2 implementation candidate:** [research.py](robot/research.py). Four distinct stationary simulated model instances supply world-frame pose observations to four ROS 2 nodes. Twelve synchronous ring-neighbor message rounds test mean conservation and convergence. Evaluation-only ground truth never feeds navigation. No Byzantine tolerance, independent-process network or coordinated motion claim. Recorded MR.CLAM evidence remains separate. Runtime verification pending. Existing commissioning clips below are not replaced or relabeled.
+[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49655654133/artifacts/16940758667) · [Video provenance](robot/research_video.json)
 
-[Reviewed original recording](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49655654133/artifacts/16940758667) (3s, exit 1). All four original file hashes and archive CRC verified. GIF embedding pending.
+Scope: scoped experiment; failed (exit 1). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
 
