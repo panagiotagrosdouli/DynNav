@@ -66,7 +66,7 @@ def energy_astar(
     stations  : list of recharge station positions (x, y)
     battery   : BatteryConfig
     mode      : "shortest"        → ignore energy (classic A*)
-                "energy_optimal"  → minimise energy, fail if exhausted
+                "energy_optimal"  → minimize steps + modeled energy; no recharge
                 "recharge_aware"  → allow recharge stops
     risk_grid : optional (H, W) float array, risk ∈ [0,1] per cell
 
