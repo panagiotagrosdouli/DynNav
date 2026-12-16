@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 from dynnav.core import GridMap, Pose, Trajectory
@@ -32,8 +33,15 @@ class RuntimeMonitor:
         trajectory: Trajectory,
     ) -> MonitorState:
         """Evaluate safety invariants at the current pose."""
+        if (
+            not math.isfinite(trajectory.cost)
+            or not trajectory.poses
+            or not 0.0 <= trajectory.risk <= 1.0
+            or not 0.0 <= trajectory.recoverability <= 1.0
+        ):
+            return MonitorState(False, "invalid_trajectory", trajectory.risk, trajectory.recoverability)
         local_probability = grid.probability(pose)
-        if local_probability > self.max_local_occupancy:
+        if not grid.in_bounds(pose) or not 0.0 <= local_probability <= self.max_local_occupancy:
             return MonitorState(
                 False,
                 "local_collision_probability",

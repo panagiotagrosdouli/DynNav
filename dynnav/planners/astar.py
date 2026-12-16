@@ -36,16 +36,18 @@ def astar(grid: GridMap, start: GridCell, goal: GridCell) -> AStarResult:
         return AStarResult(path=[], success=False, cost=float("inf"), nodes_expanded=0, planning_time_ms=0.0)
 
     t0 = time.perf_counter()
-    frontier: list[tuple[float, int, GridCell]] = []
+    frontier: list[tuple[float, int, float, GridCell]] = []
     counter = 0
-    heapq.heappush(frontier, (0.0, counter, start))
+    heapq.heappush(frontier, (0.0, counter, 0.0, start))
 
     came_from: dict[GridCell, GridCell] = {}
     cost_so_far: dict[GridCell, float] = {start: 0.0}
     nodes_expanded = 0
 
     while frontier:
-        _, _, current = heapq.heappop(frontier)
+        _, _, queued_cost, current = heapq.heappop(frontier)
+        if queued_cost != cost_so_far[current]:
+            continue
         nodes_expanded += 1
 
         if current == goal:
@@ -64,7 +66,7 @@ def astar(grid: GridMap, start: GridCell, goal: GridCell) -> AStarResult:
                 cost_so_far[neighbor] = new_cost
                 counter += 1
                 priority = new_cost + manhattan(neighbor, goal)
-                heapq.heappush(frontier, (priority, counter, neighbor))
+                heapq.heappush(frontier, (priority, counter, new_cost, neighbor))
                 came_from[neighbor] = current
 
     return AStarResult(

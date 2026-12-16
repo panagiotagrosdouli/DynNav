@@ -48,3 +48,17 @@ class Contracts(unittest.TestCase):
             self.assertEqual(r["annotated_events"],1)
             self.assertEqual(len(r["format_anomalies"]),1)
             self.assertEqual(len(r["day_disjoint_folds"]),2)
+
+    def test_original_plural_explanation_key(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"annotations.json"
+            row={"timestamp":"2:58","failure_explanations":"fixture","recovery_description":"fixture"}
+            data={"rosbag2_2024_05_15-01_10_46":{"task_instruction":"fixture","failures":[row]},
+                  "rosbag2_2024_05_16-01_10_46":{"task_instruction":"fixture","failures":[]}}
+            p.write_text(json.dumps(data))
+            r=annotation_report(p)
+            self.assertEqual(r["annotated_events"],1)
+            self.assertEqual(r["format_anomalies"][0]["original_key"],"failure_explanations")
+            row["failure_explanation"]="conflicting fixture"
+            p.write_text(json.dumps(data))
+            with self.assertRaises(ValueError):annotation_report(p)

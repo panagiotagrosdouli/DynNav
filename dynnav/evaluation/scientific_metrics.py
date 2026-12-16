@@ -77,11 +77,10 @@ def executed_path_length(
         not math.isfinite(reset_jump_threshold_m) or reset_jump_threshold_m <= 0.0
     ):
         raise ValueError("reset jump threshold must be finite and positive")
+    if any(len(point) != 2 or not all(math.isfinite(value) for value in point) for point in xy):
+        raise ValueError("trajectory coordinates must be finite 2-D points")
     total = 0.0
     for left, right in zip(xy, xy[1:], strict=False):
-        values = (*left, *right)
-        if not all(math.isfinite(value) for value in values):
-            raise ValueError("trajectory coordinates must be finite")
         distance = math.dist(left, right)
         if reset_jump_threshold_m is None or distance <= reset_jump_threshold_m:
             total += distance
@@ -107,7 +106,10 @@ def time_integral(times_s: Sequence[float], values: Sequence[float]) -> float:
         raise ValueError("times and values must be finite")
     if any(right <= left for left, right in zip(times_s, times_s[1:], strict=False)):
         raise ValueError("timestamps must be strictly increasing")
-    return float(np.trapezoid(np.asarray(values, dtype=float), np.asarray(times_s, dtype=float)))
+    # NumPy >=1.24 is supported; trapezoid was added in NumPy 2.0.
+    t = np.asarray(times_s, dtype=float)
+    v = np.asarray(values, dtype=float)
+    return float(np.sum(np.diff(t) * (v[:-1] + v[1:]) / 2.0))
 
 
 def wilson_interval(successes: int, trials: int, confidence: float = 0.95) -> tuple[float, float]:

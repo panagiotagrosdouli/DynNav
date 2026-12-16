@@ -11,9 +11,11 @@
 <!-- dynnav-research-video:start -->
 ### Dedicated ROS 2 / Gazebo recording
 
-[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). Original capture verified; see artifact below. Existing commissioning clips below are not replaced or relabeled.
+![C11 original simulation excerpt](robot/research_video.gif)
 
-[Verified original MP4 and GIF artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16934918474) (8.625 s; exit 0, scoped execution only). All four manifest hashes checked. Embedded preview publication pending.
+[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16934918474) · [Video provenance](robot/research_video.json)
+
+Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
 
@@ -347,3 +349,7 @@ The upgraded version makes this layer safer by validating VLM outputs before the
 ## Independent real-image grounding candidate
 
 [NaviTrace public validation](https://huggingface.co/datasets/leggedrobotics/navitrace) has real images and expert annotations. [New country-disjoint endpoint baseline](../../.github/workflows/real-navitrace-grounding.yml) uses no hidden test labels. Pending execution; no VLM or metric navigation validation claim.
+
+### Actual independent NaviTrace result
+
+[Original run and result artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49662933558/artifacts/16938532874): 502 public validation scenarios, 276 suitable wheeled-robot scenarios across 11 country groups. Mean normalized image-space endpoint errors: training mean 0.23895, text-only 0.32983, image-only 0.30634, image+text 0.32683. Lower is better; all retrieval methods underperformed the mean. Retain the negative result and geographic imbalance (168/276 Switzerland). [Verified report](../../evidence/navitrace_verified_grounding_2026-12-16.json). No VLM/LLM efficacy, metric or physical navigation claim.

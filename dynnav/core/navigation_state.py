@@ -7,6 +7,7 @@ whether to exploit a current route or gather more information first.
 
 from __future__ import annotations
 
+import math
 from collections.abc import Sequence
 from dataclasses import dataclass
 
@@ -84,7 +85,7 @@ class PathEvaluation:
             value = getattr(self, name)
             if not 0.0 <= value <= 1.0:
                 raise ValueError(f"{name} must be in [0, 1], got {value!r}")
-        if self.path_length < 0.0:
+        if not math.isfinite(self.path_length) or self.path_length < 0.0:
             raise ValueError(f"path_length must be non-negative, got {self.path_length!r}")
-        if self.compute_time_ms < 0.0:
+        if not math.isfinite(self.compute_time_ms) or self.compute_time_ms < 0.0:
             raise ValueError(f"compute_time_ms must be non-negative, got {self.compute_time_ms!r}")

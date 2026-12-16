@@ -9,13 +9,34 @@ st.set_page_config(page_title="DynNav Documentation", page_icon="📚", layout="
 ROOT = Path(__file__).resolve().parents[2]
 
 DOCUMENTS = {
-    "Getting started": ["README.md", "app/README.md"],
-    "Architecture": ["docs/ARCHITECTURE.md", "docs/STREAMLIT_APP_AUDIT.md"],
-    "Planning": ["docs/PLANNING.md", "docs/algorithms.md"],
-    "Risk and safety": ["docs/RISK_AWARE_PLANNING.md", "docs/SAFETY.md"],
-    "Experiments": ["docs/EXPERIMENTS.md", "docs/REPRODUCIBILITY.md"],
-    "ROS2 and Nav2": ["docs/ROS2_NAV2.md", "docs/ROS2_INTEGRATION.md"],
-    "Limitations": ["docs/LIMITATIONS.md", "README.md"],
+    "Getting started": [
+        "README.md",
+        "app/README.md"
+    ],
+    "Architecture": [
+        "docs/SYSTEM_ARCHITECTURE.md",
+        "docs/DYNNAV_RESEARCHER_ARCHITECTURE.md"
+    ],
+    "Planning": [
+        "CORE_CONTRIBUTION.md",
+        "docs/README Irreversibility-Aware Navigation Planning.md"
+    ],
+    "Risk and safety": [
+        "docs/RISK_ESTIMATION.md",
+        "docs/README_safe_mode_experiments.md"
+    ],
+    "Experiments": [
+        "docs/CONTRIBUTIONS_26_EXPERIMENTS.md",
+        "docs/REPRODUCIBILITY.md"
+    ],
+    "ROS2 and Nav2": [
+        "docs/ROS2_NAV2_INTEGRATION.md",
+        "docs/ROS2_REALDATA_CONTRIBUTION_COMMISSIONING.md"
+    ],
+    "Limitations": [
+        "docs/KNOWN_LIMITATIONS.md",
+        "CLAIM_EVIDENCE_MATRIX.md"
+    ]
 }
 
 

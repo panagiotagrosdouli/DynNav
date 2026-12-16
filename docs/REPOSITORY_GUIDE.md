@@ -133,3 +133,15 @@ A new central-research contribution should normally provide:
 - documentation that distinguishes evidence from hypothesis.
 
 This is the standard used to keep DynNav a research repository rather than a collection of disconnected demos.
+
+## Workspace isolation and folder integrity
+
+Use `colcon build --base-paths ros2_ws/src` for the canonical ROS 2 workspace.
+The historical `ros2_ws/lidar_slam_tb3/src` and `ros2/package.xml` both contain or describe a legacy package named `nav_research`; do not discover them together from the repository root. Historical code and retained results are not automatically deleted or promoted to canonical status.
+
+Run the whole-tree static audit with Python 3.11+ and PyYAML:
+
+```bash
+python scripts/audit_all_folders.py
+````
+The report records every tracked file by folder, parse diagnostics, ROS package identities and npm lockfile consistency. It complements, rather than replaces, runtime and dataset-specific tests.

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import hashlib
-import json
 from dataclasses import asdict, replace
 from datetime import datetime, timezone
 
@@ -9,6 +8,7 @@ import pandas as pd
 import streamlit as st
 
 from dynnav_dashboard.config import DEFAULT_SCENARIO
+from dynnav_dashboard.experiment_manifest import export_manifest
 from dynnav_dashboard.simulation import build_environment, plan_astar, plan_risk_aware
 
 st.set_page_config(page_title="DynNav Experiment Studio", page_icon="🧪", layout="wide")
@@ -82,7 +82,7 @@ if st.button("Run experiment", type="primary", use_container_width=True):
         "scenario": asdict(DEFAULT_SCENARIO),
         "runs": rows,
     }
-    payload_bytes = json.dumps(payload, sort_keys=True).encode("utf-8")
+    payload_bytes = export_manifest(payload, sort_keys=True).encode("utf-8")
     payload["run_id"] = hashlib.sha256(payload_bytes).hexdigest()[:16]
     st.session_state["dynnav_experiment"] = payload
     st.success(f"Experiment {payload['run_id']} completed with {len(rows)} planner runs.")
@@ -99,4 +99,4 @@ if payload:
     st.dataframe(frame, use_container_width=True, hide_index=True)
     st.line_chart(frame, x="risk_weight", y=["cost", "avg_risk", "max_risk"])
     st.download_button("Download metrics CSV", frame.to_csv(index=False), f"dynnav_{payload['run_id']}_metrics.csv", "text/csv")
-    st.download_button("Download experiment manifest", json.dumps(payload, indent=2), f"dynnav_{payload['run_id']}_manifest.json", "application/json")
+    st.download_button("Download experiment manifest", export_manifest(payload), f"dynnav_{payload['run_id']}_manifest.json", "application/json")

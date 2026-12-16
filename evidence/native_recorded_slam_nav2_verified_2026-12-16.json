@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "run_id": 49664386643,
+  "artifact_id": 16939156993,
+  "source_revision": "e94e0b94ffcd99d762244039968d1be86f7c4e14",
+  "report_sha256": "840398e8cf2358441c0b7be1b19345950058f21535820a1aba16cd5618d7a105",
+  "source_slam_artifact": 16937209327,
+  "map_file_sha256": "a731723f2d5ce8cfd68824725067dab946789da279c20098283ce760b28602f1",
+  "conservative_grid_sha256": "35723f03fc92d96f77f58a03f9b432e88efe600ff0fdf0155b2994fb37fa9ed2",
+  "clearance_m": 0.25,
+  "free_cells": 12530,
+  "components": 42,
+  "largest_component_cells": 5297,
+  "query_pairs": 8,
+  "successful_actions": 16,
+  "planner_success": {
+    "C01": 8,
+    "C01Manhattan": 8
+  },
+  "bfs_cost_cells": [
+    271,
+    166,
+    102,
+    139,
+    76,
+    109,
+    110,
+    271
+  ],
+  "identical_external_readback": true,
+  "physical_dynnav_trials": 0,
+  "actuation_commanded": false,
+  "closed_loop_motion": false,
+  "scope": "Native C++ Nav2 planning on real-source reconstructed SLAM geometry with virtual queries. No physical motion, ground-truth map accuracy or calibrated footprint claims. Downloaded archive CRC and report SHA-256 verified; 16 action outcomes and common readback inspected."
+}

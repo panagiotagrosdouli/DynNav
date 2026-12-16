@@ -1,0 +1,47 @@
+name: Original TUM RGB-D ROS2 perception and visual odometry
+on:
+  pull_request:
+    paths:
+      - 'scripts/real_robot/rgbd_geometry.py'
+      - 'scripts/real_robot/replay_rgbd_odometry.py'
+      - 'scripts/real_robot/test_rgbd_geometry.py'
+      - '.github/workflows/native-recorded-rgbd.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rgbd:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    timeout-minutes: 30
+    env:
+      ROS_DOMAIN_ID: '178'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+      OPENBLAS_NUM_THREADS: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: |
+          bash scripts/ci/apt_install_retry.sh python3-numpy python3-scipy python3-opencv python3-pil curl ros-jazzy-rmw-cyclonedds-cpp ros-jazzy-sensor-msgs
+          python3 -m unittest discover -s scripts/real_robot -p test_rgbd_geometry.py
+      - name: Acquire original TUM RGB-D archive
+        run: |
+          mkdir -p results/native_rgbd
+          git -c safe.directory="$PWD" rev-parse HEAD > results/native_rgbd/source_revision.txt
+          curl --fail --location --retry 2 --max-time 300 'https://cvg.cit.tum.de/rgbd/dataset/freiburg1/rgbd_dataset_freiburg1_xyz.tgz' -o /tmp/tum.tgz
+          echo 'a0236d97b8c30cd93b653656d2b6c293ff7c982a4130ef2a1a8beecdb124ef98  /tmp/tum.tgz' | sha256sum -c -
+      - name: Actual RGB-D DDS replay and visual relative-pose evaluation
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          python3 scripts/real_robot/replay_rgbd_odometry.py --archive /tmp/tum.tgz --out results/native_rgbd
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-tum-rgbd-perception-odometry
+          path: results/native_rgbd/
+          if-no-files-found: warn

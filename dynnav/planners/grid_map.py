@@ -63,7 +63,7 @@ class GridMap:
         return 0 <= x < self.width and 0 <= y < self.height
 
     def passable(self, cell: GridCell) -> bool:
-        return cell not in self.obstacles
+        return self.in_bounds(cell) and cell not in self.obstacles
 
     def neighbors4(self, cell: GridCell) -> list[GridCell]:
         x, y = cell

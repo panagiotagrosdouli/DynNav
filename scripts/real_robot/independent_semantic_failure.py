@@ -49,8 +49,18 @@ def annotation_report(path):
         if not isinstance(events,list):raise ValueError("missing failure list")
         stamps=[]
         for i,event in enumerate(events):
-            for k in ("timestamp","failure_explanation","recovery_description"):
-                if not isinstance(event.get(k),str) or not event[k].strip():raise ValueError("missing expert annotation field")
+            # The pinned source has an actual plural-key variant. Preserve the
+            # original text and report the schema anomaly; do not infer a label.
+            aliases=[k for k in ("failure_explanation","failure_explanations") if k in event]
+            if not aliases or any(not isinstance(event[k],str) or not event[k].strip() for k in aliases):
+                raise ValueError(f"missing expert explanation: {eid}:{i}")
+            if len(aliases)==2 and event[aliases[0]]!=event[aliases[1]]:
+                raise ValueError(f"conflicting explanation fields: {eid}:{i}")
+            if "failure_explanations" in aliases:
+                anomalies.append(dict(episode=eid,event=i,original_key="failure_explanations"))
+            for k in ("timestamp","recovery_description"):
+                if not isinstance(event.get(k),str) or not event[k].strip():
+                    raise ValueError(f"missing expert annotation field {k}: {eid}:{i}")
             t=event["timestamp"]
             match=re.fullmatch(r"(\d+)[:;](\d{2})",t)
             if not match or int(match[2])>=60:raise ValueError("unrecognized failure timestamp")

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from numbers import Integral
 
 from dynnav.planners import GridMap
 
@@ -22,14 +23,19 @@ class OccupancyGridSpec:
             raise ValueError("width and height must be positive")
         if len(self.data) != self.width * self.height:
             raise ValueError("data length must equal width * height")
+        if any(
+            not isinstance(value, Integral) or isinstance(value, bool) or not -1 <= value <= 100
+            for value in self.data
+        ):
+            raise ValueError("occupancy must contain integer values in [-1, 100]")
         if not 0 <= self.occupied_threshold <= 100:
             raise ValueError("occupied_threshold must be in [0, 100]")
 
 
 def occupancy_index_to_cell(index: int, width: int) -> tuple[int, int]:
     """Convert row-major OccupancyGrid index to `(x, y)` cell."""
-    if width <= 0:
-        raise ValueError("width must be positive")
+    if width <= 0 or index < 0:
+        raise ValueError("width must be positive and index nonnegative")
     return index % width, index // width
 
 
@@ -41,7 +47,9 @@ def occupancy_value_to_risk(value: int) -> float:
     - 0 means free;
     - 100 means occupied.
     """
-    if value < 0:
+    if not isinstance(value, Integral) or isinstance(value, bool) or not -1 <= value <= 100:
+        raise ValueError("invalid ROS occupancy value")
+    if value == -1:
         return 0.5
     return max(0.0, min(1.0, value / 100.0))
 
@@ -75,12 +83,17 @@ def occupancy_grid_spec_to_grid_map(spec: OccupancyGridSpec) -> GridMap:
     )
 
 
-def occupancy_grid_msg_to_spec(msg, occupied_threshold: int = 65, unknown_is_obstacle: bool = False) -> OccupancyGridSpec:
+def occupancy_grid_msg_to_spec(
+    msg, occupied_threshold: int = 65, unknown_is_obstacle: bool = False
+) -> OccupancyGridSpec:
     """Convert a nav_msgs/OccupancyGrid message into a ROS-free spec."""
-    return OccupancyGridSpec(
+    spec = OccupancyGridSpec(
         width=int(msg.info.width),
         height=int(msg.info.height),
-        data=tuple(int(value) for value in msg.data),
+        data=tuple(msg.data),
         occupied_threshold=occupied_threshold,
         unknown_is_obstacle=unknown_is_obstacle,
     )
+
+    spec.validate()
+    return spec

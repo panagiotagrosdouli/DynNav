@@ -11,7 +11,11 @@
 <!-- dynnav-research-video:start -->
 ### Dedicated ROS 2 / Gazebo recording
 
-[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). New original research-session MP4 and GIF preview pending capture and artifact verification. Existing commissioning clips below are not replaced or relabeled.
+![C19 original simulation excerpt](robot/research_video.gif)
+
+[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16935133288) · [Video provenance](robot/research_video.json)
+
+Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
 
@@ -309,3 +313,7 @@ The upgraded version makes the module stronger by validating whether parsed miss
 ## Independent real-image instruction grounding candidate
 
 [NaviTrace](https://huggingface.co/datasets/leggedrobotics/navitrace) supplies expert image-space instructions and traces. [Country-disjoint endpoint baseline](../../.github/workflows/real-navitrace-grounding.yml) pending execution; not deployed LLM or metric waypoint navigation.
+
+### Actual independent NaviTrace result
+
+[Original run and result artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49662933558/artifacts/16938532874): 502 public validation scenarios, 276 suitable wheeled-robot scenarios across 11 country groups. Mean normalized image-space endpoint errors: training mean 0.23895, text-only 0.32983, image-only 0.30634, image+text 0.32683. Lower is better; all retrieval methods underperformed the mean. Retain the negative result and geographic imbalance (168/276 Switzerland). [Verified report](../../evidence/navitrace_verified_grounding_2026-12-16.json). No VLM/LLM efficacy, metric or physical navigation claim.

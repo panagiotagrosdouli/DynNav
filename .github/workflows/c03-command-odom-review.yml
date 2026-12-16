@@ -1,0 +1,56 @@
+name: C03 original simulation MCAP command odometry audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/real_robot/c03_command_odom_review.py'
+      - 'evidence/c03_command_odom_review_2026-12-16.json'
+      - '.github/workflows/c03-command-odom-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: |
+          bash scripts/ci/apt_install_retry.sh gh ros-jazzy-rosbag2-py ros-jazzy-rosbag2-storage-mcap ros-jazzy-nav-msgs ros-jazzy-geometry-msgs
+          mkdir -p /tmp/original-c03
+          for id in 16933522956 16933429879 16936945772; do
+            gh api "repos/panagiotagrosdouli/DynNav/actions/artifacts/$id/zip" > "/tmp/original-c03/$id.zip"
+          done
+      - name: Native deserialize and cross-check previously reviewed metrics
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          python3 scripts/real_robot/c03_command_odom_review.py --data /tmp/original-c03 --out results/c03-command-odom
+          python3 - <<'PY'
+          import json,math
+          expected=json.load(open('evidence/c03_command_odom_review_2026-12-16.json'))['rows']
+          actual=json.load(open('results/c03-command-odom/report.json'))['rows']
+          assert len(expected)==len(actual)==3
+          for e,a in zip(expected,actual):
+              for k in ('artifact_id','source_mcap_sha256','mission_passed','action_status','error_code','final_map_error_m'):
+                  assert e[k]==a[k],k
+              assert e['matched']==a['matched_pairs']['n']
+              assert e['active']==a['active_pairs']['n']
+              assert e['tail_nonzero_commands']==a['final_five_receipt_seconds']['nonzero_command_count']
+              assert math.isclose(e['active_linear_rmse_m_s'],a['active_pairs']['linear_error_m_s']['rmse'],rel_tol=1e-8,abs_tol=1e-12)
+              assert math.isclose(e['active_angular_rmse_rad_s'],a['active_pairs']['angular_error_rad_s']['rmse'],rel_tol=1e-8,abs_tol=1e-12)
+          print('Native CDR cross-check agrees with independent local review')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c03-command-odom-native-review
+          path: results/c03-command-odom/
+          if-no-files-found: warn

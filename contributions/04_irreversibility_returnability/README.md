@@ -11,7 +11,11 @@
 <!-- dynnav-research-video:start -->
 ### Dedicated ROS 2 / Gazebo recording
 
-[Dedicated simulation workflow](../../.github/workflows/dedicated-robot-nav2.yml) · [run history](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/dedicated-robot-nav2.yml). [Verified original MP4 and GIF artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16932713677) (38.125 s; failed mission, exit 1). All four recorded manifest hashes checked; preview publication is being prepared. Existing commissioning clips below are not replaced or relabeled.
+![C04 original simulation excerpt](robot/research_video.gif)
+
+[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16932713677) · [Video provenance](robot/research_video.json)
+
+Scope: scoped experiment; failed (exit 1). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
 
@@ -330,6 +334,10 @@ Academic use should report the repository commit, experiment command, trusted-ba
 [C04 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c04)
 
 [Mission results and experimental scope](../../docs/PHASE2_RESULTS.md)
+
+### Subsequent successful scoped repeat
+
+[Original successful repeat artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49655654133/artifacts/16933479980) · [earlier failed recording](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16932713677) · [retained comparison](../../evidence/c03_c04_simulation_repeat_2026-12-15.json). Both outcomes retained; simulation only, not a causal or physical validation claim.
 
 ## Physical return outcome gate
 

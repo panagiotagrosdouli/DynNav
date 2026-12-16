@@ -9,6 +9,8 @@ on:
     paths:
       - 'configs/contributions/full_recorded_validation.json'
       - "contributions/04_irreversibility_returnability/**"
+      - "docs/lilocbench_common_sources.json"
+      - "contributions/03_belief_risk_planning/experiments/eval_real_map_proximity_risk.py"
       - ".github/workflows/c04-recorded-scene-changes.yml"
   workflow_dispatch:
 
@@ -78,7 +80,12 @@ jobs:
               actual=s[key.replace("changed_","lt_changes_0_")]
               assert value["sha256"]==actual["sha256"] and value["bytes"]==actual["bytes"]
           assert a["prior_free_cells"]==sum(a[k] for k in ("prior_free_later_occupied_cells","prior_free_later_free_cells","prior_free_later_unknown_or_ambiguous_cells"))
+          assert a["registered_source_pins_verified"] is True
           assert len(a["anchors"])==5
+          for anchor in a["anchors"]:
+              if anchor["status"]=="evaluated":
+                  lo,hi=anchor["prior_graph_loss_fraction_bounds"]
+                  assert 0<=lo<=hi<=1
           assert a["physical_robot_trials"]==0 and not a["action_triggered_change_observed"]
           PY
       - name: Upload derived reports only
