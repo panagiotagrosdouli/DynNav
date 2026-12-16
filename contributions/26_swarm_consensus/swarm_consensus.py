@@ -110,13 +110,23 @@ class SwarmRobot:
                      goal: tuple[int, int]) -> tuple[list, float]:
         """Simplified A* on the occupancy grid (BFS stub)."""
         import heapq
+        grid=np.asarray(grid,dtype=float)
+        if grid.ndim!=2 or not grid.size or not np.isfinite(grid).all() or np.any((grid<0)|(grid>1)):
+            raise ValueError("Invalid occupancy grid")
         H, W = grid.shape
+        for cell in (start,goal):
+            if len(cell)!=2 or not all(isinstance(v,(int,np.integer)) and not isinstance(v,(bool,np.bool_)) for v in cell):
+                raise ValueError("Invalid grid cell")
+            if not (0<=cell[0]<H and 0<=cell[1]<W) or grid[cell]>.5:
+                return [], np.inf
         dist = {start: 0.0}
         prev = {start: None}
-        heap = [(0.0, start)]
+        heap = [(0.0, 0.0, start)]
 
         while heap:
-            d, u = heapq.heappop(heap)
+            _, d, u = heapq.heappop(heap)
+            if d != dist.get(u):
+                continue
             if u == goal:
                 break
             for dr, dc in [(-1,0),(1,0),(0,-1),(0,1)]:
@@ -130,18 +140,16 @@ class SwarmRobot:
                     dist[v] = nd
                     prev[v] = u
                     h = abs(v[0]-goal[0]) + abs(v[1]-goal[1])
-                    heapq.heappush(heap, (nd + h, v))
+                    heapq.heappush(heap, (nd + h, nd, v))
 
         if goal not in prev:
-            return [start], np.inf
+            return [], np.inf
 
         path, cur = [], goal
         while cur is not None:
             path.append(cur); cur = prev[cur]
         path.reverse()
-        # Add small perturbation to cost for realism
-        cost = dist.get(goal, np.inf) + self._rng.uniform(-0.5, 0.5)
-        return path, max(0, cost)
+        return path, float(dist[goal])
 
 
 # ---------------------------------------------------------------------------
@@ -159,12 +167,14 @@ class BFTConsensus:
         4. Select path from highest-confidence non-Byzantine robot
            whose cost is within the consensus cost range.
 
-    Tolerates up to ⌊(n-1)/3⌋ Byzantine robots (standard BFT bound).
+    This centralized robust aggregation is not a distributed BFT proof.
     """
 
     def __init__(self, n_robots: int,
                  byzantine_threshold: float = 3.0,   # k*MAD for outlier detection
                  min_participants: float = 0.67):     # min fraction needed
+        if type(n_robots) is not int or n_robots<1 or not np.isfinite(byzantine_threshold) or byzantine_threshold<=0 or not 0<min_participants<=1:
+            raise ValueError("Invalid consensus configuration")
         self.n_robots = n_robots
         self.byz_thresh = byzantine_threshold
         self.min_part = min_participants
@@ -176,20 +186,22 @@ class BFTConsensus:
         Run BFT consensus on a list of proposals.
         Returns the agreed plan.
         """
-        valid = [p for p in proposals if p is not None]
+        valid = [p for p in proposals if p is not None and np.isfinite(p.cost) and p.cost>=0 and np.isfinite(p.confidence) and 0<p.confidence<=1 and np.isfinite(p.timestamp)]
+        ids=[p.robot_id for p in valid]
+        if len(set(ids))!=len(ids) or any(not isinstance(i,(int,np.integer)) or isinstance(i,(bool,np.bool_)) or not 0<=i<self.n_robots for i in ids):
+            raise ValueError("Invalid or duplicate robot identity")
         logger.info("Consensus: %d/%d robots responded", len(valid), self.n_robots)
 
-        if len(valid) < int(self.n_robots * self.min_part):
+        if len(valid) < max(1,int(np.ceil(self.n_robots * self.min_part))):
             logger.error("Not enough participants for consensus")
-            # Fall back to best single proposal
-            best = min(valid, key=lambda p: p.cost) if valid else None
+            # No executable consensus without quorum.
             return ConsensusResult(
-                agreed_path=best.path if best else [],
-                agreed_cost=best.cost if best else np.inf,
+                agreed_path=[],
+                agreed_cost=np.inf,
                 n_participants=len(valid),
                 n_byzantine_detected=0,
                 rounds=1,
-                method="fallback_single",
+                method="insufficient_quorum",
             )
 
         # Step 1: Detect Byzantine outliers via MAD
@@ -270,6 +282,19 @@ class SwarmCoordinator:
         result = self.consensus.reach_consensus(
             [p for p in proposals if p is not None]
         )
+        if result.agreed_path:
+            path = result.agreed_path
+            valid = path[0] == start and path[-1] == goal
+            valid = valid and all(
+                len(cell)==2 and all(isinstance(v,(int,np.integer)) for v in cell)
+                and 0<=cell[0]<grid.shape[0] and 0<=cell[1]<grid.shape[1]
+                and grid[cell[0],cell[1]]<=.5 for cell in path
+            )
+            valid = valid and all(abs(a[0]-b[0])+abs(a[1]-b[1])==1 for a,b in zip(path,path[1:]))
+            if not valid:
+                result.agreed_path=[]
+                result.agreed_cost=np.inf
+                result.method="invalid_selected_path"
         self.history.append({
             "path_len": len(result.agreed_path),
             "cost": round(result.agreed_cost, 3),

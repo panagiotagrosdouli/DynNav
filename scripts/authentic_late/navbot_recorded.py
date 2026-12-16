@@ -22,7 +22,7 @@ def retrieve(out):
     archives=[f for f in files if f["key"].lower().endswith(".zip")]
     selected=direct[0] if len(direct)==1 else (archives[0] if len(archives)==1 else None)
     if selected is None:raise ValueError("No unambiguous original CSV/archive")
-    if int(selected["size"])>1_500_000_000:raise ValueError("Source exceeds bounded acquisition size")
+    if not 0<int(selected["size"])<=1_500_000_000:raise ValueError("Source exceeds bounded acquisition size or is empty")
     is_csv = len(direct) == 1
     file=out/("source.csv" if is_csv else "source.zip")
     url=selected["links"]["self"]
@@ -69,6 +69,7 @@ def evaluate(csv):
         raise ValueError("Empty scenario labels")
     raw=df[FEATURES].apply(pd.to_numeric,errors="coerce").to_numpy(float)
     valid=np.isfinite(raw).all(1)&(raw>=0).all(1)
+    excluded_labels={str(k):int(v) for k,v in labels[~valid].value_counts().items()}
     values=np.log1p(raw[valid]);labels=labels[valid].to_numpy()
     normal=np.flatnonzero(np.isin(np.char.lower(labels.astype(str)),["normal","benign","normal traffic"]))
     if len(normal)<100 or len(normal)==len(values):raise ValueError("Missing real normal or anomaly labels")
@@ -87,7 +88,7 @@ def evaluate(csv):
         prediction=scores(held)>cutoff
         tp=int(np.sum(prediction&truth));fp=int(np.sum(prediction&~truth));fn=int(np.sum(~prediction&truth));tn=int(np.sum(~prediction&~truth))
         result[name]=dict(threshold=cutoff,tp=tp,fp=fp,fn=fn,tn=tn,recall=tp/(tp+fn),fpr=fp/(fp+tn),precision=tp/(tp+fp) if tp+fp else None,per_label={str(k):{"rows":int(np.sum(labels[held]==k)),"alarm_rate":float(np.mean(prediction[labels[held]==k]))} for k in sorted(set(labels[held]))})
-    return dict(total_rows=len(df),valid_rows=int(valid.sum()),label_counts={str(k):int(np.sum(labels==k)) for k in sorted(set(labels))},normal_fit=len(fit),normal_calibration=len(cal),normal_heldout=len(test),models=result,features=FEATURES,scope="defensive offline scenario-associated flow classification; no event-level truth, capture independence, physical mitigation or traffic generation")
+    return dict(total_rows=len(df),valid_rows=int(valid.sum()),excluded_invalid_feature_rows=int((~valid).sum()),excluded_rows_by_scenario=excluded_labels,label_counts={str(k):int(np.sum(labels==k)) for k in sorted(set(labels))},normal_fit=len(fit),normal_calibration=len(cal),normal_heldout=len(test),models=result,features=FEATURES,scope="defensive offline scenario-associated flow classification; no event-level truth, capture independence, physical mitigation or traffic generation")
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--out",type=Path,required=True);a=p.parse_args()

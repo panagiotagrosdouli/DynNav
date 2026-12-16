@@ -1,0 +1,25 @@
+name: C20-C27 recorded and consensus integrity
+on:
+  pull_request:
+    paths:
+      - "scripts/authentic_late/**"
+      - "contributions/26_swarm_consensus/**"
+      - "dynnav/recoverability_belief.py"
+      - "tests/test_c20_c27_integrity.py"
+      - ".github/workflows/c20-c27-recorded-integrity.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install numpy pandas scipy pillow pytest
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pytest -q tests/test_c20_c27_integrity.py tests/test_recoverability_belief.py
