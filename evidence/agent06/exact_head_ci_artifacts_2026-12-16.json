@@ -1,0 +1,214 @@
+{
+  "head": "2672d0ac6dce2c9a69933fb78b4e80754d94a861",
+  "archives": {
+    "c11-real-photo": {
+      "artifact_id": 16985715102,
+      "sha256": "5cb2428fd16a504ef2943e134269605348345cdca7580fc5159b3cf10f7a6d69",
+      "crc_ok": true
+    },
+    "c27-session": {
+      "artifact_id": 16982869964,
+      "sha256": "73a643d3450f7cd3d939935598fcb5e9c2004a0b3ebaf7b94af7fc2ce1e1738c",
+      "crc_ok": true
+    },
+    "c19-qwen": {
+      "artifact_id": 16985172107,
+      "sha256": "767e69d6d0caf40cd111d46f178309b4e9d09cc9014bcf125ab5029d6640bb36",
+      "crc_ok": true
+    },
+    "c01-cross-site": {
+      "artifact_id": 16985410502,
+      "sha256": "b572893a9be8dafaa18d79a8429c0da578c2fa7e70f40e2e4130d238073f18f1",
+      "crc_ok": true
+    },
+    "c18-c26-native": {
+      "artifact_id": 16985445986,
+      "sha256": "00f58604e0c2a68d5ca52250f210bad8ade534d4c999bba0f7f4245da0039187",
+      "crc_ok": true
+    }
+  },
+  "c11": {
+    "n": 72,
+    "top1_correct": 45,
+    "top3_correct": 63,
+    "top1_wilson95": [
+      0.5095289902692696,
+      0.7278082165816159
+    ],
+    "top3_wilson95": [
+      0.7791894627583916,
+      0.9328221577942649
+    ],
+    "per_class": {
+      "chair": {
+        "correct": 3,
+        "n": 12,
+        "wilson95": [
+          0.08894166839405471,
+          0.5323053349335657
+        ]
+      },
+      "couch": {
+        "correct": 8,
+        "n": 12,
+        "wilson95": [
+          0.39062208887279953,
+          0.8618799089087867
+        ]
+      },
+      "bed": {
+        "correct": 10,
+        "n": 12,
+        "wilson95": [
+          0.5519691377470266,
+          0.9530348578161463
+        ]
+      },
+      "dining table": {
+        "correct": 12,
+        "n": 12,
+        "wilson95": [
+          0.7575059933447592,
+          1.0
+        ]
+      },
+      "toilet": {
+        "correct": 11,
+        "n": 12,
+        "wilson95": [
+          0.646120088858883,
+          0.9851349055950829
+        ]
+      },
+      "tv": {
+        "correct": 1,
+        "n": 12,
+        "wilson95": [
+          0.014865094404917095,
+          0.35387991114111694
+        ]
+      }
+    },
+    "confusion_matrix": [
+      [
+        3,
+        0,
+        1,
+        7,
+        0,
+        1
+      ],
+      [
+        0,
+        8,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        10,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        12,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        11,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        10,
+        0,
+        1
+      ]
+    ],
+    "class_order": [
+      "chair",
+      "couch",
+      "bed",
+      "dining table",
+      "toilet",
+      "tv"
+    ]
+  },
+  "c27": {
+    "support": {
+      "fit": 28,
+      "fit_positive": 1,
+      "test": 24,
+      "test_positive": 4
+    },
+    "diagnostics": [
+      {
+        "candidate_windows": 34,
+        "excluded_gap": 3,
+        "excluded_already_home": 3,
+        "retained": 28
+      },
+      {
+        "candidate_windows": 34,
+        "excluded_gap": 9,
+        "excluded_already_home": 1,
+        "retained": 24
+      }
+    ],
+    "refit_metrics": {
+      "fit_prevalence": {
+        "brier": 0.15603741496598642,
+        "roc_auc": 0.5,
+        "average_precision": 0.16666666666666666
+      },
+      "distance_only": {
+        "brier": 0.16257157917998946,
+        "roc_auc": 0.7125,
+        "average_precision": 0.4464285714285714,
+        "max_probability_delta": 0.0
+      },
+      "motion_history": {
+        "brier": 0.1251039868164215,
+        "roc_auc": 0.85,
+        "average_precision": 0.6435897435897435,
+        "max_probability_delta": 0.0
+      }
+    },
+    "conditional_stratified_case_bootstrap_brier_delta95": [
+      -0.12552455407841587,
+      0.07663999563955405
+    ],
+    "brier_delta_history_minus_distance": -0.03746759236356798,
+    "fit_without_single_positive_has_two_classes": false,
+    "scope": "Exploratory conditional case bootstrap, not independent session interval; only one positive fit window."
+  },
+  "c19": {
+    "queries": 22,
+    "accepted": 0,
+    "correct": 0,
+    "baseline_correct": 8,
+    "buildings": 11,
+    "valid_json_objects": 22,
+    "missing_required_waypoints_array": 22,
+    "alternate_field_counts": {
+      "waypoint": 16,
+      "label": 6
+    },
+    "diagnostic_only": true
+  },
+  "scope": "Retained artifact checks and C27 feature-level refit; no raw source download or new CLIP/Qwen inference. C01 and C18/C26 archive integrity only. No physical trials."
+}

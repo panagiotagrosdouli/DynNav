@@ -1,0 +1,15 @@
+{
+  "cadquery": "2.8.0",
+  "solid_count": 23,
+  "positive_volume_intersections": [],
+  "intersection_threshold_mm3": 0.01,
+  "step_valid": true,
+  "bbox_mm": [
+    440,
+    405,
+    236.5
+  ],
+  "motor_radial_cradle_clearance_mm": 1.5,
+  "ground_clearance_excluding_wheels_caster_mm": 59,
+  "scope": "packaging geometry; no fastener, hub, retention, tolerance or structural approval"
+}

@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "scope": "Synthetic structural recoverability differential tests only; isolated reconstructed source; no physical, simulation or timing validation",
+  "main_commit": "581b850a7a9006ddc683310bf9f8fdbe53d5251f",
+  "agent10_commit": "07c1811761ccfaaf78a6a0d190ad96eefd1f6892",
+  "source_blobs": {
+    "grid_map": "f29e849873213cfab3cc358e3f01fad519faa65a",
+    "recoverability": "a901172202d78175199debc88d6a1120900416bd",
+    "linear": "64dfffed9bcea9e01efc717228290d6e32d21e77",
+    "compact": "b3bf0e4ecb79500f291438f82b100382518d012b"
+  },
+  "verifier_blob": "ede453351725c32af2be6dda9d103e417edfab47",
+  "python": "3.13.5",
+  "method": "All 511 nonempty 3x3 free-cell masks; fixed deterministic safe cell by mask parity; five weight sets; independent flood closure and Fraction weighted reduction; six invalid weight triples per implementation",
+  "baseline": {
+    "exit_code": 1,
+    "each_implementation": {
+      "cell_weight_pass": 9216,
+      "cell_weight_fail": 2304,
+      "invalid_rejected": 2,
+      "invalid_total": 6
+    },
+    "total_cell_weight_pass": 27648,
+    "total_cell_weight_fail": 6912,
+    "invalid_rejected": 6,
+    "invalid_total": 18
+  },
+  "local_candidate": {
+    "exit_code": 0,
+    "each_implementation": {
+      "cell_weight_pass": 11520,
+      "cell_weight_fail": 0,
+      "invalid_rejected": 6,
+      "invalid_total": 6
+    },
+    "total_cell_weight_pass": 34560,
+    "total_cell_weight_fail": 0,
+    "invalid_rejected": 18,
+    "invalid_total": 18,
+    "blobs": {
+      "recoverability": "8349f063475828675e41dc644b00bb59fe7362a8",
+      "linear": "8785b97a0334f00e2501603eb01485effbe18714",
+      "compact": "fb3dabb21a8d5215a14939ba355bd542629d3db1"
+    },
+    "compileall_exit_code": 0
+  },
+  "example": {
+    "mask": 1,
+    "cell": [
+      0,
+      0
+    ],
+    "weights": [
+      1e+308,
+      1e+308,
+      1e+308
+    ],
+    "actual_score": "NaN",
+    "expected_score": 0.6666666666666666
+  },
+  "limitations": [
+    "No full checkout or package integration; reconstructed exact source blobs with empty package initializers.",
+    "No timing benchmark; local patch not pushed to other owners.",
+    "One designated safe cell per map; five fixed weight triples, not an exhaustive proof over all numerical inputs."
+  ]
+}
