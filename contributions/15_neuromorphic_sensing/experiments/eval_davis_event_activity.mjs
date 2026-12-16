@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import {pathToFileURL} from 'node:url';
 const metadata={
   "contribution": "C15",
   "source": "https://raw.githubusercontent.com/tub-rip/events_viz/dfc6fd27688c70f11e98b349111e35a5aad9a718/slider_depth/events_chunk.txt",
@@ -14,10 +15,12 @@ const metadata={
     "JS evaluator executed in tool runtime; standalone CLI and CI pending"
   ]
 };
-function evaluate(raw){
+export function evaluate(raw){
  const rows=raw.trim().split(/\r?\n/).map(s=>s.trim().split(/\s+/).map(Number));
  if(rows.length!==50000||rows.some((r,i)=>r.length!==4||r.some(x=>!Number.isFinite(x))||r[1]<0||r[1]>=240||r[2]<0||r[2]>=180||!Number.isInteger(r[1])||!Number.isInteger(r[2])||![0,1].includes(r[3])||(i&&r[0]<rows[i-1][0])))throw Error("unexpected event stream");
  const start=rows[0][0],duration=rows.at(-1)[0]-start,pol=rows.filter(r=>r[3]===1).length;
+ // Bound allocation and require nonempty train and test for every window.
+ if(!Number.isFinite(duration)||duration<0.020||duration>10)throw Error('event excerpt duration outside supported bounds');
  const out=[];
  for(const ms of [1,2,5,10]){
  const dt=ms/1000,n=Math.floor(duration/dt),w=24,h=18,d=w*h,bins=Array.from({length:n},()=>new Uint32Array(d));
@@ -33,6 +36,8 @@ function evaluate(raw){
  }
  return {events:rows.length,start_seconds:start,end_seconds:rows.at(-1)[0],duration_seconds:duration,positive_events:pol,negative_events:rows.length-pol,active_pixels:new Set(rows.map(r=>r[1]+240*r[2])).size,results:out};
 }
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
 const raw=process.argv[2]?fs.readFileSync(process.argv[2],'utf8'):await (async()=>{const r=await fetch(metadata.source);if(!r.ok)throw Error('download '+r.status);return r.text()})();
 const b=Buffer.from(raw,'utf8');const sha=crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');if(b.length!==metadata.source_bytes||sha!==metadata.source_git_blob)throw Error('source identity mismatch');
 console.log(JSON.stringify({...metadata,results:evaluate(raw)},null,2));
+}
