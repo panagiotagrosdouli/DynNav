@@ -3,6 +3,7 @@ import http.client
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import threading
+import time
 import unittest
 from apps.agent_monitor.server import fetch_snapshot, handler, render
 
@@ -11,7 +12,7 @@ TOKEN='t'*32
 
 
 def fixture():
-    return {'agents':[{'id':f'{i:02}','role':f'role {i}','branch':f'branch-{i}','paused':0} for i in range(1,13)],'tasks':[{'id':'<script>','agent':'05','kind':'manifest_audit','status':'done','attempts':1,'heartbeat':1000,'result':json.dumps({'entries':26,'secret':'do-not-show'})}],'events':[{'seq':1,'ts':1000,'task':'<script>','event':'done'}],'stopped':False,'paid_calls':0,'incremental_api_cost_usd':0}
+    return {'schema_version':'dynnav-monitor-v1','observed_at':time.time(),'quarantines':[],'agents':[{'id':f'{i:02}','role':f'role {i}','branch':f'branch-{i}','paused':0} for i in range(1,13)],'tasks':[{'id':'<script>','agent':'05','kind':'simulation_audit','status':'done','attempts':1,'heartbeat':1000,'reported_mission_passed':False,'result':'do-not-show'}],'events':[{'seq':1,'ts':1000,'task':'<script>','event':'done'}],'stopped':False,'actual_provider_cost_cents':None}
 
 
 class Monitor(unittest.TestCase):
@@ -32,13 +33,25 @@ class Monitor(unittest.TestCase):
 
     def test_render_uses_actual_state_and_escapes(self):
         page=render(fixture()); self.assertIn('branch-5',page); self.assertIn('done',page); self.assertIn('&lt;script&gt;',page)
-        self.assertNotIn('<script>',page); self.assertNotIn('do-not-show',page); self.assertIn('26',page)
+        self.assertNotIn('<script>',page); self.assertNotIn('do-not-show',page); self.assertIn('Archived mission FAIL',page); self.assertIn('API usage/cost not reported',page)
 
     def test_invalid_schema_rejected(self):
         s=fixture(); s['tasks'][0]['status']='invented'
         with self.assertRaises(ValueError): render(s)
         s=fixture(); s['agents'].pop()
         with self.assertRaises(ValueError): render(s)
+
+    def test_version_freshness_blocked_and_quarantine(self):
+        for version in ('legacy', None):
+            s=fixture(); s['schema_version']=version
+            with self.assertRaises(ValueError): render(s)
+        s=fixture(); s['observed_at']-=120
+        with self.assertRaises(ValueError): render(s)
+        s=fixture(); s['tasks'][0].update(status='blocked',reported_mission_passed=None)
+        s['quarantines']=[{'task':'<script>','agent':'05','at':1000}]
+        page=render(s)
+        self.assertIn('blocked',page); self.assertIn('quarantined',page)
+        self.assertNotIn('Archived mission PASS',page)
 
     def test_authenticated_loopback_dashboard(self):
         port=self.start(handler(fixture,PASSWORD)); status,headers,body=self.request(port)
@@ -52,17 +65,18 @@ class Monitor(unittest.TestCase):
         self.assertEqual(status,503); self.assertNotIn('secret',body); self.assertIn('No live state inferred',body)
 
     def test_real_http_upstream_and_no_redirect(self):
+        upstream_snapshot=fixture()
         class Upstream(BaseHTTPRequestHandler):
             def log_message(self,*args): pass
             def do_GET(self):
                 if self.headers.get('Authorization')!='Bearer '+TOKEN: self.send_error(401); return
-                if self.path!='/status': self.send_error(404); return
-                body=json.dumps(fixture()).encode(); self.send_response(200); self.end_headers(); self.wfile.write(body)
-        port=self.start(Upstream); self.assertEqual(fetch_snapshot(port,TOKEN),fixture())
+                if self.path!='/api/monitor-status': self.send_error(404); return
+                body=json.dumps(upstream_snapshot).encode(); self.send_response(200); self.end_headers(); self.wfile.write(body)
+        port=self.start(Upstream); self.assertEqual(fetch_snapshot(port,TOKEN),upstream_snapshot)
         dash=self.start(handler(lambda:fetch_snapshot(port,TOKEN),PASSWORD)); self.assertEqual(self.request(dash)[0],200)
         class Redirect(BaseHTTPRequestHandler):
             def log_message(self,*args): pass
-            def do_GET(self): self.send_response(302); self.send_header('Location',f'http://127.0.0.1:{port}/status'); self.end_headers()
+            def do_GET(self): self.send_response(302); self.send_header('Location',f'http://127.0.0.1:{port}/api/monitor-status'); self.end_headers()
         redirect=self.start(Redirect)
         with self.assertRaises(OSError): fetch_snapshot(redirect,TOKEN)
 
