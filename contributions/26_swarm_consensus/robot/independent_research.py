@@ -51,7 +51,7 @@ def bridge_config():
 def audit(reports):
     if len(reports)!=N or [r["agent"] for r in reports]!=list(range(N)) or any(not r["passed"] for r in reports):
         raise ValueError("missing independent agent reports")
-    if len({r["pid"] for r in reports})!=N:
+    if any(type(r["pid"]) is not int or r["pid"]<=0 for r in reports) or len({r["pid"] for r in reports})!=N:
         raise ValueError("agents must have separate processes")
     starts=np.array([r["initial_pose"]["xy"] for r in reports],float)
     states=np.array([r["states"] for r in reports],float)
@@ -70,7 +70,10 @@ def audit(reports):
         cache={}
         for msg in r["received"]:
             key=(msg["round"],msg["from"])
-            if key in cache or msg["from"] not in neighbors(i) or not 0<=msg["round"]<ROUNDS:
+            estimate=np.asarray(msg["estimate"],dtype=float)
+            if estimate.shape!=(2,) or not np.isfinite(estimate).all():
+                raise ValueError("invalid received estimate")
+            if type(key[0]) is not int or type(key[1]) is not int or key in cache or msg["from"] not in neighbors(i) or not 0<=msg["round"]<ROUNDS:
                 raise ValueError("unexpected neighbor message")
             if not np.allclose(msg["estimate"],states[msg["from"],msg["round"]],atol=1e-12,rtol=0):
                 raise ValueError("sender/receiver state mismatch")
@@ -91,7 +94,7 @@ def audit(reports):
                 nontrivial_initial_error=errors[0]>.25,converged=errors[-1]<TOL,
                 all_neighbor_messages_audited=received==N*ROUNDS*2)
     return dict(passed=bool(all(checks.values())),checks={k:bool(v) for k,v in checks.items()},
-                agents=N,rounds=ROUNDS,topology="fixed bidirectional ring",received_messages_used=received,
+                agents=N,independent_processes=N,rounds=ROUNDS,topology="fixed bidirectional ring",received_messages_used=received,
                 centroid_m=centroid.tolist(),max_centroid_error_m=errors.tolist(),
                 max_mean_drift_m=float(mean_error),initial_pose_skew_ns=max(stamps)-min(stamps),
                 individual_displacement_m=stationary.tolist(),min_initial_separation_m=min_separation,
@@ -231,6 +234,7 @@ def main():
     logs=[]
     result=dict(id="C26",passed=False,actuation_commanded=False,physical_robot_trials=0,
                 ground_truth_used_for_navigation=False,byzantine_tolerance_tested=False,
+                independent_processes_verified=False,
                 scope="Four passive Gazebo models and independent local ROS 2 processes; actual DDS messages for fixed-ring centroid consensus only; a local file completion barrier retains publishers until all agents finish. No coordinated motion, authenticated/lossy transport, physical swarm, or BFT claim.")
     try:
         bridge_log=(a.out/"evaluation_bridge.log").open("w")
@@ -252,6 +256,7 @@ def main():
         if any(row["pid"]!=proc.pid for row,proc in zip(reports,children)):
             raise ValueError("agent report PID differs from launched process")
         result.update(audit(reports))
+        result["independent_processes_verified"]=True
     except (Exception,KeyboardInterrupt) as exc:
         result.update(passed=False,failure=f"{type(exc).__name__}: {exc}")
     finally:
