@@ -861,6 +861,262 @@
       "registry_dimensions_match": true,
       "registry_wheel_radius_matches": true,
       "registry_mass_matches_first_link": true
+    },
+    {
+      "id": "C21",
+      "name": "Pioneer",
+      "mission": "Learn a navigation policy with PPO",
+      "mission_el": "Μαθαίνει πολιτική πλοήγησης με PPO.",
+      "path": "contributions/21_ppo_navigation_agent/robot/model.sdf",
+      "blob_sha": "8f2b3408c733cf89c4a54af039a8a9c18200a232",
+      "namespace": "c21",
+      "chassis_size_m": [
+        0.44,
+        0.32,
+        0.1
+      ],
+      "registry_mass_kg": 4.2,
+      "base_link_mass_kg": 4.2,
+      "sum_explicit_link_masses_kg": 4.76,
+      "wheel_radius_m": 0.095,
+      "sensors": [
+        {
+          "name": "imu",
+          "type": "imu"
+        },
+        {
+          "name": "scan",
+          "type": "gpu_lidar"
+        }
+      ],
+      "topics": [
+        "/model/c21/imu",
+        "/model/c21/scan",
+        "/model/c21/cmd_vel",
+        "/model/c21/odometry",
+        "/model/c21/wheel_tf",
+        "/model/c21/ground_truth",
+        "/model/c21/truth_tf"
+      ],
+      "diff_drive": true,
+      "registry_dimensions_match": true,
+      "registry_wheel_radius_matches": true,
+      "registry_mass_matches_first_link": true
+    },
+    {
+      "id": "C22",
+      "name": "Mentor",
+      "mission": "Learn over progressively harder worlds",
+      "mission_el": "Μαθαίνει σε περιβάλλοντα αυξανόμενης δυσκολίας.",
+      "path": "contributions/22_curriculum_rl/robot/model.sdf",
+      "blob_sha": "611e4c5554a2293d3742399630c413873a194c1a",
+      "namespace": "c22",
+      "chassis_size_m": [
+        0.46,
+        0.32,
+        0.1
+      ],
+      "registry_mass_kg": 3,
+      "base_link_mass_kg": 3,
+      "sum_explicit_link_masses_kg": 3.56,
+      "wheel_radius_m": 0.085,
+      "sensors": [
+        {
+          "name": "imu",
+          "type": "imu"
+        },
+        {
+          "name": "scan",
+          "type": "gpu_lidar"
+        }
+      ],
+      "topics": [
+        "/model/c22/imu",
+        "/model/c22/scan",
+        "/model/c22/cmd_vel",
+        "/model/c22/odometry",
+        "/model/c22/wheel_tf",
+        "/model/c22/ground_truth",
+        "/model/c22/truth_tf"
+      ],
+      "diff_drive": true,
+      "registry_dimensions_match": true,
+      "registry_wheel_radius_matches": true,
+      "registry_mass_matches_first_link": true
+    },
+    {
+      "id": "C23",
+      "name": "Splat",
+      "mission": "Collect calibrated views for 3DGS",
+      "mission_el": "Συλλέγει βαθμονομημένες λήψεις για Gaussian Splatting.",
+      "path": "contributions/23_gaussian_splatting_mapper/robot/model.sdf",
+      "blob_sha": "4c7bab45eef11c5f7894116294e29b1dd0fef1b9",
+      "namespace": "c23",
+      "chassis_size_m": [
+        0.48,
+        0.32,
+        0.1
+      ],
+      "registry_mass_kg": 3.2,
+      "base_link_mass_kg": 3.2,
+      "sum_explicit_link_masses_kg": 3.7600000000000002,
+      "wheel_radius_m": 0.09,
+      "sensors": [
+        {
+          "name": "imu",
+          "type": "imu"
+        },
+        {
+          "name": "rgb",
+          "type": "camera"
+        },
+        {
+          "name": "depth",
+          "type": "depth_camera"
+        }
+      ],
+      "topics": [
+        "/model/c23/imu",
+        "/model/c23/rgb",
+        "/model/c23/depth",
+        "/model/c23/cmd_vel",
+        "/model/c23/odometry",
+        "/model/c23/wheel_tf",
+        "/model/c23/ground_truth",
+        "/model/c23/truth_tf"
+      ],
+      "diff_drive": true,
+      "registry_dimensions_match": true,
+      "registry_wheel_radius_matches": true,
+      "registry_mass_matches_first_link": true
+    },
+    {
+      "id": "C24",
+      "name": "Radiance",
+      "mission": "Estimate neural-map uncertainty",
+      "mission_el": "Εκτιμά αβεβαιότητα νευρωνικού τρισδιάστατου χάρτη.",
+      "path": "contributions/24_nerf_uncertainty/robot/model.sdf",
+      "blob_sha": "96ab64ebc23cee97a1fb7a4ea42377c8603b861a",
+      "namespace": "c24",
+      "chassis_size_m": [
+        0.5,
+        0.32,
+        0.1
+      ],
+      "registry_mass_kg": 3.4,
+      "base_link_mass_kg": 3.4,
+      "sum_explicit_link_masses_kg": 3.96,
+      "wheel_radius_m": 0.095,
+      "sensors": [
+        {
+          "name": "imu",
+          "type": "imu"
+        },
+        {
+          "name": "rgb",
+          "type": "camera"
+        },
+        {
+          "name": "depth",
+          "type": "depth_camera"
+        }
+      ],
+      "topics": [
+        "/model/c24/imu",
+        "/model/c24/rgb",
+        "/model/c24/depth",
+        "/model/c24/cmd_vel",
+        "/model/c24/odometry",
+        "/model/c24/wheel_tf",
+        "/model/c24/ground_truth",
+        "/model/c24/truth_tf"
+      ],
+      "diff_drive": true,
+      "registry_dimensions_match": true,
+      "registry_wheel_radius_matches": true,
+      "registry_mass_matches_first_link": true
+    },
+    {
+      "id": "C25",
+      "name": "Resilient",
+      "mission": "Evaluate defensive fault recovery",
+      "mission_el": "Αξιολογεί αμυντική ανάκαμψη από ελεγχόμενα σφάλματα.",
+      "path": "contributions/25_adversarial_attack_simulator/robot/model.sdf",
+      "blob_sha": "6a6e5a8b18630566d44c1ee6a423cecd9b4b1fd8",
+      "namespace": "c25",
+      "chassis_size_m": [
+        0.52,
+        0.32,
+        0.1
+      ],
+      "registry_mass_kg": 3.6,
+      "base_link_mass_kg": 3.6,
+      "sum_explicit_link_masses_kg": 4.159999999999999,
+      "wheel_radius_m": 0.085,
+      "sensors": [
+        {
+          "name": "imu",
+          "type": "imu"
+        },
+        {
+          "name": "scan",
+          "type": "gpu_lidar"
+        }
+      ],
+      "topics": [
+        "/model/c25/imu",
+        "/model/c25/scan",
+        "/model/c25/cmd_vel",
+        "/model/c25/odometry",
+        "/model/c25/wheel_tf",
+        "/model/c25/ground_truth",
+        "/model/c25/truth_tf"
+      ],
+      "diff_drive": true,
+      "registry_dimensions_match": true,
+      "registry_wheel_radius_matches": true,
+      "registry_mass_matches_first_link": true
+    },
+    {
+      "id": "C26",
+      "name": "Harmonia",
+      "mission": "Estimate shared state by consensus",
+      "mission_el": "Συγκλίνει σε κοινή εκτίμηση κατάστασης με άλλα ρομπότ.",
+      "path": "contributions/26_swarm_consensus/robot/model.sdf",
+      "blob_sha": "9dbac3a7bbead90ff9c0f692f4c8c2248f9e6e6d",
+      "namespace": "c26",
+      "chassis_size_m": [
+        0.44,
+        0.34,
+        0.1
+      ],
+      "registry_mass_kg": 3.8,
+      "base_link_mass_kg": 3.8,
+      "sum_explicit_link_masses_kg": 4.359999999999999,
+      "wheel_radius_m": 0.09,
+      "sensors": [
+        {
+          "name": "imu",
+          "type": "imu"
+        },
+        {
+          "name": "scan",
+          "type": "gpu_lidar"
+        }
+      ],
+      "topics": [
+        "/model/c26/imu",
+        "/model/c26/scan",
+        "/model/c26/cmd_vel",
+        "/model/c26/odometry",
+        "/model/c26/wheel_tf",
+        "/model/c26/ground_truth",
+        "/model/c26/truth_tf"
+      ],
+      "diff_drive": true,
+      "registry_dimensions_match": true,
+      "registry_wheel_radius_matches": true,
+      "registry_mass_matches_first_link": true
     }
   ]
 }
