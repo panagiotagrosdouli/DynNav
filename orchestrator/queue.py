@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS reservations(token TEXT PRIMARY KEY, agent TEXT, at R
 CREATE TABLE IF NOT EXISTS pulls(number INTEGER PRIMARY KEY, observed REAL NOT NULL, body TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS api_usage(at REAL NOT NULL, requests INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS observations(name TEXT PRIMARY KEY, observed REAL NOT NULL, body TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS quarantines(task TEXT PRIMARY KEY REFERENCES tasks(id), agent TEXT NOT NULL, resource TEXT NOT NULL, at REAL NOT NULL, reason TEXT NOT NULL);
 CREATE UNIQUE INDEX IF NOT EXISTS one_agent ON tasks(agent) WHERE state='running';
 CREATE UNIQUE INDEX IF NOT EXISTS one_resource ON tasks(resource) WHERE state='running';
 """
@@ -89,13 +90,18 @@ class Queue:
             self.event(c,id,"submitted")
             return True
 
+    def quarantine(self,c,r,now,reason):
+        c.execute("INSERT OR IGNORE INTO quarantines VALUES(?,?,?,?,?)", (r['id'],r['agent'],r['resource'],now,reason))
+        c.execute("UPDATE agents SET paused=1 WHERE id=?",(r['agent'],))
+        self.event(c,r['id'],"quarantined",reason)
+
     def recover(self,c,now):
         for r in c.execute("SELECT * FROM tasks WHERE state='running' AND lease<=?", (now,)).fetchall():
             # External agent execution is not safely replayable after uncertain exit.
             state = "queued" if r['kind'] != 'codex' and r['attempts'] < r['max_attempts'] else "failed"
             c.execute("UPDATE tasks SET state=?,token=NULL,lease=NULL,ready=?,result=? WHERE id=?", (state,now+min(60,2**r['attempts']),"expired lease",r['id']))
             self.event(c,r['id'],"lease_expired",state)
-            if r['kind']=='codex': c.execute("UPDATE agents SET paused=1 WHERE id=?",(r['agent'],))
+            if r['kind']=='codex': self.quarantine(c,r,now,"expired external lease")
         # Propagate terminal dependency failures, including chains.
         while True:
             blocked=c.execute("SELECT DISTINCT t.id FROM tasks t JOIN deps d ON d.task=t.id JOIN tasks p ON p.id=d.parent WHERE t.state='queued' AND p.state IN ('failed','blocked')").fetchall()
@@ -111,6 +117,7 @@ class Queue:
             if c.execute("SELECT stopped FROM control").fetchone()[0] or c.execute("SELECT count(*) FROM tasks WHERE state='running'").fetchone()[0]>=self.workers: return None
             rows=c.execute("""SELECT t.* FROM tasks t JOIN agents a ON a.id=t.agent WHERE t.state='queued' AND t.ready<=? AND a.paused=0
                 AND NOT EXISTS(SELECT 1 FROM tasks r WHERE r.state='running' AND (r.agent=t.agent OR r.resource=t.resource))
+                AND NOT EXISTS(SELECT 1 FROM quarantines q WHERE q.agent=t.agent OR q.resource=t.resource)
                 AND NOT EXISTS(SELECT 1 FROM deps d JOIN tasks p ON p.id=d.parent WHERE d.task=t.id AND p.state!='done') ORDER BY t.priority DESC,t.created,t.id""", (now,)).fetchall()
             # Rolling windows are deliberately more conservative than calendar-day resets.
             for r in rows:
@@ -143,6 +150,7 @@ class Queue:
             state='done' if ok else ('queued' if retry and r['kind']!='codex' and r['attempts']<r['max_attempts'] else 'failed')
             c.execute("UPDATE tasks SET state=?,result=?,token=NULL,lease=NULL,ready=? WHERE id=?", (state,json.dumps(result,allow_nan=False),now+min(60,2**r['attempts']),id))
             self.event(c,id,state)
+            if not ok and r['kind']=='codex': self.quarantine(c,r,now,"unsuccessful external execution")
             return True
 
     def control(self,action,target=None,value=None):
@@ -182,6 +190,7 @@ class Queue:
             return {"stopped":bool(c.execute("SELECT stopped FROM control").fetchone()[0]),
                     "agents":[dict(r)|{"branch":ROLES[r['id']].branch,"responsibility":ROLES[r['id']].responsibility} for r in c.execute("SELECT * FROM agents ORDER BY id")],
                     "tasks":[dict(r) for r in c.execute("SELECT id,agent,kind,resource,priority,state,attempts,worker,heartbeat,checkpoint,result,created,timeout,cost_cents FROM tasks ORDER BY created,id")],
+                    "quarantines":[dict(r) for r in c.execute("SELECT * FROM quarantines ORDER BY at,task")],
                     "events":[dict(r) for r in c.execute("SELECT * FROM events ORDER BY seq DESC LIMIT 200")],
                     "observations":[dict(r)|{"body":json.loads(r["body"])} for r in c.execute("SELECT * FROM observations ORDER BY name")],
                     "pulls":[dict(r)|{"body":json.loads(r["body"])} for r in c.execute("SELECT * FROM pulls ORDER BY number")],
