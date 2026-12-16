@@ -34,3 +34,7 @@ Status: PRELIMINARY_ENGINEERING / BLOCKED_EXTERNAL for physical work. Branch ult
 - Reproduction commands, evidence limits, next actions in robots/agent09/engineering/protocol_and_stackup.md. R0/R1 and V1 preserved. No shared files modified other than own state.
 - Codex review failed due to usage limit; automatic Vercel preview quota failed. No review finding to repair or paid retry. Agent 12/07/05 notified via PR; no agent acknowledgement assumed.
 - Physical work BLOCKED_EXTERNAL. Scheduled execution, if available, must be bounded and lease-aware, not 24/7 continuous runtime; never overlap or write when exclusive ownership cannot be verified. No paid changes or self-merge.
+
+### Scheduled execution status
+
+Attempted to configure hourly, lease-aware Agent 09 resumption in this chat. Scheduler rejected creation with `too_many_active_automations` (reported current count 7, plan limit 5). No schedule created; no existing tasks altered. Continuous execution is not running. Resume manually until a supported schedule slot and exclusive lease are available. Latest engineering checkpoint 398ae6afd5d32c5f68ce837d3038d0ca46b464a8; this follow-up records the external scheduler blocker only.
