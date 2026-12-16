@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-16",
+  "baseline": "d30311f9627a68a01fcbfdcab26ecbe8fc26f185",
+  "items": [
+    {
+      "task": "Discover source surfaces and hosting metadata",
+      "status": "PARTIAL",
+      "evidence": "Inventory JSON; inaccessible external accounts remain unknown."
+    },
+    {
+      "task": "Responsive simulation, keyboard focus and status announcements",
+      "status": "IMPLEMENTED_UNVERIFIED"
+    },
+    {
+      "task": "Researcher API status and report-export guard",
+      "status": "IMPLEMENTED_UNVERIFIED"
+    },
+    {
+      "task": "Legacy analytics CSV path and statistical interpretation",
+      "status": "IMPLEMENTED_UNVERIFIED"
+    },
+    {
+      "task": "Remove unverified canonical and correct track count",
+      "status": "IMPLEMENTED_UNVERIFIED"
+    },
+    {
+      "task": "Existing synthetic grid planner unit tests",
+      "status": "PASS",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "task": "Real Chromium CI",
+      "status": "CONFIGURED_NOT_VERIFIED"
+    },
+    {
+      "task": "Full builds / live API integration / public site / performance",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "task": "Preview deployment",
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "task": "Robot/AI/dataset explorers, localization and unified navigation",
+      "status": "OPEN"
+    },
+    {
+      "task": "Production deployment",
+      "status": "NOT_ATTEMPTED"
+    }
+  ]
+}
