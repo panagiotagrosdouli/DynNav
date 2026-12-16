@@ -272,6 +272,76 @@
       "missing_relative_targets": [],
       "changed": false,
       "scanned_branch_head": "ef794cd2cc34b8b2a7c32c9524f9dd8850f76968"
+    },
+    {
+      "path": "contributions/23_gaussian_splatting_mapper/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "37662c2f382f6312dffaa8e98cdea61e3177f8e3"
+    },
+    {
+      "path": "contributions/23_gaussian_splatting_mapper/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "37662c2f382f6312dffaa8e98cdea61e3177f8e3"
+    },
+    {
+      "path": "contributions/24_nerf_uncertainty/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "37662c2f382f6312dffaa8e98cdea61e3177f8e3"
+    },
+    {
+      "path": "contributions/24_nerf_uncertainty/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "37662c2f382f6312dffaa8e98cdea61e3177f8e3"
+    },
+    {
+      "path": "contributions/25_adversarial_attack_simulator/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "37662c2f382f6312dffaa8e98cdea61e3177f8e3"
+    },
+    {
+      "path": "contributions/25_adversarial_attack_simulator/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "37662c2f382f6312dffaa8e98cdea61e3177f8e3"
+    },
+    {
+      "path": "contributions/26_swarm_consensus/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "37662c2f382f6312dffaa8e98cdea61e3177f8e3"
+    },
+    {
+      "path": "contributions/26_swarm_consensus/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "37662c2f382f6312dffaa8e98cdea61e3177f8e3"
+    },
+    {
+      "path": "contributions/27_Recoverability_Theory/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "37662c2f382f6312dffaa8e98cdea61e3177f8e3"
+    },
+    {
+      "path": "contributions/27_Recoverability_Theory/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "37662c2f382f6312dffaa8e98cdea61e3177f8e3"
     }
   ]
 }

@@ -21,3 +21,8 @@
 - Agent heads pinned; seven full source/test reads and selected workflow lines, not full branch audits. See [review](../audits/AGENT_04_CROSS_AGENT_REVIEW_2026-12-16.md), A04-004–007.
 - C02 and C04–C07: 10/10 READMEs fetched and scanned; 0 language navigation links added; 0 failed retrievals. See [per-file scan](../audits/AGENT_04_CONTRIBUTION_NAVIGATION.json). This is an automated narrow path check, not full content inspection or translation parity. An attempted all-27 contribution scan hit the connector's per-execution call limit; only the completed smaller batch is recorded.
 - Original inventory remains immutable batch-1 coverage; no code changed or tests executed. Next: C08–C27 in small batches, review actual source and claims individually, regenerate documentation manifests and run checks.
+
+## Batches 3–6 — remaining contribution navigation
+
+- C08–C27: 40/40 canonical bilingual README files fetched and narrow-scanned in four batches. Together with batch 2: 50/50 files scanned, 0 failed retrievals, 0 language-link additions, 0 missing relative targets flagged. C01 and C03 were separately checked and updated in batch 1. Thus canonical C01–C27 EN/GR navigation has been checked at narrow relative-link level; semantic review remains incomplete. See the [scan](../audits/AGENT_04_CONTRIBUTION_NAVIGATION.json).
+- Next: C00 publication and model review; contribution-specific source, datasets, claims, robot models and broader docs; run existing integrity workflow and regenerate manifests.
