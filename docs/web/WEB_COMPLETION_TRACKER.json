@@ -68,6 +68,15 @@
       "status": "BLOCKED_EXTERNAL",
       "evidence": "https://github.com/panagiotagrosdouli/DynNav/pull/518#issuecomment-7764768672",
       "reason": "api-deployments-free-per-day; provider quota, not a build verdict."
+    },
+    {
+      "task": "Historical evidence catalogue search and archive-review filter",
+      "status": "COMPONENT_TEST_PASS_UI_UNVERIFIED",
+      "source_commit": "74605279e751c9f803fae3bf04d9366a998a9ecc",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "Exact helper and test blobs; 28 retained records inspected; browser smoke extended but not executed."
     }
   ]
 }
