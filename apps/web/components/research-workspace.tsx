@@ -37,6 +37,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 
 import { API_URL, apiRequest } from "../lib/api";
+import { createExperimentRequestFence } from "../lib/experiment-request-fence";
 import type {
   ExperimentSpecification,
   ExperimentStatus,
@@ -109,6 +110,22 @@ export function ResearchWorkspace() {
   const [busy, setBusy] = useState<"compile" | "run" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const pollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const fence = useRef(createExperimentRequestFence()).current;
+  const startingRef = useRef(false);
+  const cancellingRef = useRef(false);
+  const [starting, setStarting] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
+
+  function stopMonitoring() {
+    if (pollTimer.current !== null) clearTimeout(pollTimer.current);
+    pollTimer.current = null;
+    fence.invalidate();
+  }
+
+  function beginMonitoring() {
+    stopMonitoring();
+    return fence.begin();
+  }
 
   async function checkSystem() {
     setConnection("checking");
@@ -124,7 +141,7 @@ export function ResearchWorkspace() {
   useEffect(() => {
     void checkSystem();
     return () => {
-      if (pollTimer.current) clearTimeout(pollTimer.current);
+      stopMonitoring();
     };
   }, []);
 
@@ -134,6 +151,7 @@ export function ResearchWorkspace() {
   const latestEvents = status?.events.slice(-5).reverse() ?? [];
 
   function replaceSpecification(next: ExperimentSpecification) {
+    stopMonitoring();
     setSpecification(next);
     setEditorValue(JSON.stringify(next, null, 2));
     setStatus(null);
@@ -176,18 +194,42 @@ export function ResearchWorkspace() {
   }
 
   async function cancelExperiment() {
-    if (!status || !["queued", "running"].includes(status.evidence_status)) return;
+    if (startingRef.current || cancellingRef.current || !status ||
+        !["queued", "running"].includes(status.evidence_status)) return;
+    const experimentId = status.experiment_id;
+    cancellingRef.current = true;
+    setCancelling(true);
+    setBusy("run");
+    setError(null);
+    const controller = beginMonitoring();
     try {
-      const next = await apiRequest<ExperimentStatus>(`/v1/experiments/${status.experiment_id}/cancel`, { method: "POST" });
+      const next = await apiRequest<ExperimentStatus>(`/v1/experiments/${experimentId}/cancel`, {
+        method: "POST", signal: controller.signal,
+      });
+      if (!fence.isCurrent(controller)) return;
       setStatus(next);
+      if (["queued", "running"].includes(next.evidence_status)) {
+        void pollExperiment(experimentId, controller);
+      } else {
+        setBusy(null);
+      }
     } catch (cause) {
+      if (!fence.isCurrent(controller)) return;
       setError(cause instanceof Error ? cause.message : "Cancellation request failed.");
+      // Cancellation may have reached the backend despite a lost response.
+      // Re-read the authoritative state instead of replaying the POST.
+      void pollExperiment(experimentId, controller);
+    } finally {
+      if (fence.isCurrent(controller)) {
+        cancellingRef.current = false;
+        setCancelling(false);
+      }
     }
   }
 
   function newSession() {
-    if (busy) return;
-    if (pollTimer.current) clearTimeout(pollTimer.current);
+    if (busy || startingRef.current || cancellingRef.current) return;
+    stopMonitoring();
     setCompilation(null);
     setSpecification(null);
     setStatus(null);
@@ -197,51 +239,75 @@ export function ResearchWorkspace() {
     setRequest(starterPrompts[0]);
   }
 
-  async function pollExperiment(experimentId: string) {
+  async function pollExperiment(experimentId: string, controller: AbortController) {
+    if (!fence.isCurrent(controller)) return;
     try {
-      const nextStatus = await apiRequest<ExperimentStatus>(`/v1/experiments/${experimentId}`);
+      const nextStatus = await apiRequest<ExperimentStatus>(`/v1/experiments/${experimentId}`, {
+        signal: controller.signal,
+      });
+      if (!fence.isCurrent(controller)) return;
       setStatus(nextStatus);
       if (["queued", "running"].includes(nextStatus.evidence_status)) {
-        pollTimer.current = setTimeout(() => void pollExperiment(experimentId), 650);
+        pollTimer.current = setTimeout(() => {
+          pollTimer.current = null;
+          void pollExperiment(experimentId, controller);
+        }, 650);
       } else {
         setBusy(null);
       }
     } catch (cause) {
+      if (!fence.isCurrent(controller)) return;
       setBusy(null);
       setError(cause instanceof Error ? cause.message : "Could not read experiment status.");
     }
   }
 
   async function resumeMonitoring() {
-    if (busy !== null || !status || !["queued", "running"].includes(status.evidence_status)) return;
-    if (pollTimer.current) clearTimeout(pollTimer.current);
+    if (busy !== null || startingRef.current || cancellingRef.current ||
+        !status || !["queued", "running"].includes(status.evidence_status)) return;
+    const controller = beginMonitoring();
     setBusy("run");
     setError(null);
-    await pollExperiment(status.experiment_id);
+    await pollExperiment(status.experiment_id, controller);
   }
 
   async function runExperiment() {
-    if (!specification) return;
+    if (!specification || startingRef.current || cancellingRef.current || busy !== null ||
+        ["queued", "running"].includes(status?.evidence_status ?? "")) return;
+    startingRef.current = true;
+    setStarting(true);
+    const controller = beginMonitoring();
     setBusy("run");
     setError(null);
     try {
       const created = await apiRequest<ExperimentStatus>("/v1/experiments", {
         method: "POST",
         body: JSON.stringify(specification),
+        signal: controller.signal,
       });
+      if (!fence.isCurrent(controller)) return;
       setStatus(created);
       if (["completed", "partial"].includes(created.evidence_status)) {
         setBusy(null);
         return;
       }
       const queued = await apiRequest<ExperimentStatus>(`/v1/experiments/${created.experiment_id}/run`, {
-        method: "POST",
+        method: "POST", signal: controller.signal,
       });
+      if (!fence.isCurrent(controller)) return;
       setStatus(queued);
-      await pollExperiment(created.experiment_id);
+      startingRef.current = false;
+      setStarting(false);
+      await pollExperiment(created.experiment_id, controller);
     } catch (cause) {
+      if (!fence.isCurrent(controller)) return;
       setBusy(null);
       setError(cause instanceof Error ? cause.message : "Experiment execution failed.");
+    } finally {
+      if (fence.isCurrent(controller)) {
+        startingRef.current = false;
+        setStarting(false);
+      }
     }
   }
 
@@ -450,7 +516,7 @@ export function ResearchWorkspace() {
               {busy === "run" ? <LoaderCircle className="spin" size={15} /> : <Play size={15} />} Run {plannedRuns || ""} planner executions
             </button>
             {status && ["queued", "running"].includes(status.evidence_status) && (
-              <button className="button button-secondary" onClick={() => void cancelExperiment()}>Cancel experiment</button>
+              <button className="button button-secondary" disabled={starting || cancelling} onClick={() => void cancelExperiment()}>{cancelling ? "Cancelling…" : "Cancel experiment"}</button>
             )}
             <p>Execution requires explicit confirmation. Terminal experiments are immutable.</p>
           </div>
