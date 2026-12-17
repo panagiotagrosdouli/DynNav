@@ -43,6 +43,9 @@ jobs:
       LIBGL_ALWAYS_SOFTWARE: "1"
       QT_QPA_PLATFORM: offscreen
       ROS_DOMAIN_ID: "45"
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      ROS_STATIC_PEERS: ""
+      ROS_DISCOVERY_SERVER: ""
     steps:
       - uses: actions/checkout@v4
         with:
@@ -75,7 +78,7 @@ jobs:
           trap 'kill "$campid" "$bagpid" "$bridgepid" "$gzpid" 2>/dev/null || true' EXIT
           sleep 3
           status=0
-          timeout --signal=INT --kill-after=10s 180s python3 scripts/research_fleet/commission.py --ids "${{ matrix.ids }}" --require-render-sensors --out "$out" || status=$?
+          timeout --signal=INT --kill-after=10s 180s python3 scripts/research_fleet/commission.py --simulation-only --ids "${{ matrix.ids }}" --require-render-sensors --out "$out" || status=$?
           touch "$out/commission_finished"
           camstatus=0
           # Bound both shutdown paths. A background shell process may inherit ignored SIGINT.

@@ -37,17 +37,19 @@ Each robot has a distinct SDF, sensor configuration and ROS namespace. The visua
 
 ## Run one or more robots
 
-On Ubuntu 24.04 with ROS 2 Jazzy and Gazebo Harmonic:
+On Ubuntu 24.04 with ROS 2 Jazzy and Gazebo Harmonic, on an isolated simulation host with no physical robot drivers. Set the same ROS discovery environment in **all three terminals**. The commissioning script rejects absent explicit simulation intent, domains other than 43/45, remote ROS discovery and configured static peers/discovery servers. This configuration guard is not a physical safety system.
 
 ```bash
 source /opt/ros/jazzy/setup.bash
+export ROS_DOMAIN_ID=43 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+unset ROS_STATIC_PEERS ROS_DISCOVERY_SERVER
 python3 scripts/research_fleet/build_world.py --ids C01 --out /tmp/c01-fleet
 # Terminal 1, use generated world; remove -s for GUI inspection
 gz sim -r -s /tmp/c01-fleet/world.sdf
 # Terminal 2, same ROS and Gazebo environment
 ros2 run ros_gz_bridge parameter_bridge --ros-args -p config_file:=/tmp/c01-fleet/bridge.yaml
 # Terminal 3
-python3 scripts/research_fleet/commission.py --ids C01 --out /tmp/c01-fleet/results
+python3 scripts/research_fleet/commission.py --simulation-only --ids C01 --out /tmp/c01-fleet/results
 ```
 
 Add `--render-sensors` to world generation and `--headless-rendering` to Gazebo server for optional camera/LiDAR sensor streaming; commissioning requires real world pose, wheel odometry and IMU only. For multiple robots, use comma-separated IDs. The workflow retains raw ROS-observed traces and per-robot SVG trajectory plots, not screenshots. Use simulator ground truth only for evaluation. Never treat simulation as real sensor data from a physical robot.

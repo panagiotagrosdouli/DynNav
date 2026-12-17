@@ -46,6 +46,9 @@ jobs:
       LIBGL_ALWAYS_SOFTWARE: "1"
       QT_QPA_PLATFORM: offscreen
       ROS_DOMAIN_ID: "43"
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      ROS_STATIC_PEERS: ""
+      ROS_DISCOVERY_SERVER: ""
     steps:
       - uses: actions/checkout@v4
         with:
@@ -74,7 +77,7 @@ jobs:
           ros2 run ros_gz_bridge parameter_bridge --ros-args -p config_file:="$out/bridge.yaml" > "$out/bridge.log" 2>&1 &
           bridgepid=$!
           trap 'kill "$bridgepid" "$gzpid" 2>/dev/null || true' EXIT
-          timeout --signal=INT --kill-after=10s 180s python3 scripts/research_fleet/commission.py --ids "${{ matrix.ids }}" --out "$out"
+          timeout --signal=INT --kill-after=10s 180s python3 scripts/research_fleet/commission.py --simulation-only --ids "${{ matrix.ids }}" --out "$out"
       - name: Print simulator diagnostics on failure
         if: failure()
         run: |

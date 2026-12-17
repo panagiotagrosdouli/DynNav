@@ -21,6 +21,7 @@ from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Imu, Image, LaserScan
 
 from fleet_common import ROOT, profile, registry
+from simulation_guard import require_simulation
 
 
 def controller_c05():
@@ -82,10 +83,15 @@ def png_from_rgb(msg, path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--simulation-only", action="store_true", help="explicitly authorize isolated Gazebo simulation only")
     parser.add_argument("--ids", required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--require-render-sensors", action="store_true")
     args = parser.parse_args()
+    try:
+        require_simulation(args.simulation_only, os.environ)
+    except ValueError as exc:
+        parser.error(str(exc))
     robots = registry(args.ids)
     args.out.mkdir(parents=True, exist_ok=True)
     rclpy.init()

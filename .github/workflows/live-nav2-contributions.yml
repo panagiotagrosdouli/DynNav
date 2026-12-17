@@ -4,12 +4,26 @@ on:
     branches: [main]
     paths:
       - 'scripts/live_nav2/**'
-      - 'ros2_ws/src/dynnav_bringup/scripts/**'
+      - 'ros2_ws/src/dynnav_bringup/**'
+      - 'ros2_ws/src/dynnav_nav2_cpp/**'
+      - 'scripts/research_missions/**'
+      - 'contributions/01_learned_astar/code/**'
+      - 'contributions/03_belief_risk_planning/code/**'
+      - 'contributions/04_irreversibility_returnability/code/**'
+      - 'contributions/07_next_best_view/code/**'
+      - 'experiments/recorded_pilots/atlas.json'
       - '.github/workflows/live-nav2-contributions.yml'
   pull_request:
     paths:
       - 'scripts/live_nav2/**'
-      - 'ros2_ws/src/dynnav_bringup/scripts/**'
+      - 'ros2_ws/src/dynnav_bringup/**'
+      - 'ros2_ws/src/dynnav_nav2_cpp/**'
+      - 'scripts/research_missions/**'
+      - 'contributions/01_learned_astar/code/**'
+      - 'contributions/03_belief_risk_planning/code/**'
+      - 'contributions/04_irreversibility_returnability/code/**'
+      - 'contributions/07_next_best_view/code/**'
+      - 'experiments/recorded_pilots/atlas.json'
       - '.github/workflows/live-nav2-contributions.yml'
   workflow_dispatch:
 permissions:
@@ -60,6 +74,11 @@ jobs:
           git rev-parse HEAD > "$out/source_revision.txt"
           gz sim --versions > "$out/gazebo_versions.txt"
           xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX' bash scripts/live_nav2/record.sh "$out" "${{ matrix.id }}"
+      - name: Verify successful mission report and exact checkout identity
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python3 scripts/live_nav2/verify_mission.py --out "results/live_nav2/${{ matrix.id }}" --id "${{ matrix.id }}" --expected-sha "$EXPECTED_SHA"
       - name: Print live Nav2 failure diagnostics
         if: failure()
         run: |
