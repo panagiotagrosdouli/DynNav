@@ -1,0 +1,144 @@
+{
+  "events": [
+    {
+      "at": 1797413794.6841223,
+      "detail": "",
+      "event": "submitted",
+      "seq": 1,
+      "task": "retention-inventory-06"
+    },
+    {
+      "at": 1797413795.5452383,
+      "detail": "",
+      "event": "submitted",
+      "seq": 2,
+      "task": "retention-inventory-08"
+    },
+    {
+      "at": 1797413796.4879315,
+      "detail": "",
+      "event": "submitted",
+      "seq": 3,
+      "task": "retention-inventory-11"
+    },
+    {
+      "at": 1797413797.3996265,
+      "detail": "2356:0",
+      "event": "claimed",
+      "seq": 4,
+      "task": "retention-inventory-06"
+    },
+    {
+      "at": 1797413797.4038029,
+      "detail": "2356:1",
+      "event": "claimed",
+      "seq": 5,
+      "task": "retention-inventory-08"
+    },
+    {
+      "at": 1797413798.3532472,
+      "detail": "",
+      "event": "done",
+      "seq": 6,
+      "task": "retention-inventory-06"
+    },
+    {
+      "at": 1797413798.3583367,
+      "detail": "2356:0",
+      "event": "claimed",
+      "seq": 7,
+      "task": "retention-inventory-11"
+    },
+    {
+      "at": 1797413798.3689015,
+      "detail": "",
+      "event": "done",
+      "seq": 8,
+      "task": "retention-inventory-08"
+    },
+    {
+      "at": 1797413798.9335926,
+      "detail": "",
+      "event": "done",
+      "seq": 9,
+      "task": "retention-inventory-11"
+    }
+  ],
+  "provider_reservations_cents": 0,
+  "restart_snapshot_identical": true,
+  "roles_registered": 12,
+  "scope": "Original retained archive member inventory; local worker execution, not new experiments or AI model calls",
+  "tasks": [
+    {
+      "agent": "06",
+      "attempts": 1,
+      "result": {
+        "members": {
+          "commitment_execution/summary.json": "6c1476b0cb7f3d46844ae0fb1029a06e7eff9097a45ea1e6f04b02347306a47a",
+          "commitment_execution/trials.csv": "f2ee75c31bc85ec5faad5fac6563bda4affbf5635f2bf8517be8a2cdd8d2c96b",
+          "geometric_heldout/summary.json": "ab0de0828d395312cfde7945455e7e72ecb81cfb849a109fb532b4b38957e6c3",
+          "geometric_heldout/trials.csv": "13da85f3bcb9f32b9dc2fe35bafbabdce099bf08c61fa76de83939363d86ad1c",
+          "heldout_history_generalization/summary.json": "092b1161b43c512584e7393ebf3679e207aea7424769f97f0aac6973718036aa",
+          "heldout_history_generalization/trials.csv": "1f75afb0b77d03727dfbb26b8f25a80f95a9d6f6a5fedf351ed72cef438b0af8",
+          "unavoidable_history/protocol.json": "4965e0e92c5bc3da112bac7703525186aa3f93ba0a1624da7a97a36e061b0274",
+          "unavoidable_history/summary.json": "4afe0647e35715944f9de45716c9f77e1e760857cb1cab16de85e3307afac38f",
+          "unavoidable_history/trials.csv": "f636d8a10f0b82ab47ee8a74ee206045623a11ac1c9da7921644424739e4a982"
+        },
+        "sha256": "e065873facb23770ad7f0d667a9b70638fa67f95f2163e5695af741c6d0d7175",
+        "validation": "retained archive integrity; no new experiment",
+        "wall_seconds": 0.949006
+      },
+      "state": "done",
+      "task": "retention-inventory-06",
+      "worker": "2356:0"
+    },
+    {
+      "agent": "08",
+      "attempts": 1,
+      "result": {
+        "members": {
+          "protocol.json": "2877e63ac5c1632b8bcff34dc91e7466ac5e62436ce1093208709644aa37aca0",
+          "repeated_timings/summary.json": "2d46adc3261bccc454db7d6abf2992615907136ab123c8848bd548f71fe7fb17",
+          "repeated_timings/trials.csv": "5b29b31b5df78c38c7bc4580b0695ad9c1c4f9ada2cb15b591372d0143a9ab64",
+          "source_revision.txt": "1fcb0e9a2169d40aed57362776f4c54fa7f8c539cb4bc35ba0bcece1d13715bf",
+          "unavoidable_96/protocol.json": "0b9fbe0205d89a02627e3cf2e223ca7f46ee8797437fbe518b7531c25d7ea869",
+          "unavoidable_96/summary.json": "b6f45ddb6cb54e97a6250d3d82a98c87971c6157a27e3a9964d9f61d9afd5312",
+          "unavoidable_96/trials.csv": "11490ff719c5a9d563a45f47015690b83d5e29d32d63b9c0a3a86811c2ac3031"
+        },
+        "sha256": "0c9c9cf46f4fd81034f6e91381cd298b1ff0071d5658c50cada4a22afc624958",
+        "validation": "retained archive integrity; no new experiment",
+        "wall_seconds": 0.96154
+      },
+      "state": "done",
+      "task": "retention-inventory-08",
+      "worker": "2356:1"
+    },
+    {
+      "agent": "11",
+      "attempts": 1,
+      "result": {
+        "members": {
+          "audit_summary.json": "e19b8770eda25bb85eb820d035ab9c0fd2f765ba0912920111408317ee4294f9",
+          "behavior_trees/navigate_DynNavHistory.xml": "28fa94a49b08550c48cfa933c3b147565948d8e31163327ec97b98c8a731fb31",
+          "behavior_trees/navigate_DynNavShortest.xml": "e22b3692288aad27e055f249ffe45925de9ea82ba906e288bb75608ac9b6ebdf",
+          "behavior_trees/navigate_NavFn.xml": "63251bd4b4c94b70cb1a4f246ff3c2765dc7b8b92f5779e475ab0624d63c9a97",
+          "frozen_scenario.sha256": "fcc394c17355a43c9484dd26186dbb72b6f84e9ce3d1051225e96286688493a6",
+          "frozen_scenario.yaml": "60e43cf2f0015a8f625309be26d440615126bf8f8b88fd597cf45681f5cc1864",
+          "gazebo_versions.txt": "6e9006c0320daca3fd7c6d3b7ea321b1bd09c4f35016de6d1b5a6cf35d0a1ade",
+          "kernel.txt": "386850f372a691192a73f851820abd13d362f60d70fd8460061f737724fc30c4",
+          "results.json": "6669e40f4659834385026e69cf7c1d9f2593b46eccdbd7b1f98ac1bd758a54a5",
+          "ros_launch.log": "80591d0b68c2bd9c1bd81b841b9f9fd69effd25ad61dc71e41d04dd840f39ce5",
+          "ros_packages.tsv": "a90633fa4bf2ac2072ac91ee3964123540ebb17941ea72e496c7b6047ead80de",
+          "source_revision.txt": "fa36925c009ff119a3e616128d42cd557fe3d731a01310f2483e483c490c7975"
+        },
+        "sha256": "e6dcb43fcbd725a3698d89bd5c6418099471c3321552123cfbadef894abef991",
+        "validation": "retained archive integrity; no new experiment",
+        "wall_seconds": 0.572569
+      },
+      "state": "done",
+      "task": "retention-inventory-11",
+      "worker": "2356:0"
+    }
+  ],
+  "workers_observed": 2
+}
