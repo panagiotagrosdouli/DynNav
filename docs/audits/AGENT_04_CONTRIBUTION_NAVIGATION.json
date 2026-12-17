@@ -1,0 +1,347 @@
+{
+  "baseline_commit": "d30311f9627a68a01fcbfdcab26ecbe8fc26f185",
+  "scanned_branch_head": "2948f00c499a605f520f3b413eb2adf7f1c2f6ef",
+  "scope": "Narrow automated relative link and language navigation scan of listed canonical contribution EN/GR READMEs; not semantic review.",
+  "files": [
+    {
+      "path": "contributions/02_uncertainty_calibration/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false
+    },
+    {
+      "path": "contributions/02_uncertainty_calibration/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false
+    },
+    {
+      "path": "contributions/04_irreversibility_returnability/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false
+    },
+    {
+      "path": "contributions/04_irreversibility_returnability/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false
+    },
+    {
+      "path": "contributions/05_safe_mode_navigation/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false
+    },
+    {
+      "path": "contributions/05_safe_mode_navigation/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false
+    },
+    {
+      "path": "contributions/06_energy_connectivity/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false
+    },
+    {
+      "path": "contributions/06_energy_connectivity/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false
+    },
+    {
+      "path": "contributions/07_next_best_view/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false
+    },
+    {
+      "path": "contributions/07_next_best_view/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false
+    },
+    {
+      "path": "contributions/08_security_ids/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "8e67e066e1177317ffdf84c5172ab6c8aefdfab2"
+    },
+    {
+      "path": "contributions/08_security_ids/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "8e67e066e1177317ffdf84c5172ab6c8aefdfab2"
+    },
+    {
+      "path": "contributions/09_multi_robot/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "8e67e066e1177317ffdf84c5172ab6c8aefdfab2"
+    },
+    {
+      "path": "contributions/09_multi_robot/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "8e67e066e1177317ffdf84c5172ab6c8aefdfab2"
+    },
+    {
+      "path": "contributions/10_human_language_ethics/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "8e67e066e1177317ffdf84c5172ab6c8aefdfab2"
+    },
+    {
+      "path": "contributions/10_human_language_ethics/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "8e67e066e1177317ffdf84c5172ab6c8aefdfab2"
+    },
+    {
+      "path": "contributions/11_vlm_navigation_agent/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "8e67e066e1177317ffdf84c5172ab6c8aefdfab2"
+    },
+    {
+      "path": "contributions/11_vlm_navigation_agent/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "8e67e066e1177317ffdf84c5172ab6c8aefdfab2"
+    },
+    {
+      "path": "contributions/12_diffusion_occupancy/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "8e67e066e1177317ffdf84c5172ab6c8aefdfab2"
+    },
+    {
+      "path": "contributions/12_diffusion_occupancy/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "8e67e066e1177317ffdf84c5172ab6c8aefdfab2"
+    },
+    {
+      "path": "contributions/13_latent_world_model/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "d1b789be94ec29fb232de8ee5dc36eb5cdd09512"
+    },
+    {
+      "path": "contributions/13_latent_world_model/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "d1b789be94ec29fb232de8ee5dc36eb5cdd09512"
+    },
+    {
+      "path": "contributions/14_causal_risk_attribution/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "d1b789be94ec29fb232de8ee5dc36eb5cdd09512"
+    },
+    {
+      "path": "contributions/14_causal_risk_attribution/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "d1b789be94ec29fb232de8ee5dc36eb5cdd09512"
+    },
+    {
+      "path": "contributions/15_neuromorphic_sensing/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "d1b789be94ec29fb232de8ee5dc36eb5cdd09512"
+    },
+    {
+      "path": "contributions/15_neuromorphic_sensing/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "d1b789be94ec29fb232de8ee5dc36eb5cdd09512"
+    },
+    {
+      "path": "contributions/16_federated_nav_learning/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "d1b789be94ec29fb232de8ee5dc36eb5cdd09512"
+    },
+    {
+      "path": "contributions/16_federated_nav_learning/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "d1b789be94ec29fb232de8ee5dc36eb5cdd09512"
+    },
+    {
+      "path": "contributions/17_topological_semantic_maps/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "d1b789be94ec29fb232de8ee5dc36eb5cdd09512"
+    },
+    {
+      "path": "contributions/17_topological_semantic_maps/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "d1b789be94ec29fb232de8ee5dc36eb5cdd09512"
+    },
+    {
+      "path": "contributions/18_formal_safety_shields/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "ef794cd2cc34b8b2a7c32c9524f9dd8850f76968"
+    },
+    {
+      "path": "contributions/18_formal_safety_shields/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "ef794cd2cc34b8b2a7c32c9524f9dd8850f76968"
+    },
+    {
+      "path": "contributions/19_llm_mission_planner/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "ef794cd2cc34b8b2a7c32c9524f9dd8850f76968"
+    },
+    {
+      "path": "contributions/19_llm_mission_planner/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "ef794cd2cc34b8b2a7c32c9524f9dd8850f76968"
+    },
+    {
+      "path": "contributions/20_multimodal_failure_explainer/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "ef794cd2cc34b8b2a7c32c9524f9dd8850f76968"
+    },
+    {
+      "path": "contributions/20_multimodal_failure_explainer/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "ef794cd2cc34b8b2a7c32c9524f9dd8850f76968"
+    },
+    {
+      "path": "contributions/21_ppo_navigation_agent/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "ef794cd2cc34b8b2a7c32c9524f9dd8850f76968"
+    },
+    {
+      "path": "contributions/21_ppo_navigation_agent/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "ef794cd2cc34b8b2a7c32c9524f9dd8850f76968"
+    },
+    {
+      "path": "contributions/22_curriculum_rl/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "ef794cd2cc34b8b2a7c32c9524f9dd8850f76968"
+    },
+    {
+      "path": "contributions/22_curriculum_rl/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "ef794cd2cc34b8b2a7c32c9524f9dd8850f76968"
+    },
+    {
+      "path": "contributions/23_gaussian_splatting_mapper/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "37662c2f382f6312dffaa8e98cdea61e3177f8e3"
+    },
+    {
+      "path": "contributions/23_gaussian_splatting_mapper/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "37662c2f382f6312dffaa8e98cdea61e3177f8e3"
+    },
+    {
+      "path": "contributions/24_nerf_uncertainty/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "37662c2f382f6312dffaa8e98cdea61e3177f8e3"
+    },
+    {
+      "path": "contributions/24_nerf_uncertainty/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "37662c2f382f6312dffaa8e98cdea61e3177f8e3"
+    },
+    {
+      "path": "contributions/25_adversarial_attack_simulator/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "37662c2f382f6312dffaa8e98cdea61e3177f8e3"
+    },
+    {
+      "path": "contributions/25_adversarial_attack_simulator/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "37662c2f382f6312dffaa8e98cdea61e3177f8e3"
+    },
+    {
+      "path": "contributions/26_swarm_consensus/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "37662c2f382f6312dffaa8e98cdea61e3177f8e3"
+    },
+    {
+      "path": "contributions/26_swarm_consensus/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "37662c2f382f6312dffaa8e98cdea61e3177f8e3"
+    },
+    {
+      "path": "contributions/27_Recoverability_Theory/README.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "37662c2f382f6312dffaa8e98cdea61e3177f8e3"
+    },
+    {
+      "path": "contributions/27_Recoverability_Theory/README_GR.md",
+      "language_link_present": true,
+      "missing_relative_targets": [],
+      "changed": false,
+      "scanned_branch_head": "37662c2f382f6312dffaa8e98cdea61e3177f8e3"
+    }
+  ]
+}

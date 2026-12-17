@@ -1,5 +1,11 @@
 # DynNav C01 — Learned Heuristics for Optimal A* Search
 
+[Ελληνικά](README_GR.md) · [Project README](../../README.md)
+
+## Evidence update — 2026-12-16
+
+The [C01 controller repeat](../../docs/audits/C01_CONTROLLER_REPEAT_2026-12-16.md) records a failed shared-TurtleBot3 simulation mission (Nav2 status 6, error 105; final position error 0.115835 m; displacement 0.617872 m). Passing the separate 0.15 m position gate did not satisfy the active 0.10 m XY goal tolerance or the action-success gate. The conservative controller-path adaptation in PR #510 preserves the native planner result and is a candidate correction, not an accepted mission outcome. The December 16 C03 repeat passed on a straight route with identical native/controller points (0.550000 m); it does not demonstrate a causal benefit on turning routes or establish C01 success. See the [C03 evidence receipt](../../evidence/c03_verified_live_repeat_2026-12-16.json). No physical trial or general safety guarantee follows. [Evidence audit and scope](../../docs/audits/AGENT_04_INITIAL_AUDIT_2026-12-16.md).
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [LILocBench + IntelX](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/).

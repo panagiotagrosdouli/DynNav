@@ -16,6 +16,8 @@ The repository is organized as research software rather than a single demo. Core
 
 ## Current evidence
 
+The publication-facing C00 mechanism is narrower than this broad research overview: executed transitions can activate stochastic future topology hazards, distinguishing equal geometric endpoints with different activation histories. See [Core Contribution](../CORE_CONTRIBUTION.md) and its evidence boundaries. Historical geometric risk and structural returnability scores are not interchangeable with that model.
+
 Implemented or directly supported by code:
 
 - typed navigation primitives for grid maps, poses, trajectories, and path evaluations;
@@ -28,9 +30,9 @@ Implemented or directly supported by code:
 
 Prototype or scaffolded components:
 
-- ROS2/Nav2 integration, pending workspace-level build and robot logs;
+- ROS 2/Nav2 integration has retained build and Gazebo mechanism-probe evidence; current C01 failure and C03 straight-route success are scoped in the [integration guide](ROS2_NAV2_INTEGRATION.md). These are not physical-robot efficacy results;
 - formal safety constraints, pending proofs and runtime certificates;
-- learning-augmented policies, pending trained models and ablation studies;
+- learning-augmented policies and recorded-data studies vary by contribution; the [C00 recorded-history study](../experiments/c00_recorded_history/README.md) is a same-site observational ablation, not validation of action-triggered closure or physical recovery;
 - website and demo media, generated from deterministic synthetic scenarios.
 
 ## Claim discipline

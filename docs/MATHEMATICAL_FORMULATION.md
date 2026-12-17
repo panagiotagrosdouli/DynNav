@@ -58,13 +58,13 @@ Here `rho` is a decaying proximity kernel. In the current implementation, this i
 
 ## Recoverability
 
-Recoverability estimates whether the robot can return to a safe origin or fallback set:
+The following cost-discounted connectivity score is a historical prototype formulation, not a calibrated probability. It estimates whether the robot can return to a safe origin or fallback set:
 
 ```math
 \Gamma_t(p) = \mathbb{I}[\exists \pi_{p \rightarrow s}: J(\pi) < \infty] \cdot \frac{1}{1 + \kappa J(\pi_{p \rightarrow s})}.
 ```
 
-High recoverability means the robot preserves escape routes. Low recoverability can trigger safe mode or rerouting.
+High values indicate favorable recovery options within this model; low values can trigger safe mode or rerouting. Do not equate this score or the deterministic structural metrics in `dynnav/recoverability.py` with the publication-facing, history-conditioned probability of return-connectivity under a specified stochastic closure model. See [the core contribution](../CORE_CONTRIBUTION.md) for the augmented state `(x, H)` and its assumptions. The latter is also not a guarantee of physical return feasibility.
 
 ## Risk-aware planning objective
 
@@ -92,17 +92,19 @@ when strict safety thresholds are enabled. The default implementation uses soft 
 
 ## Mission-risk summary
 
-For path cell collision probabilities `q_i`, a conservative mission-risk proxy is
+For path cell occupancy/collision scores `q_i`, the independent-event collision proxy used by `dynnav/risk.py` is
 
 ```math
 P_{\mathrm{coll}}(\pi) = 1 - \prod_i (1-q_i),
 ```
 
-combined with a CVaR-style upper-tail summary:
+combined with a CVaR-style upper-tail summary of the cell scores:
 
 ```math
 \mathrm{Risk}(\pi) = \max(P_{\mathrm{coll}}(\pi), \mathrm{CVaR}_\alpha(q_1,\ldots,q_n)).
 ```
+
+This product equals a union probability only under appropriate independence and event semantics. It is not a generally conservative bound under arbitrary dependence: two mutually exclusive events of probability 0.1 each have union probability 0.20, whereas the product proxy gives 0.19. The maximum with the cell-score CVaR (0.10 in this example) does not fix that underestimation. The implementation is a heuristic mission-risk score, not a calibrated probability or formal chance constraint.
 
 ## Dynamic rerouting rule
 
