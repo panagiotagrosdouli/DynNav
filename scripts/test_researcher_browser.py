@@ -1,6 +1,7 @@
 """Real browser to local FastAPI execution and artifact hash smoke test."""
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -31,6 +32,28 @@ def main():
             page.get_by_role("button", name="Apply configuration").click()
             expect(editor).to_have_count(0, timeout=30000)
             expect(page.locator(".error-message[role=alert]")).to_have_count(0)
+            # Fail exactly the first experiment-status GET, never a creation/run POST.
+            status_route = re.compile(r"http://127\.0\.0\.1:8000/v1/experiments/[^/?]+$")
+            failed_status_ids = []
+            create_posts = []
+            run_posts = []
+
+            def record_request(request):
+                if request.method == "POST":
+                    if request.url.endswith("/v1/experiments"):
+                        create_posts.append(request.url)
+                    elif re.search(r"/v1/experiments/[^/?]+/run$", request.url):
+                        run_posts.append(request.url)
+
+            def interrupt_status(route):
+                if route.request.method == "GET" and not failed_status_ids:
+                    failed_status_ids.append(route.request.url.rsplit("/", 1)[-1])
+                    route.abort("failed")
+                else:
+                    route.continue_()
+
+            page.on("request", record_request)
+            page.route(status_route, interrupt_status)
             with page.expect_response(lambda r: r.request.method == "POST"
                                       and r.url.endswith("/v1/experiments")) as created:
                 page.get_by_role("button", name="Run 4 planner executions").click()
@@ -38,6 +61,12 @@ def main():
             assert response.status == 201
             initial = response.json()
             assert initial["summary"] is None
+            resume = page.get_by_role("button", name="Resume experiment monitoring")
+            expect(resume).to_be_visible(timeout=30000)
+            assert failed_status_ids == [initial["experiment_id"]]
+            expect(page.locator(".error-message[role=alert]")).to_be_visible()
+            resume.click()
+            expect(resume).to_have_count(0, timeout=30000)
             expect(page.locator(".results-block")).to_be_visible(timeout=120000)
             expect(page.locator(".results-block .evidence-tag")).to_have_text("Executed evidence")
             expect(page.locator(".results-block tbody tr")).to_have_count(4)
@@ -49,6 +78,9 @@ def main():
             assert report["evidence_status"] == "completed"
             assert report["completed_runs"] == report["total_runs"] == 4
             assert report["failed_runs"] == 0
+            assert len(create_posts) == len(run_posts) == 1, (create_posts, run_posts)
+            assert run_posts[0].endswith("/" + initial["experiment_id"] + "/run")
+            page.unroute(status_route, interrupt_status)
             artifact = next(a for a in report["artifacts"] if a["filename"] == "reproducibility_bundle.zip")
             href = page.get_by_role("link", name="reproducibility_bundle.zip", exact=False)
             expect(href).to_have_attribute("href", base + artifact["download_url"])

@@ -27,7 +27,7 @@ button, textarea, input { color: inherit; font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: .48; }
 
-.app-shell { display: grid; grid-template-rows: 62px 40px minmax(0, 1fr); min-height: 100vh; background: radial-gradient(circle at 53% -20%, rgba(40, 81, 108, .13), transparent 35%), var(--bg); }
+.app-shell { display: grid; grid-template-rows: 62px auto 40px minmax(0, 1fr); min-height: 100vh; background: radial-gradient(circle at 53% -20%, rgba(40, 81, 108, .13), transparent 35%), var(--bg); }
 .product-header { display: grid; grid-template-columns: minmax(270px, 1fr) auto minmax(150px, 1fr); align-items: center; gap: 20px; padding: 0 18px; border-bottom: 1px solid var(--line); background: rgba(10, 14, 20, .96); }
 .brand-lockup { display: flex; align-items: center; gap: 11px; min-width: 0; }
 .brand-mark { display: grid; width: 32px; height: 32px; place-items: center; color: var(--cyan); border: 1px solid rgba(94, 228, 212, .42); border-radius: 7px; background: linear-gradient(145deg, rgba(94, 228, 212, .12), transparent); box-shadow: inset 0 0 16px rgba(94, 228, 212, .06); }
@@ -225,7 +225,7 @@ input[type="number"]:disabled { color: var(--muted-2); background: transparent; 
 
 @media (max-width: 980px) {
   body { overflow: auto; }
-  .app-shell { min-height: 100vh; grid-template-rows: auto auto auto; }
+  .app-shell { min-height: 100vh; grid-template-rows: auto auto auto auto; }
   .product-header { grid-template-columns: 1fr auto; padding: 10px 14px; }
   .system-strip { display: none; }
   .workspace-grid { grid-template-columns: 190px minmax(0, 1fr); min-height: 760px; }
@@ -251,3 +251,11 @@ input[type="number"]:disabled { color: var(--muted-2); background: transparent; 
   .composer-actions { justify-content: flex-end; }
   .inspector { min-height: 560px; }
 }
+
+.api-connection-notice { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: 8px 18px; color: var(--text); background: var(--panel-2); border-bottom: 1px solid var(--line); line-height: 1.5; }
+.api-connection-notice .button { min-height: 28px; padding: 4px 10px; }
+
+/* Local operator entry, not an administrative control. */
+.primary-nav .operator-monitor-link { display:flex; align-items:center; gap:6px; padding:0 12px; color:var(--cyan); text-decoration:none; white-space:nowrap; font-size:11px; }
+.primary-nav .operator-monitor-link:hover { text-decoration:underline; }
+.primary-nav .operator-monitor-link:focus-visible { outline:2px solid var(--cyan); outline-offset:-2px; }

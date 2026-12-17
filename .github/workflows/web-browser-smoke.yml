@@ -1,0 +1,61 @@
+name: Web browser smoke
+on:
+  pull_request:
+    paths:
+      - "vercel_app/**"
+      - "apps/web/lib/api.ts"
+      - "apps/web/tests/api-client.test.mjs"
+      - ".github/workflows/web-browser-smoke.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  api-client:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --experimental-strip-types --test apps/web/tests/api-client.test.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm --prefix vercel_app ci --no-audit --no-fund
+      - run: npm --prefix vercel_app run typecheck
+      - run: npm --prefix vercel_app test
+      - run: npm --prefix vercel_app run build
+      - name: Install isolated browser test dependency
+        run: |
+          npm install --prefix /tmp/dynnav-browser --no-audit --no-fund playwright@1.51.1
+          /tmp/dynnav-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Run browser against built application
+        env:
+          PLAYWRIGHT_MODULE: /tmp/dynnav-browser/node_modules/playwright/index.mjs
+          DYNNAV_SCREENSHOT_DIR: browser-artifacts
+        run: |
+          set -euo pipefail
+          npm --prefix vercel_app run start -- --hostname 127.0.0.1 --port 3100 > browser-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3100/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:3100/ >/dev/null
+          node vercel_app/tests/browser-smoke.mjs | tee browser-test.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-browser-smoke
+          path: |
+            browser-artifacts/
+            browser-server.log
+            browser-test.log
+          if-no-files-found: warn

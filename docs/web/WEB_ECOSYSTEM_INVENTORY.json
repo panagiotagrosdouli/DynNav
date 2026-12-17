@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "verified_date": "2026-12-16",
+  "source_baseline": "d30311f9627a68a01fcbfdcab26ecbe8fc26f185",
+  "scope": "Accessible public repository source and authorized hosting metadata; no claim of exhaustive external ownership.",
+  "applications": [
+    {
+      "repository": "panagiotagrosdouli/DynNav",
+      "production_url": null,
+      "preview_url": null,
+      "deployment_provider": null,
+      "current_http_status": null,
+      "last_verified_deployment": null,
+      "classification": "BLOCKED_EXTERNAL",
+      "functional_status": "Source inspected; full runtime verification not performed.",
+      "environment_variable_names": [
+        "DYNNAV_SITE_BASE_PATH",
+        "DYNNAV_SITE_URL",
+        "NEXT_PUBLIC_DYNNAV_STREAMLIT_URL"
+      ],
+      "backend_dependencies": [],
+      "identified_bugs": [
+        "Hard-coded canonical URL pointed at disabled Pages; removed from default metadata."
+      ],
+      "required_improvements": [
+        "Verify navigation on combined and standalone builds",
+        "Complete localization, evidence-backed content and responsive browser tests"
+      ],
+      "relationship": "Combined portal root; contribution and recorded-evidence catalogue.",
+      "name": "Official research website",
+      "source_directory": "website",
+      "framework": "Next.js static export",
+      "build_command": "npm --prefix website ci && npm --prefix website run build",
+      "runtime_requirements": [
+        "Node 22 (CI)"
+      ]
+    },
+    {
+      "repository": "panagiotagrosdouli/DynNav",
+      "production_url": null,
+      "preview_url": null,
+      "deployment_provider": null,
+      "current_http_status": null,
+      "last_verified_deployment": null,
+      "classification": "PARTIALLY_FUNCTIONAL",
+      "functional_status": "Source-level partial implementation: one active workspace; several navigation/session modules explicitly disabled. No runtime verdict.",
+      "environment_variable_names": [
+        "NEXT_PUBLIC_DYNNAV_API_URL",
+        "DYNNAV_RESEARCHER_BASE_PATH"
+      ],
+      "backend_dependencies": [
+        "apps/api"
+      ],
+      "identified_bugs": [
+        "Unclear initial API status; report button previously enabled for unrelated artifacts. Both addressed in branch."
+      ],
+      "required_improvements": [
+        "Browser test real backend connection, protocol execution, cancellation, exports",
+        "Review authentication and rate limits before public exposure"
+      ],
+      "relationship": "Combined portal /researcher/; depends on Researcher API.",
+      "name": "Researcher workspace",
+      "source_directory": "apps/web",
+      "framework": "Next.js static export",
+      "build_command": "npm --prefix apps/web ci && npm --prefix apps/web run build",
+      "runtime_requirements": [
+        "Node 22 (CI)",
+        "Reachable FastAPI service for experiments"
+      ]
+    },
+    {
+      "repository": "panagiotagrosdouli/DynNav",
+      "production_url": null,
+      "preview_url": null,
+      "deployment_provider": "Vercel configuration exists; provider ownership unverified",
+      "current_http_status": null,
+      "last_verified_deployment": null,
+      "classification": "BLOCKED_EXTERNAL",
+      "functional_status": "Source inspected; full runtime verification not performed.",
+      "environment_variable_names": [],
+      "backend_dependencies": [],
+      "identified_bugs": [
+        "Rigid simulation columns and fixed grid cell sizes; responsive fix committed."
+      ],
+      "required_improvements": [
+        "Run browser CI and evidence-route checks",
+        "Identify actual deployment mapping"
+      ],
+      "relationship": "Separate home, synthetic A* and C00–C27 recorded evidence; overlaps research website evidence.",
+      "name": "Standalone Vercel application",
+      "source_directory": "vercel_app",
+      "framework": "Next.js",
+      "build_command": "npm --prefix vercel_app ci && npm --prefix vercel_app run build",
+      "runtime_requirements": [
+        "Node 22 (CI)"
+      ]
+    },
+    {
+      "repository": "panagiotagrosdouli/DynNav",
+      "production_url": null,
+      "preview_url": null,
+      "deployment_provider": null,
+      "current_http_status": null,
+      "last_verified_deployment": null,
+      "classification": "BLOCKED_EXTERNAL",
+      "functional_status": "Source inspected; full runtime verification not performed.",
+      "environment_variable_names": [],
+      "backend_dependencies": [],
+      "identified_bugs": [],
+      "required_improvements": [
+        "Execute page and browser tests",
+        "Verify hosted URL if configured"
+      ],
+      "relationship": "18 page files; synthetic laboratory and retained recorded evidence; local command streamlit run app/dashboard.py.",
+      "name": "Interactive Robotics Lab",
+      "source_directory": "app",
+      "framework": "Streamlit",
+      "build_command": "python -m pip install -e '.[dashboard,dev]'",
+      "runtime_requirements": [
+        "Python 3.10+",
+        "dashboard dependencies"
+      ]
+    },
+    {
+      "repository": "panagiotagrosdouli/DynNav",
+      "production_url": null,
+      "preview_url": null,
+      "deployment_provider": null,
+      "current_http_status": null,
+      "last_verified_deployment": null,
+      "classification": "BLOCKED_EXTERNAL",
+      "functional_status": "Source inspected; full runtime verification not performed.",
+      "environment_variable_names": [],
+      "backend_dependencies": [],
+      "identified_bugs": [
+        "Relative CSV paths fail from repository root; nominal p-value mislabeled as improvement. Fixed in branch."
+      ],
+      "required_improvements": [
+        "Runtime test and provenance review of retained legacy CSVs"
+      ],
+      "relationship": "Read-only analytics for contributions/_unsorted/results; distinct from main Streamlit Lab.",
+      "name": "Research Analytics Dashboard",
+      "source_directory": "analysis/dashboard.py",
+      "framework": "Streamlit / pandas / Plotly",
+      "build_command": "python -m pip install -e '.[dashboard]'",
+      "runtime_requirements": [
+        "Python",
+        "Streamlit",
+        "pandas",
+        "Plotly",
+        "retained CSVs"
+      ]
+    },
+    {
+      "repository": "panagiotagrosdouli/DynNav",
+      "production_url": null,
+      "preview_url": null,
+      "deployment_provider": null,
+      "current_http_status": null,
+      "last_verified_deployment": null,
+      "classification": "BLOCKED_EXTERNAL",
+      "functional_status": "Source inspected; full runtime verification not performed.",
+      "environment_variable_names": [
+        "DYNNAV_CORS_ORIGINS"
+      ],
+      "backend_dependencies": [
+        "dynnav/researcher/api.py"
+      ],
+      "identified_bugs": [
+        "No authentication or rate limiting visible in inspected API entrypoint; public deployment not approved."
+      ],
+      "required_improvements": [
+        "Validate actual API contracts, auth, quotas, artifact isolation, CORS and deployment runtime"
+      ],
+      "relationship": "Backend for Researcher; /health and /v1 endpoints; do not expose public execution before review.",
+      "name": "Researcher API",
+      "source_directory": "apps/api/main.py",
+      "framework": "FastAPI",
+      "build_command": "python -m pip install -e '.[researcher]'",
+      "runtime_requirements": [
+        "Python",
+        "ASGI runtime",
+        "ExperimentService"
+      ]
+    },
+    {
+      "repository": "panagiotagrosdouli/DynNav",
+      "production_url": null,
+      "preview_url": null,
+      "deployment_provider": "GitHub Pages workflow; repository has_pages=false",
+      "current_http_status": null,
+      "last_verified_deployment": null,
+      "classification": "BLOCKED_EXTERNAL",
+      "functional_status": "Source inspected; full runtime verification not performed.",
+      "environment_variable_names": [
+        "DYNNAV_SITE_BASE_PATH",
+        "DYNNAV_RESEARCHER_BASE_PATH",
+        "DYNNAV_SITE_URL",
+        "NEXT_PUBLIC_DYNNAV_API_URL",
+        "NEXT_PUBLIC_DYNNAV_STREAMLIT_URL"
+      ],
+      "backend_dependencies": [
+        "apps/api for Researcher experiments"
+      ],
+      "identified_bugs": [],
+      "required_improvements": [
+        "Validate /DynNav base path; Pages disabled, do not enable without authorization"
+      ],
+      "relationship": "website root + Researcher subpath; does not embed FastAPI.",
+      "name": "Combined static portal",
+      "source_directory": "scripts/build_web_portal.sh",
+      "framework": "Combined Next.js static exports",
+      "build_command": "bash scripts/build_web_portal.sh",
+      "runtime_requirements": [
+        "Node 22 (CI)",
+        "Both Next.js dependency trees"
+      ]
+    }
+  ],
+  "known_endpoints": [
+    {
+      "url": "https://dyn-nav.vercel.app",
+      "source": "GitHub repository homepage",
+      "mapping": null,
+      "http_status": null,
+      "classification": "BLOCKED_EXTERNAL",
+      "verification": "Public web retrieval inaccessible; Vercel deployment lookup in authorized team returned API 404, not a website HTTP measurement."
+    },
+    {
+      "url": "https://panagiotagrosdouli.github.io/DynNav/",
+      "source": "Original website metadata",
+      "mapping": "Candidate Pages URL only",
+      "http_status": null,
+      "classification": "BLOCKED_EXTERNAL",
+      "verification": "GitHub repository metadata has_pages=false."
+    }
+  ],
+  "notes": [
+    "No DynNav project returned in authorized Vercel team project listing. No production or preview change performed.",
+    "No raw credentials or unrelated private repository names retained in public inventory.",
+    "Source-level classifications do not imply browser or deployment validation.",
+    "New PR #518 provider comment identifies project dyn-nav and deployment attempt blocked by api-deployments-free-per-day: https://github.com/panagiotagrosdouli/DynNav/pull/518#issuecomment-7764768672. Project source mapping and public HTTP status remain unverified. No manual redeploy or paid upgrade."
+  ]
+}

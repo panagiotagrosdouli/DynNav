@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import {
   Activity,
   Archive,
@@ -103,19 +105,30 @@ export function ResearchWorkspace() {
   const [showJson, setShowJson] = useState(false);
   const [status, setStatus] = useState<ExperimentStatus | null>(null);
   const [system, setSystem] = useState<SystemContext | null>(null);
+  const [connection, setConnection] = useState<"checking" | "available" | "unavailable">("checking");
   const [busy, setBusy] = useState<"compile" | "run" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const pollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  async function checkSystem() {
+    setConnection("checking");
+    try {
+      setSystem(await apiRequest<SystemContext>("/v1/system"));
+      setConnection("available");
+    } catch {
+      setSystem(null);
+      setConnection("unavailable");
+    }
+  }
+
   useEffect(() => {
-    apiRequest<SystemContext>("/v1/system")
-      .then(setSystem)
-      .catch(() => setSystem(null));
+    void checkSystem();
     return () => {
       if (pollTimer.current) clearTimeout(pollTimer.current);
     };
   }, []);
 
+  const reportArtifact = status?.artifacts.find((item) => item.filename === "report.md");
   const plannedRuns = specification ? specification.seeds.length * specification.planners.length : 0;
   const progress = status ? ((status.completed_runs + status.failed_runs) / Math.max(status.total_runs, 1)) * 100 : 0;
   const latestEvents = status?.events.slice(-5).reverse() ?? [];
@@ -199,6 +212,14 @@ export function ResearchWorkspace() {
     }
   }
 
+  async function resumeMonitoring() {
+    if (busy !== null || !status || !["queued", "running"].includes(status.evidence_status)) return;
+    if (pollTimer.current) clearTimeout(pollTimer.current);
+    setBusy("run");
+    setError(null);
+    await pollExperiment(status.experiment_id);
+  }
+
   async function runExperiment() {
     if (!specification) return;
     setBusy("run");
@@ -251,13 +272,17 @@ export function ResearchWorkspace() {
           <span><TerminalSquare size={14} /> Python {system?.python_version ?? "—"}</span>
           <span className={`status-dot status-${status?.evidence_status ?? "configured"}`}><Activity size={14} /> {status?.evidence_status ?? "idle"}</span>
         </div>
-        <button className="button button-secondary" disabled={!status?.artifacts.length} onClick={() => {
-          const report = status?.artifacts.find((item) => item.filename === "report.md");
-          if (report) window.open(`${API_URL}${report.download_url}`, "_blank", "noopener,noreferrer");
+        <button className="button button-secondary" disabled={!reportArtifact} onClick={() => {
+          if (reportArtifact) window.open(`${API_URL}${reportArtifact.download_url}`, "_blank", "noopener,noreferrer");
         }}>
           <Download size={15} /> Export report
         </button>
       </header>
+
+      <div className="api-connection-notice" role="status">
+        {connection === "checking" ? "Checking the research API…" : connection === "available" ? "Research API reachable." : "Research API unavailable. The static interface cannot execute experiments without a running backend."}
+        {connection === "unavailable" && <button className="button button-secondary" onClick={() => void checkSystem()}>Retry connection</button>}
+      </div>
 
       <nav className="primary-nav" aria-label="Primary navigation">
         {navigation.map(([label, Icon], index) => (
@@ -265,6 +290,7 @@ export function ResearchWorkspace() {
             <Icon size={15} /> {label}
           </button>
         ))}
+        <Link href="/agents" className="operator-monitor-link"><Activity size={15} aria-hidden="true" /> Agent operations</Link>
       </nav>
 
       <div className="workspace-grid">
@@ -381,6 +407,9 @@ export function ResearchWorkspace() {
               </button>
             </div>
             {error && <div className="error-message" role="alert"><TriangleAlert size={14} /> {error}</div>}
+            {busy === null && status && ["queued", "running"].includes(status.evidence_status) && (
+              <button type="button" className="button button-secondary" onClick={() => void resumeMonitoring()}>Resume experiment monitoring</button>
+            )}
           </div>
         </section>
 
