@@ -380,4 +380,27 @@ TEST(HistoryGridSearch, JointLawWithAmbiguityOrMultiCellFootprintIsRejected)
     std::invalid_argument);
 }
 
+TEST(HistoryGridSearch, CachedOracleMatchesPublicProbabilityBounds)
+{
+  const std::vector<std::uint8_t> costs(8U, 0U);
+  const std::vector<std::size_t> safe{0U};
+  const std::vector<HistoryHazard> hazards{
+    {0U, 1U, 4U, 0.1},
+    {1U, 2U, 5U, 0.2},
+    {2U, 3U, 6U, 0.3},
+  };
+  const HistorySearchConfig config{};
+  for (std::uint64_t mask = 0U; mask < 8U; ++mask) {
+    for (std::size_t cell = 0U; cell < costs.size(); ++cell) {
+      const auto result = planHistoryGridPath(8U, 1U, costs, cell, cell, safe, hazards, mask, config);
+      ASSERT_TRUE(result.success);
+      EXPECT_GE(result.final_return_probability, 0.0);
+      EXPECT_LE(result.final_return_probability, 1.0);
+      EXPECT_NEAR(result.final_return_probability,
+        exactHistoryReturnProbability(8U, 1U, costs, cell, safe, hazards, mask, config),
+        1.0e-12);
+    }
+  }
+}
+
 }  // namespace
