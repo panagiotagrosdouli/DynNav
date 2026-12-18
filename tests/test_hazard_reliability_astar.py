@@ -113,3 +113,16 @@ def test_exact_return_mode_uses_connectivity_not_single_best_path() -> None:
 def test_negative_max_hazard_cells_is_rejected() -> None:
     with pytest.raises(ValueError, match="max_hazard_cells"):
         HazardReliabilityAStarConfig(max_hazard_cells=-1).validate()
+
+
+@pytest.mark.parametrize('field', ['step_cost', 'reliability_weight', 'heuristic_weight'])
+@pytest.mark.parametrize('value', [float('nan'), float('inf'), -float('inf')])
+def test_nonfinite_config_rejected(field, value):
+    with pytest.raises(ValueError, match=field):
+        HazardReliabilityAStarConfig(**{field: value}).validate()
+
+
+@pytest.mark.parametrize('value', [True, 1.5, float('nan'), float('inf')])
+def test_noninteger_hazard_limit_rejected(value):
+    with pytest.raises(ValueError, match='max_hazard_cells'):
+        HazardReliabilityAStarConfig(max_hazard_cells=value).validate()
