@@ -189,3 +189,16 @@ def test_history_planner_uses_correlated_joint_oracle() -> None:
 
     assert result.success
     assert result.final_return_probability == pytest.approx(0.5)
+
+
+@pytest.mark.parametrize('field', ['step_cost', 'recoverability_weight', 'heuristic_weight'])
+@pytest.mark.parametrize('value', [float('nan'), float('inf'), -float('inf')])
+def test_nonfinite_config_rejected(field, value):
+    with pytest.raises(ValueError, match=field):
+        CommitmentAwareAStarConfig(**{field: value}).validate()
+
+
+@pytest.mark.parametrize('value', [True, 1.5, float('nan'), float('inf')])
+def test_noninteger_hazard_limit_rejected(value):
+    with pytest.raises(ValueError, match='max_hazard_cells'):
+        CommitmentAwareAStarConfig(max_hazard_cells=value).validate()
