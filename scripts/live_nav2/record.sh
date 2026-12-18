@@ -31,6 +31,13 @@ g['yaw_goal_tolerance']=.25
 # These observed-free paths are only 0.42–0.85 m long. Use a
 # short-path progress checker; retain the strict action/pose/odometry gates.
 controller=v['controller_server']['ros__parameters']
+# Experimental short-path commissioning: retain path alignment closer to
+# the goal instead of disabling it for almost the entire sub-metre path.
+# Keep the original goal checker, collision critics and progress gate.
+tracking=controller['FollowPath']
+if tracking.get('plugin','').endswith('MPPIController'):
+    tracking['PathAlignCritic']['threshold_to_consider']=.15
+    tracking['PathAngleCritic']['threshold_to_consider']=.15
 for name in controller.get('progress_checker_plugins', ['progress_checker']):
     cfg=controller[name]
     if cfg.get('plugin','').endswith('SimpleProgressChecker'):
