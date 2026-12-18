@@ -355,7 +355,24 @@ def main():
             if handle is None or not handle.accepted:
                 raise RuntimeError('FollowPath rejected native path')
             result=handle.get_result_async()
-            if not wait(result.done,120):
+            # Record passive, bounded pose evidence while the controller runs.
+            # Do not change goal tolerances, progress thresholds or commands.
+            trace = []
+            row['controller_pose_trace'] = trace
+            next_sample = 0.0
+            def observe_result():
+                nonlocal next_sample
+                now = time.monotonic()
+                if now >= next_sample and len(trace) < 650:
+                    next_sample = now + .2
+                    xy = node.xy()
+                    if xy is not None:
+                        trace.append(dict(wall_elapsed_s=now-trace_start,
+                                          map_xy=xy, odom_xy=node.odom_xy,
+                                          goal_error_m=math.dist(xy,points[-1])))
+                return result.done()
+            trace_start = time.monotonic()
+            if not wait(observe_result,120):
                 raise RuntimeError('FollowPath timeout')
             answer=result.result()
             if not wait(lambda: node.xy() is not None and node.odom_xy is not None and node.odom_time is not None and time.monotonic()-node.odom_time<2,5):
