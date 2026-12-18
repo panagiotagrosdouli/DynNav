@@ -8,11 +8,21 @@ SHA = "a" * 40
 def fixture(rid="C04"):
     hashes = {"map_sha256": "b" * 64, "map_geometry_sha256": "c" * 64}
     count = 2 if rid == "C04" else 1
+    home = [0., 0.]
+    starts = [home, [.6, .15]]
+    goals = [[.6, 0.], home]
+    finals = [[.6, .15], [.15, 0.]]
     return {"id": rid, "passed": True, "physical_robot_trials": 0,
             "legs": [dict(hashes, leg=i, passed=True, status=4, error_code=0,
-                          goal_map_xy=[0., 0.], final_map_xy=[.15, 0.],
-                          final_error_m=.15, odom_displacement_m=.30) for i in range(count)],
-            "planning_attempts": [dict(hashes, leg=i, native_path_validated=True) for i in range(count)]}
+                          start_map_xy=starts[i][:], goal_map_xy=goals[i][:],
+                          points=[starts[i][:], goals[i][:]], final_map_xy=finals[i][:],
+                          map_resolution_m=.05, final_error_m=.15,
+                          odom_displacement_m=.30) for i in range(count)],
+            "planning_attempts": [dict(hashes, leg=i, native_path_validated=True,
+                                       geometry={"resolution_m": .05},
+                                       start={"map_xy": starts[i][:]}, home={"map_xy": home[:]},
+                                       target={"map_xy": home[:]} if i else None)
+                                  for i in range(count)]}
 
 
 class VerifyMissionTest(unittest.TestCase):
@@ -73,9 +83,10 @@ class VerifyMissionTest(unittest.TestCase):
                 report["legs"][1].update(final_map_xy=final, final_error_m=error)
                 with self.assertRaises(ValueError):
                     verify(report, "C04", SHA, SHA)
-        report = fixture()
-        report["legs"][1].update(goal_map_xy=[1., 2.], final_map_xy=[1.03, 2.04], final_error_m=.05)
-        verify(report, "C04", SHA, SHA)
+        report = fixture("C01")
+        report["legs"][0].update(goal_map_xy=[1., 2.], final_map_xy=[1.03, 2.04],
+                                 points=[[0., 0.], [1., 2.]], final_error_m=.05)
+        verify(report, "C01", SHA, SHA)
 
     def test_invalid_planar_coordinates(self):
         for key in ("goal_map_xy", "final_map_xy"):
@@ -105,3 +116,62 @@ class VerifyMissionTest(unittest.TestCase):
             report[container][0] = None
             with self.assertRaises(ValueError):
                 verify(report, "C04", SHA, SHA)
+
+    def test_missing_empty_or_malformed_controller_path(self):
+        for malformed in (None, [], [[0., 0.]], [[0., 0.], [.6, float("nan")]],
+                          [[0., 0.], [False, 0.]], [[0., 0.], [0., 0.]],
+                          [[0., 0.], [10**400, 0.]], [[0., 0.], [.6, 0.], [.6, 0.]]):
+            with self.subTest(malformed=malformed):
+                report = fixture("C01")
+                report["legs"][0]["points"] = malformed
+                with self.assertRaises(ValueError):
+                    verify(report, "C01", SHA, SHA)
+        report = fixture("C01")
+        del report["legs"][0]["points"]
+        with self.assertRaises(ValueError):
+            verify(report, "C01", SHA, SHA)
+
+    def test_conflicting_path_endpoint_or_start(self):
+        for points in ([[0., 0.], [3., 1.]], [[3., 1.], [.6, 0.]]):
+            with self.subTest(points=points):
+                report = fixture("C01")
+                report["legs"][0]["points"] = points
+                with self.assertRaises(ValueError):
+                    verify(report, "C01", SHA, SHA)
+        report = fixture("C01")
+        report["planning_attempts"][0]["start"] = {"map_xy": [9., 9.]}
+        with self.assertRaises(ValueError):
+            verify(report, "C01", SHA, SHA)
+
+    def test_resolution_contract(self):
+        for bad in (None, 0., -1., False, float("inf"), .1):
+            with self.subTest(resolution=bad):
+                report = fixture("C01")
+                report["legs"][0]["map_resolution_m"] = bad
+                with self.assertRaises(ValueError):
+                    verify(report, "C01", SHA, SHA)
+
+    def test_start_may_lie_at_grid_cell_corner(self):
+        report = fixture("C01")
+        report["legs"][0]["points"][0] = [.025, -.025]
+        verify(report, "C01", SHA, SHA)
+
+    def test_c04_return_home_binding(self):
+        # A formally 'successful' action unrelated to the outbound home
+        # does not demonstrate a return leg.
+        report = fixture()
+        report["legs"][1].update(goal_map_xy=[3., 3.], final_map_xy=[3., 3.],
+                                 final_error_m=0., points=[[.6, .15], [3., 3.]])
+        with self.assertRaises(ValueError):
+            verify(report, "C04", SHA, SHA)
+        for key, value in (("target", None), ("target", {"map_xy": [3., 3.]}),
+                           ("home", {"map_xy": [3., 3.]})):
+            with self.subTest(key=key, value=value):
+                report = fixture()
+                report["planning_attempts"][1][key] = value
+                with self.assertRaises(ValueError):
+                    verify(report, "C04", SHA, SHA)
+        report = fixture()
+        report["legs"][1].update(goal_map_xy=[.025, -.025], final_map_xy=[.025, -.025],
+                                 final_error_m=0., points=[[.6, .15], [.025, -.025]])
+        verify(report, "C04", SHA, SHA)

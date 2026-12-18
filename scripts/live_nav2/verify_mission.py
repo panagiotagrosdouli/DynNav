@@ -24,6 +24,43 @@ def planar_xy(value):
             and all(finite_number(v) for v in value))
 
 
+def described_xy(value):
+    """Return the finite map coordinate in a planning-attempt descriptor."""
+    if not isinstance(value, dict) or not planar_xy(value.get("map_xy")):
+        raise ValueError("invalid planning coordinate descriptor")
+    return tuple(value["map_xy"])
+
+
+def check_path(leg, attempt, i):
+    points = leg.get("points")
+    if (not isinstance(points, list) or len(points) < 2
+            or not all(planar_xy(point) for point in points)):
+        raise ValueError(f"leg {i}: invalid controller path evidence")
+    if any(not 0. < math.dist(a, b) < math.inf for a, b in zip(points, points[1:])):
+        raise ValueError(f"leg {i}: invalid controller path segment")
+
+    geometry = attempt.get("geometry")
+    resolution = leg.get("map_resolution_m")
+    if (not finite_number(resolution) or resolution <= 0
+            or not isinstance(geometry, dict)
+            or not finite_number(geometry.get("resolution_m"))
+            or geometry["resolution_m"] != resolution):
+        raise ValueError(f"leg {i}: inconsistent map resolution")
+
+    start = leg.get("start_map_xy")
+    if not planar_xy(start) or tuple(start) != described_xy(attempt.get("start")):
+        raise ValueError(f"leg {i}: inconsistent planning start")
+    # Native paths begin at the center of the grid cell containing the map
+    # pose. A pose at a cell corner is half a cell diagonal from the center.
+    # This numerical consistency bound is not a collision/clearance check.
+    center_bound = resolution / math.sqrt(2.) + 1e-9
+    if math.dist(start, points[0]) > center_bound:
+        raise ValueError(f"leg {i}: controller path disconnected from start")
+    if not planar_xy(leg.get("goal_map_xy")) or tuple(points[-1]) != tuple(leg["goal_map_xy"]):
+        raise ValueError(f"leg {i}: controller path endpoint differs from action goal")
+    return center_bound
+
+
 def verify(report, mission_id, recorded_sha, expected_sha):
     if not re.fullmatch(r"[0-9a-f]{40}", expected_sha) or recorded_sha.strip() != expected_sha:
         raise ValueError("source revision mismatch")
@@ -38,6 +75,7 @@ def verify(report, mission_id, recorded_sha, expected_sha):
     count = 2 if mission_id == "C04" else 1
     if not isinstance(legs, list) or not isinstance(attempts, list) or len(legs) != count or len(attempts) != count:
         raise ValueError("incorrect mission leg count")
+    home = None
     for i, (leg, attempt) in enumerate(zip(legs, attempts)):
         if not isinstance(leg, dict) or not isinstance(attempt, dict):
             raise ValueError(f"leg {i}: invalid report record")
@@ -65,6 +103,16 @@ def verify(report, mission_id, recorded_sha, expected_sha):
         if (not math.isfinite(measured_error) or measured_error > .15
                 or not math.isclose(measured_error, leg["final_error_m"], rel_tol=0., abs_tol=1e-9)):
             raise ValueError(f"leg {i}: inconsistent coordinate-derived final error")
+        center_bound = check_path(leg, attempt, i)
+        if mission_id == "C04":
+            reported_home = described_xy(attempt.get("home"))
+            if i == 0:
+                home = reported_home
+                if attempt.get("target") is not None:
+                    raise ValueError("outbound leg has an unexpected return target")
+            elif (reported_home != home or described_xy(attempt.get("target")) != home
+                  or math.dist(goal, home) > center_bound):
+                raise ValueError("return leg does not target the original home cell")
 
 
 def main():

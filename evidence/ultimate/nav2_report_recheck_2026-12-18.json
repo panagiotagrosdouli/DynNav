@@ -1,0 +1,588 @@
+{
+  "C01": {
+    "conclusion": "cancelled",
+    "job_id": 154098585152,
+    "report": null
+  },
+  "local_verification_base": "6186702dda9c180e1a55d8ea1dc240c1945b0ceb",
+  "reports": {
+    "C03": {
+      "job_id": 154098585565,
+      "report": {
+        "base_frame": "base_link",
+        "clearance_m": 0.25,
+        "failure": "live map, TF or Nav2 lifecycle/action not ready",
+        "id": "C03",
+        "legs": [],
+        "passed": false,
+        "physical_robot_trials": 0,
+        "planning_attempts": [],
+        "platform": "shared TurtleBot3 simulation / ROS 2 Jazzy / Gazebo Harmonic / live SLAM Toolbox / Nav2 FollowPath",
+        "readiness": {
+          "checks": {
+            "clock_advanced": false,
+            "fresh_valid_odom": false,
+            "fresh_valid_scan": false,
+            "nav2_lifecycle_active": false,
+            "navigate_action_available": true,
+            "tf_map_odom": 0,
+            "tf_odom_base": 0,
+            "valid_live_map": false
+          },
+          "lifecycle": {
+            "bt_navigator": "inactive",
+            "planner_server": "inactive"
+          },
+          "map": null
+        }
+      },
+      "verifier_result": "rejected: mission did not report success"
+    },
+    "C04": {
+      "job_id": 154098585498,
+      "report": {
+        "base_frame": "base_link",
+        "clearance_m": 0.25,
+        "controller_parameter_readback": {
+          "general_goal_checker.xy_goal_tolerance": 0.1,
+          "general_goal_checker.yaw_goal_tolerance": 0.25,
+          "progress_checker.movement_time_allowance": 20,
+          "progress_checker.required_movement_radius": 0.1
+        },
+        "expected_controller_parameters": {
+          "general_goal_checker.xy_goal_tolerance": 0.1,
+          "general_goal_checker.yaw_goal_tolerance": 0.25,
+          "progress_checker.movement_time_allowance": 20,
+          "progress_checker.required_movement_radius": 0.1
+        },
+        "failure": "strict independent localization/odometry gate failed: status=6, code=105, message=",
+        "id": "C04",
+        "legs": [
+          {
+            "details": {
+              "cost": 14.999999999545455,
+              "expansions": 35,
+              "return_cost": 10,
+              "risk_scope": "zero declared additional irreversibility risk; static observed map"
+            },
+            "error_code": 105,
+            "error_msg": "",
+            "final_error_m": 0.1226273989764212,
+            "final_map_snapshot": {
+              "final": {
+                "cell_xy": [
+                  21,
+                  51
+                ],
+                "center_clearance_m": 0.6103277898812778,
+                "conservative_free": true,
+                "inside": true,
+                "map_xy": [
+                  0.11998777862162774,
+                  0.5198989477809177
+                ],
+                "occupancy": 0,
+                "required_center_clearance_m": 0.320710679172326
+              },
+              "geometry": {
+                "frame": "map",
+                "origin_quaternion": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "origin_xyz": [
+                  -0.938842011878963,
+                  -2.05835485876874,
+                  0
+                ],
+                "resolution_m": 0.05000000074505806,
+                "shape": [
+                  103,
+                  111
+                ],
+                "yaw_rad": 0
+              },
+              "goal": {
+                "cell_xy": [
+                  18,
+                  51
+                ],
+                "center_clearance_m": 0.49497475420628173,
+                "conservative_free": true,
+                "inside": true,
+                "map_xy": [
+                  -0.0026359274086036333,
+                  0.518947265515775
+                ],
+                "occupancy": 0,
+                "required_center_clearance_m": 0.320710679172326
+              },
+              "home": {
+                "cell_xy": [
+                  18,
+                  41
+                ],
+                "center_clearance_m": 0.4301162697613631,
+                "conservative_free": true,
+                "inside": true,
+                "map_xy": [
+                  2.2371907111865038e-07,
+                  3.3227224807929593e-16
+                ],
+                "occupancy": 0,
+                "required_center_clearance_m": 0.320710679172326
+              },
+              "map_artifacts": "leg_0_after",
+              "map_geometry_sha256": "00b5d7ea44dcbb10e9abd281fa759f675c971e32badf12ee290a1a89b0f9ef76",
+              "map_sha256": "d81a1f4c720028556c083b54472ac7f6e3db740f61e264e48ab0b2c941e03e0b"
+            },
+            "final_map_xy": [
+              0.11998777862162774,
+              0.5198989477809177
+            ],
+            "goal_map_xy": [
+              -0.0026359274086036333,
+              0.518947265515775
+            ],
+            "leg": 0,
+            "map_geometry_sha256": "fa5a4ad6a88a5a22705af132d14752c449a958cff1a7d147a4de9a2b6c557d4c",
+            "map_resolution_m": 0.05000000074505806,
+            "map_sha256": "3b517001805bcaa6924a20da1cc1e76c244e169cf07b294f05d847e1544d7e26",
+            "odom_displacement_m": 0.5510342850443196,
+            "passed": false,
+            "points": [
+              [
+                -0.0026359274086036333,
+                0.018947258065194372
+              ],
+              [
+                -0.0026359274086036333,
+                0.06894725881025243
+              ],
+              [
+                -0.0026359274086036333,
+                0.11894725955531049
+              ],
+              [
+                -0.0026359274086036333,
+                0.16894726030036855
+              ],
+              [
+                -0.0026359274086036333,
+                0.2189472610454266
+              ],
+              [
+                -0.0026359274086036333,
+                0.26894726179048467
+              ],
+              [
+                -0.0026359274086036333,
+                0.31894726253554273
+              ],
+              [
+                -0.0026359274086036333,
+                0.3689472632806008
+              ],
+              [
+                -0.0026359274086036333,
+                0.41894726402565885
+              ],
+              [
+                -0.0026359274086036333,
+                0.4689472647707169
+              ],
+              [
+                -0.0026359274086036333,
+                0.518947265515775
+              ]
+            ],
+            "start_map_xy": [
+              2.2371907111865038e-07,
+              3.3227224807929593e-16
+            ],
+            "status": 6
+          }
+        ],
+        "passed": false,
+        "physical_robot_trials": 0,
+        "planning_attempts": [
+          {
+            "clock_ns": 4410000000,
+            "geometry": {
+              "frame": "map",
+              "origin_quaternion": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "origin_xyz": [
+                -0.9276359411921777,
+                -2.056052772854715,
+                0
+              ],
+              "resolution_m": 0.05000000074505806,
+              "shape": [
+                102,
+                111
+              ],
+              "yaw_rad": 0
+            },
+            "home": {
+              "cell_xy": [
+                18,
+                41
+              ],
+              "center_clearance_m": 0.4301162697613631,
+              "conservative_free": true,
+              "inside": true,
+              "map_xy": [
+                2.2371907111865038e-07,
+                3.3227224807929593e-16
+              ],
+              "occupancy": 0,
+              "required_center_clearance_m": 0.320710679172326
+            },
+            "leg": 0,
+            "map_artifacts": "leg_0_before",
+            "map_geometry_sha256": "fa5a4ad6a88a5a22705af132d14752c449a958cff1a7d147a4de9a2b6c557d4c",
+            "map_sha256": "3b517001805bcaa6924a20da1cc1e76c244e169cf07b294f05d847e1544d7e26",
+            "map_stamp_ns": 2802000000,
+            "native_path_validated": true,
+            "start": {
+              "cell_xy": [
+                18,
+                41
+              ],
+              "center_clearance_m": 0.4301162697613631,
+              "conservative_free": true,
+              "inside": true,
+              "map_xy": [
+                2.2371907111865038e-07,
+                3.3227224807929593e-16
+              ],
+              "occupancy": 0,
+              "required_center_clearance_m": 0.320710679172326
+            },
+            "target": null
+          }
+        ],
+        "platform": "shared TurtleBot3 simulation / ROS 2 Jazzy / Gazebo Harmonic / live SLAM Toolbox / Nav2 FollowPath",
+        "readiness": {
+          "checks": {
+            "clock_advanced": true,
+            "fresh_valid_odom": true,
+            "fresh_valid_scan": true,
+            "nav2_lifecycle_active": false,
+            "navigate_action_available": true,
+            "tf_map_odom": 1,
+            "tf_odom_base": 1,
+            "valid_live_map": true
+          },
+          "lifecycle": {
+            "bt_navigator": "active",
+            "controller_server": "active",
+            "planner_server": "active"
+          },
+          "map": {
+            "free_cells": 2577,
+            "height": 103,
+            "known_cells": 2787,
+            "resolution_m": 0.05000000074505806,
+            "width": 111
+          }
+        }
+      },
+      "verifier_result": "rejected: mission did not report success"
+    },
+    "C07": {
+      "job_id": 154098585652,
+      "report": {
+        "base_frame": "base_link",
+        "clearance_m": 0.25,
+        "controller_parameter_readback": {
+          "general_goal_checker.xy_goal_tolerance": 0.1,
+          "general_goal_checker.yaw_goal_tolerance": 0.25,
+          "progress_checker.movement_time_allowance": 20,
+          "progress_checker.required_movement_radius": 0.1
+        },
+        "expected_controller_parameters": {
+          "general_goal_checker.xy_goal_tolerance": 0.1,
+          "general_goal_checker.yaw_goal_tolerance": 0.25,
+          "progress_checker.movement_time_allowance": 20,
+          "progress_checker.required_movement_radius": 0.1
+        },
+        "id": "C07",
+        "legs": [
+          {
+            "details": {
+              "information_scope": "unknown-cell neighborhood count; not measured visibility",
+              "scores": [
+                {
+                  "classic_score": 251.99999624490744,
+                  "connectivity": 1,
+                  "information_gain": 126,
+                  "name": "0",
+                  "path_risk": 0,
+                  "returnability": 0.6666666633552976,
+                  "safe_score": 524.9999911338092,
+                  "selected_by_classic": true,
+                  "selected_by_safe": true,
+                  "travel_cost": 0.5000000074505806
+                },
+                {
+                  "classic_score": 244.44444080193844,
+                  "connectivity": 1,
+                  "information_gain": 110,
+                  "name": "1",
+                  "path_risk": 0,
+                  "returnability": 0.689655169224484,
+                  "safe_score": 516.2835162364795,
+                  "selected_by_classic": false,
+                  "selected_by_safe": false,
+                  "travel_cost": 0.45000000670552254
+                }
+              ],
+              "selected": "0"
+            },
+            "error_code": 0,
+            "error_msg": "",
+            "final_error_m": 0.0952781120393701,
+            "final_map_snapshot": {
+              "final": {
+                "cell_xy": [
+                  26,
+                  41
+                ],
+                "center_clearance_m": 0.3535533958616298,
+                "conservative_free": true,
+                "inside": true,
+                "map_xy": [
+                  0.4043208446566865,
+                  0.0017244423048934287
+                ],
+                "occupancy": 0,
+                "required_center_clearance_m": 0.320710679172326
+              },
+              "geometry": {
+                "frame": "map",
+                "origin_quaternion": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "origin_xyz": [
+                  -0.9271648191138514,
+                  -2.055027750881365,
+                  0
+                ],
+                "resolution_m": 0.05000000074505806,
+                "shape": [
+                  102,
+                  111
+                ],
+                "yaw_rad": 0
+              },
+              "goal": {
+                "cell_xy": [
+                  28,
+                  41
+                ],
+                "center_clearance_m": 0.33541020162296986,
+                "conservative_free": true,
+                "inside": true,
+                "map_xy": [
+                  0.4978352021203033,
+                  0.019972280038544454
+                ],
+                "occupancy": 0,
+                "required_center_clearance_m": 0.320710679172326
+              },
+              "home": {
+                "cell_xy": [
+                  18,
+                  41
+                ],
+                "center_clearance_m": 0.4301162697613631,
+                "conservative_free": true,
+                "inside": true,
+                "map_xy": [
+                  2.237190711186419e-07,
+                  3.32272248079271e-16
+                ],
+                "occupancy": 0,
+                "required_center_clearance_m": 0.320710679172326
+              },
+              "map_artifacts": "leg_0_after",
+              "map_geometry_sha256": "0af347149c8d71dde279ec5004524c515a5e0d1353aff19bc0f4ea16d04b1aa1",
+              "map_sha256": "c970b184e06472f63cc10e4be381b15e20b0f1cd0a3e431e6ea5035189f4a262"
+            },
+            "final_map_xy": [
+              0.4043208446566865,
+              0.0017244423048934287
+            ],
+            "goal_map_xy": [
+              0.4978352021203033,
+              0.019972280038544454
+            ],
+            "leg": 0,
+            "map_geometry_sha256": "0af347149c8d71dde279ec5004524c515a5e0d1353aff19bc0f4ea16d04b1aa1",
+            "map_resolution_m": 0.05000000074505806,
+            "map_sha256": "c970b184e06472f63cc10e4be381b15e20b0f1cd0a3e431e6ea5035189f4a262",
+            "odom_displacement_m": 0.4043242983257892,
+            "passed": true,
+            "points": [
+              [
+                -0.0021648053302772974,
+                0.019972280038544454
+              ],
+              [
+                0.04783519541478076,
+                0.019972280038544454
+              ],
+              [
+                0.09783519615983882,
+                0.019972280038544454
+              ],
+              [
+                0.14783519690489688,
+                0.019972280038544454
+              ],
+              [
+                0.19783519764995494,
+                0.019972280038544454
+              ],
+              [
+                0.247835198395013,
+                0.019972280038544454
+              ],
+              [
+                0.29783519914007106,
+                0.019972280038544454
+              ],
+              [
+                0.3478351998851291,
+                0.019972280038544454
+              ],
+              [
+                0.3978352006301872,
+                0.019972280038544454
+              ],
+              [
+                0.44783520137524524,
+                0.019972280038544454
+              ],
+              [
+                0.4978352021203033,
+                0.019972280038544454
+              ]
+            ],
+            "start_map_xy": [
+              2.237190711186419e-07,
+              3.32272248079271e-16
+            ],
+            "status": 4
+          }
+        ],
+        "passed": true,
+        "physical_robot_trials": 0,
+        "planning_attempts": [
+          {
+            "clock_ns": 3459000000,
+            "geometry": {
+              "frame": "map",
+              "origin_quaternion": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "origin_xyz": [
+                -0.9271648191138514,
+                -2.055027750881365,
+                0
+              ],
+              "resolution_m": 0.05000000074505806,
+              "shape": [
+                102,
+                111
+              ],
+              "yaw_rad": 0
+            },
+            "home": {
+              "cell_xy": [
+                18,
+                41
+              ],
+              "center_clearance_m": 0.4301162697613631,
+              "conservative_free": true,
+              "inside": true,
+              "map_xy": [
+                2.237190711186419e-07,
+                3.32272248079271e-16
+              ],
+              "occupancy": 0,
+              "required_center_clearance_m": 0.320710679172326
+            },
+            "leg": 0,
+            "map_artifacts": "leg_0_before",
+            "map_geometry_sha256": "0af347149c8d71dde279ec5004524c515a5e0d1353aff19bc0f4ea16d04b1aa1",
+            "map_sha256": "c970b184e06472f63cc10e4be381b15e20b0f1cd0a3e431e6ea5035189f4a262",
+            "map_stamp_ns": 2001000000,
+            "native_path_validated": true,
+            "start": {
+              "cell_xy": [
+                18,
+                41
+              ],
+              "center_clearance_m": 0.4301162697613631,
+              "conservative_free": true,
+              "inside": true,
+              "map_xy": [
+                2.237190711186419e-07,
+                3.32272248079271e-16
+              ],
+              "occupancy": 0,
+              "required_center_clearance_m": 0.320710679172326
+            },
+            "target": null
+          }
+        ],
+        "platform": "shared TurtleBot3 simulation / ROS 2 Jazzy / Gazebo Harmonic / live SLAM Toolbox / Nav2 FollowPath",
+        "readiness": {
+          "checks": {
+            "clock_advanced": true,
+            "fresh_valid_odom": true,
+            "fresh_valid_scan": true,
+            "nav2_lifecycle_active": true,
+            "navigate_action_available": true,
+            "tf_map_odom": 1,
+            "tf_odom_base": 1,
+            "valid_live_map": true
+          },
+          "lifecycle": {
+            "bt_navigator": "active",
+            "controller_server": "active",
+            "planner_server": "active"
+          },
+          "map": {
+            "free_cells": 1065,
+            "height": 102,
+            "known_cells": 1169,
+            "resolution_m": 0.05000000074505806,
+            "width": 111
+          }
+        }
+      },
+      "verifier_result": "consistent_success_report"
+    }
+  },
+  "run_id": 49992283723,
+  "run_url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49992283723",
+  "scope": "Report consistency only, simulation log evidence; zero physical trials claimed; no live rerun.",
+  "source": "GitHub Actions job log JSON excerpts, not a downloaded ROS bag or a new simulation",
+  "source_revision": "4900ec676257b9b1cea164f100e1a0fe0268c954"
+}
