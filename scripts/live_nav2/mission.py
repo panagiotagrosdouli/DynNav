@@ -346,16 +346,20 @@ def main():
                 report['interleg_transition'] = transition
                 def transition_ready():
                     xy = node.xy()
-                    if xy is not None:
-                        transition['samples'].append(dict(clock_ns=node.last_clock, map_xy=xy,
-                                                          odom_xy=node.odom_xy, odom_motion=node.odom_motion))
-                    # Require fresh odometry and a sustained stationary interval before replanning.
                     motion = node.odom_motion
-                    stationary = (ready() and motion is not None and node.odom_time is not None
-                                  and time.monotonic()-node.odom_time < .5
-                                  and math.hypot(motion['linear_x_mps'],motion['linear_y_mps']) <= .01
-                                  and abs(motion['angular_z_radps']) <= .02)
                     now = node.last_clock
+                    age = None if node.odom_time is None else time.monotonic()-node.odom_time
+                    checks = dict(ready=bool(ready()), fresh_odom=age is not None and 0 <= age < .5,
+                                  linear_stationary=motion is not None and math.hypot(motion['linear_x_mps'],motion['linear_y_mps']) <= .01,
+                                  angular_stationary=motion is not None and abs(motion['angular_z_radps']) <= .02)
+                    stationary = all(checks.values())
+                    sample = dict(clock_ns=now, map_xy=xy, odom_xy=node.odom_xy,
+                                  odom_motion=motion, odom_age_s=age, checks=checks)
+                    transition['last_sample'] = sample
+                    wall = time.monotonic()
+                    if wall >= transition.get('next_sample_wall',0):
+                        transition['samples'].append(sample)
+                        transition['next_sample_wall'] = wall + .1
                     if not stationary or now is None:
                         transition.pop('stationary_since_ns',None)
                         return False
@@ -366,10 +370,11 @@ def main():
                     return now-since >= 500_000_000
                 readiness = wait(transition_ready,10)
                 transition['stationary_gate_passed'] = readiness
+                transition.pop('next_sample_wall',None)
             else:
                 readiness = wait(ready,10)
             if not readiness:
-                raise RuntimeError('live readiness lost before mission leg')
+                raise RuntimeError('interleg stationary readiness timeout' if leg else 'live readiness lost before mission leg')
             handle=future=result=None
             start=node.xy()
             if leg:
