@@ -126,3 +126,11 @@ def test_nonfinite_config_rejected(field, value):
 def test_noninteger_hazard_limit_rejected(value):
     with pytest.raises(ValueError, match='max_hazard_cells'):
         HazardReliabilityAStarConfig(max_hazard_cells=value).validate()
+
+
+def test_explicit_empty_safe_set_is_preserved():
+    grid = GridMap.from_obstacles(2, 1)
+    result = hazard_reliability_astar(grid, (0, 0), (1, 0), safe_cells=set(), mode=HazardReliabilityMode.EXACT_RETURN)
+    assert result.success
+    assert result.minimum_estimated_return_probability == 0.0
+    assert result.cumulative_return_fragility == 1.0
