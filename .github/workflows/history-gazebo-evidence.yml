@@ -66,9 +66,11 @@ jobs:
           colcon test-result --test-result-base /tmp/dynnav_history/build --verbose
       - name: Preflight frozen Gazebo launch
         run: |
-          set -euo pipefail
+          set -eo pipefail
+          # ROS/ament setup hooks may reference unset environment variables.
           source /opt/ros/jazzy/setup.bash
           source /tmp/dynnav_history/install/setup.bash
+          set -u
           mkdir -p /tmp/dynnav_history/results
           ros2 launch dynnav_nav2_benchmark tb3_history_execution_benchmark.launch.py --show-args > /tmp/dynnav_history/results/launch_show_args.txt
           python3 - <<'PY'
