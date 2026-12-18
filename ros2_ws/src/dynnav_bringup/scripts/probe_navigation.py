@@ -111,12 +111,19 @@ def main():
     from nav2_msgs.srv import GetCostmap
     from rclpy.time import Time
     from probe_live_slam import Probe
+    from clock_epoch import require_epoch, wait_until as wait_with_epoch
 
     class NavigationProbe(Probe):
         def __init__(self):
             super().__init__(base_frame=args.base_frame)
             self.grid = None
             self.odom_xy = None
+
+        def on_clock(self, msg):
+            super().on_clock(msg)
+            self.grid = self.accepted_grid
+            if self.odom_time is None:
+                self.odom_xy = None
 
         def on_map(self, msg):
             self.map_info = None
@@ -147,13 +154,11 @@ def main():
     handle = None
     goal_future = None
     result_future = None
-    def wait_until(predicate, seconds):
-        deadline = time.monotonic() + seconds
-        while rclpy.ok() and time.monotonic() < deadline:
-            rclpy.spin_once(node, timeout_sec=0.1)
-            if predicate():
-                return True
-        return False
+    def wait_until(predicate, seconds, expected_epoch=None):
+        return wait_with_epoch(predicate, seconds,
+                               spin=lambda: rclpy.spin_once(node, timeout_sec=0.1),
+                               running=rclpy.ok, monotonic=time.monotonic,
+                               epoch=lambda: node.clock_epoch, expected=expected_epoch)
 
     def ready():
         return (all(node.snapshot()["checks"].values()) and node.grid is not None
@@ -162,6 +167,8 @@ def main():
     try:
         if not wait_until(ready, 30):
             raise RuntimeError("live SLAM not ready for goal")
+        epoch = node.clock_epoch
+        report["clock_epoch_start"] = epoch
         start = node.pose()
         odom_start = node.odom_xy
         grid = node.grid
@@ -175,7 +182,7 @@ def main():
                 if not client.wait_for_service(timeout_sec=10.):
                     raise RuntimeError("raw master costmap unavailable")
                 future = client.call_async(GetCostmap.Request())
-                if not wait_until(future.done, 10.):
+                if not wait_until(future.done, 10., epoch):
                     raise RuntimeError("raw master costmap request timed out")
                 cm = future.result().map
             finally:
@@ -220,14 +227,15 @@ def main():
         goal.pose.pose.orientation.w = math.cos(angle/2)
         started = time.monotonic()
         start_clock = node.last_clock
+        require_epoch(epoch, node.clock_epoch)
         goal_future = node.action.send_goal_async(goal)
-        if not wait_until(goal_future.done, 10):
+        if not wait_until(goal_future.done, 10, epoch):
             raise RuntimeError("goal response timeout")
         handle = goal_future.result()
         if handle is None or not handle.accepted:
             raise RuntimeError("goal rejected")
         result_future = handle.get_result_async()
-        if not wait_until(result_future.done, args.timeout):
+        if not wait_until(result_future.done, args.timeout, epoch):
             raise RuntimeError("goal execution timeout")
         wrapped = result_future.result()
         report.update(action_status=int(wrapped.status),
@@ -235,7 +243,7 @@ def main():
                       error_msg=str(wrapped.result.error_msg),
                       elapsed_wall_s=time.monotonic()-started)
         if not wait_until(lambda: node.last_clock > start_clock and node.pose() is not None and node.odom_time is not None
-                          and time.monotonic()-node.odom_time < 2, 5):
+                          and time.monotonic()-node.odom_time < 2, 5, epoch):
             raise RuntimeError("fresh final localization unavailable")
         final = node.pose()
         report.update(final_map_xy=final, final_odom_xy=node.odom_xy,
@@ -267,6 +275,7 @@ def main():
         except Exception as exc:
             report["cancel_error"] = str(exc)
         args.out.parent.mkdir(parents=True, exist_ok=True)
+        report["clock_epoch_end"] = node.clock_epoch
         args.out.write_text(json.dumps(report, indent=2, allow_nan=False)+"\n")
         print(json.dumps(report, indent=2))
         node.destroy_node()
