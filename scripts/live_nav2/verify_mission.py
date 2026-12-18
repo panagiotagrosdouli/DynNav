@@ -150,6 +150,8 @@ def verify(report, mission_id, recorded_sha, expected_sha):
             reported_home = described_xy(attempt.get("home"))
             if i == 0:
                 home = reported_home
+                if home != tuple(leg['start_map_xy']):
+                    raise ValueError('outbound home differs from recorded planning start')
                 if attempt.get("target") is not None:
                     raise ValueError("outbound leg has an unexpected return target")
             elif (reported_home != home or described_xy(attempt.get("target")) != home
