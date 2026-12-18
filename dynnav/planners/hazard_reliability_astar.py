@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import heapq
+import math
 import time
 from dataclasses import dataclass
 from enum import Enum
@@ -34,14 +35,14 @@ class HazardReliabilityAStarConfig:
     max_hazard_cells: int = 16
 
     def validate(self) -> None:
-        if self.step_cost <= 0.0:
+        if not math.isfinite(self.step_cost) or self.step_cost <= 0.0:
             raise ValueError("step_cost must be positive")
-        if self.reliability_weight < 0.0:
+        if not math.isfinite(self.reliability_weight) or self.reliability_weight < 0.0:
             raise ValueError("reliability_weight must be non-negative")
-        if self.heuristic_weight < 0.0:
+        if not math.isfinite(self.heuristic_weight) or self.heuristic_weight < 0.0:
             raise ValueError("heuristic_weight must be non-negative")
-        if self.max_hazard_cells < 0:
-            raise ValueError("max_hazard_cells must be non-negative")
+        if type(self.max_hazard_cells) is not int or self.max_hazard_cells < 0:
+            raise ValueError("max_hazard_cells must be a non-negative integer")
 
 
 @dataclass(frozen=True)
