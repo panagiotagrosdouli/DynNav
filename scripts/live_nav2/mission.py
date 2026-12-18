@@ -282,6 +282,20 @@ def main():
         if any(actual[name] is None or not math.isclose(actual[name], target, abs_tol=1e-9)
                for name, target in expected.items()):
             raise RuntimeError('active controller configuration differs from short-path protocol')
+        # Allow a bounded stationary SLAM observation window before planning.
+        # Never relax the conservative clearance gate or command motion here.
+        clearance_wait = {'timeout_s': 30.0, 'first': None, 'last': None}
+        report['initial_clearance_wait'] = clearance_wait
+        def start_clearance_ready():
+            if not ready():
+                return False
+            observed = Grid(node.grid, args.clearance).describe(node.xy())
+            if clearance_wait['first'] is None:
+                clearance_wait['first'] = observed
+            clearance_wait['last'] = observed
+            return bool(observed['conservative_free'])
+        clearance_wait['passed'] = wait(start_clearance_ready, 30.0)
+        # Keep the existing planning attempt and failure evidence on timeout.
         from occupancy_export import save
         save(node.grid,args.out)
         base=node.xy()
