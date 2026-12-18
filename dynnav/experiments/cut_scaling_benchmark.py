@@ -73,7 +73,11 @@ def summarize_cut_scaling(records: list[CutScalingRecord]) -> dict[str, object]:
         raise ValueError("records cannot be empty")
     exact = {row.hazard_count: row for row in records if row.method == "exact"}
     cut = {row.hazard_count: row for row in records if row.method == "critical_cut"}
-    common = sorted(set(exact) & set(cut))
+    if len(exact) + len(cut) != len(records):
+        raise ValueError("duplicate or unknown benchmark method records")
+    if set(exact) != set(cut) or not exact:
+        raise ValueError("benchmark requires matched exact and critical-cut records")
+    common = sorted(exact)
     return {
         "hazard_counts": common,
         "max_cut_absolute_error": max(cut[count].absolute_error for count in common),
@@ -95,6 +99,7 @@ def summarize_cut_scaling(records: list[CutScalingRecord]) -> dict[str, object]:
 
 
 def write_cut_scaling_artifacts(records: list[CutScalingRecord], output_dir: str | Path) -> None:
+    summary = summarize_cut_scaling(records)
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
     with (target / "trials.csv").open("w", newline="", encoding="utf-8") as handle:
@@ -102,4 +107,4 @@ def write_cut_scaling_artifacts(records: list[CutScalingRecord], output_dir: str
         writer.writeheader()
         writer.writerows(asdict(row) for row in records)
     with (target / "summary.json").open("w", encoding="utf-8") as handle:
-        json.dump(summarize_cut_scaling(records), handle, indent=2, sort_keys=True)
+        json.dump(summary, handle, indent=2, sort_keys=True)
