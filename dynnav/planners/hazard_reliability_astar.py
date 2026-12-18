@@ -122,7 +122,7 @@ def hazard_reliability_astar(
     grid.validate()
     cfg = config or HazardReliabilityAStarConfig()
     cfg.validate()
-    safe = set(safe_cells or {start})
+    safe = set(safe_cells) if safe_cells is not None else {start}
     topology_hazard = hazard or TopologyHazardBelief({})
     topology_hazard.validate(grid)
 
