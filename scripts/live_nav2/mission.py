@@ -60,7 +60,8 @@ class Grid:
         # Unknown and occupied cells are blocked. Account for the cell extent
         # and the swept disk along adjacent cell-center edges conservatively.
         padded = np.pad(self.raw == 0, 1, constant_values=False)
-        self.clear = distance_transform_edt(padded)[1:-1,1:-1]*self.res
+        distances, self.nearest_blocked = distance_transform_edt(padded, return_indices=True)
+        self.clear = distances[1:-1,1:-1]*self.res
         self.required_clearance = float(clearance + math.sqrt(2)*self.res)
         self.blocked = (self.clear <= self.required_clearance).astype(np.int32)
         self.hash = hashlib.sha256(self.raw.tobytes()).hexdigest()
@@ -82,7 +83,14 @@ class Grid:
     def describe(self, xy):
         x,y=self.cell(xy)
         inside=0<=y<self.raw.shape[0] and 0<=x<self.raw.shape[1]
+        nearest = None
+        if inside:
+            by,bx = (int(v)-1 for v in self.nearest_blocked[:,y+1,x+1])
+            value = int(self.raw[by,bx]) if 0<=by<self.raw.shape[0] and 0<=bx<self.raw.shape[1] else None
+            nearest = dict(cell_xy=[bx,by], occupancy=value,
+                           kind='map_boundary' if value is None else 'unknown' if value<0 else 'nonfree')
         return dict(map_xy=[float(v) for v in xy],cell_xy=[x,y],inside=inside,
+                    nearest_blocked=nearest,
                     occupancy=int(self.raw[y,x]) if inside else None,
                     center_clearance_m=float(self.clear[y,x]) if inside else None,
                     required_center_clearance_m=self.required_clearance,
