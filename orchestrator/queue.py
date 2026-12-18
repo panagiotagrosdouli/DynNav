@@ -1,7 +1,6 @@
 """SQLite transactions, leased claims, fencing and durable audit history (single host)."""
 import contextlib
 import json
-import math
 import sqlite3
 import time
 import uuid
@@ -30,6 +29,13 @@ CREATE TABLE IF NOT EXISTS quarantines(task TEXT PRIMARY KEY REFERENCES tasks(id
 CREATE UNIQUE INDEX IF NOT EXISTS one_agent ON tasks(agent) WHERE state='running';
 CREATE UNIQUE INDEX IF NOT EXISTS one_resource ON tasks(resource) WHERE state='running';
 """
+
+def _validate_lease(lease):
+    # A closed numeric interval rejects NaN/Inf without converting enormous
+    # integers to floats, and bool must not be interpreted as a duration.
+    if type(lease) not in (int, float) or not 1 <= lease <= 300:
+        raise ValueError("Invalid lease")
+
 
 class Queue:
     def __init__(self, path, *, workers=2, daily_cents=0, monthly_cents=0, agent_budgets=None, clock=time.time):
@@ -104,12 +110,15 @@ class Queue:
         self.event(c,r['id'],"quarantined",reason)
 
     def recover(self,c,now):
-        for r in c.execute("SELECT * FROM tasks WHERE state='running' AND lease<=?", (now,)).fetchall():
+        # Legacy nonfinite leases could be persisted as NULL by SQLite.
+        # Such a row cannot be renewed or completed and must be fenced too.
+        for r in c.execute("SELECT * FROM tasks WHERE state='running' AND (lease IS NULL OR lease<=?)", (now,)).fetchall():
             # External agent execution is not safely replayable after uncertain exit.
             state = "queued" if r['kind'] != 'codex' and r['attempts'] < r['max_attempts'] else "failed"
-            c.execute("UPDATE tasks SET state=?,token=NULL,lease=NULL,ready=?,result=? WHERE id=?", (state,now+min(60,2**r['attempts']),"expired lease",r['id']))
+            reason = "missing lease" if r['lease'] is None else "expired lease"
+            c.execute("UPDATE tasks SET state=?,token=NULL,lease=NULL,ready=?,result=? WHERE id=?", (state,now+min(60,2**r['attempts']),reason,r['id']))
             self.event(c,r['id'],"lease_expired",state)
-            if r['kind']=='codex': self.quarantine(c,r,now,"expired external lease")
+            if r['kind']=='codex': self.quarantine(c,r,now,reason+"; external containment unverified")
         # Propagate terminal dependency failures, including chains.
         while True:
             blocked=c.execute("SELECT DISTINCT t.id FROM tasks t JOIN deps d ON d.task=t.id JOIN tasks p ON p.id=d.parent WHERE t.state='queued' AND p.state IN ('failed','blocked')").fetchall()
@@ -119,10 +128,17 @@ class Queue:
                 self.event(c,r[0],"blocked")
 
     def claim(self, worker, lease=30):
-        if not math.isfinite(lease) or not 1<=lease<=300: raise ValueError("Invalid lease")
+        _validate_lease(lease)
         with self.tx() as c:
             now=self.clock(); self.recover(c,now)
-            if c.execute("SELECT stopped FROM control").fetchone()[0] or c.execute("SELECT count(*) FROM tasks WHERE state='running'").fetchone()[0]>=self.workers: return None
+            # A quarantined external executor can still be alive. Reserve a
+            # slot for every unresolved quarantine, not only running leases.
+            # Do not silently release capacity without verified containment.
+            occupied = c.execute(
+                "SELECT (SELECT count(*) FROM tasks WHERE state='running') + "
+                "(SELECT count(*) FROM quarantines)"
+            ).fetchone()[0]
+            if c.execute("SELECT stopped FROM control").fetchone()[0] or occupied>=self.workers: return None
             rows=c.execute("""SELECT t.* FROM tasks t JOIN agents a ON a.id=t.agent WHERE t.state='queued' AND t.ready<=? AND a.paused=0
                 AND NOT EXISTS(SELECT 1 FROM tasks r WHERE r.state='running' AND (r.agent=t.agent OR r.resource=t.resource))
                 AND NOT EXISTS(SELECT 1 FROM quarantines q WHERE q.agent=t.agent OR q.resource=t.resource)
@@ -141,7 +157,7 @@ class Queue:
             return None
 
     def heartbeat(self,id,token,checkpoint=None,lease=30):
-        if not math.isfinite(lease) or not 1<=lease<=300: raise ValueError("Invalid lease")
+        _validate_lease(lease)
         with self.tx() as c:
             now=self.clock()
             if c.execute("SELECT stopped FROM control").fetchone()[0]: return False
