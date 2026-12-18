@@ -156,6 +156,20 @@ class VerifyMissionTest(unittest.TestCase):
         report["legs"][0]["points"][0] = [.025, -.025]
         verify(report, "C01", SHA, SHA)
 
+    def test_c04_return_leg_start_matches_outbound_final(self):
+        report = fixture()
+        report["legs"][1]["start_map_xy"] = [.6, .25]
+        report["planning_attempts"][1]["start"]["map_xy"] = [.6, .25]
+        report["legs"][1]["points"][0] = [.6, .25]
+        with self.assertRaisesRegex(ValueError, "return leg start contradicts outbound final"):
+            verify(report, "C04", SHA, SHA)
+
+        report = fixture()
+        report["legs"][1]["start_map_xy"] = [.6, .1500005]
+        report["planning_attempts"][1]["start"]["map_xy"] = [.6, .1500005]
+        report["legs"][1]["points"][0] = [.6, .1500005]
+        verify(report, "C04", SHA, SHA)
+
     def test_c04_return_home_binding(self):
         # A formally 'successful' action unrelated to the outbound home
         # does not demonstrate a return leg.
