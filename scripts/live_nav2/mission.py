@@ -278,6 +278,32 @@ def main():
             for name, value in zip(expected, values)
         }
         report['controller_parameter_readback'] = actual
+        # Capture active plugin and terminal tracking configuration for diagnosis.
+        diagnostic_names = [
+            'FollowPath.plugin', 'FollowPath.motion_model',
+            'FollowPath.vx_max', 'FollowPath.vx_min', 'FollowPath.wz_max',
+            'FollowPath.time_steps', 'FollowPath.model_dt',
+            'FollowPath.GoalCritic.threshold_to_consider',
+            'FollowPath.GoalAngleCritic.threshold_to_consider',
+            'FollowPath.PathFollowCritic.threshold_to_consider',
+            'FollowPath.PathAlignCritic.threshold_to_consider',
+            'FollowPath.PathAngleCritic.threshold_to_consider',
+        ]
+        diagnostic_request = GetParameters.Request()
+        diagnostic_request.names = diagnostic_names
+        diagnostic_response = client.call_async(diagnostic_request)
+        if wait(diagnostic_response.done, 10):
+            response_value = diagnostic_response.result()
+            if response_value is not None:
+                report['active_controller_diagnostics'] = {
+                    name: (value.string_value if value.type == ParameterType.PARAMETER_STRING
+                           else value.integer_value if value.type == ParameterType.PARAMETER_INTEGER
+                           else value.double_value if value.type == ParameterType.PARAMETER_DOUBLE
+                           and math.isfinite(value.double_value) else None)
+                    for name, value in zip(diagnostic_names, response_value.values)
+                }
+        else:
+            report['active_controller_diagnostics_timeout'] = True
         report['expected_controller_parameters'] = expected
         if any(actual[name] is None or not math.isclose(actual[name], target, abs_tol=1e-9)
                for name, target in expected.items()):
