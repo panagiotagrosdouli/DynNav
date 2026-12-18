@@ -290,6 +290,8 @@ def main():
                 raise RuntimeError('live readiness lost before mission leg')
             handle=future=result=None
             start=node.xy()
+            if args.id == 'C04' and leg == 0:
+                base = start  # Bind home to the outbound planning pose.
             odom_start=node.odom_xy
             snapshot=node.grid
             grid=Grid(snapshot,args.clearance)
