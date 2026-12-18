@@ -4,6 +4,7 @@ This checks report consistency and source identity, not physical measurements,
 ROS execution, or artifact authenticity. Failed runs must still be retained.
 """
 import argparse
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -31,6 +32,34 @@ def described_xy(value):
     return tuple(value["map_xy"])
 
 
+def check_geometry(geometry, expected_hash, i):
+    """Bind the recorded geometry to Grid's canonical SHA-256 serialization."""
+    fields = {"frame", "shape", "resolution_m", "origin_xyz", "origin_quaternion", "yaw_rad"}
+    if (not isinstance(geometry, dict) or set(geometry) != fields
+            or geometry["frame"] != "map"):
+        raise ValueError(f"leg {i}: invalid map geometry")
+    shape = geometry["shape"]
+    if (not isinstance(shape, list) or len(shape) != 2
+            or not all(type(v) is int and v > 0 for v in shape)):
+        raise ValueError(f"leg {i}: invalid map geometry shape")
+    resolution, yaw = geometry["resolution_m"], geometry["yaw_rad"]
+    if not finite_number(resolution) or resolution <= 0 or not finite_number(yaw):
+        raise ValueError(f"leg {i}: invalid map geometry scalar")
+    canonical = dict(geometry, resolution_m=float(resolution), yaw_rad=float(yaw))
+    for key, length in (("origin_xyz", 3), ("origin_quaternion", 4)):
+        vector = geometry[key]
+        if (not isinstance(vector, list) or len(vector) != length
+                or not all(finite_number(v) for v in vector)):
+            raise ValueError(f"leg {i}: invalid map geometry {key}")
+        canonical[key] = [float(v) for v in vector]
+    # Grid emits integer dimensions and floating-point ROS geometry fields.
+    # This proves consistency of the recorded geometry, not map authenticity.
+    actual = hashlib.sha256(json.dumps(canonical, sort_keys=True,
+                                       allow_nan=False).encode()).hexdigest()
+    if actual != expected_hash:
+        raise ValueError(f"leg {i}: map geometry digest mismatch")
+
+
 def check_path(leg, attempt, i):
     points = leg.get("points")
     if (not isinstance(points, list) or len(points) < 2
@@ -46,6 +75,8 @@ def check_path(leg, attempt, i):
             or not finite_number(geometry.get("resolution_m"))
             or geometry["resolution_m"] != resolution):
         raise ValueError(f"leg {i}: inconsistent map resolution")
+
+    check_geometry(geometry, leg["map_geometry_sha256"], i)
 
     start = leg.get("start_map_xy")
     if not planar_xy(start) or tuple(start) != described_xy(attempt.get("start")):
@@ -106,11 +137,16 @@ def verify(report, mission_id, recorded_sha, expected_sha):
             raise ValueError(f"leg {i}: inconsistent coordinate-derived final error")
         center_bound = check_path(leg, attempt, i)
         if mission_id == "C04":
-            # The next leg's planning pose must be consistent with the
-            # preceding leg's measured final pose. Grid-cell rounding may
-            # change the native path origin, but not the reported start pose.
-            if i and math.dist(leg["start_map_xy"], prior_final) > 1e-6:
-                raise ValueError("return leg start contradicts outbound final pose")
+            # Retain the conservative recorded-pose gate pending a timestamped
+            # handoff protocol. These are separate TF queries; even exact
+            # agreement cannot prove uninterrupted motion, and a nonzero
+            # difference can be a legitimate localization update.
+            if i:
+                gap = math.dist(leg["start_map_xy"], prior_final)
+                if gap > 1e-6:
+                    raise ValueError("return leg start contradicts outbound final pose "
+                                     f"under the recorded-pose gate (map delta={gap:.9g} m; "
+                                     "continuous motion unverified)")
             reported_home = described_xy(attempt.get("home"))
             if i == 0:
                 home = reported_home

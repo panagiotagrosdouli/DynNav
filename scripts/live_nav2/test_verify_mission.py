@@ -1,12 +1,25 @@
 """Synthetic report fixtures, not simulator evidence."""
+import hashlib
+import json
 import unittest
 from verify_mission import verify
 
 SHA = "a" * 40
 
 
+def geometry():
+    return dict(frame="map", shape=[102, 111], resolution_m=.05,
+                origin_xyz=[-1., -2., 0.], origin_quaternion=[0., 0., 0., 1.],
+                yaw_rad=0.)
+
+
+def digest(value):
+    # Same serialization as mission.py's Grid geometry hash.
+    return hashlib.sha256(json.dumps(value, sort_keys=True, allow_nan=False).encode()).hexdigest()
+
+
 def fixture(rid="C04"):
-    hashes = {"map_sha256": "b" * 64, "map_geometry_sha256": "c" * 64}
+    hashes = {"map_sha256": "b" * 64, "map_geometry_sha256": digest(geometry())}
     count = 2 if rid == "C04" else 1
     home = [0., 0.]
     starts = [home, [.6, .15]]
@@ -19,7 +32,7 @@ def fixture(rid="C04"):
                           map_resolution_m=.05, final_error_m=.15,
                           odom_displacement_m=.30) for i in range(count)],
             "planning_attempts": [dict(hashes, leg=i, native_path_validated=True,
-                                       geometry={"resolution_m": .05},
+                                       geometry=geometry(),
                                        start={"map_xy": starts[i][:]}, home={"map_xy": home[:]},
                                        target={"map_xy": home[:]} if i else None)
                                   for i in range(count)]}
@@ -151,6 +164,56 @@ class VerifyMissionTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     verify(report, "C01", SHA, SHA)
 
+    def test_geometry_digest_is_recomputed(self):
+        for key, value in (("origin_xyz", [-2., -2., 0.]), ("shape", [100, 111]),
+                           ("origin_quaternion", [0., 0., 1., 0.]), ("yaw_rad", 1.)):
+            with self.subTest(field=key):
+                report = fixture("C01")
+                report["planning_attempts"][0]["geometry"][key] = value
+                with self.assertRaisesRegex(ValueError, "geometry digest"):
+                    verify(report, "C01", SHA, SHA)
+
+        report = fixture("C01")
+        for record in (report["legs"][0], report["planning_attempts"][0]):
+            record["map_geometry_sha256"] = "c" * 64
+        with self.assertRaisesRegex(ValueError, "geometry digest"):
+            verify(report, "C01", SHA, SHA)
+
+    def test_malformed_geometry_even_with_matching_digest(self):
+        for key, value in (("frame", "odom"), ("shape", [True, 111]),
+                           ("shape", [0, 111]), ("shape", [102., 111]),
+                           ("origin_xyz", [0., 0.]), ("origin_xyz", [False, 0., 0.]),
+                           ("origin_quaternion", [0., 0., 0.]),
+                           ("yaw_rad", "0")):
+            with self.subTest(field=key, value=value):
+                report = fixture("C01")
+                attempt = report["planning_attempts"][0]
+                attempt["geometry"][key] = value
+                attempt["map_geometry_sha256"] = digest(attempt["geometry"])
+                report["legs"][0]["map_geometry_sha256"] = attempt["map_geometry_sha256"]
+                with self.assertRaisesRegex(ValueError, "invalid map geometry"):
+                    verify(report, "C01", SHA, SHA)
+
+    def test_geometry_missing_nonfinite_or_extra_fields(self):
+        for name, change in (
+                ("missing shape", lambda g: g.pop("shape")),
+                ("nonfinite origin", lambda g: g.update(origin_xyz=[float("nan"), 0., 0.])),
+                ("nonfinite yaw", lambda g: g.update(yaw_rad=float("inf"))),
+                ("extra field", lambda g: g.update(extra="unexpected"))):
+            with self.subTest(case=name):
+                report = fixture("C01")
+                change(report["planning_attempts"][0]["geometry"])
+                with self.assertRaisesRegex(ValueError, "invalid map geometry"):
+                    verify(report, "C01", SHA, SHA)
+
+    def test_geometry_numeric_representation(self):
+        report = fixture("C01")
+        # A JSON reader may represent integral coordinates as ints. Grid emits
+        # ROS-derived numeric fields as floats.
+        report["planning_attempts"][0]["geometry"].update(
+            origin_xyz=[-1, -2, 0], origin_quaternion=[0, 0, 0, 1], yaw_rad=0)
+        verify(report, "C01", SHA, SHA)
+
     def test_start_may_lie_at_grid_cell_corner(self):
         report = fixture("C01")
         report["legs"][0]["points"][0] = [.025, -.025]
@@ -161,7 +224,7 @@ class VerifyMissionTest(unittest.TestCase):
         report["legs"][1]["start_map_xy"] = [.6, .25]
         report["planning_attempts"][1]["start"]["map_xy"] = [.6, .25]
         report["legs"][1]["points"][0] = [.6, .25]
-        with self.assertRaisesRegex(ValueError, "return leg start contradicts outbound final"):
+        with self.assertRaisesRegex(ValueError, r"map delta=0\.1 m; continuous motion unverified"):
             verify(report, "C04", SHA, SHA)
 
         report = fixture()
