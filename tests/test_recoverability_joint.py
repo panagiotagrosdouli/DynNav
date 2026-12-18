@@ -192,3 +192,11 @@ def test_joint_oracle_accepts_multiple_safe_targets():
     assert exact_joint_safe_return_probability(
         grid, (2, 1), {(0, 0), (0, 2)}, hazard
     ) == pytest.approx(0.5)
+
+
+@pytest.mark.parametrize('limit', [True, -1, 1.5, float('nan'), float('inf'), -float('inf')])
+def test_joint_oracle_rejects_invalid_enumeration_limit(limit):
+    grid = GridMap.from_obstacles(2, 1)
+    hazard = JointTopologyHazardBelief(frozenset(), {frozenset(): 1.0})
+    with pytest.raises(ValueError, match='max_hazard_cells'):
+        exact_joint_safe_return_probability(grid, (1, 0), {(0, 0)}, hazard, max_hazard_cells=limit)
