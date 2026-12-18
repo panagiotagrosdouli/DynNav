@@ -340,10 +340,26 @@ def main():
         save(node.grid,args.out)
         base=node.xy()
         for leg in range(2 if args.id=='C04' else 1):
-            if not wait(ready,10):
+            # Preserve independently observed poses across the inter-leg gap.
+            if leg:
+                transition = dict(outbound_final_map_xy=report['legs'][-1]['final_map_xy'], samples=[])
+                report['interleg_transition'] = transition
+                def transition_ready():
+                    xy = node.xy()
+                    if xy is not None:
+                        transition['samples'].append(dict(clock_ns=node.last_clock, map_xy=xy,
+                                                          odom_xy=node.odom_xy, odom_motion=node.odom_motion))
+                    return ready()
+                readiness = wait(transition_ready,10)
+            else:
+                readiness = wait(ready,10)
+            if not readiness:
                 raise RuntimeError('live readiness lost before mission leg')
             handle=future=result=None
             start=node.xy()
+            if leg:
+                transition['return_start_map_xy'] = start
+                transition['map_gap_m'] = math.dist(transition['outbound_final_map_xy'],start)
             if args.id == 'C04' and leg == 0:
                 base = start  # Bind home to the outbound planning pose.
             odom_start=node.odom_xy
