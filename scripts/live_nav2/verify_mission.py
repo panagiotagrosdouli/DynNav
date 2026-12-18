@@ -76,6 +76,7 @@ def verify(report, mission_id, recorded_sha, expected_sha):
     if not isinstance(legs, list) or not isinstance(attempts, list) or len(legs) != count or len(attempts) != count:
         raise ValueError("incorrect mission leg count")
     home = None
+    prior_final = None
     for i, (leg, attempt) in enumerate(zip(legs, attempts)):
         if not isinstance(leg, dict) or not isinstance(attempt, dict):
             raise ValueError(f"leg {i}: invalid report record")
@@ -105,6 +106,11 @@ def verify(report, mission_id, recorded_sha, expected_sha):
             raise ValueError(f"leg {i}: inconsistent coordinate-derived final error")
         center_bound = check_path(leg, attempt, i)
         if mission_id == "C04":
+            # The next leg's planning pose must be consistent with the
+            # preceding leg's measured final pose. Grid-cell rounding may
+            # change the native path origin, but not the reported start pose.
+            if i and math.dist(leg["start_map_xy"], prior_final) > 1e-6:
+                raise ValueError("return leg start contradicts outbound final pose")
             reported_home = described_xy(attempt.get("home"))
             if i == 0:
                 home = reported_home
@@ -113,6 +119,7 @@ def verify(report, mission_id, recorded_sha, expected_sha):
             elif (reported_home != home or described_xy(attempt.get("target")) != home
                   or math.dist(goal, home) > center_bound):
                 raise ValueError("return leg does not target the original home cell")
+            prior_final = tuple(final)
 
 
 def main():
