@@ -14,6 +14,10 @@
 | [Datasets and experiments](docs/DATASET_EXECUTION_PROGRAM.md) | Third-party recorded data, simulations and outstanding validation |
 | [Limitations](docs/KNOWN_LIMITATIONS.md) | Evidence scope and unresolved questions |
 
+## Evidence update — 2026-12-18
+
+The [live mission repeat](https://github.com/panagiotagrosdouli/DynNav/actions/runs/50381742996) passed C03, C04 and C07; C01 failed before motion because observed start-cell center clearance (0.282843 m) was below the required 0.320711 m. C04 reported two successful legs with terminal errors 0.092644 m and 0.023489 m, identical outbound start/home coordinates and continuous inter-leg pose evidence ([artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/50381742996/artifacts/17265327461)). C07 passed on a straight route with identical classic/safe target selection. These observations are from job logs and artifact metadata, not independently downloaded archives. The bounded stationary SLAM readiness intervention in PR #603 remains pending live validation. No physical trial, general safety guarantee or comparative superiority is established.
+
 ## Evidence update — 2026-12-16
 
 The [C01 controller repeat](docs/audits/C01_CONTROLLER_REPEAT_2026-12-16.md) records a failed shared-TurtleBot3 simulation mission (Nav2 status 6, error 105; final position error 0.115835 m; displacement 0.617872 m). Passing the separate 0.15 m position gate did not satisfy the active 0.10 m XY goal tolerance or the action-success gate. The conservative controller-path adaptation in PR #510 preserves the native planner result and is a candidate correction, not an accepted mission outcome. The December 16 C03 repeat passed on a straight route with identical native/controller points (0.550000 m); it does not demonstrate a causal benefit on turning routes or establish C01 success. See the [C03 evidence receipt](evidence/c03_verified_live_repeat_2026-12-16.json). No physical trial or general safety guarantee follows. [Evidence audit and scope](docs/audits/AGENT_04_INITIAL_AUDIT_2026-12-16.md).
@@ -70,7 +74,7 @@ The synthetic action test starts only the planner server; no motion controller o
 | C01 — Atlas ERGO checkpoint / FollowPath | Cost 10, 11 expansions, 0.543135 m displacement, 0.118683 m map error; status 6, error 105, strict gate FAILED. | [Actual MP4, GIF, ROS bag, JSON](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324/artifacts/16786100679) |
 | C03 — repeat | PASS: cost 14.08, 35 expansions, displacement 0.446425 m, terminal error 0.099279 m; status 4, error 0. | [Verified recording and bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49343704651/artifacts/16786556195) |
 | C04 — outbound and return | PASS 2/2 legs: displacement 0.449423 / 0.468676 m, terminal errors 0.089691 / 0.019024 m; both status 4, error 0. | [Verified recording and bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49343704651/artifacts/16787232764) |
-| C07 | Earlier strict gate failed; follow-up still not verified. | [Earlier run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324) |
+| C07 — December 18 repeat | PASS: status 4, error 0; displacement 0.394265 m, final error 0.099975 m. Classic and safe frontier scoring selected the same target; no comparative advantage established. | [Run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/50381742996/artifacts/17264839654) |
 
 The shared TurtleBot3 integration platform is distinct from the 26 dedicated SDF robot models. [Live experiment method and scope](scripts/live_nav2/README.md) · [Actual workflow](.github/workflows/live-nav2-contributions.yml) · [Earlier lifecycle failures](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49322112535).
 
