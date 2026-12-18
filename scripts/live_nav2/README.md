@@ -20,3 +20,21 @@ The other 22 registered tracks require their own application-specific integratio
 ## Controller configuration readback
 
 The archived C01 run aborted with error 105 (Failed to make progress); the retained configuration used a 0.5 m progress radius and 10 s allowance. The current short-path simulation protocol uses 0.10 m and 20 s respectively, with 0.10 m xy and 0.25 rad yaw goal tolerances. Before sending FollowPath, the mission now queries the actual active controller_server parameters and rejects mismatches. It retains the values in mission.json. The existing independent final-position, displacement and successful-action requirements are unchanged. This is simulation commissioning, not a physical robot controller configuration or evidence of success.
+
+## Report consistency and C04 pose handoff
+
+The report verifier recomputes the SHA-256 of each planning attempt's map geometry
+(frame, grid shape, resolution, origin position and quaternion, and yaw) using
+the producer's canonical JSON representation. It checks consistency with the
+digest in the leg and planning attempt, not the occupancy payload or external
+artifact authenticity. A matching digest does not establish physical accuracy.
+
+C04's existing 1e-6 m inter-leg map-pose gate is a conservative equality check
+on two recorded coordinates, not a calibrated localization tolerance. The
+outbound final pose and return planning start are separate TF queries; an
+intervening SLAM update can produce a difference without robot motion, and
+equal coordinates do not prove uninterrupted motion. The existing rejection
+rule is retained pending a timestamped TF/odometry handoff protocol. Rejections
+now include the measured map-pose delta; neither a pass nor a failure of this
+check establishes physical continuity. No action-result or displacement gate
+is relaxed.
