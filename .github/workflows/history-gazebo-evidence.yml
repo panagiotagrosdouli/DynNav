@@ -162,6 +162,25 @@ jobs:
               assert len({r['closure_realized'] for r in rows}) == 1
           summary = {planner: {'trials': sum(r['planner_id']==planner for r in trials), 'valid_trials': sum(r['planner_id']==planner and r['valid_trial'] for r in trials), 'trigger_observed': sum(r['planner_id']==planner and r.get('trigger_observed',False) for r in trials), 'closure_applied': sum(r['planner_id']==planner and r.get('closure_applied',False) for r in trials), 'navigation_success': sum(r['planner_id']==planner and r.get('navigation_success',False) for r in trials), 'irreversible_failures': sum(r['planner_id']==planner and r.get('operational_irreversible_failure',False) for r in trials)} for planner in ('NavFn','DynNavShortest','DynNavHistory')}
           Path('/tmp/dynnav_history/results/audit_summary.json').write_text(json.dumps(summary, indent=2, sort_keys=True))
+          # Secondary descriptive endpoints; do not redefine the frozen primary endpoint.
+          secondary = {}
+          for planner in summary:
+              rows = [r for r in trials if r['planner_id'] == planner and r['valid_trial']]
+              assessed = [r for r in rows if type(r.get('recovery_feasible')) is bool]
+              closed = [r for r in assessed if r['closure_applied']]
+              successful = [r for r in assessed if r['navigation_success']]
+              secondary[planner] = {
+                  'valid_trials': len(rows),
+                  'terminal_recovery_assessed': len(assessed),
+                  'terminal_recovery_missing': len(rows) - len(assessed),
+                  'terminal_recovery_feasible': sum(r['recovery_feasible'] is True for r in assessed),
+                  'closure_applied_recovery_assessed': len(closed),
+                  'closure_applied_terminal_recovery_infeasible': sum(r['recovery_feasible'] is False for r in closed),
+                  'successful_navigation_recovery_assessed': len(successful),
+                  'successful_navigation_terminal_recovery_infeasible': sum(r['recovery_feasible'] is False for r in successful),
+              }
+          Path('/tmp/dynnav_history/results/secondary_recovery_summary.json').write_text(json.dumps(secondary, indent=2, sort_keys=True))
+          print(json.dumps(secondary, indent=2, sort_keys=True))
           print(json.dumps(summary, indent=2, sort_keys=True))
           PY
       - name: Upload raw action-triggered evidence
