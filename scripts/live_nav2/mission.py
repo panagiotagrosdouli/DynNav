@@ -349,8 +349,23 @@ def main():
                     if xy is not None:
                         transition['samples'].append(dict(clock_ns=node.last_clock, map_xy=xy,
                                                           odom_xy=node.odom_xy, odom_motion=node.odom_motion))
-                    return ready()
+                    # Require fresh odometry and a sustained stationary interval before replanning.
+                    motion = node.odom_motion
+                    stationary = (ready() and motion is not None and node.odom_time is not None
+                                  and time.monotonic()-node.odom_time < .5
+                                  and math.hypot(motion['linear_x_mps'],motion['linear_y_mps']) <= .01
+                                  and abs(motion['angular_z_radps']) <= .02)
+                    now = node.last_clock
+                    if not stationary or now is None:
+                        transition.pop('stationary_since_ns',None)
+                        return False
+                    since = transition.setdefault('stationary_since_ns',now)
+                    if now < since:
+                        transition['stationary_since_ns'] = now
+                        return False
+                    return now-since >= 500_000_000
                 readiness = wait(transition_ready,10)
+                transition['stationary_gate_passed'] = readiness
             else:
                 readiness = wait(ready,10)
             if not readiness:
