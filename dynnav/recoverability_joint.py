@@ -142,8 +142,8 @@ def exact_joint_safe_return_probability(
 
     grid.validate()
     hazard.validate(grid)
-    if max_hazard_cells < 0:
-        raise ValueError("max_hazard_cells must be non-negative")
+    if type(max_hazard_cells) is not int or max_hazard_cells < 0:
+        raise ValueError("max_hazard_cells must be a non-negative integer")
 
     future_cells = hazard.closure_cells - {start}
     if len(future_cells) > max_hazard_cells:
