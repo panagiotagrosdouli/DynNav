@@ -1,18 +1,32 @@
 # DynNav — Autonomous Robotics & Recoverability Research
 
-**Panagiota Grosdouli · Robotics research under uncertainty and action-triggered topology change**
+**Panagiota Grosdouli · Autonomous navigation, motion planning and safe autonomy under uncertainty**
 
-[Ελληνικά](README_GR.md) · [Start here](docs/START_HERE.md) · [Research manuscript](paper/dynnav_r/main.tex) · [Contribution index](docs/CONTRIBUTION_INDEX.md) · [Reproducibility](docs/REPRODUCIBILITY.md)
+[Ελληνικά](README_GR.md) · [Project website](https://dyn-nav.vercel.app) · [Start here](docs/START_HERE.md) · [Research manuscript](paper/dynnav_r/main.tex)
 
-**Research question.** Can a robot distinguish two visits to the same geometric position when its executed actions have activated different future route-closure hazards? The publication track studies history-conditioned safe-return reliability. The model predicts connectivity to a designated safe set under future closures; this is not a guarantee of physical return, collision avoidance, or hardware safety.
+DynNav is an independent robotics research project exploring how autonomous mobile robots can plan and replan in partially observed, dynamically changing environments. It combines algorithmic research with ROS 2 / Nav2 integration, simulation and reproducible experiments.
 
-| Explore | Scope |
+## Research focus
+
+The central research question is whether a robot should distinguish visits to the same geometric position when its previous actions have activated different future route-closure hazards. The publication track investigates history-conditioned safe-return reliability: predicted connectivity to a designated safe set under future closures, rather than a guarantee of physical return or collision avoidance.
+
+- **Motion planning:** classical and learning-augmented search, belief-space planning and risk-aware replanning.
+- **Recoverability:** history-dependent topology changes and safe-return reliability.
+- **Robotics engineering:** ROS 2 Jazzy, native C++ Nav2 plugins, Python, Gazebo Harmonic and TurtleBot3.
+- **Experimental validation:** baseline comparisons, automated tests, simulator recordings and documented failure cases.
+
+## Explore the project
+
+| Resource | Scope |
 |---|---|
+| [Five-minute project tour](docs/PROJECT_TOUR.md) | Quick introduction |
 | [Core mathematics and algorithms](docs/REPOSITORY_GUIDE.md) | History-aware planning, exact connectivity oracles and approximations |
 | [Robotics architecture](docs/SYSTEM_ARCHITECTURE.md) | Research stack and ROS 2 / Nav2 integration boundaries |
-| [Research portfolio](docs/AUTHENTIC_CONTRIBUTION_INDEX.md) | Contribution-specific evidence and open gates |
-| [Datasets and experiments](docs/DATASET_EXECUTION_PROGRAM.md) | Third-party recorded data, simulations and outstanding validation |
-| [Limitations](docs/KNOWN_LIMITATIONS.md) | Evidence scope and unresolved questions |
+| [Contribution index](docs/CONTRIBUTION_INDEX.md) · [Research evidence](docs/AUTHENTIC_CONTRIBUTION_INDEX.md) | Contribution-specific evidence and open gates |
+| [Datasets and experiments](docs/DATASET_EXECUTION_PROGRAM.md) | Recorded data, simulations and outstanding validation |
+| [Reproducibility](docs/REPRODUCIBILITY.md) · [Limitations](docs/KNOWN_LIMITATIONS.md) | Experimental methods and evidence boundaries |
+
+**Research status:** ongoing. Native planner tests and selected live simulation missions are documented below, including failures and repeatability limitations. Physical robot validation and general safety or comparative superiority claims remain open.
 
 ## Evidence update — 2026-12-18
 
