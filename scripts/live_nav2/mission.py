@@ -186,6 +186,7 @@ class Live(Probe):
         super().__init__(base_frame=base_frame)
         self.grid = None
         self.odom_xy = None
+        self.odom_motion = None
         qos = QoSProfile(depth=1,reliability=ReliabilityPolicy.RELIABLE,
                          durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.plan_pub = self.create_publisher(NavPath,'/dynnav/research_path',qos)
@@ -205,6 +206,11 @@ class Live(Probe):
         super().on_odom(msg)
         p=msg.pose.pose.position
         self.odom_xy=(p.x,p.y) if self.odom_time is not None else None
+        q=msg.pose.pose.orientation
+        t=msg.twist.twist
+        motion=dict(yaw_rad=math.atan2(2*(q.w*q.z+q.x*q.y),1-2*(q.y*q.y+q.z*q.z)),
+                    linear_x_mps=t.linear.x,linear_y_mps=t.linear.y,angular_z_radps=t.angular.z)
+        self.odom_motion=motion if self.odom_time is not None and all(math.isfinite(v) for v in motion.values()) else None
 
     def xy(self):
         if not self.tf.can_transform('map',self.base_frame,Time()):
@@ -395,6 +401,7 @@ def main():
                     if xy is not None:
                         trace.append(dict(wall_elapsed_s=now-trace_start,
                                           map_xy=xy, odom_xy=node.odom_xy,
+                                          odom_motion=node.odom_motion if node.odom_xy is not None else None,
                                           goal_error_m=math.dist(xy,points[-1])))
                 return result.done()
             trace_start = time.monotonic()
