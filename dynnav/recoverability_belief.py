@@ -19,7 +19,7 @@ from collections import deque
 from collections.abc import Mapping
 from dataclasses import dataclass
 from itertools import product
-from numbers import Real
+from numbers import Integral, Real
 
 from dynnav.planners.grid_map import GridCell, GridMap
 
@@ -31,7 +31,12 @@ class TopologyHazardBelief:
     closure_probability: Mapping[GridCell, float]
 
     def validate(self, grid: GridMap) -> None:
+        if not isinstance(self.closure_probability, Mapping):
+            raise ValueError('closure_probability must be a mapping')
         for cell, probability in self.closure_probability.items():
+            if (not isinstance(cell, tuple) or len(cell) != 2
+                    or any(not isinstance(v, Integral) or isinstance(v, bool) for v in cell)):
+                raise ValueError('hazard cell must be a pair of integer grid coordinates')
             if not grid.in_bounds(cell):
                 raise ValueError(f"hazard cell outside grid: {cell}")
             if cell in grid.obstacles:

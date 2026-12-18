@@ -117,3 +117,15 @@ def test_exact_enumeration_guard_prevents_accidental_exponential_benchmark():
             hazard,
             max_hazard_cells=2,
         )
+
+
+@pytest.mark.parametrize('cell', [(1.0, 0), (True, 0), (1,), (1, 0, 0), '10'])
+def test_independent_hazard_rejects_malformed_coordinates(cell):
+    grid = GridMap.from_obstacles(3, 1)
+    with pytest.raises(ValueError, match='integer grid coordinates'):
+        exact_safe_return_probability(grid, (2, 0), {(0, 0)}, TopologyHazardBelief({cell: 0.5}))
+
+
+def test_independent_hazard_requires_mapping():
+    with pytest.raises(ValueError, match='must be a mapping'):
+        exact_safe_return_probability(GridMap.from_obstacles(3, 1), (2, 0), {(0, 0)}, TopologyHazardBelief([]))
