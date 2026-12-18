@@ -33,3 +33,28 @@ def test_summary_contains_all_hazard_counts_and_zero_max_error() -> None:
     )
     assert summary["hazard_counts"] == [1, 2, 4]
     assert summary["max_cut_absolute_error"] == pytest.approx(0.0)
+
+
+@pytest.mark.parametrize('kind', ['missing', 'duplicate', 'unknown'])
+def test_summary_rejects_invalid_pairing(kind):
+    from dataclasses import replace
+
+    records = run_cut_scaling_benchmark(hazard_counts=(1, 2))
+    if kind == 'missing':
+        records.pop()
+    elif kind == 'duplicate':
+        records.append(records[0])
+    else:
+        records.append(replace(records[0], method='unknown'))
+    with pytest.raises(ValueError, match='records'):
+        summarize_cut_scaling(records)
+
+
+def test_invalid_pairing_does_not_write_artifacts(tmp_path):
+    from dynnav.experiments.cut_scaling_benchmark import write_cut_scaling_artifacts
+
+    records = run_cut_scaling_benchmark(hazard_counts=(1,))[:1]
+    target = tmp_path / 'invalid'
+    with pytest.raises(ValueError, match='matched'):
+        write_cut_scaling_artifacts(records, target)
+    assert not target.exists()
