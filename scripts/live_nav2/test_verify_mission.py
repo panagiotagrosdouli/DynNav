@@ -233,6 +233,16 @@ class VerifyMissionTest(unittest.TestCase):
         report["legs"][1]["points"][0] = [.6, .1500005]
         verify(report, "C04", SHA, SHA)
 
+    def test_c04_shifted_home_anchor(self):
+        report = fixture()
+        for attempt in report['planning_attempts']:
+            attempt['home']['map_xy'] = [3., 3.]
+        report['planning_attempts'][1]['target']['map_xy'] = [3., 3.]
+        report['legs'][1].update(goal_map_xy=[3., 3.], final_map_xy=[3., 3.],
+                                 final_error_m=0., points=[[.6, .15], [3., 3.]])
+        with self.assertRaisesRegex(ValueError, 'outbound home differs'):
+            verify(report, 'C04', SHA, SHA)
+
     def test_c04_return_home_binding(self):
         # A formally 'successful' action unrelated to the outbound home
         # does not demonstrate a return leg.
