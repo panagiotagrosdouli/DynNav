@@ -38,6 +38,8 @@ tracking=controller['FollowPath']
 if tracking.get('plugin','').endswith('MPPIController'):
     tracking['PathAlignCritic']['threshold_to_consider']=.15
     tracking['PathAngleCritic']['threshold_to_consider']=.15
+    # Experimental low-speed tracking for sub-metre simulation missions.
+    tracking['vx_max']=.20
 for name in controller.get('progress_checker_plugins', ['progress_checker']):
     cfg=controller[name]
     if cfg.get('plugin','').endswith('SimpleProgressChecker'):
