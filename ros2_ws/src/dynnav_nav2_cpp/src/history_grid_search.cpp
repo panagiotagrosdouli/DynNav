@@ -195,7 +195,7 @@ public:
         probability += mass;
       }
     }
-    return probability;
+    return std::clamp(probability, 0.0, 1.0);
   }
 
   double robust(const std::size_t current, const std::uint64_t active_mask)
