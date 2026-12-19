@@ -200,7 +200,7 @@ class Runtime(unittest.TestCase):
 
 def merge_fixture():
     sha='a'*40;base='b'*40;repo={'full_name':REPO}
-    s={'pr':{'number':1,'state':'open','draft':False,'merged':False,'mergeable':True,'mergeable_state':'clean','head':{'sha':sha,'ref':ROLES['08'].branch,'repo':repo},'base':{'sha':base,'ref':'main','repo':repo},'user':{'login':'author'}},'base':{'protected':True,'commit':{'sha':base}},'checks':[{'name':'CI','head_sha':sha,'status':'completed','conclusion':'success'}],'protection':{'required_status_checks':{'strict':True,'contexts':['CI'],'checks':[{'context':'CI','app_id':-1}]},'required_pull_request_reviews':{'required_approving_review_count':1,'dismiss_stale_reviews':True},'enforce_admins':{'enabled':True}},'statuses':[],'reviews':[{'id':1,'state':'APPROVED','user':{'login':'reviewer'},'commit_id':sha}],'diff_sha256':'abc'}
+    s={'pr':{'number':1,'state':'open','draft':False,'merged':False,'mergeable':True,'mergeable_state':'clean','head':{'sha':sha,'ref':ROLES['08'].branch,'repo':repo},'base':{'sha':base,'ref':'main','repo':repo},'user':{'login':'author'}},'base':{'protected':True,'commit':{'sha':base}},'checks':[{'name':'CI','head_sha':sha,'status':'completed','conclusion':'success'}],'protection':{'required_status_checks':{'strict':True,'contexts':['CI'],'checks':[{'context':'CI','app_id':-1}]},'required_pull_request_reviews':{'required_approving_review_count':1,'dismiss_stale_reviews':True,'bypass_pull_request_allowances':{'users':[],'teams':[],'apps':[]}},'enforce_admins':{'enabled':True}},'statuses':[],'reviews':[{'id':1,'state':'APPROVED','user':{'login':'reviewer'},'commit_id':sha}],'diff_sha256':'abc'}
     r={'number':1,'head':sha,'base':base,'diff_sha256':'abc','approved':True,'reviewer':'reviewer'}
     return s,r
 
@@ -221,6 +221,25 @@ class MergeGate(unittest.TestCase):
             elif edit=='omitted_required':s['protection']['required_status_checks']['contexts'].append('other')
             else:required=[]
             self.assertTrue(eligibility(s,r,required),edit)
+    def test_review_bypass_policy_blocks_authorized_merge(self):
+        for allowances in (None, {}, {'users': [], 'teams': []},
+                           {'users': [{'login':'example'}], 'teams': [], 'apps': []},
+                           {'users': [], 'teams': [{'slug':'example'}], 'apps': []},
+                           {'users': [], 'teams': [], 'apps': [{'slug':'example'}]},
+                           {'users': [], 'teams': [], 'apps': None},
+                           {'users': [], 'teams': [], 'apps': [], 'unknown': []}):
+            with self.subTest(allowances=allowances):
+                s,r=merge_fixture()
+                policy=s['protection']['required_pull_request_reviews']
+                if allowances is None:
+                    del policy['bypass_pull_request_allowances']
+                else:
+                    policy['bypass_pull_request_allowances']=allowances
+                self.assertIn('Explicit empty review bypass allowances not verified',eligibility(s,r,['CI']))
+                class Client:
+                    def inspect(self,n):return s
+                    def repo(self,*a,**k):raise AssertionError('unexpected merge transport')
+                self.assertFalse(merge_if_eligible(Client(),1,r,['CI'],authorized=True)['merged'])
     def test_no_live_mutation_by_default(self):
         s,r=merge_fixture()
         class Client:
@@ -249,12 +268,43 @@ class MergeGate(unittest.TestCase):
             self.assertEqual(snap['github_requests_recorded'],4)
             self.assertEqual(snap['pulls'][0]['body']['checks'][0]['conclusion'],'success')
             self.assertEqual(next(o['body'] for o in snap['observations'] if o['name']=='github_ci')['obsolete_candidates_not_cancelled'],[2])
+    def test_protection_changed_after_inspection_blocks_merge(self):
+        from copy import deepcopy
+        for change in ('review_bypass', 'checks', 'unknown'):
+            with self.subTest(change=change):
+                s,r=merge_fixture()
+                protection=deepcopy(s['protection'])
+                if change=='review_bypass':
+                    protection['required_pull_request_reviews']['bypass_pull_request_allowances']['users']=[{'login':'new'}]
+                elif change=='checks':
+                    protection['required_status_checks']['strict']=False
+                else:
+                    protection=None
+                class Client:
+                    def inspect(self,n):return s
+                    def repo(self,path,**kwargs):
+                        if path=='/branches/main':return s['base']
+                        if path=='/branches/main/protection':return protection
+                        raise AssertionError('merge transport must not run with changed policy')
+                self.assertFalse(merge_if_eligible(Client(),1,r,['CI'],authorized=True)['merged'])
+    def test_emergency_stop_after_policy_read_blocks_merge(self):
+        s,r=merge_fixture()
+        class Client:
+            policy_read=False
+            def inspect(self,n):return s
+            def repo(self,path,**kwargs):
+                if path=='/branches/main/protection':self.policy_read=True;return s['protection']
+                if path=='/branches/main':return s['base']
+                raise AssertionError('unexpected merge after stop')
+        client=Client()
+        self.assertFalse(merge_if_eligible(client,1,r,['CI'],authorized=True,stop=lambda:client.policy_read)['merged'])
     def test_exact_head_merge_and_verify_mock_transport(self):
         s,r=merge_fixture();merged='c'*40
         class Client:
             did_merge=False
             def inspect(self,n):return s
             def repo(self,path,**kwargs):
+                if path=='/branches/main/protection':return s['protection']
                 if path.endswith('/merge'):
                     assert kwargs['body']['sha']==r['head'];self.did_merge=True;return {'merged':True,'sha':merged}
                 return {'merged':True} if path.startswith('/pulls/') else {'protected':True,'commit':{'sha':merged if self.did_merge else r['base']}}
