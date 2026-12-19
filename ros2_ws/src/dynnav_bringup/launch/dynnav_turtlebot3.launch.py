@@ -50,6 +50,10 @@ def _setup(context):
                 "use_composition": "False",
                 "autostart": flag("autostart"),
                 "use_sim_time": "True",
+                "x_pose": value("x_pose"),
+                "y_pose": value("y_pose"),
+                "z_pose": value("z_pose"),
+                "yaw": value("yaw"),
             }.items(),
         ),
     ]
@@ -68,5 +72,9 @@ def generate_launch_description():
         DeclareLaunchArgument("map", default_value=str(nav2 / "maps" / "tb3_sandbox.yaml")),
         DeclareLaunchArgument("base_params_file",
                               default_value=str(nav2 / "params" / "nav2_params.yaml")),
+        DeclareLaunchArgument("x_pose", default_value="-2.00"),
+        DeclareLaunchArgument("y_pose", default_value="-0.50"),
+        DeclareLaunchArgument("z_pose", default_value="0.01"),
+        DeclareLaunchArgument("yaw", default_value="0.00"),
         OpaqueFunction(function=_setup),
     ])
