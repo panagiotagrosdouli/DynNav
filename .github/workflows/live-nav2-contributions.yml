@@ -38,6 +38,10 @@ jobs:
       max-parallel: 2
       matrix:
         id: [C01, C03, C04, C07]
+        policy: [experimental]
+        include:
+          - id: C03
+            policy: baseline
     defaults:
       run:
         shell: bash
@@ -69,20 +73,21 @@ jobs:
           source /opt/ros/jazzy/setup.bash
           source install/setup.bash
           git config --global --add safe.directory "$PWD"
-          out="$PWD/results/live_nav2/${{ matrix.id }}"
+          out="$PWD/results/live_nav2/${{ matrix.id }}-${{ matrix.policy }}"
           mkdir -p "$out"
           git rev-parse HEAD > "$out/source_revision.txt"
           gz sim --versions > "$out/gazebo_versions.txt"
-          xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX' bash scripts/live_nav2/record.sh "$out" "${{ matrix.id }}"
+          xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX' bash scripts/live_nav2/record.sh "$out" "${{ matrix.id }}" "${{ matrix.policy }}"
       - name: Verify successful mission report and exact checkout identity
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
-          python3 scripts/live_nav2/verify_mission.py --out "results/live_nav2/${{ matrix.id }}" --id "${{ matrix.id }}" --expected-sha "$EXPECTED_SHA"
+          python3 scripts/live_nav2/verify_mission.py --out "results/live_nav2/${{ matrix.id }}-${{ matrix.policy }}" --id "${{ matrix.id }}" --expected-sha "$EXPECTED_SHA"
+          python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); p=sys.argv[2]; assert r["policy"] == p; assert r["id"] != "C03" or all(leg["details"]["lambda_uncert"] == (0 if p == "baseline" else 2) for leg in r["legs"])' "results/live_nav2/${{ matrix.id }}-${{ matrix.policy }}/mission.json" "${{ matrix.policy }}"
       - name: Print live Nav2 failure diagnostics
         if: failure()
         run: |
-          out="$PWD/results/live_nav2/${{ matrix.id }}"
+          out="$PWD/results/live_nav2/${{ matrix.id }}-${{ matrix.policy }}"
           for log in "$out/launch.log" "$out/rviz.log" "$out/bag.log"; do
             if test -f "$log"; then tail -100 "$log"; fi
           done
@@ -90,7 +95,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: live-nav2-${{ matrix.id }}
-          path: results/live_nav2/${{ matrix.id }}/
+          name: live-nav2-${{ matrix.id }}-${{ matrix.policy }}
+          path: results/live_nav2/${{ matrix.id }}-${{ matrix.policy }}/
           if-no-files-found: warn
           retention-days: 30
