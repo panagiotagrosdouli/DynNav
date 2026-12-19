@@ -114,6 +114,16 @@ def plans(rid, grid, start, target=None, base=None):
     s = grid.cell(start)
     costs = grid.reachable(s)
     options = [c for c,n in costs.items() if .42 <= math.dist(start,grid.point(c)) <= .85 and n*grid.res <= 1.3]
+    # C04 must leave enough conservative clearance for the robot to settle
+    # after the outbound action result before the return handoff is planned.
+    # Require one additional map cell of clearance for the outbound target;
+    # never lower the base clearance gate or accept an unsafe fallback.
+    handoff_margin = grid.res if rid == 'C04' and target is None else 0.0
+    if handoff_margin:
+        options = [c for c in options
+                   if grid.clear[c[1], c[0]] >= grid.required_clearance + handoff_margin]
+        if not options:
+            raise RuntimeError('no eligible C04 goal with conservative handoff clearance margin')
     options.sort(key=lambda c:(-math.dist(start,grid.point(c)),costs[c],c))
     if target is not None:
         goal = grid.cell(target)
@@ -186,6 +196,9 @@ def plans(rid, grid, start, target=None, base=None):
                        controller_length_m=sum(math.dist(a,b) for a,b in zip(points,points[1:])),
                        controller_scope=('geometric adaptation only; reported belief cost is native grid cost' if rid == 'C03'
                                           else 'geometric adaptation only; reported ERGO cost is native grid cost'))
+    if rid == 'C04' and target is None:
+        details['handoff_clearance_margin_m'] = handoff_margin
+        details['handoff_candidate_count'] = len(options)
     return points,details
 
 
