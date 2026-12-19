@@ -30,7 +30,7 @@ def project_velocity(desired, position, obstacles, *, radius, dt, max_axis_speed
     # domain, not a physical operating limit. It bounds subtraction, squared
     # distances and objective evaluation, and excludes extreme desired/box
     # ratios where the objective cannot reliably distinguish candidates.
-    if (max(abs(float(s)) for s in scalars) > 1e6
+    if (max(abs(float(s)) for s in scalars) >= 1e6
             or min(radius, dt, max_axis_speed) < 1e-6
             or any(np.any(np.abs(x) > 1e6) for x in (desired, position, obstacles))
             or np.max(np.abs(desired)) > 2**20 * max_axis_speed):
