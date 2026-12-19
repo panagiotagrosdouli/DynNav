@@ -110,7 +110,9 @@ class Grid:
         return costs
 
 
-def plans(rid, grid, start, target=None, base=None):
+def plans(rid, grid, start, target=None, base=None, policy='experimental'):
+    if policy not in ('experimental', 'baseline') or (policy == 'baseline' and rid != 'C03'):
+        raise ValueError('baseline currently supported only for C03')
     s = grid.cell(start)
     costs = grid.reachable(s)
     options = [c for c,n in costs.items() if .42 <= math.dist(start,grid.point(c)) <= .85 and n*grid.res <= 1.3]
@@ -147,11 +149,14 @@ def plans(rid, grid, start, target=None, base=None):
         route,details = r['path'],r['details']
     elif rid == 'C03':
         model = load('contributions/03_belief_risk_planning/code/belief_space_planner.py','live_belief')
-        r = model.belief_astar(grid.blocked,s,goal,lambda_uncert=2.)
+        weight = 0. if policy == 'baseline' else 2.
+        r = model.belief_astar(grid.blocked,s,goal,lambda_uncert=weight)
         if not r['found']:
             raise RuntimeError('belief planner failed')
         route = r['path']
         details = {k:r[k] for k in ('cost','expansions','final_uncertainty')}
+        details['policy'] = policy
+        details['lambda_uncert'] = weight
         details['covariance_scope'] = 'declared additive model; not measured calibration'
     elif rid == 'C04':
         m = load('contributions/04_irreversibility_returnability/code/returnability_map.py','live_return_map')
@@ -257,6 +262,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--id',required=True,choices=('C01','C03','C04','C07'))
     parser.add_argument('--out',required=True,type=Path)
+    parser.add_argument('--policy', choices=('experimental','baseline'), default='experimental')
     parser.add_argument('--clearance',type=float,default=.25)
     parser.add_argument('--base-frame',default='base_link',choices=('base_link','base_footprint'))
     parser.add_argument('--platform',default='shared TurtleBot3 simulation')
@@ -265,10 +271,12 @@ def main():
         parser.error('isolated simulation domain required')
     if not math.isfinite(args.clearance) or args.clearance < .25:
         parser.error('clearance must be finite and at least 0.25 m')
+    if args.policy == 'baseline' and args.id != 'C03':
+        parser.error('baseline currently supported only for C03')
     args.out.mkdir(parents=True,exist_ok=True)
     rclpy.init()
     node=Live(args.base_frame)
-    report={'id':args.id,'passed':False,'platform':args.platform+' / ROS 2 Jazzy / Gazebo Harmonic / live SLAM Toolbox / Nav2 FollowPath','clearance_m':args.clearance,'base_frame':args.base_frame,'physical_robot_trials':0,'legs':[],'planning_attempts':[]}
+    report={'id':args.id,'policy':args.policy,'passed':False,'platform':args.platform+' / ROS 2 Jazzy / Gazebo Harmonic / live SLAM Toolbox / Nav2 FollowPath','clearance_m':args.clearance,'base_frame':args.base_frame,'physical_robot_trials':0,'legs':[],'planning_attempts':[]}
     handle=None
     future=None
     result=None
@@ -470,7 +478,7 @@ def main():
                          native_path_validated=False)
             report['planning_attempts'].append(attempt)
             try:
-                points,details=plans(args.id,grid,start,target=base if leg else None,base=base)
+                points,details=plans(args.id,grid,start,target=base if leg else None,base=base,policy=args.policy)
             except Exception as exc:
                 attempt['planning_failure']=f'{type(exc).__name__}: {exc}'
                 raise
