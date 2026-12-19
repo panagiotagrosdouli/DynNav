@@ -233,6 +233,37 @@ class VerifyMissionTest(unittest.TestCase):
         report["legs"][1]["points"][0] = [.6, .1500005]
         verify(report, "C04", SHA, SHA)
 
+    def test_c04_stationary_handoff_allows_bounded_settling_gap(self):
+        report = fixture()
+        report["legs"][1]["start_map_xy"] = [.625, .15]
+        report["legs"][1]["points"][0] = [.625, .15]
+        report["planning_attempts"][1]["start"]["map_xy"] = [.625, .15]
+        report["interleg_transition"] = {
+            "outbound_final_map_xy": [.6, .15],
+            "return_start_map_xy": [.625, .15],
+            "map_gap_m": .025,
+            "stationary_gate_passed": True,
+        }
+        verify(report, "C04", SHA, SHA)
+
+        report["interleg_transition"]["stationary_gate_passed"] = False
+        with self.assertRaisesRegex(ValueError, "continuous motion unverified"):
+            verify(report, "C04", SHA, SHA)
+
+    def test_c04_stationary_handoff_rejects_gap_above_map_resolution(self):
+        report = fixture()
+        report["legs"][1]["start_map_xy"] = [.66, .15]
+        report["legs"][1]["points"][0] = [.66, .15]
+        report["planning_attempts"][1]["start"]["map_xy"] = [.66, .15]
+        report["interleg_transition"] = {
+            "outbound_final_map_xy": [.6, .15],
+            "return_start_map_xy": [.66, .15],
+            "map_gap_m": .06,
+            "stationary_gate_passed": True,
+        }
+        with self.assertRaisesRegex(ValueError, "continuous motion unverified"):
+            verify(report, "C04", SHA, SHA)
+
     def test_c04_shifted_home_anchor(self):
         report = fixture()
         for attempt in report['planning_attempts']:

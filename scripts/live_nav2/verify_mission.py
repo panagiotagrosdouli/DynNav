@@ -144,9 +144,22 @@ def verify(report, mission_id, recorded_sha, expected_sha):
             if i:
                 gap = math.dist(leg["start_map_xy"], prior_final)
                 if gap > 1e-6:
-                    raise ValueError("return leg start contradicts outbound final pose "
-                                     f"under the recorded-pose gate (map delta={gap:.9g} m; "
-                                     "continuous motion unverified)")
+                    # The action result can be emitted before the robot has
+                    # fully settled. Accept a bounded settling displacement
+                    # only when the stationary handoff records the same two
+                    # poses and proves the gate passed.
+                    transition = report.get("interleg_transition")
+                    expected_gap = transition.get("map_gap_m") if isinstance(transition, dict) else None
+                    if (not isinstance(transition, dict)
+                            or transition.get("stationary_gate_passed") is not True
+                            or tuple(transition.get("outbound_final_map_xy", ())) != prior_final
+                            or tuple(transition.get("return_start_map_xy", ())) != tuple(leg["start_map_xy"])
+                            or not finite_number(expected_gap)
+                            or not math.isclose(expected_gap, gap, rel_tol=0., abs_tol=1e-9)
+                            or gap > leg["map_resolution_m"]):
+                        raise ValueError("return leg start contradicts outbound final pose "
+                                         f"under the recorded-pose gate (map delta={gap:.9g} m; "
+                                         "continuous motion unverified)")
             reported_home = described_xy(attempt.get("home"))
             if i == 0:
                 home = reported_home
