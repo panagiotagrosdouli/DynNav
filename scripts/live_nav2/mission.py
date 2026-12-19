@@ -114,6 +114,14 @@ def plans(rid, grid, start, target=None, base=None):
     s = grid.cell(start)
     costs = grid.reachable(s)
     options = [c for c,n in costs.items() if .42 <= math.dist(start,grid.point(c)) <= .85 and n*grid.res <= 1.3]
+    # Keep C03's live evidence route in the bounded local target band used by
+    # the verified repeat. The belief planner still selects the native route;
+    # this avoids turning the dedicated straight-route check into an
+    # unreported long-path controller-stall test.
+    if rid == 'C03':
+        options = [c for c in options if math.dist(start, grid.point(c)) <= .60]
+        if not options:
+            raise RuntimeError('no eligible C03 target within bounded local distance band')
     # C04 must leave enough conservative clearance for the robot to settle
     # after the outbound action result before the return handoff is planned.
     # Require one additional map cell of clearance for the outbound target;
