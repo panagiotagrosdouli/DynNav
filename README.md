@@ -24,7 +24,7 @@ The central research question is whether a robot should distinguish visits to th
 | [Robotics architecture](docs/SYSTEM_ARCHITECTURE.md) | Research stack and ROS 2 / Nav2 integration boundaries |
 | [Contribution index](docs/CONTRIBUTION_INDEX.md) · [Research evidence](docs/AUTHENTIC_CONTRIBUTION_INDEX.md) | Contribution-specific evidence and open gates |
 | [Datasets and experiments](docs/DATASET_EXECUTION_PROGRAM.md) | Recorded data, simulations and outstanding validation |
-| [Reproducibility](docs/REPRODUCIBILITY.md) · [Limitations](docs/KNOWN_LIMITATIONS.md) | Experimental methods and evidence boundaries |
+| [Reproducibility](docs/REPRODUCIBILITY.md) · [Limitations](docs/KNOWN_LIMITATIONS.md) · [Release readiness](paper/dynnav_r/RELEASE_READINESS_2026-12-19.md) | Experimental methods, evidence boundaries and publication gate |
 
 **Research status:** ongoing. Native planner tests and selected live simulation missions are documented below, including failures and repeatability limitations. Physical robot validation and general safety or comparative superiority claims remain open.
 
