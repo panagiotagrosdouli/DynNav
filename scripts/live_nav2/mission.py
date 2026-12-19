@@ -198,8 +198,8 @@ def plans(rid, grid, start, target=None, base=None):
         native_points=points
         points,anchors=adapt_controller_path(route,grid)
         details.update(controller_path_protocol='conservative_native_corridor_v1',
-                       native_cells=[list(c) for c in route],native_points=native_points,
-                       controller_anchor_cells=[list(c) for c in anchors],
+                       native_cells=[[int(v) for v in c] for c in route],native_points=native_points,
+                       controller_anchor_cells=[[int(v) for v in c] for c in anchors],
                        native_length_m=sum(math.dist(a,b) for a,b in zip(native_points,native_points[1:])),
                        controller_length_m=sum(math.dist(a,b) for a,b in zip(points,points[1:])),
                        controller_scope=('geometric adaptation only; reported belief cost is native grid cost' if rid == 'C03'
