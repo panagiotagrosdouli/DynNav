@@ -349,12 +349,30 @@ def main():
                     motion = node.odom_motion
                     now = node.last_clock
                     age = None if node.odom_time is None else time.monotonic()-node.odom_time
-                    checks = dict(ready=bool(ready()), fresh_odom=age is not None and 0 <= age < .5,
-                                  linear_stationary=motion is not None and math.hypot(motion['linear_x_mps'],motion['linear_y_mps']) <= .01,
-                                  angular_stationary=motion is not None and abs(motion['angular_z_radps']) <= .02)
-                    stationary = all(checks.values())
+                    checks = dict(
+                        ready=bool(ready()),
+                        map_pose_valid=xy is not None,
+                        fresh_odom=age is not None and 0 <= age < .5,
+                        linear_stationary=motion is not None and math.hypot(
+                            motion['linear_x_mps'], motion['linear_y_mps']) <= .01,
+                        angular_stationary=motion is not None and abs(
+                            motion['angular_z_radps']) <= .02)
+                    # A transient TF/map-pose gap must not erase a valid
+                    # stationary odometry interval. The handoff still requires
+                    # a current map pose, while the navigation stack and
+                    # odometry predicates remain continuously healthy.
+                    navigation_ready = (
+                        all(node.snapshot()['checks'].values())
+                        and node.grid is not None
+                        and node.follow.server_is_ready())
+                    stationary = bool(
+                        navigation_ready
+                        and checks['fresh_odom']
+                        and checks['linear_stationary']
+                        and checks['angular_stationary'])
                     sample = dict(clock_ns=now, map_xy=xy, odom_xy=node.odom_xy,
-                                  odom_motion=motion, odom_age_s=age, checks=checks)
+                                  odom_motion=motion, odom_age_s=age, checks=checks,
+                                  navigation_ready=navigation_ready)
                     transition['last_sample'] = sample
                     wall = time.monotonic()
                     if wall >= transition.get('next_sample_wall',0):
@@ -367,7 +385,9 @@ def main():
                     if now < since:
                         transition['stationary_since_ns'] = now
                         return False
-                    return now-since >= 500_000_000
+                    # Keep the timer across a transient map-pose gap, but only
+                    # release the next leg once a current pose is available.
+                    return xy is not None and now-since >= 500_000_000
                 readiness = wait(transition_ready,10)
                 transition['stationary_gate_passed'] = readiness
                 transition.pop('next_sample_wall',None)
