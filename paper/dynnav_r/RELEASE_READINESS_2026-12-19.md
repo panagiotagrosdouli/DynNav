@@ -4,7 +4,7 @@ This document records the current publication-facing release gate for the canoni
 
 ## Current baseline
 
-- Main commit: `690cb06e9385437e954c2dbe86ef1da2870288ae`
+- Main commit: `1bc2594a806f0f479792b27f858406c9ca916706`
 - The latest post-merge [CI run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/50472563822), [documentation run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/50472563833) and [C01–C26 experiment suite](https://github.com/panagiotagrosdouli/DynNav/actions/runs/50472563834) completed successfully.
 - The [C18 numerical shield audit](https://github.com/panagiotagrosdouli/DynNav/actions/runs/50472079916) and [C18 ROS 2 gate](https://github.com/panagiotagrosdouli/DynNav/actions/runs/50472079886) also completed successfully.
 - The latest exact-head live mission evidence records C01, C03, C04 and C07 completion after an isolated C03 startup/readiness rerun. The rerun is retained as transient-startup evidence and does not establish deterministic repeatability or comparative planner efficacy.
@@ -20,8 +20,18 @@ This document records the current publication-facing release gate for the canoni
 | Fresh paper build on this release candidate | OPEN | Run `paper-build.yml` at the final candidate SHA, retain the PDF, logs, source SHA and artifact digest. |
 | PDF visual/page inspection | OPEN | Inspect the final rendered PDF for page count, figures, tables, references and venue formatting. |
 | Security/dependency gate | OPEN | Resolve or explicitly disposition ancillary web-app dependency/security findings; do not weaken the audit. |
-| Venue and policy compliance | OPEN | Select the venue and verify current page, anonymization, video/data, authorship and AI-assistance policies. |
+| Venue and policy compliance | OPEN | Candidate screen below; the author must select the venue and complete the current submission-policy review. |
 | Immutable release archive | OPEN | Tag the tested commit and archive the final PDF, evidence manifest, experiment configurations, retained artifacts and provenance receipts. |
+
+## Venue policy screen
+
+This is a candidate comparison, not a submission decision.
+
+- **IROS 2027:** the official IEEE RAS calendar lists a paper submission deadline of **1 March 2027** and the conference in Florence for 27 September–1 October 2027 ([official event page](https://www.ieee-ras.org/event/2027-ieee-rsj-international-conference-on-intelligent-robots-and-systems-iros-70525/)). The final conference submission instructions, page limit, anonymization, video/data rules and AI-assistance policy must be checked on the conference site when published.
+- **IEEE RA-L:** submissions are open throughout the year. The official author instructions specify six pages in two-column IEEE format, with up to two additional pages at a charge, for a maximum of eight pages; supplementary text cannot be used to bypass the limit, and the review is double-anonymous ([RA-L author instructions](https://www.ieee-ras.org/publications/ra-l/ra-l-information-for-authors/), [submission procedures](https://www.ieee-ras.org/publications/ra-l/submission-procedures/)).
+- **Decision:** do not submit simultaneously to IROS and RA-L. Select one active route, then prepare the manuscript format, anonymity, multimedia/data package and disclosure text for that route.
+
+The current paper build is an eight-page IEEE manuscript. It may fit the RA-L maximum only with the applicable overlength charge and still requires the RA-L initial-submission format/anonymization review; it is not automatically IROS-compliant.
 
 ## Publication claim boundary
 
