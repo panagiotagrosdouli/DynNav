@@ -408,6 +408,38 @@ def main():
                 readiness = wait(ready,10)
             if not readiness:
                 raise RuntimeError('interleg stationary readiness timeout' if leg else 'live readiness lost before mission leg')
+            if args.id == 'C01' and not leg:
+                # The live SLAM map can briefly have a valid start pose but no
+                # eligible observed-free target. Wait for a bounded map update
+                # window before failing; never relax the start/goal safety gate.
+                goal_wait = {'timeout_s': 30.0, 'attempts': 0, 'last': None}
+                def c01_goal_ready():
+                    xy = node.xy()
+                    raw = node.grid
+                    goal_wait['attempts'] += 1
+                    if xy is None or raw is None:
+                        goal_wait['last'] = {'reason': 'missing_pose_or_map'}
+                        return False
+                    try:
+                        candidate = Grid(raw, args.clearance)
+                        start_cell = candidate.cell(xy)
+                        costs = candidate.reachable(start_cell)
+                        count = sum(
+                            .42 <= math.dist(xy, candidate.point(cell)) <= .85
+                            and distance * candidate.res <= 1.3
+                            for cell, distance in costs.items())
+                        goal_wait['last'] = {
+                            'map_sha256': candidate.hash,
+                            'start': candidate.describe(xy),
+                            'candidate_count': count,
+                        }
+                        return count > 0
+                    except Exception as exc:
+                        goal_wait['last'] = {
+                            'reason': f'{type(exc).__name__}: {exc}'}
+                        return False
+                goal_wait['passed'] = wait(c01_goal_ready, 30.0)
+                report['c01_goal_wait'] = goal_wait
             handle=future=result=None
             start=node.xy()
             if leg:
