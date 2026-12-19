@@ -19,6 +19,16 @@ on:
       - 'contributions/26_swarm_consensus/robot/independent_research.py'
       - 'configs/contributions/robot_fleet.json'
       - '.github/workflows/dedicated-robot-nav2.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/dedicated_robot/**'
+      - 'scripts/live_nav2/**'
+      - 'ros2_ws/**'
+      - 'contributions/**'
+      - 'configs/contributions/**'
+      - '.github/workflows/dedicated-robot-nav2.yml'
   workflow_dispatch:
     inputs:
       robot_ids:
@@ -50,7 +60,7 @@ jobs:
     needs: contracts
     runs-on: ubuntu-24.04
     container: ros:jazzy-ros-base-noble
-    timeout-minutes: 30
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -75,7 +85,7 @@ jobs:
       - name: Install ROS 2 Jazzy and build native planner
         run: |
           bash scripts/ci/apt_install_retry.sh python3-colcon-common-extensions python3-rosdep python3-yaml python3-numpy python3-scipy python3-pil python3-venv ros-jazzy-rmw-cyclonedds-cpp ros-jazzy-ros-gz ros-jazzy-nav2-bringup ros-jazzy-slam-toolbox ros-jazzy-robot-state-publisher ros-jazzy-rviz2 ros-jazzy-rosbag2-storage-mcap
-          if [[ "${{ inputs.record_video }}" != "false" ]]; then
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.record_video }}" == "true" ]]; then
             bash scripts/ci/apt_install_retry.sh xvfb x11-utils openbox wmctrl ffmpeg
           fi
           rosdep init 2>/dev/null || true
@@ -97,6 +107,10 @@ jobs:
           local_launch=$(python3 -c 'import json,sys; from pathlib import Path; r=json.load(open("configs/contributions/robot_fleet.json"))["robots"]; print(Path(next(x["directory"] for x in r if x["id"]==sys.argv[1]))/"robot/simulation.launch.py")' "${{ matrix.id }}")
           pid= recpid= guipid= wmpid= xvfbpid=
           video_enabled=false
+          record_video=false
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.record_video }}" == "true" ]]; then
+            record_video=true
+          fi
           rviz=False
           export DYNNAV_VIDEO_ID="${{ matrix.id }}" DYNNAV_VIDEO_ARM="${{ matrix.arm }}"
           export DYNNAV_VIDEO_SCOPE=scoped_experiment
@@ -114,7 +128,7 @@ jobs:
             exit "$rc"
           }
           trap cleanup EXIT
-          if [[ "${{ inputs.record_video }}" != "false" ]]; then
+          if [[ "$record_video" == true ]]; then
             video_enabled=true
             capture_display_start
             rviz=True
