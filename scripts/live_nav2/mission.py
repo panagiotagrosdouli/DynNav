@@ -191,10 +191,10 @@ def plans(rid, grid, start, target=None, base=None):
     if not route or route[0]!=s or route[-1]!=goal or any(not grid.free(c) for c in route) or any(abs(a[0]-b[0])+abs(a[1]-b[1])!=1 for a,b in zip(route,route[1:])):
         raise RuntimeError('invalid native grid path')
     points=[tuple(float(v) for v in grid.point(c)) for c in route]
-    # C01/C03 retain their native grid-search results. A separately
+    # C01/C03/C04 retain their native grid-search results. A separately
     # validated geometric controller representation removes grid staircases
     # only inside the one-cell corridor, with the same endpoints.
-    if rid in ('C01', 'C03') and len(route)>=2:
+    if rid in ('C01', 'C03', 'C04') and len(route)>=2:
         native_points=points
         points,anchors=adapt_controller_path(route,grid)
         details.update(controller_path_protocol='conservative_native_corridor_v1',
@@ -203,6 +203,7 @@ def plans(rid, grid, start, target=None, base=None):
                        native_length_m=sum(math.dist(a,b) for a,b in zip(native_points,native_points[1:])),
                        controller_length_m=sum(math.dist(a,b) for a,b in zip(points,points[1:])),
                        controller_scope=('geometric adaptation only; reported belief cost is native grid cost' if rid == 'C03'
+                                          else 'geometric adaptation only; reported returnability cost is native grid cost' if rid == 'C04'
                                           else 'geometric adaptation only; reported ERGO cost is native grid cost'))
     if rid == 'C04' and target is None:
         details['handoff_clearance_margin_m'] = handoff_margin
