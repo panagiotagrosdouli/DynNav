@@ -6,10 +6,17 @@ from mission import Grid, plans
 from test_mission_grid import grid
 
 
+def pilot_grid():
+    msg = grid()
+    msg.info.width = msg.info.height = 30
+    msg.data = [0] * 900
+    return Grid(msg, .25)
+
+
 class C03PolicyTests(unittest.TestCase):
     def test_weights_and_shared_endpoints(self):
-        g = Grid(grid(), .25)
-        start = (.55, .55)
+        g = pilot_grid()
+        start = (1.55, 1.55)
         baseline, b = plans("C03", g, start, policy="baseline")
         experimental, e = plans("C03", g, start, policy="experimental")
         self.assertEqual(b["lambda_uncert"], 0.)
@@ -21,9 +28,9 @@ class C03PolicyTests(unittest.TestCase):
         self.assertGreater(e["cost"], b["cost"])
 
     def test_default_preserved(self):
-        g = Grid(grid(), .25)
-        self.assertEqual(plans("C03", g, (.55, .55)),
-                         plans("C03", g, (.55, .55), policy="experimental"))
+        g = pilot_grid()
+        self.assertEqual(plans("C03", g, (1.55, 1.55)),
+                         plans("C03", g, (1.55, 1.55), policy="experimental"))
 
     def test_unsupported_policy_rejected_before_planning(self):
         with patch("mission.load") as load:
