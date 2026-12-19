@@ -49,7 +49,13 @@ for name in controller.get('progress_checker_plugins', ['progress_checker']):
         cfg['movement_time_allowance']=20.0
 Path(sys.argv[1]).write_text(yaml.safe_dump(v,sort_keys=False))
 PY
-timeout --signal=INT --kill-after=20s 12m ros2 launch dynnav_bringup dynnav_turtlebot3.launch.py slam:=True headless:=False use_rviz:=False planner:=baseline base_params_file:="$out/nav2_base.yaml" >"$out/launch.log" 2>&1 &
+launch_args=(slam:=True headless:=False use_rviz:=False planner:=baseline base_params_file:="$out/nav2_base.yaml")
+# C01 uses the more open commissioning spawn in the same tb3_sandbox world;
+# other live contribution tracks retain the established pose.
+if [[ "$rid" == "C01" ]]; then
+  launch_args+=(x_pose:=-2.0 y_pose:=0.0)
+fi
+timeout --signal=INT --kill-after=20s 12m ros2 launch dynnav_bringup dynnav_turtlebot3.launch.py "${launch_args[@]}" >"$out/launch.log" 2>&1 &
 launchpid=$!
 rviz2 -d scripts/live_nav2/research.rviz --ros-args -p use_sim_time:=true >"$out/rviz.log" 2>&1 &
 rvizpid=$!
