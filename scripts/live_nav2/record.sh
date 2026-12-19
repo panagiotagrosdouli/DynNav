@@ -3,6 +3,11 @@
 set -eo pipefail
 out="${1:?output}"
 rid="${2:?contribution id}"
+policy="${3:-experimental}"
+case "$policy:$rid" in
+  experimental:*|baseline:C03) ;;
+  *) echo "Unsupported policy/scenario: $policy:$rid" >&2; exit 2 ;;
+esac
 mkdir -p "$out"
 export XDG_RUNTIME_DIR="$(mktemp -d)"
 chmod 700 "$XDG_RUNTIME_DIR"
@@ -80,7 +85,7 @@ python3 -c 'import os,signal,sys; signal.signal(signal.SIGINT,signal.SIG_DFL); o
 bagpid=$!
 sleep 2
 rc=0
-timeout --signal=INT --kill-after=10s 450s python3 scripts/live_nav2/mission.py --id "$rid" --out "$out" || rc=$?
+timeout --signal=INT --kill-after=10s 450s python3 scripts/live_nav2/mission.py --id "$rid" --out "$out" --policy "$policy" || rc=$?
 sleep 3
 kill -INT "$recpid" 2>/dev/null || true
 wait "$recpid" || true
