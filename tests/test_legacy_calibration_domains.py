@@ -35,3 +35,13 @@ def test_unit_gaussian_nll():
     result = compute_calibration_metrics([1], [1])
     assert result.nll == pytest.approx((math.log(2 * math.pi) + 1) / 2)
     assert result.mae == result.mse == result.ece == 0
+
+
+def test_large_tied_quantile_endpoints():
+    sigma = [1e10, 1e10]
+    error = [2e10, 2e10]
+    metrics = compute_calibration_metrics(sigma, error, num_bins=3)
+    assert metrics.ece == pytest.approx(1e10)
+    calibrator = HistogramCalibrator(num_bins=3)
+    calibrator.fit(sigma, error)
+    assert calibrator.predict(sigma) == pytest.approx(error)
