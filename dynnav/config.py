@@ -41,8 +41,8 @@ class DynNavConfig:
         for name in ("obstacle_density", "unknown_fraction"):
             if not 0 <= getattr(self, name) <= 1:
                 raise ValueError(f"{name} must be in [0, 1]")
-        if not 0 <= self.cvar_alpha < 1:
-            raise ValueError("cvar_alpha must be in [0, 1)")
+        if not 0 < self.cvar_alpha < 1:
+            raise ValueError("cvar_alpha must be in (0, 1)")
         if min(self.risk_weight, self.returnability_weight) < 0:
             raise ValueError("risk weights must be nonnegative")
 
