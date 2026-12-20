@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from numbers import Integral
 from typing import Final
 
 import numpy as np
@@ -35,7 +36,7 @@ class OccupancyGridMetadata:
 
     def __post_init__(self) -> None:
         """Validate grid dimensions and coordinate metadata."""
-        if self.width <= 0 or self.height <= 0:
+        if any(isinstance(v, bool) or not isinstance(v, Integral) or v <= 0 for v in (self.width, self.height)):
             raise ValueError("width and height must be positive")
         if not math.isfinite(self.resolution) or self.resolution <= 0.0:
             raise ValueError("resolution must be finite and positive")
@@ -81,7 +82,7 @@ class InverseSensorModel:
 
     @staticmethod
     def _logit(probability: float) -> float:
-        return math.log(probability / (1.0 - probability))
+        return math.log(probability) - math.log1p(-probability)
 
     @property
     def prior_log_odds(self) -> float:
@@ -169,6 +170,7 @@ class OccupancyBeliefGrid:
         )
         self._observed: BoolGrid = np.zeros(shape, dtype=np.bool_)
         self._last_observed: FloatGrid = np.full(shape, -np.inf, dtype=np.float64)
+        self._last_decay: FloatGrid = np.full(shape, -np.inf, dtype=np.float64)
 
     @property
     def shape(self) -> tuple[int, int]:
@@ -191,6 +193,8 @@ class OccupancyBeliefGrid:
 
     def in_bounds(self, index: GridIndex) -> bool:
         """Return whether ``index`` lies inside the grid."""
+        if len(index) != 2 or any(isinstance(v, bool) or not isinstance(v, Integral) for v in index):
+            return False
         x, y = index
         return 0 <= x < self.metadata.width and 0 <= y < self.metadata.height
 
@@ -199,8 +203,12 @@ class OccupancyBeliefGrid:
         x, y = point
         if not math.isfinite(x) or not math.isfinite(y):
             raise ValueError("world coordinates must be finite")
-        grid_x = math.floor((x - self.metadata.origin_x) / self.metadata.resolution)
-        grid_y = math.floor((y - self.metadata.origin_y) / self.metadata.resolution)
+        local_x = (x - self.metadata.origin_x) / self.metadata.resolution
+        local_y = (y - self.metadata.origin_y) / self.metadata.resolution
+        if not (0 <= local_x < self.metadata.width and 0 <= local_y < self.metadata.height):
+            return None
+        grid_x = math.floor(local_x)
+        grid_y = math.floor(local_y)
         index = (grid_x, grid_y)
         return index if self.in_bounds(index) else None
 
@@ -220,7 +228,10 @@ class OccupancyBeliefGrid:
             raise IndexError(f"grid index outside map: {index!r}")
         x, y = index
         value = float(self._log_odds[y, x])
-        return 1.0 / (1.0 + math.exp(-value))
+        if value >= 0:
+            return 1.0 / (1.0 + math.exp(-value))
+        exponential = math.exp(value)
+        return exponential / (1.0 + exponential)
 
     def probability_grid(self) -> FloatGrid:
         """Return a copy of all occupancy probabilities."""
@@ -333,13 +344,14 @@ class OccupancyBeliefGrid:
             raise ValueError("stale_after must be finite and non-negative")
 
         age = current_time - self._last_observed
-        stale = self._observed & (age > stale_after)
+        stale = self._observed & (age > stale_after) & (current_time > self._last_decay)
         if not bool(np.any(stale)):
             return 0
-        effective_age = np.maximum(age[stale] - stale_after, 0.0)
+        effective_age = current_time - np.maximum(self._last_observed[stale] + stale_after, self._last_decay[stale])
         retention = np.exp2(-effective_age / half_life)
         prior = self.sensor_model.prior_log_odds
         self._log_odds[stale] = prior + (self._log_odds[stale] - prior) * retention
+        self._last_decay[stale] = current_time
         return int(np.count_nonzero(stale))
 
     def _add_evidence(self, index: GridIndex, increment: float, timestamp: float) -> None:
@@ -351,6 +363,7 @@ class OccupancyBeliefGrid:
                 self.sensor_model.maximum_log_odds,
             )
         )
+        self._last_decay[y, x] = max(float(self._last_decay[y, x]), timestamp)
         self._observed[y, x] = True
         self._last_observed[y, x] = max(float(self._last_observed[y, x]), timestamp)
 
@@ -383,7 +396,7 @@ class OccupancyBeliefGrid:
 
     @staticmethod
     def _bresenham(start: GridIndex, end: GridIndex) -> list[GridIndex]:
-        """Return every integer grid cell intersected by a discrete line segment."""
+        """Return a Bresenham raster line (not a supercover)."""
         x0, y0 = start
         x1, y1 = end
         cells: list[GridIndex] = []
