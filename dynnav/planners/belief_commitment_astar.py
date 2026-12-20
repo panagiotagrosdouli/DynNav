@@ -13,6 +13,7 @@ POMDP policy solver.
 from __future__ import annotations
 
 import heapq
+import math
 import time
 from dataclasses import dataclass
 
@@ -34,15 +35,15 @@ class BeliefCommitmentAStarConfig:
     minimum_return_probability: float | None = None
 
     def validate(self) -> None:
-        if self.step_cost <= 0.0:
+        if not math.isfinite(self.step_cost) or self.step_cost <= 0.0:
             raise ValueError("step_cost must be positive")
-        if self.recoverability_weight < 0.0:
+        if not math.isfinite(self.recoverability_weight) or self.recoverability_weight < 0.0:
             raise ValueError("recoverability_weight must be non-negative")
-        if self.heuristic_weight < 0.0:
+        if not math.isfinite(self.heuristic_weight) or self.heuristic_weight < 0.0:
             raise ValueError("heuristic_weight must be non-negative")
-        if self.max_hazard_cells < 0:
+        if type(self.max_hazard_cells) is not int or self.max_hazard_cells < 0:
             raise ValueError("max_hazard_cells must be non-negative")
-        if self.belief_round_digits < 6:
+        if type(self.belief_round_digits) is not int or self.belief_round_digits < 6:
             raise ValueError("belief_round_digits must be at least 6")
         if (
             self.minimum_return_probability is not None
@@ -68,7 +69,7 @@ class BeliefCommitmentAStarResult:
 
 
 def _belief_key(belief: ActivationBelief, *, digits: int) -> BeliefKey:
-    """Return a deterministic key for an exact small-support belief."""
+    """Return a rounded key; distinct beliefs can share a search label."""
 
     items = []
     for active, probability in belief.probability_by_active_set.items():
@@ -151,6 +152,8 @@ def belief_commitment_astar(
     cfg = config or BeliefCommitmentAStarConfig()
     cfg.validate()
     safe = set(safe_cells) if safe_cells is not None else {start}
+    if not safe:
+        raise ValueError("safe_cells cannot be empty")
     model = hazard_model or CommitmentHazardModel(())
     model.validate(grid)
 
@@ -176,7 +179,7 @@ def belief_commitment_astar(
     beliefs: dict[BeliefKey, ActivationBelief] = {initial_key: belief0}
 
     t0 = time.perf_counter()
-    frontier: list[tuple[float, int, BeliefState]] = [(0.0, 0, initial)]
+    frontier: list[tuple[float, int, float, BeliefState]] = [(0.0, 0, 0.0, initial)]
     costs: dict[BeliefState, float] = {initial: 0.0}
     parents: dict[BeliefState, BeliefState] = {}
     return_cache: dict[BeliefState, float] = {}
@@ -196,8 +199,15 @@ def belief_commitment_astar(
             )
         return return_cache[state]
 
+    if cfg.minimum_return_probability is not None and return_probability(initial) < cfg.minimum_return_probability:
+        return BeliefCommitmentAStarResult((), False, float("inf"), 0, 0, len(return_cache),
+            (time.perf_counter() - t0) * 1000.0, 0.0, 0.0,
+            len(belief0.probability_by_active_set), belief0.entropy_bits(), _expected_armed_count(belief0))
+
     while frontier:
-        _, _, state = heapq.heappop(frontier)
+        _, _, queued_cost, state = heapq.heappop(frontier)
+        if queued_cost != costs[state]:
+            continue
         cell, belief_key = state
         nodes_expanded += 1
 
@@ -252,6 +262,8 @@ def belief_commitment_astar(
             )
             new_cost = costs[state] + transition_cost
 
+            if not math.isfinite(new_cost):
+                raise ValueError("nonfinite path cost")
             if new_cost < costs.get(next_state, float("inf")):
                 costs[next_state] = new_cost
                 parents[next_state] = state
@@ -262,7 +274,9 @@ def belief_commitment_astar(
                     * cfg.step_cost
                     * manhattan(neighbor, goal)
                 )
-                heapq.heappush(frontier, (priority, counter, next_state))
+                if not math.isfinite(priority):
+                    raise ValueError("nonfinite search priority")
+                heapq.heappush(frontier, (priority, counter, new_cost, next_state))
 
     final_belief = belief0
     return BeliefCommitmentAStarResult(
