@@ -11,7 +11,10 @@ from numbers import Integral
 import numpy as np
 import torch
 
-from online_drift_uncertainty_exp import OnlineDriftUncertaintyAdapterExp
+if __package__:
+    from .online_drift_uncertainty_exp import OnlineDriftUncertaintyAdapterExp
+else:
+    from online_drift_uncertainty_exp import OnlineDriftUncertaintyAdapterExp
 
 
 class EnsembleDriftUncertaintyAdapterExp:
