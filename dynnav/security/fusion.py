@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass
 from enum import Enum
-from math import prod, log, exp, isfinite, fsum
+from math import exp, fsum, isfinite, log, prod
 
 from .events import TrustState
 
@@ -41,7 +41,11 @@ def fuse_trust(
     method = FusionMethod(method)
     names = tuple(sorted(states))
     for name in names:
-        if states[name].source_id != name or not 0 <= states[name].filtered_trust <= 1 or not 0 <= states[name].confidence <= 1:
+        if (
+            states[name].source_id != name
+            or not 0 <= states[name].filtered_trust <= 1
+            or not 0 <= states[name].confidence <= 1
+        ):
             raise ValueError("invalid source trust state")
     trust = {name: _clip(states[name].filtered_trust) for name in names}
     confidence = {name: _clip(states[name].confidence) for name in names}
@@ -71,7 +75,11 @@ def fuse_trust(
         value = sum(effective[name] * trust[name] for name in names) / denominator
         fused_confidence = sum(effective[name] * confidence[name] for name in names) / denominator
     elif method is FusionMethod.BAYESIAN_STYLE:
-        log_odds = fsum(log(max(1e-9, trust[name] * confidence[name])) - log(max(1e-9, (1.0 - trust[name]) * confidence[name])) for name in names)
+        log_odds = fsum(
+            log(max(1e-9, trust[name] * confidence[name]))
+            - log(max(1e-9, (1.0 - trust[name]) * confidence[name]))
+            for name in names
+        )
         value = 1.0 / (1.0 + exp(-log_odds)) if log_odds >= 0 else exp(log_odds) / (1.0 + exp(log_odds))
         fused_confidence = 1.0 - prod(1.0 - confidence[name] for name in names)
     else:
