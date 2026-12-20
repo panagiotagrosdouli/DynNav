@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 from collections.abc import Mapping, Sequence
+from numbers import Integral
 
 from dynnav.core.navigation_state import GridCell
 
@@ -30,6 +31,8 @@ def expected_information_gain(
 
     The score sums the entropy of cells visible from the candidate path and
     normalizes by the maximum possible entropy of the visible set.
+    This is mean visible entropy, not posterior entropy reduction; occlusion
+    and sensor likelihoods are not modeled.
 
     Args:
         path: Candidate path cells.
@@ -39,9 +42,9 @@ def expected_information_gain(
     Returns:
         A normalized information-gain proxy in [0, 1].
     """
-    if sensor_radius < 0:
-        raise ValueError("sensor_radius must be non-negative")
-    if not path or not occupancy_belief:
+    if isinstance(sensor_radius, bool) or not isinstance(sensor_radius, Integral) or sensor_radius < 0:
+        raise ValueError("sensor_radius must be a nonnegative integer")
+    if len(path) == 0 or not occupancy_belief:
         return 0.0
 
     visible: set[GridCell] = set()
@@ -56,5 +59,5 @@ def expected_information_gain(
     if not visible:
         return 0.0
 
-    entropy_sum = sum(binary_entropy(occupancy_belief[cell]) for cell in visible)
+    entropy_sum = math.fsum(binary_entropy(occupancy_belief[cell]) for cell in visible)
     return entropy_sum / len(visible)
