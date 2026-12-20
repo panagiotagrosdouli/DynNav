@@ -53,7 +53,7 @@ def self_aware_path_cost(
     weights.validate()
 
     irreversibility = 1.0 - evaluation.recoverability
-    return (
+    cost = (
         weights.alpha_length * evaluation.path_length
         + weights.beta_expected_risk * evaluation.expected_collision_risk
         + weights.gamma_cvar_risk * evaluation.cvar_tail_risk
@@ -62,3 +62,6 @@ def self_aware_path_cost(
         + weights.zeta_irreversibility * irreversibility
         - weights.kappa_information_gain * evaluation.information_gain
     )
+    if not math.isfinite(cost):
+        raise ValueError("self-aware path cost is nonfinite")
+    return cost
