@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import heapq
+import math
 import time
 from dataclasses import dataclass
 
@@ -20,11 +21,11 @@ class CommitmentCutAStarConfig:
     heuristic_weight: float = 1.0
 
     def validate(self) -> None:
-        if self.step_cost <= 0.0:
+        if not math.isfinite(self.step_cost) or self.step_cost <= 0.0:
             raise ValueError("step_cost must be positive")
-        if self.recoverability_weight < 0.0:
+        if not math.isfinite(self.recoverability_weight) or self.recoverability_weight < 0.0:
             raise ValueError("recoverability_weight must be non-negative")
-        if self.heuristic_weight < 0.0:
+        if not math.isfinite(self.heuristic_weight) or self.heuristic_weight < 0.0:
             raise ValueError("heuristic_weight must be non-negative")
 
 
@@ -97,7 +98,9 @@ def commitment_cut_astar(
     grid.validate()
     cfg = config or CommitmentCutAStarConfig()
     cfg.validate()
-    safe = set(safe_cells or {start})
+    safe = {start} if safe_cells is None else set(safe_cells)
+    if not safe:
+        raise ValueError("safe_cells cannot be empty")
     model = hazard_model or CommitmentHazardModel(())
     model.validate(grid)
     model.require_independent_hazards("commitment_cut_astar")
@@ -109,7 +112,7 @@ def commitment_cut_astar(
 
     t0 = time.perf_counter()
     initial: AugmentedState = (start, frozenset())
-    frontier: list[tuple[float, int, AugmentedState]] = [(0.0, 0, initial)]
+    frontier: list[tuple[float, int, float, AugmentedState]] = [(0.0, 0, 0.0, initial)]
     costs: dict[AugmentedState, float] = {initial: 0.0}
     parents: dict[AugmentedState, AugmentedState] = {}
     counter = 0
@@ -126,7 +129,9 @@ def commitment_cut_astar(
         return cache[state]
 
     while frontier:
-        _, _, state = heapq.heappop(frontier)
+        _, _, queued_cost, state = heapq.heappop(frontier)
+        if queued_cost != costs[state]:
+            continue
         cell, active = state
         expanded += 1
         if cell == goal:
@@ -151,12 +156,16 @@ def commitment_cut_astar(
             probability = estimate(state2)
             transition = cfg.step_cost + cfg.recoverability_weight * (1.0 - probability)
             new_cost = costs[state] + transition
+            if not math.isfinite(new_cost):
+                raise ValueError("nonfinite path cost")
             if new_cost < costs.get(state2, float("inf")):
                 costs[state2] = new_cost
                 parents[state2] = state
                 counter += 1
                 priority = new_cost + cfg.heuristic_weight * cfg.step_cost * manhattan(neighbor, goal)
-                heapq.heappush(frontier, (priority, counter, state2))
+                if not math.isfinite(priority):
+                    raise ValueError("nonfinite search priority")
+                heapq.heappush(frontier, (priority, counter, new_cost, state2))
 
     return CommitmentCutAStarResult(
         (), False, float("inf"), 0, expanded,
