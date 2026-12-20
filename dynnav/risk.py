@@ -44,12 +44,16 @@ def mission_risk(path_probabilities: list[float], alpha: float = 0.9) -> float:
     """
     if not 0.0 < alpha < 1.0:
         raise ValueError("alpha must be in (0, 1)")
-    if not path_probabilities:
-        return 1.0
     samples = np.asarray(path_probabilities, dtype=float)
+    if samples.ndim != 1:
+        raise ValueError("path probabilities must be one-dimensional")
+    if samples.size == 0:
+        return 1.0
     if not np.all(np.isfinite(samples)) or np.any((samples < 0.0) | (samples > 1.0)):
         raise ValueError("path probabilities must be finite in [0, 1]")
-    collision_probability = 1.0 - float(np.prod(1.0 - np.clip(samples, 0.0, 1.0)))
+    if np.any(samples == 1.0):
+        return 1.0
+    collision_probability = float(-np.expm1(np.log1p(-samples).sum()))
     return max(collision_probability, cvar(samples, alpha=alpha))
 
 
