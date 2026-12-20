@@ -5,6 +5,8 @@
 **Branch:** `research/belief-conditioned-v4`  
 **Status:** pre-outcome freeze candidate; held-out outcomes not yet authorized
 
+This file is retained as the pre-outcome audit record. Authorization and the completed held-out run are recorded separately in `.v4/HELDOUT_AUTHORIZED` and `.v4/HELDOUT_RESULT.md`; the scientific freeze text below is not rewritten after outcomes exist.
+
 ## Scientific question
 
 The V4 study tests whether a posterior belief over latent, action-induced topology state contains decision-relevant safe-return information beyond geometric state, fixed marginals, or a detector-as-truth approximation.
