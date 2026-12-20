@@ -31,6 +31,13 @@ class GridWorldEnv:
         self.start = start
         self.goal = goal
         self.obstacles = set(obstacles) if obstacles is not None else set()
+        if not all(isinstance(v, (int, np.integer)) and v > 0 for v in (width, height)):
+            raise ValueError("invalid grid dimensions")
+        for point in (start, goal):
+            if not (len(point) == 2 and all(isinstance(v, (int, np.integer)) for v in point)
+                    and 0 <= point[0] < width and 0 <= point[1] < height
+                    and point not in self.obstacles):
+                raise ValueError("invalid grid endpoint")
         self.action_space = [0, 1, 2, 3]
         self.state = self.start
 
@@ -39,6 +46,10 @@ class GridWorldEnv:
         return self.state
 
     def step(self, action):
+        if action not in self.action_space:
+            raise ValueError("invalid action")
+        if self.state == self.goal:
+            return self.state, 0.0, True, {}
         x, y = self.state
 
         if action == 0:      # up
@@ -83,8 +94,13 @@ class QLearningAgent:
     """
 
     def __init__(self, actions, alpha=0.1, gamma=0.99, epsilon=0.2):
-        self.q = defaultdict(lambda: np.zeros(len(actions), dtype=float))
-        self.actions = actions
+        self.actions = list(actions)
+        if not self.actions or len(set(self.actions)) != len(self.actions):
+            raise ValueError("actions must be nonempty and unique")
+        if not all(math.isfinite(v) and 0 <= v <= 1 for v in (alpha, gamma, epsilon)):
+            raise ValueError("invalid Q-learning hyperparameters")
+        self.q = defaultdict(lambda: np.zeros(len(self.actions), dtype=float))
+        self._action_indices = {action: i for i, action in enumerate(self.actions)}
         self.alpha = alpha
         self.gamma = gamma
         self.epsilon = epsilon
@@ -93,13 +109,13 @@ class QLearningAgent:
         # μετατροπή (x, y) → string key
         return f"{state[0]}_{state[1]}"
 
-    def select_action(self, state):
+    def select_action(self, state, *, explore=True):
         state_key = self._state_key(state)
 
-        if random.random() < self.epsilon:
+        if explore and random.random() < self.epsilon:
             return random.choice(self.actions)
         else:
-            return int(np.argmax(self.q[state_key]))
+            return self.actions[int(np.argmax(self.q[state_key]))]
 
     def update(self, state, action, reward, next_state, done):
         state_key = self._state_key(state)
@@ -109,6 +125,9 @@ class QLearningAgent:
         if not done:
             best_next = np.max(self.q[next_state_key])
 
+        action = self._action_indices[action]
+        if not math.isfinite(reward):
+            raise ValueError("reward must be finite")
         td_target = reward + self.gamma * best_next
         td_error = td_target - self.q[state_key][action]
 
@@ -132,6 +151,8 @@ def train_q_learning(
     for ep in range(episodes):
         state = env.reset()
         total_reward = 0.0
+        if state == env.goal:
+            continue
 
         for t in range(500):  # max steps per episode
             action = agent.select_action(state)
@@ -160,9 +181,11 @@ def extract_policy_path(env: GridWorldEnv, agent: QLearningAgent, max_steps=200)
     """
     state = env.reset()
     path = [state]
+    if state == env.goal:
+        return path
 
     for _ in range(max_steps):
-        action = agent.select_action(state)
+        action = agent.select_action(state, explore=False)
         next_state, _, done, _ = env.step(action)
         path.append(next_state)
         state = next_state
@@ -450,7 +473,7 @@ def train_rl_model(config: RLModelConfig, grid_size: int = 10):
 
 
 def evaluate_agent(env: GridWorldEnv, agent: QLearningAgent,
-                   n_episodes: int = 100, max_steps: int = 200):
+                   n_episodes: int = 100, max_steps: int = 200, *, explore: bool = False):
     """
     Αξιολόγηση ενός εκπαιδευμένου agent σε πολλά επεισόδια.
 
@@ -467,9 +490,14 @@ def evaluate_agent(env: GridWorldEnv, agent: QLearningAgent,
         state = env.reset()
         total_reward = 0.0
         done = False
+        if state == env.goal:
+            successes += 1
+            steps_success.append(0)
+            returns.append(0.0)
+            continue
 
         for t in range(max_steps):
-            action = agent.select_action(state)
+            action = agent.select_action(state, explore=explore)
             next_state, reward, done, _ = env.step(action)
             total_reward += reward
             state = next_state
