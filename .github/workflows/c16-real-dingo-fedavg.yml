@@ -7,6 +7,9 @@ on:
       - ".github/workflows/c16-real-dingo-fedavg.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   recorded-dingo-pseudo-federation:
     runs-on: ubuntu-24.04
