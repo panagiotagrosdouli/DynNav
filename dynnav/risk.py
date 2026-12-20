@@ -32,8 +32,12 @@ def cvar(samples: np.ndarray, alpha: float = 0.9) -> float:
 
 def entropy(probability: np.ndarray) -> np.ndarray:
     """Return Bernoulli entropy for occupancy probabilities."""
-    p = np.clip(np.asarray(probability, dtype=float), 1e-9, 1.0 - 1e-9)
-    return -(p * np.log(p) + (1.0 - p) * np.log(1.0 - p))
+    p = np.asarray(probability, dtype=float)
+    if not np.all(np.isfinite(p)) or np.any((p < 0.0) | (p > 1.0)):
+        raise ValueError("probabilities must be finite in [0, 1]")
+    from scipy.special import entr
+
+    return entr(p) + entr(1.0 - p)
 
 
 def mission_risk(path_probabilities: list[float], alpha: float = 0.9) -> float:
@@ -68,4 +72,8 @@ def propagate_uncertainty(
     or unobserved map cells between perception updates.
     """
     grid = np.asarray(occupancy, dtype=float)
-    return np.clip(grid + process_noise * (0.5 - grid), 0.0, 1.0)
+    if not np.isfinite(process_noise) or not 0.0 <= process_noise <= 1.0:
+        raise ValueError("process_noise must be finite in [0, 1]")
+    if not np.all(np.isfinite(grid)) or np.any((grid < 0.0) | (grid > 1.0)):
+        raise ValueError("occupancy must be finite in [0, 1]")
+    return grid + process_noise * (0.5 - grid)
