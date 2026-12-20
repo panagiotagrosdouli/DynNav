@@ -22,6 +22,16 @@ class UKFStateEstimator:
                  odom_noise_std):    # dict: v, omega
         if not np.isfinite(dt) or dt < 0:
             raise ValueError("dt must be finite and nonnegative")
+        for noise, keys in (
+            (process_noise_std, ("pos", "theta", "v", "omega")),
+            (vo_noise_std, ("x", "y", "theta")),
+            (imu_noise_std, ("theta", "omega")),
+            (odom_noise_std, ("v", "omega")),
+        ):
+            for key in keys:
+                value = float(noise[key])
+                if not np.isfinite(value) or value < 0 or value > np.sqrt(np.finfo(float).max):
+                    raise ValueError(f"invalid noise standard deviation: {key}")
         self.dt = dt
 
         # State: [x, y, theta, v, omega]^T
@@ -109,6 +119,10 @@ class UKFStateEstimator:
     # ----------------- Prediction step -----------------
 
     def predict(self):
+        if not np.isfinite(self.dt) or self.dt < 0:
+            raise ValueError("dt must be finite and nonnegative")
+        if self.dt == 0:
+            return
         sigma_points = self._sigma_points(self.x, self.P)
 
         # προώθηση sigma points μέσα από το motion model
