@@ -4,6 +4,22 @@ def _wrap_angle(angle):
     return (angle + np.pi) % (2 * np.pi) - np.pi
 
 
+def _covariance_psd(matrix, scale=None):
+    """Repair roundoff-level negative eigenvalues; reject invalid covariance."""
+    if not np.all(np.isfinite(matrix)):
+        raise ValueError("covariance must be finite")
+    symmetric = matrix * 0.5 + matrix.T * 0.5
+    values, vectors = np.linalg.eigh(symmetric)
+    magnitude = max(float(np.max(np.abs(values))), scale or 0.0)
+    tolerance = 128 * np.finfo(float).eps * magnitude
+    if values[0] < -tolerance:
+        raise ValueError("covariance is materially indefinite")
+    if values[0] < 0:
+        symmetric = (vectors * np.maximum(values, 0.0)) @ vectors.T
+        symmetric = symmetric * 0.5 + symmetric.T * 0.5
+    return symmetric
+
+
 class UKFStateEstimator:
     """
     UKF για διαφορικό / unicycle ρομπότ με state:
@@ -106,7 +122,13 @@ class UKFStateEstimator:
     def _sigma_points(self, x, P):
         n = self.n
         lam = self.lam
-        S = np.linalg.cholesky((n + lam) * P)
+        P = _covariance_psd(P)
+        try:
+            S = np.linalg.cholesky((n + lam) * P)
+        except np.linalg.LinAlgError:
+            # Singular PSD covariance has a valid spectral square root.
+            values, vectors = np.linalg.eigh(P)
+            S = vectors * np.sqrt((n + lam) * np.maximum(values, 0.0))
 
         sigma_points = np.zeros((2 * n + 1, n))
         sigma_points[0] = x.flatten()
@@ -146,8 +168,9 @@ class UKFStateEstimator:
 
         P_pred += self.Q
 
+        P_pred = _covariance_psd(P_pred)
         self.x = x_pred
-        self.P = (P_pred + P_pred.T) / 2
+        self.P = P_pred
 
     # ----------------- Generic update -----------------
 
@@ -202,10 +225,13 @@ class UKFStateEstimator:
         y = z - z_pred
         if angle_index is not None:
             y[angle_index, 0] = _wrap_angle(y[angle_index, 0])
-        self.x = self.x + K @ y
-        self.x[2, 0] = _wrap_angle(self.x[2, 0])
-        self.P = self.P - K @ S @ K.T
-        self.P = (self.P + self.P.T) / 2
+        x_new = self.x + K @ y
+        x_new[2, 0] = _wrap_angle(x_new[2, 0])
+        P_new = _covariance_psd(
+            self.P - K @ S @ K.T, scale=float(np.linalg.norm(self.P, ord=2))
+        )
+        self.x = x_new
+        self.P = P_new
 
     # ----------------- Ειδικά updates ανά αισθητήρα -----------------
 
