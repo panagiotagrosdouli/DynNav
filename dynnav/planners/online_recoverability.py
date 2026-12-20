@@ -12,6 +12,7 @@ from collections import deque
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from enum import Enum
+from numbers import Integral
 
 from dynnav.planners.grid_map import GridCell, GridMap
 from dynnav.planners.recoverability_astar import (
@@ -95,7 +96,8 @@ class OnlineRecoverabilityPlanner:
         self.config.validate()
         if not self.grid.in_bounds(self.start) or not self.grid.in_bounds(self.goal):
             raise ValueError("start and goal must be inside the grid")
-        self.safe_cells = set(self.safe_cells or {self.start})
+        self.mode = PlannerMode(self.mode)
+        self.safe_cells = {self.start} if self.safe_cells is None else set(self.safe_cells)
 
     @staticmethod
     def _apply_updates(grid: GridMap, updates: Iterable[ObstacleUpdate]) -> GridMap:
@@ -139,7 +141,7 @@ class OnlineRecoverabilityPlanner:
             grid,
             position,
             self.goal,
-            safe_cells=set(self.safe_cells or {self.start}),
+            safe_cells=set(self.safe_cells),
             mode=self.mode,
             config=self.config,
         )
@@ -150,12 +152,13 @@ class OnlineRecoverabilityPlanner:
         *,
         max_steps: int | None = None,
     ) -> OnlineReplanningResult:
-        schedule = {int(step): tuple(updates) for step, updates in (update_schedule or {}).items()}
-        if any(step < 0 for step in schedule):
-            raise ValueError("update steps must be non-negative")
+        raw_schedule = update_schedule or {}
+        if any(not isinstance(step, Integral) or isinstance(step, bool) or step < 0 for step in raw_schedule):
+            raise ValueError("update steps must be non-negative integers")
+        schedule = {int(step): tuple(updates) for step, updates in raw_schedule.items()}
         step_limit = max_steps if max_steps is not None else self.grid.width * self.grid.height * 4
-        if step_limit <= 0:
-            raise ValueError("max_steps must be positive")
+        if not isinstance(step_limit, Integral) or isinstance(step_limit, bool) or step_limit <= 0:
+            raise ValueError("max_steps must be a positive integer")
 
         current_grid = self.grid
         position = self.start
@@ -183,6 +186,10 @@ class OnlineRecoverabilityPlanner:
                         minimum_escape,
                     )
 
+            if not current_grid.passable(position):
+                return self._finish(EpisodeStatus.IRREVERSIBLE_FAILURE, trajectory, records, replans,
+                                    total_time, total_nodes, executed_risk, minimum_escape)
+
             if position == self.goal:
                 return self._finish(
                     EpisodeStatus.SUCCESS,
@@ -195,6 +202,9 @@ class OnlineRecoverabilityPlanner:
                     minimum_escape,
                 )
 
+            if step == step_limit:
+                break
+
             plan = self._plan(current_grid, position)
             total_time += plan.planning_time_ms
             total_nodes += plan.nodes_expanded
@@ -204,7 +214,7 @@ class OnlineRecoverabilityPlanner:
             state = analyze_recoverability(
                 current_grid,
                 position,
-                set(self.safe_cells or {self.start}),
+                set(self.safe_cells),
                 self.config.recoverability_weights,
             )
             minimum_escape = min(minimum_escape, state.escape_options)
@@ -227,7 +237,7 @@ class OnlineRecoverabilityPlanner:
 
             if not plan.success or len(plan.path) < 2:
                 irreversible = not self._can_reach_safe_region(
-                    current_grid, position, set(self.safe_cells or {self.start})
+                    current_grid, position, set(self.safe_cells)
                 )
                 status = EpisodeStatus.IRREVERSIBLE_FAILURE if irreversible else (
                     EpisodeStatus.NO_INITIAL_PATH if step == 0 else EpisodeStatus.ROUTE_INVALIDATED
