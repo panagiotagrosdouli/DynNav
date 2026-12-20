@@ -169,8 +169,11 @@ def commitment_aware_astar(
     if initial_activated_closures and safe_cells is None:
         raise ValueError("Replanning with activated history requires explicit safe_cells")
     safe = set(safe_cells) if safe_cells is not None else {start}
-    if not safe:
-        raise ValueError("safe_cells cannot be empty")
+    # An explicit empty safe set is meaningful only with a hazard model: it
+    # represents a planner with no trusted recovery origin. Preserve that
+    # state instead of silently substituting the start cell.
+    if not safe and hazard_model is None:
+        raise ValueError("safe_cells cannot be empty without a hazard model")
     model = hazard_model or CommitmentHazardModel(())
     model.validate(grid)
     initial_active = frozenset(initial_activated_closures or ())
