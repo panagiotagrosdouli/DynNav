@@ -57,7 +57,12 @@ def choose_mitigation(
     context: NavigationContext,
 ) -> MitigationDecision:
     severity = severity.upper()
-    if severity not in {"NORMAL", "WARNING", "CRITICAL"} or source_id != trust.source_id or not 0 <= trust.filtered_trust <= 1 or not 0 <= attribution.confidence <= 1:
+    if (
+        severity not in {"NORMAL", "WARNING", "CRITICAL"}
+        or source_id != trust.source_id
+        or not 0 <= trust.filtered_trust <= 1
+        or not 0 <= attribution.confidence <= 1
+    ):
         raise ValueError("invalid mitigation evidence")
     if isinstance(duration, bool) or not isinstance(duration, Integral) or duration < 1:
         raise ValueError("invalid duration")
@@ -113,9 +118,19 @@ def choose_mitigation(
     return MitigationDecision(unique[-1], unique[:-1], speed_scale, risk_multiplier, isolate, tuple(rationale))
 
 
-def security_risk(base_risk: float, source_trust: float, global_trust: float, context_sensitivity: float,
-                  source_weight: float = 1.0, global_weight: float = 1.0, context_weight: float = 1.0) -> float:
-    if not all(0 <= v <= 1 for v in (source_trust, global_trust)) or any(not isfinite(v) or v < 0 for v in (base_risk, context_sensitivity, source_weight, global_weight, context_weight)):
+def security_risk(
+    base_risk: float,
+    source_trust: float,
+    global_trust: float,
+    context_sensitivity: float,
+    source_weight: float = 1.0,
+    global_weight: float = 1.0,
+    context_weight: float = 1.0,
+) -> float:
+    if not all(0 <= v <= 1 for v in (source_trust, global_trust)) or any(
+        not isfinite(v) or v < 0
+        for v in (base_risk, context_sensitivity, source_weight, global_weight, context_weight)
+    ):
         raise ValueError("invalid security risk inputs")
     penalty = source_weight * (1.0 - source_trust) + global_weight * (1.0 - global_trust)
     penalty += context_weight * max(0.0, context_sensitivity)
