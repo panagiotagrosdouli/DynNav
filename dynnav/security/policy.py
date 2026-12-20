@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from numbers import Integral
 
 from .events import AttributionResult
 from .mitigation import MitigationDecision, NavigationContext, choose_mitigation
@@ -55,7 +56,7 @@ def decide_sensor_response(
     attribution: AttributionResult | None = None,
 ) -> SensorNavigationDecision:
     """Convert one security observation into a deterministic mitigation decision."""
-    if duration < 1:
+    if isinstance(duration, bool) or not isinstance(duration, Integral) or duration < 1:
         raise ValueError("duration must be at least 1")
     resolved_attribution = attribution or default_sensor_attribution(observation)
     severity = observation_severity(observation)
