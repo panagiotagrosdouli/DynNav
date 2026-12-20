@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import math
-from numbers import Integral, Real
 from dataclasses import dataclass
+from numbers import Integral, Real
 from pathlib import Path
 from typing import Any
 
