@@ -10,7 +10,11 @@ Learning-Ready Language Safety Policy
 
 from typing import Dict, List, Optional
 
-from language_safety_policy import LanguageSafetyPolicy, LanguageSafetyDecision
+from importlib import import_module
+
+_language = import_module("contributions.10_human_language_ethics.code.language_safety_policy")
+LanguageSafetyPolicy = _language.LanguageSafetyPolicy
+LanguageSafetyDecision = _language.LanguageSafetyDecision
 
 
 class LearningLanguageSafetyPolicy:

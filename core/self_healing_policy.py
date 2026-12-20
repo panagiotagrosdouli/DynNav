@@ -15,6 +15,7 @@ self-healing actions, adjusts a risk weight lambda, and can activate
 a Safe Mode.
 """
 
+import math
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
@@ -79,7 +80,20 @@ class SelfHealingPolicy:
     def __init__(self, config: Optional[SelfHealingConfig] = None):
         self.config = config or SelfHealingConfig()
         self._last_trigger_step: Optional[int] = None
-        self._lambda: float = 1.0  # planning risk-weight
+        self._validate_config()
+        self._lambda = min(max(1.0, self.config.min_lambda), self.config.max_lambda)
+        self._last_step = None
+
+    def _validate_config(self):
+        c = self.config
+        thresholds = (c.drift_threshold, c.calibration_threshold, c.regret_threshold,
+                      c.failure_threshold, c.safe_mode_failure_threshold, c.safe_mode_regret_threshold)
+        if not all(math.isfinite(v) and 0 <= v <= 1 for v in thresholds):
+            raise ValueError("invalid reliability thresholds")
+        if not all(math.isfinite(v) and v >= 0 for v in (c.min_lambda, c.max_lambda, c.lambda_step)) or c.min_lambda > c.max_lambda:
+            raise ValueError("invalid lambda bounds")
+        if not isinstance(c.cooldown_steps, int) or c.cooldown_steps < 0:
+            raise ValueError("invalid cooldown")
 
     @property
     def current_lambda(self) -> float:
@@ -114,11 +128,18 @@ class SelfHealingPolicy:
         -------
         SelfHealingDecision
         """
-        drift = float(metrics.get("drift", 0.0))
-        calib = float(metrics.get("calibration_error", 0.0))
-        regret = float(metrics.get("heuristic_regret", 0.0))
-        failure = float(metrics.get("failure_rate", 0.0))
+        self._validate_config()
+        if not isinstance(step, int) or step < 0 or (self._last_step is not None and step < self._last_step):
+            raise ValueError("invalid or decreasing step")
+        drift = float(metrics["drift"])
+        calib = float(metrics["calibration_error"])
+        regret = float(metrics["heuristic_regret"])
+        failure = float(metrics["failure_rate"])
 
+        if not all(math.isfinite(v) and 0 <= v <= 1 for v in (drift, calib, regret, failure)):
+            raise ValueError("metrics must be finite in [0, 1]")
+        self._last_step = step
+        self._lambda = min(max(self._lambda, self.config.min_lambda), self.config.max_lambda)
         reasons: List[str] = []
         actions: List[str] = []
 
@@ -167,7 +188,7 @@ class SelfHealingPolicy:
             self._maybe_increase_lambda()
         else:
             # If everything is very healthy, we can relax λ slightly
-            if max(drift, calib, regret, failure) < 0.2:
+            if not safe_mode and not reasons and max(drift, calib, regret, failure) < 0.2:
                 self._maybe_decrease_lambda()
 
         # Always suggest increased risk weight when issues exist
