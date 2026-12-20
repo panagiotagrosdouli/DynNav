@@ -38,6 +38,11 @@ class Path:
     """
     points: np.ndarray
 
+    def __post_init__(self):
+        self.points = np.asarray(self.points, dtype=float)
+        if self.points.ndim != 2 or self.points.shape[1] == 0 or not np.all(np.isfinite(self.points)):
+            raise ValueError("path must contain finite coordinates in an (N, d) array")
+
     @property
     def num_points(self) -> int:
         return int(self.points.shape[0])
@@ -79,7 +84,7 @@ def sample_sigma_from_grid(
 
     The grid is assumed to represent σ(x) on a regular lattice:
 
-        σ_grid[i, j]  ≈  σ(x, y)  for
+        σ_grid[j, i]  ≈  σ(x, y)  for
         x = x0 + i * resolution,  y = y0 + j * resolution
 
     Parameters
@@ -96,19 +101,24 @@ def sample_sigma_from_grid(
     Returns
     -------
     np.ndarray
-        Array of shape (N,) with σ(x_i) values (nearest neighbor lookup).
+        Array of shape (N,) with σ(x_i) values (cell lookup with boundary clipping).
     """
+    points = np.asarray(points, dtype=float)
+    sigma_grid = np.asarray(sigma_grid, dtype=float)
     x0, y0 = grid_origin
+    if points.ndim != 2 or points.shape[1] != 2 or not np.all(np.isfinite(points)):
+        raise ValueError("points must be finite (N, 2) coordinates")
+    if sigma_grid.ndim != 2 or not sigma_grid.size or not np.all(np.isfinite(sigma_grid)) or np.any(sigma_grid < 0):
+        raise ValueError("sigma grid must be nonempty, finite and nonnegative")
+    if not np.all(np.isfinite([x0, y0, grid_resolution])) or grid_resolution <= 0:
+        raise ValueError("invalid grid geometry")
     h, w = sigma_grid.shape
 
     xs = points[:, 0]
     ys = points[:, 1]
 
-    ix = np.floor((xs - x0) / grid_resolution).astype(int)
-    iy = np.floor((ys - y0) / grid_resolution).astype(int)
-
-    ix = np.clip(ix, 0, w - 1)
-    iy = np.clip(iy, 0, h - 1)
+    ix = np.clip(np.floor((xs - x0) / grid_resolution), 0, w - 1).astype(int)
+    iy = np.clip(np.floor((ys - y0) / grid_resolution), 0, h - 1).astype(int)
 
     sigmas = sigma_grid[iy, ix]
     return sigmas.astype(float)
@@ -147,12 +157,13 @@ def path_risk_integral(
         Aggregated risk R(γ).
     """
     sigma_values = np.asarray(sigma_values, dtype=float)
-    assert sigma_values.shape[0] == path.num_points, "sigma_values must match path length"
+    if sigma_values.shape != (path.num_points,) or not np.all(np.isfinite(sigma_values)) or np.any(sigma_values < 0):
+        raise ValueError("sigma_values must be finite, nonnegative and match path length")
 
     if mode == "sum":
         return float(sigma_values.sum())
     elif mode == "mean":
-        return float(sigma_values.mean())
+        return float(sigma_values.mean()) if sigma_values.size else 0.0
     elif mode == "energy":
         return float((sigma_values ** 2).sum())
     else:
@@ -193,6 +204,8 @@ def path_cost(
     float
         The total cost J(γ; λ).
     """
+    if not np.isfinite(lam) or lam < 0:
+        raise ValueError("lambda must be finite and nonnegative")
     L = path.length()
     R = path_risk_integral(path, sigma_values, mode=risk_mode)
     return float(L + lam * R)
@@ -228,7 +241,12 @@ def choose_meta_policy(
     {"NORMAL", "SAFE"}
         The active meta-policy.
     """
-    min_s = float(min(self_trust_scores)) if self_trust_scores else 1.0
+    scores = np.asarray(self_trust_scores, dtype=float)
+    if scores.ndim != 1 or not np.all(np.isfinite(scores)) or np.any((scores < 0) | (scores > 1)):
+        raise ValueError("trust scores must be finite in [0, 1]")
+    if not np.isfinite(threshold) or not 0 < threshold <= 1:
+        raise ValueError("threshold must be in (0, 1]")
+    min_s = float(scores.min()) if scores.size else 1.0
     if min_s < threshold:
         return "SAFE"
     else:
