@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import math
-from numbers import Integral
+from dataclasses import dataclass
 from enum import Enum
+from numbers import Integral
 
 
 class SecurityState(str, Enum):
@@ -66,7 +66,12 @@ class SecurityStateMachine:
         critical_context: bool = False,
         recovery_possible: bool = True,
     ) -> StateTransition:
-        if not math.isfinite(timestamp) or timestamp < self._last_timestamp or not 0 <= trust <= 1 or not 0 <= attribution_confidence <= 1:
+        if (
+            not math.isfinite(timestamp)
+            or timestamp < self._last_timestamp
+            or not 0 <= trust <= 1
+            or not 0 <= attribution_confidence <= 1
+        ):
             raise ValueError("invalid temporal evidence")
         self._last_timestamp = timestamp
         previous = self.state
