@@ -37,12 +37,17 @@ class CommitmentClosure:
 
     def validate(self, grid: GridMap) -> None:
         source, target = self.trigger
-        if target not in grid.neighbors4(source):
+        if not grid.passable(source) or not grid.passable(target) or target not in grid.neighbors4(source):
             raise ValueError(f"trigger is not a traversable grid edge: {self.trigger}")
         if not grid.in_bounds(self.closure_cell) or not grid.passable(self.closure_cell):
             raise ValueError(f"closure cell must be currently free: {self.closure_cell}")
-        if not 0.0 <= self.closure_probability <= 1.0:
-            raise ValueError("closure_probability must be in [0, 1]")
+        if (
+            isinstance(self.closure_probability, bool)
+            or not isinstance(self.closure_probability, int | float)
+            or not math.isfinite(self.closure_probability)
+            or not 0.0 <= self.closure_probability <= 1.0
+        ):
+            raise ValueError("closure_probability must be finite and in [0, 1]")
 
 
 @dataclass(frozen=True)
