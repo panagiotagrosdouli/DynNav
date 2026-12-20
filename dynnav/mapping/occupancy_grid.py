@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from numbers import Integral
+from numbers import Integral, Real
 from typing import Final
 
 import numpy as np
@@ -38,12 +38,13 @@ class OccupancyGridMetadata:
         """Validate grid dimensions and coordinate metadata."""
         if any(isinstance(v, bool) or not isinstance(v, Integral) or v <= 0 for v in (self.width, self.height)):
             raise ValueError("width and height must be positive")
-        if not math.isfinite(self.resolution) or self.resolution <= 0.0:
+        numeric = (self.resolution, self.origin_x, self.origin_y)
+        if any(isinstance(v, bool) or not isinstance(v, Real) or not math.isfinite(float(v)) for v in numeric):
+            raise ValueError("grid geometry must contain finite real values")
+        if self.resolution <= 0.0:
             raise ValueError("resolution must be finite and positive")
-        if not math.isfinite(self.origin_x) or not math.isfinite(self.origin_y):
-            raise ValueError("grid origin must be finite")
-        if not self.frame_id:
-            raise ValueError("frame_id must be non-empty")
+        if not isinstance(self.frame_id, str) or not self.frame_id.strip():
+            raise ValueError("frame_id must be a non-empty string")
 
 
 @dataclass(frozen=True, slots=True)
@@ -65,9 +66,15 @@ class InverseSensorModel:
             self.minimum_probability,
             self.maximum_probability,
         )
-        if any(not math.isfinite(value) or not 0.0 < value < 1.0 for value in probabilities):
+        if any(
+            isinstance(value, bool)
+            or not isinstance(value, Real)
+            or not math.isfinite(float(value))
+            or not 0.0 < float(value) < 1.0
+            for value in probabilities
+        ):
             raise ValueError(
-                "sensor-model probabilities must be finite and strictly inside (0, 1)"
+                "sensor-model probabilities must be finite real values in (0, 1)"
             )
         if self.free_probability >= self.prior_probability:
             raise ValueError("free_probability must be lower than prior_probability")
@@ -125,6 +132,8 @@ class PlanarLaserScan:
         """Validate scan geometry and timestamps."""
         if not self.ranges:
             raise ValueError("ranges must not be empty")
+        if any(isinstance(value, bool) or not isinstance(value, Real) for value in self.ranges):
+            raise ValueError("ranges must contain real values")
         metadata = (
             self.angle_min,
             self.angle_increment,
@@ -132,8 +141,13 @@ class PlanarLaserScan:
             self.range_max,
             self.timestamp,
         )
-        if any(not math.isfinite(value) for value in metadata):
-            raise ValueError("scan metadata must be finite")
+        if any(
+            isinstance(value, bool)
+            or not isinstance(value, Real)
+            or not math.isfinite(float(value))
+            for value in metadata
+        ):
+            raise ValueError("scan metadata must be finite real values")
         if self.angle_increment == 0.0:
             raise ValueError("angle_increment must be non-zero")
         if self.range_min < 0.0 or self.range_max <= self.range_min:
