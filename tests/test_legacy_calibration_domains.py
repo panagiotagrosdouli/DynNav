@@ -45,3 +45,11 @@ def test_large_tied_quantile_endpoints():
     calibrator = HistogramCalibrator(num_bins=3)
     calibrator.fit(sigma, error)
     assert calibrator.predict(sigma) == pytest.approx(error)
+
+
+@pytest.mark.parametrize("value", [-1.0, float("nan"), float("inf")])
+def test_invalid_prediction_uncertainty(value):
+    for calibrator in (AffineCalibrator(), HistogramCalibrator()):
+        calibrator.fit([1.0, 2.0], [1.0, 2.0])
+        with pytest.raises(ValueError):
+            calibrator.predict([value])
