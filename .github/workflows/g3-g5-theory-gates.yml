@@ -12,6 +12,9 @@ on:
       - ".github/workflows/g3-g5-theory-gates.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   theory:
     runs-on: ubuntu-24.04
