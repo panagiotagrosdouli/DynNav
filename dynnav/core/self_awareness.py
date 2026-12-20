@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 from dynnav.core.navigation_state import NavigationState
@@ -13,15 +14,7 @@ def _clip01(value: float) -> float:
 
 @dataclass(frozen=True)
 class SelfAwarenessScore:
-    """Interpretable confidence summary used by higher-level planners.
-
-    Attributes:
-        trust: Overall trust in the current navigation state in [0, 1].
-        uncertainty_pressure: How strongly uncertainty should affect planning.
-        risk_pressure: How strongly risk should affect planning.
-        recoverability_pressure: How strongly low recoverability should affect planning.
-        recommended_mode: Suggested high-level mode: NOMINAL, CAUTIOUS, ACTIVE_SENSE, or SAFE_STOP.
-    """
+    """Interpretable confidence summary used by higher-level planners."""
 
     trust: float
     uncertainty_pressure: float
@@ -29,13 +22,27 @@ class SelfAwarenessScore:
     recoverability_pressure: float
     recommended_mode: str
 
+    def __post_init__(self) -> None:
+        for name in (
+            "trust",
+            "uncertainty_pressure",
+            "risk_pressure",
+            "recoverability_pressure",
+        ):
+            value = getattr(self, name)
+            if (
+                not isinstance(value, (int, float))
+                or isinstance(value, bool)
+                or not math.isfinite(float(value))
+                or not 0.0 <= float(value) <= 1.0
+            ):
+                raise ValueError(f"{name} must be finite and in [0, 1]")
+        if self.recommended_mode not in {"NOMINAL", "CAUTIOUS", "ACTIVE_SENSE", "SAFE_STOP"}:
+            raise ValueError(f"unsupported recommended_mode: {self.recommended_mode!r}")
+
 
 def estimate_self_awareness(state: NavigationState) -> SelfAwarenessScore:
-    """Estimate whether the robot should trust, slow down, or gather information.
-
-    The score is a deliberately simple baseline, not a final research claim. It
-    provides an interpretable starting point for benchmark ablations.
-    """
+    """Estimate whether the robot should trust, slow down, or gather information."""
     state.validate()
 
     uncertainty_pressure = _clip01(

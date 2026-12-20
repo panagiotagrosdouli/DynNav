@@ -10,24 +10,30 @@ from __future__ import annotations
 import math
 from collections.abc import Sequence
 from dataclasses import dataclass
+from numbers import Integral
 
 GridCell = tuple[int, int]
 
 
+def _validate_cell(cell: GridCell, name: str) -> None:
+    try:
+        values = tuple(cell)
+    except TypeError as exc:
+        raise ValueError(f"{name} must be an integer coordinate pair, got {cell!r}") from exc
+    if len(values) != 2 or any(isinstance(value, bool) or not isinstance(value, Integral) for value in values):
+        raise ValueError(f"{name} must be an integer coordinate pair, got {cell!r}")
+
+
+def _validate_unit_interval(value: float, name: str) -> None:
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
+        raise ValueError(f"{name} must be a finite value in [0, 1], got {value!r}")
+    if not math.isfinite(float(value)) or not 0.0 <= float(value) <= 1.0:
+        raise ValueError(f"{name} must be a finite value in [0, 1], got {value!r}")
+
+
 @dataclass(frozen=True)
 class NavigationState:
-    """Planner-facing state with uncertainty and risk signals.
-
-    Attributes:
-        pose: Current discrete robot cell.
-        goal: Goal cell.
-        localization_uncertainty: Normalized pose uncertainty in [0, 1].
-        map_uncertainty: Normalized map uncertainty in [0, 1].
-        perception_confidence: Normalized confidence in current perception in [0, 1].
-        planner_confidence: Normalized confidence in the planner output in [0, 1].
-        risk_estimate: Normalized local risk estimate in [0, 1].
-        recoverability: Normalized ability to recover or return from the current state in [0, 1].
-    """
+    """Planner-facing state with uncertainty and risk signals."""
 
     pose: GridCell
     goal: GridCell
@@ -38,8 +44,13 @@ class NavigationState:
     risk_estimate: float
     recoverability: float
 
+    def __post_init__(self) -> None:
+        self.validate()
+
     def validate(self) -> None:
-        """Raise ValueError if normalized fields are outside [0, 1]."""
+        """Raise ValueError if the state is not well-formed."""
+        _validate_cell(self.pose, "pose")
+        _validate_cell(self.goal, "goal")
         for name in (
             "localization_uncertainty",
             "map_uncertainty",
@@ -48,18 +59,12 @@ class NavigationState:
             "risk_estimate",
             "recoverability",
         ):
-            value = getattr(self, name)
-            if not 0.0 <= value <= 1.0:
-                raise ValueError(f"{name} must be in [0, 1], got {value!r}")
+            _validate_unit_interval(getattr(self, name), name)
 
 
 @dataclass(frozen=True)
 class PathEvaluation:
-    """Summary metrics for a candidate path.
-
-    These values are intentionally close to the benchmark protocol so the same
-    object can feed both decision making and CSV logging.
-    """
+    """Summary metrics for a candidate path."""
 
     path: Sequence[GridCell]
     path_length: float
@@ -71,8 +76,15 @@ class PathEvaluation:
     recoverability: float
     compute_time_ms: float = 0.0
 
+    def __post_init__(self) -> None:
+        self.validate()
+
     def validate(self) -> None:
-        """Raise ValueError for invalid normalized metric values."""
+        """Raise ValueError for invalid path or normalized metric values."""
+        if not isinstance(self.path, Sequence):
+            raise ValueError("path must be a sequence of grid cells")
+        for index, cell in enumerate(self.path):
+            _validate_cell(cell, f"path[{index}]")
         normalized_fields = (
             "expected_collision_risk",
             "cvar_tail_risk",
@@ -82,10 +94,10 @@ class PathEvaluation:
             "recoverability",
         )
         for name in normalized_fields:
+            _validate_unit_interval(getattr(self, name), name)
+        for name in ("path_length", "compute_time_ms"):
             value = getattr(self, name)
-            if not 0.0 <= value <= 1.0:
-                raise ValueError(f"{name} must be in [0, 1], got {value!r}")
-        if not math.isfinite(self.path_length) or self.path_length < 0.0:
-            raise ValueError(f"path_length must be non-negative, got {self.path_length!r}")
-        if not math.isfinite(self.compute_time_ms) or self.compute_time_ms < 0.0:
-            raise ValueError(f"compute_time_ms must be non-negative, got {self.compute_time_ms!r}")
+            if not isinstance(value, (int, float)) or isinstance(value, bool):
+                raise ValueError(f"{name} must be finite and non-negative")
+            if not math.isfinite(float(value)) or float(value) < 0.0:
+                raise ValueError(f"{name} must be finite and non-negative")
