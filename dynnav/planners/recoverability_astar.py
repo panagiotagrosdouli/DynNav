@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import heapq
+import math
 import time
 from dataclasses import dataclass
 from enum import Enum
@@ -29,8 +30,9 @@ class RecoverabilityAStarConfig:
 
     def validate(self) -> None:
         for name in ("step_cost", "risk_weight", "irreversibility_weight", "heuristic_weight"):
-            if getattr(self, name) < 0.0:
-                raise ValueError(f"{name} must be non-negative")
+            value = getattr(self, name)
+            if not math.isfinite(value) or value < 0.0:
+                raise ValueError(f"{name} must be finite and non-negative")
         if self.step_cost <= 0.0:
             raise ValueError("step_cost must be positive")
         self.recoverability_weights.validate()
@@ -107,7 +109,8 @@ def recoverability_astar(
     grid.validate()
     config = config or RecoverabilityAStarConfig()
     config.validate()
-    safe_cells = set(safe_cells or {start})
+    mode = PlannerMode(mode)
+    safe_cells = {start} if safe_cells is None else set(safe_cells)
 
     if not grid.in_bounds(start) or not grid.in_bounds(goal):
         raise ValueError("start and goal must be inside the grid")
@@ -121,15 +124,17 @@ def recoverability_astar(
     states = recoverability_map(grid, safe_cells, config.recoverability_weights)
     risk_weight, irreversibility_weight = _mode_weights(mode, config)
 
-    frontier: list[tuple[float, int, GridCell]] = []
-    heapq.heappush(frontier, (0.0, 0, start))
+    frontier: list[tuple[float, int, GridCell, float]] = []
+    heapq.heappush(frontier, (0.0, 0, start, 0.0))
     came_from: dict[GridCell, GridCell] = {}
     cost_so_far: dict[GridCell, float] = {start: 0.0}
     counter = 0
     nodes_expanded = 0
 
     while frontier:
-        _, _, current = heapq.heappop(frontier)
+        _, _, current, queued_cost = heapq.heappop(frontier)
+        if queued_cost != cost_so_far[current]:
+            continue
         nodes_expanded += 1
         if current == goal:
             path = _reconstruct_path(came_from, current)
@@ -150,7 +155,7 @@ def recoverability_astar(
                 came_from[neighbor] = current
                 counter += 1
                 priority = new_cost + config.heuristic_weight * config.step_cost * manhattan(neighbor, goal)
-                heapq.heappush(frontier, (priority, counter, neighbor))
+                heapq.heappush(frontier, (priority, counter, neighbor, new_cost))
 
     return _result(
         [], False, float("inf"), nodes_expanded,
