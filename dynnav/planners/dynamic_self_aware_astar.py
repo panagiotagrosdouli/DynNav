@@ -10,6 +10,8 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
+from numbers import Integral
+import math
 
 from dynnav.core.information_gain import expected_information_gain
 from dynnav.planners.grid_map import GridCell, GridMap
@@ -41,6 +43,15 @@ class DynamicSelfAwareAStarConfig:
     max_steps: int = 256
     risk_replan_threshold: float = 0.75
     sensor_radius: int = 1
+
+    def validate(self) -> None:
+        self.weights.validate()
+        for name in ("max_steps", "sensor_radius"):
+            value = getattr(self, name)
+            if isinstance(value, bool) or not isinstance(value, Integral) or value < 0:
+                raise ValueError(f"{name} must be a nonnegative integer")
+        if not math.isfinite(self.risk_replan_threshold) or not 0 <= self.risk_replan_threshold <= 1:
+            raise ValueError("risk_replan_threshold must be in [0, 1]")
 
 
 def apply_grid_updates(
@@ -76,6 +87,7 @@ def _remaining_path_risky(grid: GridMap, remaining_path: list[GridCell], thresho
 def _metrics(grid: GridMap, path: list[GridCell], sensor_radius: int) -> tuple[float, float, float, float]:
     if not path:
         return 0.0, 0.0, 0.0, 0.0
+    # Retrospective final-map diagnostics, not time-integrated exposure.
     risks = [grid.cell_risk(cell) for cell in path]
     mean_risk = sum(risks) / len(risks)
     max_risk = max(risks)
@@ -97,10 +109,11 @@ def dynamic_self_aware_astar(
         initial_grid: Initial known grid.
         start: Start cell.
         goal: Goal cell.
-        map_update_fn: Function called after each step to update the grid.
+        map_update_fn: Function called before each movement to update the grid.
         config: Dynamic replanning configuration.
     """
     config = config or DynamicSelfAwareAStarConfig()
+    config.validate()
     current = start
     grid = initial_grid
     executed_path = [start]
@@ -152,7 +165,10 @@ def dynamic_self_aware_astar(
             )
 
         grid = map_update_fn(step, grid, current)
-        blocked = _remaining_path_blocked(grid, remaining)
+        grid.validate()
+        if grid.width != initial_grid.width or grid.height != initial_grid.height:
+            raise ValueError("dynamic map dimensions must remain unchanged")
+        blocked = not grid.passable(current) or _remaining_path_blocked(grid, remaining)
         risky = _remaining_path_risky(grid, remaining, config.risk_replan_threshold)
         if blocked or risky or not remaining:
             replans += 1
@@ -198,7 +214,7 @@ def dynamic_self_aware_astar(
                 max_risk=max_risk,
                 information_gain=information_gain,
                 recoverability=recoverability,
-                failure_reason="executed_into_blocked_cell",
+                failure_reason="next_cell_blocked",
             )
         current = next_cell
         executed_path.append(current)
