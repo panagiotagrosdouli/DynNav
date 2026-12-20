@@ -61,6 +61,7 @@ def critical_return_cut_upper_bound(
         raise ValueError("cell must be a traversable grid cell")
     if not safe_cells:
         raise ValueError("safe_cells cannot be empty")
+    safe_cells = {safe for safe in safe_cells if grid.passable(safe)}
     if not _safe_reachable_without(grid, cell, safe_cells, None):
         return CriticalCutEstimate(0.0, (), len(hazard.closure_probability))
 
