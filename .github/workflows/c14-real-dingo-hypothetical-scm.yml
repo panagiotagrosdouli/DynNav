@@ -12,6 +12,9 @@ on:
       - ".github/workflows/c14-real-dingo-hypothetical-scm.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   actual-source-hypothetical-scm:
     runs-on: ubuntu-24.04
