@@ -12,6 +12,9 @@ on:
       - ".github/workflows/c12-real-map-denoiser.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   trained-conditional-denoiser:
     runs-on: ubuntu-24.04
