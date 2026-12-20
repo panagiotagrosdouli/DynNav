@@ -31,7 +31,7 @@ class SelfAwarenessScore:
         ):
             value = getattr(self, name)
             if (
-                not isinstance(value, (int, float))
+                not isinstance(value, int | float)
                 or isinstance(value, bool)
                 or not math.isfinite(float(value))
                 or not 0.0 <= float(value) <= 1.0
