@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from math import isfinite
 
 from .detectors import Detector
 from .events import DetectorResult, ResidualEvent, TrustState
@@ -49,9 +50,11 @@ class SensorSecurityMonitor:
         self.trust_estimator = SourceTrustEstimator(source_id, trust_config)
 
     def update(self, event: ResidualEvent) -> SensorSecurityObservation:
-        """Process one residual event and update source trust atomically."""
+        """Process one residual event and update source trust after validating event metadata."""
         if event.source_id != self.source_id:
             raise ValueError(f"expected source {self.source_id!r}, got {event.source_id!r}")
+        if not isfinite(event.timestamp) or not 0 <= event.freshness <= 1:
+            raise ValueError("invalid event metadata")
         result = self.detector.update(event)
         trust = self.trust_estimator.update(result, freshness=event.freshness)
         return SensorSecurityObservation(
