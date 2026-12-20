@@ -8,10 +8,10 @@ integration.
 
 from __future__ import annotations
 
+import math
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from numbers import Integral
-import math
 
 from dynnav.core.information_gain import expected_information_gain
 from dynnav.planners.grid_map import GridCell, GridMap
