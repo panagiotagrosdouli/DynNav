@@ -28,6 +28,12 @@ def compute_roc_auc(scores: np.ndarray, labels: np.ndarray):
     labels: 0 = ID, 1 = OOD
     scores: όσο μεγαλύτερο, τόσο πιο πιθανό OOD.
     """
+    scores = np.asarray(scores, dtype=np.float64)
+    labels = np.asarray(labels)
+    if scores.ndim != 1 or labels.shape != scores.shape or scores.size == 0:
+        raise ValueError("scores and labels must be matching nonempty vectors")
+    if not np.all(np.isfinite(scores)) or not np.all(np.isin(labels, [0, 1])):
+        raise ValueError("scores must be finite and labels binary")
     # sort κατά score φθίνουσα (ψηλότερο score = πιο OOD)
     order = np.argsort(-scores)
     scores_sorted = scores[order]
@@ -37,7 +43,7 @@ def compute_roc_auc(scores: np.ndarray, labels: np.ndarray):
     N = float((labels == 0).sum())  # ID negatives
 
     if P == 0 or N == 0:
-        return np.array([0.0, 1.0]), np.array([0.0, 1.0]), 0.5
+        raise ValueError("ROC AUC requires both ID and OOD samples")
 
     tprs = []
     fprs = []
@@ -61,15 +67,11 @@ def compute_roc_auc(scores: np.ndarray, labels: np.ndarray):
     tprs.append(1.0)
     fprs.append(1.0)
 
-    fprs = np.array(fprs, dtype=np.float32)
-    tprs = np.array(tprs, dtype=np.float32)
+    fprs = np.asarray(fprs, dtype=np.float64)
+    tprs = np.asarray(tprs, dtype=np.float64)
 
-    # AUC via trapezoidal rule
-    # Προσοχή: πρέπει να είναι ταξινομημένα κατά FPR
-    idx = np.argsort(fprs)
-    fprs = fprs[idx]
-    tprs = tprs[idx]
-    auc = float(np.trapezoid(tprs, fprs))
+    # Threshold traversal already orders FPR and TPR. Preserve vertical segments.
+    auc = float(np.sum(np.diff(fprs) * (tprs[:-1] + tprs[1:]) / 2.0))
     return fprs, tprs, auc
 
 
