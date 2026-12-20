@@ -72,7 +72,7 @@ def fields(
     if known.shape != grid.shape or known.dtype != np.bool_:
         raise ValueError("known must be a boolean mask matching grid")
     for x, y in dyn:
-        if any(isinstance(v, (bool, np.bool_)) or not isinstance(v, (int, np.integer)) for v in (x, y)) or not (0 <= x < grid.shape[1] and 0 <= y < grid.shape[0]):
+        if any(isinstance(v, bool | np.bool_) or not isinstance(v, int | np.integer) for v in (x, y)) or not (0 <= x < grid.shape[1] and 0 <= y < grid.shape[0]):
             raise ValueError("dynamic obstacle must be an in-bounds integer cell")
     yy, xx = np.indices(grid.shape)
     obs = np.argwhere(grid == 1)
