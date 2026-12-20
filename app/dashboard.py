@@ -117,13 +117,27 @@ st.info(
     "they are not ROS 2, hardware, field-validation, or certified-safety evidence."
 )
 
+def _open_contribution() -> None:
+    st.session_state["dashboard_page"] = "🧪 Contribution playground"
+
+
 with st.sidebar:
     st.header("Navigate")
     page = st.radio(
         "Dashboard page",
         ["🏠 Overview", "🤖 Closed-loop robot", "🧪 Contribution playground"],
         index=0,
+        key="dashboard_page",
     )
+    st.divider()
+    selected = st.selectbox(
+        "Choose contribution",
+        list(CONTRIBUTIONS),
+        format_func=lambda code: f"{code} — {CONTRIBUTIONS[code][0]}",
+        key="selected_contribution",
+        on_change=_open_contribution,
+    )
+    st.caption("Each contribution has its own controls, graphics, metrics, and interpretation.")
 
 if page == "🏠 Overview":
     st.markdown(
@@ -245,15 +259,6 @@ if page == "🏠 Overview":
     st.stop()
 
 if page == "🧪 Contribution playground":
-    with st.sidebar:
-        st.divider()
-        selected = st.selectbox(
-            "Choose contribution",
-            list(CONTRIBUTIONS),
-            format_func=lambda code: f"{code} — {CONTRIBUTIONS[code][0]}",
-        )
-        st.caption("Each contribution has its own controls, graphics, metrics, and interpretation.")
-
     title, description = CONTRIBUTIONS[selected]
     st.markdown(f"## {selected} — {title}")
     st.caption(description)
