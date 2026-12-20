@@ -4,6 +4,7 @@ import numpy as np
 from dataclasses import dataclass
 from typing import Optional
 import pickle
+from numbers import Integral
 
 
 @dataclass
@@ -23,6 +24,23 @@ def _safe_clip_sigma(sigma: np.ndarray, eps: float = 1e-6) -> np.ndarray:
     return np.clip(sigma, eps, None)
 
 
+def _validate_samples(sigma_pred, error_true):
+    sigma = np.asarray(sigma_pred, dtype=float)
+    error = np.asarray(error_true, dtype=float)
+    if sigma.ndim != 1 or sigma.shape != error.shape or sigma.size == 0:
+        raise ValueError("calibration samples must be nonempty matching one-dimensional arrays")
+    if not np.all(np.isfinite(sigma)) or not np.all(np.isfinite(error)):
+        raise ValueError("calibration samples must be finite")
+    if np.any(sigma < 0) or np.any(error < 0):
+        raise ValueError("uncertainty and absolute errors must be nonnegative")
+    return sigma, error
+
+
+def _validate_bins(num_bins):
+    if not isinstance(num_bins, Integral) or isinstance(num_bins, bool) or num_bins <= 0:
+        raise ValueError("num_bins must be a positive integer")
+
+
 def compute_calibration_metrics(
     sigma_pred: np.ndarray,
     error_true: np.ndarray,
@@ -34,8 +52,8 @@ def compute_calibration_metrics(
     sigma_pred: predicted uncertainty (π.χ. drift σ)
     error_true: πραγματικό σφάλμα (π.χ. |drift| σε m ή deg)
     """
-    sigma_pred = np.asarray(sigma_pred, dtype=float)
-    error_true = np.asarray(error_true, dtype=float)
+    sigma_pred, error_true = _validate_samples(sigma_pred, error_true)
+    _validate_bins(num_bins)
 
     mae = float(np.mean(np.abs(sigma_pred - error_true)))
     mse = float(np.mean((sigma_pred - error_true) ** 2))
@@ -66,8 +84,8 @@ def compute_calibration_metrics(
     # NLL αν το sigma_pred είναι std dev Gaussian με mean=0
     sigma_clipped = _safe_clip_sigma(sigma_pred)
     nll = 0.5 * np.mean(
-        np.log(2.0 * np.pi * sigma_clipped ** 2)
-        + (error_true ** 2) / (sigma_clipped ** 2)
+        np.log(2.0 * np.pi) + 2.0 * np.log(sigma_clipped)
+        + (error_true / sigma_clipped) ** 2
     )
 
     return CalibrationMetrics(ece=ece, mae=mae, mse=mse, nll=float(nll))
@@ -109,8 +127,7 @@ class AffineCalibrator(BaseCalibrator):
         self.b: float = 0.0
 
     def fit(self, sigma_pred: np.ndarray, error_true: np.ndarray) -> None:
-        sigma_pred = np.asarray(sigma_pred, dtype=float)
-        error_true = np.asarray(error_true, dtype=float)
+        sigma_pred, error_true = _validate_samples(sigma_pred, error_true)
 
         x = sigma_pred
         y = error_true
@@ -136,13 +153,13 @@ class HistogramCalibrator(BaseCalibrator):
     """
 
     def __init__(self, num_bins: int = 15):
+        _validate_bins(num_bins)
         self.num_bins = num_bins
         self.bin_edges: Optional[np.ndarray] = None
         self.bin_values: Optional[np.ndarray] = None
 
     def fit(self, sigma_pred: np.ndarray, error_true: np.ndarray) -> None:
-        sigma_pred = np.asarray(sigma_pred, dtype=float)
-        error_true = np.asarray(error_true, dtype=float)
+        sigma_pred, error_true = _validate_samples(sigma_pred, error_true)
 
         quantiles = np.linspace(0.0, 1.0, self.num_bins + 1)
         self.bin_edges = np.quantile(sigma_pred, quantiles)
