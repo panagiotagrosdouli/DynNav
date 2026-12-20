@@ -4,12 +4,6 @@ import math
 import json
 import os
 
-from info_gain_planner import (
-    load_coverage_grid,
-    load_uncertainty_grid,
-    compute_entropy_map,
-    load_cluster_centroids,
-)
 
 
 # =========================
@@ -153,24 +147,39 @@ def compute_multiobjective_scores(
     w_cost: float = 0.2,
 ) -> pd.DataFrame:
 
+    H_map = np.asarray(H_map, dtype=float)
+    U_map = np.asarray(U_map, dtype=float)
+    if H_map.ndim != 2 or not H_map.size or H_map.shape != U_map.shape:
+        raise ValueError("entropy and uncertainty maps must have matching nonempty 2D shapes")
+    for grid in (H_map, U_map):
+        if np.any(np.isinf(grid)) or np.any(grid < 0):
+            raise ValueError("gain maps must be nonnegative and cannot contain infinity")
+    if not isinstance(window_radius, (int, np.integer)) or window_radius < 0:
+        raise ValueError("window radius must be a nonnegative integer")
+    if not all(math.isfinite(w) and w >= 0 for w in (w_ent, w_unc, w_cost)):
+        raise ValueError("weights must be finite and nonnegative")
     rows, cols = H_map.shape
+    if not (0 <= robot_row < rows and 0 <= robot_col < cols):
+        raise ValueError("robot position outside map")
 
     records = []
     for _, r in centroids_df.iterrows():
         cx = float(r["x"])
         cy = float(r["y"])
 
+        if not (math.isfinite(cx) and math.isfinite(cy)):
+            raise ValueError("centroid coordinates must be finite")
         c_row = int(round(cy))
         c_col = int(round(cx))
 
-        c_row = max(0, min(rows - 1, c_row))
-        c_col = max(0, min(cols - 1, c_col))
+        if not (0 <= cy < rows and 0 <= cx < cols and 0 <= c_row < rows and 0 <= c_col < cols):
+            raise ValueError("centroid outside map")
 
         ent_gain = window_sum(H_map, c_row, c_col, window_radius)
         unc_gain = window_sum(U_map, c_row, c_col, window_radius)
         dist = math.sqrt((c_row - robot_row) ** 2 + (c_col - robot_col) ** 2)
 
-        # απλό normalized cost term
+        # Euclidean distance in grid cells (not normalized)
         cost_term = dist
         score = w_ent * ent_gain + w_unc * unc_gain - w_cost * cost_term
 
@@ -185,7 +194,7 @@ def compute_multiobjective_scores(
             }
         )
 
-    df_scores = pd.DataFrame.from_records(records)
+    df_scores = pd.DataFrame.from_records(records, columns=["x", "y", "entropy_gain", "uncertainty_gain", "distance", "score"])
     df_scores.sort_values(by="score", ascending=False, inplace=True)
     df_scores.reset_index(drop=True, inplace=True)
     return df_scores
@@ -202,7 +211,9 @@ def approximate_pareto_front(df_scores: pd.DataFrame) -> pd.DataFrame:
         return df_scores
 
     pareto_indices = []
-    vals = df_scores[["entropy_gain", "uncertainty_gain", "distance"]].to_numpy()
+    vals = df_scores[["entropy_gain", "uncertainty_gain", "distance"]].to_numpy(dtype=float)
+    if not np.all(np.isfinite(vals)) or np.any(vals < 0):
+        raise ValueError("Pareto objectives must be finite and nonnegative")
 
     for i, pi in enumerate(vals):
         dominated = False
@@ -234,6 +245,9 @@ def approximate_pareto_front(df_scores: pd.DataFrame) -> pd.DataFrame:
 # 4. Main demo with VLA
 # =========================
 if __name__ == "__main__":
+    from info_gain_planner import (
+        load_coverage_grid, load_uncertainty_grid, compute_entropy_map, load_cluster_centroids,
+    )
     coverage_csv = "coverage_grid_with_uncertainty.csv"
     centroids_csv = "cluster_waypoints.csv"
     candidates_csv = "multiobj_candidates.csv"
