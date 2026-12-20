@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
+from numbers import Integral
 from enum import Enum
 
 
@@ -37,6 +39,13 @@ class StateMachineConfig:
     attack_dwell: int = 3
     recovery_dwell: int = 5
 
+    def __post_init__(self):
+        if not 0 <= self.degraded_trust <= self.suspicious_trust <= self.recovery_trust <= 1:
+            raise ValueError("invalid trust thresholds")
+        for v in (self.attack_dwell, self.recovery_dwell):
+            if isinstance(v, bool) or not isinstance(v, Integral) or v < 1:
+                raise ValueError("invalid dwell count")
+
 
 class SecurityStateMachine:
     def __init__(self, config: StateMachineConfig | None = None):
@@ -44,6 +53,7 @@ class SecurityStateMachine:
         self.state = SecurityState.NORMAL
         self._dwell = 0
         self._recovery = 0
+        self._last_timestamp = -math.inf
 
     def update(
         self,
@@ -56,6 +66,9 @@ class SecurityStateMachine:
         critical_context: bool = False,
         recovery_possible: bool = True,
     ) -> StateTransition:
+        if not math.isfinite(timestamp) or timestamp < self._last_timestamp or not 0 <= trust <= 1 or not 0 <= attribution_confidence <= 1:
+            raise ValueError("invalid temporal evidence")
+        self._last_timestamp = timestamp
         previous = self.state
         self._dwell = self._dwell + 1 if triggered else 0
         self._recovery = self._recovery + 1 if not triggered and trust >= self.config.recovery_trust else 0
