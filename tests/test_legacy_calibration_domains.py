@@ -11,7 +11,10 @@ from neural_uncertainty.calibration_methods import (
 )
 
 
-@pytest.mark.parametrize("sigma,error", [([], []), ([1], [1, 2]), ([[1]], [[1]]), ([float('nan')], [1]), ([-1], [1]), ([1], [-1])])
+@pytest.mark.parametrize(
+    "sigma,error",
+    [([], []), ([1], [1, 2]), ([[1]], [[1]]), ([float("nan")], [1]), ([-1], [1]), ([1], [-1])],
+)
 def test_invalid_samples(sigma, error):
     with pytest.raises(ValueError):
         compute_calibration_metrics(sigma, error)
