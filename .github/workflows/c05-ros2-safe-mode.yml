@@ -8,6 +8,9 @@ on:
       - ".github/workflows/c05-ros2-safe-mode.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   c05-real-ros2-state-machine:
     runs-on: ubuntu-24.04
