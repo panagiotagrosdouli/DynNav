@@ -6,6 +6,8 @@
 # και η συνολική epistemic variance έχει όρο διασποράς μεταξύ των members.
 # ================================================================
 
+from numbers import Integral
+
 import numpy as np
 import torch
 
@@ -25,6 +27,8 @@ class EnsembleDriftUncertaintyAdapterExp:
         base_model_path=None,
         base_seed: int = 0,
     ):
+        if not isinstance(n_members, Integral) or isinstance(n_members, bool) or n_members <= 0:
+            raise ValueError("n_members must be a positive integer")
         self.n_members = n_members
         self.device = device
         self.members = []
@@ -74,6 +78,8 @@ class EnsembleDriftUncertaintyAdapterExp:
         """
         x_arr = np.array(x, dtype=np.float32)
 
+        if not isinstance(n_mc, Integral) or isinstance(n_mc, bool) or n_mc < 0:
+            raise ValueError("n_mc must be a nonnegative integer")
         if n_mc <= 1:
             # μόνο ensemble
             means = self.predict_means_only(x_arr)
@@ -81,16 +87,13 @@ class EnsembleDriftUncertaintyAdapterExp:
             var_epistemic = float(means.var() + 1e-8)
             return np.array([mean_global], dtype=np.float32), np.array([var_epistemic], dtype=np.float32)
 
-        # MC Dropout μέσα σε κάθε member + ensemble
-        all_samples = []
-        for m in self.members:
-            samples = []
-            for _ in range(n_mc):
-                mu, _ = m.predict_with_uncertainty(x_arr, n_samples=1)
-                samples.append(mu.reshape(-1)[0])
-            all_samples.extend(samples)
+        # Equal-weight mixture: E[Var(Y|M)] + Var(E[Y|M]).
+        means, variances = [], []
+        for member in self.members:
+            mu, variance = member.predict_with_uncertainty(x_arr, n_samples=n_mc)
+            means.append(float(mu.reshape(-1)[0]))
+            variances.append(float(variance.reshape(-1)[0]))
 
-        all_samples = np.array(all_samples, dtype=np.float32)
-        mean_global = float(all_samples.mean())
-        var_global = float(all_samples.var() + 1e-8)
+        mean_global = float(np.mean(means))
+        var_global = float(np.mean(variances) + np.var(means) + 1e-8)
         return np.array([mean_global], dtype=np.float32), np.array([var_global], dtype=np.float32)
