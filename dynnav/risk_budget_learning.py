@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from math import isfinite
+from numbers import Integral
 
 from scipy.stats import beta as beta_distribution
 
@@ -39,8 +40,12 @@ class ExplorationRiskBudget:
             raise ValueError("spent exploration risk must be finite and non-negative")
         if self.spent > self.total + 1e-12:
             raise ValueError("spent exploration risk cannot exceed total budget")
-        if self.exploratory_exposures < 0:
-            raise ValueError("exploratory_exposures must be non-negative")
+        if (
+            not isinstance(self.exploratory_exposures, Integral)
+            or isinstance(self.exploratory_exposures, bool)
+            or self.exploratory_exposures < 0
+        ):
+            raise ValueError("exploratory_exposures must be a non-negative integer")
 
     @property
     def remaining(self) -> float:
@@ -53,9 +58,12 @@ class ExplorationRiskBudget:
             raise ValueError("risk charge must be finite and non-negative")
         if amount > self.remaining + 1e-12:
             raise ValueError("risk charge exceeds remaining exploration budget")
+        spent = self.spent + amount
+        if not isfinite(spent):
+            raise ValueError("accumulated risk charge must be finite")
         return ExplorationRiskBudget(
             total=self.total,
-            spent=self.spent + amount,
+            spent=spent,
             exploratory_exposures=self.exploratory_exposures + 1,
         )
 
@@ -78,7 +86,10 @@ def posterior_upper_closure_bound(
     posterior.validate()
     if not 0.0 < confidence < 1.0:
         raise ValueError("confidence must be in (0, 1)")
-    return float(beta_distribution.ppf(confidence, posterior.alpha, posterior.beta))
+    bound = float(beta_distribution.ppf(confidence, posterior.alpha, posterior.beta))
+    if not isfinite(bound) or not 0.0 <= bound <= 1.0:
+        raise ValueError("posterior closure bound must be a finite probability")
+    return bound
 
 
 def budgeted_probe_decision(
