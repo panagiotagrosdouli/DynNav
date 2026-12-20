@@ -3,7 +3,8 @@
 # ================================================================
 
 import os
-from typing import List, Optional, Sequence, Tuple
+from numbers import Integral
+from typing import List, Optional, Sequence
 
 import numpy as np
 import torch
@@ -59,6 +60,11 @@ class OnlineDriftUncertaintyAdapterExp:
         dropout_p: float = 0.1,
     ) -> None:
 
+        if not isinstance(max_buffer_size, Integral) or isinstance(max_buffer_size, bool) or max_buffer_size <= 0:
+            raise ValueError("max_buffer_size must be a positive integer")
+        if not isinstance(input_dim, Integral) or isinstance(input_dim, bool) or input_dim <= 0:
+            raise ValueError("input_dim must be a positive integer")
+        self.input_dim = input_dim
         self.device = torch.device(device)
         self.model: Optional[nn.Module] = None
 
@@ -146,24 +152,32 @@ class OnlineDriftUncertaintyAdapterExp:
     # ---------------------------------------------------------
     def predict_with_uncertainty(
         self, x: np.ndarray, n_samples: int = 20
-    ) -> Tuple[np.ndarray, np.ndarray]:
+    ) -> tuple[np.ndarray, np.ndarray]:
 
         if x.ndim == 1:
             x = x[None, :]
 
         x_tensor = torch.from_numpy(x.astype(np.float32)).to(self.device)
 
-        self.model.train()  # ενεργό dropout
+        if not isinstance(n_samples, Integral) or isinstance(n_samples, bool) or n_samples < 1:
+            raise ValueError("n_samples must be an integer >= 1")
+        self.model.eval()
+        for module in self.model.modules():
+            if isinstance(module, (nn.Dropout, nn.Dropout1d, nn.Dropout2d, nn.Dropout3d)):
+                module.train()
         preds = []
 
-        with torch.no_grad():
-            for _ in range(n_samples):
-                y = self.model(x_tensor)
-                preds.append(y.detach().cpu().numpy())
+        try:
+            with torch.no_grad():
+                for _ in range(n_samples):
+                    y = self.model(x_tensor)
+                    preds.append(y.detach().cpu().numpy())
+        finally:
+            self.model.eval()
 
-        preds = np.stack(preds, axis=0)   # (S, N, 1)
-        mean = preds.mean(axis=0)         # (N, 1)
-        var = preds.var(axis=0)           # (N, 1)
+        preds = np.stack(preds, axis=0)
+        mean = preds.mean(axis=0)
+        var = preds.var(axis=0)
 
         self.model.eval()
         return mean, var
@@ -172,8 +186,14 @@ class OnlineDriftUncertaintyAdapterExp:
     # Προσθήκη νέας παρατήρησης στο buffer
     # ---------------------------------------------------------
     def add_observation(self, x: np.ndarray, y: np.ndarray) -> None:
-        self._x_buffer.append(np.array(x, copy=True))
-        self._y_buffer.append(np.array(y, copy=True))
+        features = np.asarray(x, dtype=np.float32)
+        target = np.asarray(y, dtype=np.float32)
+        if features.shape != (self.input_dim,) or not np.all(np.isfinite(features)):
+            raise ValueError("observation must be a finite feature vector of input_dim")
+        if target.size != 1 or not np.all(np.isfinite(target)):
+            raise ValueError("target must contain one finite scalar")
+        self._x_buffer.append(features.copy())
+        self._y_buffer.append(target.reshape(1).copy())
 
         if len(self._x_buffer) > self.max_buffer_size:
             self._x_buffer.pop(0)
@@ -183,6 +203,8 @@ class OnlineDriftUncertaintyAdapterExp:
     # Online update (ένα βήμα βελτιστοποίησης)
     # ---------------------------------------------------------
     def online_update(self, batch_size: int = 32) -> float:
+        if not isinstance(batch_size, Integral) or isinstance(batch_size, bool) or batch_size <= 0:
+            raise ValueError("batch_size must be a positive integer")
         if len(self._x_buffer) == 0:
             return 0.0
 
@@ -198,18 +220,27 @@ class OnlineDriftUncertaintyAdapterExp:
         x_tensor = torch.from_numpy(x_batch).to(self.device)
         y_tensor = torch.from_numpy(y_batch).reshape(-1, 1).to(self.device)
 
-        self.optimizer.zero_grad()
-        y_pred = self.model(x_tensor)
-
-        if y_pred.ndim == 1:
-            y_pred = y_pred.view(-1, 1)
-
-        loss = self.loss_fn(y_pred, y_tensor)
-        loss.backward()
-        self.optimizer.step()
-
-        self.model.eval()
-        return float(loss.item())
+        try:
+            self.optimizer.zero_grad()
+            y_pred = self.model(x_tensor)
+            if y_pred.ndim == 1:
+                y_pred = y_pred.view(-1, 1)
+            if y_pred.shape != y_tensor.shape:
+                raise ValueError("prediction and target shapes must match")
+            loss = self.loss_fn(y_pred, y_tensor)
+            if not torch.isfinite(loss).item():
+                raise ValueError("online training loss must be finite")
+            loss.backward()
+            if any(
+                p.grad is not None and not torch.isfinite(p.grad).all().item()
+                for p in self.model.parameters()
+            ):
+                self.optimizer.zero_grad()
+                raise ValueError("online training gradients must be finite")
+            self.optimizer.step()
+            return float(loss.item())
+        finally:
+            self.model.eval()
 
     # ---------------------------------------------------------
     # Αποθήκευση πειραματικού μοντέλου
