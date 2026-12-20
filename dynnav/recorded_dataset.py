@@ -5,19 +5,24 @@ import hashlib
 import math
 from dataclasses import dataclass
 from pathlib import Path
+from numbers import Real
 from typing import Literal
 
 ClockBasis = Literal["bag_record", "sensor_header", "hardware", "ground_truth"]
 
 
 def _finite_tuple(values: tuple[float, ...], *, length: int, name: str) -> None:
-    if len(values) != length or not all(math.isfinite(value) for value in values):
-        raise ValueError(f"{name} must contain {length} finite values")
+    if (
+        len(values) != length
+        or any(isinstance(value, bool) or not isinstance(value, Real) for value in values)
+        or not all(math.isfinite(float(value)) for value in values)
+    ):
+        raise ValueError(f"{name} must contain {length} finite real values")
 
 
 def _frame(value: str) -> None:
-    if not value or not value.strip() or value != value.strip():
-        raise ValueError("frame_id must be a nonempty, whitespace-trimmed frame")
+    if not isinstance(value, str) or not value or not value.strip() or value != value.strip():
+        raise ValueError("frame_id must be a nonempty, whitespace-trimmed string")
 
 
 @dataclass(frozen=True)
@@ -29,9 +34,9 @@ class DatasetProvenance:
     original_source: str
 
     def __post_init__(self) -> None:
-        if not all((self.dataset_id.strip(), self.sequence_id.strip(),
-                    self.license_id.strip(), self.original_source.strip())):
-            raise ValueError("dataset provenance fields must be nonempty")
+        fields = (self.dataset_id, self.sequence_id, self.license_id, self.original_source)
+        if any(not isinstance(value, str) or not value.strip() for value in fields):
+            raise ValueError("dataset provenance fields must be nonempty strings")
         if len(self.sha256) != 64 or any(c not in "0123456789abcdef" for c in self.sha256):
             raise ValueError("sha256 must be a lowercase 64-character hex digest")
 
@@ -95,8 +100,8 @@ class SensorObservation:
     def __post_init__(self) -> None:
         if self.modality not in ("laser_scan", "point_cloud", "camera", "other"):
             raise ValueError("unsupported modality")
-        if not self.source_topic.strip():
-            raise ValueError("source_topic must be nonempty")
+        if not isinstance(self.source_topic, str) or not self.source_topic.strip():
+            raise ValueError("source_topic must be a nonempty string")
 
 
 @dataclass(frozen=True)
@@ -118,12 +123,19 @@ class LaserScanObservation(SensorObservation):
             raise ValueError("LaserScanObservation requires laser_scan modality")
         if not self.ranges_m:
             raise ValueError("LaserScan ranges cannot be empty")
+        if any(isinstance(value, bool) or not isinstance(value, Real) for value in self.ranges_m):
+            raise ValueError("LaserScan ranges must contain real values")
+        if any(isinstance(value, bool) or not isinstance(value, Real) for value in self.intensities):
+            raise ValueError("LaserScan intensities must contain real values")
         metadata = (
             self.angle_min_rad, self.angle_increment_rad, self.range_min_m,
             self.range_max_m, self.time_increment_s, self.scan_time_s,
         )
-        if not all(math.isfinite(value) for value in metadata):
-            raise ValueError("LaserScan metadata must be finite")
+        if (
+            any(isinstance(value, bool) or not isinstance(value, Real) for value in metadata)
+            or not all(math.isfinite(float(value)) for value in metadata)
+        ):
+            raise ValueError("LaserScan metadata must be finite real values")
         if self.range_min_m < 0 or self.range_max_m < self.range_min_m:
             raise ValueError("LaserScan range limits are invalid")
         if self.time_increment_s < 0 or self.scan_time_s < 0:
