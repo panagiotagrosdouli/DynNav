@@ -1,3 +1,4 @@
+import math
 from collections import deque
 from dataclasses import dataclass
 
@@ -24,6 +25,11 @@ class ContinualLearner:
         lambda_step: float = 0.05,
         threshold_step: float = 0.03,
     ):
+        if isinstance(history_size, bool) or not isinstance(history_size, int) or history_size < 3:
+            raise ValueError('history_size must be an integer >= 3')
+        if not all(math.isfinite(v) and v >= 0 for v in (lambda_step, threshold_step)):
+            raise ValueError('learning steps must be finite and nonnegative')
+        self._pending = False
         self.history_size = history_size
         self.history = deque(maxlen=history_size)
 
@@ -47,12 +53,16 @@ class ContinualLearner:
             problem=self_healing_triggered,
         )
 
+        if not all(math.isfinite(entry[k]) and 0 <= entry[k] <= 1 for k in ('drift', 'failure', 'regret')):
+            raise ValueError('metrics must be finite in [0, 1]')
         self.history.append(entry)
+        self._pending = True
 
     def learn(self):
-        if len(self.history) < 3:
+        if not self._pending or len(self.history) < 3:
             return self.state
 
+        self._pending = False
         failures = sum(1 for h in self.history if h["failure"] > 0.4)
         serious_problems = sum(1 for h in self.history if h["problem"])
         avg_drift = sum(h["drift"] for h in self.history) / len(self.history)
