@@ -60,6 +60,8 @@ class GridMap:
                     raise ValueError(f"{layer_name} value must be in [0, 1], got {value!r}")
 
     def in_bounds(self, cell: GridCell) -> bool:
+        if not isinstance(cell, tuple) or len(cell) != 2:
+            return False
         x, y = cell
         return (
             all(isinstance(v, Integral) and not isinstance(v, bool) for v in (x, y))
@@ -71,7 +73,9 @@ class GridMap:
         return self.in_bounds(cell) and cell not in self.obstacles
 
     def neighbors4(self, cell: GridCell) -> list[GridCell]:
-        x, y = cell
+        if not self.passable(cell):
+            return []
+        x, y = map(int, cell)
         candidates = [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
         return [c for c in candidates if self.in_bounds(c) and self.passable(c)]
 
