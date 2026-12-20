@@ -7,6 +7,9 @@ on:
       - ".github/workflows/c03-ros2-risk-getplan.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   real-ros2-risk-service:
     runs-on: ubuntu-24.04
