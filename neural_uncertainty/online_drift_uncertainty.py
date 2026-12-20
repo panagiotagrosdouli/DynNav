@@ -3,6 +3,7 @@
 # ================================================================
 
 import os
+from numbers import Integral
 from typing import List, Optional, Sequence
 
 import numpy as np
@@ -59,6 +60,8 @@ class OnlineDriftUncertaintyAdapter:
         dropout_p: float = 0.1,
     ) -> None:
 
+        if not isinstance(max_buffer_size, Integral) or isinstance(max_buffer_size, bool) or max_buffer_size <= 0:
+            raise ValueError("max_buffer_size must be a positive integer")
         self.device = torch.device(device)
         self.model: Optional[nn.Module] = None
 
@@ -153,13 +156,21 @@ class OnlineDriftUncertaintyAdapter:
 
         x_tensor = torch.from_numpy(x.astype(np.float32)).to(self.device)
 
-        self.model.train()  # ενεργό dropout
+        if not isinstance(n_samples, Integral) or isinstance(n_samples, bool) or n_samples < 2:
+            raise ValueError("n_samples must be an integer >= 2")
+        self.model.eval()
+        for module in self.model.modules():
+            if isinstance(module, (nn.Dropout, nn.Dropout1d, nn.Dropout2d, nn.Dropout3d)):
+                module.train()
         preds = []
 
-        with torch.no_grad():
-            for _ in range(n_samples):
-                y = self.model(x_tensor)
-                preds.append(y.detach().cpu().numpy())
+        try:
+            with torch.no_grad():
+                for _ in range(n_samples):
+                    y = self.model(x_tensor)
+                    preds.append(y.detach().cpu().numpy())
+        finally:
+            self.model.eval()
 
         preds = np.stack(preds, axis=0)
         mean = preds.mean(axis=0)
@@ -183,6 +194,8 @@ class OnlineDriftUncertaintyAdapter:
     # Online update
     # ---------------------------------------------------------
     def online_update(self, batch_size: int = 32) -> float:
+        if not isinstance(batch_size, Integral) or isinstance(batch_size, bool) or batch_size <= 0:
+            raise ValueError("batch_size must be a positive integer")
         if len(self._x_buffer) == 0:
             return 0.0
 
