@@ -10,11 +10,11 @@ from dynnav.core.navigation_state import GridCell
 
 
 def _validate_cell(cell: GridCell, name: str) -> None:
-    if (
-        not isinstance(cell, tuple)
-        or len(cell) != 2
-        or any(isinstance(value, bool) or not isinstance(value, Integral) for value in cell)
-    ):
+    try:
+        values = tuple(cell)
+    except TypeError as exc:
+        raise ValueError(f"{name} must be an integer coordinate pair") from exc
+    if len(values) != 2 or any(isinstance(value, bool) or not isinstance(value, Integral) for value in values):
         raise ValueError(f"{name} must be an integer coordinate pair")
 
 
@@ -47,7 +47,7 @@ def expected_information_gain(
     visible: set[GridCell] = set()
     for index, cell in enumerate(path):
         _validate_cell(cell, f"path[{index}]")
-        x, y = cell
+        x, y = tuple(cell)
         for dx in range(-sensor_radius, sensor_radius + 1):
             for dy in range(-sensor_radius, sensor_radius + 1):
                 if abs(dx) + abs(dy) <= sensor_radius:
