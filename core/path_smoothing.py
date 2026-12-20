@@ -14,7 +14,13 @@ def load_path(csv_path: str):
     df = pd.read_csv(csv_path)
     if not {"x", "z"}.issubset(df.columns):
         raise RuntimeError(f"{csv_path} πρέπει να έχει στήλες x, z")
-    pts = df[["x", "z"]].to_numpy()
+    return _validated_points(df[["x", "z"]].to_numpy())
+
+
+def _validated_points(points: np.ndarray) -> np.ndarray:
+    pts = np.asarray(points, dtype=float)
+    if pts.ndim != 2 or pts.shape[1] != 2 or not np.all(np.isfinite(pts)):
+        raise ValueError("expected finite Nx2 path")
     return pts
 
 
@@ -22,6 +28,7 @@ def path_length(points: np.ndarray) -> float:
     """
     Υπολογίζει συνολικό μήκος διαδρομής.
     """
+    points = _validated_points(points)
     if len(points) < 2:
         return 0.0
     diffs = np.diff(points, axis=0)
@@ -37,9 +44,9 @@ def shortcut_smoothing(points: np.ndarray, iterations: int = 200, *, segment_is_
       Only shortens with an explicit segment collision check or an explicit
       free-space assumption. Otherwise preserves the original path.
     """
-    pts = np.asarray(points, dtype=float).copy()
-    if pts.ndim != 2 or pts.shape[1] != 2 or not np.all(np.isfinite(pts)):
-        raise ValueError("expected finite Nx2 path")
+    pts = _validated_points(points).copy()
+    if not isinstance(iterations, (int, np.integer)) or isinstance(iterations, (bool, np.bool_)) or iterations < 0:
+        raise ValueError("iterations must be a nonnegative integer")
     if segment_is_free is None and not assume_free_space:
         return pts  # no obstacle model: do not introduce unchecked shortcuts
     n = len(pts)
