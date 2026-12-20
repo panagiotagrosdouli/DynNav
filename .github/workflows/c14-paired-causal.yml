@@ -7,6 +7,9 @@ on:
       - ".github/workflows/c14-paired-causal.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   c14-causal-attribution:
     runs-on: ubuntu-24.04
