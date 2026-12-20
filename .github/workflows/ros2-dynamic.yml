@@ -25,6 +25,9 @@ on:
         required: true
         default: "1"
 
+permissions:
+  contents: read
+
 jobs:
   dynamic-gazebo-harmonic:
     name: Jazzy / Gazebo Harmonic / frozen obstacle events
