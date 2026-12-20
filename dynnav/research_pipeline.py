@@ -56,6 +56,46 @@ def make_grid(cfg: dict[str, Any]) -> np.ndarray:
     return grid
 
 
+def dynamic_obstacles(
+    cfg: dict[str, Any],
+    grid: np.ndarray | None = None,
+) -> list[tuple[int, int]]:
+    """Generate seeded, in-bounds dynamic obstacles on free cells."""
+    if grid is None:
+        grid = make_grid(cfg)
+    grid = np.asarray(grid)
+    if grid.ndim != 2 or not grid.size:
+        raise ValueError("grid must be a nonempty 2D array")
+    count = cfg.get("dynamic_obstacle_count", 0)
+    if isinstance(count, bool) or not isinstance(count, (int, np.integer)) or count < 0:
+        raise ValueError("dynamic_obstacle_count must be a nonnegative integer")
+    if count == 0:
+        return []
+    h, w = grid.shape
+    sx, sy = map(int, cfg["start"])
+    gx, gy = map(int, cfg["goal"])
+    interior = [
+        (x, y)
+        for y in range(h)
+        for x in range(w)
+        if 0 < x < w - 1
+        and 0 < y < h - 1
+        and grid[y, x] == 0
+        and (x, y) not in {(sx, sy), (gx, gy)}
+    ]
+    candidates = interior or [
+        (x, y)
+        for y in range(h)
+        for x in range(w)
+        if grid[y, x] == 0 and (x, y) not in {(sx, sy), (gx, gy)}
+    ]
+    if count > len(candidates):
+        raise ValueError("dynamic_obstacle_count exceeds available free cells")
+    rng = np.random.default_rng(int(cfg.get("seed", 0)))
+    selected = rng.choice(len(candidates), size=int(count), replace=False)
+    return [candidates[int(index)] for index in selected]
+
+
 def fields(
     grid: np.ndarray,
     known: np.ndarray,
@@ -182,11 +222,7 @@ def run_pipeline(cfg: dict[str, Any], smoke: bool = False) -> dict[str, Any]:
     h, w = grid.shape
     start = tuple(cfg["start"])
     goal = tuple(cfg["goal"])
-    rng = np.random.default_rng(int(cfg["seed"]))
-    dyn = [
-        (int(rng.integers(5, w - 5)), int(rng.integers(5, h - 5)))
-        for _ in range(int(cfg["dynamic_obstacle_count"]))
-    ]
+    dyn = dynamic_obstacles(cfg, grid)
     known = np.zeros_like(grid, dtype=bool)
     robot = start
     path: list[tuple[int, int]] = []
