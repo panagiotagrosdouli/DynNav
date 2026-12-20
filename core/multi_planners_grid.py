@@ -38,8 +38,13 @@ def get_neighbors(pos, grid):
     return nbrs
 
 def valid_endpoints(grid, start, goal):
+    if not isinstance(grid, np.ndarray) or grid.ndim != 2 or not grid.size:
+        return False
     h, w = grid.shape
-    return all(0 <= r < h and 0 <= c < w and grid[r, c] == 0 for r, c in (start, goal))
+    return all(isinstance(p, tuple) and len(p) == 2
+               and all(isinstance(v, (int, np.integer)) and not isinstance(v, (bool, np.bool_)) for v in p)
+               and 0 <= p[0] < h and 0 <= p[1] < w and grid[p] == 0
+               for p in (start, goal))
 
 
 def reconstruct(came_from, start, goal):
@@ -83,11 +88,11 @@ def dijkstra(grid, start, goal):
     expansions = 0
     while pq:
         cur_cost, cur = heapq.heappop(pq)
+        if cur_cost > cost[cur]:
+            continue
         expansions += 1
         if cur == goal:
             break
-        if cur_cost > cost[cur]:
-            continue
         for nb in get_neighbors(cur, grid):
             new_c = cur_cost + 1  # κόστος edge = 1
             if nb not in cost or new_c < cost[nb]:
@@ -130,11 +135,11 @@ def astar(grid, start, goal):
     expansions = 0
     while pq:
         f, cur_g, cur = heapq.heappop(pq)
+        if cur_g > g[cur]:
+            continue
         expansions += 1
         if cur == goal:
             break
-        if cur_g > g[cur]:
-            continue
         for nb in get_neighbors(cur, grid):
             tentative = cur_g + 1
             if nb not in g or tentative < g[nb]:
@@ -149,7 +154,7 @@ def plot_grid_and_path(grid, path, start, goal, title):
     h, w = grid.shape
     img = np.ones((h, w, 3))
     # εμπόδια μαύρα
-    img[grid == 1] = [0, 0, 0]
+    img[grid != 0] = [0, 0, 0]
     plt.figure(figsize=(6,6))
     plt.imshow(img, origin='upper')
     if path:
@@ -180,7 +185,7 @@ def run():
     for name, func in algos.items():
         path, expansions = func(grid, start, goal)
         plen = len(path) if path is not None else None
-        print(f"{name:9s} -> path length = {plen}, expanded nodes = {expansions}")
+        print(f"{name:9s} -> path vertices = {plen}, expanded nodes = {expansions}")
 
     # Plot για τον επιλεγμένο planner
     to_plot = PLANNER_TO_PLOT

@@ -6,6 +6,21 @@ from typing import Tuple, Dict
 Coord = Tuple[int, int]
 
 
+def _risk_grid(grid):
+    result = np.asarray(grid, dtype=float).copy()
+    if result.ndim != 2 or not result.size:
+        raise ValueError("world grid must be nonempty and two-dimensional")
+    finite = result[np.isfinite(result)]
+    if np.any((finite < 0) | (finite > 1)):
+        raise ValueError("finite risk values must be in [0, 1]")
+    return result
+
+
+def _risk_values(*values):
+    if not all(np.isfinite(v) and 0 <= v <= 1 for v in values):
+        raise ValueError("risk values must be finite in [0, 1]")
+
+
 def base_world(unc_grid: np.ndarray):
     free_mask = np.isfinite(unc_grid)
     return free_mask
@@ -15,8 +30,11 @@ def base_world(unc_grid: np.ndarray):
 # 1) Bottleneck world (wrapper γύρω από αυτό που έχεις)
 # --------------------------------------------------
 def world_bottleneck(I_grid: np.ndarray, wall_I=0.95, door_I=0.6, thickness=2):
-    h, w = I_grid.shape
-    I = np.asarray(I_grid, dtype=float).copy()
+    _risk_values(wall_I, door_I)
+    if not isinstance(thickness, (int, np.integer)) or thickness < 1:
+        raise ValueError("thickness must be a positive integer")
+    I = _risk_grid(I_grid)
+    h, w = I.shape
 
     wall_cols = (max(0, w // 2 - thickness), min(w, w // 2 + thickness))
     door_rows = (max(0, h // 2 - 2), min(h, h // 2 + 2))
@@ -29,6 +47,7 @@ def world_bottleneck(I_grid: np.ndarray, wall_I=0.95, door_I=0.6, thickness=2):
         for c in range(wall_cols[0], wall_cols[1]):
             I[r, c] = door_I
 
+    I[~np.isfinite(I_grid)] = np.asarray(I_grid)[~np.isfinite(I_grid)]
     meta = {
         "type": "bottleneck",
         "wall_I": wall_I,
@@ -43,7 +62,8 @@ def world_bottleneck(I_grid: np.ndarray, wall_I=0.95, door_I=0.6, thickness=2):
 # 2) Cul-de-sac world (trap)
 # --------------------------------------------------
 def world_culdesac(I_grid: np.ndarray, trap_I=0.9):
-    I = np.asarray(I_grid, dtype=float).copy()
+    _risk_values(trap_I)
+    I = _risk_grid(I_grid)
     h, w = I.shape
 
     # vertical corridor
