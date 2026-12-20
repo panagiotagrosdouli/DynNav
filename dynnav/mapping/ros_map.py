@@ -81,9 +81,14 @@ def load_ros_map(yaml_path: str | Path, *, unknown_as_obstacle: bool = True) -> 
     if any(not math.isfinite(value) for value in (origin_x, origin_y, origin_yaw)):
         raise ValueError("ROS map origin values must be finite")
 
+    negate = metadata.get("negate", 0)
+    if type(negate) not in (int, bool) or negate not in (0, 1):
+        raise ValueError("negate must be 0 or 1")
+    if type(unknown_as_obstacle) is not bool:
+        raise ValueError("unknown_as_obstacle must be boolean")
     with Image.open(image_path) as image:
         pixels = np.asarray(image.convert("L"), dtype=np.float64)
-    occupancy = pixels / 255.0 if bool(metadata.get("negate", 0)) else (255.0 - pixels) / 255.0
+    occupancy = pixels / 255.0 if bool(negate) else (255.0 - pixels) / 255.0
     occupancy = np.flipud(occupancy)
     occupied = occupancy >= occupied_threshold
     free = occupancy <= free_threshold
