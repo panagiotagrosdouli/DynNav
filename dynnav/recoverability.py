@@ -66,6 +66,8 @@ def escape_option_count(grid: GridMap, cell: GridCell) -> int:
     dead-end has one and an open junction can have three or four.
     """
 
+    if not grid.passable(cell):
+        raise ValueError("escape options require a free in-bounds cell")
     neighbors = grid.neighbors4(cell)
     unseen = set(neighbors)
     components = 0
@@ -80,6 +82,8 @@ def escape_option_count(grid: GridMap, cell: GridCell) -> int:
 def bottleneck_exposure(grid: GridMap, cell: GridCell) -> float:
     """Return a normalized local bottleneck score in ``[0, 1]``."""
 
+    if not grid.passable(cell):
+        raise ValueError("bottleneck exposure requires a free in-bounds cell")
     degree = len(grid.neighbors4(cell))
     if degree <= 1:
         return 1.0
