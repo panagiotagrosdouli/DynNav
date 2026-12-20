@@ -8,6 +8,9 @@ on:
       - ".github/workflows/c08-recorded-dingo-ids.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   recorded-odometry-ids:
     runs-on: ubuntu-24.04
