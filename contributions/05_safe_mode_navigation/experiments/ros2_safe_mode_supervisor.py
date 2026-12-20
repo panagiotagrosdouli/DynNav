@@ -33,6 +33,7 @@ def main():
         parser.error("timeout-seconds must be finite and positive")
 
     import rclpy
+    from rclpy._rclpy_pybind11 import RCLError
     from rclpy.clock import Clock, ClockType
     from rclpy.executors import ExternalShutdownException
     from rclpy.node import Node
@@ -97,6 +98,11 @@ def main():
         rclpy.spin(node)
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
+    except RCLError:
+        # SIGTERM can invalidate the context while the executor builds its wait set.
+        # Propagate genuine ROS errors while the context is still active.
+        if rclpy.ok(context=node.context):
+            raise
     finally:
         node.destroy_node()
         rclpy.try_shutdown()
