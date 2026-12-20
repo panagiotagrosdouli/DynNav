@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from math import exp, hypot, isfinite
-from collections.abc import Sequence
 from typing import Protocol
 
 from dynnav.planners.grid_map import GridCell
