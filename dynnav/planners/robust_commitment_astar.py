@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import heapq
+import math
 import time
 from dataclasses import dataclass, field
 
@@ -32,13 +33,13 @@ class RobustCommitmentAStarConfig:
     )
 
     def validate(self) -> None:
-        if self.step_cost <= 0.0:
+        if not math.isfinite(self.step_cost) or self.step_cost <= 0.0:
             raise ValueError("step_cost must be positive")
-        if self.recoverability_weight < 0.0:
+        if not math.isfinite(self.recoverability_weight) or self.recoverability_weight < 0.0:
             raise ValueError("recoverability_weight must be non-negative")
-        if self.heuristic_weight < 0.0:
+        if not math.isfinite(self.heuristic_weight) or self.heuristic_weight < 0.0:
             raise ValueError("heuristic_weight must be non-negative")
-        if self.max_hazard_cells < 0:
+        if type(self.max_hazard_cells) is not int or self.max_hazard_cells < 0:
             raise ValueError("max_hazard_cells must be non-negative")
         for constraint in self.pairwise_constraints:
             constraint.validate()
@@ -149,14 +150,18 @@ def robust_commitment_astar(
     grid.validate()
     cfg = config or RobustCommitmentAStarConfig()
     cfg.validate()
+    if initial_activated_closures and safe_cells is None:
+        raise ValueError("Replanning with activated history requires explicit safe_cells")
     safe = set(safe_cells) if safe_cells is not None else {start}
+    if not safe:
+        raise ValueError("safe_cells cannot be empty")
     model = hazard_model or CommitmentHazardModel(())
     model.validate(grid)
     initial_active = frozenset(initial_activated_closures or ())
-    invalid = sorted(
+    invalid = list(
         index
         for index in initial_active
-        if index < 0 or index >= len(model.closures)
+        if type(index) is not int or not 0 <= index < len(model.closures)
     )
     if invalid:
         raise ValueError(f"initial activated hazard indices are out of range: {invalid}")
@@ -168,7 +173,7 @@ def robust_commitment_astar(
         )
 
     initial: AugmentedState = (start, initial_active)
-    frontier: list[tuple[float, int, AugmentedState]] = [(0.0, 0, initial)]
+    frontier: list[tuple[float, int, float, AugmentedState]] = [(0.0, 0, 0.0, initial)]
     costs: dict[AugmentedState, float] = {initial: 0.0}
     parents: dict[AugmentedState, AugmentedState] = {}
     counter = 0
@@ -176,7 +181,9 @@ def robust_commitment_astar(
     t0 = time.perf_counter()
 
     while frontier:
-        _, _, state = heapq.heappop(frontier)
+        _, _, queued_cost, state = heapq.heappop(frontier)
+        if queued_cost != costs[state]:
+            continue
         cell, active = state
         nodes_expanded += 1
         if cell == goal:
@@ -210,6 +217,8 @@ def robust_commitment_astar(
             probability = _return_probability(grid, neighbor, safe, model, next_active, cfg)
             transition = cfg.step_cost + cfg.recoverability_weight * (1.0 - probability)
             new_cost = costs[state] + transition
+            if not math.isfinite(new_cost):
+                raise ValueError("nonfinite path cost")
             if new_cost < costs.get(next_state, float("inf")):
                 costs[next_state] = new_cost
                 parents[next_state] = state
@@ -218,7 +227,9 @@ def robust_commitment_astar(
                     neighbor,
                     goal,
                 )
-                heapq.heappush(frontier, (priority, counter, next_state))
+                if not math.isfinite(priority):
+                    raise ValueError("nonfinite search priority")
+                heapq.heappush(frontier, (priority, counter, new_cost, next_state))
 
     return RobustCommitmentAStarResult(
         (),
