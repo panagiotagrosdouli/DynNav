@@ -198,6 +198,29 @@ def collision_free(x, y, obstacles):
 # PRM (Probabilistic Roadmap)
 # -----------------------------
 
+def segment_free(a, b, obstacles):
+    """Reject segments intersecting closed axis-aligned rectangles."""
+    for obs in obstacles:
+        lo, hi = 0.0, 1.0
+        for start, end, lower, upper in (
+            (a[0], b[0], obs.x_min, obs.x_max),
+            (a[1], b[1], obs.y_min, obs.y_max),
+        ):
+            delta = end - start
+            if delta == 0:
+                if not lower <= start <= upper:
+                    lo, hi = 1.0, 0.0
+                    break
+            else:
+                t1, t2 = (lower - start) / delta, (upper - start) / delta
+                lo, hi = max(lo, min(t1, t2)), min(hi, max(t1, t2))
+                if lo > hi:
+                    break
+        if lo <= hi:
+            return False
+    return True
+
+
 def euclidean(a, b):
     return math.sqrt((a[0] - b[0])**2 + (a[1] - b[1])**2)
 
@@ -218,7 +241,9 @@ def prm_build_roadmap(
     edges = {}
 
     # 1) Δειγματοληψία σημείων
-    while len(nodes) < n_samples:
+    for _ in range(max(0, 100 * n_samples)):
+        if len(nodes) >= n_samples:
+            break
         x = random.uniform(bounds[0][0], bounds[0][1])
         y = random.uniform(bounds[1][0], bounds[1][1])
         if collision_free(x, y, obstacles):
@@ -233,7 +258,8 @@ def prm_build_roadmap(
         edges[i] = []
         for j, dist in neighbors:
             # Εδώ θα έμπαινε line-collision check αν θέλαμε πιο αυστηρό PRM
-            edges[i].append((j, dist))
+            if segment_free(p, nodes[j], obstacles):
+                edges[i].append((j, dist))
 
     return nodes, edges
 
@@ -270,6 +296,9 @@ def dijkstra(nodes, edges, start_idx, goal_idx):
             if alt < dist[neighbor]:
                 dist[neighbor] = alt
                 prev[neighbor] = current
+
+    if not math.isfinite(dist[goal_idx]):
+        return None
 
     # reconstruct path
     path_idx = []
@@ -322,6 +351,12 @@ class RRTPlanner:
         self.nodes = [RRTNode(start[0], start[1], parent=-1)]
 
     def plan(self):
+        for point in (self.start, self.goal):
+            if not all(lo <= v <= hi for v, (lo, hi) in zip(point, self.bounds)) or not collision_free(*point, self.obstacles):
+                return None
+        self.nodes = [RRTNode(*self.start, parent=-1)]
+        if self.start == self.goal:
+            return [self.start]
         for it in range(self.max_iters):
             # 1) δείγμα σημείου
             if random.random() < self.goal_sample_rate:
@@ -338,7 +373,7 @@ class RRTPlanner:
             x_new, y_new = self._steer(x_near, y_near, x_rand, y_rand)
 
             # 4) collision check
-            if not collision_free(x_new, y_new, self.obstacles):
+            if not segment_free((x_near, y_near), (x_new, y_new), self.obstacles):
                 continue
 
             # 5) πρόσθεση νέου κόμβου στο δέντρο
@@ -346,9 +381,12 @@ class RRTPlanner:
             self.nodes.append(new_node)
 
             # 6) έλεγχος αν φτάσαμε κοντά στο goal
-            if euclidean((x_new, y_new), self.goal) < self.goal_tolerance:
+            if euclidean((x_new, y_new), self.goal) <= self.goal_tolerance and segment_free((x_new, y_new), self.goal, self.obstacles):
                 print(f"[RRT] Goal reached at iteration {it}")
-                return self._reconstruct_path(len(self.nodes) - 1)
+                path = self._reconstruct_path(len(self.nodes) - 1)
+                if path[-1] != self.goal:
+                    path.append(self.goal)
+                return path
 
         print("[RRT] Goal NOT reached within iteration limit")
         return None
@@ -366,7 +404,7 @@ class RRTPlanner:
         dist = math.sqrt(dx**2 + dy**2)
         if dist < 1e-6:
             return x_from, y_from
-        scale = self.step_size / dist
+        scale = min(1.0, self.step_size / dist)
         x_new = x_from + dx * scale
         y_new = y_from + dy * scale
         # clip στα bounds
