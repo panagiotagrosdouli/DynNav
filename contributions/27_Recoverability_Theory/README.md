@@ -21,7 +21,7 @@ Scope: theory reference; exit 0 (execution only). Original simulation footage, n
 
 ## Simulation evidence boundary
 
-C27 has no dedicated robot or verified video yet; the new live-map reference experiment is a candidate, not an independently validated mission. See [C04's executed returnability experiments](../04_irreversibility_returnability/README.md) and [shared ROS 2 SLAM/Gazebo recording](../../README.md#real-ros-2-jazzy--gazebo--rviz2-experiments) for related work, not C27 validation.
+C27 has no dedicated robot or verified video yet; the new live-map reference experiment is a candidate, not an independently validated mission. See [C04's executed returnability experiments](../04_irreversibility_returnability/README.md) and [shared ROS 2 SLAM/Gazebo recording](../../README.md#ros-2--nav2) for related work, not C27 validation.
 
 
 [Ελληνικά](README_GR.md)
