@@ -7,6 +7,9 @@ on:
       - ".github/workflows/c01-all-files-audit.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   every-c01-file:
     runs-on: ubuntu-24.04
