@@ -1,3 +1,4 @@
+import math
 from dataclasses import dataclass
 from typing import Literal, Optional, Tuple
 
@@ -82,9 +83,15 @@ class EmotionAwarePolicy:
             If True, the navigation layer should enter safe mode regardless
             of trust, uncertainty, etc.
         """
+        if not math.isfinite(lambda_robot) or lambda_robot < 0:
+            raise ValueError('invalid base lambda')
         scale = self.emotion_to_scale(emotion)
+        if not math.isfinite(scale) or scale < 0:
+            raise ValueError('invalid emotion scale')
         lambda_effective = lambda_robot * scale
 
+        if not math.isfinite(lambda_effective):
+            raise ValueError('effective lambda overflow')
         force_safe_mode = False
         if emotion == "panicked" and self.config.panicked_forces_safe_mode:
             force_safe_mode = True
