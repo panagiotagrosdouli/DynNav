@@ -1,11 +1,20 @@
 from dataclasses import dataclass
 from typing import Optional, Dict, Any
 
-from self_healing_policy import SelfHealingPolicy, SelfHealingConfig
-from learning_language_safety import LearningLanguageSafetyPolicy
-from trust_layer import TrustManager, TrustState
-from ethical_layer import EthicalRiskPolicy
-from continual_learning import ContinualLearner
+from importlib import import_module
+
+if __package__:
+    from .self_healing_policy import SelfHealingPolicy, SelfHealingConfig
+    from .learning_language_safety import LearningLanguageSafetyPolicy
+    from .continual_learning import ContinualLearner
+else:
+    from self_healing_policy import SelfHealingPolicy, SelfHealingConfig
+    from learning_language_safety import LearningLanguageSafetyPolicy
+    from continual_learning import ContinualLearner
+
+_trust = import_module("contributions.10_human_language_ethics.code.trust_layer")
+TrustManager, TrustState = _trust.TrustManager, _trust.TrustState
+EthicalRiskPolicy = import_module("contributions.10_human_language_ethics.code.ethical_layer").EthicalRiskPolicy
 
 
 @dataclass
@@ -59,13 +68,15 @@ class NavigationController:
 
         Returns a dictionary with all intermediate reasoning for logging / analysis.
         """
-        self.step += 1
+        if human_message is not None and not isinstance(human_message, str):
+            raise ValueError("human_message must be a string or None")
+        next_step = self.step + 1
 
         # ------------------------------------------------------------------
         # 1) SELF-HEALING
         # ------------------------------------------------------------------
         sh_decision = self.self_healing.evaluate(
-            step=self.step,
+            step=next_step,
             metrics=dict(
                 drift=metrics.drift,
                 calibration_error=metrics.calibration_error,
@@ -73,6 +84,7 @@ class NavigationController:
                 failure_rate=metrics.failure_rate,
             ),
         )
+        self.step = next_step
         sh_dict = sh_decision.to_dict()
 
         # ------------------------------------------------------------------
