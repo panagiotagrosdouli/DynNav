@@ -106,9 +106,11 @@ class AdaptiveRiskPolicy:
             # Very close to goal -> strictly enforce base target.
             return self.base_target_risk
 
-        # Simple relaxation: target risk increases logarithmically with distance.
+        # Simple relaxation: target risk increases with distance and saturates at 1.2 times the base.
         # You can tune this according to your environment.
         relaxed_target = self.base_target_risk * (1.0 + 0.2 * (d / (d + 1.0)))
+        if not math.isfinite(relaxed_target):
+            raise ValueError("effective risk target must be finite")
         return relaxed_target
 
     def update(
@@ -139,10 +141,12 @@ class AdaptiveRiskPolicy:
         # Gradient-descent-like update:
         # if realized_risk > target  -> increase lambda -> more risk-averse
         # if realized_risk < target  -> decrease lambda -> more risk-seeking
-        self.lambda_value += self.eta * error
+        candidate = self.lambda_value + self.eta * error
+        if math.isnan(candidate):
+            raise ValueError("invalid lambda update")
 
         # Clamp to valid range
-        self.lambda_value = max(self.lambda_min, min(self.lambda_max, self.lambda_value))
+        self.lambda_value = max(self.lambda_min, min(self.lambda_max, candidate))
         return self.lambda_value
 
     def get_lambda(self) -> float:
