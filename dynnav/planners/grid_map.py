@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass, field
+from numbers import Integral
 
 GridCell = tuple[int, int]
 
@@ -46,8 +47,8 @@ class GridMap:
         return grid
 
     def validate(self) -> None:
-        if self.width <= 0 or self.height <= 0:
-            raise ValueError("width and height must be positive")
+        if any(not isinstance(v, Integral) or isinstance(v, bool) or v <= 0 for v in (self.width, self.height)):
+            raise ValueError("width and height must be positive integers")
         for cell in self.obstacles:
             if not self.in_bounds(cell):
                 raise ValueError(f"obstacle outside grid: {cell}")
@@ -60,7 +61,11 @@ class GridMap:
 
     def in_bounds(self, cell: GridCell) -> bool:
         x, y = cell
-        return 0 <= x < self.width and 0 <= y < self.height
+        return (
+            all(isinstance(v, Integral) and not isinstance(v, bool) for v in (x, y))
+            and 0 <= x < self.width
+            and 0 <= y < self.height
+        )
 
     def passable(self, cell: GridCell) -> bool:
         return self.in_bounds(cell) and cell not in self.obstacles
