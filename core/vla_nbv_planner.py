@@ -3,13 +3,6 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import math
 
-from multiobj_planner import load_vla_config
-from info_gain_planner import (
-    load_coverage_grid,
-    load_uncertainty_grid,
-    compute_entropy_map,
-    load_cluster_centroids,
-)
 
 
 def generate_viewpoints(x, y, radius=2.0, count=8):
@@ -17,6 +10,8 @@ def generate_viewpoints(x, y, radius=2.0, count=8):
     Δημιουργεί 'count' viewpoints γύρω από το cluster centroid (x,y)
     σε κύκλο.
     """
+    if not all(math.isfinite(v) for v in (x, y, radius)) or radius < 0 or not isinstance(count, (int, np.integer)) or count <= 0:
+        raise ValueError("invalid viewpoint geometry")
     pts = []
     for i in range(count):
         angle = 2 * math.pi * (i / count)
@@ -61,6 +56,15 @@ def score_viewpoint(vx, vy, H_map, U_map, robot_row=0, robot_col=0,
     """
     Υπολογισμός NBV score ενός viewpoint.
     """
+    H_map, U_map = np.asarray(H_map), np.asarray(U_map)
+    if H_map.ndim != 2 or not H_map.size or H_map.shape != U_map.shape:
+        raise ValueError("maps must have matching nonempty 2D shapes")
+    if not all(math.isfinite(v) for v in (vx, vy, robot_row, robot_col, w_H, w_U, eps)) or min(w_H, w_U) < 0 or eps <= 0:
+        raise ValueError("invalid viewpoint scoring parameters")
+    if not (0 <= robot_row < H_map.shape[0] and 0 <= robot_col < H_map.shape[1]):
+        raise ValueError("robot outside map")
+    if not (0 <= vy < H_map.shape[0] and 0 <= vx < H_map.shape[1]):
+        return -9999
     r = int(round(vy))
     c = int(round(vx))
 
@@ -70,11 +74,18 @@ def score_viewpoint(vx, vy, H_map, U_map, robot_row=0, robot_col=0,
     H = H_map[r, c]
     U = U_map[r, c]
 
+    if not all(math.isfinite(v) and v >= 0 for v in (H, U)):
+        return -9999
     dist = math.sqrt((r - robot_row)**2 + (c - robot_col)**2)
     return (w_H * H + w_U * U) / (dist + eps)
 
 
 if __name__ == "__main__":
+    if __package__:
+        from .multiobj_planner import load_vla_config
+    else:
+        from multiobj_planner import load_vla_config
+    from info_gain_planner import load_coverage_grid, load_uncertainty_grid, compute_entropy_map, load_cluster_centroids
     coverage_csv = "coverage_grid_with_uncertainty_vla.csv"
     clusters_csv = "cluster_waypoints.csv"
     output_goal = "vla_nbv_goal.csv"
@@ -128,6 +139,9 @@ if __name__ == "__main__":
     print("\n[NBV-VLA] === Best NBV Viewpoint ===")
     print(best_view)
     print("===================================\n")
+
+    if best_view is None:
+        raise RuntimeError("no valid NBV candidate; no goal written")
 
     # Save as CSV
     df_out = pd.DataFrame([{

@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 """
-MI-based Next Best View Planner
+Heuristic entropy-reduction Next Best View Planner (legacy MI name)
 Ubuntu 24.04 / ROS2 Jazzy compatible (pure Python module)
 
 - Διαβάζει occupancy / uncertainty grid από CSV (με header)
@@ -20,13 +20,25 @@ class MINBVPlanner:
         :param delta: update strength (sensor model)
         :param eps: numerical stability for log operations
         """
+        if not np.isfinite(delta) or not 0 <= delta <= 1:
+            raise ValueError("delta must be in [0, 1]")
+        if not np.isfinite(eps) or not 0 < eps < 0.5 or 1.0 - eps == 1.0:
+            raise ValueError("eps must be representable in (0, 0.5)")
         self.delta = delta
         self.eps = eps
 
     # --------------------------------------------------------
     # Entropy of a single probability or array of probabilities
     # --------------------------------------------------------
+    @staticmethod
+    def _probabilities(p):
+        p = np.asarray(p, dtype=float)
+        if not np.all(np.isfinite(p)) or np.any((p < 0) | (p > 1)):
+            raise ValueError("probabilities must be finite in [0, 1]")
+        return p
+
     def cell_entropy(self, p):
+        p = self._probabilities(p)
         p = np.clip(p, self.eps, 1.0 - self.eps)
         return -(p * np.log(p) + (1 - p) * np.log(1 - p))
 
@@ -35,7 +47,8 @@ class MINBVPlanner:
     # hit/miss inverse sensor model.
     # --------------------------------------------------------
     def expected_entropy_after_measurement(self, p):
-        # approximate update for hit/miss
+        p = self._probabilities(p)
+        # Heuristic update, not a calibrated Bayesian sensor model.
         p_hit = np.clip(p + self.delta, self.eps, 1.0 - self.eps)
         p_miss = np.clip(p - self.delta, self.eps, 1.0 - self.eps)
 
@@ -54,10 +67,17 @@ class MINBVPlanner:
     # prob_grid: 2D numpy array [H, W] of probabilities
     # --------------------------------------------------------
     def information_gain_view(self, prob_grid, visible_cells):
-        if len(visible_cells) == 0:
+        prob_grid = self._probabilities(prob_grid)
+        if prob_grid.ndim != 2 or not prob_grid.size:
+            raise ValueError("probability grid must be nonempty and two-dimensional")
+        unique = set()
+        for i, j in visible_cells:
+            if not all(isinstance(v, (int, np.integer)) for v in (i, j)) or not (0 <= i < prob_grid.shape[0] and 0 <= j < prob_grid.shape[1]):
+                raise ValueError("visible cell outside grid")
+            unique.add((i, j))
+        if not unique:
             return 0.0
-
-        p_vals = np.array([prob_grid[i, j] for (i, j) in visible_cells])
+        p_vals = np.array([prob_grid[i, j] for i, j in sorted(unique)])
 
         H_before = self.cell_entropy(p_vals)
         H_after = self.expected_entropy_after_measurement(p_vals)
@@ -75,6 +95,8 @@ class MINBVPlanner:
 
         for view in views:
             view_id = view["id"]
+            if view_id in ig_dict:
+                raise ValueError("duplicate view id")
             visible = view["visible"]
             ig = self.information_gain_view(prob_grid, visible)
             ig_dict[view_id] = ig
@@ -103,33 +125,26 @@ def load_prob_grid_from_csv(path, normalize=False, max_val=None):
 
     try:
         # Αγνοούμε τη γραμμή header (π.χ. 'cell_id,...')
-        grid = np.genfromtxt(path, delimiter=",", skip_header=1)
+        grid = np.genfromtxt(path, delimiter=",", skip_header=1, ndmin=2)
     except ValueError as e:
         raise ValueError(
             f"Failed to load CSV as numeric grid. Check the file format. Original error: {e}"
         ) from e
 
-    if grid.ndim == 1:
-        # Αν κατά λάθος φορτωθεί ως 1D, προσπάθησε reshape αν γίνεται
-        n = grid.shape[0]
-        side = int(np.sqrt(n))
-        if side * side == n:
-            grid = grid.reshape((side, side))
-        else:
-            raise ValueError(
-                f"Loaded grid is 1D of length {n} και δεν μπορώ να το κάνω 2D τετράγωνο."
-            )
+    if grid.ndim != 2 or not grid.size or not np.all(np.isfinite(grid)) or np.any(grid < 0):
+        raise ValueError("grid must be nonempty, finite and nonnegative")
 
     if normalize:
         if max_val is None:
             max_val = np.nanmax(grid)
-        if max_val <= 0:
+        if not np.isfinite(max_val) or max_val <= 0:
             raise ValueError("max_val must be > 0 for normalization.")
         prob_grid = grid / max_val
     else:
         prob_grid = grid
 
-    # Clip σε [0,1] για να είναι valid probabilities
+    MINBVPlanner._probabilities(prob_grid)
+    # Preserve historical endpoint clipping for valid probabilities.
     prob_grid = np.clip(prob_grid, 1e-6, 1.0 - 1e-6)
     return prob_grid
 
