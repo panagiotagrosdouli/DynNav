@@ -11,7 +11,7 @@ from __future__ import annotations
 import math
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
-from numbers import Integral
+from numbers import Integral, Real
 
 from dynnav.core.information_gain import expected_information_gain
 from dynnav.planners.grid_map import GridCell, GridMap
@@ -50,8 +50,13 @@ class DynamicSelfAwareAStarConfig:
             value = getattr(self, name)
             if isinstance(value, bool) or not isinstance(value, Integral) or value < 0:
                 raise ValueError(f"{name} must be a nonnegative integer")
-        if not math.isfinite(self.risk_replan_threshold) or not 0 <= self.risk_replan_threshold <= 1:
-            raise ValueError("risk_replan_threshold must be in [0, 1]")
+        if (
+            isinstance(self.risk_replan_threshold, bool)
+            or not isinstance(self.risk_replan_threshold, Real)
+            or not math.isfinite(float(self.risk_replan_threshold))
+            or not 0 <= self.risk_replan_threshold <= 1
+        ):
+            raise ValueError("risk_replan_threshold must be finite and in [0, 1]")
 
 
 def apply_grid_updates(
@@ -165,6 +170,8 @@ def dynamic_self_aware_astar(
             )
 
         grid = map_update_fn(step, grid, current)
+        if not isinstance(grid, GridMap):
+            raise TypeError("map_update_fn must return a GridMap")
         grid.validate()
         if grid.width != initial_grid.width or grid.height != initial_grid.height:
             raise ValueError("dynamic map dimensions must remain unchanged")
