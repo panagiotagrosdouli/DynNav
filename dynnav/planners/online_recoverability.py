@@ -98,11 +98,15 @@ class OnlineRecoverabilityPlanner:
             raise ValueError("start and goal must be inside the grid")
         self.mode = PlannerMode(self.mode)
         self.safe_cells = {self.start} if self.safe_cells is None else set(self.safe_cells)
+        if not self.safe_cells or any(not self.grid.in_bounds(cell) for cell in self.safe_cells):
+            raise ValueError("safe_cells must be nonempty and in bounds")
 
     @staticmethod
     def _apply_updates(grid: GridMap, updates: Iterable[ObstacleUpdate]) -> GridMap:
         obstacles = set(grid.obstacles)
         for update in updates:
+            if type(update.blocked) is not bool:
+                raise ValueError("occupancy update must be boolean")
             if not grid.in_bounds(update.cell):
                 raise ValueError(f"occupancy update outside grid: {update.cell}")
             if update.blocked:
@@ -253,6 +257,8 @@ class OnlineRecoverabilityPlanner:
                     minimum_escape,
                 )
 
+            if plan.path[0] != position or plan.path[1] not in current_grid.neighbors4(position):
+                raise RuntimeError("planner returned an invalid execution transition")
             position = plan.path[1]
             trajectory.append(position)
             executed_risk += current_grid.cell_risk(position)
