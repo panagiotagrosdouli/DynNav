@@ -28,7 +28,7 @@ class SafeReturnConstraintConfig:
             raise ValueError("step_cost must be positive")
         if not math.isfinite(self.heuristic_weight) or self.heuristic_weight < 0.0:
             raise ValueError("heuristic_weight must be non-negative")
-        if self.max_hazard_cells < 0:
+        if type(self.max_hazard_cells) is not int or self.max_hazard_cells < 0:
             raise ValueError("max_hazard_cells must be non-negative")
 
 
@@ -159,7 +159,7 @@ def commitment_safe_return_astar(
             0.0, 0.0, len(initial_active), 0
         )
 
-    frontier: list[tuple[float, int, AugmentedState]] = [(0.0, 0, start_state)]
+    frontier: list[tuple[float, int, float, AugmentedState]] = [(0.0, 0, 0.0, start_state)]
     costs: dict[AugmentedState, float] = {start_state: 0.0}
     parents: dict[AugmentedState, AugmentedState] = {}
     counter = 0
@@ -167,7 +167,9 @@ def commitment_safe_return_astar(
     rejected = 0
 
     while frontier:
-        _, _, state = heapq.heappop(frontier)
+        _, _, queued_cost, state = heapq.heappop(frontier)
+        if queued_cost != costs[state]:
+            continue
         cell, active = state
         expanded += 1
         if cell == goal:
@@ -196,6 +198,8 @@ def commitment_safe_return_astar(
                 rejected += 1
                 continue
             new_cost = costs[state] + cfg.step_cost
+            if not math.isfinite(new_cost):
+                raise ValueError("nonfinite path cost")
             if new_cost < costs.get(next_state, float("inf")):
                 costs[next_state] = new_cost
                 parents[next_state] = state
@@ -203,7 +207,9 @@ def commitment_safe_return_astar(
                 priority = new_cost + cfg.heuristic_weight * cfg.step_cost * manhattan(
                     neighbor, goal
                 )
-                heapq.heappush(frontier, (priority, counter, next_state))
+                if not math.isfinite(priority):
+                    raise ValueError("nonfinite search priority")
+                heapq.heappush(frontier, (priority, counter, new_cost, next_state))
 
     return SafeReturnConstraintResult(
         (), False, 0, expanded, (time.perf_counter() - t0) * 1000.0,
