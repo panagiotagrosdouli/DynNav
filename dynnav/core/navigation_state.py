@@ -10,16 +10,17 @@ from __future__ import annotations
 import math
 from collections.abc import Sequence
 from dataclasses import dataclass
+from numbers import Integral
 
 GridCell = tuple[int, int]
 
 
 def _validate_cell(cell: GridCell, name: str) -> None:
-    if (
-        not isinstance(cell, tuple)
-        or len(cell) != 2
-        or any(isinstance(value, bool) or not isinstance(value, int) for value in cell)
-    ):
+    try:
+        values = tuple(cell)
+    except TypeError as exc:
+        raise ValueError(f"{name} must be an integer coordinate pair, got {cell!r}") from exc
+    if len(values) != 2 or any(isinstance(value, bool) or not isinstance(value, Integral) for value in values):
         raise ValueError(f"{name} must be an integer coordinate pair, got {cell!r}")
 
 
