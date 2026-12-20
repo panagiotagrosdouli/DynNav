@@ -11,8 +11,13 @@ simple_risk_planner.py
 """
 
 
+import math
+
+
 class SimpleRiskPlanner:
     def __init__(self, lambda_robot: float = 1.0):
+        if not math.isfinite(lambda_robot) or lambda_robot < 0:
+            raise ValueError("lambda_robot must be finite and nonnegative")
         self.lambda_robot = lambda_robot
 
     def evaluate_path_cost(self, path_length: float, path_risk: float) -> float:
@@ -20,7 +25,14 @@ class SimpleRiskPlanner:
         Βασικό cost:
             cost = length + λ * risk
         """
-        return path_length + self.lambda_robot * path_risk
+        if not math.isfinite(path_length) or path_length < 0:
+            raise ValueError("path_length must be finite and nonnegative")
+        if not math.isfinite(path_risk) or path_risk < 0:
+            raise ValueError("path_risk must be finite and nonnegative")
+        cost = path_length + self.lambda_robot * path_risk
+        if not math.isfinite(cost):
+            raise ValueError("path cost must be finite")
+        return cost
 
     def select_best_path(self, candidates):
         """
