@@ -65,7 +65,7 @@ class JointTopologyHazardBelief:
         if not self.realization_probability:
             raise ValueError("joint realization distribution cannot be empty")
 
-        total_probability = 0.0
+        masses: list[float] = []
         for realized_cells, probability in self.realization_probability.items():
             if not isinstance(realized_cells, frozenset):
                 raise ValueError("realized closure sets must be frozensets")
@@ -80,9 +80,11 @@ class JointTopologyHazardBelief:
             if isinstance(probability, bool) or not isinstance(probability, Real):
                 raise ValueError("realization probabilities must be real numbers")
             mass = float(probability)
-            if not math.isfinite(mass) or mass < 0.0:
-                raise ValueError("realization probabilities must be finite and non-negative")
-            total_probability += mass
+            if not math.isfinite(mass) or not 0.0 <= mass <= 1.0:
+                raise ValueError("realization probabilities must be finite in [0, 1]")
+            masses.append(mass)
+
+        total_probability = math.fsum(masses)
 
         if not math.isfinite(total_probability) or not math.isclose(
             total_probability,
@@ -111,7 +113,7 @@ class JointTopologyHazardBelief:
 
         self.validate_distribution()
         return {
-            cell: sum(
+            cell: math.fsum(
                 float(probability)
                 for realized_cells, probability in self.realization_probability.items()
                 if cell in realized_cells
@@ -159,13 +161,13 @@ def exact_joint_safe_return_probability(
         remaining_closures = realized_cells - {start}
         conditioned_mass[remaining_closures] += float(probability)
 
-    normalization = sum(conditioned_mass.values())
+    normalization = math.fsum(conditioned_mass.values())
     if normalization <= 0.0:
         raise ValueError(
             "cannot condition current cell as usable: joint model assigns it zero probability"
         )
 
-    probability_of_return = 0.0
+    return_masses: list[float] = []
     for realized_cells, mass in conditioned_mass.items():
         conditional_probability = mass / normalization
         if conditional_probability == 0.0:
@@ -178,6 +180,6 @@ def exact_joint_safe_return_probability(
             uncertainty=grid.uncertainty,
         )
         if _can_reach_safe_region(realized_grid, start, safe_cells):
-            probability_of_return += conditional_probability
+            return_masses.append(conditional_probability)
 
-    return min(1.0, max(0.0, probability_of_return))
+    return min(1.0, max(0.0, math.fsum(return_masses)))
