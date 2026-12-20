@@ -35,14 +35,11 @@ class EKF2D:
         theta = self.x[2, 0]
 
         # Μη γραμμικό μοντέλο κίνησης διαφορικού ρομπότ
-        if abs(w) < 1e-6:
-            dx = v * dt * math.cos(theta)
-            dy = v * dt * math.sin(theta)
-            dtheta = w * dt
-        else:
-            dx = (v / w) * (math.sin(theta + w * dt) - math.sin(theta))
-            dy = (v / w) * (-math.cos(theta + w * dt) + math.cos(theta))
-            dtheta = w * dt
+        dtheta = w * dt
+        half_turn = dtheta / 2.0
+        distance = v * dt * np.sinc(half_turn / math.pi)
+        dx = distance * math.cos(theta + half_turn)
+        dy = distance * math.sin(theta + half_turn)
 
         # Ενημέρωση κατάστασης
         self.x[0, 0] += dx
