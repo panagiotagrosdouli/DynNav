@@ -43,6 +43,6 @@ def classify_failure_reason(reason: str) -> FailureType:
         return FAIL_GOAL_VIOLATES
     if "no path under irreversibility constraint" in r or ("no path" in r and "irreversibility" in r):
         return FAIL_NO_PATH_CONSTRAINT
-    if "no path" in r:
+    if "no path" in r and any(k in r for k in ("geometry", "free-space", "free space", "obstacles")):
         return FAIL_NO_PATH_GEOMETRY
     return FAIL_OTHER
