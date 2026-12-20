@@ -43,6 +43,9 @@ on:
       - "tests/test_recoverability_scenarios.py"
       - ".github/workflows/v4-belief-development.yml"
 
+permissions:
+  contents: read
+
 jobs:
   development-benchmark:
     runs-on: ubuntu-24.04

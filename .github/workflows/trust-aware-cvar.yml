@@ -7,6 +7,9 @@ on:
       - 'research_experiments/trust_aware_cvar/**'
       - '.github/workflows/trust-aware-cvar.yml'
 
+permissions:
+  contents: read
+
 jobs:
   run-small-repro-check:
     runs-on: ubuntu-latest

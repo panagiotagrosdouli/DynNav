@@ -7,6 +7,9 @@ on:
       - ".github/workflows/c04-real-office-returnability.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   official-office-returnability:
     runs-on: ubuntu-24.04

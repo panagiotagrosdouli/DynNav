@@ -7,6 +7,9 @@ on:
       - ".github/workflows/c09-discrete-collision.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   c09-discrete-safety-and-registered-benchmark:
     runs-on: ubuntu-24.04

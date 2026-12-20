@@ -10,6 +10,9 @@ on:
       - ".github/workflows/c18-ros2-cbf-gate.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   real-ros2-point-velocity-gate:
     runs-on: ubuntu-24.04

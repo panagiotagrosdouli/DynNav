@@ -10,6 +10,9 @@ on:
       - ".github/workflows/c17-semantic-integrity.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   c17-executable-validation:
     runs-on: ubuntu-24.04

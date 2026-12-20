@@ -39,7 +39,7 @@ At the pinned revision `d30311f9627a68a01fcbfdcab26ecbe8fc26f185`, all 26 dedica
 
 Static inspection does not establish XML schema validity, launch success, calibration, actual actuator performance, computing requirements, mechanical tolerances or physical construction. SDF topics are Gazebo-side declarations, not proof of working ROS 2 bridging. See each contribution and run-specific evidence before claiming integration or mission success.
 
-[Contribution portfolio (EN)](../README.md#research-contributions--c01c26) · [Ελληνικά](../README_GR.md) · [Original rendered archives](rendered_archives.json). Each contribution README embeds its own actual Gazebo clip and describes the separate algorithm-specific result and limitations.
+[Contribution portfolio (EN)](../contributions/README.md) · [Ελληνικά](../README_GR.md) · [Original rendered archives](rendered_archives.json). Each contribution README embeds its own actual Gazebo clip and describes the separate algorithm-specific result and limitations.
 
 26 dedicated simulated robot models with separate ROS 2 topics and contribution-specific mission designs. Shared differential drive is deliberately reused; chassis dimensions, sensor complements and commissioning profiles vary. These are models, not 26 manufactured robots.
 

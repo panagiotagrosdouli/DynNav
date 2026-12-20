@@ -6,6 +6,9 @@ on:
       - 'tests/test_c01_ergo_optimal.py'
       - '.github/workflows/c01-ergo.yml'
   workflow_dispatch:
+permissions:
+  contents: read
+
 jobs:
   ergo:
     runs-on: ubuntu-latest

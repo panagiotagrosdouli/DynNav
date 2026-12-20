@@ -16,6 +16,9 @@ on:
       - ".github/workflows/topology-reliability.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   benchmark:
     runs-on: ubuntu-24.04

@@ -7,6 +7,9 @@ on:
       - ".github/workflows/c06-real-dingo-odometry.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   real-odom-proxy:
     runs-on: ubuntu-24.04

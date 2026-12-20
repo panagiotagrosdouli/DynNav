@@ -10,6 +10,9 @@ on:
       - ".github/workflows/c01-real-rosbag.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   real-recorded-rosbag:
     runs-on: ubuntu-24.04

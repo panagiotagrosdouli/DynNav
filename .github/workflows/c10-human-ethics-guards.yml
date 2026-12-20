@@ -7,6 +7,9 @@ on:
       - ".github/workflows/c10-human-ethics-guards.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   ethical-policy-safety-contract:
     runs-on: ubuntu-24.04

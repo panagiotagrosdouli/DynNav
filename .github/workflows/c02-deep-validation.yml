@@ -7,6 +7,9 @@ on:
       - ".github/workflows/c02-deep-validation.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   c02-heldout-map-calibration:
     runs-on: ubuntu-24.04
