@@ -33,9 +33,17 @@ jobs:
           fetch-depth: 2
 
       - name: Verify explicit authorization
+        env:
+          EXPECTED_BRANCH: research/belief-conditioned-v4
         run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/$EXPECTED_BRANCH"
           ACTUAL_SHA="$(git rev-parse HEAD)"
           test "$ACTUAL_SHA" = "$FREEZE_SHA"
+          test -f .v4/HELDOUT_AUTHORIZED
+          AUTHORIZED_SHA="$(awk -F': ' '$1 == "authorized_freeze_sha" { print $2; exit }' .v4/HELDOUT_AUTHORIZED)"
+          test -n "$AUTHORIZED_SHA"
+          test "$AUTHORIZED_SHA" = "$FREEZE_SHA"
           if [ "${{ github.event_name }}" = "push" ]; then
             CHANGED="$(git diff --name-only HEAD^ HEAD)"
             test "$CHANGED" = ".v4/HELDOUT_AUTHORIZED"
