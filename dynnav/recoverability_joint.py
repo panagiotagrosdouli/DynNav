@@ -81,7 +81,7 @@ class JointTopologyHazardBelief:
                 raise ValueError("realization probabilities must be real numbers")
             mass = float(probability)
             if not math.isfinite(mass) or not 0.0 <= mass <= 1.0:
-                raise ValueError("realization probabilities must be finite in [0, 1]")
+                raise ValueError("realization probabilities must be finite and non-negative values in [0, 1]")
             masses.append(mass)
 
         total_probability = math.fsum(masses)
