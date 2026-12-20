@@ -62,16 +62,14 @@ def compute_calibration_metrics(
     quantiles = np.linspace(0.0, 1.0, num_bins + 1)
     bin_edges = np.quantile(sigma_pred, quantiles)
 
-    # Λίγο expand για να πιάσουμε όλα τα samples
-    bin_edges[0] -= 1e-8
-    bin_edges[-1] += 1e-8
+    # Use the same bin assignment as prediction, including tied endpoints.
+    indices = np.digitize(sigma_pred, bin_edges[1:-1], right=True)
 
     ece = 0.0
     n_total = len(sigma_pred)
 
     for i in range(num_bins):
-        low, high = bin_edges[i], bin_edges[i + 1]
-        mask = (sigma_pred > low) & (sigma_pred <= high)
+        mask = indices == i
         if not np.any(mask):
             continue
 
@@ -164,13 +162,11 @@ class HistogramCalibrator(BaseCalibrator):
         quantiles = np.linspace(0.0, 1.0, self.num_bins + 1)
         self.bin_edges = np.quantile(sigma_pred, quantiles)
 
-        self.bin_edges[0] -= 1e-8
-        self.bin_edges[-1] += 1e-8
+        indices = np.digitize(sigma_pred, self.bin_edges[1:-1], right=True)
 
         bin_values = []
         for i in range(self.num_bins):
-            low, high = self.bin_edges[i], self.bin_edges[i + 1]
-            mask = (sigma_pred > low) & (sigma_pred <= high)
+            mask = indices == i
             if not np.any(mask):
                 bin_values.append(0.0)
             else:
