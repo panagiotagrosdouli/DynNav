@@ -8,6 +8,7 @@ retaining the D* Lite search state and moving-start key correction.
 from __future__ import annotations
 
 import heapq
+import math
 import time
 from dataclasses import dataclass
 
@@ -92,11 +93,14 @@ class RecoverabilityDStarLite:
         if not self.grid.passable(destination):
             return INF
         risk_weight, irr_weight = self._mode_weights()
-        return (
+        cost = (
             self.config.step_cost
             + risk_weight * self.grid.cell_risk(destination)
             + irr_weight * self.states[destination].irreversibility
         )
+        if not math.isfinite(cost):
+            raise ValueError("nonfinite transition cost")
+        return cost
 
     def _push(self, node: GridCell) -> None:
         key = self._key(node)
@@ -144,7 +148,7 @@ class RecoverabilityDStarLite:
         while self._top_key() < self._key(self.start) or self._rhs(self.start) != self._g(self.start):
             item = self._pop()
             if item is None:
-                break
+                raise RuntimeError("D* Lite queue exhausted with inconsistent start")
             node, old_key = item
             new_key = self._key(node)
             if old_key < new_key:
@@ -223,6 +227,8 @@ class RecoverabilityDStarLite:
         """
         obstacles = set(self.grid.obstacles)
         for cell, blocked in updates.items():
+            if not isinstance(blocked, bool):
+                raise ValueError("occupancy update must be boolean")
             if not self.grid.in_bounds(cell):
                 raise ValueError(f"occupancy update outside grid: {cell}")
             obstacles.add(cell) if blocked else obstacles.discard(cell)

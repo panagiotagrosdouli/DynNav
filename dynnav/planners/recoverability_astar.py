@@ -150,11 +150,15 @@ def recoverability_astar(
                 + irreversibility_weight * states[neighbor].irreversibility
             )
             new_cost = cost_so_far[current] + transition
+            if not math.isfinite(new_cost):
+                raise ValueError("nonfinite path cost")
             if neighbor not in cost_so_far or new_cost < cost_so_far[neighbor]:
                 cost_so_far[neighbor] = new_cost
                 came_from[neighbor] = current
                 counter += 1
                 priority = new_cost + config.heuristic_weight * config.step_cost * manhattan(neighbor, goal)
+                if not math.isfinite(priority):
+                    raise ValueError("nonfinite search priority")
                 heapq.heappush(frontier, (priority, counter, neighbor, new_cost))
 
     return _result(
