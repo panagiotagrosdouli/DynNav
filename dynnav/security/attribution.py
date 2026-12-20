@@ -27,6 +27,10 @@ def attribute_anomaly(
     evidence: AttributionEvidence,
     alternatives: Sequence[str] = (),
 ) -> AttributionResult:
+    if detector.source_id != trust.source_id or evidence.source_id != trust.source_id:
+        raise ValueError("attribution sources must match")
+    if not 0 <= detector.confidence <= 1 or not 0 <= trust.filtered_trust <= 1:
+        raise ValueError("invalid attribution evidence")
     support: list[str] = []
     contradict: list[str] = []
     scores: dict[str, float] = {
@@ -63,7 +67,7 @@ def attribute_anomaly(
     if evidence.packet_injection_evidence:
         scores["communication injection"] += 0.85
         support.append("unexpected packet or peer contribution was observed")
-    if evidence.source_id.lower().startswith("gps") and evidence.cross_sensor_consistent is False:
+    if evidence.source_id.lower().startswith(("gps", "gnss")) and evidence.cross_sensor_consistent is False:
         scores["GPS spoofing"] += 0.75
         support.append("GPS disagrees while odometry/IMU evidence remains consistent")
     if "lidar" in evidence.source_id.lower() and evidence.cross_sensor_consistent is False:
