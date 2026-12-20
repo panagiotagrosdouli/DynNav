@@ -62,6 +62,9 @@ class OnlineDriftUncertaintyAdapter:
 
         if not isinstance(max_buffer_size, Integral) or isinstance(max_buffer_size, bool) or max_buffer_size <= 0:
             raise ValueError("max_buffer_size must be a positive integer")
+        if not isinstance(input_dim, Integral) or isinstance(input_dim, bool) or input_dim <= 0:
+            raise ValueError("input_dim must be a positive integer")
+        self.input_dim = input_dim
         self.device = torch.device(device)
         self.model: Optional[nn.Module] = None
 
@@ -183,8 +186,14 @@ class OnlineDriftUncertaintyAdapter:
     # Προσθήκη νέας παρατήρησης
     # ---------------------------------------------------------
     def add_observation(self, x: np.ndarray, y: np.ndarray) -> None:
-        self._x_buffer.append(np.array(x, copy=True))
-        self._y_buffer.append(np.array(y, copy=True))
+        features = np.asarray(x, dtype=np.float32)
+        target = np.asarray(y, dtype=np.float32)
+        if features.shape != (self.input_dim,) or not np.all(np.isfinite(features)):
+            raise ValueError("observation must be a finite feature vector of input_dim")
+        if target.size != 1 or not np.all(np.isfinite(target)):
+            raise ValueError("target must contain one finite scalar")
+        self._x_buffer.append(features.copy())
+        self._y_buffer.append(target.reshape(1).copy())
 
         if len(self._x_buffer) > self.max_buffer_size:
             self._x_buffer.pop(0)
@@ -211,18 +220,27 @@ class OnlineDriftUncertaintyAdapter:
         x_tensor = torch.from_numpy(x_batch).to(self.device)
         y_tensor = torch.from_numpy(y_batch).reshape(-1, 1).to(self.device)
 
-        self.optimizer.zero_grad()
-        y_pred = self.model(x_tensor)
-
-        if y_pred.ndim == 1:
-            y_pred = y_pred.view(-1, 1)
-
-        loss = self.loss_fn(y_pred, y_tensor)
-        loss.backward()
-        self.optimizer.step()
-
-        self.model.eval()
-        return float(loss.item())
+        try:
+            self.optimizer.zero_grad()
+            y_pred = self.model(x_tensor)
+            if y_pred.ndim == 1:
+                y_pred = y_pred.view(-1, 1)
+            if y_pred.shape != y_tensor.shape:
+                raise ValueError("prediction and target shapes must match")
+            loss = self.loss_fn(y_pred, y_tensor)
+            if not torch.isfinite(loss).item():
+                raise ValueError("online training loss must be finite")
+            loss.backward()
+            if any(
+                p.grad is not None and not torch.isfinite(p.grad).all().item()
+                for p in self.model.parameters()
+            ):
+                self.optimizer.zero_grad()
+                raise ValueError("online training gradients must be finite")
+            self.optimizer.step()
+            return float(loss.item())
+        finally:
+            self.model.eval()
 
     # ---------------------------------------------------------
     # Αποθήκευση μοντέλου
