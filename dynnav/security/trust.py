@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from numbers import Integral
 
 import numpy as np
 
@@ -20,6 +21,17 @@ class TrustConfig:
     recovery_samples: int = 12
     warmup: int = 10
 
+    def __post_init__(self):
+        for name in ("initial_trust", "minimum_trust", "loss_rate", "recovery_rate", "evidence_decay", "stale_penalty"):
+            if not 0 <= getattr(self, name) <= 1:
+                raise ValueError(f"invalid {name}")
+        if self.minimum_trust > self.initial_trust:
+            raise ValueError("minimum trust exceeds initial trust")
+        for name in ("warmup", "recovery_samples"):
+            v = getattr(self, name)
+            if isinstance(v, bool) or not isinstance(v, Integral) or v < (0 if name == "warmup" else 1):
+                raise ValueError(f"invalid {name}")
+
 
 class SourceTrustEstimator:
     def __init__(self, source_id: str, config: TrustConfig | None = None) -> None:
@@ -34,11 +46,13 @@ class SourceTrustEstimator:
     def update(self, result: DetectorResult, *, freshness: float = 1.0) -> TrustState:
         if result.source_id != self.source_id:
             raise ValueError(f"expected source {self.source_id!r}, got {result.source_id!r}")
+        if not 0 <= freshness <= 1 or not 0 <= result.confidence <= 1 or not np.isfinite(result.timestamp):
+            raise ValueError("invalid trust evidence")
         self._count += 1
         freshness = float(np.clip(freshness, 0.0, 1.0))
         anomaly = float(np.clip(max(result.confidence, float(result.triggered)), 0.0, 1.0))
         self._evidence = self.config.evidence_decay * self._evidence + anomaly
-        if result.flagged:
+        if result.flagged or result.triggered:
             self._anomalies += 1
             self._normal_streak = 0
             self._trust -= self.config.loss_rate * (0.25 + 0.75 * anomaly)
