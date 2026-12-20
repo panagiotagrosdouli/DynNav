@@ -7,6 +7,9 @@ on:
       - ".github/workflows/c04-ros2-returnability.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   ros2-returnability-service:
     runs-on: ubuntu-24.04
