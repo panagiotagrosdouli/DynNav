@@ -10,6 +10,7 @@ distinct planning states.
 from __future__ import annotations
 
 import heapq
+import math
 import time
 from dataclasses import dataclass
 
@@ -32,13 +33,13 @@ class CompressedCommitmentAStarConfig:
     max_hazard_cells: int = 16
 
     def validate(self) -> None:
-        if self.step_cost <= 0.0:
+        if not math.isfinite(self.step_cost) or self.step_cost <= 0.0:
             raise ValueError("step_cost must be positive")
-        if self.recoverability_weight < 0.0:
+        if not math.isfinite(self.recoverability_weight) or self.recoverability_weight < 0.0:
             raise ValueError("recoverability_weight must be non-negative")
-        if self.heuristic_weight < 0.0:
+        if not math.isfinite(self.heuristic_weight) or self.heuristic_weight < 0.0:
             raise ValueError("heuristic_weight must be non-negative")
-        if self.max_hazard_cells < 0:
+        if type(self.max_hazard_cells) is not int or self.max_hazard_cells < 0:
             raise ValueError("max_hazard_cells must be non-negative")
 
 
@@ -105,7 +106,11 @@ def compressed_commitment_astar(
     grid.validate()
     cfg = config or CompressedCommitmentAStarConfig()
     cfg.validate()
+    if initial_activated_closures and safe_cells is None:
+        raise ValueError("Replanning with activated history requires explicit safe_cells")
     safe = set(safe_cells) if safe_cells is not None else {start}
+    if not safe:
+        raise ValueError("safe_cells cannot be empty")
     model = hazard_model or CommitmentHazardModel(())
     model.validate(grid)
     quotient = build_hazard_event_quotient(model)
@@ -131,7 +136,7 @@ def compressed_commitment_astar(
         )
 
     initial: CompressedState = (start, initial_events)
-    frontier: list[tuple[float, int, CompressedState]] = [(0.0, 0, initial)]
+    frontier: list[tuple[float, int, float, CompressedState]] = [(0.0, 0, 0.0, initial)]
     costs: dict[CompressedState, float] = {initial: 0.0}
     parents: dict[CompressedState, CompressedState] = {}
     counter = 0
@@ -139,7 +144,9 @@ def compressed_commitment_astar(
     t0 = time.perf_counter()
 
     while frontier:
-        _, _, state = heapq.heappop(frontier)
+        _, _, queued_cost, state = heapq.heappop(frontier)
+        if queued_cost != costs[state]:
+            continue
         cell, active_events = state
         nodes_expanded += 1
 
@@ -198,6 +205,8 @@ def compressed_commitment_astar(
                 )
                 transition += cfg.recoverability_weight * (1.0 - probability)
             new_cost = costs[state] + transition
+            if not math.isfinite(new_cost):
+                raise ValueError("nonfinite path cost")
             if new_cost < costs.get(next_state, float("inf")):
                 costs[next_state] = new_cost
                 parents[next_state] = state
@@ -206,7 +215,9 @@ def compressed_commitment_astar(
                     neighbor,
                     goal,
                 )
-                heapq.heappush(frontier, (priority, counter, next_state))
+                if not math.isfinite(priority):
+                    raise ValueError("nonfinite search priority")
+                heapq.heappush(frontier, (priority, counter, new_cost, next_state))
 
     return CompressedCommitmentAStarResult(
         (),
