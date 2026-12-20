@@ -9,11 +9,12 @@ claim of optimality.
 from __future__ import annotations
 
 import heapq
+import math
 import time
 from dataclasses import dataclass
 
 from dynnav.core.information_gain import expected_information_gain
-from dynnav.planners.astar import AStarResult, _reconstruct_path
+from dynnav.planners.astar import AStarResult
 from dynnav.planners.grid_map import GridCell, GridMap, manhattan
 
 
@@ -28,7 +29,7 @@ class SelfAwareAStarWeights:
 
     def validate(self) -> None:
         for name, value in self.__dict__.items():
-            if value < 0.0:
+            if not math.isfinite(value) or value < 0.0:
                 raise ValueError(f"{name} must be non-negative, got {value!r}")
 
 
@@ -64,6 +65,8 @@ def self_aware_astar(
 
     Lower-risk, lower-uncertainty, and higher-information paths become more
     attractive than shortest paths when the trade-off weights justify it.
+    One label per cell is retained despite history-dependent rewards, so
+    neither global optimality nor heuristic admissibility is guaranteed.
     """
     grid.validate()
     weights = weights or SelfAwareAStarWeights()
@@ -75,21 +78,22 @@ def self_aware_astar(
         return AStarResult(path=[], success=False, cost=float("inf"), nodes_expanded=0, planning_time_ms=0.0)
 
     t0 = time.perf_counter()
-    frontier: list[tuple[float, int, GridCell]] = []
+    frontier: list[tuple[float, int, float, GridCell]] = []
     counter = 0
-    heapq.heappush(frontier, (0.0, counter, start))
+    heapq.heappush(frontier, (0.0, counter, 0.0, start))
 
-    came_from: dict[GridCell, GridCell] = {}
     cost_so_far: dict[GridCell, float] = {start: 0.0}
     best_partial_path: dict[GridCell, list[GridCell]] = {start: [start]}
     nodes_expanded = 0
 
     while frontier:
-        _, _, current = heapq.heappop(frontier)
+        _, _, queued_cost, current = heapq.heappop(frontier)
+        if queued_cost != cost_so_far[current]:
+            continue
         nodes_expanded += 1
 
         if current == goal:
-            path = _reconstruct_path(came_from, current)
+            path = best_partial_path[current]
             return AStarResult(
                 path=path,
                 success=True,
@@ -101,13 +105,16 @@ def self_aware_astar(
         partial_path = best_partial_path[current]
         for neighbor in grid.neighbors4(current):
             new_cost = cost_so_far[current] + _transition_cost(grid, partial_path, neighbor, weights)
+            if not math.isfinite(new_cost):
+                raise ValueError("nonfinite path cost")
             if neighbor not in cost_so_far or new_cost < cost_so_far[neighbor]:
                 cost_so_far[neighbor] = new_cost
-                came_from[neighbor] = current
                 best_partial_path[neighbor] = [*partial_path, neighbor]
                 counter += 1
                 priority = new_cost + weights.heuristic_cost * manhattan(neighbor, goal)
-                heapq.heappush(frontier, (priority, counter, neighbor))
+                if not math.isfinite(priority):
+                    raise ValueError("nonfinite search priority")
+                heapq.heappush(frontier, (priority, counter, new_cost, neighbor))
 
     return AStarResult(
         path=[],
