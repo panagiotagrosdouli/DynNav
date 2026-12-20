@@ -1,10 +1,4 @@
-"""Self-aware A* planner.
-
-This planner keeps the baseline A* structure but changes the transition cost so
-that path search is influenced by risk, uncertainty, recoverability, and a small
-information-gain reward. It is intended as the first research prototype, not a
-claim of optimality.
-"""
+"""Self-aware A* planner."""
 
 from __future__ import annotations
 
@@ -12,6 +6,7 @@ import heapq
 import math
 import time
 from dataclasses import dataclass
+from numbers import Real
 
 from dynnav.core.information_gain import expected_information_gain
 from dynnav.planners.astar import AStarResult
@@ -29,28 +24,26 @@ class SelfAwareAStarWeights:
 
     def validate(self) -> None:
         for name, value in self.__dict__.items():
-            if not math.isfinite(value) or value < 0.0:
-                raise ValueError(f"{name} must be non-negative, got {value!r}")
+            if (
+                isinstance(value, bool)
+                or not isinstance(value, Real)
+                or not math.isfinite(float(value))
+                or value < 0.0
+            ):
+                raise ValueError(f"{name} must be finite and non-negative, got {value!r}")
 
 
-def _transition_cost(
-    grid: GridMap,
-    partial_path: list[GridCell],
-    neighbor: GridCell,
-    weights: SelfAwareAStarWeights,
-) -> float:
+def _transition_cost(grid: GridMap, partial_path: list[GridCell], neighbor: GridCell, weights: SelfAwareAStarWeights) -> float:
     risk = grid.cell_risk(neighbor)
     uncertainty = grid.cell_uncertainty(neighbor)
-    recoverability = 1.0 - risk
     candidate_path = [*partial_path, neighbor]
     information_gain = expected_information_gain(candidate_path, grid.occupancy_belief(), sensor_radius=1)
-
     return max(
         0.01,
         weights.step_cost
         + weights.risk_cost * risk
         + weights.uncertainty_cost * uncertainty
-        + weights.low_recoverability_cost * (1.0 - recoverability)
+        + weights.low_recoverability_cost * risk
         - weights.information_gain_reward * information_gain,
     )
 
@@ -61,13 +54,7 @@ def self_aware_astar(
     goal: GridCell,
     weights: SelfAwareAStarWeights | None = None,
 ) -> AStarResult:
-    """Run self-aware A* on a grid map.
-
-    Lower-risk, lower-uncertainty, and higher-information paths become more
-    attractive than shortest paths when the trade-off weights justify it.
-    One label per cell is retained despite history-dependent rewards, so
-    neither global optimality nor heuristic admissibility is guaranteed.
-    """
+    """Run self-aware A* on a grid map."""
     grid.validate()
     weights = weights or SelfAwareAStarWeights()
     weights.validate()
@@ -81,7 +68,6 @@ def self_aware_astar(
     frontier: list[tuple[float, int, float, GridCell]] = []
     counter = 0
     heapq.heappush(frontier, (0.0, counter, 0.0, start))
-
     cost_so_far: dict[GridCell, float] = {start: 0.0}
     best_partial_path: dict[GridCell, list[GridCell]] = {start: [start]}
     nodes_expanded = 0
@@ -91,11 +77,9 @@ def self_aware_astar(
         if queued_cost != cost_so_far[current]:
             continue
         nodes_expanded += 1
-
         if current == goal:
-            path = best_partial_path[current]
             return AStarResult(
-                path=path,
+                path=best_partial_path[current],
                 success=True,
                 cost=cost_so_far[current],
                 nodes_expanded=nodes_expanded,
