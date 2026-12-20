@@ -133,7 +133,7 @@ def _validate_initial_active(
     model: CommitmentHazardModel,
     active: frozenset[int],
 ) -> None:
-    invalid = sorted(index for index in active if index < 0 or index >= len(model.closures))
+    invalid = [index for index in active if type(index) is not int or not 0 <= index < len(model.closures)]
     if invalid:
         raise ValueError(f"initial activated hazard indices are out of range: {invalid}")
 
@@ -165,7 +165,12 @@ def commitment_aware_astar(
     grid.validate()
     cfg = config or CommitmentAwareAStarConfig()
     cfg.validate()
+    mode = CommitmentPlannerMode(mode)
+    if initial_activated_closures and safe_cells is None:
+        raise ValueError("Replanning with activated history requires explicit safe_cells")
     safe = set(safe_cells) if safe_cells is not None else {start}
+    if not safe:
+        raise ValueError("safe_cells cannot be empty")
     model = hazard_model or CommitmentHazardModel(())
     model.validate(grid)
     initial_active = frozenset(initial_activated_closures or ())
@@ -179,7 +184,7 @@ def commitment_aware_astar(
 
     t0 = time.perf_counter()
     initial: AugmentedState = (start, initial_active)
-    frontier: list[tuple[float, int, AugmentedState]] = [(0.0, 0, initial)]
+    frontier: list[tuple[float, int, float, AugmentedState]] = [(0.0, 0, 0.0, initial)]
     costs: dict[AugmentedState, float] = {initial: 0.0}
     parents: dict[AugmentedState, AugmentedState] = {}
     return_cache: dict[AugmentedState, float] = {}
@@ -201,7 +206,9 @@ def commitment_aware_astar(
     nodes_expanded = 0
 
     while frontier:
-        _, _, state = heapq.heappop(frontier)
+        _, _, queued_cost, state = heapq.heappop(frontier)
+        if queued_cost != costs[state]:
+            continue
         cell, active = state
         nodes_expanded += 1
         if cell == goal:
@@ -236,6 +243,8 @@ def commitment_aware_astar(
                 probability = return_probability(neighbor, next_active)
                 transition += cfg.recoverability_weight * (1.0 - probability)
             new_cost = costs[state] + transition
+            if not math.isfinite(new_cost):
+                raise ValueError("nonfinite path cost")
             if new_cost < costs.get(next_state, float("inf")):
                 costs[next_state] = new_cost
                 parents[next_state] = state
@@ -243,7 +252,9 @@ def commitment_aware_astar(
                 priority = new_cost + cfg.heuristic_weight * cfg.step_cost * manhattan(
                     neighbor, goal
                 )
-                heapq.heappush(frontier, (priority, counter, next_state))
+                if not math.isfinite(priority):
+                    raise ValueError("nonfinite search priority")
+                heapq.heappush(frontier, (priority, counter, new_cost, next_state))
 
     return CommitmentAwareAStarResult(
         (),
