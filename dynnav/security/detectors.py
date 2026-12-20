@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import math
-from numbers import Integral
 from collections import deque
 from dataclasses import dataclass
+from numbers import Integral
 from typing import Protocol
 
 import numpy as np
