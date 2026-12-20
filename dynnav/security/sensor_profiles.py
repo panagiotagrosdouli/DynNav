@@ -72,6 +72,8 @@ _PROFILES: dict[SensorKind, SensorSecurityProfile] = {
 
 def get_sensor_profile(sensor: SensorKind | str) -> SensorSecurityProfile:
     """Return an immutable profile, accepting canonical string names."""
+    if not isinstance(sensor, str):
+        raise ValueError("sensor must be a canonical string or SensorKind")
     try:
         key = sensor if isinstance(sensor, SensorKind) else SensorKind(sensor.lower())
     except ValueError as exc:
