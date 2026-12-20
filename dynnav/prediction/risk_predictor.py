@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from math import exp, hypot, isfinite
-from typing import Protocol, Sequence
+from collections.abc import Sequence
+from typing import Protocol
 
 from dynnav.planners.grid_map import GridCell
 from dynnav.prediction.predictive_risk_map import PredictiveRiskMap
@@ -29,7 +30,7 @@ class MovingRiskSource:
     def __post_init__(self) -> None:
         if len(self.position) != 2 or len(self.velocity) != 2:
             raise ValueError("position and velocity must be two-dimensional")
-        for value, name in zip((*self.position, *self.velocity), ("x", "y", "vx", "vy")):
+        for value, name in zip((*self.position, *self.velocity), ("x", "y", "vx", "vy"), strict=True):
             _finite(value, name)
         risk = _finite(self.risk, "risk")
         radius = _finite(self.radius, "radius")
