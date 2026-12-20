@@ -61,7 +61,7 @@ def run_belief_risk_planner(
                     value = float(row[key])
                     if math.isfinite(value) and value >= 0:
                         return value
-                except ValueError:
+                except (ValueError, TypeError):
                     continue
         raise ValueError(f"missing numeric metric: {candidates}")
 
@@ -84,7 +84,7 @@ def run_belief_risk_planner(
     for row in rows:
         try:
             lam_row = float(row[lambda_col])
-        except ValueError:
+        except (ValueError, TypeError):
             continue
         if not math.isfinite(lam_row) or lam_row < 0:
             continue
@@ -127,7 +127,7 @@ def run_belief_risk_planner(
 
     # The sweep has no distance-to-goal measurement; disable distance relaxation.
     distance_to_goal = 0.0
-    status = best_row.get("found_path", best_row.get("success", "")).strip().lower()
+    status = (best_row.get("found_path", best_row.get("success", "")) or "").strip().lower()
     if status not in {"true", "false", "1", "0"}:
         raise ValueError("missing or invalid recorded success flag")
     success = status in {"true", "1"}
@@ -155,12 +155,12 @@ def run_adaptive_experiments(
     config_path: Optional[str] = None,
 ) -> None:
     """
-    Run a sequence of planning episodes where lambda is updated adaptively.
+    Replay a recorded sweep while updating lambda adaptively.
 
     Parameters
     ----------
     num_episodes : int
-        Number of planning episodes (scenarios, or replans) to run.
+        Number of offline replay iterations (not independent trials).
     lambda_init : float
         Initial lambda value.
     output_csv : Path
@@ -174,6 +174,12 @@ def run_adaptive_experiments(
     config_path : Optional[str]
         Optional recorded lambda-sweep CSV path.
     """
+    if isinstance(num_episodes, bool) or not isinstance(num_episodes, int) or num_episodes < 0:
+        raise ValueError("num_episodes must be a nonnegative integer")
+    output_csv = Path(output_csv)
+    source = Path(config_path) if config_path else Path(__file__).resolve().parents[1] / "contributions/03_belief_risk_planning/results/belief_risk_lambda_sweep.csv"
+    if output_csv.resolve() == source.resolve() or (output_csv.exists() and source.exists() and output_csv.samefile(source)):
+        raise ValueError("output CSV must not overwrite the source sweep")
     policy = AdaptiveRiskPolicy(
         lambda_init=lambda_init,
         lambda_min=lambda_min,
@@ -185,7 +191,7 @@ def run_adaptive_experiments(
 
     output_csv.parent.mkdir(parents=True, exist_ok=True)
 
-    with output_csv.open("w", newline="") as f:
+    with output_csv.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(
             f,
             fieldnames=[
@@ -266,7 +272,7 @@ def parse_args() -> argparse.Namespace:
         "--episodes",
         type=int,
         default=20,
-        help="Number of planning episodes to run.",
+        help="Number of offline replay iterations to run.",
     )
     parser.add_argument(
         "--lambda_init",
