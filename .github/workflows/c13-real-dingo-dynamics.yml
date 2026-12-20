@@ -12,6 +12,9 @@ on:
       - ".github/workflows/c13-real-dingo-dynamics.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   real-dingo-supervised-model:
     runs-on: ubuntu-24.04
