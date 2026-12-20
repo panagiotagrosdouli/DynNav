@@ -20,25 +20,25 @@ These are real Gazebo/RViz2 simulation recordings from the repository. They are 
 
 ### C01 — Atlas: learned A* / Nav2
 
-[![C01 Atlas Gazebo simulation](contributions/01_learned_astar/robot/research_video.gif)](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324)
+[![C01 Atlas Gazebo simulation](contributions/01_learned_astar/robot/research_video.gif)](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16932339002)
 
 [C01 details and provenance](contributions/01_learned_astar/README.md) · [video metadata](contributions/01_learned_astar/robot/research_video.json)
 
 ### C03 — Aegis: belief and risk planning
 
-[![C03 Aegis Gazebo simulation](contributions/03_belief_risk_planning/robot/research_video.gif)](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49343704651)
+[![C03 Aegis Gazebo simulation](contributions/03_belief_risk_planning/robot/research_video.gif)](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16933522956)
 
 [C03 details and provenance](contributions/03_belief_risk_planning/README.md) · [video metadata](contributions/03_belief_risk_planning/robot/research_video.json)
 
 ### C04 — Odysseus: returnability and irreversibility
 
-[![C04 Odysseus Gazebo simulation](contributions/04_irreversibility_returnability/robot/research_video.gif)](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49343704651)
+[![C04 Odysseus Gazebo simulation](contributions/04_irreversibility_returnability/robot/research_video.gif)](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16932713677)
 
 [C04 details and provenance](contributions/04_irreversibility_returnability/README.md) · [video metadata](contributions/04_irreversibility_returnability/robot/research_video.json)
 
 ### C07 — Scout: next-best-view exploration
 
-[![C07 Scout Gazebo simulation](contributions/07_next_best_view/robot/research_video.gif)](https://github.com/panagiotagrosdouli/DynNav/actions/runs/50381742996)
+[![C07 Scout Gazebo simulation](contributions/07_next_best_view/robot/research_video.gif)](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16933978007)
 
 [C07 details and provenance](contributions/07_next_best_view/README.md) · [video metadata](contributions/07_next_best_view/robot/research_video.json)
 
@@ -49,7 +49,7 @@ From the repository root:
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[dev,dashboard]"
+python -m pip install -e ".[dev,researcher,dashboard]"
 pytest -q
 ```
 
