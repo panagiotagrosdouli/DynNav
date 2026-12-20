@@ -25,7 +25,7 @@ def _validate_cell(cell: GridCell, name: str) -> None:
 
 
 def _validate_unit_interval(value: float, name: str) -> None:
-    if not isinstance(value, (int, float)) or isinstance(value, bool):
+    if not isinstance(value, int | float) or isinstance(value, bool):
         raise ValueError(f"{name} must be a finite value in [0, 1], got {value!r}")
     if not math.isfinite(float(value)) or not 0.0 <= float(value) <= 1.0:
         raise ValueError(f"{name} must be a finite value in [0, 1], got {value!r}")
@@ -97,7 +97,7 @@ class PathEvaluation:
             _validate_unit_interval(getattr(self, name), name)
         for name in ("path_length", "compute_time_ms"):
             value = getattr(self, name)
-            if not isinstance(value, (int, float)) or isinstance(value, bool):
+            if not isinstance(value, int | float) or isinstance(value, bool):
                 raise ValueError(f"{name} must be finite and non-negative")
             if not math.isfinite(float(value)) or float(value) < 0.0:
                 raise ValueError(f"{name} must be finite and non-negative")
