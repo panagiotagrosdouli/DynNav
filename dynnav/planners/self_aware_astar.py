@@ -33,7 +33,12 @@ class SelfAwareAStarWeights:
                 raise ValueError(f"{name} must be finite and non-negative, got {value!r}")
 
 
-def _transition_cost(grid: GridMap, partial_path: list[GridCell], neighbor: GridCell, weights: SelfAwareAStarWeights) -> float:
+def _transition_cost(
+    grid: GridMap,
+    partial_path: list[GridCell],
+    neighbor: GridCell,
+    weights: SelfAwareAStarWeights,
+) -> float:
     risk = grid.cell_risk(neighbor)
     uncertainty = grid.cell_uncertainty(neighbor)
     candidate_path = [*partial_path, neighbor]
