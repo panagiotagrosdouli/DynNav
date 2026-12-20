@@ -1,5 +1,9 @@
 import numpy as np
 
+def _wrap_angle(angle):
+    return (angle + np.pi) % (2 * np.pi) - np.pi
+
+
 class UKFStateEstimator:
     """
     UKF για διαφορικό / unicycle ρομπότ με state:
@@ -16,6 +20,8 @@ class UKFStateEstimator:
                  vo_noise_std,       # dict: x, y, theta
                  imu_noise_std,      # dict: theta, omega
                  odom_noise_std):    # dict: v, omega
+        if not np.isfinite(dt) or dt < 0:
+            raise ValueError("dt must be finite and nonnegative")
         self.dt = dt
 
         # State: [x, y, theta, v, omega]^T
@@ -113,6 +119,9 @@ class UKFStateEstimator:
         # predicted mean
         x_pred = np.sum(self.Wm.reshape(-1, 1) * sigma_points_pred, axis=0).reshape(-1, 1)
 
+        reference = sigma_points_pred[0, 2]
+        x_pred[2, 0] = _wrap_angle(reference + self.Wm @ _wrap_angle(sigma_points_pred[:, 2] - reference))
+
         # predicted covariance
         P_pred = np.zeros((self.n, self.n))
         for i, sp in enumerate(sigma_points_pred):
@@ -124,11 +133,11 @@ class UKFStateEstimator:
         P_pred += self.Q
 
         self.x = x_pred
-        self.P = P_pred
+        self.P = (P_pred + P_pred.T) / 2
 
     # ----------------- Generic update -----------------
 
-    def _update_generic(self, z, h_func, R, m):
+    def _update_generic(self, z, h_func, R, m, angle_index=None):
         """
         Γενικό update για οποιοδήποτε αισθητήρα.
         z: measurement (m x 1)
@@ -136,6 +145,9 @@ class UKFStateEstimator:
         R: measurement covariance (m x m)
         m: dimension μέτρησης
         """
+        z = np.asarray(z, dtype=float).reshape(m, 1)
+        if not np.all(np.isfinite(z)):
+            raise ValueError("measurement must be finite")
         sigma_points = self._sigma_points(self.x, self.P)
 
         # prediction στο measurement space
@@ -146,10 +158,16 @@ class UKFStateEstimator:
         # predicted measurement mean
         z_pred = np.sum(self.Wm.reshape(-1, 1) * Z_sigma, axis=0).reshape(-1, 1)
 
+        if angle_index is not None:
+            reference = Z_sigma[0, angle_index]
+            z_pred[angle_index, 0] = _wrap_angle(reference + self.Wm @ _wrap_angle(Z_sigma[:, angle_index] - reference))
+
         # innovation covariance
         S = np.zeros((m, m))
         for i, zp in enumerate(Z_sigma):
             dz = zp.reshape(-1, 1) - z_pred
+            if angle_index is not None:
+                dz[angle_index, 0] = _wrap_angle(dz[angle_index, 0])
             S += self.Wc[i] * (dz @ dz.T)
         S += R
 
@@ -158,15 +176,22 @@ class UKFStateEstimator:
         for i, sp in enumerate(sigma_points):
             dx = sp.reshape(-1, 1) - self.x
             dz = Z_sigma[i].reshape(-1, 1) - z_pred
+            dx[2, 0] = _wrap_angle(dx[2, 0])
+            if angle_index is not None:
+                dz[angle_index, 0] = _wrap_angle(dz[angle_index, 0])
             Pxz += self.Wc[i] * (dx @ dz.T)
 
         # Kalman gain
-        K = Pxz @ np.linalg.inv(S)
+        K = np.linalg.solve(S.T, Pxz.T).T
 
         # update
         y = z - z_pred
+        if angle_index is not None:
+            y[angle_index, 0] = _wrap_angle(y[angle_index, 0])
         self.x = self.x + K @ y
+        self.x[2, 0] = _wrap_angle(self.x[2, 0])
         self.P = self.P - K @ S @ K.T
+        self.P = (self.P + self.P.T) / 2
 
     # ----------------- Ειδικά updates ανά αισθητήρα -----------------
 
@@ -178,7 +203,7 @@ class UKFStateEstimator:
             return np.array([[x[0, 0]],
                              [x[1, 0]],
                              [x[2, 0]]])
-        self._update_generic(z_vo.reshape(3, 1), h_vo, self.R_vo, 3)
+        self._update_generic(z_vo, h_vo, self.R_vo, 3, angle_index=2)
 
     def update_imu(self, z_imu):
         """
@@ -187,7 +212,7 @@ class UKFStateEstimator:
         def h_imu(x):
             return np.array([[x[2, 0]],
                              [x[4, 0]]])
-        self._update_generic(z_imu.reshape(2, 1), h_imu, self.R_imu, 2)
+        self._update_generic(z_imu, h_imu, self.R_imu, 2, angle_index=0)
 
     def update_odom(self, z_odom):
         """
@@ -196,4 +221,4 @@ class UKFStateEstimator:
         def h_odom(x):
             return np.array([[x[3, 0]],
                              [x[4, 0]]])
-        self._update_generic(z_odom.reshape(2, 1), h_odom, self.R_odom, 2)
+        self._update_generic(z_odom, h_odom, self.R_odom, 2)
