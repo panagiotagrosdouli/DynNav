@@ -18,6 +18,7 @@ not the objective assigned to a path.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 from dynnav.commitment_hazard import CommitmentHazardModel
@@ -106,14 +107,14 @@ def quotient_path_objective_witness(
 
     grid.validate()
     hazard_model.validate(grid)
-    if step_cost <= 0.0:
-        raise ValueError("step_cost must be positive")
-    if recoverability_weight < 0.0:
-        raise ValueError("recoverability_weight must be non-negative")
-    if max_hazard_cells < 0:
-        raise ValueError("max_hazard_cells must be non-negative")
-    if tolerance < 0.0:
-        raise ValueError("tolerance must be non-negative")
+    if not math.isfinite(step_cost) or step_cost <= 0.0:
+        raise ValueError("step_cost must be finite and positive")
+    if not math.isfinite(recoverability_weight) or recoverability_weight < 0.0:
+        raise ValueError("recoverability_weight must be finite and non-negative")
+    if type(max_hazard_cells) is not int or max_hazard_cells < 0:
+        raise ValueError("max_hazard_cells must be a non-negative integer")
+    if not math.isfinite(tolerance) or tolerance < 0.0:
+        raise ValueError("tolerance must be finite and non-negative")
 
     cells = tuple(path)
     if not cells:
