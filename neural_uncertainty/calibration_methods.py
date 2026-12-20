@@ -36,6 +36,13 @@ def _validate_samples(sigma_pred, error_true):
     return sigma, error
 
 
+def _validate_prediction(sigma_pred):
+    sigma = np.asarray(sigma_pred, dtype=float)
+    if not np.all(np.isfinite(sigma)) or np.any(sigma < 0):
+        raise ValueError("predicted uncertainty must be finite and nonnegative")
+    return sigma
+
+
 def _validate_bins(num_bins):
     if not isinstance(num_bins, Integral) or isinstance(num_bins, bool) or num_bins <= 0:
         raise ValueError("num_bins must be a positive integer")
@@ -107,6 +114,7 @@ class BaseCalibrator:
             pickle.dump(self.__dict__, f)
 
     def load(self, path: str) -> None:
+        """Load only trusted pickle files; deserialization can execute code."""
         with open(path, "rb") as f:
             state = pickle.load(f)
         self.__dict__.update(state)
@@ -135,7 +143,7 @@ class AffineCalibrator(BaseCalibrator):
         self.a, self.b = float(theta[0]), float(theta[1])
 
     def predict(self, sigma_pred: np.ndarray) -> np.ndarray:
-        sigma_pred = np.asarray(sigma_pred, dtype=float)
+        sigma_pred = _validate_prediction(sigma_pred)
         sigma_calib = self.a * sigma_pred + self.b
         return _safe_clip_sigma(sigma_calib)
 
@@ -178,7 +186,7 @@ class HistogramCalibrator(BaseCalibrator):
         if self.bin_edges is None or self.bin_values is None:
             raise RuntimeError("HistogramCalibrator must be fitted before predict().")
 
-        sigma_pred = np.asarray(sigma_pred, dtype=float)
+        sigma_pred = _validate_prediction(sigma_pred)
         sigma_calib = np.zeros_like(sigma_pred)
 
         indices = np.digitize(sigma_pred, self.bin_edges[1:-1], right=True)
