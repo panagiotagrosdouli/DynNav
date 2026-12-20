@@ -17,17 +17,38 @@ def make_grid():
     grid[30:70, 70] = 1
     return grid
 
+def _valid_cell(p, grid):
+    return (len(p) == 2 and all(isinstance(v, (int, np.integer)) for v in p)
+            and 0 <= p[0] < grid.shape[0] and 0 <= p[1] < grid.shape[1]
+            and grid[p] == 0)
+
+
 def collision_free(p1, p2, grid):
-    x1, y1 = p1
-    x2, y2 = p2
-    steps = int(np.hypot(x2 - x1, y2 - y1))
-    for i in range(steps + 1):
-        t = i / max(1, steps)
-        x = int(x1 + t * (x2 - x1))
-        y = int(y1 + t * (y2 - y1))
-        if x < 0 or x >= GRID_H or y < 0 or y >= GRID_W or grid[x, y] == 1:
+    """Conservative supercover traversal between integer cell centers."""
+    if not _valid_cell(p1, grid) or not _valid_cell(p2, grid):
+        return False
+    x, y = p1
+    dx, dy = p2[0] - x, p2[1] - y
+    nx, ny = abs(dx), abs(dy)
+    sx, sy = int(np.sign(dx)), int(np.sign(dy))
+    ix = iy = 0
+    while ix < nx or iy < ny:
+        decision = (1 + 2 * ix) * ny - (1 + 2 * iy) * nx
+        if decision == 0:
+            if not _valid_cell((x + sx, y), grid) or not _valid_cell((x, y + sy), grid):
+                return False
+            x, y = x + sx, y + sy
+            ix, iy = ix + 1, iy + 1
+        elif decision < 0:
+            x += sx
+            ix += 1
+        else:
+            y += sy
+            iy += 1
+        if not _valid_cell((x, y), grid):
             return False
     return True
+
 
 def dist(a, b):
     return math.hypot(a[0] - b[0], a[1] - b[1])
@@ -36,8 +57,12 @@ def dist(a, b):
 # PRM
 # -----------------------------------------
 def prm(grid, start, goal, n_samples=500, k=10):
+    if not _valid_cell(start, grid) or not _valid_cell(goal, grid):
+        return None
+    if start == goal:
+        return [start]
     samples = [start, goal]
-    samples.extend([(random.randint(0, GRID_H - 1), random.randint(0, GRID_W - 1))
+    samples.extend([(random.randint(0, grid.shape[0] - 1), random.randint(0, grid.shape[1] - 1))
                     for _ in range(n_samples)])
 
     samples = [s for s in samples if grid[s[0], s[1]] == 0]
@@ -83,13 +108,17 @@ def prm(grid, start, goal, n_samples=500, k=10):
 # RRT
 # -----------------------------------------
 def rrt(grid, start, goal, step=4, max_iters=4000):
+    if not _valid_cell(start, grid) or not _valid_cell(goal, grid):
+        return None
+    if start == goal:
+        return [start]
     nodes = [start]
     parents = {start: None}
     for it in range(max_iters):
         if random.random() < 0.05:
             rnd = goal
         else:
-            rnd = (random.randint(0, GRID_H - 1), random.randint(0, GRID_W - 1))
+            rnd = (random.randint(0, grid.shape[0] - 1), random.randint(0, grid.shape[1] - 1))
 
         nearest = min(nodes, key=lambda n: dist(n, rnd))
 
@@ -97,13 +126,15 @@ def rrt(grid, start, goal, step=4, max_iters=4000):
         new = (int(nearest[0] + step * math.cos(theta)),
                int(nearest[1] + step * math.sin(theta)))
 
-        if new[0] < 0 or new[0] >= GRID_H or new[1] < 0 or new[1] >= GRID_W:
+        if new[0] < 0 or new[0] >= grid.shape[0] or new[1] < 0 or new[1] >= grid.shape[1]:
             continue
 
-        if collision_free(nearest, new, grid):
+        if new not in parents and collision_free(nearest, new, grid):
             nodes.append(new)
             parents[new] = nearest
-            if dist(new, goal) < 5:
+            if new == goal:
+                break
+            if dist(new, goal) < 5 and collision_free(new, goal, grid):
                 parents[goal] = new
                 break
 
@@ -121,6 +152,10 @@ def rrt(grid, start, goal, step=4, max_iters=4000):
 # RRT*
 # -----------------------------------------
 def rrt_star(grid, start, goal, step=4, radius=15, max_iters=4000):
+    if not _valid_cell(start, grid) or not _valid_cell(goal, grid):
+        return None
+    if start == goal:
+        return [start]
     nodes = [start]
     parents = {start: None}
     costs = {start: 0}
@@ -130,7 +165,7 @@ def rrt_star(grid, start, goal, step=4, radius=15, max_iters=4000):
         if random.random() < 0.05:
             rnd = goal
         else:
-            rnd = (random.randint(0, GRID_H - 1), random.randint(0, GRID_W - 1))
+            rnd = (random.randint(0, grid.shape[0] - 1), random.randint(0, grid.shape[1] - 1))
 
         # nearest
         nearest = min(nodes, key=lambda n: dist(n, rnd))
@@ -141,9 +176,9 @@ def rrt_star(grid, start, goal, step=4, radius=15, max_iters=4000):
                int(nearest[1] + step * math.sin(theta)))
 
         # bounds check
-        if new[0] < 0 or new[0] >= GRID_H or new[1] < 0 or new[1] >= GRID_W:
+        if new[0] < 0 or new[0] >= grid.shape[0] or new[1] < 0 or new[1] >= grid.shape[1]:
             continue
-        if not collision_free(nearest, new, grid):
+        if new in parents or not collision_free(nearest, new, grid):
             continue
 
         # προσωρινά βάζουμε το new στη λίστα nodes
@@ -176,9 +211,19 @@ def rrt_star(grid, start, goal, step=4, radius=15, max_iters=4000):
                 c = costs[new] + dist(new, nb)
                 if c < costs.get(nb, float("inf")):
                     parents[nb] = new
+                    delta = c - costs[nb]
                     costs[nb] = c
+                    pending = [nb]
+                    while pending:
+                        parent = pending.pop()
+                        for child, ancestor in parents.items():
+                            if ancestor == parent:
+                                costs[child] += delta
+                                pending.append(child)
 
         # έλεγχος goal
+        if new == goal:
+            break
         if dist(new, goal) < 5 and collision_free(new, goal, grid):
             parents[goal] = new
             costs[goal] = costs[new] + dist(new, goal)
@@ -198,7 +243,11 @@ def rrt_star(grid, start, goal, step=4, radius=15, max_iters=4000):
 # FMT* (simplified)
 # -----------------------------------------
 def fmt_star(grid, start, goal, n_samples=1000, radius=20):
-    samples = [(random.randint(0, GRID_H-1), random.randint(0, GRID_W-1)) for _ in range(n_samples)]
+    if not _valid_cell(start, grid) or not _valid_cell(goal, grid):
+        return None
+    if start == goal:
+        return [start]
+    samples = [(random.randint(0, grid.shape[0] - 1), random.randint(0, grid.shape[1] - 1)) for _ in range(n_samples)]
     samples = [s for s in samples if grid[s[0], s[1]] == 0]
     samples = [start] + samples + [goal]
 
@@ -238,25 +287,31 @@ def fmt_star(grid, start, goal, n_samples=1000, radius=20):
 # BIT* (very simplified batch version)
 # -----------------------------------------
 def bit_star(grid, start, goal, batches=5, samples_per_batch=300, radius=20):
+    if not _valid_cell(start, grid) or not _valid_cell(goal, grid):
+        return None
+    if start == goal:
+        return [start]
     nodes = [start]
     parents = {start: None}
     costs = {start: 0}
 
     for batch in range(batches):
         batch_samples = [
-            (random.randint(0, GRID_H-1), random.randint(0, GRID_W-1))
+            (random.randint(0, grid.shape[0] - 1), random.randint(0, grid.shape[1] - 1))
             for _ in range(samples_per_batch)
         ]
         batch_samples = [s for s in batch_samples if grid[s[0], s[1]] == 0]
 
         for s in batch_samples:
             nearest = min(nodes, key=lambda n: dist(n, s))
-            if dist(nearest, s) < radius and collision_free(nearest, s, grid):
+            if s not in parents and dist(nearest, s) < radius and collision_free(nearest, s, grid):
                 nodes.append(s)
                 parents[s] = nearest
                 costs[s] = costs[nearest] + dist(nearest, s)
 
-        if dist(nodes[-1], goal) < 5:
+        if goal in parents:
+            break
+        if dist(nodes[-1], goal) < 5 and collision_free(nodes[-1], goal, grid):
             parents[goal] = nodes[-1]
             break
 
