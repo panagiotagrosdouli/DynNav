@@ -7,6 +7,9 @@ on:
       - ".github/workflows/c15-fair-dvs-latency.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   c15-timed-simulation:
     runs-on: ubuntu-24.04
