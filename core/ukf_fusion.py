@@ -12,7 +12,9 @@ def wrap_angle(angle):
 
 class UKF:
     """Legacy linear Kalman fusion with innovation monitoring (not a sigma-point UKF)."""
-    def __init__(self):
+    def __init__(self, *, reject_triggered=False):
+        # Opt-in rejection preserves historical replay behavior by default.
+        self.reject_triggered = bool(reject_triggered)
         # State: [x, y, yaw]
         self.x = np.zeros(3, dtype=float)
         self.P = np.eye(3, dtype=float) * 0.1
@@ -70,7 +72,7 @@ class UKF:
     def update_vo(self, z):
         z = np.asarray(z, dtype=float).reshape(3)
         H = np.eye(3)
-        S = H @ self.P @ H.T + self.R_vo
+        S = H @ self.P @ H.T + self.R_vo_nominal
         if not np.all(np.isfinite(z)):
             raise ValueError("invalid VO measurement")
         y = z - H @ self.x
@@ -87,6 +89,8 @@ class UKF:
         # Trigger => sticky alert (fail-safe latch)
         if info["triggered"]:
             self.security_alert = True
+            if self.reject_triggered:
+                return
 
         S = H @ self.P @ H.T + self.R_vo
         K = np.linalg.solve(S, H @ self.P).T
@@ -99,7 +103,7 @@ class UKF:
     def update_imu(self, yaw_meas):
         yaw_meas = float(yaw_meas)
         H = np.array([[0.0, 0.0, 1.0]])
-        S = H @ self.P @ H.T + self.R_imu
+        S = H @ self.P @ H.T + self.R_imu_nominal
         if not np.isfinite(yaw_meas):
             raise ValueError("invalid yaw measurement")
         y = wrap_angle(yaw_meas - self.x[2])
@@ -112,6 +116,8 @@ class UKF:
 
         if info["triggered"]:
             self.security_alert = True
+            if self.reject_triggered:
+                return
 
         S = H @ self.P @ H.T + self.R_imu
         K = np.linalg.solve(S, H @ self.P).T
