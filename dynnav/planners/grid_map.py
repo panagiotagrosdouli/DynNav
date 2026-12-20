@@ -2,30 +2,34 @@
 
 from __future__ import annotations
 
+import math
 from collections.abc import Iterable
 from dataclasses import dataclass, field
-from numbers import Integral
+from numbers import Integral, Real
 
 GridCell = tuple[int, int]
 
 
+def _valid_cell(cell: object) -> bool:
+    return (
+        isinstance(cell, tuple)
+        and len(cell) == 2
+        and all(isinstance(value, Integral) and not isinstance(value, bool) for value in cell)
+    )
+
+
 @dataclass(frozen=True)
 class GridMap:
-    """Small dependency-free grid map with risk and uncertainty layers.
-
-    Args:
-        width: Number of columns.
-        height: Number of rows.
-        obstacles: Occupied cells that cannot be traversed.
-        risk: Optional normalized risk per cell in [0, 1].
-        uncertainty: Optional normalized map uncertainty per cell in [0, 1].
-    """
+    """Small dependency-free grid map with risk and uncertainty layers."""
 
     width: int
     height: int
     obstacles: frozenset[GridCell] = field(default_factory=frozenset)
     risk: dict[GridCell, float] = field(default_factory=dict)
     uncertainty: dict[GridCell, float] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        self.validate()
 
     @classmethod
     def from_obstacles(
@@ -36,38 +40,46 @@ class GridMap:
         risk: dict[GridCell, float] | None = None,
         uncertainty: dict[GridCell, float] | None = None,
     ) -> GridMap:
-        grid = cls(
+        return cls(
             width=width,
             height=height,
             obstacles=frozenset(obstacles),
             risk=dict(risk or {}),
             uncertainty=dict(uncertainty or {}),
         )
-        grid.validate()
-        return grid
 
     def validate(self) -> None:
-        if any(not isinstance(v, Integral) or isinstance(v, bool) or v <= 0 for v in (self.width, self.height)):
+        if any(
+            isinstance(value, bool) or not isinstance(value, Integral) or value <= 0
+            for value in (self.width, self.height)
+        ):
             raise ValueError("width and height must be positive integers")
         for cell in self.obstacles:
+            if not _valid_cell(cell):
+                raise ValueError(f"grid cell must be an integer pair: {cell!r}")
             if not self.in_bounds(cell):
                 raise ValueError(f"obstacle outside grid: {cell}")
         for layer_name, layer in (("risk", self.risk), ("uncertainty", self.uncertainty)):
+            if not isinstance(layer, dict):
+                raise ValueError(f"{layer_name} must be a dictionary")
             for cell, value in layer.items():
+                if not _valid_cell(cell):
+                    raise ValueError(f"{layer_name} cell must be an integer pair: {cell!r}")
                 if not self.in_bounds(cell):
                     raise ValueError(f"{layer_name} cell outside grid: {cell}")
-                if not 0.0 <= value <= 1.0:
-                    raise ValueError(f"{layer_name} value must be in [0, 1], got {value!r}")
+                if (
+                    isinstance(value, bool)
+                    or not isinstance(value, Real)
+                    or not math.isfinite(float(value))
+                    or not 0.0 <= float(value) <= 1.0
+                ):
+                    raise ValueError(f"{layer_name} value must be finite and in [0, 1], got {value!r}")
 
     def in_bounds(self, cell: GridCell) -> bool:
-        if not isinstance(cell, tuple) or len(cell) != 2:
+        if not _valid_cell(cell):
             return False
         x, y = cell
-        return (
-            all(isinstance(v, Integral) and not isinstance(v, bool) for v in (x, y))
-            and 0 <= x < self.width
-            and 0 <= y < self.height
-        )
+        return 0 <= x < self.width and 0 <= y < self.height
 
     def passable(self, cell: GridCell) -> bool:
         return self.in_bounds(cell) and cell not in self.obstacles
@@ -77,21 +89,20 @@ class GridMap:
             return []
         x, y = map(int, cell)
         candidates = [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
-        return [c for c in candidates if self.in_bounds(c) and self.passable(c)]
+        return [candidate for candidate in candidates if self.in_bounds(candidate) and self.passable(candidate)]
 
     def cell_risk(self, cell: GridCell) -> float:
-        return self.risk.get(cell, 0.0)
+        if not self.in_bounds(cell):
+            return 1.0
+        return float(self.risk.get(cell, 0.0))
 
     def cell_uncertainty(self, cell: GridCell) -> float:
-        return self.uncertainty.get(cell, 0.0)
+        if not self.in_bounds(cell):
+            return 1.0
+        return float(self.uncertainty.get(cell, 0.0))
 
     def occupancy_belief(self) -> dict[GridCell, float]:
-        """Return occupancy probabilities for information-gain scoring.
-
-        Obstacles are certain occupied cells. Free cells use uncertainty as a
-        proxy for occupancy ambiguity, centered around 0.5 when uncertainty is
-        high.
-        """
+        """Return occupancy probabilities for information-gain scoring."""
         belief: dict[GridCell, float] = {}
         for x in range(self.width):
             for y in range(self.height):
@@ -99,10 +110,11 @@ class GridMap:
                 if cell in self.obstacles:
                     belief[cell] = 1.0
                 else:
-                    uncertainty = self.cell_uncertainty(cell)
-                    belief[cell] = 0.1 + 0.4 * uncertainty
+                    belief[cell] = 0.1 + 0.4 * self.cell_uncertainty(cell)
         return belief
 
 
 def manhattan(a: GridCell, b: GridCell) -> int:
+    if not _valid_cell(a) or not _valid_cell(b):
+        raise ValueError("manhattan cells must be integer coordinate pairs")
     return abs(a[0] - b[0]) + abs(a[1] - b[1])
