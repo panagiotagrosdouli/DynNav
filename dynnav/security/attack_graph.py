@@ -7,6 +7,7 @@ chain without claiming proof of malicious intent.
 
 from __future__ import annotations
 
+import math
 from collections.abc import Iterable
 from dataclasses import dataclass
 
@@ -21,6 +22,10 @@ class SecurityAlert:
     confidence: float
     severity: float
     evidence: tuple[str, ...] = ()
+
+    def __post_init__(self):
+        if not self.source_id or not self.alert_type or not math.isfinite(self.timestamp) or not 0 <= self.confidence <= 1 or not 0 <= self.severity <= 1:
+            raise ValueError("invalid security alert")
 
 
 @dataclass(frozen=True)
@@ -48,7 +53,7 @@ class CampaignCorrelator:
     """Build attack campaigns from ordered alerts using explicit rules."""
 
     def __init__(self, max_gap: float = 5.0, minimum_link_score: float = 0.35) -> None:
-        if max_gap <= 0.0:
+        if not math.isfinite(max_gap) or max_gap <= 0.0:
             raise ValueError("max_gap must be positive")
         if not 0.0 <= minimum_link_score <= 1.0:
             raise ValueError("minimum_link_score must be in [0, 1]")
