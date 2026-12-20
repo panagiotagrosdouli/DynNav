@@ -9,14 +9,20 @@ from dynnav.core import GridMap, Pose, Trajectory
 
 
 def _unit_interval(value: float, name: str) -> None:
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+    if isinstance(value, bool) or not isinstance(value, int | float):
         raise ValueError(f"{name} must be finite and in [0, 1]")
     if not math.isfinite(float(value)) or not 0.0 <= float(value) <= 1.0:
         raise ValueError(f"{name} must be finite and in [0, 1]")
 
 
 def _safe_metric(value: float, fallback: float) -> float:
-    return float(value) if isinstance(value, (int, float)) and math.isfinite(value) and 0.0 <= value <= 1.0 else fallback
+    return (
+        float(value)
+        if isinstance(value, int | float)
+        and math.isfinite(value)
+        and 0.0 <= value <= 1.0
+        else fallback
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -52,7 +58,7 @@ class RuntimeMonitor:
         risk = _safe_metric(trajectory.risk, 1.0)
         recoverability = _safe_metric(trajectory.recoverability, 0.0)
         valid_trajectory = (
-            isinstance(trajectory.cost, (int, float))
+            isinstance(trajectory.cost, int | float)
             and math.isfinite(float(trajectory.cost))
             and bool(trajectory.poses)
             and risk == trajectory.risk
