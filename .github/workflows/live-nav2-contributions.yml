@@ -47,7 +47,6 @@ jobs:
       LIBGL_ALWAYS_SOFTWARE: '1'
       QT_QPA_PLATFORM: xcb
       OPENBLAS_NUM_THREADS: '1'
-      MISSION_POLICY: experimental
     steps:
       - uses: actions/checkout@v4
         with:
@@ -73,10 +72,8 @@ jobs:
           out="$PWD/results/live_nav2/${{ matrix.id }}"
           mkdir -p "$out"
           git rev-parse HEAD > "$out/source_revision.txt"
-          printf "%s\n" "$MISSION_POLICY" > "$out/policy.txt"
-          printf "%s\n" "$GITHUB_RUN_ID" > "$out/actions_run_id.txt"
           gz sim --versions > "$out/gazebo_versions.txt"
-          xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX' bash scripts/live_nav2/record.sh "$out" "${{ matrix.id }}" "$MISSION_POLICY"
+          xvfb-run -a -s '-screen 0 1600x900x24 +extension GLX' bash scripts/live_nav2/record.sh "$out" "${{ matrix.id }}"
       - name: Verify successful mission report and exact checkout identity
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
