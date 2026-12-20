@@ -1,10 +1,9 @@
 # adaptive_tau_policy.py
 from __future__ import annotations
 from dataclasses import dataclass
-from typing import Tuple, Optional
 import numpy as np
 
-Coord = Tuple[int, int]
+Coord = tuple[int, int]
 
 
 @dataclass
@@ -16,8 +15,14 @@ class AdaptiveTauConfig:
     eps: float = 1e-9
 
     def __post_init__(self):
-        if not 0 <= self.tau_min <= self.tau_max <= 1 or self.local_radius < 0:
+        if not 0 <= self.tau_min <= self.tau_max <= 1:
             raise ValueError("invalid tau configuration")
+        if not _is_nonnegative_integer(self.local_radius):
+            raise ValueError("invalid tau configuration")
+
+
+def _is_nonnegative_integer(value: int) -> bool:
+    return isinstance(value, (int, np.integer)) and not isinstance(value, (bool, np.bool_)) and value >= 0
 
 
 def clip(x: float, lo: float, hi: float) -> float:
@@ -25,13 +30,18 @@ def clip(x: float, lo: float, hi: float) -> float:
 
 
 def local_mean_I(I_grid: np.ndarray, s: Coord, r: int) -> float:
+    I_grid = np.asarray(I_grid, dtype=float)
+    if I_grid.ndim != 2:
+        raise ValueError("irreversibility grid must be two-dimensional")
     y, x = s
     h, w = I_grid.shape
-    if r < 0 or not (0 <= y < h and 0 <= x < w):
+    if not all(_is_nonnegative_integer(v) for v in (r, y, x)) or not (y < h and x < w):
         raise ValueError("invalid local neighborhood")
     y0, y1 = max(0, y - r), min(h, y + r + 1)
     x0, x1 = max(0, x - r), min(w, x + r + 1)
     patch = I_grid[y0:y1, x0:x1]
+    if not np.all(np.isfinite(patch)) or np.any((patch < 0.0) | (patch > 1.0)):
+        raise ValueError("local irreversibility estimates must be finite in [0, 1]")
     return float(np.mean(patch))
 
 
