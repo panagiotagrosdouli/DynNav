@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
+from math import isfinite
+from numbers import Integral
 
 from .events import AttributionResult, TrustState
 
@@ -55,6 +57,12 @@ def choose_mitigation(
     context: NavigationContext,
 ) -> MitigationDecision:
     severity = severity.upper()
+    if severity not in {"NORMAL", "WARNING", "CRITICAL"} or source_id != trust.source_id or not 0 <= trust.filtered_trust <= 1 or not 0 <= attribution.confidence <= 1:
+        raise ValueError("invalid mitigation evidence")
+    if isinstance(duration, bool) or not isinstance(duration, Integral) or duration < 1:
+        raise ValueError("invalid duration")
+    if any(not isfinite(v) or v < 0 for v in (context.speed, context.obstacle_proximity)):
+        raise ValueError("invalid navigation context")
     actions: list[MitigationAction] = []
     rationale: list[str] = []
     speed_scale = 1.0
@@ -74,7 +82,7 @@ def choose_mitigation(
         rationale.append("persistent evidence requires reduced navigation aggressiveness")
 
     cause = attribution.likely_cause.lower()
-    if "gps" in cause or "localization" in cause:
+    if "gps" in cause or "gnss" in cause or "localization" in cause:
         actions.extend((MitigationAction.REQUEST_RELOCALIZATION, MitigationAction.SWITCH_ESTIMATOR))
     elif "lidar" in cause:
         actions.extend((MitigationAction.REJECT_MAP_UPDATE, MitigationAction.INCREASE_OBSTACLE_INFLATION))
@@ -107,6 +115,11 @@ def choose_mitigation(
 
 def security_risk(base_risk: float, source_trust: float, global_trust: float, context_sensitivity: float,
                   source_weight: float = 1.0, global_weight: float = 1.0, context_weight: float = 1.0) -> float:
+    if not all(0 <= v <= 1 for v in (source_trust, global_trust)) or any(not isfinite(v) or v < 0 for v in (base_risk, context_sensitivity, source_weight, global_weight, context_weight)):
+        raise ValueError("invalid security risk inputs")
     penalty = source_weight * (1.0 - source_trust) + global_weight * (1.0 - global_trust)
     penalty += context_weight * max(0.0, context_sensitivity)
-    return max(0.0, float(base_risk) + penalty)
+    result = float(base_risk) + penalty
+    if not isfinite(result):
+        raise ValueError("nonfinite security risk")
+    return result
