@@ -15,8 +15,12 @@ import torch
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from real_world_dataset_loader import RealWorldDatasetLoader
-from online_drift_uncertainty_exp import OnlineDriftUncertaintyAdapterExp
+if __package__:
+    from .real_world_dataset_loader import RealWorldDatasetLoader
+    from .online_drift_uncertainty_exp import OnlineDriftUncertaintyAdapterExp
+else:
+    from real_world_dataset_loader import RealWorldDatasetLoader
+    from online_drift_uncertainty_exp import OnlineDriftUncertaintyAdapterExp
 
 FEATURE_COLS = ["entropy", "local_uncertainty", "speed"]
 TARGET_COL = "drift"
