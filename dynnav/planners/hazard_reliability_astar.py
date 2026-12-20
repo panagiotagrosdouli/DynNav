@@ -122,7 +122,10 @@ def hazard_reliability_astar(
     grid.validate()
     cfg = config or HazardReliabilityAStarConfig()
     cfg.validate()
+    mode = HazardReliabilityMode(mode)
     safe = set(safe_cells) if safe_cells is not None else {start}
+    if not safe:
+        raise ValueError("safe_cells cannot be empty")
     topology_hazard = hazard or TopologyHazardBelief({})
     topology_hazard.validate(grid)
 
@@ -151,14 +154,16 @@ def hazard_reliability_astar(
             )
         return reliability_cache[cell]
 
-    frontier: list[tuple[float, int, GridCell]] = [(0.0, 0, start)]
+    frontier: list[tuple[float, int, float, GridCell]] = [(0.0, 0, 0.0, start)]
     came_from: dict[GridCell, GridCell] = {}
     cost_so_far: dict[GridCell, float] = {start: 0.0}
     counter = 0
     nodes_expanded = 0
 
     while frontier:
-        _, _, current = heapq.heappop(frontier)
+        _, _, queued_cost, current = heapq.heappop(frontier)
+        if queued_cost != cost_so_far[current]:
+            continue
         nodes_expanded += 1
         if current == goal:
             path = _reconstruct_path(came_from, current)
@@ -181,12 +186,16 @@ def hazard_reliability_astar(
             if mode is not HazardReliabilityMode.SHORTEST:
                 transition += cfg.reliability_weight * (1.0 - return_probability)
             new_cost = cost_so_far[current] + transition
+            if not math.isfinite(new_cost):
+                raise ValueError("nonfinite path cost")
             if neighbor not in cost_so_far or new_cost < cost_so_far[neighbor]:
                 cost_so_far[neighbor] = new_cost
                 came_from[neighbor] = current
                 counter += 1
                 priority = new_cost + cfg.heuristic_weight * cfg.step_cost * manhattan(neighbor, goal)
-                heapq.heappush(frontier, (priority, counter, neighbor))
+                if not math.isfinite(priority):
+                    raise ValueError("nonfinite search priority")
+                heapq.heappush(frontier, (priority, counter, new_cost, neighbor))
 
     return HazardReliabilityAStarResult(
         path=[],
