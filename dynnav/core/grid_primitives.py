@@ -16,7 +16,7 @@ class Pose:
     y: int
 
     def __post_init__(self) -> None:
-        if not all(isinstance(v, (int, np.integer)) and not isinstance(v, (bool, np.bool_)) for v in (self.x, self.y)):
+        if not all(isinstance(v, int | np.integer) and not isinstance(v, bool | np.bool_) for v in (self.x, self.y)):
             raise ValueError("pose coordinates must be integers")
         object.__setattr__(self, "x", int(self.x))
         object.__setattr__(self, "y", int(self.y))
