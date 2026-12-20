@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -20,15 +21,54 @@ st.set_page_config(page_title="DynNav Research Playground", page_icon="🧭", la
 st.markdown(
     """
     <style>
-    .block-container {max-width: 1380px; padding-top: 1.25rem;}
-    .small-note {color: #64748b; font-size: .9rem;}
-    .hero-card, .decision-card, .contribution-card {
-        border: 1px solid rgba(148,163,184,.35);
-        border-radius: 16px;
-        padding: 1rem 1.15rem;
-        background: rgba(148,163,184,.07);
+    .block-container {max-width: 1480px; padding-top: 1.1rem; padding-bottom: 3rem;}
+    .small-note {color: #94a3b8; font-size: .9rem;}
+    .hero-shell {
+        border: 1px solid rgba(56,189,248,.30);
+        border-radius: 24px;
+        padding: 2rem 2.2rem;
+        background:
+            radial-gradient(circle at 88% 18%, rgba(167,139,250,.24), transparent 32%),
+            radial-gradient(circle at 12% 0%, rgba(34,211,238,.18), transparent 35%),
+            linear-gradient(135deg, rgba(15,23,42,.96), rgba(17,24,39,.92));
+        box-shadow: 0 18px 60px rgba(2,8,23,.32);
+        margin-bottom: 1.4rem;
     }
+    .hero-kicker {
+        color: #67e8f9;
+        font-size: .78rem;
+        font-weight: 700;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        margin-bottom: .65rem;
+    }
+    .hero-title {font-size: clamp(2.1rem, 5vw, 4.2rem); line-height: 1.02; font-weight: 800; margin: 0;}
+    .hero-copy {color: #cbd5e1; font-size: 1.08rem; line-height: 1.65; max-width: 850px; margin-top: 1rem;}
+    .hero-tag {
+        display: inline-block;
+        border: 1px solid rgba(148,163,184,.25);
+        border-radius: 999px;
+        padding: .38rem .72rem;
+        margin: .35rem .35rem 0 0;
+        color: #dbeafe;
+        background: rgba(30,41,59,.55);
+        font-size: .84rem;
+    }
+    .surface-card, .decision-card, .contribution-card {
+        border: 1px solid rgba(148,163,184,.24);
+        border-radius: 18px;
+        padding: 1rem 1.1rem;
+        background: linear-gradient(145deg, rgba(30,41,59,.72), rgba(15,23,42,.62));
+        min-height: 132px;
+    }
+    .surface-card strong, .decision-card strong {color: #f8fafc;}
     .contribution-card {min-height: 142px;}
+    .evidence-card {
+        border-left: 4px solid #f59e0b;
+        border-radius: 12px;
+        padding: .9rem 1rem;
+        background: rgba(120,53,15,.16);
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -82,38 +122,126 @@ with st.sidebar:
     page = st.radio(
         "Dashboard page",
         ["🏠 Overview", "🤖 Closed-loop robot", "🧪 Contribution playground"],
-        index=2,
+        index=0,
     )
 
 if page == "🏠 Overview":
     st.markdown(
         """
-        <div class="hero-card">
-        <h3>What happens inside DynNav?</h3>
-        <p>Observation updates the occupancy belief. The system estimates uncertainty, risk,
-        recoverability, connectivity, and resource margins. A planner proposes a route, the route
-        monitor checks it online, and the supervisor chooses whether to continue, replan, enter a
-        cautious state, recover, or stop.</p>
+        <div class="hero-shell">
+          <div class="hero-kicker">DynNav · Interactive Robotics Research</div>
+          <h1 class="hero-title">Make every navigation decision explainable.</h1>
+          <p class="hero-copy">
+            Explore how a robot observes an incomplete world, reasons about uncertainty and risk,
+            preserves recoverability, and adapts its route when the environment changes.
+          </p>
+          <span class="hero-tag">26 contribution labs</span>
+          <span class="hero-tag">Synthetic closed-loop simulation</span>
+          <span class="hero-tag">Retained evidence catalogue</span>
+          <span class="hero-tag">ROS 2 / Gazebo boundary made explicit</span>
         </div>
         """,
         unsafe_allow_html=True,
     )
-    st.code(
-        "observe → update belief → estimate uncertainty/risk → plan → monitor → "
-        "continue/replan/recover/stop → record evidence",
-        language="text",
+
+    st.markdown("### Choose your next move")
+    start_cols = st.columns(4, gap="medium")
+    with start_cols[0]:
+        st.markdown(
+            '<div class="surface-card"><strong>▶️ Drive the robot</strong><br><br>'
+            "Watch a closed-loop mission react to moving obstacles, uncertainty, and replanning.</div>",
+            unsafe_allow_html=True,
+        )
+        st.page_link("pages/02_Robot_Lab.py", label="Open Robot Lab", icon="▶️")
+    with start_cols[1]:
+        st.markdown(
+            '<div class="surface-card"><strong>🔬 Explore the research</strong><br><br>'
+            "Run the C01–C26 contribution renderers with their own controls and interpretations.</div>",
+            unsafe_allow_html=True,
+        )
+        st.page_link("pages/09_Contribution_Explorer.py", label="Open Explorer", icon="🔬")
+    with start_cols[2]:
+        st.markdown(
+            '<div class="surface-card"><strong>🛰️ Inspect real data</strong><br><br>'
+            "Read the retained LILocBench replay, sensor audits, provenance, and limitations.</div>",
+            unsafe_allow_html=True,
+        )
+        st.page_link("pages/15_Real_Robot_Data.py", label="Open Evidence", icon="🛰️")
+    with start_cols[3]:
+        st.markdown(
+            '<div class="surface-card"><strong>📑 Read the science</strong><br><br>'
+            "Connect the interactive demonstrations to the publication evidence and claim boundary.</div>",
+            unsafe_allow_html=True,
+        )
+        st.page_link("pages/14_Publication_Evidence.py", label="Open Publication Evidence", icon="📑")
+
+    st.markdown("### The lab at a glance")
+    glance = st.columns(4)
+    glance[0].metric("Interactive modules", "26", "C01–C26")
+    glance[1].metric("Planning modes", "2", "Classical + risk-aware A*")
+    glance[2].metric("Simulation previews", "4", "Gazebo / RViz2")
+    glance[3].metric("Physical trials", "0", "evidence boundary")
+
+    st.divider()
+    st.markdown("### Robot simulation gallery")
+    st.caption(
+        "Recorded Gazebo/RViz2 previews from the repository. They demonstrate simulation "
+        "integration and presentation quality; they are not physical-robot validation or safety certification."
     )
-    st.subheader("Interactive research modules")
-    items = list(CONTRIBUTIONS.items())
-    for row_start in range(0, len(items), 3):
-        cols = st.columns(3)
-        for col, (code, (title, description)) in zip(cols, items[row_start : row_start + 3]):
+    gallery = [
+        ("C01 · Atlas", "contributions/01_learned_astar/robot/research_video.gif",
+         "Learned A* / Nav2"),
+        ("C03 · Aegis", "contributions/03_belief_risk_planning/robot/research_video.gif",
+         "Belief and risk planning"),
+        ("C04 · Odysseus", "contributions/04_irreversibility_returnability/robot/research_video.gif",
+         "Returnability and irreversibility"),
+        ("C07 · Scout", "contributions/07_next_best_view/robot/research_video.gif",
+         "Next-best-view exploration"),
+    ]
+    for row_start in range(0, len(gallery), 2):
+        cols = st.columns(2, gap="medium")
+        for col, (label, asset, subtitle) in zip(cols, gallery[row_start : row_start + 2]):
             with col:
-                st.markdown(
-                    f'<div class="contribution-card"><strong>{code} — {title}</strong>'
-                    f'<br><br>{description}</div>',
-                    unsafe_allow_html=True,
-                )
+                image_path = Path(__file__).resolve().parents[1] / asset
+                if image_path.is_file():
+                    st.image(str(image_path), use_container_width=True)
+                st.markdown(f"**{label}**  \n{subtitle}")
+                st.caption("Gazebo / RViz2 simulation recording")
+
+    st.divider()
+    left, right = st.columns([1.45, 1], gap="large")
+    with left:
+        st.markdown("### One navigation loop")
+        st.code(
+            "observe → update belief → estimate uncertainty/risk → plan → "
+            "monitor → continue / replan / recover / stop → record evidence",
+            language="text",
+        )
+        st.markdown(
+            '<div class="surface-card"><strong>What makes DynNav different?</strong><br><br>'
+            "The robot is not judged only by whether it can reach a point. "
+            "The lab also exposes uncertainty, risk, returnability, resource limits, "
+            "and the reasoning behind each route decision.</div>",
+            unsafe_allow_html=True,
+        )
+    with right:
+        st.markdown("### Start from the evidence")
+        st.page_link("pages/17_Recorded_Sensors.py", label="Recorded LiDAR & odometry", icon="📡")
+        st.page_link("pages/18_History_Conditioned_Lab.py", label="History-conditioned lab", icon="🧠")
+        st.page_link("pages/13_System_Status.py", label="System status", icon="🧪")
+        st.page_link("pages/16_Complete_Project.py", label="Complete project map", icon="🗂️")
+
+    st.markdown(
+        """
+        <div class="evidence-card">
+          <strong>Evidence boundary</strong><br>
+          The interactive labs are synthetic demonstrations. The retained real-data pages report
+          dataset replay and audit evidence; they do not prove DynNav physical planner efficacy,
+          ROS 2 deployment readiness, formal safety guarantees, or universal planner superiority.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
     st.stop()
 
 if page == "🧪 Contribution playground":
