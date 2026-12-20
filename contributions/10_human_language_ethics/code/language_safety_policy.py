@@ -171,15 +171,7 @@ class LanguageSafetyPolicy:
         """
         text = (message or "").lower().strip()
 
-        # Neutral checks
-        if any(marker in text for marker in self._neutral_markers):
-            return LanguageSafetyDecision(
-                risk_scale=self.config.base_risk,
-                uncertainty_scale=self.config.base_uncertainty,
-                factors=[],
-                explanation="No language-driven adjustment (neutral message).",
-            )
-
+        # Hazard rules take precedence over neutral language.
         risk = self.config.base_risk
         uncert = self.config.base_uncertainty
         activated_factors: List[str] = []
