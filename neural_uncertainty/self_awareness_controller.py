@@ -2,6 +2,7 @@
 # Self-Awareness Controller: Self-Trust Index & Navigation Modes
 # ================================================================
 
+import math
 from dataclasses import dataclass
 from enum import Enum, auto
 from typing import Tuple
@@ -42,6 +43,13 @@ class SelfAwarenessController:
     """
 
     def __init__(self, config: SelfTrustConfig) -> None:
+        values = (config.base_mse, config.base_var, config.alpha_err, config.alpha_var)
+        if any(not math.isfinite(value) or value < 0 for value in values):
+            raise ValueError("baselines and penalty weights must be finite and nonnegative")
+        if not math.isfinite(config.eps) or config.eps <= 0:
+            raise ValueError("eps must be finite and positive")
+        if not 0 <= config.cautious_threshold <= config.normal_threshold <= 1:
+            raise ValueError("thresholds must be ordered within [0, 1]")
         self.config = config
 
     def compute_self_trust(self, error_sq: float, var: float) -> float:
@@ -51,6 +59,8 @@ class SelfAwarenessController:
         error_sq : (y_hat - y)^2
         var      : epistemic variance για την τρέχουσα πρόβλεψη
         """
+        if any(not math.isfinite(value) or value < 0 for value in (error_sq, var)):
+            return 0.0
         # Κανονικοποίηση ως προς baseline επίπεδα
         e_norm = error_sq / (self.config.base_mse + self.config.eps)
         v_norm = var / (self.config.base_var + self.config.eps)
@@ -70,6 +80,8 @@ class SelfAwarenessController:
         cautious_threshold <= S < normal_threshold → CAUTIOUS
         S < cautious_threshold      → SAFE_STOP
         """
+        if not math.isfinite(self_trust) or not 0 < self_trust <= 1:
+            return NavigationMode.SAFE_STOP
         if self_trust >= self.config.normal_threshold:
             return NavigationMode.NORMAL
         elif self_trust >= self.config.cautious_threshold:
