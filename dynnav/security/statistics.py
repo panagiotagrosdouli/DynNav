@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from statistics import NormalDist
 from numbers import Integral
+from statistics import NormalDist
 
 import numpy as np
 
@@ -53,7 +53,12 @@ def validate_covariance(
 ) -> tuple[np.ndarray, CovarianceDiagnostics]:
     if isinstance(dimension, bool) or not isinstance(dimension, Integral) or dimension <= 0:
         raise ValueError("dimension must be a positive integer")
-    if not math.isfinite(regularization) or regularization <= 0 or not math.isfinite(condition_limit) or condition_limit < 1:
+    if (
+        not math.isfinite(regularization)
+        or regularization <= 0
+        or not math.isfinite(condition_limit)
+        or condition_limit < 1
+    ):
         raise ValueError("invalid covariance stabilization parameters")
     matrix = np.asarray(covariance, dtype=float)
     if matrix.shape != (dimension, dimension):
