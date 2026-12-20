@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+from numbers import Integral
 from collections import deque
 from dataclasses import dataclass
 from typing import Protocol
@@ -30,12 +32,28 @@ class DetectorConfig:
     ewma_factor: float = 0.2
     ewma_threshold: float = 2.5
 
+    def __post_init__(self):
+        if not 0 < self.alpha < 1 or not 0 < self.ewma_factor <= 1:
+            raise ValueError("invalid detector probability or factor")
+        for name in ("warmup", "consecutive", "k", "n"):
+            v = getattr(self, name)
+            if isinstance(v, bool) or not isinstance(v, Integral) or v < (0 if name == "warmup" else 1):
+                raise ValueError(f"invalid {name}")
+        if self.k > self.n:
+            raise ValueError("k must not exceed n")
+        for name in ("cusum_drift", "cusum_threshold", "ewma_threshold"):
+            v = getattr(self, name)
+            if not math.isfinite(v) or v < 0 or (name != "cusum_drift" and v == 0):
+                raise ValueError(f"invalid {name}")
+
 
 class NISDetector:
     name = "normalized_innovation_squared"
 
     def __init__(self, config: DetectorConfig | None = None, *, trigger_policy: str = "consecutive") -> None:
         self.config = config or DetectorConfig()
+        if trigger_policy not in {"consecutive", "kofn"}:
+            raise ValueError("unknown trigger policy")
         self.trigger_policy = trigger_policy
         self._count = 0
         self._streak = 0
@@ -43,8 +61,8 @@ class NISDetector:
         self._first_flag: int | None = None
 
     def update(self, event: ResidualEvent) -> DetectorResult:
-        self._count += 1
         statistic, covariance = mahalanobis_squared(event.innovation, event.covariance)
+        self._count += 1
         threshold = chi_square_quantile(self.config.alpha, event.innovation.size)
         flagged = statistic > threshold
         self._streak = self._streak + 1 if flagged else 0
@@ -89,8 +107,8 @@ class CUSUMDetector:
         self._first_flag: int | None = None
 
     def update(self, event: ResidualEvent) -> DetectorResult:
-        self._count += 1
         nis, covariance = mahalanobis_squared(event.innovation, event.covariance)
+        self._count += 1
         normalized = nis / max(1, event.innovation.size) - 1.0
         self._positive = max(0.0, self._positive + normalized - self.config.cusum_drift)
         self._negative = min(0.0, self._negative + normalized + self.config.cusum_drift)
@@ -123,8 +141,8 @@ class EWMADetector:
         self._count = 0
 
     def update(self, event: ResidualEvent) -> DetectorResult:
-        self._count += 1
         nis, covariance = mahalanobis_squared(event.innovation, event.covariance)
+        self._count += 1
         normalized = nis / max(1, event.innovation.size)
         factor = self.config.ewma_factor
         self._value = factor * normalized + (1.0 - factor) * self._value
