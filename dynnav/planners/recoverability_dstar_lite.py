@@ -50,19 +50,20 @@ class RecoverabilityDStarLite:
         self.grid = grid
         self.start = start
         self.goal = goal
-        self.safe_cells = set(safe_cells or {start})
-        self.mode = mode
+        self.safe_cells = {start} if safe_cells is None else set(safe_cells)
+        self.mode = PlannerMode(mode)
         self.config = config or RecoverabilityAStarConfig()
         self.config.validate()
         self.states = recoverability_map(grid, self.safe_cells, self.config.recoverability_weights)
         self.g: dict[GridCell, float] = {}
-        self.rhs: dict[GridCell, float] = {goal: 0.0}
+        self.rhs: dict[GridCell, float] = {goal: 0.0 if grid.passable(goal) else INF}
         self.km = 0.0
         self._heap: list[tuple[float, float, GridCell]] = []
         self._active: dict[GridCell, Key] = {}
         self.total_expansions = 0
         self.replan_count = 0
-        self._push(goal)
+        if grid.passable(goal):
+            self._push(goal)
 
     @staticmethod
     def _heuristic(a: GridCell, b: GridCell) -> float:
@@ -124,7 +125,11 @@ class RecoverabilityDStarLite:
     def _update_vertex(self, node: GridCell) -> None:
         if not self.grid.in_bounds(node):
             return
-        if node != self.goal:
+        if not self.grid.passable(node):
+            self.rhs[node] = INF
+        elif node == self.goal:
+            self.rhs[node] = 0.0
+        else:
             self.rhs[node] = min(
                 (self._cost(successor) + self._g(successor) for successor in self.grid.neighbors4(node)),
                 default=INF,
