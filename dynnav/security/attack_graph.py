@@ -24,7 +24,13 @@ class SecurityAlert:
     evidence: tuple[str, ...] = ()
 
     def __post_init__(self):
-        if not self.source_id or not self.alert_type or not math.isfinite(self.timestamp) or not 0 <= self.confidence <= 1 or not 0 <= self.severity <= 1:
+        if (
+            not self.source_id
+            or not self.alert_type
+            or not math.isfinite(self.timestamp)
+            or not 0 <= self.confidence <= 1
+            or not 0 <= self.severity <= 1
+        ):
             raise ValueError("invalid security alert")
 
 
