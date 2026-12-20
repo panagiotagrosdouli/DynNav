@@ -27,7 +27,9 @@ class DynNavConfig:
     @classmethod
     def from_yaml(cls, path: str | Path) -> DynNavConfig:
         """Load configuration from a YAML file."""
-        data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+        data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+        if data is None:
+            data = {}
         if not isinstance(data, dict):
             raise ValueError("configuration root must be a mapping")
         unsupported_hazard_keys = [
