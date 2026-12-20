@@ -6,6 +6,12 @@ import pytest
 pytest.importorskip("torch")
 
 from neural_uncertainty.online_drift_uncertainty import OnlineDriftUncertaintyAdapter  # noqa: E402
+from neural_uncertainty.online_drift_uncertainty_exp import OnlineDriftUncertaintyAdapterExp  # noqa: E402
+
+
+@pytest.fixture(params=[OnlineDriftUncertaintyAdapter, OnlineDriftUncertaintyAdapterExp])
+def adapter_class(request):
+    return request.param
 
 
 @pytest.mark.parametrize(
@@ -20,16 +26,16 @@ from neural_uncertainty.online_drift_uncertainty import OnlineDriftUncertaintyAd
         ([1, 2], float("inf")),
     ],
 )
-def test_invalid_observation(features, target):
-    adapter = OnlineDriftUncertaintyAdapter(None, input_dim=2)
+def test_invalid_observation(features, target, adapter_class):
+    adapter = adapter_class(None, input_dim=2)
     with pytest.raises(ValueError):
         adapter.add_observation(features, target)
     assert not adapter._x_buffer
     assert not adapter._y_buffer
 
 
-def test_valid_training_step():
-    adapter = OnlineDriftUncertaintyAdapter(None, input_dim=2, dropout_p=0.0)
+def test_valid_training_step(adapter_class):
+    adapter = adapter_class(None, input_dim=2, dropout_p=0.0)
     adapter.add_observation([1, 2], 0.5)
     adapter.add_observation([2, 1], [0.2])
     loss = adapter.online_update(batch_size=2)
