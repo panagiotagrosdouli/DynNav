@@ -16,7 +16,7 @@ from dynnav_dashboard.simulation import (
     simulate_rollout,
 )
 
-st.set_page_config(page_title="DynNav Research Playground", page_icon="🧭", layout="wide")
+st.set_page_config(page_title="DynNav Research Portal", page_icon="🧭", layout="wide")
 
 st.markdown(
     """
@@ -189,6 +189,54 @@ if page == "🏠 Overview":
         )
         st.page_link("pages/14_Publication_Evidence.py", label="Open Publication Evidence", icon="📑")
 
+    st.markdown("### Explore the full DynNav stack")
+    st.caption(
+        "Every major surface has a direct entry point: interactive labs, research experiments, "
+        "recorded evidence, documentation, and the complete repository atlas."
+    )
+    stack_groups = [
+        (
+            "🧪 Interactive labs",
+            [
+                ("Robot Lab", "pages/02_Robot_Lab.py", "🤖"),
+                ("Scenario Builder", "pages/03_Scenario_Builder.py", "🗺️"),
+                ("Planner Arena", "pages/04_Planner_Arena.py", "🏁"),
+                ("Belief & Mapping", "pages/05_Belief_Mapping_Lab.py", "🧭"),
+                ("Risk & Safety", "pages/06_Risk_Safety_Lab.py", "🛡️"),
+                ("Dynamic Obstacles", "pages/07_Dynamic_Obstacles.py", "↗️"),
+                ("Multi-Robot Lab", "pages/08_Multi_Robot_Lab.py", "🤖"),
+            ],
+        ),
+        (
+            "🔬 Research workflow",
+            [
+                ("Contribution Explorer", "pages/09_Contribution_Explorer.py", "🔬"),
+                ("Experiment Studio", "pages/10_Experiment_Studio.py", "🧪"),
+                ("Results & Reports", "pages/11_Results_Reports.py", "📊"),
+                ("Documentation", "pages/12_Documentation.py", "📚"),
+                ("System Status", "pages/13_System_Status.py", "✅"),
+                ("History-Conditioned Lab", "pages/18_History_Conditioned_Lab.py", "🧩"),
+            ],
+        ),
+        (
+            "📑 Evidence & project map",
+            [
+                ("Publication Evidence", "pages/14_Publication_Evidence.py", "📑"),
+                ("Real Robot Data", "pages/15_Real_Robot_Data.py", "🛰️"),
+                ("Recorded Sensors", "pages/17_Recorded_Sensors.py", "📡"),
+                ("Complete Project Atlas", "pages/16_Complete_Project.py", "🗂️"),
+                ("Project Home", "pages/01_Home.py", "🏠"),
+            ],
+        ),
+    ]
+    stack_cols = st.columns(3, gap="large")
+    for col, (heading, links) in zip(stack_cols, stack_groups):
+        with col:
+            st.markdown(f"**{heading}**")
+            for label, target, icon in links:
+                st.page_link(target, label=label, icon=icon)
+
+    st.divider()
     st.markdown("### The lab at a glance")
     glance = st.columns(4)
     glance[0].metric("Interactive modules", "26", "C01–C26")
