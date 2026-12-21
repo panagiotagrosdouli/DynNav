@@ -92,6 +92,78 @@ The following items are open engineering and validation tasks, not completed fix
 - Gazebo Harmonic/TurtleBot3 simulation missions with recorded trajectories and reports.
 - Automated tests, evidence manifests, a Streamlit research dashboard and a project website.
 
+## Complete research programme (C00–C27)
+
+C00 is the core platform; C01–C26 are registered tracks of mixed maturity, and C27 is a theory proposal outside the executable registry. The two C07 directories represent one track. See the [registry](configs/contributions/registry.yaml), [maturity matrix](docs/CONTRIBUTION_MATURITY_MATRIX.md) and [authentic-data index](docs/AUTHENTIC_CONTRIBUTION_INDEX.md).
+
+| ID | Research module |
+|---|---|
+| C01 | [learned astar](contributions/01_learned_astar/) |
+| C02 | [uncertainty calibration](contributions/02_uncertainty_calibration/) |
+| C03 | [belief risk planning](contributions/03_belief_risk_planning/) |
+| C04 | [irreversibility returnability](contributions/04_irreversibility_returnability/) |
+| C05 | [safe mode navigation](contributions/05_safe_mode_navigation/) |
+| C06 | [energy connectivity](contributions/06_energy_connectivity/) |
+| C07 | [nbv exploration](contributions/07_nbv_exploration/) · [next best view](contributions/07_next_best_view/) |
+| C08 | [security ids](contributions/08_security_ids/) |
+| C09 | [multi robot](contributions/09_multi_robot/) |
+| C10 | [human language ethics](contributions/10_human_language_ethics/) |
+| C11 | [vlm navigation agent](contributions/11_vlm_navigation_agent/) |
+| C12 | [diffusion occupancy](contributions/12_diffusion_occupancy/) |
+| C13 | [latent world model](contributions/13_latent_world_model/) |
+| C14 | [causal risk attribution](contributions/14_causal_risk_attribution/) |
+| C15 | [neuromorphic sensing](contributions/15_neuromorphic_sensing/) |
+| C16 | [federated nav learning](contributions/16_federated_nav_learning/) |
+| C17 | [topological semantic maps](contributions/17_topological_semantic_maps/) |
+| C18 | [formal safety shields](contributions/18_formal_safety_shields/) |
+| C19 | [llm mission planner](contributions/19_llm_mission_planner/) |
+| C20 | [multimodal failure explainer](contributions/20_multimodal_failure_explainer/) |
+| C21 | [ppo navigation agent](contributions/21_ppo_navigation_agent/) |
+| C22 | [curriculum rl](contributions/22_curriculum_rl/) |
+| C23 | [gaussian splatting mapper](contributions/23_gaussian_splatting_mapper/) |
+| C24 | [nerf uncertainty](contributions/24_nerf_uncertainty/) |
+| C25 | [adversarial attack simulator](contributions/25_adversarial_attack_simulator/) |
+| C26 | [swarm consensus](contributions/26_swarm_consensus/) |
+| C27 | [Recoverability Theory](contributions/27_Recoverability_Theory/) |
+
+## Full repository directory index
+
+The following index covers every top-level directory at the inspected revision. Directory presence is not evidence of scientific validation. See the [repository guide](docs/REPOSITORY_GUIDE.md) for canonical and historical boundaries.
+
+[.github](.github/) · [.streamlit](.streamlit/) · [.v4](.v4/) · [_misc](_misc/) · [analysis](analysis/) · [app](app/)
+
+[apps](apps/) · [assets](assets/) · [benchmarks](benchmarks/) · [code_scripts](code_scripts/) · [configs](configs/) · [contributions](contributions/)
+
+[core](core/) · [cpp_extension](cpp_extension/) · [cybersecurity_ros2](cybersecurity_ros2/) · [data](data/) · [data_curriculum](data_curriculum/) · [datasets](datasets/)
+
+[debug](debug/) · [docs](docs/) · [dynnav](dynnav/) · [evidence](evidence/) · [experiments](experiments/) · [figures](figures/)
+
+[generators](generators/) · [ig_explorer](ig_explorer/) · [launch](launch/) · [logs_ablation](logs_ablation/) · [logs_benchmark](logs_benchmark/) · [logs_calibration](logs_calibration/)
+
+[logs_calibration_ensemble](logs_calibration_ensemble/) · [logs_ood](logs_ood/) · [logs_real_world](logs_real_world/) · [modules](modules/) · [nav_research](nav_research/) · [neural_uncertainty](neural_uncertainty/)
+
+[orchestrator](orchestrator/) · [paper](paper/) · [pdfs](pdfs/) · [photogrammetry_module](photogrammetry_module/) · [research_experiments](research_experiments/) · [research_results](research_results/)
+
+[resource](resource/) · [results](results/) · [robots](robots/) · [ros2](ros2/) · [ros2_ws](ros2_ws/) · [scripts](scripts/)
+
+[src](src/) · [test](test/) · [tests](tests/) · [tools](tools/) · [utils](utils/) · [vercel_app](vercel_app/)
+
+[website](website/)
+
+### Reproduce registered smoke experiments
+
+```bash
+python scripts/run_contribution_suite.py --output-dir results/contribution_suite/c01-c26
+```
+
+### Whole-tree static audit (Python 3.11+ and PyYAML)
+
+```bash
+python scripts/audit_all_folders.py
+```
+
+These are documented commands, not newly executed validation results. Synthetic controls, recorded-data replay, simulation and physical deployment are distinct evidence levels.
+
 ## Robot simulation gallery
 
 These are real Gazebo/RViz2 simulation recordings from the repository. They are simulation evidence, not physical-robot videos or safety certification. Click a preview to open the corresponding recorded run.
