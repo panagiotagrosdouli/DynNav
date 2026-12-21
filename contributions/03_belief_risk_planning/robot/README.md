@@ -1,4 +1,13 @@
-# C03 — Aegis research robot
+# Aegis · C03 — Risk-Aware Navigation Research Platform
+
+Aegis is a simulated differential-drive platform for belief-space planning. Its modeled covariance and risk scores are not calibrated physical hazard probabilities.
+
+[Research contribution](../README.md) · [Ελληνικά](../README_GR.md) · [SDF model](model.sdf)
+
+## Experimental scope
+
+Distinguish motion commissioning, known-map algorithm execution and shared TurtleBot3 integration. Independent world-pose acceptance takes precedence over controller waypoint counts when assessing the specified simulator mission.
+
 
 ## Recorded Gazebo motion · C03
 
@@ -7,6 +16,8 @@
 Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
 
 [Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759591702)
+
+## Platform architecture
 
 ![Aegis model and intended architecture](overview.svg)
 
@@ -30,7 +41,7 @@ Run from the repository root using the [fleet guide](../../../robots/README.md).
 
 [Observed trace and report](measured_commissioning.json) · [Exact CI job](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/job/151662471262) · [Raw artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753839005). Source revision: `f7f8b4ec4c8e1d27caa84d7075e6b39c2fb7da7a`. These are simulated sensor measurements, not physical robot data.
 
-## Native contribution mission: observed negative result
+## Experimental evidence — failed native mission
 
 ![Native route versus observed Gazebo trajectory](native_mission_observed.svg)
 
