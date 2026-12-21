@@ -1,4 +1,18 @@
-# C07 — Scout research robot
+# Scout · C07 — Active Exploration Research Platform
+
+Scout is a simulated differential-drive platform equipped with LiDAR, IMU and RGB sensing.
+
+[Research contribution](../README.md) · [Ελληνικά](../README_GR.md) · [SDF model](model.sdf)
+
+## Experimental scope
+
+| Known-map mission | Independent terminal error |
+|---|---:|
+| Earlier wheel-only run (failed) | 0.2806 m |
+| Revised wheel/IMU run (passed) | 0.0610 m |
+| Acceptance threshold | 0.250 m |
+
+These results assess route execution, not measured information gain. Future exploration evaluation should report map coverage, observation gain, travel cost and return outcomes under matched conditions.
 
 ## Recorded Gazebo motion · C07
 
@@ -7,6 +21,8 @@
 Five observed camera frames. Motion commissioning recorded scan × 27, rgb × 16. The shared batch MCAP contains 4096 messages. This simulation checks motion and sensors only.
 
 [Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757482660)
+
+## Platform architecture
 
 ![Scout model and intended architecture](overview.svg)
 
