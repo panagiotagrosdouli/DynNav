@@ -1,4 +1,17 @@
-# C12 — Nimbus research robot
+<h1 align="center">Nimbus · C12</h1>
+<p align="center">DynNav · Robotics Research</p>
+
+## Target evaluation architecture
+
+```mermaid
+flowchart LR
+ A[LiDAR and depth] --> B[Occupancy observations]
+ B --> C[Conditional predictor]
+ C --> D[Risk evaluation]
+ D --> E[Motion policy]
+```
+
+Conceptual research architecture, not evidence of integrated dynamic obstacle avoidance.
 
 ## Recorded Gazebo motion · C12
 
