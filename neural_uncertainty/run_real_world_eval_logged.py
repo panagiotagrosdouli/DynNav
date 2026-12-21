@@ -91,7 +91,7 @@ def main():
         if (i + 1) % 8 == 0:
             _ = adapter.online_update(batch_size=32)
 
-        # ΜΕΤΑ το update
+        # Same-sample post-update diagnostic; not held-out generalization
         mean_a, var_a = adapter.predict_with_uncertainty(x_i, n_samples=20)
         pred_a = mean_a.reshape(-1)[0]
         var_a_scalar = var_a.reshape(-1)[0]
@@ -100,7 +100,7 @@ def main():
         mse_before.append(err_b_sq)
         mse_after.append(err_a_sq)
 
-        S = compute_self_trust(err_a_sq, var_a_scalar, base_mse, base_var)
+        S = compute_self_trust(err_b_sq, var_b_scalar, base_mse, base_var)
         S_values.append(S)
 
         if (i + 1) % 50 == 0:
@@ -125,8 +125,8 @@ def main():
 
     print("\n[RW-INFO] Saved arrays to:", out_dir)
     print("================ REAL-WORLD SUMMARY ================")
-    print(f"Overall MSE BEFORE online adaptation : {mse_before_arr.mean():.6f}")
-    print(f"Overall MSE AFTER  online adaptation : {mse_after_arr.mean():.6f}")
+    print(f"Prequential MSE (before observing each target) : {mse_before_arr.mean():.6f}")
+    print(f"Same-sample post-update diagnostic MSE : {mse_after_arr.mean():.6f}")
     print(f"Average Self-Trust S                 : {S_arr.mean():.3f}")
     print("====================================================")
 
@@ -134,8 +134,8 @@ def main():
     summary = {
         "baseline_mse": [base_mse],
         "baseline_var": [base_var],
-        "online_mse_before": [float(mse_before_arr.mean())],
-        "online_mse_after": [float(mse_after_arr.mean())],
+        "prequential_mse": [float(mse_before_arr.mean())],
+        "same_sample_post_update_mse": [float(mse_after_arr.mean())],
         "avg_self_trust": [float(S_arr.mean())],
         "num_online_steps": [len(mse_before_arr)],
     }
