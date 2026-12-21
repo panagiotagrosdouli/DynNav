@@ -43,3 +43,23 @@ In a separate algorithm-specific mission, Gaussian NLL worsened from 1.076 to 1.
 Independent sessions, clock/extrinsic alignment and reference covariance validation remain open. No verified physical Sigma trials.
 
 [Experiments](experiments/) · [Code](code/) · [Models](models/) · [Results](results/) · [Full protocols, historical results and references](RESEARCH_DOSSIER_EN.md) · [MR.CLAM source](https://asrl.utias.utoronto.ca/datasets/mrclam/).
+
+## Dataset programme
+
+- Official source: https://asrl.utias.utoronto.ca/datasets/mrclam/
+- Retained report: [evidence/c02_real_dingo_intervals_2026-12-10.json](../../evidence/c02_real_dingo_intervals_2026-12-10.json)
+- Remaining gate: Clock/extrinsic alignment and independent covariance labels; simulator calibration worsened.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Recording provenance](robot/research_video.json). Simulation execution is not physical validation or proof of efficacy.
+<!-- dynnav-research-video:end -->
+
+## Historical audit — 2026-12-10
+
+Estimate empirical uncertainty and evaluate coverage against reference poses.
+
+Verified offline: 2,328 matched Dingo/ground-truth pairs, 699 held out; 95% nominal interval covered 39.77%, test RMSE 0.535 m. Candidate XY alignment only.
+
+Validate clocks and extrinsics, obtain independent sequences and covariance outputs; assess coverage and sharpness.
