@@ -1,4 +1,21 @@
-# Energy and Connectivity-Aware Planning
+# C06 · Relay — Energy and Connectivity-Aware Planning
+
+[Ελληνικά](README_GR.md) · [Research portfolio](../README.md) · [Relay platform](robot/README.md)
+
+## Research at a glance
+
+C06 studies mission feasibility under modeled energy budgets and communication constraints. Electrical energy and received signal strength are distinct quantities and require separate measurement before joint validation.
+
+| Evidence | Interpretation |
+|---|---|
+| MiR100 received RSSI | 69,138 accepted packets, ten files, four radio-date test groups |
+| Chronological evaluation | Improved spatial MAE; weak-signal recall remains poor |
+| Gazebo Relay mission | Three waypoints; terminal error 0.0714 m |
+| Joint electrical and radio telemetry | Synchronized physical validation remains open |
+
+[Problem formulation](#problem-formulation) · [Evaluation protocol](#evaluation-protocol) · [Reproducibility](#reproducibility)
+
+Received-packet RSSI alone cannot establish packet delivery probability. Motion-derived resource proxies are not measured electrical energy.
 
 ## Authentic recorded-data and ROS 2 evidence
 
