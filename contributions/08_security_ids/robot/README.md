@@ -1,4 +1,19 @@
-# Guardian · C08 — Defensive Telemetry Research Platform
+<h1 align="center">Guardian · C08</h1>
+<p align="center">Defensive telemetry research · ROS 2 / Gazebo</p>
+
+<p align="center"><img src="overview.svg" width="640" alt="Guardian engineering schematic"></p>
+
+## Evaluation architecture
+
+```mermaid
+flowchart LR
+ A[Recorded telemetry] --> B[Anomaly evaluation]
+ B --> C[Detection metrics]
+ D[Simulated feedback] --> E[Bounded supervisory response]
+ E --> F[Independent motion evaluation]
+```
+
+Separate experimental branches; not evidence of an integrated live intrusion recovery system.
 
 [Research contribution](../README.md) · [Ελληνικά](../README_GR.md) · [SDF model](model.sdf)
 
