@@ -3,6 +3,7 @@
 # Baseline + Online Adaptation + Self-Trust
 # ================================================================
 
+import argparse
 import os
 import numpy as np
 import torch
@@ -12,7 +13,7 @@ from online_drift_uncertainty_exp import OnlineDriftUncertaintyAdapterExp
 
 
 FEATURE_COLS = ["entropy", "local_uncertainty", "speed"]
-TARGET_COL = "drift"
+TARGET_COL = "ground_truth_drift"
 
 
 def mse(a, b):
@@ -32,7 +33,10 @@ def compute_self_trust(error_sq: float, var: float, base_mse: float, base_var: f
 
 def main():
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    csv_path = os.path.join(base_dir, "drift_dataset.csv")
+    parser = argparse.ArgumentParser(description="Online diagnostic on externally verified chronological observations")
+    parser.add_argument("--csv", required=True, help="Chronologically ordered CSV with independently measured ground_truth_drift; provenance must be verified by the operator")
+    args = parser.parse_args()
+    csv_path = args.csv
 
     print(f"[RW-INFO] Loading CSV (provenance must be verified separately) from: {csv_path}")
     loader = RealWorldDatasetLoader(csv_path)
@@ -62,7 +66,7 @@ def main():
     )
 
     # ============== Baseline ===================
-    print("\n[RW-INFO] Baseline evaluation...")
+    print("\n[RW-INFO] Untrained reference diagnostic...")
     y_pred_base = adapter.predict(X_base).reshape(-1)
     base_mse = mse(y_pred_base, y_base)
 
@@ -73,8 +77,8 @@ def main():
         var_base_list.append(var_b.reshape(-1)[0])
     base_var = float(np.mean(var_base_list))
 
-    print(f"[RW-RESULT] Baseline MSE = {base_mse:.6f}")
-    print(f"[RW-RESULT] Baseline VAR = {base_var:.6f}")
+    print(f"[RW-RESULT] Untrained reference MSE = {base_mse:.6f}")
+    print(f"[RW-RESULT] Untrained reference VAR = {base_var:.6f}")
 
     # ============== Online Adaptation ===================
     print("\n[RW-INFO] Online adaptation evaluation...")
@@ -118,7 +122,7 @@ def main():
                 f"S={np.mean(S_values[-50:]):.3f}"
             )
 
-    print("\n================ REAL-WORLD SUMMARY ================")
+    print("\n================ ONLINE DIAGNOSTIC SUMMARY ================")
     print(f"Prequential MSE (before observing each target) : {np.mean(mse_before):.6f}")
     print(f"Same-sample post-update diagnostic MSE : {np.mean(mse_after):.6f}")
     print(f"Average Self-Trust S                 : {np.mean(S_values):.3f}")
