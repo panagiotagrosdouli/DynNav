@@ -76,6 +76,8 @@ def _return_probability(
 ) -> float:
     if mode is HazardReliabilityMode.SHORTEST:
         return 1.0
+    if not safe_cells:
+        return 0.0
     conditioned_hazard = _condition_current_usable(hazard, cell)
     if mode is HazardReliabilityMode.SINGLE_RETURN:
         return most_reliable_return_path(
@@ -124,8 +126,6 @@ def hazard_reliability_astar(
     cfg.validate()
     mode = HazardReliabilityMode(mode)
     safe = set(safe_cells) if safe_cells is not None else {start}
-    if not safe:
-        raise ValueError("safe_cells cannot be empty")
     topology_hazard = hazard or TopologyHazardBelief({})
     topology_hazard.validate(grid)
 
