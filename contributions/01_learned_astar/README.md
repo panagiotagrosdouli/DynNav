@@ -15,7 +15,7 @@ C01 investigates whether learned ranking can improve A* search while retaining i
 
 $$f(n)=g(n)+h_{\mathrm{Manhattan}}(n)$$
 
-The learned score orders nodes with equal primary keys. Optimality remains conditional on the cost model, admissible heuristic and correct A* implementation.
+The search priority is lexicographic: $(f(n),s_\theta(n))$, where $s_\theta$ is a learned ranking score used only for equal primary keys. Optimality remains conditional on the cost model, admissible heuristic and correct A* implementation.
 
 ```mermaid
 flowchart LR
@@ -36,6 +36,8 @@ flowchart LR
 [Platform specification](robot/README.md) · [Native Nav2 integration](NATIVE_NAV2_COMMISSIONING.md)
 
 ## Experimental results
+
+The known-map Atlas experiment and the shared TurtleBot3 integration are distinct experimental configurations. A later dedicated Atlas live-SLAM/Nav2 short mission reported a terminal map error of 0.084577 m; the CI job was cancelled during bag shutdown, so complete bag evidence and independent world-pose scoring are unavailable. [Dedicated mission evidence](../../scripts/dedicated_robot/README.md#observed-dedicated-closed-loop-missions-with-1080-ray-lidar).
 
 | Evaluation | Outcome |
 |---|---|
