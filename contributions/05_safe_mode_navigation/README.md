@@ -50,3 +50,22 @@ Physical stop latency, braking distance and dynamic-environment generalization r
 ## Reproducibility
 
 [Full protocols and evidence](RESEARCH_DOSSIER_EN.md) · [Code](code/) · [Experiments](experiments/) · [Results](results/) · [Fleet guide](../../robots/README.md).
+
+## Dataset programme — retained audit
+
+- official source: https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/
+- remaining gate: Physical stop latency and interventions absent.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+Recording publication slot; simulation is not physical validation or proof of efficacy.
+<!-- dynnav-research-video:end -->
+
+## Historical audit — 2026-12-10
+
+Reject unsafe/stale observations and supervise stop decisions.
+
+Recorded Dingo LiDAR workflow exists; earlier verified 20 tests / 480 scans (PR #280). Offline decisions are not measured braking.
+
+Measure actual supervisor command/odometry stop latency with calibrated sensors and commissioned hardware.
