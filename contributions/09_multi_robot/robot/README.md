@@ -1,4 +1,21 @@
-# Convoy · C09 — Cooperative Navigation Research Platform
+<h1 align="center">Convoy · C09</h1>
+<p align="center">Mobile robotics research platform · ROS 2 / Gazebo</p>
+
+<p align="center"><img src="overview.svg" width="640" alt="Convoy engineering schematic"></p>
+
+[Research contribution](../README.md) · [Ελληνικά](../README_GR.md)
+
+## Target evaluation architecture
+
+```mermaid
+flowchart LR
+ A[Agent 1 state] --> C[Coordination policy]
+ B[Agent 2 state] --> C
+ C --> D[Independent controllers]
+ D --> E[Clearance and deadlock evaluation]
+```
+
+Conceptual target architecture, not evidence of integrated deployment. Existing commissioning is evaluated separately.
 
 [Research contribution](../README.md) · [Ελληνικά](../README_GR.md) · [SDF model](model.sdf)
 
