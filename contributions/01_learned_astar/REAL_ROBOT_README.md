@@ -1,10 +1,17 @@
-# Atlas · Physical validation
+<h1 align="center">Atlas · Physical Validation</h1>
+<p align="center">C01 · Experimental protocol for learning-augmented navigation</p>
+
+<p align="center"><img src="robot/overview.svg" width="600" alt="Atlas engineering schematic"></p>
+
+*Engineering schematic; not fabricated hardware.*
 
 [Research page](README.md) · [Platform](robot/README.md) · [Physical protocol](PHYSICAL_ROBOT_PROTOCOL.md)
 
 **Status:** No verified physical C01 trials. External recorded maps support offline evaluation; Gazebo supports simulated execution.
 
 ## Validation programme
+
+The primary comparison should use identical maps, start–goal pairs and cost models for classical A* and learned tie-breaking. Report search cost, expansions and planning latency separately from tracking error and mission completion.
 
 | Stage | Required evidence |
 |---|---|
