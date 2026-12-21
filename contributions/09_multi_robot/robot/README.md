@@ -1,4 +1,12 @@
-# C09 — Convoy research robot
+# Convoy · C09 — Cooperative Navigation Research Platform
+
+[Research contribution](../README.md) · [Ελληνικά](../README_GR.md) · [SDF model](model.sdf)
+
+## Experimental scope
+
+Convoy is a simulated differential-drive platform for cooperative navigation research. Its motion commissioning uses an isolated robot; the parent contribution separately reports a six-waypoint route with a virtual peer.
+
+A joint coordination experiment must include independently controlled agents, synchronized observations, minimum inter-robot clearance and explicit deadlock criteria. Neither isolated motion nor offline range replay establishes those outcomes.
 
 ## Recorded Gazebo motion · C09
 
@@ -7,6 +15,8 @@
 Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4147 messages. This simulation checks motion and sensors only.
 
 [Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757622792)
+
+## Platform architecture
 
 ![Convoy model and intended architecture](overview.svg)
 
