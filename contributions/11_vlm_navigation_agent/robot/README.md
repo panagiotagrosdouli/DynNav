@@ -1,4 +1,17 @@
-# C11 — Iris research robot
+<h1 align="center">Iris · C11</h1>
+<p align="center">DynNav · Robotics Research</p>
+
+## Target evaluation architecture
+
+```mermaid
+flowchart LR
+ A[RGB and depth] --> B[Visual goal scoring]
+ C[Language goal] --> B
+ B --> D[Goal validation]
+ D --> E[Navigation]
+```
+
+Conceptual target architecture; commissioning does not validate integrated goal grounding.
 
 ## Recorded Gazebo motion · C11
 
