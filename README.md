@@ -2,15 +2,15 @@
 
 **Research software for safe-return planning under action-triggered stochastic topology changes.**
 
-[Project website](https://dyn-nav.vercel.app) · [Research manuscript](paper/dynnav_r/README.md) · [Evidence matrix](CLAIM_EVIDENCE_MATRIX.md) · [Repository guide](docs/REPOSITORY_GUIDE.md)
+[Ελληνικά](README_GR.md) · [Project website](https://dyn-nav.vercel.app) · [Research manuscript](paper/dynnav_r/README.md) · [Evidence matrix](CLAIM_EVIDENCE_MATRIX.md) · [Repository guide](docs/REPOSITORY_GUIDE.md)
 
-## Research overview
+## Abstract
 
 A robot can reach the same geometric position through different routes, yet have different probabilities of returning to safety because its executed actions activate different future closure hazards. DynNav studies this distinction using an augmented state, probabilistic graph connectivity and risk-aware planning.
 
 The research question is not whether state augmentation or A* is novel, but when action-triggered topology changes make position-only returnability estimates inadequate, and how to plan efficiently under that model.
 
-## Mathematical formulation
+## Research question and mathematical formulation
 
 Let $x$ denote the robot position, $H$ the activated closure history, $S$ a designated safe set and $G_\\omega$ a future graph realization. The model-based returnability is
 
@@ -22,7 +22,7 @@ $$c(z,z')=d+\\lambda(1-R(z')),\\qquad z=(x,H).$$
 
 For positive step cost, nonnegative risk weight, valid probabilities and a four-connected grid, Manhattan distance scaled by step cost is an admissible and consistent heuristic. The exact A* optimality claim applies to heuristic weights in [0,1], not arbitrary weighted A* configurations. This objective is not a physical safety guarantee or a mission-level chance constraint.
 
-## Research architecture
+## Methods and system architecture
 
 ```mermaid
 flowchart TD
@@ -44,6 +44,35 @@ flowchart TD
 | Robust planning | [robust_commitment_astar.py](dynnav/planners/robust_commitment_astar.py) | Dependence-aware uncertainty |
 | Belief planning | [belief_commitment_astar.py](dynnav/planners/belief_commitment_astar.py) | Belief-conditioned predictive planning |
 | Scenario planning | [scenario_commitment_astar.py](dynnav/planners/scenario_commitment_astar.py) | Scenario-based evaluation |
+
+## Quick start
+
+From the repository root:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev,researcher,dashboard]"
+pytest -q
+```
+
+Run the interactive dashboard:
+
+```bash
+streamlit run app/dashboard.py
+```
+
+## ROS 2 / Nav2
+
+ROS 2 Jazzy is optional. If it is installed:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+rosdep install --from-paths ros2_ws/src --ignore-src --rosdistro jazzy -r -y
+colcon build --base-paths ros2_ws/src
+source install/setup.bash
+colcon test
+```
 
 ## Recorded-data experiments and robotics execution
 
@@ -116,7 +145,7 @@ Synthetic benchmark results are intentionally excluded from this README's experi
 - Finite-sample certificates depend on their sampling and model assumptions.
 - Simulator and synthetic evidence do not establish physical-robot safety or field calibration.
 
-## Scientific audit and roadmap
+## Open research and validation tasks
 
 The following items are open engineering and validation tasks, not completed fixes:
 
@@ -129,7 +158,7 @@ The following items are open engineering and validation tasks, not completed fix
 - [ ] Complete literature, bibliography, provenance and held-out validation checks.
 - [ ] Evaluate localization uncertainty and physical-robot transfer.
 
-## Implemented capabilities
+## Software implementation
 
 - History-conditioned safe-return planning over `(position, activated-hazard history)`.
 - Exact and scalable critical-cut planning methods with explicit failure boundaries.
@@ -139,7 +168,7 @@ The following items are open engineering and validation tasks, not completed fix
 - Gazebo Harmonic/TurtleBot3 simulation missions with recorded trajectories and reports.
 - Automated tests, evidence manifests, a Streamlit research dashboard and a project website.
 
-## Complete research programme (C00–C27)
+## Research programme (C00–C27)
 
 C00 is the core platform; C01–C26 are registered tracks of mixed maturity, and C27 is a theory proposal outside the executable registry. The two C07 directories represent one track. See the [registry](configs/contributions/registry.yaml), [maturity matrix](docs/CONTRIBUTION_MATURITY_MATRIX.md) and [authentic-data index](docs/AUTHENTIC_CONTRIBUTION_INDEX.md).
 
@@ -173,7 +202,9 @@ C00 is the core platform; C01–C26 are registered tracks of mixed maturity, and
 | C26 | [swarm consensus](contributions/26_swarm_consensus/) |
 | C27 | [Recoverability Theory](contributions/27_Recoverability_Theory/) |
 
-## Full repository directory index
+<details>
+<summary>Complete repository directory index</summary>
+
 
 The following index covers every top-level directory at the inspected revision. Directory presence is not evidence of scientific validation. See the [repository guide](docs/REPOSITORY_GUIDE.md) for canonical and historical boundaries.
 
@@ -205,6 +236,8 @@ python scripts/audit_all_folders.py
 
 This is a documented static-audit command, not a newly executed validation result. Synthetic controls, recorded-data replay, simulation and physical deployment are distinct evidence levels.
 
+</details>
+
 ## Robot simulation gallery
 
 These are real Gazebo/RViz2 simulation recordings from the repository. They are simulation evidence, not physical-robot videos or safety certification. Click a preview to open the corresponding recorded run.
@@ -232,35 +265,6 @@ These are real Gazebo/RViz2 simulation recordings from the repository. They are 
 [![C07 Scout Gazebo simulation](contributions/07_next_best_view/robot/research_video.gif)](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16933978007)
 
 [C07 details and provenance](contributions/07_next_best_view/README.md) · [video metadata](contributions/07_next_best_view/robot/research_video.json)
-
-## Quick start
-
-From the repository root:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -e ".[dev,researcher,dashboard]"
-pytest -q
-```
-
-Run the interactive dashboard:
-
-```bash
-streamlit run app/dashboard.py
-```
-
-## ROS 2 / Nav2
-
-ROS 2 Jazzy is optional. If it is installed:
-
-```bash
-source /opt/ros/jazzy/setup.bash
-rosdep install --from-paths ros2_ws/src --ignore-src --rosdistro jazzy -r -y
-colcon build --base-paths ros2_ws/src
-source install/setup.bash
-colcon test
-```
 
 ## Project map
 
