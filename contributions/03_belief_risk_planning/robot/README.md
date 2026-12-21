@@ -1,4 +1,21 @@
-# Aegis · C03 — Risk-Aware Navigation Research Platform
+<h1 align="center">Aegis · C03</h1>
+<p align="center">Differential-drive research platform · Belief-space navigation</p>
+
+<p align="center"><img src="overview.svg" width="640" alt="Aegis engineering schematic"></p>
+
+*Engineering schematic of the simulated platform.*
+
+## Experimental configurations
+
+```mermaid
+flowchart LR
+ A[Occupancy and pose belief] --> B[Risk-aware search]
+ B --> C[Path tracking]
+ C --> D[Simulated motion]
+ D --> E[Independent evaluation]
+```
+
+Conceptual research architecture. Dedicated Aegis known-map tests and shared TurtleBot3 live-map tests must be reported separately.
 
 Aegis is a simulated differential-drive platform for belief-space planning. Its modeled covariance and risk scores are not calibrated physical hazard probabilities.
 
