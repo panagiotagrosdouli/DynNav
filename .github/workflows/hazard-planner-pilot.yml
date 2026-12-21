@@ -101,6 +101,7 @@ jobs:
           tests/test_joint_cut_counterexample.py
           tests/test_statistical_evaluation.py
       - name: Execute development planner pilot
+        if: github.event_name == 'workflow_dispatch'
         run: >-
           python scripts/run_hazard_planner_pilot.py
           --seeds 50
@@ -108,31 +109,43 @@ jobs:
           --reliability-weight 4.0
           --out-dir results/hazard_planner_pilot
       - name: Execute state-only commitment-trap benchmark
+        if: github.event_name == 'workflow_dispatch'
         run: python scripts/run_commitment_trap_benchmark.py --out-dir results/commitment_trap
       - name: Execute history-conditioned phase benchmark
+        if: github.event_name == 'workflow_dispatch'
         run: python scripts/run_history_commitment_benchmark.py --out-dir results/history_commitment
       - name: Execute analytic commitment phase benchmark
+        if: github.event_name == 'workflow_dispatch'
         run: python scripts/run_commitment_phase_benchmark.py --out-dir results/commitment_phase
       - name: Execute exact-versus-cut scaling benchmark
+        if: github.event_name == 'workflow_dispatch'
         run: python scripts/run_cut_scaling_benchmark.py --out-dir results/cut_scaling
       - name: Execute procedural multi-commitment benchmark
+        if: github.event_name == 'workflow_dispatch'
         run: python scripts/run_multi_commitment_benchmark.py --out-dir results/multi_commitment
       - name: Execute stochastic commitment benchmark
+        if: github.event_name == 'workflow_dispatch'
         run: python scripts/run_commitment_execution_benchmark.py --out-dir results/commitment_execution
       - name: Execute augmented history-state scaling benchmark
+        if: github.event_name == 'workflow_dispatch'
         run: python scripts/run_history_state_scaling_benchmark.py --out-dir results/history_state_scaling
       - name: Execute hard safe-return threshold sensitivity
+        if: github.event_name == 'workflow_dispatch'
         run: python scripts/run_safe_return_threshold_benchmark.py --out-dir results/safe_return_threshold
       - name: Execute counterfactual history information-gap benchmark
+        if: github.event_name == 'workflow_dispatch'
         run: python scripts/run_history_information_gap_benchmark.py --out-dir results/history_information_gap
       - name: Execute held-out heterogeneous generalization benchmark
+        if: github.event_name == 'workflow_dispatch'
         run: python scripts/run_heldout_history_generalization.py --out-dir results/heldout_history_generalization
       - name: Execute joint-cut approximation counterexample
+        if: github.event_name == 'workflow_dispatch'
         run: python scripts/run_joint_cut_counterexample.py --out-dir results/joint_cut_counterexample
-      - name: Upload raw planner pilot artifacts
+      - name: Upload raw synthetic planner pilot artifacts
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
-          name: hazard-planner-pilot-${{ github.sha }}
+          name: synthetic-hazard-planner-pilot-${{ github.sha }}
           path: |
             results/hazard_planner_pilot
             results/commitment_trap

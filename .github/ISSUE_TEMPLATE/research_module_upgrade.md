@@ -48,3 +48,9 @@ List the baselines that should be compared against.
 ## Limitations to document
 
 What should this module explicitly not claim?
+
+## Acceptance gates
+- [ ] Independent evaluation split and documented data provenance.
+- [ ] Baselines use comparable inputs and budgets.
+- [ ] Negative results and failed runs are retained.
+- [ ] Simulation and software fixtures are not presented as physical validation.
