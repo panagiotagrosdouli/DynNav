@@ -1,8 +1,12 @@
-# Historical core prototypes
+# Historical Core Research Prototypes
+
+## Scope
 
 This folder is retained for research history; the canonical package is [dynnav](../dynnav/). Do not interpret these prototypes as certified robot safety or evidence of physical efficacy.
 
-This repair covers risk-weighted search (exact max-risk objective by threshold enumeration, potentially expensive on large maps), EKF angular innovations and covariance, the linear security-adaptive fusion prototype historically named UKF, offline lambda-sweep replay, endpoint validation, bounded planner scales, small synthetic worlds and conservative shortcut smoothing. The offline sweep is a replay of a fixed CSV, not independent episodes or live planning. The default shortcut smoother preserves the path unless a collision-check callback or explicit free-space assumption is supplied.
+## Algorithmic scope and limitations
+
+The maintained prototypes cover risk-weighted search (exact max-risk objective by threshold enumeration, potentially expensive on large maps), EKF angular innovations and covariance, the linear security-adaptive fusion prototype historically named UKF, offline lambda-sweep replay, endpoint validation, bounded planner scales, small synthetic worlds and conservative shortcut smoothing. The offline sweep is a replay of a fixed CSV, not independent episodes or live planning. The default shortcut smoother preserves the path unless a collision-check callback or explicit free-space assumption is supplied.
 
 Run targeted regression tests from the checkout root:
 
@@ -10,7 +14,7 @@ Run targeted regression tests from the checkout root:
 python -m pytest tests/test_legacy_core_integrity.py -q
 ```
 
-## Legacy integrity maintenance
+## Numerical and algorithmic integrity
 
 PRs #652–#665 added targeted input, numerical and algorithmic guards across the historical prototypes:
 
@@ -23,7 +27,7 @@ PRs #652–#665 added targeted input, numerical and algorithmic guards across th
 
 The NBV entropy reduction is a heuristic, not calibrated Bayesian mutual information. Fixed-map greedy RL repetitions are not independent generalization trials. Sampling failure does not prove geometric disconnection. The language and emotion policies are heuristic, not validated human-state estimators. Online fine-tuning does not establish heuristic admissibility or improved held-out performance. The supervisor is not a certified safety controller.
 
-## Regression verification
+## Extended regression verification
 
 Run the legacy regression suite from the checkout root:
 
