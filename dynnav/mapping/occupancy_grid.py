@@ -40,7 +40,7 @@ class OccupancyGridMetadata:
             raise ValueError("width and height must be positive")
         numeric = (self.resolution, self.origin_x, self.origin_y)
         if any(isinstance(v, bool) or not isinstance(v, Real) or not math.isfinite(float(v)) for v in numeric):
-            raise ValueError("grid geometry must contain finite real values")
+            raise ValueError("grid geometry (resolution and origin) must contain finite real values")
         if self.resolution <= 0.0:
             raise ValueError("resolution must be finite and positive")
         if not isinstance(self.frame_id, str) or not self.frame_id.strip():
@@ -74,7 +74,7 @@ class InverseSensorModel:
             for value in probabilities
         ):
             raise ValueError(
-                "sensor-model probabilities must be finite real values in (0, 1)"
+                "sensor-model probabilities must be finite real values strictly inside (0, 1)"
             )
         if self.free_probability >= self.prior_probability:
             raise ValueError("free_probability must be lower than prior_probability")

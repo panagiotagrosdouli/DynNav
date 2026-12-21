@@ -78,6 +78,7 @@ def world_culdesac(I_grid: np.ndarray, trap_I=0.9):
         for c in range(max(0, x - 3), min(w, x + 3)):
             I[r, c] = trap_I
 
+    I[~np.isfinite(I_grid)] = np.asarray(I_grid)[~np.isfinite(I_grid)]
     meta = {
         "type": "culdesac",
         "trap_I": trap_I,

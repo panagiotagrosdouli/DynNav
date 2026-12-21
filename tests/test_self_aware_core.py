@@ -1,3 +1,5 @@
+import pytest
+
 from dynnav.core import (
     NavigationState,
     PathEvaluation,
@@ -94,20 +96,14 @@ def test_self_aware_cost_rewards_information_gain():
 
 
 def test_validation_rejects_invalid_navigation_state():
-    state = NavigationState(
-        pose=(0, 0),
-        goal=(5, 5),
-        localization_uncertainty=1.2,
-        map_uncertainty=0.0,
-        perception_confidence=1.0,
-        planner_confidence=1.0,
-        risk_estimate=0.0,
-        recoverability=1.0,
-    )
-
-    try:
-        state.validate()
-    except ValueError as exc:
-        assert "localization_uncertainty" in str(exc)
-    else:
-        raise AssertionError("expected invalid state to raise ValueError")
+    with pytest.raises(ValueError, match="localization_uncertainty"):
+        NavigationState(
+            pose=(0, 0),
+            goal=(5, 5),
+            localization_uncertainty=1.2,
+            map_uncertainty=0.0,
+            perception_confidence=1.0,
+            planner_confidence=1.0,
+            risk_estimate=0.0,
+            recoverability=1.0,
+        )
