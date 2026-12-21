@@ -45,20 +45,30 @@ flowchart TD
 | Belief planning | [belief_commitment_astar.py](dynnav/planners/belief_commitment_astar.py) | Belief-conditioned predictive planning |
 | Scenario planning | [scenario_commitment_astar.py](dynnav/planners/scenario_commitment_astar.py) | Scenario-based evaluation |
 
-## Reported research evidence
+## Recorded-data experiments and robotics execution
 
-The following are repository-reported results, not newly reproduced measurements. Different protocols and frozen research versions must not be pooled as a single experiment.
+The experimental highlights below are restricted to repository-documented recorded sensor data and actual simulator execution. Recorded-data replay is not a new physical robot trial; Gazebo execution is simulation, not hardware evidence.
 
-| Study | Reported finding | Interpretation |
+| Track | Recorded-data source / evaluation | Open validation boundary |
 |---|---|---|
-| Core synthetic benchmark | 96 scenarios, 250 paired seeds per scenario; return failure 74.43% vs 66.60% | Scenario-level mean difference -7.82 percentage points; reported 95% CI [-10.90, -4.98] pp |
-| Critical-cut oracle | 34.51 ms exact vs 0.170 ms approximate at 12 hazards | Oracle timing only; not end-to-end planner speedup |
-| Legacy Gazebo integration | 24/24 valid runs | Integration evidence, not comparative efficacy |
-| G1 correlated Gazebo V4 | Common-cause slice: 7/10 vs 0/10 return-infeasible runs | Small simulator sample; robust planning trade-offs and dependence-specific benefit |
-| G5 quotient | 398,583 raw states vs 207 quotient states in an eight-module constructed example | Structural reduction, not a universal runtime improvement |
-| V4 held-out O2 | Belief Brier score 0.06011 vs prior 0.06734 and fixed marginal 0.13185 | Better predictive calibration in this benchmark; no established operational superiority over prior or detector |
+| C02 | MR.CLAM and LILocBench/Dingo pose and odometry calibration | Independent covariance labels and alignment |
+| C03 | LILocBench/Dingo recorded LiDAR risk planning | Turning-route execution |
+| C04 | LILocBench and IntelX recorded scene changes | Controlled action-triggered closure labels |
+| C05 | LILocBench Dingo: 2,400 recorded LiDAR scans | Physical stopping latency |
+| C06 | MiR100 recorded RSSI and separate Dingo motion data | Joint energy/radio measurements |
+| C07 | LILocBench and IntelX recorded scan novelty | Executed exploration and return |
+| C08 | NAVBOT25 labeled flows | Session-disjoint evaluation and live defensive recovery |
+| C09 | MR.CLAM recorded inter-robot ranges | Deployed coordination |
+| C10 | EWAP recorded pedestrian trajectories | Independent human-interaction policy evaluation |
+| C13 | Dingo and MR.CLAM recorded dynamics | Independent long-horizon validation |
 
-Read the [core contribution](CORE_CONTRIBUTION.md), [claim-evidence matrix](CLAIM_EVIDENCE_MATRIX.md), [failure cases](FAILURE_CASES.md), [finite-sample theory](G1_FINITE_SAMPLE_THEORY.md), [G1 V4 protocol](G1_CORRELATED_GAZEBO_V4_PROTOCOL.md) and [V4 experiment protocol](EXPERIMENT_PROTOCOL_V4.md) for definitions, baselines, assumptions and provenance.
+Sources and per-track reports: [authentic-data evidence index](docs/AUTHENTIC_CONTRIBUTION_INDEX.md) and [contribution documentation](contributions/README.md).
+
+### Executed simulation evidence (not physical hardware)
+
+The repository documents native ROS 2/Nav2 and Gazebo runs, including both successful and failed missions. The C01 controller repeat failed its action-success gate; the C03 repeat succeeded on a straight route only. See the [C01 report](contributions/01_learned_astar/README.md) and [C03 report](contributions/03_belief_risk_planning/README.md).
+
+Synthetic benchmark results are intentionally excluded from this README's experimental highlights. They remain in the research archive as controlled software and mechanism checks. No new experiments were run for this documentation update.
 
 ## Scientific boundaries
 
@@ -150,19 +160,13 @@ The following index covers every top-level directory at the inspected revision. 
 
 [website](website/)
 
-### Reproduce registered smoke experiments
-
-```bash
-python scripts/run_contribution_suite.py --output-dir results/contribution_suite/c01-c26
-```
-
 ### Whole-tree static audit (Python 3.11+ and PyYAML)
 
 ```bash
 python scripts/audit_all_folders.py
 ```
 
-These are documented commands, not newly executed validation results. Synthetic controls, recorded-data replay, simulation and physical deployment are distinct evidence levels.
+This is a documented static-audit command, not a newly executed validation result. Synthetic controls, recorded-data replay, simulation and physical deployment are distinct evidence levels.
 
 ## Robot simulation gallery
 
@@ -207,13 +211,6 @@ Run the interactive dashboard:
 
 ```bash
 streamlit run app/dashboard.py
-```
-
-Run deterministic smoke experiments:
-
-```bash
-python scripts/run_all.py --config configs/default.yaml --smoke --out-dir results/ci_smoke
-python scripts/run_benchmarks.py --config configs/default.yaml --smoke --out-dir results/ci_benchmarks
 ```
 
 ## ROS 2 / Nav2
