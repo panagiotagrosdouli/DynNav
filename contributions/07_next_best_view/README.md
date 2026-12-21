@@ -1,4 +1,19 @@
-# Returnability-Aware Next-Best-View Exploration
+# C07 · Scout — Returnability-Aware Next-Best-View Exploration
+
+[Ελληνικά](README_GR.md) · [Research portfolio](../README.md) · [Scout platform](robot/README.md)
+
+## Research at a glance
+
+C07 investigates viewpoint selection that balances expected information gain with modeled return feasibility.
+
+| Evidence | Interpretation |
+|---|---|
+| Recorded LiDAR novelty | Offline comparison of partial and later observations |
+| Known-map Gazebo mission | Two waypoints; terminal error 0.0609 m |
+| Shared TurtleBot3 live experiment | Outcome not verified in the retained record |
+| Unknown-map exploration and return | Closed-loop validation remains open |
+
+Known-map visibility is a proxy for information gain, not evidence of autonomous exploration in an unknown environment.
 
 ## Authentic recorded-data and ROS 2 evidence
 
@@ -19,7 +34,7 @@ Scope: scoped experiment; exit 0 (execution only). Original simulation footage, 
 <!-- dynnav-research-video:end -->
 
 
-## Actual ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2 experiment
+## Closed-loop simulation — ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2
 
 [New C07 live experiment](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). Its outcome and actual recording have not yet been verified. This uses the shared TurtleBot3 platform, not the dedicated fleet SDF. [Method](../../scripts/live_nav2/README.md) · [Evidence](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).
 
