@@ -18,13 +18,17 @@ class RealWorldDatasetLoader:
         print(f"[RW-INFO] Loaded dataset: {self.df.shape[0]} samples, {len(self.df.columns)} columns")
 
     def normalize_column(self, col, fit_rows):
-        values = self.df[col].values.astype(np.float32)
+        values = self.df[col].values.astype(np.float64)
         if not np.isfinite(values).all():
             raise ValueError(f"Nonfinite feature: {col}")
         reference = values[:fit_rows]
         m = np.mean(reference)
         s = np.std(reference) + 1e-8
-        return (values - m) / s
+        with np.errstate(over='ignore', invalid='ignore', divide='ignore'):
+            normalized = ((values - m) / s).astype(np.float32)
+        if not np.isfinite(m) or not np.isfinite(s) or not np.isfinite(normalized).all():
+            raise ValueError(f'Nonfinite normalization: {col}')
+        return normalized
 
     def build_feature_matrix(
         self,
@@ -39,6 +43,12 @@ class RealWorldDatasetLoader:
             raise ValueError("fit_rows must leave nonempty reference and evaluation partitions")
         if target_col not in self.df.columns:
             raise ValueError(f"Target column {target_col} not found")
+
+        feature_cols = tuple(feature_cols)
+        if not feature_cols or len(set(feature_cols)) != len(feature_cols):
+            raise ValueError('Features must be nonempty and unique')
+        if target_col in feature_cols:
+            raise ValueError('Target column must not be used as a feature')
 
         for c in feature_cols:
             if c not in self.df.columns:
