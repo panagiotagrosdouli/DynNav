@@ -1,35 +1,33 @@
-# Generated results
+# Experimental Results and Evidence Provenance
 
-This directory is the destination for benchmark metrics, summaries, figures, manifests, and optional videos.
+This directory stores benchmark metrics, summaries, figures, manifests and optional videos. Results must be interpreted according to their experimental provenance, rather than their file format or visual presentation.
 
-**Status:** Deterministic synthetic result generation is **Experimental**. No file in this directory should be interpreted as Gazebo, hardware, field, or certified-safety evidence unless its manifest explicitly establishes that provenance.
+## Evidence classification
 
-## CI smoke outputs
+| Evidence | Interpretation |
+|---|---|
+| Synthetic experiments | Algorithm behavior under specified mathematical assumptions |
+| Simulator experiments | Behavior within the documented simulator and scenario |
+| Hardware experiments | Observations from a documented physical setup |
 
-The required smoke commands are:
+A smoke test is a software execution check, not an efficacy study. None of these categories alone establishes certified safety.
+
+## Reproduce smoke outputs
+
+From the repository root:
 
 ```bash
 python scripts/run_all.py --config configs/default.yaml --smoke --out-dir results/ci_smoke
 python scripts/run_benchmarks.py --config configs/default.yaml --smoke --out-dir results/ci_benchmarks
-```
-
-The installed benchmark command can write CSV and Markdown summaries:
-
-```bash
 dynnav-benchmark --config configs/benchmark.yaml --out-csv results/benchmarks/dynnav_benchmark.csv --summary results/benchmarks/summary.md
 ```
 
 ## Required provenance
 
-Every reportable experiment should record:
+Retain the commit SHA, command, configuration, seed, software and OS versions, scenario, planner identifier, generated files and success or explicit failure reason.
 
-- commit SHA and command;
-- configuration path and seed;
-- software and operating-system versions;
-- scenario and planner identifier;
-- generated files;
-- success or explicit failure reason.
+## Reporting policy
 
-Do not delete failed episodes or manually type paper values when they can be generated from raw results.
+Preserve failed episodes and raw data. Generate manuscript values from traceable artifacts. Report sample sizes, aggregation methods and uncertainty where appropriate. Do not silently overwrite retained evidence.
 
-See [`../docs/EVALUATION_PROTOCOL.md`](../docs/EVALUATION_PROTOCOL.md), [`../docs/REPRODUCIBILITY.md`](../docs/REPRODUCIBILITY.md), [`../assets/README.md`](../assets/README.md), and the [root README](../README.md).
+[Evaluation protocol](../docs/EVALUATION_PROTOCOL.md) · [Reproducibility](../docs/REPRODUCIBILITY.md) · [Media assets](../assets/README.md) · [Project overview](../README.md)
