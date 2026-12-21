@@ -18,13 +18,15 @@ class RealWorldDatasetLoader:
         print(f"[RW-INFO] Loaded dataset: {self.df.shape[0]} samples, {len(self.df.columns)} columns")
 
     def normalize_column(self, col, fit_rows):
+        if type(fit_rows) is not int or not 0 < fit_rows < len(self.df):
+            raise ValueError("fit_rows must leave nonempty reference and evaluation partitions")
         values = self.df[col].values.astype(np.float64)
         if not np.isfinite(values).all():
             raise ValueError(f"Nonfinite feature: {col}")
         reference = values[:fit_rows]
-        m = np.mean(reference)
-        s = np.std(reference) + 1e-8
         with np.errstate(over='ignore', invalid='ignore', divide='ignore'):
+            m = np.mean(reference)
+            s = np.std(reference) + 1e-8
             normalized = ((values - m) / s).astype(np.float32)
         if not np.isfinite(m) or not np.isfinite(s) or not np.isfinite(normalized).all():
             raise ValueError(f'Nonfinite normalization: {col}')
