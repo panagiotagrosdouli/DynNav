@@ -41,7 +41,7 @@ export default function HomePage() {
         DynNav is an intelligent path-planning and navigation framework
         designed for dynamic and unknown environments. The system combines
         graph-based planning, obstacle detection and real-time route
-        reconfiguration to improve autonomous navigation performance.
+        reconfiguration to study autonomous navigation performance. The browser demo implements only classical A*, not the full research planner.
       </p>
 
       <div
