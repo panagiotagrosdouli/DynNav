@@ -34,7 +34,7 @@ def main():
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     csv_path = os.path.join(base_dir, "drift_dataset.csv")
 
-    print(f"[RW-INFO] Loading real-world-style dataset from: {csv_path}")
+    print(f"[RW-INFO] Loading CSV (provenance must be verified separately) from: {csv_path}")
     loader = RealWorldDatasetLoader(csv_path)
 
     X, y = loader.build_feature_matrix(FEATURE_COLS, TARGET_COL)
@@ -97,7 +97,7 @@ def main():
         if (i + 1) % 8 == 0:
             _ = adapter.online_update(batch_size=32)
 
-        # prediction AFTER update
+        # Same-sample post-update diagnostic; not held-out generalization
         mean_a, var_a = adapter.predict_with_uncertainty(x_i, n_samples=20)
         pred_a = mean_a.reshape(-1)[0]
         var_a_scalar = var_a.reshape(-1)[0]
@@ -106,8 +106,8 @@ def main():
         mse_before.append(err_b_sq)
         mse_after.append(err_a_sq)
 
-        # Self-trust based on AFTER prediction
-        S = compute_self_trust(err_a_sq, var_a_scalar, base_mse, base_var)
+        # Retrospective trust diagnostic using pre-update prediction error
+        S = compute_self_trust(err_b_sq, var_b_scalar, base_mse, base_var)
         S_values.append(S)
 
         if (i + 1) % 50 == 0:
@@ -119,8 +119,8 @@ def main():
             )
 
     print("\n================ REAL-WORLD SUMMARY ================")
-    print(f"Overall MSE BEFORE online adaptation : {np.mean(mse_before):.6f}")
-    print(f"Overall MSE AFTER  online adaptation : {np.mean(mse_after):.6f}")
+    print(f"Prequential MSE (before observing each target) : {np.mean(mse_before):.6f}")
+    print(f"Same-sample post-update diagnostic MSE : {np.mean(mse_after):.6f}")
     print(f"Average Self-Trust S                 : {np.mean(S_values):.3f}")
     print("====================================================")
 
