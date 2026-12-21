@@ -1,4 +1,21 @@
-# Relay · C06 — Resource-Constrained Navigation Research Platform
+<h1 align="center">Relay · C06</h1>
+<p align="center">Resource-constrained navigation · ROS 2 / Gazebo</p>
+
+<p align="center"><img src="overview.svg" width="640" alt="Relay engineering schematic"></p>
+
+*Simulated platform schematic, not physical hardware.*
+
+## Research architecture
+
+```mermaid
+flowchart LR
+ A[Motion and resource model] --> C[Feasible goal selection]
+ B[Radio model] --> C
+ C --> D[Route execution]
+ D --> E[Independent motion evaluation]
+```
+
+Conceptual architecture. Future physical evaluation must separately log synchronized electrical and radio telemetry.
 
 Relay is a simulated differential-drive platform for mission planning under energy and communication constraints.
 
