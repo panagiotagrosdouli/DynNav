@@ -7,7 +7,7 @@ This hybrid A* work is related to [C01 — Atlas](../01_learned_astar/README.md)
 
 [Back to the repository README](../../README.md)
 
-## Purpose
+## Research question
 
 This module evaluates a hybrid A* rule that uses a learned cost-to-go estimate when predictive uncertainty is below a threshold and falls back to a classical geometric heuristic otherwise.
 
@@ -22,9 +22,9 @@ For a node `n`, the planner receives a predicted mean heuristic `h_mean(n)` and 
 - use `h_mean(n)` when `h_std(n) <= tau`;
 - otherwise use the configured fallback heuristic.
 
-The threshold `tau` controls how often the learned estimate is trusted. Optimality and admissibility depend on the exact fallback and implementation and must be established by tests.
+The threshold `tau` controls how often the learned estimate is trusted. A threshold on predicted uncertainty does not guarantee heuristic admissibility. A* optimality requires appropriate mathematical assumptions on the heuristic, edge costs and search implementation; finite tests can detect violations but cannot prove the general guarantee.
 
-## Run
+## Reproduce the experiment
 
 From the repository root:
 
@@ -35,7 +35,7 @@ PYTHONPATH=. python -m contributions.hybrid_learned_astar.experiments.run_hybrid
   --taus 0.5 1.0 1.5 2.0 3.0
 ```
 
-## Evaluation fields
+## Evaluation metrics
 
 - path-found rate;
 - expanded nodes;
