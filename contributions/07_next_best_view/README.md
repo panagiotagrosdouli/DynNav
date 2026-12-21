@@ -43,3 +43,22 @@ Closed-loop unknown-map exploration requires matched coverage, information gain,
 ## Reproducibility
 
 [Full protocols and evidence](RESEARCH_DOSSIER_EN.md) · [Code](code/) · [Experiments](experiments/) · [Results](results/) · [Fleet guide](../../robots/README.md).
+
+## Dataset programme — retained audit
+
+- official source: https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/
+- remaining gate: Executed NBV on live unknown map with return not established.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+Recording publication slot; simulation is not physical validation or proof of efficacy.
+<!-- dynnav-research-video:end -->
+
+## Historical audit — 2026-12-10
+
+Choose informative observations while maintaining returnability.
+
+Real-office map workflow exists; generated viewpoints are not executed sensor acquisitions.
+
+Replay real partial scans and held-out observations; measure information gain, coverage and executed return.
