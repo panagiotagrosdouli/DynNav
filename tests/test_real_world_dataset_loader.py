@@ -38,3 +38,23 @@ def test_nonfinite_target(tmp_path):
     loader = make_loader(tmp_path, [1, 2, 3, 4, 5], [1, 2, 3, np.inf, 5])
     with pytest.raises(ValueError, match="Nonfinite target"):
         loader.build_feature_matrix(["feature"], "target")
+
+
+@pytest.mark.parametrize("features", [[], ["feature", "feature"], ["target"]])
+def test_invalid_feature_selection(tmp_path, features):
+    loader = make_loader(tmp_path, [1, 2, 3, 4, 5])
+    with pytest.raises(ValueError):
+        loader.build_feature_matrix(features, "target")
+
+
+def test_large_finite_reference_values(tmp_path):
+    loader = make_loader(tmp_path, [1e30, -1e30, 0, 1e30, -1e30], [1, 2, 3, 4, 5])
+    x, _ = loader.build_feature_matrix(["feature"], "target")
+    np.testing.assert_allclose(x[:, 0], [1, -1, 0, 1, -1])
+    assert x.dtype == np.float32
+
+
+def test_normalization_output_overflow_is_rejected(tmp_path):
+    loader = make_loader(tmp_path, [0, 0, 1e35, 0, 0], [1, 2, 3, 4, 5])
+    with pytest.raises(ValueError, match="Nonfinite normalization"):
+        loader.build_feature_matrix(["feature"], "target")
