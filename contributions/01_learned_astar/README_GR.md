@@ -15,7 +15,7 @@
 
 $$f(n)=g(n)+h_{\mathrm{Manhattan}}(n)$$
 
-Η μαθημένη βαθμολογία χρησιμοποιείται μόνο μεταξύ κόμβων με ίσο πρωτεύον κλειδί. Η βελτιστότητα προϋποθέτει το κατάλληλο μοντέλο κόστους και ορθή υλοποίηση A*.
+Η προτεραιότητα αναζήτησης είναι λεξικογραφική: $(f(n),s_\theta(n))$, όπου η μαθημένη βαθμολογία χρησιμοποιείται αποκλειστικά για την επίλυση ισοβαθμιών. Η βελτιστότητα προϋποθέτει το κατάλληλο μοντέλο κόστους και ορθή υλοποίηση A*.
 
 ```mermaid
 flowchart LR
@@ -37,13 +37,15 @@ flowchart LR
 
 ## Πειραματικά αποτελέσματα
 
+Η αποστολή Atlas σε γνωστό χάρτη και η ενσωμάτωση TurtleBot3 αποτελούν διαφορετικές πειραματικές διατάξεις. Νεότερη σύντομη αποστολή Atlas με SLAM/Nav2 ανέφερε τελικό σφάλμα στον χάρτη 0,084577 m. Η εργασία CI ακυρώθηκε κατά τον τερματισμό της καταγραφής, επομένως δεν υπάρχει πλήρης καταγραφή ή ανεξάρτητη αξιολόγηση της πραγματικής θέσης στον προσομοιωτή. [Τεκμήρια αποστολής](../../scripts/dedicated_robot/README.md#observed-dedicated-closed-loop-missions-with-1080-ray-lidar).
+
 | Έλεγχος | Αποτέλεσμα |
 |---|---|
-| Native ROS 2 regression | 30 tests passed |
-| ComputePathToPose | 10/10 action checks |
-| Atlas known-map mission | 8/8 waypoints; 0.057413 m terminal error |
-| Shared TurtleBot3 repeat, 16 Dec 2026 | Failed action; 0.115835 m terminal error |
-| Physical C01 trials | 0 |
+| Native ROS 2 regression | 30 επιτυχείς έλεγχοι |
+| ComputePathToPose | 10/10 έλεγχοι ενεργειών |
+| Atlas known-map mission | 8/8 σημεία πορείας · τελικό σφάλμα 0,057413 m |
+| Shared TurtleBot3 repeat, 16 Dec 2026 | Αποτυχία ενέργειας · τελικό σφάλμα 0,115835 m |
+| Φυσικές δοκιμές C01 | 0 |
 
 [Atlas report](../../robots/atlas_run_49312365680.json) · [Native CI](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670615) · [Failed repeat audit](../../docs/audits/C01_CONTROLLER_REPEAT_2026-12-16.md)
 
