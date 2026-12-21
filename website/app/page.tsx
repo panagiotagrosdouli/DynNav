@@ -84,7 +84,7 @@ export default function Home() {
           </svg>
           <div className="legend">
             <span><i className="safe" /> recoverability-aware</span>
-            <span><i className="risk" /> shortest / brittle</span>
+            <span><i className="risk" /> illustrative alternative route</span>
           </div>
         </div>
       </section>
@@ -111,7 +111,7 @@ export default function Home() {
           <p>Every reported result should connect to a configuration, command, metric contract and stored output.</p>
           <p>
             <a href="https://github.com/panagiotagrosdouli/DynNav/blob/main/docs/FULL_REPOSITORY_TOPOLOGY_2026-11-09.md">
-              Inspect the complete 381-folder repository topology and architecture boundaries →
+              Inspect the dated repository topology and architecture boundaries →
             </a>
           </p>
         </div>
@@ -166,7 +166,7 @@ export default function Home() {
         <div className="section-heading compact">
           <p className="eyebrow"><span /> Scientific boundary</p>
           <h2>Evidence is separated by maturity tier.</h2>
-          <p>“Available” means the interface can process supplied map files. It does not mean a dataset benchmark has been run.</p>
+          <p>“Available” identifies a linked implementation or historical report. It does not establish a new benchmark result or physical robot validation.</p>
         </div>
         <div className="evidence-grid">
           {evidence.map(([name, detail, status, href]) => (
