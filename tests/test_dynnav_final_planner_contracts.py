@@ -17,8 +17,10 @@ def test_invalid_mode():
 
 
 def test_empty_safe_set():
-    with pytest.raises(ValueError):
-        hazard_reliability_astar(GridMap(3, 3), (0, 0), (2, 2), safe_cells=set())
+    result = hazard_reliability_astar(GridMap(3, 3), (0, 0), (2, 2), safe_cells=set())
+    assert result.success  # Soft objective, not a safety guarantee.
+    assert result.minimum_estimated_return_probability == 0.0
+    assert result.cumulative_return_fragility == result.geometric_length
 
 
 @pytest.mark.parametrize("safe", [set(), {(-1, 0)}])
