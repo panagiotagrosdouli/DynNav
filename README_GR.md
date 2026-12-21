@@ -1,13 +1,29 @@
-# DynNav
-### Αυτόνομη πλοήγηση βάσει ιστορικού υπό στοχαστικές μεταβολές τοπολογίας
+<h1 align="center">DynNav</h1>
+<p align="center"><strong>Αυτόνομη πλοήγηση βάσει ιστορικού</strong></p>
+<p align="center">Panagiota Grosdouli</p>
+<p align="center">
+<a href="https://dyn-nav.vercel.app">Project Page</a> ·
+<a href="paper/dynnav_r/README.md">Manuscript</a> ·
+<a href="contributions/README_GR.md">Research</a> ·
+<a href="docs/REPOSITORY_GUIDE.md">Documentation</a> ·
+<a href="README.md">English</a>
+</p>
+<p align="center">
+<a href="https://github.com/panagiotagrosdouli/DynNav/actions/workflows/ci.yml"><img src="https://github.com/panagiotagrosdouli/DynNav/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+<img src="https://img.shields.io/badge/ROS_2-Jazzy-22314E" alt="ROS 2 Jazzy">
+<img src="https://img.shields.io/badge/License-Apache--2.0-blue" alt="Apache 2.0">
+</p>
 
-**Panagiota Grosdouli · Ερευνητικό λογισμικό ρομποτικής**
+## Ρομποτικές επιδείξεις
 
-[English](README.md) · [Ερευνητικό χειρόγραφο](paper/dynnav_r/README.md) · [Ιστότοπος](https://dyn-nav.vercel.app) · [Αναλυτικά τεκμήρια](RESEARCH_RECORD_GR.md)
+| Atlas · C01 | Odysseus · C04 | Sentinel · C05 |
+|:---:|:---:|:---:|
+| ![Atlas Gazebo](contributions/01_learned_astar/robot/rendered.gif) | ![Odysseus Gazebo](contributions/04_irreversibility_returnability/robot/rendered.gif) | ![Sentinel Gazebo](contributions/05_safe_mode_navigation/robot/rendered.gif) |
+| [Σχεδιασμός](contributions/01_learned_astar/) | [Επιστροφή](contributions/04_irreversibility_returnability/) | [Εποπτεία](contributions/05_safe_mode_navigation/) |
 
-![Ερευνητικός χάρτης DynNav](assets/readme/dynnav_living_map.svg)
+*Αυθεντικά καρέ ελέγχου κίνησης στο Gazebo, όχι φυσικές δοκιμές ή πλήρεις αλγοριθμικές αποστολές.*
 
-## Περίληψη
+## Επισκόπηση
 
 Η αυτόνομη πλοήγηση αποκτά ιδιαίτερη πολυπλοκότητα όταν οι ενέργειες του ρομπότ μεταβάλλουν τη μελλοντική διαθεσιμότητα των διαδρομών επιστροφής. Δύο τροχιές που καταλήγουν στην ίδια θέση μπορούν να αντιστοιχούν σε διαφορετική πιθανότητα επιστροφής. Το DynNav διερευνά αυτή την εξάρτηση από το ιστορικό με στοχαστική συνδεσιμότητα γράφων και αναζήτηση σε επαυξημένο χώρο καταστάσεων.
 
@@ -54,6 +70,18 @@ flowchart LR
 
 ## 4. Πειραματική τεκμηρίωση
 
+| Πείραμα | Καταγεγραμμένο αποτέλεσμα |
+|---|---|
+| [Odysseus · C04](contributions/04_irreversibility_returnability/) | 10 σημεία, τελικό σφάλμα 0,0543 m |
+| [Sentinel · C05](contributions/05_safe_mode_navigation/) | 167 σαρώσεις, ελάχιστη συντηρητική απόσταση 0,3172 m |
+
+| Odysseus | Sentinel |
+|:---:|:---:|
+| ![Odysseus measured trajectory](contributions/04_irreversibility_returnability/robot/native_mission_wheel_imu.svg) | ![Sentinel LiDAR mission](contributions/05_safe_mode_navigation/robot/lidar_safety_mission.svg) |
+
+Μετρήσεις συγκεκριμένων σεναρίων προσομοίωσης.
+
+
 | Κατηγορία | Επιστημονικό όριο |
 |---|---|
 | Μαθηματική ανάλυση | Ισχύς υπό δηλωμένες υποθέσεις |
@@ -90,3 +118,7 @@ streamlit run app/dashboard.py
 ## Άδεια
 
 [Apache-2.0](LICENSE).
+
+## Επιστημονική αναφορά
+
+Για επιστημονική αναφορά συμβουλευτείτε το [DynNav-R manuscript](paper/dynnav_r/README.md). Αναλυτικό ιστορικό: [τεκμήρια](RESEARCH_RECORD_GR.md).
