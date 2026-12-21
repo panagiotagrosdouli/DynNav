@@ -1,30 +1,24 @@
-# Paper-facing material
+# Research Manuscript and Scientific Evidence
 
-> **Current canonical manuscript:** [`dynnav_r/main.tex`](dynnav_r/main.tex). The remaining root-level DynNav-R draft and its original gap analysis are historical exploratory material; they are not current claims or publication evidence. Read [`dynnav_r/README.md`](dynnav_r/README.md), [`dynnav_r/NOVELTY_BOUNDARIES.md`](dynnav_r/NOVELTY_BOUNDARIES.md), and the repository [`CLAIM_EVIDENCE_MATRIX.md`](../CLAIM_EVIDENCE_MATRIX.md) for the active scope.
+> **Canonical manuscript:** [DynNav-R — LaTeX source](dynnav_r/main.tex). This is research manuscript material, not evidence of publication or peer-review acceptance.
 
-This directory contains manuscript-oriented notes and artifacts for a possible DynNav research paper.
+## Research scope
 
-**Status:** **Planned / Pending Validation.** A manuscript structure or conceptual contribution list is not evidence of a completed publication, accepted paper, statistically supported claim, or validated robotics system.
+The central research question concerns history-conditioned returnability and navigation under action-triggered stochastic topology changes. Occupancy risk, uncertainty and mission supervision provide related context; they should not be conflated with independently established contributions.
 
-## Additional provisional study
+| Resource | Purpose |
+|---|---|
+| [Manuscript guide](dynnav_r/README.md) | Active manuscript organization |
+| [Novelty boundaries](dynnav_r/NOVELTY_BOUNDARIES.md) | Scope and limitations of originality claims |
+| [Claim–evidence matrix](../CLAIM_EVIDENCE_MATRIX.md) | Traceability of scientific assertions |
+| [Exploratory robustness study](../RESEARCH_DISCOVERY.md) | Separate provisional investigation |
 
-[`../RESEARCH_DISCOVERY.md`](../RESEARCH_DISCOVERY.md) records a separate exploratory robustness study of uncertain action-trigger execution and noisy crossing observations. It includes a selective literature map, rejected candidate questions, the exact belief update, synthetic results, and explicit limits. The study is **not** part of the current canonical manuscript and does not support a novelty claim yet; it needs systematic literature screening and broader experiments before manuscript integration.
+Root-level historical DynNav-R drafts and their original gap analysis are retained for research history, not as current claims. The exploratory robustness study concerns uncertain trigger execution and noisy crossing observations; it requires systematic literature screening and broader experiments before manuscript integration.
 
-## Evidence requirements
+## Publication-quality evidence
 
-Paper figures and tables should be generated from raw files under [`../results/`](../results/README.md). Reported values must retain their configuration, seed, command, and commit provenance.
+Before advancing a research claim, define fair baselines and ablations, report multiple seeds where appropriate, quantify uncertainty and effect sizes, disclose failures, and distinguish synthetic, simulator and physical experiments.
 
-Before a contribution is stated as a final research result, the repository needs:
+Generate figures and tables from [raw results](../results/README.md), retaining the configuration, seed, command and revision. ROS 2/Nav2, Gazebo and physical validation require distinct evidence.
 
-- fair baseline and ablation definitions;
-- multi-seed experiments;
-- confidence intervals and effect sizes;
-- failure-case reporting;
-- clear synthetic, simulation, and hardware labels;
-- reproducible figure and table scripts.
-
-## Proposed framing
-
-The current central question concerns dynamic replanning under occupancy risk, uncertainty, recoverability, and mission-level supervision. ROS2/Nav2, Gazebo, and physical-robot integration remain separate validation milestones.
-
-See [`../docs/REPOSITORY_AUDIT.md`](../docs/REPOSITORY_AUDIT.md), [`../docs/EVALUATION_PROTOCOL.md`](../docs/EVALUATION_PROTOCOL.md), and the [root README](../README.md).
+[Evaluation protocol](../docs/EVALUATION_PROTOCOL.md) · [Repository audit](../docs/REPOSITORY_AUDIT.md) · [Project overview](../README.md)
