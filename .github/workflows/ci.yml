@@ -68,6 +68,16 @@ jobs:
           python -m pytest -q --tb=short
           --cov=dynnav
           --cov-report=term-missing
+          --junitxml=results/pytest-${{ matrix.python-version }}.xml
+
+      - name: Upload regression report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-${{ matrix.python-version }}
+          path: results/pytest-${{ matrix.python-version }}.xml
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Reproducibility smoke tests
         if: matrix.python-version == '3.12'
