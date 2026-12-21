@@ -1,4 +1,4 @@
-# C01 — Physical-Robot Validation and Evidence README
+# C01 — Physical Validation Protocol and Historical Evidence
 
 **Contribution:** Learned A* Search / C01-ERGO  
 **Repository area:** `contributions/01_learned_astar/`  
@@ -6,7 +6,9 @@
 **Evidence status:** **REAL-MAP OFFLINE EXPERIMENT EXECUTED — PHYSICAL ROBOT NOT VALIDATED**  
 **Paper relevance:** Exploratory learning-augmented search. Not the central C00/DynNav-R history-conditioned hazard claim.
 
-## 1. Why this file exists
+> **Historical baseline:** This worklog starts from the November 2026 review below. For subsequent native Nav2 integration and December simulator outcomes, consult the [current C01 evidence](README.md) and [Atlas platform record](robot/README.md). These updates do not establish physical validation.
+
+## 1. Scope and provenance
 
 This is the evidence-bound worklog for Contribution 01. It records what the
 repository actually implemented, what was executed on GitHub Actions, which
@@ -96,7 +98,7 @@ upstream archive or sensor dataset to DynNav. Cite the original authors
 (Trekel et al., IROS 2025) and respect attribution/noncommercial/share-alike
 restrictions.
 
-## 4. What is NOT yet demonstrated
+## 4. Unresolved validation gates
 
 - No physical robot operating the **C01 learned heuristic**.
 - No measured real robot `/cmd_vel`, `/odom`, `/tf`, `/scan` and localization
