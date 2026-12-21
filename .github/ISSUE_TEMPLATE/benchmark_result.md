@@ -58,3 +58,10 @@ What does the result not prove?
 - [ ] Add ablation
 - [ ] Add failure analysis
 - [ ] Update documentation
+
+## Evidence provenance
+- Evidence class (software fixture / simulation / recorded replay / physical trial):
+- Dataset source, license, checksum and session split:
+- Commit SHA and workflow run URL:
+- Number of independent trials, exclusions and uncertainty intervals:
+- Failed or missing runs:
