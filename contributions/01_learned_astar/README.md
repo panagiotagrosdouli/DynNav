@@ -1,6 +1,20 @@
-# DynNav C01 — Learned Heuristics for Optimal A* Search
+# C01 · Atlas — Learning-Augmented Optimal Search
 
 [Ελληνικά](README_GR.md) · [Project README](../../README.md)
+
+## Research at a glance
+
+C01 investigates whether learned guidance can improve classical graph search without sacrificing the optimality conditions of the underlying algorithm. The native ERGO implementation uses a classical primary ordering and learned tie-breaking.
+
+| Research dimension | Evidence boundary |
+|---|---|
+| Search correctness | Evaluated against independent reference costs on specified grids |
+| Recorded-data transfer | Offline map and LiDAR-derived experiments; not physical execution |
+| ROS 2 integration | Native Nav2 planner-server checks |
+| Closed-loop navigation | Separate Gazebo experiments, including negative outcomes |
+| Physical robot | No verified C01 physical trials |
+
+**Reading guide:** [Mathematical formulation](#4-mathematical-formulation) · [Experiments](#8-experiments-and-results) · [Reproduction](#11-reproduction-and-code-map) · [Atlas platform](robot/README.md) · [Dataset](dataset/README.md) · [Physical validation](REAL_ROBOT_README.md).
 
 ## Evidence update — 2026-12-16
 
