@@ -35,3 +35,22 @@ Route success does not establish detection efficacy. Authorized capture-disjoint
 ## Reproducibility and limitations
 
 Physical DynNav validation is not established. [Full research record](RESEARCH_DOSSIER_EN.md) · [Code](code/) · [Experiments](experiments/) · [Tests](tests/) · [Fleet guide](../../robots/README.md).
+
+## Dataset programme — retained audit
+
+- official source: https://zenodo.org/records/18210878
+- remaining gate: Capture/session-disjoint labels and live defensive recovery missing.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+Recording publication slot; simulation is not physical validation or proof of efficacy.
+<!-- dynnav-research-video:end -->
+
+## Historical audit — 2026-12-10
+
+Detect anomalous observations and evaluate defensive responses.
+
+Recorded Dingo IDS workflow exists; normal recordings or injected test faults do not establish detection of actual attacks.
+
+Acquire authorized isolated labeled fault traces; measure false alarms, detection delay and recovery.
