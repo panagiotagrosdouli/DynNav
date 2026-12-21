@@ -1,4 +1,4 @@
-# DynNav technical documentation
+# DynNav — Research and Technical Documentation
 
 This directory documents the current publication-facing DynNav research program:
 
@@ -6,7 +6,7 @@ This directory documents the current publication-facing DynNav research program:
 
 The central question is whether executed action history can carry recoverability-relevant information that an endpoint-only, state-only marginal model discards when robot actions activate future topology hazards.
 
-## Primary research thread
+## Research reading guide
 
 For the current paper and evidence boundary, read in this order:
 
@@ -23,7 +23,7 @@ For the current paper and evidence boundary, read in this order:
 
 The earlier J0–J3 recoverability/risk program is retained as research history. Its protocol lives in [`archive/EXPERIMENT_PROTOCOL_V2_J0J3.md`](archive/EXPERIMENT_PROTOCOL_V2_J0J3.md) and must not be treated as the current paper claim.
 
-## Architecture and implementation references
+## System architecture and implementation
 
 - [`SYSTEM_ARCHITECTURE.md`](SYSTEM_ARCHITECTURE.md): package ownership and component boundaries.
 - [`NAVIGATION_PIPELINE.md`](NAVIGATION_PIPELINE.md): observation, planning, monitoring and replanning flow.
@@ -46,7 +46,7 @@ Publication-facing history-conditioned studies use the smallest comparison set r
 
 The state-only baseline is deliberately restricted. Its failure does not establish superiority over a general MDP/POMDP that retains the active hazard process.
 
-## Evidence levels
+## Evidence and validity boundaries
 
 DynNav separates implementation from empirical evidence:
 
@@ -59,7 +59,7 @@ DynNav separates implementation from empirical evidence:
 
 Numerical publication claims should be checked against [`../paper/dynnav_r/evidence_manifest.json`](../paper/dynnav_r/evidence_manifest.json) before reuse.
 
-## Verified commands
+## Reproduction commands
 
 From the repository root:
 
