@@ -1,4 +1,4 @@
-# DynNav configurations
+# Experiment Configuration and Reproducibility
 
 This directory contains versioned YAML inputs for deterministic DynNav runs.
 
@@ -10,7 +10,7 @@ This directory contains versioned YAML inputs for deterministic DynNav runs.
 - [`benchmark.yaml`](benchmark.yaml): benchmark configuration used by the `dynnav-benchmark` command when present.
 - [`research_suite.yaml`](research_suite.yaml): deterministic research-suite contract when present.
 
-## Usage
+## Reproducing configured runs
 
 From the repository root:
 
@@ -25,7 +25,7 @@ The installed benchmark entry point is:
 dynnav-benchmark --config configs/benchmark.yaml --out-csv results/benchmarks/dynnav_benchmark.csv --summary results/benchmarks/summary.md
 ```
 
-## Configuration policy
+## Configuration and reporting policy
 
 - Keep seeds, map dimensions, planner weights, starts, goals, and output paths explicit.
 - Do not report a result without the exact configuration and seed.
@@ -33,3 +33,7 @@ dynnav-benchmark --config configs/benchmark.yaml --out-csv results/benchmarks/dy
 - ROS2, Nav2, Gazebo, and hardware parameters are not validated by the default Python CI.
 
 See [`../docs/REPRODUCIBILITY.md`](../docs/REPRODUCIBILITY.md), [`../docs/EVALUATION_PROTOCOL.md`](../docs/EVALUATION_PROTOCOL.md), and the [root README](../README.md).
+
+## Reporting checklist
+
+For each reported run, retain the configuration, random seed, repository revision, dependency versions, command line and output artifact location. A deterministic configuration alone does not establish independent replication.
