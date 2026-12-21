@@ -1,4 +1,14 @@
-# C06 — Relay research robot
+# Relay · C06 — Resource-Constrained Navigation Research Platform
+
+Relay is a simulated differential-drive platform for mission planning under energy and communication constraints.
+
+[Research contribution](../README.md) · [Ελληνικά](../README_GR.md) · [SDF model](model.sdf)
+
+## Experimental scope
+
+The known-map mission reported in the parent contribution uses modeled resource constraints. Motion commissioning verifies simulator behavior, not electrical consumption or radio performance.
+
+For future physical validation, synchronize voltage, current, timestamps and communication observations. Electrical energy in joules is the time integral of voltage multiplied by current; received RSSI alone does not measure packet delivery reliability.
 
 ## Recorded Gazebo motion · C06
 
@@ -7,6 +17,8 @@
 Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 4096 messages. This simulation checks motion and sensors only.
 
 [Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757482660)
+
+## Platform architecture
 
 ![Relay model and intended architecture](overview.svg)
 
