@@ -1,4 +1,21 @@
-# Scout · C07 — Active Exploration Research Platform
+<h1 align="center">Scout · C07</h1>
+<p align="center">Active exploration · ROS 2 / Gazebo</p>
+
+<p align="center"><img src="overview.svg" width="640" alt="Scout engineering schematic"></p>
+
+*Simulated platform schematic, not physical hardware.*
+
+## Research architecture
+
+```mermaid
+flowchart LR
+ A[LiDAR and RGB observations] --> B[Candidate viewpoints]
+ B --> C[Gain and return feasibility scoring]
+ C --> D[Route execution]
+ D --> E[Coverage and return evaluation]
+```
+
+Conceptual research architecture, not evidence of integrated unknown-map exploration.
 
 Scout is a simulated differential-drive platform equipped with LiDAR, IMU and RGB sensing.
 
