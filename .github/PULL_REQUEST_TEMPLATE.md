@@ -32,3 +32,8 @@
 
 ## Reviewer notes
 <!-- Known issues, out-of-scope work, things requiring independent verification. -->
+
+## Automation and data integrity
+- [ ] Workflow permissions are least privilege; untrusted input is not interpolated into shell commands.
+- [ ] Failed checks are retained and not bypassed.
+- [ ] Recorded-data claims identify source, license, checksum and split; generated fixtures are not empirical evidence.
