@@ -42,3 +42,22 @@ Synchronized current, voltage and radio telemetry, including transmission attemp
 ## Reproducibility
 
 [Full protocols and evidence](RESEARCH_DOSSIER_EN.md) · [Code](code/) · [Experiments](experiments/) · [Results](results/) · [Fleet guide](../../robots/README.md).
+
+## Dataset programme — retained audit
+
+- official source: https://github.com/GiovanniPettorru/multimodal-RSSI-localization-dataset
+- remaining gate: Energy and radio are not jointly measured; synchronized current/voltage needed.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+Recording publication slot; simulation is not physical validation or proof of efficacy.
+<!-- dynnav-research-video:end -->
+
+## Historical audit — 2026-12-10
+
+Plan under energy and communication constraints.
+
+Recorded Dingo odometry evaluation exists; motion-derived resource proxies are not measured energy or radio performance.
+
+Acquire synchronized current, voltage and wireless telemetry; compare joules and link availability.
