@@ -58,3 +58,10 @@ def test_normalization_output_overflow_is_rejected(tmp_path):
     loader = make_loader(tmp_path, [0, 0, 1e35, 0, 0], [1, 2, 3, 4, 5])
     with pytest.raises(ValueError, match="Nonfinite normalization"):
         loader.build_feature_matrix(["feature"], "target")
+
+
+@pytest.mark.parametrize("fit_rows", [0, -1, 5, True, 1.5])
+def test_direct_normalization_rejects_invalid_split(tmp_path, fit_rows):
+    loader = make_loader(tmp_path, [1, 2, 3, 4, 5])
+    with pytest.raises(ValueError, match="fit_rows"):
+        loader.normalize_column("feature", fit_rows)
