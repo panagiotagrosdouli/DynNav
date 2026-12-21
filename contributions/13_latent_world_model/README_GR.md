@@ -1,63 +1,37 @@
-# Λανθάνον μοντέλο κόσμου
+<h1 align="center">Orion · C13</h1>
+<p align="center"><strong>Λανθάνον μοντέλο κόσμου</strong></p>
+<p align="center">DynNav · Panagiota Grosdouli</p>
+<p align="center"><a href="README.md">English</a> · <a href="robot/README.md">Orion</a> · <a href="RESEARCH_DOSSIER_GR.md">Αναλυτικά τεκμήρια</a></p>
 
-## Καταγεγραμμένη κίνηση στο Gazebo · C13
+<p align="center"><img src="robot/research_video.gif" width="720" alt="Orion simulation recording"></p>
 
-![C13 Gazebo](robot/rendered.gif)
+*Καταγραφή προσομοίωσης, όχι φυσική επικύρωση.* [Provenance](robot/research_video.json)
 
-### Τι υλοποιήθηκε και τι μετρήθηκε — Orion
+## Ερευνητικό ερώτημα
 
-| Στάδιο | Τεκμηρίωση |
-|---|---|
-| Μέθοδος | Εκπαίδευση ντετερμινιστικής μετάβασης tanh οκτώ καταστάσεων από πραγματικές προσομοιωμένες εντολές/κίνηση και χρήση πρόβλεψης στην ανάδραση. |
-| Εκτέλεση και αποτέλεσμα | MSE ταχύτητας 0,000120 έναντι 0,000579· 87 εντολές τροποποιήθηκαν. |
-| Περιορισμοί | Κοινό σύντομο προφίλ, όχι πλήρες RSSM ή επικύρωση μεγάλου ορίζοντα. |
+Πόσο αξιόπιστα προβλέπει ένα μαθημένο μοντέλο τη δυναμική του ρομπότ υπό δεδομένες ενέργειες;
 
-**Αρχεία:** [κώδικας εκτέλεσης](../../scripts/research_missions/train_transition.py) · [μετρήσεις](../../scripts/research_missions/transition.json) · [run 49315459750](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49315459750) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/) · [tests](tests/).
+## Μέθοδος
 
-**Δεδομένα και αναπαραγωγή:** [c09_c13_mrclam_alignment_excerpt_2026-12-14.json](../../evidence/c09_c13_mrclam_alignment_excerpt_2026-12-14.json) · [c13_mrclam_cross_robot_rollout_2026-12-10.json](../../evidence/c13_mrclam_cross_robot_rollout_2026-12-10.json). [Οδηγίες εκτέλεσης του στόλου](../../robots/README.md#run-one-or-more-robots) · [επαλήθευση καταγραφών](../../scripts/rendered_fleet/extract_verified.py). Το GIF είναι πέντε αυθεντικά καρέ από τον έλεγχο κίνησης, όχι βίντεο της χωριστής αλγοριθμικής αποστολής. Η πλήρης επικύρωση παραμένει ανοικτή.
+Ο πιλοτικός έλεγχος χρησιμοποιεί ντετερμινιστική μετάβαση tanh οκτώ καταστάσεων. Εννοιολογικά, $z_{t+1}=f_\theta(z_t,a_t)$. Δεν αποτελεί πλήρες στοχαστικό RSSM.
 
+| Μέτρηση | Αποτέλεσμα |
+|---|---:|
+| MSE ταχύτητας persistence | 0,000579 |
+| MSE μαθημένου μοντέλου | 0,000120 |
+| Σχετική μείωση MSE | 79,27% |
+| Τροποποιημένες μη μηδενικές εντολές | 87 |
 
-Ανεξάρτητη επαλήθευση των 5 πρωτότυπων καρέ, των SHA-256 και των μηνυμάτων MCAP: [έκθεση επαλήθευσης στόλου](../../robots/rendered_verification_49300308130.json). Η καταγραφή δεν πιστοποιεί πλήρη ερευνητική αποστολή ή φυσικό ρομπότ.
+Η μείωση υπολογίζεται από στρογγυλοποιημένες τιμές. Το κοινό σύντομο προφίλ δεν αποδεικνύει γενίκευση μεγάλου ορίζοντα. Απαιτούνται ανεξάρτητες τροχιές και σύγκριση με κινηματικά μοντέλα.
 
-Πέντε αυθεντικά καρέ από την κάμερα παρατήρησης. Ο έλεγχος κίνησης έδωσε scan × 28. Το κοινό αρχείο MCAP της ομάδας περιέχει 3961 μηνύματα. Η καταγραφή αφορά προσομοίωση και δεν πιστοποιεί την ερευνητική αποστολή.
+[Transition code](../../scripts/research_missions/train_transition.py) · [Measured report](../../scripts/research_missions/transition.json) · [MR.CLAM evidence](../../evidence/c13_mrclam_cross_robot_rollout_2026-12-10.json)
 
-[Καρέ](robot/rendered.png) · [Τροχιά](robot/rendered.csv) · [Μεταδεδομένα](robot/rendered.json) · [Αρχείο ROS](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759252324)
+## Ρομποτική πλατφόρμα
 
-## Το ερευνητικό ρομπότ Orion (C13)
+| Σχεδιαστικό διάγραμμα | Μετρημένη κίνηση |
+|:---:|:---:|
+| ![Orion](robot/overview.svg) | ![Trajectory](robot/measured_commissioning.svg) |
 
-![Σχεδιαστικό διάγραμμα του Orion](robot/overview.svg)
+## Αναπαραγωγή
 
-**Αποστολή-στόχος:** Προβλέπει την κίνηση μετά από ενέργεια. Αισθητήρες: imu, lidar. Ξεχωριστό μοντέλο Gazebo και ROS 2 topics `/model/c13/...`.
-
-[Μοντέλο, λειτουργία και όρια](robot/README.md) · [SDF](robot/model.sdf) · [ROS 2/Gazebo εκτέλεση και τροχιές](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
-
-Η εικόνα είναι σχεδιαστική απεικόνιση. Ο αρχικός έλεγχος εκτελεί κίνηση και καταγράφει πραγματικά μηνύματα του simulator· δεν πιστοποιεί την αποστολή-στόχο ούτε φυσικό ρομπότ.
-
-### Μετρημένη εκτέλεση ROS 2 / Gazebo — 14/12/2026
-
-![Μετρημένη τροχιά και ταχύτητα Orion](robot/measured_commissioning.svg)
-
-**PASS — έλεγχος κίνησης:** μετατόπιση 0.469 m, 101 δείγματα θέσης, 101 μηνύματα οδομετρίας και 108 IMU. Πρόκειται για πραγματική εκτέλεση προσομοίωσης, όχι καταγραφή φυσικού ρομπότ. Ο έλεγχος κίνησης δεν πιστοποιεί την ερευνητική αποστολή.
-
-[Μετρήσεις JSON](robot/measured_commissioning.json) · [Ακατέργαστα αρχεία εκτέλεσης](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753534888)
-
-
-
-[English](README.md)
-
-## Πραγματικά δεδομένα — ενημέρωση 10/12/2026
-
-**Στόχος:** Πρόβλεψη μελλοντικών καταστάσεων υπό παρατηρημένες ενέργειες.
-
-**Κατάσταση τεκμηρίωσης:** Υπάρχει workflow δυναμικής Dingo· δεν τεκμηριώθηκε εδώ μεταφορά σε ανεξάρτητη ακολουθία ή υπεροχή λανθάνοντος μοντέλου.
-
-**Επόμενη επιστημονική εργασία:** Εκπαίδευση σε καταγεγραμμένα ζεύγη εντολών-κίνησης και αξιολόγηση ανεξάρτητων ακολουθιών ανά ορίζοντα πρόβλεψης.
-
-Δεν τεκμηριώνεται φυσική εκτέλεση από offline δεδομένα. Τα συνθετικά πειράματα παραμένουν ιστορικοί έλεγχοι λογισμικού, όχι τελικά πραγματικά δεδομένα. [Κεντρικό σχέδιο](../../docs/AUTHENTIC_DATA_TRANSITION.md).
-
-
-Η C13 αποτελεί αυτοτελή ερευνητική κατεύθυνση του DynNav. Για τις λεπτομέρειες του υπάρχοντος κώδικα, τις μαθηματικές παραδοχές και τις εντολές εκτέλεσης, βλ. [αγγλική τεχνική τεκμηρίωση](README.md).
-
-[C13 πειραματικά όρια και εκκρεμείς έλεγχοι](../../docs/RESEARCH_PROGRESS_MATRIX.md#c13)
-
-[Αποτελέσματα και όρια αξιολόγησης](../../docs/PHASE2_RESULTS.md)
+[Πλήρης τεκμηρίωση](RESEARCH_DOSSIER_GR.md) · [Experiments](experiments/) · [Tests](tests/) · [Fleet guide](../../robots/README.md).
