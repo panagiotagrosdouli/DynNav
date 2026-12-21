@@ -1,4 +1,13 @@
-# C04 — Odysseus research robot
+# Odysseus · C04 — Returnability Research Platform
+
+Odysseus is a simulated differential-drive platform for outbound and return navigation experiments.
+
+[Research contribution](../README.md) · [Ελληνικά](../README_GR.md) · [SDF model](model.sdf)
+
+## Experimental scope
+
+Evaluate return feasibility and independently measured terminal position. Successful return on a static map does not establish robustness to action-triggered topology changes. Motion commissioning is distinct from algorithm-specific evaluation.
+
 
 ## Recorded Gazebo motion · C04
 
@@ -7,6 +16,8 @@
 Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
 
 [Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759591702)
+
+## Platform architecture
 
 ![Odysseus model and intended architecture](overview.svg)
 
@@ -30,7 +41,7 @@ Run from the repository root using the [fleet guide](../../../robots/README.md).
 
 [Observed trace and report](measured_commissioning.json) · [Exact CI job](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/job/151662471262) · [Raw artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753839005). Source revision: `f7f8b4ec4c8e1d27caa84d7075e6b39c2fb7da7a`. These are simulated sensor measurements, not physical robot data.
 
-## Native contribution mission: observed negative result
+## Experimental evidence — failed return mission
 
 ![Native route versus observed Gazebo trajectory](native_mission_observed.svg)
 
