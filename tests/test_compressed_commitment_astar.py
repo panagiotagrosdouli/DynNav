@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import importlib
+from collections import Counter
+
 import pytest
 
 from dynnav.commitment_hazard import CommitmentClosure, CommitmentHazardModel
@@ -91,3 +94,31 @@ def test_compressed_matches_raw_on_alternative_routes(probability, risk_weight):
     assert compressed.path[0] == start
     assert compressed.path[-1] == goal
     assert 0.0 <= compressed.minimum_return_probability <= compressed.final_return_probability <= 1.0
+
+
+def test_return_oracle_cache_is_per_search_and_history(monkeypatch):
+    module = importlib.import_module("dynnav.planners.compressed_commitment_astar")
+    original = module._return_probability
+    calls = Counter()
+
+    def counted(grid, cell, safe, quotient, events, max_hazard_cells):
+        calls[(cell, events)] += 1
+        return original(grid, cell, safe, quotient, events, max_hazard_cells)
+
+    monkeypatch.setattr(module, "_return_probability", counted)
+    grid = GridMap.from_obstacles(4, 3)
+    start, goal = (0, 1), (3, 1)
+    model = CommitmentHazardModel((CommitmentClosure(
+        trigger=((0, 1), (1, 1)), closure_cell=(0, 1), closure_probability=0.5,
+    ),))
+    for safe in ({start}, {goal}):
+        calls.clear()
+        result = compressed_commitment_astar(
+            grid, start, goal, safe_cells=safe, hazard_model=model,
+        )
+        assert result.success
+        assert calls
+        assert max(calls.values()) == 1
+        assert all(any(cell == key[0] for key in calls) for cell in result.path)
+        if safe == {goal}:
+            assert result.final_return_probability == 1.0
