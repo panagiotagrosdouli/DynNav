@@ -1,4 +1,21 @@
-# Sentinel · C05 — Runtime Supervision Research Platform
+<h1 align="center">Sentinel · C05</h1>
+<p align="center">Runtime supervision research platform · ROS 2 / Gazebo</p>
+
+<p align="center"><img src="overview.svg" width="640" alt="Sentinel engineering schematic"></p>
+
+*Simulated platform schematic, not physical hardware.*
+
+## Evaluation overview
+
+```mermaid
+flowchart LR
+ A[Sensor observations] --> B[Supervisor]
+ B --> C[Velocity command]
+ C --> D[Robot dynamics]
+ D --> E[Independent stop measurement]
+```
+
+Conceptual validation chain. Commanded stop and measured stop are separate outcomes.
 
 Sentinel is a simulated differential-drive platform for supervisory control and fallback-state experiments.
 
