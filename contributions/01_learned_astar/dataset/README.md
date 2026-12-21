@@ -1,4 +1,7 @@
-# DynNav-RealSLAM v0 — Dataset Provenance and Task Generation
+<h1 align="center">DynNav-RealSLAM · v0</h1>
+<p align="center">Atlas · Dataset provenance and reproducible search tasks</p>
+
+[Atlas research](../README.md) · [Physical validation](../REAL_ROBOT_README.md)
 
 Status: implementation draft; zero newly captured own physical bags. Raw recordings remain outside Git. Existing simulated or external recordings are not own physical data.
 
@@ -12,6 +15,15 @@ Status: implementation draft; zero newly captured own physical bags. Raw recordi
 - Hilti 2022/2023 https://hilti-challenge.com/dataset-2023 and ESTS ROS2 TurtleBot4 https://github.com/Pr-mabouzahir/ESTS-ROS-Dataset are acquisition candidates, not acquired.
 
 ## Data provenance model
+
+```mermaid
+flowchart LR
+ A[Source recordings] --> B[Site-level split]
+ B --> C[Map export and hashes]
+ C --> D[Reachable start-goal tasks]
+ D --> E[Exact BFS labels]
+```
+
 
 Keep externally recorded data, simulator recordings and newly acquired physical data separate. Derived search tasks inherit the source map provenance but are generated planning queries, not observed robot trajectories. Partition by independent site or session before training and evaluation to limit leakage.
 
