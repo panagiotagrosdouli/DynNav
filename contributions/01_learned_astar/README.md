@@ -703,52 +703,9 @@ Publication gates: external sites, prior-art comparison, prospective locked prot
 
 
 
-## Global certified landmark optimization — 2026-12-13 (synthetic pilot)
+## Archived synthetic software pilots
 
-Extends #350 from a 32-subset pool to all fixed-cardinality subsets of the candidate landmarks via include/exclude branch-and-bound, a strict-f mandatory expansion bound and a subset-zeta transform. Optional A* expansion budgets preserve explicit unresolved candidates and an objective certificate gap. Ties use the smallest numeric subset mask. See [proof and reproduction](docs/GLOBAL_CERTIFIED_LANDMARKS_2026-12-13.md), [implementation](code/global_certified_landmarks.mjs), [regression](tests/test_global_certified_landmarks.mjs), [synthetic evidence](results/global_certified_landmarks_synthetic_2026-12-13.json) and [LiDAR replay CLI](experiments/eval_global_certified_landmarks.mjs).
-
-Executed in isolated JS on 40 synthetic grids: 30720 bound/route checks, 80 exhaustive-winner checks and 400 budget checks. No MIT/Örebro full-space run, new training, independent site, total RAM or native timing result. Calibration BFS and bound-table memory are additional costs. Neural ordering remains an extension point. This does not close the global real-map publication gate.
-
-
-## Learned global certified ordering — 2026-12-13 (synthetic pilot)
-
-Adds train-only standardized linear and 10-8-1 MLP ensemble scores as optional landmark permutations for the unchanged certified selector. 192 labels from 24 generated training maps; 14 seed-disjoint synthetic evaluation maps, including full 16-landmark spaces at k=4 and k=8. All 84 policy/condition runs recovered the exhaustive calibration winner; 168 budget audits passed. Total A* expansions by method: index 133650; gap 332212; bound_singleton 211391; bound_greedy 332212; linear 297634; mlp 319614. See [protocol and limitations](docs/LEARNED_GLOBAL_ORDER_2026-12-13.md), [implementation](code/learned_global_order.mjs), [experiment](experiments/eval_learned_global_order.mjs), [result/weights](results/learned_global_order_synthetic_2026-12-13.json) and [regression](tests/test_learned_global_order.mjs). No new real-data, physical, timing or RSS claim; CI remains blocked and no merge has occurred.
-
-
-## Adaptive branch ordering and tie-aware certificates — 2026-12-13 (synthetic pilot)
-
-Optional dynamic sibling priority and certified lexicographic tie pruning extend the global selector without changing default behavior. Three supervised MLPs trained on 2500 branch labels from 20 generated grids; 12 seed-disjoint generated evaluation grids, 72 exhaustive-winner and 144 budget audits passed. Total expansions: original 24234; tie_only 24234; min_mask 24234; lower_bound 24234; greedy_completion 24234; learned 81615. See [proof and protocol](docs/ADAPTIVE_BRANCH_POLICY_2026-12-13.md), [policy](code/adaptive_branch_policy.mjs), [experiment](experiments/eval_adaptive_branch_policy.mjs), [results and weights](results/adaptive_branch_policy_synthetic_2026-12-13.json), [test](tests/test_adaptive_branch_policy.mjs). No RL/GNN, new LiDAR, physical, timing or RSS claim; CI not verified.
-
-
-## Reinforcement learning for certified branch ordering — 2026-12-13 (synthetic pilot)
-
-Optional binary branchChoice selects visit order only; certified exclusion is unchanged. Episodic REINFORCE learns from actual search-work reward, with a linear Bernoulli policy, 3 seeds, 768 episodes and 23224 binary decisions. On 12 new generated grids, 72 exhaustive-winner and 144 budget audits passed. Total A* expansions: index 17977; min_mask 17977; lower_bound 17984; greedy_completion 17901; random 21981; rl_frozen 17977. See [protocol and limitations](docs/RL_BRANCH_POLICY_2026-12-13.md), [policy](code/rl_branch_policy.mjs), [experiment](experiments/eval_rl_branch_policy.mjs), [results and weights](results/rl_branch_policy_synthetic_2026-12-13.json), [test](tests/test_rl_branch_policy.mjs). No deep RL/GNN, real-data, physical, timing or RSS claim; native CI unverified.
-
-
-## Graph actor-critic for certified branch ordering — 2026-12-13 (synthetic pilot)
-
-Trainable one-layer graph message passing and actor/critic heads with terminal reward, compared to a matched no-edge ablation and prior frozen linear RL. 12 training maps, 10 new seed-disjoint evaluation maps, 60 exhaustive-winner and 120 budget audits passed. Total A* expansions: index 176532; lower_bound 176532; greedy_completion 176532; linear_rl 176532; noedge_ac 176532; graph_ac 176532. See [protocol](docs/GRAPH_ACTOR_CRITIC_2026-12-13.md), [policy](code/graph_actor_critic.mjs), [experiment](experiments/eval_graph_actor_critic.mjs), [results and weights](results/graph_actor_critic_synthetic_2026-12-13.json), [test](tests/test_graph_actor_critic.mjs). No learned pruning, multi-layer deep GNN, new LiDAR, physical, timing/RSS or green CI claim.
-
-
-## Anti-collapse graph policy — 2026-12-13 (synthetic pilot)
-
-Zero-bias graph actor-critic with matched terminal/entropy/cost-to-go arms, frozen read-only search telemetry, and a held-out synthetic rooms generator. 12 training maps, 10 evaluation maps, 80 exact winner and 240 budget audits passed in isolated JS. Total A* expansions: index 14185; greedy_completion 14148; random 15520; old_graph 14185; terminal 53621; entropy 53621; step_entropy 53621; step_sampled 15522. See [protocol](docs/ANTI_COLLAPSE_POLICY_2026-12-13.md), [policy](code/anti_collapse_policy.mjs), [experiment](experiments/eval_anti_collapse_policy.mjs), [results and weights](results/anti_collapse_policy_synthetic_2026-12-13.json), [test](tests/test_anti_collapse_policy.mjs). No new real-data, physical, timing/RSS or green CI claim; entropy and action diversity do not establish superiority.
-
-
-## Hybrid certified policy selection — 2026-12-13 (synthetic pilot)
-
-Counterfactual paired full-policy executions train four MLP ensembles; empirical one-sided calibration margin and conservative fallback to classical greedy completion. 40 training maps, 16 separate calibration maps, 12 evaluation maps including held-out rooms family. 96 exact comparisons and 288 budget audits passed; full-budget aliases share paired evidence. Total expansions: greedy_completion 57418; index 57451; gap 83308; bound_greedy 83308; reverse 701182; ungated 59638; gated 57418; oracle 57256. Gated switches 0/12; calibration margin 64.558050. See [protocol](docs/HYBRID_CERTIFIED_POLICY_2026-12-13.md), [policy](code/hybrid_certified_policy.mjs), [experiment](experiments/eval_hybrid_certified_policy.mjs), [results and weights](results/hybrid_certified_policy_synthetic_2026-12-13.json), [test](tests/test_hybrid_certified_policy.mjs). No probabilistic confidence or slowdown guarantee, new LiDAR, physical, timing/RSS or green CI claim.
-
-
-## Cardinality-aware certified bounds and strong branching — 2026-12-13 (synthetic pilot)
-
-New optional integer lower bound from truncated submodular rescue coverage, top-r marginal upper bounds and joint query coupling. Strong branching compares feasible child bounds; default selector behavior unchanged. 12 generated maps, 562 internal branch audits (1 strict increases), 60 exact winner checks, 180 budget audits. Total A* expansions: union_fixed 19644; cardinality_fixed 19644; union_strong 19849; cardinality_strong 19849; cardinality_strong_low 19644. See [proof/protocol](docs/CARDINALITY_BOUND_2026-12-13.md), [implementation](code/global_certified_landmarks.mjs), [experiment](experiments/eval_cardinality_bound.mjs), [results](results/cardinality_bound_synthetic_2026-12-13.json), [test](tests/test_cardinality_bound.mjs). Bound lookups and generated nodes reported separately; no new LiDAR, physical, timing/RSS or green CI claim.
-
-
-## Lossless memory-efficient certified bound storage — 2026-12-13 (synthetic pilot)
-
-Optional adaptive unsigned-width dense tables, constant path-floor queries, sparse rescue masks with bounded direct-mapped cache, and auto selection; original dense32 default preserved. 12 generated maps, 1649664 exact bound equality checks, 48 winner checks and 144 budget checks. Retained typed-byte sum: dense32 1649664; adaptive 76800; sparse 9648; auto 74339. All selector results match exactly. See [proof/protocol](docs/BOUND_STORAGE_2026-12-13.md), [implementation](code/global_certified_landmarks.mjs), [experiment](experiments/eval_bound_storage.mjs), [results](results/bound_storage_synthetic_2026-12-13.json), [test](tests/test_bound_storage.mjs). Typed payload excludes object/temporary memory and RSS; no new LiDAR, physical, timing or green CI claim.
-
+Eleven generated-result pilots were withdrawn from the active tree in PR #694. Their historical descriptions remain in Git history; they are not recorded-data evidence. Implementation and regression tests remain available.
 
 ## Native bound-storage component microbenchmark — 2026-12-13
 
@@ -758,16 +715,6 @@ Native Node v22.16.0 Linux measurements: four generated rescue histogram familie
 ## Hardware-aware storage cost prediction — 2026-12-13
 
 Native component study with 20 generated conditions, 12 training and 8 held-out, 240 isolated Node workers and 5,873,664 evaluated outputs with matching digests. Three six-coefficient nonnegative cost models predict adaptive/sparse0/sparse64 latency; fixed existing auto separately measured. Held-out sum of median times: learned 138.959 ms, auto 230.897 ms, adaptive 225.729 ms, retrospective oracle 138.316 ms. Learned matches oracle mode 7/8 and retains 64.52% fewer typed bytes than auto across these conditions. See [protocol and limitations](docs/HARDWARE_AWARE_STORAGE_2026-12-13.md), [benchmark](experiments/benchmark_storage_policy_native.mjs), [compact results and weights](results/hardware_aware_storage_2026-12-13.json). Exact component excerpt, one hardware environment, synthetic known workload metadata, offline selection from paired measured costs; not integrated online, not full A*, LiDAR, physical or green CI evidence. Default unchanged.
-
-
-## Online exact storage adaptation — 2026-12-13
-
-Optional online sparse-to-dense promotion based on observed cache-miss scan work and per-query typed-payload cap (including logical transition overlap). Constant floor and exact mask arithmetic preserved; original default unchanged. 412416 grid bound comparisons, 86400 controlled stream comparisons, 60 winner and 180 budget checks; all selector results identical to dense32. See [protocol](docs/ONLINE_STORAGE_2026-12-13.md), [implementation](code/global_certified_landmarks.mjs), [experiment](experiments/eval_online_storage.mjs), [results](results/online_storage_synthetic_2026-12-13.json), [test](tests/test_online_storage.mjs). No learned coefficients used online, no global RSS cap, native timing, real LiDAR, physical or green CI claim.
-
-
-## Shared-budget certified planner — 2026-12-13
-
-Optional aggregate typed payload cap across query tables, accounting for promotion overlap, plus integrated adaptive landmark planner, exact calibration subset selection and full-ALT fallback on incomplete certification. 1246248 bound comparisons, 36 exact winner checks, 108 budget checks and 540 independent BFS route audits on generated grids. See [protocol](docs/BUDGETED_CERTIFIED_PLANNER_2026-12-13.md), [wrapper](code/budgeted_certified_planner.mjs), [experiment](experiments/eval_budgeted_certified_planner.mjs), [results](results/budgeted_certified_planner_synthetic_2026-12-13.json), [test](tests/test_budgeted_certified_planner.mjs). No learned policy integrated, no global RSS cap, native timing, real LiDAR, physical or green CI claim.
 
 
 ## Recorded-grid shared-budget certified planner — 2026-12-13
