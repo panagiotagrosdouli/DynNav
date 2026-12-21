@@ -38,3 +38,23 @@ The straight-route repeat does not establish a causal benefit on turning routes.
 ## Reproducibility and limitations
 
 Physical validation is not established. [Full protocols and retained evidence](RESEARCH_DOSSIER_EN.md) · [Code](code/) · [Experiments](experiments/) · [Results](results/) · [Fleet guide](../../robots/README.md).
+
+## Dataset programme
+
+- Official source: https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/
+- Retained report: [evidence/c03_two_site_lidar_risk_2026-12-10.json](../../evidence/c03_two_site_lidar_risk_2026-12-10.json)
+- Remaining gate: Independent dynamic obstacle/hazard labels, safety ground truth absent.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Recording provenance](robot/research_video.json). Simulation execution is not physical validation or proof of efficacy.
+<!-- dynnav-research-video:end -->
+
+## Historical audit — 2026-12-10
+
+Compare distance and occupancy-weighted search on sensor-derived beliefs.
+
+Verified offline: 119 mapped scans, 9,672 beams, 2,458 comparable cells, Brier 0.1130 vs 0.25; two of three queries feasible, no planner advantage. Strict 100 ms TF protocol blocked; exploratory 200 ms bag window succeeded.
+
+Acquire independent occupancy and hazard labels, validate frame/time calibration and evaluate safety separately.
