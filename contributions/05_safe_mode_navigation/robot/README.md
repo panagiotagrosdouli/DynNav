@@ -1,4 +1,18 @@
-# C05 — Sentinel research robot
+# Sentinel · C05 — Runtime Supervision Research Platform
+
+Sentinel is a simulated differential-drive platform for supervisory control and fallback-state experiments.
+
+[Research contribution](../README.md) · [Ελληνικά](../README_GR.md) · [SDF model](model.sdf)
+
+## Experimental scope
+
+| Experiment | Reported outcome |
+|---|---|
+| Synthetic-risk commissioning | Three controller states exercised |
+| Gazebo static-wall approach | 167 scans; minimum conservative clearance 0.3172 m |
+| Physical stopping response | Not established |
+
+Distinguish commanded velocity from measured motion. The static-wall experiment does not establish collision avoidance across environments.
 
 ## Recorded Gazebo motion · C05
 
@@ -16,6 +30,8 @@ Five observed camera frames. Motion commissioning recorded scan × 27. The share
 
 [Image and sensor provenance](gazebo_rendered_evidence.json) · [ROS bag and full artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16759785742)
 
+
+## Platform architecture
 
 ![Sentinel model and intended architecture](overview.svg)
 
