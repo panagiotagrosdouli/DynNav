@@ -1,4 +1,4 @@
-# Atlas (C01) — Learned A* mobile robot
+# Atlas · C01 — Differential-Drive Research Platform
 
 Atlas is a **simulated differential-drive research platform** for C01 ERGO
 (learned tie-breaking in optimal A*). It is not a fabricated physical robot.
@@ -7,7 +7,7 @@ mechanical design.
 
 [Contribution](../README.md) · [Ελληνικά](../README_GR.md) · [Native Nav2 integration](../NATIVE_NAV2_COMMISSIONING.md) · [Physical validation protocol](../PHYSICAL_ROBOT_PROTOCOL.md)
 
-## Implementation status
+## System architecture and validation status
 
 | Component | Current evidence |
 |---|---|
@@ -18,7 +18,7 @@ mechanical design.
 | Full Atlas SLAM + Nav2 + learned ERGO | Not yet integrated and validated on the dedicated Atlas model |
 | Fabricated physical Atlas | No hardware connected; zero physical trials |
 
-## Robot model
+## Mechanical and sensor specification
 
 [Open SDF](model.sdf) · [Design schematic](overview.svg)
 
@@ -37,7 +37,7 @@ Gazebo topics are namespaced under `/model/c01/`: `cmd_vel`, `odometry`,
 World-pose ground truth is for independent simulator scoring, not a
 physical sensor or the intended navigation input.
 
-## Verified Atlas learned mission (known map)
+## Experimental evidence — known-map Atlas mission
 
 The trained seed-11 LILocBench MLP was used only for tie-breaking in ERGO.
 A ROS 2 wheel/IMU waypoint tracker executed the path in Gazebo.
@@ -58,9 +58,9 @@ This is a dedicated Atlas known-map mission, **not** SLAM-based autonomous
 Nav2 navigation. The report does not establish a timing advantage or
 generalization to real environments.
 
-## Separate Nav2 work (TurtleBot3)
+## Separate integration track — TurtleBot3
 
-The production [C01 C++ search](../../../ros2_ws/src/dynnav_nav2_cpp/include/dynnav_nav2_cpp/c01_ergo_search.hpp)
+The native [C01 C++ search](../../../ros2_ws/src/dynnav_nav2_cpp/include/dynnav_nav2_cpp/c01_ergo_search.hpp)
 and [Nav2 plugin](../../../ros2_ws/src/dynnav_nav2_cpp/src/c01_ergo_planner.cpp)
 passed 30 native tests, 10 action checks, three costmap tests and the
 planning-only shadow probe on a fixed synthetic grid.
