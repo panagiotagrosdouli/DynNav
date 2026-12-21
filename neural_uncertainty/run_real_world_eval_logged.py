@@ -2,6 +2,7 @@
 # Real World Evaluation with Logging (for plotting & CSV summary)
 # ================================================================
 
+import argparse
 import os
 import numpy as np
 import torch
@@ -11,7 +12,7 @@ from real_world_dataset_loader import RealWorldDatasetLoader
 from online_drift_uncertainty_exp import OnlineDriftUncertaintyAdapterExp
 
 FEATURE_COLS = ["entropy", "local_uncertainty", "speed"]
-TARGET_COL = "drift"
+TARGET_COL = "ground_truth_drift"
 
 
 def mse(a, b):
@@ -31,7 +32,10 @@ def compute_self_trust(error_sq: float, var: float, base_mse: float, base_var: f
 
 def main():
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    csv_path = os.path.join(base_dir, "drift_dataset.csv")
+    parser = argparse.ArgumentParser(description="Online diagnostic on externally verified chronological observations")
+    parser.add_argument("--csv", required=True, help="Chronologically ordered CSV with independently measured ground_truth_drift; provenance must be verified by the operator")
+    args = parser.parse_args()
+    csv_path = args.csv
 
     print(f"[RW-INFO] Loading dataset from: {csv_path}")
     loader = RealWorldDatasetLoader(csv_path)
@@ -59,7 +63,7 @@ def main():
     )
 
     # ================= Baseline =================
-    print("\n[RW-INFO] Baseline evaluation...")
+    print("\n[RW-INFO] Untrained reference diagnostic...")
     y_pred_base = adapter.predict(X_base).reshape(-1)
     base_mse = mse(y_pred_base, y_base)
 
@@ -69,8 +73,8 @@ def main():
         var_base_list.append(var_b.reshape(-1)[0])
     base_var = float(np.mean(var_base_list))
 
-    print(f"[RW-RESULT] Baseline MSE = {base_mse:.6f}")
-    print(f"[RW-RESULT] Baseline VAR = {base_var:.6f}")
+    print(f"[RW-RESULT] Untrained reference MSE = {base_mse:.6f}")
+    print(f"[RW-RESULT] Untrained reference VAR = {base_var:.6f}")
 
     # ================= Online phase =================
     mse_before = []
@@ -124,7 +128,7 @@ def main():
     np.save(os.path.join(out_dir, "self_trust.npy"), S_arr)
 
     print("\n[RW-INFO] Saved arrays to:", out_dir)
-    print("================ REAL-WORLD SUMMARY ================")
+    print("================ ONLINE DIAGNOSTIC SUMMARY ================")
     print(f"Prequential MSE (before observing each target) : {mse_before_arr.mean():.6f}")
     print(f"Same-sample post-update diagnostic MSE : {mse_after_arr.mean():.6f}")
     print(f"Average Self-Trust S                 : {S_arr.mean():.3f}")
@@ -132,8 +136,8 @@ def main():
 
     # ================= Summary CSV =================
     summary = {
-        "baseline_mse": [base_mse],
-        "baseline_var": [base_var],
+        "untrained_reference_mse": [base_mse],
+        "untrained_reference_var": [base_var],
         "prequential_mse": [float(mse_before_arr.mean())],
         "same_sample_post_update_mse": [float(mse_after_arr.mean())],
         "avg_self_trust": [float(S_arr.mean())],
