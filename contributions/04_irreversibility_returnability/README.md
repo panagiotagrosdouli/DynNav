@@ -42,3 +42,23 @@ The known-map Odysseus mission reported 10 waypoints and 0.0543 m terminal error
 ## Reproducibility and limitations
 
 Physical validation is not established. [Full protocols and retained evidence](RESEARCH_DOSSIER_EN.md) · [Code](code/) · [Experiments](experiments/) · [Results](results/) · [Fleet guide](../../robots/README.md).
+
+## Dataset programme — retained audit
+
+- official source: https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/
+- retained report: evidence/c04_real_recorded_changes_2026-12-10.json
+- remaining gate: No controlled action-triggered closure labels or actual physical return trials.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+Recording publication slot; simulation is not physical validation or proof of efficacy.
+<!-- dynnav-research-video:end -->
+
+## Historical audit — 2026-12-10
+
+Assess reachability to a reference base under changing observed topology.
+
+Verified offline: 934 scans, 76,025 beams; 245 prior-free cells later labeled occupied, 2,563 unknown/ambiguous. Independent pinned-source rerun reproduced the exact archive SHA-256; PR #287 merged. Not action-triggered causality or physical return.
+
+Compare verified recorded changes, independent map truth and controlled physical interventions; measure actual return success.
