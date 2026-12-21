@@ -37,3 +37,22 @@ Correlated frames prevent interpreting the marker result as independent scene-le
 ## Reproducibility
 
 [Full research record](RESEARCH_DOSSIER_EN.md) · [Experiments](experiments/) · [Tests](tests/) · [Fleet guide](../../robots/README.md).
+
+## Dataset programme — retained audit
+
+- official source: https://bringmeaspoon.org/
+- remaining gate: R2R text is not VLM input; licensed paired images and visual goal truth required.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+Recording publication slot; simulation is not physical validation or proof of efficacy.
+<!-- dynnav-research-video:end -->
+
+## Historical audit — 2026-12-10
+
+Ground vision-language goals in safe navigable observations.
+
+Interface/goal checks are not proof of actual model inference on real images.
+
+Acquire licensed RGB and goal labels; run identified VLM and report grounding and rejection accuracy.
