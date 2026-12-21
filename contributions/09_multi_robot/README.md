@@ -36,3 +36,22 @@ Body geometry, synchronization, completion rates, deadlocks and communication as
 ## Reproducibility and limitations
 
 Physical DynNav validation is not established. [Full research record](RESEARCH_DOSSIER_EN.md) · [Code](code/) · [Experiments](experiments/) · [Tests](tests/) · [Fleet guide](../../robots/README.md).
+
+## Dataset programme — retained audit
+
+- official source: https://asrl.utias.utoronto.ca/datasets/mrclam/
+- remaining gate: No deployed multi-robot coordination or collision ground truth.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+Recording publication slot; simulation is not physical validation or proof of efficacy.
+<!-- dynnav-research-video:end -->
+
+## Historical audit — 2026-12-10
+
+Coordinate paths and avoid conflicts among robots.
+
+Real multi-robot trajectories and transport evidence not established by this audit; software collision checks are separate.
+
+Acquire synchronized multi-robot poses and messages; evaluate collisions, deadlocks and coordination latency.
