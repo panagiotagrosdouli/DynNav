@@ -1,4 +1,18 @@
-# Contribution 09 — Multi-Robot Coordination under Uncertainty
+# C09 · Convoy — Multi-Robot Coordination under Uncertainty
+
+[Ελληνικά](README_GR.md) · [Research portfolio](../README.md) · [Convoy platform](robot/README.md)
+
+## Research at a glance
+
+C09 investigates decentralized coordination and proximity prediction under uncertain observations.
+
+| Evidence | Interpretation |
+|---|---|
+| UTIAS MR.CLAM ranges | Chronological offline proximity evaluation |
+| Gazebo route with virtual peer | Six waypoints; terminal error 0.0585 m |
+| Independent interacting robots | Joint timing, deadlock and collision evaluation remains open |
+
+A spatial route executed with a virtual peer does not establish decentralized coordination between independently controlled robots. Report minimum separation, completion rates, deadlocks and communication assumptions in future comparative experiments.
 
 ## Authentic recorded-data and ROS 2 evidence
 
