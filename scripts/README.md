@@ -1,17 +1,33 @@
-# Scripts
+# Experiment Execution and Artifact Generation
 
-This directory contains repository-level experiment, benchmark, media, and smoke-test entry points.
+This directory provides command-line entry points for research experiments, benchmarks, media generation and smoke tests.
 
-**Maturity:** Scripted Python workflows are **Implemented** where exercised by CI. Full clean-clone, Docker, link, media, ROS2, and Gazebo validation remains **Pending Validation**.
+## Execution environment
 
-## Verified CI entry points
+Run commands from the repository root after installing the development dependencies:
+
+```bash
+python -m pip install -e ".[dev]"
+```
+
+## Workflow catalog
+
+| Entry point | Purpose |
+|---|---|
+| `run_all.py` | Configured experiment execution |
+| `run_benchmarks.py` | Benchmark execution |
+| `run_research_suite.py` | Research suite |
+| `generate_research_assets.py` | Research media generation |
+| `make_demo_gif.py` | Demonstration animation |
+
+## Reproduce CI smoke commands
 
 ```bash
 python scripts/run_all.py --config configs/default.yaml --smoke --out-dir results/ci_smoke
 python scripts/run_benchmarks.py --config configs/default.yaml --smoke --out-dir results/ci_benchmarks
 ```
 
-Other documented entry points include:
+Additional documented commands:
 
 ```bash
 python scripts/run_research_suite.py --out-dir results/research_suite
@@ -19,19 +35,12 @@ python scripts/generate_research_assets.py
 python scripts/make_demo_gif.py
 ```
 
-Before relying on an optional script, inspect its `--help` output and source. Do not treat generated synthetic artifacts as hardware or Gazebo evidence.
+Inspect source and help output before using optional scripts.
 
-## Inputs and outputs
+## Data flow and validation
 
-- Inputs: YAML files under [`../configs/`](../configs/README.md).
-- Outputs: generated files under [`../results/`](../results/README.md) and media under [`../assets/`](../assets/README.md).
-- Tests: relevant behavior is covered under [`../tests/`](../tests/README.md).
+Inputs reside in [configs](../configs/README.md); generated outputs in [results](../results/README.md) and [assets](../assets/README.md). See [tests](../tests/README.md) for software verification.
 
-## Troubleshooting
+Preserve nonzero exit codes for required failures. MP4 generation may require an optional codec; GIF fallback does not establish MP4 success. Clean-clone, Docker, media and ROS 2/Gazebo validation require separate verification. Synthetic artifacts are not hardware evidence.
 
-- Run from the repository root so relative paths resolve consistently.
-- Install with `python -m pip install -e ".[dev]"` before invoking scripts.
-- MP4 generation may require an optional codec; a GIF or explicit fallback is not proof that MP4 generation succeeded.
-- Preserve non-zero exits for required failures.
-
-See the [root README](../README.md) and [`../docs/REPRODUCIBILITY.md`](../docs/REPRODUCIBILITY.md).
+[Reproducibility guide](../docs/REPRODUCIBILITY.md) · [Project overview](../README.md)
