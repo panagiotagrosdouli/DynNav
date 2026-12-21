@@ -67,7 +67,7 @@ def dynamic_obstacles(
     if grid.ndim != 2 or not grid.size:
         raise ValueError("grid must be a nonempty 2D array")
     count = cfg.get("dynamic_obstacle_count", 0)
-    if isinstance(count, bool) or not isinstance(count, (int, np.integer)) or count < 0:
+    if isinstance(count, bool) or not isinstance(count, int | np.integer) or count < 0:
         raise ValueError("dynamic_obstacle_count must be a nonnegative integer")
     if count == 0:
         return []
