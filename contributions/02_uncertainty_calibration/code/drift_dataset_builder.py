@@ -11,8 +11,8 @@ from info_gain_planner import (
 
 def compute_vo_drift(vo_df):
     """
-    Υπολογίζει VO drift ανά frame.
-    Drift = ||Δpose(i) - Δpose(i-1)||, όπως σε SLAM papers.
+    Legacy displacement-change proxy, not localization drift.
+    No independent ground truth or timestamp alignment is used.
     """
     drifts = [0.0]
     for i in range(1, len(vo_df)):
@@ -48,14 +48,14 @@ if __name__ == "__main__":
 
     vo_csv = "vo_trajectory.csv"
     coverage_csv = "coverage_grid_with_uncertainty.csv"
-    output_csv = "drift_dataset.csv"
+    output_csv = "displacement_proxy_dataset.csv"
 
     print("[DATASET] Loading VO trajectory...")
     vo_df = pd.read_csv(vo_csv)
 
-    print("[DATASET] Computing VO drift...")
+    print("[DATASET] Computing displacement-change proxy (not ground-truth drift)...")
     drifts = compute_vo_drift(vo_df)
-    vo_df["drift"] = drifts
+    vo_df["displacement_change_proxy"] = drifts
 
     print("[DATASET] Loading entropy & uncertainty maps...")
     prob_grid = load_coverage_grid(coverage_csv)
@@ -83,10 +83,10 @@ if __name__ == "__main__":
 
     vo_df["entropy"] = entropies
     vo_df["local_uncertainty"] = uncertainties
-    vo_df["speed"] = speeds
+    vo_df["displacement_per_frame"] = speeds
 
     # dataset columns
-    dataset = vo_df[["entropy", "local_uncertainty", "speed", "drift"]]
+    dataset = vo_df[["entropy", "local_uncertainty", "displacement_per_frame", "displacement_change_proxy"]]
     dataset.to_csv(output_csv, index=False)
 
     print(f"[DATASET] Saved drift dataset to: {output_csv}")
