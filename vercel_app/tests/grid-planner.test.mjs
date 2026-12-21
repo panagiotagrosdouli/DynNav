@@ -77,3 +77,16 @@ test("A* agrees with independent BFS on every 3x3 obstacle mask", () => {
     }
   }
 });
+
+test("invalid obstacle indices are rejected instead of silently ignored", () => {
+  for (const cell of [-1, 9, 1.5, NaN, Infinity, "1"]) {
+    assert.throws(() => findPath(3, [cell]), RangeError);
+  }
+  assert.deepEqual(findPath(3, [1, 1]), findPath(3, [1]));
+});
+
+test("non-default endpoints and zero-step routes", () => {
+  verifyPath(3, [4], findPath(3, [4], 8, 0), 8, 0);
+  assert.deepEqual(findPath(3, [], 4, 4), [4]);
+  assert.deepEqual(findPath(3, [4], 4, 4), []);
+});

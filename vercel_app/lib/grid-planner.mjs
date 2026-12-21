@@ -13,6 +13,9 @@ export function findPath(size, obstacles, start = 0, goal = size * size - 1) {
   const total = size * size;
   const valid = (cell) => Number.isInteger(cell) && cell >= 0 && cell < total;
   const blocked = new Set(obstacles);
+  for (const cell of blocked) {
+    if (!valid(cell)) throw new RangeError("Obstacle cell must be a valid grid index");
+  }
   if (!valid(start) || !valid(goal) || blocked.has(start) || blocked.has(goal)) return [];
   const heuristic = (cell) =>
     Math.abs(Math.floor(cell / size) - Math.floor(goal / size)) +
