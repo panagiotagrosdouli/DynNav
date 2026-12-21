@@ -19,11 +19,11 @@ print(f"[PLOT] Online samples = {len(mse_before)}")
 
 # ==================== Plot 1: MSE ====================
 plt.figure(figsize=(10,5))
-plt.plot(mse_before, label="MSE Before Online Adaptation", color="red")
-plt.plot(mse_after, label="MSE After Online Adaptation", color="green")
+plt.plot(mse_before, label="Pre-update squared error", color="red")
+plt.plot(mse_after, label="Same-sample post-update diagnostic", color="green")
 plt.xlabel("Online Sample Index")
 plt.ylabel("Squared Error")
-plt.title("Online Adaptation MSE Comparison (Real-World Style)")
+plt.title("Online adaptation diagnostics (provenance unverified)")
 plt.legend()
 plt.grid()
 
@@ -38,7 +38,7 @@ plt.plot(S, label="Self-Trust Score S", color="blue")
 plt.xlabel("Online Sample Index")
 plt.ylabel("Self-Trust Score (0–1)")
 plt.ylim(0,1)
-plt.title("Online Self-Trust Evolution (Real-World Style)")
+plt.title("Retrospective self-trust diagnostic")
 plt.grid()
 plt.legend()
 
