@@ -45,20 +45,67 @@ flowchart TD
 | Belief planning | [belief_commitment_astar.py](dynnav/planners/belief_commitment_astar.py) | Belief-conditioned predictive planning |
 | Scenario planning | [scenario_commitment_astar.py](dynnav/planners/scenario_commitment_astar.py) | Scenario-based evaluation |
 
-## Reported research evidence
+## Recorded-data experiments and robotics execution
 
-The following are repository-reported results, not newly reproduced measurements. Different protocols and frozen research versions must not be pooled as a single experiment.
+The experimental highlights below are restricted to repository-documented recorded sensor data and actual simulator execution. Recorded-data replay is not a new physical robot trial; Gazebo execution is simulation, not hardware evidence.
 
-| Study | Reported finding | Interpretation |
+| Track | Recorded-data source / evaluation | Open validation boundary |
 |---|---|---|
-| Core synthetic benchmark | 96 scenarios, 250 paired seeds per scenario; return failure 74.43% vs 66.60% | Scenario-level mean difference -7.82 percentage points; reported 95% CI [-10.90, -4.98] pp |
-| Critical-cut oracle | 34.51 ms exact vs 0.170 ms approximate at 12 hazards | Oracle timing only; not end-to-end planner speedup |
-| Legacy Gazebo integration | 24/24 valid runs | Integration evidence, not comparative efficacy |
-| G1 correlated Gazebo V4 | Common-cause slice: 7/10 vs 0/10 return-infeasible runs | Small simulator sample; robust planning trade-offs and dependence-specific benefit |
-| G5 quotient | 398,583 raw states vs 207 quotient states in an eight-module constructed example | Structural reduction, not a universal runtime improvement |
-| V4 held-out O2 | Belief Brier score 0.06011 vs prior 0.06734 and fixed marginal 0.13185 | Better predictive calibration in this benchmark; no established operational superiority over prior or detector |
+| C02 | MR.CLAM and LILocBench/Dingo pose and odometry calibration | Independent covariance labels and alignment |
+| C03 | LILocBench/Dingo recorded LiDAR risk planning | Turning-route execution |
+| C04 | LILocBench and IntelX recorded scene changes | Controlled action-triggered closure labels |
+| C05 | LILocBench Dingo: 2,400 recorded LiDAR scans | Physical stopping latency |
+| C06 | MiR100 recorded RSSI and separate Dingo motion data | Joint energy/radio measurements |
+| C07 | LILocBench and IntelX recorded scan novelty | Executed exploration and return |
+| C08 | NAVBOT25 labeled flows | Session-disjoint evaluation and live defensive recovery |
+| C09 | MR.CLAM recorded inter-robot ranges | Deployed coordination |
+| C10 | EWAP recorded pedestrian trajectories | Independent human-interaction policy evaluation |
+| C13 | Dingo and MR.CLAM recorded dynamics | Independent long-horizon validation |
 
-Read the [core contribution](CORE_CONTRIBUTION.md), [claim-evidence matrix](CLAIM_EVIDENCE_MATRIX.md), [failure cases](FAILURE_CASES.md), [finite-sample theory](G1_FINITE_SAMPLE_THEORY.md), [G1 V4 protocol](G1_CORRELATED_GAZEBO_V4_PROTOCOL.md) and [V4 experiment protocol](EXPERIMENT_PROTOCOL_V4.md) for definitions, baselines, assumptions and provenance.
+Sources and per-track reports: [authentic-data evidence index](docs/AUTHENTIC_CONTRIBUTION_INDEX.md) and [contribution documentation](contributions/README.md).
+
+### Evidence coverage across all research tracks
+
+The following status is a conservative summary of the [dated repository-wide audit](docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md), [bilingual evidence index](docs/AUTHENTIC_CONTRIBUTION_INDEX.md) and documented later C01–C14 updates. A recorded-data diagnostic does not establish the full research claim.
+
+| Track | Authentic evidence or outstanding requirement |
+|---|---|
+| C00 | Recorded-data and ROS integration evidence must be distinguished from physical safe-return validation. |
+| C01 | Real-map offline diagnostic and recorded Dingo replay; generated queries on a real map are not physical missions. |
+| C02 | 2,328 matched pose pairs, 699 held out; nominal 95% coverage was 39.77%, RMSE 0.535 m in the dated audit. |
+| C03 | 119 mapped scans, 9,672 beams; reported Brier 0.1130 vs 0.25, no established planner advantage. |
+| C04 | 934 recorded scans, 76,025 beams; 245 prior-free cells later labeled occupied; no causal closure proof. |
+| C05 | Recorded LiDAR replay; physical braking remains unmeasured. |
+| C06 | Recorded RSSI and motion; synchronized electrical energy measurements required. |
+| C07 | Recorded scan novelty; executed exploration and return required. |
+| C08 | Recorded labeled network flows; independent sessions and live defensive recovery required. |
+| C09 | Recorded inter-robot ranges; deployed coordination remains unvalidated. |
+| C10 | Recorded pedestrian trajectories; independent human-interaction validation required. |
+| C11 | Recorded language annotations; paired licensed images and visual goal truth required. |
+| C12 | Recorded geometry/scan diagnostics; independent temporal occupancy targets required. |
+| C13 | Recorded dynamics diagnostics; independent long-horizon validation required. |
+| C14 | Recorded motion context; hypothetical causal contrasts are excluded as empirical results. |
+| C15 | Recorded-data diagnostic reported in dated audit; native event-sensor validation gate remains. |
+| C16 | Recorded-data diagnostic reported; independent physical clients required. |
+| C17 | Recorded geometry diagnostic reported; calibrated semantic mapping validation required. |
+| C18 | Claim-specific measured dynamics and actuator validation not established by dated audit. |
+| C19 | Claim-specific operator-grounded LLM evaluation not established by dated audit. |
+| C20 | Independently labeled recorded failure evaluation not established by dated audit. |
+| C21 | Real observation/action/reward trajectories required by dated audit. |
+| C22 | Real trajectories and difficulty labels required by dated audit. |
+| C23 | Real calibrated multiview training validation not established by dated audit. |
+| C24 | Real calibrated multiview uncertainty validation not established by dated audit. |
+| C25 | Authorized recorded security evaluation and recovery evidence required by dated audit. |
+| C26 | Physical distributed-agent and communication validation not established by dated audit. |
+| C27 | Theory proposal; no independent empirical contribution claimed. |
+
+Negative findings and missing validation are retained. The dated audit is not a claim that later evidence does not exist; consult each linked module for subsequent updates.
+
+### Executed simulation evidence (not physical hardware)
+
+The repository documents native ROS 2/Nav2 and Gazebo runs, including both successful and failed missions. The C01 controller repeat failed its action-success gate; the C03 repeat succeeded on a straight route only. See the [C01 report](contributions/01_learned_astar/README.md) and [C03 report](contributions/03_belief_risk_planning/README.md).
+
+Synthetic benchmark results are intentionally excluded from this README's experimental highlights. They remain in the research archive as controlled software and mechanism checks. No new experiments were run for this documentation update.
 
 ## Scientific boundaries
 
@@ -91,6 +138,72 @@ The following items are open engineering and validation tasks, not completed fix
 - Native ROS 2 Jazzy/Nav2 planner integration in C++.
 - Gazebo Harmonic/TurtleBot3 simulation missions with recorded trajectories and reports.
 - Automated tests, evidence manifests, a Streamlit research dashboard and a project website.
+
+## Complete research programme (C00–C27)
+
+C00 is the core platform; C01–C26 are registered tracks of mixed maturity, and C27 is a theory proposal outside the executable registry. The two C07 directories represent one track. See the [registry](configs/contributions/registry.yaml), [maturity matrix](docs/CONTRIBUTION_MATURITY_MATRIX.md) and [authentic-data index](docs/AUTHENTIC_CONTRIBUTION_INDEX.md).
+
+| ID | Research module |
+|---|---|
+| C01 | [learned astar](contributions/01_learned_astar/) |
+| C02 | [uncertainty calibration](contributions/02_uncertainty_calibration/) |
+| C03 | [belief risk planning](contributions/03_belief_risk_planning/) |
+| C04 | [irreversibility returnability](contributions/04_irreversibility_returnability/) |
+| C05 | [safe mode navigation](contributions/05_safe_mode_navigation/) |
+| C06 | [energy connectivity](contributions/06_energy_connectivity/) |
+| C07 | [nbv exploration](contributions/07_nbv_exploration/) · [next best view](contributions/07_next_best_view/) |
+| C08 | [security ids](contributions/08_security_ids/) |
+| C09 | [multi robot](contributions/09_multi_robot/) |
+| C10 | [human language ethics](contributions/10_human_language_ethics/) |
+| C11 | [vlm navigation agent](contributions/11_vlm_navigation_agent/) |
+| C12 | [diffusion occupancy](contributions/12_diffusion_occupancy/) |
+| C13 | [latent world model](contributions/13_latent_world_model/) |
+| C14 | [causal risk attribution](contributions/14_causal_risk_attribution/) |
+| C15 | [neuromorphic sensing](contributions/15_neuromorphic_sensing/) |
+| C16 | [federated nav learning](contributions/16_federated_nav_learning/) |
+| C17 | [topological semantic maps](contributions/17_topological_semantic_maps/) |
+| C18 | [formal safety shields](contributions/18_formal_safety_shields/) |
+| C19 | [llm mission planner](contributions/19_llm_mission_planner/) |
+| C20 | [multimodal failure explainer](contributions/20_multimodal_failure_explainer/) |
+| C21 | [ppo navigation agent](contributions/21_ppo_navigation_agent/) |
+| C22 | [curriculum rl](contributions/22_curriculum_rl/) |
+| C23 | [gaussian splatting mapper](contributions/23_gaussian_splatting_mapper/) |
+| C24 | [nerf uncertainty](contributions/24_nerf_uncertainty/) |
+| C25 | [adversarial attack simulator](contributions/25_adversarial_attack_simulator/) |
+| C26 | [swarm consensus](contributions/26_swarm_consensus/) |
+| C27 | [Recoverability Theory](contributions/27_Recoverability_Theory/) |
+
+## Full repository directory index
+
+The following index covers every top-level directory at the inspected revision. Directory presence is not evidence of scientific validation. See the [repository guide](docs/REPOSITORY_GUIDE.md) for canonical and historical boundaries.
+
+[.github](.github/) · [.streamlit](.streamlit/) · [.v4](.v4/) · [_misc](_misc/) · [analysis](analysis/) · [app](app/)
+
+[apps](apps/) · [assets](assets/) · [benchmarks](benchmarks/) · [code_scripts](code_scripts/) · [configs](configs/) · [contributions](contributions/)
+
+[core](core/) · [cpp_extension](cpp_extension/) · [cybersecurity_ros2](cybersecurity_ros2/) · [data](data/) · [data_curriculum](data_curriculum/) · [datasets](datasets/)
+
+[debug](debug/) · [docs](docs/) · [dynnav](dynnav/) · [evidence](evidence/) · [experiments](experiments/) · [figures](figures/)
+
+[generators](generators/) · [ig_explorer](ig_explorer/) · [launch](launch/) · [logs_ablation](logs_ablation/) · [logs_benchmark](logs_benchmark/) · [logs_calibration](logs_calibration/)
+
+[logs_calibration_ensemble](logs_calibration_ensemble/) · [logs_ood](logs_ood/) · [logs_real_world](logs_real_world/) · [modules](modules/) · [nav_research](nav_research/) · [neural_uncertainty](neural_uncertainty/)
+
+[orchestrator](orchestrator/) · [paper](paper/) · [pdfs](pdfs/) · [photogrammetry_module](photogrammetry_module/) · [research_experiments](research_experiments/) · [research_results](research_results/)
+
+[resource](resource/) · [results](results/) · [robots](robots/) · [ros2](ros2/) · [ros2_ws](ros2_ws/) · [scripts](scripts/)
+
+[src](src/) · [test](test/) · [tests](tests/) · [tools](tools/) · [utils](utils/) · [vercel_app](vercel_app/)
+
+[website](website/)
+
+### Whole-tree static audit (Python 3.11+ and PyYAML)
+
+```bash
+python scripts/audit_all_folders.py
+```
+
+This is a documented static-audit command, not a newly executed validation result. Synthetic controls, recorded-data replay, simulation and physical deployment are distinct evidence levels.
 
 ## Robot simulation gallery
 
@@ -135,13 +248,6 @@ Run the interactive dashboard:
 
 ```bash
 streamlit run app/dashboard.py
-```
-
-Run deterministic smoke experiments:
-
-```bash
-python scripts/run_all.py --config configs/default.yaml --smoke --out-dir results/ci_smoke
-python scripts/run_benchmarks.py --config configs/default.yaml --smoke --out-dir results/ci_benchmarks
 ```
 
 ## ROS 2 / Nav2
