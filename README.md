@@ -105,7 +105,7 @@ Negative findings and missing validation are retained. The dated audit is not a 
 
 The repository documents native ROS 2/Nav2 and Gazebo runs, including both successful and failed missions. The C01 controller repeat failed its action-success gate; the C03 repeat succeeded on a straight route only. See the [C01 report](contributions/01_learned_astar/README.md) and [C03 report](contributions/03_belief_risk_planning/README.md).
 
-Synthetic benchmark results are intentionally excluded from this README's experimental highlights. They remain in the research archive as controlled software and mechanism checks. No new experiments were run for this documentation update.
+Synthetic benchmark results are intentionally excluded from this README's experimental highlights. Selected generated datasets and legacy evaluation artifacts have been withdrawn from the active tree (PRs #694 and #695). Remaining synthetic controls are software checks, not empirical evidence. No new experiments were run for this documentation update.
 
 ## Scientific boundaries
 
@@ -122,7 +122,7 @@ The following items are open engineering and validation tasks, not completed fix
 
 - [ ] Clarify exact versus weighted A* configuration guarantees.
 - [ ] Align empty safe-set contracts across exact and compressed planners.
-- [ ] Compare equivalent caching strategies and report preprocessing and end-to-end latency.
+- [ ] Validate the implemented compressed-planner cache with regression tests and report preprocessing and end-to-end latency.
 - [ ] Index directed triggers and verify semantic equivalence with regression tests.
 - [ ] Cross-check small instances against independent exhaustive or Dijkstra references.
 - [ ] Strengthen comparisons against full-state and safe-return policy baselines.
@@ -181,13 +181,13 @@ The following index covers every top-level directory at the inspected revision. 
 
 [apps](apps/) · [assets](assets/) · [benchmarks](benchmarks/) · [code_scripts](code_scripts/) · [configs](configs/) · [contributions](contributions/)
 
-[core](core/) · [cpp_extension](cpp_extension/) · [cybersecurity_ros2](cybersecurity_ros2/) · [data](data/) · [data_curriculum](data_curriculum/) · [datasets](datasets/)
+[core](core/) · [cpp_extension](cpp_extension/) · [cybersecurity_ros2](cybersecurity_ros2/) · [data](data/) · [datasets](datasets/)
 
 [debug](debug/) · [docs](docs/) · [dynnav](dynnav/) · [evidence](evidence/) · [experiments](experiments/) · [figures](figures/)
 
 [generators](generators/) · [ig_explorer](ig_explorer/) · [launch](launch/) · [logs_ablation](logs_ablation/) · [logs_benchmark](logs_benchmark/) · [logs_calibration](logs_calibration/)
 
-[logs_calibration_ensemble](logs_calibration_ensemble/) · [logs_ood](logs_ood/) · [logs_real_world](logs_real_world/) · [modules](modules/) · [nav_research](nav_research/) · [neural_uncertainty](neural_uncertainty/)
+[logs_calibration_ensemble](logs_calibration_ensemble/) · [logs_ood](logs_ood/) · [modules](modules/) · [nav_research](nav_research/) · [neural_uncertainty](neural_uncertainty/)
 
 [orchestrator](orchestrator/) · [paper](paper/) · [pdfs](pdfs/) · [photogrammetry_module](photogrammetry_module/) · [research_experiments](research_experiments/) · [research_results](research_results/)
 
