@@ -1,10 +1,10 @@
-# Test suite
+# Software Verification and Regression Tests
 
 The repository uses pytest for deterministic Python validation.
 
-**Status:** Python tests are **Implemented** and run on Python 3.10, 3.11, and 3.12 in GitHub Actions. ROS2, Nav2, Gazebo, and hardware tests are **Pending Validation**.
+**Status:** Python tests are **Implemented** and run on Python 3.10, 3.11, and 3.12 in GitHub Actions. ROS 2, Nav2 and Gazebo require separate integration evidence; physical hardware validation is a distinct requirement. Consult the [project evidence summary](../README.md) for documented simulator runs.
 
-## Run tests
+## Reproduce Python verification
 
 ```bash
 pytest
