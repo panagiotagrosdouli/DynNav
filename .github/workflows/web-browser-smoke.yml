@@ -1,5 +1,12 @@
 name: Web browser smoke
 on:
+  push:
+    branches: [main]
+    paths:
+      - "vercel_app/**"
+      - "apps/web/lib/api.ts"
+      - "apps/web/tests/api-client.test.mjs"
+      - ".github/workflows/web-browser-smoke.yml"
   pull_request:
     paths:
       - "vercel_app/**"
@@ -7,6 +14,9 @@ on:
       - "apps/web/tests/api-client.test.mjs"
       - ".github/workflows/web-browser-smoke.yml"
   workflow_dispatch:
+concurrency:
+  group: web-browser-smoke-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:
