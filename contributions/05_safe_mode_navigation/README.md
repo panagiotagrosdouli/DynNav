@@ -1,4 +1,22 @@
-# Safe-Mode Navigation
+# C05 · Sentinel — Runtime Supervision and Safe-Mode Navigation
+
+[Ελληνικά](README_GR.md) · [Research portfolio](../README.md) · [Sentinel platform](robot/README.md)
+
+## Research at a glance
+
+C05 investigates supervisory state transitions and fallback behavior when navigation observations or modeled risk indicate degraded operation. A stop request is a software output, not a measured physical stop.
+
+| Evidence | Interpretation |
+|---|---|
+| Recorded Dingo LiDAR | Offline supervisor evaluation on 2,400 scans |
+| Timestamp watchdog replay | Sensitivity to recorded sampling gaps on 1,316 scans |
+| Gazebo wall approach | Scoped simulated LiDAR mission passed |
+| Physical braking | Stop latency and intervention outcomes remain unvalidated |
+
+[Controller formulation](#controller-formulation) · [Runtime outputs](#runtime-outputs) · [Reproducibility](#reproducibility)
+
+The term safe mode identifies an operational fallback state; it does not imply a formal safety certificate or universal collision avoidance.
+
 
 ## Authentic recorded-data and ROS 2 evidence
 
