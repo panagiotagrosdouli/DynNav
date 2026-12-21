@@ -1,13 +1,29 @@
-# DynNav
-### History-aware autonomous navigation under stochastic topology changes
+<h1 align="center">DynNav</h1>
+<p align="center"><strong>History-Aware Autonomous Robotic Navigation</strong></p>
+<p align="center">Panagiota Grosdouli</p>
+<p align="center">
+<a href="https://dyn-nav.vercel.app">Project Page</a> ·
+<a href="paper/dynnav_r/README.md">Manuscript</a> ·
+<a href="contributions/README.md">Research</a> ·
+<a href="docs/REPOSITORY_GUIDE.md">Documentation</a> ·
+<a href="README_GR.md">Ελληνικά</a>
+</p>
+<p align="center">
+<a href="https://github.com/panagiotagrosdouli/DynNav/actions/workflows/ci.yml"><img src="https://github.com/panagiotagrosdouli/DynNav/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+<img src="https://img.shields.io/badge/ROS_2-Jazzy-22314E" alt="ROS 2 Jazzy">
+<img src="https://img.shields.io/badge/License-Apache--2.0-blue" alt="Apache 2.0">
+</p>
 
-**Panagiota Grosdouli · Robotics research software**
+## Robotic demonstrations
 
-[Ελληνικά](README_GR.md) · [Research manuscript](paper/dynnav_r/README.md) · [Project website](https://dyn-nav.vercel.app) · [Research record](RESEARCH_RECORD_EN.md)
+| Atlas · C01 | Odysseus · C04 | Sentinel · C05 |
+|:---:|:---:|:---:|
+| ![Atlas Gazebo](contributions/01_learned_astar/robot/rendered.gif) | ![Odysseus Gazebo](contributions/04_irreversibility_returnability/robot/rendered.gif) | ![Sentinel Gazebo](contributions/05_safe_mode_navigation/robot/rendered.gif) |
+| [Planning](contributions/01_learned_astar/) | [Returnability](contributions/04_irreversibility_returnability/) | [Supervision](contributions/05_safe_mode_navigation/) |
 
-![DynNav research landscape](assets/readme/dynnav_living_map.svg)
+*Recorded Gazebo motion-commissioning frames, not physical trials or complete algorithm-specific missions.*
 
-## Abstract
+## Overview
 
 Autonomous navigation becomes a different planning problem when a robot's actions alter the future availability of its return routes. Two trajectories reaching the same position may leave different probabilities of reaching a designated safe region. DynNav investigates this history dependence through stochastic graph connectivity, augmented-state search and returnability-aware decision making.
 
@@ -59,6 +75,18 @@ Explore the [26 registered contributions and C27 theory proposal](contributions/
 
 ## 4. Experimental evidence
 
+| Experiment | Recorded outcome |
+|---|---|
+| [Odysseus · C04](contributions/04_irreversibility_returnability/) | 10 waypoints, terminal error 0.0543 m |
+| [Sentinel · C05](contributions/05_safe_mode_navigation/) | 167 scans, minimum conservative clearance 0.3172 m |
+
+| Odysseus | Sentinel |
+|:---:|:---:|
+| ![Odysseus measured trajectory](contributions/04_irreversibility_returnability/robot/native_mission_wheel_imu.svg) | ![Sentinel LiDAR mission](contributions/05_safe_mode_navigation/robot/lidar_safety_mission.svg) |
+
+Measurements from scoped simulation scenarios.
+
+
 | Evidence class | What it establishes |
 |---|---|
 | Mathematical analysis | Properties under explicit model assumptions |
@@ -98,3 +126,7 @@ For ROS 2 Jazzy, see the [research record](RESEARCH_RECORD_EN.md#ros-2--nav2) an
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
+
+## Citation
+
+For citation details, consult the [DynNav-R manuscript](paper/dynnav_r/README.md). Full research record: [evidence](RESEARCH_RECORD_EN.md).
