@@ -68,7 +68,7 @@ Full masses, wheel radii, source revision and model-audit details: [technical re
 
 A commissioning pass does not imply mission success. Schematic images are not simulator screenshots. Retain failed runs and report independent position errors rather than relying solely on wheel odometry.
 
-## 4. Run one or more robots
+## Run one or more robots
 
 Follow the [original execution commands](FLEET_TECHNICAL_RECORD.md#run-one-or-more-robots), [dedicated ROS 2 bringup](../scripts/dedicated_robot/README.md) and [fleet CI workflow](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml).
 
