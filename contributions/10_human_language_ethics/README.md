@@ -1,4 +1,19 @@
-# Contribution 10 — Human-Aware and Ethics-Guided Navigation
+# C10 · Agora — Human-Aware and Ethics-Guided Navigation
+
+[Ελληνικά](README_GR.md) · [Research portfolio](../README.md) · [Agora platform](robot/README.md)
+
+## Research at a glance
+
+C10 investigates how human-context observations and predefined normative preferences can inform navigation decisions.
+
+| Evidence | Interpretation |
+|---|---|
+| EWAP and NavWareSet | Offline pedestrian trajectory and proximity evaluation |
+| Gazebo perception mission | Fixed safer preference with LiDAR feedback; terminal error 0.04038 m |
+| Live language interpretation | Not validated by the fixed-preference experiment |
+| Human interaction and ethical policy | Independent consented evaluation remains open |
+
+Geometric proximity is not a complete measure of human comfort or ethical acceptability. Separate perception accuracy, language grounding, policy compliance and human-interaction outcomes when evaluating this contribution.
 
 ## Authentic recorded-data and ROS 2 evidence
 
