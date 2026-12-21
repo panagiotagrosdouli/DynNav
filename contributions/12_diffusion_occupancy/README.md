@@ -1,4 +1,9 @@
-# Contribution 12 — Diffusion Occupancy Maps and Probabilistic Risk Evaluation
+<h1 align="center">Nimbus · C12</h1>
+<p align="center">DynNav · Robotics Research</p>
+
+## Comparative evaluation
+
+The reported MSE decreases from 0.001034 to 0.000982 (5.03% relative reduction, calculated from rounded values). The 34 adjacent test pairs do not establish independent-session generalization or statistical significance.
 
 ## Authentic recorded-data and ROS 2 evidence
 
