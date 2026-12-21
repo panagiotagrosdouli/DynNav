@@ -1,8 +1,8 @@
-# DynNav Contributions
+# DynNav Research Programme
 
 [Ελληνικά](README_GR.md) · [Bilingual authentic-data status for all 26 tracks](../docs/AUTHENTIC_CONTRIBUTION_INDEX.md)
 
-## Authentic-data research programme (2026-12-10)
+## Recorded-data evaluation — status snapshot, 10 December 2026
 
 Every C01–C26 track now has an English and Greek README with its current evidence, negative outcomes and next data requirements. The [bilingual evidence index](../docs/AUTHENTIC_CONTRIBUTION_INDEX.md) distinguishes verified offline experiments, recorded-data prerequisites, pending PRs and acquisitions still needed. [Transition policy](../docs/AUTHENTIC_DATA_TRANSITION.md). The registered smoke suite remains a separate synthetic software control; no maturity or hardware claim is upgraded by this documentation.
 
@@ -40,7 +40,7 @@ Recommended local structure:
 ```text
 NN_module_name/
 ├── README.md          # authoritative English entry point
-├── README_GR.md       # optional Greek overview
+├── README_GR.md       # Greek companion documentation
 ├── code/              # implementation when separated from experiments
 ├── experiments/       # reproducible experiment entry points
 ├── results/           # retained/generated evidence artifacts
@@ -62,7 +62,7 @@ Some historical module READMEs use badges such as **“Core Upgraded”**. That 
 
 **C27 is intentionally outside the C01–C26 executable registry.** It is currently a recoverability-theory research proposal and future-implementation track. Its expanded README documents candidate formulations, evidence requirements, and falsification criteria, but C27 should not be counted as an independently validated experimental contribution until it is deliberately promoted into the registry with an implementation and evidence contract.
 
-## Numbered research modules
+## Research portfolio · C01–C27
 
 | # | Module | Research role / scope |
 |---:|---|---|
@@ -107,7 +107,7 @@ The non-numbered directories are infrastructure rather than additional numbered 
 - [`tests/`](tests/) — cross-contribution test coverage.
 - [`_unsorted/`](_unsorted/) — historical material awaiting classification; it is not an authoritative contribution entry point.
 
-## Evidence hierarchy
+## Evidence categories (not a maturity ranking)
 
 Use the following labels consistently in local documentation and project claims:
 
@@ -122,7 +122,7 @@ These labels are not interchangeable. In particular, passing tests do not imply 
 
 ## Current publication-focused track
 
-The strongest currently developed DynNav research result is the history-conditioned recoverability line: when robot actions activate future topology hazards, two trajectories may reach the same geometric cell while inducing different future safe-return probabilities. The planner therefore augments geometric state with executed action-trigger history. The retained synthetic, held-out, geometric, ROS2/Nav2, and Gazebo infrastructure for that line lives primarily outside the legacy numbered modules under `dynnav/`, `ros2_ws/`, `results/`, and `paper/`.
+The principal publication-focused DynNav research direction is the history-conditioned recoverability line: when robot actions activate future topology hazards, two trajectories may reach the same geometric cell while inducing different future safe-return probabilities. The planner therefore augments geometric state with executed action-trigger history. The retained synthetic, held-out, geometric, ROS2/Nav2, and Gazebo infrastructure for that line lives primarily outside the legacy numbered modules under `dynnav/`, `ros2_ws/`, `results/`, and `paper/`.
 
 This distinction is deliberate: the numbered contributions document the broader research program, while the paper makes only the narrower claims supported by retained evidence.
 
