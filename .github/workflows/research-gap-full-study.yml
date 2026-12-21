@@ -1,13 +1,6 @@
-name: Research gap full study
+name: Research gap full study (synthetic, manual)
 
 on:
-  pull_request:
-    paths:
-      - "dynnav/experiments/**"
-      - "dynnav/planners/**"
-      - "dynnav/*.py"
-      - "scripts/run_research_gap_full_study.py"
-      - ".github/workflows/research-gap-full-study.yml"
   workflow_dispatch:
     inputs:
       trials_per_condition:
@@ -57,7 +50,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: g1-g5-full-study
+          name: synthetic-g1-g5-full-study
           path: |
             results/research_gap_program/full_study.json
             results/research_gap_program/full_study_summary.json
