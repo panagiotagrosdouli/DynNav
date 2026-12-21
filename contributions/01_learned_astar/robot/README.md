@@ -1,4 +1,7 @@
-# Atlas · C01 — Differential-Drive Research Platform
+<h1 align="center">Atlas · C01</h1>
+<p align="center">Differential-drive research platform · ROS 2 / Gazebo</p>
+
+<p align="center"><img src="overview.svg" width="640" alt="Atlas engineering schematic"></p>
 
 Atlas is a **simulated differential-drive research platform** for C01 ERGO
 (learned tie-breaking in optimal A*). It is not a fabricated physical robot.
@@ -15,7 +18,7 @@ mechanical design.
 | Learned ERGO on Atlas | PASS on a known synthetic grid, using ROS 2 wheel/IMU feedback and a dedicated waypoint tracker |
 | Native C++ Nav2 GlobalPlanner | PASS in isolated ROS 2 Jazzy planner-server tests; independent of the Atlas chassis |
 | Live SLAM + Nav2 integration | Tested separately on **TurtleBot3**, not the Atlas SDF; C01 closed-loop success not yet verified |
-| Full Atlas SLAM + Nav2 + learned ERGO | Not yet integrated and validated on the dedicated Atlas model |
+| Full Atlas SLAM + Nav2 + learned ERGO | Preliminary short dedicated mission succeeded; incomplete CI recording, independent scoring pending |
 | Fabricated physical Atlas | No hardware connected; zero physical trials |
 
 ## Mechanical and sensor specification
@@ -111,7 +114,7 @@ considering physical commissioning.
 
 ## Dedicated ROS 2 navigation candidate
 
-[Shared dedicated robot bringup](../../../scripts/dedicated_robot/README.md) generates the C01 Atlas SDF/URDF, sensor bridge, TF, SLAM and Nav2 configuration from this robot's own model. C01 selects the native learned ERGO planner. Dedicated runtime validation is pending; no physical robot is claimed.
+[Shared dedicated robot bringup](../../../scripts/dedicated_robot/README.md) generates the C01 Atlas SDF/URDF, sensor bridge, TF, SLAM and Nav2 configuration from this robot's own model. C01 selects the native learned ERGO planner. A later short dedicated mission is documented below; complete runtime validation remains pending. No physical robot is claimed.
 
 ## Preliminary mechanical CAD
 
