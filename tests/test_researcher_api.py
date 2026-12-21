@@ -36,13 +36,14 @@ def test_api_protocol_execution_results_and_report_contract(tmp_path: Path) -> N
 
         queued = client.post(f"/v1/experiments/{experiment_id}/run")
         assert queued.status_code == 202
-        deadline = time.monotonic() + 15
+        # Allow loaded CI runners to finish; this is a contract test, not a latency benchmark.
+        deadline = time.monotonic() + 120
         payload = queued.json()
         while payload["evidence_status"] in {"queued", "running"} and time.monotonic() < deadline:
             time.sleep(0.05)
             payload = client.get(f"/v1/experiments/{experiment_id}").json()
 
-        assert payload["evidence_status"] == "completed"
+        assert payload["evidence_status"] == "completed", payload
         assert payload["completed_runs"] == 4
         assert payload["summary"] is not None
         report = next(item for item in payload["artifacts"] if item["filename"] == "report.md")
