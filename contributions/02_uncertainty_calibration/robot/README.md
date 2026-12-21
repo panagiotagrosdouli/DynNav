@@ -1,4 +1,13 @@
-# C02 — Sigma research robot
+# Sigma · C02 — Localization Uncertainty Research Platform
+
+Sigma is a simulated differential-drive platform for uncertainty-calibration research, not a validated physical robot.
+
+[Research contribution](../README.md) · [Ελληνικά](../README_GR.md) · [SDF model](model.sdf)
+
+## Research objective
+
+Evaluate predicted localization intervals against independent pose references. Motion commissioning and uncertainty calibration are distinct experiments; successful motion does not imply calibrated uncertainty.
+
 
 ## Recorded Gazebo motion · C02
 
@@ -7,6 +16,8 @@
 Five observed camera frames. Motion commissioning recorded scan × 28. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
 
 [Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16759591702)
+
+## Platform architecture
 
 ![Sigma model and intended architecture](overview.svg)
 
@@ -18,7 +29,7 @@ Five observed camera frames. Motion commissioning recorded scan × 28. The share
 
 **Authentic dataset candidates:** Dingo; independent calibrated sequences. See the parent contribution for retained evidence; this robot directory does not assert acquisition or physical deployment.
 
-**Research gate:** Compare predicted intervals with independent pose truth.
+**Research gate:** Compare predicted intervals with independent pose truth, reporting coverage and interval width by robot and horizon. The [separate algorithm-specific experiment](../README.md) reports worsening NLL and coverage; commissioning success does not supersede that negative result.
 
 Run from the repository root using the [fleet guide](../../../robots/README.md). [Fleet CI and visual trace artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/workflows/research-robot-fleet.yml). A schematic is not a simulator screenshot; the workflow retains actual odometry/world-pose traces separately.
 
