@@ -1,4 +1,21 @@
-# DynNav C02 — Uncertainty Estimation and Calibration
+# C02 · Sigma — Uncertainty Estimation and Calibration
+
+[Ελληνικά](README_GR.md) · [Research portfolio](../README.md) · [Sigma platform](robot/README.md)
+
+## Research at a glance
+
+C02 investigates whether predictive intervals accurately represent localization error while remaining informative (sharp). Calibration is assessed separately from navigation execution.
+
+| Evaluation | Reported evidence |
+|---|---|
+| MR.CLAM recorded-data evaluation | Conditional 95% pooled coverage: 95.17% at 1 s and 94.52% at 3 s |
+| Gazebo uncertainty experiment | NLL increased from 1.076 to 1.196; two-sigma coverage decreased |
+| Physical DynNav deployment | Not established by these experiments |
+
+Pooled coverage is not a per-robot guarantee. The MR.CLAM results use shared recording provenance and an independent log-linear model; they do not validate the original neural model or sensor covariance.
+
+[Mathematical formulation](#4-mathematical-formulation) · [Experiments](#8-experiments-and-results) · [Reproduction](#11-reproduction-and-code-map)
+
 
 ## Authentic recorded-data and ROS 2 evidence
 
@@ -19,7 +36,7 @@ Scope: scoped experiment; exit 0 (execution only). Original simulation footage, 
 <!-- dynnav-research-video:end -->
 
 
-## Three-way physical-robot uncertainty calibration
+## Three-way calibration on recorded physical-robot data
 
 New executed [MR.CLAM evidence](MRCLAM_THREE_WAY_UNCERTAINTY_EVIDENCE.md): 7,351 one-second and 2,428 three-second held-out windows, five cyclic three-train/one-calibration/one-test robot folds. Calibrated conditional 95% pooled coverage 95.17% / 94.52%, mean radii 0.03890 / 0.12971 m. Fixed calibrated coverage 94.72% / 94.15%, radii 0.06727 / 0.19798 m. Some individual robots fall below nominal coverage; horizons/folds share the recording. Independent log-linear model, not original PyTorch or validated sensor covariance.
 
