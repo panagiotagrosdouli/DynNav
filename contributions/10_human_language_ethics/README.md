@@ -35,3 +35,22 @@ Independent consented human-interaction evaluation remains necessary. Geometric 
 ## Reproducibility
 
 [Full research record](RESEARCH_DOSSIER_EN.md) · [Experiments](experiments/) · [Tests](tests/) · [Fleet guide](../../robots/README.md).
+
+## Dataset programme — retained audit
+
+- official source: https://anr-navware.github.io/navwareset/
+- remaining gate: Independent consented human-interaction policy and ethical annotations needed.
+
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+Recording publication slot; simulation is not physical validation or proof of efficacy.
+<!-- dynnav-research-video:end -->
+
+## Historical audit — 2026-12-10
+
+Validate human instructions and human-aware navigation constraints.
+
+Guard tests do not establish real human-subject validation.
+
+Use licensed or consented human-motion/instruction data, independent annotations and appropriate approval.
