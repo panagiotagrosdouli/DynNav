@@ -143,6 +143,16 @@ def compressed_commitment_astar(
     nodes_expanded = 0
     t0 = time.perf_counter()
 
+    return_cache: dict[CompressedState, float] = {}
+
+    def cached_probability(cell: GridCell, events: frozenset[int]) -> float:
+        key = (cell, events)
+        if key not in return_cache:
+            return_cache[key] = _return_probability(
+                grid, cell, safe, quotient, events, cfg.max_hazard_cells
+            )
+        return return_cache[key]
+
     while frontier:
         _, _, queued_cost, state = heapq.heappop(frontier)
         if queued_cost != costs[state]:
@@ -160,14 +170,7 @@ def compressed_commitment_astar(
             states.reverse()
             path = tuple(item[0] for item in states)
             probabilities = [
-                _return_probability(
-                    grid,
-                    item_cell,
-                    safe,
-                    quotient,
-                    item_events,
-                    cfg.max_hazard_cells,
-                )
+                cached_probability(item_cell, item_events)
                 for item_cell, item_events in states
             ]
             return CompressedCommitmentAStarResult(
@@ -195,14 +198,7 @@ def compressed_commitment_astar(
             next_state: CompressedState = (neighbor, next_events)
             transition = cfg.step_cost
             if cfg.recoverability_weight > 0.0:
-                probability = _return_probability(
-                    grid,
-                    neighbor,
-                    safe,
-                    quotient,
-                    next_events,
-                    cfg.max_hazard_cells,
-                )
+                probability = cached_probability(neighbor, next_events)
                 transition += cfg.recoverability_weight * (1.0 - probability)
             new_cost = costs[state] + transition
             if not math.isfinite(new_cost):
