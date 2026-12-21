@@ -1,4 +1,21 @@
-# C10 — Agora research robot
+<h1 align="center">Agora · C10</h1>
+<p align="center">Mobile robotics research platform · ROS 2 / Gazebo</p>
+
+<p align="center"><img src="overview.svg" width="640" alt="Agora engineering schematic"></p>
+
+[Research contribution](../README.md) · [Ελληνικά](../README_GR.md)
+
+## Target evaluation architecture
+
+```mermaid
+flowchart LR
+ A[Human context] --> C[Policy constraints]
+ B[Operator preference] --> C
+ C --> D[Motion control]
+ D --> E[Independent human interaction evaluation]
+```
+
+Conceptual target architecture, not evidence of integrated deployment. Existing commissioning is evaluated separately.
 
 ## Recorded Gazebo motion · C10
 
