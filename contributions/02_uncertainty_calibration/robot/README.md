@@ -1,4 +1,7 @@
-# Sigma · C02 — Localization Uncertainty Research Platform
+<h1 align="center">Sigma · C02</h1>
+<p align="center">Differential-drive platform for localization uncertainty research</p>
+
+<p align="center"><img src="overview.svg" width="640" alt="Sigma engineering schematic"></p>
 
 Sigma is a simulated differential-drive platform for uncertainty-calibration research, not a validated physical robot.
 
@@ -19,7 +22,16 @@ Five observed camera frames. Motion commissioning recorded scan × 28. The share
 
 ## Platform architecture
 
-![Sigma model and intended architecture](overview.svg)
+```mermaid
+flowchart LR
+ A[Wheel odometry] --> C[Localization estimate]
+ B[IMU and LiDAR] --> C
+ C --> D[Uncertainty model]
+ D --> E[Coverage and sharpness evaluation]
+ F[Independent reference] --> E
+```
+
+*Conceptual evaluation architecture; not a claim of fully integrated deployment.*
 
 **Intended contribution-specific mission:** Calibrate localization uncertainty. Βαθμονομεί την αβεβαιότητα της εκτίμησης θέσης.
 
