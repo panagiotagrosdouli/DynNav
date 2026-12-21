@@ -3,9 +3,11 @@
 <p align="center">DynNav · Panagiota Grosdouli</p>
 <p align="center"><a href="README_GR.md">Ελληνικά</a> · <a href="../../README.md">DynNav</a> · <a href="robot/README.md">Atlas</a> · <a href="RESEARCH_RECORD_EN.md">Research record</a></p>
 
+<!-- dynnav-research-video:start -->
 <p align="center"><img src="robot/research_video.gif" width="720" alt="Recorded C01 Gazebo experiment"></p>
 
 *Recorded simulation excerpt; execution alone does not establish algorithmic efficacy.* [Video provenance](robot/research_video.json)
+<!-- dynnav-research-video:end -->
 
 ## Overview
 
@@ -56,3 +58,17 @@ General runtime superiority and physical validation are not established.
 [Dataset](dataset/README.md) · [LILocBench](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/) · [Recorded transfer report](../../experiments/recorded_pilots/transfer.json) · [Physical validation protocol](PHYSICAL_ROBOT_PROTOCOL.md)
 
 Detailed commands, literature, comparisons and negative results: [Research record](RESEARCH_RECORD_EN.md).
+
+## Dataset programme
+
+- Official source: https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/
+- Retained report: experiments/recorded_pilots/transfer.json
+- Remaining gate: C01 cross-site training rerun in new dataset-program workflow; two known sites, no external-site confirmation.
+
+## Historical audit — 2026-12-10
+
+Compare neural cost-to-go with Manhattan A* and Dijkstra.
+
+Verified offline: 36 generated-query method rows on the official real LILocBench map; checkpoint loaded; no learned efficiency advantage. Recorded Dingo ROS replay is separate.
+
+Train on independently sourced real maps; evaluate disjoint sites, cost optimality, expansions and latency.
