@@ -1,19 +1,25 @@
-# Archived research snapshots
+# Research Archive and Historical Provenance
 
-Files in this directory are retained for research-history and provenance purposes. They describe earlier DynNav hypotheses, protocols, audits, or repository states and **must not be interpreted as the current publication claim or validation status**.
+This archive preserves earlier hypotheses, experimental protocols and repository audits. Its contents document the evolution of DynNav; they do not define current publication claims or validation status.
 
-Current sources of truth:
+## Active research documentation
 
-- `README.md` — current project/research summary;
-- `CORE_CONTRIBUTION.md` — smallest current publishable contribution;
-- `EXPERIMENT_PROTOCOL_V3.md` — current history-conditioned validation protocol;
-- `CLAIM_EVIDENCE_MATRIX.md` — supported/unsupported claim boundary;
-- `paper/dynnav_r/evidence_manifest.json` — retained publication-evidence provenance;
-- `STATUS.yaml` — current repository status.
+| Resource | Role |
+|---|---|
+| [Project overview](../../README.md) | Current research presentation |
+| [Core contribution](../../CORE_CONTRIBUTION.md) | Research contribution and scope |
+| [Validation protocol V3](../../EXPERIMENT_PROTOCOL_V3.md) | History-conditioned evaluation |
+| [Claim–evidence matrix](../../CLAIM_EVIDENCE_MATRIX.md) | Supported and unsupported claims |
+| [Evidence manifest](../../paper/dynnav_r/evidence_manifest.json) | Retained manuscript evidence provenance |
+| [Repository status](../../STATUS.yaml) | Current status record |
 
-Archived here:
+## Archived records
 
-- `EXPERIMENT_PROTOCOL_V2_J0J3.md` — earlier J0–J3 risk/local-recoverability factorial protocol;
-- `RESEARCH_AUDIT_2026-08-18.md` — August 18, 2026 audit of the earlier repository state, before the current history-conditioned paper/evidence stack was integrated.
+| Document | Historical context |
+|---|---|
+| [Experimental protocol V2](EXPERIMENT_PROTOCOL_V2_J0J3.md) | Earlier J0–J3 risk and local-recoverability factorial design |
+| [Research audit — 18 August 2026](RESEARCH_AUDIT_2026-08-18.md) | Repository assessment preceding the current history-conditioned research framework |
 
-Archiving preserves the scientific development history without allowing superseded documents to contradict the current repository landing path.
+## Archival policy
+
+Preserve historical records and their provenance. Cite them as historical material, distinguish superseded hypotheses from active claims, and consult the current evidence matrix before reporting results.
