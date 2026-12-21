@@ -1,4 +1,21 @@
-# Irreversibility, Returnability, and Recoverability
+# C04 · Odysseus — Irreversibility and Returnability
+
+[Ελληνικά](README_GR.md) · [Research portfolio](../README.md) · [Odysseus platform](robot/README.md)
+
+## Research at a glance
+
+C04 investigates whether navigation decisions preserve feasible return routes under modeled environmental changes. It is a precursor to the narrower [DynNav-R history-conditioned research contribution](../../CORE_CONTRIBUTION.md), not independent proof of that contribution.
+
+| Evidence | Interpretation |
+|---|---|
+| Recorded scene changes | Offline occupancy-change and returnability analysis |
+| Known-map Odysseus mission | Ten waypoints; terminal error 0.0543 m |
+| Shared TurtleBot3 simulation | Outbound and return legs passed on observed static map |
+| Dedicated simulation recording | Failed execution retained |
+| Physical action-triggered closures | Controlled intervention and return trials remain open |
+
+[Core concepts](#core-concepts) · [Operational formulation](#operational-formulation) · [Reproducibility](#reproducibility)
+
 
 ## Authentic recorded-data and ROS 2 evidence
 
@@ -19,11 +36,11 @@ Scope: scoped experiment; failed (exit 1). Original simulation footage, not a ph
 <!-- dynnav-research-video:end -->
 
 
-## Actual ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2 experiment
+## Closed-loop simulation — ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2
 
 **New verified PASS (2026-12-14):** [actual Gazebo/RViz2 recording, bag and mission JSON](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49343704651/artifacts/16787232764). Both outbound and return legs passed: displacement 0.449423 / 0.468676 m; terminal map error 0.089691 / 0.019024 m; 38 / 11 expansions; status 4 and error 0 for each. The model declares zero additional irreversibility risk on the observed static map; this does not establish safety under topology changes. Shared simulated TurtleBot3, no physical trials. [Earlier failed run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324).
 
-[New C04 live experiment](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). This is the earlier failed run, retained for provenance. This uses the shared TurtleBot3 platform, not the dedicated fleet SDF. [Method](../../scripts/live_nav2/README.md) · [Evidence](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).
+[Earlier C04 live experiment](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49329282324). This is the earlier failed run, retained for provenance. This uses the shared TurtleBot3 platform, not the dedicated fleet SDF. [Method](../../scripts/live_nav2/README.md) · [Evidence](../../docs/LIVE_NAV2_VIDEO_EVIDENCE.md).
 
 
 ## Recorded Gazebo motion · C04
