@@ -1,4 +1,21 @@
-# C13 — Orion research robot
+<h1 align="center">Orion · C13</h1>
+<p align="center">Action-conditioned dynamics · ROS 2 / Gazebo</p>
+
+<p align="center"><img src="overview.svg" width="640" alt="Orion engineering schematic"></p>
+
+[Research contribution](../README.md) · [Ελληνικά](../README_GR.md)
+
+## Target evaluation architecture
+
+```mermaid
+flowchart LR
+ A[Observed motion] --> C[Learned transition]
+ B[Command history] --> C
+ C --> D[Predicted rollout]
+ D --> E[Independent trajectory comparison]
+```
+
+Conceptual research architecture. Compare errors by prediction horizon against persistence and kinematic baselines; isolated commissioning does not validate long-horizon prediction.
 
 ## Recorded Gazebo motion · C13
 
