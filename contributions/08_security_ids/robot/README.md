@@ -1,4 +1,12 @@
-# C08 — Guardian research robot
+# Guardian · C08 — Defensive Telemetry Research Platform
+
+[Research contribution](../README.md) · [Ελληνικά](../README_GR.md) · [SDF model](model.sdf)
+
+## Experimental scope
+
+Guardian is a simulated differential-drive platform for defensive telemetry monitoring. Motion commissioning, offline detection and supervisory response are distinct evaluation stages. The parent contribution reports 131 modified nonzero linear commands in a scoped route experiment; this is not a detection-rate measurement.
+
+Future evaluation requires authorized labeled sessions, independent test partitions, false-alarm rates, detection delay and recovery outcomes.
 
 ## Recorded Gazebo motion · C08
 
@@ -7,6 +15,8 @@
 Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 4096 messages. This simulation checks motion and sensors only.
 
 [Frame](rendered.png) · [Trajectory](rendered.csv) · [Metadata](rendered.json) · [ROS bag](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300308130/artifacts/16757482660)
+
+## Platform architecture
 
 ![Guardian model and intended architecture](overview.svg)
 
