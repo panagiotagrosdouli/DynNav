@@ -64,6 +64,43 @@ The experimental highlights below are restricted to repository-documented record
 
 Sources and per-track reports: [authentic-data evidence index](docs/AUTHENTIC_CONTRIBUTION_INDEX.md) and [contribution documentation](contributions/README.md).
 
+### Evidence coverage across all research tracks
+
+The following status is a conservative summary of the [dated repository-wide audit](docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md), [bilingual evidence index](docs/AUTHENTIC_CONTRIBUTION_INDEX.md) and documented later C01–C14 updates. A recorded-data diagnostic does not establish the full research claim.
+
+| Track | Authentic evidence or outstanding requirement |
+|---|---|
+| C00 | Recorded-data and ROS integration evidence must be distinguished from physical safe-return validation. |
+| C01 | Real-map offline diagnostic and recorded Dingo replay; generated queries on a real map are not physical missions. |
+| C02 | 2,328 matched pose pairs, 699 held out; nominal 95% coverage was 39.77%, RMSE 0.535 m in the dated audit. |
+| C03 | 119 mapped scans, 9,672 beams; reported Brier 0.1130 vs 0.25, no established planner advantage. |
+| C04 | 934 recorded scans, 76,025 beams; 245 prior-free cells later labeled occupied; no causal closure proof. |
+| C05 | Recorded LiDAR replay; physical braking remains unmeasured. |
+| C06 | Recorded RSSI and motion; synchronized electrical energy measurements required. |
+| C07 | Recorded scan novelty; executed exploration and return required. |
+| C08 | Recorded labeled network flows; independent sessions and live defensive recovery required. |
+| C09 | Recorded inter-robot ranges; deployed coordination remains unvalidated. |
+| C10 | Recorded pedestrian trajectories; independent human-interaction validation required. |
+| C11 | Recorded language annotations; paired licensed images and visual goal truth required. |
+| C12 | Recorded geometry/scan diagnostics; independent temporal occupancy targets required. |
+| C13 | Recorded dynamics diagnostics; independent long-horizon validation required. |
+| C14 | Recorded motion context; hypothetical causal contrasts are excluded as empirical results. |
+| C15 | Recorded-data diagnostic reported in dated audit; native event-sensor validation gate remains. |
+| C16 | Recorded-data diagnostic reported; independent physical clients required. |
+| C17 | Recorded geometry diagnostic reported; calibrated semantic mapping validation required. |
+| C18 | Claim-specific measured dynamics and actuator validation not established by dated audit. |
+| C19 | Claim-specific operator-grounded LLM evaluation not established by dated audit. |
+| C20 | Independently labeled recorded failure evaluation not established by dated audit. |
+| C21 | Real observation/action/reward trajectories required by dated audit. |
+| C22 | Real trajectories and difficulty labels required by dated audit. |
+| C23 | Real calibrated multiview training validation not established by dated audit. |
+| C24 | Real calibrated multiview uncertainty validation not established by dated audit. |
+| C25 | Authorized recorded security evaluation and recovery evidence required by dated audit. |
+| C26 | Physical distributed-agent and communication validation not established by dated audit. |
+| C27 | Theory proposal; no independent empirical contribution claimed. |
+
+Negative findings and missing validation are retained. The dated audit is not a claim that later evidence does not exist; consult each linked module for subsequent updates.
+
 ### Executed simulation evidence (not physical hardware)
 
 The repository documents native ROS 2/Nav2 and Gazebo runs, including both successful and failed missions. The C01 controller repeat failed its action-success gate; the C03 repeat succeeded on a straight route only. See the [C01 report](contributions/01_learned_astar/README.md) and [C03 report](contributions/03_belief_risk_planning/README.md).
