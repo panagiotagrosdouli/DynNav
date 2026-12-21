@@ -56,3 +56,11 @@ flowchart LR
 [Dataset](dataset/README.md) · [LILocBench](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/) · [Recorded transfer report](../../experiments/recorded_pilots/transfer.json) · [Physical validation protocol](PHYSICAL_ROBOT_PROTOCOL.md)
 
 Αναλυτικές εντολές, βιβλιογραφία, συγκρίσεις και αρνητικά αποτελέσματα: [Research record](RESEARCH_RECORD_GR.md).
+
+## Ιστορικός έλεγχος — 2026-12-10
+
+Σύγκριση νευρωνικής εκτίμησης υπολειπόμενου κόστους με Manhattan A* και Dijkstra.
+
+Επαληθευμένη offline αξιολόγηση: 36 γραμμές μεθόδων σε παραγόμενα ερωτήματα στον πραγματικό χάρτη LILocBench· φορτώθηκε checkpoint, χωρίς αποδεδειγμένο πλεονέκτημα αποδοτικότητας. Το ROS replay Dingo είναι χωριστός έλεγχος.
+
+Εκπαίδευση σε ανεξάρτητους πραγματικούς χάρτες· αξιολόγηση σε διαφορετικούς χώρους, βέλτιστο κόστος, επεκτάσεις και χρόνο.
