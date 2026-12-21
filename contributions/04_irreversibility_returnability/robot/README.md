@@ -1,4 +1,18 @@
-# Odysseus · C04 — Returnability Research Platform
+<h1 align="center">Odysseus · C04</h1>
+<p align="center">Returnability research platform · ROS 2 / Gazebo</p>
+
+<p align="center"><img src="overview.svg" width="640" alt="Odysseus engineering schematic"></p>
+
+*Simulated platform schematic, not physical hardware.*
+
+## Evaluation overview
+
+| Configuration | Independent terminal error |
+|---|---:|
+| Wheel-only mission (failed) | 0.6162 m |
+| Revised wheel/IMU mission (passed) | 0.0535 m |
+
+Both use the same 0.250 m acceptance threshold. The revised tracker and feedback changed together; the comparison does not isolate a causal effect of either.
 
 Odysseus is a simulated differential-drive platform for outbound and return navigation experiments.
 
