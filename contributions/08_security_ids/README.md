@@ -1,4 +1,19 @@
-# Contribution 08 — Security, Intrusion Detection, and Trust-Aware Response
+# C08 · Guardian — Intrusion Detection and Trust-Aware Response
+
+[Ελληνικά](README_GR.md) · [Research portfolio](../README.md) · [Guardian platform](robot/README.md)
+
+## Research at a glance
+
+C08 investigates defensive detection of anomalous robot telemetry and bounded supervisory responses.
+
+| Evidence | Interpretation |
+|---|---|
+| NAVBOT25 labeled flows | Offline defensive evaluation |
+| Dingo odometry | Recorded observations and separately declared counterfactual faults |
+| Gazebo route execution | 131 nonzero linear commands modified; scoped gate passed |
+| Live defensive recovery | Independent validation remains open |
+
+Detection and response require separate evaluation. Report false-alarm rates, recall, detection delay and recovery outcomes on capture/session-disjoint data. A successful route does not establish intrusion-detection efficacy.
 
 ## Authentic recorded-data and ROS 2 evidence
 
