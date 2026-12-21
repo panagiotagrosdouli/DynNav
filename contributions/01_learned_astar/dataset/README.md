@@ -1,8 +1,8 @@
-# DynNav-RealSLAM v0 — C01 data collection and derived task pipeline
+# DynNav-RealSLAM v0 — Dataset Provenance and Task Generation
 
 Status: implementation draft; zero newly captured own physical bags. Raw recordings remain outside Git. Existing simulated or external recordings are not own physical data.
 
-## Recent evidence and literature
+## External datasets and literature (historical acquisition notes)
 - M2DGR (ICRA 2022), https://sjtu-visys.github.io/M2DGR/; M2DGR-plus / Ground-Fusion (ICRA 2024), DOI 10.1109/ICRA57147.2024.10610070. Three pinned reference pose files fetched and analyzed; see m2dgr_plus_quality.json. Publisher states GPL-3.0/academic-use terms; review before redistribution. No raw sensor bags obtained. Reported displacement is 3D within each file's coordinate convention, not a 2D map or shortest path; no quaternion ordering inference.
 - IJCAI 2023 consistent bidirectional search: https://ijcai.org/proceedings/2023/625.
 - IJCAI 2024 admissible bounds for learning forward search: https://ijcai.org/proceedings/2024/747.
@@ -11,7 +11,11 @@ Status: implementation draft; zero newly captured own physical bags. Raw recordi
 - Information Sciences 2026 transformer heuristic learning: https://doi.org/10.1016/j.ins.2026.123149.
 - Hilti 2022/2023 https://hilti-challenge.com/dataset-2023 and ESTS ROS2 TurtleBot4 https://github.com/Pr-mabouzahir/ESTS-ROS-Dataset are acquisition candidates, not acquired.
 
-## Own data acquisition
+## Data provenance model
+
+Keep externally recorded data, simulator recordings and newly acquired physical data separate. Derived search tasks inherit the source map provenance but are generated planning queries, not observed robot trajectories. Partition by independent site or session before training and evaluation to limit leakage.
+
+## Supervised physical data acquisition
 Use a commissioned, supervised robot with working emergency stop, authorized site, actual calibrated sensors and synchronized clocks. No robot motion commands in this pipeline. Physical runs use actual clocks, simulation separately labeled. Record only permitted spaces; avoid personal data. Record platform/firmware, calibration, software revision, site pseudonym, environment changes and independent reference method. Inspect actual topic names, offered QoS and disk space; /map and /tf_static should use compatible transient-local QoS when publishers support it. No images or audio by default.
 
 From an already running approved ROS 2 Jazzy + SLAM Toolbox stack:
@@ -34,7 +38,7 @@ Export hashes all bag files, checks required topics and extracts the last record
 
 Assign site splits before processing; same physical site and all revisits stay in the same split. Exclude all viewed sites from blind confirmation. Retain capture sheet, calibration, clock/TF audit, independent reference if available, hashes, map/task manifest and training/evaluation commit. At least five previously unexamined sites is a proposed design floor; refine by site-level precision. Review data rights before distribution.
 
-## Replay
+## Offline replay and reproducibility
 ```sh
 node build_tasks.mjs --self-test
 node audit_m2dgr_plus.mjs /path/to/M2DGR-plus-at-14ca4511dcad0c31971b716a429c19c38a8fdf21
