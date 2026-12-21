@@ -83,7 +83,7 @@ export default function SimulationPage() {
             <Card label="Status" value={status} />
             <Card label="Path Length (steps)" value={path.length ? String(path.length - 1) : "—"} />
             <Card label="Obstacles" value={String(obstacles.length)} />
-            <Card label="Re-routing Events" value={String(replans)} />
+            <Card label="Route Changes" value={String(replans)} />
           </div>
 
           <div className="simulation-panels">
