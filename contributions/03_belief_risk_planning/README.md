@@ -1,8 +1,22 @@
-# Belief-Space and Risk-Aware Planning
+# C03 · Aegis — Belief-Space and Risk-Aware Planning
 
 [Ελληνικά](README_GR.md) · [Project README](../../README.md)
 
 **Evidence boundary (2026-12-16):** The December 14 pass applies to that shared-platform simulation run. The December 16 repeat provides a scoped straight-route success with identical native/controller points; turning-route validation remains open. A separate failed dedicated run neither invalidates nor generalizes the earlier pass. [Audit](../../docs/audits/AGENT_04_INITIAL_AUDIT_2026-12-16.md).
+
+## Research at a glance
+
+C03 studies route selection under uncertain occupancy and modeled navigation risk. Its belief-space search and risk-sensitive objectives are evaluated separately from controller execution.
+
+| Evidence | Interpretation |
+|---|---|
+| Recorded LiDAR replay | Offline risk and occupancy evaluation |
+| Known-map Aegis mission | Seven waypoints; terminal error 0.0762 m |
+| Shared TurtleBot3 simulation repeat | Straight-route success; terminal map error 0.088516 m |
+| Dedicated simulation recording | Failed execution retained |
+| Physical hazard calibration | Not established |
+
+[Problem formulation](#problem-formulation) · [Risk metrics](#risk-metrics) · [Reproducibility](#reproducibility) · [Aegis platform](robot/README.md)
 
 ## Authentic recorded-data and ROS 2 evidence
 
@@ -23,7 +37,7 @@ Scope: scoped experiment; failed (exit 1). Original simulation footage, not a ph
 <!-- dynnav-research-video:end -->
 
 
-## Actual ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2 experiment
+## Closed-loop simulation — ROS 2 Jazzy / Gazebo / RViz2 / SLAM / Nav2
 
 **Verified repeat PASS (2026-12-16):** [original MP4, GIF, ROS bag and mission JSON](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49753457201/artifacts/16977093749) · [verification receipt](../../evidence/c03_verified_live_repeat_2026-12-16.json). FollowPath status 4/error 0; final map error 0.088516 m (limit 0.15 m), odometry displacement 0.460115 m, native/controller length 0.550000 m. Archive SHA-256, CRC and all three manifest hashes verified. The native and adapted points were identical on this straight route; this repeat does not establish a causal benefit on turning routes. No physical trials. Earlier successful and failed observations remain below.
 
