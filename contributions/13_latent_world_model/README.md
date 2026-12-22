@@ -3,9 +3,11 @@
 <p align="center">DynNav · Panagiota Grosdouli</p>
 <p align="center"><a href="README_GR.md">Ελληνικά</a> · <a href="robot/README.md">Orion</a> · <a href="RESEARCH_DOSSIER_EN.md">Research dossier</a></p>
 
+<!-- dynnav-research-video:start -->
 <p align="center"><img src="robot/research_video.gif" width="720" alt="Orion simulation recording"></p>
 
 *Recorded simulation, not physical validation.* [Provenance](robot/research_video.json)
+<!-- dynnav-research-video:end -->
 
 ## Research question
 
@@ -35,3 +37,15 @@ The reduction is calculated from rounded values. A shared short profile does not
 ## Reproducibility
 
 [Full research record](RESEARCH_DOSSIER_EN.md) · [Experiments](experiments/) · [Tests](tests/) · [Fleet guide](../../robots/README.md).
+
+## Recorded-data evidence and next scientific gate
+
+Predict future states conditioned on observed actions.
+
+Recorded Dingo dynamics workflow exists; independent sequence transfer and learned latent-model efficacy not established here.
+
+Train on recorded command-motion pairs and evaluate held-out sequences and rollout error by horizon.
+
+- **Recorded source:** [Dingo dynamics + MR.CLAM](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/).
+- **Retained evidence:** [report](../../evidence/c13_mrclam_cross_robot_rollout_2026-12-10.json).
+- **Open scientific gate:** Independent longer-horizon stochastic world-model validation missing.
