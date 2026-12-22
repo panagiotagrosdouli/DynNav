@@ -14,7 +14,23 @@
 <img src="https://img.shields.io/badge/License-Apache--2.0-blue" alt="Apache 2.0">
 </p>
 
-## Robotic demonstrations
+## Research at a glance
+
+**Can a robot reach its goal without losing the ability to return?**
+
+DynNav-R studies navigation when executed actions change the future connectivity of the environment. The broader DynNav programme connects this problem with robotic planning, perception and control.
+
+| Synthetic benchmark | Recorded result |
+|---|---:|
+| Scenario configurations | 96 |
+| Trials per planner | 24,000 |
+| Position-only baseline failures | 17,862 |
+| History-aware planner failures | 15,985 |
+| Relative reduction in failures | 10.51% |
+
+The [manuscript and benchmark record](paper/dynnav_r/README.md) describe the restricted position-only comparison and its assumptions. These are reported synthetic results, not independent reruns or hardware measurements.
+
+## Robots in Gazebo
 
 | Atlas · C01 | Odysseus · C04 | Sentinel · C05 |
 |:---:|:---:|:---:|
@@ -23,7 +39,7 @@
 
 *Recorded Gazebo motion-commissioning frames, not physical trials or complete algorithm-specific missions.*
 
-## Overview
+## Scientific motivation
 
 Autonomous navigation becomes a different planning problem when a robot's actions alter the future availability of its return routes. Two trajectories reaching the same position may leave different probabilities of reaching a designated safe region. DynNav investigates this history dependence through stochastic graph connectivity, augmented-state search and returnability-aware decision making.
 
@@ -65,11 +81,6 @@ flowchart LR
 Exact A* claims require the stated cost and heuristic assumptions; arbitrary weighted A* is not covered. See the [formal research scope](CORE_CONTRIBUTION.md).
 
 ## 3. Robotics research programme
-
-| Planning and search | Uncertainty and return | Active perception |
-|---|---|---|
-| ![Atlas](assets/contributions/C01_overview.svg) | ![Odysseus](assets/contributions/C04_overview.svg) | ![Scout](assets/contributions/C07_overview.svg) |
-| [C01 · Atlas](contributions/01_learned_astar/) | [C04 · Odysseus](contributions/04_irreversibility_returnability/) | [C07 · Scout](contributions/07_next_best_view/) |
 
 Explore the [26 registered contributions and C27 theory proposal](contributions/README.md) and the [simulated robot fleet](robots/README.md). These tracks have different evidence levels.
 
