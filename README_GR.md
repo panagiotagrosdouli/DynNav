@@ -14,6 +14,21 @@
 <img src="https://img.shields.io/badge/License-Apache--2.0-blue" alt="Apache 2.0">
 </p>
 
+
+## Ερευνητικά αποτελέσματα
+
+Μπορεί ένα ρομπότ να φτάσει στον στόχο του χωρίς να χάσει τη δυνατότητα επιστροφής;
+
+| Συνθετική πειραματική αξιολόγηση | Καταγεγραμμένο αποτέλεσμα |
+|---|---:|
+| Σενάρια | 96 |
+| Δοκιμές ανά αλγόριθμο | 24.000 |
+| Αποτυχίες αλγορίθμου μόνο θέσης | 17.862 |
+| Αποτυχίες αλγορίθμου με ιστορικό | 15.985 |
+| Σχετική μείωση αποτυχιών | 10,51% |
+
+[Μελέτη και πειραματική τεκμηρίωση](paper/dynnav_r/README.md). Τα αποτελέσματα προέρχονται από συνθετικά πειράματα και δεν αποτελούν δοκιμές φυσικού εξοπλισμού ή ανεξάρτητη επανάληψη.
+
 ## Ρομποτικές επιδείξεις
 
 | Atlas · C01 | Odysseus · C04 | Sentinel · C05 |
@@ -63,7 +78,6 @@ flowchart LR
 
 | Σχεδιασμός | Δυνατότητα επιστροφής | Ενεργή αντίληψη |
 |---|---|---|
-| ![Atlas](assets/contributions/C01_overview.svg) | ![Odysseus](assets/contributions/C04_overview.svg) | ![Scout](assets/contributions/C07_overview.svg) |
 | [C01 · Atlas](contributions/01_learned_astar/README_GR.md) | [C04 · Odysseus](contributions/04_irreversibility_returnability/README_GR.md) | [C07 · Scout](contributions/07_next_best_view/README_GR.md) |
 
 [26 καταχωρισμένες συνεισφορές και θεωρητική πρόταση C27](contributions/README_GR.md) · [Στόλος προσομοιωμένων ρομπότ](robots/README.md).
