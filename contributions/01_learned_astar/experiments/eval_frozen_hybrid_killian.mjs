@@ -1,0 +1,49 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import * as core from './plateau_search_core.mjs';
+import { createPlanner } from '../code/graph_context_planner.mjs';
+
+function evaluate(raw,models,core,createPlanner){
+ const scans={};let count=0,used=0;
+ for(const line of raw.split(/\r?\n/)){
+ if(!line.startsWith('FLASER '))continue;
+ const a=line.trim().split(/\s+/),n=Number(a[1]);if(!Number.isInteger(n)||n<2||a.length<2+n+6)throw Error('scan shape');
+ const range=a.slice(2,2+n).map(Number),[x,y,theta]=a.slice(2+n,5+n).map(Number);
+ if(![x,y,theta,...range].every(Number.isFinite))throw Error('nonfinite scan');
+ if(count++%20===0)scans[used++]={x,y,theta,range};
+ }
+ if(count<100)throw Error('unexpected scan count');
+ const m=core.grid(JSON.stringify({map:scans}));if(m.largest.length<100)throw Error('small component');
+ const ds=core.landmarks(m).ds,planner=createPlanner(m.w,m.h,m.g,{landmarkCount:16}),ids=[...m.largest].sort((a,b)=>a-b);
+ let state=20261223;const rand=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;};
+ function sample(a,n){a=[...a];if(a.length<n)throw Error('short stratum');for(let i=0;i<n;i++){let j=i+Math.floor(rand()*(a.length-i));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,n);}
+ const goals=sample(ids.filter(u=>m.nb(u).length>=2),12);
+ const d=Array.from({length:m.n},(_,u)=>m.g[u]?m.nb(u).length/4:0),mean=(u,a)=>{const ns=m.nb(u);return ns.length?ns.reduce((s,v)=>s+a[v],0)/ns.length:0;},h=d.map((_,u)=>m.g[u]?mean(u,d):0),j=h.map((_,u)=>m.g[u]?mean(u,h):0);
+ const W=models.models.find(f=>f.kind==='linear').weights.W;
+ const predict=(f,u,t)=>{const z=[...f,d[u],h[u],j[u]],r=W.reduce((s,w,k)=>s+w*(z[k]-models.feature_mean[k])/models.feature_scale[k],0),e=Math.hypot(u%m.w-t%m.w,Math.floor(u/m.w)-Math.floor(t/m.w))/Math.hypot(m.w,m.h);return Math.atanh(Math.max(-.999999,Math.min(.999999,.95*e+.05*Math.tanh(r))));};
+ const rankers=[{name:'hybrid',predict}];
+ const methods=[{name:'classic',mode:'classic'},{name:'euclidean',mode:'euclidean'},{name:'hybrid',mode:'eager',predict},{name:'hybrid_lazy',mode:'lazy',predict}];
+ const cheap={
+ straight_line:(m,u,s,t)=>{let x=s%m.w,y=Math.floor(s/m.w),dx=t%m.w-x,dy=Math.floor(t/m.w)-y;return Math.abs(dx*(Math.floor(u/m.w)-y)-dy*(u%m.w-x))/Math.max(1,Math.hypot(dx,dy)*Math.hypot(m.w,m.h));},
+ low_degree:(m,u)=>m.nb(u).length/4,high_degree:(m,u)=>-m.nb(u).length/4,
+ low_alt_gap:(m,u,s,t,c,h)=>(h-m.man(u,t))/m.n,high_alt_gap:(m,u,s,t,c,h)=>-(h-m.man(u,t))/m.n};
+ let calls=0,certified=0;const rows=[];
+ for(const t of goals){const gd=m.bfs(t).d;
+ for(const s of sample(ids.filter(u=>gd[u]>=10),8)){
+ const C=gd[s],row={s,t,cost:C,methods:{}};
+ for(const a of methods){calls++;let q=planner.plan(s,t,a);if(q.status!=='found'||q.cost!==C||q.path.length!==C+1||q.path[0]!==s||q.path.at(-1)!==t||q.path.some((v,i)=>!m.g[v]||(i>0&&!m.nb(q.path[i-1]).includes(v))))throw Error('path certificate');certified++;row.methods[a.name]={cost:q.cost,expanded:q.expanded,calls:q.calls};}
+ for(const [name,fn] of Object.entries(cheap)){calls++;const q=core.search(m,s,t,16,'cheap',fn,ds,gd,C);if(q.cost!==C||!q.path_valid)throw Error('cheap control');certified++;row.methods[name]={cost:q.cost,expanded:q.expanded,calls:0};}
+ calls++;const q=core.search(m,s,t,16,'oracle',null,ds,gd,C);if(q.cost!==C||!q.path_valid)throw Error('oracle');certified++;row.methods.oracle={cost:q.cost,expanded:q.expanded,calls:0};
+ for(const a of rankers){let e=row.methods[a.name],l=row.methods[a.name+'_lazy'];if(e.expanded!==l.expanded||e.calls<l.calls)throw Error('lazy mismatch');}
+ for(const v of Object.values(row.methods))if(v.expanded<q.expanded)throw Error('oracle bound');rows.push(row);
+ }}
+ const total=n=>rows.reduce((s,r)=>s+r.methods[n].expanded,0),b=total('euclidean');
+ const summary=Object.keys(rows[0].methods).map(name=>({name,mean:total(name)/rows.length,saving_pct:100*(1-total(name)/b),calls:rows.reduce((s,r)=>s+r.methods[name].calls,0),wins:rows.filter(r=>r.methods[name].expanded<r.methods.euclidean.expanded).length,losses:rows.filter(r=>r.methods[name].expanded>r.methods.euclidean.expanded).length}));
+ let seed=20261216;const rng=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};const groups=goals.map(t=>rows.filter(r=>r.t===t)),draws=Array.from({length:20000},()=>Array.from({length:groups.length},()=>Math.floor(rng()*groups.length)));
+ const effects=['euclidean',...rankers.map(r=>r.name)].map(name=>{const sums=groups.map(g=>g.reduce(([a,b],r)=>[a+r.methods[name].expanded,b+r.methods.euclidean.expanded],[0,0]));const values=draws.map(d=>{let a=0,b=0;for(let i of d){a+=sums[i][0];b+=sums[i][1];}return 100*(1-a/b);}).sort((a,b)=>a-b);return {name,percentile_95_ci:[values[499],values[19499]]};});
+ return {status:'executed_frozen_hybrid_transfer',site:'MIT Killian',source_commit:'d469252f5b33e574bd239ad2625779497ac1d4cc',source_blob:'03a63eb3a12c0666b3e772ed1e70f52493ae8fd1',source_scans:count,used_scans:used,scan_stride:20,seed:20261223,landmarks:16,map:m.summary,landmark_bytes:planner.metadata.landmarkBytes,queries:rows.length,goal_clusters:12,searches:calls,certified,summary,effects,bootstrap_draws:20000,rows,limitations:'Raw recorded first FLASER pose triplets, not corrected trajectory; nominal 180 degree FOV shared core approximation for recorded beams. Every twentieth scan, then shared core every second beam. Map geometry is uncalibrated and subject to drift; not a physical trial; dataset provenance overlap requires audit. Conditional within-site intervals, no site-level generalization.'};
+}
+
+const args=process.argv.slice(2),pins=["03a63eb3a12c0666b3e772ed1e70f52493ae8fd1"];if(args.length!==2)throw Error('usage: node eval_freiburg079_raw_pose.mjs <fr079.clf> <models.json>');
+const data=args.map((file,i)=>{const b=fs.readFileSync(file);if(i===0&&crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')!==pins[i])throw Error('blob mismatch');return b.toString('utf8');});
+console.log(JSON.stringify(evaluate(data[0],JSON.parse(data[1]),core,createPlanner),null,2));
