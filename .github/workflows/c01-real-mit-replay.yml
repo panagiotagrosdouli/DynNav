@@ -1,0 +1,31 @@
+name: C01 real MIT replay
+on:
+  push:
+    branches: [research/c01-paper-draft]
+    paths: [.github/workflows/c01-real-mit-replay.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch pinned real laser recording
+        run: |
+          curl --fail --location --retry 2 --max-time 120 'https://raw.githubusercontent.com/xiaofeng419/SLAM-2D-LIDAR-SCAN/d469252f5b33e574bd239ad2625779497ac1d4cc/DataSet/RawData/mit-csail-3rd-floor-2005-12-17-run4.log' -o /tmp/mit.log
+          test "$(git hash-object /tmp/mit.log)" = e6dc6aaceb44eaca7b628e59cfff9646ef15205b
+      - name: Replay real map
+        working-directory: contributions/01_learned_astar
+        run: |
+          node experiments/eval_mit_third_floor.mjs /tmp/mit.log results/plateau_pairwise_mlp_2026-12-12.json > /tmp/c01-mit-replay.json
+          node -e 'const r=require("/tmp/c01-mit-replay.json"); console.log(JSON.stringify({queries:r.queries,certified:r.certified,summary:r.summary},null,2)); if(r.queries!==96||r.certified!==960)process.exit(1)'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c01-mit-real-replay
+          path: /tmp/c01-mit-replay.json
+          retention-days: 14
