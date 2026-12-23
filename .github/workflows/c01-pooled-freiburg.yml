@@ -1,0 +1,40 @@
+name: C01 pooled Freiburg transfer
+on:
+  push:
+    branches: [research/c01-paper-draft]
+    paths: [.github/workflows/c01-pooled-freiburg.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch pinned real recordings
+        run: |
+          curl -fL --retry 2 --max-time 120 'https://raw.githubusercontent.com/YoloPopo/SLAM-Scan-Matching/5a09426d33afbf64db3a18c85d98af24d18ae11c/DataSet/intel.json' -o /tmp/intel.json
+          curl -fL --retry 2 --max-time 120 'https://raw.githubusercontent.com/xiaofeng419/SLAM-2D-LIDAR-SCAN/d469252f5b33e574bd239ad2625779497ac1d4cc/DataSet/RawData/mit-csail-3rd-floor-2005-12-17-run4.log' -o /tmp/mit.log
+          curl -fL --retry 2 --max-time 120 'https://raw.githubusercontent.com/YoloPopo/SLAM-Scan-Matching/5a09426d33afbf64db3a18c85d98af24d18ae11c/DataSet/csail.json' -o /tmp/csail.json
+      - name: Train and certify cross-site transfer
+        working-directory: contributions/01_learned_astar
+        run: |
+          node experiments/train_pooled_real.mjs /tmp/intel.json /tmp/mit.log results/mit_third_floor_2026-12-13.json /tmp/csail.json > /tmp/c01-pooled.json
+          node -e 'const r=require("/tmp/c01-pooled.json"); console.log(JSON.stringify({pairs:r.pair_count,models:r.models.map(({kind,before,after,epochs})=>({kind,before,after,epochs})),queries:r.queries,certified:r.certified,summary:r.summary},null,2)); if(r.queries!==96||r.certified!==384)process.exit(1)'
+      - name: Evaluate frozen models on Freiburg
+        working-directory: contributions/01_learned_astar
+        run: |
+          curl -fL --retry 2 --max-time 120 'https://raw.githubusercontent.com/xiaofeng419/SLAM-2D-LIDAR-SCAN/d469252f5b33e574bd239ad2625779497ac1d4cc/DataSet/RawData/fr079.clf' -o /tmp/fr079.clf
+          node experiments/eval_pooled_freiburg.mjs /tmp/fr079.clf /tmp/c01-pooled.json > /tmp/c01-freiburg.json
+          node -e 'const r=require("/tmp/c01-freiburg.json"); console.log(JSON.stringify({queries:r.queries,certified:r.certified,summary:r.summary,effects:r.effects},null,2)); if(r.queries!==96||r.certified!==1152)process.exit(1)'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c01-pooled-freiburg
+          path: |
+            /tmp/c01-pooled.json
+            /tmp/c01-freiburg.json
+          retention-days: 30
