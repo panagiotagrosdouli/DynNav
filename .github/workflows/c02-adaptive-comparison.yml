@@ -1,0 +1,50 @@
+name: C02 adaptive comparison
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/c02-adaptive-comparison.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        session: [2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          export SESSION="${{ matrix.session }}"
+          python - <<'PY'
+          import json, os, pathlib, urllib.request, hashlib, subprocess
+          root=pathlib.Path('contributions/02_uncertainty_calibration/results')
+          session=int(os.environ['SESSION'])
+          if session==1:
+              m=json.loads((root/'mrclam_three_way_uncertainty.json').read_text())
+              repo,commit=m['source_repo'],m['source_commit']
+              sources=[(x,x['path']) for x in m['source_files']]
+          else:
+              m=json.loads((root/'c02_external_session_protocol_2026-12-13.json').read_text())
+              repo,commit=m['mirrors'][0]['repo'],m['mirrors'][0]['commit']
+              sources=[(x,x['paths'][0]) for x in m['sources'] if x['session']==session]
+          assert len(sources)==10
+          for x,path in sources:
+              b=subprocess.check_output(['curl','-fsSL','--retry','6','--retry-all-errors','--retry-delay','15','--max-time','120',f'https://raw.githubusercontent.com/{repo}/{commit}/{path}'])
+              assert len(b)==x['ascii_bytes']
+              assert hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()==x['git_blob']
+              p=pathlib.Path('/tmp/mrclam')/path
+              p.parent.mkdir(parents=True,exist_ok=True)
+              p.write_bytes(b)
+          PY
+          cd contributions/02_uncertainty_calibration/experiments
+          node eval_delayed_adaptive_comparison.mjs /tmp/mrclam "$SESSION" /tmp/replay.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c02-replay-session-${{ matrix.session }}
+          path: /tmp/replay.json
