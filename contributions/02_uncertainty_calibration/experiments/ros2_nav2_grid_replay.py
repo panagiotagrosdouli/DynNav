@@ -3,6 +3,7 @@ import sys, pathlib, hashlib, subprocess, math, time, json
 import numpy as np
 import rclpy
 from nav_msgs.msg import OccupancyGrid
+from nav2_msgs.srv import GetCostmap
 from rclpy.qos import QoSProfile, DurabilityPolicy
 from lifecycle_msgs.srv import ChangeState
 from lifecycle_msgs.msg import Transition
@@ -24,6 +25,7 @@ qos=QoSProfile(depth=1,durability=DurabilityPolicy.TRANSIENT_LOCAL)
 pub=pubnode.create_publisher(OccupancyGrid,'c02/local_grid',qos)
 costmaps=[]
 costsub=subnode.create_subscription(OccupancyGrid,'/global_costmap/costmap',costmaps.append,qos)
+rawclient=pubnode.create_client(GetCostmap,'/global_costmap/get_costmap')
 client=pubnode.create_client(ChangeState,'/global_costmap/change_state')
 assert client.wait_for_service(timeout_sec=20)
 def transition(t):
@@ -61,12 +63,23 @@ try:
         assert got.info.width==msg.info.width and got.info.height==msg.info.height
         assert got.info.origin==msg.info.origin and got.info.map_load_time==msg.info.map_load_time
         assert got.info.resolution==float(np.float32(msg.info.resolution)), (got.info.resolution,msg.info.resolution)
+        assert rawclient.wait_for_service(timeout_sec=10)
+        expected=np.asarray([255 if v==-1 else 254 if v==100 else 0 for v in data])
         end=time.monotonic()+8
+        matched=False
         while time.monotonic()<end:
-            rclpy.spin_once(subnode,timeout_sec=.1)
-            if costmaps and list(costmaps[-1].data)==data:break
-        assert costmaps and list(costmaps[-1].data)==data, 'Nav2 static costmap mismatch'
-        assert costmaps[-1].info.width==81 and costmaps[-1].info.height==81
+            f=rawclient.call_async(GetCostmap.Request())
+            rclpy.spin_until_future_complete(pubnode,f,timeout_sec=2)
+            assert f.done()
+            raw=f.result().map
+            actual=np.asarray(raw.data)
+            if actual.shape==expected.shape and np.array_equal(actual,expected):
+                matched=True;break
+            time.sleep(.1)
+        if not matched:
+            print(json.dumps(dict(expected_counts=dict(zip(*[a.tolist() for a in np.unique(expected,return_counts=True)])),actual_counts=dict(zip(*[a.tolist() for a in np.unique(actual,return_counts=True)])),shape=list(actual.shape),mismatch=int(np.sum(actual!=expected)) if actual.shape==expected.shape else None)),flush=True)
+        assert matched,'Nav2 raw costmap semantic mismatch'
+        assert raw.metadata.size_x==81 and raw.metadata.size_y==81
     print(json.dumps(dict(maps=len(received),cells=len(received)*6561,transport_parity=True,nav2_static_costmap_parity=True)))
 finally:
     proc.terminate();proc.wait();pubnode.destroy_node();subnode.destroy_node();rclpy.try_shutdown()
