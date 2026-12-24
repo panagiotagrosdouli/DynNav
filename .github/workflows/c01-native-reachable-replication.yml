@@ -1,0 +1,57 @@
+name: C01 native reachable replication
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/c01-native-reachable-replication.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        site: [freiburg, mit_third, intel]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          site="${{ matrix.site }}"
+          if [ "$site" = intel ]; then
+            curl -fL --retry 2 --max-time 120 https://raw.githubusercontent.com/YoloPopo/SLAM-Scan-Matching/5a09426d33afbf64db3a18c85d98af24d18ae11c/DataSet/intel.json -o /tmp/raw.log
+          else
+          if [ "$site" = freiburg ]; then raw=fr079.clf; else raw=mit-csail-3rd-floor-2005-12-17-run4.log; fi
+          curl -fL --retry 2 --max-time 120 "https://raw.githubusercontent.com/xiaofeng419/SLAM-2D-LIDAR-SCAN/d469252f5b33e574bd239ad2625779497ac1d4cc/DataSet/RawData/$raw" -o /tmp/raw.log
+          fi
+          node contributions/01_learned_astar/experiments/prepare_native_$site.mjs /tmp/raw.log > /tmp/grid.bin
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror -Iros2_ws/src/dynnav_nav2_cpp/include contributions/01_learned_astar/experiments/native_reachable_replication.cpp -o /tmp/native
+          /tmp/native < /tmp/grid.bin > /tmp/native.csv
+          python - <<'PY'
+          import csv, statistics, random
+          rows=list(csv.DictReader(open('/tmp/native.csv')))
+          assert len(rows)==4608 and all(r['valid']=='1' and r['cost']==r['bfs_cost'] and int(r['bfs_cost'])>=20 for r in rows)
+          med={}
+          for mode in (7,11,12):
+              a=[r for r in rows if int(r['learned'])==mode]
+              med[mode]=[statistics.median(int(r['elapsed_ns']) for r in a if int(r['query'])==q) for q in range(128)]
+              print(mode,'mean query median ns',statistics.mean(med[mode]))
+          print('reachable queries',sum(int(r['bfs_cost'])>=0 for r in rows if r['learned']=='7' and r['repeat']=='0'))
+          for mode in (7,11,12):
+              a=[r for r in rows if int(r['learned'])==mode and r['repeat']=='0']
+              print('expansions',mode,sum(int(r['expansions']) for r in a))
+              print('neural calls',mode,sum(int(r['neural_calls']) for r in a))
+          rng=random.Random(20261226)
+          for baseline in (7,11):
+              d=[a-b for a,b in zip(med[baseline],med[12])]
+              boot=sorted(statistics.mean(rng.choices(d,k=128)) for _ in range(20000))
+              print('Baseline minus reusable',baseline,'mean ns',statistics.mean(d),'CI98.33',boot[166],boot[19833])
+          for q in range(128):
+              a=[r for r in rows if int(r['query'])==q and int(r['learned']) in (11,12)]
+              assert len({r['expansions'] for r in a})==1
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-reachable-${{ matrix.site }}
+          path: /tmp/native.csv
