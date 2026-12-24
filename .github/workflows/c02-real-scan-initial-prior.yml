@@ -1,0 +1,25 @@
+name: C02 real Freiburg initial footprint prior
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/c02-real-scan-initial-prior.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==1.26.4
+      - run: |
+          curl -fsSL --retry 6 --retry-all-errors --retry-delay 15 https://raw.githubusercontent.com/xiaofeng419/SLAM-2D-LIDAR-SCAN/d469252f5b33e574bd239ad2625779497ac1d4cc/DataSet/RawData/fr079.clf -o /tmp/fr079.clf
+          python contributions/02_uncertainty_calibration/experiments/audit_real_scan_initial_prior.py /tmp/fr079.clf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c02-freiburg-initial-prior
+          path: /tmp/c02_freiburg_initial_prior.json
+          if-no-files-found: error
