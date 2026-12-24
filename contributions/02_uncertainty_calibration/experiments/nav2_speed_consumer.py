@@ -19,11 +19,11 @@ class Consumer(Node):
         r=m.vector.x
         if not math.isfinite(r) or r<0 or m.vector.y!=1 or not 0<=age<=.5:
             self.last=None
-        else:self.last=(time.monotonic(),r)
+        else:self.last=(time.monotonic(),r,m.header.stamp.sec*10**9+m.header.stamp.nanosec)
         self.tick()
     def tick(self):
         cap=0.
-        if self.last and time.monotonic()-self.last[0]<=.5:
+        if self.last and time.monotonic()-self.last[0]<=.5 and 0<=self.get_clock().now().nanoseconds-self.last[2]<=500_000_000:
             margin=max(0.,.3-1.5*self.last[1])
             cap=min(.4,2*margin/(.25+math.sqrt(.25**2+2*margin/.6)))
         stop=Bool();stop.data=cap<=0;self.stop.publish(stop)
@@ -33,5 +33,8 @@ class Consumer(Node):
 def main():
     rclpy.init();n=Consumer()
     try:rclpy.spin(n)
-    finally:n.destroy_node();rclpy.shutdown()
+    except (KeyboardInterrupt,rclpy.executors.ExternalShutdownException):pass
+    except rclpy._rclpy_pybind11.RCLError:
+        if rclpy.ok():raise
+    finally:n.destroy_node();rclpy.try_shutdown()
 if __name__=='__main__':main()
