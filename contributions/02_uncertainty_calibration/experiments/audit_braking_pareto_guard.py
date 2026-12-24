@@ -62,7 +62,7 @@ for train,test in ((2,3),(3,2)):
                         speed,neg,worst=max(candidates)
                         z=[x for x in rows if x['session']==test and x['h']==h and x['budget']==budget and x['factor']==-neg]
                         assert len(z)==5
-                        row=dict(train=train,test=test,h=h,budget=budget,threshold=threshold,feasible=True,factor=-neg,train_speed=speed,train_worst=worst,test_worst=max(x['observed_margin_violation'] for x in z),test_speed=sum(x['n']*x['mean_cap'] for x in z)/sum(x['n'] for x in z))
+                        row=dict(reserve=reserve,train=train,test=test,h=h,budget=budget,threshold=threshold,feasible=True,factor=-neg,train_speed=speed,train_worst=worst,test_worst=max(x['observed_margin_violation'] for x in z),test_speed=sum(x['n']*x['mean_cap'] for x in z)/sum(x['n'] for x in z))
                         row['transfer_pass']=row['test_worst']<=threshold
                     out.append(row);print(json.dumps(row))
 Path('/tmp/braking_pareto_guard_transfer.json').write_text(json.dumps(out,allow_nan=False))
