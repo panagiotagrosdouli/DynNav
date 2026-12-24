@@ -1,0 +1,42 @@
+name: C01 native gate sweep real map
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/c01-native-gate-sweep.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          curl -fL --retry 2 --max-time 120 'https://raw.githubusercontent.com/xiaofeng419/SLAM-2D-LIDAR-SCAN/d469252f5b33e574bd239ad2625779497ac1d4cc/DataSet/RawData/fr079.clf' -o /tmp/fr079.clf
+          node contributions/01_learned_astar/experiments/prepare_native_freiburg.mjs /tmp/fr079.clf > /tmp/grid.bin
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror -Iros2_ws/src/dynnav_nav2_cpp/include contributions/01_learned_astar/experiments/native_atlas_gate_sweep.cpp -o /tmp/native
+          /usr/bin/time -v /tmp/native < /tmp/grid.bin > /tmp/native.csv 2> /tmp/memory.txt
+          python - <<'PY'
+          import csv, statistics
+          rows=list(csv.DictReader(open('/tmp/native.csv')))
+          assert len(rows)==2304 and all(r['valid']=='1' and r['cost']==r['bfs_cost'] for r in rows)
+          for mode in ('0','1','2','3','4','5'):
+              a=[r for r in rows if r['learned']==mode]
+              print(mode, 'mean query median ns',statistics.mean(statistics.median(int(r['elapsed_ns']) for r in a if int(r['query'])==q) for q in range(64)), 'calls',sum(int(r['neural_calls']) for r in a))
+          PY
+          for mode in 0 1 2 3 4 5; do
+            /usr/bin/time -v /tmp/native "$mode" < /tmp/grid.bin > "/tmp/mode-$mode.csv" 2> "/tmp/memory-$mode.txt"
+            echo "mode $mode"; grep 'Maximum resident' "/tmp/memory-$mode.txt"
+          done
+          cat /tmp/memory.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c01-native-gate-sweep
+          path: |
+            /tmp/native.csv
+            /tmp/memory*.txt
+            /tmp/mode-*.csv
