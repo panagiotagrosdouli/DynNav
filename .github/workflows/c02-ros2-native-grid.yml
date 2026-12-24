@@ -21,3 +21,5 @@ jobs:
           curl -fsSL --retry 6 --retry-all-errors --max-time 120 https://raw.githubusercontent.com/xiaofeng419/SLAM-2D-LIDAR-SCAN/d469252f5b33e574bd239ad2625779497ac1d4cc/DataSet/RawData/fr079.clf -o /tmp/fr079.clf
           source /opt/ros/jazzy/setup.bash
           python3 contributions/02_uncertainty_calibration/experiments/ros2_native_grid_replay.py /tmp/fr079.clf
+
+# Revalidate float32 wire-format metadata.
