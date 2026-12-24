@@ -1,0 +1,56 @@
+name: C01 native lazy lexical
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/c01-native-lazy-lexical.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        site: [freiburg, mit_third]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          site="${{ matrix.site }}"
+          if [ "$site" = freiburg ]; then raw=fr079.clf; else raw=mit-csail-3rd-floor-2005-12-17-run4.log; fi
+          curl -fL --retry 2 --max-time 120 "https://raw.githubusercontent.com/xiaofeng419/SLAM-2D-LIDAR-SCAN/d469252f5b33e574bd239ad2625779497ac1d4cc/DataSet/RawData/$raw" -o /tmp/raw.log
+          node contributions/01_learned_astar/experiments/prepare_native_$site.mjs /tmp/raw.log > /tmp/grid.bin
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror -Iros2_ws/src/dynnav_nav2_cpp/include contributions/01_learned_astar/experiments/native_lazy_lexical.cpp -o /tmp/native
+          /tmp/native < /tmp/grid.bin > /tmp/native.csv
+          python - <<'PY'
+          import csv, statistics, random
+          rows=list(csv.DictReader(open('/tmp/native.csv')))
+          assert len(rows)==3840 and all(r['valid']=='1' and r['cost']==r['bfs_cost'] for r in rows)
+          med={}
+          for mode in range(10):
+              a=[r for r in rows if int(r['learned'])==mode]
+              med[mode]=[statistics.median(int(r['elapsed_ns']) for r in a if int(r['query'])==q) for q in range(64)]
+              print(mode,'mean query median ns',statistics.mean(med[mode]),'expansions',sum(int(r['expansions']) for r in a)//6)
+          rng=random.Random(20261224)
+          for q in range(64):
+              a=[r for r in rows if int(r['query'])==q and int(r['learned']) in (6,7)]
+              assert len({r['expansions'] for r in a})==1
+          for mode in (1,3,5,7,8,9):
+              d=[a-b for a,b in zip(med[6],med[mode])]
+              boot=sorted(statistics.mean(rng.choices(d,k=64)) for _ in range(20000))
+              print('Euclidean minus mode',mode,'mean ns',statistics.mean(d),'CI95',boot[500],boot[19499])
+          d=[a-b for a,b in zip(med[7],med[8])]
+          boot=sorted(statistics.mean(rng.choices(d,k=64)) for _ in range(20000))
+          print('Squared minus hybrid mean ns',statistics.mean(d),'CI95',boot[500],boot[19499])
+          for mode in (8,9):
+              print('neural calls',mode,sum(int(r['neural_calls']) for r in rows if int(r['learned'])==mode))
+          d=[a-b for a,b in zip(med[7],med[9])]
+          boot=sorted(statistics.mean(rng.choices(d,k=64)) for _ in range(20000))
+          print('Squared minus lazy mean ns',statistics.mean(d),'CI95',boot[500],boot[19499])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-lazy-${{ matrix.site }}
+          path: /tmp/native.csv
