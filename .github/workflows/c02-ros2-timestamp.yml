@@ -1,0 +1,78 @@
+name: C02 ROS2 source timestamp
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/c02-ros2-timestamp.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    container: ros:jazzy-ros-base
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          apt-get update
+          apt-get install -y python3-venv python3-pip g++ curl cmake
+          python3 -m venv --system-site-packages /tmp/c02venv
+          /tmp/c02venv/bin/pip install numpy==1.26.4
+          /tmp/c02venv/bin/pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          echo /tmp/c02venv/bin >> "$GITHUB_PATH"
+      - run: |
+          for SESSION in 1 2 3; do
+          export SESSION
+          python - <<'PY'
+          import json, os, pathlib, urllib.request, hashlib, subprocess
+          root=pathlib.Path('contributions/02_uncertainty_calibration/results')
+          session=int(os.environ['SESSION'])
+          if session==1:
+              m=json.loads((root/'mrclam_three_way_uncertainty.json').read_text())
+              repo,commit=m['source_repo'],m['source_commit']
+              sources=[(x,x['path']) for x in m['source_files']]
+          else:
+              m=json.loads((root/'c02_external_session_protocol_2026-12-13.json').read_text())
+              repo,commit=m['mirrors'][0]['repo'],m['mirrors'][0]['commit']
+              sources=[(x,x['paths'][0]) for x in m['sources'] if x['session']==session]
+          assert len(sources)==10
+          for x,path in sources:
+              b=subprocess.check_output(['curl','-fsSL','--retry','6','--retry-all-errors','--retry-delay','15','--max-time','120',f'https://raw.githubusercontent.com/{repo}/{commit}/{path}'])
+              assert len(b)==x['ascii_bytes']
+              assert hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()==x['git_blob']
+              p=pathlib.Path('/tmp/mrclam')/path
+              p.parent.mkdir(parents=True,exist_ok=True)
+              p.write_bytes(b)
+          PY
+          done
+          python contributions/02_uncertainty_calibration/experiments/export_native_neural.py /tmp/mrclam /tmp/neural.json
+      - run: |
+          source /opt/ros/jazzy/setup.bash
+          mkdir -p /tmp/c02build
+          cp contributions/02_uncertainty_calibration/experiments/native_radius_timestamp_node.cpp /tmp/c02build/native_radius_node.cpp
+          for h in 1 3; do sed -n '/^static const/,/^int main/{ /^int main/d; p; }' /tmp/native_h${h}.cpp > /tmp/c02build/native_h${h}.hpp; done
+          cat > /tmp/c02build/CMakeLists.txt <<'EOF'
+          cmake_minimum_required(VERSION 3.16)
+          project(c02_native)
+          find_package(ament_cmake REQUIRED)
+          find_package(rclcpp REQUIRED)
+          find_package(geometry_msgs REQUIRED)
+          find_package(std_msgs REQUIRED)
+          add_executable(native_radius_node native_radius_node.cpp)
+          target_compile_features(native_radius_node PRIVATE cxx_std_17)
+          target_compile_options(native_radius_node PRIVATE -O3)
+          ament_target_dependencies(native_radius_node rclcpp geometry_msgs std_msgs)
+          EOF
+          cmake -S /tmp/c02build -B /tmp/c02build
+          cmake --build /tmp/c02build -j2
+          python contributions/02_uncertainty_calibration/experiments/test_native_radius_timestamp.py /tmp/mrclam | tee /tmp/ros2-roundtrip.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c02-native-calibrated-models
+          path: |
+            /tmp/neural.json
+            /tmp/native_h*.json
+            /tmp/native_h*.cpp
+          if-no-files-found: error
