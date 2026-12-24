@@ -1,0 +1,44 @@
+"""Exercise native radius validity with real odometry and transport fault injection."""
+import sys,time,subprocess,json
+from pathlib import Path
+import numpy as np
+import rclpy
+from geometry_msgs.msg import TwistStamped
+from rclpy.duration import Duration
+from std_msgs.msg import Bool,Float64
+from eval_mrclam_neural_pilot import windows
+root=Path(sys.argv[1])
+m=json.loads((Path(__file__).resolve().parent.parent/'results/c02_external_session_protocol_2026-12-13.json').read_text())
+paths=[x['paths'][0] for x in m['sources'] if x['session']==2 and x['robot']==1]
+a=windows(*[np.loadtxt(root/x) for x in paths],1)
+rclpy.init();node=rclpy.create_node('watchdog_test')
+pub=node.create_publisher(TwistStamped,'c02/odometry_twist',10)
+valid=[];radius=[]
+node.create_subscription(Bool,'c02/radius_valid',lambda x:valid.append(x.data),10)
+node.create_subscription(Float64,'c02/radius',lambda x:radius.append(x.data),10)
+proc=subprocess.Popen(['/tmp/c02build/native_radius_node','--ros-args','-p','timeout_sec:=0.5'])
+def wait(pred,sec=5):
+    end=time.monotonic()+sec
+    while not pred():
+        assert time.monotonic()<end and proc.poll() is None
+        rclpy.spin_once(node,timeout_sec=.02)
+def send(v,w,offset=0,stamp=None):
+    msg=TwistStamped();msg.header.stamp=stamp if stamp is not None else (node.get_clock().now()+Duration(seconds=offset)).to_msg();msg.twist.linear.x=float(v);msg.twist.angular.z=float(w);pub.publish(msg)
+try:
+    wait(lambda:pub.get_subscription_count()>0 and valid and valid[-1] is False)
+    for v,w,_ in a[:32]:
+        n=len(radius);send(v,w);wait(lambda:len(radius)>n and valid[-1] is True)
+    wait(lambda:valid[-1] is False)
+    n=len(radius);send(*a[32,:2]);wait(lambda:len(radius)>n and valid[-1] is True)
+    n=len(radius);send(float('nan'),0);wait(lambda:valid[-1] is False)
+    assert len(radius)==n
+    send(*a[33,:2]);wait(lambda:len(radius)>n and valid[-1] is True)
+    for offset in (-2,2):
+        n=len(radius);send(*a[34,:2],offset=offset);wait(lambda:valid[-1] is False);assert len(radius)==n
+        send(*a[35,:2]);wait(lambda:len(radius)>n and valid[-1] is True)
+    stamp=node.get_clock().now().to_msg()
+    n=len(radius);send(*a[36,:2],stamp=stamp);wait(lambda:len(radius)>n and valid[-1] is True)
+    n=len(radius);send(*a[36,:2],stamp=stamp);wait(lambda:valid[-1] is False);assert len(radius)==n
+    print(json.dumps(dict(real_inputs=37,stale_rejected=True,future_rejected=True,duplicate_rejected=True,startup_invalid=True,timeout_invalid=True,nan_invalid=True,recovery=True)))
+finally:
+    proc.terminate();proc.wait(timeout=10);node.destroy_node();rclpy.shutdown()
