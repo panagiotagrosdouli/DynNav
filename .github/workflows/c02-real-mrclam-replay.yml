@@ -10,6 +10,8 @@ jobs:
   replay:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
+      max-parallel: 1
       matrix:
         session: [1, 2, 3]
     steps:
@@ -20,7 +22,7 @@ jobs:
       - run: |
           export SESSION="${{ matrix.session }}"
           python - <<'PY'
-          import json, os, pathlib, urllib.request, hashlib
+          import json, os, pathlib, urllib.request, hashlib, subprocess
           root=pathlib.Path('contributions/02_uncertainty_calibration/results')
           session=int(os.environ['SESSION'])
           if session==1:
@@ -33,7 +35,7 @@ jobs:
               sources=[(x,x['paths'][0]) for x in m['sources'] if x['session']==session]
           assert len(sources)==10
           for x,path in sources:
-              b=urllib.request.urlopen(f'https://raw.githubusercontent.com/{repo}/{commit}/{path}',timeout=120).read()
+              b=subprocess.check_output(['curl','-fsSL','--retry','6','--retry-all-errors','--retry-delay','15','--max-time','120',f'https://raw.githubusercontent.com/{repo}/{commit}/{path}'])
               assert len(b)==x['ascii_bytes']
               assert hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()==x['git_blob']
               p=pathlib.Path('/tmp/mrclam')/path
