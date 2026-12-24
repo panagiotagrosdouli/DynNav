@@ -42,3 +42,5 @@ jobs:
           python3 contributions/02_uncertainty_calibration/experiments/ros2_nav2_grid_replay.py /tmp/fr079.clf
 
 # Revalidate native Nav2 cost encoding via service.
+
+# Discover runtime service namespace rather than assuming it.
