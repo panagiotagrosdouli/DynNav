@@ -1,0 +1,42 @@
+name: C02 Nav2 static costmap real replay
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/c02-nav2-grid-replay.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    container: ros:jazzy-ros-base
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          apt-get update
+          apt-get install -y g++ curl python3-numpy ros-jazzy-nav2-costmap-2d ros-jazzy-tf2-ros
+          curl -fsSL --retry 6 --retry-all-errors --max-time 120 https://raw.githubusercontent.com/xiaofeng419/SLAM-2D-LIDAR-SCAN/d469252f5b33e574bd239ad2625779497ac1d4cc/DataSet/RawData/fr079.clf -o /tmp/fr079.clf
+          source /opt/ros/jazzy/setup.bash
+          cat >/tmp/costmap.yaml <<'EOF'
+          /**:
+            ros__parameters:
+              global_frame: c02_laser
+              robot_base_frame: c02_laser
+              update_frequency: 10.0
+              publish_frequency: 10.0
+              always_send_full_costmap: true
+              track_unknown_space: true
+              rolling_window: false
+              plugins: ["static_layer"]
+              static_layer:
+                plugin: "nav2_costmap_2d::StaticLayer"
+                map_topic: /c02/local_grid
+                map_subscribe_transient_local: true
+          EOF
+          ros2 run nav2_costmap_2d nav2_costmap_2d --ros-args -r __node:=global_costmap --params-file /tmp/costmap.yaml >/tmp/costmap.log 2>&1 &
+          PID=$!
+          trap 'kill $PID || true; cat /tmp/costmap.log' EXIT
+          python3 contributions/02_uncertainty_calibration/experiments/ros2_nav2_grid_replay.py /tmp/fr079.clf
