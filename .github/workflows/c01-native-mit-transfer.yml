@@ -2,7 +2,7 @@ name: C01 native MIT gate transfer
 on:
   push:
     branches: [main]
-    paths: [.github/workflows/c01-native-mit-transfer.yml]
+    paths: [.github/workflows/c01-native-mit-transfer.yml, contributions/01_learned_astar/experiments/prepare_native_mit_third.mjs]
   workflow_dispatch:
 permissions:
   contents: read
