@@ -25,7 +25,7 @@ qos=QoSProfile(depth=1,durability=DurabilityPolicy.TRANSIENT_LOCAL)
 pub=pubnode.create_publisher(OccupancyGrid,'c02/local_grid',qos)
 costmaps=[]
 costsub=subnode.create_subscription(OccupancyGrid,'/global_costmap/costmap',costmaps.append,qos)
-rawclient=pubnode.create_client(GetCostmap,'/global_costmap/get_costmap')
+rawclient=None
 client=pubnode.create_client(ChangeState,'/global_costmap/change_state')
 assert client.wait_for_service(timeout_sec=20)
 def transition(t):
@@ -63,6 +63,17 @@ try:
         assert got.info.width==msg.info.width and got.info.height==msg.info.height
         assert got.info.origin==msg.info.origin and got.info.map_load_time==msg.info.map_load_time
         assert got.info.resolution==float(np.float32(msg.info.resolution)), (got.info.resolution,msg.info.resolution)
+        if rawclient is None:
+            deadline=time.monotonic()+15
+            while time.monotonic()<deadline:
+                services=pubnode.get_service_names_and_types()
+                candidates=[name for name,types in services if 'nav2_msgs/srv/GetCostmap' in types]
+                if len(candidates)==1:
+                    rawclient=pubnode.create_client(GetCostmap,candidates[0])
+                    print('Discovered costmap service:',candidates[0],flush=True)
+                    break
+                time.sleep(.2)
+            assert rawclient is not None, services
         assert rawclient.wait_for_service(timeout_sec=10)
         expected=np.asarray([255 if v==-1 else 254 if v==100 else 0 for v in data])
         end=time.monotonic()+8
