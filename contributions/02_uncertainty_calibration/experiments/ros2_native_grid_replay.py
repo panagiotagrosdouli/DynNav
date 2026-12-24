@@ -42,7 +42,11 @@ try:
         while len(received)==n and time.monotonic()<end:rclpy.spin_once(subnode,timeout_sec=.1)
         assert len(received)==n+1
         got=received[-1]
-        assert list(got.data)==data and got.header==msg.header and got.info==msg.info
+        assert list(got.data)==data, 'occupancy payload mismatch'
+        assert got.header==msg.header, 'header mismatch'
+        assert got.info.width==msg.info.width and got.info.height==msg.info.height
+        assert got.info.origin==msg.info.origin and got.info.map_load_time==msg.info.map_load_time
+        assert got.info.resolution==float(np.float32(msg.info.resolution)), (got.info.resolution,msg.info.resolution)
     print(json.dumps(dict(maps=len(received),cells=len(received)*6561,transport_parity=True)))
 finally:
     proc.terminate();proc.wait();pubnode.destroy_node();subnode.destroy_node();rclpy.try_shutdown()
