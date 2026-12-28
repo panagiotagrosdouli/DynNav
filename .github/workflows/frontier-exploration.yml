@@ -1,0 +1,107 @@
+name: Dedicated live SLAM frontier exploration
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/dedicated_robot/**"
+      - "ros2_ws/src/dynnav_bringup/scripts/**"
+      - "ros2_ws/src/dynnav_nav2_cpp/**"
+      - ".github/workflows/frontier-exploration.yml"
+  pull_request:
+    paths:
+      - "scripts/dedicated_robot/**"
+      - "ros2_ws/src/dynnav_bringup/scripts/**"
+      - "ros2_ws/src/dynnav_nav2_cpp/**"
+      - ".github/workflows/frontier-exploration.yml"
+  workflow_dispatch:
+    inputs:
+      robot_ids:
+        description: JSON array of dedicated robot IDs
+        required: true
+        default: '["C01","C03","C04","C07"]'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  frontier:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        id: ${{ fromJSON(inputs.robot_ids || '["C01"]') }}
+    env:
+      ROS_DOMAIN_ID: "76"
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      QT_QPA_PLATFORM: offscreen
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Install ROS 2 Jazzy simulation dependencies
+        run: |
+          bash scripts/ci/apt_install_retry.sh             python3-colcon-common-extensions python3-rosdep python3-yaml             python3-numpy python3-scipy python3-pil             ros-jazzy-rmw-cyclonedds-cpp ros-jazzy-ros-gz             ros-jazzy-nav2-bringup ros-jazzy-slam-toolbox             ros-jazzy-robot-state-publisher ros-jazzy-rviz2
+          rosdep init 2>/dev/null || true
+          rosdep update
+          rosdep install --from-paths ros2_ws/src/dynnav_nav2_cpp             --ignore-src --rosdistro jazzy -r -y
+          source /opt/ros/jazzy/setup.bash
+          colcon build --base-paths ros2_ws/src/dynnav_nav2_cpp             --packages-select dynnav_nav2_cpp
+
+      - name: Run bounded live SLAM frontier mission
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          out="$PWD/results/frontier/${{ matrix.id }}"
+          mkdir -p "$out"
+          git -c safe.directory="$PWD" rev-parse HEAD > "$out/source_revision.txt"
+          python3 scripts/dedicated_robot/build.py             --id "${{ matrix.id }}"             --out "$out/bundle"             --nav2-params "$(ros2 pkg prefix nav2_bringup)/share/nav2_bringup/params/nav2_params.yaml"             --slam-params "$(ros2 pkg prefix slam_toolbox)/share/slam_toolbox/config/mapper_params_online_sync.yaml"
+          local_launch=$(python3 -c 'import json,sys; from pathlib import Path; r=json.load(open("configs/contributions/robot_fleet.json"))["robots"]; print(Path(next(x["directory"] for x in r if x["id"]==sys.argv[1]))/"robot/simulation.launch.py")' "${{ matrix.id }}")
+          timeout --signal=INT --kill-after=20s 15m             ros2 launch "$PWD/$local_launch" bundle:="$out/bundle" rviz:=False             > "$out/launch.log" 2>&1 &
+          pid=$!
+          cleanup() {
+            local rc=$?
+            trap - EXIT
+            if [[ -n "$pid" ]]; then
+              kill -TERM "$pid" 2>/dev/null || true
+              wait "$pid" 2>/dev/null || true
+            fi
+            exit "$rc"
+          }
+          trap cleanup EXIT
+          python3 ros2_ws/src/dynnav_bringup/scripts/start_staged_simulation.py             --simulation-only --out "$out/startup.json"
+          python3 ros2_ws/src/dynnav_bringup/scripts/probe_live_slam.py             --timeout 120 --out "$out/readiness.json"
+          clearance=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["bounding_radius_m"])' "$out/bundle/manifest.json")
+          python3 ros2_ws/src/dynnav_bringup/scripts/frontier_explorer_node.py             --base-frame base_footprint             --clearance "$clearance"             --max-goals 1             --timeout 180             --out "$out/frontier.json"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("results/frontier/${{ matrix.id }}/frontier.json").read_text())
+          assert report.get("passed") is True, report
+          assert report.get("goal_count") == 1, report
+          assert report["goals"][-1].get("succeeded") is True, report
+          print("verified completed Nav2 frontier goal")
+          PY
+          kill -0 "$pid"
+
+      - name: Retain frontier evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontier-${{ matrix.id }}
+          path: results/frontier/${{ matrix.id }}/
+          if-no-files-found: warn
