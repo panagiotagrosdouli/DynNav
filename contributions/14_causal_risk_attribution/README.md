@@ -43,3 +43,11 @@ In a structural causal model, a paired counterfactual contrast can be written as
 https://huggingface.co/datasets/robonar/robonar
 
 Real interventions and independent causal labels absent.
+
+## Registered research scope (baseline status)
+
+Distinguish causal intervention effects from associations.
+
+Controlled mathematical studies are not observed physical interventions.
+
+Acquire documented interventions and independent outcome labels; state identification assumptions and test confounding.
