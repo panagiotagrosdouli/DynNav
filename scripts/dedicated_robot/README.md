@@ -10,6 +10,8 @@ variant; original SDFs remain unchanged. RGB/depth are simulation images, not
 calibrated physical sensors. No ground-truth odometry feeds navigation.
 URDF is not mechanical CAD.
 
+The live SLAM exploration vertical slice is documented in [FRONTIER_EXPLORATION.md](FRONTIER_EXPLORATION.md). It selects conservative reachable frontier approach cells from the actual `/map` and sends only Nav2 `NavigateToPose` goals; it never publishes `/cmd_vel` or consumes ground truth.
+
 C01 selects the native learned ERGO plugin. C02–C26 select the existing Nav2
 baseline **only for base-stack commissioning**, not as a substitute for their
 research algorithms. Each still needs its contribution-specific adapter, mission
