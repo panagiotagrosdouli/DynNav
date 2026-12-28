@@ -86,7 +86,7 @@ jobs:
           python3 ros2_ws/src/dynnav_bringup/scripts/start_staged_simulation.py             --simulation-only --out "$out/startup.json"
           python3 ros2_ws/src/dynnav_bringup/scripts/probe_live_slam.py             --timeout 120 --out "$out/readiness.json"
           clearance=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["bounding_radius_m"])' "$out/bundle/manifest.json")
-          python3 ros2_ws/src/dynnav_bringup/scripts/frontier_explorer_node.py             --base-frame base_footprint             --clearance "$clearance"             --max-goals 1             --timeout 180             --out "$out/frontier.json"
+          python3 scripts/dedicated_robot/frontier_explorer_node.py             --base-frame base_footprint             --clearance "$clearance"             --max-goals 1             --timeout 180             --out "$out/frontier.json"
           python3 - <<'PY'
           import json
           from pathlib import Path
