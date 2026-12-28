@@ -18,6 +18,7 @@ from nav2_msgs.action import NavigateToPose
 from nav_msgs.msg import OccupancyGrid
 from rclpy.action import ActionClient
 from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from rclpy.time import Time
 from tf2_ros import Buffer, TransformException, TransformListener
 
@@ -36,6 +37,7 @@ class FrontierExplorer(Node):
         self.map_msg = None
         self.excluded = set()
         self.goal_handle = None
+        self.goal_pending = False
         self.goal_count = 0
         self.report = {
             "scope": "live SLAM frontier exploration through Nav2 NavigateToPose",
@@ -45,8 +47,13 @@ class FrontierExplorer(Node):
         }
         self.tf = Buffer()
         self.listener = TransformListener(self.tf, self)
+        map_qos = QoSProfile(
+            depth=1,
+            reliability=ReliabilityPolicy.RELIABLE,
+            durability=DurabilityPolicy.TRANSIENT_LOCAL,
+        )
         self.map_sub = self.create_subscription(
-            OccupancyGrid, "/map", self.on_map, 10
+            OccupancyGrid, "/map", self.on_map, map_qos
         )
         self.action = ActionClient(self, NavigateToPose, "/navigate_to_pose")
         self.timer = self.create_timer(period, self.try_goal)
@@ -76,12 +83,12 @@ class FrontierExplorer(Node):
         q = transform.transform.rotation
         yaw = math.atan2(
             2.0 * (q.w * q.z + q.x * q.y),
-            1.0 - 2.0 * (q.y * q.y + q.z * q.z),
+            1.0 - 2.0 * (q.y * q.y + q.z * z),
         )
         return (t.x, t.y), yaw
 
     def try_goal(self):
-        if self.goal_handle is not None:
+        if self.goal_pending or self.goal_handle is not None:
             return
         if self.max_goals > 0 and self.goal_count >= self.max_goals:
             self.report["passed"] = True
@@ -94,6 +101,11 @@ class FrontierExplorer(Node):
             return
         msg = self.map_msg
         grid = self._grid()
+        origin_q = msg.info.origin.orientation
+        origin_yaw = math.atan2(
+            2.0 * (origin_q.w * origin_q.z + origin_q.x * origin_q.y),
+            1.0 - 2.0 * (origin_q.y * origin_q.y + origin_q.z * origin_q.z),
+        )
         start = nearest_free_cell(
             grid,
             world_to_grid(
@@ -101,12 +113,7 @@ class FrontierExplorer(Node):
                 msg.info.resolution,
                 msg.info.origin.position.x,
                 msg.info.origin.position.y,
-                math.atan2(
-                    2.0 * (msg.info.origin.orientation.w * msg.info.origin.orientation.z
-                           + msg.info.origin.orientation.x * msg.info.origin.orientation.y),
-                    1.0 - 2.0 * (msg.info.origin.orientation.y ** 2
-                                 + msg.info.origin.orientation.z ** 2),
-                ),
+                origin_yaw,
             ),
         )
         if start is None:
@@ -117,12 +124,6 @@ class FrontierExplorer(Node):
         if cell is None:
             self.report["no_frontier"] = True
             return
-        origin_yaw = math.atan2(
-            2.0 * (msg.info.origin.orientation.w * msg.info.origin.orientation.z
-                   + msg.info.origin.orientation.x * msg.info.origin.orientation.y),
-            1.0 - 2.0 * (msg.info.origin.orientation.y ** 2
-                         + msg.info.origin.orientation.z ** 2),
-        )
         goal_xy = grid_to_world(
             cell, msg.info.resolution, msg.info.origin.position.x,
             msg.info.origin.position.y, origin_yaw
@@ -140,6 +141,7 @@ class FrontierExplorer(Node):
         self.goal_count += 1
         self.report["goals"].append({"cell": list(cell), "world": list(goal_xy)})
         self.report["last_goal"] = list(cell)
+        self.goal_pending = True
         future = self.action.send_goal_async(goal)
         future.add_done_callback(self._goal_response)
         self.get_logger().info("sent frontier goal cell=%s world=(%.3f, %.3f)",
@@ -148,6 +150,7 @@ class FrontierExplorer(Node):
             self.timer.cancel()
 
     def _goal_response(self, future):
+        self.goal_pending = False
         try:
             handle = future.result()
         except Exception as exc:
