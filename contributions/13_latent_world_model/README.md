@@ -35,3 +35,11 @@ The reduction is calculated from rounded values. A shared short profile does not
 ## Reproducibility
 
 [Full research record](RESEARCH_DOSSIER_EN.md) · [Experiments](experiments/) · [Tests](tests/) · [Fleet guide](../../robots/README.md).
+
+## Registered research scope (baseline status)
+
+Predict future states conditioned on observed actions.
+
+Recorded Dingo dynamics workflow exists; independent sequence transfer and learned latent-model efficacy not established here.
+
+Train on recorded command-motion pairs and evaluate held-out sequences and rollout error by horizon.
