@@ -63,6 +63,13 @@ jobs:
           --no-warn-unused-ignores
           --show-error-codes
 
+      - name: Syntax-check dedicated frontier controller
+        run: >-
+          python -m py_compile
+          scripts/dedicated_robot/frontier_baseline.py
+          scripts/dedicated_robot/frontier_navigation.py
+          scripts/dedicated_robot/frontier_explorer_node.py
+
       - name: Unified regression suite
         run: >-
           python -m pytest -q --tb=short
