@@ -68,9 +68,10 @@ try:
             while time.monotonic()<deadline:
                 services=pubnode.get_service_names_and_types()
                 candidates=[name for name,types in services if 'nav2_msgs/srv/GetCostmap' in types]
-                if len(candidates)==1:
-                    rawclient=pubnode.create_client(GetCostmap,candidates[0])
-                    print('Discovered costmap service:',candidates[0],flush=True)
+                masters=[name for name in candidates if name.rsplit('/',1)[-1]=='get_costmap']
+                if len(masters)==1:
+                    rawclient=pubnode.create_client(GetCostmap,masters[0])
+                    print('Discovered master costmap service:',masters[0],flush=True)
                     break
                 time.sleep(.2)
             assert rawclient is not None, services
