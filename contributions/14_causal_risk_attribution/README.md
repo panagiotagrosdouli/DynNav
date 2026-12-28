@@ -3,9 +3,11 @@
 <p align="center">DynNav · Panagiota Grosdouli</p>
 <p align="center"><a href="README_GR.md">Ελληνικά</a> · <a href="robot/README.md">Socrates</a> · <a href="RESEARCH_DOSSIER_EN.md">Research dossier</a></p>
 
+<!-- dynnav-research-video:start -->
 <p align="center"><img src="robot/research_video.gif" width="720" alt="Socrates simulation recording"></p>
 
 *Recorded simulation, not physical validation.* [Provenance](robot/research_video.json)
+<!-- dynnav-research-video:end -->
 
 ## Research question
 
@@ -35,3 +37,9 @@ In a structural causal model, a paired counterfactual contrast can be written as
 ## Reproducibility
 
 [Full research record](RESEARCH_DOSSIER_EN.md) · [Experiments](experiments/) · [Tests](tests/) · [Fleet guide](../../robots/README.md).
+
+## Dataset validation gate
+
+https://huggingface.co/datasets/robonar/robonar
+
+Real interventions and independent causal labels absent.
