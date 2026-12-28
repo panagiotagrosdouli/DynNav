@@ -1,4 +1,5 @@
 name: Dedicated live SLAM frontier exploration
+# Runtime mission gate: map/TF frontier selection followed by strict Nav2 success.
 
 on:
   push:
