@@ -2,7 +2,9 @@ name: C02 Nav2 static costmap real replay
 on:
   push:
     branches: [main]
-    paths: [.github/workflows/c02-nav2-grid-replay.yml]
+    paths:
+      - .github/workflows/c02-nav2-grid-replay.yml
+      - contributions/02_uncertainty_calibration/experiments/ros2_nav2_grid_replay.py
   workflow_dispatch:
 permissions:
   contents: read
