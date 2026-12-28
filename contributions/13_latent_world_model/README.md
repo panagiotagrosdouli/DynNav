@@ -3,9 +3,13 @@
 <p align="center">DynNav · Panagiota Grosdouli</p>
 <p align="center"><a href="README_GR.md">Ελληνικά</a> · <a href="robot/README.md">Orion</a> · <a href="RESEARCH_DOSSIER_EN.md">Research dossier</a></p>
 
+<!-- dynnav-research-video:start -->
 <p align="center"><img src="robot/research_video.gif" width="720" alt="Orion simulation recording"></p>
 
 *Recorded simulation, not physical validation.* [Provenance](robot/research_video.json)
+
+[Original recording artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16936850195)
+<!-- dynnav-research-video:end -->
 
 ## Research question
 
@@ -43,3 +47,11 @@ Predict future states conditioned on observed actions.
 Recorded Dingo dynamics workflow exists; independent sequence transfer and learned latent-model efficacy not established here.
 
 Train on recorded command-motion pairs and evaluate held-out sequences and rollout error by horizon.
+
+## Dataset validation gate
+
+Official source: https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/
+
+Retained report: [MR.CLAM rollout evidence](../../evidence/c13_mrclam_cross_robot_rollout_2026-12-10.json).
+
+Independent longer-horizon stochastic world-model validation missing.
