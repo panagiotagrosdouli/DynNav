@@ -24,7 +24,7 @@ from tf2_ros import Buffer, TransformException, TransformListener
 
 from frontier_baseline import select_goal
 from frontier_navigation import grid_to_world, heading_to, nearest_free_cell, world_to_grid
-from occupancy_export import validate_grid
+from occupancy_validation import validate_grid
 
 
 class FrontierExplorer(Node):
