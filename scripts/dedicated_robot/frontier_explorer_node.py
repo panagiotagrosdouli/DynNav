@@ -83,7 +83,7 @@ class FrontierExplorer(Node):
         q = transform.transform.rotation
         yaw = math.atan2(
             2.0 * (q.w * q.z + q.x * q.y),
-            1.0 - 2.0 * (q.y * q.y + q.z * z),
+            1.0 - 2.0 * (q.y * q.y + q.z * q.z),
         )
         return (t.x, t.y), yaw
 
