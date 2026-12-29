@@ -10,6 +10,17 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}
 authors = [{name = "Panagiota Grosdouli"}]
+keywords = ["robotics", "navigation", "ros2", "path-planning", "risk-aware", "nav2", "gazebo"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
 dependencies = [
   "numpy>=1.24",
   "scipy>=1.10",
@@ -34,7 +45,6 @@ dashboard = [
   "networkx>=3.1,<4",
   "tabulate>=0.9,<1",
 ]
-web = []
 researcher = [
   "fastapi>=0.115,<1",
   "httpx>=0.27,<1",
@@ -44,12 +54,16 @@ lilocbench = [
   "rosbags>=0.10,<0.12",
 ]
 
+[project.urls]
+Homepage = "https://github.com/panagiotagrosdouli/DynNav"
+Repository = "https://github.com/panagiotagrosdouli/DynNav"
+
 [project.scripts]
 dynnav-benchmark = "dynnav.benchmarks:main"
 dynnav-demo = "dynnav.demo:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["dynnav", "src/dynnav_dashboard"]
+packages = ["dynnav", "src/dynnav_dashboard", "nav_research"]
 
 [tool.black]
 line-length = 120
@@ -77,3 +91,12 @@ select = ["E", "F", "I", "B", "UP"]
 "dynnav/research_pipeline.py" = ["E501"]
 # SVG markup is intentionally emitted as literal XML lines in this artifact generator.
 "scripts/generate_lilocbench_overlay.py" = ["E501"]
+# Research scripts use compact semicolon style intentionally
+"scripts/**/*.py" = ["E402", "E501", "E701", "E702", "E741", "F401", "F841", "I001", "B007", "B023"]
+"scripts/*.py" = ["E402", "E501", "E701", "E702", "E741", "F401", "F841", "I001", "B007", "B023"]
+"apps/**/*.py" = ["E501", "E701", "E702"]
+"app/**/*.py" = ["E501", "E701", "E702"]
+"utils/**/*.py" = ["E501", "E701", "E702", "F401"]
+"utils/*.py" = ["E501", "E701", "E702", "F401"]
+"tools/**/*.py" = ["E501", "E701", "E702", "E731", "E741", "F401", "B007"]
+"nav_research/**/*.py" = ["E501", "E402"]

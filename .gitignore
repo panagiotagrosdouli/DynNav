@@ -93,3 +93,22 @@ _misc/
 research_results/
 results/*.log
 results/*.txt
+
+# Secrets / credentials — never commit
+.env
+.env.*
+*.key
+*.pem
+*.cert
+*.token
+*.secret
+secrets/
+credentials/
+
+# SQLite / local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Datasets — large data files
+datasets/
