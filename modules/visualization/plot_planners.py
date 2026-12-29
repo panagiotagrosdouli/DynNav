@@ -1,9 +1,12 @@
-import numpy as np
+import os
+
 import matplotlib.pyplot as plt
+import numpy as np
+
 from modules.planning.a_star import AStar
 from modules.planning.rrt import RRT
 from modules.planning.rrt_star import RRTStar
-import os
+
 
 def plot_planners(save_path="data/plots/planners.png"):
     h, w = 60, 80

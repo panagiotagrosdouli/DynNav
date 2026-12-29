@@ -1,5 +1,6 @@
 """Synthetic unit fixtures only, never dataset evidence."""
 import unittest
+
 import numpy as np
 from history_core import examples, fit_predict, scores
 

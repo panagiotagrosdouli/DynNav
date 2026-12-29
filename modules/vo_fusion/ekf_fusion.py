@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-import rclpy
-from rclpy.node import Node
 import numpy as np
-
+import rclpy
 from nav_msgs.msg import Odometry
+from rclpy.node import Node
 from sensor_msgs.msg import Imu
+
 
 class EKFFusion(Node):
     def __init__(self):
@@ -25,7 +25,6 @@ class EKFFusion(Node):
     def odom_callback(self, msg):
         # Prediction step
         vx = msg.twist.twist.linear.x
-        wyaw = msg.twist.twist.angular.z
         dt = 0.05
 
         F = np.eye(3)

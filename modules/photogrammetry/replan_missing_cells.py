@@ -1,6 +1,5 @@
 import csv
 import math
-from typing import List, Tuple
 
 
 def load_coverage_grid(csv_path: str = "coverage_grid.csv"):
@@ -9,7 +8,7 @@ def load_coverage_grid(csv_path: str = "coverage_grid.csv"):
     (cell_id, row, col, center_x, center_z, covered)
     """
     cells = []
-    with open(csv_path, "r") as f:
+    with open(csv_path) as f:
         reader = csv.DictReader(f)
         for row in reader:
             cell_id = int(row["cell_id"])
@@ -67,7 +66,7 @@ def boustrophedon_order(uncovered_cells):
 
     # group ανά row
     rows = {}
-    for (cell_id, r, c, cx, cz) in uncovered_cells:
+    for (_cell_id, r, c, cx, cz) in uncovered_cells:
         rows.setdefault(r, []).append((c, cx, cz))
 
     # ταξινόμηση rows
@@ -88,7 +87,7 @@ def boustrophedon_order(uncovered_cells):
     return waypoints
 
 
-def estimate_path_length(waypoints: List[Tuple[float, float]]):
+def estimate_path_length(waypoints: list[tuple[float, float]]):
     """
     Υπολογίζει το συνολικό μήκος της διαδρομής σε ίδιες μονάδες με τα coords.
     """

@@ -1,7 +1,10 @@
-import numpy as np
-import matplotlib.pyplot as plt
-from modules.exploration.nbv import NextBestView
 import os
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+from modules.exploration.nbv import NextBestView
+
 
 def plot_nbv(save_path="data/plots/nbv.png"):
     h, w = 50, 50

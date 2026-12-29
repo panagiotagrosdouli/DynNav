@@ -1,7 +1,10 @@
-import numpy as np
-import matplotlib.pyplot as plt
-from modules.mapping.particle_filter import ParticleFilter
 import os
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+from modules.mapping.particle_filter import ParticleFilter
+
 
 def plot_particles(save_path="data/plots/particles.png"):
     pf = ParticleFilter(n=300)

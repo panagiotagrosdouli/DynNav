@@ -1,5 +1,5 @@
-import time
 import csv
+import time
 from collections import deque
 
 # === PARAMETERS ===
@@ -56,7 +56,7 @@ def simulate_live_loop():
     planner = AdaptivePlanner()
 
     inliers = []
-    with open("vo_stats.csv", "r") as f:
+    with open("vo_stats.csv") as f:
         reader = csv.DictReader(f)
         for row in reader:
             inliers.append(int(row["num_inliers"]))

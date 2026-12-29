@@ -1,13 +1,13 @@
 import csv
-import math
-import matplotlib.pyplot as plt
+
 import matplotlib.animation as animation
+import matplotlib.pyplot as plt
 
 
 def load_trajectory(csv_path="vo_trajectory.csv"):
     frames = []
     xs, ys, zs = [], [], []
-    with open(csv_path, "r") as f:
+    with open(csv_path) as f:
         reader = csv.DictReader(f)
         for row in reader:
             frames.append(int(row["frame_idx"]))
@@ -56,7 +56,7 @@ def main():
 
         return trajectory_line, current_point
 
-    ani = animation.FuncAnimation(
+    animation.FuncAnimation(
         fig,
         update,
         frames=len(xs),

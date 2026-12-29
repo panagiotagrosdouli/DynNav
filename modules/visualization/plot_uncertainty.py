@@ -1,6 +1,8 @@
-import numpy as np
-import matplotlib.pyplot as plt
 import os
+
+import matplotlib.pyplot as plt
+import numpy as np
+
 
 def plot_uncertainty(save_path="data/plots/uncertainty.png"):
     h, w = 50, 50

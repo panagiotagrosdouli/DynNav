@@ -1,4 +1,3 @@
-import numpy as np
 
 class PriorityField:
     def __init__(self, coverage_grid, uncertainty_grid, w_cov=0.7, w_unc=0.3):

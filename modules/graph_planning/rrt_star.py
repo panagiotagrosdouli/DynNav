@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-import numpy as np
 import random
 
+import numpy as np
+
+
 class RRTStar:
-    def __init__(self, start, goal, bounds=[0,10,0,10], step=0.5, radius=1.0, max_iter=2000):
+    def __init__(self, start, goal, bounds=None, step=0.5, radius=1.0, max_iter=2000):
+        if bounds is None:
+            bounds = [0, 10, 0, 10]
         self.start = np.array(start)
         self.goal = np.array(goal)
         self.bounds = bounds
@@ -33,7 +37,7 @@ class RRTStar:
         return nearest_node + (direction/dist)*self.step
 
     def plan(self):
-        for i in range(self.max_iter):
+        for _i in range(self.max_iter):
             s = self.sample()
             idx = self.nearest(s)
             nearest_node = self.nodes[idx]

@@ -1,9 +1,7 @@
 import csv
 import math
-from typing import List, Tuple
 
 import numpy as np
-
 
 # ====== ΠΑΡΑΜΕΤΡΟΙ ΚΟΣΤΟΥΣ (μπορείς να τις αλλάξεις / κάνεις πειράματα) ======
 ALPHA = 1.0    # βάρος για coverage gain
@@ -30,7 +28,7 @@ def load_priority_field(csv_path="priority_field.csv"):
     cx = []
     cz = []
 
-    with open(csv_path, "r") as f:
+    with open(csv_path) as f:
         reader = csv.DictReader(f)
         for row in reader:
             r = int(row["row"])
@@ -41,7 +39,7 @@ def load_priority_field(csv_path="priority_field.csv"):
             cz.append(float(row["center_z"]))
             P.append(float(row["priority"]))
 
-    cells = list(zip(rows, cols))
+    cells = list(zip(rows, cols, strict=False))
     return cells, np.array(P), np.array(cx), np.array(cz)
 
 
@@ -50,7 +48,7 @@ def load_uncertainty_map(csv_path="feature_uncertainty_grid.csv"):
     Επιστρέφει dict: (row,col) -> uncertainty
     """
     u_map = {}
-    with open(csv_path, "r") as f:
+    with open(csv_path) as f:
         reader = csv.DictReader(f)
         for row in reader:
             r = int(row["row"])
@@ -84,7 +82,7 @@ def boustrophedon_path(selected_cells):
     return waypoints
 
 
-def path_length(waypoints: List[Tuple[float, float]]) -> float:
+def path_length(waypoints: list[tuple[float, float]]) -> float:
     if len(waypoints) < 2:
         return 0.0
     total = 0.0

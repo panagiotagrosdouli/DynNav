@@ -1,11 +1,12 @@
 """Generate an offline figure from measured results in the working directory."""
 import json
 from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
 
-atlas, clarity = [json.loads(Path(f'{name}.json').read_text())['runs']
-                  for name in ('atlas','clarity')]
+atlas, clarity = (json.loads(Path(f'{name}.json').read_text())['runs']
+                  for name in ('atlas','clarity'))
 fig,(a,b) = plt.subplots(1,2,figsize=(10,4),layout='constrained')
 fig.suptitle('Offline pilots   /   Recorded inputs, generated evaluation splits',weight='bold')
 for ax in (a,b):

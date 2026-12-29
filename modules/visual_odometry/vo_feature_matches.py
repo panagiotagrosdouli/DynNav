@@ -1,6 +1,6 @@
 import sys
+
 import cv2
-import numpy as np
 
 
 def detect_and_match_features(img1_gray, img2_gray, nfeatures=1000):

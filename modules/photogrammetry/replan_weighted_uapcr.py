@@ -20,8 +20,9 @@ replan_weighted_uapcr.py
 - replan_weighted_waypoints.csv: λίστα waypoints της weighted διαδρομής επανασχεδιασμού.
 """
 
-import os
 import math
+import os
+
 import pandas as pd
 
 HIGH_PRIORITY_CSV = "high_priority_cells.csv"

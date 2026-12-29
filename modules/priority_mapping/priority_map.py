@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-import numpy as np
 
 class PriorityField:
     def __init__(self, w_uncov=0.6, w_uncert=0.4):

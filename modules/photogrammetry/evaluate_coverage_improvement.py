@@ -1,6 +1,5 @@
 import csv
 import math
-from typing import List, Tuple
 
 import numpy as np
 
@@ -16,7 +15,7 @@ def load_coverage_grid(csv_path="coverage_grid.csv"):
     center_zs = []
     covered_vals = []
 
-    with open(csv_path, "r") as f:
+    with open(csv_path) as f:
         reader = csv.DictReader(f)
         for row in reader:
             r = int(row["row"])
@@ -43,7 +42,7 @@ def load_coverage_grid(csv_path="coverage_grid.csv"):
     grid_z = np.zeros((nz, nx), dtype=float)
     covered = np.zeros((nz, nx), dtype=bool)
 
-    for r, c, cx, cz, cov in zip(rows, cols, center_xs, center_zs, covered_vals):
+    for r, c, cx, cz, cov in zip(rows, cols, center_xs, center_zs, covered_vals, strict=False):
         grid_x[r, c] = cx
         grid_z[r, c] = cz
         covered[r, c] = cov
@@ -53,7 +52,7 @@ def load_coverage_grid(csv_path="coverage_grid.csv"):
 
 def load_vo_trajectory(csv_path="vo_trajectory.csv"):
     xs, zs = [], []
-    with open(csv_path, "r") as f:
+    with open(csv_path) as f:
         reader = csv.DictReader(f)
         for row in reader:
             xs.append(float(row["x"]))
@@ -63,7 +62,7 @@ def load_vo_trajectory(csv_path="vo_trajectory.csv"):
 
 def load_replan_waypoints(csv_path="replan_waypoints.csv"):
     xs, zs = [], []
-    with open(csv_path, "r") as f:
+    with open(csv_path) as f:
         reader = csv.DictReader(f)
         for row in reader:
             xs.append(float(row["x"]))
@@ -78,8 +77,8 @@ def compute_coverage_ratio(covered: np.ndarray) -> float:
 
 
 def apply_coverage_from_points(
-    pts_x: List[float],
-    pts_z: List[float],
+    pts_x: list[float],
+    pts_z: list[float],
     grid_x: np.ndarray,
     grid_z: np.ndarray,
     covered: np.ndarray,
@@ -90,14 +89,14 @@ def apply_coverage_from_points(
     Επιστρέφει ΝΕΟ covered array.
     """
     covered_new = covered.copy()
-    for x, z in zip(pts_x, pts_z):
+    for x, z in zip(pts_x, pts_z, strict=False):
         dist2 = (grid_x - x) ** 2 + (grid_z - z) ** 2
         mask = dist2 <= radius**2
         covered_new[mask] = True
     return covered_new
 
 
-def path_length(xs: List[float], zs: List[float]) -> float:
+def path_length(xs: list[float], zs: list[float]) -> float:
     if len(xs) < 2:
         return 0.0
     total = 0.0

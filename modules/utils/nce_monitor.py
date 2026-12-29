@@ -1,5 +1,6 @@
 import numpy as np
 
+
 class NCEMonitor:
     def __init__(self, threshold=0.001):
         self.coverage = []

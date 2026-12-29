@@ -1,18 +1,19 @@
 """Bidirectional site holdout. Example: python transfer.py map.zip intel.pgm"""
-from collections import defaultdict
-from heapq import heappush, heappop
 import hashlib
 import json
-from pathlib import Path
 import random
 import sys
 import time
 import zipfile
+from collections import defaultdict
+from heapq import heappop, heappush
+from pathlib import Path
+
 import numpy as np
+from atlas import distances, man, neighbors, search
 from PIL import Image
 from scipy.ndimage import label
 from sklearn.neural_network import MLPRegressor
-from atlas import distances, neighbors, man, search
 
 
 def component(mask):
@@ -65,7 +66,7 @@ def plateau(nodes,s,g,landmarks,params=None):
             if missing:
                 x=np.array([features(p,g,nodes) for p in missing])
                 a,b,c,d=params
-                cache.update(zip(missing,np.maximum(x@a+b,0)@c+d))
+                cache.update(zip(missing,np.maximum(x@a+b,0)@c+d, strict=False))
                 batches+=1
             j=min(range(len(group)),key=lambda i:(cache[group[i]],group[i]))
         else:
@@ -104,7 +105,7 @@ if __name__=='__main__':
             pts=random.Random(seed+100).sample(cells,20)
             landmarks=[distances(nodes,p) for p in pts[:4]]
             rows=[]
-            for s,g in zip(pts[4::2],pts[5::2]):
+            for s,g in zip(pts[4::2],pts[5::2], strict=False):
                 row={m:search(nodes,s,g,m,landmarks)[1] for m in ['dijkstra','astar','alt']}
                 row['fifo']=plateau(nodes,s,g,landmarks)
                 row['mlp']=plateau(nodes,s,g,landmarks,params)

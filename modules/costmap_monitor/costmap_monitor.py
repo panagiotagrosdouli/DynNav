@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-import rclpy
-from rclpy.node import Node
-from nav_msgs.msg import OccupancyGrid
 import numpy as np
+import rclpy
+from nav_msgs.msg import OccupancyGrid
+from rclpy.node import Node
+
 
 class CostmapMonitor(Node):
     def __init__(self):

@@ -2,7 +2,6 @@
 import math
 
 import numpy as np
-
 from dynnav.planners.astar import astar
 from dynnav.planners.grid_map import GridMap
 

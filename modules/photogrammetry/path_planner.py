@@ -1,6 +1,7 @@
-import math
-import numpy as np
 import csv
+import math
+
+import numpy as np
 
 
 def camera_footprint(
@@ -57,7 +58,6 @@ def generate_grid_waypoints(
     Αν boustrophedon=True, οι γραμμές είναι ζιγκ-ζαγκ ώστε
     να μειώνονται οι περιττές στροφές.
     """
-    import numpy as np
 
     waypoints = []
 

@@ -1,12 +1,14 @@
 """Official LILocBench offline native model integration; never sends robot commands."""
 from __future__ import annotations
+
 import argparse
 import hashlib
 import heapq
 import json
 import math
-from pathlib import Path
 import sys
+from pathlib import Path
+
 import numpy as np
 import torch
 
@@ -15,17 +17,17 @@ for p in (ROOT,ROOT/'contributions/01_learned_astar/experiments',
           ROOT/'contributions/04_irreversibility_returnability/experiments',
           ROOT/'contributions/04_irreversibility_returnability/code'):
     sys.path.insert(0,str(p))
-from lilocbench_source_gate import verified_files
-from lilocbench_common_core import windows,upper_quantile,conservative_mask,spatial_cvar,coverage
-from eval_native_cross_site import Grid,HeuristicNet
-from neural_uncertainty.online_drift_uncertainty import SimpleDriftUncertaintyNet
-from eval_recorded_scene_returnability import read_poses,reconstruct
-from eval_real_office_returnability import return_distances,geometric_fragility
-from irreversibility_safe_mode import SafeModeConfig,run_irreversibility_with_safe_mode
-from returnability_map import compute_return_cost_grid
 from dynnav.mapping.occupancy_grid import OccupancyGridMetadata
-from scripts.audit_recorded_dingo_header_tf import stamp_ns
+from eval_native_cross_site import Grid, HeuristicNet
+from eval_real_office_returnability import geometric_fragility, return_distances
+from eval_recorded_scene_returnability import read_poses, reconstruct
+from irreversibility_safe_mode import SafeModeConfig, run_irreversibility_with_safe_mode
+from lilocbench_common_core import conservative_mask, coverage, spatial_cvar, upper_quantile, windows
+from lilocbench_source_gate import verified_files
+from neural_uncertainty.online_drift_uncertainty import SimpleDriftUncertaintyNet
+from returnability_map import compute_return_cost_grid
 from rosbags.highlevel import AnyReader
+from scripts.audit_recorded_dingo_header_tf import stamp_ns
 
 
 def yaw(q):
@@ -42,7 +44,7 @@ def pose_rows(path,poses):
     with AnyReader([path]) as reader:
         con=[c for c in reader.connections if c.topic=='/dingo_velocity_controller/odom' and c.msgtype.endswith('/Odometry')]
         if len(con)!=1: raise ValueError('expected one recorded odometry topic')
-        for c,bag,raw in reader.messages(connections=con):
+        for c,_bag,raw in reader.messages(connections=con):
             m=reader.deserialize(raw,c.msgtype)
             if (m.header.frame_id.lstrip('/'),m.child_frame_id.lstrip('/'))!=('odom','base_link'):
                 raise ValueError('unexpected odometry frame')
@@ -169,7 +171,7 @@ def route(mask,risk,s,g,pred,cap,cv,observed_free,observed_occupied,resolution,r
     if not cap and not cv and len(p)-1!=d[g]: raise AssertionError('A* BFS mismatch')
     if len(set(p))!=len(p) or p[0]!=s or p[-1]!=g or not all(mask[u] for u in p):
         raise AssertionError('invalid path')
-    if any(abs(a[0]-b[0])+abs(a[1]-b[1])!=1 for a,b in zip(p,p[1:])):
+    if any(abs(a[0]-b[0])+abs(a[1]-b[1])!=1 for a,b in zip(p,p[1:], strict=False)):
         raise AssertionError('invalid step')
     if cap and not math.isclose(max(I[u] for u in p),tau,abs_tol=1e-12):
         raise AssertionError('minimax certificate mismatch')

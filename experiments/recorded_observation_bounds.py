@@ -12,14 +12,14 @@ def observed_cells(path, later):
         raise ValueError("invalid later observation map")
     cells = []
     for x, y in path:
-        if (not isinstance(x, Integral) or isinstance(x, (bool, np.bool_))
-                or not isinstance(y, Integral) or isinstance(y, (bool, np.bool_))
+        if (not isinstance(x, Integral) or isinstance(x, bool | np.bool_)
+                or not isinstance(y, Integral) or isinstance(y, bool | np.bool_)
                 or not 0 <= x < later.shape[1] or not 0 <= y < later.shape[0]):
             raise ValueError("path outside later observation map")
         cells.append((int(x), int(y)))
     if len(cells) < 2:
         raise ValueError("route requires at least one edge")
-    if any(abs(a[0]-b[0])+abs(a[1]-b[1]) != 1 for a,b in zip(cells,cells[1:])):
+    if any(abs(a[0]-b[0])+abs(a[1]-b[1]) != 1 for a,b in zip(cells,cells[1:], strict=False)):
         raise ValueError("nonadjacent route")
     return cells[1:]
 

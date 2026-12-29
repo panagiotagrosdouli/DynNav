@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from lilocbench_common_core import windows, upper_quantile, conservative_mask, spatial_cvar, coverage
+from lilocbench_common_core import conservative_mask, coverage, spatial_cvar, upper_quantile, windows
 
 
 def test_rotated_odom_frames():

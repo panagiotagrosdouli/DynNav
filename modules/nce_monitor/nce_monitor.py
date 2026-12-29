@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-import rclpy
-from rclpy.node import Node
-from nav_msgs.msg import Odometry
 import numpy as np
+import rclpy
+from nav_msgs.msg import Odometry
+from rclpy.node import Node
+
 
 class NCEMonitor(Node):
     def __init__(self):

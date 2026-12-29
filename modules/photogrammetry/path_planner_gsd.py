@@ -1,6 +1,7 @@
-import math
-import numpy as np
 import csv
+import math
+
+import numpy as np
 
 
 def height_from_gsd(
@@ -77,7 +78,6 @@ def main():
     sensor_height_mm = 8.8
     focal_length_mm = 8.8
     image_width_px = 4000
-    image_height_px = 3000
 
     # Υπολογισμός ύψους από GSD
     height_m = height_from_gsd(

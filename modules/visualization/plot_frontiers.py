@@ -1,7 +1,10 @@
-import numpy as np
-import matplotlib.pyplot as plt
-from modules.exploration.frontier_explorer import FrontierExplorer
 import os
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+from modules.exploration.frontier_explorer import FrontierExplorer
+
 
 def plot_frontiers(save_path="data/plots/frontiers.png"):
     grid = np.zeros((100,100))

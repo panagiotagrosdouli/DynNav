@@ -2,6 +2,7 @@
 import numpy as np
 from sklearn.cluster import DBSCAN
 
+
 def cluster_uncovered(uncovered_cells, eps=0.5, min_samples=3):
     """
     uncovered_cells: list of (x,y)
@@ -16,7 +17,7 @@ def cluster_uncovered(uncovered_cells, eps=0.5, min_samples=3):
     labels = db.labels_
 
     clusters = {}
-    for pt, c in zip(uncovered_cells, labels):
+    for pt, c in zip(uncovered_cells, labels, strict=False):
         if c == -1:
             continue
         if c not in clusters:

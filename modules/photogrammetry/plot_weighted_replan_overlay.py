@@ -5,8 +5,9 @@
 #weighted replan waypoints (διαφορετικό χρώμα από τα απλά replan)
 
 import csv
-import numpy as np
+
 import matplotlib.pyplot as plt
+import numpy as np
 
 
 def load_coverage_grid(csv_path="coverage_grid.csv"):
@@ -16,7 +17,7 @@ def load_coverage_grid(csv_path="coverage_grid.csv"):
     center_zs = []
     covered_vals = []
 
-    with open(csv_path, "r") as f:
+    with open(csv_path) as f:
         reader = csv.DictReader(f)
         for row in reader:
             rows.append(int(row["row"]))
@@ -32,7 +33,7 @@ def load_coverage_grid(csv_path="coverage_grid.csv"):
     grid_z = np.zeros((nz, nx))
     covered = np.zeros((nz, nx), dtype=bool)
 
-    for r, c, cx, cz, cov in zip(rows, cols, center_xs, center_zs, covered_vals):
+    for r, c, cx, cz, cov in zip(rows, cols, center_xs, center_zs, covered_vals, strict=False):
         grid_x[r, c] = cx
         grid_z[r, c] = cz
         covered[r, c] = cov
@@ -42,7 +43,7 @@ def load_coverage_grid(csv_path="coverage_grid.csv"):
 
 def load_vo_trajectory(csv_path="vo_trajectory.csv"):
     xs, zs = [], []
-    with open(csv_path, "r") as f:
+    with open(csv_path) as f:
         reader = csv.DictReader(f)
         for row in reader:
             xs.append(float(row["x"]))
@@ -52,7 +53,7 @@ def load_vo_trajectory(csv_path="vo_trajectory.csv"):
 
 def load_weighted_replan(csv_path="replan_weighted_waypoints.csv"):
     xs, zs = [], []
-    with open(csv_path, "r") as f:
+    with open(csv_path) as f:
         reader = csv.DictReader(f)
         for row in reader:
             # id, x, z

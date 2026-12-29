@@ -1,11 +1,12 @@
 import csv
-import matplotlib.pyplot as plt
 from collections import defaultdict
+
+import matplotlib.pyplot as plt
 
 
 def load_sweep_results(csv_path="planner_sweep_results.csv"):
     results = []
-    with open(csv_path, "r") as f:
+    with open(csv_path) as f:
         reader = csv.DictReader(f)
         for row in reader:
             results.append(

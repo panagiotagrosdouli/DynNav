@@ -1,6 +1,7 @@
 import json
-import pytest
+
 import lilocbench_source_gate as gate
+import pytest
 
 
 @pytest.fixture

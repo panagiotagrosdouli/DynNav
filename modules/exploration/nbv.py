@@ -1,5 +1,6 @@
 import numpy as np
 
+
 class NextBestView:
     def __init__(self, coverage, uncertainty):
         self.coverage = coverage

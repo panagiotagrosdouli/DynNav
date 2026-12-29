@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-from modules.planning.grid_contract import plan_astar
 import numpy as np
+from modules.planning.grid_contract import plan_astar
+
 
 class AStar:
     def __init__(self, grid):

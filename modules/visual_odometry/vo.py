@@ -1,7 +1,8 @@
+import csv
 import sys
+
 import cv2
 import numpy as np
-import csv
 
 
 def detect_and_match_features(img1_gray, img2_gray):
@@ -128,7 +129,7 @@ def visual_odometry(video_path: str, scale_factor: float = 1.0):
         for row in trajectory:
             writer.writerow(row)
 
-    print(f"[INFO] Saved trajectory to vo_trajectory.csv")
+    print("[INFO] Saved trajectory to vo_trajectory.csv")
     print(f"[INFO] Total poses estimated: {len(trajectory)}")
 
 

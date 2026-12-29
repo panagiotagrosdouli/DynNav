@@ -1,6 +1,7 @@
 import csv
-import numpy as np
+
 import matplotlib.pyplot as plt
+import numpy as np
 
 
 def load_coverage_grid(csv_path="coverage_grid.csv"):
@@ -10,7 +11,7 @@ def load_coverage_grid(csv_path="coverage_grid.csv"):
     center_zs = []
     covered_vals = []
 
-    with open(csv_path, "r") as f:
+    with open(csv_path) as f:
         reader = csv.DictReader(f)
         for row in reader:
             rows.append(int(row["row"]))
@@ -26,7 +27,7 @@ def load_coverage_grid(csv_path="coverage_grid.csv"):
     grid_z = np.zeros((nz, nx))
     covered = np.zeros((nz, nx), dtype=bool)
 
-    for r, c, cx, cz, cov in zip(rows, cols, center_xs, center_zs, covered_vals):
+    for r, c, cx, cz, cov in zip(rows, cols, center_xs, center_zs, covered_vals, strict=False):
         grid_x[r, c] = cx
         grid_z[r, c] = cz
         covered[r, c] = cov
@@ -39,7 +40,7 @@ def load_uncertainty_map(csv_path="feature_uncertainty_grid.csv"):
     cols = []
     uncertainty = []
 
-    with open(csv_path, "r") as f:
+    with open(csv_path) as f:
         reader = csv.DictReader(f)
         for row in reader:
             rows.append(int(row["row"]))
@@ -50,7 +51,7 @@ def load_uncertainty_map(csv_path="feature_uncertainty_grid.csv"):
     nx = max(cols) + 1
     U = np.zeros((nz, nx))
 
-    for (r,c,u) in zip(rows, cols, uncertainty):
+    for (r,c,u) in zip(rows, cols, uncertainty, strict=False):
         U[r,c] = u
 
     return U

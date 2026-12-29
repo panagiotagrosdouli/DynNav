@@ -1,7 +1,10 @@
+import os
+
 import matplotlib.pyplot as plt
 import numpy as np
+
 from modules.utils.nce_monitor import NCEMonitor
-import os
+
 
 def plot_nce(save_path="data/plots/nce.png"):
     mon = NCEMonitor()

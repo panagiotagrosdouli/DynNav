@@ -1,5 +1,6 @@
 import numpy as np
 
+
 class ICP:
     def run(self, A, B, iterations=20):
         """

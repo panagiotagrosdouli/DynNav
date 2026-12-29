@@ -1,7 +1,8 @@
 """Recompute terminal diagnostics from extracted Actions archives without reading labels as input."""
-from pathlib import Path
 import json
 import sys
+from pathlib import Path
+
 import numpy as np
 
 

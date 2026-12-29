@@ -1,9 +1,10 @@
 import json
 from pathlib import Path
+
 import numpy as np
+from atlas import distances
 from PIL import Image
 from transfer import plateau
-from atlas import distances
 
 ROOT=Path(__file__).resolve().parents[2]
 

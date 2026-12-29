@@ -1,10 +1,10 @@
 """Episode-level manipulation failure classification with exact logit contrasts."""
 import numpy as np
+from common import save, source
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import balanced_accuracy_score
 from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.preprocessing import StandardScaler
-from common import source, save
 
 
 def parse(text):

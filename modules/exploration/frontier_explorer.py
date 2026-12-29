@@ -1,6 +1,7 @@
 import numpy as np
 from scipy.ndimage import label
 
+
 class FrontierExplorer:
     def __init__(self, occ_grid):
         """

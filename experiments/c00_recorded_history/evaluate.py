@@ -6,14 +6,14 @@ No synthetic closures, no fabricated future labels, no actuation.
 from __future__ import annotations
 
 import argparse
-from bisect import bisect_right
-from collections import Counter
 import csv
 import hashlib
 import json
 import math
-from pathlib import Path
 import sys
+from bisect import bisect_right
+from collections import Counter
+from pathlib import Path
 from urllib.request import urlopen
 
 import numpy as np
@@ -25,10 +25,10 @@ for p in (ROOT,ROOT/"contributions/04_irreversibility_returnability/code",
     sys.path.insert(0,str(p))
 from dynnav.mapping.occupancy_grid import OccupancyBeliefGrid, OccupancyGridMetadata, PlanarLaserScan  # noqa: E402
 from eval_recorded_scene_returnability import read_poses  # noqa: E402
+from history_core import examples, fit_predict, scores  # noqa: E402
 from scripts.audit_recorded_dingo_header_tf import stamp_ns  # noqa: E402
 from scripts.project_dingo_lidar_odom_offline import rotate, transform_point  # noqa: E402
 from scripts.recorded_dingo_mapping_planner import read_direct_dynamic_tf  # noqa: E402
-from history_core import examples, fit_predict, scores  # noqa: E402
 
 WINDOW_S=20
 SCAN_STRIDE=5

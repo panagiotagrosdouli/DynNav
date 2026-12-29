@@ -1,6 +1,7 @@
 import csv
-import numpy as np
+
 import matplotlib.pyplot as plt
+import numpy as np
 
 
 def load_coverage_grid(csv_path="coverage_grid.csv"):
@@ -10,7 +11,7 @@ def load_coverage_grid(csv_path="coverage_grid.csv"):
     center_zs = []
     covered_vals = []
 
-    with open(csv_path, "r") as f:
+    with open(csv_path) as f:
         reader = csv.DictReader(f)
         for row in reader:
             r = int(row["row"])
@@ -37,7 +38,7 @@ def load_coverage_grid(csv_path="coverage_grid.csv"):
     grid_z = np.zeros((nz, nx), dtype=float)
     covered = np.zeros((nz, nx), dtype=bool)
 
-    for r, c, cx, cz, cov in zip(rows, cols, center_xs, center_zs, covered_vals):
+    for r, c, cx, cz, cov in zip(rows, cols, center_xs, center_zs, covered_vals, strict=False):
         grid_x[r, c] = cx
         grid_z[r, c] = cz
         covered[r, c] = cov
@@ -48,7 +49,7 @@ def load_coverage_grid(csv_path="coverage_grid.csv"):
 def load_vo_trajectory(csv_path="vo_trajectory.csv"):
     frames = []
     xs, zs = [], []
-    with open(csv_path, "r") as f:
+    with open(csv_path) as f:
         reader = csv.DictReader(f)
         for row in reader:
             frames.append(int(row["frame_idx"]))
@@ -59,7 +60,7 @@ def load_vo_trajectory(csv_path="vo_trajectory.csv"):
 
 def load_vo_stats(csv_path="vo_stats.csv"):
     stats = {}
-    with open(csv_path, "r") as f:
+    with open(csv_path) as f:
         reader = csv.DictReader(f)
         for row in reader:
             fidx = int(row["frame_idx"])
@@ -77,7 +78,7 @@ def build_feature_density_map(grid_x, grid_z, frames, xs, zs, stats_dict):
     feature_sum = np.zeros((nz, nx), dtype=float)
     counts = np.zeros((nz, nx), dtype=int)
 
-    for frame_idx, x, z in zip(frames, xs, zs):
+    for frame_idx, x, z in zip(frames, xs, zs, strict=False):
         num_inliers = stats_dict.get(frame_idx, 0)
 
         # αν δεν έχει καθόλου inliers, το skip-άρουμε ή το μετράμε ως 0

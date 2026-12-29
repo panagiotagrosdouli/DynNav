@@ -1,23 +1,23 @@
 """Native Nav2 action tests with a fixed synthetic grid. No motion controller."""
 import argparse
-from collections import deque
 import json
 import math
 import os
-from pathlib import Path
 import signal
 import subprocess
+from collections import deque
+from pathlib import Path
 
 import rclpy
 from action_msgs.msg import GoalStatus
 from geometry_msgs.msg import TransformStamped
 from lifecycle_msgs.msg import State, Transition
-from nav_msgs.msg import OccupancyGrid
-from nav2_msgs.action import ComputePathToPose
-from rclpy.node import Node
-from rclpy.qos import QoSProfile, DurabilityPolicy, ReliabilityPolicy
-from rclpy.action import ActionClient
 from lifecycle_msgs.srv import ChangeState, GetState
+from nav2_msgs.action import ComputePathToPose
+from nav_msgs.msg import OccupancyGrid
+from rclpy.action import ActionClient
+from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from tf2_ros.static_transform_broadcaster import StaticTransformBroadcaster
 
 W, H = 5, 3
@@ -106,7 +106,7 @@ class Probe(Node):
             and path[0]==start and path[-1]==goal
             and wrapped.result.path.header.frame_id=="map"
             and all(0<=x<W and 0<=y<H and GRID[y*W+x]==0 for x,y in path)
-            and all(abs(x-u)+abs(y-v)==1 for (x,y),(u,v) in zip(path,path[1:])))
+            and all(abs(x-u)+abs(y-v)==1 for (x,y),(u,v) in zip(path,path[1:], strict=False)))
         if expected is None:
             ok=(wrapped.status==GoalStatus.STATUS_ABORTED and not path and
                 wrapped.result.error_code in (ComputePathToPose.Result.NO_VALID_PATH,

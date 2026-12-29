@@ -1,5 +1,6 @@
-import sys
 import csv
+import sys
+
 import cv2
 import numpy as np
 

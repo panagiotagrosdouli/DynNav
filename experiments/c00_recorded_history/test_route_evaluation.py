@@ -1,5 +1,6 @@
 """Synthetic contract fixtures only."""
 import unittest
+
 import numpy as np
 from route_evaluation import choose_query, evaluate_routes, future_diagnostic
 

@@ -1,5 +1,6 @@
 """Offline shared-data contracts; no actuation or certified safety guarantee."""
 import math
+
 import numpy as np
 from scipy.ndimage import distance_transform_edt
 

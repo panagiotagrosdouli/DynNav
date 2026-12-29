@@ -1,5 +1,6 @@
 import csv
 import math
+
 import numpy as np
 
 
@@ -8,7 +9,7 @@ def load_priority_field(csv_path="priority_field.csv"):
     priority = []
     cx = []
     cz = []
-    with open(csv_path,"r") as f:
+    with open(csv_path) as f:
         r = csv.DictReader(f)
         for row in r:
             rows.append((int(row["row"]),int(row["col"])))
@@ -21,7 +22,7 @@ def load_priority_field(csv_path="priority_field.csv"):
 def load_weighted_path(path="replan_weighted_waypoints.csv"):
     xs = []
     zs = []
-    with open(path,"r") as f:
+    with open(path) as f:
         r = csv.DictReader(f)
         for row in r:
             xs.append(float(row["x"]))
@@ -32,7 +33,7 @@ def load_weighted_path(path="replan_weighted_waypoints.csv"):
 def load_coverage(csv_path="coverage_grid.csv"):
     rows=[]
     cov=[]
-    with open(csv_path,"r") as f:
+    with open(csv_path) as f:
         r=csv.DictReader(f)
         for row in r:
             rows.append((int(row["row"]),int(row["col"])))
@@ -69,7 +70,7 @@ def main():
     cov_after = covered.copy()
 
     # mark visited HP cells covered if close to wp
-    for i,(hp_idx,val) in enumerate(zip(p_cells,P)):
+    for i,(_hp_idx,_val) in enumerate(zip(p_cells,P, strict=False)):
         if not mask[i]:
             continue
         cx=pcx[i]

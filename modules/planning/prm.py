@@ -1,6 +1,7 @@
 import numpy as np
 from sklearn.neighbors import NearestNeighbors
 
+
 class PRM:
     def __init__(self, n_samples=300, k=10):
         self.n = n_samples

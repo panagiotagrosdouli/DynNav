@@ -1,5 +1,6 @@
 import numpy as np
 
+
 class ParticleFilter:
     def __init__(self, n=300):
         self.n = n

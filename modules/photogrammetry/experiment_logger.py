@@ -9,7 +9,7 @@ import numpy as np
 def load_coverage_grid(path="coverage_grid.csv"):
     rows = []
     covered = []
-    with open(path, "r") as f:
+    with open(path) as f:
         reader = csv.DictReader(f)
         for row in reader:
             rows.append((int(row["row"]), int(row["col"])))
@@ -28,7 +28,7 @@ def load_path_length_from_csv(path, has_header=True):
 
     xs = []
     zs = []
-    with open(path, "r") as f:
+    with open(path) as f:
         reader = csv.reader(f)
         if has_header:
             next(reader, None)
@@ -57,7 +57,7 @@ def load_weighted_eval(path="weighted_eval_report.csv"):
         return None
 
     data = {}
-    with open(path, "r") as f:
+    with open(path) as f:
         reader = csv.DictReader(f)
         for row in reader:
             key = row["metric"]

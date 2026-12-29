@@ -1,5 +1,5 @@
-import numpy as np
 import matplotlib.pyplot as plt
+
 
 class Metrics:
     def plot_coverage(self, coverage_list):

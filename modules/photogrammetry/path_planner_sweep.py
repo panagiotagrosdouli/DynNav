@@ -1,6 +1,7 @@
-import math
-import numpy as np
 import csv
+import math
+
+import numpy as np
 
 
 def camera_footprint(
@@ -61,8 +62,6 @@ def main():
     sensor_width_mm = 13.2
     sensor_height_mm = 8.8
     focal_length_mm = 8.8
-    image_width_px = 4000
-    image_height_px = 3000
 
     area_width_m = 120.0
     area_height_m = 80.0

@@ -3,10 +3,10 @@ import argparse
 import hashlib
 import json
 import math
-from pathlib import Path
 import re
-from urllib.request import urlopen
+from pathlib import Path
 from shutil import copyfileobj
+from urllib.request import urlopen
 
 ROOT=Path(__file__).resolve().parents[1]
 REGISTRY=ROOT/'docs/lilocbench_common_sources.json'

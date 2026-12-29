@@ -1,11 +1,12 @@
 import csv
+
 import matplotlib.pyplot as plt
 
 
 def load_waypoints(csv_path="waypoints_poly.csv"):
     xs = []
     ys = []
-    with open(csv_path, "r") as f:
+    with open(csv_path) as f:
         reader = csv.DictReader(f)
         for row in reader:
             xs.append(float(row["x_m"]))

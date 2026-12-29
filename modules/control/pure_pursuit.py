@@ -1,5 +1,6 @@
 import numpy as np
 
+
 class PurePursuit:
     def __init__(self, lookahead=0.5):
         if not np.isfinite(lookahead) or lookahead <= 0:

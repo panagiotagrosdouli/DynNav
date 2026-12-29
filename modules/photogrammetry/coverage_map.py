@@ -1,10 +1,8 @@
 import csv
 import math
-from typing import List, Tuple
 
 import matplotlib.pyplot as plt
 import numpy as np
-
 
 # ====== ΠΑΡΑΜΕΤΡΟΙ ΠΕΙΡΑΜΑΤΟΣ ======
 CELL_SIZE = 1.0          # μέγεθος κελιού grid (σε ίδιες μονάδες με VO, π.χ. "μέτρα")
@@ -16,7 +14,7 @@ def load_trajectory(csv_path: str = "vo_trajectory.csv"):
     """Φορτώνει την τροχιά από το vo_trajectory.csv."""
     frames = []
     xs, ys, zs = [], [], []
-    with open(csv_path, "r") as f:
+    with open(csv_path) as f:
         reader = csv.DictReader(f)
         for row in reader:
             frames.append(int(row["frame_idx"]))
@@ -27,8 +25,8 @@ def load_trajectory(csv_path: str = "vo_trajectory.csv"):
 
 
 def build_grid_from_trajectory(
-    xs: List[float],
-    zs: List[float],
+    xs: list[float],
+    zs: list[float],
     cell_size: float = CELL_SIZE,
     margin_ratio: float = MARGIN_RATIO,
 ):
@@ -81,8 +79,8 @@ def build_grid_from_trajectory(
 
 
 def mark_coverage_from_trajectory(
-    xs: List[float],
-    zs: List[float],
+    xs: list[float],
+    zs: list[float],
     grid_x: np.ndarray,
     grid_z: np.ndarray,
     covered: np.ndarray,
@@ -97,7 +95,7 @@ def mark_coverage_from_trajectory(
 
     # προϋπολογισμός: για κάθε pose, ελέγχουμε όλα τα κελιά (O(Ncells * Nposes)).
     # Για experimental scale αυτό είναι ΟΚ.
-    for i, (x, z) in enumerate(zip(xs, zs)):
+    for _i, (x, z) in enumerate(zip(xs, zs, strict=False)):
         # αποφυγή πολύ βαριάς εκτύπωσης
         # if i % 20 == 0:
         #     print(f"Processing pose {i}/{len(xs)}")
@@ -164,8 +162,8 @@ def plot_coverage_heatmap(
     grid_x: np.ndarray,
     grid_z: np.ndarray,
     covered: np.ndarray,
-    xs_traj: List[float],
-    zs_traj: List[float],
+    xs_traj: list[float],
+    zs_traj: list[float],
 ):
     """
     Σχεδιάζει heatmap κάλυψης και πάνω την τροχιά της VO.
@@ -217,7 +215,7 @@ def main():
     covered = mark_coverage_from_trajectory(xs, zs, grid_x, grid_z, covered)
 
     # 4. Στατιστικά
-    stats = compute_coverage_statistics(covered, bounds)
+    compute_coverage_statistics(covered, bounds)
 
     # 5. Αποθήκευση σε CSV
     save_coverage_grid_csv(grid_x, grid_z, covered, "coverage_grid.csv")

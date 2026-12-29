@@ -1,8 +1,8 @@
 import json
 from pathlib import Path
+
 import pytest
-import numpy as np
-from atlas import search, distances, features
+from atlas import distances, search
 from clarity import parse
 
 
@@ -35,5 +35,5 @@ def test_artifacts():
                     assert row['learned']['neural_calls']>0
             else:
                 assert run['max_margin_error'] < 1e-10
-                assert run['correct']==sum(a==b for a,b in zip(run['pred'],run['truth']))
+                assert run['correct']==sum(a==b for a,b in zip(run['pred'],run['truth'], strict=False))
                 assert run['accepted']==sum(p>=.8 for p in run['confidence'])

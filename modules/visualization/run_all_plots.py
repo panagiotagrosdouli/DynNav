@@ -1,10 +1,11 @@
 from modules.visualization.plot_frontiers import plot_frontiers
+from modules.visualization.plot_icp import plot_icp
 from modules.visualization.plot_nbv import plot_nbv
 from modules.visualization.plot_nce import plot_nce
-from modules.visualization.plot_planners import plot_planners
 from modules.visualization.plot_particles import plot_particles
-from modules.visualization.plot_icp import plot_icp
+from modules.visualization.plot_planners import plot_planners
 from modules.visualization.plot_uncertainty import plot_uncertainty
+
 
 def main():
     print("Generating all plots...")

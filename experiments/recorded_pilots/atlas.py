@@ -1,13 +1,14 @@
 """Exact four-connected planning. Neural scores break equal-f ties only."""
-from collections import deque
-from heapq import heappush, heappop
-from time import perf_counter
 import random
+from collections import deque
+from heapq import heappop, heappush
+from time import perf_counter
+
 import numpy as np
+from common import save, source
 from PIL import Image
 from scipy.ndimage import label
 from sklearn.neural_network import MLPRegressor
-from common import source, save
 
 
 def neighbors(p):
@@ -64,9 +65,9 @@ def search(nodes, start, goal, method, landmarks=(), model=None):
             tie = h
             if method == 'learned':
                 a,b,c,d = model
-                hidden = [max(0,z+sum(x*w for x,w in zip(features(q,goal),weights)))
-                          for weights,z in zip(a,b)]
-                tie += 100*(sum(x*w for x,w in zip(hidden,c))+d)
+                hidden = [max(0,z+sum(x*w for x,w in zip(features(q,goal),weights, strict=False)))
+                          for weights,z in zip(a,b, strict=False)]
+                tie += 100*(sum(x*w for x,w in zip(hidden,c, strict=False))+d)
                 calls += 1
             heappush(queue,(cost+1+h,tie,cost+1,q))
     raise ValueError('unreachable')
@@ -100,7 +101,7 @@ def main():
         model = [net.coefs_[0].T.tolist(), net.intercepts_[0].tolist(),
                  net.coefs_[1].ravel().tolist(),float(net.intercepts_[1][0])]
         rows = []
-        for s,g in zip(points[36::2],points[37::2]):
+        for s,g in zip(points[36::2],points[37::2], strict=False):
             row = {}
             for method in ('dijkstra','astar','alt','learned'):
                 path,row[method] = search(nodes,s,g,method,landmarks,model)

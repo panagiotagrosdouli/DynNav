@@ -1,7 +1,5 @@
 import csv
 import math
-from typing import List, Tuple
-
 
 # threshold προτεραιότητας (σε [0,1], επειδή έχουμε normalized P)
 MIN_PRIORITY = 0.4
@@ -14,7 +12,7 @@ def load_priority_field(csv_path="priority_field.csv"):
     (row, col, center_x, center_z, priority)
     """
     cells = []
-    with open(csv_path, "r") as f:
+    with open(csv_path) as f:
         reader = csv.DictReader(f)
         for row in reader:
             r = int(row["row"])
@@ -70,7 +68,7 @@ def boustrophedon_path(cells):
     return waypoints
 
 
-def path_length(waypoints: List[Tuple[float, float]]) -> float:
+def path_length(waypoints: list[tuple[float, float]]) -> float:
     if len(waypoints) < 2:
         return 0.0
     total = 0.0

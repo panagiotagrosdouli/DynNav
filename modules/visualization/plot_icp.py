@@ -1,7 +1,10 @@
-import numpy as np
-import matplotlib.pyplot as plt
-from modules.mapping.icp import ICP
 import os
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+from modules.mapping.icp import ICP
+
 
 def plot_icp(save_path="data/plots/icp.png"):
     t = np.linspace(0, 2*np.pi, 100)

@@ -6,11 +6,11 @@ C00 control nor the learned cell risk constitutes a causal closure model.
 from collections import deque
 
 import numpy as np
-
-from dynnav.core import GridMap as ProbabilityGrid, Pose
-from dynnav.planning import RiskAwareAStar
+from dynnav.core import GridMap as ProbabilityGrid
+from dynnav.core import Pose
+from dynnav.planners.commitment_aware_astar import CommitmentPlannerMode, commitment_aware_astar
 from dynnav.planners.grid_map import GridMap
-from dynnav.planners.commitment_aware_astar import commitment_aware_astar, CommitmentPlannerMode
+from dynnav.planning import RiskAwareAStar
 
 try:
     from .history_core import fit_predict

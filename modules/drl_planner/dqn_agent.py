@@ -1,6 +1,8 @@
-import numpy as np
 import random
 from collections import deque
+
+import numpy as np
+
 
 class DQNAgent:
     def __init__(self, state_dim, action_dim):
