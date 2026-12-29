@@ -104,7 +104,7 @@ flowchart LR
 | Gazebo / ROS 2 | Προσομοιωμένη εκτέλεση συγκεκριμένων σεναρίων |
 | Φυσική επικύρωση | Απαιτεί χωριστές δοκιμές υλικού |
 
-[Πίνακας ισχυρισμών και τεκμηρίων](CLAIM_EVIDENCE_MATRIX.md) · [Αναλυτικές μετρήσεις και αρνητικά αποτελέσματα](RESEARCH_RECORD_GR.md).
+[Πίνακας ισχυρισμών και τεκμηρίων](CLAIM_EVIDENCE_MATRIX.md) · [Αναλυτικές μετρήσεις και αρνητικά αποτελέσματα](docs/RESEARCH_RECORD_GR.md).
 
 ## 5. Αναπαραγωγή
 
@@ -135,4 +135,4 @@ streamlit run app/dashboard.py
 
 ## Επιστημονική αναφορά
 
-Για επιστημονική αναφορά συμβουλευτείτε το [DynNav-R manuscript](paper/dynnav_r/README.md). Αναλυτικό ιστορικό: [τεκμήρια](RESEARCH_RECORD_GR.md).
+Για επιστημονική αναφορά συμβουλευτείτε το [DynNav-R manuscript](paper/dynnav_r/README.md). Αναλυτικό ιστορικό: [τεκμήρια](docs/RESEARCH_RECORD_GR.md).
