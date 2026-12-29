@@ -25,6 +25,7 @@ import {
   LoaderCircle,
   MessageSquareText,
   PanelRight,
+  Paperclip,
   Play,
   Plus,
   Save,
@@ -33,6 +34,7 @@ import {
   Sparkles,
   TerminalSquare,
   TriangleAlert,
+  X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -45,6 +47,7 @@ import type {
   PlannerConfiguration,
   PlannerId,
   ProtocolCompilation,
+  ResearchFile,
   SystemContext,
 } from "../lib/types";
 
@@ -63,7 +66,7 @@ const plannerNames: Record<PlannerId, string> = {
 };
 
 const navigation = [
-  ["Research Workspace", MessageSquareText],
+  ["EYRA Workspace", MessageSquareText],
   ["Experiments", FlaskConical],
   ["Scenarios", Grid3X3],
   ["Results", FileBarChart],
@@ -100,6 +103,8 @@ function updatePlanner(
 
 export function ResearchWorkspace() {
   const [request, setRequest] = useState(starterPrompts[0]);
+  const [attachedFiles, setAttachedFiles] = useState<ResearchFile[]>([]);
+  const [fileBusy, setFileBusy] = useState(false);
   const [compilation, setCompilation] = useState<ProtocolCompilation | null>(null);
   const [specification, setSpecification] = useState<ExperimentSpecification | null>(null);
   const [editorValue, setEditorValue] = useState("");
@@ -157,13 +162,59 @@ export function ResearchWorkspace() {
     setStatus(null);
   }
 
+  async function attachFiles(fileList: FileList | null) {
+    if (!fileList?.length) return;
+    setFileBusy(true);
+    setError(null);
+    try {
+      const extracted = await Promise.all(Array.from(fileList).map(async (file) => {
+        const formData = new FormData();
+        formData.append("file", file);
+        return apiRequest<ResearchFile>("/v1/files/read", {
+          method: "POST",
+          body: formData,
+        });
+      }));
+      setAttachedFiles((current) => {
+        const byId = new Map(current.map((file) => [file.file_id, file]));
+        extracted.forEach((file) => byId.set(file.file_id, file));
+        return Array.from(byId.values());
+      });
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not read the attached file.");
+    } finally {
+      setFileBusy(false);
+    }
+  }
+
+  function removeAttachedFile(fileId: string) {
+    setAttachedFiles((current) => current.filter((file) => file.file_id !== fileId));
+  }
+
+  function buildRequestWithFileContext() {
+    if (!attachedFiles.length) return request;
+    const header = [
+      "",
+      "Attached research-file context (user-provided; use it only to ground the protocol):",
+    ];
+    let remaining = 100_000;
+    const blocks: string[] = [];
+    for (const file of attachedFiles) {
+      if (remaining <= 0) break;
+      const content = file.text.slice(0, remaining);
+      remaining -= content.length;
+      blocks.push(`--- ${file.filename} ---\n${content}`);
+    }
+    return `${request.trim()}\n\n${header.join("\n")}\n${blocks.join("\n\n")}`;
+  }
+
   async function compileProtocol() {
     setBusy("compile");
     setError(null);
     try {
       const result = await apiRequest<ProtocolCompilation>("/v1/protocols", {
         method: "POST",
-        body: JSON.stringify({ request }),
+        body: JSON.stringify({ request: buildRequestWithFileContext() }),
       });
       setCompilation(result);
       replaceSpecification(result.specification);
@@ -237,6 +288,7 @@ export function ResearchWorkspace() {
     setShowJson(false);
     setError(null);
     setRequest(starterPrompts[0]);
+    setAttachedFiles([]);
   }
 
   async function pollExperiment(experimentId: string, controller: AbortController) {
@@ -328,12 +380,12 @@ export function ResearchWorkspace() {
         <div className="brand-lockup">
           <div className="brand-mark" aria-hidden="true"><CircleDot size={18} /></div>
           <div>
-            <h1>DynNav Researcher</h1>
-            <p>Risk- and recoverability-aware autonomous navigation research</p>
+            <h1>EYRA</h1>
+            <p>Evidence-aware research workspace for DynNav</p>
           </div>
         </div>
         <div className="system-strip" aria-label="Project and execution context">
-          <span><FolderKanban size={14} /> DynNav / researcher</span>
+          <span><FolderKanban size={14} /> EYRA / DynNav</span>
           <span title={system?.git_commit_sha ?? "API unavailable"}><GitCommitHorizontal size={14} /> {system?.git_commit_sha.slice(0, 8) ?? "unresolved"}</span>
           <span><TerminalSquare size={14} /> Python {system?.python_version ?? "—"}</span>
           <span className={`status-dot status-${status?.evidence_status ?? "configured"}`}><Activity size={14} /> {status?.evidence_status ?? "idle"}</span>
@@ -401,7 +453,7 @@ export function ResearchWorkspace() {
             {!specification ? (
               <section className="empty-state">
                 <div className="eyebrow"><Sparkles size={14} /> Evidence-bound protocol compiler</div>
-                <h2>What should DynNav investigate?</h2>
+                <h2>What should EYRA investigate?</h2>
                 <p>Describe a comparison. The researcher will make the protocol explicit before any simulation is executed.</p>
                 <div className="prompt-grid">
                   {starterPrompts.map((prompt) => <button key={prompt} onClick={() => setRequest(prompt)}>{prompt}<ChevronRight size={14} /></button>)}
@@ -464,10 +516,37 @@ export function ResearchWorkspace() {
           </div>
 
           <div className="composer">
-            <div className="composer-top"><span><Sparkles size={14} /> Research request</span><span className="model-policy"><ShieldAlert size={13} /> Tools cannot invent results</span></div>
+            <div className="composer-top"><span><Sparkles size={14} /> EYRA research request</span><span className="model-policy"><ShieldAlert size={13} /> Tools cannot invent results</span></div>
+            <div className="file-context-bar">
+              <label className="file-picker">
+                <Paperclip size={14} /> Add files
+                <input
+                  type="file"
+                  multiple
+                  accept=".txt,.md,.markdown,.csv,.tsv,.json,.yaml,.yml,.py,.js,.jsx,.ts,.tsx,.css,.html,.xml,.toml,.ini,.cfg,.log,.tex,.bib,.pdf,text/*,application/pdf"
+                  onChange={(event) => {
+                    void attachFiles(event.target.files);
+                    event.currentTarget.value = "";
+                  }}
+                />
+              </label>
+              <span className="file-context-hint">
+                {fileBusy ? "Reading files…" : attachedFiles.length ? `${attachedFiles.length} file${attachedFiles.length === 1 ? "" : "s"} attached to this request` : "Attach notes, papers, CSV, JSON, YAML, code, or PDF"}
+              </span>
+              {!!attachedFiles.length && (
+                <div className="file-chip-list" aria-label="Attached research files">
+                  {attachedFiles.map((file) => (
+                    <span className="file-chip" key={file.file_id} title={file.truncated ? "Text was truncated at the safe context limit." : file.filename}>
+                      <FileText size={12} /> {file.filename}
+                      <button type="button" aria-label={`Remove ${file.filename}`} onClick={() => removeAttachedFile(file.file_id)}><X size={12} /></button>
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
             <textarea aria-label="Research request" value={request} onChange={(event) => setRequest(event.target.value)} rows={3} />
             <div className="composer-actions">
-              <span>Enter a question, comparison, metric, or parameter study.</span>
+              <span>Ask a question or attach files; EYRA will ground the protocol in the supplied context.</span>
               <button className="button button-primary" onClick={compileProtocol} disabled={busy !== null || request.trim().length < 10}>
                 {busy === "compile" ? <LoaderCircle className="spin" size={15} /> : <Sparkles size={15} />} Compile protocol
               </button>
