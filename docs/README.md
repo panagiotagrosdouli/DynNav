@@ -6,6 +6,19 @@ This directory documents the current publication-facing DynNav research program:
 
 The central question is whether executed action history can carry recoverability-relevant information that an endpoint-only, state-only marginal model discards when robot actions activate future topology hazards.
 
+## Choose a path
+
+| Goal | Recommended entry point |
+|---|---|
+| Get the project running | [Root quick start](../README.md#reproduce) |
+| Understand the scientific contribution | [CORE_CONTRIBUTION.md](../CORE_CONTRIBUTION.md) |
+| Reproduce the publication-facing experiments | [REPRODUCIBILITY.md](REPRODUCIBILITY.md) |
+| Inspect supported and unsupported claims | [CLAIM_EVIDENCE_MATRIX.md](../CLAIM_EVIDENCE_MATRIX.md) |
+| Work with ROS 2 / Nav2 | [ROS 2 validation protocol](ROS2_HISTORY_VALIDATION_PROTOCOL.md) |
+| Browse the wider research catalogue | [Contributions index](../contributions/README.md) |
+
+The documentation distinguishes executable software, recorded evidence, simulation-only commissioning and theory proposals. A README link is a navigation aid; it is not, by itself, evidence of physical validation.
+
 ## Research reading guide
 
 For the current paper and evidence boundary, read in this order:
