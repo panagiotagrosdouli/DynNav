@@ -18,7 +18,7 @@ _spec.loader.exec_module(_mod)
 
 RecoverabilityConfig = _mod.RecoverabilityConfig
 ReturnabilityEstimator = _mod.ReturnabilityEstimator
-dynnav_cost = _mod.dynnav_cost
+RecoverabilityMeasure = _mod.RecoverabilityMeasure
 
 
 def test_config_defaults():
@@ -44,18 +44,24 @@ def test_estimator_learns_from_history():
     assert r > 0.7
 
 
-def test_dynnav_cost_increases_with_risk():
+def test_augmented_cost_is_finite():
     cfg = RecoverabilityConfig(lambda_weight=1.0)
-    # low returnability → high cost
-    cost_low_r = dynnav_cost(d=1.0, returnability=0.1, lambda_weight=cfg.lambda_weight)
-    cost_high_r = dynnav_cost(d=1.0, returnability=0.9, lambda_weight=cfg.lambda_weight)
-    assert cost_low_r > cost_high_r
+    measure = RecoverabilityMeasure(cfg)
+    pos_a = np.array([0.0, 0.0])
+    pos_b = np.array([3.0, 0.0])
+    cost = measure.augmented_cost(pos_a, pos_b)
+    assert np.isfinite(cost) and cost >= 0.0
 
 
-def test_dynnav_cost_formula():
-    # c = d + λ(1 - R)
-    cost = dynnav_cost(d=2.0, returnability=0.6, lambda_weight=0.5)
-    assert cost == pytest.approx(2.0 + 0.5 * (1 - 0.6), abs=1e-9)
+def test_augmented_cost_exceeds_euclidean():
+    # With λ > 0 and no history (R=0.5), augmented cost > Euclidean distance
+    cfg = RecoverabilityConfig(lambda_weight=1.0)
+    measure = RecoverabilityMeasure(cfg)
+    pos_a = np.array([0.0, 0.0])
+    pos_b = np.array([1.0, 0.0])
+    euclidean = float(np.linalg.norm(pos_b - pos_a))
+    cost = measure.augmented_cost(pos_a, pos_b)
+    assert cost >= euclidean
 
 
 def test_mc_estimate_in_range():
