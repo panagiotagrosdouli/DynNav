@@ -204,7 +204,7 @@ pytest -q
 streamlit run app/dashboard.py
 ```
 
-For ROS 2 Jazzy, see the [research record](RESEARCH_RECORD_EN.md#ros-2--nav2) and [repository guide](docs/REPOSITORY_GUIDE.md).
+For ROS 2 Jazzy, see the [research record](docs/RESEARCH_RECORD_EN.md#ros-2--nav2) and [repository guide](docs/REPOSITORY_GUIDE.md).
 
 ---
 
