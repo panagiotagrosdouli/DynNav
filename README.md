@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://dyn-nav.vercel.app">Project Page</a> ·
   <a href="paper/dynnav_r/README.md">Manuscript</a> ·
-  <a href="contributions/README.md">26 Research Modules</a> ·
+  <a href="contributions/README.md">27 Research Tracks</a> ·
   <a href="robots/README.md">Robot Fleet</a> ·
   <a href="docs/REPOSITORY_GUIDE.md">Documentation</a> ·
   <a href="README_GR.md">Ελληνικά</a>
@@ -22,6 +22,16 @@
 </p>
 
 ---
+
+## Start here
+
+| I want to… | Start with |
+|---|---|
+| Run the Python research suite | [Reproduction commands](docs/REPOSITORY_GUIDE.md) |
+| Explore the interactive lab | [Streamlit dashboard](app/README.md) |
+| Understand the central contribution | [CORE_CONTRIBUTION.md](CORE_CONTRIBUTION.md) |
+| Audit reported evidence | [Claim–evidence matrix](CLAIM_EVIDENCE_MATRIX.md) |
+| Run ROS 2 / Nav2 experiments | [ROS 2 documentation](docs/REPOSITORY_GUIDE.md#ros-2--nav2) |
 
 ## The core question
 
@@ -41,7 +51,7 @@ Two trajectories may arrive at the same position yet leave entirely different pr
 | History-aware planner failures | 15,985 |
 | **Relative reduction in failures** | **10.51 %** |
 
-The [manuscript and benchmark record](paper/dynnav_r/README.md) describe the restricted position-only comparison and its assumptions. These are reported synthetic results, not independent reruns or hardware measurements.
+The [manuscript and benchmark record](paper/dynnav_r/README.md) describe the restricted position-only comparison and its assumptions. The catalogue below contains 27 registered tracks: 26 computational modules and the theory-only C27 proposal. These are reported synthetic results, not independent reruns or hardware measurements.
 
 ---
 
@@ -53,7 +63,7 @@ The [manuscript and benchmark record](paper/dynnav_r/README.md) describe the res
 
 ## Robot fleet
 
-26 Gazebo simulation platforms, one per research track.
+26 Gazebo simulation platforms; C27 is theory-only and has no robot platform.
 
 | Atlas · C01 | Odysseus · C04 | Sentinel · C05 |
 |:---:|:---:|:---:|
@@ -115,7 +125,7 @@ Exact A\* claims require the stated cost and heuristic assumptions; arbitrary we
 
 ---
 
-## Research programme · 26 modules
+## Research programme · 27 registered tracks
 
 ### Search, uncertainty and mission safety
 
@@ -213,7 +223,7 @@ For ROS 2 Jazzy, see the [research record](docs/RESEARCH_RECORD_EN.md#ros-2--nav
 | Directory | Purpose |
 |---|---|
 | [dynnav/](dynnav/) | Canonical navigation engine |
-| [contributions/](contributions/) | 26 research modules + theory proposal |
+| [contributions/](contributions/) | 27 registered tracks (26 computational modules + C27 theory) |
 | [robots/](robots/) | Robot models and execution evidence |
 | [paper/](paper/) | Manuscript and scientific reporting |
 | [evidence/](evidence/) | Retained experiment records |
