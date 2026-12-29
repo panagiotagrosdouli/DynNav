@@ -7,15 +7,151 @@
 
 *Five Gazebo motion-commissioning frames, not a complete research mission.* [Metadata](robot/rendered.json)
 
-## Research question
+## Authentic recorded-data and ROS 2 evidence
 
-How can return feasibility be preserved when environmental connectivity changes?
+- **Recorded source:** [LILocBench LiDAR scans](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/) — Intel, MIT CSAIL, Örebro sites.
+- **Evaluation:** Returnability under vertex deletion on recorded occupancy maps; minimum-cut analysis.
+- **Retained evidence:** [c04_real_recorded_changes_2026-12-10.json](../../evidence/c04_real_recorded_changes_2026-12-10.json).
+- **Open scientific gate:** No controlled action-triggered closure labels or actual physical return trials.
+- **Boundary:** Graph-reachability analysis on recorded maps is not physical robot return.
 
-## Mathematical framework
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+Recording publication slot; simulation is not physical validation or proof of efficacy.
+<!-- dynnav-research-video:end -->
+
+## Recorded Gazebo motion · C04
+
+| Stage | Evidence |
+|---|---|
+| Method | Augmented-state A* with returnability cost: `c(z,z') = d(x,x') + λ(1 − R(z'))`. Directed return verification via minimum-cut graph analysis. |
+| Execution and result | Odysseus known-map: 10 waypoints, 0.0543 m terminal error. TurtleBot3 outbound/return: 0.089691 / 0.019024 m. Earlier Odysseus failure: 0.616 m. |
+| Limitations | Static-map simulation does not establish return under action-triggered topology changes. |
+
+**Files:** [code](code/) · [experiments](experiments/) · [results](results/) · [docs](docs/)
+
+## Odysseus — dedicated C04 research robot
+
+| Engineering schematic | Simulated trajectory |
+|:---:|:---:|
+| ![Odysseus](robot/overview.svg) | ![Trajectory](robot/native_mission_wheel_imu.svg) |
+
+**Intended mission:** Navigate while preserving return feasibility under changing topology. Sensors: lidar, imu, wheel odometry.
+
+[Robot architecture, operation and limits](robot/README.md) · [DynNav-R core contribution](../../CORE_CONTRIBUTION.md)
+
+---
+
+## Plain-language summary
+
+When a robot moves through an environment, some actions may change that environment — a door swings shut, a passage collapses, a valve closes. After such an event the robot may be unable to return home even if the outbound path was entirely safe. Standard planners that optimise only for reaching the goal do not account for this.
+
+Contribution 04 formalises returnability: the probability (or binary feasibility) of a path from the current position back to a designated safe base. It introduces the augmented cost `c(z,z') = d(x,x') + λ(1 − R(z'))`, where R(z') is returnability at the successor state. The planner uses augmented-state A* to find paths that minimise this joint cost.
+
+The minimum-cut analysis checks whether a single vertex deletion (or up to two deletions) can disconnect the robot from its base. Sites where MIT CSAIL has only 48/90 returnable queries under one deletion illustrate that standard maps contain topology hazards even without action-triggered changes.
+
+---
+
+## Research Question
+
+> **RQ04:** How can return feasibility be preserved when environmental connectivity changes?
+
+This contribution studies:
+
+- Augmented-state A* with returnability cost shaping,
+- Directed resource-bounded return: minimum cost to reach safe vertices,
+- Returnability map construction from occupancy grids,
+- Irreversibility map: dead-end scoring from free-space geometry,
+- Vertex-deletion returnability analysis on three benchmark sites,
+- `certify_outbound_prefixes`: verify that an outbound path preserves return budget.
+
+---
+
+## Conceptual Pipeline
+
+```text
+occupancy map / LiDAR scan
+        ↓
+returnability_map.py  →  R(x) for each cell
+        ↓
+irreversibility_map.py → dead-end score per cell
+        ↓
+astar_soft_I_R (augmented A*)
+  cost = d(x,x') + λ(1-R) + μ·irreversibility
+        ↓
+PlanResult (path, total_cost, return_cost_margin)
+        ↓
+directed_return.py: certify_outbound_prefixes
+        ↓
+ROS 2 / Nav2 execution
+```
+
+---
+
+## Mathematical Framework
 
 For graph $G$, current vertex $v$, base $b$ and deleted internal vertices $D$, model-level returnability requires a path from $v$ to $b$ in $G-D$. Minimum-cut analysis examines robustness of this property.
 
+The DynNav core cost formula:
+
+$$c(z, z') = d(x, x') + \lambda\bigl(1 - R(z')\bigr)$$
+
+where $R(z')$ is the returnability of the successor state.
+
 ![Conceptual recoverability pipeline](assets/recoverability_pipeline.svg)
+
+---
+
+## Existing Components
+
+| Module | Key classes / functions |
+|---|---|
+| `directed_return.py` | `ReturnPrefix`, `directed_return_costs`, `certify_outbound_prefixes` |
+| `returnability_planner.py` | `PlanResult`, `astar_soft_I_R` |
+| `returnability_map.py` | Returnability field construction from occupancy |
+| `irreversibility_map.py` | `IrreversibilityConfig`, `estimate_deadend_score`, `build_irreversibility_map` |
+| `grid_contract.py` | Grid topology contraction utilities |
+| `recoverability_metrics.py` | Returnability metrics for evaluation |
+| `irreversibility_planner.py` | Joint irreversibility + returnability planner |
+| `irreversibility_safe_mode.py` | Safe-mode activation from irreversibility score |
+
+---
+
+## Files
+
+```text
+04_irreversibility_returnability/
+├── README.md
+├── code/
+│   ├── directed_return.py
+│   ├── returnability_planner.py
+│   ├── returnability_map.py
+│   ├── irreversibility_map.py
+│   ├── grid_contract.py
+│   └── recoverability_metrics.py
+├── assets/
+│   └── recoverability_pipeline.svg
+├── docs/
+│   ├── CROSS_SITE_REPLACEMENT_DISTANCE_2026-12-14.md
+│   └── MULTICELL_RETURNABILITY_2026-12-14.md
+├── experiments/
+└── results/
+```
+
+---
+
+## Quick Start
+
+```bash
+# Run directed return analysis on a grid
+python contributions/04_irreversibility_returnability/code/returnability_planner.py
+
+# Build irreversibility map from a scan CSV
+python contributions/04_irreversibility_returnability/code/irreversibility_map.py
+```
+
+---
 
 ## Recorded-map evaluation
 
@@ -27,33 +163,62 @@ For graph $G$, current vertex $v$, base $b$ and deleted internal vertices $D$, m
 
 Protected endpoints; 270 ordered queries per study. [Single deletion](docs/CROSS_SITE_REPLACEMENT_DISTANCE_2026-12-14.md) · [Multiple deletions](docs/MULTICELL_RETURNABILITY_2026-12-14.md).
 
-## Simulation
+---
 
-The known-map Odysseus mission reported 10 waypoints and 0.0543 m terminal error. A separate static-map TurtleBot3 outbound/return mission reported errors of 0.089691 / 0.019024 m. Earlier Odysseus failure: 0.616 m. These results do not establish physical return under action-triggered topology changes.
+## Metrics
 
-[DynNav-R core contribution](../../CORE_CONTRIBUTION.md)
+| Metric | Meaning |
+|---|---|
+| Returnability rate | Fraction of queries with feasible return path |
+| Return cost margin | Budget remaining after return path |
+| Replacement distance | Minimum graph edit to restore returnability |
+| Terminal position error | Distance from final pose to goal (m) |
 
-## Robotic platform
+---
 
-| Engineering schematic | Simulated trajectory |
-|:---:|:---:|
-| ![Odysseus](robot/overview.svg) | ![Trajectory](robot/native_mission_wheel_imu.svg) |
+## Scientific Contribution
 
-## Reproducibility and limitations
+Standard planners minimize travel distance to the goal. C04 adds a returnability term to the cost function, explicitly trading path optimality for return safety. The key insight is that two trajectories reaching the same position may leave entirely different return probabilities, so position alone is insufficient for safe planning.
 
-Physical validation is not established. [Full protocols and retained evidence](RESEARCH_DOSSIER_EN.md) · [Code](code/) · [Experiments](experiments/) · [Results](results/) · [Fleet guide](../../robots/README.md).
+The minimum-cut analysis on recorded maps reveals that many real environments have natural topology hazards (MIT CSAIL: only 48/90 queries returnable under single deletion) independent of any action-triggered change.
+
+---
+
+## Integration
+
+- **Core formula of DynNav:** `c(z,z') = d(x,x') + λ(1 − R(z'))` is the central DynNav contribution
+- **Used by:** C05 safe-mode (irreversibility score triggers safe-mode activation)
+- **Used by:** C07 NBV exploration (return constraint filters candidate viewpoints)
+- **Used by:** `dynnav/planners/commitment_aware_astar.py` (the production planner)
+
+---
+
+## Limitations
+
+- Physical validation is not established.
+- Action-triggered closure (door shutting, valve closing) is not tested; only static-map topology analysis.
+- No controlled physical return trials exist.
+- TurtleBot3 outbound/return mission used a static map, not a changing topology.
+
+---
+
+## Next Research Step
+
+The direct next step is a controlled physical experiment where a robot executes an outbound path, an action-triggered topology change is introduced (a door closed remotely), and the robot must execute a return. Success requires a path in the modified topology; failure of a standard planner serves as the counter-example.
+
+---
+
+## Conclusion
+
+Contribution 04 is the theoretical core of DynNav: the augmented cost function that makes returnability an explicit planning objective. The formula `c(z,z') = d(x,x') + λ(1 − R(z'))` and the supporting graph-reachability tools are verified on recorded maps; physical validation under action-triggered topology changes remains the open gate.
+
+[Full protocols and retained evidence](RESEARCH_DOSSIER_EN.md) · [LILocBench source](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/)
 
 ## Dataset programme — retained audit
 
 - official source: https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/
 - retained report: evidence/c04_real_recorded_changes_2026-12-10.json
 - remaining gate: No controlled action-triggered closure labels or actual physical return trials.
-
-<!-- dynnav-research-video:start -->
-### Dedicated ROS 2 / Gazebo recording
-
-Recording publication slot; simulation is not physical validation or proof of efficacy.
-<!-- dynnav-research-video:end -->
 
 ## Historical audit — 2026-12-10
 

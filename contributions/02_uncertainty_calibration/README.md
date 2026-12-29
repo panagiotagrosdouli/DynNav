@@ -7,17 +7,145 @@
 
 *Recorded Gazebo experiment; not physical validation.* [Provenance](robot/research_video.json)
 
-## Research question
+## Authentic recorded-data and ROS 2 evidence
 
-Can predictive localization intervals achieve reliable empirical coverage without becoming excessively wide?
+- **Recorded source:** [MR.CLAM five robot pose streams](https://asrl.utias.utoronto.ca/datasets/mrclam/).
+- **Evaluation:** Empirical coverage of predicted uncertainty intervals on held-out windows.
+- **Retained evidence:** [c02_real_dingo_intervals_2026-12-10.json](../../evidence/c02_real_dingo_intervals_2026-12-10.json) · [MRCLAM three-way protocol](MRCLAM_THREE_WAY_UNCERTAINTY_EVIDENCE.md).
+- **Open scientific gate:** Clock/extrinsic alignment and independent covariance label validation remain open.
+- **Boundary:** Recorded-data replay and Gazebo simulation are separate experiments; neither is a physical DynNav trial.
 
-## Method
+<!-- dynnav-research-video:start -->
+### Dedicated ROS 2 / Gazebo recording
+
+[Recording provenance](robot/research_video.json). Simulation execution is not physical validation or proof of efficacy.
+<!-- dynnav-research-video:end -->
+
+## Recorded Gazebo motion · C02
+
+| Stage | Evidence |
+|---|---|
+| Method | Predict localization uncertainty intervals; evaluate empirical coverage on held-out MR.CLAM windows. |
+| Execution and result | Gaussian NLL worsened from 1.076 to 1.196; two-sigma coverage decreased from 3.09% to 2.98% in dedicated mission. |
+| Limitations | Motion success is not evidence of calibration quality; extrinsic alignment unverified. |
+
+**Files:** [code](code/) · [models](models/) · [experiments](experiments/) · [results](results/) · [measured report](../../robots/nine_run_49313398996.json)
+
+## Sigma — dedicated C02 research robot
+
+| Engineering schematic | Measured Gazebo motion |
+|:---:|:---:|
+| ![Sigma](robot/overview.svg) | ![Trajectory](robot/measured_commissioning.svg) |
+
+**Intended mission:** Predict calibrated uncertainty intervals for localization. Sensors: lidar, imu. Dedicated Gazebo model and ROS 2 topics `/model/c02/...`.
+
+[Robot architecture, operation and limits](robot/README.md)
+
+---
+
+## Plain-language summary
+
+A robot navigating in a real environment receives noisy sensor measurements and produces position estimates with associated uncertainties. Contribution 02 investigates whether these predicted uncertainties are well-calibrated: when the model says "I am 95% confident my position error is within radius r", does the robot's actual error satisfy that bound 95% of the time?
+
+The contribution evaluates empirical coverage — the fraction of test windows where the actual position error falls inside the predicted interval — across five MR.CLAM robots, two prediction horizons (1 s and 3 s), and multiple calibration strategies. The goal is to close the gap between predicted and actual coverage without making intervals so wide as to be useless.
+
+A downstream planner that uses poorly calibrated uncertainty will either over-commit to risky moves (undercoverage) or be unnecessarily conservative (overcoverage). Reliable intervals are a prerequisite for safe autonomous navigation.
+
+---
+
+## Research Question
+
+> **RQ02:** Can predictive localization intervals achieve reliable empirical coverage without becoming excessively wide?
+
+This contribution studies:
+
+- Empirical coverage measurement across robot groups and time horizons,
+- Calibration methods for predicted uncertainty intervals,
+- Coverage vs. radius sharpness trade-offs,
+- Stratified evaluation per robot to avoid pooled-coverage overoptimism,
+- Drift-aware uncertainty prediction for changing environments,
+- Selective prediction for high-confidence intervals only.
+
+---
+
+## Conceptual Pipeline
+
+```text
+raw sensor measurements
+        ↓
+localization model
+        ↓
+predicted position + uncertainty σ
+        ↓
+calibration layer (GlobalScaleCalibrator / QuantileBinCalibrator)
+        ↓
+calibrated interval radius r_cal
+        ↓
+coverage evaluation: ||e_i|| ≤ r_cal ?
+        ↓
+CalibrationReport (coverage, ECE, Pearson/Spearman, mean σ)
+```
+
+---
+
+## Mathematical Framework
 
 For position error $e_i$ and predicted radius $r_i$, empirical coverage is
 
 $$\widehat C=\frac{1}{N}\sum_{i=1}^{N}\mathbf{1}\{\|e_i\|\le r_i\}.$$
 
 Evaluate coverage alongside mean radius, stratified by robot and prediction horizon. Pooled coverage is not a groupwise guarantee.
+
+---
+
+## Existing Components
+
+| Module | Key classes / functions |
+|---|---|
+| `uncertainty_calibrator.py` | `CalibrationReport`, `GlobalScaleCalibrator`, `QuantileBinCalibrator`, `evaluate_calibration` |
+| `drift_aware_planner.py` | `load_drift_model`, `predict_drift` |
+| `build_calib_aware_uncertainty_grid.py` | Calibration-aware grid construction |
+| `build_learned_uncertainty_grid.py` | Learned uncertainty grid from model outputs |
+| `drift_dataset_builder.py` | Build drift training datasets from logs |
+| `train_drift_predictor.py` | Train ridge regression drift model |
+| `train_drift_uncertainty_net.py` | Train uncertainty network with drift awareness |
+| `drift_uncertainty_analysis.py` | Analyse drift effect on coverage |
+| `radius_scores.py` | Radius sharpness scoring utilities |
+| `planar_gaussian_metrics.py` | 2-D Gaussian evaluation metrics |
+
+---
+
+## Files
+
+```text
+02_uncertainty_calibration/
+├── README.md
+├── code/
+│   ├── uncertainty_calibrator.py
+│   ├── drift_aware_planner.py
+│   ├── build_calib_aware_uncertainty_grid.py
+│   ├── build_learned_uncertainty_grid.py
+│   ├── drift_dataset_builder.py
+│   ├── train_drift_predictor.py
+│   └── radius_scores.py
+├── experiments/
+├── models/
+└── results/
+```
+
+---
+
+## Quick Start
+
+```bash
+# Evaluate calibration on a results CSV
+python contributions/02_uncertainty_calibration/code/drift_uncertainty_analysis.py
+
+# Build a calibration-aware uncertainty grid
+python contributions/02_uncertainty_calibration/code/build_calib_aware_uncertainty_grid.py
+```
+
+---
 
 ## Recorded-data evaluation
 
@@ -30,31 +158,63 @@ Nominal coverage 95%; 7,351 and 2,428 held-out windows, five cyclic 3/1/1 robot 
 
 Frozen robust learned calibration on Dataset9 reported only 7.82% / 7.55% coverage on an incompletely verified mirror. Adaptation and selective prediction introduce radius and acceptance trade-offs; see the [full dossier](RESEARCH_DOSSIER_EN.md).
 
-## Robotic platform
+---
 
-| Engineering schematic | Measured Gazebo motion |
-|:---:|:---:|
-| ![Sigma](robot/overview.svg) | ![Trajectory](robot/measured_commissioning.svg) |
+## Metrics
 
-In a separate algorithm-specific mission, Gaussian NLL worsened from 1.076 to 1.196 and two-sigma coverage decreased from 3.09% to 2.98%. Successful motion is not evidence of successful calibration. [Measured report](../../robots/nine_run_49313398996.json).
+| Metric | Meaning |
+|---|---|
+| Coverage at k-sigma | Fraction of windows where error ≤ k·σ |
+| ECE (expected calibration error) | Binned coverage gap vs. confidence |
+| Pearson/Spearman ρ | Correlation between σ and actual error |
+| Mean radius | Average predicted interval width |
+| MAE | Mean absolute position error |
 
-## Limitations and reproducibility
+---
 
-Independent sessions, clock/extrinsic alignment and reference covariance validation remain open. No verified physical Sigma trials.
+## Scientific Contribution
 
-[Experiments](experiments/) · [Code](code/) · [Models](models/) · [Results](results/) · [Full protocols, historical results and references](RESEARCH_DOSSIER_EN.md) · [MR.CLAM source](https://asrl.utias.utoronto.ca/datasets/mrclam/).
+A naive baseline would use raw model uncertainty directly as a risk proxy, without checking whether it matches actual errors. C02 makes the calibration gap explicit and provides lightweight calibration layers (`GlobalScaleCalibrator`, `QuantileBinCalibrator`) that can be applied post-hoc to any model output, without retraining.
+
+The key result is that conditional calibration achieves near-nominal 95% coverage with smaller intervals than fixed calibration, but only under shared recording provenance. Cross-session generalization is an open gate.
+
+---
+
+## Integration
+
+- **Feeds into:** C03 belief-risk planning, which uses calibrated σ for belief propagation
+- **Feeds into:** C05 safe-mode threshold, which uses uncertainty magnitude
+- **Used by:** `neural_uncertainty/` module (histogram and affine calibration methods)
+- **Dataset:** MR.CLAM via `drift_dataset_builder.py`
+
+---
+
+## Limitations
+
+- Independent sessions, clock alignment and reference covariance validation remain open.
+- No verified physical Sigma trials.
+- Frozen calibration on Dataset9 showed only 7.82% coverage — model generalization is not established.
+- Pooled coverage across robots is not a per-robot guarantee.
+
+---
+
+## Next Research Step
+
+The highest-value extension is cross-session validation: train calibration on one recording session, evaluate on a genuinely independent session with separately validated extrinsics and clock synchronization. This would distinguish calibration efficacy from shared recording bias.
+
+---
+
+## Conclusion
+
+Contribution 02 makes localization uncertainty calibration explicit and measurable. Near-nominal coverage is achievable on shared recordings, but independent-session validation and drift-robust calibration remain the open scientific gates.
+
+[Full protocols, historical results and references](RESEARCH_DOSSIER_EN.md) · [MR.CLAM source](https://asrl.utias.utoronto.ca/datasets/mrclam/)
 
 ## Dataset programme
 
 - Official source: https://asrl.utias.utoronto.ca/datasets/mrclam/
 - Retained report: [evidence/c02_real_dingo_intervals_2026-12-10.json](../../evidence/c02_real_dingo_intervals_2026-12-10.json)
 - Remaining gate: Clock/extrinsic alignment and independent covariance labels; simulator calibration worsened.
-
-<!-- dynnav-research-video:start -->
-### Dedicated ROS 2 / Gazebo recording
-
-[Recording provenance](robot/research_video.json). Simulation execution is not physical validation or proof of efficacy.
-<!-- dynnav-research-video:end -->
 
 ## Historical audit — 2026-12-10
 
