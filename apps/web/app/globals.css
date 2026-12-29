@@ -160,6 +160,16 @@ td:first-child { min-width: 145px; font-family: var(--font-sans); }
 .composer-top span:first-child svg { color: var(--cyan); }
 .model-policy { color: #77869a; }
 .composer textarea { width: 100%; min-height: 62px; margin: 7px 0; padding: 5px 2px; resize: vertical; color: #dce4ed; line-height: 1.5; border: 0; outline: none; background: transparent; }
+.file-context-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--line); }
+.file-picker { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; color: var(--cyan); border: 1px solid rgba(94, 228, 212, .28); border-radius: 4px; background: rgba(94, 228, 212, .05); font-size: 9px; font-weight: 700; cursor: pointer; }
+.file-picker:hover { border-color: rgba(94, 228, 212, .6); background: rgba(94, 228, 212, .1); }
+.file-picker input { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.file-context-hint { color: var(--muted-2); font-size: 8.5px; }
+.file-chip-list { display: flex; flex-wrap: wrap; gap: 5px; width: 100%; }
+.file-chip { display: inline-flex; max-width: 100%; align-items: center; gap: 5px; padding: 4px 6px; color: #bac8d7; border: 1px solid var(--line); border-radius: 4px; background: #0b1017; font: 8.5px var(--font-mono); }
+.file-chip svg:first-child { flex: 0 0 auto; color: var(--cyan); }
+.file-chip button { display: inline-flex; align-items: center; padding: 0; color: var(--muted-2); border: 0; background: transparent; }
+.file-chip button:hover { color: var(--red); }
 .composer-actions { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
 .composer-actions > span { color: var(--muted-2); font-size: 8.5px; }
 .error-message { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding-top: 8px; color: var(--red); border-top: 1px solid rgba(251, 113, 133, .15); font-size: 9.5px; }

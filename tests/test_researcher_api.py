@@ -56,6 +56,24 @@ def test_api_protocol_execution_results_and_report_contract(tmp_path: Path) -> N
         service.close()
 
 
+def test_api_reads_uploaded_text_file_for_research_context(tmp_path: Path) -> None:
+    service = ExperimentService(tmp_path)
+    client = TestClient(create_app(service))
+    try:
+        response = client.post(
+            "/v1/files/read",
+            files={"file": ("paper.md", b"# Returnability\n\nThe robot must preserve an escape route.", "text/markdown")},
+        )
+        assert response.status_code == 200
+        payload = response.json()
+        assert payload["filename"] == "paper.md"
+        assert payload["media_type"] == "text/markdown"
+        assert "preserve an escape route" in payload["text"]
+        assert payload["truncated"] is False
+    finally:
+        service.close()
+
+
 def test_api_rejects_unknown_experiment_and_unsafe_artifact_path(tmp_path: Path) -> None:
     service = ExperimentService(tmp_path)
     client = TestClient(create_app(service))
