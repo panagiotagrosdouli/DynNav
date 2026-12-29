@@ -11,7 +11,7 @@ The central research question concerns history-conditioned returnability and nav
 | [Manuscript guide](dynnav_r/README.md) | Active manuscript organization |
 | [Novelty boundaries](dynnav_r/NOVELTY_BOUNDARIES.md) | Scope and limitations of originality claims |
 | [Claim–evidence matrix](../CLAIM_EVIDENCE_MATRIX.md) | Traceability of scientific assertions |
-| [Exploratory robustness study](../RESEARCH_DISCOVERY.md) | Separate provisional investigation |
+| [Exploratory robustness study](../docs/research/RESEARCH_DISCOVERY.md) | Separate provisional investigation |
 
 Root-level historical DynNav-R drafts and their original gap analysis are retained for research history, not as current claims. The exploratory robustness study concerns uncertain trigger execution and noisy crossing observations; it requires systematic literature screening and broader experiments before manuscript integration.
 

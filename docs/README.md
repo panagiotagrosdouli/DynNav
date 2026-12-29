@@ -14,12 +14,12 @@ For the current paper and evidence boundary, read in this order:
 2. [`REPOSITORY_GUIDE.md`](REPOSITORY_GUIDE.md): canonical code/evidence map and maturity boundaries.
 3. [`../CORE_CONTRIBUTION.md`](../CORE_CONTRIBUTION.md): smallest publishable contribution.
 4. [`../CLAIM_EVIDENCE_MATRIX.md`](../CLAIM_EVIDENCE_MATRIX.md): supported, partial and unsupported claims.
-5. [`../EXPERIMENT_PROTOCOL_V3.md`](../EXPERIMENT_PROTOCOL_V3.md): current history-conditioned experimental semantics and validity rules.
-6. [`../FAILURE_CASES.md`](../FAILURE_CASES.md): negative results, counterexamples and falsification cases.
+5. [`research/EXPERIMENT_PROTOCOL_V3.md`](research/EXPERIMENT_PROTOCOL_V3.md): current history-conditioned experimental semantics and validity rules.
+6. [`research/FAILURE_CASES.md`](research/FAILURE_CASES.md): negative results, counterexamples and falsification cases.
 7. [`../paper/dynnav_r/evidence_manifest.json`](../paper/dynnav_r/evidence_manifest.json): authoritative numerical provenance.
 8. [`MATHEMATICAL_FORMULATION.md`](MATHEMATICAL_FORMULATION.md): planning, risk and safe-return formulation.
 9. [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md): seeds, commands, configurations and artifact traceability.
-10. [`../PUBLICATION_READINESS.md`](../PUBLICATION_READINESS.md): current release/submission gate.
+10. [`research/PUBLICATION_READINESS.md`](research/PUBLICATION_READINESS.md): current release/submission gate.
 
 The earlier J0–J3 recoverability/risk program is retained as research history. Its protocol lives in [`archive/EXPERIMENT_PROTOCOL_V2_J0J3.md`](archive/EXPERIMENT_PROTOCOL_V2_J0J3.md) and must not be treated as the current paper claim.
 
