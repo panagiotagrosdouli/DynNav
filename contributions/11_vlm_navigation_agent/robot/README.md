@@ -29,7 +29,6 @@ Five observed camera frames. Motion commissioning recorded rgb × 17, depth × 1
 
 [Image and sensor provenance](gazebo_rendered_evidence.json) · [ROS bag and full artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16757656729)
 
-
 ![Iris model and intended architecture](overview.svg)
 
 **Intended contribution-specific mission:** Ground a visual navigation goal. Αντιστοιχίζει οπτικό στόχο σε αποστολή πλοήγησης.

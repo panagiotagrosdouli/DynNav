@@ -229,7 +229,7 @@ The two-module design separates goal generation (VLMPlanner) from goal confirmat
 
 ## Dataset programme — retained audit
 
-- official source: https://bringmeaspoon.org/
+- official source: <https://bringmeaspoon.org/>
 - remaining gate: R2R text is not VLM input; licensed paired images and visual goal truth required.
 
 ## Historical audit — 2026-12-10

@@ -22,7 +22,6 @@ Odysseus is a simulated differential-drive platform for outbound and return navi
 
 Evaluate return feasibility and independently measured terminal position. Successful return on a static map does not establish robustness to action-triggered topology changes. Motion commissioning is distinct from algorithm-specific evaluation.
 
-
 ## Recorded Gazebo motion · C04
 
 ![C04 Gazebo](rendered.gif)

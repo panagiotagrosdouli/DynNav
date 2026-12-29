@@ -213,7 +213,7 @@ Contribution 06 extends the DynNav cost function with energy and connectivity co
 
 ## Dataset programme — retained audit
 
-- official source: https://github.com/GiovanniPettorru/multimodal-RSSI-localization-dataset
+- official source: <https://github.com/GiovanniPettorru/multimodal-RSSI-localization-dataset>
 - remaining gate: Energy and radio are not jointly measured; synchronized current/voltage needed.
 
 ## Historical audit — 2026-12-10

@@ -189,7 +189,7 @@ source .venv/bin/activate   # Linux / macOS
 # .venv\\Scripts\\activate  # Windows PowerShell
 ```
 
-2. Run the demos:
+1. Run the demos:
 
 ```bash
 python3 self_healing_demo.py
@@ -222,5 +222,3 @@ Typical integration loop:
 ---
 
 ## 7. License
-
-

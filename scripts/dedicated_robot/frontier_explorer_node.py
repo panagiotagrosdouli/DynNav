@@ -143,8 +143,9 @@ class FrontierExplorer(Node):
         self.goal_pending = True
         future = self.action.send_goal_async(goal)
         future.add_done_callback(self._goal_response)
-        self.get_logger().info("sent frontier goal cell=%s world=(%.3f, %.3f)",
-                               cell, goal_xy[0], goal_xy[1])
+        self.get_logger().info(
+            f"sent frontier goal cell={cell} world=({goal_xy[0]:.3f}, {goal_xy[1]:.3f})"
+        )
         if self.once:
             self.timer.cancel()
 

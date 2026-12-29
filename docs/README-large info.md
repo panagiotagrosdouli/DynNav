@@ -276,13 +276,13 @@ source venv/bin/activate      # Linux / macOS
 venv\Scripts\activate         # Windows
 ```
 
-2. **Install dependencies**:
+1. **Install dependencies**:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-3. (Optional) **Install as a package**:
+1. (Optional) **Install as a package**:
 
 ```bash
 pip install -e .
@@ -384,7 +384,6 @@ Trained neural models and experimental datasets are provided for **reproducibili
 and should not be used as-is in safety-critical real-world systems  
 without additional validation, testing and certification.
 
-
 © 2026 Panagiota Grosdouli
 
 This repository is released under the Creative Commons
@@ -392,4 +391,3 @@ Attribution-NonCommercial-ShareAlike 4.0 International License.
 
 Use of the code, results, figures or ideas in publications
 requires explicit citation and/or permission.
-

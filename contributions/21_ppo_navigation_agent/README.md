@@ -18,7 +18,6 @@
 Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
-
 ## Recorded Gazebo motion · C21
 
 ![C21 Gazebo](robot/rendered.gif)
@@ -35,7 +34,6 @@ Scope: scoped experiment; exit 0 (execution only). Original simulation footage, 
 
 **Data and reproduction:** [evidence](../../docs/PHASE2_RESULTS.md). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
 
-
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 4000 messages. This simulation checks motion and sensors only.
@@ -47,6 +45,7 @@ Five observed camera frames. Motion commissioning recorded scan × 27. The share
 Actual offline supervised learning from historical Dingo commands, 3 seeds; not PPO on recorded data. Persistence baseline wins.
 
 [Evidence 1](../../evidence/c20_c22_real_dingo_training_2026-12-14.json) · [C01–C26 evidence inventory](../../docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
+
 ## Pioneer — dedicated C21 research robot
 
 ![Pioneer robot design and intended function](robot/overview.svg)
@@ -65,8 +64,6 @@ The image is a design schematic. Initial commissioning measures simulator motion
 
 [Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16754710237)
 
-
-
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -78,7 +75,6 @@ The image is a design schematic. Initial commissioning measures simulator motion
 **Next scientific gate:** Acquire real observation/action/reward trajectories; offline or commissioned physical RL with held-out episodes.
 
 Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
-
 
 [![Module](https://img.shields.io/badge/Module-21-purple)](.) [![Type](https://img.shields.io/badge/Type-Reinforcement%20Learning-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 

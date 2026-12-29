@@ -23,7 +23,6 @@ The reported MSE decreases from 0.001034 to 0.000982 (5.03% relative reduction, 
 Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
-
 ## Recorded Gazebo motion · C12
 
 ![C12 Gazebo](robot/rendered.gif)
@@ -39,7 +38,6 @@ Scope: scoped experiment; exit 0 (execution only). Original simulation footage, 
 **Files:** [execution code](../../scripts/rendered_fleet/perception.py) · [measured report](../../scripts/rendered_fleet/perception.json) · [run 49317507388](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/) · [tests](tests/).
 
 **Data and reproduction:** [c12_navwareset_conditional_diffusion_2026-12-10.json](../../evidence/c12_navwareset_conditional_diffusion_2026-12-10.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
-
 
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
@@ -67,8 +65,6 @@ The image is a design schematic. Initial commissioning measures simulator motion
 
 [Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16753534888)
 
-
-
 ## Latest authentic-data audit — 2026-12-10
 
 Fit a small linear conditional noise estimator per timestep using real measured/annotated person displacement residuals. 20 DDPM steps and 64 samples, chronological 60/40 split with no overlapping training targets/test history. Compare persistence, constant velocity and fitted Gaussian residual baseline on held-out participant-center occupancy at 1/2 s. Source identity check, full learned weights and metrics. Same scene as C10, not whole-map occupancy, no original C12 network or physical deployment. Single seed, exploratory settings, license/calibration and CLI/CI pending. [PR #319](https://github.com/panagiotagrosdouli/DynNav/pull/319)
@@ -76,7 +72,6 @@ Fit a small linear conditional noise estimator per timestep using real measured/
 Remaining gate: Train actual diffusion model using recorded scans and independent later targets; retain checkpoints and calibration metrics.
 
 Historical synthetic tests remain software controls. Current full CI and physical efficacy are not established. [Repository-wide audit](../../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md).
-
 
 [Ελληνικά](README_GR.md)
 
@@ -89,7 +84,6 @@ Historical synthetic tests remain software controls. Current full CI and physica
 **Next scientific gate:** Train actual diffusion model using recorded scans and independent later targets; retain checkpoints and calibration metrics.
 
 Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
-
 
 [![Module](https://img.shields.io/badge/Module-12-purple)](.) [![Type](https://img.shields.io/badge/Type-Probabilistic%20Planning-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 

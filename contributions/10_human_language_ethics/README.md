@@ -249,7 +249,7 @@ The trust dynamics model provides a principled mechanism for the robot to become
 
 ## Dataset programme — retained audit
 
-- official source: https://anr-navware.github.io/navwareset/
+- official source: <https://anr-navware.github.io/navwareset/>
 - remaining gate: Independent consented human-interaction policy and ethical annotations needed.
 
 ## Historical audit — 2026-12-10

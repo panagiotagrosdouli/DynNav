@@ -18,7 +18,6 @@
 Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
-
 > **Exact geometry audit:** [EXACT_CONNECTIVITY_PROTOCOL.md](EXACT_CONNECTIVITY_PROTOCOL.md) adds exhaustive connected/disconnected free-cell pair verification, adjacency checks and JSON reload at three fixed scales. Nine local fixture tests passed; the new authentic-map replay remains pending.
 
 ## Recorded Gazebo motion · C17
@@ -36,7 +35,6 @@ Scope: scoped experiment; exit 0 (execution only). Original simulation footage, 
 **Files:** [implementation or weights](../../scripts/research_missions/run_missions.py) · [measured report](../../robots/nine_run_49313398996.json) · [run 49313398996](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49313398996) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/) · [results](results/) · [tests](tests/).
 
 **Data and reproduction:** [matterport_connectivity.json](../../contributions/17_topological_semantic_maps/results/matterport_connectivity.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
-
 
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
@@ -62,8 +60,6 @@ The image is a design schematic. Initial commissioning measures simulator motion
 
 [Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16752659194)
 
-
-
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -75,7 +71,6 @@ The image is a design schematic. Initial commissioning measures simulator motion
 **Next scientific gate:** Acquire RGB/depth, calibrated poses and independent semantic labels; evaluate graph edges and geometry.
 
 Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
-
 
 [![Module](https://img.shields.io/badge/Module-17-purple)](.) [![Type](https://img.shields.io/badge/Type-Mapping%20%2F%20Grounding-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 

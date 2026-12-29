@@ -69,6 +69,8 @@ def inventory(root: Path, paths: list[str]) -> dict:
             findings.append({"path": manifests[0], "kind": "duplicate ROS package name across workspaces",
                              "detail": name, "related": manifests})
     for base in ("website", "apps/web", "vercel_app"):
+        if not (root / base).is_dir():
+            continue
         try:
             manifest = json.loads((root / base / "package.json").read_text(encoding="utf-8"))
             locked = json.loads((root / base / "package-lock.json").read_text(encoding="utf-8"))["packages"][""]

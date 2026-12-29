@@ -240,7 +240,7 @@ The key insight is that failure memory is a team resource: when one robot discov
 
 ## Dataset programme — retained audit
 
-- official source: https://asrl.utias.utoronto.ca/datasets/mrclam/
+- official source: <https://asrl.utias.utoronto.ca/datasets/mrclam/>
 - remaining gate: No deployed multi-robot coordination or collision ground truth.
 
 ## Historical audit — 2026-12-10

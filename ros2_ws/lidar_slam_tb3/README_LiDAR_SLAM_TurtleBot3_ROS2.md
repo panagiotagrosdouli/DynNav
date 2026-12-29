@@ -3,6 +3,7 @@
 This project implements **Dynamic Autonomous Navigation** and **LiDAR-based SLAM** on a simulated TurtleBot3 mobile robot using **ROS 2 Jazzy**, **Gazebo**, **Nav2**, and **slam_toolbox**.
 
 It demonstrates:
+
 - 2D SLAM Mapping using LiDAR  
 - Map saving & reuse  
 - AMCL-based localization  
@@ -39,7 +40,7 @@ This project is suitable for academic work, robotics research, and portfolio pre
 
 ---
 
-# 📍 1. Setup
+## 📍 1. Setup
 
 ### Install TurtleBot3 simulation
 
@@ -69,7 +70,7 @@ sudo apt install ros-jazzy-turtlebot3-navigation2
 
 ---
 
-# 🗺️ 2. Running LiDAR SLAM
+## 🗺️ 2. Running LiDAR SLAM
 
 ### Terminal 1 – Start Gazebo Simulation
 
@@ -102,7 +103,7 @@ Drive the robot around to generate a complete map.
 
 ---
 
-# 💾 3. Saving the Map
+## 💾 3. Saving the Map
 
 ```bash
 mkdir -p ~/maps
@@ -116,7 +117,7 @@ This generates:
 
 ---
 
-# 🧭 4. Dynamic Navigation with Nav2
+## 🧭 4. Dynamic Navigation with Nav2
 
 ### Terminal 1 – Gazebo
 
@@ -131,7 +132,7 @@ ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py
 ros2 launch nav2_bringup bringup_launch.py use_sim_time:=True map:=/home/YOUR_USER/maps/tb3_world_map.yaml
 ```
 
-### Terminal 3 – RViz2
+### Terminal 3 – RViz2 (Navigation)
 
 ```bash
 LIBGL_ALWAYS_SOFTWARE=1 rviz2
@@ -139,7 +140,7 @@ LIBGL_ALWAYS_SOFTWARE=1 rviz2
 
 Load Nav2 config:
 
-```
+```text
 /opt/ros/jazzy/share/nav2_bringup/rviz/nav2_default_view.rviz
 ```
 
@@ -151,7 +152,7 @@ Load Nav2 config:
 
 ---
 
-# 🚀 5. Dynamic Obstacle Avoidance
+## 🚀 5. Dynamic Obstacle Avoidance
 
 In Gazebo:
 
@@ -160,6 +161,7 @@ In Gazebo:
 - Place it in front of the robot
 
 Nav2 will:
+
 - Detect the obstacle via LiDAR  
 - Update local costmap  
 - Recompute the path  
@@ -169,9 +171,10 @@ This demonstrates **dynamic navigation**.
 
 ---
 
-# 🧪 6. Experiments
+## 🧪 6. Experiments
 
 Suggested evaluation metrics:
+
 - Time-to-goal  
 - Path length  
 - Number of replans  
@@ -186,9 +189,9 @@ ros2 bag record /scan /map /tf /cmd_vel /odom
 
 ---
 
-# 📂 Project Structure
+## 📂 Project Structure
 
-```
+```text
 .
 ├── launch/
 ├── maps/
@@ -200,13 +203,13 @@ ros2 bag record /scan /map /tf /cmd_vel /odom
 
 ---
 
-# 📝 License
+## 📝 License
 
 MIT License
 
 ---
 
-# 👤 Author
+## 👤 Author
 
 Developed by **Panagiota Grosdouli**  
 Democritus University of Thrace  

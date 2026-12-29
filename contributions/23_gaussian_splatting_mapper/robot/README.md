@@ -18,7 +18,6 @@ Five observed camera frames. Motion commissioning recorded rgb × 16, depth × 1
 
 [Image and sensor provenance](gazebo_rendered_evidence.json) · [ROS bag and full artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16757656729)
 
-
 ![Splat model and intended architecture](overview.svg)
 
 **Intended contribution-specific mission:** Collect calibrated views for 3DGS. Συλλέγει βαθμονομημένες λήψεις για Gaussian Splatting.

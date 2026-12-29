@@ -58,7 +58,7 @@ These rows describe retained experiments on the original research branch, not ne
 
 ## V4 belief-conditioned research track
 
-These rows preserve the historical pre-outcome V4 track only. The subsequent [frozen O2 outcome review](V4_HELDOUT_O2_POSTOUTCOME_REVIEW.md) supersedes pending-outcome statements; it does not demonstrate operational superiority over the strongest baselines. This integration is not a new authorized frozen execution.
+These rows preserve the historical pre-outcome V4 track only. The subsequent [frozen O2 outcome review](docs/research/V4_HELDOUT_O2_POSTOUTCOME_REVIEW.md) supersedes pending-outcome statements; it does not demonstrate operational superiority over the strongest baselines. This integration is not a new authorized frozen execution.
 
 | Claim | Current evidence | Status | Boundary / next step |
 |---|---|---|---|

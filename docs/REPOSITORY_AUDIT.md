@@ -5,7 +5,7 @@
 > its statements that no compiled Nav2 plugin, ROS CI, multi-seed statistics,
 > or retained Gazebo commissioning evidence existed were accurate for the
 > recorded baseline but are now superseded. Use
-> [`../PUBLICATION_READINESS.md`](../PUBLICATION_READINESS.md),
+> [`../PUBLICATION_READINESS.md`](research/PUBLICATION_READINESS.md),
 > [`../CLAIM_EVIDENCE_MATRIX.md`](../CLAIM_EVIDENCE_MATRIX.md), and
 > [`REPOSITORY_GUIDE.md`](REPOSITORY_GUIDE.md) for current status. No current
 > Gazebo comparative-efficacy or physical-robot claim follows from this notice.

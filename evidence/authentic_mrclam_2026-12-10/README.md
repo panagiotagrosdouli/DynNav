@@ -5,15 +5,19 @@ Official source: [UTIAS MR.CLAM](https://asrl.utias.utoronto.ca/datasets/mrclam/
 Actual execution: isolated JavaScript runtime; all ten files parsed. The identical computation is exported as a Node CLI; CLI itself and full CI not independently run. Use `node experiments/authentic_data/eval_mrclam.mjs /path/to/MRCLAM_Dataset1 report.json`. Results: `evidence/authentic_mrclam_2026-12-10/report.json`.
 
 ## C02 — calibration
+
 Empirical 95% residual radius on robot 4, evaluated on robot 5; no IID or distribution-free coverage guarantee across robots. Groundtruth translation error for constant-twist and linear residual predictors. Not calibration of the original C02 covariance module.
 
 ## C09 — physical multi-robot trajectories
+
 Five simultaneously recorded robots; nearest groundtruth on common 1 s grid with max 50 ms per robot. Ten pairs, minimum center separation and counts below illustrative 0.5 m, not collisions (no footprints or continuous-time minima) or achieved coordination.
 
 ## C13 and C16 — cross-robot learning
+
 A new linear residual motion predictor uses only initial recorded velocities and interval duration, with constant-twist baseline. Three real robots train; robot 4 calibration only; robot 5 test only. Pooled training-only feature statistics; 60 rounds, three local full-batch gradient steps, weighted and uniform FedAvg compared with centralized matched iteration count. This is offline numerical FedAvg (new implementation), not the existing GRU or C16 server integration, private learning, network transport or physical controller. No claim of causal interventions or formal safety.
 
 ## Actual results
+
 - Robot 1: 81877 groundtruth, 97890 velocity rows, 1470 aligned windows.
 - Robot 2: 86988 groundtruth, 94826 velocity rows, 1484 aligned windows.
 - Robot 3: 89106 groundtruth, 97351 velocity rows, 1481 aligned windows.

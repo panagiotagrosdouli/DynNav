@@ -1,6 +1,7 @@
 # Results: Self-Healing + Language Safety + Trust + Ethical Navigation
 
 This section presents the **simulation results** produced by the integrated framework:
+
 - Self-Healing Navigation Policy  
 - Language-Driven Safety Policy  
 - Ethical Risk Layer  
@@ -21,6 +22,7 @@ The system is evaluated under four sequential human messages and simulated robot
 4️⃣ Slippery and dangerous corridor (Greek language input)
 
 For each step, the framework computes:
+
 - **Self-Healing decision**
 - **Language-derived risk & uncertainty**
 - **Ethical risk amplification**
@@ -110,6 +112,7 @@ Robot recognizes **internal weakness + external uncertainty**, becomes cautious,
 
 **Interpretation:**  
 Robot enters **maximum safety mode** because:
+
 - environment is dangerous
 - autonomy reliability is compromised
 This is the desired and ethical behavior.
@@ -129,6 +132,7 @@ This is the desired and ethical behavior.
 ## 🔍 What These Results Mean Scientifically
 
 These results demonstrate:
+
 - human-centered navigation
 - uncertainty-aware autonomy
 - ethical risk reasoning
@@ -136,6 +140,7 @@ These results demonstrate:
 - explainable decision making
 
 They form a solid foundation for:
+
 - ROS2/Nav2 integration
 - simulation in Gazebo
 - real-robot experiments

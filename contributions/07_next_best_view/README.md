@@ -223,7 +223,7 @@ Contribution 07 extends classic NBV exploration with returnability awareness: vi
 
 ## Dataset programme — retained audit
 
-- official source: https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/
+- official source: <https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/>
 - remaining gate: Executed NBV on live unknown map with return not established.
 
 ## Historical audit — 2026-12-10

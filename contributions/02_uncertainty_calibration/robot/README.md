@@ -11,7 +11,6 @@ Sigma is a simulated differential-drive platform for uncertainty-calibration res
 
 Evaluate predicted localization intervals against independent pose references. Motion commissioning and uncertainty calibration are distinct experiments; successful motion does not imply calibrated uncertainty.
 
-
 ## Recorded Gazebo motion · C02
 
 ![C02 Gazebo](rendered.gif)

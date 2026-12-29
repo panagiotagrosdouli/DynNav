@@ -18,6 +18,7 @@ This package implements the security layer described in C08: anomaly detectors, 
 | `log_ids_topics` | `log_ids_topics.py` | Logs IDS topic data to CSV for offline analysis |
 
 ### Adversarial injectors (testing only)
+
 | Node | File | Purpose |
 |------|------|---------|
 | `odom_attacker` | `odom_attacker.py` | Injects odometry spoofing for adversarial robustness testing |

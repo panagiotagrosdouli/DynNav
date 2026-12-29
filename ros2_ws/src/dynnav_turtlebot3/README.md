@@ -6,7 +6,7 @@ Provides launch files, world configurations, and Nav2 parameter files for runnin
 
 ## Package structure
 
-```
+```text
 dynnav_turtlebot3/
 ├── launch/         # Bringup launch files for Gazebo + Nav2
 ├── config/         # Nav2 and robot parameter YAML files

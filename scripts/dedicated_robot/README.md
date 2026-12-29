@@ -56,7 +56,6 @@ passed sensors and live SLAM but timed out at navigation lifecycle startup;
 no motion or planner execution claim. These are first-attempt results,
 not evidence of the newly proposed changes.
 
-
 ## Dedicated C01/C03 readiness and map coverage failure
 
 The exact merged source `6712c376f83cfce113327e008226ca9183c83252` passed
@@ -80,7 +79,6 @@ coverage is retained separately. This does not classify unknown cells as free,
 change the SLAM min_pass_through setting, shrink clearance, or weaken action
 success gates. Denser scans are a testable hypothesis, not a verified remedy.
 C01/C03/C04/C07 motion attempts additionally retain original MCAP bags.
-
 
 ## Observed dedicated closed-loop missions with 1080-ray LiDAR
 
@@ -131,7 +129,6 @@ C01/C03/C04/C07 to prioritize the failed mission/evidence gates; manual dispatch
 still supports all 26. The new recorder requires actual ROS runtime verification;
 its unit fixtures do not prove MCAP contents or real ROS signal handling.
 
-
 ## Verified repeat: four dedicated missions and complete recorder shutdown
 
 [Run 49365158276](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49365158276), exact
@@ -175,7 +172,6 @@ messages, all three supervisor states observed. Arrival-timeout diagnostic
 received 2.012266 s after pausing relay; supervisor exited with SIGINT/0.
 This is not a measured braking time or source timestamp freshness.
 
-
 ## C02 and C06 dedicated evaluation candidates
 
 C02 Sigma: a separate read-only evaluation bridge subscribes to the existing
@@ -200,7 +196,6 @@ energy, or resource-feasible mission claim. Previous recorded real RSSI
 evidence remains separate. These new runtime checks await CI.
 
 The PR targets C02/C06; all 26 remain available through manual dispatch.
-
 
 ## Verified C02/C06 execution and retained negative result
 

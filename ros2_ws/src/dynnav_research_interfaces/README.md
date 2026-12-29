@@ -7,6 +7,7 @@ Custom ROS 2 message definitions for DynNav research diagnostics (typed, non-act
 ## Messages
 
 ### `MissionSnapshot`
+
 Assembled research snapshot combining risk, return, uncertainty and grid data for one planning context. Fields:
 
 | Field | Type | Description |
@@ -21,12 +22,15 @@ Assembled research snapshot combining risk, return, uncertainty and grid data fo
 | `base_row/col` / `current_row/col` | uint32 | Grid indices for base and current position |
 
 ### `RiskReturnPair`
+
 Minimal risk/return pair for lightweight streaming. Pairs `risk_proxy` (higher = more risk) with `return_cost` (DynNav recoverability cost) and `unreachable_cost` (penalty for unreachable cells).
 
 ### `RouteCandidate`
+
 Metrics for one candidate route: `length_m`, `min_clearance_m`, and `risk_samples[]` (normalised).
 
 ### `GridMissionSnapshot`
+
 Extends `MissionSnapshot` with a full `risk_grid[]` (row-major float64) and goal cell for C01-based planning.
 
 ## Building

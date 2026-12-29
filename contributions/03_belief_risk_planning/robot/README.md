@@ -25,7 +25,6 @@ Aegis is a simulated differential-drive platform for belief-space planning. Its 
 
 Distinguish motion commissioning, known-map algorithm execution and shared TurtleBot3 integration. Independent world-pose acceptance takes precedence over controller waypoint counts when assessing the specified simulator mission.
 
-
 ## Recorded Gazebo motion · C03
 
 ![C03 Gazebo](rendered.gif)

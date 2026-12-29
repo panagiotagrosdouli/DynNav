@@ -14,7 +14,6 @@
 <img src="https://img.shields.io/badge/License-Apache--2.0-blue" alt="Apache 2.0">
 </p>
 
-
 ## Ερευνητικά αποτελέσματα
 
 Μπορεί ένα ρομπότ να φτάσει στον στόχο του χωρίς να χάσει τη δυνατότητα επιστροφής;
@@ -94,7 +93,6 @@ flowchart LR
 | ![Odysseus measured trajectory](contributions/04_irreversibility_returnability/robot/native_mission_wheel_imu.svg) | ![Sentinel LiDAR mission](contributions/05_safe_mode_navigation/robot/lidar_safety_mission.svg) |
 
 Μετρήσεις συγκεκριμένων σεναρίων προσομοίωσης.
-
 
 | Κατηγορία | Επιστημονικό όριο |
 |---|---|

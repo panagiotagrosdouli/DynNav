@@ -86,7 +86,6 @@ irreversibility term is local, and the plugin does not yet ingest learned
 uncertainty, predicted obstacle trajectories, or a robot-specific dynamics
 model. Those capabilities require their own interfaces, ablations, and tests.
 
-
 ## Explicit joint history model (experimental)
 
 The existing independent mode remains the default. In a fixed global costmap

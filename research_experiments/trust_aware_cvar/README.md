@@ -4,13 +4,15 @@ This is a complete, **executed** research artifact (not a proposal) implementing
 evaluating a Trust-Aware CVaR Planner on top of the DynNav project's existing modules.
 
 ## Quick facts
+
 - 32,400 simulated episodes actually executed (not fabricated) across 50 maps × 6 environment
   families × 7 planners × 5 experimental sweeps.
 - Full statistical battery: Welch t-tests, Mann–Whitney U, one-way ANOVA, Cohen's d, bootstrap 95% CIs.
 - All numbers in `paper/paper.md` are read directly from `results/*.csv`.
 
 ## Structure
-```
+
+```text
 core/
   grid_env.py        # 6 environment families (static/dynamic/dense/adversarial/sensor_corruption/low_visibility)
   planners.py         # A*, D*, D* Lite (full incremental), CVaR-A*, RiskAware-A*, DynNavCurrent, TrustAwareCVaR
@@ -30,6 +32,7 @@ paper/paper.md          # Full IEEE-style paper (Phases 9-10)
 ```
 
 ## Reproducing / scaling up
+
 ```bash
 # Pilot scale used for this paper (fast, ~6 minutes total):
 python -m benchmark.run_experiments --n_maps 50 --size 26 --episodes_per_map 12
@@ -43,6 +46,7 @@ python -m analysis.latex_tables
 ```
 
 ## Honesty note
+
 This artifact intentionally reports null and mixed results (Sections 5.2, 5.3, 5.5 of the
 paper) rather than only favorable ones. The reduced experimental scale (12 vs. the originally
 requested 100 episodes/map) is documented, not hidden, and the code is parameterized to

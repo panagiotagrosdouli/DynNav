@@ -20,7 +20,6 @@ Scope: scoped experiment; failed (exit 1). Original simulation footage, not a ph
 **Scoped live implementation:** [research.py](robot/research.py). Four stationary simulated model instances and four ROS 2 nodes, intended twelve ring-neighbor rounds. This recording ended before consensus. Topic-name fix is in main; runtime revalidation remains pending. MR.CLAM evidence is separate.
 <!-- dynnav-research-video:end -->
 
-
 ## Recorded Gazebo motion · C26
 
 ![C26 Gazebo](robot/rendered.gif)
@@ -36,7 +35,6 @@ Scope: scoped experiment; failed (exit 1). Original simulation footage, not a ph
 **Files:** [execution code](../../scripts/research_missions/run_missions.py) · [measured report](../../robots/nine_run_49313398996.json) · [run 49313398996](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49313398996) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/).
 
 **Data and reproduction:** [evidence](../../docs/PHASE2_RESULTS.md). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
-
 
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
@@ -62,8 +60,6 @@ The image is a design schematic. Initial commissioning measures simulator motion
 
 [Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16754710237)
 
-
-
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -75,7 +71,6 @@ The image is a design schematic. Initial commissioning measures simulator motion
 **Next scientific gate:** Acquire real distributed message and robot traces; evaluate agreement, convergence and fault recovery.
 
 Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
-
 
 [![Module](https://img.shields.io/badge/Module-26-purple)](.) [![Type](https://img.shields.io/badge/Type-Multi--Robot%20%2F%20Distributed-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 

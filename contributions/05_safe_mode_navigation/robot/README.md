@@ -47,7 +47,6 @@ Five observed camera frames. Motion commissioning recorded scan × 27. The share
 
 [Image and sensor provenance](gazebo_rendered_evidence.json) · [ROS bag and full artifacts](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49299634657/artifacts/16759785742)
 
-
 ## Platform architecture
 
 ![Sentinel model and intended architecture](overview.svg)

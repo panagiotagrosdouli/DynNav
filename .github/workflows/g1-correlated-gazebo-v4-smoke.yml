@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/g1-correlated-gazebo-v4-smoke.yml"
-      - "G1_CORRELATED_GAZEBO_V4_PROTOCOL.md"
+      - "docs/research/G1_CORRELATED_GAZEBO_V4_PROTOCOL.md"
       - "ros2_ws/src/dynnav_nav2_cpp/**"
       - "ros2_ws/src/dynnav_nav2_benchmark/**"
   workflow_dispatch:
@@ -95,7 +95,7 @@ jobs:
         run: |
           mkdir -p /tmp/dynnav_g1_v4/results
           cp /tmp/dynnav_g1_v4_topology.json /tmp/dynnav_g1_v4/results/topology_contract.json
-          cp G1_CORRELATED_GAZEBO_V4_PROTOCOL.md /tmp/dynnav_g1_v4/results/
+          cp docs/research/G1_CORRELATED_GAZEBO_V4_PROTOCOL.md /tmp/dynnav_g1_v4/results/
           cp results/research_gap_program/g1_gazebo_v3_1_confirmatory_failure_manifest.json /tmp/dynnav_g1_v4/results/
           cp ros2_ws/src/dynnav_nav2_benchmark/config/sandbox_correlated_history_events.yaml /tmp/dynnav_g1_v4/results/frozen_scenario.yaml
           printf '%s\n' "${GITHUB_SHA}" > /tmp/dynnav_g1_v4/results/source_revision.txt
@@ -257,7 +257,7 @@ jobs:
         run: |
           OUT="/tmp/dynnav_g1_v4_confirm/results/${{ matrix.dependence }}"
           mkdir -p "$OUT"
-          cp G1_CORRELATED_GAZEBO_V4_PROTOCOL.md "$OUT/"
+          cp docs/research/G1_CORRELATED_GAZEBO_V4_PROTOCOL.md "$OUT/"
           cp results/research_gap_program/g1_gazebo_v3_1_confirmatory_failure_manifest.json "$OUT/"
           cp ros2_ws/src/dynnav_nav2_benchmark/config/sandbox_correlated_history_events.yaml "$OUT/frozen_scenario.yaml"
           cp ros2_ws/src/dynnav_nav2_benchmark/maps/g1_parallel_corridor.yaml "$OUT/"

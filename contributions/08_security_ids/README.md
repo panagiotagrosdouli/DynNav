@@ -236,7 +236,7 @@ The CUSUM-UKF integration provides a principled statistical basis for detecting 
 
 ## Dataset programme — retained audit
 
-- official source: https://zenodo.org/records/18210878
+- official source: <https://zenodo.org/records/18210878>
 - remaining gate: Capture/session-disjoint labels and live defensive recovery missing.
 
 ## Historical audit — 2026-12-10

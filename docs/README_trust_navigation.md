@@ -292,13 +292,9 @@ Example research directions:
 
 ---
 
-
-
 ## 📄 License
 
 - BSD-3-Clause
-
-
 
 ---
 

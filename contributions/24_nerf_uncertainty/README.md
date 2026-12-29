@@ -18,7 +18,6 @@
 Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
-
 ## Recorded Gazebo motion · C24
 
 ![C24 Gazebo](robot/rendered.gif)
@@ -35,7 +34,6 @@ Scope: scoped experiment; exit 0 (execution only). Original simulation footage, 
 
 **Data and reproduction:** [c23_c24_real_tum_training_2026-12-14.json](../../evidence/c23_c24_real_tum_training_2026-12-14.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
 
-
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Measured scoped feedback gate: terminal error 0.04116 m ([artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388/artifacts/16768972577)). Scope: Neural-field disagreement feedback; not full NeRF reconstruction.
@@ -51,6 +49,7 @@ Five observed camera frames. Motion commissioning recorded rgb × 16, depth × 1
 Actual depth-supervised volumetric field trained twice on 28,722 real TUM rays; held-out PSNR 14.37/14.07 dB, depth RMSE 0.221/0.242 m. No calibrated uncertainty guarantee.
 
 [Evidence 1](../../evidence/c23_c24_real_tum_training_2026-12-14.json) · [C01–C26 evidence inventory](../../docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
+
 ## Radiance — dedicated C24 research robot
 
 ![Radiance robot design and intended function](robot/overview.svg)
@@ -69,8 +68,6 @@ The image is a design schematic. Initial commissioning measures simulator motion
 
 [Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16754710237)
 
-
-
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -82,7 +79,6 @@ The image is a design schematic. Initial commissioning measures simulator motion
 **Next scientific gate:** Acquire calibrated multiview imagery; train actual NeRF and evaluate held-out uncertainty versus error.
 
 Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
-
 
 [![Module](https://img.shields.io/badge/Module-24-purple)](.) [![Type](https://img.shields.io/badge/Type-3D%20Mapping%20%2F%20Uncertainty-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 

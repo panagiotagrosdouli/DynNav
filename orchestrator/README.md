@@ -42,7 +42,7 @@ In a separate local terminal, set a randomly generated operator token without pr
 python -m orchestrator --db "$DYNNAV_HOME/state/orchestrator.sqlite3" dashboard
 ```
 
-Open http://127.0.0.1:8765 and enter the token. All data and administrative API endpoints require the bearer token; the static UI shell contains no records or secrets. API: `GET /api/status`; `POST /api/control` with JSON `{"action":"pause","target":"08"}` or `start`, `resume`, `priority` (queued task ID and integer `value`), `retry` (failed idempotent task), `stop`, `resume_all`. `start`/`resume` make a role eligible for queued work; they do not invent a running process. Status includes observed leases, branch registration, heartbeat, results, recent events, reservation policy, last observed PR/CI records and recorded GitHub request attempts. Provider costs are null if not measured. PR records are last observations; compare with the latest open-PR set. Worker wall time is measured; CPU/GPU utilization and provider invoices are not collected. Do not expose this service publicly or put its token into browser bundles, logs, URLs or git. Agent 05 must integrate via a separately authenticated server-side proxy, never by exposing administrative APIs to the public Research Studio. This PR does not edit Studio.
+Open <http://127.0.0.1:8765> and enter the token. All data and administrative API endpoints require the bearer token; the static UI shell contains no records or secrets. API: `GET /api/status`; `POST /api/control` with JSON `{"action":"pause","target":"08"}` or `start`, `resume`, `priority` (queued task ID and integer `value`), `retry` (failed idempotent task), `stop`, `resume_all`. `start`/`resume` make a role eligible for queued work; they do not invent a running process. Status includes observed leases, branch registration, heartbeat, results, recent events, reservation policy, last observed PR/CI records and recorded GitHub request attempts. Provider costs are null if not measured. PR records are last observations; compare with the latest open-PR set. Worker wall time is measured; CPU/GPU utilization and provider invoices are not collected. Do not expose this service publicly or put its token into browser bundles, logs, URLs or git. Agent 05 must integrate via a separately authenticated server-side proxy, never by exposing administrative APIs to the public Research Studio. This PR does not edit Studio.
 
 ### Private Studio monitor contract
 
@@ -80,9 +80,9 @@ Back up SQLite using the SQLite backup API or with all processes stopped; do not
 
 ## Official technical references (checked 2026-12-16)
 
-- Codex non-interactive mode: https://developers.openai.com/codex/noninteractive
-- Codex repair loops and sandbox flags: https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex
-- SQLite transactions: https://sqlite.org/lang_transaction.html ; same-host WAL constraints: https://sqlite.org/wal.html (this implementation uses the default rollback journal, not WAL).
-- GitHub REST pull request merge: https://docs.github.com/en/rest/pulls/pulls ; protection: https://docs.github.com/en/rest/branches/branch-protection ; Actions concurrency: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency
-- Docker Compose service settings: https://docs.docker.com/reference/compose-file/services/ ; resource specification: https://docs.docker.com/reference/compose-file/deploy/
-- OpenAI API spend/rate limits: https://developers.openai.com/api/docs/guides/spend-limits ; https://developers.openai.com/api/docs/guides/rate-limits (API backend not enabled).
+- Codex non-interactive mode: <https://developers.openai.com/codex/noninteractive>
+- Codex repair loops and sandbox flags: <https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex>
+- SQLite transactions: <https://sqlite.org/lang_transaction.html> ; same-host WAL constraints: <https://sqlite.org/wal.html> (this implementation uses the default rollback journal, not WAL).
+- GitHub REST pull request merge: <https://docs.github.com/en/rest/pulls/pulls> ; protection: <https://docs.github.com/en/rest/branches/branch-protection> ; Actions concurrency: <https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency>
+- Docker Compose service settings: <https://docs.docker.com/reference/compose-file/services/> ; resource specification: <https://docs.docker.com/reference/compose-file/deploy/>
+- OpenAI API spend/rate limits: <https://developers.openai.com/api/docs/guides/spend-limits> ; <https://developers.openai.com/api/docs/guides/rate-limits> (API backend not enabled).
