@@ -234,6 +234,7 @@ jobs:
 
   vercel-demo:
     name: Vercel grid demo build and planner tests
+    if: ${{ hashFiles('vercel_app/package.json', 'vercel_app/package-lock.json') != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:

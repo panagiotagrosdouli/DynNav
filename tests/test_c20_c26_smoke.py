@@ -1,12 +1,13 @@
 """Smoke tests for C20-C26 and C07 contributions — import and instantiate only."""
 import importlib
 import sys
+from pathlib import Path
 
 import pytest
 
 
 def _import(module: str):
-    sys.path.insert(0, "/home/user/dynnav")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     return importlib.import_module(module)
 
 
@@ -19,7 +20,11 @@ def test_c07_nbv_frontier_explorer_importable():
 
 def test_c20_multimodal_failure_explainer_importable():
     sys.path.insert(
-        0, "/home/user/dynnav/contributions/20_multimodal_failure_explainer"
+        0,
+        str(
+            Path(__file__).resolve().parents[1]
+            / "contributions/20_multimodal_failure_explainer"
+        ),
     )
     m = _import("multimodal_failure_explainer")
     assert hasattr(m, "__file__")
@@ -28,7 +33,11 @@ def test_c20_multimodal_failure_explainer_importable():
 def test_c20_failure_report_evaluator_importable():
     # evaluator uses bare 'from multimodal_failure_explainer import …' — needs contrib on path
     sys.path.insert(
-        0, "/home/user/dynnav/contributions/20_multimodal_failure_explainer"
+        0,
+        str(
+            Path(__file__).resolve().parents[1]
+            / "contributions/20_multimodal_failure_explainer"
+        ),
     )
     m = _import("failure_report_evaluator")
     assert hasattr(m, "__file__")
