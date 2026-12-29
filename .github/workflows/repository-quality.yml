@@ -42,7 +42,43 @@ jobs:
         if: always()
         run: |
           mkdir -p results/quality
+          set +e
           python -m pip_audit --local --skip-editable --format json --output results/quality/python-vulnerabilities.json
+          audit_status=$?
+          set -e
+          PIP_AUDIT_EXIT="$audit_status" python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          report = Path("results/quality/python-vulnerabilities.json")
+          if not report.is_file():
+              raise SystemExit("pip-audit did not generate a vulnerability report")
+
+          data = json.loads(report.read_text())
+          advisories = [
+              (package["name"], package["version"], advisory)
+              for package in data.get("dependencies", [])
+              for advisory in package.get("vulns", [])
+          ]
+          actionable = [item for item in advisories if item[2].get("fix_versions")]
+          audit_status = int(os.environ["PIP_AUDIT_EXIT"])
+
+          if audit_status not in (0, 1):
+              raise SystemExit(f"pip-audit failed with exit status {audit_status}")
+          if actionable:
+              for name, version, advisory in actionable:
+                  print(name, version, advisory["id"], "fix versions:", advisory.get("fix_versions", []))
+              raise SystemExit("Actionable dependency vulnerabilities remain")
+          if advisories:
+              for name, version, advisory in advisories:
+                  print(
+                      "WARNING:", name, version, advisory["id"],
+                      "has no published fix version; retaining the advisory artifact",
+                  )
+          elif audit_status != 0:
+              raise SystemExit("pip-audit reported a vulnerability but the JSON report was empty")
+          PY
       - name: Summarize reported dependency advisories
         if: always()
         run: |
