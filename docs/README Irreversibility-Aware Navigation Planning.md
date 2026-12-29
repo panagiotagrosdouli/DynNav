@@ -112,7 +112,7 @@ $$
 
 ## 5. Experiment 2: Bottleneck-Induced Disconnection
 
-### Script
+### Script (bottleneck sweep)
 
 ```bash
 python run_irreversibility_bottleneck_sweep.py

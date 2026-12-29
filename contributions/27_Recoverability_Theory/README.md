@@ -18,16 +18,13 @@
 Scope: theory reference; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
-
 ## Simulation evidence boundary
 
 C27 has no dedicated robot or verified video yet; the new live-map reference experiment is a candidate, not an independently validated mission. See [C04's executed returnability experiments](../04_irreversibility_returnability/README.md) and [shared ROS 2 SLAM/Gazebo recording](../../README.md#reproduce) for related work, not C27 validation.
 
-
 [Ελληνικά](README_GR.md)
 
 **Authentic-data boundary:** C27 is a theory proposal, not a registered experiment or independently proven theory. Actual recorded topology observations in C04 do not prove the general C27 claims. Formal results must declare assumptions, and empirical claims require genuine observations and independent evaluation.
-
 
 ## One-sentence contribution
 

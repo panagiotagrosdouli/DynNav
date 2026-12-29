@@ -233,7 +233,7 @@ Train on recorded command-motion pairs and evaluate held-out sequences and rollo
 
 ## Dataset validation gate
 
-Official source: https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/
+Official source: <https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/>
 
 Retained report: [MR.CLAM rollout evidence](../../evidence/c13_mrclam_cross_robot_rollout_2026-12-10.json).
 

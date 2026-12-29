@@ -1,5 +1,7 @@
 # Energy- and Connectivity-Aware Navigation with Safe Mode Activation
------
+
+---
+
 ## Overview
 
 This module extends the DynNav framework with explicit modeling of
@@ -8,6 +10,7 @@ a **connectivity-triggered safe mode** for autonomous navigation in
 uncertain environments.
 
 The planner jointly reasons about:
+
 - geometric path length,
 - environmental risk,
 - energy expenditure,
@@ -16,7 +19,8 @@ The planner jointly reasons about:
 while dynamically adapting its behavior when persistent communication
 degradation is detected.
 
--------
+---
+
 ## Problem Setting
 
 Autonomous robots operating in unknown environments often rely on
@@ -29,7 +33,8 @@ This module addresses the following questions:
 - How should a robot trade off path length, risk, energy, and connectivity?
 - When does poor communication require a behavioral mode switch?
 - How does enforcing connectivity awareness affect planning complexity?
---
+
+---
 
 ## Joint Cost Function
 
@@ -39,6 +44,7 @@ The per-step cost is defined as:
 J = α·L + β·R + δ·E + γ·(1 − C)
 
 where:
+
 - L is the geometric step cost,
 - R represents environmental risk,
 - E is an energy-related cost,
@@ -47,60 +53,76 @@ where:
 
 Higher values of γ bias the planner toward regions with stronger
 communication quality.
-----
+
+---
+
 ## Connectivity Model
 
 Communication quality is modeled over the environment as a spatial field.
 
 For each cell x:
+
 - C(x) represents normalized connectivity quality,
 - P_loss(x) denotes packet loss probability.
 
 Connectivity is derived from a simplified path-loss model with:
+
 - distance-based attenuation,
 - obstacle-induced penalties,
 - optional stochastic shadowing.
 
 This abstraction enables reproducible experiments without requiring
 hardware-specific radio models.
------
+
+---
+
 ## Energy Model
 
 Energy consumption is approximated using a spatially varying proxy
 that captures:
+
 - baseline motion cost,
 - increased expenditure near obstacles or constrained regions.
 
 Energy is normalized and incorporated directly into the planning cost,
 allowing explicit exploration of energy–connectivity trade-offs.
-------
+
+---
+
 ## Connectivity-Triggered Safe Mode
 
 A safe mode mechanism is introduced to handle persistent communication loss.
 
 Trigger condition:
+
 - If C(x) < C_min for k consecutive steps.
 
 Response:
+
 - The planner replans from the current state with an increased
   connectivity weight γ_safe,
 - This biases navigation toward regions with improved communication quality.
 
 This mechanism enables adaptive recovery from communication-degraded regions
 without halting the mission.
--------
+
+---
+
 ## Experimental Protocol
 
 Experiments are conducted on randomly generated grid environments with
 varying obstacle configurations.
 
 For each environment:
+
 - γ (connectivity weight) and δ (energy weight) are swept jointly,
 - navigation is simulated step-by-step,
 - safe mode activations and replanning events are logged.
 
 All experiments are multi-seed and fully reproducible.
-------
+
+---
+
 ## Metrics
 
 The following metrics are recorded:
@@ -112,7 +134,9 @@ The following metrics are recorded:
 - conn_penalty: cumulative (1 − C) along the path,
 - C_mean: mean connectivity along the executed path,
 - C_min_path: minimum connectivity encountered.
------
+
+---
+
 ## Reproducibility
 
 Run the full joint sweep:
@@ -125,7 +149,9 @@ python3 plot_energy_connectivity_joint_sweep.py
 python3 plot_joint_heatmaps.py
 
 All results are stored as CSV logs and PNG figures.
-------
+
+---
+
 ## Key Observations
 
 Empirical results reveal clear trade-offs:
@@ -136,7 +162,9 @@ Empirical results reveal clear trade-offs:
   sometimes at the expense of connectivity.
 - Safe mode activation frequency decreases sharply beyond a critical γ,
   indicating a phase-transition-like behavior.
-------
+
+---
+
 ## Relation to the DynNav Framework
 
 This module integrates naturally with existing DynNav components:
@@ -147,7 +175,9 @@ This module integrates naturally with existing DynNav components:
 
 It demonstrates how communication and energy considerations can be treated
 as first-class planning objectives in uncertainty-aware navigation.
-----
+
+---
+
 ## Citation
 
 If you use this module or its ideas in academic work, please cite the
@@ -158,6 +188,5 @@ DynNav: Uncertainty- and Risk-Aware Navigation in Unknown Environments.
 GitHub repository, 2026.
 
 See CITATION.cff for full citation metadata.
--------
 
-
+---

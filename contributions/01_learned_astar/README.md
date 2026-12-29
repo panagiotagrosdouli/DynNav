@@ -61,7 +61,7 @@ Detailed commands, literature, comparisons and negative results: [Research recor
 
 ## Dataset programme
 
-- Official source: https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/
+- Official source: <https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/>
 - Retained report: experiments/recorded_pilots/transfer.json
 - Remaining gate: C01 cross-site training rerun in new dataset-program workflow; two known sites, no external-site confirmation.
 

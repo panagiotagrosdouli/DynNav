@@ -84,11 +84,13 @@ This induces a **phase transition** in feasibility:
 ### 4.1 Threshold Feasibility Sweep
 
 **Script**
+
 ```bash
 python run_irreversibility_tau_sweep.py
 ```
 
 **Setup**
+
 - Fixed start and goal
 - Sweep:
 
@@ -110,6 +112,7 @@ Below this value, planning fails even though the geometric free space remains co
 ### 4.2 Bottleneck-Induced Disconnection
 
 **Script**
+
 ```bash
 python run_irreversibility_bottleneck_sweep.py
 ```
@@ -133,6 +136,7 @@ no path exists, demonstrating that irreversibility constraints can disconnect th
 ### 4.3 Soft Risk-Weighted Baseline (Comparison)
 
 **Script**
+
 ```bash
 python run_risk_weighted_lambda_sweep.py
 ```
@@ -144,6 +148,7 @@ python run_risk_weighted_lambda_sweep.py
 </p>
 
 **Findings**
+
 - Increasing `λ` reduces **mean** irreversibility exposure.
 - However, the **maximum** irreversibility along the path remains constant:
 

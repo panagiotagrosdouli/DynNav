@@ -216,7 +216,7 @@ Contribution 04 is the theoretical core of DynNav: the augmented cost function t
 
 ## Dataset programme — retained audit
 
-- official source: https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/
+- official source: <https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/>
 - retained report: evidence/c04_real_recorded_changes_2026-12-10.json
 - remaining gate: No controlled action-triggered closure labels or actual physical return trials.
 

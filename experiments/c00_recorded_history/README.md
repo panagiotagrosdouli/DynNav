@@ -42,7 +42,6 @@ registered source; raw source recordings not redistributed.
 fixtures, downloads verified originals, then executes the frozen protocol.
 The original observational run is retained below; its results are no longer pending. The separate prospective route diagnostic introduced later is described in the [all-track revalidation request](../../docs/audits/C00_C27_AUTHENTIC_REVALIDATION_2026-12-16.md). It executes an empty-hazard C00 control and separate observational risk routes; that request is not evidence of a completed route-diagnostic run. No action-triggered closure labels are available.
 
-
 ## Verified execution — 2026-12-14
 
 [Run 49394147471](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49394147471), source

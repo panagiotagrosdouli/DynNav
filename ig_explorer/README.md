@@ -6,7 +6,7 @@ This package implements a next-best-view / frontier exploration node that select
 
 ## Package structure
 
-```
+```text
 ig_explorer/
 ├── ig_explorer/        # Python package (ROS 2 node)
 │   └── __init__.py

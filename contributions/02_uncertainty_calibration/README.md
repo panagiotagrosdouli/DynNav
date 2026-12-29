@@ -212,7 +212,7 @@ Contribution 02 makes localization uncertainty calibration explicit and measurab
 
 ## Dataset programme
 
-- Official source: https://asrl.utias.utoronto.ca/datasets/mrclam/
+- Official source: <https://asrl.utias.utoronto.ca/datasets/mrclam/>
 - Retained report: [evidence/c02_real_dingo_intervals_2026-12-10.json](../../evidence/c02_real_dingo_intervals_2026-12-10.json)
 - Remaining gate: Clock/extrinsic alignment and independent covariance labels; simulator calibration worsened.
 

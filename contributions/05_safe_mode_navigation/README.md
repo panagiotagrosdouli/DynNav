@@ -202,7 +202,7 @@ Contribution 05 provides a layered runtime supervisor that combines LiDAR proxim
 
 ## Dataset programme — retained audit
 
-- official source: https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/
+- official source: <https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/>
 - remaining gate: Physical stop latency and interventions absent.
 
 ## Historical audit — 2026-12-10

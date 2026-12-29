@@ -18,7 +18,6 @@
 Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
-
 ## Real measured wrench diagnostic — 2026-12-11
 
 [UCI five-task replay](../../evidence/c20_wrench_diagnosis_2026-12-11.json): 463 measured examples, 251 unique signals; within-task duplicate grouping and two contradictory rows excluded. Force-only 3NN 55.32–97.44% accuracy across tasks. Not navigation failure explanation or causal attribution.
@@ -39,7 +38,6 @@ Scope: scoped experiment; exit 0 (execution only). Original simulation footage, 
 
 **Data and reproduction:** [clarity.json](../../experiments/recorded_pilots/clarity.json) · [c20_c22_real_dingo_training_2026-12-14.json](../../evidence/c20_c22_real_dingo_training_2026-12-14.json) · [c20_uci_recorded_failure_2026-12-14.json](../../evidence/c20_uci_recorded_failure_2026-12-14.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
 
-
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Measured scoped feedback gate: terminal error 0.04288 m ([artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317507388/artifacts/16768588170)). Scope: CLIP marker feedback; not navigation failure classification or explanation.
@@ -53,6 +51,7 @@ Five observed camera frames. Motion commissioning recorded scan × 27, rgb × 16
 463 labeled real manipulation episodes, 6,945 wrench samples; Dingo 2,305 aligned motion/command steps. Real manipulation labels are not navigation failure labels; Dingo discrepancies are unlabeled.
 
 [Evidence 1](../../evidence/c20_uci_recorded_failure_2026-12-14.json) · [Evidence 2](../../evidence/c20_c22_real_dingo_training_2026-12-14.json) · [C01–C26 evidence inventory](../../docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
+
 ## Clarity — dedicated C20 research robot
 
 ![Clarity robot design and intended function](robot/overview.svg)
@@ -71,8 +70,6 @@ The image is a design schematic. Initial commissioning measures simulator motion
 
 [Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16752659194)
 
-
-
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -84,7 +81,6 @@ The image is a design schematic. Initial commissioning measures simulator motion
 **Next scientific gate:** Use recorded failure logs with independent cause review; evaluate factual attribution and abstention.
 
 Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
-
 
 [![Module](https://img.shields.io/badge/Module-20-purple)](.) [![Type](https://img.shields.io/badge/Type-XAI%20%2F%20Diagnostics-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 

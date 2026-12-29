@@ -203,7 +203,7 @@ Contribution 03 extends path planning into belief space, making uncertainty an e
 
 ## Dataset programme
 
-- Official source: https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/
+- Official source: <https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/>
 - Retained report: [evidence/c03_two_site_lidar_risk_2026-12-10.json](../../evidence/c03_two_site_lidar_risk_2026-12-10.json)
 - Remaining gate: Independent dynamic obstacle/hazard labels, safety ground truth absent.
 

@@ -18,7 +18,6 @@
 Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
-
 ## Recorded Gazebo motion · C16
 
 ![C16 Gazebo](robot/rendered.gif)
@@ -34,7 +33,6 @@ Scope: scoped experiment; exit 0 (execution only). Original simulation footage, 
 **Files:** [execution code](../../scripts/research_missions/train_federated.py) · [measured report](../../scripts/research_missions/fed.json) · [run 49315459750](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49315459750) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/) · [tests](tests/).
 
 **Data and reproduction:** [c16_mrclam_fedavg_robot_holdout_2026-12-10.json](../../evidence/c16_mrclam_fedavg_robot_holdout_2026-12-10.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
-
 
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
@@ -60,8 +58,6 @@ The image is a design schematic. Initial commissioning measures simulator motion
 
 [Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16752659194)
 
-
-
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -74,11 +70,9 @@ The image is a design schematic. Initial commissioning measures simulator motion
 
 Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
 
-
 [![Module](https://img.shields.io/badge/Module-16-purple)](.) [![Type](https://img.shields.io/badge/Type-Federated%20Learning-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 
 > **Executed actual recorded-data evidence:** [REAL_DINGO_PSEUDO_FEDAVG_EVIDENCE.md](REAL_DINGO_PSEUDO_FEDAVG_EVIDENCE.md) documents a genuine 2,305-step Dingo odometry/command dataset, actual FedAvg supervised fitting on six chronological **pseudo-clients from ONE robot**, chronological held-out centralized baselines, weights, tests and clear physical/privacy limitations. **This is not a real fleet or verified differential privacy.**
-
 > **Cross-session extension:** [CROSS_SESSION_FEDAVG_PROTOCOL.md](CROSS_SESSION_FEDAVG_PROTOCOL.md) preregisters three whole-session pseudo-clients and an entirely held-out fourth LILocBench session, with new locally tested split/hash contracts. Real replay pending; no new RMSE or fleet/privacy claim.
 
 ## Plain-language summary

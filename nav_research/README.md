@@ -14,11 +14,13 @@ Advanced navigation research prototypes for DynNav — RL-based planners, sampli
 ## Planner overview
 
 ### RL GridWorld (`advanced_planners.py`)
+
 - `GridWorldEnv`: 2D grid environment with configurable obstacles, start and goal
 - `QLearningPlanner`: Tabular Q-learning with ε-greedy exploration
 - Returns a learned policy that maps states to actions
 
 ### Sampling-based (`advanced_planners.py`)
+
 - `PRMPlanner`: Probabilistic Roadmap Method with configurable `n_samples` and `radius`
 - `RRTPlanner`: Rapidly-exploring Random Tree with `max_iter` budget
 

@@ -5,6 +5,7 @@ Experiment scripts, evaluation harnesses, and protocols for validating DynNav ag
 ## Contents
 
 ### LILocBench (real-world lidar/odometry dataset)
+
 | File | Purpose |
 |------|---------|
 | `lilocbench_common_core.py` | Shared data-loading and synchronisation utilities for LILocBench evaluation |
@@ -13,12 +14,14 @@ Experiment scripts, evaluation harnesses, and protocols for validating DynNav ag
 | `recorded_observation_bounds.py` | Verifies recorded observation sequences stay within declared bounds |
 
 ### ROS 2 integration probes
+
 | File | Purpose |
 |------|---------|
 | `ros2_c01_nav2_action_probe.py` | Probe the C01 Nav2 action server end-to-end |
 | `ros2_correlated_nav2_action_probe.py` | Correlated multi-episode Nav2 action probe |
 
 ### JS/MJS evaluation harnesses
+
 | File | Purpose |
 |------|---------|
 | `eval_c01_c04_offline.mjs` | Offline evaluation for C01–C04 planners (Node.js) |
@@ -27,6 +30,7 @@ Experiment scripts, evaluation harnesses, and protocols for validating DynNav ag
 | `verify_prior_lilocbench_archives.mjs` | Verifies integrity of prior LILocBench archive downloads |
 
 ### Sub-directories
+
 | Dir | Contents |
 |-----|---------|
 | `authentic_data/` | Authentic (non-synthetic) evaluation recordings |

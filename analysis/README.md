@@ -5,6 +5,7 @@ Plotting and statistical-analysis scripts for DynNav experiment results.
 ## Contents
 
 ### Statistical analysis
+
 | File | Purpose |
 |------|---------|
 | `analyze_belief_risk_paths.py` | Analyse path-length and risk tradeoffs for belief-risk planner runs |
@@ -16,6 +17,7 @@ Plotting and statistical-analysis scripts for DynNav experiment results.
 | `dashboard.py` | Standalone analysis dashboard (Streamlit, separate from `app/dashboard.py`) |
 
 ### Plotting
+
 | File | Purpose |
 |------|---------|
 | `plot_benchmark_comparison.py` | Bar/box comparison plots across planners |

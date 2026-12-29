@@ -1,6 +1,6 @@
 # DynNav · Research Robot Fleet
 
-### Simulation platforms for autonomous navigation research
+## Simulation platforms for autonomous navigation research
 
 [Project home](../README.md) · [Research programme](../contributions/README.md) · [Mechanical CAD](mechanical/README.md) · [Technical record](FLEET_TECHNICAL_RECORD.md)
 

@@ -18,7 +18,6 @@
 Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
-
 ## Recorded Gazebo motion · C18
 
 ![C18 Gazebo](robot/rendered.gif)
@@ -35,7 +34,6 @@ Scope: scoped experiment; exit 0 (execution only). Original simulation footage, 
 
 **Data and reproduction:** [c18_mrclam_recorded_cbf_2026-12-14.json](../../evidence/c18_mrclam_recorded_cbf_2026-12-14.json). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
 
-
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
 Five observed camera frames. Motion commissioning recorded scan × 27. The shared batch MCAP contains 4015 messages. This simulation checks motion and sensors only.
@@ -49,7 +47,6 @@ Five observed camera frames. Motion commissioning recorded scan × 27. The share
 **PASS** — 167 rendered LiDAR scans; minimum conservative body clearance 0.271 m, final command 0 m/s. Static straight wall approach, not general safety certification.
 
 [Observed evidence](robot/lidar_safety_mission.json) · [ROS 2/Gazebo run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49300150589)
-
 
 ## Shield — dedicated C18 research robot
 
@@ -69,8 +66,6 @@ The image is a design schematic. Initial commissioning measures simulator motion
 
 [Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16752659194)
 
-
-
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -82,7 +77,6 @@ The image is a design schematic. Initial commissioning measures simulator motion
 **Next scientific gate:** Measure dynamics, actuator bounds and disturbances; validate assumptions and feasibility in commissioned tests.
 
 Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
-
 
 [![Module](https://img.shields.io/badge/Module-18-purple)](.) [![Type](https://img.shields.io/badge/Type-Formal%20Methods-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 

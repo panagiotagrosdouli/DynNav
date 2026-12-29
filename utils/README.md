@@ -20,6 +20,7 @@ python -m pytest tests/test_utils_cross_integration.py -q
 ```
 
 ## Evidence limitations
+
  Historical retained evidence is untouched. Other batch scripts and calibration/visualization pipelines require further verification.
 
 See the [canonical research package](../dynnav/) and [evaluation protocol](../docs/EVALUATION_PROTOCOL.md).

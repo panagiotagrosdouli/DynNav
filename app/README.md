@@ -61,7 +61,7 @@ The Real Robot Data page also indexes the C00–C27 recorded-data audit, links o
 | Home | Entry points, capability summary, and research boundary |
 | Robot Lab | Closed-loop playback, event inspection, and exports |
 | Scenario Builder | Configure and export deterministic scenarios |
-| Planner Arena | Compare Classical A* and Risk-aware A* on the same world |
+| Planner Arena | Compare Classical A*and Risk-aware A* on the same world |
 | Belief & Mapping Lab | Inspect prior/posterior occupancy belief and uncertainty |
 | Risk & Safety Lab | Compose risk layers and test supervisor thresholds |
 | Dynamic Obstacles | Explore motion models, prediction, and route conflicts |

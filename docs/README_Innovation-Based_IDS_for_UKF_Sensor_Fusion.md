@@ -1,6 +1,7 @@
 # Innovation-Based Intrusion Detection for UKF Sensor Fusion
 
 ## Abstract
+
 This presents an **innovation-based intrusion detection mechanism** embedded directly into a Unscented Kalman Filter (UKF) used for robot state estimation.
 The core idea is to treat **state estimation consistency** not only as a filtering property, but also as a **security signal**.
 
@@ -10,12 +11,15 @@ This work shows that such attacks can be detected *purely statistically*, using 
 ---
 
 ## Threat Model
+
 We consider an attacker who:
+
 - cannot alter the source code or filter logic,
 - cannot access internal filter states,
 - **can manipulate sensor measurements** (e.g., VO, odometry, pose estimates).
 
 Covered attack types:
+
 - **Bias / spoofing attacks** (systematic offset injection),
 - **Replay attacks** (re-transmission of previously valid measurements).
 
@@ -30,6 +34,7 @@ At each time step, the UKF computes the **innovation**:
 νₖ = zₖ − ẑₖ
 
 where:
+
 - zₖ is the incoming measurement,
 - ẑₖ is the predicted measurement.
 
@@ -58,11 +63,13 @@ To reduce spurious detections, a trigger is raised only after **N consecutive vi
 A central design choice of this system is the **strict separation between detection and mitigation**.
 
 ### Detection
+
 - Always uses the **nominal measurement covariance**
 - Ensures that adaptive mitigation **cannot mask anomalies**
 - Produces reliable and repeatable triggers
 
 ### Mitigation: Adaptive Trust Weighting
+
 Once an anomaly is detected, the affected sensor is **down-weighted smoothly**, rather than rejected outright.
 
 A scaling factor is computed as:
@@ -78,6 +85,7 @@ This design yields graceful degradation under attack, filter stability, and cont
 ---
 
 ## Experimental Setup
+
 - **State**: [x, y, yaw]
 - **Sensors**:
   - Visual Odometry (VO)
@@ -106,6 +114,7 @@ All experiments are executed **offline**, without ROS dependencies.
 | Maximum trust scale | 23.36 |
 
 Generated plots:
+
 - Mahalanobis distance vs threshold
 - Adaptive trust scaling over time
 
@@ -125,6 +134,7 @@ Generated plots:
 ---
 
 ## Contributions
+
 - Sensor fusion used as a **formal security monitor**
 - Detection independent from mitigation
 - Continuous trust adaptation instead of binary rejection
@@ -134,11 +144,10 @@ Generated plots:
 ---
 
 ## Future Work
+
 - Integration with ROS 2 / Nav2
 - Multi-sensor consistency checks
 - Automatic transition to safe-mode planners
 - STRIDE-aligned threat modeling
 
 ---
-
-

@@ -18,7 +18,6 @@
 Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
-
 ## Real dialogue and blind-label GPT-6.2 follow-up — 2026-12-11
 
 [SCOUT baselines](../../evidence/c19_scout_dialogue_2026-12-11.json): 569 human-robot dialogue utterances, 13 participant-prefix groups; [GPT-6.2](../../evidence/c19_scout_gpt62_blind_results_2026-12-11.json) 58/60 command, 19/20 simple action end-to-end, one false command and one missed. Predictions frozen before gold scoring. Not native C19 integration, composite mission planning or actuation; model pretraining exposure unknown.
@@ -38,7 +37,6 @@ Scope: scoped experiment; exit 0 (execution only). Original simulation footage, 
 **Files:** [implementation or weights](../../scripts/research_missions/language.py) · [measured report](../../scripts/research_missions/language.json) · [run 49317506900](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49317506900) · [SDF](robot/model.sdf) · [docs](docs/) · [experiments](experiments/) · [tests](tests/).
 
 **Data and reproduction:** [evidence](../../docs/PHASE2_RESULTS.md). [Run the fleet](../../robots/README.md#run-one-or-more-robots) · [verify the recordings](../../scripts/rendered_fleet/extract_verified.py). The GIF contains five original frames from motion commissioning, not a video of the separate algorithm-specific mission. Full validation remains open.
-
 
 Independent verification of all 5 original frames, SHA-256 digests and MCAP messages: [fleet verification report](../../robots/rendered_verification_49300308130.json). Rendering evidence does not certify a complete research mission or physical robot.
 
@@ -66,8 +64,6 @@ The image is a design schematic. Initial commissioning measures simulator motion
 
 [Measured JSON](robot/measured_commissioning.json) · [Raw run artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49292265965/artifacts/16752659194)
 
-
-
 [Ελληνικά](README_GR.md)
 
 ## Authentic data — 2026-12-10 update
@@ -79,7 +75,6 @@ The image is a design schematic. Initial commissioning measures simulator motion
 **Next scientific gate:** Use real operator commands with independently reviewed labels and identified model; no direct actuation.
 
 Offline observations do not establish physical robot execution. Synthetic studies remain historical/software controls, not authentic-data acceptance evidence. [Repository-wide plan](../../docs/AUTHENTIC_DATA_TRANSITION.md).
-
 
 [![Module](https://img.shields.io/badge/Module-19-purple)](.) [![Type](https://img.shields.io/badge/Type-LLM%20%2F%20NLP-blue)](.) [![Status](https://img.shields.io/badge/Status-Core%20Upgraded-brightgreen)](.)
 
