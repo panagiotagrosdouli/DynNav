@@ -299,7 +299,18 @@ class ExperimentStatus(StrictModel):
 
 
 class NaturalLanguageProtocolRequest(StrictModel):
-    request: Annotated[str, Field(min_length=10, max_length=8000)]
+    # File context is explicitly supplied by the user and may be larger than a short chat prompt.
+    request: Annotated[str, Field(min_length=10, max_length=120_000)]
+
+
+class FileExtraction(StrictModel):
+    file_id: str
+    filename: str
+    media_type: str
+    bytes: int
+    characters: int
+    text: str
+    truncated: bool = False
 
 
 class ProtocolCompilation(StrictModel):
