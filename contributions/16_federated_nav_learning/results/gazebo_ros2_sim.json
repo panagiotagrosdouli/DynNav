@@ -1,0 +1,21 @@
+{
+  "robot": "c16",
+  "contribution": "16_federated_nav_learning",
+  "goal": [
+    3.0,
+    0.0
+  ],
+  "final_pose": {
+    "x": 2.7627,
+    "y": -0.0
+  },
+  "goal_reached": true,
+  "trajectory_points": 169,
+  "path_length_m": 2.7627,
+  "elapsed_s": 8.42,
+  "odom_hz": 20.1,
+  "physics_engine": "gz-sim-physics-system+dartsim",
+  "gz_sim_version": "8.16.0",
+  "run_date": "2026-12-29",
+  "status": "reached"
+}
