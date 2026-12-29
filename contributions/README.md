@@ -8,7 +8,18 @@
 
 DynNav investigates complementary approaches to autonomous navigation, from heuristic search and uncertainty estimation to mission-level safety and cooperative autonomy. Its focused manuscript track, DynNav-R, examines history-conditioned returnability under action-triggered topology changes.
 
-The catalogue comprises 26 registered computational modules and one theoretical proposal. Each module links to its method and robotic platform documentation; these links do not imply physical validation.
+The catalogue comprises 27 registered tracks: 26 computational modules and one theory-only proposal (C27). Each module links to its method and robotic platform documentation; these links do not imply physical validation.
+
+## How to use this catalogue
+
+| If you want to… | Open |
+|---|---|
+| Read the scientific summary | The contribution README in the **Method** column |
+| Inspect the robot or simulation setup | The **Platform** README in the same row |
+| Reproduce the executable catalogue | The [C01–C26 registry](../configs/contributions/registry.yaml) |
+| Check maturity and evidence limits | The [research record](PROGRAMME_RECORD_EN.md) and [maturity matrix](../docs/CONTRIBUTION_MATURITY_MATRIX.md) |
+
+The catalogue separates executable computational modules (C01–C26) from the theory-only C27 proposal.
 
 ## Research directions
 
@@ -78,7 +89,7 @@ Distinguish synthetic controls, recorded-data replay, simulated execution and ph
 From the repository root, run the registered computational suite:
 
 ```bash
-python scripts/run_contribution_suite.py --output-dir results/contribution_suite/c01-c26
+python scripts/run_contribution_suite.py --output-dir results/contribution_suite/c01-c26  # C01–C26; C27 is theory-only
 ```
 
 See the [experiment registry](../configs/contributions/registry.yaml). C27 is outside the executable registry.
