@@ -3,22 +3,35 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
+import io
 import json
 import os
+from pathlib import Path
 from collections.abc import AsyncIterator
 
-from fastapi import FastAPI, HTTPException, Request, status
+from fastapi import File, FastAPI, HTTPException, Request, UploadFile, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 
 from dynnav.researcher.models import (
     ExperimentSpecification,
+    FileExtraction,
     ExperimentStatus,
     NaturalLanguageProtocolRequest,
     ProtocolCompilation,
 )
 from dynnav.researcher.orchestrator import ExperimentService
 from dynnav.researcher.protocols import compile_research_request
+
+
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+MAX_EXTRACTED_CHARACTERS = 120_000
+TEXT_SUFFIXES = {
+    ".txt", ".md", ".markdown", ".csv", ".tsv", ".json", ".yaml", ".yml",
+    ".py", ".js", ".jsx", ".ts", ".tsx", ".css", ".html", ".xml", ".toml",
+    ".ini", ".cfg", ".log", ".tex", ".bib",
+}
 
 
 def create_app(service: ExperimentService | None = None) -> FastAPI:
@@ -63,6 +76,55 @@ def create_app(service: ExperimentService | None = None) -> FastAPI:
     @app.get("/v1/system")
     def system_context() -> dict:
         return experiment_service.system_context()
+
+    @app.post("/v1/files/read", response_model=FileExtraction)
+    async def read_uploaded_file(file: UploadFile = File(...)) -> FileExtraction:
+        filename = Path(file.filename or "uploaded-file").name
+        media_type = file.content_type or "application/octet-stream"
+        payload = await file.read(MAX_UPLOAD_BYTES + 1)
+        if len(payload) > MAX_UPLOAD_BYTES:
+            raise HTTPException(status_code=413, detail="file exceeds the 10 MB upload limit")
+        if not payload:
+            raise HTTPException(status_code=422, detail="uploaded file is empty")
+
+        suffix = Path(filename).suffix.lower()
+        if suffix == ".pdf" or media_type == "application/pdf":
+            try:
+                from pypdf import PdfReader
+            except ImportError as exc:
+                raise HTTPException(status_code=503, detail="PDF extraction is not installed on this API") from exc
+            try:
+                reader = PdfReader(io.BytesIO(payload))
+                text = "\n\n".join(page.extract_text() or "" for page in reader.pages)
+            except Exception as exc:
+                raise HTTPException(status_code=422, detail=f"could not extract text from PDF: {exc}") from exc
+        else:
+            if suffix not in TEXT_SUFFIXES and not media_type.startswith("text/"):
+                raise HTTPException(
+                    status_code=415,
+                    detail="unsupported file type; use text, Markdown, CSV, JSON, YAML, source code, or PDF",
+                )
+            try:
+                text = payload.decode("utf-8-sig")
+            except UnicodeDecodeError as exc:
+                raise HTTPException(status_code=415, detail="file is not UTF-8 text") from exc
+
+        text = text.replace("\x00", "").strip()
+        if not text:
+            raise HTTPException(status_code=422, detail="no readable text was found in the uploaded file")
+        truncated = len(text) > MAX_EXTRACTED_CHARACTERS
+        if truncated:
+            text = text[:MAX_EXTRACTED_CHARACTERS]
+        digest = hashlib.sha256(payload).hexdigest()
+        return FileExtraction(
+            file_id=f"file_{digest[:16]}",
+            filename=filename,
+            media_type=media_type,
+            bytes=len(payload),
+            characters=len(text),
+            text=text,
+            truncated=truncated,
+        )
 
     @app.post("/v1/protocols", response_model=ProtocolCompilation)
     def compile_protocol(payload: NaturalLanguageProtocolRequest) -> ProtocolCompilation:

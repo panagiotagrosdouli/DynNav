@@ -42,6 +42,16 @@ export interface ExperimentSpecification {
   protocol_warnings: string[];
 }
 
+export interface ResearchFile {
+  file_id: string;
+  filename: string;
+  media_type: string;
+  bytes: number;
+  characters: number;
+  text: string;
+  truncated: boolean;
+}
+
 export interface ProtocolCompilation {
   specification: ExperimentSpecification;
   tool_call: {
