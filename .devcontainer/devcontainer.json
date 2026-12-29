@@ -1,0 +1,43 @@
+{
+  "name": "DynNav ROS 2 Jazzy Dev Container",
+  "dockerComposeFile": "../docker-compose.ros2.yml",
+  "service": "dynnav-ros2",
+  "workspaceFolder": "/dynnav",
+  "shutdownAction": "stopCompose",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "configureZshAsDefaultShell": true,
+      "installOhMyZsh": true
+    },
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+  "postCreateCommand": "bash /dynnav/scripts/setup_ros2_gazebo.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.pylance",
+        "ms-python.black-formatter",
+        "charliermarsh.ruff",
+        "ms-iot.vscode-ros",
+        "ms-vscode.cpptools",
+        "twxs.cmake",
+        "ms-vscode.cmake-tools"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/bin/python3",
+        "editor.formatOnSave": true,
+        "python.formatting.provider": "black",
+        "[python]": {
+          "editor.defaultFormatter": "ms-python.black-formatter"
+        }
+      }
+    }
+  },
+  "remoteEnv": {
+    "TURTLEBOT3_MODEL": "waffle",
+    "ROS_DOMAIN_ID": "0",
+    "GZ_VERSION": "harmonic"
+  }
+}

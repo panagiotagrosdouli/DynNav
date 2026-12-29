@@ -1,0 +1,65 @@
+# DynNav Gazebo Harmonic experiment protocol
+# Used by scripts/run_gazebo_dynnav_experiment.py
+
+experiment:
+  name: dynnav_returnability_validation
+  description: >
+    Validates history-conditioned returnability planning in Gazebo Harmonic.
+    Uses the sandbox_history_triggered_events scenario with TurtleBot3 Waffle.
+  map: ros2_ws/src/dynnav_nav2_benchmark/maps/g1_parallel_corridor.yaml
+  robot_model: waffle
+  planner: commitment_aware_astar
+  max_duration_s: 600
+
+# Waypoints to visit in order (map frame, metres)
+waypoints:
+  - label: start
+    x: 0.0
+    y: 0.0
+  - label: corridor_entry
+    x: 2.0
+    y: 0.0
+  - label: hazard_zone_A
+    x: 4.0
+    y: 0.5
+  - label: mid_corridor
+    x: 6.0
+    y: 0.0
+  - label: hazard_zone_B
+    x: 8.0
+    y: -0.5
+  - label: goal
+    x: 10.0
+    y: 0.0
+  - label: return_to_start
+    x: 0.0
+    y: 0.0
+
+# History-triggered hazard events
+hazard_events:
+  - trigger_waypoint: hazard_zone_A
+    type: topology_cut
+    description: "Corridor A narrows after first traversal"
+    probability: 1.0
+  - trigger_waypoint: hazard_zone_B
+    type: topology_cut
+    description: "Corridor B blocked after first traversal"
+    probability: 0.8
+
+# Nav2 parameters
+nav2:
+  goal_tolerance_xy: 0.25
+  goal_tolerance_yaw: 0.5
+  planner_plugin: DynNavGlobalPlanner
+  controller_plugin: DWBLocalPlanner
+
+# Output configuration
+output:
+  record_topics:
+    - /cmd_vel
+    - /odom
+    - /tf
+    - /map
+    - /plan
+    - /dynnav/returnability
+  rosbag: results/gazebo_dynnav/rosbag2_experiment

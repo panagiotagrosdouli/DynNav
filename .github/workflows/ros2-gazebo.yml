@@ -1,0 +1,168 @@
+name: ROS 2 / Gazebo Harmonic (static + Docker build)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ros2_ws/**"
+      - "docker/ros2-gazebo.Dockerfile"
+      - "docker/ros2-gazebo-entrypoint.sh"
+      - "docker-compose.ros2.yml"
+      - ".github/workflows/ros2-gazebo.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "ros2_ws/**"
+      - "docker/ros2-gazebo.Dockerfile"
+  workflow_dispatch:
+
+jobs:
+  # ── Static validation (no ROS 2 install needed) ───────────────────────────
+  static-validation:
+    name: Static validation — package.xml / Python / YAML
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate package.xml files
+        run: |
+          python3 - <<'EOF'
+          import xml.etree.ElementTree as ET, os, sys
+          errors = []
+          for root, _, files in os.walk("ros2_ws/src"):
+              for f in files:
+                  if f.endswith(".xml"):
+                      path = os.path.join(root, f)
+                      try:
+                          ET.parse(path)
+                      except ET.ParseError as e:
+                          errors.append(f"{path}: {e}")
+          if errors:
+              print("FAIL — XML parse errors:")
+              for e in errors: print(f"  {e}")
+              sys.exit(1)
+          else:
+              import glob
+              count = len(glob.glob("ros2_ws/src/**/*.xml", recursive=True))
+              print(f"PASS — {count} XML files valid")
+          EOF
+
+      - name: Validate Python syntax
+        run: |
+          python3 - <<'EOF'
+          import ast, os, sys
+          errors = []
+          for root, _, files in os.walk("ros2_ws/src"):
+              for f in files:
+                  if f.endswith(".py"):
+                      path = os.path.join(root, f)
+                      try:
+                          with open(path) as fh:
+                              ast.parse(fh.read())
+                      except SyntaxError as e:
+                          errors.append(f"{path}:{e.lineno}: {e.msg}")
+          if errors:
+              print("FAIL — Python syntax errors:")
+              for e in errors: print(f"  {e}")
+              sys.exit(1)
+          else:
+              import glob
+              count = len(glob.glob("ros2_ws/src/**/*.py", recursive=True))
+              print(f"PASS — {count} Python files valid")
+          EOF
+
+      - name: Validate YAML
+        run: |
+          pip install pyyaml --quiet
+          python3 - <<'EOF'
+          import yaml, os, sys
+          errors = []
+          for root, _, files in os.walk("ros2_ws/src"):
+              for f in files:
+                  if f.endswith((".yaml", ".yml")):
+                      path = os.path.join(root, f)
+                      try:
+                          with open(path) as fh:
+                              list(yaml.safe_load_all(fh))
+                      except yaml.YAMLError as e:
+                          errors.append(f"{path}: {e}")
+          if errors:
+              print("FAIL — YAML parse errors:")
+              for e in errors: print(f"  {e}")
+              sys.exit(1)
+          else:
+              import glob
+              count = len(glob.glob("ros2_ws/src/**/*.yaml", recursive=True) +
+                          glob.glob("ros2_ws/src/**/*.yml",  recursive=True))
+              print(f"PASS — {count} YAML files valid")
+          EOF
+
+      - name: Check required ROS 2 package fields
+        run: |
+          python3 - <<'EOF'
+          import xml.etree.ElementTree as ET, os, sys
+          REQUIRED = {"name", "version", "description", "maintainer", "license"}
+          errors = []
+          for root, _, files in os.walk("ros2_ws/src"):
+              for f in files:
+                  if f == "package.xml":
+                      path = os.path.join(root, f)
+                      tree = ET.parse(path)
+                      present = {c.tag for c in tree.getroot()}
+                      missing = REQUIRED - present
+                      if missing:
+                          errors.append(f"{path}: missing {missing}")
+          if errors:
+              for e in errors: print(f"FAIL: {e}")
+              sys.exit(1)
+          else:
+              print("PASS — all package.xml files have required fields")
+          EOF
+
+  # ── Docker build (without running Gazebo) ────────────────────────────────
+  docker-build:
+    name: Docker image build — ros2-gazebo
+    runs-on: ubuntu-24.04
+    needs: static-validation
+    # Building the full ROS 2 + Gazebo image is expensive (~15 min).
+    # Run only on push to main or manual dispatch to keep PR CI fast.
+    if: github.event_name != 'pull_request'
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Cache Docker layers
+        uses: actions/cache@v4
+        with:
+          path: /tmp/.buildx-cache
+          key: ${{ runner.os }}-buildx-ros2-${{ hashFiles('docker/ros2-gazebo.Dockerfile') }}
+          restore-keys: |
+            ${{ runner.os }}-buildx-ros2-
+
+      - name: Build ROS 2 Docker image
+        run: |
+          docker buildx build \
+            --file docker/ros2-gazebo.Dockerfile \
+            --tag dynnav-ros2:ci \
+            --cache-from type=local,src=/tmp/.buildx-cache \
+            --cache-to   type=local,dest=/tmp/.buildx-cache-new,mode=max \
+            --load \
+            .
+        # Cache update — avoids cache explosion
+      - name: Move cache
+        run: |
+          rm -rf /tmp/.buildx-cache
+          mv /tmp/.buildx-cache-new /tmp/.buildx-cache
+
+      - name: Smoke-test image (ros2 topic list —no daemon)
+        run: |
+          docker run --rm dynnav-ros2:ci \
+            bash -c "source /opt/ros/jazzy/setup.bash && ros2 topic list --no-daemon 2>&1 | head -5 && echo IMAGE_OK"
