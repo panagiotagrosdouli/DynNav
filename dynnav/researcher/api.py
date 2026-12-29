@@ -37,9 +37,9 @@ TEXT_SUFFIXES = {
 def create_app(service: ExperimentService | None = None) -> FastAPI:
     experiment_service = service or ExperimentService()
     app = FastAPI(
-        title="DynNav Researcher API",
+        title="EYRA Research Workspace API",
         version="0.1.0",
-        description="Evidence-bound experiment protocols, execution, statistics, and reproducibility artifacts.",
+        description="EYRA file context, evidence-bound experiment protocols, execution, statistics, and reproducibility artifacts.",
     )
     origins = os.environ.get("DYNNAV_CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
     app.add_middleware(
@@ -70,6 +70,7 @@ def create_app(service: ExperimentService | None = None) -> FastAPI:
                 "minimum_escape_options",
             ],
             "analysis": ["descriptive_statistics", "bootstrap_mean_interval", "paired_effect"],
+            "file_context": {"max_upload_bytes": MAX_UPLOAD_BYTES, "pdf_extraction": True, "text_extraction": True},
             "unsupported_evidence": ["ROS 2", "Gazebo", "physical robot", "formal safety guarantee"],
         }
 
