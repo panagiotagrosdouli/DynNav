@@ -48,7 +48,11 @@ Physical validation is not established. [Full protocols and retained evidence](R
 <!-- dynnav-research-video:start -->
 ### Dedicated ROS 2 / Gazebo recording
 
-[Recording provenance](robot/research_video.json). Simulation execution is not physical validation or proof of efficacy.
+![C03 original simulation excerpt](robot/research_video.gif)
+
+[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16933522956) · [Video provenance](robot/research_video.json)
+
+Scope: scoped experiment; failed (exit 1). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
 ## Historical audit — 2026-12-10
