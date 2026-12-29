@@ -11,7 +11,7 @@
 
 - **Recorded source:** [NAVBOT25 dataset](https://zenodo.org/records/18210878).
 - **Evaluation:** Offline detection evaluation on labeled Dingo telemetry and separately declared counterfactual faults; 131 nonzero linear commands modified in Gazebo.
-- **Retained evidence:** [NAVBOT25 report](../../evidence/c08_c25_real_navbot25_2026-12-14.json) · [IDS workflow](../../.github/workflows/c08-ids.yml).
+- **Retained evidence:** [NAVBOT25 report](../../evidence/c08_c25_real_navbot25_2026-12-14.json) · [IDS workflow](../../.github/workflows/c08-recorded-dingo-ids.yml).
 - **Open scientific gate:** Authorized capture-disjoint labels and live defensive recovery still needed.
 - **Boundary:** Recorded-data replay and simulated attack injection are separate; neither is a new physical DynNav trial.
 
