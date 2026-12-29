@@ -1,0 +1,2 @@
+method,n_samples,coverage,mean_radius_m,nominal_coverage
+histogram_calib,500,0.4840,0.29870,0.95

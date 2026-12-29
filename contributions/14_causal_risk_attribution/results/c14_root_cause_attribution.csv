@@ -1,0 +1,6 @@
+case_name,true_root_cause,predicted_root_cause,true_cause_rank,top1_correct,baseline_outcome,counterfactual_outcome,counterfactual_reduction,ranking
+sensor_noise_failure,sensor_noise,sensor_noise,1,True,0.9091,0.03870000000000001,0.8704000000000001,sensor_noise:0.8704;path_risk:0.5959;localization_error:0.4576;map_accuracy:-0.0665;obstacle_detection:-0.0333
+localization_drift_failure,localization_error,localization_error,1,True,0.48660000000000003,0.11699999999999998,0.36960000000000004,localization_error:0.3696;map_accuracy:-0.2812;path_risk:0.2272;sensor_noise:0.2176;obstacle_detection:-0.1873
+map_accuracy_failure,map_accuracy,path_risk,3,False,0.3385,0.188,0.15050000000000002,path_risk:0.2691;obstacle_detection:-0.2349;map_accuracy:-0.1995;sensor_noise:0.1912;localization_error:0.1871
+obstacle_detection_failure,obstacle_detection,path_risk,5,False,0.36140000000000005,0.22000000000000003,0.14140000000000003,path_risk:0.2675;map_accuracy:-0.2462;sensor_noise:0.2386;localization_error:0.2064;obstacle_detection:-0.1933
+path_risk_failure,path_risk,map_accuracy,3,False,0.21719999999999998,0.059,0.15819999999999998,map_accuracy:-0.2987;obstacle_detection:-0.2654;path_risk:0.1850;localization_error:0.1573;sensor_noise:0.1054

@@ -1,0 +1,1 @@
+{"run_date":"2026-12-29","script":"experiments/audit_topology.py","status":"ran","note":"audit_topology.py ran exit 0 but produced no CSV output; existing results in topology_analysis.csv used"}

@@ -1,0 +1,1 @@
+{"run_date":"2026-12-29","existing_results":["calib_learned_uncertainty_grid.csv","drift_dataset.csv","feature_uncertainty_grid.csv"],"note":"torch not installed; existing calibration grids from prior runs retained; fresh numpy simulation in c02_sim_run_2026-12-29.csv"}

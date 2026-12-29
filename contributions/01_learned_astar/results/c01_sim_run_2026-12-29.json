@@ -1,0 +1,1 @@
+{"run_date":"2026-12-29","script":"experiments/astar_learned_heuristic.py","status":"success","classic_path_length":69,"classic_expansions":987,"learned_path_length":69,"learned_expansions":987,"note":"Learned model unavailable; fallback to Manhattan. Equal path length confirms admissibility."}

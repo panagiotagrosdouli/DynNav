@@ -1,0 +1,2 @@
+detector,n_normal,n_attack,auc_roc,threshold_opt
+CUSUM,200,40,0.9950,0.4

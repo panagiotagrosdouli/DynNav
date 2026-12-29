@@ -1,0 +1,13 @@
+scenario,n_robots,n_byzantine,fault_type,packet_loss_rate,participants,consensus_method,consensus_rounds,consensus_accuracy,mission_success,byzantine_detection_recall,communication_messages,communication_scaling,trust_weighted_agreement,scalability_score,agreed_cost,reference_cost
+scale_5_honest,5,0,random,0.0,5,bft_weighted_median,2,1.0,True,0.0,10,2.0,1.0,0.8333333333333334,44.0,44.0
+scale_5_bft_bound,5,1,constant_bad,0.0,5,bft_weighted_median,2,1.0,True,1.0,10,2.0,1.0,0.8333333333333334,44.0,44.0
+scale_10_honest,10,0,random,0.0,10,bft_weighted_median,2,1.0,True,0.0,20,2.0,1.0,0.7142857142857143,44.0,44.0
+scale_10_bft_bound,10,3,constant_bad,0.0,10,bft_weighted_median,2,1.0,True,1.0,20,2.0,1.0,0.7142857142857143,44.0,44.0
+scale_20_honest,20,0,random,0.0,20,bft_weighted_median,2,1.0,True,0.0,40,2.0,1.0,0.5555555555555556,44.0,44.0
+scale_20_bft_bound,20,6,constant_bad,0.0,20,bft_weighted_median,2,1.0,True,1.0,40,2.0,1.0,0.5555555555555556,44.0,44.0
+scale_50_honest,50,0,random,0.0,50,bft_weighted_median,2,1.0,True,0.0,100,2.0,1.0,0.3333333333333333,44.0,44.0
+scale_50_bft_bound,50,16,constant_bad,0.0,50,bft_weighted_median,2,1.0,True,1.0,100,2.0,1.0,0.3333333333333333,44.0,44.0
+random_byzantine,12,3,random,0.0,12,bft_weighted_median,2,1.0,True,1.0,24,2.0,1.0,0.6756756756756757,44.0,44.0
+silent_faults,12,2,silent,0.0,10,bft_weighted_median,2,1.0,True,0.0,20,1.6666666666666667,0.95,0.6785714285714286,44.0,44.0
+packet_loss_20pct,12,3,random,0.2,10,bft_weighted_median,2,1.0,True,0.3333333333333333,20,1.6666666666666667,0.95,0.6785714285714286,44.0,44.0
+packet_loss_35pct,12,4,random,0.35,9,bft_weighted_median,2,1.0,True,0.25,18,1.5,0.9249999999999999,0.6801470588235294,44.0,44.0
