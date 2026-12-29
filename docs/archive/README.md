@@ -8,7 +8,7 @@ This archive preserves earlier hypotheses, experimental protocols and repository
 |---|---|
 | [Project overview](../../README.md) | Current research presentation |
 | [Core contribution](../../CORE_CONTRIBUTION.md) | Research contribution and scope |
-| [Validation protocol V3](../../EXPERIMENT_PROTOCOL_V3.md) | History-conditioned evaluation |
+| [Validation protocol V3](../research/EXPERIMENT_PROTOCOL_V3.md) | History-conditioned evaluation |
 | [Claim–evidence matrix](../../CLAIM_EVIDENCE_MATRIX.md) | Supported and unsupported claims |
 | [Evidence manifest](../../paper/dynnav_r/evidence_manifest.json) | Retained manuscript evidence provenance |
 | [Repository status](../../STATUS.yaml) | Current status record |
