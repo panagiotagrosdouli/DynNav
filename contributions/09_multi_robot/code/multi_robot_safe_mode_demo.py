@@ -16,15 +16,13 @@ multi_robot_safe_mode_demo.py
 """
 
 import random
+
 import numpy as np
-
 from multi_robot_risk_allocation import (
-    RobotState,
     CellTarget,
+    RobotState,
     assign_with_risk_profiles,
-    assign_tasks_hungarian,
 )
-
 from self_trust_manager import SelfTrustManager
 
 

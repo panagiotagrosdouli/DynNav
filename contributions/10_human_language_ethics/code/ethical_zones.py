@@ -1,6 +1,5 @@
 import json
 from pathlib import Path
-from typing import Tuple
 
 import numpy as np
 
@@ -29,7 +28,7 @@ class EthicalZoneManager:
             self.vulnerable_zones = []
             return
 
-        with open(json_path, "r", encoding="utf-8") as f:
+        with open(json_path, encoding="utf-8") as f:
             zones = json.load(f)
 
         self.private_zones = zones.get("private_zones", [])
@@ -41,7 +40,7 @@ class EthicalZoneManager:
         dy = y - zone["y"]
         return np.sqrt(dx * dx + dy * dy) <= zone["radius"]
 
-    def check_zone_status(self, x: float, y: float) -> Tuple[bool, bool]:
+    def check_zone_status(self, x: float, y: float) -> tuple[bool, bool]:
         """
         Check whether (x, y) lies inside any private or vulnerable zone.
 

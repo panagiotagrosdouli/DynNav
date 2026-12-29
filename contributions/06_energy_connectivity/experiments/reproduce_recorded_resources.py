@@ -1,14 +1,14 @@
 """Reproduce independent recorded WiFi and measured power audits, without ROS."""
 import argparse
-from collections import Counter
 import csv
 import hashlib
 import io
 import json
 import math
-from pathlib import Path
 import statistics
 import sys
+from collections import Counter
+from pathlib import Path
 from urllib.parse import quote
 from urllib.request import urlopen
 

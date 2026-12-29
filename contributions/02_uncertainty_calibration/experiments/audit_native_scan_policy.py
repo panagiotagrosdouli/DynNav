@@ -1,7 +1,12 @@
 """Real recorded Freiburg FLASER clearance audit; no simulated trajectories."""
-import sys,json,hashlib,math
+import hashlib
+import json
+import math
+import sys
 from pathlib import Path
+
 import numpy as np
+
 b=Path(sys.argv[1]).read_bytes()
 assert hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()=='623a2c6ded99c1fb4c0b1ef7697547bec08cf32d'
 scans=[]
@@ -33,7 +38,9 @@ res=.1;N=81;origin=40
 theta=np.linspace(-np.pi/2,np.pi/2,360)
 rows=[]
 assert np.all(np.diff(stamps)>0)
-import subprocess,time
+import subprocess
+import time
+
 exe='/tmp/c02_native_fusion'
 subprocess.run(['g++','-O3','-std=c++17',str(Path(__file__).with_name('native_scan_fusion.cpp')),'-o',exe],check=True)
 proc=subprocess.Popen([exe],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
@@ -51,7 +58,7 @@ for ttl in (4.,8.):
             oy=-(qx-px)*np.sin(pa)+(qy-py)*np.cos(pa)
             payload.append(' '.join(map(str,[ox,oy,qa-pa,*full[j]])))
             occupied=[]
-            for r,t in zip(full[j],theta+qa-pa):
+            for r,t in zip(full[j],theta+qa-pa, strict=False):
                 if not np.isfinite(r) or r<=0:continue
                 ds=np.arange(0,min(r,4),res/2)
                 ix=np.floor((ox+ds*np.cos(t))/res).astype(int)+origin

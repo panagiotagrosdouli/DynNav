@@ -1,5 +1,4 @@
 from dataclasses import dataclass
-from typing import Optional, Dict
 
 
 @dataclass
@@ -16,7 +15,7 @@ class HumanPreference:
     avoid_low_feature_areas: bool = False
     avoid_dark_areas: bool = False
     prefer_well_mapped_areas: bool = False
-    meta: Optional[Dict] = None
+    meta: dict | None = None
 
 
 def clamp01(x: float) -> float:

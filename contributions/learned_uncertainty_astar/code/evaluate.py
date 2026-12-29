@@ -20,28 +20,27 @@ Usage
 from __future__ import annotations
 
 import argparse
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
 
 import numpy as np
 
 if __package__:
+    from .train import _random_free_cell, load_model, make_random_grid
     from .uncertainty_astar import (
         EuclideanHeuristic,
         LearnedUncertaintyHeuristic,
         astar,
         make_uncertainty_astar,
     )
-    from .train import build_dataset, load_model, make_random_grid, _random_free_cell
 else:
+    from train import _random_free_cell, load_model, make_random_grid
     from uncertainty_astar import (
         EuclideanHeuristic,
         LearnedUncertaintyHeuristic,
         astar,
         make_uncertainty_astar,
     )
-    from train import build_dataset, load_model, make_random_grid, _random_free_cell
 
 
 # ---------------------------------------------------------------------------
@@ -105,7 +104,7 @@ def _summarise(method: str, results: list[RunResult]) -> EvalSummary:
 
 def evaluate(
     n_grids: int = 50,
-    model_path: Optional[str] = None,
+    model_path: str | None = None,
     betas: list[float] | None = None,
     grid_h: int = 40,
     grid_w: int = 40,
@@ -145,7 +144,7 @@ def evaluate(
     for label in learned_heuristics:
         all_results[label] = []
 
-    for i in range(n_grids):
+    for _i in range(n_grids):
         grid = make_random_grid(grid_h, grid_w, obstacle_prob, rng)
         start = _random_free_cell(grid, rng)
         goal = _random_free_cell(grid, rng)

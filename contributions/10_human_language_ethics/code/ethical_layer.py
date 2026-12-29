@@ -1,11 +1,10 @@
 from dataclasses import dataclass
-from typing import Dict, List
 
 
 @dataclass
 class EthicalDecision:
     ethical_risk_scale: float
-    ethical_factors: List[str]
+    ethical_factors: list[str]
 
 
 class EthicalRiskPolicy:
@@ -20,8 +19,8 @@ class EthicalRiskPolicy:
         self.base_scale = base_scale
         self.max_scale = max_scale
 
-    def evaluate_from_language(self, language_decision: Dict) -> EthicalDecision:
-        factors: List[str] = language_decision.get("factors", [])
+    def evaluate_from_language(self, language_decision: dict) -> EthicalDecision:
+        factors: list[str] = language_decision.get("factors", [])
         scale = self.base_scale
 
         # απλοί κανόνες:

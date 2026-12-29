@@ -71,7 +71,7 @@ def validate_manifest(manifest_path: Path) -> dict[str, Any]:
     for name in ("start_pose", "goal_pose"):
         point = data.get(name)
         if not isinstance(point, list) or len(point) != 3 or not all(
-            isinstance(x, (int, float)) and not isinstance(x, bool) for x in point
+            isinstance(x, int | float) and not isinstance(x, bool) for x in point
         ):
             errors.append(f"{name} must be an [x, y, yaw] numeric array")
     if data.get("trial_status") not in {"succeeded", "failed", "aborted", "invalid"}:

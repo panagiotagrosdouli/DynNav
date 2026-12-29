@@ -14,9 +14,10 @@ import csv
 import random
 import sys
 import time
+from collections.abc import Iterable
 from pathlib import Path
 from statistics import mean, stdev
-from typing import Any, Iterable
+from typing import Any
 
 MODULE_ROOT = Path(__file__).resolve().parents[1]
 CODE_DIR = MODULE_ROOT / "code"

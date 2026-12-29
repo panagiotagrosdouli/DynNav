@@ -3,14 +3,15 @@ import argparse
 import json
 import math
 import os
-from pathlib import Path
 import sys
 import time
+from pathlib import Path
+
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / "scripts/dedicated_robot"))
-from recorded_motion_transfer import load_models, evaluate_odometry
+from recorded_motion_transfer import evaluate_odometry, load_models
 
 
 def main():
@@ -24,9 +25,9 @@ def main():
     if not math.isfinite(args.clearance) or args.clearance <= 0:
         p.error("invalid clearance")
     import rclpy
+    from nav_msgs.msg import Odometry
     from rclpy.node import Node
     from rclpy.qos import qos_profile_sensor_data
-    from nav_msgs.msg import Odometry
 
     args.out.mkdir(parents=True, exist_ok=True)
     records = []
@@ -48,7 +49,7 @@ def main():
               "physical_robot_trials": 0}
     rclpy.init()
     node = Node("c16_recorded_model_transfer")
-    sub = node.create_subscription(Odometry, "/odom", callback, qos_profile_sensor_data)
+    node.create_subscription(Odometry, "/odom", callback, qos_profile_sensor_data)
     try:
         weights, sha = load_models()
         deadline = time.monotonic() + 90

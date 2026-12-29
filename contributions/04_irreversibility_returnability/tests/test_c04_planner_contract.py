@@ -1,7 +1,8 @@
 """C04 regression tests: software controls, not physical robot trials."""
-from collections import deque
 import sys
+from collections import deque
 from pathlib import Path
+
 import numpy as np
 import pytest
 

@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import heapq
 import math
-from typing import Optional
 
 import numpy as np
 
@@ -111,7 +110,7 @@ class DStarLite:
         key1, key2, _ = self._heap[0]
         return key1, key2
 
-    def _pop(self) -> Optional[tuple[Node, Key]]:
+    def _pop(self) -> tuple[Node, Key] | None:
         while self._heap:
             key1, key2, node = heapq.heappop(self._heap)
             key = (key1, key2)
@@ -174,7 +173,7 @@ class DStarLite:
                     "D* Lite failed to converge within the finite-grid expansion bound"
                 )
 
-    def plan(self) -> Optional[list[Node]]:
+    def plan(self) -> list[Node] | None:
         """Compute and return an initial path from start to goal."""
 
         if not self._free(*self.start) or not self._free(*self.goal):
@@ -195,7 +194,7 @@ class DStarLite:
         for node in [changed, *self._adjacent(changed)]:
             self._update_vertex(node)
 
-    def replan(self, new_start: Optional[Node] = None) -> Optional[list[Node]]:
+    def replan(self, new_start: Node | None = None) -> list[Node] | None:
         """Incrementally repair the path, optionally from a moved start."""
 
         if new_start is not None:
@@ -210,7 +209,7 @@ class DStarLite:
         self._compute_shortest_path()
         return self._extract_path()
 
-    def _extract_path(self) -> Optional[list[Node]]:
+    def _extract_path(self) -> list[Node] | None:
         """Extract a loop-free greedy path from the current value function."""
 
         if self._g(self.start) == INF:

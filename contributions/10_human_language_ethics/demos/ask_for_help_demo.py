@@ -45,11 +45,11 @@ def main():
         print(f"  uncertainty = {unc:.2f}")
         print(f"  self_trust  = {trust:.2f}")
         if ask:
-            print(f"  ASK_FOR_HELP = True")
+            print("  ASK_FOR_HELP = True")
             print(f"  reason       = {reason}")
             print('  -> e.g. "Δεν είμαι σίγουρο ότι ο δρόμος είναι ασφαλής. Θες να συνεχίσω;"')
         else:
-            print(f"  ASK_FOR_HELP = False")
+            print("  ASK_FOR_HELP = False")
 
 
 if __name__ == "__main__":

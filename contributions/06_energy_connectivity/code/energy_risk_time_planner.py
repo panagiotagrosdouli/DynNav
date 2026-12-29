@@ -1,11 +1,12 @@
 # energy_risk_time_planner.py
 from __future__ import annotations
-from dataclasses import dataclass
-import heapq
-import numpy as np
-from typing import Dict, Tuple, List, Optional
 
+import heapq
+from dataclasses import dataclass
+
+import numpy as np
 from energy_model import EnergyModel, EnergyParams
+
 
 @dataclass
 class PlannerWeights:
@@ -15,7 +16,7 @@ class PlannerWeights:
 
 @dataclass
 class PlanResult:
-    path: List[Tuple[int, int]]
+    path: list[tuple[int, int]]
     total_L: float
     total_R: float
     total_E: float
@@ -24,7 +25,7 @@ class PlanResult:
     success: bool
     reason: str
 
-def manhattan(a: Tuple[int,int], b: Tuple[int,int]) -> int:
+def manhattan(a: tuple[int,int], b: tuple[int,int]) -> int:
     return abs(a[0]-b[0]) + abs(a[1]-b[1])
 
 class EnergyRiskTimePlanner:
@@ -37,8 +38,8 @@ class EnergyRiskTimePlanner:
         self,
         occ_grid: np.ndarray,        # 0 free, 1 obstacle
         risk_grid: np.ndarray,       # risk in [0, 1] (or any nonnegative)
-        start: Tuple[int,int],
-        goal: Tuple[int,int],
+        start: tuple[int,int],
+        goal: tuple[int,int],
         weights: PlannerWeights,
         energy_params: EnergyParams,
         e_bins: int = 50,
@@ -85,11 +86,11 @@ class EnergyRiskTimePlanner:
 
         # g_cost stores best-known J-cost to reach a state (x,y,e_bin)
         INF = 1e18
-        g_cost: Dict[Tuple[int,int,int], float] = {}
-        parent: Dict[Tuple[int,int,int], Tuple[int,int,int]] = {}
+        g_cost: dict[tuple[int,int,int], float] = {}
+        parent: dict[tuple[int,int,int], tuple[int,int,int]] = {}
 
         # Also track components for reporting
-        comp: Dict[Tuple[int,int,int], Tuple[float,float,float]] = {}  # (L,R,E)
+        comp: dict[tuple[int,int,int], tuple[float,float,float]] = {}  # (L,R,E)
 
         e0_bin = self._to_bin(self.e0)
         start_state = (self.s[0], self.s[1], e0_bin)
@@ -101,7 +102,7 @@ class EnergyRiskTimePlanner:
         heapq.heappush(pq, (self._heuristic(*self.s), 0.0, start_state))
 
         expansions = 0
-        best_goal_state: Optional[Tuple[int,int,int]] = None
+        best_goal_state: tuple[int, int, int] | None = None
         best_goal_cost = INF
 
         while pq:

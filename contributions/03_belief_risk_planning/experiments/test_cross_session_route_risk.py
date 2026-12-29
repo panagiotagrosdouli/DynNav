@@ -1,7 +1,8 @@
 """Unit fixtures only; not real dataset evidence."""
 import unittest
+
 import numpy as np
-from eval_cross_session_route_risk import fit_history, plan_window, score_path, aggregate
+from eval_cross_session_route_risk import aggregate, fit_history, plan_window, score_path
 
 
 class RouteRiskTests(unittest.TestCase):

@@ -63,7 +63,7 @@ def metrics(name, paths):
 
 
 def main():
-    independent = [straight_path(s, g) for s, g in zip(STARTS, GOALS)]
+    independent = [straight_path(s, g) for s, g in zip(STARTS, GOALS, strict=False)]
 
     priority = [
         straight_path(STARTS[0], GOALS[0]),

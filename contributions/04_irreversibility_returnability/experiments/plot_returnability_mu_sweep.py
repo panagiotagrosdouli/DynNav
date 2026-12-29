@@ -1,6 +1,6 @@
 # plot_returnability_mu_sweep.py
-import pandas as pd
 import matplotlib.pyplot as plt
+import pandas as pd
 
 
 def main():

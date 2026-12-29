@@ -24,9 +24,9 @@ References:
 from __future__ import annotations
 
 import logging
+from collections.abc import Callable
 from dataclasses import dataclass
 from enum import Enum
-from typing import Callable, Optional
 
 import numpy as np
 
@@ -85,7 +85,7 @@ class GradientAttacker:
 
     def pgd(self, obs: np.ndarray,
             loss_fn: Callable[[np.ndarray], float],
-            x_nat: Optional[np.ndarray] = None) -> np.ndarray:
+            x_nat: np.ndarray | None = None) -> np.ndarray:
         """
         PGD: iterative FGSM with projection onto L∞ ball.
         """
@@ -96,7 +96,7 @@ class GradientAttacker:
             -self.cfg.epsilon, self.cfg.epsilon, obs.shape
         )
 
-        for step in range(self.cfg.pgd_steps):
+        for _step in range(self.cfg.pgd_steps):
             grad = self._finite_diff_grad(x_adv, loss_fn)
             x_adv = x_adv + self.cfg.pgd_step_size * np.sign(grad)
             # Project onto ε-ball around natural example
@@ -157,7 +157,7 @@ class LiDARAttacker:
         return result
 
     def spoof_remove(self, point_cloud: np.ndarray,
-                     target_region: Optional[np.ndarray] = None
+                     target_region: np.ndarray | None = None
                      ) -> np.ndarray:
         """
         Remove points from a specific direction (simulate sensor jamming).
@@ -249,7 +249,7 @@ class RobustnessEvaluator:
     def evaluate(self,
                  obs_samples: list[np.ndarray],
                  loss_fn: Callable[[np.ndarray], float],
-                 point_clouds: Optional[list[np.ndarray]] = None,
+                 point_clouds: list[np.ndarray] | None = None,
                  ) -> dict:
         """
         Run all attacks on provided samples.

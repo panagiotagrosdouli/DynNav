@@ -1,6 +1,6 @@
 """Native ROS 2 entry point for C10 Agora; prepared bundle required."""
-from pathlib import Path
 import sys
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / "scripts/dedicated_robot"))

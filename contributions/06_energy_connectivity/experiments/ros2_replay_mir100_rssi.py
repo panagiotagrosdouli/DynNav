@@ -1,13 +1,13 @@
 """Validate pinned real MiR100 WiFi recording; optionally replay one AP through ROS 2."""
 import argparse
-from collections import Counter
 import csv
 import hashlib
 import io
 import json
+import time
+from collections import Counter
 from pathlib import Path
 from statistics import median
-import time
 
 from dynnav_c06_resources.telemetry import valid_rssi
 
@@ -46,9 +46,8 @@ def replay(rows):
     # One AP, selected deterministically by observed record count. Preserve file
     # order; deliberately use acknowledgement-paced timing, not source timing.
     import rclpy
-    from sensor_msgs.msg import BatteryState
-    from std_msgs.msg import Float64, String
     from rclpy.qos import qos_profile_sensor_data
+    from std_msgs.msg import Float64, String
 
     counts = Counter(anchor for anchor, _ in rows)
     anchor = min(counts, key=lambda a: (-counts[a], a))

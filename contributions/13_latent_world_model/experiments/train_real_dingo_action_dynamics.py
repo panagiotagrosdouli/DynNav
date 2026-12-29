@@ -10,12 +10,14 @@ leakage). Train/validation/test are strictly chronological nonoverlapping
 blocks with a full history-gap; normalization uses train-only statistics.
 """
 from __future__ import annotations
+
 import argparse
 import bisect
 import hashlib
 import json
 import math
 from pathlib import Path
+
 import numpy as np
 
 DEFAULT_ODOM="/dingo_velocity_controller/odom"
@@ -29,7 +31,6 @@ def normalize_angle(a):
 
 def read_original_bag(path:Path):
     from rosbags.highlevel import AnyReader
-    from rosbags.typesys import Stores
     if not path.is_file():
         raise FileNotFoundError(path)
     with AnyReader([path]) as reader:
@@ -53,9 +54,9 @@ def read_original_bag(path:Path):
                 commands.append((t,float(message.linear.x),float(message.angular.z)))
     if len(odom)<200 or len(commands)<200:
         raise ValueError("Too few genuine recorded odometry/commands")
-    if any(b[0]<=a[0] for a,b in zip(odom,odom[1:])):
+    if any(b[0]<=a[0] for a,b in zip(odom,odom[1:], strict=False)):
         raise ValueError("Original odometry has nonmonotonic timestamps")
-    if any(b[0]<a[0] for a,b in zip(commands,commands[1:])):
+    if any(b[0]<a[0] for a,b in zip(commands,commands[1:], strict=False)):
         raise ValueError("Original commands have nonmonotonic timestamps")
     return odom,commands
 
@@ -72,7 +73,7 @@ def aligned_steps(odom,commands,*,return_indices=False):
     times=[v[0] for v in commands]
     seq=[]
     indices=[]
-    for index,(a,b) in enumerate(zip(odom,odom[1:])):
+    for index,(a,b) in enumerate(zip(odom,odom[1:], strict=False)):
         dx,dy,dyaw,dt=body_step(a,b)
         if not (.015<=dt<=.4 and math.hypot(dx,dy)<=.40 and abs(dyaw)<=.7):
             continue

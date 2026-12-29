@@ -1,10 +1,13 @@
 """Train on Dataset1 only; frozen evaluation on real sessions 2/3."""
-import json,sys
+import json
+import sys
 from pathlib import Path
+
 import numpy as np
 import torch
-from torch import nn
 from eval_mrclam_neural_pilot import windows
+from torch import nn
+
 root,out=map(Path,sys.argv[1:])
 R=Path(__file__).resolve().parent.parent/'results'
 m=json.loads((R/'mrclam_three_way_uncertainty.json').read_text())
@@ -27,7 +30,7 @@ for h in (1,3):
     model=nn.Sequential(nn.Linear(2,64),nn.ReLU(),nn.Linear(64,64),nn.ReLU(),nn.Linear(64,1))
     opt=torch.optim.Adam(model.parameters(),lr=.001)
     xx=x(train); yy=torch.tensor(train[:,2]/ys,dtype=torch.float32)
-    for epoch in range(60):
+    for _epoch in range(60):
         for ix in torch.randperm(len(train)).split(128):
             z=model(xx[ix]).flatten().clamp(-7,5)
             loss=(2*z+.5*yy[ix].square()*torch.exp(-2*z)).mean()

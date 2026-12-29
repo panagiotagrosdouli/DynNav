@@ -3,7 +3,6 @@ import itertools
 import unittest
 
 import numpy as np
-
 from independent_grid_oracle import shortest_distance
 
 

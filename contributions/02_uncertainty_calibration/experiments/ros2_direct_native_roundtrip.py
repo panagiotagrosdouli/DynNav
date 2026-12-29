@@ -1,12 +1,17 @@
 """ROS2 recorded-odometry radius service roundtrip using exported C++ inference."""
-import sys,json,subprocess,time
+import json
+import subprocess
+import sys
+import time
 from pathlib import Path
+
 import numpy as np
 import rclpy
-from rclpy.node import Node
-from geometry_msgs.msg import TwistStamped
-from std_msgs.msg import Float64
 from eval_mrclam_neural_pilot import windows
+from geometry_msgs.msg import TwistStamped
+from rclpy.node import Node
+from std_msgs.msg import Float64
+
 root=Path(sys.argv[1])
 rclpy.init()
 node=Node('c02_native_replay')

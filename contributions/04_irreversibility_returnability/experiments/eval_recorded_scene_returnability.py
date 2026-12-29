@@ -16,17 +16,17 @@ from collections import Counter
 from pathlib import Path
 
 import numpy as np
-from rosbags.highlevel import AnyReader
-
 from dynnav.mapping.occupancy_grid import (
-    OccupancyBeliefGrid, OccupancyGridMetadata, PlanarLaserScan,
+    OccupancyBeliefGrid,
+    OccupancyGridMetadata,
+    PlanarLaserScan,
 )
+from eval_real_office_returnability import return_distances
+from returnability_map import compute_return_cost_grid
+from rosbags.highlevel import AnyReader
 from scripts.audit_recorded_dingo_header_tf import stamp_ns
 from scripts.project_dingo_lidar_odom_offline import quaternion, rotate, transform_point
 from scripts.recorded_dingo_mapping_planner import read_direct_dynamic_tf
-
-from eval_real_office_returnability import return_distances
-from returnability_map import compute_return_cost_grid
 
 
 def read_poses(path):

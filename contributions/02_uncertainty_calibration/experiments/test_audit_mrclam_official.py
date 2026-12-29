@@ -1,8 +1,9 @@
 import hashlib
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 from zipfile import ZipFile
+
 from audit_mrclam_official import audit_archive
 
 

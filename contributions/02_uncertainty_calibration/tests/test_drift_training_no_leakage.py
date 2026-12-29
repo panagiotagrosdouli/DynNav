@@ -1,7 +1,8 @@
 """C02 drift training reproducibility and leakage protections."""
-from pathlib import Path
 import importlib.util
 import sys
+from pathlib import Path
+
 import numpy as np
 import pytest
 

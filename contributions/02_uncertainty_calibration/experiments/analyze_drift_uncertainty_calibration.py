@@ -1,15 +1,13 @@
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import torch
-import matplotlib.pyplot as plt
-
 from train_drift_uncertainty_net import (
     CSV_PATH,
     MODEL_PATH,
     NORM_STATS_PATH,
     UncertaintyMLP,
 )
-
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -162,13 +160,13 @@ def main():
     print("mean(sigma):", float(sigma.mean()))
     print("mean(z):", float(z_flat.mean()))
     print("median(z):", float(np.median(z_flat)))
-    for k, emp, ideal in zip(coverage_levels, empirical_cov, ideal_cov):
+    for k, emp, ideal in zip(coverage_levels, empirical_cov, ideal_cov, strict=False):
         print(f"coverage |err| <= {k}σ: empirical={emp:.4f}, ideal={ideal:.4f}, diff={emp-ideal:.4f}")
     print("Gaussian-style ECE (mean |empirical-ideal|):", gaussian_ece)
 
     # Αποθήκευση σε CSV
     rows = []
-    for k, emp, ideal, diff in zip(coverage_levels, empirical_cov, ideal_cov, cov_diff):
+    for k, emp, ideal, diff in zip(coverage_levels, empirical_cov, ideal_cov, cov_diff, strict=False):
         rows.append(
             {
                 "k_sigma": k,

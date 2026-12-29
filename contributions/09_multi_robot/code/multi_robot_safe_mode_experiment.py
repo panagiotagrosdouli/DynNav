@@ -13,30 +13,27 @@ multi_robot_safe_mode_experiment.py
 """
 
 import random
-from typing import List, Dict, Tuple
 
 import numpy as np
-
 from multi_robot_risk_allocation import (
-    RobotState,
     CellTarget,
+    RobotState,
     assign_with_risk_profiles,
 )
 from self_trust_manager import SelfTrustManager
-
 
 # ---------------------------------------------------
 # Helpers: metrics
 # ---------------------------------------------------
 
 def compute_assignment_metrics(
-    robots: List[RobotState],
-    targets: List[CellTarget],
-    assignments: List[Tuple[int, int]],
+    robots: list[RobotState],
+    targets: list[CellTarget],
+    assignments: list[tuple[int, int]],
     total_cost: float,
 ):
-    robot_map: Dict[int, RobotState] = {r.id: r for r in robots}
-    target_map: Dict[int, CellTarget] = {t.id: t for t in targets}
+    robot_map: dict[int, RobotState] = {r.id: r for r in robots}
+    target_map: dict[int, CellTarget] = {t.id: t for t in targets}
 
     distances = []
     risks = []

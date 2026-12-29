@@ -7,14 +7,15 @@ noise are synthetic; the target is STATIC occupancy, not observed future
 occupancy. Spatially held-out tiles never appear in the training split.
 """
 from __future__ import annotations
+
 import argparse
 import hashlib
 import json
 import random
-import time
 from pathlib import Path
 
 import numpy as np
+
 
 def extract_tiles(map_yaml: Path, tile_size: int = 32):
     if type(tile_size) is not int or tile_size < 8 or tile_size % 8:

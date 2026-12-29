@@ -1,15 +1,14 @@
 # run_nbv_random_vs_frontier_benchmark.py
 import numpy as np
 import pandas as pd
-
 from build_world_context import build_bottleneck_context
-from nbv_irreversibility_scoring import score_candidates, topk, sample_candidates
 from nbv_frontier_sampling import (
-    find_frontier_cells,
-    filter_reachable_frontiers,
     filter_frontiers_by_I,
+    filter_reachable_frontiers,
+    find_frontier_cells,
     sample_from_list,
 )
+from nbv_irreversibility_scoring import sample_candidates, score_candidates, topk
 
 
 def summarize_topk(df_scores: pd.DataFrame, score_col: str, k: int = 10):

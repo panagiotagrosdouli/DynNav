@@ -2,8 +2,8 @@ import csv
 import math
 from pathlib import Path
 
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 
 BASE = Path(__file__).resolve().parent.parent
 ERR_CSV = BASE / "phd_experiments" / "uncertainty_error_data.csv"

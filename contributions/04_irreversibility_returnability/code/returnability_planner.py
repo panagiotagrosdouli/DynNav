@@ -1,15 +1,15 @@
 # returnability_planner.py
-from dataclasses import dataclass
-from typing import Tuple, Optional
-import numpy as np
 import heapq
+from dataclasses import dataclass
+
+import numpy as np
 
 try:
-    from .grid_contract import grids, coord, unit, positive
+    from .grid_contract import coord, grids, positive, unit
 except ImportError:  # standalone historical scripts
-    from grid_contract import grids, coord, unit, positive
+    from grid_contract import coord, grids, positive, unit
 
-Coord = Tuple[int, int]
+Coord = tuple[int, int]
 
 
 @dataclass
@@ -18,7 +18,7 @@ class PlanResult:
     cost: float
     expansions: int
     reason: str
-    path: Optional[list[Coord]] = None
+    path: list[Coord] | None = None
     max_I: float = 0.0
     mean_I: float = 0.0
     mean_R: float = 0.0
@@ -40,7 +40,7 @@ def astar_soft_I_R(
     lam: float = 1.0,           # weight on I
     mu: float = 1.0,            # weight on (1-R)
     step_cost: float = 1.0,
-    tau_cap: Optional[float] = None,   # HARD safety cap: allow only cells with I<=tau_cap
+    tau_cap: float | None = None,   # HARD safety cap: allow only cells with I<=tau_cap
 ) -> PlanResult:
     """
     A* on 4-neighborhood with soft penalties:

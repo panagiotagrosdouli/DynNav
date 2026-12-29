@@ -4,7 +4,6 @@ import sys
 from pathlib import Path
 
 import numpy as np
-
 from dynnav.mapping.occupancy_grid import OccupancyBeliefGrid, OccupancyGridMetadata
 
 DIR = Path(__file__).resolve().parents[1] / "experiments"

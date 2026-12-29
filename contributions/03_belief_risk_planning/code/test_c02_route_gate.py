@@ -1,6 +1,11 @@
-import json, platform, resource, time, unittest
+import json
+import platform
+import resource
+import time
+import unittest
 from dataclasses import replace
-from c02_route_gate import Packet, Candidate, choose
+
+from c02_route_gate import Candidate, Packet, choose
 
 P = Packet(True, .1, 10., 1., True)
 C = [Candidate('short', 1., .25, (.1,.8)), Candidate('wide', 2., .6, (.2,.3))]

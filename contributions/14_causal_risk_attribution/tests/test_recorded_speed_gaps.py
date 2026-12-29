@@ -1,6 +1,7 @@
 """Synthetic numerical regression, not evidence of physical interventions."""
 import importlib.util
 from pathlib import Path
+
 import numpy as np
 import pytest
 

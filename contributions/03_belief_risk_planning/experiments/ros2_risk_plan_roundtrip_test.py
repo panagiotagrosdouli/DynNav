@@ -5,11 +5,12 @@ client publishes a synthetic grid and verifies path + planner diagnostics.
 It NEVER publishes /cmd_vel or simulates physical robot navigation.
 """
 from __future__ import annotations
+
 import argparse
 import json
-import math
 import time
 from pathlib import Path
+
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -18,9 +19,9 @@ def main():
     args=parser.parse_args()
 
     import rclpy
-    from rclpy.node import Node
     from nav_msgs.msg import OccupancyGrid
     from nav_msgs.srv import GetPlan
+    from rclpy.node import Node
     from std_msgs.msg import String
 
     rclpy.init()
@@ -28,7 +29,7 @@ def main():
     grid_pub=node.create_publisher(OccupancyGrid,"/c03/test_grid",10)
     client=node.create_client(GetPlan,"/c03/get_plan")
     diagnostics=[]
-    sub=node.create_subscription(String,"/c03/diagnostics",lambda m:diagnostics.append(json.loads(m.data)),10)
+    node.create_subscription(String,"/c03/diagnostics",lambda m:diagnostics.append(json.loads(m.data)),10)
     try:
         deadline=time.monotonic()+15
         while not client.wait_for_service(timeout_sec=.25):

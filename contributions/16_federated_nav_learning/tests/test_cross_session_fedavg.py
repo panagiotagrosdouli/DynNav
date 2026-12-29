@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
-from eval_cross_session_fedavg import TRAIN, TEST, EXPECTED_DYNAMICS_SHA, prepare_sessions, check_source_hashes
+from eval_cross_session_fedavg import EXPECTED_DYNAMICS_SHA, TEST, TRAIN, check_source_hashes, prepare_sessions
 
 
 def fixture():
@@ -26,7 +26,7 @@ def test_heldout_values_do_not_change_training_normalization():
     data[TEST][:, :5] = 10000
     after = prepare_sessions(data)
     train = np.concatenate(before[4])
-    for a, b in zip(before[6], after[6]):
+    for a, b in zip(before[6], after[6], strict=False):
         np.testing.assert_array_equal(a, b)
     np.testing.assert_array_equal(before[2][train], after[2][train])
     np.testing.assert_array_equal(before[3][train], after[3][train])

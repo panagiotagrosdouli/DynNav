@@ -27,9 +27,7 @@ from __future__ import annotations
 
 import heapq
 import math
-import random
 from dataclasses import dataclass, field
-from typing import Optional
 
 import numpy as np
 
@@ -65,13 +63,14 @@ def _astar_with_risk(
     risk_map: dict[tuple[int, int], float],
     reserved: set[tuple[int, int]],
     lambda_risk: float = 1.0,
-) -> Optional[list[tuple[int, int]]]:
+) -> list[tuple[int, int]] | None:
     H, W = grid.shape
 
     def free(x, y):
         return 0 <= x < W and 0 <= y < H and int(grid[y, x]) == 0
 
-    dist = lambda a, b: math.sqrt((a[0]-b[0])**2 + (a[1]-b[1])**2)
+    def dist(a, b):
+        return math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2)
     g: dict = {start: 0.0}
     parent: dict = {start: None}
     open_pq = [(dist(start, goal), 0.0, start)]
@@ -146,7 +145,7 @@ def run_decentralized(
         robot.path = _astar_with_risk(grid, robot.pos, robot.goal, {}, set(), lambda_risk) or [robot.pos]
     collision_events = 0
 
-    for step in range(max_steps):
+    for _step in range(max_steps):
         if all(r.reached_goal for r in robots):
             break
 

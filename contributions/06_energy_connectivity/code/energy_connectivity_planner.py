@@ -1,9 +1,9 @@
 import heapq
-import numpy as np
-from typing import Tuple, List, Optional, Dict
 
+import numpy as np
+from connectivity_aware_planner import build_simple_risk, manhattan, neighbors4
 from connectivity_map import ConnectivityMap
-from connectivity_aware_planner import build_simple_risk, neighbors4, manhattan
+
 
 def build_simple_energy_field(occupancy: np.ndarray) -> np.ndarray:
     """
@@ -20,8 +20,8 @@ def build_simple_energy_field(occupancy: np.ndarray) -> np.ndarray:
 
 def astar_energy_connectivity(
     occupancy: np.ndarray,
-    start: Tuple[int,int],
-    goal: Tuple[int,int],
+    start: tuple[int,int],
+    goal: tuple[int,int],
     risk: np.ndarray,
     energy: np.ndarray,
     C: np.ndarray,
@@ -29,7 +29,7 @@ def astar_energy_connectivity(
     beta: float = 1.0,
     delta: float = 1.0,
     gamma: float = 1.0,
-) -> Tuple[Optional[List[Tuple[int,int]]], Dict]:
+) -> tuple[list[tuple[int, int]] | None, dict]:
     """
     A* with step cost:
       step = alpha*1 + beta*risk[v] + delta*energy[v] + gamma*(1 - C[v])
@@ -91,8 +91,8 @@ def astar_energy_connectivity(
 
 def simulate_safe_mode(
     occupancy: np.ndarray,
-    start: Tuple[int,int],
-    goal: Tuple[int,int],
+    start: tuple[int,int],
+    goal: tuple[int,int],
     ap_xy=(10.0, 10.0),
     seed: int = 0,
     alpha=1.0, beta=2.0, delta=1.0,
@@ -100,7 +100,7 @@ def simulate_safe_mode(
     Cmin=0.35,
     k=4,
     gamma_safe=4.0,
-) -> Dict:
+) -> dict:
     """
     Plan once with (gamma). Traverse path; if C<Cmin for k consecutive steps -> safe mode:
       replan from current with gamma_safe (more connectivity-averse).

@@ -1,6 +1,6 @@
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 
 
 def moving_average(x: np.ndarray, window: int = 21) -> np.ndarray:
@@ -72,7 +72,7 @@ if __name__ == "__main__":
 
     # 4. Συλλογή uncertainty για κάθε frame
     uncert_list = []
-    for rr, cc in zip(rows, cols):
+    for rr, cc in zip(rows, cols, strict=False):
         u = U_grid[rr, cc]
         uncert_list.append(u)
 

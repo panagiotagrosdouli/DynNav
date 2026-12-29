@@ -1,10 +1,10 @@
 import argparse
+
 import numpy as np
 import torch
-from torch import nn
-from torch.utils.data import Dataset, DataLoader
-
 from learned_heuristic import HeuristicNet
+from torch import nn
+from torch.utils.data import DataLoader, Dataset
 
 
 class NPZPlannerDataset(Dataset):

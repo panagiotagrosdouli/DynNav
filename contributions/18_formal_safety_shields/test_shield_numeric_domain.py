@@ -1,6 +1,7 @@
 """Agent 07 regression controls for the C18 finite JSON receipt contract."""
 import json
 import unittest
+
 import numpy as np
 from bounded_sampled_shield import project_velocity
 

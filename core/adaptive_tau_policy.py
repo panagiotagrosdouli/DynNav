@@ -1,6 +1,8 @@
 # adaptive_tau_policy.py
 from __future__ import annotations
+
 from dataclasses import dataclass
+
 import numpy as np
 
 Coord = tuple[int, int]
@@ -22,7 +24,7 @@ class AdaptiveTauConfig:
 
 
 def _is_nonnegative_integer(value: int) -> bool:
-    return isinstance(value, (int, np.integer)) and not isinstance(value, (bool, np.bool_)) and value >= 0
+    return isinstance(value, int | np.integer) and not isinstance(value, bool | np.bool_) and value >= 0
 
 
 def clip(x: float, lo: float, hi: float) -> float:

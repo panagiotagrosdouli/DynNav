@@ -11,8 +11,8 @@ coordination quality measurable by checking:
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass
-from typing import Iterable
 
 Node = tuple[int, int]
 TimedPath = list[Node]

@@ -21,11 +21,9 @@ from __future__ import annotations
 import heapq
 import math
 from dataclasses import dataclass
-from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
-from typing import Optional
+from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal
 
 import numpy as np
-
 
 NEIGHBORS_4 = [(1, 0), (-1, 0), (0, 1), (0, -1)]
 
@@ -53,7 +51,7 @@ def energy_astar(
     stations: list[tuple[int, int]],
     battery: BatteryConfig,
     mode: str = "recharge_aware",
-    risk_grid: Optional[np.ndarray] = None,
+    risk_grid: np.ndarray | None = None,
 ) -> dict:
     """
     Energy-aware A* with optional recharge stations.
@@ -101,7 +99,7 @@ def energy_astar(
         return int(grid[y, x]) == 0
 
     for cell in (start, goal, *stations):
-        if (len(cell) != 2 or any(not isinstance(v, (int, np.integer)) or isinstance(v, bool) for v in cell)
+        if (len(cell) != 2 or any(not isinstance(v, int | np.integer) or isinstance(v, bool) for v in cell)
                 or not in_bounds(*cell) or not free(*cell)):
             raise ValueError("start, goal and stations must be free integer grid cells")
 
@@ -128,7 +126,7 @@ def energy_astar(
     charge_units = units(battery.charge_rate, ROUND_FLOOR)
 
     g_cost: dict[tuple[int, int, int], float] = {}
-    parent: dict[tuple[int, int, int], Optional[tuple[int, int, int]]] = {}
+    parent: dict[tuple[int, int, int], tuple[int, int, int] | None] = {}
 
     s0 = (start[0], start[1], init_bat)
     g_cost[s0] = 0.0
@@ -214,7 +212,7 @@ def compare_energy_modes(
     start: tuple[int, int],
     goal: tuple[int, int],
     stations: list[tuple[int, int]],
-    battery: Optional[BatteryConfig] = None,
+    battery: BatteryConfig | None = None,
 ) -> list[dict]:
     """Compare shortest, energy_optimal, and recharge_aware planners."""
     if battery is None:

@@ -14,7 +14,7 @@ Risk-aware multi-robot task allocation for coverage / exploration.
 """
 
 from dataclasses import dataclass
-from typing import List, Dict, Tuple
+
 import numpy as np
 
 try:
@@ -76,8 +76,8 @@ class CellTarget:
 # --------------------------------------------------------------------------- #
 
 def build_cost_matrix(
-    robots: List[RobotState],
-    targets: List[CellTarget],
+    robots: list[RobotState],
+    targets: list[CellTarget],
     w_dist: float = 1.0,
     w_risk: float = 1.0,
 ) -> np.ndarray:
@@ -117,11 +117,11 @@ def build_cost_matrix(
 # --------------------------------------------------------------------------- #
 
 def assign_tasks_hungarian(
-    robots: List[RobotState],
-    targets: List[CellTarget],
+    robots: list[RobotState],
+    targets: list[CellTarget],
     w_dist: float = 1.0,
     w_risk: float = 1.0,
-) -> Tuple[List[Tuple[int, int]], float]:
+) -> tuple[list[tuple[int, int]], float]:
     """
     Βρίσκει global optimal ανάθεση ρομπότ-στόχων (Hungarian algorithm)
     με κοινό βάρος ρίσκου για όλα τα ρομπότ.
@@ -149,8 +149,8 @@ def assign_tasks_hungarian(
 
     row_ind, col_ind = linear_sum_assignment(cost)
 
-    assignments: List[Tuple[int, int]] = []
-    for i, j in zip(row_ind, col_ind):
+    assignments: list[tuple[int, int]] = []
+    for i, j in zip(row_ind, col_ind, strict=False):
         assignments.append((robots[i].id, targets[j].id))
 
     total_cost = float(cost[row_ind, col_ind].sum())
@@ -162,12 +162,12 @@ def assign_tasks_hungarian(
 # --------------------------------------------------------------------------- #
 
 def assign_with_risk_profiles(
-    robots: List[RobotState],
-    targets: List[CellTarget],
-    risk_profile: Dict[int, float],
+    robots: list[RobotState],
+    targets: list[CellTarget],
+    risk_profile: dict[int, float],
     base_w_dist: float = 1.0,
     base_w_risk: float = 1.0,
-) -> Tuple[List[Tuple[int, int]], float]:
+) -> tuple[list[tuple[int, int]], float]:
     """
     Ανάθεση ρομπότ-στόχων όπου κάθε ρομπότ έχει διαφορετική ευαισθησία στο ρίσκο.
 
@@ -213,8 +213,8 @@ def assign_with_risk_profiles(
 
     row_ind, col_ind = linear_sum_assignment(cost)
 
-    assignments: List[Tuple[int, int]] = []
-    for i, j in zip(row_ind, col_ind):
+    assignments: list[tuple[int, int]] = []
+    for i, j in zip(row_ind, col_ind, strict=False):
         assignments.append((robots[i].id, targets[j].id))
 
     total_cost = float(cost[row_ind, col_ind].sum())

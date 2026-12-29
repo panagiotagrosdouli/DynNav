@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+
 import numpy as np
 
 Node = tuple[int, int]
@@ -93,7 +94,7 @@ def validated_plan(grid: np.ndarray, start: Node, goal: Node, planner):
     if path:
         if path[0] != start or path[-1] != goal:
             raise AssertionError("wrong planning endpoints")
-        if any(abs(a[0]-b[0])+abs(a[1]-b[1]) != 1 for a,b in zip(path,path[1:])):
+        if any(abs(a[0]-b[0])+abs(a[1]-b[1]) != 1 for a,b in zip(path,path[1:], strict=False)):
             raise AssertionError("nonadjacent path")
         if any(not (0 <= x < width and 0 <= y < height) or grid[y,x] != 0 for x,y in path):
             raise AssertionError("path intersects an obstacle")

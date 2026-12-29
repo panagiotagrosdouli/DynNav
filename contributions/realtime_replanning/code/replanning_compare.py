@@ -10,14 +10,11 @@ from __future__ import annotations
 import csv
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
 
 import numpy as np
-
 from dstar_lite import DStarLite
+from moving_obstacle_sim import Simulator
 from naive_replanner import NaiveReplanner
-from moving_obstacle_sim import Simulator, SimResult
-
 
 # ---------------------------------------------------------------------------
 # Grid factory (reuse from contributions/learned_uncertainty_astar)
@@ -27,7 +24,7 @@ def _make_random_grid(
     H: int = 30,
     W: int = 30,
     obstacle_prob: float = 0.15,
-    rng: Optional[np.random.Generator] = None,
+    rng: np.random.Generator | None = None,
 ) -> np.ndarray:
     if rng is None:
         rng = np.random.default_rng()

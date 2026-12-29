@@ -1,11 +1,10 @@
-import os
-import time
 import inspect
+import time
+
 import numpy as np
 import pandas as pd
-
 import risk_weighted_planner as rwp
-from ids_cost_shaping import synthetic_anomaly_stream, shape_lambda
+from ids_cost_shaping import shape_lambda, synthetic_anomaly_stream
 
 OUT_CSV = "ids_cost_shaping_results.csv"
 
@@ -60,7 +59,7 @@ def normalize_path(path):
         path = path.tolist()
     out = []
     for p in path:
-        if isinstance(p, (list, tuple)) and len(p) >= 2:
+        if isinstance(p, list | tuple) and len(p) >= 2:
             out.append((int(p[0]), int(p[1])))
     return out if len(out) > 0 else None
 
@@ -82,12 +81,12 @@ def extract_path(result):
             return normalize_path(result["waypoints"])
         return None
 
-    if isinstance(result, (list, np.ndarray)):
+    if isinstance(result, list | np.ndarray):
         return normalize_path(result)
 
     if isinstance(result, tuple):
         for item in result:
-            if isinstance(item, (list, np.ndarray)):
+            if isinstance(item, list | np.ndarray):
                 p = normalize_path(item)
                 if p is not None and len(p) >= 2:
                     return p
@@ -152,7 +151,7 @@ def plan_real(occ, risk, start, goal, lam, risk_budget=None):
                 if isinstance(res, tuple):
                     # heuristic: look for int-like
                     for item in res:
-                        if isinstance(item, (int, np.integer)):
+                        if isinstance(item, int | np.integer):
                             meta["expansions"] = int(item)
                             break
                 return path, meta

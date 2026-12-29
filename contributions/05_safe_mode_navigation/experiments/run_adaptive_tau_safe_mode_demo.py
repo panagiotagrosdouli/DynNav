@@ -1,14 +1,13 @@
 # run_adaptive_tau_safe_mode_demo.py
 import numpy as np
-
+from adaptive_tau_policy import AdaptiveTauConfig, adaptive_tau_from_trust, compute_self_trust
 from irreversibility_map import (
     IrreversibilityConfig,
     build_irreversibility_map,
     load_grid_from_cell_table_csv,
 )
-from run_irreversibility_bottleneck_sweep import add_bottleneck_wall, pick_start_left_goal_right
 from irreversibility_safe_mode import SafeModeConfig, run_irreversibility_with_safe_mode
-from adaptive_tau_policy import AdaptiveTauConfig, compute_self_trust, adaptive_tau_from_trust
+from run_irreversibility_bottleneck_sweep import add_bottleneck_wall, pick_start_left_goal_right
 
 
 def main():

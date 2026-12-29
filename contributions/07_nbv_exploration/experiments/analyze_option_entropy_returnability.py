@@ -1,7 +1,8 @@
 import os
+
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 
 CSV_CANDIDATES = [
     "returnability_mu_sweep.csv",
@@ -105,7 +106,7 @@ def main():
         }
 
         if isinstance(gval, tuple):
-            for k, v in zip(group_keys, gval):
+            for k, v in zip(group_keys, gval, strict=False):
                 row[k] = v
         else:
             row[group_keys[0]] = gval

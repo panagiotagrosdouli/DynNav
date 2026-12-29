@@ -7,6 +7,7 @@ are exact. No claim for unicycle dynamics, latency or physical actuation.
 from __future__ import annotations
 
 from itertools import combinations
+
 import numpy as np
 
 
@@ -22,8 +23,8 @@ def project_velocity(desired, position, obstacles, *, radius, dt, max_axis_speed
     scalars = (radius, dt, max_axis_speed, position_error, obstacle_speed)
     if (desired.shape != (2,) or position.shape != (2,) or not np.isfinite(desired).all()
             or not np.isfinite(position).all() or not np.isfinite(obstacles).all()
-            or not all(isinstance(s, (int, float, np.integer, np.floating))
-                       and not isinstance(s, (bool, np.bool_)) and np.isfinite(s) for s in scalars) or min(radius, dt, max_axis_speed) <= 0
+            or not all(isinstance(s, int | float | np.integer | np.floating)
+                       and not isinstance(s, bool | np.bool_) and np.isfinite(s) for s in scalars) or min(radius, dt, max_axis_speed) <= 0
             or min(position_error, obstacle_speed) < 0):
         raise ValueError("Invalid bounded shield input")
     # This floating-point reference has an explicit, conservative SI input
@@ -54,7 +55,7 @@ def project_velocity(desired, position, obstacles, *, radius, dt, max_axis_speed
     if not np.isfinite(b).all():
         raise ValueError("Nonfinite constraint")
     candidates = [desired]
-    for row, bound in zip(a, b):
+    for row, bound in zip(a, b, strict=False):
         candidates.append(desired + (bound - row @ desired) * row / (row @ row))
     for i, j in combinations(range(len(b)), 2):
         mat = a[[i, j]]
@@ -72,7 +73,7 @@ def project_velocity(desired, position, obstacles, *, radius, dt, max_axis_speed
         return None, dict(feasible=False, reason="bounded_constraints_infeasible", actuation_authorized=False)
     u = min(feasible, key=lambda x: float(np.dot(x - desired, x - desired)))
     lower = [min(d, d + dt * (float(row @ u) - obstacle_speed)) - position_error
-             for d, row in zip(dists, a[4:])]
+             for d, row in zip(dists, a[4:], strict=False)]
     if any(not np.isfinite(v) or v < radius - 1e-12 for v in lower):
         return None, dict(feasible=False, reason="numeric_certificate_failed", actuation_authorized=False)
     margin = float(np.min(a @ u - b))

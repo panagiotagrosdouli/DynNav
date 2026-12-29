@@ -1,8 +1,8 @@
 """C01 path generation for C03 candidate metrics on a static observed grid."""
+import math
 from collections import deque
 from dataclasses import dataclass
 from importlib import import_module
-import math
 from numbers import Integral
 
 import numpy as np
@@ -72,7 +72,7 @@ def generate(free_mask, risk_grid, start_rc, goal_rc, resolution_m, *,
 
     def cell(p):
         r, c = p
-        if (not all(isinstance(v, Integral) and not isinstance(v, (bool, np.bool_))
+        if (not all(isinstance(v, Integral) and not isinstance(v, bool | np.bool_)
                     for v in (r, c)) or not 0 <= r < free.shape[0]
                 or not 0 <= c < free.shape[1]):
             raise ValueError("invalid row/column endpoint")

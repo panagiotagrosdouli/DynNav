@@ -60,7 +60,7 @@ def expected_calibration_error(prob: np.ndarray, target: np.ndarray, n_bins: int
     y = np.asarray(target, dtype=float).ravel()
     bins = np.linspace(0.0, 1.0, n_bins + 1)
     ece = 0.0
-    for lo, hi in zip(bins[:-1], bins[1:]):
+    for lo, hi in zip(bins[:-1], bins[1:], strict=False):
         mask = (p >= lo) & (p < hi if hi < 1.0 else p <= hi)
         if not np.any(mask):
             continue

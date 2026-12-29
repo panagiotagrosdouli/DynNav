@@ -16,11 +16,10 @@ reduce human operator debugging time and improve replanning quality?
 
 from __future__ import annotations
 
-import json
 import logging
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
-from typing import Optional
+
 import numpy as np
 
 logger = logging.getLogger(__name__)
@@ -41,10 +40,10 @@ class FailureEvent:
     timestamp: float
     robot_pos: tuple[float, float]
     robot_vel: tuple[float, float]
-    frame: Optional[np.ndarray] = None          # RGB image at failure
-    state_trajectory: Optional[np.ndarray] = None  # (T, state_dim)
-    stl_robustness: Optional[dict] = None
-    sensor_readings: Optional[dict] = None
+    frame: np.ndarray | None = None          # RGB image at failure
+    state_trajectory: np.ndarray | None = None  # (T, state_dim)
+    stl_robustness: dict | None = None
+    sensor_readings: dict | None = None
 
 
 @dataclass
@@ -182,7 +181,8 @@ class MultimodalFailureExplainer:
                        failure_type: FailureType) -> str:
         """Query VLM for scene description (stub — calls vlm_planner if available)."""
         try:
-            import sys, os
+            import os
+            import sys
             sys.path.insert(0, os.path.join(os.path.dirname(__file__),
                                              "../19_llm_mission_planner"))
             # Placeholder — in production call the VLM API
@@ -196,7 +196,8 @@ class MultimodalFailureExplainer:
         if not self.use_causal:
             return []
         try:
-            import sys, os
+            import os
+            import sys
             sys.path.insert(0, os.path.join(os.path.dirname(__file__),
                                              "../14_causal_risk_attribution"))
             from causal_risk import NavigationSCM

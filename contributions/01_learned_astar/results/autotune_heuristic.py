@@ -21,8 +21,11 @@ for directory in (ROOT / "core", C01 / "code"):
         sys.path.insert(0, str(directory))
 
 from astar_learned_heuristic import (
-    make_grid, astar_classic, astar_learned,
-    LearnedHeuristicWrapper, compute_true_remaining_cost,
+    LearnedHeuristicWrapper,
+    astar_classic,
+    astar_learned,
+    compute_true_remaining_cost,
+    make_grid,
 )
 from heuristic_logger import HeuristicLogger
 from online_update_heuristic import online_update

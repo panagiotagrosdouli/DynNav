@@ -5,12 +5,14 @@ include the full map digest and goal: no stale neural values after map changes.
 This is a research prototype, not an implementation of LPA* or Rational Lazy A*.
 """
 from __future__ import annotations
-from dataclasses import dataclass
+
 import hashlib
 import heapq
 import math
 import time
-from typing import Callable
+from collections.abc import Callable
+from dataclasses import dataclass
+
 import numpy as np
 
 Node = tuple[int, int]

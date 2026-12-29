@@ -1,18 +1,22 @@
 """C19 Hermes: contribution-owned, read-only simulation diagnostic."""
-from pathlib import Path
 import sys
+from pathlib import Path
+
 import numpy as np
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parents[2]))
 sys.path.insert(0,str(HERE.parents[2]/"scripts/dedicated_robot"))
 sys.path.insert(0,str(HERE.parent))
-from local_research_inputs import run, scan_arrays
+from local_research_inputs import run
+
+
 def evaluate(rows,clearance):
     import math
-    from scipy.ndimage import distance_transform_edt,label
-    from llm_mission_planner import LLMMissionPlanner,LLMPlannerConfig
-    from mission_plan_evaluator import MissionPlanExpectation,evaluate_mission_plan
+
+    from llm_mission_planner import LLMMissionPlanner, LLMPlannerConfig
+    from mission_plan_evaluator import MissionPlanExpectation, evaluate_mission_plan
+    from scipy.ndimage import distance_transform_edt, label
     m=rows[0]; grid=m["grid"]; res=float(m["resolution"])
     if not np.isfinite(res) or res<=0 or not np.isfinite(m["origin"]).all():
         raise ValueError("invalid map geometry")

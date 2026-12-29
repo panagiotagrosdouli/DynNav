@@ -1,13 +1,12 @@
 # security_monitor.py
 from __future__ import annotations
 
-from dataclasses import dataclass
-from collections import deque
-from typing import Deque, Dict, Optional
-
 import math
-import numpy as np
+from collections import deque
+from dataclasses import dataclass
 from statistics import NormalDist
+
+import numpy as np
 
 
 def _chi2_isf_wilson_hilferty(alpha: float, dof: int) -> float:
@@ -58,16 +57,16 @@ class MonitorConfig:
 
 
 class InnovationMonitor:
-    def __init__(self, cfg: Optional[MonitorConfig] = None):
+    def __init__(self, cfg: MonitorConfig | None = None):
         self.cfg = cfg or MonitorConfig()
-        self._d2_hist: Deque[float] = deque(maxlen=self.cfg.window)
+        self._d2_hist: deque[float] = deque(maxlen=self.cfg.window)
         self._updates = 0
 
         # consecutive tracking
         self._flag_streak = 0
 
         # K-of-N tracking (store last N flags)
-        self._flag_window: Deque[int] = deque(maxlen=max(1, self.cfg.n))
+        self._flag_window: deque[int] = deque(maxlen=max(1, self.cfg.n))
 
         self._total = 0
         self._flags = 0
@@ -76,7 +75,7 @@ class InnovationMonitor:
         dof = int(max(self.cfg.min_dof, dof))
         return _chi2_isf_wilson_hilferty(self.cfg.alpha, dof)
 
-    def update(self, nu: np.ndarray, S: np.ndarray, *, dof: Optional[int] = None, meta: Optional[Dict] = None) -> Dict:
+    def update(self, nu: np.ndarray, S: np.ndarray, *, dof: int | None = None, meta: dict | None = None) -> dict:
         nu = np.asarray(nu, dtype=float).reshape(-1)
         dof_val = int(dof) if dof is not None else int(nu.shape[0])
         dof_val = max(self.cfg.min_dof, dof_val)

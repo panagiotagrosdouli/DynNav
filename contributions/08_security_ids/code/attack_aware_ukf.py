@@ -1,6 +1,8 @@
-import numpy as np
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable, Dict, Optional, Tuple, Any
+from typing import Any
+
+import numpy as np
 
 
 def _ensure_sym(A: np.ndarray) -> np.ndarray:
@@ -117,7 +119,7 @@ class AttackAwareUKF:
         self.x = np.zeros(n)
         self.P = np.eye(n)
 
-        self.sensors: Dict[str, Dict[str, Any]] = {}
+        self.sensors: dict[str, dict[str, Any]] = {}
 
         # UKF weights
         self.lmbda = (alpha**2) * (n + kappa) - n
@@ -172,7 +174,7 @@ class AttackAwareUKF:
         self.x = x_pred
         self.P = _ensure_sym(P_pred)
 
-    def update(self, sensor_name: str, z: np.ndarray) -> Dict[str, float]:
+    def update(self, sensor_name: str, z: np.ndarray) -> dict[str, float]:
         """
         Perform an attack-aware measurement update for a given sensor.
         Returns telemetry dict: nis, trust, used (0/1), inflation.
@@ -251,7 +253,7 @@ class AttackAwareUKF:
     def get_trust(self, sensor_name: str) -> float:
         return float(self.sensors[sensor_name]["trust"])
 
-    def get_last(self, sensor_name: str) -> Dict[str, float]:
+    def get_last(self, sensor_name: str) -> dict[str, float]:
         return dict(self.sensors[sensor_name].get("last", {}))
 
 
@@ -336,7 +338,7 @@ def demo_run():
 
     logs = np.array(logs, float)
     print("Done. Final position estimate:", ukf.x[:2])
-    print("Final trusts: vo=%.3f wheel=%.3f" % (ukf.get_trust("vo"), ukf.get_trust("wheel")))
+    print("Final trusts: vo={:.3f} wheel={:.3f}".format(ukf.get_trust("vo"), ukf.get_trust("wheel")))
 
     # Save CSV for plotting in your existing plot scripts
     header = "t,est_px,est_py,vo_nis,vo_trust,vo_infl,w_nis,w_trust,w_infl"

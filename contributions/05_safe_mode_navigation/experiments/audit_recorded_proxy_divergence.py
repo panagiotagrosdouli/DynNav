@@ -6,8 +6,8 @@ No middleware, collision labels, actuation or policy tuning.
 import argparse
 import json
 import math
-from pathlib import Path
 import struct
+from pathlib import Path
 
 from eval_native_cross_site_pareto import SOURCES, proxy, read_site
 from lidar_proximity import proximity_proxy

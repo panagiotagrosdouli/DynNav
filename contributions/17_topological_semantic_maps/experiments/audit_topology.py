@@ -38,7 +38,7 @@ def audit(grid, regions, graph):
     expected = set()
     for a, b in ((regions[:, :-1], regions[:, 1:]), (regions[:-1, :], regions[1:, :])):
         mask = (a >= 0) & (b >= 0) & (a != b)
-        for u, v in zip(a[mask], b[mask]):
+        for u, v in zip(a[mask], b[mask], strict=False):
             expected.update(((int(u), int(v)), (int(v), int(u))))
     edges = []
     for edge in graph.edges:
@@ -64,7 +64,7 @@ def audit(grid, regions, graph):
     dense_components = dense[free]
     truth_positive = pairs(Counter(dense_components).values())
     predicted_positive = pairs(Counter(graph_components).values())
-    tp = pairs(Counter(zip(dense_components, graph_components)).values())
+    tp = pairs(Counter(zip(dense_components, graph_components, strict=False)).values())
     total = pairs([int(free.sum())])
     fp, fn = predicted_positive - tp, truth_positive - tp
     missing, extra = expected - actual, actual - expected

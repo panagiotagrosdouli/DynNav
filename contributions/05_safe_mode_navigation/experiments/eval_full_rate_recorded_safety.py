@@ -10,12 +10,11 @@ import argparse
 import csv
 import json
 import math
+import sys
 from collections import Counter
 from pathlib import Path
-import sys
 
 import numpy as np
-
 from dynnav.recorded_causal_pairing import pair_causal_dingo
 from dynnav.recorded_dingo_adapter import load_dingo_recorded_dataset
 

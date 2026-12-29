@@ -1,19 +1,19 @@
 """C11 Iris: contribution-owned, read-only simulation diagnostic."""
-from pathlib import Path
 import sys
-import numpy as np
+from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parents[2]))
 sys.path.insert(0,str(HERE.parents[2]/"scripts/dedicated_robot"))
 sys.path.insert(0,str(HERE.parent))
-from local_research_inputs import run, scan_arrays
 import json
 from dataclasses import asdict
 
+from local_research_inputs import run
+
 
 def evaluate(rows,clearance):
-    from vlm_planner import VLMNavigationPlanner,VLMPlannerConfig
+    from vlm_planner import VLMNavigationPlanner, VLMPlannerConfig
     frame=rows[0]["rgb"]
     h,w=frame.shape[:2]
     class FixtureTransport(VLMNavigationPlanner):

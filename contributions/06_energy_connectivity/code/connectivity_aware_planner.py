@@ -1,6 +1,7 @@
 import heapq
+
 import numpy as np
-from typing import Tuple, List, Dict, Optional
+
 
 def manhattan(a, b):
     return abs(a[0]-b[0]) + abs(a[1]-b[1])
@@ -33,13 +34,13 @@ def build_simple_risk(occupancy: np.ndarray) -> np.ndarray:
 
 def astar_connectivity(
     occupancy: np.ndarray,
-    start: Tuple[int,int],
-    goal: Tuple[int,int],
+    start: tuple[int,int],
+    goal: tuple[int,int],
     risk: np.ndarray,
     C: np.ndarray,
     lam: float = 1.0,
     gamma: float = 1.0,
-) -> Tuple[Optional[List[Tuple[int,int]]], Dict]:
+) -> tuple[list[tuple[int, int]] | None, dict]:
     """
     A* on 4-neighborhood with cost shaping:
       step_cost = 1 + lam*risk[v] + gamma*(1 - C[v])

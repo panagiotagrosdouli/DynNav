@@ -1,5 +1,6 @@
 import math
 
+
 class AbstractPlanner:
     def __init__(self):
         self.max_linear_velocity = 0.6

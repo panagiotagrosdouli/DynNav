@@ -4,22 +4,24 @@ Node labels are deterministic tile-component identifiers, NOT inferred room
 semantics; no camera, CLIP, real place recognition or robot movement.
 """
 from __future__ import annotations
+
 import argparse
 import csv
 import hashlib
 import json
 import sys
 from pathlib import Path
+
 import numpy as np
-from scipy.ndimage import label as cc_label
 from dynnav.mapping.ros_map import load_ros_map
+from scipy.ndimage import label as cc_label
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent))
 C03=HERE.parents[1]/"03_belief_risk_planning"/"experiments"
 sys.path.insert(0,str(C03))
+from eval_real_map_proximity_risk import occupancy, sample_connected_pairs
 from topo_semantic_map import TopologicalSemanticMap
-from eval_real_map_proximity_risk import occupancy,sample_connected_pairs
 
 STRUCT=np.array([[0,1,0],[1,1,1],[0,1,0]],dtype=np.uint8)
 
@@ -46,7 +48,7 @@ def extract_topology(grid,tile=50):
     pairs=set()
     for a,b in ((region_ids[:,:-1],region_ids[:,1:]),(region_ids[:-1,:],region_ids[1:,:])):
         mask=(a>=0)&(b>=0)&(a!=b)
-        for u,v in zip(a[mask],b[mask]):
+        for u,v in zip(a[mask],b[mask], strict=False):
             pairs.add(tuple(sorted((int(u),int(v)))))
     for u,v in sorted(pairs):
         graph.add_edge(u,v,weight=1.0,bidirectional=True,transition_type="observed_free_grid_adjacency")
@@ -68,7 +70,7 @@ def evaluate(map_yaml,output,n_tasks=6,seed=17,tile=50):
         path,cost=graph.plan(start_node,goal_node)
         if not path or path[0]!=start_node or path[-1]!=goal_node:
             raise AssertionError("Graph disconnected across originally connected free map")
-        for a,b in zip(path,path[1:]):
+        for a,b in zip(path,path[1:], strict=False):
             if not any(e.src==a and e.dst==b and e.passable for e in graph.edges):
                 raise AssertionError("C17 reported a nonexistent graph transition")
         rows.append(dict(query=i,start_x=start[0],start_y=start[1],

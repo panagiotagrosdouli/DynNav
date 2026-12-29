@@ -20,13 +20,11 @@ safe_mode_threshold_ablation.py
 
 import csv
 import random
-from typing import List, Dict, Tuple
 
 import numpy as np
-
 from multi_robot_risk_allocation import (
-    RobotState,
     CellTarget,
+    RobotState,
     assign_with_risk_profiles,
 )
 from self_trust_manager import SelfTrustManager
@@ -70,13 +68,13 @@ def build_fixed_world(num_robots=3, num_targets=4):
 
 
 def compute_assignment_metrics(
-    robots: List[RobotState],
-    targets: List[CellTarget],
-    assignments: List[Tuple[int, int]],
+    robots: list[RobotState],
+    targets: list[CellTarget],
+    assignments: list[tuple[int, int]],
     total_cost: float,
-) -> Dict[str, float]:
-    robot_map: Dict[int, RobotState] = {r.id: r for r in robots}
-    target_map: Dict[int, CellTarget] = {t.id: t for t in targets}
+) -> dict[str, float]:
+    robot_map: dict[int, RobotState] = {r.id: r for r in robots}
+    target_map: dict[int, CellTarget] = {t.id: t for t in targets}
 
     distances = []
     risks = []
@@ -218,7 +216,7 @@ def main():
         robots, targets = build_fixed_world(num_robots=num_robots, num_targets=4)
 
         # συλλέγουμε metrics ανά policy
-        metrics_per_policy: Dict[str, Dict[str, list]] = {
+        metrics_per_policy: dict[str, dict[str, list]] = {
             "NORMAL_POLICY": {
                 "total_distance": [],
                 "total_risk": [],

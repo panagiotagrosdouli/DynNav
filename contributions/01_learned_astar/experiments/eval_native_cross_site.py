@@ -1,14 +1,14 @@
 """C01 original HeuristicNet on pinned preprocessed LiDAR map reconstructions."""
 import argparse
-from collections import defaultdict, deque
 import hashlib
 import heapq
 import json
 import math
-from pathlib import Path
 import platform
 import sys
 import time
+from collections import defaultdict, deque
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -63,7 +63,7 @@ def reconstruct(path, blob):
         for k,v in obs.items():
             votes[k][v]+=1
     pts=[k for k,(f,o) in votes.items() if f+o>=3 and (o+1)/(f+o+2)<=.35]
-    xs,ys=zip(*pts)
+    xs,ys=zip(*pts, strict=False)
     grid=np.zeros((max(ys)-min(ys)+3,max(xs)-min(xs)+3),dtype=np.uint8)
     for x,y in pts:
         grid[y-min(ys)+1,x-min(xs)+1]=1

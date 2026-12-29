@@ -21,10 +21,8 @@ References:
 
 from __future__ import annotations
 
-import copy
 import logging
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
 
 import numpy as np
 
@@ -41,7 +39,7 @@ class FedNavConfig:
     local_epochs: int = 5
     global_rounds: int = 20
     lr: float = 0.01
-    dp_epsilon: Optional[float] = None    # None = no DP noise
+    dp_epsilon: float | None = None    # None = no DP noise
     dp_delta: float = 1e-5
     dp_clip_norm: float = 1.0
     aggregation: str = "weighted"         # "uniform" | "weighted"
@@ -60,7 +58,7 @@ class NavModel:
     b: np.ndarray
 
     @classmethod
-    def random_init(cls, in_d: int, out_d: int, seed: int = 0) -> "NavModel":
+    def random_init(cls, in_d: int, out_d: int, seed: int = 0) -> NavModel:
         rng = np.random.default_rng(seed)
         return cls(
             W=rng.standard_normal((out_d, in_d)) * 0.01,
@@ -77,7 +75,7 @@ class NavModel:
         self.W = params["W"].copy()
         self.b = params["b"].copy()
 
-    def clone(self) -> "NavModel":
+    def clone(self) -> NavModel:
         return NavModel(self.W.copy(), self.b.copy())
 
 
@@ -103,7 +101,7 @@ class FederatedRobotClient:
         features = self._rng.standard_normal((n_steps, self.cfg.input_dim))
         # Simulated expert actions (e.g. from a local planner)
         targets = np.tanh(self._rng.standard_normal((n_steps, self.cfg.output_dim)))
-        self._experience = list(zip(features, targets))
+        self._experience = list(zip(features, targets, strict=False))
         logger.debug("[Robot %d] Collected %d samples", self.robot_id, n_steps)
 
     def local_train(self) -> dict[str, np.ndarray]:
@@ -184,7 +182,7 @@ class FederatedServer:
         )
 
         agg: dict[str, np.ndarray] = {}
-        for (params, _), w in zip(client_updates, weights):
+        for (params, _), w in zip(client_updates, weights, strict=False):
             for k, v in params.items():
                 agg[k] = agg.get(k, np.zeros_like(v)) + w * v
 

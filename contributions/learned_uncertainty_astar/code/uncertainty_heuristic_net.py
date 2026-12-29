@@ -17,9 +17,9 @@ optimal cost is, but also where its own predictions are uncertain.
 
 from __future__ import annotations
 
+import numpy as np
 import torch
 import torch.nn as nn
-import numpy as np
 
 
 class UncertaintyHeuristicNet(nn.Module):

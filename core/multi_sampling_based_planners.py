@@ -1,8 +1,9 @@
-import numpy as np
-import matplotlib.pyplot as plt
 import heapq
-import random
 import math
+import random
+
+import matplotlib.pyplot as plt
+import numpy as np
 
 GRID_H, GRID_W = 100, 100
 
@@ -18,7 +19,7 @@ def make_grid():
     return grid
 
 def _valid_cell(p, grid):
-    return (len(p) == 2 and all(isinstance(v, (int, np.integer)) for v in p)
+    return (len(p) == 2 and all(isinstance(v, int | np.integer) for v in p)
             and 0 <= p[0] < grid.shape[0] and 0 <= p[1] < grid.shape[1]
             and grid[p] == 0)
 
@@ -72,7 +73,7 @@ def prm(grid, start, goal, n_samples=500, k=10):
     for i, p in enumerate(samples):
         dists = [(dist(p, samples[j]), j) for j in range(len(samples)) if j != i]
         dists.sort()
-        for d, j in dists[:k]:
+        for _d, j in dists[:k]:
             if collision_free(p, samples[j], grid):
                 graph[i].append(j)
                 graph[j].append(i)
@@ -114,7 +115,7 @@ def rrt(grid, start, goal, step=4, max_iters=4000):
         return [start]
     nodes = [start]
     parents = {start: None}
-    for it in range(max_iters):
+    for _it in range(max_iters):
         if random.random() < 0.05:
             rnd = goal
         else:
@@ -160,7 +161,7 @@ def rrt_star(grid, start, goal, step=4, radius=15, max_iters=4000):
     parents = {start: None}
     costs = {start: 0}
 
-    for it in range(max_iters):
+    for _it in range(max_iters):
         # sample
         if random.random() < 0.05:
             rnd = goal
@@ -295,7 +296,7 @@ def bit_star(grid, start, goal, batches=5, samples_per_batch=300, radius=20):
     parents = {start: None}
     costs = {start: 0}
 
-    for batch in range(batches):
+    for _batch in range(batches):
         batch_samples = [
             (random.randint(0, grid.shape[0] - 1), random.randint(0, grid.shape[1] - 1))
             for _ in range(samples_per_batch)

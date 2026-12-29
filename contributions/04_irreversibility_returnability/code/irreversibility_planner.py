@@ -1,24 +1,25 @@
 # irreversibility_planner.py
 from __future__ import annotations
-from dataclasses import dataclass
-from typing import Dict, List, Optional, Tuple
+
 import heapq
+from dataclasses import dataclass
+
 import numpy as np
 
 try:
-    from .grid_contract import grids, coord, unit, positive
+    from .grid_contract import coord, grids, positive, unit
 except ImportError:  # standalone historical scripts
-    from grid_contract import grids, coord, unit, positive
+    from grid_contract import coord, grids, positive, unit
 
 @dataclass
 class PlannerResult:
-    path: List[Tuple[int, int]]
+    path: list[tuple[int, int]]
     cost: float
     expansions: int
     success: bool
     reason: str
 
-def manhattan(a: Tuple[int,int], b: Tuple[int,int]) -> float:
+def manhattan(a: tuple[int,int], b: tuple[int,int]) -> float:
     return abs(a[0]-b[0]) + abs(a[1]-b[1])
 
 def neighbors4(y: int, x: int, h: int, w: int):
@@ -30,8 +31,8 @@ def neighbors4(y: int, x: int, h: int, w: int):
 def astar_irreversibility_constrained(
     free_mask: np.ndarray,
     irreversibility_grid: np.ndarray,
-    start: Tuple[int,int],
-    goal: Tuple[int,int],
+    start: tuple[int,int],
+    goal: tuple[int,int],
     tau: float = 0.65,
     step_cost: float = 1.0,
     use_8conn: bool = False,
@@ -64,8 +65,8 @@ def astar_irreversibility_constrained(
 
     # priority queue: (f, g, (y,x))
     pq = []
-    gscore: Dict[Tuple[int,int], float] = {start: 0.0}
-    parent: Dict[Tuple[int,int], Tuple[int,int]] = {}
+    gscore: dict[tuple[int,int], float] = {start: 0.0}
+    parent: dict[tuple[int,int], tuple[int,int]] = {}
     heapq.heappush(pq, (manhattan(start, goal) * step_cost, 0.0, start))
 
     expansions = 0

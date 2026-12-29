@@ -1,11 +1,11 @@
 """Pinned MR.CLAM groundtruth proximity evaluation; optional native ROS parity."""
 import argparse
 import hashlib
-from itertools import combinations
 import json
 import math
-from pathlib import Path
 import time
+from itertools import combinations
+from pathlib import Path
 from urllib.request import urlopen
 
 from proximity_core import forecast
@@ -88,8 +88,8 @@ def evaluate(frames):
 
 def replay(frames):
     import rclpy
+    from geometry_msgs.msg import Pose, PoseArray
     from rclpy.time import Time
-    from geometry_msgs.msg import Pose,PoseArray
     from std_msgs.msg import String
     rclpy.init()
     node=rclpy.create_node("c09_mrclam_replay")
@@ -131,7 +131,7 @@ def replay(frames):
             last_ns=ns
             d=wait(lambda:next((x for x in diagnostics if x.get("epoch_s")==stamp),None))
             assert d["status"]=="FORECAST" and len(d["pairs"])==10
-            for row,(a,b) in zip(d["pairs"],combinations(range(5),2)):
+            for row,(a,b) in zip(d["pairs"],combinations(range(5),2), strict=False):
                 expected=forecast(frames[i-1][a],frames[i-1][b],frames[i][a],frames[i][b])
                 assert (row["robot_a"],row["robot_b"])==(a+1,b+1)
                 assert all(row[k]==v for k,v in expected.items())

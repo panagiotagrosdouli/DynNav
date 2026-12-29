@@ -2,9 +2,9 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import subprocess
 import time
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -49,7 +49,7 @@ def score(rows, checkpoint, fold):
     for level in LEVELS:
         if len(fold['levels'][level]) != len(METHODS):
             raise ValueError('Method count mismatch')
-        for method, (loc, scale), values in zip(METHODS, specs, fold['levels'][level]):
+        for method, (loc, scale), values in zip(METHODS, specs, fold['levels'][level], strict=False):
             pooled, g1, g2 = values[:3]
             if not np.isfinite([pooled, g1, g2]).all() or pooled > max(g1, g2):
                 raise ValueError('Invalid frozen calibration quantiles')
@@ -65,8 +65,8 @@ def score(rows, checkpoint, fold):
 
 
 def main():
-    from eval_mrclam_pytorch_drift import load_source
     from eval_mrclam_neural_pilot import windows
+    from eval_mrclam_pytorch_drift import load_source
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--run', type=Path, required=True)
     p.add_argument('--data-root', type=Path, required=True)
@@ -92,7 +92,7 @@ def main():
             sources = [s for s in protocol['sources'] if s['session'] == session and s['robot'] == robot]
             if [s['type'] for s in sources] != ['Groundtruth', 'Odometry']:
                 raise ValueError('Source pair mismatch')
-            g, o = [load_source(a.data_root, dict(s, path=s['paths'][0]), manifest, a.download) for s in sources]
+            g, o = (load_source(a.data_root, dict(s, path=s['paths'][0]), manifest, a.download) for s in sources)
             verified.extend(s['git_blob'] for s in sources)
             for result in report['results']:
                 h = result['horizon_s']

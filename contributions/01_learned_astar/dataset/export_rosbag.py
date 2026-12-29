@@ -21,8 +21,8 @@ def hashes(root):
 
 def main():
     import rosbag2_py
-    from rclpy.serialization import deserialize_message
     from nav_msgs.msg import OccupancyGrid
+    from rclpy.serialization import deserialize_message
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bag", required=True)

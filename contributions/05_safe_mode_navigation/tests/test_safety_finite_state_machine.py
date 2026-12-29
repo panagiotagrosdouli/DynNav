@@ -1,10 +1,12 @@
 """C05 invalid-input stop and finite-state transition invariants."""
-import math,sys
+import sys
 from pathlib import Path
+
 import pytest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"code"))
-from safe_mode_controller import SafeModeConfig,SafeModeController,SafeModeState
+from safe_mode_controller import SafeModeConfig, SafeModeController, SafeModeState
+
 
 @pytest.mark.parametrize("bad",[float("nan"),float("inf"),float("-inf"),-0.1,1.001,None,"unavailable",object()])
 def test_invalid_risk_cannot_continue_normal_navigation(bad):

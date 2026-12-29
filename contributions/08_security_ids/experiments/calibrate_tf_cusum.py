@@ -1,8 +1,10 @@
+import argparse
 import csv
 import math
-import numpy as np
+
 import matplotlib.pyplot as plt
-import argparse
+import numpy as np
+
 
 def run_cusum(score, k):
     g = np.zeros_like(score, dtype=float)
@@ -14,7 +16,7 @@ def run_cusum(score, k):
 
 def load_csv(path):
     t, score, cusum, alarm = [], [], [], []
-    with open(path, "r") as f:
+    with open(path) as f:
         r = csv.DictReader(f)
         for row in r:
             def to_float(x):

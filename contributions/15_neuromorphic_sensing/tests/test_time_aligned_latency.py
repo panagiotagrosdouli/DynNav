@@ -2,6 +2,7 @@
 import importlib.util
 import sys
 from pathlib import Path
+
 import pytest
 
 SCRIPT=Path(__file__).resolve().parents[1]/"experiments"/"eval_time_aligned_latency.py"
@@ -38,7 +39,7 @@ def test_reproducible_honest_summary(tmp_path):
 def test_actual_on_off_events_are_generated_after_first_reference_frame():
     import numpy as np
     sys.path.insert(0,str(SCRIPT.parents[1]))
-    from neuromorphic_sensing import DVSSimulator,DVSSimulatorConfig
+    from neuromorphic_sensing import DVSSimulator, DVSSimulatorConfig
     sim=DVSSimulator(DVSSimulatorConfig(height=4,width=4,noise_rate=0.0,
                                         threshold_pos=.12,threshold_neg=.12))
     start=np.full((4,4),0.1)
@@ -52,7 +53,7 @@ def test_actual_on_off_events_are_generated_after_first_reference_frame():
 
 def test_simulated_motion_produces_genuine_signal_driven_events():
     from neuromorphic_benchmark import moving_obstacle_frames
-    from neuromorphic_sensing import DVSSimulator,DVSSimulatorConfig
+    from neuromorphic_sensing import DVSSimulator, DVSSimulatorConfig
     frames=moving_obstacle_frames(n_frames=4,height=32,width=32,obstacle_size=5,
                                   speed_px_per_frame=4)
     sim=DVSSimulator(DVSSimulatorConfig(height=32,width=32,noise_rate=0.0))

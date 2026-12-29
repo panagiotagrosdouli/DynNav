@@ -1,5 +1,6 @@
 import numpy as np
-from risk_weighted_planner import plan_under_risk_budget, _adapter_plan_with_lambda
+from risk_weighted_planner import _adapter_plan_with_lambda, plan_under_risk_budget
+
 
 def main():
     # Dummy risk grid: low risk everywhere, high risk stripe in the middle

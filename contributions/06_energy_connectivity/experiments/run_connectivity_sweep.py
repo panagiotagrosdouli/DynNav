@@ -1,8 +1,8 @@
 import numpy as np
 import pandas as pd
-
-from connectivity_map import ConnectivityMap
 from connectivity_aware_planner import astar_connectivity, build_simple_risk
+from connectivity_map import ConnectivityMap
+
 
 def make_world(H=30, W=30, rng_seed=0):
     rng = np.random.default_rng(rng_seed)

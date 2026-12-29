@@ -6,12 +6,13 @@ origin, map equality between requests, robot safety or controller execution.
 """
 import argparse
 import base64
-from collections import deque
 import hashlib
 import json
 import math
-from pathlib import Path
 import time
+from collections import deque
+from pathlib import Path
+
 
 def snapshot_record(msg, frame):
     """Preserve raw uint8 cost values and geometry; timestamps are not hashed."""
@@ -69,7 +70,7 @@ def check_path(snapshot, path, start, goal):
                     queue.append((n,d+1))
     valid=(expected is not None and bool(cells) and cells[0]==s and cells[-1]==t
            and all(free(c) for c in cells)
-           and all(abs(a%w-b%w)+abs(a//w-b//w)==1 for a,b in zip(cells,cells[1:]))
+           and all(abs(a%w-b%w)+abs(a//w-b//w)==1 for a,b in zip(cells,cells[1:], strict=False))
            and len(cells)-1==expected and math.dist(path[0],start[:2])<=1e-6
            and math.dist(path[-1],goal[:2])<=1e-6)
     return dict(bfs_cost=expected, observed_path_cost=len(cells)-1 if cells else None,
@@ -91,11 +92,11 @@ def main():
     if args.output.exists():
         parser.error("refusing to overwrite existing evidence")
     import rclpy
-    from rclpy.node import Node
-    from rclpy.action import ActionClient
+    from action_msgs.msg import GoalStatus
     from nav2_msgs.action import ComputePathToPose
     from nav2_msgs.srv import GetCostmap
-    from action_msgs.msg import GoalStatus
+    from rclpy.action import ActionClient
+    from rclpy.node import Node
     rclpy.init()
     node=Node("c01_shadow_planning_only")
     client=ActionClient(node,ComputePathToPose,"/compute_path_to_pose")
@@ -153,7 +154,7 @@ def main():
                 error_msg=wrapped.result.error_msg,wall_ms=elapsed_ms, before_sha256=before["sha256"], after_sha256=after["sha256"],
                 observed_grid_check=check,
                 path_frame=wrapped.result.path.header.frame_id,path=path,
-                path_length_m=sum(math.dist(a,b) for a,b in zip(path,path[1:])),
+                path_length_m=sum(math.dist(a,b) for a,b in zip(path,path[1:], strict=False)),
                 succeeded=wrapped.status==GoalStatus.STATUS_SUCCEEDED and wrapped.result.error_code==0
                 and wrapped.result.path.header.frame_id==args.frame and bool(path)))
         report["identical_external_readbacks"]=(len(report["snapshots"])==4

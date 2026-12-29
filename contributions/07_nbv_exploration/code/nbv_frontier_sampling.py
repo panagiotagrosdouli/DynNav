@@ -1,9 +1,9 @@
 # nbv_frontier_sampling.py
 from __future__ import annotations
-import numpy as np
-from typing import List, Tuple
 
-Coord = Tuple[int, int]
+import numpy as np
+
+Coord = tuple[int, int]
 
 
 def find_frontier_cells(
@@ -11,7 +11,7 @@ def find_frontier_cells(
     unc_grid: np.ndarray,
     unc_thresh: float = 0.6,
     known_thresh: float = 0.5,
-) -> List[Coord]:
+) -> list[Coord]:
     """
     Classic frontier boundary:
 
@@ -21,7 +21,7 @@ def find_frontier_cells(
     This creates a boundary between explored (known-ish) and unexplored (unknown-ish).
     """
     h, w = free_mask.shape
-    frontiers: List[Coord] = []
+    frontiers: list[Coord] = []
 
     for y in range(h):
         for x in range(w):
@@ -44,19 +44,19 @@ def find_frontier_cells(
 
 
 def filter_reachable_frontiers(
-    frontiers: List[Coord],
+    frontiers: list[Coord],
     R_grid: np.ndarray,
     R_min: float = 0.05,
-) -> List[Coord]:
+) -> list[Coord]:
     """Keep only frontier cells that are reachable/returnable."""
     return [(y, x) for (y, x) in frontiers if float(R_grid[y, x]) >= R_min]
 
 
 def sample_from_list(
     rng: np.random.Generator,
-    pts: List[Coord],
+    pts: list[Coord],
     n: int,
-) -> List[Coord]:
+) -> list[Coord]:
     """
     Sample n points from a list.
     Uses replacement if list is smaller than n.
@@ -67,9 +67,9 @@ def sample_from_list(
     idx = rng.choice(len(pts), size=n, replace=replace)
     return [pts[int(i)] for i in idx]
 def filter_frontiers_by_I(
-    frontiers: List[Coord],
+    frontiers: list[Coord],
     I_world: np.ndarray,
     I_cap: float = 0.6,
-) -> List[Coord]:
+) -> list[Coord]:
     """Keep only frontier cells with I <= I_cap (avoid risky boundary points)."""
     return [(y, x) for (y, x) in frontiers if float(I_world[y, x]) <= I_cap]

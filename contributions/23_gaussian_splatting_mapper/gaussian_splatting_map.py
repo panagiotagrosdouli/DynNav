@@ -25,8 +25,7 @@ References:
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
 
 import numpy as np
 
@@ -100,8 +99,8 @@ class GaussianSplattingMap:
     # ------------------------------------------------------------------
 
     def add_frame(self, points: np.ndarray,
-                  colors: Optional[np.ndarray] = None,
-                  pose: Optional[np.ndarray] = None) -> int:
+                  colors: np.ndarray | None = None,
+                  pose: np.ndarray | None = None) -> int:
         """
         Integrate a new point cloud frame into the Gaussian map.
 
@@ -125,7 +124,7 @@ class GaussianSplattingMap:
         self._decay_confidence()
         n_added = 0
 
-        for pt, col in zip(points, colors):
+        for pt, col in zip(points, colors, strict=False):
             merged = self._try_merge(pt)
             if not merged:
                 if len(self.gaussians) < self.cfg.max_gaussians:

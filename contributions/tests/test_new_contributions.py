@@ -4,7 +4,9 @@ Tests for DynNav new contributions 11-18
 Run from the repo root:
     pytest contributions/tests/test_new_contributions.py -v
 """
-import sys, os
+import os
+import sys
+
 import numpy as np
 import pytest
 
@@ -64,7 +66,7 @@ class TestVLMPlanner:
 # ============================================================
 class TestDiffusionOccupancy:
     def setup_method(self):
-        from diffusion_occupancy import DiffusionOccupancyPredictor, DiffusionOccupancyConfig
+        from diffusion_occupancy import DiffusionOccupancyConfig, DiffusionOccupancyPredictor
         cfg = DiffusionOccupancyConfig(grid_h=16, grid_w=16, T=5, n_samples=3)
         self.predictor = DiffusionOccupancyPredictor(cfg)
 
@@ -141,7 +143,7 @@ class TestCausalRisk:
 
     def test_counterfactual_intervention(self):
         noise = {n: 0.1 for n in self.scm.nodes}
-        baseline = self.scm.observational_query(noise)["collision"]
+        self.scm.observational_query(noise)["collision"]
         cf = self.scm.counterfactual_query(noise, {"sensor_noise": 0.0})["collision"]
         # Setting sensor noise to 0 should generally reduce collision
         assert isinstance(cf, float)
@@ -164,7 +166,7 @@ class TestCausalRisk:
 # ============================================================
 class TestNeuromorphicSensing:
     def setup_method(self):
-        from neuromorphic_sensing import DVSSimulator, DVSSimulatorConfig, SNNObstacleDetector, event_to_time_surface
+        from neuromorphic_sensing import DVSSimulator, DVSSimulatorConfig, SNNObstacleDetector
         cfg = DVSSimulatorConfig(height=60, width=80)
         self.sim = DVSSimulator(cfg)
         self.detector = SNNObstacleDetector(grid_n=3, grid_m=4)
@@ -178,13 +180,12 @@ class TestNeuromorphicSensing:
         assert isinstance(events, list)
 
     def test_time_surface_shape(self):
-        from neuromorphic_sensing import event_to_time_surface, DVSEvent
+        from neuromorphic_sensing import DVSEvent, event_to_time_surface
         events = [DVSEvent(10, 20, 1000.0, 1), DVSEvent(30, 40, 2000.0, -1)]
         surf = event_to_time_surface(events, self.h, self.w)
         assert surf.shape == (self.h, self.w, 2)
 
     def test_snn_output_shape(self):
-        from neuromorphic_sensing import event_to_time_surface
         surf = np.random.rand(self.h, self.w, 2).astype(np.float32)
         prob_map = self.detector.detect(surf, n_steps=3)
         assert prob_map.shape == (3, 4)
@@ -196,7 +197,7 @@ class TestNeuromorphicSensing:
 # ============================================================
 class TestFederatedNav:
     def setup_method(self):
-        from federated_nav import FedNavConfig, NavModel, FederatedRobotClient, FederatedServer
+        from federated_nav import FederatedRobotClient, FederatedServer, FedNavConfig, NavModel
         self.cfg = FedNavConfig(n_robots=3, local_epochs=2, global_rounds=2, input_dim=8, output_dim=2)
         self.global_model = NavModel.random_init(8, 2)
         self.clients = [
@@ -216,7 +217,7 @@ class TestFederatedNav:
         assert all("val_mse" in r for r in history)
 
     def test_dp_noise(self):
-        from federated_nav import FedNavConfig, NavModel, FederatedRobotClient
+        from federated_nav import FederatedRobotClient, FedNavConfig, NavModel
         cfg = FedNavConfig(dp_epsilon=1.0, local_epochs=1, input_dim=8, output_dim=2)
         client = FederatedRobotClient(0, NavModel.random_init(8, 2), cfg)
         client.collect_experience(5)
@@ -266,10 +267,7 @@ class TestTopoSemanticMap:
 # ============================================================
 class TestFormalSafetyShields:
     def setup_method(self):
-        from formal_safety_shields import (
-            STLAtom, STLAlways, STLMonitor,
-            CBFSafetyFilter, CBFConfig, SafetyShield
-        )
+        from formal_safety_shields import CBFConfig, CBFSafetyFilter, SafetyShield, STLAlways, STLAtom, STLMonitor
         self.atom = STLAtom(lambda s: s[0] - 0.1, "x_positive")
         self.always = STLAlways(self.atom, 0, 2)
         self.monitor = STLMonitor([("x_pos", self.always)])
@@ -297,7 +295,7 @@ class TestFormalSafetyShields:
         assert "stl" in info and "cbf" in info
 
     def test_stl_monitor_violation_log(self):
-        from formal_safety_shields import STLMonitor, STLAtom, STLAlways
+        from formal_safety_shields import STLAlways, STLAtom, STLMonitor
         atom = STLAtom(lambda s: s[0] - 1.0, "threshold")
         mon = STLMonitor([("thresh", STLAlways(atom, 0, 0))], robustness_margin=0.0)
         mon.update(np.array([-1.0]))  # violation

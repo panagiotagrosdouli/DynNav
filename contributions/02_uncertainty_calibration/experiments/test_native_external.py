@@ -1,8 +1,9 @@
 import unittest
+
 import numpy as np
 import torch
+from eval_mrclam_native_external import LEVELS, frozen_predictions, score
 from torch import nn
-from eval_mrclam_native_external import frozen_predictions, score, LEVELS
 
 
 class FrozenTests(unittest.TestCase):
@@ -30,7 +31,7 @@ class FrozenTests(unittest.TestCase):
 
     def test_max_group(self):
         rows = score(self.rows, self.ck, self.fold)
-        for a, b in zip(rows[::2], rows[1::2]):
+        for a, b in zip(rows[::2], rows[1::2], strict=False):
             self.assertLessEqual(a['covered'], b['covered'])
             self.assertLessEqual(a['mean_radius_m'], b['mean_radius_m'])
 

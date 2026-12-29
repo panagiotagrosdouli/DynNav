@@ -14,8 +14,8 @@ The goal is to make risk-aware planning claims more precise:
 
 from __future__ import annotations
 
-from dataclasses import dataclass, asdict
-from typing import Iterable
+from collections.abc import Iterable
+from dataclasses import asdict, dataclass
 
 import numpy as np
 

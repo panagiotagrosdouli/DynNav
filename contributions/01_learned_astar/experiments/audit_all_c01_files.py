@@ -17,11 +17,6 @@ import ast
 import csv
 import hashlib
 import json
-import math
-import os
-import subprocess
-import sys
-import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 

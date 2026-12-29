@@ -10,7 +10,6 @@ Layer που συνδυάζει:
 """
 
 from dataclasses import dataclass
-from typing import Optional
 
 if __package__:
     from .user_preferences import HumanPreference
@@ -43,7 +42,7 @@ class HumanRiskPolicy:
     - optional penalty terms για edge-level κόστος.
     """
 
-    def __init__(self, config: Optional[HumanRiskConfig] = None):
+    def __init__(self, config: HumanRiskConfig | None = None):
         self.config = config or HumanRiskConfig()
 
     def compute_lambda_effective(

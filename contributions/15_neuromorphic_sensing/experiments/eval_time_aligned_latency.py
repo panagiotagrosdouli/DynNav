@@ -6,24 +6,22 @@ cannot establish the latency of a physical event camera, a trained SNN, or
 real robot obstacle sensing.
 """
 from __future__ import annotations
+
 import argparse
 import csv
-import hashlib
 import json
 import sys
 from pathlib import Path
 
-import numpy as np
 HERE=Path(__file__).resolve().parents[1]
 if str(HERE) not in sys.path:
     sys.path.insert(0,str(HERE))
-from neuromorphic_benchmark import (
-    moving_obstacle_frames,evaluate_event_detector,evaluate_frame_baseline
-)
+from neuromorphic_benchmark import evaluate_event_detector, evaluate_frame_baseline, moving_obstacle_frames
+
 
 def event_count_control(frames,dt_us,min_events=10):
     """Deterministic event-rate control, NOT learned SNN nor real DVS sensor."""
-    from neuromorphic_sensing import DVSSimulator,DVSSimulatorConfig
+    from neuromorphic_sensing import DVSSimulator, DVSSimulatorConfig
     h,w=frames[0].shape
     sim=DVSSimulator(DVSSimulatorConfig(height=h,width=w,noise_rate=0.0))
     totals=[]

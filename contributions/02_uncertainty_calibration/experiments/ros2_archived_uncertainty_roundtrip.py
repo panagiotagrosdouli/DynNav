@@ -5,6 +5,7 @@ messages from generated grid-world records; NOT real robot sensor messages,
 not physical localization ground truth, and NOT a robot control experiment.
 """
 from __future__ import annotations
+
 import argparse
 import json
 import math
@@ -17,7 +18,8 @@ import numpy as np
 DIR=Path(__file__).resolve().parent
 sys.path.insert(0,str(DIR))
 from eval_archived_instance_holdout import load_archive
-from eval_three_way_group_coverage import grouped_partition,finite_sample_quantile
+from eval_three_way_group_coverage import finite_sample_quantile, grouped_partition
+
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -29,8 +31,8 @@ def main():
         parser.error("--observations must be between 10 and 2000")
 
     import rclpy
-    from rclpy.node import Node
     from rclpy.executors import SingleThreadedExecutor
+    from rclpy.node import Node
     from std_msgs.msg import Float64MultiArray
 
     groups,pred,target,sigma=load_archive(args.input)
@@ -53,7 +55,7 @@ def main():
         if len(message.data)!=4 or not all(math.isfinite(v) for v in message.data):
             raise ValueError("Unexpected uncertainty observation")
         received.append([float(x) for x in message.data])
-    subscription=consumer.create_subscription(Float64MultiArray,"/c02/archived_grid_calibration",callback,10)
+    consumer.create_subscription(Float64MultiArray,"/c02/archived_grid_calibration",callback,10)
 
     def tick():
         # Do not publish until DDS has discovered the subscriber.
@@ -64,7 +66,7 @@ def main():
             msg.data=list(records[sent[0]])
             pub.publish(msg)
             sent[0]+=1
-    timer=producer.create_timer(.025,tick)
+    producer.create_timer(.025,tick)
     executor=SingleThreadedExecutor()
     executor.add_node(consumer)
     executor.add_node(producer)

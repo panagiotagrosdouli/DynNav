@@ -19,9 +19,9 @@ measure in benchmarks.
 
 from __future__ import annotations
 
+import math
 from dataclasses import asdict, dataclass
 from enum import Enum
-import math
 
 
 class SafeModeState(str, Enum):

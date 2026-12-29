@@ -1,10 +1,14 @@
 """Native recorded-data CPU pilot, 40 systematic windows per robot."""
-import argparse, hashlib, json
+import argparse
+import hashlib
+import json
 from pathlib import Path
+
 import numpy as np
 import torch
-from torch import nn
 from eval_mrclam_pytorch_drift import MANIFEST, load_source
+from torch import nn
+
 CHECKSUMS=[537245533,555102708,171512391,355889970,736379666]
 
 def windows(g,o,h):
@@ -80,7 +84,7 @@ def main():
     else:
         manifest=json.loads(MANIFEST.read_text()); packed=[]
         for i,expected in enumerate([1471,1484,1481,1433,1482]):
-            g,o=[load_source(a.data_root,s,manifest,a.download) for s in manifest['source_files'][2*i:2*i+2]]
+            g,o=(load_source(a.data_root,s,manifest,a.download) for s in manifest['source_files'][2*i:2*i+2])
             rows=windows(g,o,1)
             if len(rows)!=expected: raise ValueError('Window count mismatch')
             ix=np.floor((np.arange(40)+.5)*len(rows)/40).astype(int)

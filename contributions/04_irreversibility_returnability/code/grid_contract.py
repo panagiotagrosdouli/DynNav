@@ -1,6 +1,7 @@
 """Shared input contracts for C04 grid planners (row, column coordinates)."""
 import math
 from numbers import Integral
+
 import numpy as np
 
 
@@ -20,8 +21,8 @@ def coord(point, shape):
         y, x = point
     except (TypeError, ValueError):
         return False
-    return (isinstance(y, Integral) and not isinstance(y, (bool, np.bool_))
-            and isinstance(x, Integral) and not isinstance(x, (bool, np.bool_))
+    return (isinstance(y, Integral) and not isinstance(y, bool | np.bool_)
+            and isinstance(x, Integral) and not isinstance(x, bool | np.bool_)
             and 0 <= y < shape[0] and 0 <= x < shape[1])
 
 

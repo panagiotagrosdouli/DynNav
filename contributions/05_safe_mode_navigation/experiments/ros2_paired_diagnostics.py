@@ -2,9 +2,9 @@
 import argparse
 import json
 import math
-from pathlib import Path
 import sys
 import time
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "code"))
 from pair_ingress import Pair, PairIngress
@@ -21,12 +21,12 @@ def main():
         parser.error("nonempty context and finite positive max-age required")
 
     import rclpy
+    from dynnav_research_interfaces.msg import RiskReturnPair
     from rclpy.clock import Clock, ClockType
     from rclpy.executors import ExternalShutdownException
     from rclpy.node import Node
     from rclpy.qos import DurabilityPolicy, QoSProfile
     from std_msgs.msg import String
-    from dynnav_research_interfaces.msg import RiskReturnPair
 
     class Diagnostics(Node):
         def __init__(self):

@@ -31,7 +31,7 @@ def validate_episode(noise, scm):
     if not isinstance(noise,dict):
         raise ValueError("Observed exogenous noise must be a dictionary")
     for k,v in noise.items():
-        if k not in scm.nodes or not isinstance(v,(int,float)) or not math.isfinite(v):
+        if k not in scm.nodes or not isinstance(v,int | float) or not math.isfinite(v):
             raise ValueError("Unknown or nonfinite SCM noise observation")
     return {k:float(v) for k,v in noise.items()}
 

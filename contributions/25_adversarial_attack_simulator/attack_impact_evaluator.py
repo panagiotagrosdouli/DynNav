@@ -18,7 +18,6 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 
 import numpy as np
-
 from adversarial_attacks import AttackConfig, GradientAttacker, LiDARAttacker, OdometrySpoofer
 
 
@@ -146,7 +145,8 @@ def evaluate_odometry_attack(cfg: AttackConfig, seed: int = 25) -> AttackImpactR
 def evaluate_gradient_attack(attack_name: str, cfg: AttackConfig, seed: int = 25) -> AttackImpactResult:
     obs = synthetic_observation(seed)
     attacker = GradientAttacker(cfg)
-    loss_fn = lambda x: float(np.mean((x - 0.95) ** 2))
+    def loss_fn(x):
+        return float(np.mean((x - 0.95) ** 2))
     if attack_name == "fgsm":
         adv = attacker.fgsm(obs, loss_fn)
     elif attack_name == "pgd":

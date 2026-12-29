@@ -1,7 +1,6 @@
 import math
 from dataclasses import dataclass
-from typing import Literal, Optional, Tuple
-
+from typing import Literal
 
 EmotionState = Literal["relaxed", "neutral", "anxious", "panicked"]
 
@@ -41,7 +40,7 @@ class EmotionAwarePolicy:
       - etc.
     """
 
-    def __init__(self, config: Optional[EmotionAwareConfig] = None):
+    def __init__(self, config: EmotionAwareConfig | None = None):
         if config is None:
             config = EmotionAwareConfig()
         self.config = config
@@ -62,7 +61,7 @@ class EmotionAwarePolicy:
         self,
         lambda_robot: float,
         emotion: EmotionState,
-    ) -> Tuple[float, bool]:
+    ) -> tuple[float, bool]:
         """
         Given the robot's base lambda and the human emotional state,
         compute an emotion-aware lambda_effective and whether safe mode

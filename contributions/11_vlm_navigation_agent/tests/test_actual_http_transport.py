@@ -4,17 +4,20 @@ This exercises JSON request/response interoperability and safety gating.
 It does NOT execute any real VLM weights, image understanding or physical robot.
 """
 from __future__ import annotations
+
 import base64
 import json
 import sys
 import threading
-from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from vlm_planner import VLMNavigationPlanner,VLMPlannerConfig
+from vlm_planner import VLMNavigationPlanner, VLMPlannerConfig
+
 
 class RequestHandler(BaseHTTPRequestHandler):
     calls=[]

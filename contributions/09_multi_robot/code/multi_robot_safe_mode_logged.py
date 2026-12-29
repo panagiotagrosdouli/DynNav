@@ -14,17 +14,14 @@ Logged έκδοση του πειράματος self-trust + safe mode.
 
 import csv
 import random
-from typing import List, Dict, Tuple
 
 import numpy as np
-
 from multi_robot_risk_allocation import (
-    RobotState,
     CellTarget,
+    RobotState,
     assign_with_risk_profiles,
 )
 from self_trust_manager import SelfTrustManager
-
 
 RESULTS_FILE = "multi_robot_safe_mode_results.csv"
 
@@ -63,7 +60,7 @@ def log_row(
     expected_drift: float,
     observed_drift: float,
     calibration_error: float,
-    metrics: Dict[str, float],
+    metrics: dict[str, float],
 ):
     row = [
         step,
@@ -89,13 +86,13 @@ def log_row(
 # ---------------------------------------------------
 
 def compute_assignment_metrics(
-    robots: List[RobotState],
-    targets: List[CellTarget],
-    assignments: List[Tuple[int, int]],
+    robots: list[RobotState],
+    targets: list[CellTarget],
+    assignments: list[tuple[int, int]],
     total_cost: float,
 ):
-    robot_map: Dict[int, RobotState] = {r.id: r for r in robots}
-    target_map: Dict[int, CellTarget] = {t.id: t for t in targets}
+    robot_map: dict[int, RobotState] = {r.id: r for r in robots}
+    target_map: dict[int, CellTarget] = {t.id: t for t in targets}
 
     distances = []
     risks = []
@@ -249,7 +246,7 @@ def main():
         expected_drift = np.clip(np.random.normal(0.25, 0.05), 0.0, 1.0)
 
         any_safe = False
-        trust_values: Dict[int, float] = {}
+        trust_values: dict[int, float] = {}
 
         # Update self-trust per robot
         for rid in range(num_robots):

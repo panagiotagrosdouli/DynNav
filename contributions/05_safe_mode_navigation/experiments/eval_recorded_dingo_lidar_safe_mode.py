@@ -8,12 +8,18 @@ risk probabilities are calibrated or measured.
 This experiment must never be described as a real physical C05 trial.
 """
 from __future__ import annotations
-import argparse,csv,hashlib,json,math,sys
+
+import argparse
+import csv
+import hashlib
+import json
+import sys
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"code"))
-from safe_mode_controller import SafeModeController,summarize_outputs
 from lidar_proximity import proximity_proxy
+from safe_mode_controller import SafeModeController, summarize_outputs
+
 
 def evaluate(path,max_scans=500,stride=10):
     from rosbags.highlevel import AnyReader

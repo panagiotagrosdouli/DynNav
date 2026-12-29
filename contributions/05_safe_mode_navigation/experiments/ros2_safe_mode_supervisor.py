@@ -34,16 +34,16 @@ def main():
 
     import rclpy
     from rclpy.clock import Clock, ClockType
-    from rclpy.impl.implementation_singleton import rclpy_implementation
     from rclpy.executors import ExternalShutdownException
+    from rclpy.impl.implementation_singleton import rclpy_implementation
     from rclpy.node import Node
     from rclpy.qos import DurabilityPolicy, QoSProfile
     from std_msgs.msg import Float64, String
 
     if args.input == "scan":
-        from sensor_msgs.msg import LaserScan
-        from rclpy.qos import qos_profile_sensor_data
         from lidar_proximity import proximity_proxy
+        from rclpy.qos import qos_profile_sensor_data
+        from sensor_msgs.msg import LaserScan
 
     class Supervisor(Node):
         def __init__(self):

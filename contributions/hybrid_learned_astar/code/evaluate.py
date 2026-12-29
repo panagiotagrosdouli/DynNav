@@ -1,17 +1,19 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, asdict
-from typing import List
 import time
+from dataclasses import asdict, dataclass
+
 import numpy as np
 import pandas as pd
 
 from contributions.hybrid_learned_astar.code.hybrid_astar import hybrid_astar
 from contributions.hybrid_learned_astar.code.hybrid_heuristic import HybridHeuristic
 from contributions.learned_uncertainty_astar.code.uncertainty_astar import (
-    astar,
     EuclideanHeuristic as BaseEuclideanHeuristic,
+)
+from contributions.learned_uncertainty_astar.code.uncertainty_astar import (
     LearnedUncertaintyHeuristic,
+    astar,
 )
 
 
@@ -52,9 +54,9 @@ def _found_from_result(res) -> bool:
 
 
 def evaluate_methods(
-    problems: List[dict],
+    problems: list[dict],
     learned_model,
-    tau_values: List[float],
+    tau_values: list[float],
     device: str = "cpu",
 ) -> pd.DataFrame:
     rows = []
@@ -102,7 +104,7 @@ def evaluate_methods(
         device=device,
     )
 
-    for p, base_cost in zip(problems, baseline_costs):
+    for p, _base_cost in zip(problems, baseline_costs, strict=False):
         t0 = time.perf_counter()
         res = astar(
             grid=p["grid"],
@@ -129,7 +131,7 @@ def evaluate_methods(
                     np.nanmean(
                         [
                             c / b if np.isfinite(c) and np.isfinite(b) and b > 0 else np.nan
-                            for c, b in zip(learned_costs, baseline_costs)
+                            for c, b in zip(learned_costs, baseline_costs, strict=False)
                         ]
                     )
                 ),
@@ -181,7 +183,7 @@ def evaluate_methods(
                         np.nanmean(
                             [
                                 c / b if np.isfinite(c) and np.isfinite(b) and b > 0 else np.nan
-                                for c, b in zip(costs, baseline_costs)
+                                for c, b in zip(costs, baseline_costs, strict=False)
                             ]
                         )
                     ),

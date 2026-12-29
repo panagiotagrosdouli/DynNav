@@ -1,6 +1,6 @@
 """Generate C26 Harmonia's Gazebo / URDF / Nav2 / SLAM bundle locally."""
-from pathlib import Path
 import sys
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / "scripts/dedicated_robot"))

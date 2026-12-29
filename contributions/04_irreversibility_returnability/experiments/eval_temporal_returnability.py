@@ -1,19 +1,22 @@
 """C04 temporal graph returnability bounds using real recorded scan windows."""
 from __future__ import annotations
+
 import argparse
-from collections import deque
 import json
-from pathlib import Path
 import sys
+from collections import deque
+from pathlib import Path
+
 import numpy as np
 from scipy.ndimage import label
 
 ROOT=Path(__file__).resolve().parents[3]
 for p in (ROOT,ROOT/"experiments/c00_recorded_history",ROOT/"contributions/04_irreversibility_returnability/code"):
     sys.path.insert(0,str(p))
-from experiments.c00_recorded_history.evaluate import acquire, read_poses, reconstruct_windows
 from dynnav.mapping.occupancy_grid import OccupancyGridMetadata
 from returnability_map import compute_return_cost_grid
+
+from experiments.c00_recorded_history.evaluate import acquire, read_poses, reconstruct_windows
 
 CROSS=np.array([[0,1,0],[1,1,1],[0,1,0]])
 SEED=20261215

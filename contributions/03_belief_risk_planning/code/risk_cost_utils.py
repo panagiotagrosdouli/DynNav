@@ -22,8 +22,8 @@ Utility συναρτήσεις για cost σε risk-aware navigation με αν�
            + penalties(αν ο άνθρωπος θέλει να αποφεύγει σκοτεινές / low-feature περιοχές)
 """
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 # C03's historical ethical-cost helper uses source owned by C10.
 # Resolve it by repository-relative path so the helper works from any cwd.
@@ -31,8 +31,9 @@ _C10_CODE = Path(__file__).resolve().parents[3] / "contributions" / "10_human_la
 if str(_C10_CODE) not in sys.path:
     sys.path.insert(0, str(_C10_CODE))
 
+from ethical_risk_policy import EthicalRiskPolicy
 from user_preferences import HumanPreference
-from ethical_risk_policy import EthicalRiskPolicy, EthicalRiskConfig
+
 
 def human_aware_edge_cost(
     base_length: float,

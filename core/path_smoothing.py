@@ -1,6 +1,6 @@
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 
 
 def load_path(csv_path: str):
@@ -45,7 +45,7 @@ def shortcut_smoothing(points: np.ndarray, iterations: int = 200, *, segment_is_
       free-space assumption. Otherwise preserves the original path.
     """
     pts = _validated_points(points).copy()
-    if not isinstance(iterations, (int, np.integer)) or isinstance(iterations, (bool, np.bool_)) or iterations < 0:
+    if not isinstance(iterations, int | np.integer) or isinstance(iterations, bool | np.bool_) or iterations < 0:
         raise ValueError("iterations must be a nonnegative integer")
     if segment_is_free is None and not assume_free_space:
         return pts  # no obstacle model: do not introduce unchecked shortcuts

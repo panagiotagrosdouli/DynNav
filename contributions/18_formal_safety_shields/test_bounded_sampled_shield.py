@@ -1,6 +1,6 @@
 import numpy as np
-from scipy.optimize import linprog, minimize
 from bounded_sampled_shield import project_velocity
+from scipy.optimize import linprog, minimize
 
 
 def main():

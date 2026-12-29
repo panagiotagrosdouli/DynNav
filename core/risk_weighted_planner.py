@@ -1,17 +1,18 @@
 # risk_weighted_planner.py
 from __future__ import annotations
-from dataclasses import dataclass
-from typing import Dict, List, Tuple
+
 import heapq
+from dataclasses import dataclass
+
 import numpy as np
 
-Coord = Tuple[int, int]  # INTERNAL: (y, x)
+Coord = tuple[int, int]  # INTERNAL: (y, x)
 
 
 @dataclass
 class RiskAStarResult:
     success: bool
-    path: List[Coord]
+    path: list[Coord]
     cost: float
     expansions: int
     reason: str
@@ -21,7 +22,7 @@ def manhattan(a: Coord, b: Coord) -> float:
     return abs(a[0] - b[0]) + abs(a[1] - b[1])
 
 
-def reconstruct_path(came_from: Dict[Coord, Coord], start: Coord, goal: Coord) -> List[Coord]:
+def reconstruct_path(came_from: dict[Coord, Coord], start: Coord, goal: Coord) -> list[Coord]:
     cur = goal
     path = [cur]
     while cur != start:
@@ -127,7 +128,7 @@ def path_risk_sum(path, risk_grid):
 
 
 def path_length_l2(path):
-    return sum(float(np.hypot(b[0]-a[0], b[1]-a[1])) for a, b in zip(path, path[1:]))
+    return sum(float(np.hypot(b[0]-a[0], b[1]-a[1])) for a, b in zip(path, path[1:], strict=False))
 
 
 def _adapter_plan_with_lambda(start, goal, lam, risk_grid):

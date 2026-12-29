@@ -15,8 +15,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 
 import numpy as np
-
-from formal_safety_shields import CBFSafetyFilter, STLAlways, STLAtom, STLMonitor, SafetyShield
+from formal_safety_shields import CBFSafetyFilter, SafetyShield, STLAlways, STLAtom, STLMonitor
 
 
 @dataclass(frozen=True)

@@ -1,6 +1,8 @@
+import math
+
 import numpy as np
 import pandas as pd
-import math
+
 
 # ============================================================
 # 1. Entropy per cell (binary entropy, σε bits)

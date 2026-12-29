@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 
+
 @dataclass
 class RiskBudgetTracker:
     """Tracks remaining risk budget (sum-risk model)."""

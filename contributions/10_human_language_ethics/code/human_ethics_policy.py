@@ -10,9 +10,9 @@ The goal is to make human-aware navigation auditable:
 
 from __future__ import annotations
 
+import math
 from dataclasses import asdict, dataclass
 from enum import Enum
-import math
 
 
 class ZoneType(str, Enum):

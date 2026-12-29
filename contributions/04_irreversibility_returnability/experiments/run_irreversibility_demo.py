@@ -1,11 +1,10 @@
 # run_irreversibility_demo.py
 import numpy as np
-
 from irreversibility_map import (
     IrreversibilityConfig,
     build_irreversibility_map,
-    load_grid_from_cell_table_csv,
     load_covered_mask_from_cell_table_csv,
+    load_grid_from_cell_table_csv,
 )
 from irreversibility_planner import astar_irreversibility_constrained
 
@@ -42,7 +41,7 @@ def main():
     )
 
     # 2) Load covered mask (0/1) from same CSV (not mandatory for movement here)
-    covered_mask = load_covered_mask_from_cell_table_csv(
+    load_covered_mask_from_cell_table_csv(
         path_csv,
         covered_col="covered",
         row_col=("row", "col"),

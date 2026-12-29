@@ -1,12 +1,14 @@
 """C04 SafeMode precise endpoint and malformed input fail-closed tests."""
 import sys
 from pathlib import Path
+
 import numpy as np
 import pytest
 
 CODE=Path(__file__).resolve().parents[1]/"code"
 sys.path.insert(0,str(CODE))
-from irreversibility_safe_mode import SafeModeConfig,run_irreversibility_with_safe_mode
+from irreversibility_safe_mode import SafeModeConfig, run_irreversibility_with_safe_mode
+
 
 def test_tau_max_is_checked_even_if_step_does_not_land_on_it():
     free=np.ones((1,4),dtype=bool)

@@ -56,7 +56,8 @@ def test_invalid_grids_rejected():
 def test_validated_path_checks_blocked_and_wrong_endpoints():
     grid = np.zeros((4, 4), dtype=np.uint8)
     grid[1, 1] = 1
-    astar = lambda g,s,t: ([(0,0),(1,0),(2,0)], 3)
+    def astar(g, s, t):
+        return [(0, 0), (1, 0), (2, 0)], 3
     assert mod.validated_plan(grid, (0,0), (2,0), astar)[1] == 3
     with pytest.raises(ValueError):
         mod.validated_plan(grid, (1,1), (2,0), astar)

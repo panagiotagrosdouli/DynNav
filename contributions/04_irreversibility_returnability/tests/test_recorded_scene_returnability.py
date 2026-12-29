@@ -1,15 +1,13 @@
 """Regression fixture only, not a scientific data source."""
-import importlib.util
 import sys
 from pathlib import Path
 
-import numpy as np
 import pytest
 
 pytest.importorskip("rosbags")
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"experiments"))
-from eval_recorded_scene_returnability import compare_topology, nearest
 from dynnav.mapping.occupancy_grid import OccupancyBeliefGrid, OccupancyGridMetadata
+from eval_recorded_scene_returnability import compare_topology, nearest
 
 
 def test_nearest_rejects_excessive_gap():
@@ -55,6 +53,7 @@ def test_unknown_base_differs_from_observed_blockage():
 def test_source_pin_rejects_modified_file(tmp_path):
     import hashlib
     import json
+
     from eval_recorded_scene_returnability import verify_sources
     source=tmp_path/"mapping.bag"
     source.write_bytes(b"fixture")

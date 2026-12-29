@@ -23,7 +23,7 @@ MODULE_ROOT = Path(__file__).resolve().parents[1]
 if str(MODULE_ROOT) not in sys.path:
     sys.path.insert(0, str(MODULE_ROOT))
 
-from llm_mission_planner import LLMPlannerConfig, LLMMissionPlanner  # noqa: E402
+from llm_mission_planner import LLMMissionPlanner, LLMPlannerConfig  # noqa: E402
 from mission_plan_evaluator import MissionPlanExpectation, evaluate_mission_plan, summarize_reports  # noqa: E402
 
 RESULTS_DIR = Path("contributions/19_llm_mission_planner/results")

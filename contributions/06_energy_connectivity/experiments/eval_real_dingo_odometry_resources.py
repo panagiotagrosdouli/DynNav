@@ -5,8 +5,13 @@ original physical Dingo was NEVER controlled by C06. No genuine battery
 current, battery voltage or radio RSSI is inferred from odometry.
 """
 from __future__ import annotations
-import argparse,hashlib,json,math
+
+import argparse
+import hashlib
+import json
+import math
 from pathlib import Path
+
 
 def integrate_deltas(samples,max_step_m=2.0):
     if not math.isfinite(max_step_m) or max_step_m<=0:

@@ -1,14 +1,13 @@
 # run_returnability_weighted_demo.py
 import numpy as np
-
 from irreversibility_map import (
     IrreversibilityConfig,
     build_irreversibility_map,
     load_grid_from_cell_table_csv,
 )
-from run_irreversibility_bottleneck_sweep import add_bottleneck_wall, pick_start_left_goal_right
 from returnability_map import ReturnabilityConfig, compute_return_cost_grid, normalize_returnability
 from returnability_planner import astar_soft_I_R
+from run_irreversibility_bottleneck_sweep import add_bottleneck_wall, pick_start_left_goal_right
 
 
 def main():

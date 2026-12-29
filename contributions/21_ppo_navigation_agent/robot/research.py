@@ -1,15 +1,15 @@
 """C21: bounded on-policy PPO pilot on the isolated dedicated Gazebo robot."""
 import argparse
 import copy
-from dataclasses import asdict
 import hashlib
 import json
 import math
 import os
-from pathlib import Path
 import signal
 import sys
 import time
+from dataclasses import asdict
+from pathlib import Path
 
 import numpy as np
 
@@ -130,11 +130,11 @@ def main(robot_id="C21", scheduler_factory=None):
             command_bridges[0]["gz_topic_name"] != f"/model/{robot_id.lower()}/cmd_vel"):
         p.error("verified exclusive robot command bridge required")
 
-    import torch
     import rclpy
-    from rclpy.qos import qos_profile_sensor_data
+    import torch
     from geometry_msgs.msg import Twist
     from nav_msgs.msg import Odometry
+    from rclpy.qos import qos_profile_sensor_data
     from sensor_msgs.msg import LaserScan
 
     args.out.mkdir(parents=True, exist_ok=True)
@@ -191,7 +191,7 @@ def main(robot_id="C21", scheduler_factory=None):
         if msg.header.frame_id == "world" and msg.child_frame_id == f"{robot_id.lower()}/truth" and np.isfinite([pos.x,pos.y]).all():
             put("truth", msg, [pos.x,pos.y])
 
-    subs = [node.create_subscription(t, name, cb, qos_profile_sensor_data) for t,name,cb in
+    [node.create_subscription(t, name, cb, qos_profile_sensor_data) for t,name,cb in
             ((Odometry,"/odom",odom),(LaserScan,"/scan",scan),(Odometry,f"/{robot_id.lower()}/ground_truth",truth))]
 
     def publish(command=(0.,0.)):

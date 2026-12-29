@@ -10,13 +10,13 @@ from __future__ import annotations
 
 import argparse
 import csv
-from dataclasses import asdict, replace
 import hashlib
 import json
-from pathlib import Path
 import platform
 import subprocess
 import sys
+from dataclasses import asdict, replace
+from pathlib import Path
 
 import numpy as np
 

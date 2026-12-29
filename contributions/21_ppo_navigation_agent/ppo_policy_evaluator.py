@@ -16,11 +16,10 @@ variant that clips risky actions when an obstacle is too close.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
-from typing import Callable
 
 import numpy as np
-
 from ppo_nav_agent import NavEnv, PPOAgent, PPOConfig
 
 

@@ -11,17 +11,15 @@ import argparse
 import csv
 import hashlib
 import json
-import math
 import random
 import sys
 import time
-from collections import defaultdict, deque
+from collections import deque
 from pathlib import Path
 from statistics import mean
 
 import numpy as np
 import yaml
-
 from dynnav.mapping.ros_map import load_ros_map
 
 C01_EXPERIMENTS = Path(__file__).resolve().parent
@@ -109,7 +107,7 @@ def validate_path(grid: np.ndarray, path: list[Node] | None, start: Node, goal: 
     for x, y in path:
         if not (0 <= x < grid.shape[1] and 0 <= y < grid.shape[0]) or grid[y, x]:
             return False
-    return all(abs(a[0] - b[0]) + abs(a[1] - b[1]) == 1 for a, b in zip(path, path[1:]))
+    return all(abs(a[0] - b[0]) + abs(a[1] - b[1]) == 1 for a, b in zip(path, path[1:], strict=False))
 
 
 def run_query(

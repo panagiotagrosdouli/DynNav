@@ -2,8 +2,10 @@
 import importlib.util
 import sys
 from pathlib import Path
+
 import numpy as np
 import pytest
+
 pytest.importorskip("scipy")
 path=Path(__file__).resolve().parents[1]/"experiments"/"eval_real_office_geometric_topology.py"
 spec=importlib.util.spec_from_file_location("c17_real_geometric_topology",path)

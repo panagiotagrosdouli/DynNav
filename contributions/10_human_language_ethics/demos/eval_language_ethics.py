@@ -1,6 +1,4 @@
 import csv
-from pathlib import Path
-
 import sys
 from pathlib import Path
 
@@ -9,6 +7,7 @@ sys.path.insert(0, str(CODE_DIR))
 
 from language_safety_policy import LanguageSafetyPolicy
 from nlp_constraint_mapper import NLPConstraintMapper
+
 BASE = Path(__file__).resolve().parents[1]
 RESULTS = BASE / "results"
 

@@ -1,10 +1,11 @@
 """Actual ROS2 Float64 risk replay of a pinned FR079 recording (not LaserScan or actuation)."""
 import argparse
 import json
-from pathlib import Path
 import time
+from pathlib import Path
 
-from eval_native_cross_site_pareto import read_site, proxy, SafeModeConfig, SafeModeController
+from eval_native_cross_site_pareto import SafeModeConfig, SafeModeController, proxy, read_site
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -24,7 +25,7 @@ def main():
     node = Node("c05_fr079_recorded_risk_roundtrip")
     pub = node.create_publisher(Float64, "/c05/risk_proxy", 10)
     inbox = []
-    sub = node.create_subscription(String, "/c05/mode_diagnostics",
+    node.create_subscription(String, "/c05/mode_diagnostics",
                                    lambda m: inbox.append(json.loads(m.data)),
                                    QoSProfile(depth=10, durability=DurabilityPolicy.TRANSIENT_LOCAL))
     reference = SafeModeController(SafeModeConfig(emergency_exit_risk=.65, emergency_exit_count=5))

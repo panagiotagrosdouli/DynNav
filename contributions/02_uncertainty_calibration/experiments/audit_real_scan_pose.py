@@ -1,7 +1,11 @@
 """Real recorded Freiburg FLASER clearance audit; no simulated trajectories."""
-import sys,json,hashlib,math
+import hashlib
+import json
+import sys
 from pathlib import Path
+
 import numpy as np
+
 b=Path(sys.argv[1]).read_bytes()
 assert hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()=='623a2c6ded99c1fb4c0b1ef7697547bec08cf32d'
 scans=[]

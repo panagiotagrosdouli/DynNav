@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-from decimal import Decimal, InvalidOperation, ROUND_FLOOR
+from decimal import ROUND_FLOOR, Decimal, InvalidOperation
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -62,7 +62,7 @@ def summarize(events, window_us=10_000, tau_us=30_000, width=240, height=180):
     counts = np.diff(cuts)
     last = np.full((height, width, 2), -1, dtype=np.int64)
     surfaces = []
-    for i, (start, stop) in enumerate(zip(cuts[:-1], cuts[1:])):
+    for i, (start, stop) in enumerate(zip(cuts[:-1], cuts[1:], strict=False)):
         batch = events[start:stop]
         np.maximum.at(last, (batch[:, 2], batch[:, 1], 1 - batch[:, 3]), t[start:stop])
         seen = last >= 0

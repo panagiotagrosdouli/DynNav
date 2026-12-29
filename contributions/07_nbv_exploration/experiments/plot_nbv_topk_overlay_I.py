@@ -1,8 +1,7 @@
 # plot_nbv_topk_overlay_I.py
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-
 from irreversibility_map import (
     IrreversibilityConfig,
     build_irreversibility_map,
@@ -13,7 +12,7 @@ from run_irreversibility_bottleneck_sweep import add_bottleneck_wall, pick_start
 
 def load_topk(path: str):
     df = pd.read_csv(path)
-    return list(zip(df["y"].astype(int), df["x"].astype(int)))
+    return list(zip(df["y"].astype(int), df["x"].astype(int), strict=False))
 
 
 def scatter_points(ax, pts, marker, label, color):
@@ -77,7 +76,7 @@ def main():
         ("Top-10: IG − αI − β(1−R)", top_full, "tab:green"),
     ]
 
-    for ax, (title, pts, color) in zip(axes, panels):
+    for ax, (title, pts, color) in zip(axes, panels, strict=False):
         im = ax.imshow(I_world, origin="upper", vmin=0, vmax=1, cmap="inferno")
         scatter_points(ax, pts, marker="*", label="top-10 goals", color=color)
         ax.scatter(

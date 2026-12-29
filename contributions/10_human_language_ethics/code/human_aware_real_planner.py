@@ -18,15 +18,15 @@ Generic wrapper για οποιονδήποτε risk-aware planner στο repo.
   3) Reject unsupported planners rather than silently dropping the risk weight.
 """
 
-from typing import Any, Tuple
 import inspect
+from typing import Any
 
 if __package__:
-    from .user_preferences import parse_human_preference, HumanPreference
-    from .human_risk_policy import HumanRiskPolicy, HumanRiskConfig
+    from .human_risk_policy import HumanRiskConfig, HumanRiskPolicy
+    from .user_preferences import HumanPreference, parse_human_preference
 else:
-    from user_preferences import parse_human_preference, HumanPreference
-    from human_risk_policy import HumanRiskPolicy, HumanRiskConfig
+    from human_risk_policy import HumanRiskConfig, HumanRiskPolicy
+    from user_preferences import HumanPreference, parse_human_preference
 
 
 class HumanAwarePlannerWrapper:
@@ -98,7 +98,7 @@ class HumanAwarePlannerWrapper:
         lambda_robot: float,
         *args,
         **kwargs,
-    ) -> Tuple[Any, float]:
+    ) -> tuple[Any, float]:
         """
         Παίρνει:
             lambda_robot: risk weight που θα είχε ο planner χωρίς άνθρωπο

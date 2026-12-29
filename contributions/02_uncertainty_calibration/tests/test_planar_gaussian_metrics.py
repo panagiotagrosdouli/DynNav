@@ -30,7 +30,7 @@ class GaussianMetricsTests(unittest.TestCase):
     def test_anisotropic_covariance(self):
         cov = np.tile(np.array([[2., 1.], [1., 2.]]), (2, 1, 1))
         error = np.array([[1., 2.], [3., -1.]])
-        expected = np.mean([e @ np.linalg.inv(p) @ e for e, p in zip(error, cov)])
+        expected = np.mean([e @ np.linalg.inv(p) @ e for e, p in zip(error, cov, strict=False)])
         r = MOD.evaluate_planar_gaussian(error, np.zeros_like(error), cov)
         self.assertAlmostEqual(r['mean_nees'], expected)
 

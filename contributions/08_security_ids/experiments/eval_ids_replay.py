@@ -1,10 +1,10 @@
 import argparse
 import os
+
 import numpy as np
 import pandas as pd
-
+from attack_injector import AttackConfig, AttackInjector
 from ukf_fusion import UKF
-from attack_injector import AttackInjector, AttackConfig
 
 
 # -------------------------------------------------

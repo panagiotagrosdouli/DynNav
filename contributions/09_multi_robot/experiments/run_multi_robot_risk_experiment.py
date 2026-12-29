@@ -24,26 +24,24 @@ run_multi_robot_risk_experiment.py
 
 import csv
 import random
-from typing import List, Dict, Tuple
-from multi_robot_disagreement import disagreement_maxmin, disagreement_variance
+
 import numpy as np
 from multi_robot_risk_allocation import (
-    RobotState,
     CellTarget,
+    RobotState,
     assign_tasks_hungarian,
     assign_with_risk_profiles,
 )
-
 
 # --------------------------------------------------------------------------- #
 # Scenario generation
 # --------------------------------------------------------------------------- #
 
 def generate_random_robots(num_robots: int,
-                           x_range: Tuple[float, float] = (0.0, 10.0),
-                           y_range: Tuple[float, float] = (0.0, 10.0)
-                           ) -> List[RobotState]:
-    robots: List[RobotState] = []
+                           x_range: tuple[float, float] = (0.0, 10.0),
+                           y_range: tuple[float, float] = (0.0, 10.0)
+                           ) -> list[RobotState]:
+    robots: list[RobotState] = []
     for i in range(num_robots):
         x = random.uniform(*x_range)
         y = random.uniform(*y_range)
@@ -52,16 +50,16 @@ def generate_random_robots(num_robots: int,
 
 
 def generate_random_targets(num_targets: int,
-                            x_range: Tuple[float, float] = (0.0, 10.0),
-                            y_range: Tuple[float, float] = (0.0, 10.0),
+                            x_range: tuple[float, float] = (0.0, 10.0),
+                            y_range: tuple[float, float] = (0.0, 10.0),
                             risk_mode: str = "mixed"
-                            ) -> List[CellTarget]:
+                            ) -> list[CellTarget]:
     """
     risk_mode:
         - "mixed": ομοιόμορφο risk στη [0, 1]
         - "clustered_high": κάποια περιοχή έχει πιο υψηλό avg risk
     """
-    targets: List[CellTarget] = []
+    targets: list[CellTarget] = []
 
     if risk_mode == "clustered_high":
         # ορίζουμε μία "επικίνδυνη" περιοχή π.χ. στο πάνω δεξί τεταρτημόριο
@@ -89,10 +87,10 @@ def generate_random_targets(num_targets: int,
     return targets
 
 def per_robot_risk_burden(
-    robots: List[RobotState],
-    targets: List[CellTarget],
+    robots: list[RobotState],
+    targets: list[CellTarget],
     assignments,
-) -> Dict[int, float]:
+) -> dict[int, float]:
     """
     Returns dict robot_id -> sum(target.risk) for targets assigned to that robot.
     Handles common assignment formats:
@@ -131,9 +129,9 @@ def per_robot_risk_burden(
 # --------------------------------------------------------------------------- #
 
 def compute_assignment_metrics(
-    robots: List[RobotState],
-    targets: List[CellTarget],
-    assignments: List[Tuple[int, int]],
+    robots: list[RobotState],
+    targets: list[CellTarget],
+    assignments: list[tuple[int, int]],
     total_cost: float,
 ):
     """
@@ -145,8 +143,8 @@ def compute_assignment_metrics(
     - max risk
     """
     # map από id -> object για γρήγορη πρόσβαση
-    robot_map: Dict[int, RobotState] = {r.id: r for r in robots}
-    target_map: Dict[int, CellTarget] = {t.id: t for t in targets}
+    robot_map: dict[int, RobotState] = {r.id: r for r in robots}
+    target_map: dict[int, CellTarget] = {t.id: t for t in targets}
 
     distances = []
     risks = []
@@ -189,8 +187,8 @@ def compute_assignment_metrics(
 # --------------------------------------------------------------------------- #
 
 def run_policy_uniform_risk(
-    robots: List[RobotState],
-    targets: List[CellTarget],
+    robots: list[RobotState],
+    targets: list[CellTarget],
     w_dist: float,
     w_risk: float,
 ):
@@ -202,8 +200,8 @@ def run_policy_uniform_risk(
 
 
 def run_policy_explorer_monitor(
-    robots: List[RobotState],
-    targets: List[CellTarget],
+    robots: list[RobotState],
+    targets: list[CellTarget],
     base_w_dist: float,
     base_w_risk: float,
 ):
@@ -214,7 +212,7 @@ def run_policy_explorer_monitor(
     - robot 2: conservative (alpha=2.0)   αν υπάρχει
     - τα υπόλοιπα robots: alpha=1.0
     """
-    risk_profile: Dict[int, float] = {}
+    risk_profile: dict[int, float] = {}
     if len(robots) > 0:
         risk_profile[robots[0].id] = 0.5  # explorer
     if len(robots) > 1:
@@ -234,8 +232,8 @@ def run_policy_explorer_monitor(
 
 
 def run_policy_all_conservative(
-    robots: List[RobotState],
-    targets: List[CellTarget],
+    robots: list[RobotState],
+    targets: list[CellTarget],
     base_w_dist: float,
     base_w_risk: float,
     alpha_conservative: float = 3.0,
@@ -243,7 +241,7 @@ def run_policy_all_conservative(
     """
     Όλα τα ρομπότ είναι πολύ ευαίσθητα στο ρίσκο.
     """
-    risk_profile: Dict[int, float] = {
+    risk_profile: dict[int, float] = {
         r.id: alpha_conservative for r in robots
     }
     assignments, total_cost = assign_with_risk_profiles(

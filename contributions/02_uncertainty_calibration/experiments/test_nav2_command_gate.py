@@ -1,13 +1,18 @@
 """Exercise native radius validity with real odometry and transport fault injection."""
-import sys,time,subprocess,json
+import json
+import subprocess
+import sys
+import time
 from pathlib import Path
+
 import numpy as np
 import rclpy
-from geometry_msgs.msg import TwistStamped,Vector3Stamped,Twist
-from rclpy.duration import Duration
-from std_msgs.msg import Bool,Float64
-from nav2_msgs.msg import SpeedLimit
 from eval_mrclam_neural_pilot import windows
+from geometry_msgs.msg import Twist, TwistStamped, Vector3Stamped
+from nav2_msgs.msg import SpeedLimit
+from rclpy.duration import Duration
+from std_msgs.msg import Bool, Float64
+
 root=Path(sys.argv[1])
 m=json.loads((Path(__file__).resolve().parent.parent/'results/c02_external_session_protocol_2026-12-13.json').read_text())
 paths=[x['paths'][0] for x in m['sources'] if x['session']==2 and x['robot']==1]

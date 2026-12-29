@@ -3,12 +3,22 @@
 Run: python contributions/01_learned_astar/experiments/ergo_pilot.py --episodes 40
 For real neural runs set --model to an existing C01 checkpoint. Never silently fall back.
 """
-import argparse,csv,hashlib,importlib.util,json,platform,random,sys,time
+import argparse
+import csv
+import hashlib
+import json
+import platform
+import random
+import sys
+import time
 from pathlib import Path
+
 import numpy as np
+
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"code"))
-from ergo_optimal import search,ExactMapCache
+from ergo_optimal import ExactMapCache, search
+
 
 def load_model(path):
     import torch
@@ -19,7 +29,7 @@ def load_model(path):
     try: state=torch.load(path,map_location="cpu",weights_only=True)
     except TypeError: state=torch.load(path,map_location="cpu")
     model.load_state_dict(state);model.eval()
-    from importlib.util import spec_from_file_location,module_from_spec
+    from importlib.util import module_from_spec, spec_from_file_location
     spec=spec_from_file_location("c01_reference",ROOT/"experiments"/"astar_learned_heuristic.py")
     m=module_from_spec(spec);sys.modules[spec.name]=m;spec.loader.exec_module(m)
     wrapper=m.LearnedHeuristicWrapper(model_path=path,mode="raw",allow_missing_model=False)

@@ -13,7 +13,7 @@ OUT_MD = RESULTS / "c08_security_ids_summary.md"
 def main():
     rows = []
 
-    with open(METHODS, "r") as f:
+    with open(METHODS) as f:
         reader = csv.DictReader(f)
         for r in reader:
             rows.append(r)

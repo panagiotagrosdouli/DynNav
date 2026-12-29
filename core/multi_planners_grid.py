@@ -1,7 +1,8 @@
-import numpy as np
-import matplotlib.pyplot as plt
-from collections import deque
 import heapq
+from collections import deque
+
+import matplotlib.pyplot as plt
+import numpy as np
 
 # Ποιον αλγόριθμο να κάνουμε plot ("bfs","dijkstra","greedy","astar")
 #PLANNER_TO_PLOT = "astar"
@@ -42,7 +43,7 @@ def valid_endpoints(grid, start, goal):
         return False
     h, w = grid.shape
     return all(isinstance(p, tuple) and len(p) == 2
-               and all(isinstance(v, (int, np.integer)) and not isinstance(v, (bool, np.bool_)) for v in p)
+               and all(isinstance(v, int | np.integer) and not isinstance(v, bool | np.bool_) for v in p)
                and 0 <= p[0] < h and 0 <= p[1] < w and grid[p] == 0
                for p in (start, goal))
 

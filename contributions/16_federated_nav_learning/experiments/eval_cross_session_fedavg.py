@@ -54,7 +54,11 @@ def file_sha(path):
 
 def run(directory, outdir, rounds=60):
     from eval_real_dingo_pseudoclient_fedavg import (
-        aligned_steps, centralized_fit, metric, offline_fedavg, read_original_bag,
+        aligned_steps,
+        centralized_fit,
+        metric,
+        offline_fedavg,
+        read_original_bag,
     )
     if not 1 <= rounds <= 300:
         raise ValueError("Rounds must be 1..300")
@@ -69,7 +73,7 @@ def run(directory, outdir, rounds=60):
                             "command_messages": len(commands), "aligned_steps": len(sessions[name]),
                             "start_s": odom[0][0], "end_s": odom[-1][0]}
     intervals = sorted((p["start_s"], p["end_s"]) for p in provenance.values())
-    if any(a[1] >= b[0] for a, b in zip(intervals, intervals[1:])):
+    if any(a[1] >= b[0] for a, b in zip(intervals, intervals[1:], strict=False)):
         raise ValueError("Source session time ranges overlap")
     X, Y, Xn, Yn, clients, test, norm = prepare_sessions(sessions)
     train = np.concatenate(clients)

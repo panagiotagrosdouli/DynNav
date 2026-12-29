@@ -1,15 +1,15 @@
 # returnability_map.py
-from dataclasses import dataclass
-from typing import Tuple, Optional
-import numpy as np
 import heapq
+from dataclasses import dataclass
+
+import numpy as np
 
 try:
-    from .grid_contract import grids, coord, unit, positive
+    from .grid_contract import coord, grids, positive, unit
 except ImportError:  # standalone historical scripts
-    from grid_contract import grids, coord, unit, positive
+    from grid_contract import coord, grids, positive, unit
 
-Coord = Tuple[int, int]
+Coord = tuple[int, int]
 
 
 @dataclass
@@ -34,7 +34,7 @@ def compute_return_cost_grid(
     free_mask: np.ndarray,
     I_grid: np.ndarray,
     base: Coord,
-    cfg: Optional[ReturnabilityConfig] = None,
+    cfg: ReturnabilityConfig | None = None,
 ) -> np.ndarray:
     """
     Dijkstra from base over admissible cells (I<=tau) to compute minimal return cost.

@@ -1,7 +1,8 @@
 import itertools
-from pathlib import Path
 import sys
+from pathlib import Path
 from types import SimpleNamespace
+
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "code"))
@@ -23,13 +24,13 @@ def test_tail_matches_threshold_formula():
 
 def test_interval_matches_all_corners():
     c = IntervalCandidate("a", 2, 1, (0.0, 0.3, 0.5), (0.5, 0.4, 1.0))
-    values = [2 + 3*fractional_cvar(x, 0.5) for x in itertools.product(*zip(c.lower_scores, c.upper_scores))]
+    values = [2 + 3*fractional_cvar(x, 0.5) for x in itertools.product(*zip(c.lower_scores, c.upper_scores, strict=False))]
     assert objective_interval(c, 3, 0.5) == pytest.approx((min(values), max(values)))
 
 
 def test_regret_matches_independent_box_corners():
     for a, b, c in itertools.product(((0, 0), (0, 2), (1, 3), (3, 4)), repeat=3):
-        box = dict(zip("abc", (a, b, c)))
+        box = dict(zip("abc", (a, b, c), strict=False))
         corners = list(itertools.product(*box.values()))
         expected = {name: max(x[i] - min(x) for x in corners) for i, name in enumerate(box)}
         assert minimax_regret(box) == expected

@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import heapq
 import math
-from typing import Optional
 
 import numpy as np
 
@@ -43,7 +42,7 @@ class NaiveReplanner:
         self,
         start: tuple[int, int],
         goal: tuple[int, int],
-    ) -> tuple[Optional[list[tuple[int, int]]], int]:
+    ) -> tuple[list[tuple[int, int]] | None, int]:
         H, W = self.H, self.W
 
         def in_bounds(x, y):
@@ -53,7 +52,7 @@ class NaiveReplanner:
             return int(self.grid[y, x]) == 0
 
         g: dict[tuple[int, int], float] = {start: 0.0}
-        parent: dict[tuple[int, int], Optional[tuple[int, int]]] = {start: None}
+        parent: dict[tuple[int, int], tuple[int, int] | None] = {start: None}
         open_pq = [(_heuristic(start, goal), 0.0, start)]
         closed: set[tuple[int, int]] = set()
         expansions = 0
@@ -67,7 +66,7 @@ class NaiveReplanner:
 
             if curr == goal:
                 path = []
-                node: Optional[tuple[int, int]] = curr
+                node: tuple[int, int] | None = curr
                 while node is not None:
                     path.append(node)
                     node = parent[node]
@@ -89,7 +88,7 @@ class NaiveReplanner:
 
         return None, expansions
 
-    def plan(self) -> Optional[list[tuple[int, int]]]:
+    def plan(self) -> list[tuple[int, int]] | None:
         path, exp = self._astar(self.start, self.goal)
         self.total_expansions += exp
         return path
@@ -97,7 +96,7 @@ class NaiveReplanner:
     def update_edge(self, x: int, y: int, blocked: bool) -> None:
         self.grid[y, x] = 1 if blocked else 0
 
-    def replan(self, new_start: Optional[tuple[int, int]] = None) -> Optional[list[tuple[int, int]]]:
+    def replan(self, new_start: tuple[int, int] | None = None) -> list[tuple[int, int]] | None:
         if new_start is not None:
             self.start = new_start
         path, exp = self._astar(self.start, self.goal)

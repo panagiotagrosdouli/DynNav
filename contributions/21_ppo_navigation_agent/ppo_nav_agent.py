@@ -21,7 +21,6 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass, field
-from typing import Optional
 
 import numpy as np
 
@@ -373,7 +372,7 @@ class PPOAgent:
                 layer.W = params[2 * index].detach().numpy().copy()
                 layer.b = params[2 * index + 1].detach().numpy().copy()
         self.actor.log_std = log_std.detach().numpy().copy()
-        return dict(zip(("policy_loss", "value_loss", "entropy", "total_loss"), np.mean(logs, axis=0).tolist()))
+        return dict(zip(("policy_loss", "value_loss", "entropy", "total_loss"), np.mean(logs, axis=0).tolist(), strict=False))
 
     def train(self, env: NavEnv, n_updates: int = 50) -> list[dict]:
         """Main training loop."""

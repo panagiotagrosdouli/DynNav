@@ -1,14 +1,15 @@
 from __future__ import annotations
 
-import os
 import argparse
+import os
+
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 import torch
 
-from contributions.learned_uncertainty_astar.code.train import load_model
 from contributions.hybrid_learned_astar.code.evaluate import evaluate_methods
+from contributions.learned_uncertainty_astar.code.train import load_model
 
 
 def make_grid(size: int = 40, obstacle_prob: float = 0.2, rng=None):

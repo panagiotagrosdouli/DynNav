@@ -1,7 +1,7 @@
 """Assemble C02/C03 route selection and C04 return cost for C05 diagnostics."""
+import math
 from dataclasses import dataclass
 from importlib import import_module
-import math
 
 import numpy as np
 
@@ -83,7 +83,7 @@ class MissionPairProducer:
         ids = snapshot.risk_sequence, snapshot.return_sequence
         if any(type(n) is not int or not 0 <= n < 2**64 for n in ids):
             return Production(None, "invalid_sequence")
-        if self.last_ids is not None and any(a <= b for a, b in zip(ids, self.last_ids)):
+        if self.last_ids is not None and any(a <= b for a, b in zip(ids, self.last_ids, strict=False)):
             return Production(None, "nonadvancing_sequence")
         self.last_ids = ids
         sentinel = self.return_cfg.unreachable_cost
@@ -105,7 +105,7 @@ class MissionPairProducer:
             if (not all(math.isfinite(t) and t >= 0 and 0 <= now-t < cfg.max_age_s
                         for t in times) or max(times)-min(times) > cfg.max_skew_s):
                 return build("stale_future_or_skewed_sources")
-            if self.last_times is not None and any(a <= b for a, b in zip(times[:2], self.last_times)):
+            if self.last_times is not None and any(a <= b for a, b in zip(times[:2], self.last_times, strict=False)):
                 return build("nonadvancing_source_time")
         except (AttributeError, TypeError, ValueError, OverflowError):
             return build("invalid_source_time")

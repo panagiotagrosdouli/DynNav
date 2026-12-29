@@ -12,17 +12,16 @@ analyze_safe_mode_results.py
 
 import csv
 from collections import defaultdict
-import numpy as np
-
-
 from pathlib import Path
+
+import numpy as np
 
 BASE = Path(__file__).resolve().parents[1]
 INPUT_CSV = BASE / "results" / "multi_robot_safe_mode_results.csv"
 
 def load_results(path: str):
     rows = []
-    with open(path, "r") as f:
+    with open(path) as f:
         reader = csv.DictReader(f)
         for row in reader:
             rows.append(row)

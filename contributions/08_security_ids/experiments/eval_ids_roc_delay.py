@@ -1,6 +1,5 @@
-import numpy as np
 import matplotlib.pyplot as plt
-
+import numpy as np
 from attack_aware_ukf import AttackAwareUKF, SensorConfig, f_constant_velocity, h_position
 
 
@@ -167,7 +166,7 @@ def main():
 
     # Detection delay stats at chosen thr
     delays = []
-    for nis_vo, y in zip(per_run_scores, per_run_labels):
+    for nis_vo, y in zip(per_run_scores, per_run_labels, strict=False):
         d = detection_delay(nis_vo, y, thr_star, attack_start)
         delays.append(d)
     delays = np.array(delays, float)

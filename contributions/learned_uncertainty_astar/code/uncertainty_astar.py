@@ -18,7 +18,6 @@ from __future__ import annotations
 import heapq
 import math
 from dataclasses import dataclass, field
-from typing import Optional
 
 import numpy as np
 
@@ -175,7 +174,7 @@ class LearnedUncertaintyHeuristic:
 
 @dataclass
 class AStarResult:
-    path: Optional[list[tuple[int, int]]]
+    path: list[tuple[int, int]] | None
     expansions: int
     path_length: float
     h_means: list[float] = field(default_factory=list)
@@ -217,7 +216,7 @@ def astar(
     H, W = grid.shape
 
     g_cost: dict[tuple[int, int], float] = {start: 0.0}
-    parent: dict[tuple[int, int], Optional[tuple[int, int]]] = {start: None}
+    parent: dict[tuple[int, int], tuple[int, int] | None] = {start: None}
     h_means_log: list[float] = []
     h_stds_log: list[float] = []
 
@@ -238,7 +237,7 @@ def astar(
 
         if curr == goal:
             path: list[tuple[int, int]] = []
-            node: Optional[tuple[int, int]] = curr
+            node: tuple[int, int] | None = curr
             while node is not None:
                 path.append(node)
                 node = parent[node]

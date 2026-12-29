@@ -5,10 +5,10 @@ This DOES NOT represent multiple robots, actual private sites, DDS transport,
 secure aggregation, differential privacy, or deployed robot control.
 """
 from __future__ import annotations
+
 import argparse
 import hashlib
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -20,8 +20,9 @@ C13=REPO/"contributions"/"13_latent_world_model"/"experiments"
 for folder in (MODULE,C13):
     if str(folder) not in sys.path:
         sys.path.insert(0,str(folder))
-from train_real_dingo_action_dynamics import read_original_bag,aligned_steps
-from federated_nav import FederatedServer,FedNavConfig,NavModel
+from federated_nav import FederatedServer, FedNavConfig, NavModel
+from train_real_dingo_action_dynamics import aligned_steps, read_original_bag
+
 
 def temporal_partition(sequence,n_clients=6):
     """Chronological 65/15/20 splits with disjoint temporal train shards."""

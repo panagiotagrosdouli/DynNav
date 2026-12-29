@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
-from typing import Optional
+
 import numpy as np
 
 logger = logging.getLogger(__name__)
@@ -205,7 +205,7 @@ class NeRFUncertaintyMapper:
 
     def uncertainty_to_exploration_weights(
         self, unc_map: np.ndarray,
-        occupancy: Optional[np.ndarray] = None
+        occupancy: np.ndarray | None = None
     ) -> np.ndarray:
         """
         Convert uncertainty map to exploration priority weights.

@@ -4,9 +4,9 @@ import hashlib
 import json
 import math
 import os
-from pathlib import Path
 import sys
 import time
+from pathlib import Path
 
 import numpy as np
 
@@ -90,13 +90,13 @@ def main():
         parser.error("isolated simulation only")
     if not math.isfinite(args.clearance) or args.clearance <= 0:
         parser.error("invalid clearance")
+    from collections import deque
+
     import rclpy
+    from nav_msgs.msg import Odometry
     from rclpy.node import Node
     from rclpy.qos import qos_profile_sensor_data
-    from nav_msgs.msg import Odometry
-    from sensor_msgs.msg import LaserScan, Image
-
-    from collections import deque
+    from sensor_msgs.msg import Image, LaserScan
     scans, odometry, images = deque(maxlen=32), deque(maxlen=128), deque(maxlen=8)
     rejected = dict(scan=0, odom=0, rgb=0)
 
@@ -139,7 +139,7 @@ def main():
     rclpy.init()
     node = Node("c20_clarity_failure_evidence")
     try:
-        subs = [node.create_subscription(t, name, cb, qos_profile_sensor_data) for t, name, cb in
+        [node.create_subscription(t, name, cb, qos_profile_sensor_data) for t, name, cb in
                 ((LaserScan, "/scan", on_scan), (Odometry, "/odom", on_odom), (Image, "/rgb", on_rgb))]
         deadline = time.monotonic() + 60
         pair = None

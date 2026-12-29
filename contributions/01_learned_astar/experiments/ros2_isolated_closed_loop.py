@@ -46,10 +46,10 @@ def main():
     args = parser.parse_args()
 
     import rclpy
-    from rclpy.node import Node
+    from geometry_msgs.msg import Twist
     from nav_msgs.msg import OccupancyGrid, Odometry
     from nav_msgs.srv import GetPlan
-    from geometry_msgs.msg import Twist
+    from rclpy.node import Node
     from std_msgs.msg import String
 
     class SimTrial(Node):
@@ -108,7 +108,6 @@ def main():
             self.odom_count += 1
 
         def start_request(self):
-            from geometry_msgs.msg import PoseStamped
             req = GetPlan.Request()
             req.start.header.frame_id = "map"
             req.goal.header.frame_id = "map"
@@ -144,7 +143,7 @@ def main():
                 return
             # Integrate the latest Twist delivered through ROS2 topic transport.
             # This is a kinematic model, not a physical or Gazebo robot.
-            old_x, old_y = self.x, self.y
+            _old_x, _old_y = self.x, self.y
             linear = clamp(float(self.last_cmd.linear.x), 0.65)
             angular = clamp(float(self.last_cmd.angular.z), 2.5)
             self.x += linear * math.cos(self.yaw) * self.sim_dt
@@ -212,7 +211,7 @@ def main():
         final_distance = math.hypot(node.x-2.625,node.y-2.625)
         executed_length = sum(
             math.hypot(b["x"]-a["x"],b["y"]-a["y"])
-            for a,b in zip(node.trace,node.trace[1:])
+            for a,b in zip(node.trace,node.trace[1:], strict=False)
         )
         diagnostics = [x for x in node.diag if x.get("mode")==args.mode]
         report={

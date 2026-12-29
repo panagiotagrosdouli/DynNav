@@ -1,5 +1,6 @@
 import numpy as np
 
+
 def clamp01(x: np.ndarray) -> np.ndarray:
     return np.clip(x, 0.0, 1.0)
 

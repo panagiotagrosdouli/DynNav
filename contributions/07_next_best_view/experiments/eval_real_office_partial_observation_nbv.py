@@ -7,6 +7,7 @@ of unknown cells in an ideal circular footprint, NOT sensed entropy.
 No robot or communication RSSI measurements are used.
 """
 from __future__ import annotations
+
 import argparse
 import csv
 import hashlib
@@ -16,9 +17,9 @@ from collections import deque
 from pathlib import Path
 
 import numpy as np
-from scipy.ndimage import binary_dilation, distance_transform_edt, label
 import yaml
 from dynnav.mapping.ros_map import load_ros_map
+from scipy.ndimage import binary_dilation, distance_transform_edt, label
 
 HERE=Path(__file__).resolve().parent
 CODE=HERE.parent/"code"
@@ -26,8 +27,8 @@ C03=HERE.parents[1]/"03_belief_risk_planning"/"experiments"
 for directory in (CODE,C03):
     if str(directory) not in sys.path:
         sys.path.insert(0,str(directory))
-from nbv_scoring import ViewCandidate,score_candidates,NBVWeights
 from eval_real_map_proximity_risk import occupancy
+from nbv_scoring import NBVWeights, ViewCandidate, score_candidates
 
 FOUR=np.array([[0,1,0],[1,1,1],[0,1,0]],dtype=bool)
 

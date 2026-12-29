@@ -25,27 +25,27 @@ Usage
 from __future__ import annotations
 
 import argparse
-import random
 from pathlib import Path
 
 import numpy as np
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader, TensorDataset, random_split
+
 if __package__:
-    from .uncertainty_heuristic_net import UncertaintyHeuristicNet, gaussian_nll_loss
     from .uncertainty_astar import (
         EuclideanHeuristic,
         astar,
         extract_features,
     )
+    from .uncertainty_heuristic_net import UncertaintyHeuristicNet, gaussian_nll_loss
 else:
-    from uncertainty_heuristic_net import UncertaintyHeuristicNet, gaussian_nll_loss
     from uncertainty_astar import (
         EuclideanHeuristic,
         astar,
         extract_features,
     )
+    from uncertainty_heuristic_net import UncertaintyHeuristicNet, gaussian_nll_loss
 
 
 # ---------------------------------------------------------------------------

@@ -1,9 +1,9 @@
 # world_templates.py
 from __future__ import annotations
-import numpy as np
-from typing import Tuple, Dict
 
-Coord = Tuple[int, int]
+import numpy as np
+
+Coord = tuple[int, int]
 
 
 def _risk_grid(grid):
@@ -31,7 +31,7 @@ def base_world(unc_grid: np.ndarray):
 # --------------------------------------------------
 def world_bottleneck(I_grid: np.ndarray, wall_I=0.95, door_I=0.6, thickness=2):
     _risk_values(wall_I, door_I)
-    if not isinstance(thickness, (int, np.integer)) or thickness < 1:
+    if not isinstance(thickness, int | np.integer) or thickness < 1:
         raise ValueError("thickness must be a positive integer")
     I = _risk_grid(I_grid)
     h, w = I.shape

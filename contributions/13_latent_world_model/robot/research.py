@@ -1,6 +1,7 @@
 """C13 Orion: contribution-owned, read-only simulation diagnostic."""
-from pathlib import Path
 import sys
+from pathlib import Path
+
 import numpy as np
 
 HERE=Path(__file__).resolve().parent
@@ -8,8 +9,10 @@ sys.path.insert(0,str(HERE.parents[2]))
 sys.path.insert(0,str(HERE.parents[2]/"scripts/dedicated_robot"))
 sys.path.insert(0,str(HERE.parent))
 from local_research_inputs import run, scan_arrays
+
+
 def evaluate(rows,clearance):
-    from latent_world_model import RSSM,RSSMConfig
+    from latent_world_model import RSSM, RSSMConfig
     from rollout_auditor import audit_rollouts
     ranges,valid=scan_arrays(rows)
     indices=np.linspace(0,1079,64,dtype=int)
@@ -18,7 +21,7 @@ def evaluate(rows,clearance):
     h=np.zeros(cfg.hidden_dim)
     # This is a stationary observation diagnostic; no measured command stream.
     z=np.zeros(cfg.latent_dim)
-    for r,v in zip(ranges,valid):
+    for r,v in zip(ranges,valid, strict=False):
         measured=np.where(v[indices],r[indices]/rows[0]["range_max"],0.)
         obs=np.concatenate([measured,v[indices].astype(float)])
         h=model.recurrent_step(h,z,np.zeros(2))

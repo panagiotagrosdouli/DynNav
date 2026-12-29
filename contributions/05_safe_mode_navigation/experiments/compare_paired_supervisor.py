@@ -1,6 +1,7 @@
 """Deterministic software comparison; synthetic map and receipt times only."""
-from importlib import import_module
 import json
+from importlib import import_module
+
 import numpy as np
 
 c04 = import_module("contributions.04_irreversibility_returnability.code.returnability_map")

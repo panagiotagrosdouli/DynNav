@@ -1,7 +1,9 @@
-from build_world_context import build_bottleneck_context
-from nbv_frontier_sampling import find_frontier_cells, filter_reachable_frontiers
-from nbv_irreversibility_scoring import score_candidates, topk
 import os
+
+from build_world_context import build_bottleneck_context
+from nbv_frontier_sampling import filter_reachable_frontiers, find_frontier_cells
+from nbv_irreversibility_scoring import score_candidates, topk
+
 
 def main():
     # =========================

@@ -3,8 +3,8 @@
 # ================================================================
 
 from dataclasses import dataclass
+
 import numpy as np
-from typing import List
 
 
 @dataclass
@@ -17,7 +17,7 @@ class Robot:
         return self.drift_estimate, self.uncertainty_estimate
 
 
-def fuse_uncertainty(robots: List[Robot]):
+def fuse_uncertainty(robots: list[Robot]):
     """
     Απλό fusion:
     - weighted average drift

@@ -13,7 +13,6 @@ from collections import Counter
 from pathlib import Path
 
 import numpy as np
-
 from dynnav.mapping.occupancy_grid import (
     OccupancyBeliefGrid,
     OccupancyGridMetadata,
@@ -21,13 +20,12 @@ from dynnav.mapping.occupancy_grid import (
 )
 from dynnav.recorded_causal_pairing import pair_causal_dingo
 from dynnav.recorded_dingo_adapter import load_dingo_recorded_dataset
+from eval_real_map_proximity_risk import search, validate_path
 from scripts.recorded_dingo_mapping_planner import (
     planar_sensor_geometry,
     read_direct_dynamic_tf,
     select_prior_tf,
 )
-
-from eval_real_map_proximity_risk import search, validate_path
 
 
 def later_labels(prior, later):

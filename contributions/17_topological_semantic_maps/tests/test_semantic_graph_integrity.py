@@ -10,8 +10,9 @@ import pytest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
+from topo_semantic_evaluator import build_demo_semantic_map
 from topo_semantic_map import TopologicalSemanticMap
-from topo_semantic_evaluator import build_demo_semantic_map, evaluate_grounding
+
 
 def test_embeddings_stable_between_python_hash_seeds():
     source=("import sys,json;sys.path.insert(0,sys.argv[1]);"

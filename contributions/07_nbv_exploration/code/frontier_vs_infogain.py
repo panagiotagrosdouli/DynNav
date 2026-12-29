@@ -20,12 +20,9 @@ from __future__ import annotations
 
 import heapq
 import math
-import random
 from dataclasses import dataclass, field
-from typing import Optional
 
 import numpy as np
-
 
 NEIGHBORS_4 = [(1, 0), (-1, 0), (0, 1), (0, -1)]
 
@@ -96,7 +93,7 @@ def _astar_known(
     known: np.ndarray,
     start: tuple[int, int],
     goal: tuple[int, int],
-) -> Optional[list[tuple[int, int]]]:
+) -> list[tuple[int, int]] | None:
     H, W = known.shape
 
     def free(x, y):
@@ -104,7 +101,8 @@ def _astar_known(
 
     g: dict = {start: 0.0}
     parent: dict = {start: None}
-    dist = lambda a, b: math.sqrt((a[0]-b[0])**2 + (a[1]-b[1])**2)
+    def dist(a, b):
+        return math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2)
     open_pq = [(dist(start, goal), 0.0, start)]
     closed: set = set()
 
@@ -140,7 +138,7 @@ def _astar_known(
 def _nearest_frontier(
     emap: ExplorationMap,
     robot: tuple[int, int],
-) -> Optional[tuple[int, int]]:
+) -> tuple[int, int] | None:
     fronts = emap.frontiers()
     if not fronts:
         return None
@@ -151,7 +149,7 @@ def _infogain_frontier(
     emap: ExplorationMap,
     robot: tuple[int, int],
     lambda_gain: float = 1.5,
-) -> Optional[tuple[int, int]]:
+) -> tuple[int, int] | None:
     """
     J(f) = dist(robot, f) - lambda * info_gain(f)
     info_gain = number of unknown cells within sensor radius of f
@@ -214,7 +212,7 @@ def run_exploration(
     replans = 0
     explored_over_time = [emap.explored_fraction]
     path_to_target: list[tuple[int, int]] = []
-    current_target: Optional[tuple[int, int]] = None
+    current_target: tuple[int, int] | None = None
 
     for _ in range(max_steps):
         if emap.explored_fraction >= 0.99:

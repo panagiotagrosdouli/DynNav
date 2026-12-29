@@ -5,9 +5,15 @@ training split. Any fake speed perturbation is injected only into in-memory
 heldout streams; NEVER sent to actual ROS2 TF, robot or communications.
 """
 from __future__ import annotations
-import argparse,csv,hashlib,json
+
+import argparse
+import csv
+import hashlib
+import json
 from pathlib import Path
-from eval_real_dingo_odometry_synthetic_attack import read_recorded_odometry,evaluate_odometry
+
+from eval_real_dingo_odometry_synthetic_attack import evaluate_odometry, read_recorded_odometry
+
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

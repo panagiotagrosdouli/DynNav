@@ -1,12 +1,7 @@
-import numpy as np
-import pandas as pd
 import math
 
-from info_gain_planner import (
-    load_coverage_grid,
-    load_uncertainty_grid,
-    compute_entropy_map
-)
+import pandas as pd
+from info_gain_planner import compute_entropy_map, load_coverage_grid, load_uncertainty_grid
 
 
 def compute_vo_drift(vo_df):

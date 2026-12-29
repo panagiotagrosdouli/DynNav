@@ -4,13 +4,13 @@ No retuning; no actuation; the FR079-style minimum-range proxy is not a
 collision label. External mirrors are processed and geometry is assumed.
 """
 import argparse
-from collections import Counter
 import hashlib
 import json
 import math
-from pathlib import Path
 import sys
 import urllib.request
+from collections import Counter
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "code"))
 from safe_mode_controller import SafeModeConfig, SafeModeController
@@ -62,7 +62,8 @@ def proxy(site, ranges):
     if n < 2:
         return 1., True
     increment = .5 if site == "fr079" else 180 / (n - 1)
-    valid = lambda x: math.isfinite(x) and x >= .05
+    def valid(x):
+        return math.isfinite(x) and x >= 0.05
     values = [x for x in ranges if valid(x)]
     front = [x for i, x in enumerate(ranges) if abs(-90 + increment * i) <= 15]
     fault = len(values) / n < .9 or not front or sum(map(valid, front)) / len(front) < .9
@@ -71,7 +72,7 @@ def proxy(site, ranges):
 
 
 def evaluate(site, rows):
-    timed = all(math.isfinite(t) for t, _ in rows) and all(a[0] < b[0] for a, b in zip(rows, rows[1:]))
+    timed = all(math.isfinite(t) for t, _ in rows) and all(a[0] < b[0] for a, b in zip(rows, rows[1:], strict=False))
     inputs = [(t, *proxy(site, ranges)) for t, ranges in rows]
     results = {}
     for policy, (threshold, count) in POLICIES.items():

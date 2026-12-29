@@ -1,12 +1,12 @@
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
 import math
 
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 from info_gain_planner import (
+    compute_entropy_map,
     load_coverage_grid,
     load_uncertainty_grid,
-    compute_entropy_map,
 )
 
 
@@ -49,7 +49,6 @@ def connected_components(mask: np.ndarray) -> list:
     """
     rows, cols = mask.shape
     visited = np.zeros_like(mask, dtype=bool)
-    components = []
 
     for r in range(rows):
         for c in range(cols):
@@ -64,8 +63,8 @@ def connected_components(mask: np.ndarray) -> list:
                 cr, cc = queue.pop(0)
                 comp.append((cr, cc))
 
-                for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
-                    rr = cr + dr
+                for dr, _dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+                    cr + dr
                     cc = cc = cc  # dummy
             # Oops, να το δώσω σωστό από την αρχή χωρίς μπέρδεμα:
 

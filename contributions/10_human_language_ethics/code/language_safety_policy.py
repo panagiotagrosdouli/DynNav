@@ -12,7 +12,6 @@ Implementation:
 """
 
 from dataclasses import dataclass
-from typing import Dict, List
 
 
 @dataclass
@@ -27,10 +26,10 @@ class LanguageSafetyConfig:
 class LanguageSafetyDecision:
     risk_scale: float
     uncertainty_scale: float
-    factors: List[str]
+    factors: list[str]
     explanation: str
 
-    def to_dict(self) -> Dict:
+    def to_dict(self) -> dict:
         return {
             "risk_scale": self.risk_scale,
             "uncertainty_scale": self.uncertainty_scale,
@@ -55,7 +54,7 @@ class LanguageSafetyPolicy:
         Each rule:
             (keywords, risk_multiplier, uncertainty_multiplier, description)
         """
-        self._rules: List[tuple[list[str], float, float, str]] = [
+        self._rules: list[tuple[list[str], float, float, str]] = [
             # Crowding / many people
             (
                 [
@@ -147,7 +146,7 @@ class LanguageSafetyPolicy:
         ]
 
         # Explicit neutral markers
-        self._neutral_markers: List[str] = [
+        self._neutral_markers: list[str] = [
             "nothing special",
             "normal",
             "safe",
@@ -174,7 +173,7 @@ class LanguageSafetyPolicy:
         # Hazard rules take precedence over neutral language.
         risk = self.config.base_risk
         uncert = self.config.base_uncertainty
-        activated_factors: List[str] = []
+        activated_factors: list[str] = []
 
         for keywords, r_mult, u_mult, desc in self._rules:
             if any(k.lower() in text for k in keywords):

@@ -1,7 +1,8 @@
-import numpy as np
-import matplotlib.pyplot as plt
 import math
 import random
+
+import matplotlib.pyplot as plt
+import numpy as np
 
 GRID_H, GRID_W = 100, 100
 
@@ -44,7 +45,7 @@ def rrt_star(grid, start, goal, step=4, radius=15, max_iters=4000):
     best_cost = float("inf")
     cost_history = []
 
-    for it in range(max_iters):
+    for _it in range(max_iters):
         # uniform sampling
         if random.random() < 0.05:
             rnd = goal
@@ -168,7 +169,7 @@ def informed_rrt_star(grid, start, goal, step=4, radius=15, max_iters=4000):
     best_cost = float("inf")
     cost_history = []
 
-    for it in range(max_iters):
+    for _it in range(max_iters):
         # Informed sampling: αν έχουμε βρει ήδη λύση, δειγμάτισε στο ellipsoid
         rnd = None
         if best_goal is not None:

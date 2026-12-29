@@ -1,14 +1,14 @@
 """C27 reference: exact model-conditional return connectivity on live SLAM."""
 import argparse
-from collections import deque
 import hashlib
-from itertools import product
 import json
 import math
 import os
-from pathlib import Path
 import sys
 import time
+from collections import deque
+from itertools import product
+from pathlib import Path
 
 import numpy as np
 from scipy.ndimage import label
@@ -35,7 +35,7 @@ def evaluate(occupancy):
     region=components==int(np.argmax(sizes))
     h,w=a.shape
     ys,xs=np.where(region)
-    grid=GridMap.from_obstacles(w,h,((int(x),int(y)) for y,x in zip(*np.where(~free))))
+    grid=GridMap.from_obstacles(w,h,((int(x),int(y)) for y,x in zip(*np.where(~free), strict=False)))
     safe=(int(xs[0]),int(ys[0]))
     prev={safe:None}
     queue=deque([safe])
@@ -63,7 +63,7 @@ def evaluate(occupancy):
         for flags in product((False,True),repeat=len(cells)):
             realized=free.copy()
             probability=1.
-            for (x,y),closed in zip(cells,flags):
+            for (x,y),closed in zip(cells,flags, strict=False):
                 probability*=p if closed else 1-p
                 if closed:
                     realized[y,x]=False
@@ -87,7 +87,7 @@ def evaluate(occupancy):
         results.append(dict(case=name,cells=cells,values=values))
     checks=dict(baseline_connected=all(r["values"][0]["exact"]==1. for r in results),
                 oracle_agreement=all(v["absolute_difference"]<=1e-10 for r in results for v in r["values"]),
-                monotone=all(all(a["exact"]+1e-10>=b["exact"] for a,b in zip(r["values"],r["values"][1:])) for r in results),
+                monotone=all(all(a["exact"]+1e-10>=b["exact"] for a,b in zip(r["values"],r["values"][1:], strict=False)) for r in results),
                 deterministic_local_cut_disconnects=results[1]["values"][-1]["exact"]==0.)
     return dict(passed=all(checks.values()),checks=checks,safe_cell=safe,probe_cell=probe,
                 observed_free_cells=int(free.sum()),connected_cells=int(region.sum()),
@@ -102,10 +102,11 @@ def main():
     if os.environ.get("ROS_DOMAIN_ID")!="76" or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")!="LOCALHOST":
         parser.error("isolated simulation only")
     import rclpy
-    from rclpy.node import Node
-    from rclpy.qos import DurabilityPolicy,QoSProfile,ReliabilityPolicy
-    from nav_msgs.msg import OccupancyGrid,Path as RosPath
     from geometry_msgs.msg import PoseStamped
+    from nav_msgs.msg import OccupancyGrid
+    from nav_msgs.msg import Path as RosPath
+    from rclpy.node import Node
+    from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 
     args.out.mkdir(parents=True,exist_ok=True)
     report=dict(id="C27",reference_platform="C04 Odysseus (reused hardware model only)",
@@ -122,7 +123,7 @@ def main():
                 and sum(v==0 for v in msg.data)>=100):
             maps[:]=[msg]
     try:
-        sub=node.create_subscription(OccupancyGrid,"/map",receive,qos)
+        node.create_subscription(OccupancyGrid,"/map",receive,qos)
         pub=node.create_publisher(RosPath,"/dynnav/c27_reference_path",10)
         deadline=time.monotonic()+45
         while rclpy.ok() and time.monotonic()<deadline and not maps:

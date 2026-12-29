@@ -20,9 +20,7 @@ CODE=ROOT/"code"
 if str(CODE) not in sys.path:
     sys.path.insert(0,str(CODE))
 
-from uncertainty_calibrator import (
-    GlobalScaleCalibrator, QuantileBinCalibrator, absolute_error, evaluate_calibration
-)
+from uncertainty_calibrator import GlobalScaleCalibrator, QuantileBinCalibrator, absolute_error, evaluate_calibration
 
 DEFAULT_INPUT=ROOT/"results"/"uncertainty_error_data.csv"
 

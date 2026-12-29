@@ -16,8 +16,8 @@ experimental instrument, not a formal safety certificate.
 from __future__ import annotations
 
 from collections import deque
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass
-from typing import Iterable
 
 import numpy as np
 

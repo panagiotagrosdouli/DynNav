@@ -2,17 +2,16 @@ from __future__ import annotations
 
 import heapq
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Tuple
+
 import numpy as np
 
-
-GridPos = Tuple[int, int]
+GridPos = tuple[int, int]
 
 
 @dataclass
 class SearchResult:
     found: bool
-    path: List[GridPos]
+    path: list[GridPos]
     path_cost: float
     expansions: int
     fallback_rate: float
@@ -20,9 +19,9 @@ class SearchResult:
 
 
 def reconstruct_path(
-    came_from: Dict[GridPos, GridPos],
+    came_from: dict[GridPos, GridPos],
     current: GridPos,
-) -> List[GridPos]:
+) -> list[GridPos]:
     path = [current]
     while current in came_from:
         current = came_from[current]
@@ -31,7 +30,7 @@ def reconstruct_path(
     return path
 
 
-def get_neighbors(node: GridPos, grid: np.ndarray) -> List[GridPos]:
+def get_neighbors(node: GridPos, grid: np.ndarray) -> list[GridPos]:
     rows, cols = grid.shape
     r, c = node
     nbrs = []
@@ -50,11 +49,11 @@ def hybrid_astar(
 ) -> SearchResult:
     heuristic.reset_stats()
 
-    open_heap: List[Tuple[float, float, GridPos]] = []
+    open_heap: list[tuple[float, float, GridPos]] = []
     heapq.heappush(open_heap, (0.0, 0.0, start))
 
-    came_from: Dict[GridPos, GridPos] = {}
-    g_score: Dict[GridPos, float] = {start: 0.0}
+    came_from: dict[GridPos, GridPos] = {}
+    g_score: dict[GridPos, float] = {start: 0.0}
     closed = set()
 
     expansions = 0

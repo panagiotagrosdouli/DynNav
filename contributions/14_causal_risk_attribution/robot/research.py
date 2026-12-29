@@ -1,6 +1,7 @@
 """C14 Socrates: contribution-owned, read-only simulation diagnostic."""
-from pathlib import Path
 import sys
+from pathlib import Path
+
 import numpy as np
 
 HERE=Path(__file__).resolve().parent
@@ -8,6 +9,8 @@ sys.path.insert(0,str(HERE.parents[2]))
 sys.path.insert(0,str(HERE.parents[2]/"scripts/dedicated_robot"))
 sys.path.insert(0,str(HERE.parent))
 from local_research_inputs import run, scan_arrays
+
+
 def evaluate(rows,clearance):
     from causal_risk import NavigationSCM
     ranges,valid=scan_arrays(rows)

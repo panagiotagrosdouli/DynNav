@@ -86,7 +86,7 @@ def compare(a, b):
         for k in b:
             compare(a[k], b[k])
     elif isinstance(b, float):
-        if isinstance(a, bool) or not isinstance(a, (int, float)) or not math.isclose(a, b, rel_tol=1e-10, abs_tol=1e-12):
+        if isinstance(a, bool) or not isinstance(a, int | float) or not math.isclose(a, b, rel_tol=1e-10, abs_tol=1e-12):
             raise AssertionError((a, b))
     elif type(a) is not type(b) or a != b:
         raise AssertionError((a, b))

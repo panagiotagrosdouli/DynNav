@@ -15,8 +15,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 
 import numpy as np
-
-from gaussian_splatting_map import GSMapConfig, GaussianSplattingMap
+from gaussian_splatting_map import GaussianSplattingMap, GSMapConfig
 
 
 @dataclass(frozen=True)

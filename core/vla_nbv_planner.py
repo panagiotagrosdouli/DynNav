@@ -1,8 +1,8 @@
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
 import math
 
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 
 
 def generate_viewpoints(x, y, radius=2.0, count=8):
@@ -10,7 +10,7 @@ def generate_viewpoints(x, y, radius=2.0, count=8):
     Δημιουργεί 'count' viewpoints γύρω από το cluster centroid (x,y)
     σε κύκλο.
     """
-    if not all(math.isfinite(v) for v in (x, y, radius)) or radius < 0 or not isinstance(count, (int, np.integer)) or count <= 0:
+    if not all(math.isfinite(v) for v in (x, y, radius)) or radius < 0 or not isinstance(count, int | np.integer) or count <= 0:
         raise ValueError("invalid viewpoint geometry")
     pts = []
     for i in range(count):
@@ -85,7 +85,7 @@ if __name__ == "__main__":
         from .multiobj_planner import load_vla_config
     else:
         from multiobj_planner import load_vla_config
-    from info_gain_planner import load_coverage_grid, load_uncertainty_grid, compute_entropy_map, load_cluster_centroids
+    from info_gain_planner import compute_entropy_map, load_cluster_centroids, load_coverage_grid, load_uncertainty_grid
     coverage_csv = "coverage_grid_with_uncertainty_vla.csv"
     clusters_csv = "cluster_waypoints.csv"
     output_goal = "vla_nbv_goal.csv"

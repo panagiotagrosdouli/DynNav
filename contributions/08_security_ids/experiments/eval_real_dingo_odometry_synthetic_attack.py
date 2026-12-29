@@ -6,18 +6,21 @@ real cybersecurity incident or network was attacked. No alarm is labeled
 a true original attack without independent ground truth.
 """
 from __future__ import annotations
+
 import argparse
 import hashlib
 import json
 import math
 import sys
 from pathlib import Path
+
 import numpy as np
 
 CODE=Path(__file__).resolve().parents[1]/"code"
 if str(CODE) not in sys.path:
     sys.path.insert(0,str(CODE))
-from cusum_detector import CUSUMConfig,CUSUMDetector
+from cusum_detector import CUSUMConfig, CUSUMDetector
+
 
 def read_recorded_odometry(bag):
     from rosbags.highlevel import AnyReader

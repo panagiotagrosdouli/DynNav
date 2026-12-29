@@ -1,9 +1,9 @@
-import numpy as np
-import pandas as pd
-import math
 import json
+import math
 import os
 
+import numpy as np
+import pandas as pd
 
 
 # =========================
@@ -40,7 +40,7 @@ def load_vla_config(path: str = "vla_config.json"):
             "region": "full",
             "priority": "combined",
         }
-    with open(path, "r", encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         cfg = json.load(f)
     print("[MO+VLA] Loaded VLA config:", cfg)
     # safety defaults
@@ -105,7 +105,7 @@ def apply_region_filter(centroids_df: pd.DataFrame,
         rows_u, cols_u = U_map.shape
         u_means = []
         radius = 3
-        for x, y in zip(xs, ys):
+        for x, y in zip(xs, ys, strict=False):
             c_row = int(round(y))
             c_col = int(round(x))
             r_min = max(0, c_row - radius)
@@ -154,7 +154,7 @@ def compute_multiobjective_scores(
     for grid in (H_map, U_map):
         if np.any(np.isinf(grid)) or np.any(grid < 0):
             raise ValueError("gain maps must be nonnegative and cannot contain infinity")
-    if not isinstance(window_radius, (int, np.integer)) or window_radius < 0:
+    if not isinstance(window_radius, int | np.integer) or window_radius < 0:
         raise ValueError("window radius must be a nonnegative integer")
     if not all(math.isfinite(w) and w >= 0 for w in (w_ent, w_unc, w_cost)):
         raise ValueError("weights must be finite and nonnegative")
@@ -246,7 +246,10 @@ def approximate_pareto_front(df_scores: pd.DataFrame) -> pd.DataFrame:
 # =========================
 if __name__ == "__main__":
     from info_gain_planner import (
-        load_coverage_grid, load_uncertainty_grid, compute_entropy_map, load_cluster_centroids,
+        compute_entropy_map,
+        load_cluster_centroids,
+        load_coverage_grid,
+        load_uncertainty_grid,
     )
     coverage_csv = "coverage_grid_with_uncertainty.csv"
     centroids_csv = "cluster_waypoints.csv"

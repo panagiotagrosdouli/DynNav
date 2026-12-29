@@ -7,6 +7,7 @@ NO causal identification, physical intervention, collision-probability
 calibration, onboard C14 motion or controller action is claimed.
 """
 from __future__ import annotations
+
 import argparse
 import hashlib
 import json
@@ -38,7 +39,7 @@ def valid_motion_samples(path):
     if len(samples)<300:
         raise ValueError("Insufficient genuinely recorded odometry")
     rates=[]
-    for first,second in zip(samples,samples[1:]):
+    for first,second in zip(samples,samples[1:], strict=False):
         dt=second[0]-first[0]
         if not .01<=dt<=.5:
             continue

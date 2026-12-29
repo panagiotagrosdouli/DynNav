@@ -2,6 +2,7 @@
 import importlib.util
 import sys
 from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -21,8 +22,6 @@ def test_body_motion_rotation_and_yaw_wrap():
     assert dt==pytest.approx(.1)
 
 def test_aligned_command_never_leaks_future_command():
-    odom=[(.05,0.,0.,0.),(.15,.01,0.,0.),(.25,.02,0.,0.),(.35,.03,0.,0.)]
-    commands=[(.00,.10,.00),(.20,.90,.00),(.4,10.,0.)]
     # Too few steps for a full real training run, but alignment itself should
     # reject as underpowered; replicate physically realistic intervals instead.
     full_odom=[(i*.1,i*.01,0.,0.) for i in range(250)]

@@ -27,7 +27,7 @@ def audit(report, classical, manifest, directory):
     require([r['horizon_s'] for r in report['results']] == [1, 3], 'Horizon mismatch')
     require([r['horizon_s'] for r in classical['results']] == [1, 3], 'Classical horizon mismatch')
     summaries = []
-    for native, reference in zip(report['results'], classical['results']):
+    for native, reference in zip(report['results'], classical['results'], strict=False):
         h = native['horizon_s']; counts = COUNTS[h]
         require(native['robot_windows'] == reference['robot_windows'] == counts, 'Window counts mismatch')
         require([f['test_robot'] for f in native['folds']] == list(range(1, 6)), 'Fold IDs mismatch')
@@ -53,8 +53,8 @@ def audit(report, classical, manifest, directory):
                 rows = [f['levels'][level][m] for f in native['folds']]
                 for mode, c, r in [('pooled',3,4), ('max_group',5,6)]:
                     coverage = sum(row[c] for row in rows)/sum(counts)
-                    worst = min(row[c]/n for row,n in zip(rows,counts))
-                    radius = 100*sum(row[r]*n for row,n in zip(rows,counts))/sum(counts)
+                    worst = min(row[c]/n for row,n in zip(rows,counts, strict=False))
+                    radius = 100*sum(row[r]*n for row,n in zip(rows,counts, strict=False))/sum(counts)
                     entry = dict(horizon_s=h, level=float(level), method=method, mode=mode,
                                  coverage=coverage, worst_robot_coverage=worst, mean_radius_cm=radius,
                                  empirical_worst_target_met=worst >= float(level))

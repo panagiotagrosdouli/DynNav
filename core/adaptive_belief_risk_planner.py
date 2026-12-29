@@ -8,10 +8,10 @@ This adapter replays a retained lambda sweep; it does not execute a live planner
 Scenario IDs label replay iterations, not independent trials.
 """
 
-import csv
 import argparse
+import csv
 from pathlib import Path
-from typing import Dict, Any, Optional
+from typing import Any
 
 if __package__:
     from .adaptive_risk_policy import AdaptiveRiskPolicy, RiskContext
@@ -26,8 +26,8 @@ else:
 def run_belief_risk_planner(
     lambda_value: float,
     scenario_id: int,
-    config_path: Optional[str] = None,
-) -> Dict[str, Any]:
+    config_path: str | None = None,
+) -> dict[str, Any]:
     """
     Offline adapter που αντλεί metrics από belief_risk_lambda_sweep.csv
     αντί να καλεί κανονικό planner.
@@ -41,9 +41,9 @@ def run_belief_risk_planner(
     να αγγίξουμε ακόμη τον πλήρη ROS/πλοηγό.
     """
 
-    from pathlib import Path
-    import math
     import csv
+    import math
+    from pathlib import Path
 
     csv_path = Path(config_path) if config_path else Path(__file__).resolve().parents[1] / "contributions/03_belief_risk_planning/results/belief_risk_lambda_sweep.csv"
     with csv_path.open(encoding="utf-8", newline="") as f:
@@ -54,7 +54,7 @@ def run_belief_risk_planner(
         raise ValueError("invalid lambda")
 
     # helper για να βρούμε τιμή με fallback σε πολλά πιθανά column names
-    def get_with_fallback(row: Dict[str, str], candidates, default: float) -> float:
+    def get_with_fallback(row: dict[str, str], candidates, default: float) -> float:
         for key in candidates:
             if key in row and row[key] != "":
                 try:
@@ -152,7 +152,7 @@ def run_adaptive_experiments(
     lambda_max: float = 5.0,
     target_risk: float = 1.0,
     eta: float = 0.1,
-    config_path: Optional[str] = None,
+    config_path: str | None = None,
 ) -> None:
     """
     Replay a recorded sweep while updating lambda adaptively.

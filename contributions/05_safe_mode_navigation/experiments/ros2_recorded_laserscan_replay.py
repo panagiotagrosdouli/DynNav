@@ -30,10 +30,10 @@ def main():
     if digest != BAG_SHA256:
         raise ValueError(f"Unexpected Dingo recording SHA256: {digest}")
 
-    from rosbags.highlevel import AnyReader
     import rclpy
     from rclpy.node import Node
     from rclpy.qos import DurabilityPolicy, QoSProfile
+    from rosbags.highlevel import AnyReader
     from sensor_msgs.msg import LaserScan
     from std_msgs.msg import String
 
@@ -55,7 +55,7 @@ def main():
     node = Node("c05_recorded_scan_replay")
     pub = node.create_publisher(LaserScan, "/c05/scan", 10)
     diagnostics = []
-    sub = node.create_subscription(
+    node.create_subscription(
         String, "/c05/mode_diagnostics", lambda m: diagnostics.append(json.loads(m.data)),
         QoSProfile(depth=10, durability=DurabilityPolicy.TRANSIENT_LOCAL),
     )

@@ -8,10 +8,16 @@ Usage:
     python experiments/eval_diffusion_occupancy.py \
         --n_scenarios 30 --n_samples 10 --out_csv results/diffusion_eval.csv
 """
-import argparse, csv, logging, os, sys, time
+import argparse
+import csv
+import logging
+import os
+import sys
+import time
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import numpy as np
-from diffusion_occupancy import DiffusionOccupancyPredictor, DiffusionOccupancyConfig
+from diffusion_occupancy import DiffusionOccupancyConfig, DiffusionOccupancyPredictor
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 logger = logging.getLogger("eval_diff")

@@ -23,7 +23,6 @@ import argparse
 import csv
 import sys
 from pathlib import Path
-from typing import Optional
 
 import numpy as np
 
@@ -34,31 +33,32 @@ sys.path.insert(0, str(_HERE.parent.parent / "realtime_replanning" / "code"))
 sys.path.insert(0, str(_HERE.parent.parent / "hybrid_planner" / "code"))
 
 from environments import (
-    make_static_env, make_dynamic_env, make_partial_map_env,
-    Environment, EnvType,
+    Environment,
+    make_dynamic_env,
+    make_partial_map_env,
+    make_static_env,
 )
 from metrics import BenchmarkResult, count_safety_violations, timed_plan
-
 
 # ---------------------------------------------------------------------------
 # Algorithm wrappers
 # ---------------------------------------------------------------------------
 
-def _run_classic_astar(env: Environment) -> tuple[Optional[list], int, float]:
+def _run_classic_astar(env: Environment) -> tuple[list | None, int, float]:
     from naive_replanner import NaiveReplanner
     planner = NaiveReplanner(env.known_grid.copy(), env.start, env.goal)
     path, elapsed = timed_plan(planner.plan)
     return path, planner.total_expansions, elapsed
 
 
-def _run_dstar_lite(env: Environment) -> tuple[Optional[list], int, float]:
+def _run_dstar_lite(env: Environment) -> tuple[list | None, int, float]:
     from dstar_lite import DStarLite
     planner = DStarLite(env.known_grid.copy(), env.start, env.goal)
     path, elapsed = timed_plan(planner.plan)
     return path, planner.expansions, elapsed
 
 
-def _run_hybrid(env: Environment, model=None) -> tuple[Optional[list], int, float]:
+def _run_hybrid(env: Environment, model=None) -> tuple[list | None, int, float]:
     from hybrid_astar import hybrid_astar
     result, elapsed = timed_plan(
         hybrid_astar, env.known_grid.copy(), env.start, env.goal, model

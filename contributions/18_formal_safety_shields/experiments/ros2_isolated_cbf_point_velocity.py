@@ -5,6 +5,7 @@ a differential-drive robot command or actuator interface. Only under
 /c18/isolated_sim/*, no /cmd_vel publisher, no physical robot motion.
 """
 from __future__ import annotations
+
 import argparse
 import json
 import sys
@@ -16,7 +17,8 @@ import numpy as np
 C18=Path(__file__).resolve().parents[1]
 if str(C18) not in sys.path:
     sys.path.insert(0,str(C18))
-from formal_safety_shields import CBFConfig,CBFSafetyFilter
+from formal_safety_shields import CBFConfig, CBFSafetyFilter
+
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -25,8 +27,8 @@ def main():
     a=p.parse_args()
 
     import rclpy
-    from rclpy.node import Node
     from geometry_msgs.msg import Twist
+    from rclpy.node import Node
     from std_msgs.msg import String
 
     rclpy.init()
@@ -55,10 +57,10 @@ def main():
         d=String()
         d.data=json.dumps(report,sort_keys=True)
         diag_pub.publish(d)
-    req_sub=gate.create_subscription(Twist,request_topic,handle,10)
-    result_sub=receiver.create_subscription(
+    gate.create_subscription(Twist,request_topic,handle,10)
+    receiver.create_subscription(
         Twist,filtered_topic,lambda v:results.append((float(v.linear.x),float(v.linear.y))),10)
-    diag_sub=receiver.create_subscription(
+    receiver.create_subscription(
         String,diag_topic,lambda v:diagnostics.append(json.loads(v.data)),10)
     executor=rclpy.executors.SingleThreadedExecutor()
     for node in (producer,gate,receiver):

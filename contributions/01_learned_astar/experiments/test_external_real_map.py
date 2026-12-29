@@ -1,5 +1,6 @@
 """Conversion regression fixtures, not real-map results."""
 import unittest
+
 import numpy as np
 from external_real_map import grid_variants
 

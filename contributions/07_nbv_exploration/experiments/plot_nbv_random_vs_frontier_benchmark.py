@@ -1,7 +1,6 @@
 # plot_nbv_random_vs_frontier_benchmark.py
-import pandas as pd
 import matplotlib.pyplot as plt
-
+import pandas as pd
 
 ORDER = ["random_global", "random_frontier", "frontier_scored"]
 

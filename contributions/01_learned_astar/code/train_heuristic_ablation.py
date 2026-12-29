@@ -1,8 +1,7 @@
 import numpy as np
 import torch
-from torch.utils.data import Dataset, DataLoader
-
 from learned_heuristic import HeuristicNet  # πρέπει να έχει in_dim, hidden
+from torch.utils.data import DataLoader, Dataset
 
 
 class PlannerDataset(Dataset):

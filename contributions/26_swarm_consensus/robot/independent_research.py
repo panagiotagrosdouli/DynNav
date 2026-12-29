@@ -3,10 +3,10 @@ import argparse
 import json
 import math
 import os
-from pathlib import Path
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 import numpy as np
 
@@ -60,7 +60,7 @@ def audit(reports):
     ends=np.array([r["final_pose"]["xy"] for r in reports],float)
     if (states.shape!=(N,ROUNDS+1,2) or starts.shape!=(N,2) or ends.shape!=(N,2)
             or not np.isfinite(states).all() or not np.isfinite(starts).all() or not np.isfinite(ends).all()
-            or min(stamps)<=0 or any(b<=a for a,b in zip(stamps,end_stamps))
+            or min(stamps)<=0 or any(b<=a for a,b in zip(stamps,end_stamps, strict=False))
             or not np.allclose(states[:,0],starts,atol=1e-12,rtol=0)):
         raise ValueError("invalid state or pose trace")
     received=0
@@ -103,9 +103,9 @@ def audit(reports):
 
 def agent(index,out):
     import rclpy
+    from nav_msgs.msg import Odometry
     from rclpy.node import Node
     from rclpy.qos import QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
-    from nav_msgs.msg import Odometry
     from std_msgs.msg import Float64MultiArray
     peers=neighbors(index)
     rclpy.init()
@@ -253,7 +253,7 @@ def main():
         if bridge.poll() is not None or any(proc.poll()!=0 for proc in children):
             raise RuntimeError("agent failed or timed out; inspect individual logs and reports")
         reports=[json.loads((a.out/f"agent_{i}.json").read_text()) for i in range(N)]
-        if any(row["pid"]!=proc.pid for row,proc in zip(reports,children)):
+        if any(row["pid"]!=proc.pid for row,proc in zip(reports,children, strict=False)):
             raise ValueError("agent report PID differs from launched process")
         result.update(audit(reports))
         result["independent_processes_verified"]=True

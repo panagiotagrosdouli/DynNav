@@ -1,6 +1,7 @@
 """C12 Nimbus: contribution-owned, read-only simulation diagnostic."""
-from pathlib import Path
 import sys
+from pathlib import Path
+
 import numpy as np
 
 HERE=Path(__file__).resolve().parent
@@ -8,6 +9,8 @@ sys.path.insert(0,str(HERE.parents[2]))
 sys.path.insert(0,str(HERE.parents[2]/"scripts/dedicated_robot"))
 sys.path.insert(0,str(HERE.parent))
 from local_research_inputs import run, scan_arrays
+
+
 def polar_frame(ranges,valid,max_range):
     # Fixed ray indices, first-return radial bins; unknown behind each hit.
     indices=np.linspace(0,len(ranges)-1,16,dtype=int)
@@ -25,10 +28,10 @@ def polar_frame(ranges,valid,max_range):
 
 
 def evaluate(rows,clearance):
-    from diffusion_occupancy import DiffusionOccupancyConfig,DiffusionOccupancyPredictor
+    from diffusion_occupancy import DiffusionOccupancyConfig, DiffusionOccupancyPredictor
     from risk_map_evaluator import evaluate_risk_map
     ranges,valid=scan_arrays(rows)
-    frames=[polar_frame(r,v,rows[0]["range_max"]) for r,v in zip(ranges,valid)]
+    frames=[polar_frame(r,v,rows[0]["range_max"]) for r,v in zip(ranges,valid, strict=False)]
     predictor=DiffusionOccupancyPredictor(DiffusionOccupancyConfig(grid_h=16,grid_w=16,T=8,n_samples=4,history_len=3))
     scores=[]
     # Compare against subsequent sensor-frame returns only, never unseen bins.

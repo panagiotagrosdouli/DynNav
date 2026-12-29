@@ -20,7 +20,6 @@
 
 from dataclasses import dataclass, field
 from enum import Enum, auto
-from typing import Dict
 
 
 class TrustEventType(Enum):
@@ -54,7 +53,7 @@ class TrustConfig:
     Ρυθμίσεις για το πόσο δυνατά αντιδρά η εμπιστοσύνη σε events.
     """
     # Πόσο αλλάζει η self-trust του robot
-    delta_self_trust: Dict[TrustEventType, float] = field(default_factory=lambda: {
+    delta_self_trust: dict[TrustEventType, float] = field(default_factory=lambda: {
         TrustEventType.SUCCESS:  +0.02,
         TrustEventType.NEAR_MISS: -0.03,
         TrustEventType.FAILURE:  -0.10,
@@ -63,7 +62,7 @@ class TrustConfig:
     })
 
     # Πόσο αλλάζει η human_trust_in_robot (εκτίμηση)
-    delta_human_trust: Dict[TrustEventType, float] = field(default_factory=lambda: {
+    delta_human_trust: dict[TrustEventType, float] = field(default_factory=lambda: {
         TrustEventType.SUCCESS:  +0.03,
         TrustEventType.NEAR_MISS: -0.05,
         TrustEventType.FAILURE:  -0.15,

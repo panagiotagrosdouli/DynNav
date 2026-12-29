@@ -22,10 +22,10 @@ def main() -> int:
         parser.error("--seconds must be between 5 and 180")
     try:
         import rclpy
+        from nav_msgs.msg import Odometry
         from rclpy.node import Node
         from rclpy.qos import QoSProfile, ReliabilityPolicy
         from sensor_msgs.msg import LaserScan
-        from nav_msgs.msg import Odometry
         from tf2_msgs.msg import TFMessage
     except ImportError as e:
         raise SystemExit("Real ROS 2 environment required (source /opt/ros/jazzy/setup.bash)") from e

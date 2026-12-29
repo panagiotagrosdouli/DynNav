@@ -10,23 +10,27 @@ import hashlib
 import json
 import math
 import os
-from pathlib import Path
 import subprocess
 import sys
 import time
+from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import numpy as np
 import rclpy
-from rclpy.node import Node
+from eval_cross_session_calibration import (
+    GlobalScaleCalibrator,
+    QuantileBinCalibrator,
+    acquire,
+    evaluate,
+    pose_windows,
+    proxy,
+    upper_quantile,
+)
 from rclpy.executors import ExternalShutdownException
 from rclpy.impl.implementation_singleton import rclpy_implementation
+from rclpy.node import Node
 from std_msgs.msg import String
-
-from eval_cross_session_calibration import (
-    acquire, evaluate, pose_windows, proxy, upper_quantile,
-    GlobalScaleCalibrator, QuantileBinCalibrator,
-)
 
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT/"scripts/dedicated_robot"))

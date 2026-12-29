@@ -1,2 +1,2 @@
-from .hybrid_heuristic import HybridHeuristic, EuclideanHeuristic
-from .hybrid_astar import hybrid_astar, SearchResult
+from .hybrid_astar import SearchResult, hybrid_astar
+from .hybrid_heuristic import EuclideanHeuristic, HybridHeuristic

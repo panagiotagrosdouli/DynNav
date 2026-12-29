@@ -15,8 +15,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 
 import numpy as np
-
-from federated_nav import FedNavConfig, FederatedRobotClient, FederatedServer, NavModel
+from federated_nav import FederatedRobotClient, FederatedServer, FedNavConfig, NavModel
 
 
 @dataclass(frozen=True)

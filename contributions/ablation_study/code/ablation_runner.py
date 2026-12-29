@@ -28,9 +28,8 @@ import heapq
 import itertools
 import math
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
 
 import numpy as np
 
@@ -61,7 +60,7 @@ def _ablated_astar(
     model=None,
     lambda_risk: float = 1.0,
     beta_uncertainty: float = 0.5,
-) -> tuple[Optional[list], int]:
+) -> tuple[list | None, int]:
     """
     Configurable A* for ablation.
 
@@ -164,11 +163,11 @@ class AblationConfig:
         return "+".join(parts) if parts else "baseline"
 
     @staticmethod
-    def all_combinations() -> list["AblationConfig"]:
+    def all_combinations() -> list[AblationConfig]:
         flags = ["use_risk", "use_uncertainty", "use_learned"]
         configs = []
         for vals in itertools.product([False, True], repeat=len(flags)):
-            configs.append(AblationConfig(**dict(zip(flags, vals))))
+            configs.append(AblationConfig(**dict(zip(flags, vals, strict=False))))
         return configs
 
 
@@ -204,8 +203,8 @@ def run_ablation(
     model=None,
 ) -> list[AblationResult]:
     from environments import make_static_env
-    from naive_replanner import NaiveReplanner
     from metrics import count_safety_violations
+    from naive_replanner import NaiveReplanner
 
     configs = AblationConfig.all_combinations()
     results: list[AblationResult] = []

@@ -8,12 +8,15 @@ Usage:
     python experiments/eval_safety_shields.py \
         --n_episodes 50 --out_csv results/shield_eval.csv
 """
-import argparse, csv, logging, os, sys
+import argparse
+import csv
+import logging
+import os
+import sys
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import numpy as np
-from formal_safety_shields import (
-    STLMonitor, STLAtom, STLAlways, CBFSafetyFilter, CBFConfig, SafetyShield
-)
+from formal_safety_shields import CBFConfig, CBFSafetyFilter, SafetyShield, STLAlways, STLAtom, STLMonitor
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 logger = logging.getLogger("eval_shield")

@@ -21,16 +21,13 @@ Demo για το trade-off:
 """
 
 import csv
-from typing import List, Dict, Tuple
 
 import numpy as np
-
 from multi_robot_risk_allocation import (
-    RobotState,
     CellTarget,
+    RobotState,
     assign_with_risk_profiles,
 )
-
 
 OUTPUT_CSV = "lambda_sweep_risk_length_results.csv"
 
@@ -71,13 +68,13 @@ def build_fixed_world(num_robots=3, num_targets=4):
 
 
 def compute_assignment_metrics(
-    robots: List[RobotState],
-    targets: List[CellTarget],
-    assignments: List[Tuple[int, int]],
+    robots: list[RobotState],
+    targets: list[CellTarget],
+    assignments: list[tuple[int, int]],
     total_cost: float,
-) -> Dict[str, float]:
-    robot_map: Dict[int, RobotState] = {r.id: r for r in robots}
-    target_map: Dict[int, CellTarget] = {t.id: t for t in targets}
+) -> dict[str, float]:
+    robot_map: dict[int, RobotState] = {r.id: r for r in robots}
+    target_map: dict[int, CellTarget] = {t.id: t for t in targets}
 
     distances = []
     risks = []
@@ -129,7 +126,7 @@ def write_header(path: str):
         writer.writerow(header)
 
 
-def append_row(path: str, lam: float, assignments, metrics: Dict[str, float]):
+def append_row(path: str, lam: float, assignments, metrics: dict[str, float]):
     row = [
         lam,
         str(assignments),

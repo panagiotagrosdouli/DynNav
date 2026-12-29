@@ -11,7 +11,6 @@ import json
 from pathlib import Path
 
 import numpy as np
-
 from dynnav.recorded_dingo_adapter import DINGO_SHA256, load_dingo_recorded_dataset
 from scripts.analyze_lilocbench_ground_truth import SOURCE_URL, read_tum_poses
 from scripts.fit_dingo_odometry_to_ground_truth import (

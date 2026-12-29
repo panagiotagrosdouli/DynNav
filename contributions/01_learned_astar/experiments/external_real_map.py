@@ -6,17 +6,16 @@ import csv
 import hashlib
 import io
 import json
-from pathlib import Path
 import platform
 import statistics
 import subprocess
+from pathlib import Path
 from urllib.request import urlopen
 
 import numpy as np
-from PIL import Image
 import yaml
-
 from independent_grid_oracle import shortest_distance
+from PIL import Image
 
 REPO="Ekumen-OS/beluga-demos"
 REVISION="c94656855a5ad2a494d89e23f320e77d18d7284a"

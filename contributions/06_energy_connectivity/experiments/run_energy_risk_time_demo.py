@@ -1,11 +1,12 @@
 # run_energy_risk_time_demo.py
 from __future__ import annotations
+
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-
-from energy_risk_time_planner import EnergyRiskTimePlanner, PlannerWeights
 from energy_model import EnergyParams
+from energy_risk_time_planner import EnergyRiskTimePlanner, PlannerWeights
+
 
 def make_world(H=60, W=80, seed=0, start=(2,2), goal=(55,75)):
     rng = np.random.default_rng(seed)
@@ -36,7 +37,7 @@ def make_world(H=60, W=80, seed=0, start=(2,2), goal=(55,75)):
     xs = np.linspace(sx, gx, steps).astype(int)
     ys = np.linspace(sy, gy, steps).astype(int)
 
-    for x, y in zip(xs, ys):
+    for x, y in zip(xs, ys, strict=False):
         x0 = max(0, x-1); x1 = min(H, x+2)
         y0 = max(0, y-1); y1 = min(W, y+2)
         occ[x0:x1, y0:y1] = 0

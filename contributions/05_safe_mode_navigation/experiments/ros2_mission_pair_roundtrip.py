@@ -1,14 +1,13 @@
 """Synthetic native middleware check of C02/C03/C04 producer and C05 consumer."""
 import argparse
 import json
-from pathlib import Path
 import time
+from pathlib import Path
 
 import rclpy
+from dynnav_research_interfaces.msg import GridMissionSnapshot, MissionSnapshot, RiskReturnPair, RouteCandidate
 from rclpy.qos import DurabilityPolicy, QoSProfile
 from std_msgs.msg import String
-from dynnav_research_interfaces.msg import (GridMissionSnapshot, MissionSnapshot,
-                                            RouteCandidate, RiskReturnPair)
 
 
 def main():

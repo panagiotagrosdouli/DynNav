@@ -1,5 +1,6 @@
 import json
 import unittest
+
 from mission_execution_contract import validate_proposal
 
 GRAPH = {"start": {"hall"}, "hall": {"start", "lab"}, "lab": {"hall"}}

@@ -1,16 +1,14 @@
 # run_nbv_irreversibility_demo.py
-import numpy as np
-import pandas as pd
 import matplotlib.pyplot as plt
-
+import numpy as np
 from irreversibility_map import (
     IrreversibilityConfig,
     build_irreversibility_map,
     load_grid_from_cell_table_csv,
 )
-from run_irreversibility_bottleneck_sweep import add_bottleneck_wall, pick_start_left_goal_right
-from returnability_map import ReturnabilityConfig, compute_return_cost_grid, normalize_returnability
 from nbv_irreversibility_scoring import sample_candidates, score_candidates, topk
+from returnability_map import ReturnabilityConfig, compute_return_cost_grid, normalize_returnability
+from run_irreversibility_bottleneck_sweep import add_bottleneck_wall, pick_start_left_goal_right
 
 
 def main():

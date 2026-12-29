@@ -1,9 +1,7 @@
 from abstract_planner import AbstractPlanner
 from navigation_controller import NavigationController, RobotMetrics
-
-from abstract_planner import AbstractPlanner
-from navigation_controller import NavigationController, RobotMetrics
 from results_logger import ResultsLogger
+
 
 def main():
     planner = AbstractPlanner()

@@ -1,5 +1,4 @@
 from dataclasses import dataclass
-from typing import Optional, Tuple
 
 
 @dataclass
@@ -28,11 +27,11 @@ class AskForHelpPolicy:
     (min_steps_between_requests) to avoid spam.
     """
 
-    def __init__(self, config: Optional[AskForHelpConfig] = None):
+    def __init__(self, config: AskForHelpConfig | None = None):
         if config is None:
             config = AskForHelpConfig()
         self.config = config
-        self._last_request_step: Optional[int] = None
+        self._last_request_step: int | None = None
 
     def reset(self):
         """Reset internal state (e.g., at the start of a new episode)."""
@@ -48,7 +47,7 @@ class AskForHelpPolicy:
         step: int,
         uncertainty: float,
         self_trust: float,
-    ) -> Tuple[bool, Optional[str]]:
+    ) -> tuple[bool, str | None]:
         """
         Decide whether to ask for human help at this step.
 

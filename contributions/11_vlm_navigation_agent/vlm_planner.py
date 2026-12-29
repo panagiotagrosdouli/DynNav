@@ -20,8 +20,7 @@ import logging
 import math
 import os
 import re
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
 
 import numpy as np
 
@@ -38,8 +37,8 @@ class SemanticGoal:
     description: str               # e.g. "navigate to the exit door on the left"
     region_label: str              # e.g. "corridor", "doorway", "open_space"
     confidence: float              # VLM confidence in [0, 1]
-    pixel_hint: Optional[tuple[int, int]] = None   # (u, v) pixel of region centroid
-    metric_waypoint: Optional[tuple[float, float]] = None  # (x, y) in map frame
+    pixel_hint: tuple[int, int] | None = None   # (u, v) pixel of region centroid
+    metric_waypoint: tuple[float, float] | None = None  # (x, y) in map frame
 
 
 @dataclass
@@ -89,9 +88,9 @@ class VLMNavigationPlanner:
     # ------------------------------------------------------------------
 
     def plan(self, rgb_frame: np.ndarray,
-             depth_frame: Optional[np.ndarray] = None,
+             depth_frame: np.ndarray | None = None,
              current_pose: tuple[float, float, float] = (0.0, 0.0, 0.0)
-             ) -> Optional[SemanticGoal]:
+             ) -> SemanticGoal | None:
         """
         Main entry point. Feed an RGB (H×W×3 uint8) frame, get a SemanticGoal.
         """
@@ -173,8 +172,9 @@ class VLMNavigationPlanner:
     def _encode_frame(self, frame: np.ndarray) -> str:
         """Base64-encode an RGB frame for transmission to the VLM API."""
         try:
-            from PIL import Image
             import io
+
+            from PIL import Image
             if (len(self.cfg.image_resize) != 2 or
                     any(type(x) is not int or x <= 0 for x in self.cfg.image_resize)):
                 raise ValueError("Transmitted image dimensions must be positive integers")
@@ -185,9 +185,10 @@ class VLMNavigationPlanner:
         except ImportError as exc:
             raise RuntimeError("Pillow is required to encode real JPEG image input for VLM APIs") from exc
 
-    def _query_vlm(self, encoded_image: str) -> Optional[str]:
+    def _query_vlm(self, encoded_image: str) -> str | None:
         """Send request to VLM endpoint; returns raw text response or None."""
-        import urllib.request, urllib.error
+        import urllib.error
+        import urllib.request
 
         # Ollama /api/chat accepts separate image list; OpenAI-compatible
         # /chat/completions requires multimodal image_url content parts.
@@ -244,7 +245,7 @@ class VLMNavigationPlanner:
 
         return None
 
-    def _parse_response(self, raw: str) -> Optional[SemanticGoal]:
+    def _parse_response(self, raw: str) -> SemanticGoal | None:
         """Parse JSON from the VLM response."""
         if not isinstance(raw, str):
             logger.warning("C11 rejected non-text VLM response")
@@ -270,7 +271,7 @@ class VLMNavigationPlanner:
             if not isinstance(data.get("region"), str) or not data["region"].strip():
                 raise ValueError("Nonempty semantic region required")
             value = data.get("confidence")
-            if isinstance(value, bool) or not isinstance(value, (float, int)) or not math.isfinite(value) or not 0.0 <= value <= 1.0:
+            if isinstance(value, bool) or not isinstance(value, float | int) or not math.isfinite(value) or not 0.0 <= value <= 1.0:
                 raise ValueError("Confidence must be a finite number in [0,1]")
             if ("pixel_u" in data) != ("pixel_v" in data):
                 raise ValueError("Pixel coordinates must be supplied together")
@@ -290,15 +291,15 @@ class VLMNavigationPlanner:
 
     def _pixel_to_metric(self, pixel: tuple[int, int],
                          depth: np.ndarray,
-                         pose: tuple[float, float, float]) -> Optional[tuple[float, float]]:
+                         pose: tuple[float, float, float]) -> tuple[float, float] | None:
         """
         Back-project a pixel (u, v) using the depth map to a (x, y) world point.
         Uses a simple pinhole model; replace with full camera intrinsics for accuracy.
         """
         u, v = pixel
         h, w = depth.shape[:2]
-        fx = fy = max(w, h)   # rough focal length
-        cx, cy = w / 2, h / 2
+        fx = max(w, h)   # rough focal length
+        cx, _cy = w / 2, h / 2
         d = float(depth[min(v, h - 1), min(u, w - 1)]) * self.depth_scale
 
         if not math.isfinite(d) or d < 0.05:

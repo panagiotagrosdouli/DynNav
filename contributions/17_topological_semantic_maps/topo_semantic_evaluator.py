@@ -14,7 +14,6 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 
 import numpy as np
-
 from topo_semantic_map import TopologicalSemanticMap
 
 

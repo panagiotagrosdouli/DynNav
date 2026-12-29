@@ -31,9 +31,8 @@ from __future__ import annotations
 import csv
 import logging
 import os
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
-from typing import Callable, Optional
 
 import numpy as np
 
@@ -209,7 +208,7 @@ class CurriculumNavEnv:
         self.robot_pos = np.clip(self.robot_pos + action * 0.3, 0, diff.map_size)
 
         # Move dynamic obstacles
-        for i, (obs, vel) in enumerate(zip(self.obstacles, self.obs_velocities)):
+        for i, (obs, vel) in enumerate(zip(self.obstacles, self.obs_velocities, strict=False)):
             self.obstacles[i] = np.clip(obs + vel * 0.1, 0, diff.map_size)
 
         dist_goal = float(np.linalg.norm(self.robot_pos - self.goal_pos))
@@ -260,7 +259,7 @@ def run_curriculum_training(
     Full curriculum training run. Returns episode log.
     Integrates with PPOAgent from contribution 21.
     """
-    import sys, os
+    import sys
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), "../21_ppo_navigation_agent"))
 
     from ppo_nav_agent import PPOAgent, PPOConfig

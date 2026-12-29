@@ -28,8 +28,6 @@ from __future__ import annotations
 import logging
 import time
 from dataclasses import dataclass, field
-from enum import Enum
-from typing import Optional
 
 import numpy as np
 
@@ -47,7 +45,7 @@ class NavProposal:
     cost: float                      # risk-weighted cost estimate
     confidence: float                # robot's self-reported confidence
     timestamp: float = field(default_factory=time.time)
-    signature: Optional[str] = None  # simple hash for integrity
+    signature: str | None = None  # simple hash for integrity
 
 
 @dataclass
@@ -115,7 +113,7 @@ class SwarmRobot:
             raise ValueError("Invalid occupancy grid")
         H, W = grid.shape
         for cell in (start,goal):
-            if len(cell)!=2 or not all(isinstance(v,(int,np.integer)) and not isinstance(v,(bool,np.bool_)) for v in cell):
+            if len(cell)!=2 or not all(isinstance(v,int | np.integer) and not isinstance(v,bool | np.bool_) for v in cell):
                 raise ValueError("Invalid grid cell")
             if not (0<=cell[0]<H and 0<=cell[1]<W) or grid[cell]>.5:
                 return [], np.inf
@@ -188,7 +186,7 @@ class BFTConsensus:
         """
         valid = [p for p in proposals if p is not None and np.isfinite(p.cost) and p.cost>=0 and np.isfinite(p.confidence) and 0<p.confidence<=1 and np.isfinite(p.timestamp)]
         ids=[p.robot_id for p in valid]
-        if len(set(ids))!=len(ids) or any(not isinstance(i,(int,np.integer)) or isinstance(i,(bool,np.bool_)) or not 0<=i<self.n_robots for i in ids):
+        if len(set(ids))!=len(ids) or any(not isinstance(i,int | np.integer) or isinstance(i,bool | np.bool_) or not 0<=i<self.n_robots for i in ids):
             raise ValueError("Invalid or duplicate robot identity")
         logger.info("Consensus: %d/%d robots responded", len(valid), self.n_robots)
 
@@ -210,7 +208,7 @@ class BFTConsensus:
         mad = float(np.median(np.abs(costs - median_cost))) + 1e-8
         outlier_mask = np.abs(costs - median_cost) > self.byz_thresh * mad
 
-        honest = [p for p, out in zip(valid, outlier_mask) if not out]
+        honest = [p for p, out in zip(valid, outlier_mask, strict=False) if not out]
         n_byz = int(outlier_mask.sum())
         logger.info("Byzantine detected: %d (threshold=%.1f*MAD)",
                     n_byz, self.byz_thresh)
@@ -286,11 +284,11 @@ class SwarmCoordinator:
             path = result.agreed_path
             valid = path[0] == start and path[-1] == goal
             valid = valid and all(
-                len(cell)==2 and all(isinstance(v,(int,np.integer)) for v in cell)
+                len(cell)==2 and all(isinstance(v,int | np.integer) for v in cell)
                 and 0<=cell[0]<grid.shape[0] and 0<=cell[1]<grid.shape[1]
                 and grid[cell[0],cell[1]]<=.5 for cell in path
             )
-            valid = valid and all(abs(a[0]-b[0])+abs(a[1]-b[1])==1 for a,b in zip(path,path[1:]))
+            valid = valid and all(abs(a[0]-b[0])+abs(a[1]-b[1])==1 for a,b in zip(path,path[1:], strict=False))
             if not valid:
                 result.agreed_path=[]
                 result.agreed_cost=np.inf

@@ -1,8 +1,7 @@
-import numpy as np
 import pandas as pd
-
 from energy_connectivity_planner import simulate_safe_mode
 from run_connectivity_sweep import make_world  # reuse same world generator
+
 
 def run(out_csv="energy_connectivity_joint_sweep.csv"):
     seeds = list(range(0, 30))

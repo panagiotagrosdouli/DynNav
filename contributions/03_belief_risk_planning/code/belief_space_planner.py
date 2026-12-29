@@ -33,10 +33,8 @@ from __future__ import annotations
 import heapq
 import math
 from dataclasses import dataclass
-from typing import Optional
 
 import numpy as np
-
 
 # ---------------------------------------------------------------------------
 # Belief state
@@ -57,7 +55,7 @@ class BeliefState:
         """Grid cell (rounded mean)."""
         return (int(round(float(self.mean[0]))), int(round(float(self.mean[1]))))
 
-    def copy(self) -> "BeliefState":
+    def copy(self) -> BeliefState:
         return BeliefState(self.mean.copy(), self.cov.copy())
 
 
@@ -73,7 +71,7 @@ class LinearMotionModel:
     Simple additive noise model (constant velocity on a grid).
     """
 
-    def __init__(self, Q: Optional[np.ndarray] = None):
+    def __init__(self, Q: np.ndarray | None = None):
         self.Q = Q if Q is not None else np.diag([0.01, 0.01])
 
     def propagate(self, belief: BeliefState, action: np.ndarray) -> BeliefState:
@@ -94,8 +92,8 @@ def belief_astar(
     start: tuple[int, int],
     goal: tuple[int, int],
     lambda_uncert: float = 1.0,
-    init_cov: Optional[np.ndarray] = None,
-    motion_noise: Optional[np.ndarray] = None,
+    init_cov: np.ndarray | None = None,
+    motion_noise: np.ndarray | None = None,
 ) -> dict:
     """
     Belief-space A* on a 2-D grid.
@@ -135,7 +133,7 @@ def belief_astar(
     # g_cost: position → (min_cost, belief)
     g_cost: dict[tuple[int, int], float] = {start: 0.0}
     best_belief: dict[tuple[int, int], BeliefState] = {start: init_belief}
-    parent: dict[tuple[int, int], Optional[tuple[int, int]]] = {start: None}
+    parent: dict[tuple[int, int], tuple[int, int] | None] = {start: None}
     belief_history: dict[tuple[int, int], BeliefState] = {start: init_belief}
 
     f0 = 0.0 + lambda_uncert * init_belief.uncertainty + h(start)

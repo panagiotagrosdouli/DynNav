@@ -7,12 +7,12 @@ Advanced Path Planning Module
   9) RL Model Comparison / Evaluation
 """
 
-import random
 import math
-import numpy as np
+import random
 from collections import defaultdict
 from dataclasses import dataclass
 
+import numpy as np
 
 # ============================================================
 # 7) RL-BASED PATH PLANNING (GRIDWORLD + Q-LEARNING)
@@ -31,10 +31,10 @@ class GridWorldEnv:
         self.start = start
         self.goal = goal
         self.obstacles = set(obstacles) if obstacles is not None else set()
-        if not all(isinstance(v, (int, np.integer)) and v > 0 for v in (width, height)):
+        if not all(isinstance(v, int | np.integer) and v > 0 for v in (width, height)):
             raise ValueError("invalid grid dimensions")
         for point in (start, goal):
-            if not (len(point) == 2 and all(isinstance(v, (int, np.integer)) for v in point)
+            if not (len(point) == 2 and all(isinstance(v, int | np.integer) for v in point)
                     and 0 <= point[0] < width and 0 <= point[1] < height
                     and point not in self.obstacles):
                 raise ValueError("invalid grid endpoint")
@@ -154,7 +154,7 @@ def train_q_learning(
         if state == env.goal:
             continue
 
-        for t in range(500):  # max steps per episode
+        for _t in range(500):  # max steps per episode
             action = agent.select_action(state)
             next_state, reward, done, _ = env.step(action)
             agent.update(state, action, reward, next_state, done)
@@ -375,7 +375,7 @@ class RRTPlanner:
 
     def plan(self):
         for point in (self.start, self.goal):
-            if not all(lo <= v <= hi for v, (lo, hi) in zip(point, self.bounds)) or not collision_free(*point, self.obstacles):
+            if not all(lo <= v <= hi for v, (lo, hi) in zip(point, self.bounds, strict=False)) or not collision_free(*point, self.obstacles):
                 return None
         self.nodes = [RRTNode(*self.start, parent=-1)]
         if self.start == self.goal:
@@ -486,7 +486,7 @@ def evaluate_agent(env: GridWorldEnv, agent: QLearningAgent,
     returns = []
     steps_success = []
 
-    for ep in range(n_episodes):
+    for _ep in range(n_episodes):
         state = env.reset()
         total_reward = 0.0
         done = False

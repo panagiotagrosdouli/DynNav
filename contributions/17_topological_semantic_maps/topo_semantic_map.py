@@ -20,11 +20,10 @@ References:
 
 from __future__ import annotations
 
-import logging
 import hashlib
+import logging
 import math
 from dataclasses import dataclass, field
-from typing import Optional
 
 import numpy as np
 
@@ -40,7 +39,7 @@ class SemanticNode:
     node_id: int
     label: str                     # e.g. "kitchen", "corridor_A", "doorway_1"
     centroid_xy: tuple[float, float]  # approximate metric centroid
-    embedding: Optional[np.ndarray] = None   # CLIP or learned embedding
+    embedding: np.ndarray | None = None   # CLIP or learned embedding
     properties: dict = field(default_factory=dict)
 
     def similarity(self, query_emb: np.ndarray) -> float:
@@ -93,7 +92,7 @@ class TopologicalSemanticMap:
 
     def add_node(self, label: str,
                  centroid_xy: tuple[float, float],
-                 embedding: Optional[np.ndarray] = None,
+                 embedding: np.ndarray | None = None,
                  **props) -> int:
         nid = self._next_id
         self._next_id += 1
@@ -172,7 +171,7 @@ class TopologicalSemanticMap:
             raise ValueError(f"Node {start_id} or {goal_id} not in map")
 
         dist = {nid: np.inf for nid in self.nodes}
-        prev: dict[int, Optional[int]] = {nid: None for nid in self.nodes}
+        prev: dict[int, int | None] = {nid: None for nid in self.nodes}
         dist[start_id] = 0.0
         heap = [(0.0, start_id)]
 
@@ -227,7 +226,7 @@ class TopologicalSemanticMap:
         }
 
     @classmethod
-    def from_dict(cls, data: dict) -> "TopologicalSemanticMap":
+    def from_dict(cls, data: dict) -> TopologicalSemanticMap:
         m = cls()
         ids = set()
         for n in data["nodes"]:

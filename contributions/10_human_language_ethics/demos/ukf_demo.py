@@ -1,7 +1,7 @@
-import numpy as np
 import matplotlib.pyplot as plt
-
+import numpy as np
 from ukf_fusion import UKF  # εισάγουμε την κλάση UKF
+
 
 def simulate_trajectory(T=200, dt=0.1):
     """
@@ -13,7 +13,7 @@ def simulate_trajectory(T=200, dt=0.1):
     v = 0.1          # m/s
     yaw_rate = 0.05  # rad/s
 
-    for k in range(T):
+    for _k in range(T):
         # Ενημέρωση ground truth
         x += v * np.cos(yaw) * dt
         y += v * np.sin(yaw) * dt

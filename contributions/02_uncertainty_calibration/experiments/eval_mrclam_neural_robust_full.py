@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+
 import numpy as np
 import torch
 from torch import nn
@@ -78,8 +79,8 @@ def evaluate(groups, h, out):
     return {'horizon_s':h,'robot_windows':[len(g) for g in groups],'folds':folds}
 
 def main():
-    from eval_mrclam_pytorch_drift import MANIFEST, load_source
     from eval_mrclam_neural_pilot import windows
+    from eval_mrclam_pytorch_drift import MANIFEST, load_source
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data-root',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
@@ -93,7 +94,7 @@ def main():
     if len(sources) != 10: raise ValueError('Expected ten pinned source files')
     groups = {1:[],3:[]}
     for i in range(5):
-        g,o = [load_source(a.data_root,s,manifest,a.download) for s in sources[2*i:2*i+2]]
+        g,o = (load_source(a.data_root,s,manifest,a.download) for s in sources[2*i:2*i+2])
         for h in (1,3): groups[h].append(windows(g,o,h))
     expected = {1:[1471,1484,1481,1433,1482],3:[484,492,491,470,491]}
     if any([len(g) for g in groups[h]] != expected[h] for h in expected):

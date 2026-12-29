@@ -20,7 +20,7 @@ References:
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import NamedTuple
 
 import numpy as np
@@ -103,7 +103,7 @@ class DVSSimulator:
 
         for mask, pol in [(on_mask, +1), (off_mask, -1)]:
             ys, xs = np.where(mask)
-            for y, x in zip(ys.tolist(), xs.tolist()):
+            for y, x in zip(ys.tolist(), xs.tolist(), strict=False):
                 # Jitter timestamp within the frame interval
                 t_event = self._t_us - dt_us + rng.uniform(0, dt_us)
                 events.append(DVSEvent(int(x), int(y), t_event, pol))
@@ -117,7 +117,7 @@ class DVSSimulator:
             ny = rng.integers(0, self.cfg.height, n_noise)
             nt = rng.uniform(self._t_us - dt_us, self._t_us, n_noise)
             np_pol = rng.choice([-1, 1], n_noise)
-            for x, y, t, p in zip(nx, ny, nt, np_pol):
+            for x, y, t, p in zip(nx, ny, nt, np_pol, strict=False):
                 events.append(DVSEvent(int(x), int(y), float(t), int(p)))
 
         events.sort(key=lambda e: e.timestamp_us)
@@ -208,7 +208,7 @@ class SNNObstacleDetector:
         ph, pw = h // self.gn, w // self.gm
         spike_counts = np.zeros(self.gn * self.gm)
 
-        for step in range(n_steps):
+        for _step in range(n_steps):
             for idx in range(self.gn * self.gm):
                 r, c = divmod(idx, self.gm)
                 cell = surface[r * ph:(r + 1) * ph, c * pw:(c + 1) * pw, :]

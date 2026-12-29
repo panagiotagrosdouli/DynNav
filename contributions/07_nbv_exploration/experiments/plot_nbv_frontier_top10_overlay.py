@@ -1,15 +1,14 @@
 # plot_nbv_frontier_top10_overlay.py
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-
 from irreversibility_map import (
     IrreversibilityConfig,
     build_irreversibility_map,
     load_grid_from_cell_table_csv,
 )
-from run_irreversibility_bottleneck_sweep import add_bottleneck_wall, pick_start_left_goal_right
 from returnability_map import ReturnabilityConfig, compute_return_cost_grid, normalize_returnability
+from run_irreversibility_bottleneck_sweep import add_bottleneck_wall, pick_start_left_goal_right
 
 
 def main():
@@ -33,7 +32,7 @@ def main():
     R = normalize_returnability(rc, unreachable_cost=cfgR.unreachable_cost)
 
     top = pd.read_csv("nbv_frontier_top10.csv")
-    pts = list(zip(top["y"].astype(int), top["x"].astype(int)))
+    pts = list(zip(top["y"].astype(int), top["x"].astype(int), strict=False))
 
     xs = [p[1] for p in pts]
     ys = [p[0] for p in pts]

@@ -1,9 +1,9 @@
 """Small unit fixtures ONLY; never experimental or publication evidence."""
 import hashlib
 import importlib.util
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 MODULE = Path(__file__).resolve().parents[1] / "experiments/eval_navbot25_recorded.py"
 spec = importlib.util.spec_from_file_location("navbot25_eval", MODULE)

@@ -1,6 +1,7 @@
 """Regression for history windows crossing rejected source intervals."""
 import importlib.util
 from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -15,7 +16,7 @@ def test_no_window_crosses_missing_source_intervals():
     records,_=m.strict_block_windows(seq,8,source_indices=indices)
     uninterrupted,_=m.strict_block_windows(seq,8)
     assert len(records["train"][0]) == len(uninterrupted["train"][0])-8
-    for X,A,Y in records.values():
+    for X,_A,Y in records.values():
         np.testing.assert_array_equal(np.diff(X[:,:,0],axis=1),1)
         np.testing.assert_array_equal(Y[:,0]-X[:,-1,0],1)
 

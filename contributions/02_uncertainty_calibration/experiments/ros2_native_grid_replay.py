@@ -1,8 +1,16 @@
 """ROS2 transport test of native maps from pinned real Freiburg scans."""
-import sys, pathlib, hashlib, subprocess, math, time, json
+import hashlib
+import json
+import math
+import pathlib
+import subprocess
+import sys
+import time
+
 import numpy as np
 import rclpy
 from nav_msgs.msg import OccupancyGrid
+
 b=pathlib.Path(sys.argv[1]).read_bytes()
 assert hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()=='623a2c6ded99c1fb4c0b1ef7697547bec08cf32d'
 rows=[]

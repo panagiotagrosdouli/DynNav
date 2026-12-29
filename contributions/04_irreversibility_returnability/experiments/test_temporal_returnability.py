@@ -1,7 +1,9 @@
 """Regression fixtures, not real data."""
 import unittest
+
 import numpy as np
-from eval_temporal_returnability import compare,select_anchors
+from eval_temporal_returnability import compare, select_anchors
+
 
 class ReturnTests(unittest.TestCase):
     def test_observed_blockage_and_unknown_differ(self):

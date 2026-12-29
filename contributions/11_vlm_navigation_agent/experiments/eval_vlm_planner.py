@@ -15,7 +15,6 @@ Usage:
 
 import argparse
 import csv
-import json
 import logging
 import os
 import sys
@@ -59,7 +58,7 @@ def run_eval(args):
     rows = []
     correct = 0
 
-    for i, (frame, gt) in enumerate(zip(frames, gt_labels)):
+    for i, (frame, gt) in enumerate(zip(frames, gt_labels, strict=False)):
         t0 = time.perf_counter()
         goal = planner.plan(frame)
         latency = time.perf_counter() - t0

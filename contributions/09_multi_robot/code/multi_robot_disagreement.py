@@ -1,6 +1,9 @@
 from __future__ import annotations
+
+from collections.abc import Iterable
+from typing import Any
+
 import numpy as np
-from typing import Any, Iterable, Optional
 
 
 def disagreement_maxmin(values: Iterable[float]) -> float:
@@ -19,7 +22,7 @@ def disagreement_variance(values: Iterable[float]) -> float:
     return float(np.var(v))
 
 
-def _get_first_attr(obj: Any, candidates: list[str]) -> Optional[float]:
+def _get_first_attr(obj: Any, candidates: list[str]) -> float | None:
     """Try to read a numeric attribute or dict key from obj."""
     # dict-like
     if isinstance(obj, dict):
@@ -40,7 +43,7 @@ def _get_first_attr(obj: Any, candidates: list[str]) -> Optional[float]:
     return None
 
 
-def extract_robot_risk(robot: Any) -> Optional[float]:
+def extract_robot_risk(robot: Any) -> float | None:
     """
     Best-effort: tries common fields used in this repo / robotics codebases.
     Returns None if not found.
@@ -55,7 +58,7 @@ def extract_robot_risk(robot: Any) -> Optional[float]:
     return _get_first_attr(robot, candidates)
 
 
-def extract_robot_trust(robot: Any) -> Optional[float]:
+def extract_robot_trust(robot: Any) -> float | None:
     """Optional: if you want to couple disagreement with trust later."""
     candidates = ["trust", "vo_trust", "trust_value", "trust_eff", "current_trust"]
     return _get_first_attr(robot, candidates)

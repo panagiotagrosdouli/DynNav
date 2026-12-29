@@ -20,10 +20,8 @@ from __future__ import annotations
 import heapq
 import math
 from dataclasses import dataclass, field
-from typing import Optional
 
 import numpy as np
-
 from confidence_gate import ConfidenceGate, GateConfig, HeuristicChoice
 
 NEIGHBORS_4 = [(1, 0), (-1, 0), (0, 1), (0, -1)]
@@ -37,9 +35,8 @@ def _extract_features(
     node: tuple[int, int],
     goal: tuple[int, int],
     grid: np.ndarray,
-) -> "np.ndarray":
+) -> np.ndarray:
     """11-D feature vector (shared with learned_uncertainty_astar)."""
-    import sys, os
     # Import from sibling module if available
     try:
         from uncertainty_astar import extract_features
@@ -71,7 +68,7 @@ def _extract_features(
 
 @dataclass
 class HybridAStarResult:
-    path: Optional[list[tuple[int, int]]]
+    path: list[tuple[int, int]] | None
     expansions: int
     path_length: float
     learned_fraction: float   # fraction of nodes where learned heuristic was used
@@ -87,7 +84,7 @@ def hybrid_astar(
     start: tuple[int, int],
     goal: tuple[int, int],
     learned_model,          # UncertaintyHeuristicNet or None
-    gate_config: Optional[GateConfig] = None,
+    gate_config: GateConfig | None = None,
 ) -> HybridAStarResult:
     """
     Hybrid A* with confidence-gated heuristic selection.
@@ -153,7 +150,7 @@ def hybrid_astar(
 
         if curr == goal:
             path: list[tuple[int, int]] = []
-            node: Optional[tuple[int, int]] = curr
+            node: tuple[int, int] | None = curr
             while node is not None:
                 path.append(node)
                 node = parent[node]

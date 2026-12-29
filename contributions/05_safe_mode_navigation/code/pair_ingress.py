@@ -1,6 +1,6 @@
 """Sequence-aware ingress for a single ROS pair stream; diagnostics only."""
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
@@ -83,7 +83,7 @@ class PairIngress:
                 if payload != self.last_payload:
                     return self._invalid("conflicting_duplicate", now)
                 return Receipt("duplicate", self.supervisor.poll(now))
-            if any(a <= b for a, b in zip(ids, self.last_ids)):
+            if any(a <= b for a, b in zip(ids, self.last_ids, strict=False)):
                 return self._invalid("partial_or_regressed_sequence", now)
         if self.last_receipt is not None and now <= self.last_receipt:
             return self._invalid("nonadvancing_receipt_clock", now)

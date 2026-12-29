@@ -2,6 +2,7 @@
 import importlib.util
 import sys
 from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -23,7 +24,7 @@ def test_nonmonotonic_and_discontinuity_steps_discarded():
     assert len(speed)>=100
 
 def test_injected_detection_is_explicitly_synthetic():
-    rng=np.random.default_rng(5)
+    np.random.default_rng(5)
     # Deliberately nonzero baseline motion, no physical sensor claimed.
     t=np.arange(1100,dtype=float)*.1
     vx=.2+.02*np.sin(np.arange(1100)/17.)

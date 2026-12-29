@@ -7,6 +7,7 @@ import argparse
 import sys
 import time
 from pathlib import Path
+
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[3]
@@ -15,14 +16,14 @@ for _folder in (REPO / "contributions" / "07_nbv_exploration" / "code", REPO / "
         sys.path.insert(0, str(_folder))
 
 from info_gain_planner import (
-    load_coverage_grid,
-    load_uncertainty_grid,
     compute_entropy_map,
     load_cluster_centroids,
+    load_coverage_grid,
+    load_uncertainty_grid,
 )
 from multiobj_planner import (
-    compute_multiobjective_scores,
     approximate_pareto_front,
+    compute_multiobjective_scores,
 )
 
 N_RUNS = 50  # πόσες φορές θα τρέξει κάθε μέθοδος για μέσο χρόνο

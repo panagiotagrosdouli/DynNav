@@ -17,7 +17,8 @@ def fixture(tmp_path):
     trace = tmp_path / "planner_trace.jsonl"
     bag.write_bytes(bytes.fromhex("894d434150300d0a") + b"synthetic format-header fixture only")
     trace.write_text("synthetic test only\n")
-    hash_file = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+    def hash_file(p):
+        return hashlib.sha256(p.read_bytes()).hexdigest()
     data = dict(
         trial_id="test-fixture-only", block_id="b1",
         planner_mode="learned_raw", git_sha="a" * 40,

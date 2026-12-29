@@ -6,7 +6,7 @@ from zipfile import ZipFile
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
-from eval_native_events import read_events, summarize, run
+from eval_native_events import read_events, run, summarize
 
 
 def test_exact_time_and_polarity():

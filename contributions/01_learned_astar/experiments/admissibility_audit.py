@@ -35,7 +35,7 @@ THIS_DIR = Path(__file__).resolve().parent
 if str(THIS_DIR) not in sys.path:
     sys.path.insert(0, str(THIS_DIR))
 
-from astar_learned_heuristic import LearnedHeuristicWrapper, astar_search, manhattan  # noqa: E402
+from astar_learned_heuristic import LearnedHeuristicWrapper, manhattan  # noqa: E402
 
 Node = tuple[int, int]
 Grid = np.ndarray

@@ -1,13 +1,13 @@
 # irreversibility_safe_mode.py
 from __future__ import annotations
-from dataclasses import dataclass
-import math
-from typing import List, Optional, Tuple, Dict
-import numpy as np
 
+import math
+from dataclasses import dataclass
+
+import numpy as np
 from irreversibility_planner import astar_irreversibility_constrained
 
-Coord = Tuple[int, int]
+Coord = tuple[int, int]
 
 
 @dataclass
@@ -28,20 +28,20 @@ class SafeModeDecision:
     start: Coord
     goal: Coord
     tau_requested: float
-    tau_used: Optional[float]
-    tau_gap: Optional[float]
+    tau_used: float | None
+    tau_gap: float | None
     reason: str
 
-    path: List[Coord]
+    path: list[Coord]
     expansions: int
     cost: float
 
     # Metrics on the returned path (if any)
-    max_I_on_path: Optional[float]
-    mean_I_on_path: Optional[float]
+    max_I_on_path: float | None
+    mean_I_on_path: float | None
 
 
-def _path_metrics(I_grid: np.ndarray, path: List[Coord]) -> Tuple[Optional[float], Optional[float]]:
+def _path_metrics(I_grid: np.ndarray, path: list[Coord]) -> tuple[float | None, float | None]:
     if not path:
         return None, None
     vals = np.array([I_grid[y, x] for (y, x) in path], dtype=float)
@@ -55,7 +55,7 @@ def run_irreversibility_with_safe_mode(
     goal: Coord,
     tau0: float,
     step_cost: float = 1.0,
-    cfg: Optional[SafeModeConfig] = None,
+    cfg: SafeModeConfig | None = None,
 ) -> SafeModeDecision:
     """
     Safe-mode wrapper around hard irreversibility-constrained planning.
@@ -133,7 +133,7 @@ def run_irreversibility_with_safe_mode(
     # 2) minimal relaxation search
     tau0 = float(tau0)
     tau_max = float(cfg.tau_max)
-    tau_step = float(cfg.tau_step)
+    float(cfg.tau_step)
 
     # Feasibility changes only at a score present on a free cell. Binary search
     # those exact breakpoints, then use A* for a shortest feasible route.
@@ -218,7 +218,7 @@ def run_irreversibility_with_safe_mode(
         tau_requested=float(tau0),
         tau_used=float(best_tau),
         tau_gap=float(tau_gap),
-        reason=f"relaxed tau to minimal feasible threshold",
+        reason="relaxed tau to minimal feasible threshold",
         path=best_res.path,
         expansions=int(best_res.expansions),
         cost=float(best_res.cost),

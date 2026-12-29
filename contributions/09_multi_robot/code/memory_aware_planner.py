@@ -1,11 +1,12 @@
 # memory_aware_planner.py
 from __future__ import annotations
-from dataclasses import dataclass
-import heapq
-import numpy as np
-from typing import Dict, Tuple, List, Optional
 
+import heapq
+from dataclasses import dataclass
+
+import numpy as np
 from utils.failure_memory_map import FailureMemoryMap
+
 
 @dataclass
 class MemoryWeights:
@@ -48,8 +49,8 @@ class MemoryAwareAStar:
         INF = float('inf')
         memN = self.mem.normalized()
 
-        g: Dict[Tuple[int,int], float] = {self.start: 0.0}
-        parent: Dict[Tuple[int,int], Tuple[int,int]] = {}
+        g: dict[tuple[int,int], float] = {self.start: 0.0}
+        parent: dict[tuple[int,int], tuple[int,int]] = {}
         pq = []
         heapq.heappush(pq, (self._heur(*self.start), 0.0, self.start))
         expansions = 0

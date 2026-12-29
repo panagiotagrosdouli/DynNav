@@ -3,8 +3,8 @@ import argparse
 import hashlib
 import json
 import math
-from pathlib import Path
 import time
+from pathlib import Path
 from urllib.request import urlopen
 
 import numpy as np
@@ -99,10 +99,10 @@ def replay(windows):
     # Re-stamp independent local windows for middleware verification only.
     # This is not a chronological SLAM or sensor playback experiment.
     import rclpy
-    from nav_msgs.msg import OccupancyGrid
     from geometry_msgs.msg import PoseStamped
+    from nav_msgs.msg import OccupancyGrid
+    from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
     from std_msgs.msg import String
-    from rclpy.qos import DurabilityPolicy,QoSProfile,qos_profile_sensor_data
     rclpy.init()
     node=rclpy.create_node("c07_recorded_frontier_replay")
     mp=node.create_publisher(OccupancyGrid,"/map",

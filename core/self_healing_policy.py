@@ -17,7 +17,6 @@ a Safe Mode.
 
 import math
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
 
 
 @dataclass
@@ -44,12 +43,12 @@ class SelfHealingConfig:
 @dataclass
 class SelfHealingDecision:
     trigger: bool
-    reasons: List[str] = field(default_factory=list)
-    recommended_actions: List[str] = field(default_factory=list)
+    reasons: list[str] = field(default_factory=list)
+    recommended_actions: list[str] = field(default_factory=list)
     new_lambda: float = 1.0
     safe_mode: bool = False
 
-    def to_dict(self) -> Dict:
+    def to_dict(self) -> dict:
         return {
             "SELF_HEALING_TRIGGER": self.trigger,
             "reasons": self.reasons,
@@ -77,9 +76,9 @@ class SelfHealingPolicy:
         )
     """
 
-    def __init__(self, config: Optional[SelfHealingConfig] = None):
+    def __init__(self, config: SelfHealingConfig | None = None):
         self.config = config or SelfHealingConfig()
-        self._last_trigger_step: Optional[int] = None
+        self._last_trigger_step: int | None = None
         self._validate_config()
         self._lambda = min(max(1.0, self.config.min_lambda), self.config.max_lambda)
         self._last_step = None
@@ -112,7 +111,7 @@ class SelfHealingPolicy:
         """Optional: relax λ if everything is healthy."""
         self._lambda = max(self._lambda - self.config.lambda_step, self.config.min_lambda)
 
-    def evaluate(self, step: int, metrics: Dict[str, float]) -> SelfHealingDecision:
+    def evaluate(self, step: int, metrics: dict[str, float]) -> SelfHealingDecision:
         """
         Evaluate reliability metrics and decide whether to trigger self-healing.
 
@@ -140,8 +139,8 @@ class SelfHealingPolicy:
             raise ValueError("metrics must be finite in [0, 1]")
         self._last_step = step
         self._lambda = min(max(self._lambda, self.config.min_lambda), self.config.max_lambda)
-        reasons: List[str] = []
-        actions: List[str] = []
+        reasons: list[str] = []
+        actions: list[str] = []
 
         # Drift
         if drift >= self.config.drift_threshold:

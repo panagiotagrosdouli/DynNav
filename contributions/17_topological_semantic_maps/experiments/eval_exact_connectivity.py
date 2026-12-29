@@ -5,10 +5,12 @@ import json
 from pathlib import Path
 
 import yaml
-
 from audit_topology import audit
 from eval_real_office_geometric_topology import (
-    TopologicalSemanticMap, extract_topology, load_ros_map, occupancy,
+    TopologicalSemanticMap,
+    extract_topology,
+    load_ros_map,
+    occupancy,
 )
 
 EXPECTED_IMAGE = "8a9ff6aa0d954e7743ed7dd1801d9df2a44a4d023cfda8de6ef12daa39cd57bf"

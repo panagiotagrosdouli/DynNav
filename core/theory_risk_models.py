@@ -16,11 +16,11 @@ of a thesis or paper, and to connect the mathematical notation to
 the actual implementation in the repository.
 """
 
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Sequence, Callable, Literal, Tuple
+from typing import Literal
 
 import numpy as np
-
 
 # ---------------------------------------------------------------------------
 # 1. State space and paths
@@ -76,7 +76,7 @@ class Path:
 def sample_sigma_from_grid(
     points: np.ndarray,
     sigma_grid: np.ndarray,
-    grid_origin: Tuple[float, float],
+    grid_origin: tuple[float, float],
     grid_resolution: float,
 ) -> np.ndarray:
     """

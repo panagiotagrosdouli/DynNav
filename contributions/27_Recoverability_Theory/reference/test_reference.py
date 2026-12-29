@@ -1,7 +1,8 @@
 """C27 mathematical fixtures, not robot observations."""
 import importlib.util
-from pathlib import Path
 import unittest
+from pathlib import Path
+
 import numpy as np
 
 spec=importlib.util.spec_from_file_location("c27_reference",Path(__file__).with_name("research.py"))

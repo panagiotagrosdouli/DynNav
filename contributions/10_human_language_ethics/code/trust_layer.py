@@ -1,5 +1,4 @@
 from dataclasses import dataclass
-from typing import Dict, List, Optional
 
 
 @dataclass
@@ -33,13 +32,13 @@ class TrustManager:
     def update(
         self,
         trust: TrustState,
-        self_healing_decision: Dict,
-        language_decision: Optional[Dict],
+        self_healing_decision: dict,
+        language_decision: dict | None,
     ) -> TrustState:
         t = trust.value
 
         # 1. Πτώση εμπιστοσύνης λόγω τεχνικών προβλημάτων
-        reasons: List[str] = self_healing_decision.get("reasons", [])
+        reasons: list[str] = self_healing_decision.get("reasons", [])
         safe_mode: bool = bool(self_healing_decision.get("safe_mode", False))
 
         if reasons:

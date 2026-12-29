@@ -1,16 +1,15 @@
 from dataclasses import dataclass
-from typing import Optional, Dict, Any
-
 from importlib import import_module
+from typing import Any
 
 if __package__:
-    from .self_healing_policy import SelfHealingPolicy, SelfHealingConfig
-    from .learning_language_safety import LearningLanguageSafetyPolicy
     from .continual_learning import ContinualLearner
+    from .learning_language_safety import LearningLanguageSafetyPolicy
+    from .self_healing_policy import SelfHealingConfig, SelfHealingPolicy
 else:
-    from self_healing_policy import SelfHealingPolicy, SelfHealingConfig
-    from learning_language_safety import LearningLanguageSafetyPolicy
     from continual_learning import ContinualLearner
+    from learning_language_safety import LearningLanguageSafetyPolicy
+    from self_healing_policy import SelfHealingConfig, SelfHealingPolicy
 
 _trust = import_module("contributions.10_human_language_ethics.code.trust_layer")
 TrustManager, TrustState = _trust.TrustManager, _trust.TrustState
@@ -56,7 +55,7 @@ class NavigationController:
 
         self.step = 0
 
-    def update(self, metrics: RobotMetrics, human_message: Optional[str]) -> Dict[str, Any]:
+    def update(self, metrics: RobotMetrics, human_message: str | None) -> dict[str, Any]:
         """
         One navigation control cycle:
 

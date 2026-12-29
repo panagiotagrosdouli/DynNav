@@ -1,7 +1,7 @@
 """C22 Mentor: fixed-stage goal-distance curriculum versus fixed target PPO."""
 import importlib.util
-from pathlib import Path
 import sys
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))

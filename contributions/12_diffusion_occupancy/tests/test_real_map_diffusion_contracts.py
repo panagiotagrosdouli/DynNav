@@ -8,7 +8,7 @@ import pytest
 
 DIR=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(DIR))
-from diffusion_occupancy import DiffusionOccupancyConfig,DiffusionOccupancyPredictor
+from diffusion_occupancy import DiffusionOccupancyConfig, DiffusionOccupancyPredictor
 
 SCRIPT=DIR/"experiments"/"train_real_map_static_denoiser.py"
 spec=importlib.util.spec_from_file_location("c12_real_map_trainer",SCRIPT)

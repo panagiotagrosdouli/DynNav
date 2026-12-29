@@ -1,9 +1,9 @@
+
 import numpy as np
 import pandas as pd
-from typing import Tuple
 
 
-def standardize(X: np.ndarray) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+def standardize(X: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """
     Standardization: (x - mean) / std
     Επιστρέφει X_norm, mean, std

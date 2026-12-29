@@ -2,13 +2,14 @@
 import argparse
 import json
 from pathlib import Path
+
 import numpy as np
 
 
 def compare(curriculum, fixed):
     roots = [Path(curriculum), Path(fixed)]
     rows = [json.loads((p/"research.json").read_text()) for p in roots]
-    for row, strategy, distances in zip(rows, ("curriculum", "fixed_target"), ([.18,.36,.54],[.54]*3)):
+    for row, strategy, distances in zip(rows, ("curriculum", "fixed_target"), ([.18,.36,.54],[.54]*3), strict=False):
         train = [b for b in row["blocks"] if b["training"]]
         evaluation = [b for b in row["blocks"] if not b["training"]]
         if (row.get("id") != "C22" or row.get("strategy") != strategy or row.get("passed") is not True

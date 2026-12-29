@@ -1,14 +1,13 @@
 # run_minimax_tau_demo.py
 import numpy as np
-
+from adaptive_tau_minimax import MinimaxTauConfig, find_min_feasible_tau
 from irreversibility_map import (
     IrreversibilityConfig,
     build_irreversibility_map,
     load_grid_from_cell_table_csv,
 )
-from run_irreversibility_bottleneck_sweep import add_bottleneck_wall, pick_start_left_goal_right
-from adaptive_tau_minimax import MinimaxTauConfig, find_min_feasible_tau
 from irreversibility_safe_mode import SafeModeConfig, run_irreversibility_with_safe_mode
+from run_irreversibility_bottleneck_sweep import add_bottleneck_wall, pick_start_left_goal_right
 
 
 def main():

@@ -25,15 +25,20 @@ for folder in (CODE, THIS):
         sys.path.remove(str(folder))
     sys.path.insert(0, str(folder))
 
-from ros2_grid_geometry import (  # noqa: E402
-    GridGeometry, grid_from_occupancy, quaternion_yaw, validated_plan,
-)
-from astar_learned_heuristic import (  # noqa: E402
-    LearnedHeuristicWrapper, astar_classic, astar_learned,
-)
-
 # Fail closed instead of silently importing a similarly named legacy module.
 import astar_learned_heuristic as _c01_implementation
+from astar_learned_heuristic import (  # noqa: E402
+    LearnedHeuristicWrapper,
+    astar_classic,
+    astar_learned,
+)
+from ros2_grid_geometry import (  # noqa: E402
+    GridGeometry,
+    grid_from_occupancy,
+    quaternion_yaw,
+    validated_plan,
+)
+
 if Path(_c01_implementation.__file__).resolve().parent != THIS:
     raise RuntimeError("Wrong C01 A* module selected; experiments implementation is required")
 
@@ -41,11 +46,12 @@ if Path(_c01_implementation.__file__).resolve().parent != THIS:
 def main() -> None:
     try:
         import rclpy
-        from rclpy.node import Node
-        from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy
-        from nav_msgs.msg import OccupancyGrid, Path as RosPath
-        from nav_msgs.srv import GetPlan
         from geometry_msgs.msg import PoseStamped
+        from nav_msgs.msg import OccupancyGrid
+        from nav_msgs.msg import Path as RosPath
+        from nav_msgs.srv import GetPlan
+        from rclpy.node import Node
+        from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
         from std_msgs.msg import String
     except ImportError as exc:
         raise SystemExit(

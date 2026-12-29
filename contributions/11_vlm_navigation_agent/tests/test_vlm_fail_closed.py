@@ -4,6 +4,7 @@ Uses deterministic mocked responses. These tests do NOT execute a real VLM,
 perceive a physical scene or command a robot.
 """
 from __future__ import annotations
+
 import importlib.util
 import json
 import sys

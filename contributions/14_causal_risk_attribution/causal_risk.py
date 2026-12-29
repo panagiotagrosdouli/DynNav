@@ -21,7 +21,6 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Optional
 
 import numpy as np
 
@@ -44,8 +43,8 @@ class CausalNode:
     parents: list[str] = field(default_factory=list)
     # structural equation: f(parent_values, noise) → value
     # stored as a callable; defaults to weighted sum + noise
-    structural_eq: Optional[callable] = None
-    _value: Optional[float] = field(default=None, init=False, repr=False)
+    structural_eq: callable | None = None
+    _value: float | None = field(default=None, init=False, repr=False)
 
     def evaluate(self, parent_values: dict[str, float],
                  noise: float = 0.0) -> float:

@@ -9,8 +9,8 @@ Wrapper γύρω από έναν υπάρχοντα risk-aware planner, ώστε
 
 from typing import Any
 
-from user_preferences import parse_human_preference, HumanPreference
-from human_risk_policy import HumanRiskPolicy, HumanRiskConfig
+from human_risk_policy import HumanRiskConfig, HumanRiskPolicy
+from user_preferences import HumanPreference, parse_human_preference
 
 
 class HumanPreferencePlannerWrapper:

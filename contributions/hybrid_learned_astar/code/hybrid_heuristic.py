@@ -1,15 +1,15 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Tuple
 import math
+from dataclasses import dataclass
+
 import numpy as np
 import torch
 
+from contributions.learned_uncertainty_astar.code.uncertainty_astar import extract_features
 from contributions.learned_uncertainty_astar.code.uncertainty_heuristic_net import (
     UncertaintyHeuristicNet,
 )
-from contributions.learned_uncertainty_astar.code.uncertainty_astar import extract_features
 
 
 @dataclass
@@ -29,7 +29,7 @@ class HybridHeuristicStats:
 
 
 class EuclideanHeuristic:
-    def __call__(self, node: Tuple[int, int], goal: Tuple[int, int], grid: np.ndarray) -> float:
+    def __call__(self, node: tuple[int, int], goal: tuple[int, int], grid: np.ndarray) -> float:
         return math.dist(node, goal)
 
 
@@ -42,10 +42,10 @@ class LearnedHeuristicWrapper:
     @torch.no_grad()
     def predict(
         self,
-        node: Tuple[int, int],
-        goal: Tuple[int, int],
+        node: tuple[int, int],
+        goal: tuple[int, int],
         grid: np.ndarray,
-    ) -> Tuple[float, float]:
+    ) -> tuple[float, float]:
         feats = extract_features(node=node, goal=goal, grid=grid)
         x = torch.tensor(feats, dtype=torch.float32, device=self.device).unsqueeze(0)
         mean, std = self.model(x)
@@ -85,8 +85,8 @@ class HybridHeuristic:
 
     def __call__(
         self,
-        node: Tuple[int, int],
-        goal: Tuple[int, int],
+        node: tuple[int, int],
+        goal: tuple[int, int],
         grid: np.ndarray,
     ) -> float:
         h_mean, h_std = self.learned.predict(node, goal, grid)

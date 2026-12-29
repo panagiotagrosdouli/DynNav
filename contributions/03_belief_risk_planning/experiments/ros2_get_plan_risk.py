@@ -5,6 +5,7 @@ metric is a numerical risk proxy; not calibrated accident probability,
 not CVaR-optimized stochastic navigation and not a Nav2 plugin.
 """
 from __future__ import annotations
+
 import json
 import math
 import sys
@@ -16,16 +17,18 @@ C01=HERE.parents[1]/"01_learned_astar"/"experiments"
 for path in (HERE,C01):
     if str(path) not in sys.path:
         sys.path.insert(0,str(path))
+from eval_real_map_proximity_risk import proximity_field, search, validate_path
 from ros2_grid_geometry import GridGeometry, grid_from_occupancy, quaternion_yaw
-from eval_real_map_proximity_risk import proximity_field,search,validate_path
+
 
 def main():
     import rclpy
-    from rclpy.node import Node
-    from rclpy.qos import QoSProfile,ReliabilityPolicy
-    from nav_msgs.msg import OccupancyGrid,Path as RosPath
-    from nav_msgs.srv import GetPlan
     from geometry_msgs.msg import PoseStamped
+    from nav_msgs.msg import OccupancyGrid
+    from nav_msgs.msg import Path as RosPath
+    from nav_msgs.srv import GetPlan
+    from rclpy.node import Node
+    from rclpy.qos import QoSProfile, ReliabilityPolicy
     from std_msgs.msg import String
 
     class RiskPlanService(Node):

@@ -4,11 +4,13 @@ Numerical QP feasibility is NOT a formal real robot safety certificate.
 """
 import sys
 from pathlib import Path
+
 import numpy as np
 import pytest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from formal_safety_shields import CBFSafetyFilter,CBFConfig
+from formal_safety_shields import CBFConfig, CBFSafetyFilter
+
 
 def test_single_obstacle_exact_halfspace_projection():
     f=CBFSafetyFilter(CBFConfig(safety_radius=.4,alpha=1.5))
@@ -51,7 +53,7 @@ def test_feasible_random_cases_satisfy_every_instantaneous_inequality():
     for _ in range(100):
         angles=rng.uniform(0,2*np.pi,size=4)
         radii=rng.uniform(.6,1.5,size=4)
-        obstacles=[r*np.array([np.cos(a),np.sin(a)]) for r,a in zip(radii,angles)]
+        obstacles=[r*np.array([np.cos(a),np.sin(a)]) for r,a in zip(radii,angles, strict=False)]
         u,info=f.filter_verified(rng.normal(size=2),np.zeros(2),obstacles)
         assert info["constraint_feasible"]
         for obs in obstacles:

@@ -8,7 +8,6 @@ It updates the lambda weight based on realized fused risk
 
 import math
 from dataclasses import dataclass
-from typing import Optional
 
 
 @dataclass
@@ -27,7 +26,7 @@ class RiskContext:
     """
     step_idx: int = 0
     distance_to_goal: float = 0.0
-    map_entropy: Optional[float] = None
+    map_entropy: float | None = None
 
 
 class AdaptiveRiskPolicy:
@@ -86,7 +85,7 @@ class AdaptiveRiskPolicy:
 
     def _compute_effective_target(
         self,
-        context: Optional[RiskContext] = None,
+        context: RiskContext | None = None,
     ) -> float:
         """
         Compute an effective risk target given the context.
@@ -116,7 +115,7 @@ class AdaptiveRiskPolicy:
     def update(
         self,
         realized_risk: float,
-        context: Optional[RiskContext] = None,
+        context: RiskContext | None = None,
     ) -> float:
         """
         Update lambda based on realized fused risk and context.

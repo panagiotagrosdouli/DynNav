@@ -28,10 +28,8 @@ from __future__ import annotations
 
 import random
 from dataclasses import dataclass, field
-from typing import Optional
 
 import numpy as np
-
 
 # ---------------------------------------------------------------------------
 # Obstacle types
@@ -43,9 +41,9 @@ class RandomObstacle:
     def __init__(self, grid: np.ndarray, rng: random.Random):
         self.H, self.W = grid.shape
         self.rng = rng
-        self.pos: Optional[tuple[int, int]] = None
+        self.pos: tuple[int, int] | None = None
 
-    def step(self, grid: np.ndarray) -> tuple[Optional[tuple[int, int]], Optional[tuple[int, int]]]:
+    def step(self, grid: np.ndarray) -> tuple[tuple[int, int] | None, tuple[int, int] | None]:
         """Returns (old_pos, new_pos). old_pos is freed, new_pos is blocked."""
         old = self.pos
         if old is not None:
@@ -188,11 +186,11 @@ class Simulator:
 
     def _collect_changed_cells(
         self,
-        old_positions: list[Optional[tuple[int, int]]],
-        new_positions: list[Optional[tuple[int, int]]],
+        old_positions: list[tuple[int, int] | None],
+        new_positions: list[tuple[int, int] | None],
     ) -> list[tuple[tuple[int, int], bool]]:
         changes: list[tuple[tuple[int, int], bool]] = []
-        for old, new in zip(old_positions, new_positions):
+        for old, new in zip(old_positions, new_positions, strict=False):
             if old is not None:
                 changes.append((old, False))
             if new is not None:

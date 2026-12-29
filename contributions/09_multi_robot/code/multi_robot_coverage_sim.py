@@ -17,12 +17,10 @@ Simple multi-robot cooperative coverage simulation over an uncertainty / priorit
 
 import argparse
 import csv
-from dataclasses import dataclass
-from pathlib import Path
-from typing import Dict, List, Tuple, Optional
-
 import math
 import random
+from dataclasses import dataclass
+from pathlib import Path
 
 
 @dataclass
@@ -40,7 +38,7 @@ class Robot:
     y: int
 
 
-def load_grid_from_csv(csv_path: Path) -> Tuple[List[Cell], int, int]:
+def load_grid_from_csv(csv_path: Path) -> tuple[list[Cell], int, int]:
     """
     Φορτώνει grid από CSV.
 
@@ -57,7 +55,7 @@ def load_grid_from_csv(csv_path: Path) -> Tuple[List[Cell], int, int]:
     if not csv_path.exists():
         raise FileNotFoundError(f"{csv_path} not found.")
 
-    cells: List[Cell] = []
+    cells: list[Cell] = []
 
     with csv_path.open("r") as f:
         reader = csv.DictReader(f)
@@ -90,7 +88,7 @@ def load_grid_from_csv(csv_path: Path) -> Tuple[List[Cell], int, int]:
         "entropy",
         "coverage_priority",
     ]
-    priority_key: Optional[str] = None
+    priority_key: str | None = None
     for c in priority_candidates:
         if c in sample:
             priority_key = c
@@ -119,11 +117,11 @@ def load_grid_from_csv(csv_path: Path) -> Tuple[List[Cell], int, int]:
     return cells, width, height
 
 
-def initialize_robots(num_robots: int, width: int, height: int) -> List[Robot]:
+def initialize_robots(num_robots: int, width: int, height: int) -> list[Robot]:
     """
     Αρχικοποίηση ρομπότ σε τυχαίες θέσεις στο grid.
     """
-    robots: List[Robot] = []
+    robots: list[Robot] = []
     for rid in range(num_robots):
         # επιλέγουμε τυχαία cell στο grid
         x = random.randint(0, width - 1)
@@ -138,10 +136,10 @@ def manhattan_distance(x1: int, y1: int, x2: int, y2: int) -> float:
 
 def choose_goal_for_robot(
     robot: Robot,
-    cells: List[Cell],
-    reserved_targets: List[Tuple[int, int]],
+    cells: list[Cell],
+    reserved_targets: list[tuple[int, int]],
     alpha_dist: float = 0.1,
-) -> Optional[Cell]:
+) -> Cell | None:
     """
     Επιλέγει cell υψηλής προτεραιότητας για το ρομπότ:
 
@@ -153,7 +151,7 @@ def choose_goal_for_robot(
     - Αγνοεί ήδη covered cells (priority effectively ~ 0).
     """
 
-    best_cell: Optional[Cell] = None
+    best_cell: Cell | None = None
     best_score = -math.inf
 
     for c in cells:
@@ -172,7 +170,7 @@ def choose_goal_for_robot(
     return best_cell
 
 
-def compute_global_metrics(cells: List[Cell]) -> Dict[str, float]:
+def compute_global_metrics(cells: list[Cell]) -> dict[str, float]:
     """
     Υπολογίζει απλά global metrics:
     - coverage_ratio: ποσοστό covered cells
@@ -253,7 +251,7 @@ def run_multi_robot_simulation(
         traj_writer.writeheader()
 
         for step in range(num_steps):
-            reserved_targets: List[Tuple[int, int]] = []
+            reserved_targets: list[tuple[int, int]] = []
 
             # Each robot chooses a target (sequentially → greedy assignment)
             for robot in robots:

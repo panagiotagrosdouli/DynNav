@@ -32,7 +32,7 @@ def main():
     pub = node.create_publisher(Float64, "/c05/risk_proxy", 10)
     responses = []
     qos = QoSProfile(depth=10, durability=DurabilityPolicy.TRANSIENT_LOCAL)
-    sub = node.create_subscription(
+    node.create_subscription(
         String, "/c05/mode_diagnostics", lambda m: responses.append(json.loads(m.data)), qos
     )
 

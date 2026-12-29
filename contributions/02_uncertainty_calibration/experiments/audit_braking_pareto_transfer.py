@@ -1,10 +1,13 @@
 """Offline Nav2 speed-limit policy audit on real MR.CLAM observations.
 This is a counterfactual command calculation, not closed-loop navigation.
 """
-import json,sys
+import json
+import sys
 from pathlib import Path
+
 import numpy as np
 from eval_mrclam_neural_pilot import windows
+
 root=Path(sys.argv[1])
 m=json.loads((Path(__file__).resolve().parent.parent/'results/c02_external_session_protocol_2026-12-13.json').read_text())
 def radius(a,model):

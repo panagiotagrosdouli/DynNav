@@ -8,7 +8,6 @@ Learning-Ready Language Safety Policy
 χωρίς να αλλάξεις τον υπόλοιπο κώδικα.
 """
 
-from typing import Dict, List, Optional
 
 from importlib import import_module
 
@@ -39,7 +38,7 @@ class LearningLanguageSafetyPolicy:
             # εδώ θα χαρτογραφείς τις πιθανότητες σε risk / uncertainty
             return self._rule_based.evaluate(message)
 
-    def fit_dummy(self, examples: List[Dict[str, str]]) -> None:
+    def fit_dummy(self, examples: list[dict[str, str]]) -> None:
         """
         Placeholder API για να "εκπαιδεύσεις" αργότερα ένα ML μοντέλο.
 

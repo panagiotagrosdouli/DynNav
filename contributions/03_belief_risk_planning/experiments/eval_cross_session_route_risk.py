@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import numpy as np
 from scipy.ndimage import distance_transform_edt, label
@@ -12,10 +12,11 @@ from scipy.ndimage import distance_transform_edt, label
 ROOT=Path(__file__).resolve().parents[3]
 for p in (ROOT,ROOT/"experiments/c00_recorded_history"):
     sys.path.insert(0,str(p))
+from dynnav.mapping.occupancy_grid import OccupancyGridMetadata
+from eval_real_map_proximity_risk import sample_connected_pairs, search, validate_path
+
 from experiments.c00_recorded_history.evaluate import acquire, read_poses, reconstruct_windows
 from experiments.c00_recorded_history.history_core import examples
-from dynnav.mapping.occupancy_grid import OccupancyGridMetadata
-from eval_real_map_proximity_risk import search, validate_path, sample_connected_pairs
 from experiments.recorded_observation_bounds import observed_cells, paired_fraction_bounds
 
 SEED=20261215

@@ -33,7 +33,7 @@ def objective_interval(candidate, lambda_value, alpha):
         raise ValueError("invalid name")
     if not all(isfinite(x) and x >= 0 for x in (c.length_m, c.min_clearance_m, lambda_value)):
         raise ValueError("invalid length, clearance or weight")
-    if len(c.lower_scores) != len(c.upper_scores) or any(l > u for l, u in zip(c.lower_scores, c.upper_scores)):
+    if len(c.lower_scores) != len(c.upper_scores) or any(l > u for l, u in zip(c.lower_scores, c.upper_scores, strict=False)):
         raise ValueError("invalid score intervals")
     lower = c.length_m + lambda_value * fractional_cvar(c.lower_scores, alpha)
     upper = c.length_m + lambda_value * fractional_cvar(c.upper_scores, alpha)

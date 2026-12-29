@@ -1,5 +1,6 @@
 import numpy as np
 
+
 def softmax(x, temp=1.0):
     x = np.asarray(x, dtype=float) / max(1e-9, float(temp))
     x = x - np.max(x)

@@ -11,9 +11,9 @@ those constraints explicit and auditable by evaluating candidate missions using:
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 from enum import Enum
-from typing import Iterable
 
 
 class MissionVerdict(str, Enum):

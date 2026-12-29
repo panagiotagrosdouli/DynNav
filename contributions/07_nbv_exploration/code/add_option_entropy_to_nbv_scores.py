@@ -1,7 +1,6 @@
 import os
-import numpy as np
-import pandas as pd
 
+import pandas as pd
 from nbv_option_entropy import option_entropy_score
 
 # =========================

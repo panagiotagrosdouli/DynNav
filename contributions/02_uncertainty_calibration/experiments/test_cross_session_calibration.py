@@ -1,5 +1,6 @@
 """Synthetic unit fixtures, not scientific evidence."""
 import unittest
+
 import numpy as np
 from eval_cross_session_calibration import evaluate
 

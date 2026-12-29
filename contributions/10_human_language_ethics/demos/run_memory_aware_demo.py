@@ -1,11 +1,12 @@
 # run_memory_aware_demo.py
 from __future__ import annotations
+
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-
 from failure_memory_map import FailureMemoryMap
 from memory_aware_planner import MemoryAwareAStar, MemoryWeights
+
 
 def make_world(H=60, W=80, seed=0):
     rng = np.random.default_rng(seed)

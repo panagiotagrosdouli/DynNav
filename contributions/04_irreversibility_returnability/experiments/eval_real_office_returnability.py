@@ -6,6 +6,7 @@ Static undirected grid reachability does NOT establish dynamic returnability
 under closed doors, uncertainty, localization failures or physical dynamics.
 """
 from __future__ import annotations
+
 import argparse
 import csv
 import hashlib
@@ -17,9 +18,8 @@ from collections import deque
 from pathlib import Path
 
 import numpy as np
-from scipy.ndimage import convolve, distance_transform_edt
-
 from dynnav.mapping.ros_map import load_ros_map
+from scipy.ndimage import convolve, distance_transform_edt
 
 HERE=Path(__file__).resolve().parent
 CODE=HERE.parent/"code"
@@ -27,8 +27,8 @@ C03=HERE.parents[1]/"03_belief_risk_planning"/"experiments"
 for d in (CODE,C03):
     if str(d) not in sys.path:
         sys.path.insert(0,str(d))
+from eval_real_map_proximity_risk import occupancy, sample_connected_pairs, search, validate_path
 from irreversibility_planner import astar_irreversibility_constrained
-from eval_real_map_proximity_risk import occupancy,sample_connected_pairs,validate_path,search
 
 NEIGHBORS=((1,0),(-1,0),(0,1),(0,-1))
 

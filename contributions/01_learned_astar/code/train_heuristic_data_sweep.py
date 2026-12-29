@@ -1,7 +1,7 @@
 import numpy as np
 import torch
-from torch.utils.data import Dataset, DataLoader
 from learned_heuristic import HeuristicNet
+from torch.utils.data import DataLoader, Dataset
 
 
 class PlannerDataset(Dataset):

@@ -1,7 +1,7 @@
 """Synthetic timing controls against the actual C05 controller."""
 import importlib
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import pytest
 

@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 
 """
 Heuristic entropy-reduction Next Best View Planner (legacy MI name)
@@ -9,9 +8,10 @@ Ubuntu 24.04 / ROS2 Jazzy compatible (pure Python module)
 - Υπολογίζει entropy-based information gain για υποψήφιες views
 """
 
-import numpy as np
 import argparse
 import os
+
+import numpy as np
 
 
 class MINBVPlanner:
@@ -72,7 +72,7 @@ class MINBVPlanner:
             raise ValueError("probability grid must be nonempty and two-dimensional")
         unique = set()
         for i, j in visible_cells:
-            if not all(isinstance(v, (int, np.integer)) for v in (i, j)) or not (0 <= i < prob_grid.shape[0] and 0 <= j < prob_grid.shape[1]):
+            if not all(isinstance(v, int | np.integer) for v in (i, j)) or not (0 <= i < prob_grid.shape[0] and 0 <= j < prob_grid.shape[1]):
                 raise ValueError("visible cell outside grid")
             unique.add((i, j))
         if not unique:

@@ -10,7 +10,6 @@ import json
 import time
 from pathlib import Path
 
-
 REQUIRED = {
     "/scan": "sensor_msgs/msg/LaserScan",
     "/odom": "nav_msgs/msg/Odometry",
@@ -53,10 +52,10 @@ def main() -> int:
 
     try:
         import rclpy
-        from rclpy.node import Node
-        from rclpy.qos import qos_profile_sensor_data, QoSProfile, DurabilityPolicy
-        from sensor_msgs.msg import LaserScan
         from nav_msgs.msg import Odometry
+        from rclpy.node import Node
+        from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
+        from sensor_msgs.msg import LaserScan
         from tf2_msgs.msg import TFMessage
     except ImportError as exc:
         raise SystemExit("ROS 2 environment missing; source /opt/ros/jazzy/setup.bash") from exc

@@ -1,12 +1,20 @@
 """ROS2 transport test of native maps from pinned real Freiburg scans."""
-import sys, pathlib, hashlib, subprocess, math, time, json
+import hashlib
+import json
+import math
+import pathlib
+import subprocess
+import sys
+import time
+
 import numpy as np
 import rclpy
-from nav_msgs.msg import OccupancyGrid
-from nav2_msgs.srv import GetCostmap
-from rclpy.qos import QoSProfile, DurabilityPolicy
-from lifecycle_msgs.srv import ChangeState
 from lifecycle_msgs.msg import Transition
+from lifecycle_msgs.srv import ChangeState
+from nav2_msgs.srv import GetCostmap
+from nav_msgs.msg import OccupancyGrid
+from rclpy.qos import DurabilityPolicy, QoSProfile
+
 b=pathlib.Path(sys.argv[1]).read_bytes()
 assert hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()=='623a2c6ded99c1fb4c0b1ef7697547bec08cf32d'
 rows=[]
@@ -89,7 +97,7 @@ try:
                 matched=True;break
             time.sleep(.1)
         if not matched:
-            print(json.dumps(dict(expected_counts=dict(zip(*[a.tolist() for a in np.unique(expected,return_counts=True)])),actual_counts=dict(zip(*[a.tolist() for a in np.unique(actual,return_counts=True)])),shape=list(actual.shape),mismatch=int(np.sum(actual!=expected)) if actual.shape==expected.shape else None)),flush=True)
+            print(json.dumps(dict(expected_counts=dict(zip(*[a.tolist() for a in np.unique(expected,return_counts=True)], strict=False)),actual_counts=dict(zip(*[a.tolist() for a in np.unique(actual,return_counts=True)], strict=False)),shape=list(actual.shape),mismatch=int(np.sum(actual!=expected)) if actual.shape==expected.shape else None)),flush=True)
         assert matched,'Nav2 raw costmap semantic mismatch'
         assert raw.metadata.size_x==81 and raw.metadata.size_y==81
     print(json.dumps(dict(maps=len(received),cells=len(received)*6561,transport_parity=True,nav2_static_costmap_parity=True)))

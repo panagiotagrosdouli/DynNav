@@ -1,7 +1,11 @@
 """Actual ROS2 C04 GetPlan software service roundtrip; no motor commands."""
 from __future__ import annotations
-import argparse,json,time
+
+import argparse
+import json
+import time
 from pathlib import Path
+
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -10,16 +14,16 @@ def main():
     p.add_argument("--expect-mode",choices=["NORMAL","SAFE_RELAX_TAU","SAFE_STOP"],required=True)
     args=p.parse_args()
     import rclpy
-    from rclpy.node import Node
     from nav_msgs.msg import OccupancyGrid
     from nav_msgs.srv import GetPlan
+    from rclpy.node import Node
     from std_msgs.msg import String
     rclpy.init()
     node=Node("c04_returnability_ros2_client")
     pub=node.create_publisher(OccupancyGrid,"/c04/test_grid",10)
     client=node.create_client(GetPlan,"/c04/get_plan")
     received=[]
-    sub=node.create_subscription(String,"/c04/diagnostics",lambda m:received.append(json.loads(m.data)),10)
+    node.create_subscription(String,"/c04/diagnostics",lambda m:received.append(json.loads(m.data)),10)
     try:
         deadline=time.monotonic()+15
         while not client.wait_for_service(timeout_sec=.25):

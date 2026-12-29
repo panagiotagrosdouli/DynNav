@@ -1,9 +1,13 @@
 """Native two-horizon pilot with matched log-linear baseline."""
-import hashlib,json,sys
+import hashlib
+import json
+import sys
 from pathlib import Path
+
 import numpy as np
 import torch
 from torch import nn
+
 CHECKSUMS={1:[537245533,555102708,171512391,355889970,736379666],3:[51801025,360678447,984432289,686225227,305409604]}
 
 def evaluate(packed,h,out):

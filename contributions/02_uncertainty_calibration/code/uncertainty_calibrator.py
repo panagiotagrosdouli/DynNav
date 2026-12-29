@@ -15,11 +15,10 @@ produces:
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
-from typing import Iterable
 
 import numpy as np
-
 
 ArrayLike = Iterable[float] | np.ndarray
 
@@ -144,7 +143,7 @@ class GlobalScaleCalibrator:
 
     scale: float = 1.0
 
-    def fit(self, abs_error: ArrayLike, sigma: ArrayLike) -> "GlobalScaleCalibrator":
+    def fit(self, abs_error: ArrayLike, sigma: ArrayLike) -> GlobalScaleCalibrator:
         err = _nonnegative(abs_error, "abs_error")
         sig = np.maximum(_nonnegative(sigma, "sigma"), 1e-12)
         if err.shape != sig.shape:
@@ -172,7 +171,7 @@ class QuantileBinCalibrator:
     edges_: np.ndarray | None = None
     scales_: np.ndarray | None = None
 
-    def fit(self, abs_error: ArrayLike, sigma: ArrayLike) -> "QuantileBinCalibrator":
+    def fit(self, abs_error: ArrayLike, sigma: ArrayLike) -> QuantileBinCalibrator:
         err = _nonnegative(abs_error, "abs_error")
         sig = np.maximum(_nonnegative(sigma, "sigma"), 1e-12)
         if err.shape != sig.shape:

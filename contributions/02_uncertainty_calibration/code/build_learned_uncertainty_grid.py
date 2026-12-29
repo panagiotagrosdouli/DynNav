@@ -1,7 +1,6 @@
 import numpy as np
 import pandas as pd
 import torch
-
 from train_drift_uncertainty_net import (
     CSV_PATH,
     MODEL_PATH,
@@ -77,7 +76,7 @@ def main():
     W = 1
     grid = np.full((H, W), np.nan, dtype=float)
 
-    for r, c, s in zip(rows, cols, learned_sigma):
+    for r, c, s in zip(rows, cols, learned_sigma, strict=False):
         if 0 <= r < H and 0 <= c < W:
             grid[r, c] = float(s)
 

@@ -8,8 +8,8 @@ import argparse
 import csv
 import json
 import math
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import numpy as np
 from rosbags.highlevel import AnyReader
@@ -18,11 +18,11 @@ ROOT=Path(__file__).resolve().parents[3]
 for p in (ROOT,ROOT/"experiments",ROOT/"experiments/c00_recorded_history",
           ROOT/"contributions/02_uncertainty_calibration/code"):
     sys.path.insert(0,str(p))
-from lilocbench_common_core import windows, upper_quantile
 from evaluate import acquire, read_poses
-from uncertainty_calibrator import GlobalScaleCalibrator, QuantileBinCalibrator, ece_abs_error
+from lilocbench_common_core import upper_quantile, windows
+from radius_scores import motion_strata, radius_diagnostics
 from scripts.audit_recorded_dingo_header_tf import stamp_ns
-from radius_scores import radius_diagnostics, motion_strata
+from uncertainty_calibrator import GlobalScaleCalibrator, QuantileBinCalibrator, ece_abs_error
 
 
 def yaw(q):

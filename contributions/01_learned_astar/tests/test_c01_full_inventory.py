@@ -1,6 +1,5 @@
 """Regression tests for historical model API and the full C01 file auditor."""
 import importlib.util
-import json
 import sys
 from pathlib import Path
 

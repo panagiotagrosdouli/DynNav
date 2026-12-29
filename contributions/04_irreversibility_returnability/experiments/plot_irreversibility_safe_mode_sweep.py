@@ -1,7 +1,6 @@
 # plot_irreversibility_safe_mode_sweep.py
-import pandas as pd
-import numpy as np
 import matplotlib.pyplot as plt
+import pandas as pd
 
 
 def main():

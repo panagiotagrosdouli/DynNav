@@ -6,10 +6,11 @@ establish the approved graph, current zone, freshness and physical feasibility.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
 import json
 import math
-from typing import Mapping, AbstractSet
+from collections.abc import Mapping
+from dataclasses import dataclass
+from typing import AbstractSet
 
 
 @dataclass(frozen=True)
@@ -64,7 +65,7 @@ def validate_proposal(raw: str, *, approved_graph: Mapping[str, AbstractSet[str]
         raise ValueError("Invalid validation configuration")
     if (not isinstance(approved_graph, Mapping) or not isinstance(start_zone, str)
             or start_zone not in approved_graph or any(
-                not isinstance(zone, str) or not zone or not isinstance(edges, (set, frozenset))
+                not isinstance(zone, str) or not zone or not isinstance(edges, set | frozenset)
                 or any(not isinstance(edge, str) or edge not in approved_graph for edge in edges)
                 for zone, edges in approved_graph.items())):
         raise ValueError("Invalid approved graph or initial zone")

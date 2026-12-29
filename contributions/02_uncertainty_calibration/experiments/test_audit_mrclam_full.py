@@ -1,6 +1,10 @@
-import hashlib, tempfile, unittest
+import hashlib
+import tempfile
+import unittest
 from pathlib import Path
-from audit_mrclam_full import audit, METHODS, LEVELS, COUNTS, COLUMNS
+
+from audit_mrclam_full import COLUMNS, COUNTS, LEVELS, METHODS, audit
+
 
 class AuditTests(unittest.TestCase):
     def setUp(self):

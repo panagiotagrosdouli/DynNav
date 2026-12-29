@@ -1,12 +1,12 @@
-import math
 import argparse
+import math
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import torch
 import torch.nn as nn
-from torch.utils.data import Dataset, DataLoader, Subset
-
+from torch.utils.data import DataLoader, Dataset, Subset
 
 CSV_PATH = "drift_dataset.csv"
 MODEL_PATH = "drift_uncertainty_net.pt"

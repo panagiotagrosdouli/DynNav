@@ -1,7 +1,12 @@
 """Real recorded Freiburg FLASER clearance audit; no simulated trajectories."""
-import sys,json,hashlib,math
+import hashlib
+import json
+import math
+import sys
 from pathlib import Path
+
 import numpy as np
+
 b=Path(sys.argv[1]).read_bytes()
 assert hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()=='623a2c6ded99c1fb4c0b1ef7697547bec08cf32d'
 scans=[]
@@ -32,7 +37,7 @@ for res in (.05,.1):
     for scan in full[::10]:
         grid=np.full((N,N),-1,np.int8)
         occupied=[]
-        for r,t in zip(scan,theta):
+        for r,t in zip(scan,theta, strict=False):
             if not np.isfinite(r) or r<=0:continue
             ds=np.arange(0,min(r,4),res/4)
             ix=np.floor(ds*np.cos(t)/res).astype(int)+origin

@@ -16,12 +16,11 @@ Demo: Εφαρμόζουμε διαφορετικά VLA intents σε multi-objec
 import argparse
 import csv
 from pathlib import Path
-from typing import Dict, List, Tuple
 
-from vla_risk_profiles import get_planner_profile, PlannerWeights
+from vla_risk_profiles import PlannerWeights, get_planner_profile
 
 
-def load_candidates(csv_path: Path) -> List[Dict[str, str]]:
+def load_candidates(csv_path: Path) -> list[dict[str, str]]:
     if not csv_path.exists():
         raise FileNotFoundError(f"{csv_path} not found.")
 
@@ -34,7 +33,7 @@ def load_candidates(csv_path: Path) -> List[Dict[str, str]]:
 
 
 def extract_metric(
-    row: Dict[str, str],
+    row: dict[str, str],
     candidates,
     default: float,
 ) -> float:
@@ -48,7 +47,7 @@ def extract_metric(
     return float(default)
 
 
-def normalize(values: List[float]) -> List[float]:
+def normalize(values: list[float]) -> list[float]:
     """Απλή min-max κανονικοποίηση σε [0, 1]."""
     if not values:
         return []
@@ -61,9 +60,9 @@ def normalize(values: List[float]) -> List[float]:
 
 
 def compute_scores(
-    rows: List[Dict[str, str]],
+    rows: list[dict[str, str]],
     weights: PlannerWeights,
-) -> List[Tuple[float, Dict[str, str]]]:
+) -> list[tuple[float, dict[str, str]]]:
     """
     Υπολογίζει score για κάθε candidate:
     - Θέλουμε:
@@ -115,7 +114,7 @@ def compute_scores(
     n_entropy = normalize(entropies)
     n_cov = normalize(coverages)
 
-    scores_with_rows: List[Tuple[float, Dict[str, str]]] = []
+    scores_with_rows: list[tuple[float, dict[str, str]]] = []
 
     for idx, row in enumerate(rows):
         length_score = 1.0 - n_length[idx]   # μικρότερο length -> μεγαλύτερο score

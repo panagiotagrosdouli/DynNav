@@ -1,8 +1,6 @@
 import numpy as np
 import pandas as pd
 import torch
-from neural_uncertainty.calibration_methods import AffineCalibrator
-
 from train_drift_uncertainty_net import (
     CSV_PATH,
     MODEL_PATH,
@@ -150,7 +148,7 @@ def main():
 
     grid_calib = np.full((H, W), np.nan, dtype=float)
 
-    for r, c, s in zip(rows, cols, sigma_calib.reshape(-1)):
+    for r, c, s in zip(rows, cols, sigma_calib.reshape(-1), strict=False):
         if 0 <= r < H and 0 <= c < W:
             grid_calib[r, c] = float(s)
 

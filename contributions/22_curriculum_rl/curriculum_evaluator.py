@@ -10,8 +10,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 
 import numpy as np
-
-from curriculum_rl import CURRICULUM_STAGES, CurriculumScheduler, CurriculumStrategy, DifficultyLevel
+from curriculum_rl import CurriculumScheduler, CurriculumStrategy, DifficultyLevel
 
 
 @dataclass(frozen=True)

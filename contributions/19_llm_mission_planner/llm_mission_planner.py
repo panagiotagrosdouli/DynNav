@@ -25,7 +25,6 @@ import logging
 import math
 import re
 from dataclasses import dataclass, field
-from typing import Optional
 
 logger = logging.getLogger(__name__)
 
@@ -40,7 +39,7 @@ class Waypoint:
     priority: int                       # execution order
     action: str = "navigate"           # "navigate" | "inspect" | "wait"
     duration_s: float = 0.0            # wait duration if action=="wait"
-    metric_xy: Optional[tuple[float, float]] = None
+    metric_xy: tuple[float, float] | None = None
 
 
 @dataclass
@@ -140,12 +139,12 @@ class LLMMissionPlanner:
             xy = zone_map[wp.label]
             try:
                 x, y = xy
-                if any(isinstance(v, (bool, str, bytes)) or not math.isfinite(v) for v in (x, y)):
+                if any(isinstance(v, bool | str | bytes) or not math.isfinite(v) for v in (x, y)):
                     raise ValueError("Invalid metric coordinate")
                 resolved.append((x, y))
             except (TypeError, ValueError, OverflowError) as exc:
                 raise ValueError(f"Invalid coordinate for zone: {wp.label}") from exc
-        for wp, xy in zip(mission.waypoints, resolved):
+        for wp, xy in zip(mission.waypoints, resolved, strict=False):
             wp.metric_xy = xy
         return mission
 
@@ -153,8 +152,9 @@ class LLMMissionPlanner:
     # LLM query
     # ------------------------------------------------------------------
 
-    def _query_llm(self, instruction: str) -> Optional[str]:
-        import urllib.request, urllib.error
+    def _query_llm(self, instruction: str) -> str | None:
+        import urllib.error
+        import urllib.request
 
         payload = json.dumps({
             "model": self.cfg.model,
@@ -184,7 +184,7 @@ class LLMMissionPlanner:
     # ------------------------------------------------------------------
 
     def _parse_llm_response(self, instruction: str,
-                             raw: str) -> Optional[Mission]:
+                             raw: str) -> Mission | None:
         try:
             text = raw.strip()
             if text.startswith("```"):
@@ -201,7 +201,7 @@ class LLMMissionPlanner:
             if not isinstance(items, list):
                 raise ValueError("waypoints must be a JSON array")
             confidence = data.get("confidence", 0.7)
-            if isinstance(confidence, bool) or not isinstance(confidence, (int, float)):
+            if isinstance(confidence, bool) or not isinstance(confidence, int | float):
                 raise ValueError("confidence must be a number")
             confidence = float(confidence)
             if not math.isfinite(confidence) or not 0.0 <= confidence <= 1.0:
@@ -220,7 +220,7 @@ class LLMMissionPlanner:
                 if action not in ("navigate", "inspect", "wait"):
                     raise ValueError("unsupported waypoint action")
                 duration = w.get("duration_s", 0.0)
-                if isinstance(duration, bool) or not isinstance(duration, (int, float)):
+                if isinstance(duration, bool) or not isinstance(duration, int | float):
                     raise ValueError("duration_s must be numeric")
                 duration = float(duration)
                 if not math.isfinite(duration) or duration < 0:

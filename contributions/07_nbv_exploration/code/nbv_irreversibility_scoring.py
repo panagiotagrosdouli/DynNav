@@ -1,14 +1,13 @@
 # nbv_irreversibility_scoring.py
 from __future__ import annotations
+
 import numpy as np
 import pandas as pd
 
-from typing import Tuple, List, Dict
-
-Coord = Tuple[int, int]
+Coord = tuple[int, int]
 
 
-def sample_candidates(rng: np.random.Generator, free_mask: np.ndarray, n: int) -> List[Coord]:
+def sample_candidates(rng: np.random.Generator, free_mask: np.ndarray, n: int) -> list[Coord]:
     ys, xs = np.where(free_mask)
     idx = rng.choice(len(ys), size=n, replace=False if n <= len(ys) else True)
     return [(int(ys[i]), int(xs[i])) for i in idx]
@@ -31,7 +30,7 @@ def ig_surrogate_from_uncertainty(unc_grid: np.ndarray, y: int, x: int, r: int =
 
 
 def score_candidates(
-    candidates: List[Coord],
+    candidates: list[Coord],
     unc_grid: np.ndarray,
     I_grid: np.ndarray,
     R_grid: np.ndarray,

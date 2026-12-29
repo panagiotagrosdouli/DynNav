@@ -23,10 +23,7 @@ entirely offline and is reproducible.
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass, field
-from typing import Optional
-
 
 # ---------------------------------------------------------------------------
 # Cost modifier representation

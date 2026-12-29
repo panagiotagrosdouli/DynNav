@@ -1,13 +1,11 @@
 import argparse
 import heapq
 
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 import torch
-
-from learned_heuristic import HeuristicNet
 from heuristic_logger import HeuristicLogger
-
+from learned_heuristic import HeuristicNet
 
 # ---------------- Grid world ----------------
 

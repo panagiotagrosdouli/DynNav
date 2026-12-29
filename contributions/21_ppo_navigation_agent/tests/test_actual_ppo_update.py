@@ -1,8 +1,8 @@
 """PPO must change parameters using real gradients, including truncated GAE."""
 
 import importlib.util
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import numpy as np
 import pytest

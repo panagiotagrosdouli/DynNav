@@ -7,8 +7,8 @@ import argparse
 import hashlib
 import importlib.util
 import json
-from pathlib import Path
 import urllib.request
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -165,8 +165,8 @@ def main():
     manifest = json.loads(MANIFEST.read_text())
     groups = {1: [], 3: []}
     for robot in range(5):
-        ground, odom = [load_source(args.data_root, s, manifest, args.download)
-                        for s in manifest["source_files"][2*robot:2*robot+2]]
+        ground, odom = (load_source(args.data_root, s, manifest, args.download)
+                        for s in manifest["source_files"][2*robot:2*robot+2])
         for h in groups:
             groups[h].append(windows(ground, odom, h))
     expected = {int(r["horizon_s"]): r["robot_windows"] for r in manifest["results"]}

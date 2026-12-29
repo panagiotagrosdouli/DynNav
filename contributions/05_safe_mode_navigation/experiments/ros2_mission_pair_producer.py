@@ -1,14 +1,12 @@
 """Diagnostic-only ROS 2 adapter for assembled C02/C03/C04 observations."""
+import math
 from dataclasses import asdict
 from importlib import import_module
-import math
 
 import numpy as np
-
 import rclpy
+from dynnav_research_interfaces.msg import GridMissionSnapshot, MissionSnapshot, RiskReturnPair, RouteCandidate
 from rclpy.node import Node
-from dynnav_research_interfaces.msg import (GridMissionSnapshot, MissionSnapshot,
-                                            RiskReturnPair, RouteCandidate)
 
 m = import_module("contributions.05_safe_mode_navigation.code.mission_pair_producer")
 grid_source = import_module("contributions.05_safe_mode_navigation.code.grid_candidate_source")

@@ -1,14 +1,14 @@
 """C23: passive nominally calibrated RGB-D geometry diagnostic, not trained 3DGS."""
 import argparse
-from collections import deque
 import hashlib
 import json
 import math
 import os
-from pathlib import Path
 import sys
 import time
 import xml.etree.ElementTree as ET
+from collections import deque
+from pathlib import Path
 
 import numpy as np
 from scipy.spatial import cKDTree
@@ -16,8 +16,8 @@ from scipy.spatial import cKDTree
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / "scripts/dedicated_robot"))
 sys.path.insert(0, str(HERE.parent))
-from local_research_inputs import rgb_array
 from gaussian_splatting_map import GaussianSplattingMap
+from local_research_inputs import rgb_array
 
 MAX_SKEW_NS = 100_000_000
 
@@ -160,7 +160,7 @@ def main():
     rclpy.init()
     node = Node("c23_splat_live_geometry")
     try:
-        subs = [node.create_subscription(Image, "/"+k, lambda m,k=k:collect(m,k), qos_profile_sensor_data)
+        [node.create_subscription(Image, "/"+k, lambda m,k=k:collect(m,k), qos_profile_sensor_data)
                 for k in frames]
         deadline = time.monotonic()+60
         pair = None
@@ -174,8 +174,8 @@ def main():
         a,b = pair
         np.savez_compressed(args.out/"observations.npz", rgb=a["array"], depth_m=b["array"])
         report.update(stamps_ns=[a["stamp_ns"],b["stamp_ns"]], synchronization_skew_ns=abs(a["stamp_ns"]-b["stamp_ns"]),
-                      source_sha256={k:x["sha256"] for k,x in zip(frames,pair)},
-                      source_encoding={k:x["encoding"] for k,x in zip(frames,pair)},
+                      source_sha256={k:x["sha256"] for k,x in zip(frames,pair, strict=False)},
+                      source_encoding={k:x["encoding"] for k,x in zip(frames,pair, strict=False)},
                       model_sdf_sha256=hashlib.sha256((HERE/"model.sdf").read_bytes()).hexdigest())
         result, arrays = evaluate(a["array"],b["array"],calibration())
         np.savez_compressed(args.out/"gaussians.npz", **arrays)

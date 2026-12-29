@@ -6,7 +6,6 @@ validation are implied by this example.
 from importlib import import_module
 
 import numpy as np
-
 from modules.graph_planning.prm_planner import PRMPlanner
 
 HumanAwarePlannerWrapper = import_module(

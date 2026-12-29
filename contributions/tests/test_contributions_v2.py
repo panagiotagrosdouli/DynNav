@@ -4,9 +4,11 @@ Tests for DynNav contributions 19-26
 Run from repo root:
     pytest contributions/tests/test_contributions_v2.py -v
 """
-import sys, os, glob
+import glob
+import os
+import sys
+
 import numpy as np
-import pytest
 
 BASE = os.path.dirname(__file__)
 for pattern in [f"../{i:02d}_*" for i in range(19, 27)]:
@@ -33,7 +35,6 @@ class TestLLMMissionPlanner:
         assert priorities == sorted(priorities)
 
     def test_parse_valid_json(self):
-        from llm_mission_planner import LLMMissionPlanner
         raw = '{"confidence":0.9,"waypoints":[{"label":"kitchen","priority":1,"action":"navigate","duration_s":0}]}'
         m = self.planner._parse_llm_response("go to kitchen", raw)
         assert m is not None
@@ -62,9 +63,7 @@ class TestLLMMissionPlanner:
 # ============================================================
 class TestFailureExplainer:
     def setup_method(self):
-        from multimodal_failure_explainer import (
-            MultimodalFailureExplainer, FailureEvent, FailureType
-        )
+        from multimodal_failure_explainer import FailureEvent, FailureType, MultimodalFailureExplainer
         self.explainer = MultimodalFailureExplainer(use_vlm=False, use_causal=True)
         self.event = FailureEvent(
             failure_type=FailureType.COLLISION,
@@ -102,7 +101,7 @@ class TestFailureExplainer:
 # ============================================================
 class TestPPOAgent:
     def setup_method(self):
-        from ppo_nav_agent import PPOAgent, PPOConfig, NavEnv
+        from ppo_nav_agent import NavEnv, PPOAgent, PPOConfig
         self.cfg = PPOConfig(obs_dim=14, hidden_dim=32, rollout_len=20)
         self.agent = PPOAgent(self.cfg)
         self.env = NavEnv(self.cfg)
@@ -146,7 +145,7 @@ class TestPPOAgent:
 # ============================================================
 class TestCurriculumRL:
     def setup_method(self):
-        from curriculum_rl import CurriculumScheduler, CurriculumStrategy, CurriculumNavEnv
+        from curriculum_rl import CurriculumNavEnv, CurriculumScheduler, CurriculumStrategy
         self.scheduler = CurriculumScheduler(
             strategy=CurriculumStrategy.ADAPTIVE, window_size=10
         )
@@ -225,7 +224,7 @@ class TestGaussianSplattingMap:
 # ============================================================
 class TestNeRFUncertainty:
     def setup_method(self):
-        from nerf_uncertainty import TinyNeRF, NeRFConfig, NeRFUncertaintyMapper
+        from nerf_uncertainty import NeRFConfig, NeRFUncertaintyMapper, TinyNeRF
         cfg = NeRFConfig(n_samples_coarse=8, n_uncertainty_samples=3,
                          grid_size=(16, 16), hidden_dim=16)
         self.nerf = TinyNeRF(cfg)
@@ -272,8 +271,11 @@ class TestNeRFUncertainty:
 class TestAdversarialAttacks:
     def setup_method(self):
         from adversarial_attacks import (
-            AttackConfig, AttackType, GradientAttacker,
-            LiDARAttacker, OdometrySpoofer, RobustnessEvaluator
+            AttackConfig,
+            GradientAttacker,
+            LiDARAttacker,
+            OdometrySpoofer,
+            RobustnessEvaluator,
         )
         self.cfg = AttackConfig(epsilon=0.05, pgd_steps=5)
         self.grad = GradientAttacker(self.cfg)
@@ -283,19 +285,22 @@ class TestAdversarialAttacks:
 
     def test_fgsm_changes_obs(self):
         obs = np.random.rand(10).astype(float)
-        loss_fn = lambda x: float(np.sum(x))
+        def loss_fn(x):
+            return float(np.sum(x))
         adv = self.grad.fgsm(obs, loss_fn)
         assert not np.allclose(obs, adv)
 
     def test_fgsm_respects_epsilon(self):
         obs = np.random.rand(10).astype(float)
-        loss_fn = lambda x: float(np.sum(x))
+        def loss_fn(x):
+            return float(np.sum(x))
         adv = self.grad.fgsm(obs, loss_fn)
         assert np.max(np.abs(adv - obs)) <= self.cfg.epsilon + 1e-6
 
     def test_pgd_stronger_than_fgsm(self):
         obs = np.ones(8) * 0.5
-        loss_fn = lambda x: -float(np.sum(x))  # minimise sum
+        def loss_fn(x):
+            return -float(np.sum(x))  # minimise sum
         fgsm_adv = self.grad.fgsm(obs, loss_fn)
         pgd_adv = self.grad.pgd(obs, loss_fn)
         assert loss_fn(pgd_adv) <= loss_fn(fgsm_adv) + 0.1
@@ -323,7 +328,7 @@ class TestAdversarialAttacks:
 # ============================================================
 class TestSwarmConsensus:
     def setup_method(self):
-        from swarm_consensus import SwarmCoordinator, SwarmRobot, BFTConsensus
+        from swarm_consensus import SwarmCoordinator
         self.coordinator = SwarmCoordinator(n_robots=5, n_byzantine=1)
         self.grid = np.zeros((20, 20))
         self.grid[8:12, 8:12] = 1.0   # obstacle block

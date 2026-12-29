@@ -1,13 +1,13 @@
-import numpy as np
-import pandas as pd
 import math
 
+import numpy as np
+import pandas as pd
 from info_gain_planner import (
+    compute_entropy_map,
+    information_gain,
+    load_cluster_centroids,
     load_coverage_grid,
     load_uncertainty_grid,
-    compute_entropy_map,
-    load_cluster_centroids,
-    information_gain,
 )
 
 

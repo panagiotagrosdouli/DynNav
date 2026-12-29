@@ -1,5 +1,5 @@
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 from attack_aware_ukf import AttackAwareUKF, SensorConfig, f_constant_velocity, h_position
 
 
@@ -203,7 +203,7 @@ def main():
     delays_ew = []
     delays_cu = []
 
-    for nis, y in zip(nis_runs, y_runs):
+    for nis, y in zip(nis_runs, y_runs, strict=False):
         ew = ewma_score(nis, lam=0.05)
         cu = cusum_score(nis, k=1.5)
         delays_nis.append(delay_for_run(nis, thrN, attack_start))

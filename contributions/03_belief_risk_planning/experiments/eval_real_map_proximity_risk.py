@@ -6,6 +6,7 @@ physical accident probability. Edge-additive risk shaping is not CVaR
 optimization; upper-tail CVaR is an independent POST-HOC path metric.
 """
 from __future__ import annotations
+
 import argparse
 import csv
 import hashlib
@@ -14,10 +15,10 @@ import json
 import math
 import time
 from pathlib import Path
-import numpy as np
-from scipy.ndimage import distance_transform_edt, label
 
+import numpy as np
 from dynnav.mapping.ros_map import load_ros_map
+from scipy.ndimage import distance_transform_edt, label
 
 MOVES=((1,0),(-1,0),(0,1),(0,-1))
 CROSS=np.array([[0,1,0],[1,1,1],[0,1,0]],dtype=np.uint8)
@@ -51,7 +52,7 @@ def sample_connected_pairs(grid,count,seed,min_distance):
     result=[]
     seen=set()
     for _ in range(count):
-        for attempt in range(10000):
+        for _attempt in range(10000):
             ix=rng.choice(len(cells),size=2,replace=False)
             (sy,sx),(gy,gx)=cells[ix]
             start,goal=(int(sx),int(sy)),(int(gx),int(gy))
@@ -111,7 +112,7 @@ def validate_path(grid,path,start,goal):
     if not path or path[0]!=start or path[-1]!=goal:
         return False
     return all(0<=x<grid.shape[1] and 0<=y<grid.shape[0] and not grid[y,x] for x,y in path) and all(
-        abs(a[0]-b[0])+abs(a[1]-b[1])==1 for a,b in zip(path,path[1:])
+        abs(a[0]-b[0])+abs(a[1]-b[1])==1 for a,b in zip(path,path[1:], strict=False)
     )
 
 def empirical_cvar(values,alpha):

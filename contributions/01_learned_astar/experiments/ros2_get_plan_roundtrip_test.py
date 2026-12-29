@@ -19,9 +19,9 @@ def main() -> int:
     args = parser.parse_args()
 
     import rclpy
-    from rclpy.node import Node
     from nav_msgs.msg import OccupancyGrid
     from nav_msgs.srv import GetPlan
+    from rclpy.node import Node
     from std_msgs.msg import String
 
     rclpy.init()
@@ -29,7 +29,7 @@ def main() -> int:
     pub = node.create_publisher(OccupancyGrid, "/c01/test_grid", 10)
     client = node.create_client(GetPlan, "/c01/get_plan")
     received_diagnostics = []
-    diag_sub = node.create_subscription(String, "/c01/diagnostics", lambda msg: received_diagnostics.append(json.loads(msg.data)), 10)
+    node.create_subscription(String, "/c01/diagnostics", lambda msg: received_diagnostics.append(json.loads(msg.data)), 10)
     try:
         start_wait = time.monotonic()
         while not client.wait_for_service(timeout_sec=0.25):
@@ -46,7 +46,7 @@ def main() -> int:
                 if root not in sys.path:
                     sys.path.insert(0, root)
             from dynnav.mapping.ros_map import load_ros_map
-            from eval_real_ros_map import map_to_array, free_components, sample_tasks
+            from eval_real_ros_map import free_components, map_to_array, sample_tasks
             real_map = load_ros_map(args.ros_map_yaml, unknown_as_obstacle=True)
             numpy_grid = map_to_array(real_map)
             start_cell, goal_cell = sample_tasks(free_components(numpy_grid), 1, 8, 17)[0]

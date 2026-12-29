@@ -1,6 +1,6 @@
 """C04 raw return-cost to C05 policy-input contract; diagnostics only."""
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 
 
 @dataclass(frozen=True)

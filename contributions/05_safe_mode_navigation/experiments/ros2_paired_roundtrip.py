@@ -1,13 +1,13 @@
 """Prospective ROS 2 typed-message smoke test; synthetic inputs only."""
 import argparse
 import json
-from pathlib import Path
 import time
+from pathlib import Path
 
 import rclpy
+from dynnav_research_interfaces.msg import RiskReturnPair
 from rclpy.qos import DurabilityPolicy, QoSProfile
 from std_msgs.msg import String
-from dynnav_research_interfaces.msg import RiskReturnPair
 
 
 def main():

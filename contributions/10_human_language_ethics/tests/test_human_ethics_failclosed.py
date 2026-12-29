@@ -1,8 +1,8 @@
 """C10 executable non-finite sensor, language and operator-confirmation guards."""
-from pathlib import Path
 import importlib.util
 import sys
-import math
+from pathlib import Path
+
 import pytest
 
 FILE=Path(__file__).resolve().parents[1]/"code"/"human_ethics_policy.py"

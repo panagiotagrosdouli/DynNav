@@ -3,10 +3,10 @@ import argparse
 import json
 import math
 import os
-from pathlib import Path
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 import numpy as np
 
@@ -43,10 +43,10 @@ def main():
     if not math.isfinite(args.clearance) or args.clearance<=0:
         parser.error("invalid clearance")
     import rclpy
+    from nav_msgs.msg import Odometry
     from rclpy.executors import SingleThreadedExecutor
     from rclpy.node import Node
     from rclpy.qos import qos_profile_sensor_data
-    from nav_msgs.msg import Odometry
     from std_msgs.msg import Float64MultiArray
     sys.path.insert(0,str(ROOT/"scripts/dedicated_robot"))
     from record_mission import stop_process

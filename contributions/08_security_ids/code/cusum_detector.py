@@ -24,8 +24,7 @@ When anomaly detected → increase risk weight or trigger safe mode.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
 
 import numpy as np
 
@@ -58,7 +57,7 @@ class CUSUMDetector:
     config : CUSUMConfig
     """
 
-    def __init__(self, config: Optional[CUSUMConfig] = None):
+    def __init__(self, config: CUSUMConfig | None = None):
         self.cfg = config or CUSUMConfig()
         self.state = CUSUMState()
         self._history: list[float] = []
@@ -165,8 +164,8 @@ def simulate_innovations(
 
 def evaluate_cusum(
     innovations: np.ndarray,
-    config: Optional[CUSUMConfig] = None,
-    attack_start: Optional[int] = None,
+    config: CUSUMConfig | None = None,
+    attack_start: int | None = None,
 ) -> dict:
     """
     Run CUSUM on the full innovation sequence and compute detection metrics.

@@ -4,15 +4,15 @@ import hashlib
 import json
 import math
 import os
-from pathlib import Path
 import sys
 import time
+from pathlib import Path
 
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent))
-from attack_impact_evaluator import geometry_change, min_xy_distance, simple_attack_detector, mitigation_from_severity
+from attack_impact_evaluator import geometry_change, min_xy_distance, mitigation_from_severity, simple_attack_detector
 
 
 def cloud(ranges, angle_min, increment, lower, upper):
@@ -83,7 +83,7 @@ def main():
         clouds.append(pc)
 
     try:
-        sub=node.create_subscription(LaserScan,"/scan",collect,qos_profile_sensor_data)
+        node.create_subscription(LaserScan,"/scan",collect,qos_profile_sensor_data)
         deadline=time.monotonic()+45
         while rclpy.ok() and len(records)<30 and time.monotonic()<deadline:
             rclpy.spin_once(node,timeout_sec=.1)
@@ -93,7 +93,7 @@ def main():
         # Fixed chronological reference; no attack labels are inferred.
         reference=clouds[0]
         trace=[dict(stamp_ns=r["stamp_ns"],**decision(reference,c,0.))
-               for r,c in zip(records[1:],clouds[1:])]
+               for r,c in zip(records[1:],clouds[1:], strict=False)]
         # Availability fixtures are local function calls only; no ROS messages
         # are altered, suppressed or republished. Age is explicitly declared.
         availability=dict(missing=decision(reference,None,0.),

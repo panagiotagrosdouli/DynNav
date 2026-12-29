@@ -18,8 +18,8 @@
 # και πώς αυτό αλλάζει το risk weighting στην πλοήγηση.
 
 
-from trust_dynamics import TrustDynamics, TrustConfig, TrustEventType
-from human_risk_policy import HumanRiskPolicy, HumanRiskConfig
+from human_risk_policy import HumanRiskConfig, HumanRiskPolicy
+from trust_dynamics import TrustConfig, TrustDynamics, TrustEventType
 from user_preferences import parse_human_preference
 
 

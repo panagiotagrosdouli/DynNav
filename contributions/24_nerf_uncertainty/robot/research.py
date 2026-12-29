@@ -1,14 +1,14 @@
 """C24: train the existing small volumetric field on live Gazebo RGB-D rays."""
 import argparse
-from collections import deque
 import hashlib
 import importlib.util
 import json
 import math
 import os
-from pathlib import Path
 import sys
 import time
+from collections import deque
+from pathlib import Path
 
 import numpy as np
 
@@ -85,7 +85,7 @@ def main():
     rclpy.init()
     node = Node("c24_live_radiance_training")
     try:
-        subs = [node.create_subscription(Image, "/"+k, lambda m,k=k:collect(m,k),
+        [node.create_subscription(Image, "/"+k, lambda m,k=k:collect(m,k),
                                          qos_profile_sensor_data) for k in frames]
         deadline = time.monotonic()+60
         pair = None
@@ -101,8 +101,8 @@ def main():
         cal = geometry.calibration(HERE/"model.sdf")
         report.update(stamps_ns=[a["stamp_ns"], b["stamp_ns"]],
                       synchronization_skew_ns=abs(a["stamp_ns"]-b["stamp_ns"]),
-                      source_sha256={k:x["sha256"] for k,x in zip(frames,pair)},
-                      source_encoding={k:x["encoding"] for k,x in zip(frames,pair)},
+                      source_sha256={k:x["sha256"] for k,x in zip(frames,pair, strict=False)},
+                      source_encoding={k:x["encoding"] for k,x in zip(frames,pair, strict=False)},
                       nominal_calibration=cal,
                       model_sdf_sha256=hashlib.sha256((HERE/"model.sdf").read_bytes()).hexdigest())
         train,test = split_rays(a["array"], b["array"], cal)

@@ -6,6 +6,7 @@ kinodynamic safety shield, dynamic return-home guarantee or Nav2 plugin.
 The service never actuates /cmd_vel.
 """
 from __future__ import annotations
+
 import json
 import math
 import sys
@@ -18,16 +19,18 @@ for path in (HERE,C01):
     if str(path) not in sys.path:
         sys.path.insert(0,str(path))
 
-from ros2_grid_geometry import GridGeometry,grid_from_occupancy,quaternion_yaw
-from eval_real_office_returnability import return_distances,geometric_fragility,minimum_feasible_tau,validate_path
+from eval_real_office_returnability import geometric_fragility, minimum_feasible_tau, return_distances, validate_path
 from irreversibility_planner import astar_irreversibility_constrained
+from ros2_grid_geometry import GridGeometry, grid_from_occupancy, quaternion_yaw
+
 
 def main():
     import rclpy
-    from rclpy.node import Node
-    from nav_msgs.msg import OccupancyGrid, Path as RosPath
-    from nav_msgs.srv import GetPlan
     from geometry_msgs.msg import PoseStamped
+    from nav_msgs.msg import OccupancyGrid
+    from nav_msgs.msg import Path as RosPath
+    from nav_msgs.srv import GetPlan
+    from rclpy.node import Node
     from std_msgs.msg import String
 
     class ReturnabilityPlanService(Node):

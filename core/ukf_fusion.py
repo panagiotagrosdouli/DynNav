@@ -1,5 +1,6 @@
-import numpy as np
 from importlib import import_module
+
+import numpy as np
 
 _monitor = import_module("contributions.08_security_ids.code.security_monitor")
 InnovationMonitor = _monitor.InnovationMonitor

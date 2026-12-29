@@ -6,7 +6,6 @@ import json
 import math
 from pathlib import Path
 
-
 MODES = ('manhattan', 'raw', 'tie')
 
 
@@ -32,7 +31,7 @@ def verify(report_path, reference_path, checkpoint_dir):
         require(digest == fold['checkpoint_sha256'], 'checkpoint digest mismatch')
         suboptimal = dict.fromkeys(MODES, 0)
         seen = set()
-        for trial, row in zip(fold['trials'], rows):
+        for trial, row in zip(fold['trials'], rows, strict=False):
             for k in ('start', 'goal', 'oracle'):
                 require(trial[k] == int(row[k]), f'fold {i}: {k} mismatch')
             pair = (trial['start'], trial['goal'])

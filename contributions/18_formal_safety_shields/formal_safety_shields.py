@@ -23,8 +23,8 @@ References:
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass, field
-from typing import Callable, Optional
+from collections.abc import Callable
+from dataclasses import dataclass
 
 import numpy as np
 
@@ -264,7 +264,7 @@ class CBFSafetyFilter:
     def batch_filter(self, u_des: np.ndarray,
                      robot_pos: np.ndarray,
                      obstacles: list[np.ndarray],
-                     robot_state: Optional[np.ndarray] = None
+                     robot_state: np.ndarray | None = None
                      ) -> tuple[np.ndarray, dict]:
         """
         Filter command and return diagnostics.
@@ -311,7 +311,7 @@ class SafetyShield:
     def step(self, u_des: np.ndarray,
              robot_pos: np.ndarray,
              obstacles: list[np.ndarray],
-             robot_state: Optional[np.ndarray] = None
+             robot_state: np.ndarray | None = None
              ) -> tuple[np.ndarray, dict]:
         """
         One control step:

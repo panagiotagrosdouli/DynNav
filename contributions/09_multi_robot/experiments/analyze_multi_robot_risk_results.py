@@ -33,7 +33,7 @@ def main():
     # policy -> metric -> list[float]
     data = defaultdict(lambda: defaultdict(list))
 
-    with open(input_csv, "r") as f:
+    with open(input_csv) as f:
         reader = csv.DictReader(f)
         for row in reader:
             policy = row["policy"]

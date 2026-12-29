@@ -1,6 +1,6 @@
 """Strict paired-observation C04/C05 diagnostics; no actuation."""
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 
 try:
     from .returnability_gate import gate_risk
@@ -82,7 +82,7 @@ class PairedSupervisor:
                 if values is None or values != self.last_values:
                     return self._stop("conflicting_duplicate")
                 return Decision("duplicate_pair", False, self.output)
-            if any(a <= b for a, b in zip(pair, self.last_pair)):
+            if any(a <= b for a, b in zip(pair, self.last_pair, strict=False)):
                 return self._stop("partial_or_regressed_pair")
         expired = self.last_pair is not None and any(
             now - stamp >= self.max_age for stamp in self.last_pair)

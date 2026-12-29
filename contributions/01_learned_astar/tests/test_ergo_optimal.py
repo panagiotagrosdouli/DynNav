@@ -1,13 +1,15 @@
 """C01-ERGO regression tests; run pytest on this file."""
 import importlib.util
-from pathlib import Path
 import random
 from collections import deque
+from pathlib import Path
+
 import numpy as np
 
 FILE=Path(__file__).resolve().parents[1] / "code" / "ergo_optimal.py"
 spec=importlib.util.spec_from_file_location("ergo_optimal",FILE)
 import sys
+
 mod=importlib.util.module_from_spec(spec)
 sys.modules[spec.name]=mod
 spec.loader.exec_module(mod)
@@ -42,7 +44,8 @@ def test_random_optimality_and_budget():
 def test_cache_map_and_goal_separation():
     grid=np.zeros((9,9),dtype=np.int8)
     cache=mod.ExactMapCache()
-    pred=lambda n,g,grid:float(n[0]+n[1]+g[0])
+    def pred(n, g, grid):
+        return float(n[0] + n[1] + g[0])
     a=mod.search(grid,(0,0),(8,8),pred,budget=1000,cache=cache)
     b=mod.search(grid,(0,0),(8,8),pred,budget=1000,cache=cache)
     assert a.neural_calls>0

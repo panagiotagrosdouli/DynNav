@@ -14,7 +14,7 @@
 # - HumanAwarePlannerWrapper (για λ_robot)
 
 
-from trust_dynamics import TrustDynamics, TrustConfig, TrustEventType
+from trust_dynamics import TrustConfig, TrustDynamics, TrustEventType
 
 
 def main():
