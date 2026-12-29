@@ -12,8 +12,8 @@ from dynnav_dashboard.history_lab import (
 @pytest.mark.parametrize("p", [0.0, 0.1, 0.5, 0.8, 1.0])
 def test_same_endpoint_information_gap(p):
     assert SAFE_HISTORY[-1] == RISKY_HISTORY[-1] == ENDPOINT
-    assert TRIGGER in tuple(zip(RISKY_HISTORY, RISKY_HISTORY[1:]))
-    assert TRIGGER not in tuple(zip(SAFE_HISTORY, SAFE_HISTORY[1:]))
+    assert TRIGGER in tuple(zip(RISKY_HISTORY, RISKY_HISTORY[1:], strict=False))
+    assert TRIGGER not in tuple(zip(SAFE_HISTORY, SAFE_HISTORY[1:], strict=False))
     result = compare_histories(p)
     assert result.safe_return_probability == pytest.approx(1.0)
     assert result.risky_return_probability == pytest.approx(1.0 - p)

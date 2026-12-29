@@ -22,7 +22,7 @@ def test_weighted_score_matches_rational_reference(weights):
     grid = GridMap.from_obstacles(4, 3, {(1, 1), (2, 1)})
     for result in recoverability_map(grid, {(0, 0)}, RecoverabilityWeights(*weights)).values():
         metrics = (result.escape_deficit, result.bottleneck_exposure, result.return_failure)
-        exact = sum(Fraction(w) * Fraction(v) for w, v in zip(weights, metrics)) / sum(map(Fraction, weights))
+        exact = sum(Fraction(w) * Fraction(v) for w, v in zip(weights, metrics, strict=False)) / sum(map(Fraction, weights))
         assert math.isfinite(result.irreversibility)
         assert 0 <= result.irreversibility <= 1
         assert result.irreversibility == pytest.approx(float(exact), rel=1e-12, abs=1e-15)

@@ -86,7 +86,7 @@ def test_extreme_and_ordinary_posteriors_against_fraction(mode):
         raw = [1., *(rng.choice(values) for _ in range(3))]
         rng.shuffle(raw)
         total = math.fsum(raw)
-        prior = {state: weight / total for state, weight in zip(states, raw)}
+        prior = {state: weight / total for state, weight in zip(states, raw, strict=False)}
         q, sens, spec = (rng.choice(values) for _ in range(3))
         for observed in (False, True):
             want = reference(prior, mode, q, observed, sens, spec)

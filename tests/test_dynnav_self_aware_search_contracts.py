@@ -19,7 +19,7 @@ def test_returned_path_matches_scored_cost():
     weights = SelfAwareAStarWeights()
     result = self_aware_astar(grid, (0, 0), (4, 3), weights)
     assert result.success
-    assert all(b in grid.neighbors4(a) for a, b in zip(result.path, result.path[1:]))
+    assert all(b in grid.neighbors4(a) for a, b in zip(result.path, result.path[1:], strict=False))
     assert math.isclose(result.cost, sum(
         _transition_cost(grid, result.path[:i], result.path[i], weights)
         for i in range(1, len(result.path))))

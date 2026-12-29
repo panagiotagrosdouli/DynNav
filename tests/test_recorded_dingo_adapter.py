@@ -61,8 +61,7 @@ def _fixture(tmp_path: Path, *, odom_frame="odom", scan_frame="scan_front_link",
 
         def messages(self, *, connections):
             assert connections == [odom, scan]
-            for connection, when, message in records:
-                yield connection, when, message
+            yield from records
 
         def deserialize(self, raw, _msgtype):
             return raw
