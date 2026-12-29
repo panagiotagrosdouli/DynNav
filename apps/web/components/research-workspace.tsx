@@ -16,6 +16,7 @@ import {
   Copy,
   Download,
   FileBarChart,
+  FileText,
   FlaskConical,
   FolderKanban,
   Gauge,
