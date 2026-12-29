@@ -1,0 +1,539 @@
+[
+  {
+    "robot": "c01",
+    "contribution": "01_learned_astar",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7524,
+      "y": -0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 167,
+    "path_length_m": 2.7524,
+    "elapsed_s": 8.3,
+    "odom_hz": 20.1,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c02",
+    "contribution": "02_uncertainty_calibration",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7638,
+      "y": -0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 169,
+    "path_length_m": 2.7638,
+    "elapsed_s": 8.43,
+    "odom_hz": 20.0,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c03",
+    "contribution": "03_belief_risk_planning",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7644,
+      "y": -0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 169,
+    "path_length_m": 2.7644,
+    "elapsed_s": 8.43,
+    "odom_hz": 20.0,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c04",
+    "contribution": "04_irreversibility_returnability",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7505,
+      "y": -0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 167,
+    "path_length_m": 2.7505,
+    "elapsed_s": 8.33,
+    "odom_hz": 20.0,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c05",
+    "contribution": "05_safe_mode_navigation",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7626,
+      "y": -0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 169,
+    "path_length_m": 2.7626,
+    "elapsed_s": 8.43,
+    "odom_hz": 20.0,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c06",
+    "contribution": "06_energy_connectivity",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7507,
+      "y": -0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 167,
+    "path_length_m": 2.7507,
+    "elapsed_s": 8.32,
+    "odom_hz": 20.1,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c07",
+    "status": "no_sdf",
+    "contribution": "07_nbv_exploration",
+    "run_date": "2026-12-29"
+  },
+  {
+    "robot": "c08",
+    "contribution": "08_security_ids",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7504,
+      "y": -0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 167,
+    "path_length_m": 2.7504,
+    "elapsed_s": 8.32,
+    "odom_hz": 20.1,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c09",
+    "contribution": "09_multi_robot",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7649,
+      "y": -0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 169,
+    "path_length_m": 2.7649,
+    "elapsed_s": 8.43,
+    "odom_hz": 20.0,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c10",
+    "contribution": "10_human_language_ethics",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7516,
+      "y": -0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 167,
+    "path_length_m": 2.7516,
+    "elapsed_s": 8.32,
+    "odom_hz": 20.1,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c11",
+    "contribution": "11_vlm_navigation_agent",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.751,
+      "y": 0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 167,
+    "path_length_m": 2.751,
+    "elapsed_s": 8.32,
+    "odom_hz": 20.1,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c12",
+    "contribution": "12_diffusion_occupancy",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7634,
+      "y": -0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 169,
+    "path_length_m": 2.7634,
+    "elapsed_s": 8.42,
+    "odom_hz": 20.1,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c13",
+    "contribution": "13_latent_world_model",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7638,
+      "y": -0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 169,
+    "path_length_m": 2.7638,
+    "elapsed_s": 8.43,
+    "odom_hz": 20.0,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c14",
+    "contribution": "14_causal_risk_attribution",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7509,
+      "y": 0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 167,
+    "path_length_m": 2.7509,
+    "elapsed_s": 8.32,
+    "odom_hz": 20.1,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c15",
+    "contribution": "15_neuromorphic_sensing",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7507,
+      "y": 0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 167,
+    "path_length_m": 2.7507,
+    "elapsed_s": 8.33,
+    "odom_hz": 20.0,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c16",
+    "contribution": "16_federated_nav_learning",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7627,
+      "y": -0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 169,
+    "path_length_m": 2.7627,
+    "elapsed_s": 8.42,
+    "odom_hz": 20.1,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c17",
+    "contribution": "17_topological_semantic_maps",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7588,
+      "y": -0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 168,
+    "path_length_m": 2.7588,
+    "elapsed_s": 8.42,
+    "odom_hz": 20.0,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c18",
+    "contribution": "18_formal_safety_shields",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7634,
+      "y": -0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 169,
+    "path_length_m": 2.7634,
+    "elapsed_s": 8.42,
+    "odom_hz": 20.1,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c19",
+    "contribution": "19_llm_mission_planner",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7646,
+      "y": -0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 169,
+    "path_length_m": 2.7646,
+    "elapsed_s": 8.42,
+    "odom_hz": 20.1,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c20",
+    "contribution": "20_multimodal_failure_explainer",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7615,
+      "y": -0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 168,
+    "path_length_m": 2.7615,
+    "elapsed_s": 8.42,
+    "odom_hz": 20.0,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c21",
+    "contribution": "21_ppo_navigation_agent",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7556,
+      "y": -0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 168,
+    "path_length_m": 2.7556,
+    "elapsed_s": 8.32,
+    "odom_hz": 20.2,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c22",
+    "contribution": "22_curriculum_rl",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7646,
+      "y": -0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 169,
+    "path_length_m": 2.7646,
+    "elapsed_s": 8.42,
+    "odom_hz": 20.1,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c23",
+    "contribution": "23_gaussian_splatting_mapper",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7649,
+      "y": -0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 169,
+    "path_length_m": 2.7649,
+    "elapsed_s": 8.42,
+    "odom_hz": 20.1,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c24",
+    "contribution": "24_nerf_uncertainty",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7637,
+      "y": -0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 169,
+    "path_length_m": 2.7637,
+    "elapsed_s": 8.42,
+    "odom_hz": 20.1,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c25",
+    "contribution": "25_adversarial_attack_simulator",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7651,
+      "y": -0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 169,
+    "path_length_m": 2.7651,
+    "elapsed_s": 8.43,
+    "odom_hz": 20.0,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c26",
+    "contribution": "26_swarm_consensus",
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "final_pose": {
+      "x": 2.7624,
+      "y": -0.0
+    },
+    "goal_reached": true,
+    "trajectory_points": 169,
+    "path_length_m": 2.7624,
+    "elapsed_s": 8.42,
+    "odom_hz": 20.1,
+    "physics_engine": "gz-sim-physics-system+dartsim",
+    "gz_sim_version": "8.16.0",
+    "run_date": "2026-12-29",
+    "status": "reached"
+  },
+  {
+    "robot": "c27",
+    "status": "no_sdf",
+    "contribution": "27_Recoverability_Theory",
+    "run_date": "2026-12-29"
+  }
+]
