@@ -33,7 +33,7 @@ Author: Panagiota Grosdouli. Based on repository module inventory and [Dec 15 re
 | C27 | Can recoverability theory distinguish histories or predict revisit outcomes? Reliability, state abstraction, viability and reachability. | Insufficient evidence to assess novelty | Sparse two-session revisit logistic pilot; separate theorem from C00, independent proof and holdout required. |
  
 ## Portfolio prioritization
-1. C00 canonical paper at [main.tex](../../paper/dynnav_r/main.tex); mechanism-focused, no hardware claim. Supporting note [aliasing](../../paper/dynnav_r/HISTORY_ALIASING_NOTE.md), [negative results](../../FAILURE_CASES.md), [manifest](../../paper/dynnav_r/evidence_manifest.json).
+1. C00 canonical paper at [main.tex](../../paper/dynnav_r/main.tex); mechanism-focused, no hardware claim. Supporting note [aliasing](../../paper/dynnav_r/HISTORY_ALIASING_NOTE.md), [negative results](../research/FAILURE_CASES.md), [manifest](../../paper/dynnav_r/evidence_manifest.json).
 2. C01–C05 possible focused methods/benchmarks only after independent checks; C04/C27 fold into C00 where scientific overlap exists. G1–G5 extension draft is developmental, not a confirmed separate manuscript.
 3. C06–C26 keep as technical reports, reproductions, engineering modules or benchmark candidates pending distinct questions and primary-source review. Do not create one paper per module by default.
  

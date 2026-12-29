@@ -57,7 +57,7 @@ These results should be interpreted with their registered scenarios, seeds, and 
 
 ## Reproduction pointers
 
-- Contribution protocol: [`EXPERIMENT_PROTOCOL_V3.md`](../../EXPERIMENT_PROTOCOL_V3.md)
+- Contribution protocol: [`EXPERIMENT_PROTOCOL_V3.md`](../research/EXPERIMENT_PROTOCOL_V3.md)
 - Contribution registry: [`configs/contributions/experiments.yaml`](../../configs/contributions/experiments.yaml)
 - Claim-evidence matrix: [`CLAIM_EVIDENCE_MATRIX.md`](../../CLAIM_EVIDENCE_MATRIX.md)
 - Real-data validation scope: [`docs/REAL_DATA_VALIDATION.md`](../REAL_DATA_VALIDATION.md)

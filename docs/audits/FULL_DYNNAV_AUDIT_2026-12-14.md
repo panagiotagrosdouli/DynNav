@@ -23,16 +23,16 @@ and approximation boundary, not a first-ever history-aware planner.
 - G1–G5: dependence ambiguity is the primary extension; G2 calibrated belief
   has misspecification failures; G3 policy-dependent data lockout remains open;
   G4 causal identification depends on intervention assumptions; G5 exact
-  compression has modest early-goal A* gains. [Frozen-study review](../../POST_FULL_STUDY_FINDINGS_G1_G5.md).
+  compression has modest early-goal A* gains. [Frozen-study review](../research/POST_FULL_STUDY_FINDINGS_G1_G5.md).
 - V4 O2: retained 96 scenarios, seven methods, 168,000 rows, scenario-level
   intervals; belief vs fixed marginal reduced operational failure by 8.679 pp
   (95% interval -12.388 to -5.267), but no operational superiority over prior-only
-  or detector-as-truth. [Post-outcome review](../../V4_HELDOUT_O2_POSTOUTCOME_REVIEW.md).
+  or detector-as-truth. [Post-outcome review](../research/V4_HELDOUT_O2_POSTOUTCOME_REVIEW.md).
 - Native C++ history/Nav2 integration is separate from the C01 ERGO plugin.
   Gazebo integration does not establish stable comparative efficacy or physical safety.
 - Release gate: frozen main tag, full CI, bibliography and number-to-manifest
   review, paper compilation, and explicit release boundary; no submission
-  readiness claim. [Publication readiness](../../PUBLICATION_READINESS.md).
+  readiness claim. [Publication readiness](../research/PUBLICATION_READINESS.md).
 
 ## B. All contribution tracks: evidence and remaining gates
 
@@ -95,7 +95,7 @@ held-out returns. Do not equate any contribution with a peer-reviewed paper.
 | API | [apps/api](../../apps/api/), [dynnav/researcher](../../dynnav/researcher/) | FastAPI runtime must be independently started and tested; static site does not provide API |
 | Researcher frontend | [apps/web](../../apps/web/) | Next.js build passed on PR 429; exercise browser-to-API workflows separately |
 | Public site | [website](../../website/) | build passed; synchronize evidence and claim wording with immutable manifest |
-| Other interfaces | [app](../../app/), [vercel_app](../../vercel_app/) | Streamlit and separate Vercel surface; avoid claiming all are deployed or interchangeable |
+| Other interfaces | [app](../../app/) | Streamlit surface; avoid claiming all interfaces are deployed or interchangeable |
 | Security | [SECURITY.md](../../SECURITY.md), C08/C25 | defensive controlled/offline testing, dependency and provenance review; no unauthorized external tests |
 | Legacy | [core](../../core/), [modules](../../modules/), [nav_research](../../nav_research/), split C07 paths | preserve until import graph and call-site/regression checks establish safe migration |
 | Publication | [paper](../../paper/), [pdfs](../../pdfs/) | verify manuscript build and exact numerical provenance; historical artifacts remain scoped |

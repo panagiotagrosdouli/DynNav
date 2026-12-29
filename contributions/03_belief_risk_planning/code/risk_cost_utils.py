@@ -31,7 +31,7 @@ _C10_CODE = Path(__file__).resolve().parents[3] / "contributions" / "10_human_la
 if str(_C10_CODE) not in sys.path:
     sys.path.insert(0, str(_C10_CODE))
 
-from ethical_risk_policy import EthicalRiskPolicy
+from ethical_risk_policy import EthicalRiskConfig, EthicalRiskPolicy
 from user_preferences import HumanPreference
 
 
