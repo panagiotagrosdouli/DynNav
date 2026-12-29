@@ -4,13 +4,14 @@ import hashlib
 import json
 import math
 import os
-from pathlib import Path
 import subprocess
 import sys
 import time
+from pathlib import Path
+
 import numpy as np
-from scipy.ndimage import distance_transform_edt,label
 import yaml
+from scipy.ndimage import distance_transform_edt, label
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"experiments"))
@@ -49,22 +50,23 @@ def prepare(path):
 
 
 def run(path,out,report):
+    import base64
+
     import rclpy
-    from rclpy.node import Node
-    from rclpy.action import ActionClient
-    from rclpy.qos import QoSProfile,DurabilityPolicy,ReliabilityPolicy
+    from action_msgs.msg import GoalStatus
+    from c01_shadow_probe import check_path, snapshot_record
     from geometry_msgs.msg import TransformStamped
-    from nav_msgs.msg import OccupancyGrid
+    from lifecycle_msgs.msg import State, Transition
+    from lifecycle_msgs.srv import ChangeState, GetState
     from nav2_msgs.action import ComputePathToPose
     from nav2_msgs.srv import GetCostmap
-    from lifecycle_msgs.msg import Transition,State
-    from lifecycle_msgs.srv import ChangeState,GetState
-    from action_msgs.msg import GoalStatus
-    from tf2_ros.static_transform_broadcaster import StaticTransformBroadcaster
-    from ros2_c01_nav2_action_probe import Probe
-    from c01_shadow_probe import snapshot_record,check_path
+    from nav_msgs.msg import OccupancyGrid
+    from rclpy.action import ActionClient
+    from rclpy.node import Node
+    from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
     from record_mission import stop_process
-    import base64
+    from ros2_c01_nav2_action_probe import Probe
+    from tf2_ros.static_transform_broadcaster import StaticTransformBroadcaster
 
     raw,res,origin,free,pairs,meta=prepare(path);report.update(meta)
     h,w=free.shape

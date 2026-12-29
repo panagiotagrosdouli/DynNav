@@ -10,7 +10,6 @@ from hashlib import sha256
 import matplotlib.pyplot as plt
 import numpy as np
 import streamlit as st
-
 from dynnav_dashboard.config import DEFAULT_SCENARIO
 from dynnav_dashboard.simulation import build_environment, simulate_rollout
 
@@ -203,7 +202,7 @@ with world_tab:
         if show_risk:
             ax.imshow(frame.risk_snapshot, origin="lower", cmap="Oranges", alpha=0.27)
         if frame.path_remaining:
-            px, py = zip(*frame.path_remaining)
+            px, py = zip(*frame.path_remaining, strict=False)
             ax.plot(px, py, linewidth=2.8, label="Active route")
         dyn_y, dyn_x = np.where(frame.dynamic_snapshot > 0.5)
         if len(dyn_x):

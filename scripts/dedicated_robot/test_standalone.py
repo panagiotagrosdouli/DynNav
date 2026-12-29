@@ -4,7 +4,7 @@ import sys
 import unittest
 
 from build import registry
-from run_robot import ROOT, MISSION_IDS, mission_command
+from run_robot import MISSION_IDS, ROOT, mission_command
 
 
 class StandaloneTest(unittest.TestCase):

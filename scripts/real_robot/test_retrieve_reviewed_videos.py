@@ -1,8 +1,10 @@
 import tempfile
-from pathlib import Path
 import unittest
 import zipfile
-from retrieve_reviewed_videos import extract,REQUIRED
+from pathlib import Path
+
+from retrieve_reviewed_videos import REQUIRED, extract
+
 
 class ExtractTest(unittest.TestCase):
     def test_only_evidence_members(self):

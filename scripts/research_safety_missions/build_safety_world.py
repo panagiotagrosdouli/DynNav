@@ -1,13 +1,14 @@
 """Static wall approach scenario, true Gazebo GPU LiDAR, independent pose scoring."""
 import argparse
 import json
-from pathlib import Path
 import sys
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"scripts/research_fleet"))
-from fleet_common import registry,world,bridge_config
+from fleet_common import bridge_config, registry, world
+
 IDS="C05,C18"
 WALLS={"C05":2.25,"C18":1.65}
 

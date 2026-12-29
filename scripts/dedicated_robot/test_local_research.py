@@ -1,9 +1,9 @@
 """Pure tests for the five contribution-owned adapters; no ROS or external calls."""
 import importlib.util
-import sys
 import unittest
+
 import numpy as np
-from build import ROOT,registry
+from build import ROOT, registry
 
 
 def load(rid):

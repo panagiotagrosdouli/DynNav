@@ -1,16 +1,15 @@
 # run_minimax_tau_multistart.py
 import numpy as np
 import pandas as pd
-
+from adaptive_tau_minimax import MinimaxTauConfig, find_min_feasible_tau
 from irreversibility_map import (
     IrreversibilityConfig,
     build_irreversibility_map,
     load_grid_from_cell_table_csv,
 )
-from run_irreversibility_bottleneck_sweep import add_bottleneck_wall
 from irreversibility_planner import astar_irreversibility_constrained
 from irreversibility_safe_mode import SafeModeConfig, run_irreversibility_with_safe_mode
-from adaptive_tau_minimax import MinimaxTauConfig, find_min_feasible_tau
+from run_irreversibility_bottleneck_sweep import add_bottleneck_wall
 
 
 def sample_free_cell(rng, free_mask):

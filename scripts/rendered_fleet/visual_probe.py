@@ -1,15 +1,16 @@
 """Frozen CLIP and telemetry probe for simulated marker visibility, not failure causation."""
-from pathlib import Path
 import hashlib
 import json
 import sys
+from pathlib import Path
+
 import numpy as np
-from PIL import Image
 import torch
+from perception import ROOT, frames
+from PIL import Image
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import brier_score_loss
-from transformers import CLIPModel,CLIPProcessor
-from perception import frames,ROOT
+from transformers import CLIPModel, CLIPProcessor
 
 
 def data(root,rid):
@@ -23,7 +24,7 @@ def data(root,rid):
             continue
         a=np.frombuffer(bytes(msg.data),dtype=np.uint8).reshape(120,160,3)
         mask=(a[:,:,0]>a[:,:,2]*1.3)&(a[:,:,0]>50)
-        speed,yaw=[np.interp(t,odom[:,0],odom[:,i]) for i in [4,3]]
+        speed,yaw=(np.interp(t,odom[:,0],odom[:,i]) for i in [4,3])
         result.append((Image.fromarray(a),t,speed,yaw,int(mask.sum()>60)))
     return result
 
@@ -48,7 +49,7 @@ if __name__=='__main__':
             logits=(vec@text.T)*model.logit_scale.exp()
         z=np.array([r[1:] for r in rows])
         groups[rid]=(np.c_[(logits[:,1]-logits[:,0]).numpy(),z[:,1:3]],z[:,3],z[:,0])
-    x,y,_=[np.concatenate(v) for v in zip(*list(groups.values())[:4])]
+    x,y,_=(np.concatenate(v) for v in zip(*list(groups.values())[:4], strict=False))
     model=LogisticRegression(C=1.,max_iter=1000).fit(x,y)
     out=dict(model='openai/clip-vit-base-patch32',weights_sha256=hashlib.sha256((folder/'pytorch_model.bin').read_bytes()).hexdigest(),
              prompts=prompts,train=['C07','C10','C14','C17'],n_train=len(y),coef=model.coef_.tolist(),

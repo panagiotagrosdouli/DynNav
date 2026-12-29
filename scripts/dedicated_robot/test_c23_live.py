@@ -1,6 +1,7 @@
 """C23 pure geometry contracts. Synthetic fixtures are not empirical evidence."""
 import importlib.util
 import unittest
+
 import numpy as np
 from build import ROOT, registry
 

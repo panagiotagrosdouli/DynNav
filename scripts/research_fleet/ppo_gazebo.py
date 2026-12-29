@@ -1,16 +1,18 @@
 """On-policy relative-goal pilot on two separate Gazebo robots. Simulation only."""
-from dataclasses import asdict
 import json
 import math
-from pathlib import Path
 import sys
 import time
+from dataclasses import asdict
+from pathlib import Path
+
 import numpy as np
 from fleet_common import ROOT
+
 sys.path.insert(0,str(ROOT/'contributions/21_ppo_navigation_agent'))
 sys.path.insert(0,str(ROOT/'contributions/22_curriculum_rl'))
-from ppo_nav_agent import PPOAgent,PPOConfig
-from curriculum_rl import CurriculumScheduler,CurriculumStrategy,DifficultyLevel
+from curriculum_rl import CurriculumScheduler, CurriculumStrategy, DifficultyLevel
+from ppo_nav_agent import PPOAgent, PPOConfig
 
 
 def observe(state,target):
@@ -27,12 +29,12 @@ def control(action):
 
 
 def main(out):
-    import torch
     import rclpy
-    from nav_msgs.msg import Odometry
-    from geometry_msgs.msg import Twist
-    from rclpy.qos import qos_profile_sensor_data
+    import torch
     from commission import pose
+    from geometry_msgs.msg import Twist
+    from nav_msgs.msg import Odometry
+    from rclpy.qos import qos_profile_sensor_data
     torch.set_num_threads(1)
     torch.manual_seed(42)
     ids=['C21','C22']

@@ -6,12 +6,12 @@ Advanced Path Planning Module
   8) Sampling-based Planners (PRM / RRT)
 """
 
-import random
 import math
-import numpy as np
+import random
 from collections import defaultdict
 from dataclasses import dataclass
 
+import numpy as np
 
 # ============================================================
 # 7) RL-BASED PATH PLANNING (GRIDWORLD + Q-LEARNING)
@@ -132,7 +132,7 @@ def train_q_learning(
         state = env.reset()
         total_reward = 0.0
 
-        for t in range(500):  # max steps per episode
+        for _t in range(500):  # max steps per episode
             action = agent.select_action(state)
             next_state, reward, done, _ = env.step(action)
             agent.update(state, action, reward, next_state, done)

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import streamlit as st
-
 from dynnav_dashboard.project_atlas import github_url, inventory
 
 st.set_page_config(page_title="DynNav | Entire Project", page_icon="🗂️", layout="wide")

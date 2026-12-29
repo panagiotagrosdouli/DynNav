@@ -1,6 +1,7 @@
 # sensor_models.py
 import numpy as np
 
+
 def lidar_camera_residual(lidar_pos, cam_pos, calib_state):
     """
     Compute extrinsic calibration residual:

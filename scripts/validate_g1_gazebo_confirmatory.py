@@ -5,7 +5,6 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-
 PLANNERS = {
     "DynNavShortest",
     "DynNavHistory",

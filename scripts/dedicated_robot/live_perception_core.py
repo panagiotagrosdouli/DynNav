@@ -1,7 +1,8 @@
 """Pure evaluation adapters for dedicated C15, C17, C18 simulation probes."""
-from pathlib import Path
-import sys
 import math
+import sys
+from pathlib import Path
+
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -28,7 +29,7 @@ def grayscale(data, height, width, step, encoding):
 
 def event_diagnostic(frames, stamps):
     native("15_neuromorphic_sensing")
-    from neuromorphic_sensing import DVSSimulator, DVSSimulatorConfig, event_to_time_surface, SNNObstacleDetector
+    from neuromorphic_sensing import DVSSimulator, DVSSimulatorConfig, SNNObstacleDetector, event_to_time_surface
     if len(frames) < 2 or len(frames) != len(stamps):
         raise ValueError("need a time-ordered image sequence")
     h, w = frames[0].shape
@@ -85,7 +86,7 @@ def topology_diagnostic(grid, resolution, tile=12):
     pairs=set()
     for a,b in ((region[:,:-1],region[:,1:]),(region[:-1,:],region[1:,:])):
         mask=(a>=0)&(b>=0)&(a!=b)
-        pairs.update(tuple(sorted((int(u),int(v)))) for u,v in zip(a[mask],b[mask]))
+        pairs.update(tuple(sorted((int(u),int(v)))) for u,v in zip(a[mask],b[mask], strict=False))
     for u,v in sorted(pairs):
         graph.add_edge(u,v,transition_type="observed_free_grid_adjacency")
     restored=TopologicalSemanticMap.from_dict(graph.to_dict())

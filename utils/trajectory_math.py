@@ -4,7 +4,7 @@ import numpy as np
 
 def moving_average(values, window):
     x = np.asarray(values, dtype=float)
-    if x.ndim != 1 or not np.all(np.isfinite(x)) or not isinstance(window, (int, np.integer)) or window < 1:
+    if x.ndim != 1 or not np.all(np.isfinite(x)) or not isinstance(window, int | np.integer) or window < 1:
         raise ValueError("expected finite 1-D values and positive integer window")
     if len(x) < 3 or window < 2:
         return x.copy()

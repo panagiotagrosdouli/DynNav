@@ -15,7 +15,6 @@ from dynnav.experiments.v4_belief_execution import (
 )
 from dynnav.experiments.v4_scenario_manifest import load_manifest
 
-
 OBSERVATION_REGIMES: dict[str, tuple[float, float]] = {
     "O0": (1.00, 1.00),
     "O1": (0.95, 0.95),

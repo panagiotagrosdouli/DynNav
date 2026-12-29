@@ -1,14 +1,13 @@
 # run_risk_weighted_lambda_sweep.py
 import numpy as np
 import pandas as pd
-
 from irreversibility_map import (
     IrreversibilityConfig,
     build_irreversibility_map,
     load_grid_from_cell_table_csv,
 )
-from run_irreversibility_bottleneck_sweep import add_bottleneck_wall, pick_start_left_goal_right
 from risk_weighted_planner import astar_risk_weighted
+from run_irreversibility_bottleneck_sweep import add_bottleneck_wall, pick_start_left_goal_right
 
 
 def main():

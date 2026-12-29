@@ -6,7 +6,6 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
-
 from dynnav_dashboard.config import DEFAULT_SCENARIO
 from dynnav_dashboard.simulation import build_environment, plan_astar, plan_risk_aware
 
@@ -117,10 +116,10 @@ for index, (layer, title) in enumerate(layers):
         fig = go.Figure(go.Heatmap(z=layer, colorscale="Turbo", zmin=0, zmax=1, colorbar={"title": "risk"}))
         if title == "Combined risk":
             if baseline.path:
-                bx, by = zip(*baseline.path)
+                bx, by = zip(*baseline.path, strict=False)
                 fig.add_trace(go.Scatter(x=bx, y=by, mode="lines", name="Shortest path", line={"dash": "dash"}))
             if active_path:
-                px, py = zip(*active_path)
+                px, py = zip(*active_path, strict=False)
                 fig.add_trace(go.Scatter(x=px, y=py, mode="lines", name="Selected route", line={"width": 4}))
             fig.add_trace(go.Scatter(x=[cfg.start[0]], y=[cfg.start[1]], mode="markers", name="Start"))
             fig.add_trace(go.Scatter(x=[cfg.goal[0]], y=[cfg.goal[1]], mode="markers", name="Goal"))

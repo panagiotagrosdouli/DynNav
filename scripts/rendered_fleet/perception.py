@@ -1,13 +1,16 @@
 """Small learned models for rendered sensor missions. No synthetic measurements."""
-from pathlib import Path
 import json
 import sys
+from pathlib import Path
+
 import numpy as np
+
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'contributions/12_diffusion_occupancy'))
 sys.path.insert(0,str(ROOT/'contributions/15_neuromorphic_sensing'))
-from diffusion_occupancy import DiffusionOccupancyConfig,DiffusionOccupancyPredictor
-from neuromorphic_sensing import DVSSimulator,DVSSimulatorConfig,event_to_time_surface
+from diffusion_occupancy import DiffusionOccupancyConfig, DiffusionOccupancyPredictor
+from neuromorphic_sensing import DVSSimulator, DVSSimulatorConfig, event_to_time_surface
+
 PARAMS=Path(__file__).with_name('perception.json')
 
 
@@ -59,8 +62,9 @@ class Events:
 
 
 def frames(root,rid,topics):
-    from mcap_ros2.reader import read_ros2_messages
     import hashlib
+
+    from mcap_ros2.reader import read_ros2_messages
     rec=json.loads(next((ROOT/'contributions').glob(rid[1:]+'_*/robot/rendered.json')).read_text())
     bag=root/str(rec['artifact'])/'bag/bag_0.mcap'
     if hashlib.sha256(bag.read_bytes()).hexdigest()!=rec['mcap_sha256']:
@@ -89,7 +93,7 @@ def train(root):
     train=[]
     for rid in ['C01','C03','C04','C06']:
         images=[occupancy(p['scan']) for p in frames(root,rid,['scan'])]
-        train.extend(zip(images,images[1:]))
+        train.extend(zip(images,images[1:], strict=False))
     weights=[]
     for t in range(12):
         xs,ys=[],[]
@@ -100,7 +104,7 @@ def train(root):
         weights.append(np.linalg.lstsq(np.vstack(xs),np.concatenate(ys),rcond=None)[0].tolist())
     pred.score_net=Score(weights)
     test=[occupancy(p['scan']) for p in frames(root,'C12',['scan'])]
-    error=[[(pred.predict_risk([p])['mean']-q)**2,(p-q)**2] for p,q in zip(test,test[1:])]
+    error=[[(pred.predict_risk([p])['mean']-q)**2,(p-q)**2] for p,q in zip(test,test[1:], strict=False)]
     training=[events_data(root,i) for i in ['C11','C24']]
     x=np.vstack([v[0] for v in training])
     y=np.concatenate([v[1] for v in training])

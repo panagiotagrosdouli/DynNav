@@ -4,13 +4,13 @@ A valid contract is necessary, never sufficient for independently verified
 physical provenance, calibrated instruments, causal inference or safety.
 """
 import argparse
-from collections import Counter, defaultdict
 import hashlib
 import json
 import math
-from pathlib import Path
 import re
 import statistics
+from collections import Counter, defaultdict
+from pathlib import Path
 
 KINDS={"joint_energy_radio","logged_navigation_rl","paired_failure","paired_return"}
 SHA=re.compile(r"[a-f0-9]{64}")
@@ -81,7 +81,7 @@ def energy(rows,sources):
     for group,values in groups.items():
         values.sort()
         energy_wh=duration=0.;gaps=0
-        for a,b in zip(values,values[1:]):
+        for a,b in zip(values,values[1:], strict=False):
             dt=(b[0]-a[0])/1e9
             if dt<=0:raise ValueError("duplicate aligned timestamp")
             if dt>1.0:gaps+=1;continue
@@ -113,7 +113,7 @@ def rl(rows,sources):
     summaries=[]
     for k,ep in groups.items():
         ep.sort(key=lambda r:ts(r["stamp_ns"]))
-        if any(b["stamp_ns"]<=a["stamp_ns"] or a["next_observation"]!=b["observation"] for a,b in zip(ep,ep[1:])):
+        if any(b["stamp_ns"]<=a["stamp_ns"] or a["next_observation"]!=b["observation"] for a,b in zip(ep,ep[1:], strict=False)):
             raise ValueError("episode transition chain broken")
         if any(r["terminal"] or r["truncated"] for r in ep[:-1]) or not (ep[-1]["terminal"] or ep[-1]["truncated"]):
             raise ValueError("incomplete or multiple terminal boundaries")

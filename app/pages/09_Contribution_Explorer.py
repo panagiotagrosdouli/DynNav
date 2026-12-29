@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import streamlit as st
-
 from dynnav_dashboard.contributions import RENDERERS
 from dynnav_dashboard.registry import load_contribution_registry
 

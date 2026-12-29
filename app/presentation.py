@@ -7,7 +7,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 import streamlit as st
 import yaml
-
 from dynnav_dashboard.config import ScenarioConfig
 from dynnav_dashboard.simulation import build_environment, plan_astar, plan_risk_aware, simulate_rollout
 
@@ -153,10 +152,10 @@ with plot_col:
     ax.imshow(env.uncertainty, origin="lower", cmap="Purples", alpha=0.22)
     ax.imshow(frame.risk_snapshot, origin="lower", cmap="Oranges", alpha=0.28)
     if baseline.path:
-        bx, by = zip(*baseline.path)
+        bx, by = zip(*baseline.path, strict=False)
         ax.plot(bx, by, "--", linewidth=1.5, label="Initial A* route")
     if frame.path_remaining:
-        px, py = zip(*frame.path_remaining)
+        px, py = zip(*frame.path_remaining, strict=False)
         ax.plot(px, py, linewidth=2.8, label="Active DynNav route")
     dyn_y, dyn_x = np.where(frame.dynamic_snapshot > 0.5)
     if len(dyn_x):

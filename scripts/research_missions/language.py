@@ -1,12 +1,13 @@
 """Frozen Qwen encoder with a fitted closed-vocabulary mission head."""
 import hashlib
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
+
 import numpy as np
-from sklearn.linear_model import LogisticRegression
 import torch
-from transformers import AutoModel,AutoTokenizer
+from sklearn.linear_model import LogisticRegression
+from transformers import AutoModel, AutoTokenizer
 
 if __name__=='__main__':
     folder=Path(sys.argv[1])
@@ -23,7 +24,7 @@ if __name__=='__main__':
     x=x/np.linalg.norm(x,axis=1,keepdims=True)
     head=LogisticRegression(C=100,max_iter=1000).fit(x[:len(train)],zones*6)
     result=[]
-    for instruction,p in zip(test,head.predict_proba(x[len(train):])):
+    for instruction,p in zip(test,head.predict_proba(x[len(train):]), strict=False):
         label=head.classes_[p.argmax()]
         result.append(dict(instruction=instruction,confidence=float(p.max()),
                            waypoints=[dict(label=label,action='navigate',priority=1)]))

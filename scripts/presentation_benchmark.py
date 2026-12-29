@@ -12,10 +12,10 @@ from __future__ import annotations
 import argparse
 import csv
 import math
+from collections.abc import Iterable
 from dataclasses import asdict, replace
 from pathlib import Path
 from statistics import mean, pstdev
-from typing import Iterable
 
 from dynnav_dashboard.config import DEFAULT_SCENARIO, ScenarioConfig
 from dynnav_dashboard.simulation import (

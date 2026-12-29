@@ -1,6 +1,7 @@
 """Pure C24 ray split fixtures, not recorded evidence."""
 import importlib.util
 import unittest
+
 import numpy as np
 from build import ROOT, registry
 

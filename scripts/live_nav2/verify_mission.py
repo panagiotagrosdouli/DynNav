@@ -7,8 +7,8 @@ import argparse
 import hashlib
 import json
 import math
-from pathlib import Path
 import re
+from pathlib import Path
 
 
 def finite_number(value):
@@ -21,7 +21,7 @@ def finite_number(value):
 
 
 def planar_xy(value):
-    return (isinstance(value, (list, tuple)) and len(value) == 2
+    return (isinstance(value, list | tuple) and len(value) == 2
             and all(finite_number(v) for v in value))
 
 
@@ -65,7 +65,7 @@ def check_path(leg, attempt, i):
     if (not isinstance(points, list) or len(points) < 2
             or not all(planar_xy(point) for point in points)):
         raise ValueError(f"leg {i}: invalid controller path evidence")
-    if any(not 0. < math.dist(a, b) < math.inf for a, b in zip(points, points[1:])):
+    if any(not 0. < math.dist(a, b) < math.inf for a, b in zip(points, points[1:], strict=False)):
         raise ValueError(f"leg {i}: invalid controller path segment")
 
     geometry = attempt.get("geometry")
@@ -108,7 +108,7 @@ def verify(report, mission_id, recorded_sha, expected_sha):
         raise ValueError("incorrect mission leg count")
     home = None
     prior_final = None
-    for i, (leg, attempt) in enumerate(zip(legs, attempts)):
+    for i, (leg, attempt) in enumerate(zip(legs, attempts, strict=False)):
         if not isinstance(leg, dict) or not isinstance(attempt, dict):
             raise ValueError(f"leg {i}: invalid report record")
         if "planning_failure" in attempt:

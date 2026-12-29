@@ -33,7 +33,7 @@ def combine(lidar: dict, odom: dict) -> dict:
     distance = odom.get("observed_planar_odometry_distance_m")
     if not isinstance(scans, int) or scans < 1 or not isinstance(accepted, int) or accepted < 1:
         raise ValueError("No observed LiDAR scans / odometry steps")
-    if not isinstance(distance, (int, float)) or not math.isfinite(distance) or distance < 0:
+    if not isinstance(distance, int | float) or not math.isfinite(distance) or distance < 0:
         raise ValueError("Invalid observed odometry distance")
     return {
         "evidence_class": "prerecorded_physical_dingo_sensor_offline_replay",

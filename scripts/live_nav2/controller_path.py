@@ -30,7 +30,7 @@ def intersected_cells(a, b):
 def adapt(route, grid):
     route=[tuple(p) for p in route]
     if len(route)<2 or any(not grid.free(c) for c in route) or any(
-            abs(a[0]-b[0])+abs(a[1]-b[1])!=1 for a,b in zip(route,route[1:])):
+            abs(a[0]-b[0])+abs(a[1]-b[1])!=1 for a,b in zip(route,route[1:], strict=False)):
         raise ValueError("invalid native four-connected route")
     corridor={(x+dx,y+dy) for x,y in route for dx,dy in ((0,0),(1,0),(-1,0),(0,1),(0,-1))}
     anchors=[route[0]]
@@ -45,9 +45,9 @@ def adapt(route, grid):
         else:
             raise RuntimeError("no conservative controller segment")
     points=[tuple(float(v) for v in grid.point(anchors[0]))]
-    for a,b in zip(anchors,anchors[1:]):
+    for a,b in zip(anchors,anchors[1:], strict=False):
         p,q=grid.point(a),grid.point(b)
         n=max(1,math.ceil(math.dist(p,q)/grid.res))
         for k in range(1,n+1):
-            points.append(tuple(float(u+(v-u)*k/n) for u,v in zip(p,q)) if k<n else tuple(float(v) for v in q))
+            points.append(tuple(float(u+(v-u)*k/n) for u,v in zip(p,q, strict=False)) if k<n else tuple(float(v) for v in q))
     return points,anchors

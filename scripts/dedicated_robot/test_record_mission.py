@@ -1,8 +1,8 @@
 import subprocess
 import sys
 import tempfile
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 from record_mission import MCAP_MAGIC, stop_process, validate_bag
 

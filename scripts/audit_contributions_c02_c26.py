@@ -4,6 +4,7 @@
 Both C07 historic folders count toward one registered contribution.
 """
 from __future__ import annotations
+
 import argparse
 import ast
 import csv
@@ -38,9 +39,9 @@ def inspect_checkpoint_payload(value, torch, name="root"):
         if not all(isinstance(k,str) for k in value):
             raise ValueError(f"Non-string checkpoint metadata keys: {name}")
         return {k:inspect_checkpoint_payload(v,torch,name+"."+k) for k,v in value.items()}
-    if isinstance(value,(list,tuple)):
+    if isinstance(value,list | tuple):
         return [inspect_checkpoint_payload(v,torch,name) for v in value]
-    if isinstance(value,(str,int,float,bool)) or value is None:
+    if isinstance(value,str | int | float | bool) or value is None:
         import math
         if isinstance(value,float) and not math.isfinite(value):
             raise ValueError(f"Nonfinite checkpoint metadata: {name}")

@@ -24,7 +24,6 @@ from __future__ import annotations
 import argparse
 import sys
 from pathlib import Path
-from typing import List, Optional, Tuple
 
 import pandas as pd
 
@@ -67,7 +66,7 @@ def parse_args() -> argparse.Namespace:
     return p.parse_args()
 
 
-def auto_numeric_metrics(df: pd.DataFrame, exclude: Optional[List[str]] = None) -> List[str]:
+def auto_numeric_metrics(df: pd.DataFrame, exclude: list[str] | None = None) -> list[str]:
     exclude = set(exclude or [])
     numeric_cols = []
     for c in df.columns:
@@ -97,7 +96,7 @@ def coerce_success(series: pd.Series) -> pd.Series:
     return s.apply(lambda x: True if x in truthy else (False if x in falsy else False))
 
 
-def bootstrap_mean_ci(x: pd.Series, iters: int = 2000, alpha: float = 0.05) -> Tuple[float, float]:
+def bootstrap_mean_ci(x: pd.Series, iters: int = 2000, alpha: float = 0.05) -> tuple[float, float]:
     """
     Non-parametric bootstrap CI for the mean.
     Returns (lower, upper) bounds for (1-alpha) CI.
@@ -123,9 +122,9 @@ def bootstrap_mean_ci(x: pd.Series, iters: int = 2000, alpha: float = 0.05) -> T
 
 def summarize(
     df: pd.DataFrame,
-    group_by: Optional[str],
-    metrics: List[str],
-    success_col: Optional[str],
+    group_by: str | None,
+    metrics: list[str],
+    success_col: str | None,
     compute_ci: bool,
     ci_iters: int,
     warn_small_n: bool,
@@ -199,7 +198,7 @@ def main() -> int:
 
     df = pd.read_csv(in_path)
 
-    exclude: List[str] = []
+    exclude: list[str] = []
     if args.group_by:
         exclude.append(args.group_by)
     if args.success_col:

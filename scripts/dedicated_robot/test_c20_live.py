@@ -1,6 +1,7 @@
 """C20 adapter contract tests without ROS; fixtures are not failure evidence."""
 import importlib.util
 import unittest
+
 import numpy as np
 from build import ROOT, registry
 

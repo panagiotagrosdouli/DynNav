@@ -1,6 +1,7 @@
 import unittest
+
 import numpy as np
-from live_perception_core import grayscale, event_diagnostic, topology_diagnostic, cbf_diagnostic
+from live_perception_core import cbf_diagnostic, event_diagnostic, grayscale, topology_diagnostic
 
 
 class LivePerceptionTest(unittest.TestCase):

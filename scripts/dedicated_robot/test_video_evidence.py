@@ -1,9 +1,9 @@
 """Fixture-only tests for recording provenance and README publication."""
 import json
 import os
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from video_evidence import END, FILES, ROOT, START, publish, record
@@ -102,7 +102,7 @@ class RepositoryReadmeContracts(unittest.TestCase):
         self.assertEqual(len(robots), 26)
         self.assertEqual(len(tracks), 27)
         robots.append({"id": "C27", "directory": "contributions/27_Recoverability_Theory"})
-        for robot, track in zip(robots, tracks):
+        for robot, track in zip(robots, tracks, strict=False):
             self.assertEqual(robot["id"], track["id"])
             text = (ROOT / robot["directory"] / "README.md").read_text()
             self.assertEqual(text.count(START), 1, robot["id"])

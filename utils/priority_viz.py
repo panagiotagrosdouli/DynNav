@@ -1,13 +1,7 @@
-import numpy as np
-import pandas as pd
 import matplotlib.pyplot as plt
+import pandas as pd
+from info_gain_planner import compute_entropy_map, compute_priority_map, load_coverage_grid, load_uncertainty_grid
 
-from info_gain_planner import (
-    load_coverage_grid,
-    load_uncertainty_grid,
-    compute_entropy_map,
-    compute_priority_map
-)
 
 def load_ig_goal(csv_path="ig_next_goal.csv"):
     df = pd.read_csv(csv_path)

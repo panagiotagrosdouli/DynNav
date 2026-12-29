@@ -6,7 +6,6 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import streamlit as st
-
 from dynnav_dashboard.config import DEFAULT_SCENARIO
 from dynnav_dashboard.contributions import RENDERERS
 from dynnav_dashboard.simulation import (
@@ -230,7 +229,7 @@ if page == "🏠 Overview":
         ),
     ]
     stack_cols = st.columns(3, gap="large")
-    for col, (heading, links) in zip(stack_cols, stack_groups):
+    for col, (heading, links) in zip(stack_cols, stack_groups, strict=False):
         with col:
             st.markdown(f"**{heading}**")
             for label, target, icon in links:
@@ -262,7 +261,7 @@ if page == "🏠 Overview":
     ]
     for row_start in range(0, len(gallery), 2):
         cols = st.columns(2, gap="medium")
-        for col, (label, asset, subtitle) in zip(cols, gallery[row_start : row_start + 2]):
+        for col, (label, asset, subtitle) in zip(cols, gallery[row_start : row_start + 2], strict=False):
             with col:
                 image_path = Path(__file__).resolve().parents[1] / asset
                 if image_path.is_file():
@@ -387,10 +386,10 @@ with live_tab:
         if show_risk:
             ax.imshow(frame.risk_snapshot, origin="lower", cmap="Oranges", alpha=0.28)
         if show_baseline and baseline.path:
-            bx, by = zip(*baseline.path)
+            bx, by = zip(*baseline.path, strict=False)
             ax.plot(bx, by, "--", linewidth=1.5, label="Initial A* route")
         if frame.path_remaining:
-            px, py = zip(*frame.path_remaining)
+            px, py = zip(*frame.path_remaining, strict=False)
             ax.plot(px, py, linewidth=2.8, label="Active route")
         dyn_y, dyn_x = np.where(frame.dynamic_snapshot > 0.5)
         if len(dyn_x):

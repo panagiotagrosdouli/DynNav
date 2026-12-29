@@ -2,8 +2,9 @@
 import importlib.util
 import unittest
 import xml.etree.ElementTree as ET
+
 import numpy as np
-from build import ROOT, registry, generate
+from build import ROOT, generate, registry
 
 path=ROOT/registry("C26")[0]["directory"]/"robot/research.py"
 spec=importlib.util.spec_from_file_location("local_c26",path)

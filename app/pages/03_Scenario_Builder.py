@@ -6,7 +6,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 import streamlit as st
 import yaml
-
 from dynnav_dashboard.config import DEFAULT_SCENARIO, ScenarioConfig
 from dynnav_dashboard.simulation import build_environment
 

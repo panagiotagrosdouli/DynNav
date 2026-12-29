@@ -6,7 +6,6 @@ import json
 
 import pandas as pd
 import streamlit as st
-
 from dynnav_dashboard.real_data_evidence import load_lilocbench_evidence
 from dynnav_dashboard.recorded_programme import MANIFEST, REPOSITORY, ROOT, load_recorded_programme
 from dynnav_dashboard.revalidation import load_revalidation

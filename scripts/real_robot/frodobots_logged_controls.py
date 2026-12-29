@@ -5,9 +5,9 @@ import hashlib
 import io
 import json
 import math
-from pathlib import Path, PurePosixPath
 import re
 import tarfile
+from pathlib import Path, PurePosixPath
 
 REPO="BitRobot/FrodoBots-Mini-4K"
 REV="6895fb676592f7bdb8d1b227c091c365a792c5f4"
@@ -42,8 +42,8 @@ def controls(raw):
 def evaluate(cache):
     import numpy as np
     import pyarrow.parquet as pq
-    from sklearn.linear_model import Ridge
     from huggingface_hub import hf_hub_download
+    from sklearn.linear_model import Ridge
 
     def get(name):
         return Path(hf_hub_download(REPO,name,repo_type="dataset",revision=REV,cache_dir=cache))

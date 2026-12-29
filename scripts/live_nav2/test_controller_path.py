@@ -26,7 +26,7 @@ class ControllerPathTest(unittest.TestCase):
         points,anchors=adapt(route,grid)
         self.assertEqual(anchors,[route[0],route[-1]])
         self.assertEqual((points[0],points[-1]),(grid.point(route[0]),grid.point(route[-1])))
-        self.assertTrue(all(math.dist(a,b)<=grid.res+1e-12 for a,b in zip(points,points[1:])))
+        self.assertTrue(all(math.dist(a,b)<=grid.res+1e-12 for a,b in zip(points,points[1:], strict=False)))
 
     def test_blocked_corner_prevents_diagonal(self):
         route=[(1,1),(2,1),(2,2)]
@@ -38,7 +38,7 @@ class ControllerPathTest(unittest.TestCase):
         _,anchors=adapt(route,Map())
         self.assertGreater(len(anchors),2)
         corridor={(x+dx,y+dy) for x,y in route for dx,dy in ((0,0),(1,0),(-1,0),(0,1),(0,-1))}
-        self.assertTrue(all(c in corridor for a,b in zip(anchors,anchors[1:]) for c in intersected_cells(a,b)))
+        self.assertTrue(all(c in corridor for a,b in zip(anchors,anchors[1:], strict=False) for c in intersected_cells(a,b)))
 
     def test_c01_reported_route_shape_preserves_endpoints_and_clearance(self):
         # Relative cell pattern from C01 run 49753457201; synthetic free grid.
@@ -48,9 +48,9 @@ class ControllerPathTest(unittest.TestCase):
         points,anchors=adapt(route,grid)
         self.assertEqual((points[0],points[-1]),(grid.point(route[0]),grid.point(route[-1])))
         self.assertLess(len(anchors),len(route))
-        self.assertTrue(all(math.dist(a,b)<=grid.res+1e-12 for a,b in zip(points,points[1:])))
+        self.assertTrue(all(math.dist(a,b)<=grid.res+1e-12 for a,b in zip(points,points[1:], strict=False)))
         corridor={(x+dx,y+dy) for x,y in route for dx,dy in ((0,0),(1,0),(-1,0),(0,1),(0,-1))}
-        self.assertTrue(all(c in corridor and grid.free(c) for a,b in zip(anchors,anchors[1:]) for c in intersected_cells(a,b)))
+        self.assertTrue(all(c in corridor and grid.free(c) for a,b in zip(anchors,anchors[1:], strict=False) for c in intersected_cells(a,b)))
 
     def test_invalid_native_path_is_rejected(self):
         for route in ([(1,1)],[(1,1),(2,2)],[(1,1),(2,1)]):

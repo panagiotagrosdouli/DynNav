@@ -1,6 +1,5 @@
 # run_risk_weighted_on_bottleneck.py
 import numpy as np
-
 from irreversibility_map import (
     IrreversibilityConfig,
     build_irreversibility_map,

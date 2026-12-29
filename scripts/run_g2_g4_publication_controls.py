@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 import argparse
+import json
 from collections import defaultdict
 from dataclasses import asdict
-import json
 from pathlib import Path
 
 from dynnav.activation_pomdp_reference import (

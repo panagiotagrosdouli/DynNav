@@ -24,7 +24,9 @@ from dynnav.planners.commitment_safe_return_astar import (
 from dynnav.planners.grid_map import GridCell, GridMap
 from dynnav.recorded_dingo_adapter import load_dingo_recorded_dataset
 from scripts.recorded_dingo_mapping_planner import (
-    conservative_grid, read_direct_dynamic_tf, run_mapping,
+    conservative_grid,
+    read_direct_dynamic_tf,
+    run_mapping,
 )
 
 PROBABILITY = 0.5

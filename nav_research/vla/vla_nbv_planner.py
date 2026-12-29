@@ -1,7 +1,7 @@
 import numpy as np
-from scipy.ndimage import distance_transform_edt
-from nav_research.vla.vla_intents import VLAIntents
 from nav_research.vla.vla_cost_fusion import VLACostFusion
+from nav_research.vla.vla_intents import VLAIntents
+from scipy.ndimage import distance_transform_edt
 
 
 class VLA_NBV_Planner:

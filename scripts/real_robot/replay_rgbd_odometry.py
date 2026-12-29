@@ -1,19 +1,19 @@
 """Actual ROS2 replay of pinned TUM physical Kinect RGB-D, with visual motion scoring."""
 import argparse
-from array import array
 import bisect
-from decimal import Decimal
 import hashlib
 import json
 import os
-from pathlib import Path
 import tarfile
 import tempfile
 import time
+from array import array
+from decimal import Decimal
+from pathlib import Path
 
 import numpy as np
 from PIL import Image as PILImage
-from rgbd_geometry import K,cloud,estimate,relative_error
+from rgbd_geometry import K, cloud, estimate, relative_error
 
 SHA="a0236d97b8c30cd93b653656d2b6c293ff7c982a4130ef2a1a8beecdb124ef98"
 SOURCE="https://cvg.cit.tum.de/rgbd/dataset/freiburg1/rgbd_dataset_freiburg1_xyz.tgz"
@@ -27,7 +27,7 @@ def stamp(value):
 def records(path):
     rows=[s.split() for s in path.read_text().splitlines() if s.strip() and not s.lstrip().startswith("#")]
     times=[stamp(r[0]) for r in rows]
-    if not rows or any(a>=b for a,b in zip(times,times[1:])):
+    if not rows or any(a>=b for a,b in zip(times,times[1:], strict=False)):
         raise ValueError("missing or nonmonotone original timestamps")
     return rows,times
 
@@ -66,9 +66,9 @@ def pairs(root):
 def run(root,out):
     import cv2
     import rclpy
-    from rclpy.node import Node
     from rclpy.executors import SingleThreadedExecutor
-    from sensor_msgs.msg import Image,PointCloud2,PointField,CameraInfo
+    from rclpy.node import Node
+    from sensor_msgs.msg import CameraInfo, Image, PointCloud2, PointField
     cv2.setNumThreads(1)
     selected=pairs(root)
     rows=[];received={};cloud_received={}
@@ -90,13 +90,13 @@ def run(root,out):
             raise ValueError("duplicate or wrong frame on recorded DDS stream")
         received[key]=m
 
-    subs=[rx.create_subscription(CameraInfo if k=="info" else Image,v,lambda m,k=k:callback(k,m),10)
+    [rx.create_subscription(CameraInfo if k=="info" else Image,v,lambda m,k=k:callback(k,m),10)
           for k,v in topics.items()]
     def on_cloud(m):
         t=ns(m.header)
         if t in cloud_received:raise ValueError("duplicate point cloud")
         cloud_received[t]=m
-    cs=tx.create_subscription(PointCloud2,"/dynnav/recorded_rgbd/points",on_cloud,10)
+    tx.create_subscription(PointCloud2,"/dynnav/recorded_rgbd/points",on_cloud,10)
 
     def wait(predicate,seconds):
         deadline=time.monotonic()+seconds

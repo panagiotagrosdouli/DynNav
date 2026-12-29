@@ -11,7 +11,6 @@ import importlib.util
 import math
 from pathlib import Path
 
-
 SHA = "a" * 40
 
 

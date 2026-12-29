@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from numbers import Integral
+
 import numpy as np
 
 

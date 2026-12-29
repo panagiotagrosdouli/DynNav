@@ -1,12 +1,17 @@
 """Independent checks of retained exact-head CI output, not raw-source replay."""
-import json, zipfile, hashlib, math, sys
-from pathlib import Path
+import hashlib
+import json
+import math
+import sys
+import zipfile
 from collections import Counter
+from pathlib import Path
+
 import numpy as np
-from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
 from sklearn.pipeline import make_pipeline
-from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_loss
+from sklearn.preprocessing import StandardScaler
 
 SOURCES = {
  'c11-real-photo': (16985715102, '5cb2428fd16a504ef2943e134269605348345cdca7580fc5159b3cf10f7a6d69'),
@@ -39,7 +44,7 @@ def c11(a):
     require(len(classes)==6 and m['per_class']==12, 'class protocol')
     counts=Counter(r['category'] for r in rows); require(counts=={c:12 for c in classes}, 'class counts')
     matrix=[[0]*6 for _ in classes]; ranks=[]
-    for r,s in zip(rows,selection):
+    for r,s in zip(rows,selection, strict=False):
         require(r['image_id']==s['image_id'] and r['category']==s['category'] and s['license_id'] in (4,5), 'selection mismatch')
         require(len(r['source_sha256'])==64 and all(x in '0123456789abcdef' for x in r['source_sha256']), 'invalid image hash')
         logits=np.asarray(r['logits'],float); require(logits.shape==(6,) and np.isfinite(logits).all(), 'invalid logits')
@@ -55,9 +60,9 @@ def c11(a):
 def c27(j):
     require(j['protocol_revision']=='raw_gap_integrity_v2' and j['protocol']==dict(past_s=10,future_s=30,stride_s=40,radius_m=.3,max_gap_s=.25), 'protocol mismatch')
     require([s['session'] for s in j['sources']]==[4,9] and [s['split'] for s in j['sources']]==['fit','test'],'split mismatch')
-    for rows,d in zip(j['cases'],j['case_diagnostics']):
+    for rows,d in zip(j['cases'],j['case_diagnostics'], strict=False):
         require(d['candidate_windows']==d['excluded_gap']+d['excluded_already_home']+d['retained'] and d['retained']==len(rows),'exclusion mismatch')
-        times=[r['time_s'] for r in rows]; require(all(b-a>=40 and (b-a)%40==0 for a,b in zip(times,times[1:])),'time mismatch')
+        times=[r['time_s'] for r in rows]; require(all(b-a>=40 and (b-a)%40==0 for a,b in zip(times,times[1:], strict=False)),'time mismatch')
         for r in rows:
             require(len(r['features'])==4 and all(math.isfinite(x) for x in r['features']) and r['features'][0]>.3,'feature mismatch')
             require(math.isfinite(r['observed_min_return_distance_m']) and r['label']==int(r['observed_min_return_distance_m']<=.3),'label mismatch')

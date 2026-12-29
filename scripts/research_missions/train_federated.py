@@ -1,20 +1,22 @@
 """Client-partitioned replay of artifact 16766205516. Never calls synthetic experience."""
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
+
 import numpy as np
 from plan_world import module
+
 fed=module('contributions/16_federated_nav_learning/federated_nav.py','fed_train')
 
 
 def samples(root,rid):
-    wheel,imu=[np.loadtxt(root/f'{rid}_{name}.csv',delimiter=',',skiprows=1)
-               for name in ['odometry','imu']]
+    wheel,imu=(np.loadtxt(root/f'{rid}_{name}.csv',delimiter=',',skiprows=1)
+               for name in ['odometry','imu'])
     wheel=wheel[(wheel[:,0]>=imu[0,0])&(wheel[:,0]<=imu[-1,0])]
     yaw=np.interp(wheel[:,0],imu[:,0],np.unwrap(imu[:,1]))
     residual=np.unwrap(wheel[:,3])-yaw
     return [(np.array([np.sin(row[3]),np.cos(row[3]),row[4]]),np.array([target]))
-            for row,target in zip(wheel,residual)]
+            for row,target in zip(wheel,residual, strict=False)]
 
 
 def train(root):

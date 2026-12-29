@@ -1,11 +1,11 @@
 """Download exact reviewed GitHub artifacts and extract only evidence files."""
 import argparse
 import json
-from pathlib import Path
 import re
 import subprocess
 import tempfile
 import zipfile
+from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
 REPO="panagiotagrosdouli/DynNav"

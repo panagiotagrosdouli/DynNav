@@ -1,6 +1,7 @@
 import json
 
 import pytest
+
 from check_ros2_realdata_commissioning import REQUIRED, digest, inspect_manifest, validate_plan
 
 

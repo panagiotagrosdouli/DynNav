@@ -1,13 +1,14 @@
 """C20 controlled navigation outcome recordings from real Gazebo ROS messages."""
 from __future__ import annotations
+
 import argparse
 import hashlib
 import json
 import math
-from pathlib import Path
 import sys
 import time
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/research_fleet"))
@@ -73,11 +74,11 @@ def command(remaining, clearance):
 
 def capture(batch, out):
     import rclpy
-    from commission import pose, stamp, png_from_rgb
+    from commission import png_from_rgb, pose, stamp
     from geometry_msgs.msg import Twist
     from nav_msgs.msg import Odometry
-    from sensor_msgs.msg import Image, LaserScan
     from rclpy.qos import qos_profile_sensor_data
+    from sensor_msgs.msg import Image, LaserScan
 
     specs = scenarios(batch)
     rclpy.init()

@@ -1,10 +1,11 @@
 import base64
 import http.client
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import threading
 import time
 import unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
 from apps.agent_monitor.server import fetch_snapshot, handler, render
 
 PASSWORD='p'*32

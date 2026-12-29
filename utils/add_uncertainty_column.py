@@ -1,5 +1,6 @@
 """Create a labelled heuristic uncertainty proxy from a coverage CSV."""
 import argparse
+
 import numpy as np
 import pandas as pd
 

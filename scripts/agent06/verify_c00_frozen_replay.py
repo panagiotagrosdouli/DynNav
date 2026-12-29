@@ -71,7 +71,7 @@ def verify(path):
             mismatches.append({'key': key, 'reason': 'duplicate or unexpected identity'})
             continue
         seen.add(key)
-        for field, value in zip(('fixed', 'adaptive', 'clairvoyant'), expected[key]):
+        for field, value in zip(('fixed', 'adaptive', 'clairvoyant'), expected[key], strict=False):
             if Fraction(row[field]) != value:
                 mismatches.append({'key': key, 'field': field, 'actual': row[field], 'expected': str(value)})
     mismatches.extend({'key': k, 'reason': 'missing identity'} for k in sorted(expected.keys()-seen))

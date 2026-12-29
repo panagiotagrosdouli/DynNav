@@ -1,6 +1,7 @@
 """Bounded algorithm-in-the-loop tests on the shared known Gazebo grid."""
-from pathlib import Path
 import math
+from pathlib import Path
+
 import numpy as np
 
 

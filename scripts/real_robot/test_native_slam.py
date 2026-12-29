@@ -1,12 +1,13 @@
 """Local deterministic contracts, not recorded-data results."""
-import unittest
 import hashlib
+import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
+
 import numpy as np
-from replay_native_slam import frame,stamp_ns,validate_map,transform_values
-from scripts.real_robot.native_slam_sources import source_spec,verify_bag
+from replay_native_slam import frame, stamp_ns, transform_values, validate_map
+from scripts.real_robot.native_slam_sources import source_spec, verify_bag
 
 
 class ContractTest(unittest.TestCase):

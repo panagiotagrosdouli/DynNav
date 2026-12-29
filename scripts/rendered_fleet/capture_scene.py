@@ -3,15 +3,15 @@ import argparse
 import base64
 import hashlib
 import json
-from pathlib import Path
 import sys
 import time
+from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"scripts/research_fleet"))
-from fleet_common import registry
-from commission import png_from_rgb, stamp
 import rclpy
+from commission import png_from_rgb, stamp
+from fleet_common import registry
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Image
 

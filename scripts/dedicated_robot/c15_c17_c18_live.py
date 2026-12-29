@@ -4,19 +4,18 @@ import hashlib
 import json
 import math
 import os
-from pathlib import Path
 import time
+from pathlib import Path
 
 import numpy as np
 import rclpy
-from rclpy.node import Node
-from rclpy.qos import QoSProfile, DurabilityPolicy, ReliabilityPolicy, qos_profile_sensor_data
-from rclpy.time import Time
+from live_perception_core import cbf_diagnostic, event_diagnostic, grayscale, topology_diagnostic
 from nav_msgs.msg import OccupancyGrid
+from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
+from rclpy.time import Time
 from sensor_msgs.msg import Image, LaserScan
-from tf2_ros import Buffer, TransformListener, TransformException
-
-from live_perception_core import grayscale, event_diagnostic, topology_diagnostic, cbf_diagnostic
+from tf2_ros import Buffer, TransformException, TransformListener
 
 
 def stamp(msg):
@@ -92,7 +91,7 @@ def main():
         if not node.ready(args.id):
             raise RuntimeError("required live sensor observations or TF not received")
         if args.id=="C15":
-            stamps,frames,hashes=zip(*node.rows)
+            stamps,frames,hashes=zip(*node.rows, strict=False)
             np.savez_compressed(args.out/"frames.npz",stamps_ns=stamps,grayscale=np.stack(frames))
             report.update(event_diagnostic(frames,stamps),original_image_sha256=list(hashes))
         elif args.id=="C17":

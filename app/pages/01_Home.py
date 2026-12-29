@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import streamlit as st
-
 from dynnav_dashboard.registry import load_contribution_registry
 
 st.set_page_config(page_title="DynNav Robotics Lab", page_icon="🧭", layout="wide")

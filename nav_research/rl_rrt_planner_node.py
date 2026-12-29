@@ -1,12 +1,11 @@
 import rclpy
-from rclpy.node import Node
-
 from geometry_msgs.msg import PoseStamped
 from nav_msgs.msg import Path
+from rclpy.node import Node
 
 from .advanced_planners import (
-    train_q_learning,
     extract_policy_path,
+    train_q_learning,
 )
 
 
@@ -149,6 +148,10 @@ def main(args=None):
 
 from dataclasses import dataclass
 
+import numpy as np
+
+from .advanced_planners import GridWorldEnv, QLearningAgent
+
 
 @dataclass
 class RLModelConfig:
@@ -187,7 +190,7 @@ def evaluate_agent(env: GridWorldEnv, agent: QLearningAgent,
     returns = []
     steps_success = []
 
-    for ep in range(n_episodes):
+    for _ep in range(n_episodes):
         state = env.reset()
         total_reward = 0.0
         done = False

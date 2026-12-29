@@ -1,11 +1,10 @@
-import pandas as pd
 import numpy as np
-
+import pandas as pd
 from info_gain_planner import (
-    load_coverage_grid,
-    load_uncertainty_grid,
     compute_entropy_map,
     load_cluster_centroids,
+    load_coverage_grid,
+    load_uncertainty_grid,
 )
 from multiobj_planner import compute_multiobjective_scores
 

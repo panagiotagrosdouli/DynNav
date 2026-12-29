@@ -1,6 +1,7 @@
 # observability_metrics.py
 import numpy as np
 
+
 def observability_score(H):
     """
     Compute observability metric using determinant of HᵀH.

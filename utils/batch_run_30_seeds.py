@@ -1,8 +1,6 @@
 import os
 import subprocess
 import time
-import csv
-import random
 
 # ==============================
 # CONFIG

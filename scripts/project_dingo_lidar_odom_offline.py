@@ -148,7 +148,7 @@ def analyze_bag(path: Path, *, max_scans: int = 120, scan_stride: int = 20,
     if static_extrinsics:
         extrinsic = static_extrinsics[0]
         if any(
-            max(abs(a - b) for a, b in zip(t[0] + t[1], extrinsic[0] + extrinsic[1])) > 1e-5
+            max(abs(a - b) for a, b in zip(t[0] + t[1], extrinsic[0] + extrinsic[1], strict=False)) > 1e-5
             for t in static_extrinsics[1:]
         ):
             raise ValueError("Conflicting recorded scanner static extrinsics")

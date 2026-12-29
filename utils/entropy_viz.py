@@ -1,14 +1,12 @@
-import math
-import numpy as np
-import pandas as pd
 import matplotlib.pyplot as plt
+import pandas as pd
+from info_gain_planner import compute_entropy_map, load_coverage_grid
 
-from info_gain_planner import load_coverage_grid, compute_entropy_map
 
 def load_clusters(csv_path="cluster_waypoints.csv"):
     df = pd.read_csv(csv_path)
     if not {"x", "y"}.issubset(df.columns):
-        raise RuntimeError(f"cluster_waypoints.csv πρέπει να έχει στήλες x,y")
+        raise RuntimeError("cluster_waypoints.csv πρέπει να έχει στήλες x,y")
     return df
 
 def load_ig_goal(csv_path="ig_next_goal.csv"):

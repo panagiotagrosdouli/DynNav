@@ -1,9 +1,10 @@
 """Rebase a verified captured Gazebo stream to ROS wall time. Simulation only."""
 import json
 import math
-from pathlib import Path
 import sys
 import time
+from pathlib import Path
+
 import numpy as np
 
 
@@ -21,15 +22,16 @@ def align(z,f):
 
 def main(root,out):
     import hashlib
+
     import rclpy
     import rosbag2_py
+    from geometry_msgs.msg import TransformStamped
+    from nav_msgs.msg import Odometry
     from rclpy.serialization import deserialize_message
     from rclpy.time import Time
-    from sensor_msgs.msg import CameraInfo,Image,Imu
-    from nav_msgs.msg import Odometry
     from rtabmap_msgs.msg import Info
+    from sensor_msgs.msg import CameraInfo, Image, Imu
     from tf2_ros import StaticTransformBroadcaster
-    from geometry_msgs.msg import TransformStamped
     meta=json.loads(next(Path('contributions').glob('23_*/robot/rendered.json')).read_text())
     bag=root/'bag/bag_0.mcap'
     if hashlib.sha256(bag.read_bytes()).hexdigest()!=meta['mcap_sha256']:
@@ -57,7 +59,7 @@ def main(root,out):
         p=m.pose.pose.position
         if math.isfinite(p.x) and math.isfinite(p.y):
             ekf.append([m.header.stamp.sec+m.header.stamp.nanosec*1e-9,p.x,p.y])
-    subs=[node.create_subscription(Odometry,'/odometry/filtered',filtered,100),
+    [node.create_subscription(Odometry,'/odometry/filtered',filtered,100),
           node.create_subscription(Info,'/rtabmap/info',lambda m:graph.append(m.ref_id),100),
           node.create_subscription(Info,'/info',lambda m:graph.append(m.ref_id),100)]
     tf=StaticTransformBroadcaster(node)

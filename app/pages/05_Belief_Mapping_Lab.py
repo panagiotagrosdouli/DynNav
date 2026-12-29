@@ -9,10 +9,8 @@ import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
 import yaml
-
 from dynnav.mapping.ros_map import load_ros_map
 from dynnav.planners.astar import astar
-
 from dynnav_dashboard.config import DEFAULT_SCENARIO
 from dynnav_dashboard.simulation import build_environment
 
@@ -123,7 +121,7 @@ if source_mode == "Upload a real ROS occupancy map":
         )
     )
     if route and route.success:
-        path_x, path_y = zip(*route.path)
+        path_x, path_y = zip(*route.path, strict=False)
         fig.add_trace(go.Scatter(x=path_x, y=path_y, mode="lines", name="A* path", line={"color": "#6f42c1", "width": 3}))
     fig.add_trace(go.Scatter(x=[start_x], y=[start_y], mode="markers", name="Start", marker={"color": "#2563eb", "size": 10}))
     fig.add_trace(go.Scatter(x=[goal_x], y=[goal_y], mode="markers", name="Goal", marker={"color": "#dc2626", "size": 12, "symbol": "star"}))

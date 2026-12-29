@@ -3,9 +3,11 @@ import hashlib
 import json
 import sys
 from pathlib import Path
+
 import numpy as np
 import torch
 from mcap_ros2.reader import read_ros2_messages
+
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'authentic_late'))
 from rgbd_mapping import nerf
 
@@ -44,7 +46,7 @@ def frames(root,rid):
         col = np.rint(u+.11*F/z).astype(int)
         ok = col<160
         v,col,z = v[ok],col[ok],z[ok]
-        x,y,a = [np.interp(t,trajectory[:,0],trajectory[:,i]) for i in (1,2,3)]
+        x,y,a = (np.interp(t,trajectory[:,0],trajectory[:,i]) for i in (1,2,3))
         c,s = np.cos(a),np.sin(a)
         R = np.array([[c,-s,0],[s,c,0],[0,0,1]])
         origin = np.array([x,y,0])+R@np.array([.215,.055,.225])
@@ -58,7 +60,8 @@ def frames(root,rid):
 
 def splat(train,test):
     torch.manual_seed(23)
-    tensor = lambda x: torch.as_tensor(x,dtype=torch.float32)
+    def tensor(x):
+        return torch.as_tensor(x, dtype=torch.float32)
     pts = np.concatenate([r['points'] for r in train])
     rgb = np.concatenate([r['rgb'] for r in train])
     ix = np.random.default_rng(23).choice(len(pts),256,replace=False)

@@ -1,7 +1,9 @@
 import tempfile
-from pathlib import Path
 import unittest
+from pathlib import Path
+
 from c06_external_observations import battery_report
+
 
 class BatteryContractTest(unittest.TestCase):
     def test_group_disjoint_and_no_invented_gap(self):

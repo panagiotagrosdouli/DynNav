@@ -1,6 +1,11 @@
-import copy, os, tempfile, unittest
+import copy
+import os
+import tempfile
+import unittest
 from pathlib import Path
-from audit import read,c11,c27,c19
+
+from audit import c11, c19, c27, read
+
 ROOT=Path(os.environ.get("DYNNAV_ARTIFACT_ROOT", "."))
 class Checks(unittest.TestCase):
     @classmethod

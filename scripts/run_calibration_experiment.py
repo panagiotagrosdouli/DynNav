@@ -1,10 +1,9 @@
 # run_calibration_experiment.py
 
 from pathlib import Path
-import ast
+
 import numpy as np
 import pandas as pd
-
 from neural_uncertainty.calibration_methods import (
     AffineCalibrator,
     HistogramCalibrator,

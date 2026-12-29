@@ -1,8 +1,10 @@
 """Triangulate one measured depth image in its optical frame."""
 import sys
 from pathlib import Path
+
 import numpy as np
 from perception import frames
+
 
 def mesh(root):
     image=frames(root,'C23',['depth'])[1]['depth']
@@ -11,10 +13,10 @@ def mesh(root):
     v,u=np.nonzero((depth>.1)&(depth<5))
     z=depth[v,u]
     points=np.c_[(3*u-79.5)*z/f,(3*v-59.5)*z/f,z]
-    ids=dict(zip(zip(v,u),range(len(points))))
+    ids=dict(zip(zip(v,u, strict=False),range(len(points)), strict=False))
     faces=[]
     for (i,j),a in ids.items():
-        b,c,d=[ids.get(q) for q in [(i+1,j),(i,j+1),(i+1,j+1)]]
+        b,c,d=(ids.get(q) for q in [(i+1,j),(i,j+1),(i+1,j+1)])
         for tri in [(a,b,c),(b,d,c)]:
             if None not in tri and np.ptp(z[list(tri)])<.15:
                 faces.append(tri)

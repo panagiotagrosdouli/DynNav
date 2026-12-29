@@ -1,16 +1,16 @@
 """C06 independent real radio and AGV battery observations, never a joined dataset."""
 import argparse
-from collections import defaultdict
 import csv
-from datetime import date
 import hashlib
 import json
 import math
-from pathlib import Path
 import statistics
 import tempfile
-from urllib.request import urlopen
 import zipfile
+from collections import defaultdict
+from datetime import date
+from pathlib import Path
+from urllib.request import urlopen
 
 SOURCES={
     "agv":("https://zenodo.org/records/7748947/files/dataset.csv?download=1",
@@ -69,7 +69,7 @@ def battery_report(path):
     for ident,rows in groups.items():
         rows.sort(key=lambda r:r[0])
         intervals=[]
-        for a,b in zip(rows,rows[1:]):
+        for a,b in zip(rows,rows[1:], strict=False):
             if b[0]<=a[0] or b[1]<a[1]:raise ValueError("duplicate counter or backward date")
             d=b[2]-a[2]
             if d<0:
@@ -91,7 +91,7 @@ def battery_report(path):
     by_group={}
     for k in sorted(test):
         local={name:[] for name in errors}
-        for previous,target in zip(sequences[k],sequences[k][1:]):
+        for previous,target in zip(sequences[k],sequences[k][1:], strict=False):
             if previous is None or target is None:continue
             local["train_global_median"].append(abs(median-target))
             local["previous_observed_increment"].append(abs(previous-target))
@@ -138,7 +138,7 @@ def radio_report(path):
                     if r["count"]==1:
                         # Record actual field names, without guessing radio units or labels.
                         r["decoded_numeric_fields"]=[k for k in getattr(m,"__dataclass_fields__",{})
-                             if isinstance(getattr(m,k,None),(int,float))]
+                             if isinstance(getattr(m,k,None),int | float)]
                 rows=list(topics.values())
                 if not rows or not sum(r["count"] for r in rows):raise ValueError("empty original recording")
                 reports.append(dict(original_member=member.filename,topics=rows))

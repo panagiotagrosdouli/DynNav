@@ -3,12 +3,12 @@ import argparse
 import fcntl
 import json
 import os
-from pathlib import Path
 import signal
 import subprocess
 import sys
 import tempfile
 import uuid
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -148,8 +148,8 @@ def main(robot_id):
             if not args.prepare_only:
                 try:
                     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                except BlockingIOError:
-                    raise RuntimeError("another local dedicated wrapper is running")
+                except BlockingIOError as err:
+                    raise RuntimeError("another local dedicated wrapper is running") from err
             checked([sys.executable, str(HERE / "build.py"), "--id", robot_id,
                      "--out", str(out / "bundle"),
                      "--nav2-params", str(package_file("nav2_bringup", "params/nav2_params.yaml")),

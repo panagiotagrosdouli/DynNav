@@ -1,14 +1,14 @@
 # adaptive_tau_minimax.py
 from __future__ import annotations
-from dataclasses import dataclass
-from typing import Tuple, Optional, Dict
-import numpy as np
 
+from dataclasses import dataclass
 from importlib import import_module
+
+import numpy as np
 
 astar_irreversibility_constrained = import_module('contributions.04_irreversibility_returnability.code.irreversibility_planner').astar_irreversibility_constrained
 
-Coord = Tuple[int, int]
+Coord = tuple[int, int]
 
 
 @dataclass
@@ -24,8 +24,8 @@ class MinimaxTauConfig:
 @dataclass
 class MinimaxTauResult:
     feasible: bool
-    tau_star: Optional[float]   # minimal feasible threshold
-    tau_request: Optional[float]
+    tau_star: float | None   # minimal feasible threshold
+    tau_request: float | None
     iters: int
     reason: str
 
@@ -35,7 +35,7 @@ def find_min_feasible_tau(
     I_grid: np.ndarray,
     start: Coord,
     goal: Coord,
-    cfg: Optional[MinimaxTauConfig] = None,
+    cfg: MinimaxTauConfig | None = None,
 ) -> MinimaxTauResult:
     """
     Finds tau* = minimal tau such that a path exists under constraint max I <= tau.

@@ -1,7 +1,7 @@
 # run_world_template_bench.py
 import numpy as np
 import pandas as pd
-
+from adaptive_tau_minimax import MinimaxTauConfig, find_min_feasible_tau
 from irreversibility_map import (
     IrreversibilityConfig,
     build_irreversibility_map,
@@ -9,8 +9,6 @@ from irreversibility_map import (
 )
 from irreversibility_planner import astar_irreversibility_constrained
 from irreversibility_safe_mode import SafeModeConfig, run_irreversibility_with_safe_mode
-from adaptive_tau_minimax import MinimaxTauConfig, find_min_feasible_tau
-
 from world_templates import world_bottleneck, world_culdesac, world_noisy_corridor
 
 

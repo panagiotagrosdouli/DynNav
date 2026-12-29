@@ -9,11 +9,12 @@ import hashlib
 import json
 import math
 import os
-from pathlib import Path
 import subprocess
 import sys
 import time
+from pathlib import Path
 from urllib.request import urlopen
+
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -52,8 +53,8 @@ def acquire():
     selected=np.flatnonzero(valid)
     if len(selected)<SAMPLES:raise ValueError("insufficient common causal samples")
     selected=selected[np.linspace(0,len(selected)-1,SAMPLES,dtype=int)]
-    values=np.stack([t[ix[selected],1:3] for t,ix in zip(tables,indices)])
-    stamps=np.stack([t[ix[selected],0] for t,ix in zip(tables,indices)])
+    values=np.stack([t[ix[selected],1:3] for t,ix in zip(tables,indices, strict=False)])
+    stamps=np.stack([t[ix[selected],0] for t,ix in zip(tables,indices, strict=False)])
     return values,dict(sources=provenance,query_times_s=candidates[selected].tolist(),
         observed_source_times_s=stamps.tolist(),initial_xy_m=values.tolist(),max_numeric_age_s=float((candidates[selected]-stamps).max()))
 
@@ -136,7 +137,7 @@ def trial(root,values,drop):
     receipt_parity=all(np.allclose(m["values"],oracle[m["round"]][m["sender"]],rtol=0,atol=1e-12)
                        for r in reports for m in r["receipts"])
     error=float(np.linalg.norm(trace[-1]-mean,axis=-1).max())
-    ok=(all(p.returncode==0 and r["passed"] for p,r in zip(jobs,reports)) and parity and receipt_parity
+    ok=(all(p.returncode==0 and r["passed"] for p,r in zip(jobs,reports, strict=False)) and parity and receipt_parity
         and np.allclose(trace.mean(axis=1),mean,rtol=0,atol=1e-10) and error<=.01)
     return dict(passed=bool(ok),independent_processes=N,rounds=ROUNDS,snapshots=SAMPLES,
         neighbor_messages_received=sum(len(r["receipts"]) for r in reports),oracle_parity=bool(parity),

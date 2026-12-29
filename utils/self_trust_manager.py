@@ -6,6 +6,7 @@ Online Self-Trust estimation + Safe Mode triggering
 """
 
 from dataclasses import dataclass
+
 import numpy as np
 
 

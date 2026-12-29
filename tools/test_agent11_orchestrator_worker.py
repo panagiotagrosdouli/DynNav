@@ -1,14 +1,14 @@
 """Synthetic negative and positive worker contract tests (not simulator evidence)."""
 import json
-from pathlib import Path
 import struct
 import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
 import zipfile
 import zlib
+from pathlib import Path
+from unittest.mock import patch
 
 import agent11_orchestrator_worker as w
 

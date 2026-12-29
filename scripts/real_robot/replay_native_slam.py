@@ -6,15 +6,15 @@ normalization. odom->base_link is explicitly derived from the recorded
 Odometry pose; base_link->scan_front_link uses only recorded TF.
 """
 import argparse
-from collections import Counter
 import hashlib
 import json
 import math
 import os
-from pathlib import Path
 import subprocess
 import sys
 import time
+from collections import Counter
+from pathlib import Path
 
 import numpy as np
 import yaml
@@ -22,10 +22,10 @@ import yaml
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT/"scripts/dedicated_robot"))
+from dynnav.recorded_dingo_adapter import ODOM_TOPIC, SCAN_TOPIC
 from record_mission import stop_process
 from replay_native_sensors import convert, field_digest
-from dynnav.recorded_dingo_adapter import ODOM_TOPIC,SCAN_TOPIC
-from scripts.real_robot.native_slam_sources import SEQUENCES,source_spec,verify_bag
+from scripts.real_robot.native_slam_sources import SEQUENCES, source_spec, verify_bag
 
 EDGE=("base_link","scan_front_link")
 
@@ -60,8 +60,8 @@ def copy_transform(parent,child,stamp,translation,rotation):
     t.header.frame_id=parent;t.child_frame_id=child
     t.header.stamp.sec,t.header.stamp.nanosec=divmod(stamp,10**9)
     xyz,q=transform_values(translation,rotation)
-    for k,v in zip("xyz",xyz):setattr(t.transform.translation,k,v)
-    for k,v in zip("xyzw",q):setattr(t.transform.rotation,k,v)
+    for k,v in zip("xyz",xyz, strict=False):setattr(t.transform.translation,k,v)
+    for k,v in zip("xyzw",q, strict=False):setattr(t.transform.rotation,k,v)
     return t
 
 
@@ -76,13 +76,13 @@ def stamp_ns(s):
 def run(bag,out,report,source=None):
     source=source_spec() if source is None else source
     import rclpy
+    from nav_msgs.msg import OccupancyGrid, Odometry
     from rclpy.node import Node
-    from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy
+    from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
+    from rosbags.highlevel import AnyReader
     from rosgraph_msgs.msg import Clock
     from sensor_msgs.msg import LaserScan
-    from nav_msgs.msg import Odometry, OccupancyGrid
     from tf2_msgs.msg import TFMessage
-    from rosbags.highlevel import AnyReader
 
     rclpy.init()
     node=Node("dynnav_recorded_slam_source")
@@ -118,7 +118,7 @@ def run(bag,out,report,source=None):
             maps.append(row);latest=a.copy()
         except ValueError as exc:
             map_errors.append(str(exc))
-    sub=node.create_subscription(OccupancyGrid,"/map",map_callback,map_qos)
+    node.create_subscription(OccupancyGrid,"/map",map_callback,map_qos)
     def clock(ns):
         nonlocal clock_last
         if clock_last is not None and ns<clock_last:raise ValueError("backward bag clock")

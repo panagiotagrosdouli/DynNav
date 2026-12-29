@@ -1,14 +1,12 @@
+import numpy as np
 import rclpy
-from rclpy.node import Node
-
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
+from rclpy.node import Node
 
-import numpy as np
-
-from .calibration_state import CalibrationState
-from .calibration_ekf import CalibrationEKF
 from .active_calibration_planner import ActiveCalibrationPlanner
+from .calibration_ekf import CalibrationEKF
+from .calibration_state import CalibrationState
 from .sensor_models import vo_scale_residual
 
 

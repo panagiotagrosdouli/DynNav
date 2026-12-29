@@ -8,7 +8,6 @@ import json
 from pathlib import Path
 
 import yaml
-
 from dynnav.mapping.ros_map import load_ros_map
 from dynnav.planners.astar import astar
 

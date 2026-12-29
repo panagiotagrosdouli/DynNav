@@ -1,13 +1,20 @@
 """Native C18 and C26 offline diagnostic on original measured MR.CLAM poses."""
-import argparse, hashlib, json, math, sys
+import argparse
+import hashlib
+import json
+import math
+import sys
 from pathlib import Path
 from urllib.request import urlopen
+
 import numpy as np
+
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'contributions/18_formal_safety_shields'))
 sys.path.insert(0,str(ROOT/'contributions/26_swarm_consensus'))
-from formal_safety_shields import CBFSafetyFilter, CBFConfig
+from formal_safety_shields import CBFConfig, CBFSafetyFilter
 from swarm_consensus import BFTConsensus, NavProposal
+
 
 def main():
     p=argparse.ArgumentParser()

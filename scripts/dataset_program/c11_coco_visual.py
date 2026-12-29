@@ -3,14 +3,14 @@
 No image synthesis, no image redistribution, no metric goal or motion claim.
 """
 import argparse
-from collections import defaultdict
 import hashlib
 import io
 import json
-from pathlib import Path
-from urllib.request import urlopen
 import zipfile
+from collections import defaultdict
+from pathlib import Path
 from urllib.error import URLError
+from urllib.request import urlopen
 
 import numpy as np
 
@@ -86,9 +86,9 @@ def main():
     parser.add_argument("--out",required=True,type=Path)
     args=parser.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
-    from PIL import Image
     import torch
-    from transformers import CLIPModel,CLIPProcessor,CLIPTokenizer,CLIPImageProcessor
+    from PIL import Image
+    from transformers import CLIPImageProcessor, CLIPModel, CLIPProcessor, CLIPTokenizer
 
     torch.set_num_threads(2)
     import tempfile
@@ -126,7 +126,7 @@ def main():
         batch=selected[offset:offset+6]
         frames=[]
         digests=[]
-        for category,image in batch:
+        for _category,image in batch:
             filename=image["file_name"]
             if filename!=f"{image['id']:012d}.jpg":
                 raise ValueError("unexpected source filename")
@@ -144,7 +144,7 @@ def main():
             logits=model(**inputs).logits_per_image.cpu().numpy()
         if logits.shape!=(len(batch),len(CLASSES)) or not np.isfinite(logits).all():
             raise ValueError("invalid inference output")
-        for (category,image),digest,scores in zip(batch,digests,logits):
+        for (category,image),digest,scores in zip(batch,digests,logits, strict=False):
             rank=np.argsort(-scores,kind="stable")
             rows.append(dict(image_id=image["id"],source_sha256=digest,category=category,
                              predicted=CLASSES[int(rank[0])],

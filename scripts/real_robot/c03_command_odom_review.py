@@ -5,14 +5,14 @@ calibrated actuator latency, independent motion truth or a causal diagnosis.
 """
 import argparse
 import bisect
-from collections import Counter
 import hashlib
 import json
 import math
-from pathlib import Path
 import statistics
 import tempfile
 import zipfile
+from collections import Counter
+from pathlib import Path
 
 SOURCES={
     16933522956:(49654238684,"d11d685377ba1b13e690813414b7e996734a526d","2a31219565cb9fb0c55a3a04b0f8fa9d23852ccb5b81e4399c2528379b760dd0"),
@@ -31,7 +31,7 @@ def compare(cmd,odom):
     cmd=sorted(cmd);odom=sorted(odom);stamps=[r[0] for r in cmd]
     if len({tuple(r[1]) for r in odom})!=1:raise ValueError("odometry frame changed")
     pairs=[]
-    for t,frame,x,y,v,w in odom:
+    for t,_frame,_x,_y,v,w in odom:
         i=bisect.bisect_right(stamps,t)-1
         if i<0 or t-stamps[i]>100_000_000:continue
         ct,cv,cw=cmd[i];pairs.append((t,cv,cw,v,w))
@@ -45,14 +45,14 @@ def compare(cmd,odom):
     return dict(matched_pairs=summarize(pairs),active_pairs=summarize([r for r in pairs if active(r)]),
         final_five_receipt_seconds=summarize([r for r in pairs if r[0]>=odom[-1][0]-5_000_000_000]),
         unmatched_odometry=len(odom)-len(pairs),odometry_frames=list(odom[0][1]),
-        odometry_path_length_m=sum(math.hypot(b[2]-a[2],b[3]-a[3]) for a,b in zip(odom,odom[1:])))
+        odometry_path_length_m=sum(math.hypot(b[2]-a[2],b[3]-a[3]) for a,b in zip(odom,odom[1:], strict=False)))
 
 
 def analyze(path,artifact_id):
     import rosbag2_py
-    from rclpy.serialization import deserialize_message
     from geometry_msgs.msg import Twist
     from nav_msgs.msg import Odometry
+    from rclpy.serialization import deserialize_message
     run,revision,sha=SOURCES[artifact_id]
     with tempfile.TemporaryDirectory() as tmp,zipfile.ZipFile(path) as z:
         if z.testzip() is not None:raise ValueError("archive CRC failed")

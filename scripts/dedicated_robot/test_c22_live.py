@@ -1,7 +1,8 @@
 """C22 scheduler and bridge contracts without ROS or Torch."""
 import importlib.util
 import unittest
-from build import ROOT, registry, generate
+
+from build import ROOT, generate, registry
 from run_robot import mission_command
 
 path=ROOT/registry("C22")[0]["directory"]/"robot/research.py"

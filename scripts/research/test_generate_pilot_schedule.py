@@ -1,4 +1,5 @@
 import unittest
+
 from generate_pilot_schedule import schedule
 
 
@@ -10,7 +11,7 @@ class ScheduleTests(unittest.TestCase):
         rows = schedule("C03", ["a", "b"])
         self.assertEqual(len(rows), 60)
         self.assertEqual(len({r["seed"] for r in rows}), 30)
-        for a, b in zip(rows[::2], rows[1::2]):
+        for a, b in zip(rows[::2], rows[1::2], strict=False):
             self.assertEqual(a["seed"], b["seed"])
             self.assertEqual(a["pair_id"], b["pair_id"])
             self.assertNotEqual(a["policy"], b["policy"])

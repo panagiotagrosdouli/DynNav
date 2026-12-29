@@ -1,10 +1,12 @@
 """Individual ROS 2 launch with bundle provenance validation."""
 from pathlib import Path
+
+from stack_config import verify_bundle
+
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
-from stack_config import verify_bundle
 
 HERE=Path(__file__).resolve().parent
 

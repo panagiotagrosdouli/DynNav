@@ -1,5 +1,6 @@
 import unittest
-from overlap_audit import group_rows, partition, summarize, PLANNERS
+
+from overlap_audit import PLANNERS, group_rows, partition, summarize
 
 
 def fixture():

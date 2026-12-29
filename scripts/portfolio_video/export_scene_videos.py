@@ -6,12 +6,13 @@ uses a variable frame duration with a final repeated frame to hold the last imag
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import struct
 import subprocess
 import tempfile
 import zipfile
 import zlib
+from pathlib import Path
+
 from PIL import Image
 
 RUN = 49300308130
@@ -124,7 +125,7 @@ def main():
                 raise ValueError('revision mismatch')
             data=z.read('bag/bag_0.mcap')
         for rid,frames in extract(data).items():
-            if rid in all_frames or len(frames)<2 or any(y[0]<=x[0] for x,y in zip(frames,frames[1:])):
+            if rid in all_frames or len(frames)<2 or any(y[0]<=x[0] for x,y in zip(frames,frames[1:], strict=False)):
                 raise ValueError(f'duplicate robot or nonmonotonic frames {rid}')
             all_frames[rid]=(aid,sha(data),frames)
     if set(all_frames)!=IDS:
@@ -135,13 +136,13 @@ def main():
         target=a.out/rid
         target.mkdir(exist_ok=True)
         times=[t for t,_ in frames]
-        intervals=[(b-a)/1e9 for a,b in zip(times,times[1:])]
+        intervals=[(b-a)/1e9 for a,b in zip(times,times[1:], strict=False)]
         intervals.append(intervals[-1])
         ims=[Image.frombytes('RGB',(320,240),pixels) for _,pixels in frames]
         with tempfile.TemporaryDirectory() as tmp:
             d=Path(tmp)
             lines=['ffconcat version 1.0']
-            for i,(im,dt) in enumerate(zip(ims,intervals)):
+            for i,(im,dt) in enumerate(zip(ims,intervals, strict=False)):
                 name=f'{i:05}.png'
                 im.save(d/name)
                 lines += [f"file '{name}'", 'option framerate 1000', f'duration {dt:.9f}']

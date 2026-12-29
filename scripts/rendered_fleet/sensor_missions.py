@@ -2,11 +2,13 @@
 import json
 import math
 import os
-from pathlib import Path
 import sys
 import time
+from pathlib import Path
+
 import numpy as np
-from perception import ROOT,PARAMS,Events,Score,occupancy,predictor
+from perception import PARAMS, ROOT, Events, Score, occupancy, predictor
+
 sys.path.insert(0,str(ROOT/'scripts/research_fleet'))
 sys.path.insert(0,str(ROOT/'contributions/10_human_language_ethics/code'))
 from human_risk_policy import HumanRiskPolicy
@@ -83,17 +85,17 @@ class Measure:
 
 def main(out):
     import rclpy
-    from commission import pose,stamp
-    from rclpy.qos import qos_profile_sensor_data
+    from commission import pose, stamp
     from geometry_msgs.msg import Twist
-    from sensor_msgs.msg import Image,LaserScan
     from nav_msgs.msg import Odometry
+    from rclpy.qos import qos_profile_sensor_data
+    from sensor_msgs.msg import Image, LaserScan
     model=Measure()
     if 'C11' in TOPICS:
         from marker import Marker
         marker=Marker(Path(os.environ['DYNNAV_CLIP_DIR']))
         sys.path.insert(0,str(ROOT/'dynnav/researcher'))
-        from vlm_goal_validator import validate_vlm_goal,GoalDecision
+        from vlm_goal_validator import GoalDecision, validate_vlm_goal
     rclpy.init()
     node=rclpy.create_node('dynnav_sensor_feedback')
     latest={}

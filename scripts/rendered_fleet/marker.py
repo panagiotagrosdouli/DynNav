@@ -2,13 +2,14 @@
 import hashlib
 import json
 from pathlib import Path
+
 import numpy as np
 
 
 class Marker:
     def __init__(self,folder):
         import torch
-        from transformers import CLIPModel,CLIPProcessor
+        from transformers import CLIPModel, CLIPProcessor
         self.torch=torch
         torch.set_num_threads(2)
         self.spec=json.loads(Path(__file__).with_name('visual_probe.json').read_text())

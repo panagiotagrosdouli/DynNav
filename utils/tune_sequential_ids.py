@@ -1,8 +1,7 @@
-import numpy as np
 import matplotlib.pyplot as plt
-
+import numpy as np
 from attack_aware_ukf import AttackAwareUKF, SensorConfig, f_constant_velocity, h_position
-from sequential_ids import EWMADetector, EWMAConfig, CUSUMDetector, CUSUMConfig
+from sequential_ids import CUSUMConfig, CUSUMDetector, EWMAConfig, EWMADetector
 
 
 def simulate_nis(seed: int, T: int, attack_start: int):

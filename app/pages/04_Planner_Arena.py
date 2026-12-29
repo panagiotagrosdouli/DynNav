@@ -1,12 +1,11 @@
 from __future__ import annotations
 
-from dataclasses import asdict, replace
 import io
+from dataclasses import asdict, replace
 
 import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
-
 from dynnav_dashboard.config import DEFAULT_SCENARIO, ScenarioConfig
 from dynnav_dashboard.simulation import build_environment, plan_astar, plan_risk_aware
 
@@ -77,7 +76,7 @@ with plot_col:
     line_styles = {"Classical A*": "--", "Risk-aware A*": "-"}
     for name, result in results.items():
         if result.success and result.path:
-            xs, ys = zip(*result.path)
+            xs, ys = zip(*result.path, strict=False)
             ax.plot(xs, ys, line_styles[name], linewidth=2.8, label=name)
     ax.scatter(*cfg.start, s=90, marker="o", label="Start")
     ax.scatter(*cfg.goal, s=180, marker="*", label="Goal")

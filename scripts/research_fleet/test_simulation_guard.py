@@ -1,5 +1,6 @@
 """Pure configuration tests; no ROS graph or robot commands."""
 import unittest
+
 from simulation_guard import require_simulation
 
 

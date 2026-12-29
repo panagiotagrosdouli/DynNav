@@ -4,9 +4,9 @@ import copy
 import hashlib
 import json
 import math
-from pathlib import Path
 import sys
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"scripts/research_fleet"))
@@ -66,7 +66,7 @@ def make_urdf(model):
         p,c=j.findtext("parent"),j.findtext("child")
         if any(abs(v)>1e-9 for v in positions[p][3:]+positions[c][3:]):
             raise ValueError("unsupported rotated link pose")
-        joint(root,j.get("name"),p,c,[a-b for a,b in zip(positions[c],positions[p])],
+        joint(root,j.get("name"),p,c,[a-b for a,b in zip(positions[c],positions[p], strict=False)],
               j.findtext("axis/xyz") if j.get("type")=="revolute" else None)
     ET.indent(root)
     return ET.tostring(root,encoding="unicode")

@@ -1,8 +1,9 @@
 """C21 simulation adapter contracts, no ROS or Torch required."""
 import importlib.util
 import unittest
+
 import numpy as np
-from build import ROOT, registry, generate
+from build import ROOT, generate, registry
 
 path = ROOT / registry("C21")[0]["directory"] / "robot/research.py"
 spec = importlib.util.spec_from_file_location("local_c21", path)

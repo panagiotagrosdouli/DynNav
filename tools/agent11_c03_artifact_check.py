@@ -3,8 +3,19 @@ Usage: python tools/agent11_c03_artifact_check.py ARCHIVE.zip
 Requires PyYAML. Not a generic MCAP reader; only this hash-pinned uncompressed artifact.
 Run without -O: assertions enforce scope and checks. No simulator or physical truth.
 """
-import zipfile,struct,collections,zlib,json,math,hashlib,yaml,bisect,sys
+import bisect
+import collections
+import hashlib
+import json
+import math
+import struct
+import sys
+import zipfile
+import zlib
 from pathlib import Path
+
+import yaml
+
 archive=Path(sys.argv[1]); assert hashlib.file_digest(archive.open('rb'),'sha256').hexdigest()=='c5a23cd7ea53e116a6657bbbba4696eb2839f18c45d3a371919212d1457f3980'
 z=zipfile.ZipFile(archive); assert z.testzip() is None; b=z.read('bag/bag_0.mcap'); assert b[:8]==b[-8:]==b'\x89MCAP0\r\n'
 def rec(b):
@@ -53,11 +64,11 @@ for log,pub,p in by_topic['/cmd_vel']:
  c=CDR(p);v=c.vec(3);w=c.vec(3);assert c.i==len(c.b);cmd.append((log,v[0],w[2]))
 # Only prior transform, bounded age, no world truth. Same simulated clock stamps.
 tf.sort(); ts=[x[0] for x in tf]; mapped=[];ages=[]
-for t,x,y,a in od:
+for t,x,y,_a in od:
  k=bisect.bisect_right(ts,t)-1
  if k<0 or t-ts[k]>.2:continue
  tt,tx,ty,theta=tf[k];ages.append(t-tt);mapped.append((t,tx+math.cos(theta)*x-math.sin(theta)*y,ty+math.sin(theta)*x+math.cos(theta)*y))
 def dist(a,b):return math.dist(a,b)
 end=cmd[-1][0]; last=[x for x in cmd if end-x[0]<=5e9];goal=l['goal_map_xy'];d=lambda x:dist(x[1:3],goal)
-res={'counts':counts,'chunks':chunks,'odom_first':od[0],'odom_last':od[-1],'odom_net_m':dist(od[0][1:3],od[-1][1:3]),'odom_path_m':sum(dist(a[1:3],b[1:3]) for a,b in zip(od,od[1:])),'tf_map_odom_count':len(tf),'map_matches':len(mapped),'max_tf_age_s':max(ages),'map_first':mapped[0],'map_last':mapped[-1],'map_last_error_m':d(mapped[-1]),'map_min_goal_error_m':min(map(d,mapped)),'map_min_goal_error_time_s':min(mapped,key=d)[0],'reported_error_recomputed_m':dist(l['final_map_xy'],goal),'last_5_wall_seconds_commands':len(last),'last_5_wall_seconds_max_abs_linear_m_s':max(abs(x[1]) for x in last),'last_5_wall_seconds_max_abs_angular_rad_s':max(abs(x[2]) for x in last),'last_5_wall_seconds_mean_abs_linear_m_s':sum(abs(x[1]) for x in last)/len(last),'last_5_wall_seconds_mean_abs_angular_rad_s':sum(abs(x[2]) for x in last)/len(last),'last_cmd':cmd[-1]}
+res={'counts':counts,'chunks':chunks,'odom_first':od[0],'odom_last':od[-1],'odom_net_m':dist(od[0][1:3],od[-1][1:3]),'odom_path_m':sum(dist(a[1:3],b[1:3]) for a,b in zip(od,od[1:], strict=False)),'tf_map_odom_count':len(tf),'map_matches':len(mapped),'max_tf_age_s':max(ages),'map_first':mapped[0],'map_last':mapped[-1],'map_last_error_m':d(mapped[-1]),'map_min_goal_error_m':min(map(d,mapped)),'map_min_goal_error_time_s':min(mapped,key=d)[0],'reported_error_recomputed_m':dist(l['final_map_xy'],goal),'last_5_wall_seconds_commands':len(last),'last_5_wall_seconds_max_abs_linear_m_s':max(abs(x[1]) for x in last),'last_5_wall_seconds_max_abs_angular_rad_s':max(abs(x[2]) for x in last),'last_5_wall_seconds_mean_abs_linear_m_s':sum(abs(x[1]) for x in last)/len(last),'last_5_wall_seconds_mean_abs_angular_rad_s':sum(abs(x[2]) for x in last)/len(last),'last_cmd':cmd[-1]}
 print(json.dumps(res,indent=2,allow_nan=False))

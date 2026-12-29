@@ -74,7 +74,7 @@ with left:
     fig.add_trace(go.Scatter(x=[robot[0]], y=[robot[1]], mode="markers", marker={"size": 15}, name="Robot"))
     fig.add_trace(go.Scatter(x=predicted[:, 0], y=predicted[:, 1], mode="lines+markers", name="Obstacle prediction"))
     fig.add_trace(go.Scatter(x=[observed[0]], y=[observed[1]], mode="markers", marker={"size": 16, "symbol": "x"}, name="Observed obstacle"))
-    for i, (point, sigma) in enumerate(zip(predicted, sigmas)):
+    for _i, (point, sigma) in enumerate(zip(predicted, sigmas, strict=False)):
         fig.add_shape(type="circle", x0=point[0]-sigma, x1=point[0]+sigma, y0=point[1]-sigma, y1=point[1]+sigma, line={"width": 1}, opacity=0.22)
     if paired:
         fig.add_trace(go.Scatter(x=[future_robot[closest_idx, 0], predicted[closest_idx, 0]], y=[future_robot[closest_idx, 1], predicted[closest_idx, 1]], mode="lines", name="Closest approach"))

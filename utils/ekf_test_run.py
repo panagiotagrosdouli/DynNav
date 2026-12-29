@@ -1,8 +1,9 @@
-import numpy as np
-import matplotlib.pyplot as plt
-from ekf_fusion import EKF2D
 import math
 import random
+
+import matplotlib.pyplot as plt
+from ekf_fusion import EKF2D
+
 
 def simulate_ground_truth(t):
     """

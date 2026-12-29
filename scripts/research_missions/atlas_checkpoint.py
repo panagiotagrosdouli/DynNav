@@ -3,6 +3,7 @@ import hashlib
 import heapq
 import json
 from pathlib import Path
+
 import numpy as np
 
 
@@ -19,7 +20,7 @@ def plan(ergo, grid, start, goal):
     scores = features[:,4] + 100*(hidden @ output + intercept)
     if not np.isfinite(scores).all():
         raise ValueError('invalid neural estimates')
-    table = dict(zip(cells, -scores))
+    table = dict(zip(cells, -scores, strict=False))
     result = ergo.search(grid,start,goal,lambda p,g,m: table[p],budget=len(cells)*4)
     frontier = [(0,start)]
     seen = set()

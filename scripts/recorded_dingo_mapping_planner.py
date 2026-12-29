@@ -13,7 +13,6 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-
 from dynnav.mapping.occupancy_grid import OccupancyBeliefGrid, OccupancyGridMetadata, PlanarLaserScan
 from dynnav.planners.astar import astar
 from dynnav.planners.grid_map import GridMap

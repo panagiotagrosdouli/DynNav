@@ -1,14 +1,19 @@
 """Interactive history-conditioned safe-return research demonstration."""
 from __future__ import annotations
 
-from dataclasses import asdict
 import json
+from dataclasses import asdict
 
 import matplotlib.pyplot as plt
 import streamlit as st
-
 from dynnav_dashboard.history_lab import (
-    CLOSURE, ENDPOINT, FREE, RISKY_HISTORY, SAFE, SAFE_HISTORY, TRIGGER,
+    CLOSURE,
+    ENDPOINT,
+    FREE,
+    RISKY_HISTORY,
+    SAFE,
+    SAFE_HISTORY,
+    TRIGGER,
     compare_histories,
 )
 

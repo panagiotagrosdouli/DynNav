@@ -1,8 +1,8 @@
 """C02 displacement-scale calibration on chronological paired observations."""
 import bisect
 import math
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import numpy as np
 
@@ -21,7 +21,7 @@ def evaluate(odom, truth):
     for rows in (odom, truth):
         if not rows or any(not all(math.isfinite(x) for x in r) for r in rows):
             raise ValueError("invalid pose stream")
-        if any(a[0] >= b[0] for a, b in zip(rows, rows[1:])):
+        if any(a[0] >= b[0] for a, b in zip(rows, rows[1:], strict=False)):
             raise ValueError("nonadvancing pose stamp")
     stamps = [r[0] for r in truth]
     pairs = []

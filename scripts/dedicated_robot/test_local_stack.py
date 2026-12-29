@@ -1,13 +1,12 @@
 """All 26 contributions own their launch, configuration and reproducible bundle."""
-import json
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
-import yaml
+from pathlib import Path
 
-from build import ROOT, registry, generate, parameters, main
+import yaml
+from build import ROOT, generate, main, parameters, registry
 from run_robot import MISSION_IDS
 from stack_config import read_stack, verify_bundle
 

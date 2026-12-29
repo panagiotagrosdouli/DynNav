@@ -4,8 +4,9 @@ import hashlib
 import json
 import math
 import os
-from pathlib import Path
 import time
+from pathlib import Path
+
 import numpy as np
 
 
@@ -30,7 +31,7 @@ def scan_arrays(rows):
         raise ValueError("inconsistent scan geometry")
     if first["angle_increment"]<=0 or not 0<=first["range_min"]<first["range_max"]:
         raise ValueError("invalid scan geometry")
-    if any(b["stamp_ns"]<=a["stamp_ns"] for a,b in zip(rows,rows[1:])):
+    if any(b["stamp_ns"]<=a["stamp_ns"] for a,b in zip(rows,rows[1:], strict=False)):
         raise ValueError("non-increasing scan stamps")
     valid=np.isfinite(ranges)&(ranges>=first["range_min"])&(ranges<=first["range_max"])
     if not valid.any(axis=1).all():
@@ -48,10 +49,10 @@ def run(rid,kind,evaluate):
     if not math.isfinite(args.clearance) or args.clearance<=0:
         p.error("positive robot bounding radius required")
     import rclpy
-    from rclpy.node import Node
-    from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy, qos_profile_sensor_data
-    from sensor_msgs.msg import Image,LaserScan
     from nav_msgs.msg import OccupancyGrid
+    from rclpy.node import Node
+    from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
+    from sensor_msgs.msg import Image, LaserScan
 
     def stamp(msg):
         return msg.header.stamp.sec*10**9+msg.header.stamp.nanosec

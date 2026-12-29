@@ -1,11 +1,13 @@
 """Train a frozen-CLIP/telemetry outcome classifier and abstain on unknown causes."""
 from __future__ import annotations
+
 import argparse
 import hashlib
 import json
 import math
 from pathlib import Path
 from types import SimpleNamespace
+
 import numpy as np
 
 TRAIN={0,1,2}
@@ -127,7 +129,7 @@ def evaluate(rows):
              physical_trials=0,independently_reviewed_cause_labels=0,
              seed=None,deterministic_optimizer=True,threshold=THRESHOLD,
              majority=metrics(y[te],np.full(int(te.sum()),float(y[tr].mean()))),models={})
-    test_rows=[r for r,k in zip(rows,te) if k]
+    test_rows=[r for r,k in zip(rows,te, strict=False) if k]
     for name,columns in (("vision",[0]),("telemetry",[1,2,3]),("fusion",[0,1,2,3])):
         features=x[:,columns]
         model=fit(features[tr],y[tr])
@@ -135,9 +137,9 @@ def evaluate(rows):
         temp=min(TEMPERATURES,key=lambda t:logloss(y[ca],sigmoid(cal/t)))
         p=sigmoid(logits(model,features[te])/temp)
         result=dict(model=model,columns=columns,temperature=temp,heldout=metrics(y[te],p),
-                    predictions=[dict(id=r["id"],probability=float(v),label=r["label"]) for r,v in zip(test_rows,p)])
+                    predictions=[dict(id=r["id"],probability=float(v),label=r["label"]) for r,v in zip(test_rows,p, strict=False)])
         if name=="fusion":
-            result["explanations"]=[explanation(r,float(v)) for r,v in zip(test_rows,p)]
+            result["explanations"]=[explanation(r,float(v)) for r,v in zip(test_rows,p, strict=False)]
         out["models"][name]=result
     return out
 

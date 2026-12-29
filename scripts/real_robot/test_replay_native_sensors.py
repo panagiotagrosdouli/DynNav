@@ -1,7 +1,7 @@
 """Deterministic hash/field tests, not empirical sensor evidence."""
 import math
-from types import SimpleNamespace as N
 import unittest
+from types import SimpleNamespace as N
 
 from replay_native_sensors import Digest, field_digest
 

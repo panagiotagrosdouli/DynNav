@@ -2,8 +2,10 @@
 import tempfile
 import unittest
 from pathlib import Path
+
 import numpy as np
-from recorded_motion_transfer import EVIDENCE, load_models, evaluate_odometry
+from recorded_motion_transfer import EVIDENCE, evaluate_odometry, load_models
+
 
 class TransferTest(unittest.TestCase):
     def test_constant_speed_persistence(self):

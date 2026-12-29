@@ -1,6 +1,8 @@
 import unittest
+
 import numpy as np
-from recorded_odom_gps_fusion import align,local_enu,evaluate
+from recorded_odom_gps_fusion import align, evaluate
+
 
 class FusionContracts(unittest.TestCase):
     def test_alignment(self):

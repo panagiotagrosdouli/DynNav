@@ -13,14 +13,13 @@ from collections import deque
 from pathlib import Path
 
 import numpy as np
-
 from dynnav.planners.astar import astar
-from scripts.real_robot.native_slam_sources import source_spec
 from ros2_ws.src.dynnav_nav2.dynnav_nav2.occupancy_grid_conversion import (
     OccupancyGridSpec,
     occupancy_grid_spec_to_grid_map,
 )
 from ros2_ws.src.dynnav_nav2.dynnav_nav2.path_conversion import grid_path_to_world
+from scripts.real_robot.native_slam_sources import source_spec
 
 
 def verified_map(report_path, map_path, *, report=None):
@@ -98,7 +97,7 @@ def evaluate(report_path, map_path):
     path = result.path
     valid = (result.success and len(path) >= 2 and path[0] == start and path[-1] == goal
              and all(0 <= x < w and 0 <= y < h and grid[y,x] == 0 for x,y in path)
-             and all(abs(a[0]-b[0])+abs(a[1]-b[1]) == 1 for a,b in zip(path,path[1:])))
+             and all(abs(a[0]-b[0])+abs(a[1]-b[1]) == 1 for a,b in zip(path,path[1:], strict=False)))
     if not valid:
         raise RuntimeError("canonical A* did not produce a valid known-free route")
     world = grid_path_to_world(path,resolution,origin_xy=origin,yaw=yaw)

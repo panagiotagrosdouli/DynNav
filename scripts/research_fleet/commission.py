@@ -7,20 +7,19 @@ import importlib.util
 import json
 import math
 import os
-from pathlib import Path
 import struct
 import subprocess
 import sys
 import time
 import zlib
+from pathlib import Path
 
 import rclpy
+from fleet_common import ROOT, profile, registry
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
 from rclpy.qos import qos_profile_sensor_data
-from sensor_msgs.msg import Imu, Image, LaserScan
-
-from fleet_common import ROOT, profile, registry
+from sensor_msgs.msg import Image, Imu, LaserScan
 from simulation_guard import require_simulation
 
 
@@ -56,7 +55,7 @@ def trajectory_svg(robot, data, path):
     scale = 132 / extent
     def points(a):
         return " ".join(f"{180 + scale*x:.2f},{175 - scale*y:.2f}" for x, y in a)
-    curves = "".join(f'<polyline points="{points(a)}" fill="none" stroke="{color}" stroke-width="2.5"/>' for (name, a), color in zip(series, ["#2563eb", "#ea580c"]))
+    curves = "".join(f'<polyline points="{points(a)}" fill="none" stroke="{color}" stroke-width="2.5"/>' for (name, a), color in zip(series, ["#2563eb", "#ea580c"], strict=False))
     path.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="460" height="340" viewBox="0 0 460 340"><rect width="460" height="340" fill="#ffffff"/><text x="20" y="24" font-family="sans-serif" font-size="16" fill="#172033">{robot["id"]} {robot["name"]}: simulated trajectory</text><path d="M25 175H335M180 38V310" stroke="#94a3b8"/>{curves}<circle cx="180" cy="175" r="4" fill="#111827"/><text x="345" y="76" font-family="sans-serif" font-size="12" fill="#2563eb">World pose</text><text x="345" y="96" font-family="sans-serif" font-size="12" fill="#ea580c">Wheel odom</text><text x="20" y="327" font-family="sans-serif" font-size="12" fill="#334155">Start at origin; plot scale {extent:.3f} m per 132 px. Not physical robot data.</text></svg>\n')
 
 

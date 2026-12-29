@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-import math, time, rclpy
-from rclpy.node import Node
-from nav2_msgs.action import NavigateToPose
-from rclpy.action import ActionClient
+import math
+import time
+
+import rclpy
 from geometry_msgs.msg import PoseStamped
+from nav2_msgs.action import NavigateToPose
 from nav_msgs.msg import Odometry, Path
+from rclpy.action import ActionClient
+from rclpy.node import Node
+
 
 def dist(p1, p2):
     dx = p1[0]-p2[0]; dy = p1[1]-p2[1]

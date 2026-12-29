@@ -5,16 +5,16 @@ ZIP_DIR accepts either ID.zip or github-actions-artifact-ID.zip.
 The checked-in manifest pins the original workflow run and ZIP digests.
 """
 import argparse
-from collections import Counter
 import csv
 import hashlib
 import io
 import json
 import math
-from pathlib import Path
 import struct
 import zipfile
 import zlib
+from collections import Counter
+from pathlib import Path
 
 import yaml
 from PIL import Image
@@ -123,7 +123,7 @@ def verify(root, manifest):
                 check(rid in IDS and rid not in robots and row['valid'] and row['physical_robot_trials'] == 0, rid)
                 frames = scenes[rid]
                 times = [f['sim_time_s'] for f in frames]
-                check(len(times) >= 2 and all(math.isfinite(t) for t in times) and all(a<b for a,b in zip(times,times[1:])), rid+' timestamps')
+                check(len(times) >= 2 and all(math.isfinite(t) for t in times) and all(a<b for a,b in zip(times,times[1:], strict=False)), rid+' timestamps')
                 check(len({f['path'] for f in frames}) == len(frames) and frames[-1]['path'] == rid+'_scene_final.png', rid+' frame identity')
                 images, pngs = [], []
                 for frame in frames:
@@ -140,7 +140,7 @@ def verify(root, manifest):
                 check(len(points) == row['world_pose_samples'] and len(points)>1, rid+' trajectory count')
                 tt = [float(p['sim_time_s']) for p in points]
                 check(all(math.isfinite(float(p[k])) for p in points for k in ('sim_time_s','x_m','y_m','yaw_rad','speed_m_s')), rid+' invalid trace')
-                check(all(a<b for a,b in zip(tt,tt[1:])), rid+' nonmonotonic trace')
+                check(all(a<b for a,b in zip(tt,tt[1:], strict=False)), rid+' nonmonotonic trace')
                 topics = {k:v for k,v in counts.items() if k.startswith('/model/'+rid.lower()+'/')}
                 check(all(topics.get('/model/'+rid.lower()+'/'+s,0)>0 for s in ('scene_camera','ground_truth','odometry','imu','cmd_vel')), rid+' missing required topic')
                 info = dict(run=RUN,revision=REV,artifact=aid,digest=entry['digest'],frames=frames,commissioning=row,bag_messages=bag['message_count'],mcap_sha256=digest(mcap),topics=topics,duration_ns=bag['duration']['nanoseconds'])
@@ -161,7 +161,7 @@ def extract(root, *, repo=Path('.'), verify_only=False, output=None):
         for rid,(info,images,pngs,trace) in robots.items():
             folder = folders[rid]
             times = [f['sim_time_s'] for f in info['frames']]
-            durations = [max(10,round(100*(b-a))*10) for a,b in zip(times,times[1:])]+[1000]
+            durations = [max(10,round(100*(b-a))*10) for a,b in zip(times,times[1:], strict=False)]+[1000]
             images[0].save(folder/'rendered.gif',save_all=True,append_images=images[1:],loop=0,duration=durations,disposal=2)
             (folder/'rendered.png').write_bytes(pngs[-1])
             (folder/'rendered.csv').write_bytes(trace)

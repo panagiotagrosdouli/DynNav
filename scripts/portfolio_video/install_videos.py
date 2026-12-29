@@ -2,9 +2,10 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import re
 import shutil
+from pathlib import Path
+
 
 def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()

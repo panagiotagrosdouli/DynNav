@@ -10,10 +10,12 @@ from pathlib import Path
 
 from dynnav.commitment_hazard import CommitmentClosure, CommitmentHazardModel
 from dynnav.planners.commitment_aware_astar import (
-    CommitmentAwareAStarConfig, commitment_aware_astar,
+    CommitmentAwareAStarConfig,
+    commitment_aware_astar,
 )
 from dynnav.planners.commitment_safe_return_astar import (
-    SafeReturnConstraintConfig, commitment_safe_return_astar,
+    SafeReturnConstraintConfig,
+    commitment_safe_return_astar,
 )
 from dynnav.planners.grid_map import GridMap
 from dynnav.recoverability_belief import TopologyHazardBelief, exact_safe_return_probability
@@ -52,7 +54,8 @@ def compare(executable):
         fields=line.split()
         kind,width,law=fields[0],int(fields[1]),int(fields[2])
         grid,safe,closures,model=problem(width,law)
-        cell=lambda i:(i%width,i//width)
+        def cell(i):
+            return i % width, i // width
         if kind=="P":
             mask,index=int(fields[3]),int(fields[4])
             expected=probability(grid,cell(index),safe,model,active_indices(mask))

@@ -8,41 +8,42 @@ No GT input to the mapper, no simulated sensor, no motion command.
 from __future__ import annotations
 
 import argparse
-from bisect import bisect_right
-from collections import Counter
 import hashlib
 import json
 import math
 import os
-from pathlib import Path
 import subprocess
 import sys
 import time
+from bisect import bisect_right
+from collections import Counter
+from pathlib import Path
 
 import numpy as np
-from rosbags.highlevel import AnyReader
 import rclpy
+import yaml
 from geometry_msgs.msg import PoseWithCovarianceStamped, TransformStamped
 from lifecycle_msgs.srv import GetState
 from nav_msgs.msg import OccupancyGrid
 from nav_msgs.srv import GetMap
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
+from rosbags.highlevel import AnyReader
 from rosgraph_msgs.msg import Clock
 from sensor_msgs.msg import LaserScan
 from tf2_msgs.msg import TFMessage
-import yaml
 
 ROOT=Path(__file__).resolve().parents[2]
 for p in (ROOT,ROOT/"experiments/c00_recorded_history",
           ROOT/"scripts/dedicated_robot",ROOT/"ros2_ws/src/dynnav_bringup/scripts"):
     sys.path.insert(0,str(p))
-from experiments.c00_recorded_history.evaluate import acquire, read_poses
+from causal_history import CausalHistory
+from occupancy_export import save
+from record_mission import stop_process
 from scripts.audit_recorded_dingo_header_tf import stamp_ns
 from scripts.project_dingo_lidar_odom_offline import rotate
-from record_mission import stop_process
-from occupancy_export import save
-from causal_history import CausalHistory
+
+from experiments.c00_recorded_history.evaluate import acquire, read_poses
 
 STRIDE=5
 ODOM_NS=100_000_000
@@ -139,9 +140,9 @@ def transform(parent,child,ns,pose):
     msg.header.frame_id=parent
     msg.child_frame_id=child
     set_stamp(msg.header.stamp,ns)
-    for k,v in zip(("x","y","z"),pose[2]):
+    for k,v in zip(("x","y","z"),pose[2], strict=False):
         setattr(msg.transform.translation,k,v)
-    for k,v in zip(("x","y","z","w"),pose[3]):
+    for k,v in zip(("x","y","z","w"),pose[3], strict=False):
         setattr(msg.transform.rotation,k,v)
     return msg
 

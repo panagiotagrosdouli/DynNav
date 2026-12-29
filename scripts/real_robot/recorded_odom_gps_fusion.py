@@ -5,13 +5,13 @@ updating. The held-out GPS is a reference observation, not independent truth.
 No commands, fabricated IMU extrinsics, or physical deployment.
 """
 import argparse
-import bisect
 import hashlib
 import json
 import math
-from pathlib import Path
 import tempfile
 import zipfile
+from pathlib import Path
+
 import numpy as np
 from c06_external_observations import acquire
 
@@ -97,18 +97,20 @@ def load_bag(path):
 
 
 def dds_verify(rows):
+    import os
+    import time
+
     import rclpy
-    from rclpy.node import Node
     from geometry_msgs.msg import PointStamped
     from rclpy.executors import SingleThreadedExecutor
-    import os,time
+    from rclpy.node import Node
     if os.environ.get("ROS_DOMAIN_ID")!="180" or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")!="LOCALHOST":
         raise RuntimeError("isolated ROS graph required")
     rclpy.init();tx=Node("dynnav_fusion_replay");rx=Node("dynnav_fusion_observer")
     ex=SingleThreadedExecutor();ex.add_node(tx);ex.add_node(rx)
     received=[]
     pub=tx.create_publisher(PointStamped,"/dynnav/fusion/position",10)
-    sub=rx.create_subscription(PointStamped,"/dynnav/fusion/position",lambda m:received.append((m.header.stamp.sec,m.header.stamp.nanosec,m.point.x,m.point.y,m.header.frame_id)),10)
+    rx.create_subscription(PointStamped,"/dynnav/fusion/position",lambda m:received.append((m.header.stamp.sec,m.header.stamp.nanosec,m.point.x,m.point.y,m.header.frame_id)),10)
     def wait(pred,sec):
         end=time.monotonic()+sec
         while not pred() and time.monotonic()<end:ex.spin_once(timeout_sec=.05)

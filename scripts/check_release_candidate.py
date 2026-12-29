@@ -4,10 +4,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from pathlib import Path
 import re
 import subprocess
-from urllib.parse import urlencode, quote
+from pathlib import Path
+from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
 REPO = "panagiotagrosdouli/DynNav"

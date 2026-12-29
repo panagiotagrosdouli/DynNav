@@ -3,10 +3,9 @@ from __future__ import annotations
 
 import importlib.util
 import json
-import math
-from pathlib import Path
 import sys
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 import numpy as np
 
@@ -103,7 +102,7 @@ def plans():
         method="offline Qwen frozen features and fitted two-zone head",model=language["model"],decision=spec))
     for rid, p in out.items():
         path = p["path"]
-        if not path or path[0] != START or any(grid[y,x] != 0 for x,y in path) or any(abs(a[0]-b[0])+abs(a[1]-b[1])!=1 for a,b in zip(path,path[1:])):
+        if not path or path[0] != START or any(grid[y,x] != 0 for x,y in path) or any(abs(a[0]-b[0])+abs(a[1]-b[1])!=1 for a,b in zip(path,path[1:], strict=False)):
             raise RuntimeError("Invalid native plan for " + rid)
         p["path"] = [[int(v) for v in c] for c in path]
         p["points_m"] = [point(c) for c in p["path"]]

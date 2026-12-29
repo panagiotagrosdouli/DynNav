@@ -16,7 +16,6 @@ from statistics import mean
 
 import numpy as np
 import yaml
-
 from dynnav.commitment_hazard import CommitmentClosure, CommitmentHazardModel
 from dynnav.experiments.statistics import bootstrap_mean_interval
 from dynnav.planners.astar import astar
@@ -24,7 +23,9 @@ from dynnav.planners.commitment_aware_astar import CommitmentAwareAStarConfig, c
 from dynnav.planners.commitment_safe_return_astar import SafeReturnConstraintConfig, commitment_safe_return_astar
 from dynnav.planners.grid_map import GridMap
 from dynnav.planners.hazard_reliability_astar import (
-    HazardReliabilityAStarConfig, HazardReliabilityMode, hazard_reliability_astar,
+    HazardReliabilityAStarConfig,
+    HazardReliabilityMode,
+    hazard_reliability_astar,
 )
 from dynnav.recoverability_belief import TopologyHazardBelief, exact_safe_return_probability
 

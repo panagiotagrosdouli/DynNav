@@ -1,6 +1,7 @@
 # calibration_state.py
 import numpy as np
 
+
 class CalibrationState:
     """
     State vector for online sensor calibration:

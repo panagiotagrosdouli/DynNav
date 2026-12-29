@@ -5,7 +5,6 @@ from __future__ import annotations
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-
 from dynnav.config import DynNavConfig
 from dynnav.planning import RiskAwareAStar
 from dynnav.scenarios import generate_scenario

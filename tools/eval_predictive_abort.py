@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -41,7 +42,7 @@ def roc_curve(y: np.ndarray, s: np.ndarray):
     fpr = [0.0]
 
     last_score = None
-    for yi, si in zip(y, s):
+    for yi, si in zip(y, s, strict=False):
         if last_score is None:
             last_score = si
         if si != last_score:
@@ -74,7 +75,7 @@ def pr_curve(y: np.ndarray, s: np.ndarray):
     recall = [0.0]
 
     last_score = None
-    for yi, si in zip(y, s):
+    for yi, si in zip(y, s, strict=False):
         if last_score is None:
             last_score = si
         if si != last_score:

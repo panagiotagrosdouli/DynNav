@@ -1,6 +1,6 @@
 import struct
 import zlib
-from pathlib import Path
+
 import pytest
 from extract_verified import archive_file, uncompressed_mcap_counts
 

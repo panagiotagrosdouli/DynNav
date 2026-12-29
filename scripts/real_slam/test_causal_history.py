@@ -1,4 +1,5 @@
 import unittest
+
 from causal_history import CausalHistory
 
 

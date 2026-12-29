@@ -13,18 +13,17 @@ from pathlib import Path
 
 import rclpy
 from action_msgs.msg import GoalStatus
+from frontier_baseline import select_goal
+from frontier_navigation import grid_to_world, heading_to, nearest_free_cell, world_to_grid
 from geometry_msgs.msg import PoseStamped
 from nav2_msgs.action import NavigateToPose
 from nav_msgs.msg import OccupancyGrid
+from occupancy_validation import validate_grid
 from rclpy.action import ActionClient
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from rclpy.time import Time
 from tf2_ros import Buffer, TransformException, TransformListener
-
-from frontier_baseline import select_goal
-from frontier_navigation import grid_to_world, heading_to, nearest_free_cell, world_to_grid
-from occupancy_validation import validate_grid
 
 
 class FrontierExplorer(Node):

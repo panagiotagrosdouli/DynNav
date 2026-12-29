@@ -1,8 +1,9 @@
 """C25 local defensive contracts; no ROS injection."""
 import importlib.util
 import unittest
+
 import numpy as np
-from build import ROOT,registry
+from build import ROOT, registry
 
 path=ROOT/registry("C25")[0]["directory"]/"robot/research.py"
 spec=importlib.util.spec_from_file_location("local_c25",path)

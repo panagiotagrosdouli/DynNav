@@ -11,7 +11,6 @@ from pathlib import Path
 from statistics import median
 from typing import Any
 
-
 SOURCE_URL = (
     "https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/"
     "data/gt_poses_public/dynamics_0/gt_poses.txt"
@@ -60,12 +59,12 @@ def analyze(path: Path) -> dict[str, Any]:
     """Compute trajectory and provenance metrics from recorded ground truth."""
     poses = read_tum_poses(path)
     timestamps = [pose[0] for pose in poses]
-    intervals = [b - a for a, b in zip(timestamps, timestamps[1:])]
+    intervals = [b - a for a, b in zip(timestamps, timestamps[1:], strict=False)]
     steps = [
         math.hypot(next_pose[1] - pose[1], next_pose[2] - pose[2])
-        for pose, next_pose in zip(poses, poses[1:])
+        for pose, next_pose in zip(poses, poses[1:], strict=False)
     ]
-    speeds = [distance / interval for distance, interval in zip(steps, intervals)]
+    speeds = [distance / interval for distance, interval in zip(steps, intervals, strict=False)]
     duration = timestamps[-1] - timestamps[0]
     total_distance = sum(steps)
     x_values = [pose[1] for pose in poses]

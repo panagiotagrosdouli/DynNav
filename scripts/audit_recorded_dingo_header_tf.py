@@ -9,7 +9,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import math
 from collections import Counter
 from pathlib import Path
 from statistics import median
@@ -47,7 +46,7 @@ def summarize_header_offsets(rows: list[tuple[int, int | None]], *, topic: str) 
         "header_stamp_monotonic": all(
             b >= a for a, b in zip(
                 [head for _bag, head in rows if head is not None],
-                [head for _bag, head in rows if head is not None][1:],
+                [head for _bag, head in rows if head is not None][1:], strict=False,
             )
         ),
     }

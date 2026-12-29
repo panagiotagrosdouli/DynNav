@@ -1,12 +1,12 @@
 """Synthetic unit/CLI regression tests; no ROS or physical evidence."""
 import hashlib
 import json
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 from agent11_simulation_inventory import audit_model
 

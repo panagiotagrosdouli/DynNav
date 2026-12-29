@@ -34,7 +34,7 @@ def assess_timestamps(lidar_ns: list[int], odom_ns: list[int], *, tolerance_ms: 
     for stream in (lidar_ns, odom_ns):
         if any(not isinstance(t, int) or t < 0 for t in stream):
             raise ValueError("Bag timestamps must be nonnegative integers")
-        if any(b < a for a, b in zip(stream, stream[1:])):
+        if any(b < a for a, b in zip(stream, stream[1:], strict=False)):
             raise ValueError("Timestamps must be monotonically nondecreasing")
     errors_ms = []
     for stamp in lidar_ns:

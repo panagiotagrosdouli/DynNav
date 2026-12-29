@@ -10,11 +10,11 @@ import argparse
 import ast
 import json
 import subprocess
-import tomllib
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import tomllib
 import yaml
 
 

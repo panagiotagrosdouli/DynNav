@@ -1,5 +1,6 @@
 """Frozen pinhole geometry and adjacent-frame RGB-D visual odometry baseline."""
 import math
+
 import numpy as np
 
 K=np.array([[525.,0.,319.5],[0.,525.,239.5],[0.,0.,1.]],dtype=np.float64)

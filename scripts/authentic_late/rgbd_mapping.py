@@ -1,12 +1,14 @@
 """C23 native Gaussian map and C24 small trained volumetric field on TUM RGB-D."""
 from __future__ import annotations
+
 import argparse
 import hashlib
 import importlib.util
 import json
 import math
-from pathlib import Path
 import sys
+from pathlib import Path
+
 import numpy as np
 from PIL import Image
 from scipy.spatial import cKDTree

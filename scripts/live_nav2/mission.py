@@ -4,15 +4,15 @@ Simulation only. TurtleBot3 is a shared integration platform, not the dedicated
 fleet SDF. No fallback to a baseline path if a contribution planner fails.
 """
 import argparse
-from collections import deque
 import hashlib
 import importlib.util
 import json
 import math
 import os
-from pathlib import Path
 import sys
 import time
+from collections import deque
+from pathlib import Path
 
 import numpy as np
 from scipy.ndimage import distance_transform_edt
@@ -20,20 +20,20 @@ from scipy.ndimage import distance_transform_edt
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'ros2_ws/src/dynnav_bringup/scripts'))
 sys.path.insert(0, str(ROOT / 'scripts/research_missions'))
-from probe_live_slam import Probe
-from occupancy_export import validate_grid
+import rclpy
+from action_msgs.msg import GoalStatus
 from atlas_checkpoint import plan as atlas_plan
 from controller_path import adapt as adapt_controller_path
-import rclpy
-from rclpy.action import ActionClient
-from rclpy.qos import QoSProfile, DurabilityPolicy, ReliabilityPolicy
-from rclpy.time import Time
-from nav_msgs.msg import Path as NavPath
 from geometry_msgs.msg import PoseStamped
 from nav2_msgs.action import FollowPath
-from action_msgs.msg import GoalStatus
+from nav_msgs.msg import Path as NavPath
+from occupancy_export import validate_grid
+from probe_live_slam import Probe
 from rcl_interfaces.msg import ParameterType
 from rcl_interfaces.srv import GetParameters
+from rclpy.action import ActionClient
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
+from rclpy.time import Time
 
 
 def load(relative, name):
@@ -193,7 +193,7 @@ def plans(rid, grid, start, target=None, base=None, policy='experimental'):
                      information_scope='unknown-cell neighborhood count; not measured visibility')
     else:
         raise ValueError(rid)
-    if not route or route[0]!=s or route[-1]!=goal or any(not grid.free(c) for c in route) or any(abs(a[0]-b[0])+abs(a[1]-b[1])!=1 for a,b in zip(route,route[1:])):
+    if not route or route[0]!=s or route[-1]!=goal or any(not grid.free(c) for c in route) or any(abs(a[0]-b[0])+abs(a[1]-b[1])!=1 for a,b in zip(route,route[1:], strict=False)):
         raise RuntimeError('invalid native grid path')
     points=[tuple(float(v) for v in grid.point(c)) for c in route]
     # C01/C03/C04 retain their native grid-search results. A separately
@@ -205,8 +205,8 @@ def plans(rid, grid, start, target=None, base=None, policy='experimental'):
         details.update(controller_path_protocol='conservative_native_corridor_v1',
                        native_cells=[[int(v) for v in c] for c in route],native_points=native_points,
                        controller_anchor_cells=[[int(v) for v in c] for c in anchors],
-                       native_length_m=sum(math.dist(a,b) for a,b in zip(native_points,native_points[1:])),
-                       controller_length_m=sum(math.dist(a,b) for a,b in zip(points,points[1:])),
+                       native_length_m=sum(math.dist(a,b) for a,b in zip(native_points,native_points[1:], strict=False)),
+                       controller_length_m=sum(math.dist(a,b) for a,b in zip(points,points[1:], strict=False)),
                        controller_scope=('geometric adaptation only; reported belief cost is native grid cost' if rid == 'C03'
                                           else 'geometric adaptation only; reported returnability cost is native grid cost' if rid == 'C04'
                                           else 'geometric adaptation only; reported ERGO cost is native grid cost'))
@@ -319,7 +319,7 @@ def main():
             raise RuntimeError('controller parameter readback incomplete')
         actual = {
             name: value.double_value if value.type == ParameterType.PARAMETER_DOUBLE else None
-            for name, value in zip(expected, values)
+            for name, value in zip(expected, values, strict=False)
         }
         report['controller_parameter_readback'] = actual
         # Capture active plugin and terminal tracking configuration for diagnosis.
@@ -344,7 +344,7 @@ def main():
                            else value.integer_value if value.type == ParameterType.PARAMETER_INTEGER
                            else value.double_value if value.type == ParameterType.PARAMETER_DOUBLE
                            and math.isfinite(value.double_value) else None)
-                    for name, value in zip(diagnostic_names, response_value.values)
+                    for name, value in zip(diagnostic_names, response_value.values, strict=False)
                 }
         else:
             report['active_controller_diagnostics_timeout'] = True

@@ -5,9 +5,12 @@ import json
 
 import pandas as pd
 import streamlit as st
-
 from dynnav_dashboard.publication_evidence import (
-    CLAIMS, MANIFEST, gazebo_probe_summary, load_claim_rows, load_manifest,
+    CLAIMS,
+    MANIFEST,
+    gazebo_probe_summary,
+    load_claim_rows,
+    load_manifest,
     publication_summary,
 )
 

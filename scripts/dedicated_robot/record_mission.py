@@ -5,10 +5,10 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path
 import signal
 import subprocess
 import time
+from pathlib import Path
 
 MCAP_MAGIC = b"\x89MCAP0\r\n"
 COMMON_TOPICS = ("/clock", "/scan", "/odom", "/tf", "/tf_static", "/map", "/cmd_vel")

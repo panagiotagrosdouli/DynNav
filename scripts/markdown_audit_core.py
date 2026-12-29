@@ -10,9 +10,9 @@ import re
 import shlex
 import subprocess
 from collections import defaultdict
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Iterable
 from urllib.parse import unquote, urlparse
 
 IGNORED_DIRS = {".git", ".next", "node_modules", ".venv", "venv", "__pycache__"}

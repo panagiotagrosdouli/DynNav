@@ -1,7 +1,7 @@
-import numpy as np
-import pandas as pd
 import math
 
+import numpy as np
+import pandas as pd
 from belief_risk_planner import GridCell, astar_risk_aware
 
 
@@ -51,7 +51,7 @@ def path_metrics_basic(rows: np.ndarray, cols: np.ndarray, grid_fused: np.ndarra
 
     H, W = grid_fused.shape
     fused_vals = []
-    for i, j in zip(rows, cols):
+    for i, j in zip(rows, cols, strict=False):
         if 0 <= i < H and 0 <= j < W:
             fused_vals.append(grid_fused[i, j])
         else:

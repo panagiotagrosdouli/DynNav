@@ -1,7 +1,8 @@
 """Sensor-dependent command modifiers for the simulation-only shared planner."""
 import json
-from pathlib import Path
 import math
+from pathlib import Path
+
 import numpy as np
 
 METHODS={

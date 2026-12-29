@@ -5,10 +5,10 @@ The score is image-coordinate endpoint distance, not official semantic trace
 score, metric motion accuracy, a VLM, or a physical deployment.
 """
 import argparse
-from collections import Counter
 import hashlib
-from io import BytesIO
 import json
+from collections import Counter
+from io import BytesIO
 from pathlib import Path
 
 REPO="leggedrobotics/navitrace"
@@ -17,11 +17,11 @@ REV="a570aaa0a3798de0e701372a7cde16ec88ce8064"
 
 def evaluate(data):
     import numpy as np
-    from PIL import Image
     import pyarrow.parquet as pq
+    from huggingface_hub import hf_hub_download
+    from PIL import Image
     from sklearn.feature_extraction.text import TfidfVectorizer
     from sklearn.preprocessing import normalize
-    from huggingface_hub import hf_hub_download
 
     rows=[];sources=[];ids=set();images=set();reject=Counter()
     for i in range(13):

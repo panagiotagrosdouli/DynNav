@@ -1,7 +1,8 @@
 """Fit C13's deterministic tanh state transition to wheel telemetry and commands."""
-from pathlib import Path
 import json
 import sys
+from pathlib import Path
+
 import numpy as np
 import torch
 

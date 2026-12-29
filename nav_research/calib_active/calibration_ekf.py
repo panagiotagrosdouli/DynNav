@@ -1,9 +1,4 @@
 import numpy as np
-from .sensor_models import (
-    lidar_camera_residual,
-    imu_bias_residual,
-    vo_scale_residual,
-)
 
 
 class CalibrationEKF:
@@ -29,5 +24,5 @@ class CalibrationEKF:
         K = P @ H.T @ np.linalg.inv(S)
 
         self.state.x = self.state.x + K @ residual
-        I = np.eye(P.shape[0])
-        self.state.P = (I - K @ H) @ P
+        identity = np.eye(P.shape[0])
+        self.state.P = (identity - K @ H) @ P

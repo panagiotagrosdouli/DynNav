@@ -14,7 +14,6 @@ import json
 from pathlib import Path
 
 import numpy as np
-
 from dynnav.core import GridMap, Pose
 from dynnav.lab_grade import PlanningRequest, run_single_research_episode
 

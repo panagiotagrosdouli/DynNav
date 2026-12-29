@@ -8,19 +8,18 @@ import argparse
 import json
 import math
 import os
-from pathlib import Path
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 import rclpy
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
+from record_mission import stop_process
 from sensor_msgs.msg import BatteryState
 from std_msgs.msg import String
-
-from record_mission import stop_process
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL_POWER_W = 23.0

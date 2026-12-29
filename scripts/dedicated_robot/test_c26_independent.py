@@ -1,7 +1,7 @@
 """Synthetic arithmetic/trace contracts; not actual DDS execution evidence."""
-import copy
 import importlib.util
 import unittest
+
 import numpy as np
 from build import ROOT, registry
 from run_robot import mission_command

@@ -3,9 +3,9 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path
 import re
 import shutil
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 START = "<!-- dynnav-research-video:start -->"

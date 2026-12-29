@@ -3,6 +3,7 @@ import hashlib
 import json
 import sys
 from pathlib import Path
+
 import numpy as np
 from mcap_ros2.reader import read_ros2_messages
 from scipy.optimize import least_squares
@@ -41,8 +42,8 @@ def main(root):
     expected=json.loads(next(Path('contributions').glob('25_*/robot/rendered.json')).read_text())
     if hashlib.sha256(bag.read_bytes()).hexdigest()!=expected['mcap_sha256']:
         raise ValueError('MCAP checksum mismatch')
-    wheel,truth=[np.loadtxt(root/f'C25_{key}.csv',delimiter=',',skiprows=1)
-                 for key in ('odometry','ground_truth')]
+    wheel,truth=(np.loadtxt(root/f'C25_{key}.csv',delimiter=',',skiprows=1)
+                 for key in ('odometry','ground_truth'))
     scans=[]
     for msg in read_ros2_messages(str(bag),topics=['/model/c25/scan']):
         m=msg.ros_msg
@@ -83,7 +84,7 @@ def main(root):
     reference=trajectory(truth)
     def rmse(p):
         return float(np.mean(np.sum((p[:,:2]-reference[:,:2])**2,axis=1))**.5)
-    points=np.concatenate([q@rot(p[2]).T+p[:2] for (_,q),p in zip(scans,fitted)])
+    points=np.concatenate([q@rot(p[2]).T+p[:2] for (_,q),p in zip(scans,fitted, strict=False)])
     out=Path('robots/lidar')
     out.mkdir(exist_ok=True)
     np.savetxt(out/'trajectory.csv',np.c_[times,prior,fitted,reference],delimiter=',',fmt='%.8f',

@@ -15,9 +15,8 @@ import math
 from pathlib import Path
 
 import numpy as np
-
-from scripts.audit_recorded_dingo_header_tf import EXPECTED_BAG_SHA256, stamp_ns
 from scripts.analyze_lilocbench_ground_truth import read_tum_poses
+from scripts.audit_recorded_dingo_header_tf import EXPECTED_BAG_SHA256, stamp_ns
 
 EXPECTED_GT_SHA256 = "606f9392c1a992c9acdb5e680a9108ef7647ba8943d747435c90dfa56feaa38f"
 
@@ -34,7 +33,7 @@ def associate(
     if not odom or not ground_truth:
         raise ValueError("Both trajectories must be nonempty")
     stamps = [p[0] for p in ground_truth]
-    if any(b <= a for a, b in zip(stamps, stamps[1:])):
+    if any(b <= a for a, b in zip(stamps, stamps[1:], strict=False)):
         raise ValueError("Ground truth times must increase")
     pairs: list[tuple[tuple[float, float], tuple[float, float]]] = []
     dt = []

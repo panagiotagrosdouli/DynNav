@@ -12,8 +12,8 @@
 και ότι αλλάζει το risk weight ανάλογα με το comfort level.
 """
 
-from user_preferences import parse_human_preference, HumanPreference
-from human_risk_policy import HumanRiskPolicy, HumanRiskConfig
+from human_risk_policy import HumanRiskConfig, HumanRiskPolicy
+from user_preferences import HumanPreference, parse_human_preference
 
 
 def compute_lambda_effective(lambda_robot: float,

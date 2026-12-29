@@ -1,12 +1,14 @@
 """Defensive offline classification of published NAVBOT25 flow labels. No traffic is generated."""
 from __future__ import annotations
+
 import argparse
 import hashlib
 import json
-from pathlib import Path
+import shutil
 import urllib.request
 import zipfile
-import shutil
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 

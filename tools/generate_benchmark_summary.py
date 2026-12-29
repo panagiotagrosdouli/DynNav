@@ -16,11 +16,10 @@ from __future__ import annotations
 import argparse
 import csv
 import glob
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from statistics import mean
-from typing import Iterable
-
 
 CORE_COLUMNS = [
     "module_id",

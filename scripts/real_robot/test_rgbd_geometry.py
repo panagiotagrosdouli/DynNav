@@ -1,6 +1,7 @@
 import unittest
+
 import numpy as np
-from rgbd_geometry import backproject,cloud,relative_error
+from rgbd_geometry import backproject, cloud, relative_error
 
 
 class GeometryTest(unittest.TestCase):

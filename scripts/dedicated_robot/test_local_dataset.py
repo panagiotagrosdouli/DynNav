@@ -1,8 +1,10 @@
 import json
-from pathlib import Path
 import tempfile
 import unittest
-from local_dataset import ROOT,validate,verify_calibration
+from pathlib import Path
+
+from local_dataset import ROOT, validate, verify_calibration
+
 
 class DatasetTest(unittest.TestCase):
     def test_all(self):

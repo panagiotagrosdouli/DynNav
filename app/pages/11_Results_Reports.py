@@ -8,7 +8,6 @@ from dataclasses import replace
 
 import pandas as pd
 import streamlit as st
-
 from dynnav_dashboard.config import DEFAULT_SCENARIO
 from dynnav_dashboard.experiment_manifest import export_manifest, validate_manifest
 from dynnav_dashboard.simulation import build_environment, plan_astar, plan_risk_aware

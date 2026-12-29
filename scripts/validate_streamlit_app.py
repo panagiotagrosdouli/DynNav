@@ -6,16 +6,15 @@ import json
 from pathlib import Path
 
 from dynnav_dashboard.contributions import RENDERERS
-from dynnav_dashboard.registry import load_contribution_registry
+from dynnav_dashboard.odom_projection_evidence import parse_projection_report
 from dynnav_dashboard.real_data_evidence import load_lilocbench_evidence
+from dynnav_dashboard.real_trajectory_alignment import parse_candidate_alignment
+from dynnav_dashboard.recorded_header_tf_evidence import parse_header_tf
+from dynnav_dashboard.recorded_odom_bridge_evidence import parse_bridge_report
 from dynnav_dashboard.recorded_programme import load_recorded_programme
 from dynnav_dashboard.recorded_sensor_evidence import parse_report
 from dynnav_dashboard.recorded_sensor_timing import parse_timing_report
-from dynnav_dashboard.recorded_header_tf_evidence import parse_header_tf
-from dynnav_dashboard.recorded_odom_bridge_evidence import parse_bridge_report
-from dynnav_dashboard.odom_projection_evidence import parse_projection_report
-from dynnav_dashboard.real_trajectory_alignment import parse_candidate_alignment
-
+from dynnav_dashboard.registry import load_contribution_registry
 
 REQUIRED_PAGES = {
     "app/dashboard.py",

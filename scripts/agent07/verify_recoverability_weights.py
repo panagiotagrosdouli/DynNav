@@ -7,8 +7,9 @@ from fractions import Fraction
 
 from dynnav.planners.grid_map import GridMap
 from dynnav.recoverability import RecoverabilityWeights, recoverability_map
-from benchmarks.agent10.recoverability_candidate import linear_map
+
 from benchmarks.agent10.compact_candidate import compact_map
+from benchmarks.agent10.recoverability_candidate import linear_map
 
 
 def expected(free, cell, safe, weights):
@@ -29,7 +30,7 @@ def expected(free, cell, safe, weights):
     bottleneck = (Fraction(1), Fraction(1), Fraction(3,4), Fraction(1,4), Fraction(0))[len(neighbors)]
     failure = Fraction(not (flood(cell, free) & safe))
     w = tuple(Fraction(x) for x in weights)
-    score = sum(a*b for a,b in zip(w, (deficit,bottleneck,failure)))/sum(w)
+    score = sum(a*b for a,b in zip(w, (deficit,bottleneck,failure), strict=False))/sum(w)
     return len(groups), float(deficit), float(bottleneck), float(failure), float(score)
 
 
@@ -52,7 +53,7 @@ def verify():
                 for cell,value in result.items():
                     actual = (value.escape_options,value.escape_deficit,value.bottleneck_exposure,value.return_failure,value.irreversibility)
                     want = expected(free,cell,safe,weights)
-                    if all(math.isfinite(a) and math.isclose(a,b,abs_tol=1e-14,rel_tol=1e-12) for a,b in zip(actual,want)):
+                    if all(math.isfinite(a) and math.isclose(a,b,abs_tol=1e-14,rel_tol=1e-12) for a,b in zip(actual,want, strict=False)):
                         passed += 1
                     else:
                         failed += 1

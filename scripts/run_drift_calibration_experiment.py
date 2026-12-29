@@ -1,15 +1,11 @@
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
-
 from neural_uncertainty.calibration_methods import (
     AffineCalibrator,
     HistogramCalibrator,
     compute_calibration_metrics,
 )
-
-
 
 DRIFT_DATASET_PATH = Path("drift_dataset.csv")
 

@@ -8,23 +8,27 @@ real-time replay, localization error measurement, or robot motion trial.
 from __future__ import annotations
 
 import argparse
-from array import array
 import csv
 import hashlib
 import json
 import math
 import os
-from pathlib import Path
 import struct
 import subprocess
 import sys
 import time
+from array import array
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts/dedicated_robot"))
 from dynnav.recorded_dingo_adapter import (
-    DINGO_BYTES, DINGO_SOURCE, ODOM_TOPIC, SCAN_TOPIC, dingo_provenance,
+    DINGO_BYTES,
+    DINGO_SOURCE,
+    ODOM_TOPIC,
+    SCAN_TOPIC,
+    dingo_provenance,
 )
 from record_mission import stop_process
 
@@ -156,10 +160,10 @@ def main():
         if args.bag.stat().st_size != DINGO_BYTES:
             raise ValueError("source size mismatch")
         report["source_sha256"] = dingo_provenance().verify_source(args.bag)
-        from rosbags.highlevel import AnyReader
         import rclpy
-        from rclpy.node import Node
         from nav_msgs.msg import Odometry
+        from rclpy.node import Node
+        from rosbags.highlevel import AnyReader
         from sensor_msgs.msg import LaserScan
         from std_msgs.msg import UInt64
         rclpy.init()

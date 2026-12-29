@@ -7,18 +7,18 @@ Exit 0 means artifact checks passed, NOT that the archived mission passed.
 from __future__ import annotations
 
 import argparse
-from collections import Counter
 import hashlib
 import json
 import math
 import os
-from pathlib import Path, PurePosixPath
 import re
 import stat
 import struct
 import sys
 import zipfile
 import zlib
+from collections import Counter
+from pathlib import Path, PurePosixPath
 
 MIB = 1024 * 1024
 MAX_ARCHIVE = 64 * MIB

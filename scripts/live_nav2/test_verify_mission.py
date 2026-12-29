@@ -2,6 +2,7 @@
 import hashlib
 import json
 import unittest
+
 from verify_mission import verify
 
 SHA = "a" * 40

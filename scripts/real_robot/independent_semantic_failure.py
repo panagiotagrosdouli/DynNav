@@ -1,11 +1,10 @@
 """Independent authentic-source evaluations; never synthesize missing labels."""
 import argparse
-from collections import Counter
 import hashlib
 import json
-from pathlib import Path
 import re
-from urllib.request import urlopen, Request
+from pathlib import Path
+from urllib.request import Request, urlopen
 
 ROBONAR="https://huggingface.co/datasets/robonar/robonar/resolve/94a16bbea48bfacf8f0c9d0735a93f9e269db6cf/annotations.json"
 NYU="https://horatio.cs.nyu.edu/mit/silberman/nyu_depth_v2/nyu_depth_v2_labeled.mat"
@@ -138,7 +137,7 @@ def nyu_report(path,split_path):
         def metric(p):
             c=confusion_matrix(t,p,labels=np.arange(len(wanted)))
             iou=c.diagonal()/(c.sum(0)+c.sum(1)-c.diagonal())
-            return dict(accuracy=float((p==t).mean()),mean_iou=float(iou.mean()),iou=dict(zip(wanted,iou.tolist())),confusion=c.tolist())
+            return dict(accuracy=float((p==t).mean()),mean_iou=float(iou.mean()),iou=dict(zip(wanted,iou.tolist(), strict=False)),confusion=c.tolist())
         return dict(train_frames=len(train),test_frames=len(test),train_scenes=len({scenes[i] for i in train}),
             test_scenes=len({scenes[i] for i in test}),scene_disjoint=True,classes=wanted,
             train_pixels=len(y),test_pixels=len(t),test_frames_with_class_pixels=sum(n>0 for n in ntest),
