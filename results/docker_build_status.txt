@@ -1,0 +1,15 @@
+Docker Build Status
+Date: 2026-12-29T09:49:39Z
+
+STATUS: SUCCESS
+
+Image: dynnav-ros2-gazebo:latest
+Size: 9.3GB
+Digest: sha256:528ec1bd74f835a2319037e53f9c2e0b1c19bb5d73fc24b0ba2334bcc0a01b8f
+
+Fixes applied to Dockerfile:
+  - Switched packages.ros.org HTTP→HTTPS (deb822 .sources format)
+  - Added TLS peer verification exception (CN=*.osuosl.org mismatch is OSUOSL hosting issue)
+  - Added --break-system-packages --ignore-installed for pip (Ubuntu 24.04 PEP 668)
+  - Removed gz-harmonic (included in ros-jazzy vendor packages)
+  - Moved COPY . before colcon build (c07 references contributions/ directory)

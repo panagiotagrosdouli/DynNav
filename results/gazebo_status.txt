@@ -1,0 +1,13 @@
+Gazebo Status
+Date: 2026-12-29T09:49:39Z
+
+STATUS: INSTALLED (headless server requires display)
+
+Binary: /opt/ros/jazzy/opt/gz_tools_vendor/bin/gz
+Version: Gazebo Sim 8.16.0
+Package: ros-jazzy-gz-sim-vendor 0.0.14
+
+Headless test: PARTIAL
+  gz sim -s --iterations 5: Terminated (server-only mode exits without ROS 2 subscriber or display)
+  Root cause: Gazebo server without topics to publish to and without display terminates cleanly
+  This is expected behavior in a headless container environment

@@ -1,0 +1,18 @@
+colcon Build Summary
+Date: 2026-12-29T09:49:39Z
+
+STATUS: SUCCESS (9/9 packages)
+
+Packages built:
+  dynnav_bringup
+  dynnav_c06_resources
+  dynnav_c07_next_best_view
+  dynnav_c09_multi_robot
+  dynnav_nav2
+  dynnav_nav2_benchmark
+  dynnav_nav2_cpp
+  dynnav_research_interfaces
+  dynnav_turtlebot3
+
+Build time: 41.7s
+Build type: Release

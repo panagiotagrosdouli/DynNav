@@ -1,0 +1,11 @@
+ROS 2 Jazzy Install Status
+Date: 2026-12-29T09:49:39Z
+
+STATUS: SUCCESS
+
+ROS 2 binary: /opt/ros/jazzy/bin/ros2
+Python version: Python 3.12.3
+Install command: sudo apt-get install -y ros-jazzy-ros-base ros-jazzy-navigation2 ros-jazzy-nav2-bringup python3-colcon-common-extensions python3-rosdep python3-vcstool
+
+Verification: ros2 help output confirms ros2cli 0.32.14 loaded
+Note: ros2 binary patched to use python3.12 (system default is python3.13 which lacks ROS 2 C extensions)
