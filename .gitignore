@@ -74,3 +74,22 @@ neural_uncertainty/*.save
 
 # Per-contribution generated simulation bundles (reproducible, not source)
 /contributions/*/robot/generated/
+
+# Generated experiment output directories (reproducible, not source)
+logs_ablation/
+logs_benchmark/
+logs_calibration/
+logs_calibration_ensemble/
+logs_ood/
+figures/
+debug/
+_misc/
+
+# Binary data files (generated)
+*.npz
+*.npy
+
+# Reproducible result artifacts
+research_results/
+results/*.log
+results/*.txt
