@@ -1,24 +1,37 @@
 <h1 align="center">DynNav</h1>
 <p align="center"><strong>History-Aware Autonomous Robotic Navigation</strong></p>
-<p align="center">Panagiota Grosdouli</p>
+<p align="center">Panagiota Grosdouli · Democritus University of Thrace</p>
+
 <p align="center">
-<a href="https://dyn-nav.vercel.app">Project Page</a> ·
-<a href="paper/dynnav_r/README.md">Manuscript</a> ·
-<a href="contributions/README.md">Research</a> ·
-<a href="docs/REPOSITORY_GUIDE.md">Documentation</a> ·
-<a href="README_GR.md">Ελληνικά</a>
-</p>
-<p align="center">
-<a href="https://github.com/panagiotagrosdouli/DynNav/actions/workflows/ci.yml"><img src="https://github.com/panagiotagrosdouli/DynNav/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-<img src="https://img.shields.io/badge/ROS_2-Jazzy-22314E" alt="ROS 2 Jazzy">
-<img src="https://img.shields.io/badge/License-Apache--2.0-blue" alt="Apache 2.0">
+  <a href="https://dyn-nav.vercel.app">Project Page</a> ·
+  <a href="paper/dynnav_r/README.md">Manuscript</a> ·
+  <a href="contributions/README.md">26 Research Modules</a> ·
+  <a href="robots/README.md">Robot Fleet</a> ·
+  <a href="docs/REPOSITORY_GUIDE.md">Documentation</a> ·
+  <a href="README_GR.md">Ελληνικά</a>
 </p>
 
-## Research at a glance
+<p align="center">
+  <a href="https://github.com/panagiotagrosdouli/DynNav/actions/workflows/ci.yml">
+    <img src="https://github.com/panagiotagrosdouli/DynNav/actions/workflows/ci.yml/badge.svg" alt="CI">
+  </a>
+  <img src="https://img.shields.io/badge/ROS_2-Jazzy-22314E" alt="ROS 2 Jazzy">
+  <img src="https://img.shields.io/badge/Python-3.10_%7C_3.11_%7C_3.12-3776AB" alt="Python">
+  <img src="https://img.shields.io/badge/License-Apache--2.0-blue" alt="Apache 2.0">
+  <img src="https://img.shields.io/badge/status-active_research-brightgreen" alt="Active research">
+</p>
+
+---
+
+## The core question
 
 **Can a robot reach its goal without losing the ability to return?**
 
-DynNav-R studies navigation when executed actions change the future connectivity of the environment. The broader DynNav programme connects this problem with robotic planning, perception and control.
+Two trajectories may arrive at the same position yet leave entirely different probabilities of reaching a safe region. DynNav investigates this *history dependence*: when executed actions alter the future connectivity of the environment, position alone is no longer enough for safe planning.
+
+---
+
+## Research at a glance
 
 | Synthetic benchmark | Recorded result |
 |---|---:|
@@ -26,26 +39,44 @@ DynNav-R studies navigation when executed actions change the future connectivity
 | Trials per planner | 24,000 |
 | Position-only baseline failures | 17,862 |
 | History-aware planner failures | 15,985 |
-| Relative reduction in failures | 10.51% |
+| **Relative reduction in failures** | **10.51 %** |
 
 The [manuscript and benchmark record](paper/dynnav_r/README.md) describe the restricted position-only comparison and its assumptions. These are reported synthetic results, not independent reruns or hardware measurements.
 
-## Robots in Gazebo
+---
+
+## Research map
+
+![DynNav research landscape](assets/readme/dynnav_living_map.svg)
+
+---
+
+## Robot fleet
+
+26 Gazebo simulation platforms, one per research track.
 
 | Atlas · C01 | Odysseus · C04 | Sentinel · C05 |
 |:---:|:---:|:---:|
-| ![Atlas Gazebo](contributions/01_learned_astar/robot/rendered.gif) | ![Odysseus Gazebo](contributions/04_irreversibility_returnability/robot/rendered.gif) | ![Sentinel Gazebo](contributions/05_safe_mode_navigation/robot/rendered.gif) |
-| [Planning](contributions/01_learned_astar/) | [Returnability](contributions/04_irreversibility_returnability/) | [Supervision](contributions/05_safe_mode_navigation/) |
+| ![Atlas](contributions/01_learned_astar/robot/rendered.gif) | ![Odysseus](contributions/04_irreversibility_returnability/robot/rendered.gif) | ![Sentinel](contributions/05_safe_mode_navigation/robot/rendered.gif) |
+| [Learned A\*](contributions/01_learned_astar/) | [Returnability](contributions/04_irreversibility_returnability/) | [Safe-mode](contributions/05_safe_mode_navigation/) |
 
-*Recorded Gazebo motion-commissioning frames, not physical trials or complete algorithm-specific missions.*
+| Scout · C07 | Guardian · C08 | Convoy · C09 |
+|:---:|:---:|:---:|
+| ![Scout](contributions/07_next_best_view/robot/rendered.gif) | ![Guardian](contributions/08_security_ids/robot/rendered.gif) | ![Convoy](contributions/09_multi_robot/robot/rendered.gif) |
+| [Next-best-view](contributions/07_next_best_view/) | [Intrusion detection](contributions/08_security_ids/) | [Multi-robot](contributions/09_multi_robot/) |
+
+| Pioneer · C21 | Mentor · C22 | Harmonia · C26 |
+|:---:|:---:|:---:|
+| ![Pioneer](contributions/21_ppo_navigation_agent/robot/rendered.gif) | ![Mentor](contributions/22_curriculum_rl/robot/rendered.gif) | ![Harmonia](contributions/26_swarm_consensus/robot/rendered.gif) |
+| [PPO navigation](contributions/21_ppo_navigation_agent/) | [Curriculum RL](contributions/22_curriculum_rl/) | [Swarm consensus](contributions/26_swarm_consensus/) |
+
+*Recorded Gazebo motion-commissioning frames, not physical trials or complete algorithm-specific missions. Full fleet: [robots/](robots/)*
+
+---
 
 ## Scientific motivation
 
-Autonomous navigation becomes a different planning problem when a robot's actions alter the future availability of its return routes. Two trajectories reaching the same position may leave different probabilities of reaching a designated safe region. DynNav investigates this history dependence through stochastic graph connectivity, augmented-state search and returnability-aware decision making.
-
-The focused DynNav-R research track is supported by a broader robotics programme covering perception, learning, control and multi-agent systems.
-
-## 1. Research problem
+Autonomous navigation becomes a different planning problem when a robot's actions alter the future availability of its return routes.
 
 Let the robot state be $z=(x,H)$, where $x$ is position and $H$ records activated closure hazards. For safe set $S$ and future graph realization $G_\omega$, define
 
@@ -55,36 +86,92 @@ The planner evaluates transitions using
 
 $$c(z,z')=d+\lambda(1-R(z')).$$
 
-The scientific question is when position-only planning loses decision-relevant information and how to recover it efficiently. State augmentation and A* themselves are not novelty claims. Model-based returnability is not a physical safety guarantee.
+The scientific question is **when position-only planning loses decision-relevant information** and how to recover it efficiently. State augmentation and A\* themselves are not novelty claims. Model-based returnability is not a physical safety guarantee.
 
-## 2. System architecture
+---
+
+## System architecture
 
 ```mermaid
 flowchart LR
- A[Executed action] --> B[Hazard history]
- B --> C[Stochastic graph]
- C --> D[Returnability oracle]
- D --> E[Augmented-state planner]
- E --> F[ROS 2 / Nav2 execution]
- F --> A
+    A[Executed action] --> B[Hazard history]
+    B --> C[Stochastic graph]
+    C --> D[Returnability oracle]
+    D --> E[Augmented-state planner]
+    E --> F[ROS 2 / Nav2 execution]
+    F --> A
 ```
 
 | Research layer | Implementation |
 |---|---|
 | Hazard semantics | [Commitment hazard model](dynnav/commitment_hazard.py) |
-| Exact search | [History-aware A*](dynnav/planners/commitment_aware_astar.py) |
+| Exact search | [History-aware A\*](dynnav/planners/commitment_aware_astar.py) |
 | Approximation | [Critical-cut planner](dynnav/planners/commitment_cut_astar.py) |
 | State reduction | [Closure-event quotient](dynnav/planners/compressed_commitment_astar.py) |
 | Robustness | [Robust planner](dynnav/planners/robust_commitment_astar.py) |
 | Execution | [ROS 2 workspace](ros2_ws/) |
 
-Exact A* claims require the stated cost and heuristic assumptions; arbitrary weighted A* is not covered. See the [formal research scope](CORE_CONTRIBUTION.md).
+Exact A\* claims require the stated cost and heuristic assumptions; arbitrary weighted A\* is not covered. See the [formal research scope](CORE_CONTRIBUTION.md).
 
-## 3. Robotics research programme
+---
 
-Explore the [26 registered contributions and C27 theory proposal](contributions/README.md) and the [simulated robot fleet](robots/README.md). These tracks have different evidence levels.
+## Research programme · 26 modules
 
-## 4. Experimental evidence
+### Search, uncertainty and mission safety
+
+| ID | Robot | Method |
+|---|---|---|
+| C01 | Atlas | [Learned A\*](contributions/01_learned_astar/README.md) |
+| C02 | Sigma | [Uncertainty calibration](contributions/02_uncertainty_calibration/README.md) |
+| C03 | Aegis | [Belief-space risk planning](contributions/03_belief_risk_planning/README.md) |
+| C04 | Odysseus | [Irreversibility and returnability](contributions/04_irreversibility_returnability/README.md) |
+| C05 | Sentinel | [Safe-mode navigation](contributions/05_safe_mode_navigation/README.md) |
+| C06 | Relay | [Energy and connectivity](contributions/06_energy_connectivity/README.md) |
+| C07 | Scout | [Next-best-view exploration](contributions/07_next_best_view/README.md) |
+
+### Secure, cooperative and human-aware autonomy
+
+| ID | Robot | Method |
+|---|---|---|
+| C08 | Guardian | [Intrusion detection](contributions/08_security_ids/README.md) |
+| C09 | Convoy | [Multi-robot coordination](contributions/09_multi_robot/README.md) |
+| C10 | Agora | [Human-aware navigation](contributions/10_human_language_ethics/README.md) |
+| C11 | Iris | [Vision-language navigation](contributions/11_vlm_navigation_agent/README.md) |
+
+### Learning, perception and representation
+
+| ID | Robot | Method |
+|---|---|---|
+| C12 | Nimbus | [Diffusion occupancy](contributions/12_diffusion_occupancy/README.md) |
+| C13 | Orion | [Latent world models](contributions/13_latent_world_model/README.md) |
+| C14 | Socrates | [Causal risk attribution](contributions/14_causal_risk_attribution/README.md) |
+| C15 | Pulse | [Neuromorphic sensing](contributions/15_neuromorphic_sensing/README.md) |
+| C16 | Federator | [Federated learning](contributions/16_federated_nav_learning/README.md) |
+| C17 | Cartographer | [Topological semantic maps](contributions/17_topological_semantic_maps/README.md) |
+
+### Safety, reasoning and reinforcement learning
+
+| ID | Robot | Method |
+|---|---|---|
+| C18 | Shield | [Formal safety shields](contributions/18_formal_safety_shields/README.md) |
+| C19 | Hermes | [LLM mission planning](contributions/19_llm_mission_planner/README.md) |
+| C20 | Clarity | [Multimodal failure explanation](contributions/20_multimodal_failure_explainer/README.md) |
+| C21 | Pioneer | [PPO navigation agent](contributions/21_ppo_navigation_agent/README.md) |
+| C22 | Mentor | [Curriculum reinforcement learning](contributions/22_curriculum_rl/README.md) |
+
+### 3D representation and collective robustness
+
+| ID | Robot | Method |
+|---|---|---|
+| C23 | Splat | [Gaussian splatting mapper](contributions/23_gaussian_splatting_mapper/README.md) |
+| C24 | Radiance | [NeRF uncertainty](contributions/24_nerf_uncertainty/README.md) |
+| C25 | Resilient | [Adversarial robustness](contributions/25_adversarial_attack_simulator/README.md) |
+| C26 | Harmonia | [Swarm consensus](contributions/26_swarm_consensus/README.md) |
+| C27 | — | [Recoverability theory](contributions/27_Recoverability_Theory/README.md) |
+
+---
+
+## Experimental evidence
 
 | Experiment | Recorded outcome |
 |---|---|
@@ -95,9 +182,6 @@ Explore the [26 registered contributions and C27 theory proposal](contributions/
 |:---:|:---:|
 | ![Odysseus measured trajectory](contributions/04_irreversibility_returnability/robot/native_mission_wheel_imu.svg) | ![Sentinel LiDAR mission](contributions/05_safe_mode_navigation/robot/lidar_safety_mission.svg) |
 
-Measurements from scoped simulation scenarios.
-
-
 | Evidence class | What it establishes |
 |---|---|
 | Mathematical analysis | Properties under explicit model assumptions |
@@ -106,11 +190,11 @@ Measurements from scoped simulation scenarios.
 | Gazebo / ROS 2 | Scoped simulated execution |
 | Physical deployment | Requires separate hardware trials |
 
-The [claim–evidence matrix](CLAIM_EVIDENCE_MATRIX.md) is the starting point for scientific review. Detailed measurements, negative outcomes and historical experiment links are retained in the [research record](RESEARCH_RECORD_EN.md). No blanket physical validation is claimed.
+The [claim–evidence matrix](CLAIM_EVIDENCE_MATRIX.md) is the starting point for scientific review.
 
-## 5. Reproduce
+---
 
-From the repository root:
+## Reproduce
 
 ```bash
 python -m venv .venv
@@ -122,22 +206,42 @@ streamlit run app/dashboard.py
 
 For ROS 2 Jazzy, see the [research record](RESEARCH_RECORD_EN.md#ros-2--nav2) and [repository guide](docs/REPOSITORY_GUIDE.md).
 
-## 6. Repository guide
+---
+
+## Repository guide
 
 | Directory | Purpose |
 |---|---|
 | [dynnav/](dynnav/) | Canonical navigation engine |
-| [contributions/](contributions/) | Research modules |
+| [contributions/](contributions/) | 26 research modules + theory proposal |
 | [robots/](robots/) | Robot models and execution evidence |
 | [paper/](paper/) | Manuscript and scientific reporting |
 | [evidence/](evidence/) | Retained experiment records |
+| [assets/](assets/) | SVG overviews and visual resources |
 | [docs/](docs/) | Technical documentation |
 | [tests/](tests/) | Software verification |
 
-## License
-
-Apache-2.0. See [LICENSE](LICENSE).
+---
 
 ## Citation
 
-For citation details, consult the [DynNav-R manuscript](paper/dynnav_r/README.md). Full research record: [evidence](RESEARCH_RECORD_EN.md).
+```bibtex
+@software{grosdouli2026dynnav,
+  author    = {Grosdouli, Panagiota},
+  title     = {DynNav: History-Conditioned Safe-Return Planning under Action-Triggered Topology Hazards},
+  year      = {2026},
+  version   = {0.2.0},
+  url       = {https://github.com/panagiotagrosdouli/DynNav},
+  license   = {Apache-2.0}
+}
+```
+
+For full citation details, consult the [DynNav-R manuscript](paper/dynnav_r/README.md).
+
+---
+
+## License
+
+Apache-2.0 · See [LICENSE](LICENSE).
+
+> Research and educational use only. No blanket physical validation is claimed.
