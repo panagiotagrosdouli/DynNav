@@ -30,7 +30,8 @@ formal safety shield and not a guarantee of collision avoidance.
 Run the threshold experiment from the repository root:
 
 ```bash
-python3 safe_mode_threshold_ablation.py
+PYTHONPATH=contributions/09_multi_robot/code:utils \
+  python3 contributions/05_safe_mode_navigation/code/safe_mode_threshold_ablation.py
 ```
 
 The original synthetic sweep tested `τ = 0.50, 0.60, 0.70, 0.80`. The recorded
@@ -49,7 +50,8 @@ they are not a hardware result and should not be generalized beyond this model.
 Run the joint risk–length analysis:
 
 ```bash
-python3 analyze_lambda_sweep_risk_length.py
+(cd contributions/03_belief_risk_planning/results && \
+  python3 ../../../research_experiments/analyze_lambda_sweep_risk_length.py)
 ```
 
 The objective is:
@@ -75,10 +77,10 @@ the planner switched to safer routes near `λ ≈ 4`.
 
 | Script | Purpose |
 | --- | --- |
-| `multi_robot_safe_mode_experiment.py` | Baseline multi-robot experiment and policy switching |
-| `multi_robot_safe_mode_logged.py` | Result logging |
-| `safe_mode_threshold_ablation.py` | Threshold sweep |
-| `analyze_lambda_sweep_risk_length.py` | Risk–length λ-sweep analysis |
+| `contributions/09_multi_robot/code/multi_robot_safe_mode_experiment.py` | Baseline multi-robot experiment and policy switching |
+| `contributions/09_multi_robot/code/multi_robot_safe_mode_logged.py` | Result logging |
+| `contributions/05_safe_mode_navigation/code/safe_mode_threshold_ablation.py` | Threshold sweep |
+| `research_experiments/analyze_lambda_sweep_risk_length.py` | Risk–length λ-sweep analysis |
 
 The scripts write CSV outputs that can be used for plots and paper figures.
 
