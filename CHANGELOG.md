@@ -1,5 +1,18 @@
 # Changes
 
+## 2026-12-29 · Repository audit and infrastructure
+
+**Code quality:** 416 ruff auto-fixes across 222 files; dynnav/ core lints clean.
+Added explicit `__init__.py` to `dynnav/safety`, `dynnav/simulation`, `dynnav/uncertainty`, and `dynnav/evaluation` — previously importable only as implicit namespace packages.
+Fixed `setup.py` placeholder maintainer, improved `pyproject.toml` with classifiers, keywords and project URLs.
+
+**Repository cleanup:** Removed 1 348 tracked files — `__pycache__` trees, generated log/figure directories (`logs_ablation`, `logs_benchmark`, `logs_calibration*`, `logs_ood`, `figures`, `debug`), the superseded `vercel_app/` front-end prototype, and the `_misc/` backup directory.
+31 root-level research protocol documents relocated to `docs/research/`.
+
+**Security:** Upgraded Next.js 16.4.3 → 16.5.3 in `website/` and `apps/web/` to resolve GHSA-rhh4-g77r-r9qj and GHSA-vvgp-ww4w-46vf (cache disclosure/poisoning).
+
+**Infrastructure:** Added Docker + Dev Container configuration (`docker/ros2-gazebo.Dockerfile`, `docker-compose.ros2.yml`, `.devcontainer/devcontainer.json`), ROS 2 / Gazebo CI workflow (`.github/workflows/ros2-gazebo.yml`), and experiment scripts (`scripts/run_gazebo_dynnav_experiment.py`, `scripts/analyze_gazebo_dynnav_results.py`).
+
 ## 2026-12-14 · Offline pilots
 
 Added LILocBench neural tie breaking, UCI grouped failure classification, model parameters, paired comparisons, audit records and bilingual scope links. Synchronized the website evidence snapshot and corrected the invalid quotient fixture.
