@@ -1,109 +1,145 @@
-"""Byzantine-fault-tolerant swarm consensus for DynNav Contribution 26."""
+"""Swarm consensus navigation for DynNav Contribution 26.
+
+Provides BFTConsensus, ConsensusResult, NavProposal, SwarmCoordinator, SwarmRobot.
+"""
 
 from __future__ import annotations
 
-import enum
 from dataclasses import dataclass, field
 from typing import Any
 
 import numpy as np
 
 
-class FaultType(enum.Enum):
-    NONE = "none"
-    BYZANTINE = "byzantine"
-    SILENT = "silent"
-    PACKET_LOSS = "packet_loss"
+@dataclass
+class NavProposal:
+    robot_id: int
+    path: list[tuple[int, int]]
+    cost: float
+    confidence: float
 
 
 @dataclass
-class SwarmAgent:
-    agent_id: int
-    position: np.ndarray
-    is_byzantine: bool = False
-    is_silent: bool = False
-    _rng: np.random.Generator = field(default_factory=lambda: np.random.default_rng(0))
+class ConsensusResult:
+    agreed_path: list[tuple[int, int]] | None
+    consensus_cost: float
+    n_participants: int
+    method: str = "trimmed_mean_bft"
 
-    def report_returnability(self, true_pos: np.ndarray) -> float | None:
-        if self.is_silent:
+    def to_dict(self) -> dict:
+        return {
+            "agreed_path": self.agreed_path,
+            "consensus_cost": self.consensus_cost,
+            "n_participants": self.n_participants,
+            "method": self.method,
+        }
+
+
+class BFTConsensus:
+    """Byzantine-fault-tolerant consensus via trimmed mean cost."""
+
+    def __init__(self, n_robots: int, f: int = 1) -> None:
+        self.n_robots = n_robots
+        self.f = min(f, (n_robots - 1) // 3)
+
+    def reach_consensus(self, proposals: list[NavProposal]) -> ConsensusResult:
+        if not proposals:
+            return ConsensusResult(agreed_path=None, consensus_cost=float("inf"), n_participants=0)
+
+        costs = sorted(p.cost for p in proposals)
+        trim = self.f
+        trimmed = costs[trim : len(costs) - trim] if trim < len(costs) // 2 else costs
+        consensus_cost = float(np.mean(trimmed)) if trimmed else float(np.mean(costs))
+
+        # Choose proposal whose cost is closest to consensus
+        best = min(proposals, key=lambda p: abs(p.cost - consensus_cost))
+        return ConsensusResult(
+            agreed_path=best.path,
+            consensus_cost=consensus_cost,
+            n_participants=len(proposals),
+        )
+
+
+def _bfs_path(grid: np.ndarray, start: tuple[int, int], goal: tuple[int, int]) -> list[tuple[int, int]] | None:
+    from collections import deque
+    rows, cols = grid.shape
+    if grid[start[0], start[1]] > 0 or grid[goal[0], goal[1]] > 0:
+        return None
+    q: deque[list[tuple[int, int]]] = deque([[start]])
+    visited = {start}
+    while q:
+        path = q.popleft()
+        cur = path[-1]
+        if cur == goal:
+            return path
+        for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+            nxt = (cur[0] + dr, cur[1] + dc)
+            if 0 <= nxt[0] < rows and 0 <= nxt[1] < cols and nxt not in visited and grid[nxt[0], nxt[1]] == 0:
+                visited.add(nxt)
+                q.append(path + [nxt])
+    return None
+
+
+class SwarmRobot:
+    """Individual robot that computes a navigation proposal."""
+
+    def __init__(self, robot_id: int, faulty: bool = False, seed: int = 42) -> None:
+        self.robot_id = robot_id
+        self.faulty = faulty
+        self.rng = np.random.default_rng(seed + robot_id)
+
+    def compute_proposal(
+        self,
+        grid: np.ndarray,
+        start: tuple[int, int],
+        goal: tuple[int, int],
+    ) -> NavProposal | None:
+        path = _bfs_path(grid, start, goal)
+        if path is None:
             return None
-        dist = float(np.linalg.norm(self.position - true_pos))
-        r = max(0.0, 1.0 - dist / 10.0)
-        if self.is_byzantine:
-            return self._rng.uniform(0, 1)
-        return r + float(self._rng.standard_normal() * 0.05)
+        cost = float(len(path))
+        if self.faulty:
+            cost += self.rng.uniform(10, 50)
+        confidence = 0.9 if not self.faulty else self.rng.uniform(0.1, 0.5)
+        return NavProposal(robot_id=self.robot_id, path=path, cost=cost, confidence=confidence)
 
 
-class ByzantineFaultTolerantConsensus:
-    """BFT consensus via trimmed mean (requires n > 3f)."""
+class SwarmCoordinator:
+    """Coordinates a swarm of robots to achieve BFT consensus on a path."""
 
-    def __init__(self, n_robots: int, n_byzantine: int, seed: int = 42) -> None:
-        if n_robots <= 3 * n_byzantine:
-            raise ValueError(f"BFT requires n > 3f; got n={n_robots}, f={n_byzantine}")
+    def __init__(self, n_robots: int, n_byzantine: int = 0, seed: int = 42) -> None:
         self.n_robots = n_robots
         self.n_byzantine = n_byzantine
-        rng = np.random.default_rng(seed)
-        positions = rng.uniform(-5, 5, (n_robots, 2)).astype(np.float32)
-        self.agents = [
-            SwarmAgent(
-                agent_id=i,
-                position=positions[i],
-                is_byzantine=(i < n_byzantine),
-                _rng=np.random.default_rng(seed + i),
-            )
+        self.consensus = BFTConsensus(n_robots, f=n_byzantine)
+        self.robots = [
+            SwarmRobot(robot_id=i, faulty=(i < n_byzantine), seed=seed)
             for i in range(n_robots)
         ]
+        self._last_result: ConsensusResult | None = None
+        self._plans: list[ConsensusResult] = []
 
-    def collect_votes(
+    def plan(
         self,
-        query_pos: np.ndarray,
-        packet_loss_rate: float = 0.0,
-        rng: np.random.Generator | None = None,
-    ) -> list[float]:
-        if rng is None:
-            rng = np.random.default_rng(0)
-        votes = []
-        for agent in self.agents:
-            if rng.random() < packet_loss_rate:
-                continue
-            v = agent.report_returnability(query_pos)
-            if v is not None:
-                votes.append(v)
-        return votes
+        grid: np.ndarray,
+        start: tuple[int, int],
+        goal: tuple[int, int],
+    ) -> ConsensusResult:
+        proposals = []
+        for robot in self.robots:
+            p = robot.compute_proposal(grid, start, goal)
+            if p is not None:
+                proposals.append(p)
+        result = self.consensus.reach_consensus(proposals)
+        self._last_result = result
+        self._plans.append(result)
+        return result
 
-    def consensus(
-        self,
-        votes: list[float],
-    ) -> tuple[float, int]:
-        """Trimmed-mean consensus; returns (estimate, n_participants)."""
-        if not votes:
-            return 0.0, 0
-        arr = np.sort(np.array(votes, dtype=np.float32))
-        f = self.n_byzantine
-        trim = min(f, len(arr) // 4)
-        trimmed = arr[trim: len(arr) - trim] if trim > 0 else arr
-        return float(trimmed.mean()), len(votes)
-
-    def run_mission(
-        self,
-        waypoints: list[np.ndarray],
-        packet_loss_rate: float = 0.0,
-        rng: np.random.Generator | None = None,
-    ) -> dict[str, Any]:
-        if rng is None:
-            rng = np.random.default_rng(42)
-        estimates = []
-        participants_total = 0
-        messages = 0
-        for wp in waypoints:
-            votes = self.collect_votes(wp, packet_loss_rate, rng)
-            est, n_part = self.consensus(votes)
-            estimates.append(est)
-            participants_total += n_part
-            messages += n_part
+    def summary(self) -> dict[str, Any]:
+        if not self._plans:
+            return {}
         return {
-            "estimates": estimates,
-            "mean_consensus": float(np.mean(estimates)) if estimates else 0.0,
-            "mean_participants": participants_total / max(1, len(waypoints)),
-            "total_messages": messages,
+            "n_plans": len(self._plans),
+            "mean_cost": float(np.mean([p.consensus_cost for p in self._plans])),
+            "mean_participants": float(np.mean([p.n_participants for p in self._plans])),
+            "n_byzantine": self.n_byzantine,
         }
