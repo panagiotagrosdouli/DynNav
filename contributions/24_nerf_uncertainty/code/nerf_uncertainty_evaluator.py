@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from nerf_uncertainty import NeRFUncertaintyEstimator, NeRFConfig
+from nerf_uncertainty import NeRFConfig, NeRFUncertaintyMapper, TinyNeRF
 
 
 @dataclass
@@ -29,7 +29,7 @@ class NeRFUncertaintyResult:
         }
 
 
-def _brier_score(probs: np.ndarray, labels: np.ndarray) -> float:
+def _brier(probs: np.ndarray, labels: np.ndarray) -> float:
     return float(np.mean((probs - labels) ** 2))
 
 
@@ -37,24 +37,22 @@ def _ece(probs: np.ndarray, labels: np.ndarray, n_bins: int = 10) -> float:
     bins = np.linspace(0, 1, n_bins + 1)
     ece = 0.0
     for i in range(n_bins):
-        mask = (probs >= bins[i]) & (probs < bins[i + 1])
-        if mask.sum() == 0:
+        m = (probs >= bins[i]) & (probs < bins[i + 1])
+        if m.sum() == 0:
             continue
-        acc = labels[mask].mean()
-        conf = probs[mask].mean()
-        ece += mask.sum() / len(probs) * abs(acc - conf)
+        ece += m.sum() / len(probs) * abs(labels[m].mean() - probs[m].mean())
     return float(ece)
 
 
-def _auroc(scores_pos: np.ndarray, scores_neg: np.ndarray) -> float:
-    all_scores = np.concatenate([scores_pos, scores_neg])
-    all_labels = np.concatenate([np.ones(len(scores_pos)), np.zeros(len(scores_neg))])
-    order = np.argsort(all_scores)[::-1]
-    tps = np.cumsum(all_labels[order])
-    fps = np.cumsum(1 - all_labels[order])
+def _auroc(pos_scores: np.ndarray, neg_scores: np.ndarray) -> float:
+    all_s = np.concatenate([pos_scores, neg_scores])
+    all_l = np.concatenate([np.ones(len(pos_scores)), np.zeros(len(neg_scores))])
+    order = np.argsort(all_s)[::-1]
+    tps = np.cumsum(all_l[order])
+    fps = np.cumsum(1 - all_l[order])
     tpr = tps / max(1, tps[-1])
     fpr = fps / max(1, fps[-1])
-    return float(np.trapz(tpr, fpr))
+    return float(abs(np.trapz(tpr, fpr)))
 
 
 def evaluate_nerf_uncertainty_case(
@@ -63,48 +61,57 @@ def evaluate_nerf_uncertainty_case(
     ood_shift: bool = False,
 ) -> NeRFUncertaintyResult:
     rng = np.random.default_rng(seed)
-    estimator = NeRFUncertaintyEstimator(NeRFConfig(mc_dropout_passes=8), seed=seed)
+    cfg = NeRFConfig(n_samples_coarse=16, hidden_dim=16, mc_passes=4)
+    nerf = TinyNeRF(cfg, seed=seed)
+    mapper = NeRFUncertaintyMapper(nerf=nerf, cfg=cfg)
 
-    # In-distribution points (inside unit cube)
-    in_dist = rng.uniform(-1, 1, (40, 3)).astype(np.float32)
-    # OOD points (shifted far away)
-    ood_shift_val = 5.0 if ood_shift else 0.5
-    ood_pts = rng.uniform(-1, 1, (40, 3)).astype(np.float32) + ood_shift_val
+    # In-distribution: render at positions inside [-1, 1]
+    n = 20
+    in_poses = []
+    in_uncs = []
+    for _ in range(n):
+        pos = rng.uniform(-1, 1, 2).astype(np.float32)
+        unc = mapper.uncertainty_at(pos)
+        in_poses.append(pos)
+        in_uncs.append(unc)
 
-    in_unc = estimator.ood_score(in_dist)
-    ood_unc = estimator.ood_score(ood_pts)
+    # OOD: shifted far away
+    shift = 8.0 if ood_shift else 0.5
+    ood_uncs = []
+    for _ in range(n):
+        pos = rng.uniform(-1, 1, 2).astype(np.float32) + shift
+        ood_uncs.append(mapper.uncertainty_at(pos))
 
-    # Calibration: use uncertainty as confidence proxy
-    all_unc = np.concatenate([in_unc, ood_unc])
-    all_labels = np.concatenate([np.zeros(len(in_unc)), np.ones(len(ood_unc))])
-    # Normalize to [0,1] for calibration metrics
+    in_arr = np.array(in_uncs, dtype=np.float32)
+    ood_arr = np.array(ood_uncs, dtype=np.float32)
+    all_unc = np.concatenate([in_arr, ood_arr])
+    all_labels = np.concatenate([np.zeros(n), np.ones(n)])
     mn, mx = all_unc.min(), all_unc.max() + 1e-8
     probs = (all_unc - mn) / (mx - mn)
-    brier = _brier_score(probs, all_labels)
-    ece = _ece(probs, all_labels)
-    auroc = _auroc(ood_unc, in_unc)
 
-    # Exploration precision@k: top-k high-uncertainty points that are truly novel
-    candidates = np.vstack([in_dist, ood_pts])
-    priorities = estimator.exploration_priority(candidates)
+    brier = _brier(probs, all_labels)
+    ece = _ece(probs, all_labels)
+    auroc = _auroc(ood_arr, in_arr)
+
+    # Exploration precision@k
     k = 10
-    top_k = np.argsort(priorities)[::-1][:k]
-    # Ground truth: second half is OOD (novel)
-    novel_labels = np.concatenate([np.zeros(len(in_dist)), np.ones(len(ood_pts))])
+    top_k = np.argsort(all_unc)[::-1][:k]
+    novel_labels = np.concatenate([np.zeros(n), np.ones(n)])
     prec_at_k = float(novel_labels[top_k].mean())
 
-    # Planning safety gain: safe path vs. uncertainty-guided path
-    baseline_path = rng.uniform(-1, 1, (20, 3)).astype(np.float32)
-    safe_path = in_dist[:20]
-    baseline_safety = estimator.planning_safety(baseline_path)
-    guided_safety = estimator.planning_safety(safe_path)
-    safety_gain = guided_safety - baseline_safety
+    # Planning safety gain
+    baseline_path = rng.uniform(-2, 2, (10, 2)).astype(np.float32)
+    safe_path = np.array(in_poses[:10], dtype=np.float32)
+    base_uncs = np.array([mapper.uncertainty_at(p) for p in baseline_path])
+    safe_uncs = np.array([mapper.uncertainty_at(p) for p in safe_path])
+    thresh = float(np.median(all_unc))
+    safety_gain = float(np.mean(safe_uncs < thresh)) - float(np.mean(base_uncs < thresh))
 
     return NeRFUncertaintyResult(
         scenario=scenario,
         brier_score=brier,
         ece=ece,
-        ood_auroc=max(0.0, auroc),
+        ood_auroc=auroc,
         exploration_precision_at_k=prec_at_k,
         planning_safety_gain=safety_gain,
     )

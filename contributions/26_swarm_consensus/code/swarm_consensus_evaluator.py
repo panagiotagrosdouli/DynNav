@@ -7,7 +7,7 @@ from typing import Any
 
 import numpy as np
 
-from swarm_consensus import ByzantineFaultTolerantConsensus
+from swarm_consensus import BFTConsensus, NavProposal, SwarmCoordinator, SwarmRobot
 
 
 @dataclass
@@ -55,52 +55,59 @@ def evaluate_swarm_consensus_case(
     seed: int = 42,
 ) -> SwarmConsensusResult:
     rng = np.random.default_rng(seed)
+    grid = np.zeros((20, 20), dtype=float)
+    start, goal = (0, 0), (19, 19)
 
-    # Apply silent faults by marking extra agents silent
-    n_silent = 0
+    coordinator = SwarmCoordinator(n_robots=n_robots, n_byzantine=n_byzantine, seed=seed)
+
+    # Apply silent faults
     if fault_type == "silent":
         n_silent = min(2, n_robots // 4)
+        for i in range(n_byzantine, n_byzantine + n_silent):
+            if i < len(coordinator.robots):
+                coordinator.robots[i].faulty = True
 
-    bft = ByzantineFaultTolerantConsensus(n_robots, n_byzantine, seed=seed)
+    # Apply packet loss by randomly removing robots
+    active_robots = coordinator.robots[:]
+    if packet_loss_rate > 0:
+        active_robots = [r for r in coordinator.robots if rng.random() > packet_loss_rate]
+        if not active_robots:
+            active_robots = coordinator.robots[:1]
 
-    # Mark silent agents
-    for i in range(n_byzantine, n_byzantine + n_silent):
-        if i < len(bft.agents):
-            bft.agents[i].is_silent = True
+    proposals = []
+    for robot in active_robots:
+        p = robot.compute_proposal(grid, start, goal)
+        if p is not None:
+            proposals.append(p)
 
-    waypoints = [rng.uniform(-3, 3, 2).astype(np.float32) for _ in range(5)]
-    result = bft.run_mission(waypoints, packet_loss_rate=packet_loss_rate, rng=rng)
+    result = coordinator.consensus.reach_consensus(proposals)
 
-    # Ground truth: true returnability decreases with distance
-    gt_estimates = [max(0.0, 1.0 - float(np.linalg.norm(wp)) / 10.0) for wp in waypoints]
-    estimates = result["estimates"]
-    if estimates and gt_estimates:
-        accuracy = 1.0 - float(np.mean(np.abs(np.array(estimates) - np.array(gt_estimates))))
-        accuracy = max(0.0, accuracy)
+    # Accuracy: agreed path length vs. optimal (Manhattan distance)
+    optimal = abs(goal[0] - start[0]) + abs(goal[1] - start[1]) + 1
+    if result.agreed_path:
+        actual_len = len(result.agreed_path)
+        accuracy = max(0.0, 1.0 - abs(actual_len - optimal) / max(1, optimal))
     else:
         accuracy = 0.0
 
-    # Detection recall: how many byzantine agents would have been caught
-    detected_byzantine = 0
-    if n_byzantine > 0:
-        # Simple: if consensus differs from byzantine report by >0.3, detected
-        for agent in bft.agents[:n_byzantine]:
-            report = agent.report_returnability(waypoints[0])
-            if report is not None and abs(report - estimates[0]) > 0.3:
-                detected_byzantine += 1
-    detection_recall = detected_byzantine / max(1, n_byzantine) if n_byzantine > 0 else 1.0
+    # Detection recall for byzantine agents
+    detection_recall = 1.0
+    if n_byzantine > 0 and proposals:
+        consensus_cost = result.consensus_cost
+        detected = sum(1 for p in proposals if p.robot_id < n_byzantine and abs(p.cost - consensus_cost) > 5.0)
+        detection_recall = detected / n_byzantine
 
-    success = accuracy > 0.5 and len(estimates) == len(waypoints)
+    success = accuracy > 0.5 and result.agreed_path is not None
 
     return SwarmConsensusResult(
         scenario=scenario,
         n_robots=n_robots,
         n_byzantine=n_byzantine,
-        participants=int(result["mean_participants"]),
+        participants=result.n_participants,
         consensus_accuracy=accuracy,
         mission_success=success,
-        consensus_method="trimmed_mean_bft",
-        n_messages=result["total_messages"],
+        consensus_method=result.method,
+        n_messages=result.n_participants,
         detection_recall=detection_recall,
     )
 
