@@ -20,7 +20,7 @@ When reporting a result, record the commit SHA, workflow run URL, configuration,
 
 - [Project overview](../README.md)
 - [Contribution guidelines](../CONTRIBUTING.md)
-- [Reproducibility report](../REPRODUCIBILITY_REPORT.md)
+- [Reproducibility report](../docs/research/REPRODUCIBILITY_REPORT.md)
 - [Claim–evidence matrix](../CLAIM_EVIDENCE_MATRIX.md)
 - [Security policy](../SECURITY.md)
 
