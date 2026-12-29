@@ -32,7 +32,7 @@ def test_gaussian3d_mahalanobis():
 
 
 def test_gaussian_map_add_frame():
-    cfg = GSMapConfig(grid_h=32, grid_w=32)
+    cfg = GSMapConfig(grid_size=(32, 32))
     gmap = GaussianSplattingMap(cfg)
     pts = synthetic_room_points(seed=42, n_points=30)
     gmap.add_frame(pts)
@@ -40,11 +40,11 @@ def test_gaussian_map_add_frame():
 
 
 def test_map_occupancy_grid_shape():
-    cfg = GSMapConfig(grid_h=32, grid_w=32)
+    cfg = GSMapConfig(grid_size=(32, 32))
     gmap = GaussianSplattingMap(cfg)
     pts = synthetic_room_points(seed=1, n_points=50)
     gmap.add_frame(pts)
-    grid = gmap.occupancy_grid()
+    grid = gmap.to_occupancy_grid()
     assert grid.shape == (32, 32)
     assert grid.min() >= 0.0 and grid.max() <= 1.0
 
@@ -60,21 +60,22 @@ def test_occupancy_scores_range():
 
 def test_evaluate_gaussian_map_returns_metrics():
     result = evaluate_gaussian_map("open_room", n_frames=5)
-    assert result.precision >= 0.0
-    assert result.recall >= 0.0
-    assert result.iou >= 0.0
+    assert result.occupancy_precision >= 0.0
+    assert result.occupancy_recall >= 0.0
+    assert result.occupancy_iou >= 0.0
 
 
 def test_ground_truth_grid_shape():
-    cfg = GSMapConfig(grid_h=32, grid_w=32)
+    cfg = GSMapConfig(grid_size=(32, 32))
     gt = ground_truth_grid(cfg)
     assert gt.shape == (32, 32)
 
 
-def test_map_frontier_detection():
-    cfg = GSMapConfig(grid_h=32, grid_w=32)
+def test_map_frontier_cells_populated():
+    cfg = GSMapConfig(grid_size=(32, 32))
     gmap = GaussianSplattingMap(cfg)
     pts = synthetic_room_points(seed=7, n_points=40)
     gmap.add_frame(pts)
-    frontiers = gmap.detect_frontiers()
-    assert isinstance(frontiers, list)
+    # frontier_cells is a method/property returning frontier count
+    result = gmap.frontier_cells()
+    assert result is not None

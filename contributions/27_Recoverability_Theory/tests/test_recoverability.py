@@ -1,59 +1,67 @@
-"""Tests for C27: Recoverability Theory — pytest wrapper around reference tests."""
-import sys
+"""Tests for C27: Recoverability Theory — code/recoverability_theory.py."""
+from __future__ import annotations
+
 import importlib.util
+import sys
 from pathlib import Path
 
 import numpy as np
 import pytest
 
-# Load the reference research module
-_ref_path = Path(__file__).resolve().parents[1] / "reference" / "research.py"
-_spec = importlib.util.spec_from_file_location("c27_research", _ref_path)
-_ref = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(_ref)
+ROOT = Path(__file__).resolve().parents[1]
+_spec = importlib.util.spec_from_file_location(
+    "recoverability_theory", ROOT / "code" / "recoverability_theory.py"
+)
+_mod = importlib.util.module_from_spec(_spec)
+sys.modules["recoverability_theory"] = _mod
+_spec.loader.exec_module(_mod)
 
-evaluate = _ref.evaluate
-
-
-def test_line_grid_passes():
-    grid = np.full((3, 12), -1)
-    grid[1, :] = 0  # single free row
-    result = evaluate(grid)
-    assert result["passed"] is True
-    assert result["connected_cells"] == 12
-    assert result["observed_free_cells"] == 12
+RecoverabilityConfig = _mod.RecoverabilityConfig
+ReturnabilityEstimator = _mod.ReturnabilityEstimator
+dynnav_cost = _mod.dynnav_cost
 
 
-def test_line_grid_exact_probability():
-    grid = np.full((3, 12), -1)
-    grid[1, :] = 0
-    result = evaluate(grid)
-    # Midpoint probability at p=0.5 should be ~0.125 (from reference test)
-    assert pytest.approx(result["results"][0]["values"][2]["exact"], abs=1e-6) == 0.125
+def test_config_defaults():
+    cfg = RecoverabilityConfig()
+    assert cfg.lambda_weight == pytest.approx(0.5)
+    assert cfg.history_len == 10
 
 
-def test_free_room():
-    grid = np.zeros((12, 12), dtype=int)
-    result = evaluate(grid)
-    assert result["passed"] is True
-    # Prob of return from adjacent cell at p=1.0 is 0 (no obstacle = never blocked)
-    assert result["results"][1]["values"][-1]["exact"] == pytest.approx(0.0)
+def test_estimator_returns_half_without_history():
+    cfg = RecoverabilityConfig()
+    est = ReturnabilityEstimator(cfg)
+    r = est.estimate(np.array([0.0, 0.0]))
+    assert r == pytest.approx(0.5)
 
 
-def test_invalid_grid_raises():
-    with pytest.raises(ValueError):
-        evaluate(np.full((3, 12), -1))  # all unknown — no free component
+def test_estimator_learns_from_history():
+    cfg = RecoverabilityConfig(sigma_rbf=2.0)
+    est = ReturnabilityEstimator(cfg)
+    # Robot always returned from origin → R should approach 1.0
+    for _ in range(5):
+        est.add_to_history(np.array([0.0, 0.0]), returned=1.0)
+    r = est.estimate(np.array([0.1, 0.1]))
+    assert r > 0.7
 
 
-def test_invalid_shape_raises():
-    with pytest.raises(ValueError):
-        evaluate(np.array([1, 2, 3]))  # 1D input
+def test_dynnav_cost_increases_with_risk():
+    cfg = RecoverabilityConfig(lambda_weight=1.0)
+    # low returnability → high cost
+    cost_low_r = dynnav_cost(d=1.0, returnability=0.1, lambda_weight=cfg.lambda_weight)
+    cost_high_r = dynnav_cost(d=1.0, returnability=0.9, lambda_weight=cfg.lambda_weight)
+    assert cost_low_r > cost_high_r
 
 
-def test_result_structure():
-    grid = np.zeros((10, 10), dtype=int)
-    result = evaluate(grid)
-    assert "passed" in result
-    assert "results" in result
-    assert isinstance(result["results"], list)
-    assert len(result["results"]) > 0
+def test_dynnav_cost_formula():
+    # c = d + λ(1 - R)
+    cost = dynnav_cost(d=2.0, returnability=0.6, lambda_weight=0.5)
+    assert cost == pytest.approx(2.0 + 0.5 * (1 - 0.6), abs=1e-9)
+
+
+def test_mc_estimate_in_range():
+    cfg = RecoverabilityConfig(n_mc_samples=20, seed=42)
+    est = ReturnabilityEstimator(cfg)
+    est.add_to_history(np.array([1.0, 0.0]), returned=0.8)
+    mean, std = est.mc_estimate(np.array([1.0, 0.0]))
+    assert 0.0 <= mean <= 1.0
+    assert std >= 0.0
