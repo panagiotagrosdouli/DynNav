@@ -598,6 +598,7 @@
       "DynNavShortest": 8,
       "DynNavHistory": 6
     },
+    "recovery_feasible_note": "Raw terminal costmap output, not return feasibility. The blocker covers the safe location in every closure_applied trial (14), and the costmap did not contain it in at least 12 of them. Not used as evidence.",
     "interpretation": "release-candidate end-to-end integration evidence; no stable comparative Gazebo efficacy effect across retained reruns"
   }
 }
