@@ -58,9 +58,15 @@ def compile_model(payload, origin_x, origin_y, resolution, width, height):
     return model, names, cell(payload["safe_region"]["center"])
 
 
-def inject_parameters(payload, model, safe, weight):
+def inject_parameters(payload, model, safe, weight, scenario=None):
     params = inject_multi_hazard_parameters(payload, model=model, safe_cells=(safe,),
                                             recoverability_weight=weight)
     for name in params["planner_server"]["ros__parameters"]["planner_plugins"]:
         params["planner_server"]["ros__parameters"][name]["allow_unknown"] = False
+    limit = (scenario or {}).get("global_raytrace_max_range_m")
+    if limit is not None:
+        scan = params["global_costmap"]["global_costmap"]["ros__parameters"]["obstacle_layer"]["scan"]
+        if not 0 < float(limit) < float(scan["obstacle_max_range"]):
+            raise ValueError("clearing range must stay below the obstacle marking range")
+        scan["raytrace_max_range"] = float(limit)
     return params

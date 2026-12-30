@@ -30,3 +30,31 @@ def test_pilot_rejects_marginal_mismatch():
     p["events"][0]["marginal"] = .9
     with pytest.raises(ValueError, match="marginal"):
         compile_model(p, -10, -10, .05, 400, 400)
+
+
+def nav2_params(marking=2.5):
+    return {"planner_server": {"ros__parameters": {"GridBased": {"plugin": "old"}}},
+            "global_costmap": {"global_costmap": {"ros__parameters": {"obstacle_layer": {
+                "scan": {"raytrace_max_range": 3., "obstacle_max_range": marking}}}}}}
+
+
+def test_second_protocol_differs_only_in_observation_rules():
+    folder = Path(__file__).resolve().parents[1] / "config"
+    first = load_pilot(folder / "sandbox_correlated_two_event_pilot.yaml")
+    second = load_pilot(folder / "sandbox_correlated_two_event_pilot_v2.yaml")
+    changed = {k for k in second if k not in first or first[k] != second[k]}
+    assert changed == {"corner_crossing_max_speed_mps", "global_raytrace_max_range_m", "blocker_minimum_cost",
+                       "minimum_lethal_cell_increase", "protocol_notes"}
+    assert first.keys() <= second.keys()
+
+
+def test_second_protocol_never_clears_beyond_the_marking_range():
+    folder = Path(__file__).resolve().parents[1] / "config"
+    for name, expected in (("", 3.), ("_v2", 2.4)):
+        p = load_pilot(folder / f"sandbox_correlated_two_event_pilot{name}.yaml")
+        model, _, safe = compile_model(p, -10, -10, .05, 400, 400)
+        result = inject_parameters(nav2_params(), model, safe, 8., scenario=p)
+        scan = result["global_costmap"]["global_costmap"]["ros__parameters"]["obstacle_layer"]["scan"]
+        assert scan["raytrace_max_range"] == expected
+    with pytest.raises(ValueError, match="marking range"):
+        inject_parameters(nav2_params(marking=2.4), model, safe, 8., scenario=p)

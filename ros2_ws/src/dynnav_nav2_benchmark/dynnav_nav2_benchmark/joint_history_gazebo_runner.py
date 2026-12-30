@@ -74,12 +74,13 @@ def observation(buffer,p):
     return Pose2D(float(t.x),float(t.y)),int(stamp.sec)*10**9+int(stamp.nanosec)
 
 
-def footprint_count(cm, center, size):
+def footprint_count(cm, center, size, minimum_cost=253):
     ox,oy,res,w,h=geometry(cm)
     # Unknown (255) is not evidence that a physical obstacle was observed.
     costs=[0 if v==255 else v for v in cm.data]
     return count_costs_in_oriented_box(costs=costs,width=w,height=h,resolution=res,
-                                       origin_x=ox,origin_y=oy,center=center,size=size)
+                                       origin_x=ox,origin_y=oy,center=center,size=size,
+                                       minimum_cost=minimum_cost)
 
 
 def observe_reset(nav,buffer,p,deadline,earliest_stamp):
@@ -106,6 +107,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent,tf_
     raw={names[e["id"]]:e for e in p["events"]}
     labels={cell:name for name,cell in names.items()}
     events=model.events
+    minimum_cost=int(p.get("blocker_minimum_cost",253))
     accepted_samples=0
     stale_samples=0
     trace=[]
@@ -130,7 +132,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent,tf_
     baseline=nav.getGlobalCostmap()
     if not same_geometry(geometry(baseline),expected_geometry):
         raise RuntimeError("costmap geometry differs from frozen launch geometry")
-    counts={labels[e.cell]:footprint_count(baseline,pose3(raw[e.cell]["closure"]),size) for e in events}
+    counts={labels[e.cell]:footprint_count(baseline,pose3(raw[e.cell]["closure"]),size,minimum_cost) for e in events}
     post_counts={}
     injection={}
     initial_cell=world_to_cell(current,origin_x=expected_geometry[0],
@@ -154,7 +156,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent,tf_
         if reset.get_subscription_count()<2 or publisher.get_subscription_count()<2:
             raise RuntimeError("history subscribers unavailable")
         reset.publish(String(data=f"paired pilot {rep} {planner}"))
-        if not reset.wait_for_all_acked(Duration(seconds=3.)):
+        if not reset.wait_for_all_acked(Duration(seconds=15.)):
             raise RuntimeError("reset DDS acknowledgement missing")
         # Costmap service calls and discovery may consume time. Revalidate
         # the stationary pose immediately before sending the navigation goal.
@@ -254,7 +256,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent,tf_
     else:
         for e in events:
             name=labels[e.cell]
-            post_counts[name]=footprint_count(final,pose3(raw[e.cell]["closure"]),size)
+            post_counts[name]=footprint_count(final,pose3(raw[e.cell]["closure"]),size,minimum_cost)
             if e.cell in state.applied:
                 state.acknowledge_observation(e.cell,post_counts[name]-counts[name],p["minimum_lethal_cell_increase"])
     try:
