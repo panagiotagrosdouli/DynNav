@@ -96,6 +96,15 @@ class FederatedRobotClient:
         self._experience: list[tuple[np.ndarray, np.ndarray]] = []
         self._rng = np.random.default_rng(robot_id)
 
+    def set_experience(self, features: np.ndarray, targets: np.ndarray) -> None:
+        """Use recorded (feature, expert action) pairs instead of the random stub."""
+        features, targets = np.asarray(features, dtype=float), np.asarray(targets, dtype=float)
+        if (features.ndim != 2 or targets.shape != (len(features), self.cfg.output_dim) or not len(features)
+                or features.shape[1] != self.cfg.input_dim or not np.isfinite(features).all()
+                or not np.isfinite(targets).all()):
+            raise ValueError("C16 experience must be finite, nonempty and match the model dimensions")
+        self._experience = list(zip(features, targets, strict=True))
+
     def collect_experience(self, n_steps: int = 50) -> None:
         """Simulate local data collection (stub: random features & targets)."""
         features = self._rng.standard_normal((n_steps, self.cfg.input_dim))
@@ -216,6 +225,14 @@ class FederatedServer:
         self.round_history.append(record)
         logger.info("Fed round %d | val_MSE=%.4f", record["round"], val_loss)
         return record
+
+    def run_recorded_round(self, clients: list[FederatedRobotClient]) -> None:
+        """One FedAvg round on the experience each client already holds."""
+        updates = []
+        for client in clients:
+            client.model.set_params(self.global_model.get_params())
+            updates.append((client.local_train(), client.n_samples))
+        self.global_model.set_params(self.aggregate(updates))
 
     def run_training(self, clients: list[FederatedRobotClient]
                      ) -> list[dict]:

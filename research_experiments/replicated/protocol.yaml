@@ -1,0 +1,31 @@
+# Fixed before the final run. "probe" says what the comparison can show:
+#   open        - the outcome is not implied by how the test is built
+#   mechanism   - the method uses information that the test scores, so a gain is
+#                 expected; the size and the cost are what is measured
+contributions:
+  C01: {units: 300, better: lower, probe: open, metric: expanded nodes relative to Manhattan A*, baseline: Manhattan A*, hypothesis: The learned heuristic expands fewer nodes than the exact Manhattan heuristic on unseen random maps.}
+  C02: {units: 300, better: lower, probe: open, metric: held-out one-sigma coverage error, baseline: uncalibrated sigma, hypothesis: Coverage calibration brings held-out one-sigma coverage closer to nominal.}
+  C03: {units: 300, better: lower, probe: open, metric: true CVaR95 of the chosen route, baseline: expected-risk choice with the same weight, hypothesis: Choosing by estimated CVaR lowers the true tail risk of the chosen route.}
+  C04: {units: 200, better: higher, probe: open, metric: probability that a way back remains, baseline: shortest path, hypothesis: Planning with irreversibility and return maps built from a noisy risk estimate keeps a way back more often when used cells may close.}
+  C05: {units: 300, better: lower, probe: mechanism, metric: mode changes per run, baseline: single threshold, hypothesis: Hysteresis reduces mode changes on noisy risk signals.}
+  C06: {units: 300, better: higher, probe: open, metric: goal reached within battery, baseline: shortest path that charges only when passing a station, hypothesis: Recharge-aware planning reaches more goals.}
+  C07: {units: 200, better: higher, probe: open, metric: held-out probability that a way back remains, baseline: information gain per distance, hypothesis: Return-aware view selection chooses views with a better chance of return.}
+  C08: {units: 400, better: lower, probe: open, metric: steps to alarm at equal false-alarm rate, baseline: single-sample threshold, hypothesis: CUSUM detects a constant bias sooner.}
+  C09: {units: 200, better: higher, probe: open, metric: all robots arrive without conflict, baseline: independent shortest paths, hypothesis: Decentralized yielding completes more six-robot tasks without conflict.}
+  C10: {units: 300, better: lower, probe: mechanism, metric: distance driven above 0.3 m/s excess speed within 1.2 m of a person, baseline: constant speed, hypothesis: The policy reduces fast driving near people despite distance noise.}
+  C11: {units: 200, better: higher, probe: mechanism, metric: balanced accuracy of accepting goals, baseline: confidence threshold, hypothesis: Goal validation separates good from bad simulated goals better than confidence alone.}
+  C12: {units: 300, better: lower, probe: open, metric: Brier score three steps ahead, baseline: last frame with tuned blur, hypothesis: The trained diffusion model predicts moving occupancy better than a tuned blur of the last frame.}
+  C13: {units: 300, better: lower, probe: open, metric: position error after 4 s, baseline: kinematic rollout, hypothesis: A motion model fitted to the robot's logs predicts better than ideal kinematics.}
+  C14: {units: 200, better: higher, probe: open, metric: top-1 cause accuracy, baseline: largest deviation, hypothesis: Mechanism anomaly names the injected cause more often when the causal model is known.}
+  C15: {units: 200, better: lower, probe: open, metric: detection latency in ms with misses counted as the full remainder, baseline: tuned frame camera at 30 Hz, hypothesis: The trained event detector reports an obstacle sooner.}
+  C16: {units: 100, better: lower, probe: open, metric: error over all robots' regions, baseline: each robot training alone, hypothesis: Federated averaging generalizes better than isolated training on different regions.}
+  C17: {units: 200, better: lower, probe: mechanism, metric: states searched, baseline: breadth-first search on the grid, hypothesis: Planning on the room graph searches fewer states.}
+  C18: {units: 200, better: lower, probe: open, metric: collision, baseline: unfiltered goal seeking, hypothesis: The barrier filter prevents collisions in discrete time with motion noise.}
+  C19: {units: 100, better: higher, probe: open, metric: exact waypoint sequence, baseline: known zones found as substrings, hypothesis: The keyword parser recovers the intended order more often. No language model is used.}
+  C20: {units: 200, better: higher, probe: mechanism, metric: top-1 cause accuracy, baseline: the fixed answer given before this study, hypothesis: Explanations that use the event's own measurements name the cause more often when the causal model is known.}
+  C21: {units: 500, better: higher, probe: open, metric: goal reached without collision, baseline: greedy goal seeking with a safety shield, hypothesis: The three trained PPO policies succeed more often than shielded greedy control.}
+  C22: {units: 40, better: lower, probe: open, metric: steps to goal on the hardest stage, baseline: PPO trained only on the hardest stage, hypothesis: Adaptive curriculum reaches the goal in fewer steps after an equal 10240-step training budget.}
+  C23: {units: 60, better: higher, probe: open, metric: occupancy IoU, baseline: grid of cells hit at least once, hypothesis: The Gaussian map recovers occupancy better than a plain hit grid.}
+  C24: {units: 40, better: higher, probe: open, metric: rank correlation of uncertainty with true depth error, baseline: depth spread along the ray, hypothesis: Ensemble disagreement ranks depth errors in unseen views better than single-model ray spread.}
+  C25: {units: 200, better: higher, probe: open, metric: balanced accuracy at a 5% calibrated false-alarm rate, baseline: earlier geometric score with the same calibration, hypothesis: The scan-consistency detector separates attacked from clean scans better.}
+  C26: {units: 300, better: higher, probe: open, metric: valid near-shortest plan chosen, baseline: lowest advertised cost, hypothesis: Robust consensus with one lying robot of six selects a usable plan more often.}

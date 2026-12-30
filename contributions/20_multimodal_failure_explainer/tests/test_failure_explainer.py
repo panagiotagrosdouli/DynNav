@@ -143,3 +143,18 @@ def test_multiple_failures_independent(explainer):
     reports = [explainer.explain(e) for e in events]
     failure_types = [r.failure_type for r in reports]
     assert len(set(failure_types)) == 3
+
+
+def test_causes_follow_the_event_and_are_withheld_without_measurements(explainer):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "14_causal_risk_attribution"))
+    from causal_risk import NavigationSCM
+
+    def report(noise):
+        values = NavigationSCM().observational_query(noise)
+        return explainer.explain(FailureEvent(FailureType.COLLISION, 0.0, (0.0, 0.0), (0.1, 0.0), causal_observation=values))
+
+    assert report({"map_accuracy": 5.0}).root_causes[0][0] == "map_accuracy"
+    assert report({"localization_error": -5.0}).root_causes[0][0] == "localization_error"
+    unmeasured = explainer.explain(FailureEvent(FailureType.COLLISION, 0.0, (0.0, 0.0), (0.1, 0.0)))
+    assert unmeasured.root_causes == []
+    assert unmeasured.confidence < report({"map_accuracy": 5.0}).confidence

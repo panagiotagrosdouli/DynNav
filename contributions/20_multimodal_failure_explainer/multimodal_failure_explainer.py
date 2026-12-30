@@ -44,6 +44,7 @@ class FailureEvent:
     state_trajectory: np.ndarray | None = None  # (T, state_dim)
     stl_robustness: dict | None = None
     sensor_readings: dict | None = None
+    causal_observation: dict | None = None      # measured value of every C14 SCM node
 
 
 @dataclass
@@ -69,7 +70,7 @@ class FailureReport:
             "## Root Causes",
         ]
         for name, score in self.root_causes:
-            lines.append(f"- `{name}`: causal contribution = {score:.3f}")
+            lines.append(f"- `{name}`: mechanism anomaly = {score:+.3f} standard deviations")
         lines += [
             "",
             "## Safety Monitor Summary",
@@ -192,8 +193,12 @@ class MultimodalFailureExplainer:
 
     def _attribute_causes(self, event: FailureEvent
                            ) -> list[tuple[str, float]]:
-        """Use causal SCM (Contribution 14) for root-cause ranking."""
-        if not self.use_causal:
+        """Rank causes from this event's own measurements with the C14 causal model.
+
+        Without a measured value for every node there is no evidence to rank, so
+        the report names no cause.
+        """
+        if not self.use_causal or not event.causal_observation:
             return []
         try:
             import os
@@ -202,13 +207,11 @@ class MultimodalFailureExplainer:
                                              "../14_causal_risk_attribution"))
             from causal_risk import NavigationSCM
             scm = NavigationSCM()
-            rng = np.random.default_rng(0)
-            noise = {n: rng.standard_normal() * 0.3 for n in scm.nodes}
-            ranking = scm.root_cause_ranking(noise, n_samples=50)
+            ranking = scm.mechanism_anomaly_ranking(event.causal_observation)
             return [(name, round(score, 4)) for name, score in ranking[:4]]
-        except Exception as e:
-            logger.debug("Causal attribution unavailable: %s", e)
-            return [("sensor_noise", 0.42), ("localization_error", 0.31)]
+        except (ImportError, ValueError) as e:
+            logger.warning("Causal attribution unavailable: %s", e)
+            return []
 
     def _summarise_stl(self, event: FailureEvent) -> str:
         if not event.stl_robustness:
