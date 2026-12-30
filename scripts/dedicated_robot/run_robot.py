@@ -32,7 +32,9 @@ def mission_command(robot_id, out, clearance, fixed_target=False, independent_co
                 "--path-topic", "/dynnav/research_path", "--", py,
                 str(ROOT / "scripts/live_nav2/mission.py"), "--id", robot_id,
                 "--platform", f"dedicated {robot_id} SDF", "--base-frame", "base_footprint",
-                "--clearance", str(clearance), "--out", str(out / "mission")]
+                "--clearance", str(clearance),
+                "--evaluation-truth", f"/model/{robot_id.lower()}/ground_truth",
+                "--out", str(out / "mission")]
     scripts = {"C02": ("c02_live_intervals.py", "c02"),
                "C05": ("c05_live_diagnostics.py", "c05"),
                "C06": ("c06_live_resources.py", "c06"),

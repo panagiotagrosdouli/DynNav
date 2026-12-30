@@ -251,6 +251,11 @@ def parameters(r,m,nav2,slam):
     slam_values=dict(stack["slam"])
     for key in ("min_laser_range","max_laser_range"):
         slam_values[key]=float(slam_values[key])
+    # Wheel odometry of these models under-reports turns by about 12%. By default
+    # SLAM Toolbox takes a new scan only after 0.45 m of travel, so a turn on the
+    # spot is never corrected: C04 returned "home" 0.2 m from its true start.
+    # Take a scan after 0.5 rad of rotation as well.
+    slam_values["check_min_dist_and_heading_precisely"]=True
     s["slam_toolbox"]["ros__parameters"].update(slam_values)
     p.update(s)
     return p

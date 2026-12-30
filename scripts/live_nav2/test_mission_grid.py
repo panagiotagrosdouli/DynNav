@@ -2,7 +2,7 @@
 import unittest
 from types import SimpleNamespace as NS
 
-from mission import Grid
+from mission import Grid, localization_error
 
 
 def grid(origin=0., blocked=False):
@@ -41,3 +41,12 @@ class GridDiagnostics(unittest.TestCase):
         self.assertFalse(d["inside"])
         self.assertFalse(d["conservative_free"])
         self.assertIsNone(d["occupancy"])
+
+
+class LocalizationError(unittest.TestCase):
+    def test_error_is_relative_to_the_mission_start(self):
+        self.assertAlmostEqual(localization_error((1., 1.), (0., 0., 0.), (1., 1.), (.12, .16, 2.)), .2)
+        self.assertAlmostEqual(localization_error((1., 1.), (0., 0., 0.), (1.5, 1.), (.5, 0., 0.)), 0.)
+
+    def test_missing_truth_is_reported_as_missing(self):
+        self.assertIsNone(localization_error((0., 0.), None, (0., 0.), None))
