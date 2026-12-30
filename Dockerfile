@@ -1,5 +1,8 @@
 FROM python:3.11-slim
 
+# Optional dependency groups of pyproject.toml, separated by commas.
+ARG DYNNAV_EXTRAS=dashboard
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
@@ -24,7 +27,7 @@ COPY contributions ./contributions
 COPY .streamlit ./.streamlit
 
 RUN python -m pip install --upgrade pip && \
-    python -m pip install -e ".[dashboard]"
+    python -m pip install -e ".[${DYNNAV_EXTRAS}]"
 
 RUN useradd --create-home --uid 10001 dynnav && \
     mkdir -p /workspace/results && \

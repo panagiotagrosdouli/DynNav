@@ -166,3 +166,9 @@ jobs:
         run: |
           docker run --rm dynnav-ros2:ci \
             bash -c "source /opt/ros/jazzy/setup.bash && ros2 topic list --no-daemon 2>&1 | head -5 && echo IMAGE_OK"
+
+      - name: Check the installed launch file and the compose definition
+        run: |
+          docker run --rm dynnav-ros2:ci \
+            bash -c 'test -f "$(ros2 pkg prefix --share dynnav_bringup)/launch/dynnav_turtlebot3.launch.py"'
+          docker compose -f docker-compose.ros2.yml config --quiet

@@ -7,6 +7,9 @@
 - The Greek READMEs and the website show the replicated study result of each contribution. Eight READMEs show their recording in place of an empty slot.
 - C19 follows "A after B", "before A, B" and exclusions; the published C19 numbers are for the earlier parser.
 - The recorded-dataset loader rejects the target column as a feature, invalid splits and non-finite scaling.
+- Frontier clustering in `07_nbv_exploration` missed right-hand neighbours: 83 clusters become 60 on the retained grid, and the best goal is a tie.
+- Three of the four compose services started files that do not exist, and the ROS image skipped certificate checks for its package source. Both are fixed; the image build now checks the launch file.
+- The RGB-D replay can use a newer recording because the retained one has expired on GitHub; its report names the recording.
 - `docs/LEGACY_SCRIPTS.md` explains how to run the older scripts.
 
 ## 2026-12-30 · Replicated study of C01–C26

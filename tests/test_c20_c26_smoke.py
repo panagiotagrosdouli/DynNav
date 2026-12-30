@@ -3,6 +3,7 @@ import importlib
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 
@@ -13,9 +14,17 @@ def _import(module: str):
 
 def test_c07_nbv_frontier_explorer_importable():
     # 07_nbv_exploration/code/ is a sub-package
-    sys.path.insert(0, "/home/user/dynnav/contributions/07_nbv_exploration/code")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "contributions/07_nbv_exploration/code"))
     m = _import("frontier_explorer")
     assert hasattr(m, "__file__")
+
+
+def test_c07_frontier_clusters_use_all_four_neighbours():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "contributions/07_nbv_exploration/code"))
+    clusters = _import("frontier_explorer").connected_components(
+        np.array([[1, 1, 1, 0], [0, 0, 1, 0], [1, 0, 0, 1]], dtype=bool)
+    )
+    assert sorted(map(sorted, clusters)) == [[(0, 0), (0, 1), (0, 2), (1, 2)], [(2, 0)], [(2, 3)]]
 
 
 def test_c20_multimodal_failure_explainer_importable():
