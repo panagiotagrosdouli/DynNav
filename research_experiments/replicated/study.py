@@ -55,6 +55,11 @@ def generator(cid: str, seed: int) -> np.random.Generator:
     return np.random.default_rng([int(cid[1:]), seed])
 
 
+def fitting_generator(cid: str) -> np.random.Generator:
+    """Data for training and calibration; its key cannot equal any unit's key."""
+    return np.random.default_rng([1000 + int(cid[1:]), 0])
+
+
 # ---------------------------------------------------------------- shared grids
 
 
@@ -262,7 +267,7 @@ def c07(seed):
 @cache
 def _c08_limits():
     """Limits giving each detector a 5% false alarm rate over 100 clean steps."""
-    clean = np.random.default_rng([8, 8]).normal(size=(4000, 100))
+    clean = fitting_generator("C08").normal(size=(4000, 100))
     module = load("08_security_ids/code/cusum_detector.py")
     peaks = np.zeros(len(clean))
     for i, row in enumerate(clean):
@@ -364,7 +369,7 @@ def c11(seed):
 def _c12_model():
     from scipy.ndimage import gaussian_filter
     module = load("12_diffusion_occupancy/trained_predictor.py")
-    rng = np.random.default_rng([12, 12])
+    rng = fitting_generator("C12")
     movies = np.stack([module.simulate(rng) for _ in range(6000)])
     model = module.TrainedOccupancyDiffusion(0)
     model.fit(movies)
@@ -679,7 +684,7 @@ def _c25_pair(rng, attack: str | None):
 @cache
 def _c25_detector():
     module, old = load("25_adversarial_attack_simulator/scan_consistency.py"), load("25_adversarial_attack_simulator/attack_impact_evaluator.py")
-    rng = np.random.default_rng([25, 25])
+    rng = fitting_generator("C25")
     clean = [_c25_pair(rng, None) for _ in range(1000)]
     detector = module.ScanConsistencyDetector(0.05).calibrate([module.inconsistency(*p) for p in clean])
     # The earlier geometric score gets the same data and the same false-alarm rate.

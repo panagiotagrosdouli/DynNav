@@ -28,6 +28,14 @@ def test_units_are_finite_and_reproducible(cid):
     assert np.isfinite(first[:2]).all()
 
 
+@pytest.mark.parametrize("cid", ["C08", "C12", "C25"])
+def test_fitting_data_never_shares_a_stream_with_a_unit(cid):
+    fitting = study.fitting_generator(cid).random(4)
+    for unit in range(PROTOCOL[cid]["units"]):
+        for offset in study.SPLITS.values():
+            assert not np.array_equal(fitting, study.generator(cid, offset + unit).random(4))
+
+
 def test_analysis_finds_a_real_difference_and_not_a_null_one():
     rng = np.random.default_rng(0)
     base = rng.normal(size=200)
