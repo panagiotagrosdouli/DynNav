@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-30 · Replicated study of C01–C26
+
+One registered hypothesis per contribution, tested over 5,922 paired simulated trials with Holm correction: 23 supported, three not shown (C04, C22, C24). Before the study, untrained or label-derived components of C12, C13, C16, C20, C22, C24 and C25 were replaced. C20's published perfect report score was an artifact of giving every failure the same causes; it is now 0.70. See `research_experiments/replicated/README.md`.
+
 ## 2026-12-29 · Repository audit and infrastructure
 
 **Code quality:** 416 ruff auto-fixes across 222 files; dynnav/ core lints clean.

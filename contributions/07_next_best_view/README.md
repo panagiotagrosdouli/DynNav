@@ -7,6 +7,12 @@
 
 *Recorded simulation, not physical validation.* [Provenance](robot/research_video.json)
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** Return-aware view selection chooses views with a better chance of return.
+
+Held-out probability that a way back remains (higher is better): 0.887 against 0.838 for the baseline (information gain per distance); difference 0.0491 [0.0275, 0.0739], 95% CI, 200 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [LILocBench LiDAR scans](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/) — two-site offline novelty evaluation.

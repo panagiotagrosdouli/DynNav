@@ -7,6 +7,12 @@
 
 *Five Gazebo motion-commissioning frames, not a complete research mission.* [Metadata](robot/rendered.json)
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** Choosing by estimated CVaR lowers the true tail risk of the chosen route.
+
+True CVaR95 of the chosen route (lower is better): 0.507 against 0.62 for the baseline (expected-risk choice with the same weight); difference -0.114 [-0.138, -0.0909], 95% CI, 300 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [LILocBench LiDAR scans](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/).

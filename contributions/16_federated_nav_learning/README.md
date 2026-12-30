@@ -1,5 +1,11 @@
 # Contribution 16 — Federated Navigation Learning
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** Federated averaging generalizes better than isolated training on different regions.
+
+Error over all robots' regions (lower is better): 0.00155 against 0.0411 for the baseline (each robot training alone); difference -0.0396 [-0.0447, -0.0347], 95% CI, 100 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [Dingo four sessions + MR.CLAM](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/).

@@ -7,6 +7,12 @@
 
 *Recorded simulation, not physical validation.* [Provenance](robot/research_video.json)
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** Decentralized yielding completes more six-robot tasks without conflict.
+
+All robots arrive without conflict (higher is better): 0.97 against 0.29 for the baseline (independent shortest paths); difference 0.68 [0.615, 0.745], 95% CI, 200 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [MR.CLAM five robot pose streams](https://asrl.utias.utoronto.ca/datasets/mrclam/).

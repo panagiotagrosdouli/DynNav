@@ -7,6 +7,12 @@
 
 *Recorded simulation, not physical validation.* [Provenance](robot/research_video.json)
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** Hysteresis reduces mode changes on noisy risk signals.
+
+Mode changes per run (lower is better): 6.21 against 33.9 for the baseline (single threshold); difference -27.7 [-28.5, -27], 95% CI, 300 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** Dingo recorded LiDAR (2,400 scans); timestamp watchdog study (1,316 scans, 20 variants).

@@ -1,5 +1,11 @@
 # Contribution 18 — Formal Safety Shields
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** The barrier filter prevents collisions in discrete time with motion noise.
+
+Collision (lower is better): 0 against 0.875 for the baseline (unfiltered goal seeking); difference -0.875 [-0.92, -0.83], 95% CI, 200 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [MR.CLAM groundtruth + Dingo/LiDAR](https://asrl.utias.utoronto.ca/datasets/mrclam/).

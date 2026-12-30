@@ -1,6 +1,12 @@
 <h1 align="center">Nimbus · C12</h1>
 <p align="center">DynNav · Robotics Research</p>
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** The trained diffusion model predicts moving occupancy better than a tuned blur of the last frame.
+
+Brier score three steps ahead (lower is better): 0.0323 against 0.0441 for the baseline (last frame with tuned blur); difference -0.0118 [-0.0129, -0.0107], 95% CI, 300 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Comparative evaluation
 
 The reported MSE decreases from 0.001034 to 0.000982 (5.03% relative reduction, calculated from rounded values). The 34 adjacent test pairs do not establish independent-session generalization or statistical significance.

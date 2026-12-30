@@ -7,6 +7,12 @@
 
 *Recorded simulation, not physical validation.* [Provenance](robot/research_video.json)
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** CUSUM detects a constant bias sooner.
+
+Steps to alarm at equal false-alarm rate (lower is better): 12.7 against 40.7 for the baseline (single-sample threshold); difference -28 [-30, -26.1], 95% CI, 400 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [NAVBOT25 dataset](https://zenodo.org/records/18210878).

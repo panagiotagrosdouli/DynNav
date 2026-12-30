@@ -7,6 +7,12 @@
 
 *Five Gazebo motion-commissioning frames, not a complete research mission.* [Metadata](robot/rendered.json)
 
+<!-- replicated-study:start -->
+**Replicated simulation test: not shown.** Planning with irreversibility and return maps built from a noisy risk estimate keeps a way back more often when used cells may close.
+
+Probability that a way back remains (higher is better): 0.628 against 0.633 for the baseline (shortest path); difference -0.00455 [-0.0118, 0.00242], 95% CI, 200 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [LILocBench LiDAR scans](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/) — Intel, MIT CSAIL, Örebro sites.

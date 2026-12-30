@@ -1,5 +1,11 @@
 # Contribution 15 — Neuromorphic Sensing for Low-Latency Obstacle Detection
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** The trained event detector reports an obstacle sooner.
+
+Detection latency in ms with misses counted as the full remainder (lower is better): 3.25 against 29.3 for the baseline (tuned frame camera at 30 Hz); difference -26 [-29.3, -22.9], 95% CI, 200 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [DAVIS native event sample](https://rpg.ifi.uzh.ch/davis_data.html).

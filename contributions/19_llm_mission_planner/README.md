@@ -1,5 +1,11 @@
 # Contribution 19 — LLM Mission Planner and Mission-Plan Validation
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** The keyword parser recovers the intended order more often. No language model is used.
+
+Exact waypoint sequence (higher is better): 0.504 against 0.194 for the baseline (known zones found as substrings); difference 0.311 [0.285, 0.337], 95% CI, 100 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [R2R human route instructions](https://bringmeaspoon.org/).

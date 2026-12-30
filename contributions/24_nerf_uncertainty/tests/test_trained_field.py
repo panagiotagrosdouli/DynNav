@@ -19,12 +19,12 @@ def test_ray_casting_hits_the_disc_and_the_wall():
 
 def test_training_on_colour_reduces_depth_error():
     scene = DiscScene(np.random.default_rng(1))
-    rays = [camera_rays(a, pixels=32) for a in np.linspace(0, 6.0, 20)]
+    rays = [camera_rays(a, pixels=32) for a in np.linspace(0, 4.2, 24)]
     origin, direction = map(np.concatenate, zip(*rays, strict=True))
     depth, colour = scene.cast(origin, direction)
     field = FieldEnsemble(members=2, seed=0)
     before = np.abs(field.predict(origin, direction)["depth"] - depth).mean()
-    field.fit(origin, direction, colour, steps=300)
+    field.fit(origin, direction, colour, steps=600)
     after = field.predict(origin, direction)
     assert np.abs(after["depth"] - depth).mean() < 0.6 * before
     assert np.all(after["ensemble_std"] >= 0) and np.all(np.isfinite(after["ray_std"]))

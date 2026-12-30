@@ -9,6 +9,12 @@
 *Recorded simulation excerpt; execution alone does not establish algorithmic efficacy.* [Video provenance](robot/research_video.json)
 <!-- dynnav-research-video:end -->
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** The learned heuristic expands fewer nodes than the exact Manhattan heuristic on unseen random maps.
+
+Expanded nodes relative to Manhattan A* (lower is better): 0.914 against 1 for the baseline (Manhattan A*); difference -0.0859 [-0.12, -0.0535], 95% CI, 300 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Overview
 
 C01 investigates whether learned ranking can improve A* search while retaining its classical optimality conditions. ERGO uses Manhattan distance for primary ordering and neural predictions to break ties.

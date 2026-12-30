@@ -1,5 +1,11 @@
 # Contribution 24 — NeRF Uncertainty Maps and Navigation Evaluation
 
+<!-- replicated-study:start -->
+**Replicated simulation test: not shown.** Ensemble disagreement ranks depth errors in unseen views better than single-model ray spread.
+
+Rank correlation of uncertainty with true depth error (higher is better): 0.482 against 0.477 for the baseline (depth spread along the ray); difference 0.00414 [-0.0557, 0.0667], 95% CI, 40 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [TUM RGB-D freiburg1_xyz](https://cvg.cit.tum.de/data/datasets/rgbd-dataset).

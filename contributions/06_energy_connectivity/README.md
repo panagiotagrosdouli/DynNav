@@ -7,6 +7,12 @@
 
 *Recorded simulation, not physical validation.* [Provenance](robot/research_video.json)
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** Recharge-aware planning reaches more goals.
+
+Goal reached within battery (higher is better): 0.64 against 0.353 for the baseline (shortest path that charges only when passing a station); difference 0.287 [0.237, 0.337], 95% CI, 300 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [MiR100 multimodal RSSI dataset](https://github.com/GiovanniPettorru/multimodal-RSSI-localization-dataset) — 69,138 accepted packets across ten files.

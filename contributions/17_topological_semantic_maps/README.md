@@ -1,5 +1,11 @@
 # Contribution 17 — Topological Semantic Maps
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** Planning on the room graph searches fewer states.
+
+States searched (lower is better): 25 against 453 for the baseline (breadth-first search on the grid); difference -428 [-463, -394], 95% CI, 182 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [LILocBench office; Matterport connectivity](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/).
