@@ -4,9 +4,13 @@
 <p align="center"><a href="README_GR.md">Ελληνικά</a> · <a href="robot/README.md">Socrates</a> · <a href="RESEARCH_DOSSIER_EN.md">Research dossier</a></p>
 
 <!-- dynnav-research-video:start -->
-<p align="center"><img src="robot/research_video.gif" width="720" alt="Socrates simulation recording"></p>
+### Dedicated ROS 2 / Gazebo recording
 
-*Recorded simulation, not physical validation.* [Provenance](robot/research_video.json)
+![C14 original simulation excerpt](robot/research_video.gif)
+
+[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16935820754) · [Video provenance](robot/research_video.json)
+
+Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
 <!-- replicated-study:start -->

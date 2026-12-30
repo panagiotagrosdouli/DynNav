@@ -29,7 +29,6 @@ Distance driven above 0.3 m/s excess speed within 1.2 m of a person (lower is be
 [Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16935210852) · [Video provenance](robot/research_video.json)
 
 Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
-[Mission report](../../docs/PHASE2_RESULTS.md)
 <!-- dynnav-research-video:end -->
 
 ## Recorded Gazebo motion · C10

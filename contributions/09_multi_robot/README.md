@@ -29,7 +29,6 @@ All robots arrive without conflict (higher is better): 0.97 against 0.29 for the
 [Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16934996570) · [Video provenance](robot/research_video.json)
 
 Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
-[Mission report](../../robots/nine_run_49313398996.json)
 <!-- dynnav-research-video:end -->
 
 ## Recorded Gazebo motion · C09
