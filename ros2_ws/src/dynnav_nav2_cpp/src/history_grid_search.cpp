@@ -360,6 +360,122 @@ struct GreaterPriority
   }
 };
 
+// Return probability with connectivity supplied by the caller, so the public
+// oracle and the cached search share one definition of the event semantics.
+double returnProbabilityWith(
+  const std::size_t current_index,
+  const std::vector<HistoryHazard> & hazards,
+  const std::uint64_t active_mask,
+  const HistorySearchConfig & config,
+  const std::function<bool(const std::unordered_set<std::size_t> &)> & reaches)
+{
+  // Identical canonical closure footprints are one latent event even if
+  // several trigger bits are active. Distinct footprints retain distinct events.
+  std::map<std::vector<std::size_t>, double> active_events;
+  std::unordered_set<std::size_t> active_cells;
+  for (std::size_t i = 0; i < hazards.size(); ++i) {
+    if ((active_mask & (1ULL << i)) == 0U) {continue;}
+    const auto footprint = closureCells(hazards[i]);
+    active_events[footprint] = hazards[i].closure_probability;
+    active_cells.insert(footprint.begin(), footprint.end());
+  }
+  std::vector<std::pair<std::vector<std::size_t>, double>> events(
+    active_events.begin(), active_events.end());
+
+  if (!config.joint_outcomes.empty()) {
+    double mass_open = 0.0;
+    double mass_return = 0.0;
+    for (const auto & outcome : config.joint_outcomes) {
+      if (outcome.probability == 0.0) {continue;}
+      std::unordered_set<std::size_t> closed;
+      for (const auto cell : outcome.closed_indices) {
+        if (active_cells.count(cell) > 0U) {closed.insert(cell);}
+      }
+      // Only an activated event at the occupied cell is observed open.
+      // Unlike independent omission, correlated conditioning changes other masses.
+      if (closed.count(current_index) > 0U) {continue;}
+      mass_open += outcome.probability;
+      if (reaches(closed)) {
+        mass_return += outcome.probability;
+      }
+    }
+    if (mass_open <= 0.0) {
+      throw std::invalid_argument("cannot condition current cell open: zero probability");
+    }
+    return std::clamp(mass_return / mass_open, 0.0, 1.0);
+  }
+  if (active_events.empty()) {
+    return reaches({}) ? 1.0 : 0.0;
+  }
+  const std::uint64_t realization_count = 1ULL << events.size();
+  double probability = 0.0;
+  for (std::uint64_t realization = 0; realization < realization_count; ++realization) {
+    double mass = 1.0;
+    std::unordered_set<std::size_t> closed;
+    for (std::size_t bit = 0; bit < events.size(); ++bit) {
+      const auto & [footprint, closure_probability] = events[bit];
+      const bool closes = (realization & (1ULL << bit)) != 0U;
+      mass *= closes ? closure_probability : (1.0 - closure_probability);
+      if (closes) {
+        for (const auto cell : footprint) {
+          if (cell != current_index) {closed.insert(cell);}
+        }
+      }
+    }
+    if (mass <= 0.0) {continue;}
+    if (reaches(closed)) {
+      probability += mass;
+    }
+  }
+  return std::clamp(probability, 0.0, 1.0);
+}
+
+// Cells that can reach a safe cell for one set of closed cells. The grid is
+// undirected, so one flood from the safe cells answers every query cell.
+class SafeReachabilityCache
+{
+public:
+  SafeReachabilityCache(
+    const std::size_t width,
+    const std::size_t height,
+    const std::vector<std::uint8_t> & costs,
+    const std::vector<std::size_t> & safe_indices,
+    const HistorySearchConfig & config)
+  : width_(width), height_(height), costs_(costs), safe_indices_(safe_indices), config_(config) {}
+
+  bool reaches(const std::size_t cell, const std::unordered_set<std::size_t> & closed)
+  {
+    std::vector<std::size_t> id(closed.begin(), closed.end());
+    std::sort(id.begin(), id.end());
+    auto found = floods_.find(id);
+    if (found == floods_.end()) {
+      std::vector<bool> reachable(costs_.size(), false);
+      std::queue<std::size_t> frontier;
+      const auto visit = [&](const std::size_t next) {
+          if (reachable[next] || closed.count(next) > 0U || !traversable(costs_[next], config_)) {return;}
+          reachable[next] = true;
+          frontier.push(next);
+        };
+      for (const auto safe : safe_indices_) {visit(safe);}
+      while (!frontier.empty()) {
+        const auto current = frontier.front();
+        frontier.pop();
+        for (const auto next : neighbours4(current, width_, height_)) {visit(next);}
+      }
+      found = floods_.emplace(std::move(id), std::move(reachable)).first;
+    }
+    return found->second[cell];
+  }
+
+private:
+  std::size_t width_;
+  std::size_t height_;
+  const std::vector<std::uint8_t> & costs_;
+  const std::vector<std::size_t> & safe_indices_;
+  const HistorySearchConfig & config_;
+  std::map<std::vector<std::size_t>, std::vector<bool>> floods_;
+};
+
 }  // namespace
 
 std::vector<HistoryJointOutcome> parseHistoryJointOutcomes(
@@ -586,66 +702,12 @@ double exactHistoryReturnProbability(
     throw std::invalid_argument("active hazard mask references an unknown hazard");
   }
 
-  // Identical canonical closure footprints are one latent event even if
-  // several trigger bits are active. Distinct footprints retain distinct events.
-  std::map<std::vector<std::size_t>, double> active_events;
-  std::unordered_set<std::size_t> active_cells;
-  for (std::size_t i = 0; i < hazards.size(); ++i) {
-    if ((active_mask & (1ULL << i)) == 0U) {continue;}
-    const auto footprint = closureCells(hazards[i]);
-    active_events[footprint] = hazards[i].closure_probability;
-    active_cells.insert(footprint.begin(), footprint.end());
-  }
-  std::vector<std::pair<std::vector<std::size_t>, double>> events(
-    active_events.begin(), active_events.end());
-
-  std::unordered_set<std::size_t> safe(safe_indices.begin(), safe_indices.end());
-  if (!config.joint_outcomes.empty()) {
-    double mass_open = 0.0;
-    double mass_return = 0.0;
-    for (const auto & outcome : config.joint_outcomes) {
-      if (outcome.probability == 0.0) {continue;}
-      std::unordered_set<std::size_t> closed;
-      for (const auto cell : outcome.closed_indices) {
-        if (active_cells.count(cell) > 0U) {closed.insert(cell);}
-      }
-      // Only an activated event at the occupied cell is observed open.
-      // Unlike independent omission, correlated conditioning changes other masses.
-      if (closed.count(current_index) > 0U) {continue;}
-      mass_open += outcome.probability;
-      if (reachesSafe(width, height, costs, current_index, safe, closed, config)) {
-        mass_return += outcome.probability;
-      }
-    }
-    if (mass_open <= 0.0) {
-      throw std::invalid_argument("cannot condition current cell open: zero probability");
-    }
-    return std::clamp(mass_return / mass_open, 0.0, 1.0);
-  }
-  if (active_events.empty()) {
-    return reachesSafe(width, height, costs, current_index, safe, {}, config) ? 1.0 : 0.0;
-  }
-  const std::uint64_t realization_count = 1ULL << events.size();
-  double probability = 0.0;
-  for (std::uint64_t realization = 0; realization < realization_count; ++realization) {
-    double mass = 1.0;
-    std::unordered_set<std::size_t> closed;
-    for (std::size_t bit = 0; bit < events.size(); ++bit) {
-      const auto & [footprint, closure_probability] = events[bit];
-      const bool closes = (realization & (1ULL << bit)) != 0U;
-      mass *= closes ? closure_probability : (1.0 - closure_probability);
-      if (closes) {
-        for (const auto cell : footprint) {
-          if (cell != current_index) {closed.insert(cell);}
-        }
-      }
-    }
-    if (mass <= 0.0) {continue;}
-    if (reachesSafe(width, height, costs, current_index, safe, closed, config)) {
-      probability += mass;
-    }
-  }
-  return std::clamp(probability, 0.0, 1.0);
+  const std::unordered_set<std::size_t> safe(safe_indices.begin(), safe_indices.end());
+  return returnProbabilityWith(
+    current_index, hazards, active_mask, config,
+    [&](const std::unordered_set<std::size_t> & closed) {
+      return reachesSafe(width, height, costs, current_index, safe, closed, config);
+    });
 }
 
 double robustPairwiseHistoryReturnProbability(
@@ -757,13 +819,15 @@ HistorySearchResult planHistoryGridPath(
   const auto initial_key = key(start_index, initial_active_mask);
 
   // Preserve the G1 scenario-reachability cache for distinct closure events.
-  // Shared footprints and explicit joint laws use the public exact oracle,
-  // preserving its event quotient and current-cell conditioning semantics.
+  // Shared footprints and explicit joint laws keep the exact oracle's event
+  // quotient and current-cell conditioning, with one flood per closure set
+  // instead of one map search per visited state.
   std::set<std::vector<std::size_t>> footprints;
   for (const auto & hazard : hazards) {footprints.insert(closureCells(hazard));}
   const bool use_scenario_cache =
     config.joint_outcomes.empty() && footprints.size() == hazards.size();
   CachedHistoryReturnOracle oracle(width, height, costs, safe_indices, hazards, config);
+  SafeReachabilityCache reachability(width, height, costs, safe_indices, config);
   std::unordered_map<std::uint64_t, double> return_probability_cache;
   const auto returnProbability = [&](const std::size_t cell, const std::uint64_t mask) {
       const auto state_key = key(cell, mask);
@@ -773,7 +837,11 @@ HistorySearchResult planHistoryGridPath(
         oracle.robust(cell, mask) :
         (config.robust_pairwise_dependence ?
         robustPairwiseHistoryReturnProbability(width, height, costs, cell, safe_indices, hazards, mask, config) :
-        exactHistoryReturnProbability(width, height, costs, cell, safe_indices, hazards, mask, config));
+        returnProbabilityWith(
+          cell, hazards, mask, config,
+          [&](const std::unordered_set<std::size_t> & closed) {
+            return reachability.reaches(cell, closed);
+          }));
       return_probability_cache.emplace(state_key, probability);
       return probability;
     };

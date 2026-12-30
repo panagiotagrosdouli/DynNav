@@ -1,19 +1,23 @@
-#!/usr/bin/env bash
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
 # Nav2 writes the Gazebo world with an asynchronous xacro process and may start
 # "gz sim" before the file is complete, which makes Gazebo exit immediately.
 # Wait for that file, then run the real gz with unchanged arguments.
-set -euo pipefail
-if [[ "${1:-}" == "sim" ]]; then
-  world="${!#}"
-  if [[ "$world" == /tmp/nav2_*.sdf ]]; then
-    for _ in $(seq 1 400); do
-      if [[ -s "$world" ]] && grep -q '</sdf>' "$world"; then break; fi
-      sleep 0.05
-    done
-    if ! grep -q '</sdf>' "$world" 2>/dev/null; then
-      echo "Timed out waiting for the Nav2-generated world: $world" >&2
-      exit 66
-    fi
-  fi
-fi
-exec "${DYNNAV_REAL_GZ:?set by the caller to the installed gz}" "$@"
+#
+# This must stay a Ruby script: ros_gz_sim runs "ruby $(which gz) sim ...".
+
+real = ENV['DYNNAV_REAL_GZ'] or abort('DYNNAV_REAL_GZ must name the installed gz')
+world = ARGV.last.to_s
+if ARGV.first == 'sim' && world.match?(%r{\A/tmp/nav2_[^/]*\.sdf\z})
+  complete = lambda do
+    File.exist?(world) && File.read(world).include?('</sdf>')
+  end
+  deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 20
+  sleep 0.05 until complete.call || Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
+  unless complete.call
+    warn "Timed out waiting for the Nav2-generated world: #{world}"
+    exit 66
+  end
+end
+exec(real, *ARGV)

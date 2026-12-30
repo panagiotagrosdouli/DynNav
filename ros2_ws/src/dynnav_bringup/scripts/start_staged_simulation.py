@@ -8,8 +8,7 @@ import time
 import rclpy
 from lifecycle_msgs.msg import State, Transition
 from lifecycle_msgs.srv import ChangeState, GetState
-from nav2_msgs.srv import ManageLifecycleNodes
-from std_srvs.srv import Trigger
+from rcl_interfaces.srv import GetParameters
 
 from probe_live_slam import Probe
 
@@ -50,37 +49,76 @@ def main():
         finally:
             node.destroy_client(client)
 
-    def state(name):
-        return call(GetState, f"/{name}/get_state", GetState.Request()).current_state.id
-
-    def change(name, transition):
-        req = ChangeState.Request()
-        req.transition.id = transition
-        if not call(ChangeState, f"/{name}/change_state", req).success:
-            raise RuntimeError(f"{name} rejected transition {transition}")
-
-    def startup(manager):
-        # The lifecycle manager advertises services before its internal
-        # service-client initialization and executor are ready.
-        # Require a read-only callback response, not discovery alone.
-        # A response can be lost while DDS endpoints are still matching. The query
-        # is read-only, so repeat it with a new client and record every attempt.
+    def managed_nodes(manager):
+        """Read the node list from the manager; a repeated read is harmless."""
         for attempt in range(1, 7):
             report["manager_query_attempts"] = attempt
             try:
-                status=call(Trigger,f"/{manager}/is_active",Trigger.Request(),15.)
+                request = GetParameters.Request(names=["node_names"])
+                values = call(GetParameters, f"/{manager}/get_parameters", request, 15.).values
                 break
             except TimeoutError:
                 if attempt == 6:
                     raise
-        report["manager_initially_active"]=bool(status.success)
-        if status.success:
-            raise RuntimeError(f"{manager} unexpectedly active before startup")
+        names = list(values[0].string_array_value) if values else []
+        if not names:
+            raise RuntimeError(f"{manager} reported no managed nodes")
+        return names
+
+    def advance(name, transition, source, target):
+        """Run one lifecycle transition and verify the state it produced.
+
+        A lost response is resolved by reading the node's state, never assumed.
+        The request is sent again only while the node is still in its old state.
+        """
+        attempts = 0
+        while True:
+            current = state_retry(name)
+            if current == target:
+                break
+            if current != source or attempts == 3:
+                raise RuntimeError(f"{name} in state {current} after {attempts} attempts at {transition}")
+            attempts += 1
+            try:
+                if not call(ChangeState, f"/{name}/change_state",
+                            ChangeState.Request(transition=Transition(id=transition)), 30.).success:
+                    raise RuntimeError(f"{name} rejected transition {transition}")
+            except TimeoutError:
+                report["lost_transition_responses"] = report.get("lost_transition_responses", 0) + 1
+                settle(name)
+
+    def state_retry(name):
+        for attempt in range(4):
+            try:
+                return call(GetState, f"/{name}/get_state", GetState.Request(), 10.).current_state.id
+            except TimeoutError:
+                if attempt == 3:
+                    raise
+
+    def settle(name):
+        """Wait until the node has left any transitional state."""
+        deadline = time.monotonic() + 60.
+        primary = (State.PRIMARY_STATE_UNCONFIGURED, State.PRIMARY_STATE_INACTIVE, State.PRIMARY_STATE_ACTIVE)
+        while state_retry(name) not in primary:
+            if time.monotonic() > deadline:
+                raise TimeoutError(f"{name} stuck in a transition")
+            time.sleep(.5)
+
+    def startup(manager):
+        # Nav2's manager waits for ever when one service response is lost, which
+        # stalled about one CI run in four. Perform its configure and activate
+        # passes here, in its own node order, and verify every resulting state.
+        # The manager stays idle, so it does not supervise the nodes afterwards.
+        names = managed_nodes(manager)
+        report["managed_nodes"] = names
         report["stages"].append("navigation_manager_callback_ready")
-        req = ManageLifecycleNodes.Request()
-        req.command = ManageLifecycleNodes.Request.STARTUP
-        if not call(ManageLifecycleNodes, f"/{manager}/manage_nodes", req, 75.).success:
-            raise RuntimeError(f"{manager} startup rejected")
+        for name in names:
+            advance(name, Transition.TRANSITION_CONFIGURE,
+                    State.PRIMARY_STATE_UNCONFIGURED, State.PRIMARY_STATE_INACTIVE)
+        report["stages"].append("navigation_nodes_configured")
+        for name in names:
+            advance(name, Transition.TRANSITION_ACTIVATE,
+                    State.PRIMARY_STATE_INACTIVE, State.PRIMARY_STATE_ACTIVE)
 
     def sensors():
         c = node.snapshot()["checks"]
@@ -92,23 +130,25 @@ def main():
         wait(sensors, 120.)
         report["stages"].append("clock_scan_odom_tf_ready")
         # SLAM Toolbox may have inherited the false autostart argument.
-        if state("slam_toolbox") == State.PRIMARY_STATE_UNCONFIGURED:
-            change("slam_toolbox", Transition.TRANSITION_CONFIGURE)
-        if state("slam_toolbox") == State.PRIMARY_STATE_INACTIVE:
-            change("slam_toolbox", Transition.TRANSITION_ACTIVATE)
-        if state("slam_toolbox") != State.PRIMARY_STATE_ACTIVE:
+        if state_retry("slam_toolbox") == State.PRIMARY_STATE_UNCONFIGURED:
+            advance("slam_toolbox", Transition.TRANSITION_CONFIGURE,
+                    State.PRIMARY_STATE_UNCONFIGURED, State.PRIMARY_STATE_INACTIVE)
+        if state_retry("slam_toolbox") == State.PRIMARY_STATE_INACTIVE:
+            advance("slam_toolbox", Transition.TRANSITION_ACTIVATE,
+                    State.PRIMARY_STATE_INACTIVE, State.PRIMARY_STATE_ACTIVE)
+        if state_retry("slam_toolbox") != State.PRIMARY_STATE_ACTIVE:
             raise RuntimeError("slam_toolbox not active")
         wait(lambda: sensors() and all(node.snapshot()["checks"][k]
              for k in ("valid_live_map", "tf_map_odom")), 90.)
         report["stages"].append("slam_and_map_tf_ready")
-        # Do not retry or bypass state changes here; retain the actual outcome.
-        # The caller may start a fresh simulation and keeps each attempt's report.
+        # A rejected or failed transition is final here. The caller may start a
+        # fresh simulation and keeps each attempt's report.
         # The independent occupancy exporter writes map artifacts directly.
         # Map saver activation is not a prerequisite for live navigation.
         report["map_saver_gate"] = "not required for this direct occupancy-export protocol"
         report["stages"].append("direct_occupancy_export_selected")
         startup("lifecycle_manager_navigation")
-        report["stages"].append("navigation_manager_started")
+        report["stages"].append("navigation_nodes_active")
         wait(lambda: all(node.snapshot()["checks"].values()), 30.)
         report["passed"] = True
     except Exception as exc:

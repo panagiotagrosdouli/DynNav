@@ -404,3 +404,39 @@ TEST(HistoryGridSearch, CachedOracleMatchesPublicProbabilityBounds)
 }
 
 }  // namespace
+
+TEST(HistoryGridSearch, CachedJointLawSearchMatchesTheExactOracle)
+{
+  // Wall with two gaps; the common-cause law closes both or neither.
+  const std::size_t width = 7, height = 5;
+  std::vector<std::uint8_t> costs(width * height, 0);
+  for (std::size_t y = 0; y < height; ++y) {
+    if (y != 0 && y != 4) {costs[y * width + 3] = 254;}
+  }
+  const std::size_t top = 3, bottom = 4 * width + 3, safe = 2 * width;
+  const std::vector<dynnav_nav2_cpp::HistoryHazard> hazards{
+    {top, top + 1, top, .5}, {bottom, bottom + 1, bottom, .5}};
+  dynnav_nav2_cpp::HistorySearchConfig config;
+  config.allow_unknown = false;
+  config.recoverability_weight = 8.0;
+  config.joint_outcomes = {{{}, .5}, {{top, bottom}, .5}};
+  const auto result = dynnav_nav2_cpp::planHistoryGridPath(
+    width, height, costs, safe, 2 * width + 6, {safe}, hazards, 0U, config);
+  ASSERT_TRUE(result.success);
+  const auto exact = [&](const std::size_t cell, const std::uint64_t mask) {
+      return dynnav_nav2_cpp::exactHistoryReturnProbability(
+        width, height, costs, cell, {safe}, hazards, mask, config);
+    };
+  EXPECT_DOUBLE_EQ(result.final_return_probability, exact(result.path.back(), result.final_active_mask));
+  double cost = 0.0;
+  std::uint64_t mask = 0U;
+  for (std::size_t i = 1; i < result.path.size(); ++i) {
+    for (std::size_t h = 0; h < hazards.size(); ++h) {
+      if (result.path[i - 1] == hazards[h].source_index && result.path[i] == hazards[h].target_index) {
+        mask |= 1ULL << h;
+      }
+    }
+    cost += 1.0 + 8.0 * (1.0 - exact(result.path[i], mask));
+  }
+  EXPECT_NEAR(result.total_cost, cost, 1e-9);
+}

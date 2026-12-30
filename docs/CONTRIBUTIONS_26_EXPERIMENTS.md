@@ -38,7 +38,7 @@ python contributions/01_learned_astar/experiments/eval_astar_learned.py --trials
 - **Limitation:** The default generator is synthetic and cannot establish calibration under sensor drift or domain shift.
 
 ```bash
-python contributions/02_uncertainty_calibration/experiments/eval_uncertainty_calibration.py --n 200 --seed 13 --out results/contribution_suite/artifacts/c02_uncertainty_calibration.csv
+python contributions/02_uncertainty_calibration/experiments/eval_uncertainty_calibration.py --n 4000 --seed 13 --out results/contribution_suite/artifacts/c02_uncertainty_calibration.csv
 ```
 
 ## C03 — Belief and Risk Planning
