@@ -22,7 +22,8 @@ global_raytrace_max_range_m: 2.4
 # Count obstacle cells only. Counting inflated cells (253) as well left the gate
 # region about 70% full before any closure, with more noise than the threshold.
 blocker_minimum_cost: 254
-minimum_lethal_cell_increase: 8
+# Observed over three trials: +26 to +40 cells with a closure, +7 without one.
+minimum_lethal_cell_increase: 15
 observation_settle_s: 2.0
 reset_pose_tolerance_m: 0.4
 observation_poll_period_s: 0.01
