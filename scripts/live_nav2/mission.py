@@ -237,7 +237,7 @@ class Live(Probe):
         self.truth = None
 
     def evaluate_against(self, topic):
-        """Record simulator truth for reporting only; it never reaches a decision."""
+        """Record simulator truth to judge the result; planning and control never see it."""
         self.create_subscription(Odometry, topic, self.on_truth, 10)
 
     def on_truth(self, msg):
@@ -310,7 +310,7 @@ def main():
     parser.add_argument('--base-frame',default='base_link',choices=('base_link','base_footprint'))
     parser.add_argument('--platform',default='shared TurtleBot3 simulation')
     parser.add_argument('--evaluation-truth', metavar='GZ_TOPIC',
-                        help='simulator odometry topic recorded beside the SLAM pose; reporting only')
+                        help='simulator odometry topic; the final SLAM pose must agree with it within the goal limit')
     args=parser.parse_args()
     if os.environ.get('ROS_DOMAIN_ID')!='76' or os.environ.get('ROS_AUTOMATIC_DISCOVERY_RANGE')!='LOCALHOST':
         parser.error('isolated simulation domain required')
@@ -331,7 +331,7 @@ def main():
         node.evaluate_against(ros_topic)
         bridge=start_truth_bridge(args.evaluation_truth,ros_topic,args.out)
         report['evaluation_truth']={'gz_topic':args.evaluation_truth,'used_for_navigation':False,
-                                    'used_for_acceptance':False}
+                                    'used_for_acceptance':True}
 
     def wait(pred,timeout):
         deadline=time.monotonic()+timeout
@@ -605,6 +605,12 @@ def main():
                     geometry=after.geometry,map_artifacts=folder.name,final=after.describe(final),
                     home=after.describe(base),goal=after.describe(points[-1]))
             row['passed']=(answer.status==GoalStatus.STATUS_SUCCEEDED and row['error_code']==0 and row['final_error_m']<=.15 and row['odom_displacement_m']>=.30)
+            if args.evaluation_truth:
+                # A pose that only SLAM believes is not an arrival.
+                error=row['final_localization_error_m']
+                if error is None or error>.15:
+                    row['passed']=False
+                    raise RuntimeError(f'SLAM pose disagrees with the simulator: error_m={error}')
             if not row['passed']:
                 raise RuntimeError(f"strict independent localization/odometry gate failed: status={row['status']}, code={row['error_code']}, message={row['error_msg']}")
         report['passed']=all(r['passed'] for r in report['legs'])

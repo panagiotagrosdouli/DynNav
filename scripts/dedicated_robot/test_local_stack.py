@@ -46,7 +46,8 @@ class LocalStackTest(unittest.TestCase):
                 self.assertEqual(p["global_costmap"]["global_costmap"]["ros__parameters"]["robot_radius"],m["bounding_radius_m"])
                 self.assertTrue(p["global_costmap"]["global_costmap"]["ros__parameters"]["track_unknown_space"])
                 self.assertFalse(p["local_costmap"]["local_costmap"]["ros__parameters"]["track_unknown_space"])
-                self.assertEqual(p["slam_toolbox"]["ros__parameters"],c["slam"])
+                self.assertEqual(p["slam_toolbox"]["ros__parameters"],
+                                 {**c["slam"],"check_min_dist_and_heading_precisely":True})
                 self.assertEqual(p["velocity_smoother"]["ros__parameters"]["max_velocity"],c["nav2"]["max_velocity"])
                 self.assertTrue(all(type(x) is float for x in p["velocity_smoother"]["ros__parameters"]["max_velocity"]))
                 self.assertTrue(all(type(x) is float for x in p["velocity_smoother"]["ros__parameters"]["min_velocity"]))
