@@ -36,6 +36,7 @@ def test_inflected_greek_hazards_raise_risk(message, factor):
 
 @pytest.mark.parametrize("planner", ["rrt_star", "informed_rrt_star"])
 def test_rrt_star_returns_an_acyclic_connected_path(planner, monkeypatch):
+    pytest.importorskip("matplotlib")
     monkeypatch.setenv("MPLBACKEND", "Agg")
     demo = load("demos/informed_rrt_star_demo.py", "c10_rrt_demo")
     random.seed(4)

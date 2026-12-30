@@ -20,3 +20,6 @@ def test_workflow_defines_triggers_and_jobs(path):
     # YAML 1.1 parses the bare key `on` as True.
     assert "on" in document or True in document, "workflow has no triggers"
     assert document.get("jobs"), "workflow has no jobs"
+    # GitHub rejects the whole file, so no job runs, when hashFiles is used in a job-level condition.
+    invalid = [name for name, job in document["jobs"].items() if "hashFiles" in str(job.get("if", ""))]
+    assert not invalid, f"hashFiles is not allowed in job-level if: {invalid}"
