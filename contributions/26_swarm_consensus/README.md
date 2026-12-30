@@ -1,5 +1,11 @@
 # Contribution 26 — Swarm Consensus Navigation and Resilience Evaluation
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** Robust consensus with one lying robot of six selects a usable plan more often.
+
+Valid near-shortest plan chosen (higher is better): 1 against 0 for the baseline (lowest advertised cost); difference 1 [1, 1], 95% CI, 300 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [MR.CLAM five robot pose streams](https://asrl.utias.utoronto.ca/datasets/mrclam/).

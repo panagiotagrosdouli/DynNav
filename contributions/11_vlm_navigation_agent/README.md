@@ -7,6 +7,12 @@
 
 *Recorded simulation, not physical validation.* [Provenance](robot/research_video.json)
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** Goal validation separates good from bad simulated goals better than confidence alone.
+
+Balanced accuracy of accepting goals (higher is better): 0.865 against 0.595 for the baseline (confidence threshold); difference 0.27 [0.265, 0.275], 95% CI, 200 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [Room-to-Room (R2R) annotations](https://bringmeaspoon.org/).

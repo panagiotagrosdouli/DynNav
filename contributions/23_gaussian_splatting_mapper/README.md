@@ -1,5 +1,11 @@
 # Contribution 23 — Gaussian Splatting Mapper and Navigation-Map Evaluation
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** The Gaussian map recovers occupancy better than a plain hit grid.
+
+Occupancy IoU (higher is better): 0.674 against 0.603 for the baseline (grid of cells hit at least once); difference 0.0709 [0.0649, 0.0771], 95% CI, 60 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [TUM RGB-D freiburg1_xyz](https://cvg.cit.tum.de/data/datasets/rgbd-dataset).

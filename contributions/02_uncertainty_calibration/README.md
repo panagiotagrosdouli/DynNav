@@ -7,6 +7,12 @@
 
 *Recorded Gazebo experiment; not physical validation.* [Provenance](robot/research_video.json)
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** Coverage calibration brings held-out one-sigma coverage closer to nominal.
+
+Held-out one-sigma coverage error (lower is better): 0.0163 against 0.0771 for the baseline (uncalibrated sigma); difference -0.0608 [-0.0657, -0.0561], 95% CI, 300 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [MR.CLAM five robot pose streams](https://asrl.utias.utoronto.ca/datasets/mrclam/).

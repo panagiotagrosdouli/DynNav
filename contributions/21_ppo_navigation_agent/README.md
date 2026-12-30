@@ -1,5 +1,11 @@
 # Contribution 21 — PPO Navigation Agent and Policy Safety Evaluation
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** The three trained PPO policies succeed more often than shielded greedy control.
+
+Goal reached without collision (higher is better): 0.956 against 0.918 for the baseline (greedy goal seeking with a safety shield); difference 0.038 [0.0107, 0.066], 95% CI, 500 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [Dingo offline trajectories; live Gazebo rollout](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/).

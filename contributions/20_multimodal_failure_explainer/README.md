@@ -1,5 +1,11 @@
 # Contribution 20 — Multimodal Failure Explainer and Report Quality Evaluation
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** Explanations that use the event's own measurements name the cause more often when the causal model is known.
+
+Top-1 cause accuracy (higher is better): 0.942 against 0.207 for the baseline (the fixed answer given before this study); difference 0.735 [0.722, 0.748], 95% CI, 200 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [Dingo + UCI execution failures; RoboNar candidate](https://doi.org/10.24432/C5M89N).

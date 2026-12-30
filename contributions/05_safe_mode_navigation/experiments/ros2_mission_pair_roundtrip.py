@@ -99,6 +99,11 @@ def main():
         wait("discovery", lambda: pub.get_subscription_count() > 0
              and pair_sub.get_publisher_count() > 0
              and diagnostic_sub.get_publisher_count() > 0)
+        # Each side matches on its own; a message sent before the other nodes have
+        # matched this one is lost, because these topics are volatile.
+        settle = time.monotonic() + 1.0
+        while time.monotonic() < settle:
+            rclpy.spin_once(node, timeout_sec=0.05)
         # Wait for the consumer's startup diagnostic before sending.
         assert wait("startup_diagnostic", lambda: next((d for d in diagnostics
                                  if d["policy_reason"] == "missing_pair"), None))["emergency_stop"]
@@ -120,6 +125,8 @@ def main():
     finally:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(report, indent=2, allow_nan=False)+"\n")
+        if not report["passed"]:
+            print(json.dumps(report), flush=True)
         node.destroy_node()
         rclpy.try_shutdown()
     return 0 if report["passed"] else 1

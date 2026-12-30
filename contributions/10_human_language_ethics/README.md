@@ -7,6 +7,12 @@
 
 *Recorded simulation, not physical validation.* [Provenance](robot/research_video.json)
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** The policy reduces fast driving near people despite distance noise.
+
+Distance driven above 0.3 m/s excess speed within 1.2 m of a person (lower is better): 0.0376 against 0.833 for the baseline (constant speed); difference -0.796 [-0.902, -0.696], 95% CI, 300 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [EWAP pedestrian dataset](https://www.vision.ee.ethz.ch/en/datasets/) and [NavWareSet](https://anr-navware.github.io/navwareset/).

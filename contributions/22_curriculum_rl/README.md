@@ -1,5 +1,11 @@
 # Contribution 22 — Curriculum RL Training and Strategy Evaluation
 
+<!-- replicated-study:start -->
+**Replicated simulation test: not shown.** Adaptive curriculum reaches the goal in fewer steps after an equal 10240-step training budget.
+
+Steps to goal on the hardest stage (lower is better): 132 against 116 for the baseline (PPO trained only on the hardest stage); difference 15.8 [-2.35, 33.6], 95% CI, 40 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [Dingo offline trajectories; curriculum rollout](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/).

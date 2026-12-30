@@ -1,5 +1,11 @@
 # Contribution 25 — Adversarial Attack Simulator and Impact Evaluation
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** The scan-consistency detector separates attacked from clean scans better.
+
+Balanced accuracy at a 5% calibrated false-alarm rate (higher is better): 0.976 against 0.957 for the baseline (earlier geometric score with the same calibration); difference 0.0185 [0.008, 0.029], 95% CI, 200 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [NAVBOT25](https://zenodo.org/records/18210878).

@@ -11,6 +11,12 @@
 [Original recording artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16936850195)
 <!-- dynnav-research-video:end -->
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** A motion model fitted to the robot's logs predicts better than ideal kinematics.
+
+Position error after 4 s (lower is better): 0.023 against 0.162 for the baseline (kinematic rollout); difference -0.139 [-0.148, -0.131], 95% CI, 300 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [LILocBench](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/) and [MR.CLAM](https://asrl.utias.utoronto.ca/datasets/mrclam/).

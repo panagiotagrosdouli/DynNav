@@ -200,6 +200,8 @@ Exact A\* claims require the stated cost and heuristic assumptions; arbitrary we
 | Gazebo / ROS 2 | Scoped simulated execution |
 | Physical deployment | Requires separate hardware trials |
 
+The [replicated study of C01–C26](research_experiments/replicated/README.md) tests one registered hypothesis per contribution over 5,922 paired simulated trials: 23 are supported and three are not shown (C04, C22, C24).
+
 The [claim–evidence matrix](CLAIM_EVIDENCE_MATRIX.md) is the starting point for scientific review.
 
 ---

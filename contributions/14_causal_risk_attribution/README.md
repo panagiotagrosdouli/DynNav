@@ -9,6 +9,12 @@
 *Recorded simulation, not physical validation.* [Provenance](robot/research_video.json)
 <!-- dynnav-research-video:end -->
 
+<!-- replicated-study:start -->
+**Replicated simulation test: supported.** Mechanism anomaly names the injected cause more often when the causal model is known.
+
+Top-1 cause accuracy (higher is better): 0.939 against 0.492 for the baseline (largest deviation); difference 0.447 [0.44, 0.454], 95% CI, 200 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+<!-- replicated-study:end -->
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [RoboNAR dataset](https://huggingface.co/datasets/robonar/robonar).
