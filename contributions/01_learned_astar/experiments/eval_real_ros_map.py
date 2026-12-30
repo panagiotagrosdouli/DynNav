@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import importlib.util
 import json
 import random
 import sys
@@ -22,16 +23,17 @@ import numpy as np
 import yaml
 from dynnav.mapping.ros_map import load_ros_map
 
-C01_EXPERIMENTS = Path(__file__).resolve().parent
-if str(C01_EXPERIMENTS) not in sys.path:
-    sys.path.insert(0, str(C01_EXPERIMENTS))
-
-from astar_learned_heuristic import (  # noqa: E402
-    LearnedHeuristicWrapper,
-    astar_classic,
-    astar_learned,
-    astar_search,
+# ../code holds a different module with the same name, so load this one by path.
+_SEARCH_SPEC = importlib.util.spec_from_file_location(
+    "c01_experiments_astar", Path(__file__).resolve().parent / "astar_learned_heuristic.py"
 )
+_search = importlib.util.module_from_spec(_SEARCH_SPEC)
+sys.modules[_SEARCH_SPEC.name] = _search
+_SEARCH_SPEC.loader.exec_module(_search)
+LearnedHeuristicWrapper = _search.LearnedHeuristicWrapper
+astar_classic = _search.astar_classic
+astar_learned = _search.astar_learned
+astar_search = _search.astar_search
 
 Node = tuple[int, int]
 NEIGHBORS = ((1, 0), (-1, 0), (0, 1), (0, -1))

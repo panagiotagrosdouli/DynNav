@@ -1,3 +1,13 @@
+import sys
+from pathlib import Path
+
+# Shared modules live in sibling folders; declare them so the script runs from any directory.
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+for _folder in (
+    "contributions/03_belief_risk_planning/code",
+):
+    sys.path.append(str(_REPO_ROOT / _folder))
+
 from ethical_risk_policy import EthicalRiskConfig, EthicalRiskPolicy
 from ethical_zones import EthicalZoneManager
 from risk_cost_utils import human_and_ethical_edge_cost

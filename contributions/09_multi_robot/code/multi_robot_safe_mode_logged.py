@@ -12,6 +12,16 @@ Logged έκδοση του πειράματος self-trust + safe mode.
         multi_robot_safe_mode_results.csv
 """
 
+import sys
+from pathlib import Path
+
+# Shared modules live in sibling folders; declare them so the script runs from any directory.
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+for _folder in (
+    "utils",
+):
+    sys.path.append(str(_REPO_ROOT / _folder))
+
 import csv
 import random
 

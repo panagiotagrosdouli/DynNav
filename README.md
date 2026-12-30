@@ -31,7 +31,7 @@
 | Explore the interactive lab | [Streamlit dashboard](app/README.md) |
 | Understand the central contribution | [CORE_CONTRIBUTION.md](CORE_CONTRIBUTION.md) |
 | Audit reported evidence | [Claim–evidence matrix](CLAIM_EVIDENCE_MATRIX.md) |
-| Run ROS 2 / Nav2 experiments | [ROS 2 documentation](docs/REPOSITORY_GUIDE.md#ros-2--nav2) |
+| Run ROS 2 / Nav2 experiments | [ROS 2 documentation](docs/RESEARCH_RECORD_EN.md#ros-2--nav2) |
 
 ## The core question
 

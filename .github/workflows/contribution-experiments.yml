@@ -10,6 +10,7 @@ on:
       - "pyproject.toml"
       - "tests/test_contribution_experiment_suite.py"
       - "scripts/run_contribution_suite.py"
+      - "scripts/run_contribution_tests.py"
       - "scripts/validate_contribution_registry.py"
       - ".github/workflows/contribution-experiments.yml"
   push:
@@ -20,6 +21,7 @@ on:
       - 'dynnav/**'
       - 'pyproject.toml'
       - 'scripts/run_contribution_suite.py'
+      - 'scripts/run_contribution_tests.py'
       - 'scripts/validate_contribution_registry.py'
       - 'tests/test_contribution_experiment_suite.py'
       - '.github/workflows/contribution-experiments.yml'
@@ -43,13 +45,15 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install base experiment dependencies
-        run: python -m pip install -e ".[dev]"
+        run: python -m pip install -e ".[dev,lilocbench]"
       - name: Install CPU learning dependency
         run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Validate contribution and experiment registries
         run: python scripts/validate_contribution_registry.py
       - name: Run experiment runner regression tests
         run: python -m pytest -q tests/test_contribution_experiment_suite.py
+      - name: Run every contribution's own tests
+        run: python scripts/run_contribution_tests.py
       - name: Run dependency-aware C01-C26 suite
         if: ${{ !cancelled() }}
         run: python scripts/run_contribution_suite.py --fail-on-skip --timeout 120 --output-dir results/contribution_suite

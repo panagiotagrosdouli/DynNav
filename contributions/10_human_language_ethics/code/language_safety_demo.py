@@ -20,18 +20,14 @@ def main():
     print(f"Base risk={base_risk}, base_uncertainty={base_unc}\n")
 
     for i, msg in enumerate(messages):
-        result = policy.modulate_risk_and_uncertainty(
-            base_risk=base_risk,
-            base_uncertainty=base_unc,
-            text=msg,
-        )
+        decision = policy.evaluate(msg)
 
         print(f"Message {i}: \"{msg}\"")
-        print(f"  risk_scale        = {result['risk_scale']:.2f}")
-        print(f"  uncertainty_scale = {result['uncertainty_scale']:.2f}")
-        print(f"  new risk          = {result['risk']:.3f}")
-        print(f"  new uncertainty   = {result['uncertainty']:.3f}")
-        print(f"  explanation       = {result['explanation']}")
+        print(f"  risk_scale        = {decision.risk_scale:.2f}")
+        print(f"  uncertainty_scale = {decision.uncertainty_scale:.2f}")
+        print(f"  new risk          = {base_risk * decision.risk_scale:.3f}")
+        print(f"  new uncertainty   = {base_unc * decision.uncertainty_scale:.3f}")
+        print(f"  explanation       = {decision.explanation}")
         print('  -> π.χ. ο planner αυξάνει λ ή αποφεύγει το συγκεκριμένο corridor.\n')
 
 

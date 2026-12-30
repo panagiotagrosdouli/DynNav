@@ -1,6 +1,20 @@
+import sys
+from pathlib import Path
+
+# Shared modules live in sibling folders; declare them so the script runs from any directory.
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+for _folder in (
+    "contributions/08_security_ids/code",
+):
+    sys.path.append(str(_REPO_ROOT / _folder))
+
 import matplotlib.pyplot as plt
 import numpy as np
 from attack_aware_ukf import AttackAwareUKF, SensorConfig, f_constant_velocity, h_position
+
+
+# NumPy 2 renamed trapz to trapezoid and later removed the old name.
+_trapezoid = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
 
 
 def simulate_one(seed: int, T: int = 250, attack_start: int = 80):
@@ -96,7 +110,7 @@ def auc_trapz(x: np.ndarray, y: np.ndarray) -> float:
     idx = np.argsort(x)
     xs = x[idx]
     ys = y[idx]
-    return float(np.trapz(ys, xs))
+    return float(_trapezoid(ys, xs))
 
 
 def detection_delay(scores: np.ndarray, labels: np.ndarray, thr: float, attack_start: int):

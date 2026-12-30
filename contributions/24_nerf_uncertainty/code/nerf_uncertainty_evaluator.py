@@ -9,6 +9,10 @@ import numpy as np
 from nerf_uncertainty import NeRFConfig, NeRFUncertaintyMapper, TinyNeRF
 
 
+# NumPy 2 renamed trapz to trapezoid and later removed the old name.
+_trapezoid = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
+
+
 @dataclass
 class NeRFUncertaintyResult:
     scenario: str
@@ -52,7 +56,7 @@ def _auroc(pos_scores: np.ndarray, neg_scores: np.ndarray) -> float:
     fps = np.cumsum(1 - all_l[order])
     tpr = tps / max(1, tps[-1])
     fpr = fps / max(1, fps[-1])
-    return float(abs(np.trapz(tpr, fpr)))
+    return float(abs(_trapezoid(tpr, fpr)))
 
 
 def evaluate_nerf_uncertainty_case(

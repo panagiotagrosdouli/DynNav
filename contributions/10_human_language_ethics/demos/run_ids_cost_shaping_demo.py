@@ -1,3 +1,14 @@
+import sys
+from pathlib import Path
+
+# Shared modules live in sibling folders; declare them so the script runs from any directory.
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+for _folder in (
+    "contributions/08_security_ids/code",
+    "core",
+):
+    sys.path.append(str(_REPO_ROOT / _folder))
+
 import inspect
 import time
 

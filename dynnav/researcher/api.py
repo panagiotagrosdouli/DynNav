@@ -7,23 +7,23 @@ import hashlib
 import io
 import json
 import os
-from pathlib import Path
 from collections.abc import AsyncIterator
+from pathlib import Path
+from typing import Annotated
 
-from fastapi import File, FastAPI, HTTPException, Request, UploadFile, status
+from fastapi import FastAPI, File, HTTPException, Request, UploadFile, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 
 from dynnav.researcher.models import (
     ExperimentSpecification,
-    FileExtraction,
     ExperimentStatus,
+    FileExtraction,
     NaturalLanguageProtocolRequest,
     ProtocolCompilation,
 )
 from dynnav.researcher.orchestrator import ExperimentService
 from dynnav.researcher.protocols import compile_research_request
-
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 MAX_EXTRACTED_CHARACTERS = 120_000
@@ -39,7 +39,10 @@ def create_app(service: ExperimentService | None = None) -> FastAPI:
     app = FastAPI(
         title="EYRA Research Workspace API",
         version="0.1.0",
-        description="EYRA file context, evidence-bound experiment protocols, execution, statistics, and reproducibility artifacts.",
+        description=(
+            "EYRA file context, evidence-bound experiment protocols, execution, statistics, "
+            "and reproducibility artifacts."
+        ),
     )
     origins = os.environ.get("DYNNAV_CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
     app.add_middleware(
@@ -79,7 +82,7 @@ def create_app(service: ExperimentService | None = None) -> FastAPI:
         return experiment_service.system_context()
 
     @app.post("/v1/files/read", response_model=FileExtraction)
-    async def read_uploaded_file(file: UploadFile = File(...)) -> FileExtraction:
+    async def read_uploaded_file(file: Annotated[UploadFile, File()]) -> FileExtraction:
         filename = Path(file.filename or "uploaded-file").name
         media_type = file.content_type or "application/octet-stream"
         payload = await file.read(MAX_UPLOAD_BYTES + 1)
