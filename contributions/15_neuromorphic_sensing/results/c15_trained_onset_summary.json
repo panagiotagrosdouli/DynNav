@@ -1,0 +1,119 @@
+{
+  "evidence_level": "synthetic sensor model",
+  "physical_event_camera": false,
+  "readout_weights_on_off": [
+    279.8596372774816,
+    266.35714848257106
+  ],
+  "readout_bias": -9.2734153900911,
+  "camera_threshold": 0.028216181665211733,
+  "false_alarm_limit_training": 0.02,
+  "train_scenes": 200,
+  "methods": {
+    "event_snn_trained": {
+      "obstacle_scenes": 300,
+      "empty_scenes": 300,
+      "false_alarm_rate_empty": 0.03,
+      "all": {
+        "detection_rate": 0.96,
+        "median_latency_ms": 1.0,
+        "p90_latency_ms": 5.300000000000011
+      },
+      "slow": {
+        "detection_rate": 0.92,
+        "median_latency_ms": 1.0,
+        "p90_latency_ms": 8.0
+      },
+      "medium": {
+        "detection_rate": 0.99,
+        "median_latency_ms": 1.0,
+        "p90_latency_ms": 3.0
+      },
+      "fast": {
+        "detection_rate": 0.97,
+        "median_latency_ms": 1.0,
+        "p90_latency_ms": 5.0
+      },
+      "faint": {
+        "detection_rate": 0.8842105263157894,
+        "median_latency_ms": 1.0,
+        "p90_latency_ms": 12.700000000000003
+      },
+      "clear": {
+        "detection_rate": 0.9951219512195122,
+        "median_latency_ms": 1.0,
+        "p90_latency_ms": 3.0
+      }
+    },
+    "event_snn_untrained": {
+      "obstacle_scenes": 300,
+      "empty_scenes": 300,
+      "false_alarm_rate_empty": 0.0,
+      "all": {
+        "detection_rate": 0.0,
+        "median_latency_ms": null,
+        "p90_latency_ms": null
+      },
+      "slow": {
+        "detection_rate": 0.0,
+        "median_latency_ms": null,
+        "p90_latency_ms": null
+      },
+      "medium": {
+        "detection_rate": 0.0,
+        "median_latency_ms": null,
+        "p90_latency_ms": null
+      },
+      "fast": {
+        "detection_rate": 0.0,
+        "median_latency_ms": null,
+        "p90_latency_ms": null
+      },
+      "faint": {
+        "detection_rate": 0.0,
+        "median_latency_ms": null,
+        "p90_latency_ms": null
+      },
+      "clear": {
+        "detection_rate": 0.0,
+        "median_latency_ms": null,
+        "p90_latency_ms": null
+      }
+    },
+    "frame_change_tuned": {
+      "obstacle_scenes": 300,
+      "empty_scenes": 300,
+      "false_alarm_rate_empty": 0.01,
+      "all": {
+        "detection_rate": 0.8833333333333333,
+        "median_latency_ms": 22.0,
+        "p90_latency_ms": 36.599999999999994
+      },
+      "slow": {
+        "detection_rate": 0.9,
+        "median_latency_ms": 27.0,
+        "p90_latency_ms": 44.20000000000002
+      },
+      "medium": {
+        "detection_rate": 0.9,
+        "median_latency_ms": 20.0,
+        "p90_latency_ms": 34.0
+      },
+      "fast": {
+        "detection_rate": 0.85,
+        "median_latency_ms": 18.0,
+        "p90_latency_ms": 32.0
+      },
+      "faint": {
+        "detection_rate": 0.631578947368421,
+        "median_latency_ms": 28.0,
+        "p90_latency_ms": 56.70000000000001
+      },
+      "clear": {
+        "detection_rate": 1.0,
+        "median_latency_ms": 20.0,
+        "p90_latency_ms": 34.0
+      }
+    }
+  }
+}

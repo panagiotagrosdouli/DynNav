@@ -24,7 +24,7 @@ def test_planner_overlay_preserves_stack_and_bt_id():
 def test_c01_simulation_modes(mode, learned):
     base = {"planner_server": {"ros__parameters": {
         "planner_plugins": ["GridBased"], "GridBased": {"plugin": "original"},
-    }}, "controller_server": {"preserved": True}, "global_costmap": {"global_costmap": {
+    }}, "controller_server": {"ros__parameters": {"preserved": True}}, "global_costmap": {"global_costmap": {
         "ros__parameters": {"inflation_layer": {"inflation_radius": .7, "cost_scaling_factor": 3.}}}}}
     original = deepcopy(base)
     output = configure_planner(base, {}, mode)
@@ -37,6 +37,21 @@ def test_c01_simulation_modes(mode, learned):
     # Hard clearance stays above the robot radius plus one cell diagonal.
     assert C01_GLOBAL_INFLATION_RADIUS_M > .22 + .05 * 2 ** .5
     assert base == original
+
+
+def test_c01_keeps_mppi_on_the_path_without_touching_the_goal_checker():
+    critics = ("PathAlignCritic", "PathFollowCritic", "PathAngleCritic", "GoalAngleCritic")
+    base = {"planner_server": {"ros__parameters": {"planner_plugins": ["GridBased"], "GridBased": {}}},
+            "global_costmap": {"global_costmap": {"ros__parameters": {"inflation_layer": {}}}},
+            "controller_server": {"ros__parameters": {
+                "general_goal_checker": {"xy_goal_tolerance": .25},
+                "FollowPath": {"plugin": "nav2_mppi_controller::MPPIController", "vx_max": .5,
+                               **{name: {"threshold_to_consider": .5, "cost_weight": 3.} for name in critics}}}}}
+    result = configure_planner(base, {}, "c01_ergo")["controller_server"]["ros__parameters"]
+    assert result["general_goal_checker"] == {"xy_goal_tolerance": .25}
+    assert result["FollowPath"]["vx_max"] == .2
+    assert all(result["FollowPath"][name] == {"threshold_to_consider": .15, "cost_weight": 3.} for name in critics)
+    assert configure_planner(base, {}, "baseline") == base
 
 
 def test_stationary_mapping_changes_only_scan_admission():

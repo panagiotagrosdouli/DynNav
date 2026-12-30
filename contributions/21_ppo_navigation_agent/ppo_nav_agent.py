@@ -52,6 +52,12 @@ class PPOConfig:
     lambda_collision: float = 5.0
     goal_reward: float = 10.0
     step_penalty: float = -0.01
+    # The defaults below reproduce the original environment and optimizer.
+    # The original goal term 0.1/(distance) pays for standing still near the goal;
+    # progress_reward pays for distance actually gained (potential-based shaping).
+    progress_reward: float = 0.0
+    terminate_on_collision: bool = False
+    optimizer: str = "sgd"
 
 
 # ---------------------------------------------------------------------------
@@ -185,6 +191,7 @@ class NavEnv:
     def step(self, action: np.ndarray
              ) -> tuple[np.ndarray, float, bool, dict]:
         self.steps += 1
+        previous_goal = float(np.linalg.norm(self.robot_pos - self.goal_pos))
         self.robot_pos = np.clip(self.robot_pos + action * 0.3, 0, 10)
 
         dist_goal = float(np.linalg.norm(self.robot_pos - self.goal_pos))
@@ -195,7 +202,10 @@ class NavEnv:
 
         # Reward shaping
         reward = self.cfg.step_penalty
-        reward += 0.1 * (1.0 / (dist_goal + 0.1))        # progress
+        if self.cfg.progress_reward:
+            reward += self.cfg.progress_reward * (previous_goal - dist_goal)
+        else:
+            reward += 0.1 * (1.0 / (dist_goal + 0.1))
         reward -= self.cfg.lambda_risk * max(0, 1.5 - min_obs_dist)
         if min_obs_dist < 0.4:
             reward -= self.cfg.lambda_collision
@@ -203,6 +213,8 @@ class NavEnv:
             reward += self.cfg.goal_reward
 
         done = dist_goal < 0.5 or self.steps >= self.max_steps
+        if self.cfg.terminate_on_collision and min_obs_dist < 0.4:
+            done = True
         info = {"dist_goal": dist_goal, "min_obs_dist": min_obs_dist}
         return self._get_obs(), reward, done, info
 
@@ -252,6 +264,7 @@ class PPOAgent:
         self._rng = np.random.default_rng(42)
         self.training_log: list[dict] = []
         self._last_value = 0.0
+        self._optimizer_states: list[dict | None] = [None, None]
 
     def select_action(self, obs: np.ndarray) -> tuple[np.ndarray, float, float]:
         action, log_prob = self.actor.sample(obs, self._rng)
@@ -329,8 +342,15 @@ class PPOAgent:
         log_std = torch.tensor(self.actor.log_std.copy(), dtype=torch.float64, requires_grad=True)
         actor.append(log_std)
         critic = parameters(self.critic)
-        actor_optimizer = torch.optim.SGD(actor, lr=self.cfg.lr_actor)
-        critic_optimizer = torch.optim.SGD(critic, lr=self.cfg.lr_critic)
+        if self.cfg.optimizer not in ("sgd", "adam"):
+            raise ValueError("PPO optimizer must be sgd or adam")
+        algorithm = torch.optim.Adam if self.cfg.optimizer == "adam" else torch.optim.SGD
+        actor_optimizer = algorithm(actor, lr=self.cfg.lr_actor)
+        critic_optimizer = algorithm(critic, lr=self.cfg.lr_critic)
+        # Parameters are rebuilt from NumPy on every update; Adam's moments must persist.
+        for optimizer, state in zip((actor_optimizer, critic_optimizer), self._optimizer_states, strict=True):
+            if state is not None:
+                optimizer.load_state_dict(state)
 
         def forward(x, params, actor_output):
             x = torch.tanh(x @ params[0] + params[1])
@@ -372,6 +392,7 @@ class PPOAgent:
                 layer.W = params[2 * index].detach().numpy().copy()
                 layer.b = params[2 * index + 1].detach().numpy().copy()
         self.actor.log_std = log_std.detach().numpy().copy()
+        self._optimizer_states = [actor_optimizer.state_dict(), critic_optimizer.state_dict()]
         return dict(zip(("policy_loss", "value_loss", "entropy", "total_loss"), np.mean(logs, axis=0).tolist(), strict=False))
 
     def train(self, env: NavEnv, n_updates: int = 50) -> list[dict]:

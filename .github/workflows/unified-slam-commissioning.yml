@@ -7,6 +7,7 @@ on:
       - "ros2_ws/src/dynnav_bringup/**"
       - "ros2_ws/src/dynnav_nav2_cpp/**"
       - "scripts/live_nav2/start_simulation.sh"
+      - "scripts/live_nav2/bin/**"
       - ".github/workflows/unified-slam-commissioning.yml"
       - "!**/*.md"
 

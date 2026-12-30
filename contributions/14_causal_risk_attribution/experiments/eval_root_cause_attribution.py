@@ -83,7 +83,13 @@ def main() -> None:
 
     scm = NavigationSCM()
     results = [evaluate_attribution_case(scm, case, n_samples=args.n_samples) for case in cases()]
-    rows = [r.to_dict() for r in results]
+    rows = []
+    for case, result in zip(cases(), results, strict=True):
+        # Only the injected noise is nonzero here, so these five cases are easy for
+        # this ranking. eval_root_cause_recovery.py is the randomised comparison.
+        anomaly = scm.mechanism_anomaly_ranking(scm.observational_query(case.observed_noise))[0][0]
+        rows.append({**result.to_dict(), "mechanism_anomaly_prediction": anomaly,
+                     "mechanism_anomaly_top1_correct": anomaly == case.true_root_cause})
     summary = summarize_attribution_results(results)
     write_csv(args.out, rows)
 

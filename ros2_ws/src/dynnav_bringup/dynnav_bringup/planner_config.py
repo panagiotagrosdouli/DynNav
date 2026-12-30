@@ -43,6 +43,14 @@ def configure_planner(base, overlay, planner):
         }
         layer = result["global_costmap"]["global_costmap"]["ros__parameters"]["inflation_layer"]
         layer["inflation_radius"] = C01_GLOBAL_INFLATION_RADIUS_M
+        # C01 cannot replan from an inflated cell, so the controller has to stay on
+        # the path. By default MPPI drops its path critics 0.5 m to 1.4 m from the
+        # goal. Speed and tolerances: slower approach, unchanged goal checker.
+        follow = result["controller_server"]["ros__parameters"].get("FollowPath", {})
+        if follow.get("plugin", "").endswith("MPPIController"):
+            follow["vx_max"] = min(follow["vx_max"], 0.2)
+            for critic in ("PathAlignCritic", "PathFollowCritic", "PathAngleCritic", "GoalAngleCritic"):
+                follow[critic]["threshold_to_consider"] = 0.15
     elif planner == "c01_shadow":
         # Retain the normal BT planner; explicit ComputePathToPose IDs only.
         ids = params["planner_plugins"]

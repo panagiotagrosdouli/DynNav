@@ -59,7 +59,7 @@
       "runner": "contributions/02_uncertainty_calibration/experiments/eval_uncertainty_calibration.py",
       "smoke_arguments": [
         "--n",
-        "200",
+        "4000",
         "--seed",
         "13"
       ],

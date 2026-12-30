@@ -235,6 +235,10 @@ def parameters(r,m,nav2,slam):
         if lo[1] != 0. or hi[1] != 0. or lo[2] != -hi[2]:
             raise ValueError("unexpected dedicated differential-drive velocity contract")
         plugin.update(vx_min=lo[0], vx_max=hi[0], vy_max=0., wz_max=hi[2])
+        # With the 0.5 m default these sub-metre missions align to the goal yaw
+        # too early and stall beside the goal, just outside its tolerance.
+        if "GoalAngleCritic" in plugin:
+            plugin["GoalAngleCritic"]["threshold_to_consider"]=.15
         # Do not increase acceleration capability above the supplied smoother.
         if "max_accel" in v and "max_decel" in v:
             plugin["ax_max"] = min(float(plugin["ax_max"]), float(v["max_accel"][0]))

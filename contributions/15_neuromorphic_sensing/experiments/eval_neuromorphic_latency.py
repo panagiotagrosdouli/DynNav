@@ -27,6 +27,7 @@ from neuromorphic_benchmark import (  # noqa: E402
     evaluate_event_detector,
     evaluate_frame_baseline,
     moving_obstacle_frames,
+    trained_readout,
 )
 
 RESULTS_DIR = Path("contributions/15_neuromorphic_sensing/results")
@@ -54,7 +55,10 @@ def main() -> None:
     rows: list[dict[str, float | int | bool | str]] = []
     for name, speed in scenarios:
         frames = moving_obstacle_frames(speed_px_per_frame=speed)
-        for metrics in [evaluate_event_detector(frames), evaluate_frame_baseline(frames)]:
+        # The obstacle is already visible in the first frame, so the frame baseline
+        # needs no time here. See eval_trained_onset_latency.py for onset latency.
+        for metrics in [evaluate_event_detector(frames), evaluate_event_detector(frames, readout=trained_readout()),
+                        evaluate_frame_baseline(frames)]:
             rows.append({"scenario": name, "speed_px_per_frame": speed, **metrics.to_dict()})
 
     write_csv(args.out, rows)

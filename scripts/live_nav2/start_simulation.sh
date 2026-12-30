@@ -18,6 +18,10 @@ stop_simulation() {
 start_simulation() {
   local out="$1" attempt attempts=3
   shift
+  if [[ -z "${DYNNAV_REAL_GZ:-}" ]]; then
+    DYNNAV_REAL_GZ="$(command -v gz)"
+    export DYNNAV_REAL_GZ PATH="$PWD/scripts/live_nav2/bin:$PATH"
+  fi
   for attempt in $(seq 1 "$attempts"); do
     setsid timeout --signal=INT --kill-after=20s 18m \
       ros2 launch dynnav_bringup dynnav_turtlebot3.launch.py "$@" autostart:=False >"$out/launch.log" 2>&1 &

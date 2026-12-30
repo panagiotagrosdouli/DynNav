@@ -52,6 +52,7 @@ class DVSSimulatorConfig:
     threshold_neg: float = 0.15    # log-intensity change to fire OFF event
     noise_rate: float = 0.001      # fraction of pixels firing spurious events/frame
     refractory_us: float = 500.0   # refractory period in µs
+    seed: int | None = None        # None draws fresh timestamp jitter and noise
 
 
 class DVSSimulator:
@@ -69,6 +70,7 @@ class DVSSimulator:
             (self.cfg.height, self.cfg.width)
         )
         self._t_us = 0.0
+        self._rng = np.random.default_rng(self.cfg.seed)
 
     def process_frame(self, frame: np.ndarray,
                       dt_us: float = 10_000.0) -> list[DVSEvent]:
@@ -83,7 +85,7 @@ class DVSSimulator:
         log_frame = np.log(np.clip(frame, 1e-6, 1.0))
 
         events: list[DVSEvent] = []
-        rng = np.random.default_rng()
+        rng = self._rng
 
         # Determine which pixels have a valid reference
         has_ref = self._log_ref > -np.inf
@@ -194,7 +196,26 @@ class SNNObstacleDetector:
         rng = np.random.default_rng(0)
         # Random weights (train offline; here initialised randomly)
         self.W = rng.standard_normal((grid_n * grid_m, 2)) * 0.5
+        self.bias = np.zeros(grid_n * grid_m)
         self.neurons = [LIFNeuron(self.lif_cfg) for _ in range(grid_n * grid_m)]
+
+    def firing_current(self, n_steps: int = 10) -> float:
+        """Smallest constant input that makes a rested neuron spike within n_steps."""
+        cfg = self.lif_cfg
+        return cfg.v_thresh / (1.0 - np.exp(-n_steps * cfg.dt / cfg.tau_mem))
+
+    def load_readout(self, weights: np.ndarray, bias: float, n_steps: int = 10) -> None:
+        """Install one trained linear readout, shared by all cells.
+
+        ``weights @ [on, off] + bias > 0`` becomes "the neuron spikes": the
+        decision boundary is moved to the firing current. The default random
+        weights stay far below that current, so they can never fire.
+        """
+        weights = np.asarray(weights, dtype=float)
+        if weights.shape != (2,) or not np.all(np.isfinite([*weights, bias])):
+            raise ValueError("readout needs two finite weights and a finite bias")
+        self.W = np.tile(weights, (self.gn * self.gm, 1))
+        self.bias = np.full(self.gn * self.gm, bias + self.firing_current(n_steps))
 
     def detect(self, surface: np.ndarray,
                n_steps: int = 10) -> np.ndarray:
@@ -215,7 +236,7 @@ class SNNObstacleDetector:
                 # Aggregate event energy
                 i_on = cell[:, :, 0].mean()
                 i_off = cell[:, :, 1].mean()
-                i_ext = float(np.array([i_on, i_off]) @ self.W[idx])
+                i_ext = float(np.array([i_on, i_off]) @ self.W[idx] + self.bias[idx])
                 if self.neurons[idx].step(i_ext):
                     spike_counts[idx] += 1
 

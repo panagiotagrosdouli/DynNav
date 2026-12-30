@@ -9,14 +9,15 @@ launchpid=
 recpid=
 cleanup() {
   if [[ -n "$recpid" ]]; then kill -INT "$recpid" 2>/dev/null || true; wait "$recpid" || true; fi
-  if [[ -n "$launchpid" ]]; then kill -TERM "$launchpid" 2>/dev/null || true; wait "$launchpid" || true; fi
+  if [[ -n "$launchpid" ]]; then stop_simulation "$launchpid"; fi
   kill "$wm" 2>/dev/null || true
 }
 trap cleanup EXIT
 export XDG_RUNTIME_DIR="$(mktemp -d)"
 chmod 700 "$XDG_RUNTIME_DIR"
-timeout --signal=INT --kill-after=20s 8m ros2 launch dynnav_bringup dynnav_turtlebot3.launch.py slam:=True headless:=False use_rviz:=True planner:=baseline >"$out/launch.log" 2>&1 &
-launchpid=$!
+source scripts/live_nav2/start_simulation.sh
+start_simulation "$out" slam:=True headless:=False use_rviz:=True planner:=baseline
+launchpid="$SIMULATION_PID"
 probe=ros2_ws/src/dynnav_bringup/scripts
 python3 "$probe/probe_live_slam.py" --timeout 180 --out "$out/readiness.json"
 kill -0 "$launchpid"

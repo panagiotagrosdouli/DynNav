@@ -233,3 +233,21 @@ Distinguish causal intervention effects from associations.
 Controlled mathematical studies are not observed physical interventions.
 
 Acquire documented interventions and independent outcome labels; state identification assumptions and test confounding.
+
+## Fault recovery benchmark (30 December 2026)
+
+The registered ranking forces each node to zero, but the healthy value of `map_accuracy` and `obstacle_detection` is one, and nodes downstream of a fault also score highly. `mechanism_anomaly_ranking` first recovers each node's own noise from the observed values, then ranks the deviation its parents do not explain.
+
+Top-1 recovery over 2,000 random episodes with one injected fault (chance is 0.20):
+
+| Measurement noise | Outcome magnitude | Zero intervention | Neutral intervention | Mechanism anomaly |
+|---:|---:|---:|---:|---:|
+| 0 | 0.484 | 0.526 | 0.450 | **0.984** |
+| 0.05 | 0.477 | 0.523 | 0.450 | **0.923** |
+| 0.10 | 0.465 | 0.522 | 0.455 | **0.817** |
+
+At noise 0.10, faults in `obstacle_detection` and `path_risk` are recovered in about 0.62 of episodes. The method knows the exact hand-written model and sees every node, so this is an upper bound and not evidence of causal discovery on robot data.
+
+```bash
+python contributions/14_causal_risk_attribution/experiments/eval_root_cause_recovery.py --out /tmp/c14.csv
+```
