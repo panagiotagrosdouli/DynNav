@@ -22,7 +22,7 @@
 | Δω το διαδραστικό εργαστήριο | [Streamlit dashboard](app/README.md) |
 | Κατανοήσω την κεντρική συνεισφορά | [CORE_CONTRIBUTION.md](CORE_CONTRIBUTION.md) |
 | Ελέγξω τα τεκμήρια | [Πίνακα ισχυρισμών–τεκμηρίων](CLAIM_EVIDENCE_MATRIX.md) |
-| Εκτελέσω ROS 2 / Nav2 | [Τεκμηρίωση ROS 2](docs/REPOSITORY_GUIDE.md#ros-2--nav2) |
+| Εκτελέσω ROS 2 / Nav2 | [Τεκμηρίωση ROS 2](docs/RESEARCH_RECORD_GR.md#ros-2-jazzy--nav2) |
 
 ## Ερευνητικά αποτελέσματα
 

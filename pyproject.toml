@@ -50,7 +50,7 @@ researcher = [
   "httpx>=0.27,<1",
   "uvicorn[standard]>=0.30,<1",
   "python-multipart>=0.0.9,<1",
-  "pypdf>=5,<7",
+  "pypdf>=7.2,<8",
 ]
 lilocbench = [
   "rosbags>=0.10,<0.12",

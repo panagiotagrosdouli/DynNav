@@ -34,6 +34,14 @@ def collision_free(p1, p2, grid):
             return False
     return True
 
+def lower_subtree_costs(root, delta, parents, costs):
+    """Apply a rewiring gain to a node and all of its descendants."""
+    pending = [root]
+    while pending:
+        node = pending.pop()
+        costs[node] += delta
+        pending.extend(child for child, parent in parents.items() if parent == node)
+
 # -----------------------------
 # Baseline RRT*
 # -----------------------------
@@ -59,6 +67,9 @@ def rrt_star(grid, start, goal, step=4, radius=15, max_iters=4000):
                int(nearest[1] + step * math.sin(theta)))
 
         if new[0] < 0 or new[0] >= GRID_H or new[1] < 0 or new[1] >= GRID_W:
+            continue
+        if new in costs:
+            # Re-adding a node would re-parent it under its own descendant and create a cycle.
             continue
         if not collision_free(nearest, new, grid):
             continue
@@ -91,7 +102,7 @@ def rrt_star(grid, start, goal, step=4, radius=15, max_iters=4000):
                 c = costs[new] + dist(new, nb)
                 if c < costs.get(nb, float("inf")):
                     parents[nb] = new
-                    costs[nb] = c
+                    lower_subtree_costs(nb, c - costs[nb], parents, costs)
 
         # check goal
         if dist(new, goal) < 5 and collision_free(new, goal, grid):
@@ -104,8 +115,9 @@ def rrt_star(grid, start, goal, step=4, radius=15, max_iters=4000):
 
     path = None
     if best_goal is not None:
-        parents[goal] = best_goal
-        costs[goal] = best_cost
+        if best_goal != goal:
+            parents[goal] = best_goal
+            costs[goal] = best_cost
         path = []
         cur = goal
         while cur is not None:
@@ -191,6 +203,9 @@ def informed_rrt_star(grid, start, goal, step=4, radius=15, max_iters=4000):
 
         if new[0] < 0 or new[0] >= GRID_H or new[1] < 0 or new[1] >= GRID_W:
             continue
+        if new in costs:
+            # Re-adding a node would re-parent it under its own descendant and create a cycle.
+            continue
         if not collision_free(nearest, new, grid):
             continue
 
@@ -220,7 +235,7 @@ def informed_rrt_star(grid, start, goal, step=4, radius=15, max_iters=4000):
                 c = costs[new] + dist(new, nb)
                 if c < costs.get(nb, float("inf")):
                     parents[nb] = new
-                    costs[nb] = c
+                    lower_subtree_costs(nb, c - costs[nb], parents, costs)
 
         # check goal
         if dist(new, goal) < 5 and collision_free(new, goal, grid):
@@ -233,8 +248,9 @@ def informed_rrt_star(grid, start, goal, step=4, radius=15, max_iters=4000):
 
     path = None
     if best_goal is not None:
-        parents[goal] = best_goal
-        costs[goal] = best_cost
+        if best_goal != goal:
+            parents[goal] = best_goal
+            costs[goal] = best_cost
         path = []
         cur = goal
         while cur is not None:

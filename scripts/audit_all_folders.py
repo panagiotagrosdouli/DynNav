@@ -104,7 +104,7 @@ def main() -> int:
         print(f"{finding['kind']}: {finding['path']} {finding.get('detail', '')}")
     # Separate historical diagnostics from canonical regression gates.
     critical = [f for f in report["findings"] if f["kind"] in {"missing tracked file", "npm manifest mismatch", "npm manifest check failed"}
-                or (f["kind"] == "parse error" and f["path"].startswith(("dynnav/", "app/", "src/dynnav_dashboard/", "ros2_ws/src/")))]
+                or (f["kind"] == "parse error" and f["path"].startswith((".github/workflows/", "dynnav/", "app/", "src/dynnav_dashboard/", "ros2_ws/src/")))]
     return int(bool(critical))
 
 

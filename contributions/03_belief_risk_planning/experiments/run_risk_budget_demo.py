@@ -1,3 +1,13 @@
+import sys
+from pathlib import Path
+
+# Shared modules live in sibling folders; declare them so the script runs from any directory.
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+for _folder in (
+    "core",
+):
+    sys.path.append(str(_REPO_ROOT / _folder))
+
 import numpy as np
 from risk_weighted_planner import _adapter_plan_with_lambda, plan_under_risk_budget
 

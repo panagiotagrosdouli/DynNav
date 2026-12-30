@@ -1,4 +1,4 @@
-"""Publish the same historical recorded-data audit in both independent web roots."""
+"""Publish the same historical recorded-data audit for the public website."""
 from __future__ import annotations
 
 import argparse
@@ -7,7 +7,7 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "docs/audits/REAL_DATA_REPLAY_2026-12-15.json"
-OUTPUTS = ("website/data/recorded-evidence.json", "vercel_app/data/recorded-evidence.json")
+OUTPUTS = ("website/data/recorded-evidence.json",)
 
 
 def validate(data: dict, root: Path) -> None:
@@ -48,7 +48,7 @@ def main() -> int:
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(raw)
-    print("Validated C00-C27 historical evidence catalogue in both web roots.")
+    print("Validated C00-C27 historical evidence catalogue for the website.")
     return 0
 
 

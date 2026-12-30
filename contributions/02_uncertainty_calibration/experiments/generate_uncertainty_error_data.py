@@ -66,7 +66,7 @@ def make_grid(width, height, density):
 
 def main():
     model_path = MODELS / "heuristic_net_unc.pt"
-    stats_path = MODELS / "planner_dataset_norm_stats.npz"
+    stats_path = ROOT / "datasets" / "planner_dataset_norm_stats.npz"
     if not model_path.exists():
         raise FileNotFoundError(model_path)
     if not stats_path.exists():

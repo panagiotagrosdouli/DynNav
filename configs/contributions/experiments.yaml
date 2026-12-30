@@ -282,7 +282,7 @@ experiments:
     experiment_id: c22_curriculum_strategies
     hypothesis: Adaptive curriculum schedules reach hard scenarios with better stability and sample efficiency than fixed difficulty schedules.
     runner: contributions/22_curriculum_rl/experiments/eval_curriculum_strategies.py
-    smoke_arguments: ["--episodes", "40"]
+    smoke_arguments: ["--episodes", "300"]  # the adaptive window is 50, so shorter runs never leave stage 1
     output_argument: --out
     artifact: c22_curriculum_strategies.csv
     optional_dependencies: []

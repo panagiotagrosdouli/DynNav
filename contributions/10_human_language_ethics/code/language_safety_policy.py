@@ -64,8 +64,8 @@ class LanguageSafetyPolicy:
                     "a lot of people",
                     "πολύς κόσμος",
                     "πολυς κοσμος",
-                    "κόσμος",
-                    "κοσμος",
+                    "κόσμο",  # stem: also matches κόσμος
+                    "κοσμο",
                 ],
                 1.6,
                 1.1,
@@ -119,8 +119,8 @@ class LanguageSafetyPolicy:
                 [
                     "elderly",
                     "old people",
-                    "ηλικιωμένοι",
-                    "ηλικιωμενοι",
+                    "ηλικιωμέν",  # stem: -οι, -ους, -ος, -η
+                    "ηλικιωμεν",
                 ],
                 1.7,
                 1.1,

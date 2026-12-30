@@ -6,7 +6,6 @@ on:
     paths:
       - "website/**"
       - "apps/web/**"
-      - "vercel_app/**"
       - "configs/contributions/registry.yaml"
       - "configs/contributions/experiments.yaml"
       - "src/dynnav_dashboard/contribution_registry.yaml"
@@ -21,7 +20,6 @@ on:
     paths:
       - "website/**"
       - "apps/web/**"
-      - "vercel_app/**"
       - "configs/contributions/registry.yaml"
       - "configs/contributions/experiments.yaml"
       - "src/dynnav_dashboard/contribution_registry.yaml"
@@ -69,30 +67,18 @@ jobs:
         run: |
           npm --prefix website ci --no-audit --no-fund
           npm --prefix apps/web ci --no-audit --no-fund
-          npm --prefix vercel_app ci --no-audit --no-fund
       # Validate the committed production lockfiles without modifying node_modules.
       # Vulnerability remediation belongs in a separate reviewed lockfile update.
       - name: Audit dependency trees
         run: |
           npm --prefix website audit --omit=dev --audit-level=high
           npm --prefix apps/web audit --omit=dev --audit-level=high
-          npm --prefix vercel_app audit --omit=dev --audit-level=high
-      - name: Type-check standalone Vercel app
-        run: npm --prefix vercel_app run typecheck
       - name: Build combined portal
         env:
           DYNNAV_SITE_BASE_PATH: /DynNav
         run: bash scripts/build_web_portal.sh
-      - name: Build standalone Vercel app
-        run: npm --prefix vercel_app run build
-      - name: Test standalone grid planner
-        run: npm --prefix vercel_app test
-      - name: Verify all 28 evidence routes on both web surfaces
-        run: |
-          npm --prefix vercel_app run start -- --hostname 127.0.0.1 --port 3100 > /tmp/dynnav-vercel.log 2>&1 &
-          pid=$!
-          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/dynnav-vercel.log' EXIT
-          python scripts/check_web_evidence_routes.py
+      - name: Verify all 28 static evidence pages
+        run: python scripts/check_web_evidence_routes.py
       - name: Verify both portal entry points
         run: |
           test -s .web-dist/index.html

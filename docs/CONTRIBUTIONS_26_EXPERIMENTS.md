@@ -338,7 +338,7 @@ python contributions/21_ppo_navigation_agent/experiments/eval_policy_safety.py -
 - **Limitation:** Synthetic learning curves do not demonstrate sample efficiency for a trained navigation agent.
 
 ```bash
-python contributions/22_curriculum_rl/experiments/eval_curriculum_strategies.py --episodes 40 --out results/contribution_suite/artifacts/c22_curriculum_strategies.csv
+python contributions/22_curriculum_rl/experiments/eval_curriculum_strategies.py --episodes 300 --out results/contribution_suite/artifacts/c22_curriculum_strategies.csv
 ```
 
 ## C23 — Gaussian Splatting Mapper

@@ -10,10 +10,14 @@ import json
 import multiprocessing as mp
 import os
 import pickle
+import sys
 import time
 from pathlib import Path
 
 import numpy as np
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+
 from federated_nav import (
     FederatedRobotClient,
     FederatedServer,

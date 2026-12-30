@@ -391,7 +391,7 @@
     "maturity": "Experimental",
     "directory": "contributions/11_vlm_navigation_agent",
     "readme": "contributions/11_vlm_navigation_agent/README.md",
-    "source": null,
+    "source": "contributions/11_vlm_navigation_agent/code",
     "renderer": "src/dynnav_dashboard/contributions/c11_vlm_goal_validation.py",
     "tests": "contributions/11_vlm_navigation_agent/tests",
     "experiment": {
@@ -426,7 +426,7 @@
     "maturity": "Experimental",
     "directory": "contributions/12_diffusion_occupancy",
     "readme": "contributions/12_diffusion_occupancy/README.md",
-    "source": null,
+    "source": "contributions/12_diffusion_occupancy/code",
     "renderer": "src/dynnav_dashboard/contributions/c12_diffusion_occupancy.py",
     "tests": "contributions/12_diffusion_occupancy/tests",
     "experiment": {
@@ -455,7 +455,7 @@
       "evidence_level": "synthetic",
       "limitation": "The lightweight predictor is a controlled proxy and not evidence for a trained diffusion model."
     },
-    "existing_results": null
+    "existing_results": "contributions/12_diffusion_occupancy/results"
   },
   {
     "id": "C13",
@@ -464,7 +464,7 @@
     "maturity": "Experimental",
     "directory": "contributions/13_latent_world_model",
     "readme": "contributions/13_latent_world_model/README.md",
-    "source": null,
+    "source": "contributions/13_latent_world_model/code",
     "renderer": "src/dynnav_dashboard/contributions/c13_world_model.py",
     "tests": "contributions/13_latent_world_model/tests",
     "experiment": {
@@ -502,7 +502,7 @@
     "maturity": "Experimental",
     "directory": "contributions/14_causal_risk_attribution",
     "readme": "contributions/14_causal_risk_attribution/README.md",
-    "source": null,
+    "source": "contributions/14_causal_risk_attribution/code",
     "renderer": "src/dynnav_dashboard/contributions/c14_causal_scm.py",
     "tests": "contributions/14_causal_risk_attribution/tests",
     "experiment": {
@@ -529,7 +529,7 @@
       "evidence_level": "synthetic",
       "limitation": "Correctness is relative to a hand-specified structural causal model."
     },
-    "existing_results": null
+    "existing_results": "contributions/14_causal_risk_attribution/results"
   },
   {
     "id": "C15",
@@ -538,7 +538,7 @@
     "maturity": "Experimental",
     "directory": "contributions/15_neuromorphic_sensing",
     "readme": "contributions/15_neuromorphic_sensing/README.md",
-    "source": null,
+    "source": "contributions/15_neuromorphic_sensing/code",
     "renderer": "src/dynnav_dashboard/contributions/c15_neuromorphic.py",
     "tests": "contributions/15_neuromorphic_sensing/tests",
     "experiment": {
@@ -572,7 +572,7 @@
     "maturity": "Experimental",
     "directory": "contributions/16_federated_nav_learning",
     "readme": "contributions/16_federated_nav_learning/README.md",
-    "source": null,
+    "source": "contributions/16_federated_nav_learning/code",
     "renderer": "src/dynnav_dashboard/contributions/c16_federated_learning.py",
     "tests": "contributions/16_federated_nav_learning/tests",
     "experiment": {
@@ -603,7 +603,7 @@
       "evidence_level": "synthetic",
       "limitation": "Synthetic client objectives do not establish performance on heterogeneous robot datasets."
     },
-    "existing_results": null
+    "existing_results": "contributions/16_federated_nav_learning/results"
   },
   {
     "id": "C17",
@@ -612,7 +612,7 @@
     "maturity": "Experimental",
     "directory": "contributions/17_topological_semantic_maps",
     "readme": "contributions/17_topological_semantic_maps/README.md",
-    "source": null,
+    "source": "contributions/17_topological_semantic_maps/code",
     "renderer": "src/dynnav_dashboard/contributions/c17_topological_maps.py",
     "tests": "contributions/17_topological_semantic_maps/tests",
     "experiment": {
@@ -646,7 +646,7 @@
     "maturity": "Experimental",
     "directory": "contributions/18_formal_safety_shields",
     "readme": "contributions/18_formal_safety_shields/README.md",
-    "source": null,
+    "source": "contributions/18_formal_safety_shields/code",
     "renderer": "src/dynnav_dashboard/contributions/c18_cbf_stl_shields.py",
     "tests": "contributions/18_formal_safety_shields/tests",
     "experiment": {
@@ -680,7 +680,7 @@
     "maturity": "Documentation Concept",
     "directory": "contributions/19_llm_mission_planner",
     "readme": "contributions/19_llm_mission_planner/README.md",
-    "source": null,
+    "source": "contributions/19_llm_mission_planner/code",
     "renderer": "src/dynnav_dashboard/contributions/c19_llm_planner.py",
     "tests": "contributions/19_llm_mission_planner/tests",
     "experiment": {
@@ -705,7 +705,7 @@
       "evidence_level": "synthetic",
       "limitation": "The benchmark uses deterministic fixtures and does not establish LLM reliability."
     },
-    "existing_results": null
+    "existing_results": "contributions/19_llm_mission_planner/results"
   },
   {
     "id": "C20",
@@ -714,9 +714,9 @@
     "maturity": "Experimental",
     "directory": "contributions/20_multimodal_failure_explainer",
     "readme": "contributions/20_multimodal_failure_explainer/README.md",
-    "source": null,
+    "source": "contributions/20_multimodal_failure_explainer/code",
     "renderer": "src/dynnav_dashboard/contributions/c20_failure_explainer.py",
-    "tests": "tests/test_contribution_experiment_suite.py",
+    "tests": "contributions/20_multimodal_failure_explainer/tests",
     "experiment": {
       "contribution_id": "C20",
       "experiment_id": "c20_failure_report_quality",
@@ -740,7 +740,7 @@
       "evidence_level": "synthetic",
       "limitation": "Automated rubric scores are not a substitute for blinded operator studies."
     },
-    "existing_results": null
+    "existing_results": "contributions/20_multimodal_failure_explainer/results"
   },
   {
     "id": "C21",
@@ -749,7 +749,7 @@
     "maturity": "Experimental",
     "directory": "contributions/21_ppo_navigation_agent",
     "readme": "contributions/21_ppo_navigation_agent/README.md",
-    "source": null,
+    "source": "contributions/21_ppo_navigation_agent/code",
     "renderer": "src/dynnav_dashboard/contributions/c21_ppo.py",
     "tests": "contributions/21_ppo_navigation_agent/tests",
     "experiment": {
@@ -778,7 +778,7 @@
       "evidence_level": "synthetic",
       "limitation": "The policies and environment are lightweight fixtures, not trained PPO deployment evidence."
     },
-    "existing_results": null
+    "existing_results": "contributions/21_ppo_navigation_agent/results"
   },
   {
     "id": "C22",
@@ -787,7 +787,7 @@
     "maturity": "Experimental",
     "directory": "contributions/22_curriculum_rl",
     "readme": "contributions/22_curriculum_rl/README.md",
-    "source": null,
+    "source": "contributions/22_curriculum_rl/code",
     "renderer": "src/dynnav_dashboard/contributions/c22_curriculum_rl.py",
     "tests": "contributions/22_curriculum_rl/tests",
     "experiment": {
@@ -797,7 +797,7 @@
       "runner": "contributions/22_curriculum_rl/experiments/eval_curriculum_strategies.py",
       "smoke_arguments": [
         "--episodes",
-        "40"
+        "300"
       ],
       "output_argument": "--out",
       "artifact": "c22_curriculum_strategies.csv",
@@ -816,7 +816,7 @@
       "evidence_level": "synthetic",
       "limitation": "Synthetic learning curves do not demonstrate sample efficiency for a trained navigation agent."
     },
-    "existing_results": null
+    "existing_results": "contributions/22_curriculum_rl/results"
   },
   {
     "id": "C23",
@@ -825,9 +825,9 @@
     "maturity": "Documentation Concept",
     "directory": "contributions/23_gaussian_splatting_mapper",
     "readme": "contributions/23_gaussian_splatting_mapper/README.md",
-    "source": null,
+    "source": "contributions/23_gaussian_splatting_mapper/code",
     "renderer": "src/dynnav_dashboard/contributions/c23_gaussian_splatting.py",
-    "tests": "tests/test_contribution_experiment_suite.py",
+    "tests": "contributions/23_gaussian_splatting_mapper/tests",
     "experiment": {
       "contribution_id": "C23",
       "experiment_id": "c23_gaussian_mapping_quality",
@@ -853,7 +853,7 @@
       "evidence_level": "synthetic",
       "limitation": "This is a 2D Gaussian proxy, not photorealistic 3D Gaussian Splatting reconstruction."
     },
-    "existing_results": null
+    "existing_results": "contributions/23_gaussian_splatting_mapper/results"
   },
   {
     "id": "C24",
@@ -862,9 +862,9 @@
     "maturity": "Documentation Concept",
     "directory": "contributions/24_nerf_uncertainty",
     "readme": "contributions/24_nerf_uncertainty/README.md",
-    "source": null,
+    "source": "contributions/24_nerf_uncertainty/code",
     "renderer": "src/dynnav_dashboard/contributions/c24_nerf_uncertainty.py",
-    "tests": "tests/test_contribution_experiment_suite.py",
+    "tests": "contributions/24_nerf_uncertainty/tests",
     "experiment": {
       "contribution_id": "C24",
       "experiment_id": "c24_nerf_uncertainty",
@@ -889,7 +889,7 @@
       "evidence_level": "synthetic",
       "limitation": "The evaluator uses synthetic uncertainty fields and does not train or render a NeRF."
     },
-    "existing_results": null
+    "existing_results": "contributions/24_nerf_uncertainty/results"
   },
   {
     "id": "C25",
@@ -898,9 +898,9 @@
     "maturity": "Experimental",
     "directory": "contributions/25_adversarial_attack_simulator",
     "readme": "contributions/25_adversarial_attack_simulator/README.md",
-    "source": null,
+    "source": "contributions/25_adversarial_attack_simulator/code",
     "renderer": "src/dynnav_dashboard/contributions/c25_adversarial.py",
-    "tests": "tests/test_contribution_experiment_suite.py",
+    "tests": "contributions/25_adversarial_attack_simulator/tests",
     "experiment": {
       "contribution_id": "C25",
       "experiment_id": "c25_attack_impact",
@@ -924,7 +924,7 @@
       "evidence_level": "synthetic",
       "limitation": "Injected numerical attacks are not an end-to-end ROS 2 penetration test."
     },
-    "existing_results": null
+    "existing_results": "contributions/25_adversarial_attack_simulator/results"
   },
   {
     "id": "C26",
@@ -933,9 +933,9 @@
     "maturity": "Experimental",
     "directory": "contributions/26_swarm_consensus",
     "readme": "contributions/26_swarm_consensus/README.md",
-    "source": null,
+    "source": "contributions/26_swarm_consensus/code",
     "renderer": "src/dynnav_dashboard/contributions/c26_bft_swarm.py",
-    "tests": "tests/test_contribution_experiment_suite.py",
+    "tests": "contributions/26_swarm_consensus/tests",
     "experiment": {
       "contribution_id": "C26",
       "experiment_id": "c26_swarm_consensus",

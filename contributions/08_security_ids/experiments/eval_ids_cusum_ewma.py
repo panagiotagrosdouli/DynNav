@@ -1,6 +1,20 @@
+import sys
+from pathlib import Path
+
+# Shared modules live in sibling folders; declare them so the script runs from any directory.
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+for _folder in (
+    "contributions/08_security_ids/code",
+):
+    sys.path.append(str(_REPO_ROOT / _folder))
+
 import matplotlib.pyplot as plt
 import numpy as np
 from attack_aware_ukf import AttackAwareUKF, SensorConfig, f_constant_velocity, h_position
+
+
+# NumPy 2 renamed trapz to trapezoid and later removed the old name.
+_trapezoid = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
 
 
 def simulate_nis(seed: int, T: int = 250, attack_start: int = 80):
@@ -107,7 +121,7 @@ def roc_pr(scores: np.ndarray, labels: np.ndarray, thresholds: np.ndarray):
 
 def auc_trapz(x, y):
     idx = np.argsort(x)
-    return float(np.trapz(y[idx], x[idx]))
+    return float(_trapezoid(y[idx], x[idx]))
 
 
 def pick_thr_by_fpr(roc_arr: np.ndarray, fpr_target: float = 0.01):

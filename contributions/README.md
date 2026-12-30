@@ -92,4 +92,13 @@ From the repository root, run the registered computational suite:
 python scripts/run_contribution_suite.py --output-dir results/contribution_suite/c01-c26  # C01–C26; C27 is theory-only
 ```
 
+A `passed` entry means the experiment ran and wrote its artifact, not that its hypothesis was supported.
+
+Run each contribution's own tests, or an older script with its retained input files:
+
+```bash
+python scripts/run_contribution_tests.py            # add --only 04 for one contribution
+python scripts/run_contribution_demo.py contributions/04_irreversibility_returnability/experiments/run_irreversibility_demo.py --out-dir /tmp/c04
+```
+
 See the [experiment registry](../configs/contributions/registry.yaml). C27 is outside the executable registry.

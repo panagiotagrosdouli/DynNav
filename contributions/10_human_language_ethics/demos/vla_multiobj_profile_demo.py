@@ -13,6 +13,16 @@ Demo: Εφαρμόζουμε διαφορετικά VLA intents σε multi-objec
 και τα συνδυάζει με βάρη από vla_risk_profiles.py.
 """
 
+import sys
+from pathlib import Path
+
+# Shared modules live in sibling folders; declare them so the script runs from any directory.
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+for _folder in (
+    "utils",
+):
+    sys.path.append(str(_REPO_ROOT / _folder))
+
 import argparse
 import csv
 from pathlib import Path

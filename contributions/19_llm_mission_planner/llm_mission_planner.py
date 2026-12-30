@@ -253,7 +253,9 @@ class LLMMissionPlanner:
         found = []
         for zone in self.cfg.known_zones:
             pattern = r"(?<!\w)(?:" + re.escape(zone.replace("_", " ")) + "|" + re.escape(zone) + r")(?!\w)"
-            match = re.search(pattern, text)
+            match = next(
+                (m for m in re.finditer(pattern, text) if zone != "start" or not _is_start_verb(text, m)), None
+            )
             if match:
                 found.append((match.start(), zone))
 
@@ -271,6 +273,12 @@ class LLMMissionPlanner:
 # ---------------------------------------------------------------------------
 # Utility
 # ---------------------------------------------------------------------------
+
+def _is_start_verb(text: str, match: re.Match) -> bool:
+    """True for "start at/from/in ..." used as an instruction, not as the place "start"."""
+    names_place = re.search(r"\b(?:to|the|at|from|via)\s+$", text[:match.start()])
+    return not names_place and re.match(r"\s+(?:at|from|in|by|with|near)\b", text[match.end():]) is not None
+
 
 def _edit_distance(a: str, b: str) -> int:
     """Simple Levenshtein distance for fuzzy zone matching."""
