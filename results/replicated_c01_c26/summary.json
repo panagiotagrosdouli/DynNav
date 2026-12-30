@@ -4,7 +4,7 @@
   "split": "final",
   "scale": 1.0,
   "protocol_sha256": "4251ba5da3fd6526497ba4bd823c939e93cafe8fe896a4a014832ffe35a671e0",
-  "study_sha256": "f7e073ccfbca91eb3976d637ddf9099a84b7caeac6ff61fedda85453656ea0cb",
+  "study_sha256": "728eb3efcb4ee00225355902fdea5356b102bedaaf3175db80ffc613b6aca063",
   "results": {
     "C01": {
       "n": 300,
@@ -122,11 +122,11 @@
     },
     "C08": {
       "n": 400,
-      "treatment_mean": 12.7025,
-      "baseline_mean": 40.7375,
-      "difference": -28.035,
-      "ci95_low": -29.985,
-      "ci95_high": -26.085,
+      "treatment_mean": 12.5725,
+      "baseline_mean": 40.56,
+      "difference": -27.9875,
+      "ci95_low": -29.9100625,
+      "ci95_high": -26.04,
       "p_two_sided": 9.999000099990002e-05,
       "units_better": 346,
       "units_worse": 27,
@@ -186,14 +186,14 @@
     },
     "C12": {
       "n": 300,
-      "treatment_mean": 0.03227021244044105,
+      "treatment_mean": 0.032394185275770725,
       "baseline_mean": 0.04407780321935813,
-      "difference": -0.011807590778917075,
-      "ci95_low": -0.01292324371333234,
-      "ci95_high": -0.010735675864309693,
+      "difference": -0.011683617943587403,
+      "ci95_low": -0.012833647014767241,
+      "ci95_high": -0.010571615380196213,
       "p_two_sided": 9.999000099990002e-05,
-      "units_better": 280,
-      "units_worse": 20,
+      "units_better": 275,
+      "units_worse": 25,
       "secondary_means": {
         "persistence_brier": 0.07723958333333333
       },
@@ -396,21 +396,21 @@
     "C25": {
       "n": 200,
       "treatment_mean": 0.9755000000000001,
-      "baseline_mean": 0.9558333333333334,
-      "difference": 0.0196666666666667,
-      "ci95_low": 0.009333333333333367,
-      "ci95_high": 0.030000000000000037,
-      "p_two_sided": 0.0007999200079992001,
-      "units_better": 103,
-      "units_worse": 35,
+      "baseline_mean": 0.9570000000000001,
+      "difference": 0.018500000000000027,
+      "ci95_low": 0.008000000000000031,
+      "ci95_high": 0.029000000000000022,
+      "p_two_sided": 0.0010998900109989002,
+      "units_better": 93,
+      "units_worse": 34,
       "secondary_means": {
         "false_alarms": 0.04800000000000001,
-        "false_alarms_baseline": 0.04,
+        "false_alarms_baseline": 0.047000000000000014,
         "detects_add": 1.0,
         "detects_remove": 0.997,
         "detects_blind": 1.0
       },
-      "p_holm": 0.003999600039996,
+      "p_holm": 0.0054994500549945015,
       "verdict": "supported"
     },
     "C26": {

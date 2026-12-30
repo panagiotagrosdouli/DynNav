@@ -4,7 +4,7 @@
 <!-- replicated-study:start -->
 **Replicated simulation test: supported.** The trained diffusion model predicts moving occupancy better than a tuned blur of the last frame.
 
-Brier score three steps ahead (lower is better): 0.0323 against 0.0441 for the baseline (last frame with tuned blur); difference -0.0118 [-0.0129, -0.0107], 95% CI, 300 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
+Brier score three steps ahead (lower is better): 0.0324 against 0.0441 for the baseline (last frame with tuned blur); difference -0.0117 [-0.0128, -0.0106], 95% CI, 300 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
 <!-- replicated-study:end -->
 
 ## Comparative evaluation

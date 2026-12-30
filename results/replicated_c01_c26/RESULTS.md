@@ -15,11 +15,11 @@ Difference is method minus baseline with a 95% bootstrap interval over units. Th
 | C05 | mode changes per run (lower) | single threshold | 300 | 6.21 | 33.9 | -27.7 [-28.5, -27] | 0.0026 | mechanism | **supported** |
 | C06 | goal reached within battery (higher) | shortest path that charges only when passing a station | 300 | 0.64 | 0.353 | 0.287 [0.237, 0.337] | 0.0026 | open | **supported** |
 | C07 | held-out probability that a way back remains (higher) | information gain per distance | 200 | 0.887 | 0.838 | 0.0491 [0.0275, 0.0739] | 0.0026 | open | **supported** |
-| C08 | steps to alarm at equal false-alarm rate (lower) | single-sample threshold | 400 | 12.7 | 40.7 | -28 [-30, -26.1] | 0.0026 | open | **supported** |
+| C08 | steps to alarm at equal false-alarm rate (lower) | single-sample threshold | 400 | 12.6 | 40.6 | -28 [-29.9, -26] | 0.0026 | open | **supported** |
 | C09 | all robots arrive without conflict (higher) | independent shortest paths | 200 | 0.97 | 0.29 | 0.68 [0.615, 0.745] | 0.0026 | open | **supported** |
 | C10 | distance driven above 0.3 m/s excess speed within 1.2 m of a person (lower) | constant speed | 300 | 0.0376 | 0.833 | -0.796 [-0.902, -0.696] | 0.0026 | mechanism | **supported** |
 | C11 | balanced accuracy of accepting goals (higher) | confidence threshold | 200 | 0.865 | 0.595 | 0.27 [0.265, 0.275] | 0.0026 | mechanism | **supported** |
-| C12 | Brier score three steps ahead (lower) | last frame with tuned blur | 300 | 0.0323 | 0.0441 | -0.0118 [-0.0129, -0.0107] | 0.0026 | open | **supported** |
+| C12 | Brier score three steps ahead (lower) | last frame with tuned blur | 300 | 0.0324 | 0.0441 | -0.0117 [-0.0128, -0.0106] | 0.0026 | open | **supported** |
 | C13 | position error after 4 s (lower) | kinematic rollout | 300 | 0.023 | 0.162 | -0.139 [-0.148, -0.131] | 0.0026 | open | **supported** |
 | C14 | top-1 cause accuracy (higher) | largest deviation | 200 | 0.939 | 0.492 | 0.447 [0.44, 0.454] | 0.0026 | open | **supported** |
 | C15 | detection latency in ms with misses counted as the full remainder (lower) | tuned frame camera at 30 Hz | 200 | 3.25 | 29.3 | -26 [-29.3, -22.9] | 0.0026 | open | **supported** |
@@ -32,7 +32,7 @@ Difference is method minus baseline with a 95% bootstrap interval over units. Th
 | C22 | steps to goal on the hardest stage (lower) | PPO trained only on the hardest stage | 40 | 132 | 116 | 15.8 [-2.35, 33.6] | 0.2889 | open | **not shown** |
 | C23 | occupancy IoU (higher) | grid of cells hit at least once | 60 | 0.674 | 0.603 | 0.0709 [0.0649, 0.0771] | 0.0026 | open | **supported** |
 | C24 | rank correlation of uncertainty with true depth error (higher) | depth spread along the ray | 40 | 0.482 | 0.477 | 0.00414 [-0.0557, 0.0667] | 0.8989 | open | **not shown** |
-| C25 | balanced accuracy at a 5% calibrated false-alarm rate (higher) | earlier geometric score with the same calibration | 200 | 0.976 | 0.956 | 0.0197 [0.00933, 0.03] | 0.0040 | open | **supported** |
+| C25 | balanced accuracy at a 5% calibrated false-alarm rate (higher) | earlier geometric score with the same calibration | 200 | 0.976 | 0.957 | 0.0185 [0.008, 0.029] | 0.0055 | open | **supported** |
 | C26 | valid near-shortest plan chosen (higher) | lowest advertised cost | 300 | 1 | 0 | 1 [1, 1] | 0.0026 | open | **supported** |
 
 ## Secondary measurements
@@ -61,5 +61,5 @@ Difference is method minus baseline with a 95% bootstrap interval over units. Th
 | C22 | success 0.834, success baseline 0.933 |
 | C23 | gaussians per hit cell 0.477 |
 | C24 | mean depth error 0.235 |
-| C25 | false alarms 0.048, false alarms baseline 0.04, detects add 1, detects remove 0.997, detects blind 1 |
+| C25 | false alarms 0.048, false alarms baseline 0.047, detects add 1, detects remove 0.997, detects blind 1 |
 | C26 | usable with three liars 0.587 |

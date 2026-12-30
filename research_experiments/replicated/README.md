@@ -11,6 +11,10 @@ python research_experiments/replicated/study.py --out results/replicated_c01_c26
 python research_experiments/replicated/report.py results/replicated_c01_c26
 ```
 
+## Second run
+
+The full study ran twice. After the first run, review found that the fitting data of C08, C12 and C25 used the same random seed as one final unit each. That seed was changed (`b3dcec6a`) and everything was run again; the protocol was not touched. The reported numbers are from the second run. No verdict changed, and the other 23 contributions gave identical values in both runs.
+
 ## Outcome
 
 23 hypotheses are supported and three are not shown:
