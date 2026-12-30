@@ -43,3 +43,13 @@ def test_invalid_use_is_rejected():
         cal.CoverageCalibrator(1, level=0.99).fit([1.0, 2.0], [1.0, 1.0])
     with pytest.raises(RuntimeError):
         cal.CoverageCalibrator().transform([1.0])
+
+
+def test_tied_sigmas_merge_bins_instead_of_failing():
+    error = np.arange(1.0, 101.0) / 100
+    fitted = cal.CoverageCalibrator(10).fit(error, np.ones(100))
+    assert fitted.scales_.size == 1
+    assert fitted.scales_[0] == pytest.approx(cal.CoverageCalibrator(1).fit(error, np.ones(100)).scales_[0])
+    mixed = np.r_[np.full(95, 1.0), [2.0, 2.5, 3.0, 3.5, 4.0]]
+    fitted = cal.CoverageCalibrator(10).fit(error, mixed)
+    assert np.all(np.isfinite(fitted.transform(mixed))) and fitted.scales_.size == fitted.edges_.size + 1

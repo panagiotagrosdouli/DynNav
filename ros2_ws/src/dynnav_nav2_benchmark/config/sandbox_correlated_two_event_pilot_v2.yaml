@@ -1,5 +1,5 @@
 # Second protocol version. It differs from sandbox_correlated_two_event_pilot.yaml
-# in how a one-cell diagonal observation is judged and in how a closure is kept
+# in how a skipped cell is judged and in how a closure is kept
 # and confirmed in the costmap; scenario, seed, events and joint law are identical. The first version stays available for its results.
 # Not a held-out efficacy benchmark. Both blocker centers are from existing
 # single-event configurations; the two-event geometry has not been validated.
@@ -27,9 +27,9 @@ minimum_lethal_cell_increase: 15
 observation_settle_s: 2.0
 reset_pose_tolerance_m: 0.4
 observation_poll_period_s: 0.01
-# Nav2 MPPI vx_max. Diagonal samples are accepted only if the robot could not have
-# travelled one cell in between and no trigger edge touches the crossed corner.
-corner_crossing_max_speed_mps: 0.5
+# A skipped cell invalidates the trial unless the robot could not have reached any
+# trigger edge in the interval. 0.5 m/s is the Nav2 MPPI vx_max.
+unobserved_motion: {max_speed_mps: 0.5, localization_allowance_m: 0.05, max_interval_s: 0.25}
 execution_timeout_s: 75.0
 wall_timeout_s: 150.0
 recovery_budget_m: 5.0
@@ -57,7 +57,7 @@ repetitions: 1
 protocol_notes:
   - Each repetition samples one complete common-cause realization shared by all planners.
   - Only observed adjacent directed transitions activate events; no planned path or interpolated gap activates an event.
-  - Observation gaps invalidate the trial, except bounded corner crossings that cannot contain a trigger edge; those are recorded and activate nothing.
+  - Observation gaps invalidate the trial, except where the declared motion bound excludes every trigger edge; those are recorded and activate nothing.
   - Repeated or stale TF stamps are ignored.
   - Injection acknowledgement and costmap-observed closure are separate; missing required closure observation invalidates a trial.
   - No efficacy claim from one paired pilot or unvalidated geometry. Retain all invalid trials.

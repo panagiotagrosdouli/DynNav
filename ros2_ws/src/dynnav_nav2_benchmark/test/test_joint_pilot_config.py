@@ -43,7 +43,7 @@ def test_second_protocol_differs_only_in_observation_rules():
     first = load_pilot(folder / "sandbox_correlated_two_event_pilot.yaml")
     second = load_pilot(folder / "sandbox_correlated_two_event_pilot_v2.yaml")
     changed = {k for k in second if k not in first or first[k] != second[k]}
-    assert changed == {"corner_crossing_max_speed_mps", "global_raytrace_max_range_m", "blocker_minimum_cost",
+    assert changed == {"unobserved_motion", "global_raytrace_max_range_m", "blocker_minimum_cost",
                        "minimum_lethal_cell_increase", "protocol_notes"}
     assert first.keys() <= second.keys()
 

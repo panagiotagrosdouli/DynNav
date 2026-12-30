@@ -38,8 +38,8 @@ from dynnav_nav2_benchmark.dynamic_runner import (
 from dynnav_nav2_benchmark.history_execution import world_to_cell
 from dynnav_nav2_benchmark.joint_pilot_config import compile_model, load_pilot
 from dynnav_nav2_benchmark.multi_hazard_runtime import (
-    CornerCrossingBound,
     MultiHazardRuntime,
+    UnobservedMotionBound,
     paired_uniform,
 )
 from dynnav_nav2_benchmark.reset_settling import ResetSettlingGate
@@ -99,8 +99,9 @@ def observe_reset(nav,buffer,p,deadline,earliest_stamp):
 
 def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent,tf_trace_path):
     model,names,_=compile_model(p,*expected_geometry)
-    speed=p.get("corner_crossing_max_speed_mps")
-    bound=CornerCrossingBound(float(speed),expected_geometry[2]) if speed is not None else None
+    limits=p.get("unobserved_motion")
+    bound=UnobservedMotionBound(**limits,origin_x=expected_geometry[0],origin_y=expected_geometry[1],
+                                resolution_m=expected_geometry[2]) if limits else None
     state=MultiHazardRuntime(model,draw,bound)
     if latent!=state.latent_cells:
         raise ValueError("latent law mismatch")
@@ -282,7 +283,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent,tf_
             "runtime_audit":audit,
             "injection":injection,"baseline_lethal_counts":counts,"final_lethal_counts":post_counts,
             "accepted_samples":accepted_samples,"stale_samples":stale_samples,
-            "sampling_gaps":state.gaps,"corner_crossings":state.corner_crossings,"tf_lookup_failures":transform_failures,
+            "sampling_gaps":state.gaps,"harmless_gaps":state.harmless_gaps,"tf_lookup_failures":transform_failures,
             "observed_transition_trace":trace,"tf_diagnostic_file":tf_trace_path.name,
             "navigation_success":success,
             "navigation_error_code":code,"navigation_error_message":message,

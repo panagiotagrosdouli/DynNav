@@ -241,6 +241,14 @@ class CoverageCalibrator:
             raise ValueError("n_bins must be >= 1 and level must be in (0, 1).")
         # Bin edges come from sigma alone, never from the errors.
         self.edges_ = np.unique(np.quantile(sig, np.linspace(0, 1, self.n_bins + 1)[1:-1]))
+        # Tied sigmas can leave a bin empty or too small for the requested quantile.
+        needed = int(np.ceil(self.level / (1 - self.level)))
+        while self.edges_.size:
+            sizes = np.bincount(self._bin(sig), minlength=self.edges_.size + 1)
+            smallest = int(np.argmin(sizes))
+            if sizes[smallest] >= needed:
+                break
+            self.edges_ = np.delete(self.edges_, min(smallest, self.edges_.size - 1))
         ratio = err / sig
         index = self._bin(sig)
         scales = []
