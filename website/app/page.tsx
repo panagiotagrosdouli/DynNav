@@ -2,6 +2,7 @@ import { ContributionExplorer } from "../components/contribution-explorer";
 import { RealDataTrajectory } from "../components/real-data-trajectory";
 
 const evidence = [
+  ["Replicated C01–C26 study", "One registered hypothesis per contribution over 5,922 paired simulated trials: 23 supported, three not shown (C04, C22, C24).", "available", "https://github.com/panagiotagrosdouli/DynNav/blob/main/results/replicated_c01_c26/RESULTS.md"],
   ["C01–C26 smoke suite", "All tracks have registered controlled smoke experiments; this is not a live pass badge.", "registered", "https://github.com/panagiotagrosdouli/DynNav/blob/main/configs/contributions/experiments.yaml"],
   ["Python CI", "Open GitHub Actions for current run results; this static site does not cache a status.", "linked", "https://github.com/panagiotagrosdouli/DynNav/actions/workflows/ci.yml"],
   ["ROS map lab", "The Streamlit app supports ROS YAML + PGM/PNG intake and a static A* baseline.", "available", "https://github.com/panagiotagrosdouli/DynNav/blob/main/app/pages/05_Belief_Mapping_Lab.py"],

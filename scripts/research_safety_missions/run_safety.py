@@ -1,15 +1,21 @@
 """Execute original C05 and C18 algorithms with actual rendered LiDAR and ROS2 actuation."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+# Folders of the repository modules imported below.
+sys.path.extend(str(Path(__file__).resolve().parents[2] / folder) for folder in (
+    "scripts/research_fleet",
+))
+
 import argparse
 import csv
 import importlib.util
 import json
 import math
 import subprocess
-import sys
 import time
-from pathlib import Path
 
 import numpy as np
 import rclpy

@@ -24,7 +24,11 @@ Held-out probability that a way back remains (higher is better): 0.887 against 0
 <!-- dynnav-research-video:start -->
 ### Dedicated ROS 2 / Gazebo recording
 
-Recording publication slot; simulation is not physical validation or proof of efficacy.
+![C07 original simulation excerpt](robot/research_video.gif)
+
+[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16933978007) · [Video provenance](robot/research_video.json)
+
+Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
 ## Recorded Gazebo motion · C07

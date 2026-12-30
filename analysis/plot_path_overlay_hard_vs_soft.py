@@ -1,3 +1,13 @@
+import sys
+from pathlib import Path
+
+# Folders of the repository modules imported below.
+sys.path.extend(str(Path(__file__).resolve().parents[1] / folder) for folder in (
+    "contributions/04_irreversibility_returnability/code",
+    "contributions/04_irreversibility_returnability/experiments",
+    "core",
+))
+
 # plot_path_overlay_hard_vs_soft.py
 import numpy as np
 import matplotlib.pyplot as plt

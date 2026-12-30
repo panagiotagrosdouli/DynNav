@@ -1,3 +1,12 @@
+import sys
+from pathlib import Path
+
+# Folders of the repository modules imported below.
+sys.path.extend(str(Path(__file__).resolve().parents[1] / folder) for folder in (
+    "contributions/04_irreversibility_returnability/code",
+    "contributions/04_irreversibility_returnability/experiments",
+))
+
 # build_world_context.py
 import numpy as np
 from dataclasses import dataclass

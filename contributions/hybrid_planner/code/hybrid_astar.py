@@ -17,6 +17,14 @@ returned path costs at most (1 + ε) × optimal.
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+# Folders of the repository modules imported below.
+sys.path.extend(str(Path(__file__).resolve().parents[3] / folder) for folder in (
+    "contributions/learned_uncertainty_astar/code",
+))
+
 import heapq
 import math
 from dataclasses import dataclass, field

@@ -247,22 +247,25 @@ class LLMMissionPlanner:
     def _keyword_fallback(self, instruction: str) -> Mission:
         """
         Simple keyword extractor: finds known zone names in the instruction
-        and builds a mission in order of appearance.
+        and builds a mission in order of appearance. "A after B" and
+        "before A, B" are put in visiting order, and zones the instruction
+        excludes ("do not enter the B") are left out.
         """
         text = instruction.lower()
         found = []
         for zone in self.cfg.known_zones:
             pattern = r"(?<!\w)(?:" + re.escape(zone.replace("_", " ")) + "|" + re.escape(zone) + r")(?!\w)"
             match = next(
-                (m for m in re.finditer(pattern, text) if zone != "start" or not _is_start_verb(text, m)), None
+                (m for m in re.finditer(pattern, text)
+                 if not _is_excluded(text, m) and (zone != "start" or not _is_start_verb(text, m))), None
             )
             if match:
-                found.append((match.start(), zone))
+                found.append((match.start(), match.end(), zone))
 
-        found.sort()
+        found = _visiting_order(text, sorted(found))
         wps = [
             Waypoint(label=zone, priority=i + 1)
-            for i, (_, zone) in enumerate(found)
+            for i, zone in enumerate(found)
         ]
         conf = min(0.6, 0.4 + 0.1 * len(wps)) if wps else 0.1
         logger.info("Keyword fallback: found %d zones", len(wps))
@@ -278,6 +281,37 @@ def _is_start_verb(text: str, match: re.Match) -> bool:
     """True for "start at/from/in ..." used as an instruction, not as the place "start"."""
     names_place = re.search(r"\b(?:to|the|at|from|via)\s+$", text[:match.start()])
     return not names_place and re.match(r"\s+(?:at|from|in|by|with|near)\b", text[match.end():]) is not None
+
+
+_NEGATION = re.compile(r"\b(?:do not|don't|dont|never|avoid|avoiding|without|except|skip|not)\b")
+_CLAUSE_END = re.compile(r"[.;,!?]|\b(?:but|then|instead)\b|\band\s+(?:go|head|visit|check|inspect|drive|move|return|end)\b")
+_ARTICLE = r"(?:\s+(?:visiting|checking|inspecting|going\s+to))?(?:\s+(?:the|to\s+the))?\s*"
+
+
+def _is_excluded(text: str, match: re.Match) -> bool:
+    """True when a negation governs this zone, up to the end of its clause."""
+    negations = list(_NEGATION.finditer(text, 0, match.start()))
+    return bool(negations) and not _CLAUSE_END.search(text, negations[-1].end(), match.start())
+
+
+def _visiting_order(text: str, found: list[tuple[int, int, str]]) -> list[str]:
+    """Zones in the order they are visited, given their positions in the text."""
+    order: list[str] = []
+    waiting = None  # zone named by a leading "before X", visited after the next one
+    for i, (begin, _end, zone) in enumerate(found):
+        previous_end = found[i - 1][1] if i else 0
+        link = text[previous_end:begin]
+        if i and re.fullmatch(r"\s+after" + _ARTICLE, link):
+            order.insert(len(order) - 1, zone)
+        elif waiting is None and i + 1 < len(found) and re.search(r"(?:^|[.;!?]\s*|\bbut\s+)before" + _ARTICLE + "$", link):
+            waiting = zone
+            continue
+        else:
+            order.append(zone)
+        if waiting is not None:
+            order.append(waiting)
+            waiting = None
+    return order
 
 
 def _edit_distance(a: str, b: str) -> int:

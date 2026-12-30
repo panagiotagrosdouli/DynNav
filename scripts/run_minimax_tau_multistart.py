@@ -1,3 +1,13 @@
+import sys
+from pathlib import Path
+
+# Folders of the repository modules imported below.
+sys.path.extend(str(Path(__file__).resolve().parents[1] / folder) for folder in (
+    "utils",
+    "contributions/04_irreversibility_returnability/code",
+    "contributions/04_irreversibility_returnability/experiments",
+))
+
 # run_minimax_tau_multistart.py
 import numpy as np
 import pandas as pd

@@ -7,13 +7,22 @@ claim is made.
 """
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+# Folders of the repository modules imported below.
+sys.path.extend(str(Path(__file__).resolve().parents[3] / folder) for folder in (
+    ".",
+    "contributions/03_belief_risk_planning/experiments",
+    "contributions/04_irreversibility_returnability/code",
+))
+
 import argparse
 import hashlib
 import json
 import math
 from bisect import bisect_left
 from collections import Counter
-from pathlib import Path
 
 import numpy as np
 from dynnav.mapping.occupancy_grid import (

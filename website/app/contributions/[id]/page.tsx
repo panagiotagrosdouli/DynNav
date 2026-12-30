@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import contributions from "../../../data/contributions.json";
 import authenticStatus from "../../../data/authentic-contributions.json";
 import audit from "../../../data/recorded-evidence.json";
+import { ReplicatedStudyPanel } from "../../../components/replicated-study-panel";
 import { RecordedEvidencePanel } from "../../../components/recorded-evidence-panel";
 
 const repo = "https://github.com/panagiotagrosdouli/DynNav";
@@ -77,6 +78,7 @@ export default async function ContributionPage({ params }: { params: Promise<{ i
           <span><strong>Experiment ID</strong><code>{experiment.experiment_id}</code></span>
         </div>
 
+        <ReplicatedStudyPanel id={id} />
         <RecordedEvidencePanel id={id} />
         {authentic && (
           <section className="detail-panel">

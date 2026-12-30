@@ -43,4 +43,5 @@ jobs:
           echo "Review branch: $branch" >> "$GITHUB_STEP_SUMMARY"
           gh pr create --repo panagiotagrosdouli/DynNav --base main --head "$branch" \
             --title "Embed independently reviewed Gazebo recording previews" \
-            --body "Exact reviewed artifact IDs and pinned media hashes verified. Original failures preserved. No generated motion or physical validation claim. Review the binary previews and provenance before merge."
+            --body "Exact reviewed artifact IDs and pinned media hashes verified. Original failures preserved. No generated motion or physical validation claim. Review the binary previews and provenance before merge." ||
+            echo "::warning::Branch $branch is ready, but this repository does not let GitHub Actions open pull requests. Open it by hand."

@@ -1,10 +1,19 @@
 """Reconstruct pinned recorded LiDAR windows and optionally replay via native ROS."""
+
+import sys
+from pathlib import Path
+
+# Folders of the repository modules imported below.
+sys.path.extend(str(Path(__file__).resolve().parents[3] / folder) for folder in (
+    "ros2_ws/src/dynnav_c07_next_best_view",
+    "contributions/07_next_best_view/code",
+))
+
 import argparse
 import hashlib
 import json
 import math
 import time
-from pathlib import Path
 from urllib.request import urlopen
 
 import numpy as np

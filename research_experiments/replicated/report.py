@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the study's result table and a short result block in each contribution README.
+"""Write the result table, the README result blocks (English, Greek) and the website data.
 
     python research_experiments/replicated/report.py results/replicated_c01_c26
 """
@@ -32,6 +32,23 @@ def probability(p: float) -> str:
     return f"{p:.4f}" if p >= 0.001 else f"{p:.1e}"
 
 
+def sentence(text: str) -> str:
+    return text[0].upper() + text[1:]
+
+
+def place_block(readme: Path, body: list[str]) -> None:
+    """Replace the marked block of a README, or add one near its top."""
+    block, text = "\n".join([BEGIN, *body, END]), readme.read_text(encoding="utf-8")
+    if BEGIN in text:
+        text = re.sub(re.escape(BEGIN) + ".*?" + re.escape(END), lambda _: block, text, flags=re.S)
+    else:
+        # Some READMEs open with an HTML header; place the block before their first section.
+        place = re.search(r"\A# .*$", text, flags=re.M)
+        at = place.end() if place else re.search(r"^## ", text, flags=re.M).start()
+        text = f"{text[:at].rstrip()}\n\n{block}\n\n{text[at:].lstrip()}"
+    readme.write_text(text, encoding="utf-8")
+
+
 def main() -> None:
     folder = Path(sys.argv[1])
     summary = json.loads((folder / "summary.json").read_text(encoding="utf-8"))
@@ -59,23 +76,37 @@ def main() -> None:
               for cid, row in rows.items() if row["secondary_means"]]
     (folder / "RESULTS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+    greek = yaml.safe_load((HERE / "labels_gr.yaml").read_text(encoding="utf-8"))
+    if list(greek) != list(protocol):
+        raise SystemExit("labels_gr.yaml must cover every contribution")
+    website = {}
     for cid, row in rows.items():
-        plan, readme = protocol[cid], FOLDERS[cid] / "README.md"
-        block = "\n".join([
-            BEGIN, f"**Replicated simulation test: {row['verdict']}.** {plan['hypothesis']}", "",
-            f"{plan['metric'][0].upper()}{plan['metric'][1:]} ({plan['better']} is better): {number(row['treatment_mean'])} against "
+        plan, label = protocol[cid], greek[cid]
+        place_block(FOLDERS[cid] / "README.md", [
+            f"**Replicated simulation test: {row['verdict']}.** {plan['hypothesis']}", "",
+            f"{sentence(plan['metric'])} ({plan['better']} is better): {number(row['treatment_mean'])} against "
             f"{number(row['baseline_mean'])} for the baseline ({plan['baseline']}); difference {interval(row)}, "
             f"95% CI, {row['n']} paired units. "
-            "[Protocol, limits and all results](../../research_experiments/replicated/README.md).", END])
-        text = readme.read_text(encoding="utf-8")
-        if BEGIN in text:
-            text = re.sub(re.escape(BEGIN) + ".*?" + re.escape(END), lambda _: block, text, flags=re.S)
-        else:
-            # Some READMEs open with an HTML header; place the block before their first section.
-            place = re.search(r"\A# .*$", text, flags=re.M)
-            at = place.end() if place else re.search(r"^## ", text, flags=re.M).start()
-            text = f"{text[:at].rstrip()}\n\n{block}\n\n{text[at:].lstrip()}"
-        readme.write_text(text, encoding="utf-8")
+            "[Protocol, limits and all results](../../research_experiments/replicated/README.md)."])
+        verdict = {"supported": "υποστηρίζεται", "not shown": "δεν αποδείχθηκε", "contradicted": "διαψεύδεται"}[row["verdict"]]
+        better = {"lower": "μικρότερο", "higher": "μεγαλύτερο"}[plan["better"]]
+        method, baseline = (number(row[k]).replace(".", ",") for k in ("treatment_mean", "baseline_mean"))
+        low, high, gap = (number(row[k]).replace(".", ",") for k in ("ci95_low", "ci95_high", "difference"))
+        greek_text = [
+            f"**Επαναληπτική δοκιμή σε προσομοίωση: {verdict}.** {label['hypothesis']}", "",
+            f"{sentence(label['metric'])} (καλύτερο το {better}): {method} έναντι {baseline} για τη μέθοδο αναφοράς "
+            f"({label['baseline']})· διαφορά {gap} [{low} έως {high}], ΔΕ 95%, {row['n']} ζευγαρωτές δοκιμές. "
+            "[Πρωτόκολλο, όρια και όλα τα αποτελέσματα](../../research_experiments/replicated/README.md)."]
+        place_block(FOLDERS[cid] / "README_GR.md", greek_text)
+        website[cid] = {
+            "verdict": row["verdict"], "probe": plan["probe"], "better": plan["better"], "units": row["n"],
+            "hypothesis": plan["hypothesis"], "metric": plan["metric"], "baseline": plan["baseline"],
+            "hypothesis_gr": label["hypothesis"], "verdict_gr": verdict,
+            "method_value": number(row["treatment_mean"]), "baseline_value": number(row["baseline_mean"]),
+            "difference": interval(row), "p_holm": probability(row["p_holm"]),
+        }
+    (ROOT / "website/data/replicated-study.json").write_text(
+        json.dumps({"counts": counts, "results": website}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(counts)
 
 

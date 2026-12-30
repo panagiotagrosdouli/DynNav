@@ -18,6 +18,15 @@ safe_mode_threshold_ablation.py
     mean_total_risk, mean_max_risk, mean_total_cost
 """
 
+import sys
+from pathlib import Path
+
+# Folders of the repository modules imported below.
+sys.path.extend(str(Path(__file__).resolve().parents[1] / folder) for folder in (
+    "contributions/09_multi_robot/code",
+    "utils",
+))
+
 import csv
 import random
 from typing import List, Dict, Tuple

@@ -22,9 +22,9 @@ Valid near-shortest plan chosen (higher is better): 1 against 0 for the baseline
 [Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49655654133/artifacts/16940758667) · [Video provenance](robot/research_video.json)
 
 Scope: scoped experiment; failed (exit 1). Original simulation footage, not a physical robot or proof of efficacy.
+<!-- dynnav-research-video:end -->
 
 **Scoped live implementation:** [research.py](robot/research.py). Four stationary simulated model instances and four ROS 2 nodes, intended twelve ring-neighbor rounds. This recording ended before consensus. Topic-name fix is in main; runtime revalidation remains pending. MR.CLAM evidence is separate.
-<!-- dynnav-research-video:end -->
 
 ## Recorded Gazebo motion · C26
 

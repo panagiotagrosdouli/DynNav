@@ -1,16 +1,24 @@
 project: DynNav
 branch: main
 status: active_research
-last_updated: 2026-12-14
+last_updated: 2026-12-30
 verified_main:
-  sha: 97fdf7d97403cef738858ce4fe82e1dfe90ee961
-  ci_run: 34831325240
+  sha: 91a9786e2457c3a395ced06180188c0c6d8a74a0
+  ci_run: 52846588555
   ci_status: success
   python_versions: ["3.10", "3.11", "3.12"]
   ros2_nav2: passed
   website_build: passed
   researcher_web_build: passed
   markdown_audit: passed
+replicated_study:
+  scope: C01-C26, simulation only, one registered hypothesis per contribution
+  results: results/replicated_c01_c26/RESULTS.md
+  protocol: research_experiments/replicated/protocol.yaml
+  paired_trials: 5922
+  supported: 23
+  not_shown: [C04, C22, C24]
+  contradicted: 0
 latest_reviewed_evidence:
   scope: historical exact-source run results; not full validation of current main
   full_audit: docs/audits/FULL_DYNNAV_AUDIT_2026-12-14.md

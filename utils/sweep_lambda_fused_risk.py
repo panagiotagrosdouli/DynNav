@@ -1,8 +1,16 @@
+import sys
+from pathlib import Path
+
+# Folders of the repository modules imported below.
+sys.path.extend(str(Path(__file__).resolve().parents[1] / folder) for folder in (
+    "core",
+))
+
 import math
 
 import numpy as np
 import pandas as pd
-from belief_risk_planner import GridCell, astar_risk_aware
+from risk_weighted_planner import astar_risk_weighted
 
 
 def load_fused_grid(csv_path: str) -> np.ndarray:
@@ -84,16 +92,19 @@ def main():
     H, W = grid_unc.shape
     print(f"[INFO] Grid shape: {H} x {W}")
 
-    start = GridCell(0, 0)
-    goal = GridCell(H - 1, W - 1)
+    start = (0, 0)
+    goal = (H - 1, W - 1)
+    free = np.isfinite(grid_unc)
 
     lambda_values = [0.0, 0.1, 0.3, 0.5, 0.7, 1.0]
     rows_out = []
 
     for lam in lambda_values:
         print(f"\n[INFO] Running A* with λ = {lam} ...")
-        path, total_cost = astar_risk_aware(grid_unc, start, goal, lambda_risk=lam)
-        if path is None:
+        result = astar_risk_weighted(free, np.nan_to_num(grid_unc), start, goal, lam=lam)
+        # Report the cost of the cells entered; the start cell is not a choice.
+        total_cost = result.cost - lam * float(np.nan_to_num(grid_unc)[start])
+        if not result.success:
             print("[WARN] Δεν βρέθηκε διαδρομή.")
             row = {
                 "lambda": lam,
@@ -106,7 +117,7 @@ def main():
                 "fused_max": np.nan,
             }
         else:
-            coords = np.array([(c.i, c.j) for c in path], dtype=int)
+            coords = np.array(result.path, dtype=int)
             rows = coords[:, 0]
             cols = coords[:, 1]
             metrics = path_metrics_basic(rows, cols, grid_unc)

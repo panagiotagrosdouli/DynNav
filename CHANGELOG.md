@@ -1,5 +1,14 @@
 # Changes
 
+## 2026-12-30 · Whole-repository repair
+
+- 46 older scripts could not find the modules they import and stopped at start; they run again, and a test now checks every script. An automatic import reordering had caused this in the planner and LiDAR safety missions.
+- `utils/sweep_lambda_fused_risk.py` called a planner that no longer existed; it now uses the repository's risk-weighted A* and reproduces the retained result to floating-point precision.
+- The Greek READMEs and the website show the replicated study result of each contribution. Eight READMEs show their recording in place of an empty slot.
+- C19 follows "A after B", "before A, B" and exclusions; the published C19 numbers are for the earlier parser.
+- The recorded-dataset loader rejects the target column as a feature, invalid splits and non-finite scaling.
+- `docs/LEGACY_SCRIPTS.md` explains how to run the older scripts.
+
 ## 2026-12-30 · Replicated study of C01–C26
 
 One registered hypothesis per contribution, tested over 5,922 paired simulated trials with Holm correction: 23 supported, three not shown (C04, C22, C24). Before the study, untrained or label-derived components of C12, C13, C16, C20, C22, C24 and C25 were replaced. C20's published perfect report score was an artifact of giving every failure the same causes; it is now 0.70. See `research_experiments/replicated/README.md`.
