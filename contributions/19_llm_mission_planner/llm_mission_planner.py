@@ -283,15 +283,31 @@ def _is_start_verb(text: str, match: re.Match) -> bool:
     return not names_place and re.match(r"\s+(?:at|from|in|by|with|near)\b", text[match.end():]) is not None
 
 
-_NEGATION = re.compile(r"\b(?:do not|don't|dont|never|avoid|avoiding|without|except|skip|not)\b")
-_CLAUSE_END = re.compile(r"[.;,!?]|\b(?:but|then|instead)\b|\band\s+(?:go|head|visit|check|inspect|drive|move|return|end)\b")
+_MOVE = (r"(?:enter|visit|approach|cross|check|inspect|use|access|reach|"
+         r"(?:go|drive|move|head|travel|navigate|return|get|pass|come|stop|turn|proceed)"
+         r"(?:\s+(?:in|into|to|near|through|by|at|inside|towards?|past|back|close))*)")
+_MOVING = (r"(?:entering|visiting|approaching|crossing|checking|inspecting|using|"
+           r"(?:going|driving|moving|heading|travelling|traveling|passing|stopping)"
+           r"(?:\s+(?:in|into|to|near|through|by|at|inside|towards?|past))*)")
+# Only phrases that forbid going somewhere. "Not only the A" and "do not forget the A" ask for A.
+_NEGATION = re.compile(
+    r"\b(?:do not|don't|dont|never|must not|should not|shouldn't)\s+(?:ever\s+)?" + _MOVE + r"\b"
+    r"|(?<!not )(?<!don't )(?<!dont )(?<!never )\b(?:avoid|avoiding|skip|skipping)\b"
+    r"|\bwithout\s+" + _MOVING + r"\b"
+    r"|\bexcept\b"
+    r"|\bnot\s+(?:in(?:to)?\s+|to\s+)?(?=the\s)")
+_CLAUSE_END = re.compile(r"[.;:,!?]|\b(?:but|then|instead)\b|\band\s+(?:go|head|visit|check|inspect|drive|move|return|end)\b")
 _ARTICLE = r"(?:\s+(?:visiting|checking|inspecting|going\s+to))?(?:\s+(?:the|to\s+the))?\s*"
 
 
 def _is_excluded(text: str, match: re.Match) -> bool:
     """True when a negation governs this zone, up to the end of its clause."""
     negations = list(_NEGATION.finditer(text, 0, match.start()))
-    return bool(negations) and not _CLAUSE_END.search(text, negations[-1].end(), match.start())
+    if not negations or _CLAUSE_END.search(text, negations[-1].end(), match.start()):
+        return False
+    # "Do not leave without checking the A" asks for A.
+    clause = re.split(r"[.;:,!?]", text[:negations[-1].start()])[-1]
+    return not (negations[-1].group().startswith("without") and re.search(r"\b(?:not|don't|dont|never)\b", clause))
 
 
 def _visiting_order(text: str, found: list[tuple[int, int, str]]) -> list[str]:

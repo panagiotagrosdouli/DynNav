@@ -21,6 +21,15 @@ from llm_mission_planner import LLMMissionPlanner  # noqa: E402
     ("Don't go to the kitchen but visit the office.", ["office"]),
     ("Go to the kitchen, then the office and finally the exit.", ["kitchen", "office", "exit"]),
     ("Do not hurry.", []),
+    ("Visit not only the kitchen but also the office.", ["kitchen", "office"]),
+    ("Do not forget to visit the kitchen.", ["kitchen"]),
+    ("Don't forget the kitchen and the office.", ["kitchen", "office"]),
+    ("Never skip the kitchen.", ["kitchen"]),
+    ("Do not avoid the kitchen.", ["kitchen"]),
+    ("Do not leave without checking the bedroom.", ["bedroom"]),
+    ("Go to the kitchen, not the office.", ["kitchen"]),
+    ("Visit every room except the bathroom: the kitchen, the office.", ["kitchen", "office"]),
+    ("Never go into the bedroom.", []),
 ])
 def test_order_and_exclusion(text, wanted):
     mission = LLMMissionPlanner()._keyword_fallback(text)

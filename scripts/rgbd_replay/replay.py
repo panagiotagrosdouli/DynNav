@@ -20,7 +20,8 @@ def align(z,f):
     return out
 
 
-def main(root,out):
+def main(root,out,new_run=None):
+    """Replay the retained recording, or a newer one named by its workflow run."""
     import hashlib
 
     import rclpy
@@ -34,7 +35,9 @@ def main(root,out):
     from tf2_ros import StaticTransformBroadcaster
     meta=json.loads(next(Path('contributions').glob('23_*/robot/rendered.json')).read_text())
     bag=root/'bag/bag_0.mcap'
-    if hashlib.sha256(bag.read_bytes()).hexdigest()!=meta['mcap_sha256']:
+    digest=hashlib.sha256(bag.read_bytes()).hexdigest()
+    retained=digest==meta['mcap_sha256']
+    if not retained and not new_run:
         raise ValueError('unexpected MCAP')
     reader=rosbag2_py.SequentialReader()
     reader.open(rosbag2_py.StorageOptions(uri=str(bag),storage_id='mcap'),rosbag2_py.ConverterOptions('',''))
@@ -114,7 +117,8 @@ def main(root,out):
     end=time.monotonic()+6
     while time.monotonic()<end:
         rclpy.spin_once(node,timeout_sec=.05)
-    report=dict(source=meta['artifact'],messages=len(records),filtered=ekf,rtabmap_ids=graph)
+    report=dict(source=meta['artifact'] if retained else f'actions run {new_run}',
+                mcap_sha256=digest,is_retained_recording=retained,messages=len(records),filtered=ekf,rtabmap_ids=graph)
     (out/'replay.json').write_text(json.dumps(report,indent=2,allow_nan=False))
     node.destroy_node()
     rclpy.shutdown()
@@ -123,4 +127,4 @@ def main(root,out):
 
 
 if __name__=='__main__':
-    main(Path(sys.argv[1]),Path(sys.argv[2]))
+    main(Path(sys.argv[1]),Path(sys.argv[2]),*sys.argv[3:4])
