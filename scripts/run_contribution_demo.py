@@ -3,7 +3,9 @@
 
 Older scripts read CSV, NPZ or PT files from the current directory. This runner
 works in a separate output folder and copies in each input only when the script
-reports it missing, so tracked results are never overwritten.
+reports it missing. Some scripts write next to their own source instead; their
+contribution folder is therefore snapshotted, and anything the script changed or
+created there is moved to the output folder and the original restored.
 """
 
 from __future__ import annotations
@@ -28,6 +30,28 @@ def find_input(name: str, script: Path) -> Path | None:
     own = script.relative_to(ROOT).parts[:2]
     matches.sort(key=lambda path: (path.relative_to(ROOT).parts[:2] != own, str(path)))
     return matches[0] if matches else None
+
+
+def snapshot(folder: Path) -> dict[Path, bytes]:
+    return {path: path.read_bytes() for path in folder.rglob("*") if path.is_file() and "__pycache__" not in path.parts}
+
+
+def restore(folder: Path, before: dict[Path, bytes], out_dir: Path) -> None:
+    after = snapshot(folder)
+    for path, content in after.items():
+        if before.get(path) == content:
+            continue
+        target = out_dir / "contribution" / path.relative_to(folder)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
+        print(f"output: {target}", flush=True)
+        if path in before:
+            path.write_bytes(before[path])
+        else:
+            path.unlink()
+    for path in before.keys() - after.keys():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(before[path])
 
 
 def run(script: Path, out_dir: Path, extra: list[str], timeout: int) -> int:
@@ -63,7 +87,15 @@ def main() -> int:
     script = args.script.resolve()
     if not script.is_file() or not script.is_relative_to(ROOT / "contributions"):
         parser.error("script must be a file under contributions/")
-    return run(script, args.out_dir.resolve(), args.extra, args.timeout)
+    folder = ROOT.joinpath(*script.relative_to(ROOT).parts[:2])
+    out_dir = args.out_dir.resolve()
+    if out_dir.is_relative_to(folder):
+        parser.error("--out-dir must be outside the contribution folder")
+    before = snapshot(folder)
+    try:
+        return run(script, out_dir, args.extra, args.timeout)
+    finally:
+        restore(folder, before, out_dir)
 
 
 if __name__ == "__main__":

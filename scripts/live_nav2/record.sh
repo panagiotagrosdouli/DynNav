@@ -18,9 +18,10 @@ cleanup() {
   for p in "$recpid" "$bagpid"; do
     if [[ -n "$p" ]]; then kill -INT "$p" 2>/dev/null || true; fi
   done
-  for p in "$rvizpid" "$launchpid" "$wm"; do
+  for p in "$rvizpid" "$wm"; do
     if [[ -n "$p" ]]; then kill -TERM "$p" 2>/dev/null || true; fi
   done
+  if [[ -n "$launchpid" ]]; then stop_simulation "$launchpid"; fi
 }
 trap cleanup EXIT
 # Tighten controller goal tolerance rather than weakening the displacement gate.
@@ -43,6 +44,9 @@ tracking=controller['FollowPath']
 if tracking.get('plugin','').endswith('MPPIController'):
     tracking['PathAlignCritic']['threshold_to_consider']=.15
     tracking['PathAngleCritic']['threshold_to_consider']=.15
+    # The 0.5 m default covers these whole paths: the robot aligned its yaw
+    # from the start, ignored lateral offset and stalled just outside 0.10 m.
+    tracking['GoalAngleCritic']['threshold_to_consider']=.15
     # Experimental low-speed tracking for sub-metre simulation missions.
     tracking['vx_max']=.20
     # Test retaining path-follow guidance until the terminal approach.
@@ -60,8 +64,10 @@ launch_args=(slam:=True headless:=False use_rviz:=False planner:=baseline base_p
 if [[ "$rid" == "C01" ]]; then
   launch_args+=(x_pose:=-2.0 y_pose:=0.0)
 fi
-timeout --signal=INT --kill-after=20s 12m ros2 launch dynnav_bringup dynnav_turtlebot3.launch.py "${launch_args[@]}" >"$out/launch.log" 2>&1 &
-launchpid=$!
+source scripts/live_nav2/start_simulation.sh
+# Finish lifecycle startup before recording; the mission itself is never retried.
+start_simulation "$out" "${launch_args[@]}"
+launchpid="$SIMULATION_PID"
 rviz2 -d scripts/live_nav2/research.rviz --ros-args -p use_sim_time:=true >"$out/rviz.log" 2>&1 &
 rvizpid=$!
 for i in $(seq 1 60); do

@@ -43,3 +43,30 @@ def test_demo_runner_stages_retained_inputs(tmp_path):
     )
     assert result.returncode == 0, result.stderr
     assert (tmp_path / "coverage_grid_with_uncertainty.csv").is_file()
+
+
+def test_demo_runner_keeps_results_written_beside_the_script(tmp_path):
+    folder = "contributions/01_learned_astar"
+    probe = ROOT / folder / "experiments" / "_probe_runner_isolation.py"
+    tracked = ROOT / folder / "README.md"
+    original = tracked.read_bytes()
+    probe.write_text(
+        "from pathlib import Path\n"
+        "base = Path(__file__).resolve().parents[1]\n"
+        "(base / 'README.md').write_text('overwritten')\n"
+        "(base / '_probe_new.csv').write_text('new')\n",
+        encoding="utf-8",
+    )
+    try:
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts/run_contribution_demo.py"), str(probe), "--out-dir", str(tmp_path)],
+            cwd=ROOT, capture_output=True, text=True, timeout=120,
+        )
+        assert result.returncode == 0, result.stderr
+        assert tracked.read_bytes() == original
+        assert not (ROOT / folder / "_probe_new.csv").exists()
+        assert (tmp_path / "contribution/README.md").read_text() == "overwritten"
+        assert (tmp_path / "contribution/_probe_new.csv").read_text() == "new"
+    finally:
+        tracked.write_bytes(original)
+        probe.unlink()

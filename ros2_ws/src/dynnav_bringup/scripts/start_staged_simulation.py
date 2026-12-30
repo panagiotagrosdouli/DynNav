@@ -63,7 +63,16 @@ def main():
         # The lifecycle manager advertises services before its internal
         # service-client initialization and executor are ready.
         # Require a read-only callback response, not discovery alone.
-        status=call(Trigger,f"/{manager}/is_active",Trigger.Request(),60.)
+        # A response can be lost while DDS endpoints are still matching. The query
+        # is read-only, so repeat it with a new client and record every attempt.
+        for attempt in range(1, 7):
+            report["manager_query_attempts"] = attempt
+            try:
+                status=call(Trigger,f"/{manager}/is_active",Trigger.Request(),15.)
+                break
+            except TimeoutError:
+                if attempt == 6:
+                    raise
         report["manager_initially_active"]=bool(status.success)
         if status.success:
             raise RuntimeError(f"{manager} unexpectedly active before startup")
@@ -92,7 +101,8 @@ def main():
         wait(lambda: sensors() and all(node.snapshot()["checks"][k]
              for k in ("valid_live_map", "tf_map_odom")), 90.)
         report["stages"].append("slam_and_map_tf_ready")
-        # Do not retry or bypass lifecycle failures; retain the actual outcome.
+        # Do not retry or bypass state changes here; retain the actual outcome.
+        # The caller may start a fresh simulation and keeps each attempt's report.
         # The independent occupancy exporter writes map artifacts directly.
         # Map saver activation is not a prerequisite for live navigation.
         report["map_saver_gate"] = "not required for this direct occupancy-export protocol"

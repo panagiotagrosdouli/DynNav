@@ -133,10 +133,37 @@ def paired_uniform(seed: int, scenario: str, repetition: int) -> float:
     return value / (1 << 53)
 
 
+@dataclass(frozen=True, slots=True)
+class CornerCrossingBound:
+    """Declared motion bound used to judge a one-cell diagonal observation.
+
+    A robot moving diagonally crosses a cell corner between two samples at any
+    finite rate. When it cannot have travelled one cell width in that interval,
+    the only unobserved cells are the two that share the corner.
+    """
+
+    max_speed_mps: float
+    resolution_m: float
+
+    def __post_init__(self) -> None:
+        if not all(math.isfinite(v) and v > 0 for v in (self.max_speed_mps, self.resolution_m)):
+            raise ValueError("corner crossing bound must be finite and positive")
+
+    def holds(self, a: GridCell, b: GridCell, elapsed_ns: int,
+              a_xy: tuple[float, float], b_xy: tuple[float, float]) -> bool:
+        if abs(a[0] - b[0]) != 1 or abs(a[1] - b[1]) != 1:
+            return False
+        travel = self.max_speed_mps * elapsed_ns / 1e9
+        return travel < self.resolution_m and math.dist(a_xy, b_xy) <= travel
+
+
 @dataclass(slots=True)
 class MultiHazardRuntime:
     model: JointExecutionModel
     uniform: float
+    corner_bound: CornerCrossingBound | None = None
+    previous_xy: tuple[float, float] | None = field(default=None, init=False)
+    corner_crossings: list[DirectedTransition] = field(default_factory=list, init=False)
     previous_cell: GridCell | None = field(default=None, init=False)
     previous_stamp_ns: int | None = field(default=None, init=False)
     active_mask: int = field(default=0, init=False)
@@ -167,7 +194,17 @@ class MultiHazardRuntime:
     def required_blockers(self) -> frozenset[GridCell]:
         return self.active_cells & self.latent_cells
 
-    def observe(self, cell: GridCell, stamp_ns: int) -> str | None:
+    def _harmless_corner(self, a: GridCell, b: GridCell, elapsed_ns: int,
+                         a_xy: tuple[float, float] | None, b_xy: tuple[float, float] | None) -> bool:
+        """True when a bounded corner crossing cannot have included any trigger edge."""
+        if self.corner_bound is None or a_xy is None or b_xy is None:
+            return False
+        if not self.corner_bound.holds(a, b, elapsed_ns, a_xy, b_xy):
+            return False
+        local = {a, b, (a[0], b[1]), (b[0], a[1])}
+        return not any(set(trigger.transition) <= local for trigger in self.model.triggers)
+
+    def observe(self, cell: GridCell, stamp_ns: int, xy: tuple[float, float] | None = None) -> str | None:
         """Consume quantized observations, never a path predicted by the planner."""
         if not _valid_cell(cell) or type(stamp_ns) is not int or stamp_ns < 0:
             self.failures.append("invalid_observation")
@@ -181,11 +218,18 @@ class MultiHazardRuntime:
                     self.failures.append("conflicting_observation_stamp")
                 return None
         previous = self.previous_cell
+        previous_xy = self.previous_xy
+        elapsed_ns = 0 if self.previous_stamp_ns is None else stamp_ns - self.previous_stamp_ns
+        self.previous_xy = xy
         self.previous_stamp_ns = stamp_ns
         self.previous_cell = cell
         if previous is None:
             return None
         observed = classify_observed_cells(previous, cell)
+        if observed.kind == "sampling_gap" and self._harmless_corner(previous, cell, elapsed_ns, previous_xy, xy):
+            # Record it; no intermediate cell is inferred and nothing is activated.
+            self.corner_crossings.append((previous, cell))
+            return None
         if observed.kind == "sampling_gap":
             self.gaps.append((previous, cell))
             # Conservative: without a motion bound even a non-shortest hidden
@@ -266,5 +310,6 @@ class MultiHazardRuntime:
             "unobserved_blockers": sorted(unobserved),
             "accepted_transitions": list(self.accepted_transitions),
             "sampling_gaps": list(self.gaps),
+            "corner_crossings": list(self.corner_crossings),
             "failures": list(self.failures),
         }

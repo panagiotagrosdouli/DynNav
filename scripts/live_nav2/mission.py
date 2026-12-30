@@ -110,11 +110,9 @@ class Grid:
         return costs
 
 
-def plans(rid, grid, start, target=None, base=None, policy='experimental'):
-    if policy not in ('experimental', 'baseline') or (policy == 'baseline' and rid != 'C03'):
-        raise ValueError('baseline currently supported only for C03')
-    s = grid.cell(start)
-    costs = grid.reachable(s)
+def eligible_goals(rid, grid, start, outbound=True):
+    """Return (path costs, goal cells) that satisfy every gate for this mission."""
+    costs = grid.reachable(grid.cell(start))
     options = [c for c,n in costs.items() if .42 <= math.dist(start,grid.point(c)) <= .85 and n*grid.res <= 1.3]
     # Keep C03's live evidence route in the bounded local target band used by
     # the verified repeat. The belief planner still selects the native route;
@@ -122,18 +120,25 @@ def plans(rid, grid, start, target=None, base=None, policy='experimental'):
     # unreported long-path controller-stall test.
     if rid == 'C03':
         options = [c for c in options if math.dist(start, grid.point(c)) <= .60]
-        if not options:
-            raise RuntimeError('no eligible C03 target within bounded local distance band')
     # C04 must leave enough conservative clearance for the robot to settle
     # after the outbound action result before the return handoff is planned.
     # Require one additional map cell of clearance for the outbound target;
     # never lower the base clearance gate or accept an unsafe fallback.
+    if rid == 'C04' and outbound:
+        options = [c for c in options if grid.clear[c[1], c[0]] >= grid.required_clearance + grid.res]
+    return costs, options
+
+
+def plans(rid, grid, start, target=None, base=None, policy='experimental'):
+    if policy not in ('experimental', 'baseline') or (policy == 'baseline' and rid != 'C03'):
+        raise ValueError('baseline currently supported only for C03')
+    s = grid.cell(start)
+    costs, options = eligible_goals(rid, grid, start, outbound=target is None)
+    if not options and rid == 'C03':
+        raise RuntimeError('no eligible C03 target within bounded local distance band')
     handoff_margin = grid.res if rid == 'C04' and target is None else 0.0
-    if handoff_margin:
-        options = [c for c in options
-                   if grid.clear[c[1], c[0]] >= grid.required_clearance + handoff_margin]
-        if not options:
-            raise RuntimeError('no eligible C04 goal with conservative handoff clearance margin')
+    if handoff_margin and not options:
+        raise RuntimeError('no eligible C04 goal with conservative handoff clearance margin')
     options.sort(key=lambda c:(-math.dist(start,grid.point(c)),costs[c],c))
     if target is not None:
         goal = grid.cell(target)
@@ -425,12 +430,12 @@ def main():
                 readiness = wait(ready,10)
             if not readiness:
                 raise RuntimeError('interleg stationary readiness timeout' if leg else 'live readiness lost before mission leg')
-            if args.id == 'C01' and not leg:
+            if not leg:
                 # The live SLAM map can briefly have a valid start pose but no
                 # eligible observed-free target. Wait for a bounded map update
                 # window before failing; never relax the start/goal safety gate.
                 goal_wait = {'timeout_s': 30.0, 'attempts': 0, 'last': None}
-                def c01_goal_ready():
+                def goal_ready():
                     xy = node.xy()
                     raw = node.grid
                     goal_wait['attempts'] += 1
@@ -439,12 +444,7 @@ def main():
                         return False
                     try:
                         candidate = Grid(raw, args.clearance)
-                        start_cell = candidate.cell(xy)
-                        costs = candidate.reachable(start_cell)
-                        count = sum(
-                            .42 <= math.dist(xy, candidate.point(cell)) <= .85
-                            and distance * candidate.res <= 1.3
-                            for cell, distance in costs.items())
+                        count = len(eligible_goals(args.id, candidate, xy)[1])
                         goal_wait['last'] = {
                             'map_sha256': candidate.hash,
                             'start': candidate.describe(xy),
@@ -455,8 +455,8 @@ def main():
                         goal_wait['last'] = {
                             'reason': f'{type(exc).__name__}: {exc}'}
                         return False
-                goal_wait['passed'] = wait(c01_goal_ready, 30.0)
-                report['c01_goal_wait'] = goal_wait
+                goal_wait['passed'] = wait(goal_ready, 30.0)
+                report['goal_wait'] = goal_wait
             handle=future=result=None
             start=node.xy()
             if leg:

@@ -5,6 +5,7 @@ import pytest
 from dynnav_nav2_benchmark.multi_hazard_configuration import inject_multi_hazard_parameters
 from dynnav_nav2_benchmark.multi_hazard_runtime import (
     ClosureEvent,
+    CornerCrossingBound,
     JointExecutionModel,
     JointOutcome,
     MultiHazardRuntime,
@@ -151,3 +152,40 @@ def test_nav2_configuration_isolates_dependence():
         k:v for k,v in b.items() if k!="history_joint_outcomes"}
     assert p["x"] == 1
     assert base["planner_server"]["ros__parameters"]["planner_plugins"] == ["GridBased"]
+
+
+BOUND = CornerCrossingBound(max_speed_mps=.5, resolution_m=.05)
+STEP_NS = 36_000_000
+
+
+def crossing(a, b, *, elapsed=STEP_NS, bound=BOUND, a_xy=(0., 0.), b_xy=(.005, .005)):
+    state = MultiHazardRuntime(model(), 0., bound)
+    state.observe(a, 0, a_xy)
+    assert state.observe(b, elapsed, b_xy) is None
+    return state
+
+
+def test_bounded_corner_crossing_is_recorded_and_activates_nothing():
+    state = crossing((6, 6), (7, 7))
+    assert state.corner_crossings == [((6, 6), (7, 7))]
+    assert not state.failures and not state.gaps and state.active_mask == 0
+    assert state.observe((8, 7), 2 * STEP_NS, (.01, .01)) == "7:7>8:7"
+
+
+@pytest.mark.parametrize("a,b", [((1, 0), (2, 1)), ((1, 1), (2, 0)), ((3, 1), (4, 0))])
+def test_corner_touching_a_trigger_edge_still_invalidates(a, b):
+    assert crossing(a, b).failures == ["sampling_gap"]
+
+
+@pytest.mark.parametrize("changes", [
+    {"elapsed": 100_000_000},          # could have travelled a whole cell
+    {"b_xy": (.04, .04)},              # measured jump exceeds the speed bound
+    {"b_xy": None}, {"bound": None},   # no metric evidence, or first protocol
+])
+def test_unbounded_corner_crossing_still_invalidates(changes):
+    assert crossing((6, 6), (7, 7), **changes).failures == ["sampling_gap"]
+
+
+def test_longer_gaps_are_never_excused():
+    assert crossing((6, 6), (8, 7)).failures == ["sampling_gap"]
+    assert crossing((6, 6), (8, 6)).failures == ["sampling_gap"]

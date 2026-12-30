@@ -1,6 +1,6 @@
 from copy import deepcopy
 import pytest
-from dynnav_bringup.planner_config import configure_planner
+from dynnav_bringup.planner_config import C01_GLOBAL_INFLATION_RADIUS_M, configure_planner, configure_stationary_mapping
 
 
 def test_planner_overlay_preserves_stack_and_bt_id():
@@ -24,14 +24,30 @@ def test_planner_overlay_preserves_stack_and_bt_id():
 def test_c01_simulation_modes(mode, learned):
     base = {"planner_server": {"ros__parameters": {
         "planner_plugins": ["GridBased"], "GridBased": {"plugin": "original"},
-    }}, "controller_server": {"preserved": True}}
+    }}, "controller_server": {"preserved": True}, "global_costmap": {"global_costmap": {
+        "ros__parameters": {"inflation_layer": {"inflation_radius": .7, "cost_scaling_factor": 3.}}}}}
     original = deepcopy(base)
     output = configure_planner(base, {}, mode)
     p = output["planner_server"]["ros__parameters"]
     assert p["planner_plugins"] == ["GridBased"]
     assert p["GridBased"] == {"plugin": "dynnav_nav2_cpp::C01ErgoPlanner", "learned": learned}
     assert output["controller_server"] == base["controller_server"]
+    layer = output["global_costmap"]["global_costmap"]["ros__parameters"]["inflation_layer"]
+    assert layer == {"inflation_radius": C01_GLOBAL_INFLATION_RADIUS_M, "cost_scaling_factor": 3.}
+    # Hard clearance stays above the robot radius plus one cell diagonal.
+    assert C01_GLOBAL_INFLATION_RADIUS_M > .22 + .05 * 2 ** .5
     assert base == original
+
+
+def test_stationary_mapping_changes_only_scan_admission():
+    defaults = {"slam_toolbox": {"ros__parameters": {
+        "minimum_travel_distance": .5, "minimum_travel_heading": .5, "min_pass_through": 2,
+        "occupancy_threshold": .1, "minimum_time_interval": .5, "map_update_interval": 5.}}}
+    original = deepcopy(defaults)
+    result = configure_stationary_mapping(defaults)["slam_toolbox"]["ros__parameters"]
+    assert result["minimum_travel_distance"] == result["minimum_travel_heading"] == 0.
+    assert result["min_pass_through"] == 2 and result["occupancy_threshold"] == .1
+    assert defaults == original
 
 
 def test_c01_shadow_keeps_default_and_refuses_duplicate_id():

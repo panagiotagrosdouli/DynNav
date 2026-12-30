@@ -37,7 +37,11 @@ from dynnav_nav2_benchmark.dynamic_runner import (
 )
 from dynnav_nav2_benchmark.history_execution import world_to_cell
 from dynnav_nav2_benchmark.joint_pilot_config import compile_model, load_pilot
-from dynnav_nav2_benchmark.multi_hazard_runtime import MultiHazardRuntime, paired_uniform
+from dynnav_nav2_benchmark.multi_hazard_runtime import (
+    CornerCrossingBound,
+    MultiHazardRuntime,
+    paired_uniform,
+)
 from dynnav_nav2_benchmark.reset_settling import ResetSettlingGate
 
 
@@ -94,7 +98,9 @@ def observe_reset(nav,buffer,p,deadline,earliest_stamp):
 
 def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent,tf_trace_path):
     model,names,_=compile_model(p,*expected_geometry)
-    state=MultiHazardRuntime(model,draw)
+    speed=p.get("corner_crossing_max_speed_mps")
+    bound=CornerCrossingBound(float(speed),expected_geometry[2]) if speed is not None else None
+    state=MultiHazardRuntime(model,draw,bound)
     if latent!=state.latent_cells:
         raise ValueError("latent law mismatch")
     raw={names[e["id"]]:e for e in p["events"]}
@@ -157,7 +163,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent,tf_
                                    origin_y=expected_geometry[1],resolution=expected_geometry[2])
         if not (0<=initial_cell[0]<expected_geometry[3] and 0<=initial_cell[1]<expected_geometry[4]):
             raise RuntimeError("settled initial cell outside map")
-        state.observe(initial_cell,stamp)
+        state.observe(initial_cell,stamp,(current.x,current.y))
         accepted_samples=1
         trace.append({"stamp_ns":stamp,"cell":initial_cell,"kind":"initial"})
         record_tf(current,stamp,initial_cell,"initial")
@@ -185,7 +191,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent,tf_
             fresh=state.previous_stamp_ns is None or stamp>state.previous_stamp_ns
             if fresh or stamp!=state.previous_stamp_ns or cell!=state.previous_cell:
                 record_tf(current,stamp,cell,"fresh" if fresh else "anomalous_stamp")
-            transition=state.observe(cell,stamp)
+            transition=state.observe(cell,stamp,(current.x,current.y))
             accepted_samples+=int(fresh)
             stale_samples+=int(not fresh)
             if state.failures:
@@ -274,7 +280,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent,tf_
             "runtime_audit":audit,
             "injection":injection,"baseline_lethal_counts":counts,"final_lethal_counts":post_counts,
             "accepted_samples":accepted_samples,"stale_samples":stale_samples,
-            "sampling_gaps":state.gaps,"tf_lookup_failures":transform_failures,
+            "sampling_gaps":state.gaps,"corner_crossings":state.corner_crossings,"tf_lookup_failures":transform_failures,
             "observed_transition_trace":trace,"tf_diagnostic_file":tf_trace_path.name,
             "navigation_success":success,
             "navigation_error_code":code,"navigation_error_message":message,

@@ -78,7 +78,7 @@ jobs:
           chmod +x /tmp/joint_gz/bin/gz
           export PATH="/tmp/joint_gz/bin:$PATH"
 
-          timeout --signal=INT --kill-after=20s 15m ros2 launch dynnav_nav2_benchmark tb3_joint_history_gazebo_pilot.launch.py 2>&1 | tee /tmp/dynnav_joint_pilot/launch.log
+          timeout --signal=INT --kill-after=20s 15m ros2 launch dynnav_nav2_benchmark tb3_joint_history_gazebo_pilot.launch.py scenario_file:="$(ros2 pkg prefix --share dynnav_nav2_benchmark)/config/sandbox_correlated_two_event_pilot_v2.yaml" 2>&1 | tee /tmp/dynnav_joint_pilot/launch.log
           test -s /tmp/dynnav_joint_pilot/results.json
           python3 - <<'PY'
           import json
