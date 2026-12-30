@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -266,6 +267,33 @@ def blocker_footprint_cells(
     if not cells:
         raise ValueError("blocker footprint rasterized to no cells")
     return cells
+
+
+def with_blocker(
+    costs: Sequence[int],
+    *,
+    center: Pose3D,
+    size_xy: tuple[float, float],
+    width: int,
+    height: int,
+    resolution: float,
+    origin_x: float,
+    origin_y: float,
+    lethal_cost: int = 254,
+) -> list[int]:
+    """Copy a costmap and mark the physical blocker's footprint as lethal."""
+
+    marked = list(costs)
+    for x, y in blocker_footprint_cells(
+        center=center,
+        size_xy=size_xy,
+        origin_x=origin_x,
+        origin_y=origin_y,
+        resolution=resolution,
+    ):
+        if 0 <= x < width and 0 <= y < height:
+            marked[y * width + x] = lethal_cost
+    return marked
 
 
 def quantized_hazard_trigger_gates(

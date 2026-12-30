@@ -85,7 +85,7 @@ Moldovan and Abbeel make returnability central to safe exploration in non-ergodi
 Xiao \emph{et al.} explicitly reject a purely state-dependent risk model, classify action- and traverse-dependent risks, and plan with directional history information \cite{xiao2020risk}. Their framework is close to ours in the reason memory is required: two arrivals at a geometric location need not have the same path risk. Our problem variable differs. We condition on a set of action-triggered \emph{future environmental closures} and evaluate the induced probability that the current state remains connected to a safe set. Thus the object being propagated is future return-connectivity under a changed environmental hazard state, rather than accumulated locomotion risk alone. We treat the 2020 result as a direct novelty constraint, not as a weak baseline.
 
 \subsection{Traversal-dependent topology}
-Self-deleting graphs explicitly model traversal-dependent structure: processing a vertex can delete edges from the residual graph \cite{carmesin2023selfdeleting}. Shortest pathfinding on this model has been studied algorithmically and shown to be computationally hard in several restricted graph classes \cite{dvorak2025selfdeleting}. In robotics, Frenkel \emph{et al.} use self-deleting graphs to model coverage with self-induced obstacles \cite{frenkel2026selfinduced}. These works are direct novelty constraints because they already establish that the robot's previous traversal can alter future graph feasibility. DynNav differs in the modeled random variable and evaluation target: executing a trigger activates, but does not immediately realize, a stochastic future closure; the quantity of interest is the conditional probability that a safe set remains reachable. We therefore treat deterministic self-deletion as neighboring prior art rather than claiming the general history--topology connection as new.
+Self-deleting graphs explicitly model traversal-dependent structure: processing a vertex can delete edges from the residual graph \cite{carmesin2023selfdeleting}. Pathfinding on this model has been studied algorithmically: deciding whether any path exists is NP-hard even on severely restricted graphs, and the shortest-path variant is W[1]-complete in the path length \cite{dvorak2025selfdeleting}. In robotics, Frenkel \emph{et al.} use self-deleting graphs to model coverage with self-induced obstacles \cite{frenkel2026selfinduced}. These works are direct novelty constraints because they already establish that the robot's previous traversal can alter future graph feasibility. DynNav differs in the modeled random variable and evaluation target: executing a trigger activates, but does not immediately realize, a stochastic future closure; the quantity of interest is the conditional probability that a safe set remains reachable. We therefore treat deterministic self-deletion as neighboring prior art rather than claiming the general history--topology connection as new.
 
 \subsection{Predictive commitment and dynamic topology}
 Classical Canadian-Traveller formulations study navigation with blocked or uncertain edges that are revealed online \cite{papadimitriou1991shortest}; this is an important uncertain-topology precedent, but the edge realization is exogenous rather than activated by the traveller's executed transitions.
@@ -199,6 +199,8 @@ Across 75 combinations of detour depth, closure probability, and weight, the exa
 \begin{axis}[
   width=\linewidth,
   height=0.72\linewidth,
+  title={(a)},
+  title style={font=\scriptsize\bfseries,at={(0,1)},anchor=south west,yshift=-2pt},
   xmin=0, xmax=1.02,
   ymin=0, ymax=1.02,
   axis equal image,
@@ -214,6 +216,7 @@ Across 75 combinations of detour depth, closure probability, and weight, the exa
     anchor=north west,
     row sep=-1pt
   },
+  legend cell align=left,
   grid=major,
   grid style={line width=.1pt,draw=black!12},
   major grid style={line width=.15pt,draw=black!18}
@@ -249,8 +252,6 @@ Across 75 combinations of detour depth, closure probability, and weight, the exa
   black
 ] coordinates {(0.74425,0.66604)};
 \addlegendentry{mean}
-\node[anchor=north east,font=\scriptsize\bfseries]
-  at (rel axis cs:0.98,0.98) {(a)};
 \end{axis}
 \end{tikzpicture}
 \end{minipage}
@@ -261,6 +262,8 @@ Across 75 combinations of detour depth, closure probability, and weight, the exa
 \begin{axis}[
   width=\linewidth,
   height=0.72\linewidth,
+  title={(b)},
+  title style={font=\scriptsize\bfseries,at={(0,1)},anchor=south west,yshift=-2pt},
   xmin=-0.66, xmax=0.04,
   ymin=0, ymax=97,
   xlabel={History $-$ state-only failure rate},
@@ -284,13 +287,11 @@ Across 75 combinations of detour depth, closure probability, and weight, the exa
   y=rank,
   col sep=comma
 ] {unavoidable_difference_ranked.csv};
-\node[anchor=north west,font=\scriptsize\bfseries]
-  at (rel axis cs:0.02,0.98) {(b)};
 \node[anchor=south west,font=\scriptsize,align=left]
   at (rel axis cs:0.03,0.06)
   {36 improved\\60 unchanged\\0 worse};
-\node[anchor=north east,font=\scriptsize]
-  at (rel axis cs:0.96,0.96) {mean $\Delta=-0.078$};
+\node[anchor=east,font=\scriptsize]
+  at (axis cs:-0.09,78) {mean $\Delta=-0.078$};
 \end{axis}
 \end{tikzpicture}
 \end{minipage}
@@ -378,7 +379,7 @@ Parameter selection remains a concern for any weighted objective. The principal 
 \section{Limitations}
 The current study uses discrete grid connectivity, known trigger locations, known closure probabilities, and mostly independent Bernoulli future closures. A scenario-based oracle demonstrates that equal marginals can be optimistic under correlated closures, but correlated uncertainty is not yet integrated into the online planner. The stochastic execution experiments sample topology events after commitment; they do not model continuous robot dynamics, perception delay, collision, or contact.
 
-The repository contains a ROS~2 Jazzy/Nav2 C++ implementation of the history-conditioned planner and a frozen Gazebo action-trigger protocol. The C++ plugin retains activated hazards from externally observed executed transitions rather than from planned paths, and its search and plugin contracts are covered by software tests. Strict retained Gazebo mechanism probes contain eight paired repetitions per planner (24 total trials per run); all trials are valid and all outbound navigations succeed. The paired latent closure realizes in seven of eight repetitions. Trigger exposure for DynNavHistory varies by one trial across retained reruns relative to DynNavShortest. In the release-candidate probe, recovery is feasible in 8/8 NavFn, 8/8 DynNavShortest, and 6/8 DynNavHistory trials despite universal goal success and zero recorded operational irreversible failures. The Gazebo evidence does not support comparative efficacy. We therefore treat Gazebo as end-to-end integration and measurement evidence only and make no simulation-efficacy, hardware, collision-avoidance, kinodynamic-safety, or formal runtime-guarantee claim. The three geometric held-out worlds and the 96-scenario generated unavoidable-hazard suite provide broader synthetic mechanism checks, but neither establishes arbitrary-map or real-world geometric generalization.
+The repository contains a ROS~2 Jazzy/Nav2 C++ implementation of the history-conditioned planner and a frozen Gazebo action-trigger protocol. The C++ plugin retains activated hazards from externally observed executed transitions rather than from planned paths, and its search and plugin contracts are covered by software tests. Strict retained Gazebo mechanism probes contain eight paired repetitions per planner (24 total trials per run); all trials are valid and all outbound navigations succeed. The paired latent closure realizes in seven of eight repetitions. DynNavShortest crosses the trigger in all eight repetitions, NavFn in none, and DynNavHistory in seven or eight depending on the retained run. In the release-candidate probe the closure is applied in 7/8 DynNavShortest, 7/8 DynNavHistory, and 0/8 NavFn trials. The blocker covers the designated safe location itself, so return to it is physically impossible in those 14 trials. The probe's terminal costmap check nevertheless reported a feasible return in at least 12 of them, because the costmap no longer contained the blocker once the robot reached the goal. We therefore do not use that check as return-feasibility evidence. The Gazebo evidence does not support comparative efficacy. We therefore treat Gazebo as end-to-end integration and measurement evidence only and make no simulation-efficacy, hardware, collision-avoidance, kinodynamic-safety, or formal runtime-guarantee claim. The three geometric held-out worlds and the 96-scenario generated unavoidable-hazard suite provide broader synthetic mechanism checks, but neither establishes arbitrary-map or real-world geometric generalization.
 
 Finally, literature search cannot prove novelty. Safe exploration and returnability, safe-return constraints, contingency planning, predictive commitment, history-dependent risk, self-deleting graphs, self-induced obstacles, endogenous uncertainty, dynamic doors, and utilization-driven degradation all have substantial prior art \cite{moldovan2012safe,zhang2022online,guo2023safereturn,xiao2020risk,carmesin2023selfdeleting,dvorak2025selfdeleting,frenkel2026selfinduced,jung2025contingency,srirangam2026scramppi,han2026rcsp,baldes2024fallible,liu2021door,doan2022endogenous}. The defensible contribution is the explicit stochastic trigger--activation--realization model for environmental return-connectivity, the endpoint-aliasing lower bound, and its controlled evaluation, subject to continued prior-art review.
 

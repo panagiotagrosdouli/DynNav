@@ -5,7 +5,13 @@ from pathlib import Path
 from dynnav_nav2_benchmark.correlated_history_execution import (
     blocker_footprint_cells,
     load_correlated_history_execution_suite,
+    with_blocker,
 )
+from dynnav_nav2_benchmark.dynamic_analysis import (
+    Pose3D,
+    assess_recovery_reachability,
+)
+from dynnav_nav2_benchmark.history_execution import load_history_execution_suite
 
 
 def test_correlated_history_suite_parses_two_hazards(tmp_path: Path) -> None:
@@ -85,3 +91,48 @@ def test_blocker_footprint_rasterizes_physical_rectangle() -> None:
     assert (4, 7) in cells
     assert (5, 12) in cells
     assert len(cells) == 12
+
+
+def test_applied_blocker_makes_the_frozen_return_infeasible() -> None:
+    """The positive control closes the safe location, whatever the sensor sees."""
+    config = Path(__file__).resolve().parents[1] / "config"
+    scenario_file = config / "sandbox_history_return_cut_positive_control.yaml"
+    suite = load_history_execution_suite(scenario_file)
+    scenario = suite.scenario
+    width = height = 120
+    geometry = {
+        "width": width,
+        "height": height,
+        "resolution": 0.05,
+        "origin_x": -3.0,
+        "origin_y": -3.0,
+    }
+    task = {
+        "start": scenario.goal,
+        "safe_region": scenario.safe_region,
+        "budget_m": scenario.recovery_budget_m,
+    }
+    sensed = [0] * (width * height)
+    assert assess_recovery_reachability(costs=sensed, **geometry, **task).within_budget
+
+    marked = with_blocker(
+        sensed, center=scenario.blocker_pose, size_xy=(0.35, 1.20), **geometry
+    )
+    result = assess_recovery_reachability(costs=marked, **geometry, **task)
+    assert not result.within_budget
+    assert result.reason == "safe_region_blocked"
+    assert sensed == [0] * (width * height)
+
+
+def test_with_blocker_ignores_cells_outside_the_map() -> None:
+    marked = with_blocker(
+        [0] * 4,
+        center=Pose3D(0.0, 0.0, 0.5, 0.0),
+        size_xy=(1.0, 1.0),
+        width=2,
+        height=2,
+        resolution=0.5,
+        origin_x=0.0,
+        origin_y=0.0,
+    )
+    assert marked == [254, 254, 254, 254]

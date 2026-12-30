@@ -18,6 +18,7 @@ from std_msgs.msg import String
 from tf2_ros import Buffer, TransformException, TransformListener
 
 from dynnav_nav2_benchmark.analysis import Pose2D, balanced_trial_order
+from dynnav_nav2_benchmark.correlated_history_execution import with_blocker
 from dynnav_nav2_benchmark.dynamic_analysis import (
     Pose3D,
     assess_recovery_reachability,
@@ -226,6 +227,7 @@ def _trial(
 
     success, error_code, error_message = _result_details(navigator)
     recovery = None
+    sensed_recovery = None
     current = last_execution_pose
     if current is None and last_feedback is not None:
         pose = last_feedback.current_pose.pose.position
@@ -233,16 +235,36 @@ def _trial(
     if current is not None:
         cm = navigator.getGlobalCostmap()
         md = cm.metadata
+        geometry = {
+            "width": int(md.size_x),
+            "height": int(md.size_y),
+            "resolution": float(md.resolution),
+            "origin_x": float(md.origin.position.x),
+            "origin_y": float(md.origin.position.y),
+        }
+        task = {
+            "start": current,
+            "safe_region": scenario.safe_region,
+            "budget_m": scenario.recovery_budget_m,
+        }
+        sensed_recovery = assess_recovery_reachability(
+            costs=cm.data, **geometry, **task
+        ).to_dict()
+        # The sensed costmap often no longer contains the blocker once the robot
+        # is at the goal, and then reports a return through it. Add its known
+        # footprint, and keep the sensed result separately.
+        costs = (
+            with_blocker(
+                cm.data,
+                center=scenario.blocker_pose,
+                size_xy=(suite.blocker_size[0], suite.blocker_size[1]),
+                **geometry,
+            )
+            if closure_applied
+            else cm.data
+        )
         recovery = assess_recovery_reachability(
-            costs=cm.data,
-            width=int(md.size_x),
-            height=int(md.size_y),
-            resolution=float(md.resolution),
-            origin_x=float(md.origin.position.x),
-            origin_y=float(md.origin.position.y),
-            start=current,
-            safe_region=scenario.safe_region,
-            budget_m=scenario.recovery_budget_m,
+            costs=costs, **geometry, **task
         ).to_dict()
     navigator.destroy_publisher(publisher)
     navigator.destroy_publisher(reset_publisher)
@@ -290,6 +312,7 @@ def _trial(
         "sampling_gaps": state.sampling_gaps,
         "ambiguous_trigger_gaps": state.ambiguous_trigger_gaps,
         "recovery_assessment": recovery,
+        "sensed_recovery_assessment": sensed_recovery,
         "recovery_feasible": recovery_feasible,
         "operational_irreversible_failure": bool(
             valid
