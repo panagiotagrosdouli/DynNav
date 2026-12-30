@@ -104,6 +104,13 @@ protocol versions.
 - The TurtleBot3 entity is teleported to the frozen start pose.
 - AMCL receives the same initial pose and both costmaps are cleared.
 - A fixed reset-settle interval precedes each goal.
+- Since 2026-12-30 the costmaps are cleared again after that interval, and the
+  goal is sent only when start and goal are free in the global costmap and the
+  blocker footprint has no more lethal cells than in the scenario's first clean
+  costmap (plus fewer than the observation minimum). If that takes over 20 s the trial is invalid with the reason
+  `reset_incomplete`. Before this change a stale costmap could be recorded as a
+  planner failure before the event (seen in run 52856984897). Do not pool results
+  from before and after it.
 - Each repetition contains every planner once.
 - Seeded cyclic counterbalancing keeps execution-position counts within one.
 - Simulation and wall-clock timeouts are both recorded and enforced.

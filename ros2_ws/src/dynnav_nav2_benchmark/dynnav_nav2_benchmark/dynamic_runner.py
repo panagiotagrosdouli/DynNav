@@ -41,6 +41,7 @@ from dynnav_nav2_benchmark.dynamic_analysis import (
     load_dynamic_suite,
     path_intersects_oriented_box,
     planner_behavior_tree,
+    reset_costmap_problem,
     summarize_dynamic_trials,
     terminal_failure_class,
 )
@@ -286,6 +287,50 @@ def _wait_for_sim_clock(
     return navigator.get_clock().now().nanoseconds / 1_000_000_000.0 >= target_s
 
 
+def _wait_for_reset_costmap(
+    navigator: BasicNavigator,
+    suite: DynamicBenchmarkSuite,
+    scenario: DynamicScenarioSpec,
+    clean_footprint_cells: dict[str, int],
+    timeout_s: float = 20.0,
+) -> str | None:
+    """Wait, before any motion, until the costmap shows only the empty scene."""
+    baseline = clean_footprint_cells.get(scenario.name)
+    # Fewer extra cells than this could not count as the blocker being observed.
+    limit = None if baseline is None else baseline + scenario.event.minimum_lethal_cell_increase - 1
+    deadline = time.monotonic() + timeout_s
+    while True:
+        costmap = navigator.getGlobalCostmap()
+        metadata = costmap.metadata
+        grid = {
+            "costs": costmap.data,
+            "width": int(metadata.size_x),
+            "height": int(metadata.size_y),
+            "resolution": float(metadata.resolution),
+            "origin_x": float(metadata.origin.position.x),
+            "origin_y": float(metadata.origin.position.y),
+        }
+        cells = count_costs_in_oriented_box(
+            **grid,
+            center=scenario.event.blocker_pose,
+            size=_blocker_observation_size(suite, scenario),
+        )
+        problem = reset_costmap_problem(
+            **grid,
+            start=scenario.start,
+            goal=scenario.goal,
+            footprint_cells=cells,
+            footprint_limit=limit,
+        )
+        if problem is None:
+            clean_footprint_cells.setdefault(scenario.name, cells)
+            return None
+        if time.monotonic() >= deadline:
+            return problem
+        now = navigator.get_clock().now().nanoseconds / 1_000_000_000.0
+        _wait_for_sim_clock(navigator, now + 1.0, wall_timeout_s=5.0)
+
+
 def _write_behavior_trees(
     output: Path, planner_ids: tuple[str, ...]
 ) -> dict[str, Path]:
@@ -320,6 +365,7 @@ def _run_dynamic_trial(
     order_index: int,
     output: Path,
     reset_settle_s: float,
+    clean_footprint_cells: dict[str, int],
 ) -> dict[str, Any]:
     _set_entity_pose(
         navigator,
@@ -342,6 +388,12 @@ def _run_dynamic_trial(
     navigator.setInitialPose(_pose_message(navigator, scenario.start, scenario.frame_id))
     navigator.clearAllCostmaps()
     time.sleep(reset_settle_s)
+    # Scans taken before AMCL used the new pose can mark obstacles in the wrong
+    # place, so clear once more and check the map before the goal is sent.
+    navigator.clearAllCostmaps()
+    reset_problem = _wait_for_reset_costmap(
+        navigator, suite, scenario, clean_footprint_cells
+    )
 
     plan_trace: list[dict[str, Any]] = []
 
@@ -357,7 +409,7 @@ def _run_dynamic_trial(
 
     # BasicNavigator retains the previous task's last feedback between goals.
     navigator.feedback = None
-    accepted = navigator.goToPose(
+    accepted = reset_problem is None and navigator.goToPose(
         _pose_message(navigator, scenario.goal, scenario.frame_id),
         behavior_tree=str(behavior_tree),
     )
@@ -369,18 +421,18 @@ def _run_dynamic_trial(
             "repetition": repetition,
             "order_index": order_index,
             "valid_trial": False,
-            "invalid_reason": "navigation_goal_rejected",
+            "invalid_reason": f"reset_incomplete: {reset_problem}" if reset_problem else "navigation_goal_rejected",
             "navigation_success": False,
             "terminal_failure_class": "invalid_trial",
             "result_error_code": 0,
-            "result_error_message": "goal rejected",
+            "result_error_message": reset_problem or "goal rejected",
             "simulation_duration_s": 0.0,
             "wall_duration_s": 0.0,
             "number_of_recoveries": 0,
             "initial_pose_error_m": None,
             "event_applied": False,
             "event_elapsed_s": None,
-            "event_not_applied_reason": "navigation_goal_rejected",
+            "event_not_applied_reason": "reset_incomplete" if reset_problem else "navigation_goal_rejected",
             "event_robot_clearance_m": None,
             "blocker_observed": False,
             "pre_event_lethal_cells_in_blocker_footprint": None,
@@ -857,6 +909,7 @@ def main(argv: list[str] | None = None) -> int:
         _wait_for_service(set_pose_client, set_pose_service)
         _spawn_blocker(navigator, spawn_client, suite, blocker_sdf)
 
+        clean_footprint_cells: dict[str, int] = {}
         for scenario_index, scenario in enumerate(suite.scenarios):
             schedule = balanced_trial_order(
                 planner_ids,
@@ -879,6 +932,11 @@ def main(argv: list[str] | None = None) -> int:
                         order_index,
                         output,
                         parsed.reset_settle_seconds,
+                        clean_footprint_cells,
+                    )
+                    navigator.get_logger().info(
+                        f"Finished {scenario.name}/{planner_id}/r{repetition}: "
+                        f"{record['terminal_failure_class']}, invalid reason: {record['invalid_reason']}"
                     )
                     records.append(record)
                     checkpoint = _result_payload(
