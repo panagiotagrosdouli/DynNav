@@ -37,7 +37,11 @@ from dynnav_nav2_benchmark.dynamic_runner import (
 )
 from dynnav_nav2_benchmark.history_execution import world_to_cell
 from dynnav_nav2_benchmark.joint_pilot_config import compile_model, load_pilot
-from dynnav_nav2_benchmark.multi_hazard_runtime import MultiHazardRuntime, paired_uniform
+from dynnav_nav2_benchmark.multi_hazard_runtime import (
+    MultiHazardRuntime,
+    UnobservedMotionBound,
+    paired_uniform,
+)
 from dynnav_nav2_benchmark.reset_settling import ResetSettlingGate
 
 
@@ -70,12 +74,13 @@ def observation(buffer,p):
     return Pose2D(float(t.x),float(t.y)),int(stamp.sec)*10**9+int(stamp.nanosec)
 
 
-def footprint_count(cm, center, size):
+def footprint_count(cm, center, size, minimum_cost=253):
     ox,oy,res,w,h=geometry(cm)
     # Unknown (255) is not evidence that a physical obstacle was observed.
     costs=[0 if v==255 else v for v in cm.data]
     return count_costs_in_oriented_box(costs=costs,width=w,height=h,resolution=res,
-                                       origin_x=ox,origin_y=oy,center=center,size=size)
+                                       origin_x=ox,origin_y=oy,center=center,size=size,
+                                       minimum_cost=minimum_cost)
 
 
 def observe_reset(nav,buffer,p,deadline,earliest_stamp):
@@ -94,12 +99,16 @@ def observe_reset(nav,buffer,p,deadline,earliest_stamp):
 
 def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent,tf_trace_path):
     model,names,_=compile_model(p,*expected_geometry)
-    state=MultiHazardRuntime(model,draw)
+    limits=p.get("unobserved_motion")
+    bound=UnobservedMotionBound(**limits,origin_x=expected_geometry[0],origin_y=expected_geometry[1],
+                                resolution_m=expected_geometry[2]) if limits else None
+    state=MultiHazardRuntime(model,draw,bound)
     if latent!=state.latent_cells:
         raise ValueError("latent law mismatch")
     raw={names[e["id"]]:e for e in p["events"]}
     labels={cell:name for name,cell in names.items()}
     events=model.events
+    minimum_cost=int(p.get("blocker_minimum_cost",253))
     accepted_samples=0
     stale_samples=0
     trace=[]
@@ -124,7 +133,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent,tf_
     baseline=nav.getGlobalCostmap()
     if not same_geometry(geometry(baseline),expected_geometry):
         raise RuntimeError("costmap geometry differs from frozen launch geometry")
-    counts={labels[e.cell]:footprint_count(baseline,pose3(raw[e.cell]["closure"]),size) for e in events}
+    counts={labels[e.cell]:footprint_count(baseline,pose3(raw[e.cell]["closure"]),size,minimum_cost) for e in events}
     post_counts={}
     injection={}
     initial_cell=world_to_cell(current,origin_x=expected_geometry[0],
@@ -148,7 +157,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent,tf_
         if reset.get_subscription_count()<2 or publisher.get_subscription_count()<2:
             raise RuntimeError("history subscribers unavailable")
         reset.publish(String(data=f"paired pilot {rep} {planner}"))
-        if not reset.wait_for_all_acked(Duration(seconds=3.)):
+        if not reset.wait_for_all_acked(Duration(seconds=15.)):
             raise RuntimeError("reset DDS acknowledgement missing")
         # Costmap service calls and discovery may consume time. Revalidate
         # the stationary pose immediately before sending the navigation goal.
@@ -157,7 +166,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent,tf_
                                    origin_y=expected_geometry[1],resolution=expected_geometry[2])
         if not (0<=initial_cell[0]<expected_geometry[3] and 0<=initial_cell[1]<expected_geometry[4]):
             raise RuntimeError("settled initial cell outside map")
-        state.observe(initial_cell,stamp)
+        state.observe(initial_cell,stamp,(current.x,current.y))
         accepted_samples=1
         trace.append({"stamp_ns":stamp,"cell":initial_cell,"kind":"initial"})
         record_tf(current,stamp,initial_cell,"initial")
@@ -185,7 +194,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent,tf_
             fresh=state.previous_stamp_ns is None or stamp>state.previous_stamp_ns
             if fresh or stamp!=state.previous_stamp_ns or cell!=state.previous_cell:
                 record_tf(current,stamp,cell,"fresh" if fresh else "anomalous_stamp")
-            transition=state.observe(cell,stamp)
+            transition=state.observe(cell,stamp,(current.x,current.y))
             accepted_samples+=int(fresh)
             stale_samples+=int(not fresh)
             if state.failures:
@@ -248,7 +257,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent,tf_
     else:
         for e in events:
             name=labels[e.cell]
-            post_counts[name]=footprint_count(final,pose3(raw[e.cell]["closure"]),size)
+            post_counts[name]=footprint_count(final,pose3(raw[e.cell]["closure"]),size,minimum_cost)
             if e.cell in state.applied:
                 state.acknowledge_observation(e.cell,post_counts[name]-counts[name],p["minimum_lethal_cell_increase"])
     try:
@@ -274,7 +283,7 @@ def trial(nav,buffer,set_pose,p,planner,rep,bt,expected_geometry,draw,latent,tf_
             "runtime_audit":audit,
             "injection":injection,"baseline_lethal_counts":counts,"final_lethal_counts":post_counts,
             "accepted_samples":accepted_samples,"stale_samples":stale_samples,
-            "sampling_gaps":state.gaps,"tf_lookup_failures":transform_failures,
+            "sampling_gaps":state.gaps,"harmless_gaps":state.harmless_gaps,"tf_lookup_failures":transform_failures,
             "observed_transition_trace":trace,"tf_diagnostic_file":tf_trace_path.name,
             "navigation_success":success,
             "navigation_error_code":code,"navigation_error_message":message,

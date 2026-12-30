@@ -223,3 +223,21 @@ Estimate empirical uncertainty and evaluate coverage against reference poses.
 Verified offline: 2,328 matched Dingo/ground-truth pairs, 699 held out; 95% nominal interval covered 39.77%, test RMSE 0.535 m. Candidate XY alignment only.
 
 Validate clocks and extrinsics, obtain independent sequences and covariance outputs; assess coverage and sharpness.
+
+## Coverage calibration (30 December 2026)
+
+The global and per-bin scalers fit the median absolute error. That is below one standard deviation, so using their output as sigma reduced one-sigma coverage from about 0.70 to 0.49. `CoverageCalibrator` fits coverage directly with the split-conformal quantile.
+
+Held-out synthetic results, 2,500 test samples, seed 13; nominal one-sigma coverage is 0.683:
+
+| Raw sigma | Raw coverage | Median scaling | Coverage calibration (10 bins) |
+|---|---:|---:|---:|
+| as generated | 0.698 | 0.488 | 0.678 |
+| halved (overconfident) | 0.406 | 0.488 | 0.678 |
+| doubled (underconfident) | 0.946 | 0.488 | 0.678 |
+
+The generated sigma was already close to nominal, so calibration gains little there. Median scaling remains the better choice when a typical absolute error is wanted. Coverage holds only for data exchangeable with the calibration set.
+
+```bash
+python contributions/02_uncertainty_calibration/experiments/eval_uncertainty_calibration.py --sigma-scale 0.5 --out /tmp/c02.csv
+```

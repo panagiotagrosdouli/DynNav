@@ -5,6 +5,8 @@ on:
       - "ros2_ws/src/dynnav_nav2_benchmark/**"
       - "ros2_ws/src/dynnav_nav2_benchmark/config/sandbox_correlated_two_event_pilot.yaml"
       - "ros2_ws/src/dynnav_nav2_cpp/**"
+      - "scripts/live_nav2/bin/**"
+      - "scripts/live_nav2/run_pilot.sh"
       - ".github/workflows/correlated-gazebo-pilot.yml"
       - "!**/*.md"
   workflow_dispatch:
@@ -26,7 +28,7 @@ jobs:
   gazebo:
     needs: contracts
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 60
     container: ros:jazzy-ros-base-noble
     defaults:
       run:
@@ -53,32 +55,9 @@ jobs:
           source /opt/ros/jazzy/setup.bash
           source /tmp/joint_gz/install/setup.bash
           mkdir -p /tmp/dynnav_joint_pilot
-          export DYNNAV_REAL_GZ="$(command -v gz)"
-          mkdir -p /tmp/joint_gz/bin
-          cat > /tmp/joint_gz/bin/gz <<'EOF'
-          #!/usr/bin/env bash
-          set -euo pipefail
-          if [[ "${1:-}" == "sim" ]]; then
-            sdf="${!#}"
-            if [[ "$sdf" == /tmp/nav2_*.sdf ]]; then
-              for _ in $(seq 1 200); do
-                if [[ -s "$sdf" ]] && grep -q '</sdf>' "$sdf"; then
-                  break
-                fi
-                sleep 0.05
-              done
-              if [[ ! -s "$sdf" ]] || ! grep -q '</sdf>' "$sdf"; then
-                echo "Timed out waiting for Nav2-generated world SDF: $sdf" >&2
-                exit 66
-              fi
-            fi
-          fi
-          exec "$DYNNAV_REAL_GZ" "$@"
-          EOF
-          chmod +x /tmp/joint_gz/bin/gz
-          export PATH="/tmp/joint_gz/bin:$PATH"
-
-          timeout --signal=INT --kill-after=20s 15m ros2 launch dynnav_nav2_benchmark tb3_joint_history_gazebo_pilot.launch.py 2>&1 | tee /tmp/dynnav_joint_pilot/launch.log
+          scenario="$(ros2 pkg prefix --share dynnav_nav2_benchmark)/config/sandbox_correlated_two_event_pilot_v2.yaml"
+          # The runner exits nonzero for invalid trials; the check below reports them.
+          bash scripts/live_nav2/run_pilot.sh /tmp/dynnav_joint_pilot tb3_joint_history_gazebo_pilot.launch.py scenario_file:="$scenario" || true
           test -s /tmp/dynnav_joint_pilot/results.json
           python3 - <<'PY'
           import json

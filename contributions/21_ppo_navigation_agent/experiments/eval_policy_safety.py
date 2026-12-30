@@ -26,6 +26,10 @@ if str(MODULE_ROOT) not in sys.path:
 from ppo_nav_agent import PPOAgent, PPOConfig  # noqa: E402
 from ppo_policy_evaluator import evaluate_policy, make_policy_actions  # noqa: E402
 
+sys.path.insert(0, str(MODULE_ROOT / "experiments"))
+from train_ppo_policy import load_actor  # noqa: E402
+
+TRAINED_ACTOR = MODULE_ROOT / "results" / "trained_policy" / "ppo_actor_seed0.npz"
 RESULTS_DIR = Path("contributions/21_ppo_navigation_agent/results")
 DEFAULT_OUT = RESULTS_DIR / "c21_policy_safety.csv"
 
@@ -48,7 +52,11 @@ def main() -> None:
     agent = PPOAgent(cfg)
     ppo_action, shielded_action, greedy_action = make_policy_actions(agent)
 
+    # "ppo" is the untrained initial network, kept as a control.
+    trained = load_actor(TRAINED_ACTOR)
     results = [
+        evaluate_policy("ppo_trained", lambda obs, env: trained(obs), cfg=cfg, n_episodes=args.episodes, seed=123),
+        evaluate_policy("ppo_trained_shielded", lambda obs, env: trained(obs), cfg=cfg, n_episodes=args.episodes, seed=123),
         evaluate_policy("ppo", ppo_action, cfg=cfg, n_episodes=args.episodes, seed=123),
         evaluate_policy("ppo_shielded", shielded_action, cfg=cfg, n_episodes=args.episodes, seed=123),
         evaluate_policy("greedy_goal", greedy_action, cfg=cfg, n_episodes=args.episodes, seed=123),

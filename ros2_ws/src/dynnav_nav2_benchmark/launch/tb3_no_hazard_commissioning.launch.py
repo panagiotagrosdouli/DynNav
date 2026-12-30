@@ -30,6 +30,9 @@ def setup(context):
     scenario=Path(arg("scenario_file"))
     p=yaml.safe_load(scenario.read_text())
     params=yaml.safe_load(Path(arg("base_params_file")).read_text())
+    # The acceptance check uses an independent final pose. Stop slightly inside its
+    # 0.25 m limit instead of exactly on it.
+    params["controller_server"]["ros__parameters"]["general_goal_checker"]["xy_goal_tolerance"]=.20
     planner=params["planner_server"]["ros__parameters"]
     planner.pop("GridBased",None)
     planner["planner_plugins"]=p["planners"]

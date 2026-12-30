@@ -9,6 +9,7 @@ from dynnav_nav2_benchmark.multi_hazard_runtime import (
     JointOutcome,
     MultiHazardRuntime,
     Trigger,
+    UnobservedMotionBound,
     paired_uniform,
 )
 
@@ -151,3 +152,69 @@ def test_nav2_configuration_isolates_dependence():
         k:v for k,v in b.items() if k!="history_joint_outcomes"}
     assert p["x"] == 1
     assert base["planner_server"]["ros__parameters"]["planner_plugins"] == ["GridBased"]
+
+
+# Triggers lie on row 0 between cells 1 and 4: x from 0.05 m to 0.25 m, y near 0.025 m.
+BOUND = UnobservedMotionBound(.5, .05, .25, 0., 0., .05)
+STEP_NS = 36_000_000
+
+
+def centre(cell):
+    return ((cell[0] + .5) * .05, (cell[1] + .5) * .05)
+
+
+def skip(a, b, *, elapsed=STEP_NS, bound=BOUND, a_xy=None, b_xy="b"):
+    a_xy = a_xy or centre(a)
+    b_xy = (a_xy[0] + .004, a_xy[1] + .004) if b_xy == "b" else b_xy
+    state = MultiHazardRuntime(model(), 0., bound)
+    state.observe(a, 0, a_xy)
+    assert state.observe(b, elapsed, b_xy) is None
+    return state
+
+
+def test_gap_far_from_every_trigger_is_recorded_and_activates_nothing():
+    state = skip((26, 26), (27, 27))
+    assert state.harmless_gaps == [((26, 26), (27, 27))]
+    assert not state.failures and not state.gaps and state.active_mask == 0
+    assert state.observe((28, 27), 2 * STEP_NS, centre((28, 27))) == "27:27>28:27"
+
+
+@pytest.mark.parametrize("a,b", [((1, 0), (2, 1)), ((1, 1), (2, 0)), ((3, 1), (4, 0))])
+def test_gap_within_reach_of_a_trigger_still_invalidates(a, b):
+    assert skip(a, b).failures == ["sampling_gap"]
+
+
+def test_reach_grows_with_time():
+    # A detour over the nearest edge is at least 0.155 m; the reach is 0.068 m
+    # after 36 ms and 0.175 m after 250 ms.
+    assert not skip((3, 2), (4, 3)).failures
+    assert skip((3, 2), (4, 3), elapsed=250_000_000).failures == ["sampling_gap"]
+
+
+@pytest.mark.parametrize("changes", [
+    {"elapsed": 300_000_000},          # longer than any accepted interval
+    {"b_xy": (1.5, 1.5)},              # measured jump exceeds the bound
+    {"b_xy": None}, {"bound": None},   # no metric evidence, or first protocol
+])
+def test_unbounded_gap_still_invalidates(changes):
+    assert skip((26, 26), (27, 27), **changes).failures == ["sampling_gap"]
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_exclusion_is_sound_for_sampled_paths(seed):
+    """No path within the speed limit may cross a trigger that the bound excludes."""
+    import math
+    import random
+
+    rng = random.Random(seed)
+    trigger = ((1, 0), (2, 0))
+    checked = 0
+    for _ in range(20000):
+        a = (rng.uniform(.03, .17), rng.uniform(-.05, .1))
+        elapsed = rng.randrange(10_000_000, 250_000_000)
+        on_edge = (.1, rng.uniform(0., .05))
+        b = (rng.uniform(.03, .17), rng.uniform(-.05, .1))
+        if math.dist(a, on_edge) + math.dist(on_edge, b) <= .5 * elapsed / 1e9:
+            checked += 1
+            assert not BOUND.excludes(trigger, elapsed, a, b)
+    assert checked > 50

@@ -300,3 +300,19 @@ The upgraded version adds explicit latency evaluation, making the contribution s
 [C15 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c15)
 
 [Experimental results and limitations](../../docs/PHASE2_RESULTS.md)
+
+## Trained readout and onset latency (30 December 2026)
+
+The original SNN has random weights whose current stays far below the firing threshold, so it could never detect anything. A linear readout is now trained on 200 synthetic scenes and installed as input current. Obstacles enter at a random time; both detectors are tuned on the same scenes to the same false-alarm limit and scored on 600 disjoint scenes (300 with an obstacle).
+
+| Detector | Detected | Faint obstacles | Median latency | False alarms (empty scenes) |
+|---|---:|---:|---:|---:|
+| Trained event SNN, 1 ms steps | 0.96 | 0.88 | 1 ms | 0.03 |
+| Tuned frame change, 33 ms camera | 0.88 | 0.63 | 22 ms | 0.01 |
+| Original random SNN | 0.00 | 0.00 | – | 0.00 |
+
+The latency gap mostly reflects the modelled 33 ms camera period, and 1 ms is the resolution of the simulation. The event detector also raised more false alarms on the test scenes. Transport and inference time are not modelled, and no physical event camera was used.
+
+```bash
+python contributions/15_neuromorphic_sensing/experiments/eval_trained_onset_latency.py --out-dir /tmp/c15
+```

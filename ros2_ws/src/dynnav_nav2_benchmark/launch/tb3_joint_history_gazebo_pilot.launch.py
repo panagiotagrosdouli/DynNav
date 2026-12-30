@@ -38,7 +38,7 @@ def setup(context):
     geometry=(float(raw["origin"][0]),float(raw["origin"][1]),float(raw["resolution"]),width,height)
     model,_,safe=compile_model(p,*geometry)
     params=inject_parameters(yaml.safe_load(Path(arg("base_params_file")).read_text()),
-                             model,safe,p["recoverability_weight"])
+                             model,safe,p["recoverability_weight"],scenario=p)
     generated=Path(arg("generated_params_file"))
     generated.parent.mkdir(parents=True,exist_ok=True)
     generated.write_text(yaml.safe_dump(params,sort_keys=False))

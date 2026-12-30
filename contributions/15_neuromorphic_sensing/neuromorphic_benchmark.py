@@ -7,10 +7,21 @@ It is intentionally lightweight and deterministic enough for repository tests.
 
 from __future__ import annotations
 
+import json
 from dataclasses import asdict, dataclass
+from pathlib import Path
 
 import numpy as np
 from neuromorphic_sensing import DVSSimulator, DVSSimulatorConfig, SNNObstacleDetector, event_to_time_surface
+
+
+TRAINED_READOUT = Path(__file__).resolve().parent / "results" / "c15_trained_onset_summary.json"
+
+
+def trained_readout(path: Path = TRAINED_READOUT) -> tuple[list[float], float]:
+    """Load the readout trained by experiments/eval_trained_onset_latency.py."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return data["readout_weights_on_off"], data["readout_bias"]
 
 
 @dataclass(frozen=True)
@@ -56,12 +67,15 @@ def evaluate_event_detector(
     frames: list[np.ndarray],
     dt_us: float = 10_000.0,
     detect_threshold: float = 0.05,
+    readout: tuple[list[float], float] | None = None,
 ) -> DetectionMetrics:
     if not frames:
         raise ValueError("frames must not be empty")
     h, w = frames[0].shape
     sim = DVSSimulator(DVSSimulatorConfig(height=h, width=w, noise_rate=0.0, threshold_pos=0.12, threshold_neg=0.12))
     detector = SNNObstacleDetector(grid_n=4, grid_m=4)
+    if readout is not None:
+        detector.load_readout(*readout)
     all_events = []
     first_detection_time = float("inf")
     max_score = 0.0
@@ -70,6 +84,8 @@ def evaluate_event_detector(
         events = sim.process_frame(frame, dt_us=dt_us)
         all_events.extend(events)
         surface = event_to_time_surface(events, h=h, w=w)
+        if readout is not None:
+            detector.reset()
         score = float(np.max(detector.detect(surface)))
         max_score = max(max_score, score)
         if score >= detect_threshold and not np.isfinite(first_detection_time):
@@ -78,7 +94,7 @@ def evaluate_event_detector(
     detected = np.isfinite(first_detection_time)
     total_time_ms = max(1e-9, len(frames) * dt_us / 1000.0)
     return DetectionMetrics(
-        method="event_snn",
+        method="event_snn" if readout is None else "event_snn_trained",
         detected=bool(detected),
         detection_time_us=float(first_detection_time if detected else -1.0),
         latency_us=float(first_detection_time if detected else len(frames) * dt_us),

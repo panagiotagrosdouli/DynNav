@@ -211,6 +211,84 @@ class QuantileBinCalibrator:
         return calibrated
 
 
+GAUSSIAN_COVERAGE = {1: 0.6826894921370859, 2: 0.9544997361036416, 3: 0.9973002039367398}
+
+
+@dataclass
+class CoverageCalibrator:
+    """Rescale sigma so that one sigma covers a chosen share of absolute errors.
+
+    ``GlobalScaleCalibrator`` and ``QuantileBinCalibrator`` map sigma to the
+    typical absolute error (a median), which lies below one standard deviation:
+    using their output as sigma under-covers. This class targets coverage itself,
+    with the finite-sample split-conformal quantile, per sigma bin or globally.
+    """
+
+    n_bins: int = 1
+    level: float = GAUSSIAN_COVERAGE[1]
+    edges_: np.ndarray | None = None
+    scales_: np.ndarray | None = None
+
+    def _bin(self, sig: np.ndarray) -> np.ndarray:
+        return np.searchsorted(self.edges_, sig, side="right")
+
+    def fit(self, abs_error: ArrayLike, sigma: ArrayLike) -> CoverageCalibrator:
+        err = _nonnegative(abs_error, "abs_error")
+        sig = np.maximum(_nonnegative(sigma, "sigma"), 1e-12)
+        if err.shape != sig.shape:
+            raise ValueError("abs_error and sigma must have the same shape.")
+        if self.n_bins < 1 or not 0 < self.level < 1:
+            raise ValueError("n_bins must be >= 1 and level must be in (0, 1).")
+        # Bin edges come from sigma alone, never from the errors.
+        self.edges_ = np.unique(np.quantile(sig, np.linspace(0, 1, self.n_bins + 1)[1:-1]))
+        # Tied sigmas can leave a bin empty or too small for the requested quantile.
+        needed = int(np.ceil(self.level / (1 - self.level)))
+        while self.edges_.size:
+            sizes = np.bincount(self._bin(sig), minlength=self.edges_.size + 1)
+            smallest = int(np.argmin(sizes))
+            if sizes[smallest] >= needed:
+                break
+            self.edges_ = np.delete(self.edges_, min(smallest, self.edges_.size - 1))
+        ratio = err / sig
+        index = self._bin(sig)
+        scales = []
+        for i in range(len(self.edges_) + 1):
+            values = np.sort(ratio[index == i])
+            rank = int(np.ceil((values.size + 1) * self.level))
+            if rank > values.size:
+                raise ValueError("too few calibration samples per bin for the requested coverage")
+            scales.append(float(values[rank - 1]))
+        self.scales_ = np.asarray(scales)
+        if np.any(self.scales_ <= 0):
+            raise ValueError("calibration scales must be positive")
+        return self
+
+    def transform(self, sigma: ArrayLike) -> np.ndarray:
+        if self.edges_ is None or self.scales_ is None:
+            raise RuntimeError("CoverageCalibrator must be fitted before transform().")
+        sig = np.maximum(_nonnegative(sigma, "sigma"), 1e-12)
+        return sig * self.scales_[self._bin(sig)]
+
+
+def coverage_error(abs_error: ArrayLike, sigma: ArrayLike) -> float:
+    """Mean gap between observed and Gaussian coverage at 1, 2 and 3 sigma."""
+    return float(np.mean([abs(coverage(abs_error, sigma, k) - p) for k, p in GAUSSIAN_COVERAGE.items()]))
+
+
+def conditional_coverage_error(abs_error: ArrayLike, sigma: ArrayLike, group_by: ArrayLike, n_bins: int = 10) -> float:
+    """Mean one-sigma coverage gap inside equal-count groups of ``group_by``.
+
+    Group on the raw sigma so that every method is judged on the same groups.
+    """
+    err = _nonnegative(abs_error, "abs_error")
+    sig = _nonnegative(sigma, "sigma")
+    key = _as_1d(group_by, "group_by")
+    if not err.shape == sig.shape == key.shape:
+        raise ValueError("abs_error, sigma and group_by must have the same shape.")
+    groups = np.array_split(np.argsort(key, kind="stable"), n_bins)
+    return float(np.mean([abs(coverage(err[g], sig[g], 1.0) - GAUSSIAN_COVERAGE[1]) for g in groups if g.size]))
+
+
 def evaluate_calibration(prediction: ArrayLike, target: ArrayLike, sigma: ArrayLike, n_bins: int = 10) -> CalibrationReport:
     err = absolute_error(prediction, target)
     sig = np.maximum(_nonnegative(sigma, "sigma"), 1e-12)

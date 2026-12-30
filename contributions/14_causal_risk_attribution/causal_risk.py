@@ -237,6 +237,50 @@ class NavigationSCM:
         )
         return ace
 
+    def abduct_noise(self, observed_values: dict[str, float]) -> dict[str, float]:
+        """Recover each node's own noise from observed node values (abduction).
+
+        Each structural equation is affine in its noise term, so the noise is the
+        part of a node's value that its observed parents do not explain, divided
+        by that term's coefficient.
+        """
+        self._validate_query({}, observed_values)
+        if set(observed_values) != set(self.nodes):
+            raise ValueError("C14 abduction needs a value for every node")
+        noise = {}
+        for name in self._evaluation_order():
+            node = self.nodes[name]
+            parents = {p: observed_values[p] for p in node.parents}
+            base = node.structural_eq(parents, 0.0)
+            gain = node.structural_eq(parents, 1.0) - base
+            if gain == 0:
+                raise ValueError("C14 node " + name + " has no noise term to abduct")
+            noise[name] = (observed_values[name] - base) / gain
+        return noise
+
+    def mechanism_anomaly_ranking(self, observed_values: dict[str, float], outcome_node: str = "collision",
+                                  measurement_std: float = 0.0) -> list[tuple[str, float]]:
+        """Rank nodes by how unusual their own mechanism was in this episode.
+
+        ``root_cause_ranking`` asks how much the outcome changes when a node is
+        forced to zero, so nodes downstream of a fault also score highly. Here a
+        node scores only for deviation its parents do not explain, in units of its
+        nominal unit-variance noise. ``measurement_std`` down-weights nodes whose
+        noise is poorly resolved by the measurements.
+        """
+        if outcome_node not in self.nodes or not np.isfinite(measurement_std) or measurement_std < 0:
+            raise ValueError("unknown outcome or invalid measurement_std")
+        noise = self.abduct_noise(observed_values)
+        scores = {}
+        for name, value in noise.items():
+            if name == outcome_node:
+                continue
+            parents = {p: observed_values[p] for p in self.nodes[name].parents}
+            equation = self.nodes[name].structural_eq
+            gain = equation(parents, 1.0) - equation(parents, 0.0)
+            scores[name] = float(value / np.hypot(1.0, measurement_std / gain))
+        return sorted(scores.items(), key=lambda item: (-abs(item[1]), item[0]))
+
     def root_cause_ranking(
         self,
         observed_noise: dict[str, float],

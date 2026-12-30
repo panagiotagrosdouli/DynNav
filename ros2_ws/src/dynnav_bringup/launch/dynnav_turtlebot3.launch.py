@@ -11,7 +11,7 @@ from launch.actions import (
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 
-from dynnav_bringup.planner_config import configure_planner
+from dynnav_bringup.planner_config import configure_planner, configure_stationary_mapping
 
 
 def _setup(context):
@@ -31,6 +31,11 @@ def _setup(context):
         (own / "config" / "dynnav_nav2_params.yaml").read_text(encoding="utf-8")
     )
     params = configure_planner(base, overlay, value("planner"))
+    if flag("slam") == "True" and "slam_toolbox" not in params:
+        slam = Path(get_package_share_directory("slam_toolbox"))
+        params.update(configure_stationary_mapping(yaml.safe_load(
+            (slam / "config" / "mapper_params_online_sync.yaml").read_text(encoding="utf-8")
+        )))
     # Unique file per run, retained for reproducibility.
     generated = Path(mkdtemp(prefix="dynnav_sim_")) / "nav2_params.yaml"
     generated.write_text(yaml.safe_dump(params, sort_keys=False), encoding="utf-8")

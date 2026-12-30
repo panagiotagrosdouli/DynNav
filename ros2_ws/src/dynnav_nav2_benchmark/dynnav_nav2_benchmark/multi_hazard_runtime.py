@@ -133,10 +133,50 @@ def paired_uniform(seed: int, scenario: str, repetition: int) -> float:
     return value / (1 << 53)
 
 
+@dataclass(frozen=True, slots=True)
+class UnobservedMotionBound:
+    """Decide whether motion between two samples could have crossed a trigger.
+
+    Observations skip a cell when the robot crosses a cell corner, when a sample is
+    lost or when localization corrects the pose. The bound asks one question: could
+    the robot have gone from the first pose over a trigger edge to the second pose
+    in the elapsed time? Only if that is impossible is the gap harmless.
+    """
+
+    max_speed_mps: float
+    localization_allowance_m: float
+    max_interval_s: float
+    origin_x: float
+    origin_y: float
+    resolution_m: float
+
+    def __post_init__(self) -> None:
+        if not all(math.isfinite(v) for v in (self.origin_x, self.origin_y)) or not all(
+            math.isfinite(v) and v > 0
+            for v in (self.max_speed_mps, self.localization_allowance_m, self.max_interval_s, self.resolution_m)
+        ):
+            raise ValueError("unobserved motion bound must be finite and positive")
+
+    def excludes(self, trigger: DirectedTransition, elapsed_ns: int,
+                 a_xy: tuple[float, float], b_xy: tuple[float, float]) -> bool:
+        """True if no path short enough for the interval touches the trigger edge."""
+        reach = self.max_speed_mps * elapsed_ns / 1e9 + self.localization_allowance_m
+        if not 0 < elapsed_ns / 1e9 <= self.max_interval_s or math.dist(a_xy, b_xy) > reach:
+            return False
+        (x0, y0), (x1, y1) = trigger
+        middle = (self.origin_x + ((x0 + x1) / 2 + .5) * self.resolution_m,
+                  self.origin_y + ((y0 + y1) / 2 + .5) * self.resolution_m)
+        # Any point of the shared edge lies within half a cell of its midpoint.
+        return math.dist(a_xy, middle) + math.dist(middle, b_xy) - self.resolution_m > reach
+
+
 @dataclass(slots=True)
 class MultiHazardRuntime:
     model: JointExecutionModel
     uniform: float
+    motion_bound: UnobservedMotionBound | None = None
+    previous_xy: tuple[float, float] | None = field(default=None, init=False)
+    harmless_gaps: list[DirectedTransition] = field(default_factory=list, init=False)
     previous_cell: GridCell | None = field(default=None, init=False)
     previous_stamp_ns: int | None = field(default=None, init=False)
     active_mask: int = field(default=0, init=False)
@@ -167,7 +207,12 @@ class MultiHazardRuntime:
     def required_blockers(self) -> frozenset[GridCell]:
         return self.active_cells & self.latent_cells
 
-    def observe(self, cell: GridCell, stamp_ns: int) -> str | None:
+    def _harmless(self, elapsed_ns: int, a_xy: tuple[float, float] | None, b_xy: tuple[float, float] | None) -> bool:
+        if self.motion_bound is None or a_xy is None or b_xy is None:
+            return False
+        return all(self.motion_bound.excludes(t.transition, elapsed_ns, a_xy, b_xy) for t in self.model.triggers)
+
+    def observe(self, cell: GridCell, stamp_ns: int, xy: tuple[float, float] | None = None) -> str | None:
         """Consume quantized observations, never a path predicted by the planner."""
         if not _valid_cell(cell) or type(stamp_ns) is not int or stamp_ns < 0:
             self.failures.append("invalid_observation")
@@ -181,11 +226,18 @@ class MultiHazardRuntime:
                     self.failures.append("conflicting_observation_stamp")
                 return None
         previous = self.previous_cell
+        previous_xy = self.previous_xy
+        elapsed_ns = 0 if self.previous_stamp_ns is None else stamp_ns - self.previous_stamp_ns
+        self.previous_xy = xy
         self.previous_stamp_ns = stamp_ns
         self.previous_cell = cell
         if previous is None:
             return None
         observed = classify_observed_cells(previous, cell)
+        if observed.kind == "sampling_gap" and self._harmless(elapsed_ns, previous_xy, xy):
+            # Record it; no intermediate cell is inferred and nothing is activated.
+            self.harmless_gaps.append((previous, cell))
+            return None
         if observed.kind == "sampling_gap":
             self.gaps.append((previous, cell))
             # Conservative: without a motion bound even a non-shortest hidden
@@ -266,5 +318,6 @@ class MultiHazardRuntime:
             "unobserved_blockers": sorted(unobserved),
             "accepted_transitions": list(self.accepted_transitions),
             "sampling_gaps": list(self.gaps),
+            "harmless_gaps": list(self.harmless_gaps),
             "failures": list(self.failures),
         }

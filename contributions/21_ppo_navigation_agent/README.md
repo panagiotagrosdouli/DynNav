@@ -333,3 +333,22 @@ The environment is the retained toy simulator, not Gazebo.
 FrodoBots-Mini-4K: three physical teleoperated rides, 11,716 evaluated transitions, robot/country-disjoint. Command-conditioned wheel RPM RMSE vs persistence: Vietnam 3.577/3.803, China 6.022/7.055, Philippines 8.436/7.970 (worse). No logged reward or offline RL training. [Original artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49662933641/artifacts/16937504934).
 
 [Retained result hashes and metrics](../../evidence/independent_real_data_verified_2026-12-16.json). Physical DynNav trials: zero.
+
+## Trained policy (30 December 2026)
+
+Earlier results used an untrained network or 20 SGD updates. The original goal reward also paid for standing near the goal. The policy is now trained for 307,200 steps with Adam, a reward for distance gained, and termination on collision. The previous behaviour remains the default configuration.
+
+500 held-out episodes, paired across policies:
+
+| Policy | Success | Collision | Timeout |
+|---|---:|---:|---:|
+| Greedy | 0.368 | 0.632 | 0.000 |
+| Greedy + shield | 0.900 | 0.050 | 0.050 |
+| PPO, seed 0 / 1 / 2 | 0.950 / 0.938 / 0.952 | 0.024 / 0.026 / 0.018 | 0.026 / 0.036 / 0.030 |
+| PPO + shield, seed 0 / 1 / 2 | 0.962 / 0.944 / 0.954 | 0.000 / 0.002 / 0.002 | 0.038 / 0.054 / 0.044 |
+
+The clear gain is over plain greedy; over shielded greedy it is 4 to 6 points. This is a synthetic point robot with static obstacles, not the "highly dynamic" setting of the research question, and no classical A* baseline was run.
+
+```bash
+python contributions/21_ppo_navigation_agent/experiments/train_ppo_policy.py --out-dir /tmp/c21
+```

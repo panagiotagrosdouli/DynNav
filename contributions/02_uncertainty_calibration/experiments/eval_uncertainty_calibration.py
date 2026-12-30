@@ -34,9 +34,12 @@ if str(CODE_DIR) not in sys.path:
     sys.path.insert(0, str(CODE_DIR))
 
 from uncertainty_calibrator import (  # noqa: E402
+    CoverageCalibrator,
     GlobalScaleCalibrator,
     QuantileBinCalibrator,
     absolute_error,
+    conditional_coverage_error,
+    coverage_error,
     evaluate_calibration,
 )
 
@@ -44,14 +47,15 @@ RESULTS_DIR = Path("contributions/02_uncertainty_calibration/results")
 DEFAULT_OUT = RESULTS_DIR / "c02_calibration_benchmark.csv"
 
 
-def generate_synthetic_data(n: int, seed: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def generate_synthetic_data(n: int, seed: int, sigma_scale: float = 1.0) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Generate prediction/target/sigma triples with realistic miscalibration.
 
     The synthetic model is intentionally imperfect:
 
-    - uncertainty is monotonic with error scale,
-    - but raw sigma is compressed and biased,
-    - so rank correlation can be useful while Gaussian coverage is poor.
+    - uncertainty is monotonic with error scale but compressed,
+    - at ``sigma_scale=1`` its overall one-sigma coverage happens to be close to
+      nominal (about 0.70), so there is little left to calibrate globally,
+    - other ``sigma_scale`` values make it over- or under-confident.
     """
     rng = np.random.default_rng(seed)
     x = rng.uniform(-3.0, 3.0, size=n)
@@ -63,7 +67,7 @@ def generate_synthetic_data(n: int, seed: int) -> tuple[np.ndarray, np.ndarray, 
 
     raw_sigma = 0.35 + 0.45 * latent_difficulty + rng.normal(0.0, 0.08, size=n)
     raw_sigma = np.maximum(raw_sigma, 0.05)
-    return prediction, target, raw_sigma
+    return prediction, target, raw_sigma * sigma_scale
 
 
 def read_csv_dataset(path: Path) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -111,14 +115,15 @@ def main() -> None:
     parser.add_argument("--input", type=Path, default=None, help="Optional CSV with prediction,target,sigma columns.")
     parser.add_argument("--n", type=int, default=5000)
     parser.add_argument("--seed", type=int, default=13)
+    parser.add_argument("--sigma-scale", type=float, default=1.0, help="Below 1: overconfident synthetic sigma.")
     parser.add_argument("--train-fraction", type=float, default=0.5)
     parser.add_argument("--bins", type=int, default=10)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args()
 
     if args.input is None:
-        prediction, target, sigma = generate_synthetic_data(args.n, args.seed)
-        dataset_name = "synthetic"
+        prediction, target, sigma = generate_synthetic_data(args.n, args.seed, args.sigma_scale)
+        dataset_name = "synthetic" if args.sigma_scale == 1.0 else f"synthetic_sigma_x{args.sigma_scale:g}"
     else:
         prediction, target, sigma = read_csv_dataset(args.input)
         dataset_name = str(args.input)
@@ -131,15 +136,23 @@ def main() -> None:
     global_cal = GlobalScaleCalibrator().fit(train_error, s_train)
     bin_cal = QuantileBinCalibrator(n_bins=args.bins).fit(train_error, s_train)
 
-    raw_report = evaluate_calibration(p_test, y_test, s_test, n_bins=args.bins)
-    global_report = evaluate_calibration(p_test, y_test, global_cal.transform(s_test), n_bins=args.bins)
-    bin_report = evaluate_calibration(p_test, y_test, bin_cal.transform(s_test), n_bins=args.bins)
-
-    rows = [
-        row_from_report("raw_sigma", raw_report),
-        row_from_report(f"global_scale_{global_cal.scale:.4f}", global_report),
-        row_from_report("quantile_bin_calibrated", bin_report),
+    # The first two calibrators predict the typical absolute error; the coverage
+    # calibrators predict one sigma. The two targets are reported separately.
+    methods = [
+        ("raw_sigma", "none", s_test),
+        (f"global_scale_{global_cal.scale:.4f}", "median_abs_error", global_cal.transform(s_test)),
+        ("quantile_bin_calibrated", "median_abs_error", bin_cal.transform(s_test)),
+        ("coverage_global", "coverage", CoverageCalibrator(1).fit(train_error, s_train).transform(s_test)),
+        ("coverage_by_bin", "coverage", CoverageCalibrator(args.bins).fit(train_error, s_train).transform(s_test)),
     ]
+    test_error = absolute_error(p_test, y_test)
+    rows = []
+    for method, objective, sigma_out in methods:
+        row = row_from_report(method, evaluate_calibration(p_test, y_test, sigma_out, n_bins=args.bins))
+        row["calibration_target"] = objective
+        row["coverage_error"] = coverage_error(test_error, sigma_out)
+        row["conditional_coverage_error"] = conditional_coverage_error(test_error, sigma_out, s_test, args.bins)
+        rows.append(row)
     for row in rows:
         row["dataset"] = dataset_name
         row["train_fraction"] = args.train_fraction
@@ -152,7 +165,8 @@ def main() -> None:
             f"{row['method']}: ECE={float(row['ece_abs_error']):.4f}, "
             f"coverage@1σ={float(row['coverage_1sigma']):.3f}, "
             f"coverage@2σ={float(row['coverage_2sigma']):.3f}, "
-            f"coverage@3σ={float(row['coverage_3sigma']):.3f}"
+            f"coverage@3σ={float(row['coverage_3sigma']):.3f}, "
+            f"conditional gap={float(row['conditional_coverage_error']):.3f}"
         )
 
 

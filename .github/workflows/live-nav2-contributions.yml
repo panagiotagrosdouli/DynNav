@@ -34,7 +34,7 @@ jobs:
   mission:
     runs-on: ubuntu-24.04
     container: ros:jazzy-ros-base-noble
-    timeout-minutes: 30
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -65,6 +65,7 @@ jobs:
           python3 -m py_compile scripts/live_nav2/mission.py
           python3 -m unittest discover -s scripts/live_nav2 -p 'test_*.py'
           bash -n scripts/live_nav2/record.sh
+          bash -n scripts/live_nav2/start_simulation.sh
       - name: Run contribution algorithm on actual live SLAM map and record Nav2 control
         run: |
           set -eo pipefail

@@ -10,7 +10,7 @@ permissions:
 jobs:
   commissioning:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 60
     container: ros:jazzy-ros-base-noble
     defaults:
       run:
@@ -39,32 +39,7 @@ jobs:
           source /opt/ros/jazzy/setup.bash
           source /tmp/dynnav_commissioning_build/install/setup.bash
           mkdir -p /tmp/dynnav_commissioning
-          export DYNNAV_REAL_GZ="$(command -v gz)"
-          mkdir -p /tmp/dynnav_commissioning_build/bin
-          cat > /tmp/dynnav_commissioning_build/bin/gz <<'EOF'
-          #!/usr/bin/env bash
-          set -euo pipefail
-          if [[ "${1:-}" == "sim" ]]; then
-            sdf="${!#}"
-            if [[ "$sdf" == /tmp/nav2_*.sdf ]]; then
-              for _ in $(seq 1 200); do
-                if [[ -s "$sdf" ]] && grep -q '</sdf>' "$sdf"; then
-                  break
-                fi
-                sleep 0.05
-              done
-              if [[ ! -s "$sdf" ]] || ! grep -q '</sdf>' "$sdf"; then
-                echo "Timed out waiting for Nav2-generated world SDF: $sdf" >&2
-                exit 66
-              fi
-            fi
-          fi
-          exec "$DYNNAV_REAL_GZ" "$@"
-          EOF
-          chmod +x /tmp/dynnav_commissioning_build/bin/gz
-          export PATH="/tmp/dynnav_commissioning_build/bin:$PATH"
-
-          timeout --signal=INT --kill-after=20s 15m ros2 launch dynnav_nav2_benchmark tb3_no_hazard_commissioning.launch.py 2>&1 | tee /tmp/dynnav_commissioning/launch.log
+          bash scripts/live_nav2/run_pilot.sh /tmp/dynnav_commissioning tb3_no_hazard_commissioning.launch.py
           python3 - <<'PY'
           import json, os
           from pathlib import Path

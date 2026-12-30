@@ -1,0 +1,117 @@
+{
+  "evidence_level": "synthetic point-robot environment",
+  "physical_robot_trials": 0,
+  "training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "updates": 150,
+  "evaluation_first_seed": 1000000,
+  "configuration": {
+    "obs_dim": 13,
+    "action_dim": 2,
+    "hidden_dim": 64,
+    "lr_actor": 0.0003,
+    "lr_critic": 0.001,
+    "gamma": 0.98,
+    "gae_lambda": 0.95,
+    "clip_eps": 0.2,
+    "entropy_coef": 0.001,
+    "value_coef": 0.5,
+    "n_epochs": 8,
+    "batch_size": 128,
+    "rollout_len": 2048,
+    "max_grad_norm": 0.5,
+    "lambda_risk": 0.1,
+    "lambda_collision": 5.0,
+    "goal_reward": 10.0,
+    "step_penalty": -0.01,
+    "progress_reward": 1.0,
+    "terminate_on_collision": true,
+    "optimizer": "adam"
+  },
+  "policies": {
+    "greedy": {
+      "episodes": 500,
+      "success_rate": 0.368,
+      "success_standard_error": 0.021567382780485908,
+      "collision_rate": 0.632,
+      "timeout_rate": 0.0,
+      "mean_steps": 18.552,
+      "mean_min_clearance": 0.46570358655460253
+    },
+    "greedy_shielded": {
+      "episodes": 500,
+      "success_rate": 0.9,
+      "success_standard_error": 0.013416407864998736,
+      "collision_rate": 0.05,
+      "timeout_rate": 0.05,
+      "mean_steps": 45.096,
+      "mean_min_clearance": 0.6338782667741766
+    },
+    "ppo_untrained": {
+      "episodes": 500,
+      "success_rate": 0.0,
+      "success_standard_error": 0.0,
+      "collision_rate": 0.0,
+      "timeout_rate": 1.0,
+      "mean_steps": 200.0,
+      "mean_min_clearance": 3.2799548523742224
+    },
+    "ppo_seed0": {
+      "episodes": 500,
+      "success_rate": 0.95,
+      "success_standard_error": 0.00974679434480897,
+      "collision_rate": 0.024,
+      "timeout_rate": 0.026,
+      "mean_steps": 29.416,
+      "mean_min_clearance": 0.9661357984002692
+    },
+    "ppo_seed0_shielded": {
+      "episodes": 500,
+      "success_rate": 0.962,
+      "success_standard_error": 0.008550555537507495,
+      "collision_rate": 0.0,
+      "timeout_rate": 0.038,
+      "mean_steps": 32.308,
+      "mean_min_clearance": 0.9782305833944506
+    },
+    "ppo_seed1": {
+      "episodes": 500,
+      "success_rate": 0.938,
+      "success_standard_error": 0.010784804124322337,
+      "collision_rate": 0.026,
+      "timeout_rate": 0.036,
+      "mean_steps": 32.51,
+      "mean_min_clearance": 1.0050073124467622
+    },
+    "ppo_seed1_shielded": {
+      "episodes": 500,
+      "success_rate": 0.944,
+      "success_standard_error": 0.010282412168358165,
+      "collision_rate": 0.002,
+      "timeout_rate": 0.054,
+      "mean_steps": 36.154,
+      "mean_min_clearance": 1.0160839035980482
+    },
+    "ppo_seed2": {
+      "episodes": 500,
+      "success_rate": 0.952,
+      "success_standard_error": 0.009559916317625384,
+      "collision_rate": 0.018,
+      "timeout_rate": 0.03,
+      "mean_steps": 31.372,
+      "mean_min_clearance": 1.0488011879246983
+    },
+    "ppo_seed2_shielded": {
+      "episodes": 500,
+      "success_rate": 0.954,
+      "success_standard_error": 0.009368457717255283,
+      "collision_rate": 0.002,
+      "timeout_rate": 0.044,
+      "mean_steps": 34.772,
+      "mean_min_clearance": 1.058823205393614
+    }
+  }
+}

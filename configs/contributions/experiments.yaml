@@ -22,7 +22,7 @@ experiments:
     experiment_id: c02_uncertainty_calibration
     hypothesis: Post-hoc calibration improves absolute-error calibration and empirical interval coverage relative to raw uncertainty estimates.
     runner: contributions/02_uncertainty_calibration/experiments/eval_uncertainty_calibration.py
-    smoke_arguments: ["--n", "200", "--seed", "13"]
+    smoke_arguments: ["--n", "4000", "--seed", "13"]
     output_argument: --out
     artifact: c02_uncertainty_calibration.csv
     optional_dependencies: []
