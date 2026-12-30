@@ -12,6 +12,14 @@
 και ότι αλλάζει το risk weight ανάλογα με το comfort level.
 """
 
+import sys
+from pathlib import Path
+
+# Folders of the repository modules imported below.
+sys.path.extend(str(Path(__file__).resolve().parents[1] / folder) for folder in (
+    "contributions/10_human_language_ethics/code",
+))
+
 from human_risk_policy import HumanRiskConfig, HumanRiskPolicy
 from user_preferences import HumanPreference, parse_human_preference
 

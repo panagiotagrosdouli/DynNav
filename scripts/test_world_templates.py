@@ -1,3 +1,11 @@
+import sys
+from pathlib import Path
+
+# Folders of the repository modules imported below.
+sys.path.extend(str(Path(__file__).resolve().parents[1] / folder) for folder in (
+    "core",
+))
+
 import numpy as np
 from world_templates import world_bottleneck, world_culdesac, world_noisy_corridor
 

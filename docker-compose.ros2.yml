@@ -1,16 +1,16 @@
-version: "3.9"
-
 services:
   # ── DynNav Python core (CPU-only, no ROS) ──────────────────────────────────
   dynnav-core:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        DYNNAV_EXTRAS: dashboard,dev,researcher
     image: dynnav-core:latest
     volumes:
       - .:/workspace
     working_dir: /workspace
-    command: ["python3", "-m", "pytest", "tests/", "-v", "--tb=short"]
+    command: ["python", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests/"]
     environment:
       - PYTHONUNBUFFERED=1
 
@@ -35,26 +35,28 @@ services:
     command: >
       bash -c "source /opt/ros/jazzy/setup.bash &&
                source /dynnav_ws/install/setup.bash &&
-               ros2 launch dynnav_bringup dynnav_bringup.launch.py"
+               ros2 launch dynnav_bringup dynnav_turtlebot3.launch.py"
 
   # ── Streamlit dashboard ───────────────────────────────────────────────────
   dynnav-dashboard:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        DYNNAV_EXTRAS: dashboard,dev,researcher
     image: dynnav-core:latest
     ports:
       - "8501:8501"
     volumes:
       - .:/workspace
     working_dir: /workspace
-    command: ["streamlit", "run", "dashboard/app.py",
+    command: ["streamlit", "run", "app/dashboard.py",
               "--server.port=8501", "--server.headless=true",
               "--server.address=0.0.0.0"]
     environment:
       - PYTHONUNBUFFERED=1
     healthcheck:
-      test: ["CMD", "curl", "-sf", "http://localhost:8501/_stcore/health"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -64,15 +66,17 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        DYNNAV_EXTRAS: dashboard,dev,researcher
     image: dynnav-core:latest
     ports:
       - "8000:8000"
     volumes:
       - .:/workspace
     working_dir: /workspace
-    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    command: ["uvicorn", "dynnav.researcher.api:app", "--host", "0.0.0.0", "--port", "8000"]
     healthcheck:
-      test: ["CMD", "curl", "-sf", "http://localhost:8000/health"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
       interval: 30s
       timeout: 10s
       retries: 3

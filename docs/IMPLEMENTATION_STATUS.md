@@ -1,6 +1,6 @@
 # DynNav Implementation Status
 
-## Summary (as of 2026-12-29)
+## Summary (as of 2026-12-30)
 
 | Component | Status | Notes |
 |-----------|--------|-------|
@@ -9,10 +9,10 @@
 | Planners (`dynnav/planners/`) | ✅ Complete | 15 planner variants including commitment_aware_astar, commitment_cut_astar, compressed_commitment_astar, robust_commitment_astar, belief_commitment_astar, scenario_commitment_astar |
 | Baseline A\* (`dynnav/planners/astar.py`) | ✅ Complete | AStarResult dataclass, Manhattan heuristic |
 | Grid map (`dynnav/planners/grid_map.py`) | ✅ Complete | GridCell, GridMap, 4-connectivity neighbors |
-| Streamlit dashboard (`app/`) | ✅ Importable | Requires `streamlit run app/dashboard.py`; not smoke-tested in CI (no display) |
-| FastAPI REST (`apps/api/`) | ✅ Present | Requires `uvicorn` to serve |
+| Streamlit dashboard (`app/`) | ✅ Importable | Run `streamlit run app/dashboard.py`; CI starts the container and checks its health endpoint |
+| FastAPI REST (`apps/api/`) | ✅ Present | Run `uvicorn apps.api.main:app`; CI starts it and checks `/health` |
 | Robot fleet SDF (`ros2_ws/`) | ✅ Present | 26 Gazebo platforms; requires ROS 2 Jazzy + Nav2, not available in CI container |
-| Test suite | ✅ 1901 passed, 38 skipped | Exit code 0; skips are hardware/ROS/GPU guards |
+| Test suite | ✅ Passing | `tests/` runs in CI on Python 3.10, 3.11 and 3.12; see the workflow for current counts |
 | Ruff (`dynnav/`) | ✅ All checks passed | |
 | Ruff (`tests/`) | ✅ All checks passed | E701/E702 suppressed for compressed test style; B023 fixed |
 | Black formatting | ✅ Configured | line-length 120, target-version py310 |

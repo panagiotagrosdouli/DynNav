@@ -18,7 +18,7 @@ sys.path.insert(0, '/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python')
 import gz.transport13 as T
 from gz.msgs10 import odometry_pb2, twist_pb2
 
-REPO = Path("/home/user/dynnav")
+REPO = Path(__file__).resolve().parents[1]
 GOAL = (3.0, 0.0)
 GOAL_TOL = 0.25
 SIM_DURATION = 25  # real seconds per robot

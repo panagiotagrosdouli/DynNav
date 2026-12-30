@@ -3,6 +3,8 @@ from __future__ import annotations
 import importlib.util
 from pathlib import Path
 
+import pytest
+
 MODULE_PATH = Path(__file__).with_name("paper_figures.py")
 SPEC = importlib.util.spec_from_file_location("fragile_commitment_paper_figures", MODULE_PATH)
 assert SPEC is not None and SPEC.loader is not None
@@ -34,7 +36,7 @@ def test_aggregate_preserves_family_and_planner_groups() -> None:
     summary = MODULE.aggregate(rows)
 
     assert summary["bottleneck"]["risk_only"]["mission_success"] == 0.5
-    assert summary["bottleneck"]["risk_only"]["minimum_recoverability"] == 0.3
+    assert summary["bottleneck"]["risk_only"]["minimum_recoverability"] == pytest.approx(0.3)
     assert summary["bottleneck"]["recoverability_aware"]["mission_success"] == 1.0
 
 

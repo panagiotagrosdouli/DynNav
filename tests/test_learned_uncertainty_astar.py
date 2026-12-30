@@ -375,7 +375,7 @@ class TestTrainingPipeline:
 @pytest.mark.skipif(not HAS_TORCH, reason="torch not installed")
 class TestEvaluatePipeline:
     def test_evaluate_classic_only(self):
-        from evaluate import evaluate
+        from contributions.learned_uncertainty_astar.code.evaluate import evaluate
         summaries = evaluate(n_grids=10, model_path=None, seed=0)
         assert len(summaries) == 1
         assert summaries[0].method == "classic_astar"
@@ -383,7 +383,7 @@ class TestEvaluatePipeline:
     def test_evaluate_with_model(self):
         import tempfile
         from train import build_dataset, train_model, save_model
-        from evaluate import evaluate
+        from contributions.learned_uncertainty_astar.code.evaluate import evaluate
         X, y = build_dataset(n_grids=10, seed=0)
         model = train_model(X, y, hidden_dim=16, n_hidden=2, epochs=2, batch_size=64)
         with tempfile.TemporaryDirectory() as tmp:
@@ -396,13 +396,13 @@ class TestEvaluatePipeline:
         assert any("beta=+1.0" in m for m in methods)
 
     def test_found_rate_in_range(self):
-        from evaluate import evaluate
+        from contributions.learned_uncertainty_astar.code.evaluate import evaluate
         summaries = evaluate(n_grids=20, model_path=None, seed=0)
         for s in summaries:
             assert 0.0 <= s.found_rate <= 1.0
 
     def test_suboptimality_classic_is_one(self):
-        from evaluate import evaluate
+        from contributions.learned_uncertainty_astar.code.evaluate import evaluate
         summaries = evaluate(n_grids=20, model_path=None, seed=0)
         classic = next(s for s in summaries if s.method == "classic_astar")
         assert classic.mean_suboptimality == pytest.approx(1.0)

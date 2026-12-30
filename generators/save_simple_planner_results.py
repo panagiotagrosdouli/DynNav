@@ -20,6 +20,16 @@ save_simple_planner_results.py
 - αν είναι το best path για το αντίστοιχο mode.
 """
 
+import sys
+from pathlib import Path
+
+# Folders of the repository modules imported below.
+sys.path.extend(str(Path(__file__).resolve().parents[1] / folder) for folder in (
+    "core",
+    "utils",
+    "contributions/10_human_language_ethics/code",
+))
+
 import csv
 import os
 

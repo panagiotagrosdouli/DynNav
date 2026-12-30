@@ -2,6 +2,7 @@ import { ContributionExplorer } from "../components/contribution-explorer";
 import { RealDataTrajectory } from "../components/real-data-trajectory";
 
 const evidence = [
+  ["Replicated C01–C26 study", "One registered hypothesis per contribution over 5,922 paired simulated trials: 23 supported, three not shown (C04, C22, C24).", "available", "https://github.com/panagiotagrosdouli/DynNav/blob/main/results/replicated_c01_c26/RESULTS.md"],
   ["C01–C26 smoke suite", "All tracks have registered controlled smoke experiments; this is not a live pass badge.", "registered", "https://github.com/panagiotagrosdouli/DynNav/blob/main/configs/contributions/experiments.yaml"],
   ["Python CI", "Open GitHub Actions for current run results; this static site does not cache a status.", "linked", "https://github.com/panagiotagrosdouli/DynNav/actions/workflows/ci.yml"],
   ["ROS map lab", "The Streamlit app supports ROS YAML + PGM/PNG intake and a static A* baseline.", "available", "https://github.com/panagiotagrosdouli/DynNav/blob/main/app/pages/05_Belief_Mapping_Lab.py"],
@@ -84,7 +85,7 @@ export default function Home() {
           </svg>
           <div className="legend">
             <span><i className="safe" /> recoverability-aware</span>
-            <span><i className="risk" /> shortest / brittle</span>
+            <span><i className="risk" /> illustrative alternative route</span>
           </div>
         </div>
       </section>
@@ -111,7 +112,7 @@ export default function Home() {
           <p>Every reported result should connect to a configuration, command, metric contract and stored output.</p>
           <p>
             <a href="https://github.com/panagiotagrosdouli/DynNav/blob/main/docs/FULL_REPOSITORY_TOPOLOGY_2026-11-09.md">
-              Inspect the complete 381-folder repository topology and architecture boundaries →
+              Inspect the dated repository topology and architecture boundaries →
             </a>
           </p>
         </div>
@@ -166,7 +167,7 @@ export default function Home() {
         <div className="section-heading compact">
           <p className="eyebrow"><span /> Scientific boundary</p>
           <h2>Evidence is separated by maturity tier.</h2>
-          <p>“Available” means the interface can process supplied map files. It does not mean a dataset benchmark has been run.</p>
+          <p>“Available” identifies a linked implementation or historical report. It does not establish a new benchmark result or physical robot validation.</p>
         </div>
         <div className="evidence-grid">
           {evidence.map(([name, detail, status, href]) => (

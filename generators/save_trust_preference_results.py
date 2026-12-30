@@ -1,3 +1,11 @@
+import sys
+from pathlib import Path
+
+# Folders of the repository modules imported below.
+sys.path.extend(str(Path(__file__).resolve().parents[1] / folder) for folder in (
+    "contributions/10_human_language_ethics/code",
+))
+
 # save_trust_preference_results.py
 #
 # Αποθηκεύει σε CSV τη δυναμική:

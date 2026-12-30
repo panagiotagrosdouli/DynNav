@@ -49,34 +49,6 @@ def connected_components(mask: np.ndarray) -> list:
     """
     rows, cols = mask.shape
     visited = np.zeros_like(mask, dtype=bool)
-
-    for r in range(rows):
-        for c in range(cols):
-            if not mask[r, c] or visited[r, c]:
-                continue
-
-            queue = [(r, c)]
-            visited[r, c] = True
-            comp = []
-
-            while queue:
-                cr, cc = queue.pop(0)
-                comp.append((cr, cc))
-
-                for dr, _dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
-                    cr + dr
-                    cc = cc = cc  # dummy
-            # Oops, να το δώσω σωστό από την αρχή χωρίς μπέρδεμα:
-
-
-def connected_components(mask: np.ndarray) -> list:
-    """
-    BFS για connected components σε boolean mask.
-    Επιστρέφει λίστα από components, όπου κάθε component είναι
-    λίστα από (row, col) tuples.
-    """
-    rows, cols = mask.shape
-    visited = np.zeros_like(mask, dtype=bool)
     components = []
 
     for r in range(rows):
@@ -93,12 +65,11 @@ def connected_components(mask: np.ndarray) -> list:
                 comp.append((cr, cc))
 
                 for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
-                    rr = cr + dr
-                    cc = cc + dc
-                    if 0 <= rr < rows and 0 <= cc < cols:
-                        if mask[rr, cc] and not visited[rr, cc]:
-                            visited[rr, cc] = True
-                            queue.append((rr, cc))
+                    nr, nc = cr + dr, cc + dc
+                    if 0 <= nr < rows and 0 <= nc < cols:
+                        if mask[nr, nc] and not visited[nr, nc]:
+                            visited[nr, nc] = True
+                            queue.append((nr, nc))
 
             components.append(comp)
 

@@ -1,3 +1,4 @@
+import os
 import csv
 import time
 import math
@@ -26,7 +27,7 @@ class BenchmarkNode(Node):
         self.timer = self.create_timer(0.1, self.update)
 
         # CSV output
-        self.csv_file = '/home/panagiotagrosd/benchmark_results.csv'
+        self.csv_file = os.path.expanduser('~/benchmark_results.csv')
         self.get_logger().info(f"Logging to {self.csv_file}")
 
     def scan_cb(self, msg):

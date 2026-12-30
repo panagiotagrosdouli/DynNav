@@ -1,13 +1,20 @@
 """Execute native planner paths in Gazebo using wheel odometry as feedback, world pose only for scoring."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+# Folders of the repository modules imported below.
+sys.path.extend(str(Path(__file__).resolve().parents[2] / folder) for folder in (
+    "scripts/research_fleet",
+))
+
 import argparse
 import csv
 import json
 import math
 import subprocess
 import time
-from pathlib import Path
 
 import rclpy
 from commission import pose, stamp

@@ -1,7 +1,14 @@
+import sys
+from pathlib import Path
+
+# Folders of the repository modules imported below.
+sys.path.extend(str(Path(__file__).resolve().parents[1] / folder) for folder in (
+    "contributions/01_learned_astar/code",
+))
+
 import csv
 import heapq
 import random
-from pathlib import Path
 from typing import Tuple, Dict, List
 
 import numpy as np

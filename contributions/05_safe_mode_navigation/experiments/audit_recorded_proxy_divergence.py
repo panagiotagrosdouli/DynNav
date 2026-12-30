@@ -3,11 +3,19 @@
 The range bounds are experimental assumptions, not recovered sensor metadata.
 No middleware, collision labels, actuation or policy tuning.
 """
+
+import sys
+from pathlib import Path
+
+# Folders of the repository modules imported below.
+sys.path.extend(str(Path(__file__).resolve().parents[3] / folder) for folder in (
+    "contributions/05_safe_mode_navigation/code",
+))
+
 import argparse
 import json
 import math
 import struct
-from pathlib import Path
 
 from eval_native_cross_site_pareto import SOURCES, proxy, read_site
 from lidar_proximity import proximity_proxy

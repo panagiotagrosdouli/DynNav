@@ -1,3 +1,13 @@
+import sys
+from pathlib import Path
+
+# Folders of the repository modules imported below.
+sys.path.extend(str(Path(__file__).resolve().parents[1] / folder) for folder in (
+    "contributions/04_irreversibility_returnability/code",
+    "core",
+    "contributions/04_irreversibility_returnability/experiments",
+))
+
 # run_risk_weighted_on_bottleneck.py
 import numpy as np
 from irreversibility_map import (

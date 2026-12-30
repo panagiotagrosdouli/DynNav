@@ -1,3 +1,12 @@
+import sys
+from pathlib import Path
+
+# Folders of the repository modules imported below.
+sys.path.extend(str(Path(__file__).resolve().parents[1] / folder) for folder in (
+    "core",
+    "contributions/08_security_ids/code",
+))
+
 import inspect
 import time
 

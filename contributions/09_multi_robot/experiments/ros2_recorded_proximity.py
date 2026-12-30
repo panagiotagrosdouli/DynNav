@@ -1,11 +1,19 @@
 """Pinned MR.CLAM groundtruth proximity evaluation; optional native ROS parity."""
+
+import sys
+from pathlib import Path
+
+# Folders of the repository modules imported below.
+sys.path.extend(str(Path(__file__).resolve().parents[3] / folder) for folder in (
+    "ros2_ws/src/dynnav_c09_multi_robot",
+))
+
 import argparse
 import hashlib
 import json
 import math
 import time
 from itertools import combinations
-from pathlib import Path
 from urllib.request import urlopen
 
 from proximity_core import forecast

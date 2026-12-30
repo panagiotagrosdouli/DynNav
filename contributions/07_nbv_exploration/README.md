@@ -19,7 +19,7 @@ This directory preserves the **historical Next-Best-View (NBV) + option-entropy 
 | `code/nbv_irreversibility_scoring.py` | Utility scoring functions: `local_mean`, `returnability_score`, `composite_score` |
 | `code/nbv_option_entropy.py` | Option-entropy weighting for NBV candidates |
 | `code/info_gain_planner.py` | Information-gain frontier planner |
-| `code/frontier_explorer.py` | Grid-based frontier detection and expansion |
+| `code/frontier_explorer.py` | Grid-based frontier detection and expansion. Until 2026-12-30 its clustering missed right-hand neighbours; on the retained grid it now finds 60 clusters instead of 83, and the best goal is a tie. The retained `frontier_nbv_goal.csv` is from the earlier code. |
 | `code/nbv_frontier_sampling.py` | Candidate sampling with returnability pruning |
 | `code/frontier_vs_infogain.py` | Comparison harness: pure frontier vs. info-gain |
 | `code/add_option_entropy_to_nbv_scores.py` | Offline enrichment pipeline for NBV score logs |
