@@ -936,7 +936,12 @@ def main(argv: list[str] | None = None) -> int:
                     )
                     navigator.get_logger().info(
                         f"Finished {scenario.name}/{planner_id}/r{repetition}: "
-                        f"{record['terminal_failure_class']}, invalid reason: {record['invalid_reason']}"
+                        f"{record['terminal_failure_class']}, invalid reason: {record['invalid_reason']}, "
+                        "lethal cells in blocker footprint before/after: "
+                        f"{record['pre_event_lethal_cells_in_blocker_footprint']}/"
+                        f"{record['post_event_lethal_cells_in_blocker_footprint']}, "
+                        f"robot clearance at event: {record['event_robot_clearance_m']}, "
+                        f"last pose: {record['trace'][-1] if record['trace'] else None}"
                     )
                     records.append(record)
                     checkpoint = _result_payload(
