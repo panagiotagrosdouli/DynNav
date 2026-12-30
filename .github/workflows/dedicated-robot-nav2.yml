@@ -153,7 +153,7 @@ jobs:
               ;;
             C03|C04|C07)
               python3 scripts/dedicated_robot/record_mission.py --out "$out" --path-topic /dynnav/research_path -- \
-                python3 scripts/live_nav2/mission.py --id "${{ matrix.id }}" --platform "dedicated ${{ matrix.id }} SDF" --base-frame base_footprint --clearance "$clearance" --out "$out/mission"
+                python3 scripts/live_nav2/mission.py --id "${{ matrix.id }}" --platform "dedicated ${{ matrix.id }} SDF" --base-frame base_footprint --clearance "$clearance" --evaluation-truth "/model/$(tr "[:upper:]" "[:lower:]" <<< "${{ matrix.id }}")/ground_truth" --out "$out/mission"
               ;;
             C02)
               python3 scripts/dedicated_robot/c02_live_intervals.py --out "$out/c02" --clearance "$clearance"

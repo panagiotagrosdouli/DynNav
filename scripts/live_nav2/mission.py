@@ -9,6 +9,8 @@ import importlib.util
 import json
 import math
 import os
+import signal
+import subprocess
 import sys
 import time
 from collections import deque
@@ -26,6 +28,7 @@ from atlas_checkpoint import plan as atlas_plan
 from controller_path import adapt as adapt_controller_path
 from geometry_msgs.msg import PoseStamped
 from nav2_msgs.action import FollowPath
+from nav_msgs.msg import Odometry
 from nav_msgs.msg import Path as NavPath
 from occupancy_export import validate_grid
 from probe_live_slam import Probe
@@ -231,6 +234,15 @@ class Live(Probe):
                          durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.plan_pub = self.create_publisher(NavPath,'/dynnav/research_path',qos)
         self.follow = ActionClient(self,FollowPath,'/follow_path')
+        self.truth = None
+
+    def evaluate_against(self, topic):
+        """Record simulator truth for reporting only; it never reaches a decision."""
+        self.create_subscription(Odometry, topic, self.on_truth, 10)
+
+    def on_truth(self, msg):
+        p, q = msg.pose.pose.position, msg.pose.pose.orientation
+        self.truth = (p.x, p.y, math.atan2(2*(q.w*q.z+q.x*q.y), 1-2*(q.y*q.y+q.z*q.z)))
 
     def on_clock(self,msg):
         super().on_clock(msg)
@@ -263,6 +275,32 @@ class Live(Probe):
         return (p.x,p.y) if math.isfinite(p.x) and math.isfinite(p.y) else None
 
 
+def localization_error(map_start, truth_start, map_now, truth_now):
+    """Distance between mapped and simulated displacement since the mission start.
+
+    The dedicated robots start at the map origin with zero yaw, so both
+    displacements are expressed along the same axes.
+    """
+    if None in (map_start, truth_start, map_now, truth_now):
+        return None
+    return math.hypot((map_now[0]-map_start[0])-(truth_now[0]-truth_start[0]),
+                      (map_now[1]-map_start[1])-(truth_now[1]-truth_start[1]))
+
+
+def start_truth_bridge(gz_topic, ros_topic, folder):
+    config = folder/'evaluation_bridge.json'
+    config.write_text(json.dumps([dict(
+        ros_topic_name=ros_topic, gz_topic_name=gz_topic,
+        ros_type_name='nav_msgs/msg/Odometry', gz_type_name='gz.msgs.Odometry',
+        direction='GZ_TO_ROS')], indent=2))
+    with (folder/'evaluation_bridge.log').open('w') as log:
+        return subprocess.Popen(
+            ['ros2','run','ros_gz_bridge','parameter_bridge','--ros-args',
+             '-p',f'config_file:={config.resolve()}'],
+            stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
+            start_new_session=True)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--id',required=True,choices=('C01','C03','C04','C07'))
@@ -271,6 +309,8 @@ def main():
     parser.add_argument('--clearance',type=float,default=.25)
     parser.add_argument('--base-frame',default='base_link',choices=('base_link','base_footprint'))
     parser.add_argument('--platform',default='shared TurtleBot3 simulation')
+    parser.add_argument('--evaluation-truth', metavar='GZ_TOPIC',
+                        help='simulator odometry topic recorded beside the SLAM pose; reporting only')
     args=parser.parse_args()
     if os.environ.get('ROS_DOMAIN_ID')!='76' or os.environ.get('ROS_AUTOMATIC_DISCOVERY_RANGE')!='LOCALHOST':
         parser.error('isolated simulation domain required')
@@ -285,6 +325,13 @@ def main():
     handle=None
     future=None
     result=None
+    bridge=None
+    if args.evaluation_truth:
+        ros_topic=f'/{args.id.lower()}/evaluation/world_pose'
+        node.evaluate_against(ros_topic)
+        bridge=start_truth_bridge(args.evaluation_truth,ros_topic,args.out)
+        report['evaluation_truth']={'gz_topic':args.evaluation_truth,'used_for_navigation':False,
+                                    'used_for_acceptance':False}
 
     def wait(pred,timeout):
         deadline=time.monotonic()+timeout
@@ -465,6 +512,9 @@ def main():
             if args.id == 'C04' and leg == 0:
                 base = start  # Bind home to the outbound planning pose.
             odom_start=node.odom_xy
+            if args.evaluation_truth and leg == 0:
+                report['evaluation_truth'].update(received=wait(lambda: node.truth is not None,20),
+                                                  start_map_xy=start,start_truth_xy_yaw=node.truth)
             snapshot=node.grid
             grid=Grid(snapshot,args.clearance)
             folder=args.out/f'leg_{leg}_before'
@@ -528,6 +578,7 @@ def main():
                         trace.append(dict(wall_elapsed_s=now-trace_start,
                                           map_xy=xy, odom_xy=node.odom_xy,
                                           odom_motion=node.odom_motion if node.odom_xy is not None else None,
+                                          **({'truth_xy_yaw':node.truth} if args.evaluation_truth else {}),
                                           goal_error_m=math.dist(xy,points[-1])))
                 return result.done()
             trace_start = time.monotonic()
@@ -540,6 +591,11 @@ def main():
             row.update(status=int(answer.status),error_code=int(answer.result.error_code),
                        error_msg=str(getattr(answer.result,'error_msg','')),final_map_xy=final,final_error_m=math.dist(final,points[-1]),
                        odom_displacement_m=math.dist(node.odom_xy,odom_start))
+            if args.evaluation_truth:
+                origin=report['evaluation_truth']
+                row.update(final_truth_xy_yaw=node.truth,
+                           final_localization_error_m=localization_error(
+                               origin['start_map_xy'],origin['start_truth_xy_yaw'],final,node.truth))
             if node.grid is not None:
                 after=Grid(node.grid,args.clearance)
                 folder=args.out/f'leg_{leg}_after'
@@ -573,6 +629,14 @@ def main():
             report['cancel_error']=str(exc)
         (args.out/'mission.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
         print(json.dumps(report,allow_nan=False),flush=True)
+        if bridge is not None:
+            for sig in (signal.SIGINT, signal.SIGKILL):
+                try:
+                    os.killpg(bridge.pid, sig)
+                    bridge.wait(timeout=5)
+                    break
+                except (ProcessLookupError, subprocess.TimeoutExpired):
+                    continue
         node.destroy_node()
         rclpy.try_shutdown()
     return 0 if report['passed'] else 1
