@@ -1,0 +1,42 @@
+name: Hazard interaction paper
+on:
+  pull_request:
+    paths:
+      - 'dynnav/hazard_interaction.py'
+      - 'research_experiments/interaction/**'
+      - 'results/hazard_interaction/**'
+      - 'paper/hazard_interaction/**'
+      - 'scripts/reproduce_interaction_paper.sh'
+      - 'tests/test_hazard_interaction*.py'
+      - '.github/workflows/interaction-paper.yml'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Rerun every world
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e '.[dev]'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-base texlive-latex-extra texlive-pictures texlive-fonts-recommended texlive-publishers
+      - run: scripts/reproduce_interaction_paper.sh ${{ inputs.full && '--full' || '' }}
+      - name: Reject unresolved references
+        run: |
+          if grep -E "undefined (citations|references)|Citation .* undefined|Reference .* undefined" paper/hazard_interaction/main.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hazard-interaction-paper
+          path: paper/hazard_interaction/main.pdf

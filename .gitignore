@@ -112,3 +112,13 @@ credentials/
 
 # Datasets — large data files
 datasets/
+
+# LaTeX build products
+paper/*/main.aux
+paper/*/main.bbl
+paper/*/main.blg
+paper/*/main.fdb_latexmk
+paper/*/main.fls
+paper/*/main.log
+paper/*/main.out
+paper/*/main.pdf

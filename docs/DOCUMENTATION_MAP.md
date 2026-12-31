@@ -228,7 +228,7 @@
 - [`docs/HARDWARE_VALIDATION_CHECKLIST.md`](../docs/HARDWARE_VALIDATION_CHECKLIST.md) — LiDAR integration documentation; maturity: **Unclassified**
 - [`docs/IMPLEMENTATION_STATUS.md`](../docs/IMPLEMENTATION_STATUS.md) — Technical documentation; maturity: **Implemented**
 - [`docs/INDEPENDENT_REAL_WORLD_GAP_PROGRAMME.md`](../docs/INDEPENDENT_REAL_WORLD_GAP_PROGRAMME.md) — Experiment documentation; maturity: **Unclassified**
-- [`docs/KNOWN_LIMITATIONS.md`](../docs/KNOWN_LIMITATIONS.md) — Technical documentation; maturity: **Unclassified**
+- [`docs/KNOWN_LIMITATIONS.md`](../docs/KNOWN_LIMITATIONS.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`docs/LEGACY_SCRIPTS.md`](../docs/LEGACY_SCRIPTS.md) — Contribution guidance; maturity: **Unclassified**
 - [`docs/LIVE_NAV2_VIDEO_EVIDENCE.md`](../docs/LIVE_NAV2_VIDEO_EVIDENCE.md) — Audit report; maturity: **Unclassified**
 - [`docs/MAPPING.md`](../docs/MAPPING.md) — Technical documentation; maturity: **Unclassified**
@@ -341,11 +341,13 @@
 - [`neural_uncertainty/README.md`](../neural_uncertainty/README.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`orchestrator/README.md`](../orchestrator/README.md) — Experiment documentation; maturity: **Implemented**
 - [`paper/dynnav_r/README.md`](../paper/dynnav_r/README.md) — Directory or subsystem overview; maturity: **Unclassified**
+- [`paper/hazard_interaction/README.md`](../paper/hazard_interaction/README.md) — Reproducibility report; maturity: **Unclassified**
 - [`paper/README.md`](../paper/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`pdfs/README.md`](../pdfs/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`README.md`](../README.md) — Contribution guidance; maturity: **Experimental**
 - [`README_GR.md`](../README_GR.md) — Contribution guidance; maturity: **Unclassified**
 - [`research_experiments/followup/README.md`](../research_experiments/followup/README.md) — Contribution guidance; maturity: **Unclassified**
+- [`research_experiments/interaction/README.md`](../research_experiments/interaction/README.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`research_experiments/replicated/README.md`](../research_experiments/replicated/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`research_experiments/trust_aware_cvar/README.md`](../research_experiments/trust_aware_cvar/README.md) — Experiment documentation; maturity: **Experimental**
 - [`results/README.md`](../results/README.md) — Reproducibility report; maturity: **Experimental**
@@ -607,7 +609,6 @@
 - `orchestrator/VERIFICATION.md`
 - `paper/LITERATURE_GAP_ANALYSIS.md`
 - `paper/MANUSCRIPT_DRAFT.md`
-- `paper/README.md`
 - `paper/RECOVERABILITY_METRIC.md`
 - `paper/RESEARCH_PLAN.md`
 - `paper/abstract.md`

@@ -1,0 +1,386 @@
+{
+ "HOneDiff": {
+  "text": "0.011",
+  "source": "results/hazard_interaction/summary.json#results.primary.H1.mean_difference"
+ },
+ "HOneLow": {
+  "text": "0.007",
+  "source": "results/hazard_interaction/summary.json#results.primary.H1.ci95"
+ },
+ "HOneHigh": {
+  "text": "0.016",
+  "source": "results/hazard_interaction/summary.json#results.primary.H1.ci95"
+ },
+ "HOneWorlds": {
+  "text": "800",
+  "source": "results/hazard_interaction/summary.json#results.primary.H1.worlds"
+ },
+ "HOneBetter": {
+  "text": "36",
+  "source": "results/hazard_interaction/summary.json#results.primary.H1.better"
+ },
+ "HOneWorse": {
+  "text": "0",
+  "source": "results/hazard_interaction/summary.json#results.primary.H1.worse"
+ },
+ "HOneVerdict": {
+  "text": "supported, too small to matter",
+  "source": "results/hazard_interaction/summary.json#results.primary.H1.verdict"
+ },
+ "HOneP": {
+  "text": "$<0.001$",
+  "source": "results/hazard_interaction/summary.json#results.primary.H1.p_holm"
+ },
+ "HTwoDiff": {
+  "text": "0.041",
+  "source": "results/hazard_interaction/summary.json#results.primary.H2.mean_difference"
+ },
+ "HTwoLow": {
+  "text": "0.032",
+  "source": "results/hazard_interaction/summary.json#results.primary.H2.ci95"
+ },
+ "HTwoHigh": {
+  "text": "0.051",
+  "source": "results/hazard_interaction/summary.json#results.primary.H2.ci95"
+ },
+ "HTwoWorlds": {
+  "text": "800",
+  "source": "results/hazard_interaction/summary.json#results.primary.H2.worlds"
+ },
+ "HTwoBetter": {
+  "text": "81",
+  "source": "results/hazard_interaction/summary.json#results.primary.H2.better"
+ },
+ "HTwoWorse": {
+  "text": "0",
+  "source": "results/hazard_interaction/summary.json#results.primary.H2.worse"
+ },
+ "HTwoVerdict": {
+  "text": "supported",
+  "source": "results/hazard_interaction/summary.json#results.primary.H2.verdict"
+ },
+ "HTwoP": {
+  "text": "$<0.001$",
+  "source": "results/hazard_interaction/summary.json#results.primary.H2.p_holm"
+ },
+ "HThreeDiff": {
+  "text": "0.000",
+  "source": "results/hazard_interaction/summary.json#results.primary.H3.mean_difference"
+ },
+ "HThreeLow": {
+  "text": "0.000",
+  "source": "results/hazard_interaction/summary.json#results.primary.H3.ci95"
+ },
+ "HThreeHigh": {
+  "text": "0.000",
+  "source": "results/hazard_interaction/summary.json#results.primary.H3.ci95"
+ },
+ "HThreeWorlds": {
+  "text": "1000",
+  "source": "results/hazard_interaction/summary.json#results.primary.H3.worlds"
+ },
+ "HThreeBetter": {
+  "text": "0",
+  "source": "results/hazard_interaction/summary.json#results.primary.H3.better"
+ },
+ "HThreeWorse": {
+  "text": "0",
+  "source": "results/hazard_interaction/summary.json#results.primary.H3.worse"
+ },
+ "HThreeVerdict": {
+  "text": "not shown",
+  "source": "results/hazard_interaction/summary.json#results.primary.H3.verdict"
+ },
+ "HThreeP": {
+  "text": "$1.000$",
+  "source": "results/hazard_interaction/summary.json#results.primary.H3.p_holm"
+ },
+ "HFourDiff": {
+  "text": "1.26",
+  "source": "results/hazard_interaction/summary.json#results.primary.H4.mean_difference"
+ },
+ "HFourLow": {
+  "text": "0.78",
+  "source": "results/hazard_interaction/summary.json#results.primary.H4.ci95"
+ },
+ "HFourHigh": {
+  "text": "1.80",
+  "source": "results/hazard_interaction/summary.json#results.primary.H4.ci95"
+ },
+ "HFourWorlds": {
+  "text": "400",
+  "source": "results/hazard_interaction/summary.json#results.primary.H4.worlds"
+ },
+ "HFourBetter": {
+  "text": "37",
+  "source": "results/hazard_interaction/summary.json#results.primary.H4.better"
+ },
+ "HFourWorse": {
+  "text": "3",
+  "source": "results/hazard_interaction/summary.json#results.primary.H4.worse"
+ },
+ "HFourVerdict": {
+  "text": "supported",
+  "source": "results/hazard_interaction/summary.json#results.primary.H4.verdict"
+ },
+ "HFourP": {
+  "text": "$<0.001$",
+  "source": "results/hazard_interaction/summary.json#results.primary.H4.p_holm"
+ },
+ "GainWhenNeeded": {
+  "text": "0.25",
+  "source": "results/hazard_interaction/summary.json#results.primary.H1: mean_difference*worlds/better"
+ },
+ "CheckedWorlds": {
+  "text": "5,576",
+  "source": "results/hazard_interaction/summary.json#results.checks.worlds"
+ },
+ "TreeWorlds": {
+  "text": "800",
+  "source": "results/hazard_interaction/summary.json#results.checks.tree_worlds"
+ },
+ "Violations": {
+  "text": "0",
+  "source": "results/hazard_interaction/summary.json#results.checks: sum of the three violation counts"
+ },
+ "SuiteShortestFail": {
+  "text": "0.746",
+  "source": "1 - results/hazard_interaction/summary.json#results.suite96.8.shortest_return"
+ },
+ "SuiteShortestLen": {
+  "text": "11.77",
+  "source": "results/hazard_interaction/summary.json#results.suite96.8.shortest_length"
+ },
+ "SuiteFieldFail": {
+  "text": "0.746",
+  "source": "1 - results/hazard_interaction/summary.json#results.suite96.8.fixed_field_return"
+ },
+ "SuiteFieldLen": {
+  "text": "11.77",
+  "source": "results/hazard_interaction/summary.json#results.suite96.8.fixed_field_length"
+ },
+ "SuiteSoftFail": {
+  "text": "0.669",
+  "source": "1 - results/hazard_interaction/summary.json#results.suite96.8.history_soft_return"
+ },
+ "SuiteSoftLen": {
+  "text": "13.33",
+  "source": "results/hazard_interaction/summary.json#results.suite96.8.history_soft_length"
+ },
+ "SuiteMemorylessFail": {
+  "text": "0.524",
+  "source": "1 - results/hazard_interaction/summary.json#results.suite96.8.memoryless_return"
+ },
+ "SuiteMemorylessLen": {
+  "text": "15.67",
+  "source": "results/hazard_interaction/summary.json#results.suite96.8.memoryless_length"
+ },
+ "SuiteHistoryFail": {
+  "text": "0.524",
+  "source": "1 - results/hazard_interaction/summary.json#results.suite96.8.history_return"
+ },
+ "SuiteHistoryLen": {
+  "text": "15.67",
+  "source": "results/hazard_interaction/summary.json#results.suite96.8.history_length"
+ },
+ "SuiteFourFail": {
+  "text": "0.606",
+  "source": "1 - results/hazard_interaction/summary.json#results.suite96.4.memoryless_return"
+ },
+ "SuiteFourLen": {
+  "text": "13.79",
+  "source": "results/hazard_interaction/summary.json#results.suite96.4.memoryless_length"
+ },
+ "SuiteNeeded": {
+  "text": "0",
+  "source": "results/hazard_interaction/summary.json#results.suite96.*.history_needed"
+ },
+ "SuiteCertified": {
+  "text": "96",
+  "source": "results/hazard_interaction/summary.json#results.suite96.8.certified_without_history"
+ },
+ "PeakNeededPct": {
+  "text": "6.5",
+  "source": "results/hazard_interaction/summary.json#results.buildings.remote/0.25.history_needed_share"
+ },
+ "PeakNeededLow": {
+  "text": "4.5",
+  "source": "results/hazard_interaction/summary.json#results.buildings.remote/0.25.history_needed_ci95"
+ },
+ "PeakNeededHigh": {
+  "text": "9.4",
+  "source": "results/hazard_interaction/summary.json#results.buildings.remote/0.25.history_needed_ci95"
+ },
+ "PeakMaxRegret": {
+  "text": "25.5",
+  "source": "results/hazard_interaction/summary.json#results.buildings.remote/0.25.max_regret_steps"
+ },
+ "BuildingWorlds": {
+  "text": "4,000",
+  "source": "results/hazard_interaction/summary.json#results.buildings.*.worlds"
+ },
+ "BuildingNeeded": {
+  "text": "73",
+  "source": "results/hazard_interaction/summary.json#results.buildings.*.history_needed"
+ },
+ "BuildingCertPct": {
+  "text": "93.7",
+  "source": "results/hazard_interaction/summary.json#results.buildings.*.certified_without_history"
+ },
+ "MapNeeded": {
+  "text": "0",
+  "source": "results/hazard_interaction/summary.json#results.maps.*.history_needed"
+ },
+ "MapShortest": {
+  "text": "987",
+  "source": "results/hazard_interaction/summary.json#results.maps.*.shortest_optimal"
+ },
+ "MapCertified": {
+  "text": "980",
+  "source": "results/hazard_interaction/summary.json#results.maps.*.certified_without_history"
+ },
+ "LearnZeroShortest": {
+  "text": "1.56",
+  "source": "results/hazard_interaction/summary.json#results.learned.0.shortest"
+ },
+ "LearnZeroMemoryless": {
+  "text": "0.57",
+  "source": "results/hazard_interaction/summary.json#results.learned.0.memoryless"
+ },
+ "LearnZeroHistory": {
+  "text": "0.26",
+  "source": "results/hazard_interaction/summary.json#results.learned.0.history"
+ },
+ "LearnTenShortest": {
+  "text": "1.56",
+  "source": "results/hazard_interaction/summary.json#results.learned.10.shortest"
+ },
+ "LearnTenMemoryless": {
+  "text": "0.30",
+  "source": "results/hazard_interaction/summary.json#results.learned.10.memoryless"
+ },
+ "LearnTenHistory": {
+  "text": "0.07",
+  "source": "results/hazard_interaction/summary.json#results.learned.10.history"
+ },
+ "LearnHundredShortest": {
+  "text": "1.56",
+  "source": "results/hazard_interaction/summary.json#results.learned.100.shortest"
+ },
+ "LearnHundredMemoryless": {
+  "text": "0.22",
+  "source": "results/hazard_interaction/summary.json#results.learned.100.memoryless"
+ },
+ "LearnHundredHistory": {
+  "text": "0.01",
+  "source": "results/hazard_interaction/summary.json#results.learned.100.history"
+ },
+ "ScaleHazards": {
+  "text": "93",
+  "source": "results/hazard_interaction/summary.json#results.scaling.10.hazards"
+ },
+ "ScaleModularMs": {
+  "text": "14",
+  "source": "results/hazard_interaction/summary.json#results.scaling.10.modular.median_ms"
+ },
+ "ScaleModularMax": {
+  "text": "63",
+  "source": "results/hazard_interaction/summary.json#results.scaling.10.modular.max_ms"
+ },
+ "ScaleHistoryMs": {
+  "text": "15",
+  "source": "results/hazard_interaction/summary.json#results.scaling.10.history.median_ms"
+ },
+ "ScaleHistoryMax": {
+  "text": "260",
+  "source": "results/hazard_interaction/summary.json#results.scaling.10.history.max_ms"
+ },
+ "ScaleBlindMs": {
+  "text": "16",
+  "source": "results/hazard_interaction/summary.json#results.scaling.10.history_blind.median_ms"
+ },
+ "ScaleBlindMax": {
+  "text": "258",
+  "source": "results/hazard_interaction/summary.json#results.scaling.10.history_blind.max_ms"
+ },
+ "DrawnShortestObs": {
+  "text": "0.860",
+  "source": "results/hazard_interaction/summary.json#results.drawn_closures.shortest.observed"
+ },
+ "DrawnShortestCalc": {
+  "text": "0.862",
+  "source": "results/hazard_interaction/summary.json#results.drawn_closures.shortest.computed"
+ },
+ "DrawnMemorylessObs": {
+  "text": "0.907",
+  "source": "results/hazard_interaction/summary.json#results.drawn_closures.memoryless.observed"
+ },
+ "DrawnMemorylessCalc": {
+  "text": "0.907",
+  "source": "results/hazard_interaction/summary.json#results.drawn_closures.memoryless.computed"
+ },
+ "DrawnHistoryObs": {
+  "text": "0.911",
+  "source": "results/hazard_interaction/summary.json#results.drawn_closures.history.observed"
+ },
+ "DrawnHistoryCalc": {
+  "text": "0.912",
+  "source": "results/hazard_interaction/summary.json#results.drawn_closures.history.computed"
+ },
+ "GzEpisodes": {
+  "text": "300",
+  "source": "results/hazard_interaction/gazebo/summary.json#episodes"
+ },
+ "GzAgree": {
+  "text": "300",
+  "source": "results/hazard_interaction/gazebo/summary.json#model_and_physics_agree"
+ },
+ "GzReached": {
+  "text": "300",
+  "source": "results/hazard_interaction/gazebo/summary.json#reached_goal"
+ },
+ "GzShortestBack": {
+  "text": "80",
+  "source": "results/hazard_interaction/gazebo/summary.json#planners.shortest.returned"
+ },
+ "GzShortestExpected": {
+  "text": "0.80",
+  "source": "results/hazard_interaction/gazebo/summary.json#planners.shortest.expected_share"
+ },
+ "GzMemorylessBack": {
+  "text": "93",
+  "source": "results/hazard_interaction/gazebo/summary.json#planners.memoryless.returned"
+ },
+ "GzMemorylessExpected": {
+  "text": "0.92",
+  "source": "results/hazard_interaction/gazebo/summary.json#planners.memoryless.expected_share"
+ },
+ "GzHistoryBack": {
+  "text": "96",
+  "source": "results/hazard_interaction/gazebo/summary.json#planners.history.returned"
+ },
+ "GzHistoryExpected": {
+  "text": "0.95",
+  "source": "results/hazard_interaction/gazebo/summary.json#planners.history.expected_share"
+ },
+ "ModularWrong": {
+  "text": "127",
+  "source": "results/hazard_interaction/buildings.csv.gz: rows with modular_j > history_j"
+ },
+ "CautiousWrong": {
+  "text": "1341",
+  "source": "results/hazard_interaction/buildings.csv.gz: rows with cautious_j > history_j"
+ },
+ "GzDistinct": {
+  "text": "96",
+  "source": "results/hazard_interaction/gazebo/episodes.jsonl: distinct (seed, trace)"
+ },
+ "GzStuck": {
+  "text": "14",
+  "source": "results/hazard_interaction/gazebo/episodes.jsonl: distinct drives not returned"
+ },
+ "GzPerPlanner": {
+  "text": "100",
+  "source": "results/hazard_interaction/gazebo/summary.json#planners.history.episodes"
+ }
+}

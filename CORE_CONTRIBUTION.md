@@ -1,5 +1,7 @@
 # Smallest Publishable Core
 
+> **Current contribution (2026-12-31).** The condition under which a planner must carry activated hazards in its state, a certificate that tests it with one evaluation, and evidence that the condition is rare in simulation: [paper](paper/hazard_interaction/README.md). The text below describes the earlier manuscript. Its baselines did not know which step triggers which hazard, so its comparison does not show that history is needed.
+
 ## One-sentence contribution
 
 DynNav is a controlled study of **history-conditioned safe-return planning under action-triggered topology hazards**: robot actions can activate future closure hazards, so two trajectories that end at the same geometric state can have different future return-connectivity.

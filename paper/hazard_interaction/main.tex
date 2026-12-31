@@ -1,0 +1,225 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,tikz,pgfplots}
+\usepackage[hidelinks]{hyperref}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\input{generated/numbers}
+
+\title{When Must a Robot Remember What It Triggered?\\Hazard Interaction in Safe-Return Planning}
+\author{\IEEEauthorblockN{Anonymous Author(s)}\IEEEauthorblockA{Affiliation withheld for review}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A robot can shut its own way back: crossing a doorway may cause that door, or another one, to close later. Its chance of returning then depends on which triggers it has crossed, and not only on where it is. It is tempting to conclude that the planner must carry this history in its state. We show that this conclusion is usually wrong. If no group of individually harmless closures can cut the way back together, a planner that searches positions only, and charges each trigger its own log-loss, is exactly optimal. When closures do interact, the same planner gives a lower bound, so one evaluation of its path certifies how much history could still gain. With triggers that share a closure, exact planning is NP-hard. In \BuildingWorlds{} random simulated buildings, history changes the best decision in \BuildingNeeded{}. In the regime chosen in advance as most favourable, it raises the return probability by \HOneDiff{} (95\% interval \HOneLow{} to \HOneHigh{}) over the better of two memoryless planners, below the 0.02 that we had fixed as useful. On five published maps it changes nothing in \HThreeWorlds{} tasks. The result also corrects our own earlier claim: on the 96 scenarios offered there as evidence for history, a memoryless planner is optimal. Rare cases with a large loss remain, and the certificate finds them.
+\end{abstract}
+
+\section{Introduction}
+Some passages change when a robot uses them. A fire door falls shut, an interlock closes the opposite gate, a stack of goods slides into the aisle. The robot reaches its goal and then cannot come back. We study planning when such closures are triggered by the robot's own transitions and are realised later at random.
+
+The probability of getting back depends on the set of triggers that the robot has crossed. Two robots at the same place can therefore have different chances. An earlier version of this work drew the natural conclusion that the planner must search over position \emph{and} activated hazards, and compared such a planner with one that ignores which transitions trigger which hazard. The comparison left out an obvious rival: a planner that also searches positions only, but pays a price at each trigger. This paper asks when that rival is enough.
+
+The answer separates two uses of history. \emph{Estimating} the chance of return needs the activated set. \emph{Choosing} a path needs it only if closures interact, that is, if some closures that are harmless one by one can cut every way back together. Our contributions are:
+\begin{itemize}
+\item a characterisation of when a memoryless planner is optimal (Prop.~\ref{prop:exact}), with bounds from both sides on the loss of any activated set;
+\item a certificate: one exact evaluation bounds the regret of the memoryless plan, and an exact history search uses the same bound (Props.~\ref{prop:cert} and~\ref{prop:search});
+\item NP-hardness when several triggers share a closure (Prop.~\ref{prop:hard});
+\item a simulation study with a protocol committed before the final runs, on random buildings and five published maps, with learned probabilities, and with a physics simulation of the way back. Its main outcome is negative for history-carrying planners, including our own.
+\end{itemize}
+
+\section{Related Work}
+\textbf{Safe return.} Returnability is central to safe exploration \cite{moldovan2012safe,turchetta2016safemdp,stephens2024safeexploration} and to planning with return constraints under uncertain models \cite{zhang2022online,guo2023safereturn}. Contingency planners keep a fallback available at every state \cite{jung2025contingency,srirangam2026scramppi}, and recent work predicts commitment to bottlenecks \cite{han2026rcsp} or dead ends \cite{rajagopal2025drnav}. These works do not ask when the record of triggered closures has to be part of the search state.
+
+\textbf{History in planning.} Xiao \emph{et al.} show that robot risk is neither additive nor independent of history \cite{xiao2020risk}. Non-Markovian rewards are handled by adding the needed history to the state \cite{thiebaux2006nmrdp}, and state abstraction studies what can be left out \cite{li2006stateabstraction}. In self-deleting graphs the traversal removes edges for certain \cite{carmesin2023selfdeleting,dvorak2025selfdeleting,frenkel2026selfinduced}. We take the general construction as given and ask, for random closures, when the added state changes a decision.
+
+\textbf{Uncertain topology.} In the Canadian traveller problem the closures are external and are revealed on arrival \cite{papadimitriou1991shortest,fried2013ctp}; recent robot work adds waiting and observing \cite{sahak2026sparrow}. Stochastic shortest paths and POMDPs give the general frame \cite{bertsekas1991ssp,kaelbling1998pomdp}, belief-space planning treats uncertain position \cite{prentice2009brm}, and active perception chooses actions to learn more \cite{bajcsy2016active}. Topology that an active environment controls has also been studied \cite{kameyama2021active}. Our closures depend on the robot's actions, as in optimisation with decision-dependent uncertainty \cite{doan2022endogenous}.
+
+\textbf{Set-valued path costs.} The number of distinct colours on a path is NP-hard to minimise \cite{yuan2005color}, and minimum constraint removal is its robotic relative \cite{hauser2014mcr}. General bounds exist for paths with non-additive resources \cite{parmentier2017rcsp}. Our loss is a set function of this kind, given by two-terminal network reliability \cite{provan1983reliability,ball1983networkreliability}. Risk can also be limited by chance constraints \cite{blackmore2011chance} or by coherent risk measures \cite{majumdar2020risk}; we use the log-reliability because it is additive for independent events in series.
+
+\section{Problem}
+\label{sec:problem}
+Let $G=(V,E)$ be a graph with unit step cost, $s$ the start, $S\subseteq V$ a safe set and $g$ the goal. A \emph{closure} $i$ is a node $c_i\in V\setminus(S\cup\{g\})$ with probability $p_i\in[0,1)$ and one or more directed \emph{trigger} edges. A path $\pi$ from $s$ to $g$ activates the set $A(\pi)$ of closures whose trigger it crosses. When the robot is at $g$, each $i\in A$ closes independently with probability $p_i$; other closures stay open. Let $R(A)$ be the probability that $g$ is still connected to $S$, and
+\begin{equation}
+F(A)=-\log R(A),\qquad J(\pi)=|\pi|+W\,F(A(\pi)),
+\label{eq:objective}
+\end{equation}
+where $|\pi|$ is the number of steps and $W\ge0$ prices reliability in steps. We seek $\min_\pi J(\pi)$.
+
+\emph{Assumptions.} Trigger edges, closure nodes and probabilities are known; Sec.~\ref{sec:learned} drops the last. Closures are independent, are drawn once, and are drawn after the goal is reached. The state is $(v,A)$, an action is an edge of $G$, and a transition adds the triggered closures to $A$. Failure means that no open way back exists. Dynamics, perception and localisation are outside the model.
+
+Call $i$ \emph{critical} if $c_i$ alone separates $g$ from $S$, and let
+\begin{equation}
+u_i=-\log(1-p_i),\quad w_i=F(\{i\})=\begin{cases}u_i & i\text{ critical}\\ 0&\text{otherwise.}\end{cases}
+\end{equation}
+
+\section{When Memory Is Not Needed}
+\begin{proposition}[two-sided bound]\label{prop:bound}
+For every $A$ and $b\notin A$, $F(A\cup\{b\})\ge F(A)+w_b$. Hence $\sum_{i\in A}w_i\le F(A)\le\sum_{i\in A}u_i$.
+\end{proposition}
+\begin{proof}
+If $b$ is critical, return needs $c_b$ open, and given that, the other closures decide as before: $R(A\cup\{b\})=(1-p_b)R(A)$. If $b$ is not critical, $w_b=0$, and adding a closure cannot create a connection, so $R(A\cup\{b\})\le R(A)$. Induction gives the left side of the sum. For the right side, return is certain if nothing in $A$ closes.
+\end{proof}
+
+A \emph{joint cut} is a set of non-critical closures that separates $g$ from $S$ when all of them close.
+
+\begin{proposition}[memoryless optimality]\label{prop:exact}
+Let $p_i>0$ for all $i$. Then $F(A)=\sum_{i\in A}w_i$ if and only if $A$ contains no joint cut. If this holds for every set that a simple path can activate, and a simple path can trigger each closure at most once, then a shortest path in $G$ with cost $1+W w_i$ on the triggers of $i$ and $1$ elsewhere minimises $J$.
+\end{proposition}
+\begin{proof}
+By the equality in Prop.~\ref{prop:bound}, $R(A)=\prod_{i\in A\text{ crit.}}(1-p_i)\cdot q$, where $q$ is the probability that the non-critical closures of $A$ leave a connection. $q<1$ exactly if some subset of them is a joint cut, since each subset closes with positive probability. For the second part, removing a loop from a path shortens it and does not enlarge $A$, so some optimal path is simple. On simple paths the edge costs add up to $J$; on others they are no smaller than on the path without the loop.
+\end{proof}
+
+\begin{corollary}\label{cor:tree}
+If $G$ is a tree, or more generally if every activated closure is critical, no history is needed to plan optimally.
+\end{corollary}
+
+So history matters only between two extremes: with one way back, every closure on it is critical; with many, closures rarely cut them all. Fig.~\ref{fig:example} shows the smallest interacting case.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Latex,n/.style={draw,circle,minimum size=5mm,inner sep=0,font=\scriptsize},d/.style={draw,rectangle,minimum size=5mm,inner sep=0,font=\scriptsize}]
+\node[n] (s) at (0,0) {$s$}; \node[d] (a) at (1.6,.7) {$c_1$}; \node[d] (b) at (1.6,-.7) {$c_2$}; \node[n] (m) at (3.2,0) {}; \node[n] (g) at (6,0) {$g$};
+\draw (s)--(a)--(m); \draw (s)--(b)--(m);
+\draw[->] (m) to[bend left=28] node[above,font=\scriptsize]{triggers 1, then 2} (g);
+\draw[->] (m) to[bend right=28] node[below,font=\scriptsize]{triggers 1 only, one step longer} (g);
+\end{tikzpicture}
+\caption{Two closures that are harmless alone. Neither $c_1$ nor $c_2$ cuts the way back, so $w_1=w_2=0$ and a memoryless planner with these prices takes the upper route. Together they cut it with probability $p_1p_2$. Charging $u_i$ instead avoids the upper route here, but overpays wherever a second closure does no harm.}
+\label{fig:example}
+\end{figure}
+
+\begin{proposition}[certificate]\label{prop:cert}
+Let each closure be triggered at most once on a simple path, let $L$ be the shortest-path value with trigger prices $Ww_i$, and let $\hat\pi$ be any path. Then $L\le\min_\pi J(\pi)$, so the regret of $\hat\pi$ is at most $J(\hat\pi)-L$. If this gap is zero, $\hat\pi$ is optimal.
+\end{proposition}
+\begin{proof}
+Apply the left side of Prop.~\ref{prop:bound} to a simple optimal path.
+\end{proof}
+
+\begin{proposition}[hardness]\label{prop:hard}
+If several edges may trigger the same closure, minimising $J$ is NP-hard, even when every closure is critical.
+\end{proposition}
+\begin{proof}
+Reduce from the minimum-colour path problem \cite{yuan2005color}: given a graph whose edges carry colours, find an $s'$--$g$ path with the fewest distinct colours. Put the colours as nodes on a chain from $s$ to $s'$. Each edge of colour $i$ triggers chain node $i$ with the same $p>0$. All closures are critical, so $F$ is the number of distinct colours times $-\log(1-p)$. For $W>|V|/{-\log(1-p)}$ the length cannot outweigh one colour.
+\end{proof}
+
+\section{Planners}
+\label{sec:planners}
+\textbf{Memoryless.} \emph{Modular} charges $Ww_i$ at each trigger and gives $L$. \emph{Cautious} charges $Wu_i$, the upper bound of Prop.~\ref{prop:bound}. Both are single Dijkstra searches over positions. We evaluate $J$ of both paths exactly and keep the better one. We call this planner \emph{memoryless}; it is our main baseline.
+
+\textbf{History.} The exact planner searches states $(v,A)$ in order of $|\pi|+W F(A)+h(v)$, where $h$ is the distance to $g$ under modular prices. A label is dropped if another label at the same node is no longer and has activated a subset.
+\begin{proposition}\label{prop:search}
+Under the condition of Prop.~\ref{prop:cert}, this search returns a minimiser of~(\ref{eq:objective}).
+\end{proposition}
+\begin{proof}
+Follow a simple optimal path from a prefix with set $A$. The rest adds $B$ with $B\cap A=\emptyset$, and Prop.~\ref{prop:bound} gives $F(A\cup B)\ge F(A)+\sum_{b\in B}w_b$. So the key never exceeds the optimum along that path. If a label on it is dropped, the dominating label followed by the same rest costs no more, since $F$ grows with $A$. It is again optimal, hence simple, because step costs are positive.
+\end{proof}
+
+\textbf{Return probability.} $R(A)$ is computed exactly. We merge the cells that cannot close into components and branch on a closure at the border of the component that holds the goal. The branch stops as soon as a safe cell is surely connected or surely cut off.
+
+\textbf{Earlier planners.} \emph{Fixed-field} and \emph{stepwise-history} are the control and the proposal of our earlier study. They add $\lambda(1-R)$ at every step, with $\lambda=8$; the first treats every closure as always active.
+
+The planners are plain Python and are tested against an enumeration of every simple path in 40 random grids.
+
+\section{Experimental Design}
+The protocol fixed the worlds, seeds, sample sizes, tests and the smallest useful effects. It was committed before any final seed was run and has no deviations. Development used other seeds. One part is \emph{exploratory}: the 96 earlier scenarios were re-examined before the protocol was written.
+
+\textbf{Buildings.} Each has $5\times5$ rooms joined by a random spanning tree of doorways; every other wall gets a doorway with probability \emph{loops}. A doorway is a trigger with probability 0.8, and $p_i\in\{0.2,0.5,0.8\}$. Leaving a triggering doorway may close \emph{that} doorway, or \emph{another}, randomly assigned one. We draw 400 worlds for each of ten settings. The primary tests use other-door closures with loops 0.25 and 0.5, where development runs showed the most interaction.
+
+\textbf{Maps.} Five occupancy maps published by others: one recorded in a building and four of simulated sites, two of them from Nav2 \cite{macenski2020marathon}. We put up to 14 other-door doorways into narrow passages, with 200 tasks per map. The maps are not ours; the doorways and their hazards are.
+
+\textbf{Measures.} The main outcome is the exact $R$ of the chosen path under the true model, with $W=20$. We also report where history is \emph{needed}, meaning that its $J$ is strictly lower, the regret in steps, and how often a zero gap certifies the memoryless plan. The unit is the world. Intervals are 95\% bootstrap intervals of the mean paired difference; $p$-values come from sign-flip tests with Holm correction over the four primary hypotheses.
+
+\section{Results}
+\subsection{The earlier evidence, revisited}
+Our earlier study used 96 generated scenarios in which every route triggers something. The stepwise-history planner lowers the exact mean probability of no return from \SuiteFieldFail{} (fixed-field) to \SuiteSoftFail{}, and we read this as evidence for carrying history. All closures there are critical, so Corollary~\ref{cor:tree} applies. The memoryless planner is certified optimal in all \SuiteCertified{} scenarios, and history is needed in \SuiteNeeded{} at any of six weights. At weight 8 it reaches \SuiteMemorylessFail{} with \SuiteMemorylessLen{} steps, against \SuiteSoftFail{} with \SuiteSoftLen{} steps. At weight 4 it reaches \SuiteFourFail{} with \SuiteFourLen{} steps, close to the length of the earlier planner. The gain came from knowing which transition triggers which closure. It did not come from memory.
+
+\subsection{Primary tests}
+\begin{table*}[t]
+\centering
+\caption{Primary hypotheses. \emph{Useful} is the smallest effect of interest, fixed in advance. Differences are in return probability, except H4 (steps).}
+\label{tab:primary}
+\input{generated/table_primary}
+\end{table*}
+Table~\ref{tab:primary} gives the four tests. Paying for triggers matters: the memoryless planner raises the return probability over the shortest path by \HTwoDiff{} (H2). Remembering them adds \HOneDiff{} (H1). This gain is real but below the useful size. It is also uneven: it comes from \HOneBetter{} of \HOneWorlds{} worlds, and in those the mean gain is \GainWhenNeeded{}. On the published maps the two planners never differ (H3).
+
+\subsection{Where history is needed}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=0.62\linewidth,ybar,bar width=7pt,ymin=0,ymax=11,symbolic x coords={0.0,0.1,0.25,0.5,1.0},xtick=data,xlabel={Share of extra doorways (loops)},ylabel={History needed (\% of worlds)},legend style={draw=none,font=\scriptsize,at={(0.98,0.97)},anchor=north east},legend cell align=left,tick label style={font=\scriptsize},label style={font=\scriptsize},ymajorgrids,grid style={black!12},enlarge x limits=0.12]
+\addplot+[draw=black,fill=black!15,error bars/.cd,y dir=both,y explicit,error bar style={black}] table[x=loops,y=self,y error minus=selflow,y error plus=selfhigh,col sep=comma]{generated/figure_needed.csv};
+\addlegendentry{closes its own door}
+\addplot+[draw=black,fill=black!65,error bars/.cd,y dir=both,y explicit,error bar style={black}] table[x=loops,y=remote,y error minus=remotelow,y error plus=remotehigh,col sep=comma]{generated/figure_needed.csv};
+\addlegendentry{closes another door}
+\end{axis}
+\end{tikzpicture}
+\caption{History is needed only between a tree (0) and a fully connected building (1). Bars show 400 worlds each, with Wilson 95\% intervals.}
+\label{fig:needed}
+\end{figure}
+\begin{table*}[t]
+\centering
+\caption{Buildings, 400 worlds per row. Return probabilities are exact means. \emph{Needed}: worlds in which history lowers $J$. \emph{Max.\ regret}: of the memoryless plan, in steps. \emph{Certified}: worlds with a zero gap.}
+\label{tab:buildings}
+\input{generated/table_buildings}
+\end{table*}
+Fig.~\ref{fig:needed} and Table~\ref{tab:buildings} follow the theory. In the \TreeWorlds{} tree worlds the regret is zero. The need for history peaks at \PeakNeededPct\% of worlds (95\% interval \PeakNeededLow{} to \PeakNeededHigh) for other-door closures at loops 0.25, and falls again as ways back multiply. The mean regret is small, but the largest is \PeakMaxRegret{} steps, more than one e-fold of reliability. A zero gap certifies \BuildingCertPct\% of all buildings without any search over history.
+
+\emph{Ablation.} Both prices are needed. Modular alone is suboptimal in \ModularWrong{} of the \BuildingWorlds{} buildings, cautious alone in \CautiousWrong{}, and the better of the two in \BuildingNeeded{}.
+
+Across \CheckedWorlds{} comparisons the lower bound, the certificate and the tree corollary were violated \Violations{} times.
+
+\begin{table}[t]
+\centering
+\caption{Published maps, 200 tasks each. Columns as in Table~\ref{tab:buildings}.}
+\label{tab:maps}
+\setlength{\tabcolsep}{3.5pt}
+\input{generated/table_maps}
+\end{table}
+On the maps (Table~\ref{tab:maps}) history is needed in \MapNeeded{} of \HThreeWorlds{} tasks, and even the shortest path is optimal in \MapShortest. A likely reason is that wide halls give many ways round, and long corridors make detours expensive.
+
+\subsection{Learned probabilities}
+\label{sec:learned}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=0.58\linewidth,ymin=0,ymax=2.1,xtick={0,1,2,3,4,5},xticklabels={0,1,3,10,30,100},xlabel={Observations per closure},ylabel={Regret (steps)},legend style={draw=none,font=\scriptsize,at={(0.98,0.97)},anchor=north east,legend columns=3},tick label style={font=\scriptsize},label style={font=\scriptsize},ymajorgrids,grid style={black!12}]
+\addplot[black!45,thick,dashed] table[x=position,y=shortest,col sep=comma]{generated/figure_learned.csv}; \addlegendentry{shortest}
+\addplot[black!65,thick,mark=square*,mark size=1.6] table[x=position,y=memoryless,col sep=comma]{generated/figure_learned.csv}; \addlegendentry{memoryless}
+\addplot[black,thick,mark=*,mark size=1.6] table[x=position,y=history,col sep=comma]{generated/figure_learned.csv}; \addlegendentry{history}
+\end{axis}
+\end{tikzpicture}
+\caption{Mean regret under the true model when closure probabilities are estimated. The optimum knows the true probabilities.}
+\label{fig:learned}
+\end{figure}
+We replace each $p_i$ by $(k+1)/(n+2)$ after $n$ observations with $k$ closures. With ten observations the memoryless planner is \HFourDiff{} steps better than the shortest path (H4; \HFourBetter{} worlds better, \HFourWorse{} worse). Fig.~\ref{fig:learned} shows that knowing \emph{which} transitions are triggers is already worth most of this: with no observations at all, so with every probability set to 0.5, its regret is \LearnZeroMemoryless{}, against \LearnZeroShortest{} for the shortest path. With 100 observations \LearnHundredMemoryless{} remains, which is the price of ignoring interaction; the history planner reaches \LearnHundredHistory{}. The comparisons beside H4 are secondary.
+
+\subsection{Cost of planning}
+In buildings with $10\times10$ rooms and \ScaleHazards{} closures on average, the median time is \ScaleModularMs{}\,ms for the modular planner and \ScaleHistoryMs{}\,ms for the exact history planner (30 worlds, one machine; maxima \ScaleModularMax{} and \ScaleHistoryMax{}\,ms). So here the memoryless planner is not worth using for its speed. The hazard prices in the search bound do not help much either: with plain distance the median is \ScaleBlindMs{}\,ms. The exponential worst case did not appear in these worlds.
+
+\subsection{Closing the doors}
+Two checks test the step from probability to outcome. First, we drew all closures 500 times in 200 buildings and searched the grid for a way back. The robot could return in \DrawnMemorylessObs{} of the draws with the memoryless plan and \DrawnHistoryObs{} with history; the exact values are \DrawnMemorylessCalc{} and \DrawnHistoryCalc.
+
+Second, a differential-drive robot drove the plans in Gazebo with contact physics. After it reached the goal, the drawn doors dropped into their doorways and it tried to drive back. We took the first 20 buildings of a new seed range in which the three planners differ, with five draws each. The physical outcome matched the graph model in \GzAgree{} of \GzEpisodes{} episodes. Episodes with the same path and the same shut doors share one drive, so these are \GzDistinct{} different drives, of which \GzStuck{} ended at a shut door. In these selected worlds the robot returned in \GzShortestBack{} (shortest), \GzMemorylessBack{} (memoryless) and \GzHistoryBack{} (history) of \GzPerPlanner{} episodes. These counts describe worlds chosen for disagreement and are not a general rate. The controller knew its pose.
+
+\section{Discussion}
+The activated set is a sufficient state, but it is rarely a necessary one for choosing a path. A robot that knows which passages react to it should first plan over positions with trigger prices and check the gap. Since the exact search was also fast here, a practical system can run it whenever the gap is positive.
+
+The main value of history lies elsewhere. The robot needs the activated set to know its \emph{current} chance of return, for example to decide whether to go on. After a replanning request, closures that are already active only shift $F$ if they do not interact with new ones; if they do, they must be passed to the planner.
+
+The correction of our earlier claim carries a general warning. A control that lacks \emph{two} abilities, here memory and knowledge of the triggers, cannot show which of them mattered.
+
+\section{Limitations}
+\label{sec:limits}
+All evidence comes from simulation. No physical robot was used, and nothing here certifies safety. The generators of buildings, doorways and hazards are ours, and no outside group has repeated the study. The share of worlds that need history depends on these generators; the propositions do not. Closures are independent. With a common cause, closures interact in more ways, and the bounds of Prop.~\ref{prop:bound} no longer hold. Closures are drawn once, at the goal; a robot that can wait, observe or reopen doors faces a richer problem. We assume the triggers are known, and finding them is a separate task. $W=20$ is a choice. The Gazebo robot knew its pose, and the Nav2 planner of our repository implements the earlier stepwise objective, not the planners of this paper.
+
+\section{Reproducibility}
+One script runs the study, a second the Gazebo episodes, and a third writes every number, table and figure of this paper from the retained results. A provenance file maps each number to its field in those results, and a test fails if they disagree. The protocols, raw rows of every world, seeds, failed episodes and map sources with their hashes are in the repository.
+
+\section{Conclusion}
+A robot whose actions shut doors behind it must remember what it triggered in order to know its chance of return. To choose its path, it usually need not. Memory changes the decision only if closures that are harmless alone can cut the way back together. That was rare in our buildings, and absent on five published maps, and a single exact evaluation tells when it might happen.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
