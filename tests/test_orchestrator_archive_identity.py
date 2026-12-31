@@ -22,9 +22,9 @@ class ArchiveIdentity(unittest.TestCase):
     def test_path_replaced_after_first_hash(self):
         original = w.digest
         calls = 0
-        def swap(stream):
+        def swap(stream, **options):
             nonlocal calls
-            result = original(stream)
+            result = original(stream, **options)
             calls += 1
             if calls == 1:
                 os.replace(self.other, self.archive)
@@ -37,9 +37,9 @@ class ArchiveIdentity(unittest.TestCase):
     def test_inplace_mutation_after_first_hash(self):
         original = w.digest
         calls = 0
-        def mutate(stream):
+        def mutate(stream, **options):
             nonlocal calls
-            result = original(stream)
+            result = original(stream, **options)
             calls += 1
             if calls == 1:
                 self.archive.write_bytes(self.other.read_bytes())
