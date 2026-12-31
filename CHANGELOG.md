@@ -4,7 +4,7 @@
 
 - C22: when only arrival is rewarded, the curriculum needs 77 steps against 195 (40 of 40 pairs).
 - C24: combining model disagreement with ray spread ranks depth errors better, 0.604 against 0.508.
-- C04: a planner for round trips within an energy budget gains 1.4 points, too little to matter; knowing the true risk gives no more.
+- C04: a planner for round trips within an energy budget gains 1.4 points, too little to matter. The same search with the true risk gives the same average.
 - Protocol fixed before the final run; see `research_experiments/followup`.
 
 ## 2026-12-31 · Robot wheels
