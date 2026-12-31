@@ -10,5 +10,9 @@
   "C24": {
     "en": "Follow-up, new method on unused seeds: supported. Adding the disagreement between models and the spread along the ray ranks depth errors better than disagreement alone: correlation 0.604 against 0.508 (60 pairs, 50 better); ray spread alone gives 0.491.",
     "gr": "Νέα δοκιμή, με νέα μέθοδο σε αχρησιμοποίητα δεδομένα: υποστηρίζεται. Το άθροισμα της διαφωνίας των μοντέλων και της διασποράς κατά μήκος της ακτίνας κατατάσσει τα σφάλματα βάθους καλύτερα από τη διαφωνία μόνη της: συσχέτιση 0,604 έναντι 0,508 (60 ζεύγη, 50 καλύτερα). Η διασπορά μόνη της δίνει 0,491."
+  },
+  "C11": {
+    "en": "Follow-up: a room map stops goals in the wrong room. The validator can now ask a map whether the waypoint lies in the room that was named. With an imperfect map, wrong-room goals accepted fall from 68% to 2%. The price is caution: good goals accepted without asking a person fall from 87% to 69%. Balanced accuracy therefore rises only from 0.822 to 0.839, below the 0.02 set in advance as useful (200 simulated runs).",
+    "gr": "Νέα δοκιμή: ένας χάρτης δωματίων σταματά τους στόχους σε λάθος δωμάτιο. Ο έλεγχος μπορεί πια να ρωτά έναν χάρτη αν το σημείο βρίσκεται στο δωμάτιο που ειπώθηκε. Με χάρτη που έχει λάθη, οι λάθος στόχοι που γίνονται δεκτοί πέφτουν από 68% σε 2%. Το τίμημα είναι η επιφύλαξη: οι σωστοί στόχοι που γίνονται δεκτοί χωρίς ερώτηση σε άνθρωπο πέφτουν από 87% σε 69%. Γι' αυτό η ισορροπημένη ακρίβεια ανεβαίνει μόνο από 0,822 σε 0,839, κάτω από το 0,02 που είχε οριστεί ως χρήσιμο (200 προσομοιωμένες εκτελέσεις)."
   }
 }

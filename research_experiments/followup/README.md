@@ -39,3 +39,24 @@ python research_experiments/followup/study.py --out /tmp/dev --split development
   the development runs showed most room for a planner to help.
 - C22 compares against training on the hardest stage only, not against other
   ways of learning from rare rewards.
+
+## C11 room check
+
+The replicated study found that C11 accepted 67% of goals in the wrong room.
+`validate_vlm_goal` now takes an optional `region_at` lookup. If the map puts the
+waypoint in another room, or does not know the room, a person is asked.
+
+[`study_c11.py`](study_c11.py) tests it with its own [protocol](protocol_c11.yaml),
+committed before the final run (`955883e7`): 200 worlds, 5% of rooms mislabelled,
+10% unlabelled, 0.3 m waypoint noise. [Results](../../results/followup_c11/summary.json).
+
+| Goals accepted | With map | Without |
+|---|---:|---:|
+| Wrong room (lower is better) | 2% | 68% |
+| Good (higher is better) | 69% | 87% |
+| Balanced accuracy | 0.839 | 0.822 |
+
+The gain in balanced accuracy, +0.018 [0.009, 0.026], is below the 0.02 set as
+useful, and it was worse in 69 of 200 worlds. The check is for cases where going
+to the wrong room costs more than asking. The rooms are simulated squares and no
+vision model is involved. The lookup is off unless a map is supplied.
