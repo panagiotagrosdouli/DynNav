@@ -221,6 +221,7 @@
 - [`docs/CONTRIBUTION_VISUAL_GALLERY.md`](../docs/CONTRIBUTION_VISUAL_GALLERY.md) — Contribution guidance; maturity: **Experimental**
 - [`docs/CONTRIBUTIONS_26_EXPERIMENTS.md`](../docs/CONTRIBUTIONS_26_EXPERIMENTS.md) — Contribution guidance; maturity: **Documentation Concept**
 - [`docs/DATASET_EXECUTION_PROGRAM.md`](../docs/DATASET_EXECUTION_PROGRAM.md) — Contribution guidance; maturity: **Experimental**
+- [`docs/DOORS.md`](../docs/DOORS.md) — ROS2 integration documentation; maturity: **Unclassified**
 - [`docs/DYNAMIC_EXECUTION_PROTOCOL.md`](../docs/DYNAMIC_EXECUTION_PROTOCOL.md) — ROS2 integration documentation; maturity: **Experimental**
 - [`docs/DYNNAV_RESEARCHER_ARCHITECTURE.md`](../docs/DYNNAV_RESEARCHER_ARCHITECTURE.md) — Audit report; maturity: **Unclassified**
 - [`docs/EVALUATION_PROTOCOL.md`](../docs/EVALUATION_PROTOCOL.md) — Reproducibility report; maturity: **Unclassified**

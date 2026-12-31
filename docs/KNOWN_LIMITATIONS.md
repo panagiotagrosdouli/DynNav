@@ -12,7 +12,7 @@ Last reviewed: 2026-12-31. This page says what DynNav cannot show today. For wha
 | Hazard probabilities are given, not learned | The planners assume that each closure probability is known. Calibration to a real site is open work. |
 | History is rarely needed | In 73 of 4,000 simulated buildings and in none of 1,000 map tasks does carrying activation history change the best plan. The [earlier paper](../paper/dynnav_r/README.md) used a baseline that did not know the triggers. |
 | Closures are independent and triggers known | The propositions of the [current paper](../paper/hazard_interaction/README.md) need both. |
-| The Nav2 plugin runs the earlier objective | The memoryless and exact planners of the current paper exist in Python only. |
+| The door planner was driven in one building of our own | It works through the full Nav2 stack in Gazebo; other buildings and real doors are untested. See [DOORS.md](DOORS.md). |
 
 ## The studies
 

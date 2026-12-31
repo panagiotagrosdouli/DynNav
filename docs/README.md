@@ -16,6 +16,7 @@ The central question is whether executed action history can carry recoverability
 | See what does not hold or was not tested | [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) |
 | See what comes next | [ROADMAP.md](ROADMAP.md) |
 | Inspect supported and unsupported claims | [CLAIM_EVIDENCE_MATRIX.md](../CLAIM_EVIDENCE_MATRIX.md) |
+| Plan through doors that may shut | [DOORS.md](DOORS.md) |
 | Work with ROS 2 / Nav2 | [ROS 2 validation protocol](ROS2_HISTORY_VALIDATION_PROTOCOL.md) |
 | Browse the wider research catalogue | [Contributions index](../contributions/README.md) |
 

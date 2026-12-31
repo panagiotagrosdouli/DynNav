@@ -23,6 +23,7 @@
 | Κατανοήσω την κεντρική συνεισφορά | [CORE_CONTRIBUTION.md](CORE_CONTRIBUTION.md) |
 | Ελέγξω τα τεκμήρια | [Πίνακα ισχυρισμών–τεκμηρίων](CLAIM_EVIDENCE_MATRIX.md) |
 | Δω τι δεν ισχύει ή δεν δοκιμάστηκε | [Γνωστούς περιορισμούς](docs/KNOWN_LIMITATIONS.md) |
+| Χρησιμοποιήσω τον planner του Nav2 για πόρτες που κλείνουν | [Οδηγός για πόρτες](docs/DOORS.md) |
 | Εκτελέσω ROS 2 / Nav2 | [Τεκμηρίωση ROS 2](docs/RESEARCH_RECORD_GR.md#ros-2-jazzy--nav2) |
 
 ## Ερευνητικά αποτελέσματα
