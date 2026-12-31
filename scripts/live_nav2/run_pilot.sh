@@ -6,6 +6,8 @@
 # commanded motion its outcome is final and is never discarded or repeated.
 #
 # DYNNAV_ATTEMPT_LIMIT_S bounds one whole attempt (default 900 s).
+# DYNNAV_BAG_DIR names a recording folder that must not exist at launch; the one
+# of an attempt without motion is kept under a new name.
 set -euo pipefail
 out="${1:?output directory}"
 shift
@@ -38,6 +40,9 @@ for attempt in 1 2 3; do
   cp "$log" "$out/launch.log"
   if grep -q 'Navigating to goal' "$log"; then exit "$rc"; fi
   echo "startup attempt $attempt of 3 ended before any motion"
+  if (( attempt < 3 )) && [[ -n "${DYNNAV_BAG_DIR:-}" && -e "$DYNNAV_BAG_DIR" ]]; then
+    mv "$DYNNAV_BAG_DIR" "${DYNNAV_BAG_DIR}_attempt_$attempt"
+  fi
   sleep 5
 done
 exit "$rc"

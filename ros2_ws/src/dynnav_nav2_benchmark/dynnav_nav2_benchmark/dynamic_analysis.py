@@ -502,6 +502,43 @@ def count_costs_in_oriented_box(
     return count
 
 
+def reset_costmap_problem(
+    *,
+    costs: Sequence[int],
+    width: int,
+    height: int,
+    resolution: float,
+    origin_x: float,
+    origin_y: float,
+    start: Pose2D,
+    goal: Pose2D,
+    footprint_cells: int,
+    footprint_limit: int | None,
+    minimum_cost: int = 253,
+) -> str | None:
+    """Say why a trial cannot start on this costmap, or None when it can.
+
+    A costmap that still holds the previous trial's obstacles, or has not been
+    refilled after clearing, would turn a reset fault into a planner failure.
+    Walls near the blocker footprint are always lethal, so that count is held
+    against ``footprint_limit``, taken from the scenario's first clean costmap.
+    """
+
+    for name, pose in (("start", start), ("goal", goal)):
+        column = math.floor((pose.x - origin_x) / resolution)
+        row = math.floor((pose.y - origin_y) / resolution)
+        if not (0 <= column < width and 0 <= row < height):
+            return f"{name} is outside the global costmap"
+        if int(costs[row * width + column]) >= minimum_cost:
+            return f"{name} is not free in the global costmap"
+    if footprint_limit is not None and footprint_cells > footprint_limit:
+        return (
+            f"blocker footprint still has {footprint_cells} lethal cells; "
+            f"at most {footprint_limit} expected"
+        )
+    return None
+
+
 def terminal_failure_class(
     *, succeeded: bool, timed_out: bool, error_code: int
 ) -> str:

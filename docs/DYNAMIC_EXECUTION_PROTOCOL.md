@@ -98,12 +98,30 @@ post-event costmap. If a geometry change is required, change the schema input
 before collecting the final comparison dataset and do not pool results across
 protocol versions.
 
+### Known limit: Smac2D in `return_gate_closure`
+
+On 2026-12-30 and 31 the blocker was missing from the costmap 2 s after the event
+in 2 of 5 Smac2D trials whose reason was logged (runs 52860140410, 52863046140 and
+the pull-request run of `f1ede4d0`). The five increases were 54, 54, 19 and 1
+lethal cells, and one below the minimum of 3 that was not logged. The other five
+planners had no such trial. A pillar between the robot and the blocker is a likely
+cause, but it has not been checked. These trials stay invalid and the CI check that
+requires every trial to be valid therefore fails at times. The 2 s delay and the
+minimum of 3 cells are frozen; changing them needs a new protocol version.
+
 ## Reset and order controls
 
 - The blocker is parked at `(100, 100)` before every trial.
 - The TurtleBot3 entity is teleported to the frozen start pose.
 - AMCL receives the same initial pose and both costmaps are cleared.
 - A fixed reset-settle interval precedes each goal.
+- Since 2026-12-30 the costmaps are cleared again after that interval, and the
+  goal is sent only when start and goal are free in the global costmap and the
+  blocker footprint has no more lethal cells than in the scenario's first clean
+  costmap (plus fewer than the observation minimum). If that takes over 20 s the trial is invalid with the reason
+  `reset_incomplete`. Before this change a stale costmap could be recorded as a
+  planner failure before the event (seen in run 52856984897). Do not pool results
+  from before and after it.
 - Each repetition contains every planner once.
 - Seeded cyclic counterbalancing keeps execution-position counts within one.
 - Simulation and wall-clock timeouts are both recorded and enforced.

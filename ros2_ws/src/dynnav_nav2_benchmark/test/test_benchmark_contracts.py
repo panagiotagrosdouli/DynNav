@@ -17,6 +17,7 @@ from dynnav_nav2_benchmark.dynamic_analysis import (
     assess_recovery_reachability,
     load_dynamic_suite,
     planner_behavior_tree,
+    reset_costmap_problem,
 )
 from dynnav_nav2_benchmark.history_execution import (
     classify_observed_cells,
@@ -404,3 +405,21 @@ def test_recovery_oracle_rejects_sealed_safe_region() -> None:
 def test_dynamic_behavior_tree_pins_planner_id() -> None:
     tree = planner_behavior_tree("DynNavJoint")
     assert 'planner_id="DynNavJoint"' in tree
+
+
+def test_trial_starts_only_on_a_clean_reset_costmap() -> None:
+    def problem(marked=(), goal=(8.5, 8.5), cells=4, limit=None):
+        costs = [0] * 100
+        for column, row in marked:
+            costs[row * 10 + column] = 254
+        return reset_costmap_problem(
+            costs=costs, width=10, height=10, resolution=1.0, origin_x=0.0, origin_y=0.0,
+            start=Pose2D(1.5, 1.5), goal=Pose2D(*goal), footprint_cells=cells, footprint_limit=limit,
+        )
+
+    assert problem() is None
+    assert problem([(2, 7)], cells=6, limit=6) is None
+    assert problem([(1, 1)]) == "start is not free in the global costmap"
+    assert problem([(8, 8)]) == "goal is not free in the global costmap"
+    assert problem(goal=(20.0, 1.0)) == "goal is outside the global costmap"
+    assert problem(cells=7, limit=6).startswith("blocker footprint still has 7")
