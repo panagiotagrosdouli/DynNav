@@ -18,6 +18,7 @@ on:
       - 'ros2_ws/src/dynnav_nav2_benchmark/dynnav_nav2_benchmark/dynamic_analysis.py'
       - 'ros2_ws/src/dynnav_nav2_benchmark/dynnav_nav2_benchmark/dynamic_runner.py'
       - 'ros2_ws/src/dynnav_nav2_benchmark/config/sandbox_dynamic_events.yaml'
+      - 'scripts/live_nav2/run_pilot.sh'
   workflow_dispatch:
     inputs:
       repetitions:
@@ -32,7 +33,7 @@ jobs:
   dynamic-gazebo-harmonic:
     name: Jazzy / Gazebo Harmonic / frozen obstacle events
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 85
     container: ros:jazzy-ros-base-noble
     env:
       LIBGL_ALWAYS_SOFTWARE: "1"
@@ -105,8 +106,9 @@ jobs:
           set -o pipefail
           source /opt/ros/jazzy/setup.bash
           source /tmp/dynnav_dynamic/install/setup.bash
-          timeout --signal=INT --kill-after=30s 55m \
-            ros2 launch dynnav_nav2_benchmark \
+          # Relaunches only when Nav2 stalls at startup, before any motion.
+          DYNNAV_ATTEMPT_LIMIT_S=3300 DYNNAV_BAG_DIR=/tmp/dynnav_dynamic/results/rosbag2 \
+            bash scripts/live_nav2/run_pilot.sh /tmp/dynnav_dynamic/results \
               tb3_dynamic_execution_benchmark.launch.py \
               headless:=true \
               record_bag:=true \
