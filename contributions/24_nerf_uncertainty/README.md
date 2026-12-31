@@ -6,6 +6,8 @@
 Rank correlation of uncertainty with true depth error (higher is better): 0.482 against 0.477 for the baseline (depth spread along the ray); difference 0.00414 [-0.0557, 0.0667], 95% CI, 40 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
 <!-- replicated-study:end -->
 
+**Follow-up, new method on unused seeds: supported.** Adding the disagreement between models and the spread along the ray ranks depth errors better than disagreement alone: correlation 0.604 against 0.508 (60 pairs, 50 better); ray spread alone gives 0.491. [Method and limits](../../research_experiments/followup/README.md).
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [TUM RGB-D freiburg1_xyz](https://cvg.cit.tum.de/data/datasets/rgbd-dataset).

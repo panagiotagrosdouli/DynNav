@@ -342,6 +342,7 @@
 - [`paper/README.md`](../paper/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`README.md`](../README.md) — Contribution guidance; maturity: **Experimental**
 - [`README_GR.md`](../README_GR.md) — Contribution guidance; maturity: **Unclassified**
+- [`research_experiments/followup/README.md`](../research_experiments/followup/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`research_experiments/replicated/README.md`](../research_experiments/replicated/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`research_experiments/trust_aware_cvar/README.md`](../research_experiments/trust_aware_cvar/README.md) — Experiment documentation; maturity: **Experimental**
 - [`results/README.md`](../results/README.md) — Reproducibility report; maturity: **Experimental**

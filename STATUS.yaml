@@ -1,7 +1,7 @@
 project: DynNav
 branch: main
 status: active_research
-last_updated: 2026-12-30
+last_updated: 2026-12-31
 verified_main:
   sha: 91a9786e2457c3a395ced06180188c0c6d8a74a0
   ci_run: 52846588555
@@ -19,6 +19,13 @@ replicated_study:
   supported: 23
   not_shown: [C04, C22, C24]
   contradicted: 0
+followup_study:
+  scope: new methods for C04, C22 and C24 on unused seeds, simulation only
+  results: results/followup_c04_c22_c24/RESULTS.md
+  protocol: research_experiments/followup/protocol.yaml
+  paired_trials: 400
+  supported: [C22, C24]
+  supported_but_too_small_to_matter: [C04]
 latest_reviewed_evidence:
   scope: historical exact-source run results; not full validation of current main
   full_audit: docs/audits/FULL_DYNNAV_AUDIT_2026-12-14.md

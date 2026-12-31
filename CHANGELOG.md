@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-12-31 · New ideas for C04, C22 and C24
+
+- C22: when only arrival is rewarded, the curriculum needs 77 steps against 195 (40 of 40 pairs).
+- C24: combining model disagreement with ray spread ranks depth errors better, 0.604 against 0.508.
+- C04: a planner for round trips within an energy budget gains 1.4 points, too little to matter; knowing the true risk gives no more.
+- Protocol fixed before the final run; see `research_experiments/followup`.
+
 ## 2026-12-30 · Whole-repository repair
 
 - 46 older scripts could not find the modules they import and stopped at start; they run again, and a test now checks every script. An automatic import reordering had caused this in the planner and LiDAR safety missions.

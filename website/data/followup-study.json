@@ -1,0 +1,14 @@
+{
+  "C04": {
+    "en": "Follow-up, new method on unused seeds: supported, but too small to matter. When the round trip must fit an energy budget, choosing among routes by simulated closures fits it in 56.8% of cases against 55.4% for the shortest route (300 pairs, never worse). A planner that knows the true risk does no better, so little is left to gain in these maps.",
+    "gr": "Νέα δοκιμή, με νέα μέθοδο σε αχρησιμοποίητα δεδομένα: υποστηρίζεται, αλλά το κέρδος είναι πολύ μικρό για να έχει σημασία. Όταν το πήγαινε-έλα πρέπει να χωρά σε όριο ενέργειας, η επιλογή διαδρομής με προσομοιωμένα κλεισίματα τα καταφέρνει στο 56,8% των περιπτώσεων, έναντι 55,4% της συντομότερης διαδρομής (300 ζεύγη, ποτέ χειρότερη). Ούτε ένας planner που ξέρει το αληθινό ρίσκο τα πάει καλύτερα, άρα σε αυτούς τους χάρτες μένει ελάχιστο περιθώριο."
+  },
+  "C22": {
+    "en": "Follow-up on unused seeds: supported when only arrival is rewarded. With equal training the curriculum reaches the goal in 77 steps against 195 without it (40 of 40 pairs better), and in 100% of episodes against 54%. With payment for every step towards the goal, as tested above, the curriculum does not help.",
+    "gr": "Νέα δοκιμή σε αχρησιμοποίητα δεδομένα: υποστηρίζεται όταν επιβραβεύεται μόνο η άφιξη. Με ίση εκπαίδευση, το curriculum φτάνει στον στόχο σε 77 βήματα έναντι 195 χωρίς αυτό (καλύτερο και στα 40 από τα 40 ζεύγη), και στο 100% των επεισοδίων έναντι 54%. Όταν πληρώνεται κάθε βήμα προς τον στόχο, όπως στην παραπάνω δοκιμή, το curriculum δεν βοηθά."
+  },
+  "C24": {
+    "en": "Follow-up, new method on unused seeds: supported. Adding the disagreement between models and the spread along the ray ranks depth errors better than disagreement alone: correlation 0.604 against 0.508 (60 pairs, 50 better); ray spread alone gives 0.491.",
+    "gr": "Νέα δοκιμή, με νέα μέθοδο σε αχρησιμοποίητα δεδομένα: υποστηρίζεται. Το άθροισμα της διαφωνίας των μοντέλων και της διασποράς κατά μήκος της ακτίνας κατατάσσει τα σφάλματα βάθους καλύτερα από τη διαφωνία μόνη της: συσχέτιση 0,604 έναντι 0,508 (60 ζεύγη, 50 καλύτερα). Η διασπορά μόνη της δίνει 0,491."
+  }
+}

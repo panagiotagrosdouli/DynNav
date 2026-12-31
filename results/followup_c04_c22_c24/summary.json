@@ -1,0 +1,60 @@
+{
+  "evidence_level": "simulation",
+  "physical_robot_trials": 0,
+  "split": "final",
+  "protocol_sha256": "462bb814ebe10ddac35e525940c66790e83bf8877457a75445d3c5a74a462f73",
+  "study_sha256": "bdabbed5113d52b21308766840c0b37df6b19df3e36f7b84ead5f731cd11f823",
+  "results": {
+    "C04": {
+      "n": 300,
+      "treatment_mean": 0.5682333333333334,
+      "baseline_mean": 0.5542333333333332,
+      "difference": 0.014,
+      "ci95_low": 0.008283333333333335,
+      "ci95_high": 0.02105,
+      "p_two_sided": 9.999000099990002e-05,
+      "units_better": 50,
+      "units_worse": 0,
+      "secondary_means": {
+        "known_risk": 0.5681833333333334,
+        "length_excess": 0.0045596151766618374,
+        "other_route_chosen": 0.20333333333333334
+      },
+      "p_holm": 0.00029997000299970003,
+      "verdict": "supported, too small to matter"
+    },
+    "C22": {
+      "n": 40,
+      "treatment_mean": 76.85,
+      "baseline_mean": 194.70083333333332,
+      "difference": -117.85083333333334,
+      "ci95_low": -130.87937499999998,
+      "ci95_high": -104.75479166666669,
+      "p_two_sided": 9.999000099990002e-05,
+      "units_better": 40,
+      "units_worse": 0,
+      "secondary_means": {
+        "success": 1.0,
+        "success_baseline": 0.5399999999999999
+      },
+      "p_holm": 0.00029997000299970003,
+      "verdict": "supported"
+    },
+    "C24": {
+      "n": 60,
+      "treatment_mean": 0.6042624586157199,
+      "baseline_mean": 0.5076372911873562,
+      "difference": 0.09662516742836381,
+      "ci95_low": 0.07218201649875045,
+      "ci95_high": 0.12262023956405817,
+      "p_two_sided": 9.999000099990002e-05,
+      "units_better": 50,
+      "units_worse": 10,
+      "secondary_means": {
+        "ray_spread_alone": 0.49089465981743674
+      },
+      "p_holm": 0.00029997000299970003,
+      "verdict": "supported"
+    }
+  }
+}
