@@ -1,0 +1,20 @@
+# Committed before the final episodes were run.
+question: Does a robot body in Gazebo get back exactly when the graph model says it can?
+weight: 20
+worlds:
+  mechanism: remote
+  rooms: 4
+  loops: [0.25, 0.5]        # alternating by seed
+  count: 20
+  selection: the first worlds in which the three planners do not all activate the same closures
+draws_per_world: 5          # one draw of all closures, shared by the three planners
+seeds: {development: 20000, final: 200000}
+planners: [shortest, memoryless, history]
+success: the robot centre ends within 0.15 m of the start cell after the doors shut
+failure: no 0.1 m of progress for 8 simulated seconds, or 400 simulated seconds in total
+primary_outcome: share of episodes in which the physical outcome equals the prediction of the graph model
+scope: >
+  Worlds are selected for disagreement between planners, so the return rates of the planners here
+  describe those worlds only. Known pose, no sensors, no localisation error, no physical robot.
+keep_every_episode: true
+deviations: []
