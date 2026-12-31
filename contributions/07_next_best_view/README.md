@@ -26,7 +26,7 @@ Held-out probability that a way back remains (higher is better): 0.887 against 0
 
 ![C07 original simulation excerpt](robot/research_video.gif)
 
-[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16933978007) · [Video provenance](robot/research_video.json)
+[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/52960551589/artifacts/18327773314) · [Video provenance](robot/research_video.json)
 
 Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->

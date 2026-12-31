@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-12-31 · New robot recordings
+
+- C01–C26 were recorded again with the repaired wheels and a clear view of the robot, the arena and its map. All 26 missions exited 0; in the previous published set C03, C04, C22 and C26 had failed. In many missions the robot stands still and only senses.
+- An attempt just before it, with the old view, had one failure: the C22 sensor-timing guard stopped the robot at 352 ms against a 350 ms limit. C27 keeps its earlier recording.
+- Paper: the small gain of route choice on random grids is reported as a limit of scope.
+
 ## 2026-12-31 · New ideas for C04, C11, C22 and C24
 
 - C22: when only arrival is rewarded, the curriculum needs 78 steps against 191 (40 of 40 pairs).

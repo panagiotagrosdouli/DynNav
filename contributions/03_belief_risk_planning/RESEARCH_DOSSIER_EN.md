@@ -31,9 +31,9 @@ C03 studies route selection under uncertain occupancy and modeled navigation ris
 
 ![C03 original simulation excerpt](robot/research_video.gif)
 
-[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16933522956) · [Video provenance](robot/research_video.json)
+[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/52960551589/artifacts/18327063837) · [Video provenance](robot/research_video.json)
 
-Scope: scoped experiment; failed (exit 1). Original simulation footage, not a physical robot or proof of efficacy.
+Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
 

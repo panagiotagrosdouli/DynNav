@@ -31,7 +31,7 @@ The term safe mode identifies an operational fallback state; it does not imply a
 
 ![C05 original simulation excerpt](robot/research_video.gif)
 
-[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16933802930) · [Video provenance](robot/research_video.json)
+[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/52960551589/artifacts/18328701377) · [Video provenance](robot/research_video.json)
 
 Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->

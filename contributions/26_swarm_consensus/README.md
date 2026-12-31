@@ -19,9 +19,9 @@ Valid near-shortest plan chosen (higher is better): 1 against 0 for the baseline
 
 ![C26 original simulation excerpt](robot/research_video.gif)
 
-[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49655654133/artifacts/16940758667) · [Video provenance](robot/research_video.json)
+[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/52960551589/artifacts/18329391641) · [Video provenance](robot/research_video.json)
 
-Scope: scoped experiment; failed (exit 1). Original simulation footage, not a physical robot or proof of efficacy.
+Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
 **Scoped live implementation:** [research.py](robot/research.py). Four stationary simulated model instances and four ROS 2 nodes, intended twelve ring-neighbor rounds. This recording ended before consensus. Topic-name fix is in main; runtime revalidation remains pending. MR.CLAM evidence is separate.

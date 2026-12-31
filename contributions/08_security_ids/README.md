@@ -26,10 +26,9 @@ Steps to alarm at equal false-alarm rate (lower is better): 12.6 against 40.6 fo
 
 ![C08 original simulation excerpt](robot/research_video.gif)
 
-[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16932339901) · [Video provenance](robot/research_video.json)
+[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/52960551589/artifacts/18329000274) · [Video provenance](robot/research_video.json)
 
 Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
-[Mission report](../../robots/fourteen_run_49315459750.json)
 <!-- dynnav-research-video:end -->
 
 ## Recorded Gazebo motion · C08

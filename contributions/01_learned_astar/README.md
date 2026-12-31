@@ -4,9 +4,13 @@
 <p align="center"><a href="README_GR.md">Ελληνικά</a> · <a href="../../README.md">DynNav</a> · <a href="robot/README.md">Atlas</a> · <a href="RESEARCH_RECORD_EN.md">Research record</a></p>
 
 <!-- dynnav-research-video:start -->
-<p align="center"><img src="robot/research_video.gif" width="720" alt="Recorded C01 Gazebo experiment"></p>
+### Dedicated ROS 2 / Gazebo recording
 
-*Recorded simulation excerpt; execution alone does not establish algorithmic efficacy.* [Video provenance](robot/research_video.json)
+![C01 original simulation excerpt](robot/research_video.gif)
+
+[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/52960551589/artifacts/18326949572) · [Video provenance](robot/research_video.json)
+
+Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
 <!-- dynnav-research-video:end -->
 
 <!-- replicated-study:start -->
