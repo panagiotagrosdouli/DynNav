@@ -25,6 +25,8 @@ sys.path.insert(0, str(HERE.parent / "replicated"))
 from study import analyse, closure_risk, fitting_generator, generator, holm, load, random_task, verdict  # noqa: E402
 
 SPLITS = {"final": 40_000_000, "development": 50_000_000}
+# Test episodes of C22; episode seeds must fit in 32 bits, so each split has its own range.
+EPISODES = {"final": 4_100_000_000, "development": 4_200_000_000}
 
 
 @cache
@@ -46,7 +48,7 @@ def c04(seed):
     shortest = planner.cheapest_path(free, np.ones(free.shape), start, goal)
     budget = 2.5 * (len(shortest) - 1)
     chosen, _ = planner.plan(free, model(estimate), start, goal, budget, np.random.default_rng([4, seed, 1]))
-    # The same planner with the true risk: how much any better estimate could add.
+    # The same search with the true risk, for comparison; it is not an upper bound.
     informed, _ = planner.plan(free, chance, start, goal, budget, np.random.default_rng([4, seed, 2]))
 
     def fits(path):
@@ -58,10 +60,12 @@ def c04(seed):
 
 def c22(seed):
     module = load("22_curriculum_rl/experiments/compare_sparse_ppo.py")
+    split = next(name for name, first in SPLITS.items() if first <= seed < first + 1_000_000)
+    first_episode = EPISODES[split] + 100 * (seed - SPLITS[split])
     steps, success = {}, {}
     for strategy in ("adaptive", "fixed_target"):
         agent = module.train(strategy, seed, updates=5)
-        rows = module.evaluate(agent, [4_000_000_000 + 100 * (seed % 1_000_000) + k for k in range(30)])
+        rows = module.evaluate(agent, [first_episode + k for k in range(30)])
         steps[strategy], success[strategy] = float(np.mean([r[1] for r in rows])), float(np.mean([r[0] for r in rows]))
     return steps["adaptive"], steps["fixed_target"], {"success": success["adaptive"], "success_baseline": success["fixed_target"]}
 
