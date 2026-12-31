@@ -1,4 +1,5 @@
 """Individual ROS 2 launch with bundle provenance validation."""
+import os
 from pathlib import Path
 
 from stack_config import verify_bundle
@@ -17,7 +18,8 @@ def make_launch(robot_id, robot_dir):
         return [IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(HERE/"dedicated.launch.py")),
             launch_arguments={"bundle":str(b),"rviz":LaunchConfiguration("rviz"),
-                              "rviz_config":str(robot_dir/"robot.rviz")}.items())]
+                              # Recordings use a copy of this file without panels.
+                              "rviz_config":os.environ.get("DYNNAV_RVIZ_CONFIG") or str(robot_dir/"robot.rviz")}.items())]
     return LaunchDescription([
         DeclareLaunchArgument("bundle",default_value=str(robot_dir/"generated/research")),
         DeclareLaunchArgument("rviz",default_value="True"),OpaqueFunction(function=setup)])

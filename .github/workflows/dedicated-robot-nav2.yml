@@ -130,7 +130,7 @@ jobs:
           trap cleanup EXIT
           if [[ "$record_video" == true ]]; then
             video_enabled=true
-            capture_display_start
+            capture_display_start "$(dirname "$local_launch")/robot.rviz"
             rviz=True
           fi
           timeout --signal=INT --kill-after=20s 15m ros2 launch "$PWD/$local_launch" bundle:="$out/bundle" rviz:="$rviz" > "$out/launch.log" 2>&1 &

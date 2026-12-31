@@ -14,9 +14,11 @@ capture_display_start() {
   xdpyinfo >/dev/null
   openbox >"$out/openbox.log" 2>&1 &
   wmpid=$!
+  python3 scripts/dedicated_robot/recording_view.py --rviz "$1" --out "$out/view"
+  export DYNNAV_RVIZ_CONFIG="$out/view/recording.rviz"
 }
 capture_start() {
-  gz sim -g >"$out/gazebo_gui.log" 2>&1 &
+  gz sim -g --gui-config "$out/view/gazebo.config" >"$out/gazebo_gui.log" 2>&1 &
   guipid=$!
   local rviz= gazebo=
   for _ in $(seq 1 60); do
