@@ -172,6 +172,7 @@ xvfb-run gz sim --headless-rendering --iterations 100 \
 
 ```bash
 streamlit run app/dashboard.py \
+  --global.developmentMode false \
   --server.headless true \
   --server.address 127.0.0.1 \
   --server.port 8503
