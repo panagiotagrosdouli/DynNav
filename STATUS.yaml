@@ -26,6 +26,15 @@ followup_study:
   paired_trials: 400
   supported: [C22, C24]
   supported_but_too_small_to_matter: [C04]
+interaction_study:
+  scope: when activation history changes the best plan; simulation only
+  paper: paper/hazard_interaction/main.tex
+  results: results/hazard_interaction/summary.json
+  protocol: research_experiments/interaction/protocol.yaml
+  supported: [H2, H4]
+  supported_but_too_small_to_matter: [H1]
+  not_shown: [H3]
+  gazebo_episodes_matching_the_model: 300/300
 latest_reviewed_evidence:
   scope: historical exact-source run results; not full validation of current main
   full_audit: docs/audits/FULL_DYNNAV_AUDIT_2026-12-14.md
@@ -92,7 +101,7 @@ latest_reviewed_evidence:
     C07: {run: 49362640026, status: success}
     C09: {run: 49362640355, status: success}
   physical_trials_verified: 0
-publication_core:
+publication_core:   # earlier manuscript; its main reading is corrected by interaction_study
   title: "When the Same Place Is Not the Same State: History-Conditioned Safe-Return Planning under Action-Triggered Topology Hazards"
   manuscript: paper/dynnav_r/main.tex
   evidence_manifest: paper/dynnav_r/evidence_manifest.json

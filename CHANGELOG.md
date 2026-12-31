@@ -1,5 +1,13 @@
 # Changes
 
+## 2026-12-31 · When must a robot remember what it triggered?
+
+- **Correction:** the 96 scenarios of the earlier paper do not show that a planner must carry hazard history. A planner without history that prices each trigger is optimal on all of them.
+- New planners in `dynnav/hazard_interaction.py`: a memoryless planner, a certificate that bounds what history could still gain, and an exact history search.
+- New study, protocol committed first: history adds 0.011 return probability in 800 buildings (too small to matter) and nothing in 1,000 tasks on five published maps.
+- 300 Gazebo episodes in which doors really shut: the outcome matched the model every time.
+- New paper in `paper/hazard_interaction`. Every number is generated from the retained results; `scripts/reproduce_interaction_paper.sh` rebuilds it.
+
 ## 2026-12-31 · Records that match the evidence
 
 - **Deep-dive PDFs:** their evaluation tables, some with "real robot" success rates, came from no experiment. Every page now says so, and `pdfs/README.md` explains it.

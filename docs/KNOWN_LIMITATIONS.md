@@ -10,7 +10,9 @@ Last reviewed: 2026-12-31. This page says what DynNav cannot show today. For wha
 | No physical robot has run this code | Every robot result is from Gazebo or from offline replay of public recordings. The [validation plan](PHYSICAL_ROBOT_VALIDATION_PLAN.md) has not been executed. |
 | No safety certification | Return probabilities hold under the stated hazard model. They are not a guarantee about a building or a robot. |
 | Hazard probabilities are given, not learned | The planners assume that each closure probability is known. Calibration to a real site is open work. |
-| The comparison in the paper is narrow | The state-only baseline omits hazard history on purpose. The same history as an ordinary MDP state would remove the gap. |
+| History is rarely needed | In 73 of 4,000 simulated buildings and in none of 1,000 map tasks does carrying activation history change the best plan. The [earlier paper](../paper/dynnav_r/README.md) used a baseline that did not know the triggers. |
+| Closures are independent and triggers known | The propositions of the [current paper](../paper/hazard_interaction/README.md) need both. |
+| The Nav2 plugin runs the earlier objective | The memoryless and exact planners of the current paper exist in Python only. |
 
 ## The studies
 

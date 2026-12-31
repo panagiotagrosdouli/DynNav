@@ -35,7 +35,7 @@ PY
 
 python paper/hazard_interaction/make_assets.py --check
 if command -v latexmk >/dev/null; then
-  latexmk -pdf -interaction=nonstopmode -halt-on-error -cd paper/hazard_interaction/main.tex
+  (cd paper/hazard_interaction && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex)
 else
   echo "latexmk is not installed; the PDF was not built"
 fi

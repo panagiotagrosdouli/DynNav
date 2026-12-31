@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://dyn-nav.vercel.app">Project Page</a> ·
-  <a href="paper/dynnav_r/README.md">Manuscript</a> ·
+  <a href="paper/hazard_interaction/README.md">Manuscript</a> ·
   <a href="contributions/README.md">27 Research Tracks</a> ·
   <a href="robots/README.md">Robot Fleet</a> ·
   <a href="docs/REPOSITORY_GUIDE.md">Documentation</a> ·
@@ -38,21 +38,21 @@
 
 **Can a robot reach its goal without losing the ability to return?**
 
-Two trajectories may arrive at the same position yet leave entirely different probabilities of reaching a safe region. DynNav investigates this *history dependence*: when executed actions alter the future connectivity of the environment, position alone is no longer enough for safe planning.
+Two trajectories may arrive at the same position yet leave entirely different probabilities of reaching a safe region. DynNav investigates this *history dependence*: when executed actions alter the future connectivity of the environment, position alone no longer tells the chance of return. The [current study](paper/hazard_interaction/README.md) asks when the planner must therefore remember its history. Its answer: rarely.
 
 ---
 
 ## Research at a glance
 
-| Synthetic benchmark | Recorded result |
-|---|---:|
-| Scenario configurations | 96 |
-| Trials per planner | 24,000 |
-| Position-only baseline failures | 17,862 |
-| History-aware planner failures | 15,985 |
-| **Relative reduction in failures** | **10.51 %** |
+| Question (simulation, protocol fixed in advance) | Result |
+|---|---|
+| Is a planner without history ever exactly optimal? | Yes: whenever no group of individually harmless closures can cut the way back together (proved) |
+| Does pricing the trigger steps beat the shortest path? | Yes: +0.041 return probability in 800 buildings |
+| Does remembering them add more? | +0.011: real, but below the 0.02 fixed as useful |
+| On five published maps? | No difference in 1,000 tasks |
+| Does the model predict the physical outcome in Gazebo? | Yes: 300 of 300 episodes (96 different drives) |
 
-The [manuscript and benchmark record](paper/dynnav_r/README.md) describe the restricted position-only comparison and its assumptions. The catalogue below contains 27 registered tracks: 26 computational modules and the theory-only C27 proposal. These are reported synthetic results, not independent reruns or hardware measurements.
+[Paper](paper/hazard_interaction/README.md) · [experiments and limits](research_experiments/interaction/README.md). This corrects our [earlier manuscript](paper/dynnav_r/README.md), which read a 10.5% drop in failures on 96 scenarios as evidence for carrying history. A planner without history is optimal on all 96. The catalogue below contains 27 registered tracks: 26 computational modules and the theory-only C27 proposal. These are reported synthetic results, not independent reruns or hardware measurements.
 
 ---
 
@@ -117,6 +117,7 @@ flowchart LR
 |---|---|
 | Hazard semantics | [Commitment hazard model](dynnav/commitment_hazard.py) |
 | Exact search | [History-aware A\*](dynnav/planners/commitment_aware_astar.py) |
+| Memoryless planner, certificate, exact history search | [Hazard interaction](dynnav/hazard_interaction.py) |
 | Approximation | [Critical-cut planner](dynnav/planners/commitment_cut_astar.py) |
 | State reduction | [Closure-event quotient](dynnav/planners/compressed_commitment_astar.py) |
 | Robustness | [Robust planner](dynnav/planners/robust_commitment_astar.py) |
@@ -254,7 +255,7 @@ For the robots in Gazebo, see [scripts/dedicated_robot](scripts/dedicated_robot/
 }
 ```
 
-For full citation details, consult the [DynNav-R manuscript](paper/dynnav_r/README.md).
+For full citation details, consult the [manuscripts](paper/README.md).
 
 ---
 
