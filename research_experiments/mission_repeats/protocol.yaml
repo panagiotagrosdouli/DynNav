@@ -1,0 +1,15 @@
+# Committed before the first repetition was started.
+question: How often does each robot finish its own mission in Gazebo?
+unit: one job of the workflow "Dedicated contribution robot ROS 2 Nav2" (a fresh machine and simulator)
+robots: C01-C26, plus the fixed-target arm of C22
+repetitions: 10 manual runs of one commit, without video
+success: every step of the job passes, so the mission's own unchanged checks accept it
+failure_groups:
+  setup: the job fails before the robot is ready (installation, build, start-up, SLAM)
+  mission: the job fails after readiness
+report: successes out of all jobs, with Wilson 95% intervals; setup failures count as failures and are also shown apart
+rules:
+  - no job is rerun or left out
+  - no gate, deadline or code changes between repetitions
+  - missions differ between robots, so rates are not compared between robots
+scope: simulation on shared CI machines; each mission has one fixed scene
