@@ -134,9 +134,11 @@ class MultimodalFailureExplainer:
         ],
     }
 
-    def __init__(self, use_vlm: bool = False, use_causal: bool = True):
+    def __init__(self, use_vlm: bool = False, use_causal: bool = True, causal_model=None, outcome: str = "collision"):
         self.use_vlm = use_vlm
         self.use_causal = use_causal
+        self.causal_model = causal_model  # a C14 model of the robot's own parts; None uses the C14 default graph
+        self.outcome = outcome
 
     def explain(self, event: FailureEvent) -> FailureReport:
         scene_desc = self._describe_scene(event)
@@ -206,8 +208,8 @@ class MultimodalFailureExplainer:
             sys.path.insert(0, os.path.join(os.path.dirname(__file__),
                                              "../14_causal_risk_attribution"))
             from causal_risk import NavigationSCM
-            scm = NavigationSCM()
-            ranking = scm.mechanism_anomaly_ranking(event.causal_observation)
+            scm = self.causal_model or NavigationSCM()
+            ranking = scm.mechanism_anomaly_ranking(event.causal_observation, self.outcome)
             return [(name, round(score, 4)) for name, score in ranking[:4]]
         except (ImportError, ValueError) as e:
             logger.warning("Causal attribution unavailable: %s", e)
