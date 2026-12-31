@@ -83,10 +83,10 @@ def wall(x1, y1, x2, y2, thick=0.08, **kwargs) -> Shape:
 
 
 def _outline() -> np.ndarray:
-    """Points around the body and the wheels, relative to the middle of the axle."""
-    xs, ys = np.linspace(-0.33, 0.17, 11), np.linspace(-0.16, 0.16, 7)
+    """Points every centimetre around the body and the wheels, relative to the middle of the axle."""
+    xs, ys = np.linspace(-0.33, 0.17, 51), np.linspace(-0.16, 0.16, 33)
     body = [(x, y) for x in xs for y in (-0.16, 0.16)] + [(x, y) for x in (-0.33, 0.17) for y in ys]
-    wheels = [(x, y) for x in (-0.095, 0.0, 0.095) for y in (-0.205, 0.205)]
+    wheels = [(x, y) for x in np.linspace(-0.095, 0.095, 20) for y in (-0.205, 0.205)]
     return np.array(body + wheels)
 
 

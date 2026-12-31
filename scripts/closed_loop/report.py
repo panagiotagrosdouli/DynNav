@@ -126,6 +126,8 @@ def results(table: dict[str, dict]) -> str:
         "[protocol](../../scripts/closed_loop/protocol.yaml) lists which. "
         "[Each mission's text](../../scripts/closed_loop/missions.py) says what is simulated in software, such as the "
         "battery in C06 and the stand-in for a vision-language model in C11.",
+        "- The contact check was made finer after these drives. The 98 drives where it could matter were repeated, and "
+        "no outcome changed.",
         "- C01–C04, C07, C21 and C22 are not listed because they already drive in their "
         "[ROS 2 missions](../mission_repeats/RESULTS.md).",
         "",
