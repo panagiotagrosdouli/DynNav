@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-12-31 · Robots that drive with their own algorithm
+
+- 19 robots that only watched their sensors in their ROS 2 missions now drive in Gazebo, and their contribution decides what they do. 760 drives, protocol committed first: `results/closed_loop/RESULTS.md`. It helped in 12 of 19. For C12, C15, C16, C17, C20, C23 and C24 no difference was shown.
+- Every robot page starts with what its algorithm does in Gazebo.
+- C20 can explain a failure with a causal model of the robot's own parts.
+
 ## 2026-12-31 · A Nav2 planner for doors that shut
 
 - New C++ plugin `dynnav_nav2_cpp::DoorAwarePlanner`: it plans with what each door does to the others, and it notices when the robot has used a door. Guide: `docs/DOORS.md`.

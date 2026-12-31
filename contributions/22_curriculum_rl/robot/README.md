@@ -1,5 +1,15 @@
 # C22 — Mentor research robot
 
+<!-- closed-loop:start -->
+
+## What its algorithm does in Gazebo
+
+- **ROS 2 mission:** the robot learns to drive with PPO, with and without a curriculum. Finished in [10 of 10 repetitions](../../../results/mission_repeats/RESULTS.md).
+
+Simulation only; no physical robot.
+
+<!-- closed-loop:end -->
+
 ## Recorded Gazebo motion · C22
 
 ![C22 Gazebo](rendered.gif)
@@ -14,7 +24,7 @@ Five observed camera frames. Motion commissioning recorded scan × 27. The share
 
 **Model:** [SDF](model.sdf). Differential-drive chassis 0.46 × 0.32 m, sensors imu, lidar. Separate ROS 2 / Gazebo topics under `/model/c22/` (cmd_vel, odometry, ground_truth, imu and configured rendering sensors).
 
-**Commissioning:** isolated velocity/turn profile with independent simulator world-pose measurements; the original contribution algorithm is not yet connected to this commissioning driver. The intended mission is not the commissioning pass criterion.
+**Commissioning:** isolated velocity/turn profile with independent simulator world-pose measurements; this first short drive does not use the contribution's algorithm; the missions at the top of this page do. The intended mission is not the commissioning pass criterion.
 
 **Authentic dataset candidates:** RECON; SCAND with independently defined difficulty. See the parent contribution for retained evidence; this robot directory does not assert acquisition or physical deployment.
 
@@ -32,4 +42,4 @@ Run from the repository root using the [fleet guide](../../../robots/README.md).
 
 ## Dedicated ROS 2 navigation candidate
 
-[Shared dedicated robot bringup](../../../scripts/dedicated_robot/README.md) generates the C22 Mentor SDF/URDF, sensor bridge, TF, SLAM and Nav2 configuration from this robot's own model. Baseline Nav2 is for common-stack commissioning only; it does not replace or validate this contribution's research algorithm. Dedicated runtime validation is pending; no physical robot is claimed.
+[Shared dedicated robot bringup](../../../scripts/dedicated_robot/README.md) generates the C22 Mentor SDF/URDF, sensor bridge, TF, SLAM and Nav2 configuration from this robot's own model. Baseline Nav2 is for common-stack commissioning only; it does not replace or validate this contribution's research algorithm. No physical robot is claimed.

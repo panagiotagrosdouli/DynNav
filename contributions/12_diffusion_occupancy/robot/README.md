@@ -1,6 +1,18 @@
 <h1 align="center">Nimbus · C12</h1>
 <p align="center">DynNav · Robotics Research</p>
 
+<!-- closed-loop:start -->
+
+## What its algorithm does in Gazebo
+
+- **ROS 2 mission:** the robot stands still while C12 works on its live sensor data. Finished in [10 of 10 repetitions](../../../results/mission_repeats/RESULTS.md).
+- **Drive of its own:** the robot must cross between two carts. C12 decides: when to cross, from predicted carts. Done in 11 of 20 scenes; the plain alternative (crosses when the lane is clear now) in 10. [All robots](../../../results/closed_loop/RESULTS.md) · [run it](../../../scripts/closed_loop/README.md)
+- No difference between the two was shown.
+
+Simulation only; no physical robot.
+
+<!-- closed-loop:end -->
+
 ## Target evaluation architecture
 
 ```mermaid
@@ -27,7 +39,7 @@ Five observed camera frames. Motion commissioning recorded depth × 17, scan × 
 
 **Model:** [SDF](model.sdf). Differential-drive chassis 0.46 × 0.34 m, sensors imu, lidar, depth. Separate ROS 2 / Gazebo topics under `/model/c12/` (cmd_vel, odometry, ground_truth, imu and configured rendering sensors).
 
-**Commissioning:** isolated velocity/turn profile with independent simulator world-pose measurements; the original contribution algorithm is not yet connected to this commissioning driver. The intended mission is not the commissioning pass criterion.
+**Commissioning:** isolated velocity/turn profile with independent simulator world-pose measurements; this first short drive does not use the contribution's algorithm; the missions at the top of this page do. The intended mission is not the commissioning pass criterion.
 
 **Authentic dataset candidates:** Dingo; SCAND. See the parent contribution for retained evidence; this robot directory does not assert acquisition or physical deployment.
 
@@ -45,4 +57,4 @@ Run from the repository root using the [fleet guide](../../../robots/README.md).
 
 ## Dedicated ROS 2 navigation candidate
 
-[Shared dedicated robot bringup](../../../scripts/dedicated_robot/README.md) generates the C12 Nimbus SDF/URDF, sensor bridge, TF, SLAM and Nav2 configuration from this robot's own model. Baseline Nav2 is for common-stack commissioning only; it does not replace or validate this contribution's research algorithm. Dedicated runtime validation is pending; no physical robot is claimed.
+[Shared dedicated robot bringup](../../../scripts/dedicated_robot/README.md) generates the C12 Nimbus SDF/URDF, sensor bridge, TF, SLAM and Nav2 configuration from this robot's own model. Baseline Nav2 is for common-stack commissioning only; it does not replace or validate this contribution's research algorithm. No physical robot is claimed.

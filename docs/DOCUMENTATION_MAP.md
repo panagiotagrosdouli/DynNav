@@ -29,24 +29,24 @@
 - [`contributions/03_belief_risk_planning/README.md`](../contributions/03_belief_risk_planning/README.md) — Experiment documentation; maturity: **Experimental**
 - [`contributions/03_belief_risk_planning/README_GR.md`](../contributions/03_belief_risk_planning/README_GR.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`contributions/03_belief_risk_planning/readmegr.md`](../contributions/03_belief_risk_planning/readmegr.md) — Contribution guidance; maturity: **Unclassified**
-- [`contributions/03_belief_risk_planning/robot/README.md`](../contributions/03_belief_risk_planning/robot/README.md) — Contribution guidance; maturity: **Experimental**
+- [`contributions/03_belief_risk_planning/robot/README.md`](../contributions/03_belief_risk_planning/robot/README.md) — Experiment documentation; maturity: **Planned**
 - [`contributions/04_irreversibility_returnability/README.md`](../contributions/04_irreversibility_returnability/README.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`contributions/04_irreversibility_returnability/README_GR.md`](../contributions/04_irreversibility_returnability/README_GR.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`contributions/04_irreversibility_returnability/readmegr.md`](../contributions/04_irreversibility_returnability/readmegr.md) — Contribution guidance; maturity: **Unclassified**
-- [`contributions/04_irreversibility_returnability/robot/README.md`](../contributions/04_irreversibility_returnability/robot/README.md) — Contribution guidance; maturity: **Experimental**
+- [`contributions/04_irreversibility_returnability/robot/README.md`](../contributions/04_irreversibility_returnability/robot/README.md) — Experiment documentation; maturity: **Planned**
 - [`contributions/05_safe_mode_navigation/README.md`](../contributions/05_safe_mode_navigation/README.md) — Experiment documentation; maturity: **Experimental**
 - [`contributions/05_safe_mode_navigation/README_GR.md`](../contributions/05_safe_mode_navigation/README_GR.md) — Experiment documentation; maturity: **Unclassified**
-- [`contributions/05_safe_mode_navigation/robot/README.md`](../contributions/05_safe_mode_navigation/robot/README.md) — Contribution guidance; maturity: **Experimental**
+- [`contributions/05_safe_mode_navigation/robot/README.md`](../contributions/05_safe_mode_navigation/robot/README.md) — LiDAR integration documentation; maturity: **Experimental**
 - [`contributions/06_energy_connectivity/README.md`](../contributions/06_energy_connectivity/README.md) — Experiment documentation; maturity: **Experimental**
 - [`contributions/06_energy_connectivity/README_GR.md`](../contributions/06_energy_connectivity/README_GR.md) — Experiment documentation; maturity: **Unclassified**
-- [`contributions/06_energy_connectivity/robot/README.md`](../contributions/06_energy_connectivity/robot/README.md) — Contribution guidance; maturity: **Experimental**
+- [`contributions/06_energy_connectivity/robot/README.md`](../contributions/06_energy_connectivity/robot/README.md) — Directory or subsystem overview; maturity: **Experimental**
 - [`contributions/07_nbv_exploration/README.md`](../contributions/07_nbv_exploration/README.md) — Contribution guidance; maturity: **Experimental**
 - [`contributions/07_next_best_view/README.md`](../contributions/07_next_best_view/README.md) — Experiment documentation; maturity: **Experimental**
 - [`contributions/07_next_best_view/README_GR.md`](../contributions/07_next_best_view/README_GR.md) — Experiment documentation; maturity: **Unclassified**
 - [`contributions/07_next_best_view/robot/README.md`](../contributions/07_next_best_view/robot/README.md) — Contribution guidance; maturity: **Experimental**
 - [`contributions/08_security_ids/README.md`](../contributions/08_security_ids/README.md) — Experiment documentation; maturity: **Implemented**
 - [`contributions/08_security_ids/README_GR.md`](../contributions/08_security_ids/README_GR.md) — Experiment documentation; maturity: **Unclassified**
-- [`contributions/08_security_ids/robot/README.md`](../contributions/08_security_ids/robot/README.md) — Contribution guidance; maturity: **Experimental**
+- [`contributions/08_security_ids/robot/README.md`](../contributions/08_security_ids/robot/README.md) — Directory or subsystem overview; maturity: **Experimental**
 - [`contributions/09_multi_robot/README.md`](../contributions/09_multi_robot/README.md) — Experiment documentation; maturity: **Implemented**
 - [`contributions/09_multi_robot/README_GR.md`](../contributions/09_multi_robot/README_GR.md) — Experiment documentation; maturity: **Unclassified**
 - [`contributions/09_multi_robot/robot/README.md`](../contributions/09_multi_robot/robot/README.md) — Contribution guidance; maturity: **Experimental**
@@ -58,31 +58,31 @@
 - [`contributions/11_vlm_navigation_agent/robot/README.md`](../contributions/11_vlm_navigation_agent/robot/README.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`contributions/12_diffusion_occupancy/README.md`](../contributions/12_diffusion_occupancy/README.md) — Experiment documentation; maturity: **Experimental**
 - [`contributions/12_diffusion_occupancy/README_GR.md`](../contributions/12_diffusion_occupancy/README_GR.md) — Experiment documentation; maturity: **Unclassified**
-- [`contributions/12_diffusion_occupancy/robot/README.md`](../contributions/12_diffusion_occupancy/robot/README.md) — Contribution guidance; maturity: **Unclassified**
+- [`contributions/12_diffusion_occupancy/robot/README.md`](../contributions/12_diffusion_occupancy/robot/README.md) — LiDAR integration documentation; maturity: **Unclassified**
 - [`contributions/13_latent_world_model/README.md`](../contributions/13_latent_world_model/README.md) — Audit report; maturity: **Implemented**
 - [`contributions/13_latent_world_model/README_GR.md`](../contributions/13_latent_world_model/README_GR.md) — Experiment documentation; maturity: **Unclassified**
 - [`contributions/13_latent_world_model/robot/README.md`](../contributions/13_latent_world_model/robot/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`contributions/14_causal_risk_attribution/README.md`](../contributions/14_causal_risk_attribution/README.md) — Experiment documentation; maturity: **Implemented**
 - [`contributions/14_causal_risk_attribution/README_GR.md`](../contributions/14_causal_risk_attribution/README_GR.md) — Experiment documentation; maturity: **Unclassified**
-- [`contributions/14_causal_risk_attribution/robot/README.md`](../contributions/14_causal_risk_attribution/robot/README.md) — Contribution guidance; maturity: **Unclassified**
+- [`contributions/14_causal_risk_attribution/robot/README.md`](../contributions/14_causal_risk_attribution/robot/README.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`contributions/15_neuromorphic_sensing/README.md`](../contributions/15_neuromorphic_sensing/README.md) — Contribution guidance; maturity: **Experimental**
 - [`contributions/15_neuromorphic_sensing/README_GR.md`](../contributions/15_neuromorphic_sensing/README_GR.md) — Experiment documentation; maturity: **Unclassified**
-- [`contributions/15_neuromorphic_sensing/robot/README.md`](../contributions/15_neuromorphic_sensing/robot/README.md) — Contribution guidance; maturity: **Unclassified**
+- [`contributions/15_neuromorphic_sensing/robot/README.md`](../contributions/15_neuromorphic_sensing/robot/README.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`contributions/16_federated_nav_learning/README.md`](../contributions/16_federated_nav_learning/README.md) — Contribution guidance; maturity: **Experimental**
 - [`contributions/16_federated_nav_learning/README_GR.md`](../contributions/16_federated_nav_learning/README_GR.md) — Experiment documentation; maturity: **Unclassified**
-- [`contributions/16_federated_nav_learning/robot/README.md`](../contributions/16_federated_nav_learning/robot/README.md) — Contribution guidance; maturity: **Unclassified**
+- [`contributions/16_federated_nav_learning/robot/README.md`](../contributions/16_federated_nav_learning/robot/README.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`contributions/17_topological_semantic_maps/README.md`](../contributions/17_topological_semantic_maps/README.md) — Contribution guidance; maturity: **Experimental**
 - [`contributions/17_topological_semantic_maps/README_GR.md`](../contributions/17_topological_semantic_maps/README_GR.md) — Experiment documentation; maturity: **Unclassified**
-- [`contributions/17_topological_semantic_maps/robot/README.md`](../contributions/17_topological_semantic_maps/robot/README.md) — Contribution guidance; maturity: **Unclassified**
+- [`contributions/17_topological_semantic_maps/robot/README.md`](../contributions/17_topological_semantic_maps/robot/README.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`contributions/18_formal_safety_shields/README.md`](../contributions/18_formal_safety_shields/README.md) — Contribution guidance; maturity: **Experimental**
 - [`contributions/18_formal_safety_shields/README_GR.md`](../contributions/18_formal_safety_shields/README_GR.md) — Experiment documentation; maturity: **Unclassified**
-- [`contributions/18_formal_safety_shields/robot/README.md`](../contributions/18_formal_safety_shields/robot/README.md) — Contribution guidance; maturity: **Unclassified**
+- [`contributions/18_formal_safety_shields/robot/README.md`](../contributions/18_formal_safety_shields/robot/README.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`contributions/19_llm_mission_planner/README.md`](../contributions/19_llm_mission_planner/README.md) — Contribution guidance; maturity: **Experimental**
 - [`contributions/19_llm_mission_planner/README_GR.md`](../contributions/19_llm_mission_planner/README_GR.md) — Experiment documentation; maturity: **Unclassified**
-- [`contributions/19_llm_mission_planner/robot/README.md`](../contributions/19_llm_mission_planner/robot/README.md) — Contribution guidance; maturity: **Unclassified**
+- [`contributions/19_llm_mission_planner/robot/README.md`](../contributions/19_llm_mission_planner/robot/README.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`contributions/20_multimodal_failure_explainer/README.md`](../contributions/20_multimodal_failure_explainer/README.md) — Contribution guidance; maturity: **Experimental**
 - [`contributions/20_multimodal_failure_explainer/README_GR.md`](../contributions/20_multimodal_failure_explainer/README_GR.md) — Experiment documentation; maturity: **Unclassified**
-- [`contributions/20_multimodal_failure_explainer/robot/README.md`](../contributions/20_multimodal_failure_explainer/robot/README.md) — Contribution guidance; maturity: **Unclassified**
+- [`contributions/20_multimodal_failure_explainer/robot/README.md`](../contributions/20_multimodal_failure_explainer/robot/README.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`contributions/21_ppo_navigation_agent/README.md`](../contributions/21_ppo_navigation_agent/README.md) — Contribution guidance; maturity: **Experimental**
 - [`contributions/21_ppo_navigation_agent/README_GR.md`](../contributions/21_ppo_navigation_agent/README_GR.md) — Experiment documentation; maturity: **Unclassified**
 - [`contributions/21_ppo_navigation_agent/robot/README.md`](../contributions/21_ppo_navigation_agent/robot/README.md) — Contribution guidance; maturity: **Unclassified**
@@ -94,13 +94,13 @@
 - [`contributions/23_gaussian_splatting_mapper/robot/README.md`](../contributions/23_gaussian_splatting_mapper/robot/README.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`contributions/24_nerf_uncertainty/README.md`](../contributions/24_nerf_uncertainty/README.md) — Contribution guidance; maturity: **Planned**
 - [`contributions/24_nerf_uncertainty/README_GR.md`](../contributions/24_nerf_uncertainty/README_GR.md) — Experiment documentation; maturity: **Unclassified**
-- [`contributions/24_nerf_uncertainty/robot/README.md`](../contributions/24_nerf_uncertainty/robot/README.md) — Contribution guidance; maturity: **Unclassified**
+- [`contributions/24_nerf_uncertainty/robot/README.md`](../contributions/24_nerf_uncertainty/robot/README.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`contributions/25_adversarial_attack_simulator/README.md`](../contributions/25_adversarial_attack_simulator/README.md) — Contribution guidance; maturity: **Experimental**
 - [`contributions/25_adversarial_attack_simulator/README_GR.md`](../contributions/25_adversarial_attack_simulator/README_GR.md) — Experiment documentation; maturity: **Unclassified**
-- [`contributions/25_adversarial_attack_simulator/robot/README.md`](../contributions/25_adversarial_attack_simulator/robot/README.md) — Contribution guidance; maturity: **Unclassified**
+- [`contributions/25_adversarial_attack_simulator/robot/README.md`](../contributions/25_adversarial_attack_simulator/robot/README.md) — LiDAR integration documentation; maturity: **Unclassified**
 - [`contributions/26_swarm_consensus/README.md`](../contributions/26_swarm_consensus/README.md) — Contribution guidance; maturity: **Experimental**
 - [`contributions/26_swarm_consensus/README_GR.md`](../contributions/26_swarm_consensus/README_GR.md) — Experiment documentation; maturity: **Unclassified**
-- [`contributions/26_swarm_consensus/robot/README.md`](../contributions/26_swarm_consensus/robot/README.md) — Contribution guidance; maturity: **Unclassified**
+- [`contributions/26_swarm_consensus/robot/README.md`](../contributions/26_swarm_consensus/robot/README.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`contributions/27_Recoverability_Theory/README.md`](../contributions/27_Recoverability_Theory/README.md) — Contribution guidance; maturity: **Planned**
 - [`contributions/27_Recoverability_Theory/README_GR.md`](../contributions/27_Recoverability_Theory/README_GR.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`contributions/hybrid_learned_astar/README.md`](../contributions/hybrid_learned_astar/README.md) — Experiment documentation; maturity: **Research Prototype**
@@ -367,6 +367,7 @@
 - [`ros2_ws/src/dynnav_nav2_cpp/README.md`](../ros2_ws/src/dynnav_nav2_cpp/README.md) — Directory or subsystem overview; maturity: **Planned**
 - [`ros2_ws/src/dynnav_research_interfaces/README.md`](../ros2_ws/src/dynnav_research_interfaces/README.md) — Directory or subsystem overview; maturity: **Planned**
 - [`ros2_ws/src/dynnav_turtlebot3/README.md`](../ros2_ws/src/dynnav_turtlebot3/README.md) — ROS2 integration documentation; maturity: **Unclassified**
+- [`scripts/closed_loop/README.md`](../scripts/closed_loop/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`scripts/dedicated_robot/README.md`](../scripts/dedicated_robot/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`scripts/live_nav2/README.md`](../scripts/live_nav2/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`scripts/portfolio_video/README.md`](../scripts/portfolio_video/README.md) — Reproducibility report; maturity: **Unclassified**

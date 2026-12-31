@@ -4,7 +4,7 @@ Nineteen robots whose ROS 2 missions only watch their sensors drive here in Gaze
 
 ## Run it
 
-You need Gazebo Harmonic with its Python packages (`gz.sim8`, `gz.transport13`), and NumPy, SciPy, PyYAML. C12 and C24 also need PyTorch. ROS is not needed.
+You need Gazebo Harmonic with its Python packages (`gz.sim8`, `gz.transport13`), NumPy, SciPy, PyYAML and pydantic. C12 and C24 also need PyTorch. ROS is not needed.
 
 ```bash
 python scripts/closed_loop/run.py --ids C18 --seeds 1 --show    # one scene, with and without the contribution

@@ -1,0 +1,760 @@
+{"id": "C05", "seed": 100, "with": false, "done": false, "closest_m": 0.0, "seconds": 14.3, "modes": []}
+{"id": "C05", "seed": 100, "with": true, "done": true, "closest_m": 0.352, "seconds": 17.5, "modes": ["EMERGENCY_STOP", "NORMAL", "SAFE_MODE"]}
+{"id": "C05", "seed": 101, "with": false, "done": false, "closest_m": 0.0, "seconds": 13.5, "modes": []}
+{"id": "C05", "seed": 101, "with": true, "done": true, "closest_m": 0.206, "seconds": 17.2, "modes": ["EMERGENCY_STOP", "NORMAL", "SAFE_MODE"]}
+{"id": "C05", "seed": 102, "with": false, "done": false, "closest_m": 0.0, "seconds": 13.0, "modes": []}
+{"id": "C05", "seed": 102, "with": true, "done": true, "closest_m": 0.0216, "seconds": 16.9, "modes": ["EMERGENCY_STOP", "NORMAL", "SAFE_MODE"]}
+{"id": "C05", "seed": 103, "with": true, "done": true, "closest_m": 0.4445, "seconds": 17.4, "modes": ["EMERGENCY_STOP", "NORMAL", "SAFE_MODE"]}
+{"id": "C05", "seed": 103, "with": false, "done": false, "closest_m": 0.0, "seconds": 13.9, "modes": []}
+{"id": "C05", "seed": 104, "with": false, "done": false, "closest_m": 0.0, "seconds": 14.4, "modes": []}
+{"id": "C05", "seed": 104, "with": true, "done": true, "closest_m": 0.3882, "seconds": 17.9, "modes": ["EMERGENCY_STOP", "NORMAL", "SAFE_MODE"]}
+{"id": "C05", "seed": 105, "with": true, "done": true, "closest_m": 0.0213, "seconds": 16.8, "modes": ["EMERGENCY_STOP", "NORMAL", "SAFE_MODE"]}
+{"id": "C05", "seed": 105, "with": false, "done": false, "closest_m": 0.0, "seconds": 13.6, "modes": []}
+{"id": "C05", "seed": 106, "with": true, "done": true, "closest_m": 0.3595, "seconds": 17.4, "modes": ["EMERGENCY_STOP", "NORMAL", "SAFE_MODE"]}
+{"id": "C05", "seed": 106, "with": false, "done": false, "closest_m": 0.0, "seconds": 14.2, "modes": []}
+{"id": "C05", "seed": 107, "with": false, "done": false, "closest_m": 0.0, "seconds": 12.9, "modes": []}
+{"id": "C05", "seed": 107, "with": true, "done": true, "closest_m": 0.0471, "seconds": 16.8, "modes": ["EMERGENCY_STOP", "NORMAL", "SAFE_MODE"]}
+{"id": "C05", "seed": 108, "with": false, "done": false, "closest_m": 0.0, "seconds": 13.6, "modes": []}
+{"id": "C05", "seed": 108, "with": true, "done": true, "closest_m": 0.3047, "seconds": 16.5, "modes": ["EMERGENCY_STOP", "NORMAL", "SAFE_MODE"]}
+{"id": "C05", "seed": 109, "with": true, "done": true, "closest_m": 0.2594, "seconds": 17.3, "modes": ["EMERGENCY_STOP", "NORMAL", "SAFE_MODE"]}
+{"id": "C05", "seed": 109, "with": false, "done": false, "closest_m": 0.0, "seconds": 13.9, "modes": []}
+{"id": "C05", "seed": 110, "with": true, "done": true, "closest_m": 0.2079, "seconds": 17.3, "modes": ["EMERGENCY_STOP", "NORMAL", "SAFE_MODE"]}
+{"id": "C05", "seed": 110, "with": false, "done": false, "closest_m": 0.0, "seconds": 13.5, "modes": []}
+{"id": "C05", "seed": 111, "with": false, "done": false, "closest_m": 0.0, "seconds": 14.0, "modes": []}
+{"id": "C05", "seed": 111, "with": true, "done": true, "closest_m": 0.2694, "seconds": 17.4, "modes": ["EMERGENCY_STOP", "NORMAL", "SAFE_MODE"]}
+{"id": "C05", "seed": 112, "with": false, "done": false, "closest_m": 0.0, "seconds": 13.4, "modes": []}
+{"id": "C05", "seed": 112, "with": true, "done": true, "closest_m": 0.1468, "seconds": 16.4, "modes": ["EMERGENCY_STOP", "NORMAL", "SAFE_MODE"]}
+{"id": "C05", "seed": 113, "with": true, "done": true, "closest_m": 0.1209, "seconds": 16.7, "modes": ["EMERGENCY_STOP", "NORMAL", "SAFE_MODE"]}
+{"id": "C05", "seed": 113, "with": false, "done": false, "closest_m": 0.0, "seconds": 13.9, "modes": []}
+{"id": "C05", "seed": 114, "with": false, "done": false, "closest_m": 0.0, "seconds": 13.6, "modes": []}
+{"id": "C05", "seed": 114, "with": true, "done": true, "closest_m": 0.3117, "seconds": 16.2, "modes": ["EMERGENCY_STOP", "NORMAL", "SAFE_MODE"]}
+{"id": "C05", "seed": 115, "with": false, "done": false, "closest_m": 0.0, "seconds": 14.5, "modes": []}
+{"id": "C05", "seed": 115, "with": true, "done": true, "closest_m": 0.3706, "seconds": 18.0, "modes": ["EMERGENCY_STOP", "NORMAL", "SAFE_MODE"]}
+{"id": "C05", "seed": 116, "with": false, "done": false, "closest_m": 0.0, "seconds": 13.2, "modes": []}
+{"id": "C05", "seed": 116, "with": true, "done": true, "closest_m": 0.0938, "seconds": 16.6, "modes": ["EMERGENCY_STOP", "NORMAL", "SAFE_MODE"]}
+{"id": "C05", "seed": 117, "with": false, "done": false, "closest_m": 0.0, "seconds": 13.0, "modes": []}
+{"id": "C05", "seed": 117, "with": true, "done": false, "closest_m": 0.0, "seconds": 16.5, "modes": ["EMERGENCY_STOP", "NORMAL", "SAFE_MODE"]}
+{"id": "C05", "seed": 118, "with": false, "done": false, "closest_m": 0.0, "seconds": 13.3, "modes": []}
+{"id": "C05", "seed": 118, "with": true, "done": false, "closest_m": 0.0, "seconds": 16.8, "modes": ["EMERGENCY_STOP", "NORMAL", "SAFE_MODE"]}
+{"id": "C05", "seed": 119, "with": false, "done": false, "closest_m": 0.0, "seconds": 14.0, "modes": []}
+{"id": "C05", "seed": 119, "with": true, "done": true, "closest_m": 0.3667, "seconds": 17.2, "modes": ["EMERGENCY_STOP", "NORMAL", "SAFE_MODE"]}
+{"id": "C06", "seed": 100, "with": false, "done": false, "closest_m": 0.9886, "seconds": 23.2, "charges": 0, "driven_m": 6.5833}
+{"id": "C06", "seed": 100, "with": true, "done": true, "closest_m": 0.9886, "seconds": 28.4, "charges": 1, "driven_m": 6.9303}
+{"id": "C06", "seed": 101, "with": true, "done": true, "closest_m": 0.1445, "seconds": 26.7, "charges": 1, "driven_m": 7.0119}
+{"id": "C06", "seed": 101, "with": false, "done": true, "closest_m": 0.2435, "seconds": 24.9, "charges": 1, "driven_m": 7.1179}
+{"id": "C06", "seed": 102, "with": false, "done": true, "closest_m": 0.2164, "seconds": 24.7, "charges": 0, "driven_m": 6.9496}
+{"id": "C06", "seed": 102, "with": true, "done": true, "closest_m": 0.1444, "seconds": 26.7, "charges": 1, "driven_m": 6.8162}
+{"id": "C06", "seed": 103, "with": false, "done": true, "closest_m": 0.0941, "seconds": 33.1, "charges": 1, "driven_m": 9.4121}
+{"id": "C06", "seed": 103, "with": true, "done": true, "closest_m": 0.0941, "seconds": 36.4, "charges": 1, "driven_m": 9.2041}
+{"id": "C06", "seed": 104, "with": false, "done": true, "closest_m": 0.1445, "seconds": 25.7, "charges": 0, "driven_m": 7.6813}
+{"id": "C06", "seed": 104, "with": true, "done": true, "closest_m": 0.1445, "seconds": 53.0, "charges": 2, "driven_m": 13.7597}
+{"id": "C06", "seed": 105, "with": true, "done": true, "closest_m": 0.2761, "seconds": 24.2, "charges": 1, "driven_m": 7.0672}
+{"id": "C06", "seed": 105, "with": false, "done": false, "closest_m": 0.2762, "seconds": 21.8, "charges": 0, "driven_m": 6.1744}
+{"id": "C06", "seed": 106, "with": true, "done": true, "closest_m": 0.1327, "seconds": 29.7, "charges": 1, "driven_m": 8.5567}
+{"id": "C06", "seed": 106, "with": false, "done": false, "closest_m": 0.1328, "seconds": 20.0, "charges": 0, "driven_m": 5.445}
+{"id": "C06", "seed": 107, "with": true, "done": true, "closest_m": 0.2157, "seconds": 31.3, "charges": 1, "driven_m": 7.7442}
+{"id": "C06", "seed": 107, "with": false, "done": false, "closest_m": 0.2479, "seconds": 22.1, "charges": 0, "driven_m": 6.2597}
+{"id": "C06", "seed": 108, "with": false, "done": false, "closest_m": 0.1845, "seconds": 18.2, "charges": 0, "driven_m": 4.903}
+{"id": "C06", "seed": 108, "with": true, "done": true, "closest_m": 0.1845, "seconds": 28.1, "charges": 1, "driven_m": 7.8796}
+{"id": "C06", "seed": 109, "with": true, "done": true, "closest_m": 0.1306, "seconds": 27.1, "charges": 1, "driven_m": 7.7499}
+{"id": "C06", "seed": 109, "with": false, "done": true, "closest_m": 0.133, "seconds": 26.3, "charges": 2, "driven_m": 7.7875}
+{"id": "C06", "seed": 110, "with": true, "done": true, "closest_m": 0.1513, "seconds": 25.2, "charges": 1, "driven_m": 7.0029}
+{"id": "C06", "seed": 110, "with": false, "done": true, "closest_m": 0.2172, "seconds": 23.7, "charges": 0, "driven_m": 6.9695}
+{"id": "C06", "seed": 111, "with": true, "done": true, "closest_m": 0.1425, "seconds": 32.9, "charges": 1, "driven_m": 7.6326}
+{"id": "C06", "seed": 111, "with": false, "done": true, "closest_m": 0.1415, "seconds": 29.2, "charges": 0, "driven_m": 7.8393}
+{"id": "C06", "seed": 112, "with": false, "done": false, "closest_m": 0.2166, "seconds": 24.6, "charges": 0, "driven_m": 6.2591}
+{"id": "C06", "seed": 112, "with": true, "done": true, "closest_m": 0.0918, "seconds": 37.3, "charges": 1, "driven_m": 9.2523}
+{"id": "C06", "seed": 113, "with": false, "done": false, "closest_m": 0.1439, "seconds": 19.2, "charges": 0, "driven_m": 5.1595}
+{"id": "C06", "seed": 113, "with": true, "done": true, "closest_m": 0.0918, "seconds": 32.2, "charges": 1, "driven_m": 8.6029}
+{"id": "C06", "seed": 114, "with": true, "done": true, "closest_m": 0.1286, "seconds": 33.8, "charges": 1, "driven_m": 9.4301}
+{"id": "C06", "seed": 114, "with": false, "done": false, "closest_m": 0.1286, "seconds": 26.0, "charges": 0, "driven_m": 7.2122}
+{"id": "C06", "seed": 115, "with": false, "done": false, "closest_m": 0.1322, "seconds": 27.5, "charges": 0, "driven_m": 8.2527}
+{"id": "C06", "seed": 115, "with": true, "done": true, "closest_m": 0.1444, "seconds": 40.2, "charges": 1, "driven_m": 10.7683}
+{"id": "C06", "seed": 116, "with": true, "done": true, "closest_m": 0.2355, "seconds": 23.0, "charges": 1, "driven_m": 7.0413}
+{"id": "C06", "seed": 116, "with": false, "done": false, "closest_m": 0.2352, "seconds": 18.0, "charges": 0, "driven_m": 5.705}
+{"id": "C06", "seed": 117, "with": false, "done": true, "closest_m": 0.1753, "seconds": 26.6, "charges": 1, "driven_m": 7.051}
+{"id": "C06", "seed": 117, "with": true, "done": true, "closest_m": 0.1753, "seconds": 26.6, "charges": 1, "driven_m": 7.051}
+{"id": "C06", "seed": 118, "with": true, "done": true, "closest_m": 0.2533, "seconds": 26.0, "charges": 1, "driven_m": 6.9622}
+{"id": "C06", "seed": 118, "with": false, "done": true, "closest_m": 0.241, "seconds": 24.5, "charges": 0, "driven_m": 7.0605}
+{"id": "C06", "seed": 119, "with": true, "done": true, "closest_m": 0.2352, "seconds": 26.6, "charges": 1, "driven_m": 7.024}
+{"id": "C06", "seed": 119, "with": false, "done": true, "closest_m": 0.2546, "seconds": 24.9, "charges": 1, "driven_m": 7.1167}
+{"id": "C08", "seed": 100, "with": true, "done": true, "closest_m": 0.5412, "seconds": 15.1, "off_lane_m": 0.0611, "alarm_delay_s": 0.382}
+{"id": "C08", "seed": 100, "with": false, "done": false, "closest_m": 0.0, "seconds": 15.1, "off_lane_m": 0.6081, "alarm_delay_s": null}
+{"id": "C08", "seed": 101, "with": true, "done": true, "closest_m": 0.5186, "seconds": 15.1, "off_lane_m": 0.0814, "alarm_delay_s": 0.3644}
+{"id": "C08", "seed": 101, "with": false, "done": false, "closest_m": 0.0, "seconds": 15.1, "off_lane_m": 0.5841, "alarm_delay_s": null}
+{"id": "C08", "seed": 102, "with": true, "done": true, "closest_m": 0.5162, "seconds": 15.1, "off_lane_m": 0.0867, "alarm_delay_s": 0.3008}
+{"id": "C08", "seed": 102, "with": false, "done": false, "closest_m": 0.0, "seconds": 15.1, "off_lane_m": 0.5867, "alarm_delay_s": null}
+{"id": "C08", "seed": 103, "with": true, "done": true, "closest_m": 0.5155, "seconds": 15.1, "off_lane_m": 0.0867, "alarm_delay_s": 0.2787}
+{"id": "C08", "seed": 103, "with": false, "done": false, "closest_m": 0.0, "seconds": 15.1, "off_lane_m": 0.5893, "alarm_delay_s": null}
+{"id": "C08", "seed": 104, "with": true, "done": true, "closest_m": 0.5446, "seconds": 15.1, "off_lane_m": 0.0592, "alarm_delay_s": 0.1523}
+{"id": "C08", "seed": 104, "with": false, "done": false, "closest_m": 0.0, "seconds": 15.1, "off_lane_m": 0.65, "alarm_delay_s": null}
+{"id": "C08", "seed": 105, "with": true, "done": true, "closest_m": 0.5325, "seconds": 15.1, "off_lane_m": 0.0701, "alarm_delay_s": 0.1831}
+{"id": "C08", "seed": 105, "with": false, "done": false, "closest_m": 0.0, "seconds": 15.1, "off_lane_m": 0.6503, "alarm_delay_s": null}
+{"id": "C08", "seed": 106, "with": true, "done": true, "closest_m": 0.5342, "seconds": 15.1, "off_lane_m": 0.0705, "alarm_delay_s": 0.6657}
+{"id": "C08", "seed": 106, "with": false, "done": false, "closest_m": 0.0045, "seconds": 15.1, "off_lane_m": 0.5806, "alarm_delay_s": null}
+{"id": "C08", "seed": 107, "with": true, "done": true, "closest_m": 0.4924, "seconds": 15.1, "off_lane_m": 0.1079, "alarm_delay_s": 0.3583}
+{"id": "C08", "seed": 107, "with": false, "done": false, "closest_m": 0.0, "seconds": 15.1, "off_lane_m": 0.5851, "alarm_delay_s": null}
+{"id": "C08", "seed": 108, "with": true, "done": true, "closest_m": 0.5165, "seconds": 15.1, "off_lane_m": 0.0854, "alarm_delay_s": 0.1163}
+{"id": "C08", "seed": 108, "with": false, "done": false, "closest_m": 0.0, "seconds": 15.1, "off_lane_m": 0.6501, "alarm_delay_s": null}
+{"id": "C08", "seed": 109, "with": true, "done": true, "closest_m": 0.4505, "seconds": 15.1, "off_lane_m": 0.1502, "alarm_delay_s": 0.2776}
+{"id": "C08", "seed": 109, "with": false, "done": false, "closest_m": 0.0, "seconds": 15.1, "off_lane_m": 0.5988, "alarm_delay_s": null}
+{"id": "C08", "seed": 110, "with": true, "done": true, "closest_m": 0.5909, "seconds": 15.1, "off_lane_m": 0.0131, "alarm_delay_s": 0.1255}
+{"id": "C08", "seed": 110, "with": false, "done": false, "closest_m": 0.0, "seconds": 15.1, "off_lane_m": 0.6503, "alarm_delay_s": null}
+{"id": "C08", "seed": 111, "with": true, "done": true, "closest_m": 0.5965, "seconds": 15.1, "off_lane_m": 0.0003, "alarm_delay_s": 0.0823}
+{"id": "C08", "seed": 111, "with": false, "done": false, "closest_m": 0.0, "seconds": 15.1, "off_lane_m": 0.65, "alarm_delay_s": null}
+{"id": "C08", "seed": 112, "with": true, "done": true, "closest_m": 0.4349, "seconds": 15.1, "off_lane_m": 0.1664, "alarm_delay_s": 0.179}
+{"id": "C08", "seed": 112, "with": false, "done": false, "closest_m": 0.0, "seconds": 15.1, "off_lane_m": 0.594, "alarm_delay_s": null}
+{"id": "C08", "seed": 113, "with": true, "done": true, "closest_m": 0.5879, "seconds": 15.1, "off_lane_m": 0.0021, "alarm_delay_s": 0.2557}
+{"id": "C08", "seed": 113, "with": false, "done": false, "closest_m": 0.0, "seconds": 15.1, "off_lane_m": 0.5873, "alarm_delay_s": null}
+{"id": "C08", "seed": 114, "with": true, "done": true, "closest_m": 0.5638, "seconds": 15.1, "off_lane_m": 0.0391, "alarm_delay_s": 0.0341}
+{"id": "C08", "seed": 114, "with": false, "done": false, "closest_m": 0.0, "seconds": 15.1, "off_lane_m": 0.6502, "alarm_delay_s": null}
+{"id": "C08", "seed": 115, "with": true, "done": true, "closest_m": 0.4844, "seconds": 15.1, "off_lane_m": 0.1146, "alarm_delay_s": 0.1171}
+{"id": "C08", "seed": 115, "with": false, "done": false, "closest_m": 0.0, "seconds": 15.1, "off_lane_m": 0.5949, "alarm_delay_s": null}
+{"id": "C08", "seed": 116, "with": true, "done": true, "closest_m": 0.5955, "seconds": 15.1, "off_lane_m": 0.0075, "alarm_delay_s": 0.1501}
+{"id": "C08", "seed": 116, "with": false, "done": false, "closest_m": 0.0, "seconds": 15.1, "off_lane_m": 0.5881, "alarm_delay_s": null}
+{"id": "C08", "seed": 117, "with": true, "done": true, "closest_m": 0.5153, "seconds": 15.1, "off_lane_m": 0.0869, "alarm_delay_s": 0.3448}
+{"id": "C08", "seed": 117, "with": false, "done": false, "closest_m": 0.0, "seconds": 15.1, "off_lane_m": 0.5937, "alarm_delay_s": null}
+{"id": "C08", "seed": 118, "with": true, "done": true, "closest_m": 0.4685, "seconds": 15.1, "off_lane_m": 0.1335, "alarm_delay_s": 0.2843}
+{"id": "C08", "seed": 118, "with": false, "done": false, "closest_m": 0.0, "seconds": 15.1, "off_lane_m": 0.5911, "alarm_delay_s": null}
+{"id": "C08", "seed": 119, "with": true, "done": true, "closest_m": 0.5291, "seconds": 15.1, "off_lane_m": 0.0733, "alarm_delay_s": 0.3455}
+{"id": "C08", "seed": 119, "with": false, "done": false, "closest_m": 0.0, "seconds": 15.1, "off_lane_m": 0.5864, "alarm_delay_s": null}
+{"id": "C09", "seed": 100, "with": true, "done": true, "closest_m": 0.1278, "seconds": 46.1, "arrived": 4}
+{"id": "C09", "seed": 101, "with": true, "done": true, "closest_m": 0.1399, "seconds": 30.8, "arrived": 4}
+{"id": "C09", "seed": 100, "with": false, "done": false, "closest_m": 0.0, "seconds": 86.3, "arrived": 3}
+{"id": "C09", "seed": 101, "with": false, "done": false, "closest_m": 0.0098, "seconds": 22.0, "arrived": 4}
+{"id": "C09", "seed": 102, "with": true, "done": true, "closest_m": 0.1897, "seconds": 23.1, "arrived": 4}
+{"id": "C09", "seed": 102, "with": false, "done": true, "closest_m": 0.1907, "seconds": 22.0, "arrived": 4}
+{"id": "C09", "seed": 103, "with": true, "done": true, "closest_m": 0.0898, "seconds": 63.9, "arrived": 4}
+{"id": "C09", "seed": 103, "with": false, "done": false, "closest_m": 0.0, "seconds": 70.7, "arrived": 0}
+{"id": "C09", "seed": 104, "with": true, "done": true, "closest_m": 0.0821, "seconds": 44.7, "arrived": 4}
+{"id": "C09", "seed": 105, "with": true, "done": true, "closest_m": 0.217, "seconds": 26.5, "arrived": 4}
+{"id": "C09", "seed": 105, "with": false, "done": false, "closest_m": 0.0035, "seconds": 14.3, "arrived": 4}
+{"id": "C09", "seed": 106, "with": true, "done": true, "closest_m": 0.1399, "seconds": 25.6, "arrived": 4}
+{"id": "C09", "seed": 104, "with": false, "done": false, "closest_m": 0.0, "seconds": 87.4, "arrived": 2}
+{"id": "C09", "seed": 106, "with": false, "done": false, "closest_m": 0.0102, "seconds": 14.3, "arrived": 4}
+{"id": "C09", "seed": 107, "with": true, "done": true, "closest_m": 0.1383, "seconds": 30.1, "arrived": 4}
+{"id": "C09", "seed": 108, "with": true, "done": true, "closest_m": 0.0865, "seconds": 35.8, "arrived": 4}
+{"id": "C09", "seed": 108, "with": false, "done": false, "closest_m": 0.0095, "seconds": 23.4, "arrived": 4}
+{"id": "C09", "seed": 107, "with": false, "done": false, "closest_m": 0.0, "seconds": 85.9, "arrived": 2}
+{"id": "C09", "seed": 109, "with": true, "done": true, "closest_m": 0.0865, "seconds": 35.8, "arrived": 4}
+{"id": "C09", "seed": 109, "with": false, "done": false, "closest_m": 0.0, "seconds": 56.6, "arrived": 4}
+{"id": "C09", "seed": 110, "with": true, "done": true, "closest_m": 0.1307, "seconds": 47.3, "arrived": 4}
+{"id": "C09", "seed": 111, "with": true, "done": true, "closest_m": 0.1255, "seconds": 32.3, "arrived": 4}
+{"id": "C09", "seed": 110, "with": false, "done": false, "closest_m": 0.0, "seconds": 69.3, "arrived": 3}
+{"id": "C09", "seed": 112, "with": true, "done": true, "closest_m": 0.1307, "seconds": 25.1, "arrived": 4}
+{"id": "C09", "seed": 112, "with": false, "done": true, "closest_m": 0.1307, "seconds": 24.0, "arrived": 4}
+{"id": "C09", "seed": 111, "with": false, "done": false, "closest_m": 0.0, "seconds": 93.1, "arrived": 2}
+{"id": "C09", "seed": 113, "with": true, "done": true, "closest_m": 0.1998, "seconds": 25.4, "arrived": 4}
+{"id": "C09", "seed": 113, "with": false, "done": false, "closest_m": 0.0111, "seconds": 22.2, "arrived": 4}
+{"id": "C09", "seed": 114, "with": true, "done": true, "closest_m": 0.0916, "seconds": 42.5, "arrived": 4}
+{"id": "C09", "seed": 115, "with": true, "done": true, "closest_m": 0.141, "seconds": 35.9, "arrived": 4}
+{"id": "C09", "seed": 115, "with": false, "done": false, "closest_m": 0.0037, "seconds": 23.7, "arrived": 4}
+{"id": "C09", "seed": 114, "with": false, "done": false, "closest_m": 0.0, "seconds": 96.0, "arrived": 1}
+{"id": "C09", "seed": 116, "with": true, "done": true, "closest_m": 0.1306, "seconds": 68.5, "arrived": 4}
+{"id": "C09", "seed": 117, "with": true, "done": true, "closest_m": 0.1541, "seconds": 42.4, "arrived": 4}
+{"id": "C09", "seed": 116, "with": false, "done": false, "closest_m": 0.0, "seconds": 87.4, "arrived": 1}
+{"id": "C09", "seed": 118, "with": true, "done": true, "closest_m": 0.1541, "seconds": 30.7, "arrived": 4}
+{"id": "C09", "seed": 117, "with": false, "done": false, "closest_m": 0.0, "seconds": 72.0, "arrived": 2}
+{"id": "C09", "seed": 119, "with": true, "done": true, "closest_m": 0.141, "seconds": 38.9, "arrived": 4}
+{"id": "C09", "seed": 118, "with": false, "done": false, "closest_m": 0.0, "seconds": 72.0, "arrived": 3}
+{"id": "C10", "seed": 100, "with": true, "done": true, "closest_m": 0.6856, "seconds": 43.8, "too_fast_s": 0.0}
+{"id": "C10", "seed": 100, "with": false, "done": false, "closest_m": 0.6856, "seconds": 15.2, "too_fast_s": 7.9}
+{"id": "C10", "seed": 101, "with": true, "done": true, "closest_m": 0.7765, "seconds": 42.2, "too_fast_s": 0.0}
+{"id": "C10", "seed": 101, "with": false, "done": false, "closest_m": 0.7765, "seconds": 15.2, "too_fast_s": 2.8}
+{"id": "C09", "seed": 119, "with": false, "done": false, "closest_m": 0.0, "seconds": 96.0, "arrived": 1}
+{"id": "C10", "seed": 102, "with": false, "done": false, "closest_m": 0.5053, "seconds": 15.2, "too_fast_s": 9.8}
+{"id": "C10", "seed": 102, "with": true, "done": true, "closest_m": 0.5053, "seconds": 60.8, "too_fast_s": 0.0}
+{"id": "C10", "seed": 103, "with": false, "done": false, "closest_m": 0.8578, "seconds": 15.2, "too_fast_s": 2.4}
+{"id": "C10", "seed": 103, "with": true, "done": true, "closest_m": 0.8578, "seconds": 41.3, "too_fast_s": 0.0}
+{"id": "C10", "seed": 104, "with": true, "done": true, "closest_m": 0.9218, "seconds": 38.7, "too_fast_s": 0.0}
+{"id": "C10", "seed": 104, "with": false, "done": false, "closest_m": 0.9218, "seconds": 15.2, "too_fast_s": 1.1}
+{"id": "C10", "seed": 105, "with": false, "done": false, "closest_m": 0.5989, "seconds": 15.2, "too_fast_s": 8.7}
+{"id": "C10", "seed": 105, "with": true, "done": true, "closest_m": 0.5989, "seconds": 53.5, "too_fast_s": 0.0}
+{"id": "C10", "seed": 106, "with": false, "done": false, "closest_m": 0.3556, "seconds": 15.2, "too_fast_s": 10.2}
+{"id": "C10", "seed": 106, "with": true, "done": true, "closest_m": 0.3556, "seconds": 63.4, "too_fast_s": 0.0}
+{"id": "C10", "seed": 107, "with": false, "done": false, "closest_m": 0.5897, "seconds": 15.2, "too_fast_s": 4.3}
+{"id": "C10", "seed": 107, "with": true, "done": true, "closest_m": 0.5897, "seconds": 46.3, "too_fast_s": 0.0}
+{"id": "C10", "seed": 108, "with": false, "done": false, "closest_m": 0.3786, "seconds": 15.2, "too_fast_s": 8.8}
+{"id": "C10", "seed": 108, "with": true, "done": true, "closest_m": 0.3786, "seconds": 62.3, "too_fast_s": 0.0}
+{"id": "C10", "seed": 109, "with": false, "done": false, "closest_m": 0.5209, "seconds": 15.2, "too_fast_s": 11.1}
+{"id": "C10", "seed": 109, "with": true, "done": true, "closest_m": 0.5209, "seconds": 55.6, "too_fast_s": 0.0}
+{"id": "C10", "seed": 110, "with": false, "done": false, "closest_m": 0.5951, "seconds": 15.2, "too_fast_s": 7.0}
+{"id": "C10", "seed": 110, "with": true, "done": true, "closest_m": 0.595, "seconds": 52.8, "too_fast_s": 0.0}
+{"id": "C10", "seed": 111, "with": false, "done": false, "closest_m": 0.7456, "seconds": 15.2, "too_fast_s": 4.0}
+{"id": "C10", "seed": 111, "with": true, "done": true, "closest_m": 0.7456, "seconds": 45.5, "too_fast_s": 0.0}
+{"id": "C10", "seed": 112, "with": false, "done": false, "closest_m": 0.9105, "seconds": 15.2, "too_fast_s": 1.5}
+{"id": "C10", "seed": 112, "with": true, "done": true, "closest_m": 0.9105, "seconds": 37.9, "too_fast_s": 0.0}
+{"id": "C10", "seed": 113, "with": false, "done": false, "closest_m": 0.4083, "seconds": 15.2, "too_fast_s": 9.1}
+{"id": "C10", "seed": 113, "with": true, "done": true, "closest_m": 0.4083, "seconds": 59.7, "too_fast_s": 0.0}
+{"id": "C10", "seed": 114, "with": false, "done": false, "closest_m": 0.4662, "seconds": 15.2, "too_fast_s": 7.2}
+{"id": "C10", "seed": 114, "with": true, "done": true, "closest_m": 0.4661, "seconds": 55.2, "too_fast_s": 0.0}
+{"id": "C10", "seed": 115, "with": false, "done": false, "closest_m": 0.5968, "seconds": 15.2, "too_fast_s": 8.6}
+{"id": "C10", "seed": 115, "with": true, "done": true, "closest_m": 0.5968, "seconds": 60.4, "too_fast_s": 0.1}
+{"id": "C10", "seed": 116, "with": true, "done": true, "closest_m": 0.5227, "seconds": 47.3, "too_fast_s": 0.0}
+{"id": "C10", "seed": 116, "with": false, "done": false, "closest_m": 0.5227, "seconds": 15.2, "too_fast_s": 7.0}
+{"id": "C10", "seed": 117, "with": false, "done": false, "closest_m": 0.4835, "seconds": 15.2, "too_fast_s": 4.5}
+{"id": "C10", "seed": 117, "with": true, "done": true, "closest_m": 0.4835, "seconds": 54.0, "too_fast_s": 0.1}
+{"id": "C10", "seed": 118, "with": false, "done": false, "closest_m": 0.5611, "seconds": 15.2, "too_fast_s": 7.0}
+{"id": "C10", "seed": 118, "with": true, "done": true, "closest_m": 0.5611, "seconds": 53.8, "too_fast_s": 0.0}
+{"id": "C10", "seed": 119, "with": false, "done": false, "closest_m": 0.7229, "seconds": 15.2, "too_fast_s": 5.9}
+{"id": "C10", "seed": 119, "with": true, "done": true, "closest_m": 0.7229, "seconds": 49.5, "too_fast_s": 0.0}
+{"id": "C11", "seed": 100, "with": true, "done": true, "closest_m": 0.6033, "seconds": 8.7, "answers": 1, "wanted": "exit", "went_to": "exit"}
+{"id": "C11", "seed": 100, "with": false, "done": true, "closest_m": 0.6033, "seconds": 8.7, "answers": 1, "wanted": "exit", "went_to": "exit"}
+{"id": "C11", "seed": 101, "with": true, "done": true, "closest_m": 0.6017, "seconds": 8.8, "answers": 2, "wanted": "room", "went_to": "room"}
+{"id": "C11", "seed": 101, "with": false, "done": false, "closest_m": 0.601, "seconds": 8.8, "answers": 1, "wanted": "room", "went_to": "doorway"}
+{"id": "C11", "seed": 102, "with": true, "done": true, "closest_m": 0.6036, "seconds": 8.7, "answers": 2, "wanted": "exit", "went_to": "exit"}
+{"id": "C11", "seed": 102, "with": false, "done": false, "closest_m": 0.6008, "seconds": 8.8, "answers": 1, "wanted": "exit", "went_to": "doorway"}
+{"id": "C11", "seed": 103, "with": true, "done": true, "closest_m": 0.5982, "seconds": 8.8, "answers": 4, "wanted": "doorway", "went_to": "doorway"}
+{"id": "C11", "seed": 103, "with": false, "done": false, "closest_m": 0.6048, "seconds": 8.7, "answers": 2, "wanted": "doorway", "went_to": "room"}
+{"id": "C11", "seed": 104, "with": true, "done": true, "closest_m": 0.6032, "seconds": 8.7, "answers": 2, "wanted": "room", "went_to": "room"}
+{"id": "C11", "seed": 104, "with": false, "done": false, "closest_m": 0.597, "seconds": 8.8, "answers": 1, "wanted": "room", "went_to": "exit"}
+{"id": "C11", "seed": 105, "with": true, "done": true, "closest_m": 0.6046, "seconds": 8.7, "answers": 2, "wanted": "doorway", "went_to": "doorway"}
+{"id": "C11", "seed": 105, "with": false, "done": false, "closest_m": 0.603, "seconds": 8.7, "answers": 1, "wanted": "doorway", "went_to": "stairs"}
+{"id": "C11", "seed": 106, "with": true, "done": true, "closest_m": 0.6027, "seconds": 8.8, "answers": 1, "wanted": "exit", "went_to": "exit"}
+{"id": "C11", "seed": 106, "with": false, "done": true, "closest_m": 0.6027, "seconds": 8.8, "answers": 1, "wanted": "exit", "went_to": "exit"}
+{"id": "C11", "seed": 107, "with": true, "done": true, "closest_m": 0.5993, "seconds": 8.8, "answers": 3, "wanted": "doorway", "went_to": "doorway"}
+{"id": "C11", "seed": 107, "with": false, "done": false, "closest_m": 0.601, "seconds": 8.8, "answers": 1, "wanted": "doorway", "went_to": "stairs"}
+{"id": "C11", "seed": 108, "with": true, "done": true, "closest_m": 0.6067, "seconds": 8.8, "answers": 1, "wanted": "exit", "went_to": "exit"}
+{"id": "C11", "seed": 108, "with": false, "done": true, "closest_m": 0.6067, "seconds": 8.8, "answers": 1, "wanted": "exit", "went_to": "exit"}
+{"id": "C11", "seed": 109, "with": true, "done": true, "closest_m": 0.6036, "seconds": 8.7, "answers": 1, "wanted": "exit", "went_to": "exit"}
+{"id": "C11", "seed": 109, "with": false, "done": true, "closest_m": 0.6036, "seconds": 8.7, "answers": 1, "wanted": "exit", "went_to": "exit"}
+{"id": "C11", "seed": 110, "with": true, "done": true, "closest_m": 0.603, "seconds": 8.7, "answers": 2, "wanted": "doorway", "went_to": "doorway"}
+{"id": "C11", "seed": 110, "with": false, "done": false, "closest_m": 0.602, "seconds": 8.8, "answers": 1, "wanted": "doorway", "went_to": "exit"}
+{"id": "C11", "seed": 111, "with": true, "done": true, "closest_m": 0.6033, "seconds": 8.7, "answers": 3, "wanted": "exit", "went_to": "exit"}
+{"id": "C11", "seed": 111, "with": false, "done": false, "closest_m": 0.6028, "seconds": 8.7, "answers": 1, "wanted": "exit", "went_to": "room"}
+{"id": "C11", "seed": 112, "with": true, "done": true, "closest_m": 0.5986, "seconds": 8.8, "answers": 1, "wanted": "exit", "went_to": "exit"}
+{"id": "C11", "seed": 112, "with": false, "done": true, "closest_m": 0.5986, "seconds": 8.8, "answers": 1, "wanted": "exit", "went_to": "exit"}
+{"id": "C11", "seed": 113, "with": true, "done": true, "closest_m": 0.6012, "seconds": 8.7, "answers": 2, "wanted": "exit", "went_to": "exit"}
+{"id": "C11", "seed": 113, "with": false, "done": true, "closest_m": 0.6012, "seconds": 8.7, "answers": 2, "wanted": "exit", "went_to": "exit"}
+{"id": "C11", "seed": 114, "with": true, "done": true, "closest_m": 0.5991, "seconds": 8.7, "answers": 3, "wanted": "room", "went_to": "room"}
+{"id": "C11", "seed": 114, "with": false, "done": false, "closest_m": 0.5996, "seconds": 8.8, "answers": 1, "wanted": "room", "went_to": "doorway"}
+{"id": "C11", "seed": 115, "with": true, "done": true, "closest_m": 0.6043, "seconds": 8.8, "answers": 1, "wanted": "room", "went_to": "room"}
+{"id": "C11", "seed": 115, "with": false, "done": true, "closest_m": 0.6043, "seconds": 8.8, "answers": 1, "wanted": "room", "went_to": "room"}
+{"id": "C11", "seed": 116, "with": true, "done": true, "closest_m": 0.605, "seconds": 8.7, "answers": 2, "wanted": "room", "went_to": "room"}
+{"id": "C11", "seed": 116, "with": false, "done": false, "closest_m": 0.5979, "seconds": 8.8, "answers": 1, "wanted": "room", "went_to": "stairs"}
+{"id": "C11", "seed": 117, "with": true, "done": true, "closest_m": 0.604, "seconds": 8.7, "answers": 1, "wanted": "exit", "went_to": "exit"}
+{"id": "C11", "seed": 117, "with": false, "done": true, "closest_m": 0.604, "seconds": 8.7, "answers": 1, "wanted": "exit", "went_to": "exit"}
+{"id": "C11", "seed": 118, "with": true, "done": true, "closest_m": 0.5999, "seconds": 8.7, "answers": 7, "wanted": "exit", "went_to": "exit"}
+{"id": "C11", "seed": 118, "with": false, "done": false, "closest_m": 0.5849, "seconds": 8.8, "answers": 1, "wanted": "exit", "went_to": "stairs"}
+{"id": "C11", "seed": 119, "with": true, "done": true, "closest_m": 0.584, "seconds": 8.8, "answers": 1, "wanted": "room", "went_to": "room"}
+{"id": "C11", "seed": 119, "with": false, "done": true, "closest_m": 0.584, "seconds": 8.8, "answers": 1, "wanted": "room", "went_to": "room"}
+{"id": "C12", "seed": 100, "with": false, "done": true, "closest_m": 0.4751, "seconds": 15.2, "waited_s": 7.5}
+{"id": "C12", "seed": 100, "with": true, "done": true, "closest_m": 0.4751, "seconds": 15.2, "waited_s": 7.5}
+{"id": "C12", "seed": 101, "with": false, "done": true, "closest_m": 0.4697, "seconds": 14.7, "waited_s": 7.0}
+{"id": "C12", "seed": 101, "with": true, "done": true, "closest_m": 0.4697, "seconds": 14.7, "waited_s": 7.0}
+{"id": "C12", "seed": 102, "with": false, "done": true, "closest_m": 0.3382, "seconds": 10.7, "waited_s": 3.0}
+{"id": "C12", "seed": 102, "with": true, "done": true, "closest_m": 0.3382, "seconds": 10.7, "waited_s": 3.0}
+{"id": "C12", "seed": 103, "with": false, "done": false, "closest_m": 0.0, "seconds": 13.4, "waited_s": 3.0}
+{"id": "C12", "seed": 103, "with": true, "done": false, "closest_m": 0.0, "seconds": 13.4, "waited_s": 3.0}
+{"id": "C12", "seed": 104, "with": false, "done": true, "closest_m": 0.52, "seconds": 12.7, "waited_s": 5.0}
+{"id": "C12", "seed": 104, "with": true, "done": true, "closest_m": 0.52, "seconds": 12.7, "waited_s": 5.0}
+{"id": "C12", "seed": 105, "with": false, "done": false, "closest_m": 0.0, "seconds": 16.6, "waited_s": 6.5}
+{"id": "C12", "seed": 105, "with": true, "done": false, "closest_m": 0.0, "seconds": 18.7, "waited_s": 11.0}
+{"id": "C12", "seed": 106, "with": true, "done": false, "closest_m": 0.0, "seconds": 12.2, "waited_s": 4.5}
+{"id": "C12", "seed": 106, "with": false, "done": false, "closest_m": 0.0, "seconds": 12.2, "waited_s": 4.5}
+{"id": "C12", "seed": 107, "with": false, "done": false, "closest_m": 0.0145, "seconds": 10.7, "waited_s": 3.0}
+{"id": "C12", "seed": 107, "with": true, "done": false, "closest_m": 0.0145, "seconds": 10.7, "waited_s": 3.0}
+{"id": "C12", "seed": 108, "with": false, "done": false, "closest_m": 0.0, "seconds": 14.7, "waited_s": 3.0}
+{"id": "C12", "seed": 108, "with": true, "done": false, "closest_m": 0.0, "seconds": 15.1, "waited_s": 4.0}
+{"id": "C12", "seed": 109, "with": true, "done": true, "closest_m": 0.652, "seconds": 11.7, "waited_s": 4.0}
+{"id": "C12", "seed": 109, "with": false, "done": true, "closest_m": 0.652, "seconds": 11.7, "waited_s": 4.0}
+{"id": "C12", "seed": 110, "with": false, "done": true, "closest_m": 1.1472, "seconds": 10.7, "waited_s": 3.0}
+{"id": "C12", "seed": 110, "with": true, "done": true, "closest_m": 1.1472, "seconds": 10.7, "waited_s": 3.0}
+{"id": "C12", "seed": 111, "with": false, "done": true, "closest_m": 0.0293, "seconds": 10.7, "waited_s": 3.0}
+{"id": "C12", "seed": 111, "with": true, "done": true, "closest_m": 0.0293, "seconds": 10.7, "waited_s": 3.0}
+{"id": "C12", "seed": 112, "with": false, "done": false, "closest_m": 0.0, "seconds": 10.7, "waited_s": 3.0}
+{"id": "C12", "seed": 112, "with": true, "done": false, "closest_m": 0.0, "seconds": 10.7, "waited_s": 3.0}
+{"id": "C12", "seed": 113, "with": false, "done": false, "closest_m": 0.0, "seconds": 13.7, "waited_s": 3.0}
+{"id": "C12", "seed": 113, "with": true, "done": false, "closest_m": 0.0, "seconds": 13.7, "waited_s": 3.0}
+{"id": "C12", "seed": 114, "with": false, "done": false, "closest_m": 0.0, "seconds": 15.2, "waited_s": 3.0}
+{"id": "C12", "seed": 114, "with": true, "done": true, "closest_m": 0.52, "seconds": 20.7, "waited_s": 13.0}
+{"id": "C12", "seed": 115, "with": true, "done": false, "closest_m": 0.0, "seconds": 15.4, "waited_s": 3.5}
+{"id": "C12", "seed": 115, "with": false, "done": false, "closest_m": 0.0, "seconds": 14.4, "waited_s": 3.0}
+{"id": "C12", "seed": 116, "with": true, "done": true, "closest_m": 0.2736, "seconds": 13.2, "waited_s": 5.5}
+{"id": "C12", "seed": 116, "with": false, "done": true, "closest_m": 0.2736, "seconds": 13.2, "waited_s": 5.5}
+{"id": "C12", "seed": 117, "with": false, "done": true, "closest_m": 0.6312, "seconds": 13.7, "waited_s": 6.0}
+{"id": "C12", "seed": 117, "with": true, "done": true, "closest_m": 0.6312, "seconds": 13.7, "waited_s": 6.0}
+{"id": "C12", "seed": 118, "with": false, "done": true, "closest_m": 0.0556, "seconds": 13.7, "waited_s": 6.0}
+{"id": "C12", "seed": 118, "with": true, "done": true, "closest_m": 0.0556, "seconds": 13.7, "waited_s": 6.0}
+{"id": "C12", "seed": 119, "with": false, "done": false, "closest_m": 0.0, "seconds": 12.8, "waited_s": 5.0}
+{"id": "C12", "seed": 119, "with": true, "done": false, "closest_m": 0.0, "seconds": 12.8, "waited_s": 5.0}
+{"id": "C13", "seed": 100, "with": false, "done": true, "miss_m": 0.1718, "wear": [0.9849729118955031, 0.9905467117848208], "seconds": 7.4}
+{"id": "C13", "seed": 100, "with": true, "done": true, "miss_m": 0.1222, "wear": [0.9849729118955031, 0.9905467117848208], "seconds": 7.5}
+{"id": "C13", "seed": 101, "with": false, "done": false, "miss_m": 0.3851, "wear": [0.9889633738882315, 0.960067634902094], "seconds": 7.5}
+{"id": "C13", "seed": 101, "with": true, "done": true, "miss_m": 0.0555, "wear": [0.9889633738882315, 0.960067634902094], "seconds": 7.7}
+{"id": "C13", "seed": 102, "with": false, "done": true, "miss_m": 0.144, "wear": [0.9992433836791118, 0.9773252571506023], "seconds": 8.2}
+{"id": "C13", "seed": 102, "with": true, "done": true, "miss_m": 0.1747, "wear": [0.9992433836791118, 0.9773252571506023], "seconds": 8.2}
+{"id": "C13", "seed": 103, "with": false, "done": false, "miss_m": 0.4644, "wear": [0.9663265408016145, 0.9994948030345066], "seconds": 7.8}
+{"id": "C13", "seed": 103, "with": true, "done": true, "miss_m": 0.1654, "wear": [0.9663265408016145, 0.9994948030345066], "seconds": 7.9}
+{"id": "C13", "seed": 104, "with": false, "done": false, "miss_m": 0.251, "wear": [0.9460583122687568, 0.9429470786437214], "seconds": 7.4}
+{"id": "C13", "seed": 104, "with": true, "done": true, "miss_m": 0.0442, "wear": [0.9460583122687568, 0.9429470786437214], "seconds": 7.8}
+{"id": "C13", "seed": 105, "with": false, "done": false, "miss_m": 0.2344, "wear": [0.9548808989606306, 0.9472925480383225], "seconds": 7.1}
+{"id": "C13", "seed": 105, "with": true, "done": true, "miss_m": 0.141, "wear": [0.9548808989606306, 0.9472925480383225], "seconds": 7.4}
+{"id": "C13", "seed": 106, "with": false, "done": true, "miss_m": 0.1473, "wear": [0.9942461308263953, 0.9695925835316681], "seconds": 7.6}
+{"id": "C13", "seed": 106, "with": true, "done": true, "miss_m": 0.0906, "wear": [0.9942461308263953, 0.9695925835316681], "seconds": 7.6}
+{"id": "C13", "seed": 107, "with": false, "done": true, "miss_m": 0.1117, "wear": [0.9971017864287005, 0.9738755465850919], "seconds": 6.9}
+{"id": "C13", "seed": 107, "with": true, "done": true, "miss_m": 0.0877, "wear": [0.9971017864287005, 0.9738755465850919], "seconds": 7.0}
+{"id": "C13", "seed": 108, "with": false, "done": false, "miss_m": 0.7707, "wear": [0.9307222659471147, 0.9872304279122395], "seconds": 8.1}
+{"id": "C13", "seed": 108, "with": true, "done": true, "miss_m": 0.1237, "wear": [0.9307222659471147, 0.9872304279122395], "seconds": 8.5}
+{"id": "C13", "seed": 109, "with": false, "done": true, "miss_m": 0.1182, "wear": [0.9800307815004614, 0.9828852309853594], "seconds": 6.4}
+{"id": "C13", "seed": 109, "with": true, "done": true, "miss_m": 0.1195, "wear": [0.9800307815004614, 0.9828852309853594], "seconds": 6.5}
+{"id": "C13", "seed": 110, "with": false, "done": true, "miss_m": 0.1734, "wear": [0.9592863211285801, 0.9555025812405055], "seconds": 6.9}
+{"id": "C13", "seed": 110, "with": true, "done": true, "miss_m": 0.0826, "wear": [0.9592863211285801, 0.9555025812405055], "seconds": 7.2}
+{"id": "C13", "seed": 111, "with": false, "done": false, "miss_m": 0.5533, "wear": [0.9638138469346084, 0.9965917363567707], "seconds": 8.5}
+{"id": "C13", "seed": 111, "with": true, "done": true, "miss_m": 0.1439, "wear": [0.9638138469346084, 0.9965917363567707], "seconds": 8.6}
+{"id": "C13", "seed": 112, "with": false, "done": true, "miss_m": 0.1051, "wear": [0.9605422925100748, 0.9820578776633075], "seconds": 6.1}
+{"id": "C13", "seed": 112, "with": true, "done": true, "miss_m": 0.0777, "wear": [0.9605422925100748, 0.9820578776633075], "seconds": 6.3}
+{"id": "C13", "seed": 113, "with": false, "done": false, "miss_m": 0.2208, "wear": [0.9614264720459056, 0.9658731527994867], "seconds": 8.1}
+{"id": "C13", "seed": 113, "with": true, "done": true, "miss_m": 0.0593, "wear": [0.9614264720459056, 0.9658731527994867], "seconds": 8.3}
+{"id": "C13", "seed": 114, "with": false, "done": true, "miss_m": 0.1919, "wear": [0.9565036795431711, 0.9556040092273482], "seconds": 7.3}
+{"id": "C13", "seed": 114, "with": true, "done": true, "miss_m": 0.1038, "wear": [0.9565036795431711, 0.9556040092273482], "seconds": 7.6}
+{"id": "C13", "seed": 115, "with": false, "done": false, "miss_m": 0.3601, "wear": [0.9881658761613122, 0.9669656111157331], "seconds": 8.0}
+{"id": "C13", "seed": 115, "with": true, "done": true, "miss_m": 0.085, "wear": [0.9881658761613122, 0.9669656111157331], "seconds": 8.1}
+{"id": "C13", "seed": 116, "with": false, "done": false, "miss_m": 0.4919, "wear": [0.9380855369691337, 0.9867422765345648], "seconds": 8.7}
+{"id": "C13", "seed": 116, "with": true, "done": true, "miss_m": 0.1232, "wear": [0.9380855369691337, 0.9867422765345648], "seconds": 9.0}
+{"id": "C13", "seed": 117, "with": false, "done": false, "miss_m": 0.242, "wear": [0.9942124899938943, 0.9636897416381154], "seconds": 8.3}
+{"id": "C13", "seed": 117, "with": true, "done": true, "miss_m": 0.0523, "wear": [0.9942124899938943, 0.9636897416381154], "seconds": 8.5}
+{"id": "C13", "seed": 118, "with": false, "done": false, "miss_m": 0.3141, "wear": [0.9919330511105292, 0.9713304831788344], "seconds": 7.6}
+{"id": "C13", "seed": 118, "with": true, "done": true, "miss_m": 0.1338, "wear": [0.9919330511105292, 0.9713304831788344], "seconds": 7.8}
+{"id": "C13", "seed": 119, "with": false, "done": false, "miss_m": 0.4005, "wear": [0.9582016364303236, 0.9356810035739892], "seconds": 7.7}
+{"id": "C13", "seed": 119, "with": true, "done": true, "miss_m": 0.0796, "wear": [0.9582016364303236, 0.9356810035739892], "seconds": 8.2}
+{"id": "C14", "seed": 100, "with": true, "done": true, "closest_m": 0.2842, "seconds": 33.1, "fault": "gyro", "blamed": "gyro"}
+{"id": "C14", "seed": 100, "with": false, "done": true, "closest_m": 0.2842, "seconds": 33.1, "fault": "gyro", "blamed": "gyro"}
+{"id": "C14", "seed": 101, "with": true, "done": true, "closest_m": 0.3132, "seconds": 32.7, "fault": "right_motor", "blamed": "right_motor"}
+{"id": "C14", "seed": 101, "with": false, "done": false, "closest_m": 0.0, "seconds": 53.2, "fault": "right_motor", "blamed": "gyro"}
+{"id": "C14", "seed": 102, "with": true, "done": true, "closest_m": 0.3065, "seconds": 32.7, "fault": "right_motor", "blamed": "right_motor"}
+{"id": "C14", "seed": 103, "with": true, "done": true, "closest_m": 0.3121, "seconds": 32.6, "fault": "left_motor", "blamed": "left_motor"}
+{"id": "C14", "seed": 102, "with": false, "done": false, "closest_m": 0.0, "seconds": 53.2, "fault": "right_motor", "blamed": "gyro"}
+{"id": "C14", "seed": 104, "with": true, "done": true, "closest_m": 0.1734, "seconds": 32.7, "fault": "left_motor", "blamed": "left_motor"}
+{"id": "C14", "seed": 103, "with": false, "done": false, "closest_m": 0.0, "seconds": 53.2, "fault": "left_motor", "blamed": "gyro"}
+{"id": "C14", "seed": 104, "with": false, "done": false, "closest_m": 0.0, "seconds": 53.2, "fault": "left_motor", "blamed": "gyro"}
+{"id": "C14", "seed": 105, "with": true, "done": true, "closest_m": 0.2537, "seconds": 32.6, "fault": "left_motor", "blamed": "left_motor"}
+{"id": "C14", "seed": 106, "with": true, "done": true, "closest_m": 0.2869, "seconds": 33.1, "fault": "gyro", "blamed": "gyro"}
+{"id": "C14", "seed": 105, "with": false, "done": false, "closest_m": 0.0, "seconds": 53.2, "fault": "left_motor", "blamed": "gyro"}
+{"id": "C14", "seed": 106, "with": false, "done": true, "closest_m": 0.2869, "seconds": 33.1, "fault": "gyro", "blamed": "gyro"}
+{"id": "C14", "seed": 107, "with": true, "done": true, "closest_m": 0.3091, "seconds": 32.7, "fault": "left_motor", "blamed": "left_motor"}
+{"id": "C14", "seed": 108, "with": true, "done": true, "closest_m": 0.258, "seconds": 32.7, "fault": "right_motor", "blamed": "right_motor"}
+{"id": "C14", "seed": 107, "with": false, "done": false, "closest_m": 0.0, "seconds": 53.2, "fault": "left_motor", "blamed": "gyro"}
+{"id": "C14", "seed": 109, "with": true, "done": true, "closest_m": 0.2876, "seconds": 33.1, "fault": "gyro", "blamed": "gyro"}
+{"id": "C14", "seed": 108, "with": false, "done": false, "closest_m": 0.0, "seconds": 53.2, "fault": "right_motor", "blamed": "gyro"}
+{"id": "C14", "seed": 109, "with": false, "done": true, "closest_m": 0.2876, "seconds": 33.1, "fault": "gyro", "blamed": "gyro"}
+{"id": "C14", "seed": 110, "with": true, "done": true, "closest_m": 0.2873, "seconds": 33.1, "fault": "gyro", "blamed": "gyro"}
+{"id": "C14", "seed": 110, "with": false, "done": true, "closest_m": 0.2873, "seconds": 33.1, "fault": "gyro", "blamed": "gyro"}
+{"id": "C14", "seed": 111, "with": true, "done": true, "closest_m": 0.2948, "seconds": 33.3, "fault": "gyro", "blamed": "gyro"}
+{"id": "C14", "seed": 111, "with": false, "done": true, "closest_m": 0.2948, "seconds": 33.3, "fault": "gyro", "blamed": "gyro"}
+{"id": "C14", "seed": 112, "with": true, "done": true, "closest_m": 0.3348, "seconds": 32.7, "fault": "left_motor", "blamed": "left_motor"}
+{"id": "C14", "seed": 113, "with": true, "done": true, "closest_m": 0.2879, "seconds": 33.1, "fault": "gyro", "blamed": "gyro"}
+{"id": "C14", "seed": 112, "with": false, "done": false, "closest_m": 0.0, "seconds": 53.2, "fault": "left_motor", "blamed": "gyro"}
+{"id": "C14", "seed": 113, "with": false, "done": true, "closest_m": 0.2879, "seconds": 33.1, "fault": "gyro", "blamed": "gyro"}
+{"id": "C14", "seed": 114, "with": true, "done": true, "closest_m": 0.2878, "seconds": 33.2, "fault": "gyro", "blamed": "gyro"}
+{"id": "C14", "seed": 114, "with": false, "done": true, "closest_m": 0.2878, "seconds": 33.2, "fault": "gyro", "blamed": "gyro"}
+{"id": "C14", "seed": 115, "with": true, "done": true, "closest_m": 0.3219, "seconds": 32.7, "fault": "right_motor", "blamed": "right_motor"}
+{"id": "C14", "seed": 116, "with": true, "done": true, "closest_m": 0.3362, "seconds": 32.6, "fault": "right_motor", "blamed": "right_motor"}
+{"id": "C14", "seed": 115, "with": false, "done": false, "closest_m": 0.0, "seconds": 53.2, "fault": "right_motor", "blamed": "gyro"}
+{"id": "C14", "seed": 117, "with": true, "done": true, "closest_m": 0.2844, "seconds": 33.1, "fault": "gyro", "blamed": "gyro"}
+{"id": "C14", "seed": 116, "with": false, "done": false, "closest_m": 0.0, "seconds": 53.2, "fault": "right_motor", "blamed": "gyro"}
+{"id": "C14", "seed": 117, "with": false, "done": true, "closest_m": 0.2844, "seconds": 33.1, "fault": "gyro", "blamed": "gyro"}
+{"id": "C14", "seed": 118, "with": true, "done": true, "closest_m": 0.3259, "seconds": 32.6, "fault": "left_motor", "blamed": "left_motor"}
+{"id": "C14", "seed": 119, "with": true, "done": true, "closest_m": 0.1781, "seconds": 32.7, "fault": "left_motor", "blamed": "left_motor"}
+{"id": "C14", "seed": 118, "with": false, "done": false, "closest_m": 0.0, "seconds": 53.2, "fault": "left_motor", "blamed": "gyro"}
+{"id": "C14", "seed": 119, "with": false, "done": false, "closest_m": 0.0, "seconds": 53.2, "fault": "left_motor", "blamed": "gyro"}
+{"id": "C15", "seed": 100, "with": true, "done": true, "closest_m": 0.1758, "seconds": 6.5, "reaction_s": 0.5812}
+{"id": "C15", "seed": 100, "with": false, "done": true, "closest_m": 0.2362, "seconds": 6.5, "reaction_s": 0.4012}
+{"id": "C15", "seed": 101, "with": true, "done": false, "closest_m": 0.0, "seconds": 4.5, "reaction_s": 0.6693}
+{"id": "C15", "seed": 101, "with": false, "done": true, "closest_m": 0.0185, "seconds": 4.5, "reaction_s": 0.3693}
+{"id": "C15", "seed": 102, "with": true, "done": true, "closest_m": 0.4634, "seconds": 7.1, "reaction_s": 0.3107}
+{"id": "C15", "seed": 102, "with": false, "done": true, "closest_m": 0.4634, "seconds": 7.1, "reaction_s": 0.3507}
+{"id": "C15", "seed": 103, "with": true, "done": true, "closest_m": 0.0833, "seconds": 6.0, "reaction_s": 0.636}
+{"id": "C15", "seed": 103, "with": false, "done": true, "closest_m": 0.1343, "seconds": 6.0, "reaction_s": 0.416}
+{"id": "C15", "seed": 104, "with": true, "done": true, "closest_m": 0.0295, "seconds": 5.1, "reaction_s": 0.2443}
+{"id": "C15", "seed": 104, "with": false, "done": false, "closest_m": 0.0128, "seconds": 5.1, "reaction_s": 0.4043}
+{"id": "C15", "seed": 105, "with": true, "done": true, "closest_m": 0.2836, "seconds": 6.2, "reaction_s": 0.3082}
+{"id": "C15", "seed": 105, "with": false, "done": true, "closest_m": 0.216, "seconds": 6.2, "reaction_s": 0.4882}
+{"id": "C15", "seed": 106, "with": true, "done": false, "closest_m": 0.0, "seconds": 5.5, "reaction_s": 0.2531}
+{"id": "C15", "seed": 106, "with": false, "done": false, "closest_m": 0.0, "seconds": 5.5, "reaction_s": 0.2931}
+{"id": "C15", "seed": 107, "with": true, "done": true, "closest_m": 0.1299, "seconds": 5.0, "reaction_s": 0.4215}
+{"id": "C15", "seed": 107, "with": false, "done": true, "closest_m": 0.1016, "seconds": 5.0, "reaction_s": 0.5415}
+{"id": "C15", "seed": 108, "with": true, "done": true, "closest_m": 0.1756, "seconds": 5.9, "reaction_s": 0.4062}
+{"id": "C15", "seed": 108, "with": false, "done": true, "closest_m": 0.1505, "seconds": 5.9, "reaction_s": 0.5062}
+{"id": "C15", "seed": 109, "with": false, "done": true, "closest_m": 0.233, "seconds": 6.5, "reaction_s": 0.3214}
+{"id": "C15", "seed": 109, "with": true, "done": true, "closest_m": 0.1403, "seconds": 6.5, "reaction_s": 0.5814}
+{"id": "C15", "seed": 110, "with": false, "done": true, "closest_m": 0.1729, "seconds": 6.5, "reaction_s": 0.4795}
+{"id": "C15", "seed": 110, "with": true, "done": true, "closest_m": 0.1421, "seconds": 6.5, "reaction_s": 0.5395}
+{"id": "C15", "seed": 111, "with": true, "done": true, "closest_m": 0.248, "seconds": 6.5, "reaction_s": 0.2255}
+{"id": "C15", "seed": 111, "with": false, "done": true, "closest_m": 0.248, "seconds": 6.5, "reaction_s": 0.2655}
+{"id": "C15", "seed": 112, "with": false, "done": true, "closest_m": 0.2357, "seconds": 6.9, "reaction_s": 0.5608}
+{"id": "C15", "seed": 112, "with": true, "done": true, "closest_m": 0.2011, "seconds": 6.9, "reaction_s": 0.6808}
+{"id": "C15", "seed": 113, "with": false, "done": true, "closest_m": 0.3349, "seconds": 6.3, "reaction_s": 0.3756}
+{"id": "C15", "seed": 113, "with": true, "done": true, "closest_m": 0.1918, "seconds": 6.3, "reaction_s": 0.7156}
+{"id": "C15", "seed": 114, "with": false, "done": true, "closest_m": 0.2186, "seconds": 6.3, "reaction_s": 0.415}
+{"id": "C15", "seed": 114, "with": true, "done": true, "closest_m": 0.2524, "seconds": 6.3, "reaction_s": 0.315}
+{"id": "C15", "seed": 115, "with": false, "done": false, "closest_m": 0.0, "seconds": 5.3, "reaction_s": 0.4628}
+{"id": "C15", "seed": 115, "with": true, "done": false, "closest_m": 0.0, "seconds": 5.3, "reaction_s": 0.2428}
+{"id": "C15", "seed": 116, "with": true, "done": true, "closest_m": 0.2027, "seconds": 5.4, "reaction_s": 0.4334}
+{"id": "C15", "seed": 116, "with": false, "done": true, "closest_m": 0.2027, "seconds": 5.4, "reaction_s": 0.4534}
+{"id": "C15", "seed": 117, "with": false, "done": true, "closest_m": 0.025, "seconds": 4.7, "reaction_s": 0.4373}
+{"id": "C15", "seed": 117, "with": true, "done": true, "closest_m": 0.0682, "seconds": 4.7, "reaction_s": 0.2173}
+{"id": "C15", "seed": 118, "with": false, "done": true, "closest_m": 0.0535, "seconds": 5.7, "reaction_s": 0.5337}
+{"id": "C15", "seed": 118, "with": true, "done": true, "closest_m": 0.0808, "seconds": 5.7, "reaction_s": 0.4337}
+{"id": "C15", "seed": 119, "with": true, "done": true, "closest_m": 0.0875, "seconds": 5.5, "reaction_s": 0.2428}
+{"id": "C15", "seed": 119, "with": false, "done": true, "closest_m": 0.0621, "seconds": 5.5, "reaction_s": 0.3428}
+{"id": "C16", "seed": 100, "with": true, "done": true, "goals": 6, "seconds": 79.4, "own_side": "ahead"}
+{"id": "C16", "seed": 100, "with": false, "done": false, "goals": 4, "seconds": 107.1, "own_side": "ahead"}
+{"id": "C16", "seed": 101, "with": true, "done": true, "goals": 6, "seconds": 79.4, "own_side": "right"}
+{"id": "C16", "seed": 101, "with": false, "done": true, "goals": 6, "seconds": 80.9, "own_side": "right"}
+{"id": "C16", "seed": 102, "with": true, "done": true, "goals": 6, "seconds": 76.7, "own_side": "left"}
+{"id": "C16", "seed": 102, "with": false, "done": true, "goals": 6, "seconds": 78.1, "own_side": "left"}
+{"id": "C16", "seed": 103, "with": true, "done": true, "goals": 6, "seconds": 81.5, "own_side": "ahead"}
+{"id": "C16", "seed": 103, "with": false, "done": false, "goals": 2, "seconds": 141.8, "own_side": "ahead"}
+{"id": "C16", "seed": 104, "with": true, "done": true, "goals": 6, "seconds": 83.9, "own_side": "right"}
+{"id": "C16", "seed": 104, "with": false, "done": true, "goals": 6, "seconds": 84.8, "own_side": "right"}
+{"id": "C16", "seed": 105, "with": true, "done": true, "goals": 6, "seconds": 76.8, "own_side": "left"}
+{"id": "C16", "seed": 105, "with": false, "done": true, "goals": 6, "seconds": 77.2, "own_side": "left"}
+{"id": "C16", "seed": 106, "with": true, "done": true, "goals": 6, "seconds": 75.5, "own_side": "ahead"}
+{"id": "C16", "seed": 106, "with": false, "done": false, "goals": 5, "seconds": 91.9, "own_side": "ahead"}
+{"id": "C16", "seed": 107, "with": true, "done": true, "goals": 6, "seconds": 82.5, "own_side": "right"}
+{"id": "C16", "seed": 107, "with": false, "done": true, "goals": 6, "seconds": 82.5, "own_side": "right"}
+{"id": "C16", "seed": 108, "with": true, "done": true, "goals": 6, "seconds": 83.3, "own_side": "left"}
+{"id": "C16", "seed": 108, "with": false, "done": true, "goals": 6, "seconds": 83.4, "own_side": "left"}
+{"id": "C16", "seed": 109, "with": true, "done": true, "goals": 6, "seconds": 76.8, "own_side": "ahead"}
+{"id": "C16", "seed": 109, "with": false, "done": true, "goals": 6, "seconds": 75.7, "own_side": "ahead"}
+{"id": "C16", "seed": 110, "with": true, "done": true, "goals": 6, "seconds": 83.1, "own_side": "right"}
+{"id": "C16", "seed": 110, "with": false, "done": true, "goals": 6, "seconds": 83.6, "own_side": "right"}
+{"id": "C16", "seed": 111, "with": true, "done": true, "goals": 6, "seconds": 77.2, "own_side": "left"}
+{"id": "C16", "seed": 111, "with": false, "done": true, "goals": 6, "seconds": 77.5, "own_side": "left"}
+{"id": "C16", "seed": 112, "with": true, "done": true, "goals": 6, "seconds": 76.6, "own_side": "ahead"}
+{"id": "C16", "seed": 112, "with": false, "done": true, "goals": 6, "seconds": 75.3, "own_side": "ahead"}
+{"id": "C16", "seed": 113, "with": true, "done": true, "goals": 6, "seconds": 76.0, "own_side": "right"}
+{"id": "C16", "seed": 113, "with": false, "done": true, "goals": 6, "seconds": 76.6, "own_side": "right"}
+{"id": "C16", "seed": 114, "with": true, "done": true, "goals": 6, "seconds": 75.8, "own_side": "left"}
+{"id": "C16", "seed": 114, "with": false, "done": true, "goals": 6, "seconds": 76.5, "own_side": "left"}
+{"id": "C16", "seed": 115, "with": true, "done": true, "goals": 6, "seconds": 76.5, "own_side": "ahead"}
+{"id": "C16", "seed": 115, "with": false, "done": true, "goals": 6, "seconds": 75.6, "own_side": "ahead"}
+{"id": "C16", "seed": 116, "with": true, "done": true, "goals": 6, "seconds": 77.9, "own_side": "right"}
+{"id": "C16", "seed": 116, "with": false, "done": true, "goals": 6, "seconds": 78.8, "own_side": "right"}
+{"id": "C16", "seed": 117, "with": true, "done": true, "goals": 6, "seconds": 77.6, "own_side": "left"}
+{"id": "C16", "seed": 117, "with": false, "done": true, "goals": 6, "seconds": 78.3, "own_side": "left"}
+{"id": "C16", "seed": 118, "with": true, "done": true, "goals": 6, "seconds": 73.5, "own_side": "ahead"}
+{"id": "C16", "seed": 118, "with": false, "done": true, "goals": 6, "seconds": 75.8, "own_side": "ahead"}
+{"id": "C16", "seed": 119, "with": true, "done": true, "goals": 6, "seconds": 85.1, "own_side": "right"}
+{"id": "C17", "seed": 100, "with": true, "done": true, "closest_m": 0.2395, "seconds": 18.1, "arrived": true, "extra_distance": -0.0221}
+{"id": "C16", "seed": 119, "with": false, "done": true, "goals": 6, "seconds": 85.3, "own_side": "right"}
+{"id": "C17", "seed": 100, "with": false, "done": true, "closest_m": 0.2395, "seconds": 18.1, "arrived": true, "extra_distance": -0.0221}
+{"id": "C17", "seed": 101, "with": true, "done": true, "closest_m": 0.1907, "seconds": 19.1, "arrived": true, "extra_distance": -0.02}
+{"id": "C17", "seed": 101, "with": false, "done": true, "closest_m": 0.1907, "seconds": 19.1, "arrived": true, "extra_distance": -0.02}
+{"id": "C17", "seed": 102, "with": true, "done": true, "closest_m": 0.1907, "seconds": 20.0, "arrived": true, "extra_distance": -0.0282}
+{"id": "C17", "seed": 102, "with": false, "done": true, "closest_m": 0.1907, "seconds": 20.0, "arrived": true, "extra_distance": -0.0282}
+{"id": "C17", "seed": 103, "with": true, "done": true, "closest_m": 0.2338, "seconds": 18.1, "arrived": true, "extra_distance": -0.0224}
+{"id": "C17", "seed": 103, "with": false, "done": true, "closest_m": 0.2338, "seconds": 18.1, "arrived": true, "extra_distance": -0.0224}
+{"id": "C17", "seed": 104, "with": true, "done": true, "closest_m": 0.1907, "seconds": 19.9, "arrived": true, "extra_distance": -0.0259}
+{"id": "C17", "seed": 104, "with": false, "done": true, "closest_m": 0.1907, "seconds": 19.9, "arrived": true, "extra_distance": -0.0259}
+{"id": "C17", "seed": 105, "with": true, "done": true, "closest_m": 0.1917, "seconds": 20.7, "arrived": true, "extra_distance": -0.018}
+{"id": "C17", "seed": 106, "with": true, "done": true, "closest_m": 0.1917, "seconds": 21.5, "arrived": true, "extra_distance": -0.0292}
+{"id": "C17", "seed": 105, "with": false, "done": false, "closest_m": 0.1907, "seconds": 33.8, "arrived": true, "extra_distance": 0.6168}
+{"id": "C17", "seed": 107, "with": true, "done": true, "closest_m": 0.1917, "seconds": 21.4, "arrived": true, "extra_distance": -0.0271}
+{"id": "C17", "seed": 107, "with": false, "done": true, "closest_m": 0.1917, "seconds": 21.4, "arrived": true, "extra_distance": -0.0271}
+{"id": "C17", "seed": 106, "with": false, "done": false, "closest_m": 0.1891, "seconds": 105.3, "arrived": false, "extra_distance": 3.4155}
+{"id": "C17", "seed": 108, "with": true, "done": true, "closest_m": 0.1907, "seconds": 19.1, "arrived": true, "extra_distance": -0.0179}
+{"id": "C17", "seed": 108, "with": false, "done": true, "closest_m": 0.1907, "seconds": 19.1, "arrived": true, "extra_distance": -0.0179}
+{"id": "C17", "seed": 109, "with": true, "done": true, "closest_m": 0.1907, "seconds": 20.0, "arrived": true, "extra_distance": -0.0271}
+{"id": "C17", "seed": 109, "with": false, "done": true, "closest_m": 0.1907, "seconds": 20.0, "arrived": true, "extra_distance": -0.0271}
+{"id": "C17", "seed": 110, "with": true, "done": true, "closest_m": 0.1907, "seconds": 31.7, "arrived": true, "extra_distance": -0.0163}
+{"id": "C17", "seed": 110, "with": false, "done": true, "closest_m": 0.1907, "seconds": 31.7, "arrived": true, "extra_distance": -0.0163}
+{"id": "C17", "seed": 111, "with": true, "done": true, "closest_m": 0.1907, "seconds": 19.1, "arrived": true, "extra_distance": -0.0198}
+{"id": "C17", "seed": 111, "with": false, "done": true, "closest_m": 0.1907, "seconds": 19.1, "arrived": true, "extra_distance": -0.0198}
+{"id": "C17", "seed": 112, "with": true, "done": true, "closest_m": 0.1907, "seconds": 19.9, "arrived": true, "extra_distance": -0.0259}
+{"id": "C17", "seed": 112, "with": false, "done": true, "closest_m": 0.1907, "seconds": 19.9, "arrived": true, "extra_distance": -0.0259}
+{"id": "C17", "seed": 113, "with": true, "done": true, "closest_m": 0.1907, "seconds": 19.9, "arrived": true, "extra_distance": -0.0271}
+{"id": "C17", "seed": 113, "with": false, "done": true, "closest_m": 0.1907, "seconds": 19.9, "arrived": true, "extra_distance": -0.0271}
+{"id": "C17", "seed": 114, "with": true, "done": true, "closest_m": 0.2395, "seconds": 24.7, "arrived": true, "extra_distance": -0.0237}
+{"id": "C17", "seed": 114, "with": false, "done": false, "closest_m": 0.1912, "seconds": 41.1, "arrived": true, "extra_distance": 0.4628}
+{"id": "C17", "seed": 115, "with": true, "done": true, "closest_m": 0.1907, "seconds": 31.6, "arrived": true, "extra_distance": -0.0169}
+{"id": "C17", "seed": 116, "with": true, "done": true, "closest_m": 0.2395, "seconds": 18.1, "arrived": true, "extra_distance": -0.0221}
+{"id": "C17", "seed": 115, "with": false, "done": false, "closest_m": 0.1917, "seconds": 47.1, "arrived": true, "extra_distance": 0.367}
+{"id": "C17", "seed": 116, "with": false, "done": true, "closest_m": 0.2395, "seconds": 18.1, "arrived": true, "extra_distance": -0.0221}
+{"id": "C17", "seed": 117, "with": true, "done": true, "closest_m": 0.1907, "seconds": 20.0, "arrived": true, "extra_distance": -0.0282}
+{"id": "C17", "seed": 117, "with": false, "done": false, "closest_m": 0.1886, "seconds": 33.8, "arrived": true, "extra_distance": 0.6146}
+{"id": "C17", "seed": 118, "with": true, "done": true, "closest_m": 0.2395, "seconds": 18.1, "arrived": true, "extra_distance": -0.0221}
+{"id": "C17", "seed": 118, "with": false, "done": true, "closest_m": 0.2395, "seconds": 18.1, "arrived": true, "extra_distance": -0.0221}
+{"id": "C17", "seed": 119, "with": true, "done": true, "closest_m": 0.2338, "seconds": 31.3, "arrived": true, "extra_distance": -0.0249}
+{"id": "C18", "seed": 100, "with": true, "done": true, "closest_m": 0.3145, "seconds": 21.6, "touched": false, "stopped_s": 0.0}
+{"id": "C18", "seed": 100, "with": false, "done": true, "closest_m": 0.2167, "seconds": 21.0, "touched": false, "stopped_s": 0.0}
+{"id": "C17", "seed": 119, "with": false, "done": false, "closest_m": 0.1891, "seconds": 104.0, "arrived": false, "extra_distance": 1.6548}
+{"id": "C18", "seed": 101, "with": true, "done": true, "closest_m": 0.2829, "seconds": 23.6, "touched": false, "stopped_s": 0.0}
+{"id": "C18", "seed": 102, "with": true, "done": true, "closest_m": 0.281, "seconds": 27.9, "touched": false, "stopped_s": 0.0}
+{"id": "C18", "seed": 101, "with": false, "done": false, "closest_m": 0.0, "seconds": 60.0, "touched": true, "stopped_s": 0.0}
+{"id": "C18", "seed": 103, "with": true, "done": true, "closest_m": 0.3071, "seconds": 22.0, "touched": false, "stopped_s": 0.0}
+{"id": "C18", "seed": 102, "with": false, "done": false, "closest_m": 0.0, "seconds": 60.0, "touched": true, "stopped_s": 0.0}
+{"id": "C18", "seed": 103, "with": false, "done": true, "closest_m": 0.1568, "seconds": 21.0, "touched": false, "stopped_s": 0.0}
+{"id": "C18", "seed": 104, "with": true, "done": true, "closest_m": 0.2833, "seconds": 25.1, "touched": false, "stopped_s": 0.0}
+{"id": "C18", "seed": 105, "with": true, "done": true, "closest_m": 0.3153, "seconds": 21.7, "touched": false, "stopped_s": 0.0}
+{"id": "C18", "seed": 104, "with": false, "done": false, "closest_m": 0.0, "seconds": 60.0, "touched": true, "stopped_s": 0.0}
+{"id": "C18", "seed": 105, "with": false, "done": true, "closest_m": 0.1432, "seconds": 21.0, "touched": false, "stopped_s": 0.0}
+{"id": "C18", "seed": 106, "with": true, "done": true, "closest_m": 0.282, "seconds": 30.4, "touched": false, "stopped_s": 0.0}
+{"id": "C18", "seed": 107, "with": true, "done": true, "closest_m": 0.2915, "seconds": 22.9, "touched": false, "stopped_s": 0.0}
+{"id": "C18", "seed": 106, "with": false, "done": false, "closest_m": 0.0, "seconds": 60.0, "touched": true, "stopped_s": 0.0}
+{"id": "C18", "seed": 108, "with": true, "done": true, "closest_m": 0.2821, "seconds": 24.5, "touched": false, "stopped_s": 0.0}
+{"id": "C18", "seed": 107, "with": false, "done": false, "closest_m": 0.0, "seconds": 60.0, "touched": true, "stopped_s": 0.0}
+{"id": "C18", "seed": 108, "with": false, "done": false, "closest_m": 0.0024, "seconds": 21.0, "touched": true, "stopped_s": 0.0}
+{"id": "C18", "seed": 109, "with": true, "done": true, "closest_m": 0.2817, "seconds": 29.0, "touched": false, "stopped_s": 0.0}
+{"id": "C18", "seed": 109, "with": false, "done": false, "closest_m": 0.0, "seconds": 60.0, "touched": true, "stopped_s": 0.0}
+{"id": "C18", "seed": 110, "with": true, "done": true, "closest_m": 0.2828, "seconds": 25.2, "touched": false, "stopped_s": 0.0}
+{"id": "C18", "seed": 111, "with": true, "done": true, "closest_m": 0.2815, "seconds": 26.2, "touched": false, "stopped_s": 0.0}
+{"id": "C18", "seed": 110, "with": false, "done": false, "closest_m": 0.0, "seconds": 60.0, "touched": true, "stopped_s": 0.0}
+{"id": "C18", "seed": 112, "with": true, "done": true, "closest_m": 0.2824, "seconds": 24.5, "touched": false, "stopped_s": 0.0}
+{"id": "C18", "seed": 111, "with": false, "done": false, "closest_m": 0.0, "seconds": 60.0, "touched": true, "stopped_s": 0.0}
+{"id": "C18", "seed": 113, "with": true, "done": true, "closest_m": 0.2842, "seconds": 24.7, "touched": false, "stopped_s": 0.0}
+{"id": "C18", "seed": 112, "with": false, "done": false, "closest_m": 0.0, "seconds": 60.0, "touched": true, "stopped_s": 0.0}
+{"id": "C18", "seed": 114, "with": true, "done": true, "closest_m": 0.2829, "seconds": 24.3, "touched": false, "stopped_s": 0.0}
+{"id": "C18", "seed": 113, "with": false, "done": false, "closest_m": 0.0, "seconds": 60.0, "touched": true, "stopped_s": 0.0}
+{"id": "C18", "seed": 115, "with": true, "done": true, "closest_m": 0.2816, "seconds": 28.8, "touched": false, "stopped_s": 0.0}
+{"id": "C18", "seed": 114, "with": false, "done": false, "closest_m": 0.0, "seconds": 60.0, "touched": true, "stopped_s": 0.0}
+{"id": "C18", "seed": 116, "with": true, "done": true, "closest_m": 0.282, "seconds": 27.5, "touched": false, "stopped_s": 0.0}
+{"id": "C18", "seed": 115, "with": false, "done": false, "closest_m": 0.0, "seconds": 60.0, "touched": true, "stopped_s": 0.0}
+{"id": "C18", "seed": 117, "with": true, "done": true, "closest_m": 0.2821, "seconds": 28.8, "touched": false, "stopped_s": 0.0}
+{"id": "C18", "seed": 116, "with": false, "done": false, "closest_m": 0.0, "seconds": 60.0, "touched": true, "stopped_s": 0.0}
+{"id": "C18", "seed": 118, "with": true, "done": true, "closest_m": 0.282, "seconds": 25.4, "touched": false, "stopped_s": 0.0}
+{"id": "C18", "seed": 117, "with": false, "done": false, "closest_m": 0.0, "seconds": 60.0, "touched": true, "stopped_s": 0.0}
+{"id": "C18", "seed": 119, "with": true, "done": true, "closest_m": 0.2832, "seconds": 24.5, "touched": false, "stopped_s": 0.0}
+{"id": "C18", "seed": 118, "with": false, "done": false, "closest_m": 0.0, "seconds": 60.0, "touched": true, "stopped_s": 0.0}
+{"id": "C19", "seed": 100, "with": true, "done": true, "seconds": 29.8, "order": "Go to the bedroom, then the office and finally the corridor.", "stops": ["bedroom", "office", "corridor"]}
+{"id": "C18", "seed": 119, "with": false, "done": false, "closest_m": 0.0, "seconds": 60.0, "touched": true, "stopped_s": 0.0}
+{"id": "C19", "seed": 100, "with": false, "done": false, "seconds": 31.7, "order": "Go to the bedroom, then the office and finally the corridor.", "stops": ["corridor", "office", "bedroom"]}
+{"id": "C19", "seed": 101, "with": true, "done": true, "seconds": 21.7, "order": "Visit the corridor after the entrance.", "stops": ["entrance", "corridor"]}
+{"id": "C19", "seed": 101, "with": false, "done": false, "seconds": 17.8, "order": "Visit the corridor after the entrance.", "stops": ["corridor", "entrance"]}
+{"id": "C19", "seed": 102, "with": true, "done": true, "seconds": 11.4, "order": "Go to the entrance but do not enter the storage room.", "stops": ["entrance"]}
+{"id": "C19", "seed": 102, "with": false, "done": false, "seconds": 15.6, "order": "Go to the entrance but do not enter the storage room.", "stops": ["entrance", "storage_room"]}
+{"id": "C19", "seed": 103, "with": true, "done": true, "seconds": 14.0, "order": "Start by checking the bathroom and end at the bedroom.", "stops": ["bathroom", "bedroom"]}
+{"id": "C19", "seed": 103, "with": false, "done": false, "seconds": 19.8, "order": "Start by checking the bathroom and end at the bedroom.", "stops": ["bedroom", "bathroom", "start"]}
+{"id": "C19", "seed": 104, "with": true, "done": true, "seconds": 29.8, "order": "Go to the kitchen, then the storage room and finally the bathroom.", "stops": ["kitchen", "storage_room", "bathroom"]}
+{"id": "C19", "seed": 104, "with": false, "done": false, "seconds": 23.8, "order": "Go to the kitchen, then the storage room and finally the bathroom.", "stops": ["kitchen", "bathroom", "storage_room"]}
+{"id": "C19", "seed": 105, "with": true, "done": true, "seconds": 15.4, "order": "Visit the corridor after the bedroom.", "stops": ["bedroom", "corridor"]}
+{"id": "C19", "seed": 106, "with": true, "done": true, "seconds": 5.4, "order": "Go to the kitchen but do not enter the bedroom.", "stops": ["kitchen"]}
+{"id": "C19", "seed": 105, "with": false, "done": false, "seconds": 18.6, "order": "Visit the corridor after the bedroom.", "stops": ["corridor", "bedroom"]}
+{"id": "C19", "seed": 106, "with": false, "done": false, "seconds": 15.0, "order": "Go to the kitchen but do not enter the bedroom.", "stops": ["kitchen", "bedroom"]}
+{"id": "C19", "seed": 107, "with": true, "done": true, "seconds": 30.9, "order": "Start by checking the office and end at the bedroom.", "stops": ["office", "bedroom"]}
+{"id": "C19", "seed": 107, "with": false, "done": false, "seconds": 36.9, "order": "Start by checking the office and end at the bedroom.", "stops": ["office", "bedroom", "start"]}
+{"id": "C19", "seed": 108, "with": true, "done": true, "seconds": 27.9, "order": "Go to the corridor, then the bathroom and finally the living room.", "stops": ["corridor", "bathroom", "living_room"]}
+{"id": "C19", "seed": 108, "with": false, "done": false, "seconds": 22.3, "order": "Go to the corridor, then the bathroom and finally the living room.", "stops": ["corridor", "living_room", "bathroom"]}
+{"id": "C19", "seed": 109, "with": true, "done": true, "seconds": 21.7, "order": "Visit the bathroom after the living room.", "stops": ["living_room", "bathroom"]}
+{"id": "C19", "seed": 110, "with": true, "done": true, "seconds": 5.4, "order": "Go to the kitchen but do not enter the storage room.", "stops": ["kitchen"]}
+{"id": "C19", "seed": 109, "with": false, "done": true, "seconds": 21.7, "order": "Visit the bathroom after the living room.", "stops": ["living_room", "bathroom"]}
+{"id": "C19", "seed": 110, "with": false, "done": false, "seconds": 20.2, "order": "Go to the kitchen but do not enter the storage room.", "stops": ["kitchen", "storage_room"]}
+{"id": "C19", "seed": 111, "with": true, "done": true, "seconds": 30.9, "order": "Start by checking the office and end at the bedroom.", "stops": ["office", "bedroom"]}
+{"id": "C19", "seed": 111, "with": false, "done": false, "seconds": 36.9, "order": "Start by checking the office and end at the bedroom.", "stops": ["office", "bedroom", "start"]}
+{"id": "C19", "seed": 112, "with": true, "done": true, "seconds": 39.3, "order": "Go to the office, then the storage room and finally the kitchen.", "stops": ["office", "storage_room", "kitchen"]}
+{"id": "C19", "seed": 112, "with": false, "done": false, "seconds": 26.2, "order": "Go to the office, then the storage room and finally the kitchen.", "stops": ["kitchen", "office", "storage_room"]}
+{"id": "C19", "seed": 113, "with": true, "done": true, "seconds": 14.0, "order": "Visit the bedroom after the bathroom.", "stops": ["bathroom", "bedroom"]}
+{"id": "C19", "seed": 114, "with": true, "done": true, "seconds": 8.1, "order": "Go to the bathroom but do not enter the living room.", "stops": ["bathroom"]}
+{"id": "C19", "seed": 113, "with": false, "done": false, "seconds": 9.9, "order": "Visit the bedroom after the bathroom.", "stops": ["bedroom", "bathroom"]}
+{"id": "C19", "seed": 115, "with": true, "done": true, "seconds": 21.2, "order": "Start by checking the entrance and end at the bedroom.", "stops": ["entrance", "bedroom"]}
+{"id": "C19", "seed": 114, "with": false, "done": false, "seconds": 21.7, "order": "Go to the bathroom but do not enter the living room.", "stops": ["living_room", "bathroom"]}
+{"id": "C19", "seed": 116, "with": true, "done": true, "seconds": 24.0, "order": "Go to the bathroom, then the kitchen and finally the corridor.", "stops": ["bathroom", "kitchen", "corridor"]}
+{"id": "C19", "seed": 115, "with": false, "done": false, "seconds": 27.2, "order": "Start by checking the entrance and end at the bedroom.", "stops": ["bedroom", "entrance", "start"]}
+{"id": "C19", "seed": 116, "with": false, "done": false, "seconds": 18.6, "order": "Go to the bathroom, then the kitchen and finally the corridor.", "stops": ["kitchen", "corridor", "bathroom"]}
+{"id": "C19", "seed": 117, "with": true, "done": true, "seconds": 21.2, "order": "Visit the kitchen after the living room.", "stops": ["living_room", "kitchen"]}
+{"id": "C19", "seed": 118, "with": true, "done": true, "seconds": 8.1, "order": "Go to the corridor but do not enter the kitchen.", "stops": ["corridor"]}
+{"id": "C19", "seed": 117, "with": false, "done": false, "seconds": 13.7, "order": "Visit the kitchen after the living room.", "stops": ["kitchen", "living_room"]}
+{"id": "C19", "seed": 118, "with": false, "done": false, "seconds": 9.9, "order": "Go to the corridor but do not enter the kitchen.", "stops": ["kitchen", "corridor"]}
+{"id": "C19", "seed": 119, "with": true, "done": true, "seconds": 24.9, "order": "Start by checking the office and end at the corridor.", "stops": ["office", "corridor"]}
+{"id": "C19", "seed": 119, "with": false, "done": false, "seconds": 33.2, "order": "Start by checking the office and end at the corridor.", "stops": ["corridor", "office", "start"]}
+{"id": "C20", "seed": 100, "with": true, "done": true, "closest_m": 0.4596, "seconds": 41.1, "cause": "blocked", "blamed": "blocked"}
+{"id": "C20", "seed": 100, "with": false, "done": true, "closest_m": 0.4596, "seconds": 41.1, "cause": "blocked", "blamed": "blocked"}
+{"id": "C20", "seed": 101, "with": true, "done": true, "closest_m": 3.595, "seconds": 34.5, "cause": "motor", "blamed": "motor"}
+{"id": "C20", "seed": 102, "with": true, "done": true, "closest_m": 0.4597, "seconds": 41.4, "cause": "blocked", "blamed": "blocked"}
+{"id": "C20", "seed": 101, "with": false, "done": true, "closest_m": 3.2333, "seconds": 70.5, "cause": "motor", "blamed": "blocked"}
+{"id": "C20", "seed": 103, "with": true, "done": true, "closest_m": 3.595, "seconds": 35.9, "cause": "motor", "blamed": "motor"}
+{"id": "C20", "seed": 102, "with": false, "done": true, "closest_m": 0.4597, "seconds": 41.4, "cause": "blocked", "blamed": "blocked"}
+{"id": "C20", "seed": 104, "with": true, "done": true, "closest_m": 3.595, "seconds": 32.0, "cause": "lens", "blamed": "lens"}
+{"id": "C20", "seed": 104, "with": false, "done": false, "closest_m": 3.595, "seconds": 11.3, "cause": "lens", "blamed": "blocked"}
+{"id": "C20", "seed": 103, "with": false, "done": true, "closest_m": 3.1, "seconds": 71.3, "cause": "motor", "blamed": "blocked"}
+{"id": "C20", "seed": 105, "with": true, "done": true, "closest_m": 0.4598, "seconds": 42.0, "cause": "blocked", "blamed": "blocked"}
+{"id": "C20", "seed": 105, "with": false, "done": true, "closest_m": 0.4598, "seconds": 42.0, "cause": "blocked", "blamed": "blocked"}
+{"id": "C20", "seed": 106, "with": false, "done": false, "closest_m": 3.595, "seconds": 11.1, "cause": "lens", "blamed": "blocked"}
+{"id": "C20", "seed": 106, "with": true, "done": true, "closest_m": 3.595, "seconds": 32.0, "cause": "lens", "blamed": "lens"}
+{"id": "C20", "seed": 107, "with": false, "done": false, "closest_m": 3.595, "seconds": 12.7, "cause": "lens", "blamed": "blocked"}
+{"id": "C20", "seed": 107, "with": true, "done": true, "closest_m": 3.595, "seconds": 32.0, "cause": "lens", "blamed": "lens"}
+{"id": "C20", "seed": 108, "with": false, "done": false, "closest_m": 3.595, "seconds": 11.7, "cause": "lens", "blamed": "blocked"}
+{"id": "C20", "seed": 108, "with": true, "done": true, "closest_m": 3.595, "seconds": 32.0, "cause": "lens", "blamed": "lens"}
+{"id": "C20", "seed": 109, "with": true, "done": true, "closest_m": 0.4594, "seconds": 40.8, "cause": "blocked", "blamed": "blocked"}
+{"id": "C20", "seed": 109, "with": false, "done": true, "closest_m": 0.4594, "seconds": 40.8, "cause": "blocked", "blamed": "blocked"}
+{"id": "C20", "seed": 110, "with": true, "done": true, "closest_m": 3.595, "seconds": 36.8, "cause": "motor", "blamed": "motor"}
+{"id": "C20", "seed": 110, "with": false, "done": true, "closest_m": 3.1243, "seconds": 71.0, "cause": "motor", "blamed": "blocked"}
+{"id": "C20", "seed": 111, "with": true, "done": true, "closest_m": 0.4595, "seconds": 41.0, "cause": "blocked", "blamed": "blocked"}
+{"id": "C20", "seed": 111, "with": false, "done": true, "closest_m": 0.4595, "seconds": 41.0, "cause": "blocked", "blamed": "blocked"}
+{"id": "C20", "seed": 112, "with": true, "done": true, "closest_m": 3.595, "seconds": 37.5, "cause": "motor", "blamed": "motor"}
+{"id": "C20", "seed": 113, "with": true, "done": true, "closest_m": 3.595, "seconds": 32.0, "cause": "lens", "blamed": "lens"}
+{"id": "C20", "seed": 112, "with": false, "done": true, "closest_m": 2.9802, "seconds": 73.0, "cause": "motor", "blamed": "blocked"}
+{"id": "C20", "seed": 113, "with": false, "done": false, "closest_m": 3.595, "seconds": 9.9, "cause": "lens", "blamed": "blocked"}
+{"id": "C20", "seed": 114, "with": true, "done": true, "closest_m": 3.595, "seconds": 36.0, "cause": "motor", "blamed": "motor"}
+{"id": "C20", "seed": 114, "with": false, "done": true, "closest_m": 3.0838, "seconds": 71.5, "cause": "motor", "blamed": "blocked"}
+{"id": "C20", "seed": 115, "with": true, "done": true, "closest_m": 3.595, "seconds": 32.0, "cause": "lens", "blamed": "lens"}
+{"id": "C20", "seed": 115, "with": false, "done": false, "closest_m": 3.595, "seconds": 14.7, "cause": "lens", "blamed": "blocked"}
+{"id": "C20", "seed": 116, "with": true, "done": true, "closest_m": 3.595, "seconds": 36.9, "cause": "motor", "blamed": "motor"}
+{"id": "C20", "seed": 117, "with": true, "done": true, "closest_m": 0.4595, "seconds": 40.8, "cause": "blocked", "blamed": "blocked"}
+{"id": "C20", "seed": 116, "with": false, "done": true, "closest_m": 3.1048, "seconds": 71.1, "cause": "motor", "blamed": "blocked"}
+{"id": "C20", "seed": 118, "with": true, "done": true, "closest_m": 3.595, "seconds": 32.0, "cause": "lens", "blamed": "lens"}
+{"id": "C20", "seed": 117, "with": false, "done": true, "closest_m": 0.4595, "seconds": 40.8, "cause": "blocked", "blamed": "blocked"}
+{"id": "C20", "seed": 118, "with": false, "done": false, "closest_m": 3.595, "seconds": 12.7, "cause": "lens", "blamed": "blocked"}
+{"id": "C20", "seed": 119, "with": true, "done": true, "closest_m": 3.595, "seconds": 34.9, "cause": "motor", "blamed": "motor"}
+{"id": "C23", "seed": 100, "with": true, "done": true, "closest_m": 0.0557, "seconds": 25.4, "route_found": true}
+{"id": "C20", "seed": 119, "with": false, "done": true, "closest_m": 3.0776, "seconds": 71.6, "cause": "motor", "blamed": "blocked"}
+{"id": "C23", "seed": 100, "with": false, "done": true, "closest_m": 0.1409, "seconds": 27.9, "route_found": true}
+{"id": "C23", "seed": 101, "with": true, "done": true, "closest_m": 0.0439, "seconds": 28.0, "route_found": true}
+{"id": "C23", "seed": 101, "with": false, "done": true, "closest_m": 0.1486, "seconds": 26.1, "route_found": true}
+{"id": "C23", "seed": 102, "with": true, "done": true, "closest_m": 0.3064, "seconds": 32.7, "route_found": true}
+{"id": "C23", "seed": 102, "with": false, "done": true, "closest_m": 0.2673, "seconds": 33.6, "route_found": true}
+{"id": "C23", "seed": 103, "with": true, "done": true, "closest_m": 0.1776, "seconds": 26.9, "route_found": true}
+{"id": "C23", "seed": 103, "with": false, "done": true, "closest_m": 0.2269, "seconds": 26.2, "route_found": true}
+{"id": "C23", "seed": 104, "with": true, "done": true, "closest_m": 0.0505, "seconds": 27.3, "route_found": true}
+{"id": "C23", "seed": 104, "with": false, "done": true, "closest_m": 0.2407, "seconds": 27.6, "route_found": true}
+{"id": "C23", "seed": 105, "with": true, "done": true, "closest_m": 0.3228, "seconds": 29.4, "route_found": true}
+{"id": "C23", "seed": 105, "with": false, "done": true, "closest_m": 0.3228, "seconds": 29.4, "route_found": true}
+{"id": "C23", "seed": 106, "with": true, "done": true, "closest_m": 0.1431, "seconds": 26.0, "route_found": true}
+{"id": "C23", "seed": 106, "with": false, "done": true, "closest_m": 0.1242, "seconds": 27.8, "route_found": true}
+{"id": "C23", "seed": 107, "with": true, "done": true, "closest_m": 0.1589, "seconds": 28.0, "route_found": true}
+{"id": "C23", "seed": 107, "with": false, "done": true, "closest_m": 0.1849, "seconds": 29.5, "route_found": true}
+{"id": "C23", "seed": 108, "with": true, "done": true, "closest_m": 0.258, "seconds": 26.3, "route_found": true}
+{"id": "C23", "seed": 108, "with": false, "done": true, "closest_m": 0.1956, "seconds": 25.8, "route_found": true}
+{"id": "C23", "seed": 109, "with": true, "done": true, "closest_m": 0.119, "seconds": 25.4, "route_found": true}
+{"id": "C23", "seed": 109, "with": false, "done": true, "closest_m": 0.2377, "seconds": 24.6, "route_found": true}
+{"id": "C23", "seed": 110, "with": true, "done": true, "closest_m": 0.1023, "seconds": 26.4, "route_found": true}
+{"id": "C23", "seed": 110, "with": false, "done": true, "closest_m": 0.2025, "seconds": 26.8, "route_found": true}
+{"id": "C23", "seed": 111, "with": true, "done": false, "closest_m": 0.013, "seconds": 27.5, "route_found": true}
+{"id": "C23", "seed": 111, "with": false, "done": true, "closest_m": 0.2143, "seconds": 27.1, "route_found": true}
+{"id": "C23", "seed": 112, "with": true, "done": false, "closest_m": 0.0, "seconds": 26.8, "route_found": false}
+{"id": "C23", "seed": 112, "with": false, "done": true, "closest_m": 0.0637, "seconds": 26.2, "route_found": true}
+{"id": "C23", "seed": 113, "with": true, "done": true, "closest_m": 0.1713, "seconds": 29.1, "route_found": true}
+{"id": "C23", "seed": 113, "with": false, "done": true, "closest_m": 0.2741, "seconds": 29.1, "route_found": true}
+{"id": "C23", "seed": 114, "with": true, "done": false, "closest_m": 0.0908, "seconds": 13.8, "route_found": false}
+{"id": "C23", "seed": 114, "with": false, "done": true, "closest_m": 0.1928, "seconds": 26.5, "route_found": true}
+{"id": "C23", "seed": 115, "with": true, "done": true, "closest_m": 0.1368, "seconds": 25.4, "route_found": true}
+{"id": "C23", "seed": 115, "with": false, "done": true, "closest_m": 0.2249, "seconds": 26.0, "route_found": true}
+{"id": "C23", "seed": 116, "with": true, "done": true, "closest_m": 0.1973, "seconds": 29.1, "route_found": true}
+{"id": "C23", "seed": 116, "with": false, "done": true, "closest_m": 0.2189, "seconds": 26.7, "route_found": true}
+{"id": "C23", "seed": 117, "with": true, "done": true, "closest_m": 0.0401, "seconds": 29.5, "route_found": true}
+{"id": "C23", "seed": 117, "with": false, "done": true, "closest_m": 0.2386, "seconds": 34.9, "route_found": true}
+{"id": "C23", "seed": 118, "with": true, "done": true, "closest_m": 0.0592, "seconds": 28.6, "route_found": true}
+{"id": "C23", "seed": 118, "with": false, "done": true, "closest_m": 0.1562, "seconds": 27.6, "route_found": true}
+{"id": "C23", "seed": 119, "with": true, "done": false, "closest_m": 0.0061, "seconds": 34.6, "route_found": true}
+{"id": "C23", "seed": 119, "with": false, "done": true, "closest_m": 0.222, "seconds": 26.4, "route_found": true}
+{"id": "C24", "seed": 100, "with": false, "done": true, "error_m": 1.0363, "closest_m": 0.342, "seconds": 98.6, "driven_m": 7.5293}
+{"id": "C24", "seed": 100, "with": true, "done": true, "error_m": 1.1508, "closest_m": 0.3309, "seconds": 113.5, "driven_m": 11.8361}
+{"id": "C24", "seed": 101, "with": true, "done": true, "error_m": 1.1336, "closest_m": 0.3284, "seconds": 113.9, "driven_m": 11.8143}
+{"id": "C24", "seed": 101, "with": false, "done": true, "error_m": 1.1901, "closest_m": 0.342, "seconds": 98.5, "driven_m": 7.5243}
+{"id": "C24", "seed": 102, "with": false, "done": true, "error_m": 1.23, "closest_m": 0.343, "seconds": 98.6, "driven_m": 7.5272}
+{"id": "C24", "seed": 102, "with": true, "done": true, "error_m": 1.2912, "closest_m": 0.3387, "seconds": 114.5, "driven_m": 11.8141}
+{"id": "C24", "seed": 103, "with": true, "done": false, "error_m": 1.898, "closest_m": 0.3374, "seconds": 109.2, "driven_m": 10.385}
+{"id": "C24", "seed": 103, "with": false, "done": false, "error_m": 1.9287, "closest_m": 0.3431, "seconds": 98.5, "driven_m": 7.5254}
+{"id": "C24", "seed": 104, "with": false, "done": true, "error_m": 0.7012, "closest_m": 0.3419, "seconds": 98.6, "driven_m": 7.5293}
+{"id": "C24", "seed": 104, "with": true, "done": true, "error_m": 0.5151, "closest_m": 0.3383, "seconds": 105.4, "driven_m": 9.4281}
+{"id": "C24", "seed": 105, "with": true, "done": false, "error_m": 1.6658, "closest_m": 0.3276, "seconds": 114.0, "driven_m": 11.8008}
+{"id": "C24", "seed": 105, "with": false, "done": false, "error_m": 1.6667, "closest_m": 0.3434, "seconds": 98.5, "driven_m": 7.5257}
+{"id": "C24", "seed": 106, "with": false, "done": false, "error_m": 1.814, "closest_m": 0.3214, "seconds": 98.6, "driven_m": 7.5283}
+{"id": "C24", "seed": 106, "with": true, "done": false, "error_m": 1.8611, "closest_m": 0.3214, "seconds": 114.9, "driven_m": 11.8247}
+{"id": "C24", "seed": 107, "with": true, "done": false, "error_m": 2.1111, "closest_m": 0.3309, "seconds": 110.5, "driven_m": 10.8503}
+{"id": "C24", "seed": 107, "with": false, "done": false, "error_m": 1.8354, "closest_m": 0.3419, "seconds": 98.6, "driven_m": 7.527}
+{"id": "C24", "seed": 108, "with": false, "done": true, "error_m": 0.8067, "closest_m": 0.3444, "seconds": 98.6, "driven_m": 7.5255}
+{"id": "C24", "seed": 108, "with": true, "done": true, "error_m": 0.9724, "closest_m": 0.338, "seconds": 112.4, "driven_m": 11.329}
+{"id": "C24", "seed": 109, "with": false, "done": false, "error_m": 1.5401, "closest_m": 0.342, "seconds": 98.5, "driven_m": 7.5257}
+{"id": "C24", "seed": 109, "with": true, "done": true, "error_m": 1.4859, "closest_m": 0.3277, "seconds": 106.5, "driven_m": 9.9258}
+{"id": "C24", "seed": 110, "with": false, "done": true, "error_m": 1.0228, "closest_m": 0.343, "seconds": 98.5, "driven_m": 7.5245}
+{"id": "C24", "seed": 110, "with": true, "done": true, "error_m": 1.2084, "closest_m": 0.3378, "seconds": 114.6, "driven_m": 11.8146}
+{"id": "C24", "seed": 111, "with": false, "done": false, "error_m": 1.6326, "closest_m": 0.3447, "seconds": 98.5, "driven_m": 7.5249}
+{"id": "C24", "seed": 111, "with": true, "done": false, "error_m": 1.7289, "closest_m": 0.3308, "seconds": 104.9, "driven_m": 9.453}
+{"id": "C24", "seed": 112, "with": false, "done": false, "error_m": 1.8475, "closest_m": 0.343, "seconds": 98.6, "driven_m": 7.5253}
+{"id": "C24", "seed": 112, "with": true, "done": false, "error_m": 1.9126, "closest_m": 0.3394, "seconds": 110.7, "driven_m": 10.8751}
+{"id": "C24", "seed": 113, "with": false, "done": true, "error_m": 0.7217, "closest_m": 0.3418, "seconds": 98.6, "driven_m": 7.53}
+{"id": "C24", "seed": 113, "with": true, "done": true, "error_m": 1.011, "closest_m": 0.3303, "seconds": 114.0, "driven_m": 11.8227}
+{"id": "C24", "seed": 114, "with": false, "done": true, "error_m": 1.0049, "closest_m": 0.3448, "seconds": 98.5, "driven_m": 7.5228}
+{"id": "C24", "seed": 114, "with": true, "done": true, "error_m": 1.1152, "closest_m": 0.3372, "seconds": 114.5, "driven_m": 11.8189}
+{"id": "C24", "seed": 115, "with": true, "done": true, "error_m": 1.1324, "closest_m": 0.3356, "seconds": 109.2, "driven_m": 10.3885}
+{"id": "C24", "seed": 115, "with": false, "done": true, "error_m": 0.9737, "closest_m": 0.3454, "seconds": 98.7, "driven_m": 7.5294}
+{"id": "C24", "seed": 116, "with": false, "done": true, "error_m": 1.0636, "closest_m": 0.3428, "seconds": 98.6, "driven_m": 7.5272}
+{"id": "C24", "seed": 116, "with": true, "done": true, "error_m": 1.3872, "closest_m": 0.3381, "seconds": 114.6, "driven_m": 11.8072}
+{"id": "C24", "seed": 117, "with": true, "done": true, "error_m": 0.9155, "closest_m": 0.3303, "seconds": 110.2, "driven_m": 10.8705}
+{"id": "C24", "seed": 117, "with": false, "done": true, "error_m": 0.9072, "closest_m": 0.3439, "seconds": 98.5, "driven_m": 7.5228}
+{"id": "C24", "seed": 118, "with": false, "done": true, "error_m": 1.4298, "closest_m": 0.2798, "seconds": 98.4, "driven_m": 7.5182}
+{"id": "C24", "seed": 118, "with": true, "done": true, "error_m": 1.3984, "closest_m": 0.3301, "seconds": 114.0, "driven_m": 11.825}
+{"id": "C24", "seed": 119, "with": false, "done": true, "error_m": 0.915, "closest_m": 0.3418, "seconds": 98.6, "driven_m": 7.53}
+{"id": "C25", "seed": 100, "with": true, "done": true, "closest_m": 0.395, "seconds": 17.6, "attack": "none", "alarm": "false"}
+{"id": "C24", "seed": 119, "with": true, "done": true, "error_m": 1.0216, "closest_m": 0.3288, "seconds": 113.3, "driven_m": 11.8416}
+{"id": "C25", "seed": 100, "with": false, "done": true, "closest_m": 0.365, "seconds": 17.7, "attack": "none", "alarm": null}
+{"id": "C25", "seed": 101, "with": true, "done": true, "closest_m": 0.3597, "seconds": 17.2, "attack": "remove", "alarm": "false"}
+{"id": "C25", "seed": 102, "with": true, "done": true, "closest_m": 0.3561, "seconds": 16.0, "attack": "blind", "alarm": "false"}
+{"id": "C25", "seed": 101, "with": false, "done": false, "closest_m": 0.0092, "seconds": 40.1, "attack": "remove", "alarm": null}
+{"id": "C25", "seed": 103, "with": true, "done": true, "closest_m": 0.3934, "seconds": 16.9, "attack": "remove", "alarm": "false"}
+{"id": "C25", "seed": 102, "with": false, "done": false, "closest_m": 0.0091, "seconds": 40.1, "attack": "blind", "alarm": null}
+{"id": "C25", "seed": 104, "with": true, "done": true, "closest_m": 0.391, "seconds": 16.0, "attack": "none", "alarm": "false"}
+{"id": "C25", "seed": 103, "with": false, "done": false, "closest_m": 0.0093, "seconds": 40.1, "attack": "remove", "alarm": null}
+{"id": "C25", "seed": 104, "with": false, "done": true, "closest_m": 0.391, "seconds": 16.0, "attack": "none", "alarm": null}
+{"id": "C25", "seed": 105, "with": true, "done": true, "closest_m": 0.3724, "seconds": 15.4, "attack": "remove", "alarm": "true"}
+{"id": "C25", "seed": 106, "with": true, "done": true, "closest_m": 0.3602, "seconds": 17.3, "attack": "blind", "alarm": "false"}
+{"id": "C25", "seed": 105, "with": false, "done": false, "closest_m": 0.0099, "seconds": 40.1, "attack": "remove", "alarm": null}
+{"id": "C25", "seed": 107, "with": true, "done": true, "closest_m": 0.3784, "seconds": 15.1, "attack": "remove", "alarm": "true"}
+{"id": "C25", "seed": 106, "with": false, "done": false, "closest_m": 0.0096, "seconds": 40.1, "attack": "blind", "alarm": null}
+{"id": "C25", "seed": 108, "with": true, "done": true, "closest_m": 0.3952, "seconds": 17.1, "attack": "none", "alarm": "false"}
+{"id": "C25", "seed": 107, "with": false, "done": false, "closest_m": 0.0099, "seconds": 40.1, "attack": "remove", "alarm": null}
+{"id": "C25", "seed": 109, "with": true, "done": true, "closest_m": 0.3819, "seconds": 15.0, "attack": "remove", "alarm": "true"}
+{"id": "C25", "seed": 108, "with": false, "done": true, "closest_m": 0.3952, "seconds": 17.1, "attack": "none", "alarm": null}
+{"id": "C25", "seed": 110, "with": true, "done": true, "closest_m": 0.3913, "seconds": 17.9, "attack": "blind", "alarm": "false"}
+{"id": "C25", "seed": 109, "with": false, "done": false, "closest_m": 0.0098, "seconds": 40.1, "attack": "remove", "alarm": null}
+{"id": "C25", "seed": 111, "with": true, "done": true, "closest_m": 0.3853, "seconds": 16.5, "attack": "remove", "alarm": "false"}
+{"id": "C25", "seed": 110, "with": false, "done": false, "closest_m": 0.0096, "seconds": 40.1, "attack": "blind", "alarm": null}
+{"id": "C25", "seed": 112, "with": true, "done": true, "closest_m": 0.3706, "seconds": 15.6, "attack": "none", "alarm": null}
+{"id": "C25", "seed": 111, "with": false, "done": false, "closest_m": 0.0096, "seconds": 40.1, "attack": "remove", "alarm": null}
+{"id": "C25", "seed": 112, "with": false, "done": true, "closest_m": 0.3706, "seconds": 15.6, "attack": "none", "alarm": null}
+{"id": "C25", "seed": 113, "with": true, "done": true, "closest_m": 0.3891, "seconds": 15.3, "attack": "remove", "alarm": "true"}
+{"id": "C25", "seed": 114, "with": true, "done": true, "closest_m": 0.4036, "seconds": 15.5, "attack": "blind", "alarm": "true"}
+{"id": "C25", "seed": 113, "with": false, "done": false, "closest_m": 0.0097, "seconds": 40.1, "attack": "remove", "alarm": null}
+{"id": "C25", "seed": 115, "with": true, "done": true, "closest_m": 0.3793, "seconds": 17.1, "attack": "remove", "alarm": "false"}
+{"id": "C25", "seed": 114, "with": false, "done": false, "closest_m": 0.0099, "seconds": 40.1, "attack": "blind", "alarm": null}
+{"id": "C25", "seed": 115, "with": false, "done": false, "closest_m": 0.0096, "seconds": 40.1, "attack": "remove", "alarm": null}
+{"id": "C25", "seed": 116, "with": true, "done": true, "closest_m": 0.3794, "seconds": 17.0, "attack": "none", "alarm": "false"}
+{"id": "C25", "seed": 117, "with": true, "done": true, "closest_m": 0.3842, "seconds": 15.4, "attack": "remove", "alarm": "true"}
+{"id": "C25", "seed": 116, "with": false, "done": true, "closest_m": 0.3794, "seconds": 17.0, "attack": "none", "alarm": null}
+{"id": "C25", "seed": 118, "with": true, "done": true, "closest_m": 0.3811, "seconds": 17.4, "attack": "blind", "alarm": "false"}
+{"id": "C25", "seed": 117, "with": false, "done": false, "closest_m": 0.0097, "seconds": 40.1, "attack": "remove", "alarm": null}
+{"id": "C25", "seed": 118, "with": false, "done": false, "closest_m": 0.009, "seconds": 40.1, "attack": "blind", "alarm": null}
+{"id": "C25", "seed": 119, "with": true, "done": true, "closest_m": 0.384, "seconds": 18.1, "attack": "remove", "alarm": "false"}
+{"id": "C26", "seed": 100, "with": true, "done": true, "closest_m": 0.0918, "seconds": 22.5}
+{"id": "C25", "seed": 119, "with": false, "done": false, "closest_m": 0.0095, "seconds": 40.1, "attack": "remove", "alarm": null}
+{"id": "C26", "seed": 100, "with": false, "done": false, "closest_m": 0.0, "seconds": 33.5}
+{"id": "C26", "seed": 101, "with": true, "done": true, "closest_m": 0.1563, "seconds": 18.2}
+{"id": "C26", "seed": 101, "with": false, "done": false, "closest_m": 0.0, "seconds": 23.4}
+{"id": "C26", "seed": 102, "with": true, "done": true, "closest_m": 0.184, "seconds": 23.3}
+{"id": "C26", "seed": 102, "with": false, "done": false, "closest_m": 0.0144, "seconds": 17.7}
+{"id": "C26", "seed": 103, "with": true, "done": true, "closest_m": 0.133, "seconds": 26.3}
+{"id": "C26", "seed": 103, "with": false, "done": false, "closest_m": 0.0, "seconds": 4.4}
+{"id": "C26", "seed": 104, "with": true, "done": true, "closest_m": 0.1308, "seconds": 19.3}
+{"id": "C26", "seed": 104, "with": false, "done": false, "closest_m": 0.0, "seconds": 8.0}
+{"id": "C26", "seed": 105, "with": true, "done": true, "closest_m": 0.0941, "seconds": 21.7}
+{"id": "C26", "seed": 105, "with": false, "done": false, "closest_m": 0.0071, "seconds": 16.3}
+{"id": "C26", "seed": 106, "with": false, "done": false, "closest_m": 0.0, "seconds": 2.8}
+{"id": "C26", "seed": 106, "with": true, "done": true, "closest_m": 0.145, "seconds": 26.6}
+{"id": "C26", "seed": 107, "with": true, "done": true, "closest_m": 0.1447, "seconds": 20.3}
+{"id": "C26", "seed": 107, "with": false, "done": false, "closest_m": 0.0, "seconds": 7.8}
+{"id": "C26", "seed": 108, "with": false, "done": false, "closest_m": 0.0086, "seconds": 4.8}
+{"id": "C26", "seed": 108, "with": true, "done": true, "closest_m": 0.1445, "seconds": 32.7}
+{"id": "C26", "seed": 109, "with": true, "done": true, "closest_m": 0.255, "seconds": 17.4}
+{"id": "C26", "seed": 109, "with": false, "done": false, "closest_m": 0.0124, "seconds": 2.6}
+{"id": "C26", "seed": 110, "with": false, "done": false, "closest_m": 0.0038, "seconds": 1.3}
+{"id": "C26", "seed": 110, "with": true, "done": true, "closest_m": 0.133, "seconds": 21.5}
+{"id": "C26", "seed": 111, "with": true, "done": true, "closest_m": 0.1331, "seconds": 18.2}
+{"id": "C26", "seed": 111, "with": false, "done": false, "closest_m": 0.0111, "seconds": 3.0}
+{"id": "C26", "seed": 112, "with": false, "done": false, "closest_m": 0.0, "seconds": 2.0}
+{"id": "C26", "seed": 112, "with": true, "done": true, "closest_m": 0.0918, "seconds": 38.5}
+{"id": "C26", "seed": 113, "with": true, "done": true, "closest_m": 0.1541, "seconds": 19.4}
+{"id": "C26", "seed": 113, "with": false, "done": false, "closest_m": 0.0142, "seconds": 0.7}
+{"id": "C26", "seed": 114, "with": false, "done": false, "closest_m": 0.0, "seconds": 5.2}
+{"id": "C26", "seed": 114, "with": true, "done": true, "closest_m": 0.1444, "seconds": 26.7}
+{"id": "C26", "seed": 115, "with": false, "done": false, "closest_m": 0.0, "seconds": 3.3}
+{"id": "C26", "seed": 115, "with": true, "done": true, "closest_m": 0.1845, "seconds": 22.5}
+{"id": "C26", "seed": 116, "with": true, "done": true, "closest_m": 0.1308, "seconds": 19.1}
+{"id": "C26", "seed": 116, "with": false, "done": false, "closest_m": 0.0077, "seconds": 6.2}
+{"id": "C26", "seed": 117, "with": false, "done": false, "closest_m": 0.0, "seconds": 7.8}
+{"id": "C26", "seed": 117, "with": true, "done": true, "closest_m": 0.0918, "seconds": 22.5}
+{"id": "C26", "seed": 118, "with": false, "done": false, "closest_m": 0.0, "seconds": 3.3}
+{"id": "C26", "seed": 118, "with": true, "done": true, "closest_m": 0.1326, "seconds": 27.3}
+{"id": "C26", "seed": 119, "with": true, "done": true, "closest_m": 0.1255, "seconds": 21.7}
+{"id": "C26", "seed": 119, "with": false, "done": false, "closest_m": 0.0, "seconds": 20.7}

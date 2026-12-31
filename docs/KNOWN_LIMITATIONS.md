@@ -30,7 +30,7 @@ Last reviewed: 2026-12-31. This page says what DynNav cannot show today. For wha
 | Limitation | What it means |
 |---|---|
 | One fixed scene per robot | Each robot repeated its own mission ten times, [270 of 270 finished](../results/mission_repeats/RESULTS.md). This shows that the system runs reliably, not that a method works in other places. |
-| Not every robot runs its own planner | Many missions run the contribution as a live node beside the standard Nav2 stack. Each contribution's `robot/README.md` says which. |
+| In the ROS 2 missions many robots only watch | There, 19 contributions work on live sensor data without driving. These robots do drive with their own algorithm in [separate Gazebo scenes](../results/closed_loop/RESULTS.md), without ROS, and most of them get their position from the simulator. |
 | No stable effect of history-aware planning in Gazebo | Integration works, but the difference in trigger exposure between planners was not stable across reruns. |
 | Start-up can stall | Nav2 or SLAM sometimes does not become ready on a shared CI machine. The harness relaunches only before any motion and records it. |
 | Tight timing gates | A run is rejected when executed-pose samples are too far apart. On a loaded machine this rejects some runs that would otherwise count. |

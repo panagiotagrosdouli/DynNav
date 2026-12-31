@@ -1,5 +1,17 @@
 # C20 — Clarity research robot
 
+<!-- closed-loop:start -->
+
+## What its algorithm does in Gazebo
+
+- **ROS 2 mission:** the robot stands still while C20 works on its live sensor data. Finished in [10 of 10 repetitions](../../../results/mission_repeats/RESULTS.md).
+- **Drive of its own:** the robot must recover from one of three failures. C20 decides: recovery, from the failure report. Done in 20 of 20 scenes; the plain alternative (always drives around) in 13. [All robots](../../../results/closed_loop/RESULTS.md) · [run it](../../../scripts/closed_loop/README.md)
+- No difference between the two was shown.
+
+Simulation only; no physical robot.
+
+<!-- closed-loop:end -->
+
 ## Recorded Gazebo motion · C20
 
 ![C20 Gazebo](rendered.gif)
@@ -14,7 +26,7 @@ Five observed camera frames. Motion commissioning recorded scan × 27, rgb × 16
 
 **Model:** [SDF](model.sdf). Differential-drive chassis 0.52 × 0.30 m, sensors imu, lidar, rgb. Separate ROS 2 / Gazebo topics under `/model/c20/` (cmd_vel, odometry, ground_truth, imu and configured rendering sensors).
 
-**Commissioning:** isolated velocity/turn profile with independent simulator world-pose measurements; the original contribution algorithm is not yet connected to this commissioning driver. The intended mission is not the commissioning pass criterion.
+**Commissioning:** isolated velocity/turn profile with independent simulator world-pose measurements; this first short drive does not use the contribution's algorithm; the missions at the top of this page do. The intended mission is not the commissioning pass criterion.
 
 **Authentic dataset candidates:** RoboCup 2023-2024 ROSbag; new independently labeled navigation failures. See the parent contribution for retained evidence; this robot directory does not assert acquisition or physical deployment.
 
@@ -32,4 +44,4 @@ Run from the repository root using the [fleet guide](../../../robots/README.md).
 
 ## Dedicated ROS 2 navigation candidate
 
-[Shared dedicated robot bringup](../../../scripts/dedicated_robot/README.md) generates the C20 Clarity SDF/URDF, sensor bridge, TF, SLAM and Nav2 configuration from this robot's own model. Baseline Nav2 is for common-stack commissioning only; it does not replace or validate this contribution's research algorithm. Dedicated runtime validation is pending; no physical robot is claimed.
+[Shared dedicated robot bringup](../../../scripts/dedicated_robot/README.md) generates the C20 Clarity SDF/URDF, sensor bridge, TF, SLAM and Nav2 configuration from this robot's own model. Baseline Nav2 is for common-stack commissioning only; it does not replace or validate this contribution's research algorithm. No physical robot is claimed.
