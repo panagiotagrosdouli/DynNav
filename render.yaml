@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: dynnav-researcher-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile.researcher
+    dockerContext: .
+    healthCheckPath: /health
+    plan: free
+    envVars:
+      - key: DYNNAV_CORS_ORIGINS
+        value: https://dyn-nav.vercel.app
+      - key: DYNNAV_ARTIFACT_ROOT
+        value: /workspace/artifacts/researcher

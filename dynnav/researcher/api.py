@@ -44,7 +44,10 @@ def create_app(service: ExperimentService | None = None) -> FastAPI:
             "and reproducibility artifacts."
         ),
     )
-    origins = os.environ.get("DYNNAV_CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
+    origins = os.environ.get(
+        "DYNNAV_CORS_ORIGINS",
+        "http://localhost:3000,http://127.0.0.1:3000,https://dyn-nav.vercel.app",
+    ).split(",")
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[origin.strip() for origin in origins if origin.strip()],
