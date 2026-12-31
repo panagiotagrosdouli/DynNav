@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-12-31 · Stricter evidence checks
+
+- A mission or navigation probe now fails if the simulation clock jumps back during the attempt, so results from two simulator runs cannot be combined (from #532).
+- The orchestrator refuses a merge unless the review policy lists no bypass users, teams or apps, and rejects invalid leases and changed archives (from #587 and #592).
+
 ## 2026-12-31 · Robot wheels
 
 - All 27 robots touched the floor on the inner edge of their wheels, so wheel odometry under-reported turns by about 12%. A crowned tread brings the error to 0.04% ([measurements](results/robot_odometry/README.md)). Missions recorded before this date used the old wheels.

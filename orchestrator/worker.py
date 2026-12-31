@@ -8,10 +8,14 @@ import signal
 import stat
 import shutil
 import subprocess
+import tempfile
 import time
 import zipfile
 from pathlib import Path
 from .config import ROLES
+
+
+ARCHIVE_SIZE_LIMIT = 512 * 1024 * 1024
 
 
 def contained(root, path):
@@ -21,33 +25,47 @@ def contained(root, path):
     return p
 
 
-def digest(stream):
+def digest(stream, *, max_bytes=None, copy_to=None):
+    """Hash a bounded read, optionally writing the very same bytes to a snapshot."""
     h=hashlib.sha256()
-    for block in iter(lambda: stream.read(1024*1024),b''): h.update(block)
+    total=0
+    for block in iter(lambda: stream.read(1024*1024),b''):
+        total+=len(block)
+        if max_bytes is not None and total>max_bytes:
+            raise ValueError("Archive exceeds local resource cap")
+        if copy_to is not None and copy_to.write(block)!=len(block):
+            raise OSError("Incomplete archive snapshot write")
+        h.update(block)
     return h.hexdigest()
 
 
-def archive_audit(root,payload):
+def archive_audit(root,payload,workspace=None):
     path=contained(root,payload['path'])
     flags=os.O_RDONLY | getattr(os,'O_NOFOLLOW',0) | getattr(os,'O_NONBLOCK',0)
-    with os.fdopen(os.open(path,flags),'rb') as archive:
-        info=os.fstat(archive.fileno())
-        if not stat.S_ISREG(info.st_mode) or info.st_size>512*1024*1024:
+    # A private temporary file binds the pinned digest and every ZIP member to
+    # identical bytes, even if a concurrent publisher changes and restores the
+    # open source inode between digest checks. No member is ever extracted.
+    with os.fdopen(os.open(path,flags),'rb',buffering=0) as source:
+        info=os.fstat(source.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_size>ARCHIVE_SIZE_LIMIT:
             raise ValueError("Invalid archive type or size")
-        actual=digest(archive)
-        if actual!=payload['sha256']: raise ValueError("Archive SHA-256 mismatch")
-        archive.seek(0)
-        with zipfile.ZipFile(archive) as z:
-            infos=z.infolist()
-            if len(infos)>10000 or sum(i.file_size for i in infos)>512*1024*1024:
-                raise ValueError("Archive exceeds local resource cap")
-            if len({i.filename for i in infos})!=len(infos): raise ValueError("Duplicate ZIP members")
-            files={}
-            for i in infos:
-                if not i.is_dir():
-                    with z.open(i) as f: files[i.filename]=digest(f)  # CRC checked by complete read
-        archive.seek(0)
-        if digest(archive)!=actual: raise ValueError("Archive changed during audit")
+        with tempfile.TemporaryFile(dir=workspace) as archive:
+            actual=digest(source,max_bytes=ARCHIVE_SIZE_LIMIT,copy_to=archive)
+            if actual!=payload['sha256']: raise ValueError("Archive SHA-256 mismatch")
+            archive.seek(0)
+            with zipfile.ZipFile(archive) as z:
+                infos=z.infolist()
+                if len(infos)>10000 or sum(i.file_size for i in infos)>ARCHIVE_SIZE_LIMIT:
+                    raise ValueError("Archive exceeds local resource cap")
+                if len({i.filename for i in infos})!=len(infos): raise ValueError("Duplicate ZIP members")
+                files={}
+                for i in infos:
+                    if not i.is_dir():
+                        with z.open(i) as f: files[i.filename]=digest(f)  # CRC checked by complete read
+        # Preserve the source-change rejection, but inventory only the private
+        # snapshot. Bound this reread too, in case the source has grown.
+        source.seek(0)
+        if digest(source,max_bytes=ARCHIVE_SIZE_LIMIT)!=actual: raise ValueError("Archive changed during audit")
     return {'sha256':actual,'members':files,'validation':'retained archive integrity; no new experiment'}
 
 
@@ -112,7 +130,7 @@ def codex_audit(task,root,workspace,data):
 
 def execute(task,root,workspace):
     data=json.loads(task['payload'])
-    if task['kind']=='archive': return archive_audit(root,data)
+    if task['kind']=='archive': return archive_audit(root,data,workspace)
     if task['kind']=='git_audit': return git_audit(root,data)
     if task['kind']=='simulation_audit':
         from .simulation import simulation_audit
@@ -127,7 +145,11 @@ def child(task,root,workspace,pipe):
         if os.name=='posix':
             import resource
             resource.setrlimit(resource.RLIMIT_CPU,(task['timeout']+5,task['timeout']+5))
-            resource.setrlimit(resource.RLIMIT_FSIZE,(256*1024*1024,256*1024*1024))
+            # Only the archive handler writes a private, byte-counted snapshot.
+            # Permit its existing 512 MiB input cap; other task kinds retain
+            # their 256 MiB file limit.
+            file_limit=ARCHIVE_SIZE_LIMIT if task['kind']=='archive' else 256*1024*1024
+            resource.setrlimit(resource.RLIMIT_FSIZE,(file_limit,file_limit))
         pipe.send((True,execute(task,root,workspace)))
     except Exception as exc:
         pipe.send((False,{'error':type(exc).__name__+': '+str(exc)[:500]}))
