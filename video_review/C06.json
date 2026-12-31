@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "contribution": "C06",
+  "arm": "default",
+  "scope": "scoped_experiment",
+  "source_revision": "d353b7dcf964f1132abe7dc4f75bd572040a5478",
+  "run_id": "52955099589",
+  "experiment_exit_code": 0,
+  "duration_seconds": 8.875,
+  "capture": "original Gazebo and RViz X11 screen recording",
+  "physical_robot_trials": 0,
+  "sha256": {
+    "mission.mp4": "feae0dcd98002888353fe2041acff926ce2bfe872b087c2bdf9f34999acda271",
+    "preview.gif": "4b4609b0550ee9dc6e11617d920bbead46e3ac9233e3a573f43ef2e6994aa704",
+    "video_metadata.json": "e9b806a6484fe143bbcb747ab9ad31cf302eb629bfaed13397d61f98ee460278",
+    "windows.txt": "86cff419e80db053137ad01df16a9ef147c8706fa3e54b3b4d3288fa6f75e54a"
+  }
+}
