@@ -1,5 +1,16 @@
 # C19 — Hermes research robot
 
+<!-- closed-loop:start -->
+
+## What its algorithm does in Gazebo
+
+- **ROS 2 mission:** the robot stands still while C19 works on its live sensor data. Finished in [10 of 10 repetitions](../../../results/mission_repeats/RESULTS.md).
+- **Drive of its own:** the robot must visit the ordered places in order. C19 decides: stops, read from a written order. Done in 20 of 20 scenes; the plain alternative (place names in list order) in 1. [All robots](../../../results/closed_loop/RESULTS.md) · [run it](../../../scripts/closed_loop/README.md)
+
+Simulation only; no physical robot.
+
+<!-- closed-loop:end -->
+
 ## Recorded Gazebo motion · C19
 
 ![C19 Gazebo](rendered.gif)
@@ -14,7 +25,7 @@ Five observed camera frames. Motion commissioning recorded rgb × 16. The shared
 
 **Model:** [SDF](model.sdf). Differential-drive chassis 0.50 × 0.30 m, sensors imu, rgb. Separate ROS 2 / Gazebo topics under `/model/c19/` (cmd_vel, odometry, ground_truth, imu and configured rendering sensors).
 
-**Commissioning:** isolated velocity/turn profile with independent simulator world-pose measurements; the original contribution algorithm is not yet connected to this commissioning driver. The intended mission is not the commissioning pass criterion.
+**Commissioning:** isolated velocity/turn profile with independent simulator world-pose measurements; this first short drive does not use the contribution's algorithm; the missions at the top of this page do. The intended mission is not the commissioning pass criterion.
 
 **Authentic dataset candidates:** new reviewed operator commands; SCAND context only. See the parent contribution for retained evidence; this robot directory does not assert acquisition or physical deployment.
 
@@ -32,4 +43,4 @@ Run from the repository root using the [fleet guide](../../../robots/README.md).
 
 ## Dedicated ROS 2 navigation candidate
 
-[Shared dedicated robot bringup](../../../scripts/dedicated_robot/README.md) generates the C19 Hermes SDF/URDF, sensor bridge, TF, SLAM and Nav2 configuration from this robot's own model. Baseline Nav2 is for common-stack commissioning only; it does not replace or validate this contribution's research algorithm. Dedicated runtime validation is pending; no physical robot is claimed.
+[Shared dedicated robot bringup](../../../scripts/dedicated_robot/README.md) generates the C19 Hermes SDF/URDF, sensor bridge, TF, SLAM and Nav2 configuration from this robot's own model. Baseline Nav2 is for common-stack commissioning only; it does not replace or validate this contribution's research algorithm. No physical robot is claimed.

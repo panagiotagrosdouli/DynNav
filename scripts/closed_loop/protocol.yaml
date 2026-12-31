@@ -35,3 +35,9 @@ missions:
   C24: choosing the next views
   C25: manipulated lidar
   C26: vote among robots
+
+# Added after all trials were kept.
+contact_check: >
+  The outline that measures contact had points 5 cm apart and could miss a light touch. It now has a point every
+  centimetre. All C05 and C09 drives and the closest calls of C12, C15 and C23 were driven again with it (98 drives):
+  no outcome changed. The published trials are the original ones.

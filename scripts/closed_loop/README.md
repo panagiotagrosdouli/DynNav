@@ -1,10 +1,10 @@
 # Drive a robot with its own algorithm
 
-Nineteen robots whose ROS 2 missions only watch their sensors drive here in Gazebo, and the contribution's own code decides what they do. Run `python scripts/closed_loop/report.py` after collecting the kept trials to generate the results table; the [closed-loop workflow](../../.github/workflows/closed-loop.yml) checks that table against its retained trials.
+Nineteen robots whose ROS 2 missions only watch their sensors drive here in Gazebo, and the contribution's own code decides what they do. [Results](../../results/closed_loop/RESULTS.md)
 
 ## Run it
 
-You need Gazebo Harmonic with its Python packages (`gz.sim8`, `gz.transport13`), and NumPy, SciPy, PyYAML. C12 and C24 also need PyTorch. ROS is not needed.
+You need Gazebo Harmonic with its Python packages (`gz.sim8`, `gz.transport13`), NumPy, SciPy, PyYAML and pydantic. C12 and C24 also need PyTorch. ROS is not needed.
 
 ```bash
 python scripts/closed_loop/run.py --ids C18 --seeds 1 --show    # one scene, with and without the contribution

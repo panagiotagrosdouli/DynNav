@@ -5,6 +5,17 @@
 
 [Research contribution](../README.md) · [Ελληνικά](../README_GR.md)
 
+<!-- closed-loop:start -->
+
+## What its algorithm does in Gazebo
+
+- **ROS 2 mission:** the robot stands still while C10 judges the distance to a person-sized pillar. Finished in [10 of 10 repetitions](../../../results/mission_repeats/RESULTS.md).
+- **Drive of its own:** the robot must pass two people slowly enough. C10 decides: speed near people. Done in 20 of 20 scenes; the plain alternative (full speed) in 0. [All robots](../../../results/closed_loop/RESULTS.md) · [run it](../../../scripts/closed_loop/README.md)
+
+Simulation only; no physical robot.
+
+<!-- closed-loop:end -->
+
 ## Target evaluation architecture
 
 ```mermaid
@@ -31,7 +42,7 @@ Five observed camera frames. Motion commissioning recorded scan × 28, rgb × 16
 
 **Model:** [SDF](model.sdf). Differential-drive chassis 0.52 × 0.32 m, sensors imu, lidar, rgb. Separate ROS 2 / Gazebo topics under `/model/c10/` (cmd_vel, odometry, ground_truth, imu and configured rendering sensors).
 
-**Commissioning:** isolated velocity/turn profile with independent simulator world-pose measurements; the original contribution algorithm is not yet connected to this commissioning driver. The intended mission is not the commissioning pass criterion.
+**Commissioning:** isolated velocity/turn profile with independent simulator world-pose measurements; this first short drive does not use the contribution's algorithm; the missions at the top of this page do. The intended mission is not the commissioning pass criterion.
 
 **Authentic dataset candidates:** SCAND; consented annotated operator instructions. See the parent contribution for retained evidence; this robot directory does not assert acquisition or physical deployment.
 
@@ -49,4 +60,4 @@ Run from the repository root using the [fleet guide](../../../robots/README.md).
 
 ## Dedicated ROS 2 navigation candidate
 
-[Shared dedicated robot bringup](../../../scripts/dedicated_robot/README.md) generates the C10 Agora SDF/URDF, sensor bridge, TF, SLAM and Nav2 configuration from this robot's own model. Baseline Nav2 is for common-stack commissioning only; it does not replace or validate this contribution's research algorithm. Dedicated runtime validation is pending; no physical robot is claimed.
+[Shared dedicated robot bringup](../../../scripts/dedicated_robot/README.md) generates the C10 Agora SDF/URDF, sensor bridge, TF, SLAM and Nav2 configuration from this robot's own model. Baseline Nav2 is for common-stack commissioning only; it does not replace or validate this contribution's research algorithm. No physical robot is claimed.

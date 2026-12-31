@@ -10,6 +10,16 @@ mechanical design.
 
 [Contribution](../README.md) · [Ελληνικά](../README_GR.md) · [Native Nav2 integration](../NATIVE_NAV2_COMMISSIONING.md) · [Physical validation protocol](../PHYSICAL_ROBOT_PROTOCOL.md)
 
+<!-- closed-loop:start -->
+
+## What its algorithm does in Gazebo
+
+- **ROS 2 mission:** its learned A* plans the route as a Nav2 plugin, and the robot drives it. Finished in [10 of 10 repetitions](../../../results/mission_repeats/RESULTS.md).
+
+Simulation only; no physical robot.
+
+<!-- closed-loop:end -->
+
 ## System architecture and validation status
 
 | Component | Current evidence |
