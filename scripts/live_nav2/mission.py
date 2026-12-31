@@ -25,6 +25,8 @@ sys.path.insert(0, str(ROOT / 'scripts/research_missions'))
 import rclpy
 from action_msgs.msg import GoalStatus
 from atlas_checkpoint import plan as atlas_plan
+from clock_epoch import require_epoch
+from clock_epoch import wait_until as wait_with_epoch
 from controller_path import adapt as adapt_controller_path
 from geometry_msgs.msg import PoseStamped
 from nav2_msgs.action import FollowPath
@@ -333,13 +335,11 @@ def main():
         report['evaluation_truth']={'gz_topic':args.evaluation_truth,'used_for_navigation':False,
                                     'used_for_acceptance':True}
 
-    def wait(pred,timeout):
-        deadline=time.monotonic()+timeout
-        while rclpy.ok() and time.monotonic()<deadline:
-            rclpy.spin_once(node,timeout_sec=.1)
-            if pred():
-                return True
-        return False
+    def wait(pred,timeout,expected_epoch=None):
+        return wait_with_epoch(pred,timeout,
+                               spin=lambda: rclpy.spin_once(node,timeout_sec=.1),
+                               running=rclpy.ok,monotonic=time.monotonic,
+                               epoch=lambda: node.clock_epoch,expected=expected_epoch)
 
     def ready():
         return (all(node.snapshot()['checks'].values()) and node.grid is not None
@@ -348,6 +348,8 @@ def main():
     try:
         if not wait(ready,180):
             raise RuntimeError('live map, TF or Nav2 lifecycle/action not ready')
+        epoch=node.clock_epoch
+        report['clock_epoch_start']=epoch
         report['readiness']=node.snapshot()
         # Verify the active controller, not merely the generated YAML. The
         # previous archived run used the default 0.5 m / 10 s progress checker.
@@ -364,7 +366,7 @@ def main():
         request = GetParameters.Request()
         request.names = list(expected)
         response = client.call_async(request)
-        if not wait(response.done, 10.):
+        if not wait(response.done, 10., epoch):
             raise RuntimeError('controller parameter readback timed out')
         values = response.result().values
         if len(values) != len(expected):
@@ -388,7 +390,7 @@ def main():
         diagnostic_request = GetParameters.Request()
         diagnostic_request.names = diagnostic_names
         diagnostic_response = client.call_async(diagnostic_request)
-        if wait(diagnostic_response.done, 10):
+        if wait(diagnostic_response.done, 10, epoch):
             response_value = diagnostic_response.result()
             if response_value is not None:
                 report['active_controller_diagnostics'] = {
@@ -416,7 +418,7 @@ def main():
                 clearance_wait['first'] = observed
             clearance_wait['last'] = observed
             return bool(observed['conservative_free'])
-        clearance_wait['passed'] = wait(start_clearance_ready, 30.0)
+        clearance_wait['passed'] = wait(start_clearance_ready, 30.0, epoch)
         # Keep the existing planning attempt and failure evidence on timeout.
         from occupancy_export import save
         save(node.grid,args.out)
@@ -470,11 +472,11 @@ def main():
                     # Keep the timer across a transient map-pose gap, but only
                     # release the next leg once a current pose is available.
                     return xy is not None and now-since >= 500_000_000
-                readiness = wait(transition_ready,10)
+                readiness = wait(transition_ready,10,epoch)
                 transition['stationary_gate_passed'] = readiness
                 transition.pop('next_sample_wall',None)
             else:
-                readiness = wait(ready,10)
+                readiness = wait(ready,10,epoch)
             if not readiness:
                 raise RuntimeError('interleg stationary readiness timeout' if leg else 'live readiness lost before mission leg')
             if not leg:
@@ -502,7 +504,7 @@ def main():
                         goal_wait['last'] = {
                             'reason': f'{type(exc).__name__}: {exc}'}
                         return False
-                goal_wait['passed'] = wait(goal_ready, 30.0)
+                goal_wait['passed'] = wait(goal_ready, 30.0, epoch)
                 report['goal_wait'] = goal_wait
             handle=future=result=None
             start=node.xy()
@@ -513,7 +515,7 @@ def main():
                 base = start  # Bind home to the outbound planning pose.
             odom_start=node.odom_xy
             if args.evaluation_truth and leg == 0:
-                report['evaluation_truth'].update(received=wait(lambda: node.truth is not None,20),
+                report['evaluation_truth'].update(received=wait(lambda: node.truth is not None,20,epoch),
                                                   start_map_xy=start,start_truth_xy_yaw=node.truth)
             snapshot=node.grid
             grid=Grid(snapshot,args.clearance)
@@ -546,6 +548,7 @@ def main():
                 yaw=math.atan2(b[1]-a[1],b[0]-a[0])
                 pose.pose.orientation.z,pose.pose.orientation.w=math.sin(yaw/2),math.cos(yaw/2)
                 msg.poses.append(pose)
+            require_epoch(epoch,node.clock_epoch)
             node.plan_pub.publish(msg)
             row=dict(leg=leg,start_map_xy=start,goal_map_xy=points[-1],points=points,
                      map_sha256=grid.hash,map_geometry_sha256=grid.geometry_hash,
@@ -556,8 +559,9 @@ def main():
             goal.path=msg
             goal.controller_id='FollowPath'
             goal.goal_checker_id='general_goal_checker'
+            require_epoch(epoch,node.clock_epoch)
             future=node.follow.send_goal_async(goal)
-            if not wait(future.done,10):
+            if not wait(future.done,10,epoch):
                 raise RuntimeError('FollowPath response timeout')
             handle=future.result()
             if handle is None or not handle.accepted:
@@ -582,10 +586,10 @@ def main():
                                           goal_error_m=math.dist(xy,points[-1])))
                 return result.done()
             trace_start = time.monotonic()
-            if not wait(observe_result,120):
+            if not wait(observe_result,120,epoch):
                 raise RuntimeError('FollowPath timeout')
             answer=result.result()
-            if not wait(lambda: node.xy() is not None and node.odom_xy is not None and node.odom_time is not None and time.monotonic()-node.odom_time<2,5):
+            if not wait(lambda: node.xy() is not None and node.odom_xy is not None and node.odom_time is not None and time.monotonic()-node.odom_time<2,5,epoch):
                 raise RuntimeError('missing final pose')
             final=node.xy()
             row.update(status=int(answer.status),error_code=int(answer.result.error_code),
@@ -633,6 +637,7 @@ def main():
                     report['cancel_terminal_status']=int(result.result().status)
         except Exception as exc:
             report['cancel_error']=str(exc)
+        report['clock_epoch_end']=node.clock_epoch
         (args.out/'mission.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
         print(json.dumps(report,allow_nan=False),flush=True)
         if bridge is not None:

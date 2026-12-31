@@ -73,6 +73,16 @@ class GitHub:
         return {'pr':again,'files':files,'diff_sha256':hashlib.sha256(canonical.encode()).hexdigest(),'checks':checks,'statuses':statuses,'reviews':reviews,'base':base,'protection':protection}
 
 
+def review_bypass_denied(review_policy):
+    """Require explicit empty allowances; missing or unfamiliar policy fails closed."""
+    if not isinstance(review_policy,dict):
+        return False
+    allowances=review_policy.get('bypass_pull_request_allowances')
+    return (isinstance(allowances,dict)
+            and set(allowances)=={'users','teams','apps'}
+            and all(isinstance(value,list) and not value for value in allowances.values()))
+
+
 def eligibility(s,receipt,required):
     p=s['pr']; sha=p['head']['sha']; reasons=[]
     def need(ok,message):
@@ -86,6 +96,7 @@ def eligibility(s,receipt,required):
     server_checks=status_policy.get('checks') or []
     server_names=set(status_policy.get('contexts') or [])|{c['context'] for c in server_checks}
     need(bool(server_names) and status_policy.get('strict') is True and review_policy.get('required_approving_review_count',0)>=1 and review_policy.get('dismiss_stale_reviews') is True and (protection.get('enforce_admins') or {}).get('enabled') is True,'Strict server-enforced checks and stale-review dismissal not verified')
+    need(review_bypass_denied(review_policy),'Explicit empty review bypass allowances not verified')
     need(server_names.issubset(set(required)),'Configured check policy omits server-required contexts')
     need(receipt.get('number')==p['number'] and receipt.get('head')==sha and receipt.get('base')==p['base']['sha'] and receipt.get('diff_sha256')==s['diff_sha256'] and receipt.get('approved') is True,'Missing exact-diff independent review receipt')
     latest={}
@@ -111,8 +122,19 @@ def merge_if_eligible(client,number,receipt,required,*,authorized=False,stop=lam
     if reasons or not authorized or stop(): return {'merged':False,'reasons':reasons or ['Live merge disabled or emergency stop active']}
     # Only use a non-bypass, repository-scoped merge identity. GitHub enforces rules/reviews.
     # The caller must explicitly attest this via authorized configuration; no auto approval.
+    # Refresh the protection document as well as the base ref. A protected
+    # boolean alone does not detect relaxed checks or newly added bypasses.
+    # The remote API has no atomic comparison of base and policy: the server's
+    # independently enforced non-bypass policy remains mandatory.
+    try:
+        protection_now=client.repo('/branches/main/protection')
+    except urllib.error.HTTPError as e:
+        if e.code not in (403,404): raise
+        return {'merged':False,'reasons':['Current branch protection unavailable']}
+    if not isinstance(protection_now,dict) or protection_now!=s['protection']:
+        return {'merged':False,'reasons':['Branch protection changed or unavailable']}
     base_now=client.repo('/branches/main')
-    if not base_now['protected'] or base_now['commit']['sha']!=s['pr']['base']['sha'] or stop(): return {'merged':False,'reasons':['Base moved or emergency stop active']}
+    if base_now.get('protected') is not True or base_now.get('commit',{}).get('sha')!=s['pr']['base']['sha'] or stop(): return {'merged':False,'reasons':['Base moved or emergency stop active']}
     result=client.repo(f'/pulls/{number}/merge',method='PUT',body={'sha':s['pr']['head']['sha'],'merge_method':'merge'})
     if not result.get('merged'): return result
     p=client.repo(f'/pulls/{number}'); main=client.repo('/branches/main')
