@@ -3,7 +3,7 @@
   "physical_robot_trials": 0,
   "split": "final",
   "protocol_sha256": "462bb814ebe10ddac35e525940c66790e83bf8877457a75445d3c5a74a462f73",
-  "study_sha256": "bdabbed5113d52b21308766840c0b37df6b19df3e36f7b84ead5f731cd11f823",
+  "study_sha256": "b142c26a40a3080bec1e24d2801dee6f2ec30abcf18111ec0fc9b7e6d0258581",
   "results": {
     "C04": {
       "n": 300,
@@ -25,17 +25,17 @@
     },
     "C22": {
       "n": 40,
-      "treatment_mean": 76.85,
-      "baseline_mean": 194.70083333333332,
-      "difference": -117.85083333333334,
-      "ci95_low": -130.87937499999998,
-      "ci95_high": -104.75479166666669,
+      "treatment_mean": 77.8625,
+      "baseline_mean": 191.115,
+      "difference": -113.25250000000001,
+      "ci95_low": -126.57762500000001,
+      "ci95_high": -100.024125,
       "p_two_sided": 9.999000099990002e-05,
       "units_better": 40,
       "units_worse": 0,
       "secondary_means": {
         "success": 1.0,
-        "success_baseline": 0.5399999999999999
+        "success_baseline": 0.5658333333333333
       },
       "p_holm": 0.00029997000299970003,
       "verdict": "supported"
