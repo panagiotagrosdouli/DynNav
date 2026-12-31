@@ -20,6 +20,7 @@ Headless startup:
 
 ```bash
 streamlit run app/dashboard.py \
+  --global.developmentMode false \
   --server.headless true \
   --server.address 0.0.0.0 \
   --server.port 8501

@@ -5,14 +5,15 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "serve -s out",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "framer-motion": "11.11.17",
     "next": "^16.5.3",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "serve": "14.2.8"
   },
   "devDependencies": {
     "@types/node": "20.17.30",

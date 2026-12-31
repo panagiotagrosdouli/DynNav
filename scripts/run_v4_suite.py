@@ -6,8 +6,16 @@ import hashlib
 import json
 import math
 import subprocess
+import sys
 from dataclasses import asdict
 from pathlib import Path
+
+# Keep direct checkout execution reproducible as well as installed-package
+# execution.  Python otherwise puts ``scripts/`` (not the repository root) on
+# ``sys.path`` when this file is invoked as ``python scripts/run_v4_suite.py``.
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+if str(REPOSITORY_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPOSITORY_ROOT))
 
 from dynnav.experiments.v4_belief_execution import (
     V4Planner,
