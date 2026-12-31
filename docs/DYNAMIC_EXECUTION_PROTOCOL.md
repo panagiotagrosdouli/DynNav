@@ -98,6 +98,17 @@ post-event costmap. If a geometry change is required, change the schema input
 before collecting the final comparison dataset and do not pool results across
 protocol versions.
 
+### Known limit: Smac2D in `return_gate_closure`
+
+On 2026-12-30 and 31 the blocker was missing from the costmap 2 s after the event
+in 2 of 5 Smac2D trials whose reason was logged (runs 52860140410, 52863046140 and
+the pull-request run of `f1ede4d0`). The five increases were 54, 54, 19 and 1
+lethal cells, and one below the minimum of 3 that was not logged. The other five
+planners had no such trial. A pillar between the robot and the blocker is a likely
+cause, but it has not been checked. These trials stay invalid and the CI check that
+requires every trial to be valid therefore fails at times. The 2 s delay and the
+minimum of 3 cells are frozen; changing them needs a new protocol version.
+
 ## Reset and order controls
 
 - The blocker is parked at `(100, 100)` before every trial.
