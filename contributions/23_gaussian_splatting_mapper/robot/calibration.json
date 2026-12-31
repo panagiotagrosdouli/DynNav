@@ -13,7 +13,7 @@
       "rgb",
       "depth"
     ],
-    "model_git_blob": "4c7bab45eef11c5f7894116294e29b1dd0fef1b9"
+    "model_git_blob": "b18828a78f072795da6ead6758d2e29a6be2affc"
   },
   "physical_calibration": {
     "status": "missing_measured_hardware_evidence",

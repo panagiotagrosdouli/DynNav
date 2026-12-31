@@ -13,7 +13,7 @@
       "lidar",
       "depth"
     ],
-    "model_git_blob": "d7ce17e7b6aeb5435ade0c79b92e2c1f22246696"
+    "model_git_blob": "985d9d188de82b27794e036d23cf1a29fbe820d9"
   },
   "physical_calibration": {
     "status": "missing_measured_hardware_evidence",

@@ -346,6 +346,7 @@
 - [`research_experiments/replicated/README.md`](../research_experiments/replicated/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`research_experiments/trust_aware_cvar/README.md`](../research_experiments/trust_aware_cvar/README.md) — Experiment documentation; maturity: **Experimental**
 - [`results/README.md`](../results/README.md) — Reproducibility report; maturity: **Experimental**
+- [`results/robot_odometry/README.md`](../results/robot_odometry/README.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`results/ros2_gazebo/README.md`](../results/ros2_gazebo/README.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`robots/agent09/README.md`](../robots/agent09/README.md) — Reproducibility report; maturity: **Implemented**
 - [`robots/electrical/README.md`](../robots/electrical/README.md) — Contribution guidance; maturity: **Unclassified**

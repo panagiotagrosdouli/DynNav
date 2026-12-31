@@ -13,7 +13,7 @@
       "lidar",
       "rgb"
     ],
-    "model_git_blob": "4cd727303c980bd637a8615c6c44ba36ad5e07eb"
+    "model_git_blob": "bdb88bfdf93d7d9ca9cb32f0fb7eb2324d01b62a"
   },
   "physical_calibration": {
     "status": "missing_measured_hardware_evidence",
