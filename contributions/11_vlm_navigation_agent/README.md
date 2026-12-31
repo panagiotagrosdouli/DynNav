@@ -28,10 +28,9 @@ Balanced accuracy of accepting goals (higher is better): 0.865 against 0.595 for
 
 ![C11 original simulation excerpt](robot/research_video.gif)
 
-[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49654238684/artifacts/16934918474) · [Video provenance](robot/research_video.json)
+[Full MP4, metadata and experiment artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/52960551589/artifacts/18328591369) · [Video provenance](robot/research_video.json)
 
 Scope: scoped experiment; exit 0 (execution only). Original simulation footage, not a physical robot or proof of efficacy.
-[Visual probe code](../../scripts/rendered_fleet/visual_probe.py)
 <!-- dynnav-research-video:end -->
 
 ## Recorded Gazebo motion · C11

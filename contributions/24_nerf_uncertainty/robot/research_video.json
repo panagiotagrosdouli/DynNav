@@ -3,17 +3,17 @@
   "contribution": "C24",
   "arm": "default",
   "scope": "scoped_experiment",
-  "source_revision": "83752ca58e18755d0f634da5a2b86f8629713655",
-  "run_id": "49655654133",
+  "source_revision": "7d1d65992b73501d5e93c37ee3c1af217192b8ed",
+  "run_id": "52960551589",
   "experiment_exit_code": 0,
-  "duration_seconds": 41.625,
+  "duration_seconds": 78.875,
   "capture": "original Gazebo and RViz X11 screen recording",
   "physical_robot_trials": 0,
   "sha256": {
-    "mission.mp4": "21db3d1c3df4cd7abf36266b3bcc6574378972ad4443f8f81fb1ea2fabbd7a24",
-    "preview.gif": "23df27e0bcf04df7ed415185b6e8962cb7a06afdc49fc1ecc05a043a4a6aac5b",
-    "video_metadata.json": "c3d15f67d6970f685867c8d3d4ce4c9e911675651e39c88b71a4520de39acd1a",
-    "windows.txt": "c35c5914f16909c365eaeb384442fd2b31f7c8ecc4b3def0dfa6d3eaba8b7f32"
+    "mission.mp4": "a43e1cc2eedd5436bbec1aa17e089e04b7ff1a25d1104309a33f345680d12207",
+    "preview.gif": "1e160a0a9e024f2234c7ddb0f92cf7617df016256c4196a742bbaec3051dbc9d",
+    "video_metadata.json": "3e15885dcaf88c8e87820186a0f48f842761b1b207eec5ea0b9c928e79078046",
+    "windows.txt": "1470f7eaaf75df5f003da43b9657079f05198c14629f53d18df8c75b2d9b108d"
   },
-  "artifact_url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/49655654133/artifacts/16939954932"
+  "artifact_url": "https://github.com/panagiotagrosdouli/DynNav/actions/runs/52960551589/artifacts/18329447336"
 }
