@@ -12,7 +12,7 @@
       "imu",
       "lidar"
     ],
-    "model_git_blob": "4b15f543248409a458ccdfdcdc292c36362b7cd9"
+    "model_git_blob": "f20fea65049230f6dbaaf27865fe0b53aebee152"
   },
   "physical_calibration": {
     "status": "missing_measured_hardware_evidence",

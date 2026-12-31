@@ -18,6 +18,19 @@ research algorithms. Each still needs its contribution-specific adapter, mission
 and evidence. C27 is theory, not a 27th robot. Physical manufacture, electronics,
 motor firmware and physical safety validation are not provided.
 
+## Wheel contact and odometry
+
+Until 2026-12-31 the 45 mm wide wheels touched the floor only on their inner
+edge. The real track was then narrower than the configured 0.365 m, and wheel
+odometry under-reported turns by about 12% in every robot. The tread is now a
+6 mm crown at full radius with shoulders 3 mm lower, so contact is on the wheel's
+centre line. Size, look, mass and the configured track are unchanged.
+
+`python3 scripts/dedicated_robot/odometry_check.py` turns and drives each robot in
+Gazebo and fails if odometry differs from true motion by more than 1%. Results
+before and after are in [`results/robot_odometry`](../../results/robot_odometry/README.md).
+Missions recorded before this date used the old wheels; do not pool them with new ones.
+
 ## Isolated simulation reproduction
 
 ```bash
