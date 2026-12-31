@@ -23,8 +23,6 @@ jobs:
           echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/gazebo.gpg] https://packages.osrfoundation.org/gazebo/ubuntu-stable $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/gazebo-stable.list
           sudo apt-get update
           sudo apt-get install -y gz-harmonic python3-gz-sim8 python3-gz-transport13 python3-gz-msgs10 python3-gz-math7 python3-numpy python3-scipy python3-yaml
-      - name: The kept trials still give the published table
-        run: /usr/bin/python3 scripts/closed_loop/report.py --check
       - name: Drive one scene with every robot that needs no trained network
         run: |
           /usr/bin/python3 scripts/closed_loop/run.py --seeds 100 --show --out drives.jsonl \
@@ -40,6 +38,8 @@ jobs:
           print("different outcome from the kept trial:", other)
           assert len(other) <= 1, other  # another computer may round differently in a close call
           PY
+      - name: The kept trials still give the published table
+        run: /usr/bin/python3 scripts/closed_loop/report.py --check
       - uses: actions/upload-artifact@v4
         if: always()
         with:
