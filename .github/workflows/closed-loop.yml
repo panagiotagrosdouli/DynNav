@@ -1,0 +1,48 @@
+name: Robots driven by their own algorithm
+on:
+  pull_request:
+    paths:
+      - 'scripts/closed_loop/**'
+      - 'contributions/*/robot/model.sdf'
+      - 'results/closed_loop/**'
+      - '.github/workflows/closed-loop.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  drives:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Gazebo Harmonic with its Python packages
+        run: |
+          sudo curl -fsSL https://packages.osrfoundation.org/gazebo.gpg -o /usr/share/keyrings/gazebo.gpg
+          echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/gazebo.gpg] https://packages.osrfoundation.org/gazebo/ubuntu-stable $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/gazebo-stable.list
+          sudo apt-get update
+          sudo apt-get install -y gz-harmonic python3-gz-sim8 python3-gz-transport13 python3-gz-msgs10 python3-gz-math7 python3-numpy python3-scipy python3-yaml
+      - name: Drive one scene with every robot that needs no trained network
+        run: |
+          /usr/bin/python3 scripts/closed_loop/run.py --seeds 100 --show --out drives.jsonl \
+            --ids C05,C06,C08,C09,C10,C11,C13,C14,C15,C16,C17,C18,C19,C20,C23,C25,C26
+          /usr/bin/python3 - <<'PY'
+          import json
+          key = lambda r: (r["id"], r["with"])
+          new = {key(r): r for r in map(json.loads, open("drives.jsonl"))}
+          kept = {key(r): r for r in map(json.loads, open("results/closed_loop/trials.jsonl")) if r["seed"] == 100}
+          broken = [r for r in new.values() if "error" in r]
+          assert not broken, broken
+          other = [k for k, r in new.items() if r["done"] != kept[k]["done"]]
+          print("different outcome from the kept trial:", other)
+          assert len(other) <= 1, other  # another computer may round differently in a close call
+          PY
+      - name: The kept trials still give the published table
+        run: /usr/bin/python3 scripts/closed_loop/report.py --check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: closed-loop-drives
+          path: drives.jsonl
+          if-no-files-found: warn

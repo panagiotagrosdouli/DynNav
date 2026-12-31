@@ -1,0 +1,37 @@
+# Committed before the first of these trials was driven. Scenes were tuned on seeds 1-9 only.
+question: Does a robot finish its job more often when the contribution's own code decides, in Gazebo?
+seeds: 100-119              # the same scene and faults with and without the contribution
+arms: with the contribution, and the plain alternative named in each mission's text (missions.py)
+measure: done               # the job of each mission is defined in its text
+test: exact McNemar test for each robot, two-sided, Holm over the 19 robots, 5%
+rules:
+  - every trial is kept; a trial that breaks or runs out of time counts as not done
+  - no scene, limit or code changes after the first trial
+  - a robot whose difference is not significant is reported as "not shown"
+scope: >
+  Scenes contain the hazard that the contribution is meant for, so the plain robot often fails by design. The results
+  show that the code can drive its robot and help in that situation. They do not say how often such a situation occurs,
+  and no physical robot took part.
+true_pose:                  # what the robot knows without its own sensors
+  own_sensors_only: [C08, C13, C14]
+  steers_by_simulator_pose: [C05, C06, C09, C10, C11, C12, C16, C17, C18, C19, C20, C23, C24, C25, C26]
+missions:
+  C05: safe-mode speed control
+  C06: charging stops
+  C08: odometry attack detection
+  C09: right of way between four robots
+  C10: speed near people
+  C11: checking a vision-language answer
+  C12: predicting carts
+  C13: learned motion model
+  C14: finding the faulty part
+  C15: event-based reaction
+  C16: shared learning
+  C17: map of rooms and doors
+  C18: barrier filter
+  C19: reading an order
+  C20: failure report and recovery
+  C23: Gaussian map
+  C24: choosing the next views
+  C25: manipulated lidar
+  C26: vote among robots
