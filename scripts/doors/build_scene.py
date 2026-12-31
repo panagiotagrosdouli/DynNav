@@ -150,6 +150,8 @@ def main() -> None:
         parameters["planner_server"]["ros__parameters"].update(
             {"planner_plugins": ["GridBased"], "GridBased": planner_parameters(scene, args.mode)}
         )
+    # Nav2 waits only 20 ms for its own servers by default and then drops the trip; a busy computer needs longer.
+    parameters["bt_navigator"]["ros__parameters"]["default_server_timeout"] = 1000
     x, y = scene["safe_point"]
     parameters["amcl"]["ros__parameters"].update(
         {"set_initial_pose": True, "initial_pose": {"x": float(x), "y": float(y), "z": 0.0, "yaw": 0.0}}

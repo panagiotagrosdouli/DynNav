@@ -8,3 +8,14 @@ success: the robot reaches the goal, then comes back to within 0.35 m of the sta
 limits: 300 simulated seconds each way
 rules: every trip is kept; a trip whose stack does not start counts as not returned and is shown apart
 expected: history returns every time; navfn returns when at least one way home stays open (about 1 in 5)
+
+# Added after series 1 (seeds 100-114) was complete and kept as it is in results/door_trips/series_1.
+# Series 1 showed two faults of the test set-up, neither of them in a planner:
+#   - Nav2 gave up two trips (navfn 102, history 109) because a server took more than 20 ms to answer on a busy machine
+#   - the recorder rounded positions and so missed a door in one trip (history 110), whose north door then stayed open
+series_2:
+  committed: before its first trip
+  changes: bt_navigator default_server_timeout 1000 ms for both planners; the recorder keeps exact positions
+  seeds: 200-214
+  everything_else: as in series 1
+  reporting: both series are reported, separately

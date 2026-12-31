@@ -43,6 +43,7 @@ class RoundTrip(Node):
         self.reports: list[dict] = []
         self.track: list[tuple[float, float, float]] = []
         self.used: list[str] = []
+        self.last = None  # not rounded: a rounded point can jump over a door line unseen
         latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.create_subscription(String, "/planner_server/GridBased/report", self.on_report, latched)
 
@@ -65,13 +66,13 @@ class RoundTrip(Node):
         at = self.pose()
         if at is None:
             return
-        if self.track:
-            before = self.track[-1][1:]
-            if math.dist(before, at) < 0.03:
+        if self.last is not None:
+            if math.dist(self.last, at) < 0.03:
                 return
             for name, door in self.scene["doors"].items():
-                if name not in self.used and crosses(before, at, door["from"], door["to"]):
+                if name not in self.used and crosses(self.last, at, door["from"], door["to"]):
                     self.used.append(name)
+        self.last = at
         self.track.append((round(self.now(), 2), round(at[0], 3), round(at[1], 3)))
 
     def drive(self, target, limit: float) -> dict:
