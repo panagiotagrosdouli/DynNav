@@ -1,0 +1,10 @@
+# Committed before the first of these trips was driven.
+question: Does the door-aware planner bring the robot home through the full Nav2 stack?
+kind: system test in one building that was drawn to contain an interaction; not a general success rate
+scene: depot.yaml
+planners: [history, navfn]     # navfn is Nav2's default planner with its own parameters
+seeds: 100-114                 # the same door draws for both planners; the planner order alternates
+success: the robot reaches the goal, then comes back to within 0.35 m of the start
+limits: 300 simulated seconds each way
+rules: every trip is kept; a trip whose stack does not start counts as not returned and is shown apart
+expected: history returns every time; navfn returns when at least one way home stays open (about 1 in 5)
