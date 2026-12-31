@@ -1,0 +1,10 @@
+# Fixed before the final run.
+C11:
+  units: 200
+  better: higher
+  useful: 0.02
+  metric: balanced accuracy of accepting goals
+  baseline: the same validator without a map
+  hypothesis: Checking the named region against an imperfect room map separates good from bad goals better.
+  probe: mechanism  # the map holds what the test scores, so size and cost are what is measured
+  world: 5x5 rooms of 4 m, 5% mislabelled and 10% unlabelled in the map, 0.3 m waypoint noise per axis

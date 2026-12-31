@@ -62,3 +62,23 @@ def test_forbidden_semantics_cannot_be_accepted() -> None:
     )
     assert report.decision is GoalDecision.ASK_HUMAN
     assert not report.valid_region
+
+
+def _goal_in(region_at, region="room"):
+    return validate_vlm_goal(description="go to the room", region_label=region, confidence=0.9, pixel_hint=(10, 10),
+                             image_shape=(480, 640), metric_waypoint=(2.0, 1.0), region_at=region_at)
+
+
+def test_map_must_confirm_the_named_region() -> None:
+    assert _goal_in(None).decision is GoalDecision.ACCEPT
+    assert _goal_in(lambda point: " Room ").decision is GoalDecision.ACCEPT
+    for answer in ("corridor", None):
+        report = _goal_in(lambda point, answer=answer: answer)
+        assert report.decision is GoalDecision.ASK_HUMAN
+        assert "map does not confirm" in report.reason
+
+
+def test_map_check_needs_a_waypoint() -> None:
+    report = validate_vlm_goal(description="go to the room", region_label="room", confidence=0.9, pixel_hint=None,
+                               region_at=lambda point: "room")
+    assert report.decision is GoalDecision.ASK_HUMAN
