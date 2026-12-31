@@ -109,5 +109,8 @@ class FieldEnsemble:
     def predict(self, origin: np.ndarray, direction: np.ndarray) -> dict[str, np.ndarray]:
         o, d = (torch.as_tensor(a, dtype=torch.float32) for a in (origin, direction))
         colour, depth, variance = self.render(o, d)
+        between, within = depth.var(0), variance.mean(0)
+        # Law of total variance: disagreement between members plus spread inside them.
         return {"colour": colour.mean(0).numpy(), "depth": depth.mean(0).numpy(),
-                "ensemble_std": depth.std(0).numpy(), "ray_std": variance.mean(0).sqrt().numpy()}
+                "ensemble_std": depth.std(0).numpy(), "ray_std": within.sqrt().numpy(),
+                "total_std": (between + within).sqrt().numpy()}

@@ -1,0 +1,9 @@
+# Fixed before the final run. Follow-up of the three hypotheses that the
+# replicated C01-C26 study did not show. Ideas and settings were chosen on
+# development units; the final units have never been used.
+earlier_study: results/replicated_c01_c26
+# A supported difference smaller than "useful" is reported as too small to matter.
+contributions:
+  C04: {units: 300, useful: 0.02, better: higher, metric: probability that the round trip fits 2.5 times the shortest route, baseline: shortest path, hypothesis: Choosing among routes by simulated closures from a calibrated risk estimate fits the round trip into the energy budget more often.}
+  C22: {units: 40, useful: 10, better: lower, metric: steps to goal on the hardest stage, baseline: PPO trained only on the hardest stage, hypothesis: "When only arrival is rewarded, the adaptive curriculum reaches the goal in fewer steps after an equal 10240-step training budget."}
+  C24: {units: 60, useful: 0.02, better: higher, metric: rank correlation of uncertainty with true depth error, baseline: ensemble disagreement alone, hypothesis: Ensemble disagreement and ray spread together rank depth errors in unseen views better than disagreement alone.}
