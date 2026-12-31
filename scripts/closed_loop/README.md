@@ -1,6 +1,6 @@
 # Drive a robot with its own algorithm
 
-Nineteen robots whose ROS 2 missions only watch their sensors drive here in Gazebo, and the contribution's own code decides what they do. [Results](../../results/closed_loop/RESULTS.md)
+Nineteen robots whose ROS 2 missions only watch their sensors drive here in Gazebo, and the contribution's own code decides what they do. Run `python scripts/closed_loop/report.py` after collecting the kept trials to generate the results table; the [closed-loop workflow](../../.github/workflows/closed-loop.yml) checks that table against its retained trials.
 
 ## Run it
 

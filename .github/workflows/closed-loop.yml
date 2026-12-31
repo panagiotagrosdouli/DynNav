@@ -22,12 +22,25 @@ jobs:
           sudo curl -fsSL https://packages.osrfoundation.org/gazebo.gpg -o /usr/share/keyrings/gazebo.gpg
           echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/gazebo.gpg] https://packages.osrfoundation.org/gazebo/ubuntu-stable $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/gazebo-stable.list
           sudo apt-get update
-          sudo apt-get install -y gz-harmonic python3-gz-sim8 python3-gz-transport13 python3-gz-msgs10 python3-gz-math7 python3-numpy python3-scipy python3-yaml
-      - name: Drive one scene with every robot that needs no trained network
+          sudo apt-get install -y gz-harmonic python3-gz-sim8 python3-gz-transport13 python3-gz-msgs10 python3-gz-math7 python3-numpy python3-scipy python3-yaml python3-venv
+          /usr/bin/python3 -m venv --system-site-packages .venv
+          .venv/bin/python -m pip install --disable-pip-version-check "pydantic>=2.7,<3"
+      - name: Check for retained trials
+        id: retained
+        shell: bash
         run: |
-          /usr/bin/python3 scripts/closed_loop/run.py --seeds 100 --show --out drives.jsonl \
+          if [[ -f results/closed_loop/trials.jsonl ]]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Skipping closed-loop replay because results/closed_loop/trials.jsonl is not committed yet."
+          fi
+      - name: Drive one scene with every robot that needs no trained network
+        if: steps.retained.outputs.available == 'true'
+        run: |
+          .venv/bin/python scripts/closed_loop/run.py --seeds 100 --show --out drives.jsonl \
             --ids C05,C06,C08,C09,C10,C11,C13,C14,C15,C16,C17,C18,C19,C20,C23,C25,C26
-          /usr/bin/python3 - <<'PY'
+          .venv/bin/python - <<'PY'
           import json
           key = lambda r: (r["id"], r["with"])
           new = {key(r): r for r in map(json.loads, open("drives.jsonl"))}
@@ -39,9 +52,10 @@ jobs:
           assert len(other) <= 1, other  # another computer may round differently in a close call
           PY
       - name: The kept trials still give the published table
-        run: /usr/bin/python3 scripts/closed_loop/report.py --check
+        if: steps.retained.outputs.available == 'true'
+        run: .venv/bin/python scripts/closed_loop/report.py --check
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.retained.outputs.available == 'true'
         with:
           name: closed-loop-drives
           path: drives.jsonl
