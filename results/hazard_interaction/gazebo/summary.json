@@ -1,0 +1,28 @@
+{
+ "evidence_level": "Gazebo physics simulation with known pose; no physical robot",
+ "split": "final",
+ "protocol_sha256": "fcd8ad52d876dc25f2cd761151c3fea7d0821eddfa789a552aa36b8c6f4e4a96",
+ "episodes": 300,
+ "reached_goal": 300,
+ "model_and_physics_agree": 300,
+ "planners": {
+  "shortest": {
+   "episodes": 100,
+   "returned": 80,
+   "expected_share": 0.795976,
+   "mean_outbound_seconds": 31.0885
+  },
+  "memoryless": {
+   "episodes": 100,
+   "returned": 93,
+   "expected_share": 0.92176,
+   "mean_outbound_seconds": 32.0705
+  },
+  "history": {
+   "episodes": 100,
+   "returned": 96,
+   "expected_share": 0.94536,
+   "mean_outbound_seconds": 31.7315
+  }
+ }
+}

@@ -1,6 +1,8 @@
 # DynNav-R manuscript and evidence
 
-`main.tex` is the current IEEE-style manuscript for the narrow DynNav study. The evidence boundary and current numerical claims are defined by [`evidence_manifest.json`](evidence_manifest.json) and cross-referenced in the repository's [`CLAIM_EVIDENCE_MATRIX.md`](../../CLAIM_EVIDENCE_MATRIX.md).
+> **Superseded reading.** The [newer study](../hazard_interaction/README.md) shows that on the primary 96 scenarios a planner without history is optimal. The numbers here stand; they do not show that the search state must carry history.
+
+`main.tex` is the earlier IEEE-style manuscript for the narrow DynNav study. The evidence boundary and current numerical claims are defined by [`evidence_manifest.json`](evidence_manifest.json) and cross-referenced in the repository's [`CLAIM_EVIDENCE_MATRIX.md`](../../CLAIM_EVIDENCE_MATRIX.md).
 
 ## Build
 

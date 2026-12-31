@@ -1,6 +1,10 @@
 # Research Manuscript and Scientific Evidence
 
-> **Canonical manuscript:** [DynNav-R — LaTeX source](dynnav_r/main.tex). This is research manuscript material, not evidence of publication or peer-review acceptance.
+> **Current manuscript:** [When Must a Robot Remember What It Triggered?](hazard_interaction/README.md)
+>
+> **Earlier manuscript:** [DynNav-R](dynnav_r/main.tex). The current one corrects its main reading.
+>
+> Both are research manuscript material, not evidence of publication or peer-review acceptance.
 
 ## Research scope
 
@@ -8,7 +12,9 @@ The central research question concerns history-conditioned returnability and nav
 
 | Resource | Purpose |
 |---|---|
-| [Manuscript guide](dynnav_r/README.md) | Active manuscript organization |
+| [Current manuscript guide](hazard_interaction/README.md) | Build, numbers and their sources |
+| [Earlier manuscript guide](dynnav_r/README.md) | DynNav-R organization |
+| [Literature review](hazard_interaction/LITERATURE.md) | What is known, and what this work adds |
 | [Novelty boundaries](dynnav_r/NOVELTY_BOUNDARIES.md) | Scope and limitations of originality claims |
 | [Claim–evidence matrix](../CLAIM_EVIDENCE_MATRIX.md) | Traceability of scientific assertions |
 | [Exploratory robustness study](../docs/research/RESEARCH_DISCOVERY.md) | Separate provisional investigation |
