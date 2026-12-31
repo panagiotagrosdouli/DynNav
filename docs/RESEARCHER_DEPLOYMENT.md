@@ -14,11 +14,21 @@ Blueprint. The service exposes `/health` and listens on the platform-provided
 For another container host, run:
 
 ```bash
-docker build -f Dockerfile.researcher -t dynnav-researcher-api .
+docker build -f Dockerfile.researcher \
+  --build-arg DYNNAV_GIT_COMMIT="$(git rev-parse HEAD)" -t dynnav-researcher-api .
 docker run --rm -p 8000:8000 \
   -e DYNNAV_CORS_ORIGINS=https://dyn-nav.vercel.app \
   dynnav-researcher-api
 ```
+
+The image has no Git checkout, so experiment manifests take the source revision
+from `DYNNAV_GIT_COMMIT`, or from `RENDER_GIT_COMMIT`, which Render sets itself.
+Without either, the manifest records `unavailable`. In a container `git_dirty` is
+always null, because the image cannot show whether its source tree was clean.
+
+The service has no login, and stores experiments on the container's own disk. On
+a free plan they are lost at each restart, and anyone with the address can start
+experiments. Put it behind authentication before you use it for more than a demo.
 
 ## Connect the static workspace
 

@@ -31,7 +31,7 @@ These results should be interpreted with their registered scenarios, seeds, and 
 
 ### Public trajectory data
 
-`docs/LILOCBENCH_DYNAMICS_0_ANALYSIS.md` records descriptive analysis of 3,194 ground-truth poses spanning 159.951 s and 53.967 m, with mean speed 0.337 m/s and observed sampling gaps. The repository does not retain the raw LILocBench map, pose sequence, or bag needed to independently rerun the analysis in this environment. `docs/REAL_DATA_VALIDATION.md` correctly distinguishes trajectory analysis from map-backed replay and matched planner comparison. No causal planner-efficacy claim is supported by this trajectory summary. The dataset's stated license is CC BY-NC-SA 4.0.
+`docs/studies/LILOCBENCH_DYNAMICS_0_ANALYSIS.md` records descriptive analysis of 3,194 ground-truth poses spanning 159.951 s and 53.967 m, with mean speed 0.337 m/s and observed sampling gaps. The repository does not retain the raw LILocBench map, pose sequence, or bag needed to independently rerun the analysis in this environment. `docs/REAL_DATA_VALIDATION.md` correctly distinguishes trajectory analysis from map-backed replay and matched planner comparison. No causal planner-efficacy claim is supported by this trajectory summary. The dataset's stated license is CC BY-NC-SA 4.0.
 
 ### ROS 2, Nav2, Gazebo, and hardware
 

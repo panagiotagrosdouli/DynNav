@@ -130,4 +130,4 @@ This distinction is deliberate: the numbered contributions document the broader 
 
 Every contribution README should avoid unsupported phrases such as "guaranteed safe", "provably safe", "real-time", "state of the art", or "production ready" unless the repository contains the corresponding proof, timing protocol, comparative study, or deployment evidence. Numerical claims should point to retained artifacts or reproducible commands.
 
-See the root [`README.md`](../README.md), [`docs/REPOSITORY_AUDIT.md`](../docs/REPOSITORY_AUDIT.md), and the paper evidence manifest for project-level provenance and claim boundaries.
+See the root [`README.md`](../README.md), [`docs/archive/REPOSITORY_AUDIT.md`](../docs/archive/REPOSITORY_AUDIT.md), and the paper evidence manifest for project-level provenance and claim boundaries.

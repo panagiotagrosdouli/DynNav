@@ -34,7 +34,7 @@
 
 480 gradient updates ανά μοντέλο, τρία seeds, uniform έναντι curriculum. Το curriculum δεν υπερέχει· πρόκειται για επιβλεπόμενη πρόβλεψη εντολών.
 
-[Τεκμήριο 1](../../evidence/c20_c22_real_dingo_training_2026-12-14.json) · [Συνολική απογραφή](../../docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
+[Τεκμήριο 1](../../evidence/c20_c22_real_dingo_training_2026-12-14.json) · [Συνολική απογραφή](../../docs/studies/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
 
 ## Το ερευνητικό ρομπότ Mentor (C22)
 

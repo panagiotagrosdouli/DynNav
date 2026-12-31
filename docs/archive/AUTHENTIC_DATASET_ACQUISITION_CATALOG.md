@@ -33,4 +33,4 @@ Candidate research sources, not a certificate of completion. Verify raw data lic
 
 ## Evidence
 
-New MR.CLAM results: [report](../evidence/authentic_mrclam_2026-12-10/report.json) and PR #307. C01 and C17 separate PRs #306 and #305. Dataset candidates listed above have not all been downloaded or evaluated. DSEC uses CC BY-SA 4.0; DAVIS noncommercial research terms; ScanNet and Matterport access/data terms apply. MR.CLAM mirror license not established and original archive not byte-compared. All other terms must be verified before use. Hardware testing and full CI remain distinct gates.
+New MR.CLAM results: [report](../../evidence/authentic_mrclam_2026-12-10/report.json) and PR #307. C01 and C17 separate PRs #306 and #305. Dataset candidates listed above have not all been downloaded or evaluated. DSEC uses CC BY-SA 4.0; DAVIS noncommercial research terms; ScanNet and Matterport access/data terms apply. MR.CLAM mirror license not established and original archive not byte-compared. All other terms must be verified before use. Hardware testing and full CI remain distinct gates.

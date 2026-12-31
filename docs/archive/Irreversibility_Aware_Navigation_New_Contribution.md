@@ -26,6 +26,6 @@ The names above are retained for traceability. They are not repository links unl
 
 The current theory document discussing why hard irreversibility constraints are not generally reducible to scalar risk weighting is:
 
-- [Proposition: Irreversibility versus Risk Weighting](Proposition_Irreversibility_vs_Risk_Weighting.md)
+- [Proposition: Irreversibility versus Risk Weighting](../Proposition_Irreversibility_vs_Risk_Weighting.md)
 
 This material should be treated as a research proposition and counterexample analysis, not as a formal safety certificate or a universal guarantee. Experimental claims require traceable scripts, configurations, raw results, and regenerated figures.

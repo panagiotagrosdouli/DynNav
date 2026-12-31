@@ -13,11 +13,23 @@ The central question is whether executed action history can carry recoverability
 | Get the project running | [Root quick start](../README.md#reproduce) |
 | Understand the scientific contribution | [CORE_CONTRIBUTION.md](../CORE_CONTRIBUTION.md) |
 | Reproduce the publication-facing experiments | [REPRODUCIBILITY.md](REPRODUCIBILITY.md) |
+| See what does not hold or was not tested | [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) |
+| See what comes next | [ROADMAP.md](ROADMAP.md) |
 | Inspect supported and unsupported claims | [CLAIM_EVIDENCE_MATRIX.md](../CLAIM_EVIDENCE_MATRIX.md) |
 | Work with ROS 2 / Nav2 | [ROS 2 validation protocol](ROS2_HISTORY_VALIDATION_PROTOCOL.md) |
 | Browse the wider research catalogue | [Contributions index](../contributions/README.md) |
 
 The documentation distinguishes executable software, recorded evidence, simulation-only commissioning and theory proposals. A README link is a navigation aid; it is not, by itself, evidence of physical validation.
+
+## How this folder is organised
+
+| Folder | Holds |
+|---|---|
+| `docs/` | Current guides and status pages |
+| [`research/`](research/) | Protocols, theory and reviews behind the paper |
+| [`studies/`](studies/README.md) | Dated protocols and results of single studies, unchanged |
+| [`archive/`](archive/README.md) | Early plans, audits and README files that later work replaced |
+| [`audits/`](audits/), [`agents/`](agents/) | Dated review records |
 
 ## Research reading guide
 

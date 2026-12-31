@@ -7,6 +7,7 @@ on:
       - 'app/**'
       - 'src/**'
       - 'Dockerfile'
+      - 'Dockerfile.researcher'
       - 'pyproject.toml'
       - 'scripts/test_researcher_browser.py'
       - 'tests/test_researcher_runtime_integrity.py'
@@ -79,4 +80,29 @@ jobs:
             if curl -fsS http://127.0.0.1:8501/_stcore/health; then exit 0; fi
             sleep 1
           done
+          exit 1
+  api-image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: docker build -f Dockerfile.researcher --build-arg DYNNAV_GIT_COMMIT="$(git rev-parse HEAD)" -t dynnav-api:ci .
+      - name: Verify health, recorded revision and the image's own health check
+        run: |
+          set -eo pipefail
+          docker run --rm -d --name dynnav-api-ci -e PORT=8010 -p 127.0.0.1:8010:8010 dynnav-api:ci
+          trap 'docker logs dynnav-api-ci; docker stop dynnav-api-ci' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8010/health; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8010/v1/system | grep -F "$(git rev-parse HEAD)"
+          for i in $(seq 1 60); do
+            state="$(docker inspect -f '{{.State.Health.Status}}' dynnav-api-ci)"
+            if [ "$state" = healthy ]; then exit 0; fi
+            sleep 2
+          done
+          echo "container health: $state"
           exit 1

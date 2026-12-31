@@ -36,4 +36,4 @@ Quantitative statements must identify the result file, configuration, seed set, 
 
 The root README is the research landing page. Nested READMEs describe their directory. Technical details belong in `docs/`; generated evidence belongs in `results/`; manuscript-facing material belongs in `paper/`.
 
-See [`MARKDOWN_AUDIT.md`](MARKDOWN_AUDIT.md) and the [root README](../README.md).
+See [`MARKDOWN_AUDIT.md`](archive/MARKDOWN_AUDIT.md) and the [root README](../README.md).

@@ -19,11 +19,11 @@ DOCUMENTS = {
     ],
     "Planning": [
         "CORE_CONTRIBUTION.md",
-        "docs/README Irreversibility-Aware Navigation Planning.md"
+        "docs/archive/IRREVERSIBILITY_AWARE_NAVIGATION_PLANNING.md"
     ],
     "Risk and safety": [
         "docs/RISK_ESTIMATION.md",
-        "docs/README_safe_mode_experiments.md"
+        "docs/archive/README_safe_mode_experiments.md"
     ],
     "Experiments": [
         "docs/CONTRIBUTIONS_26_EXPERIMENTS.md",

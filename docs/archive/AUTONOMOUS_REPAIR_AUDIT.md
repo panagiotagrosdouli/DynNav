@@ -2,9 +2,9 @@
 
 > **Historical snapshot.** This early scaffold audit is retained as research
 > history. Its test counts and ROS/tooling limitations are not current. See
-> [`../PUBLICATION_READINESS.md`](research/PUBLICATION_READINESS.md),
-> [`../CLAIM_EVIDENCE_MATRIX.md`](../CLAIM_EVIDENCE_MATRIX.md), and
-> [`REPOSITORY_GUIDE.md`](REPOSITORY_GUIDE.md) for the current evidence and
+> [`../PUBLICATION_READINESS.md`](../research/PUBLICATION_READINESS.md),
+> [`../CLAIM_EVIDENCE_MATRIX.md`](../../CLAIM_EVIDENCE_MATRIX.md), and
+> [`REPOSITORY_GUIDE.md`](../REPOSITORY_GUIDE.md) for the current evidence and
 > validation boundaries.
 
 ## Scientific audit

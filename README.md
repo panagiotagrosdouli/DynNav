@@ -31,6 +31,7 @@
 | Explore the interactive lab | [Streamlit dashboard](app/README.md) |
 | Understand the central contribution | [CORE_CONTRIBUTION.md](CORE_CONTRIBUTION.md) |
 | Audit reported evidence | [Claim–evidence matrix](CLAIM_EVIDENCE_MATRIX.md) |
+| See what does not hold or was not tested | [Known limitations](docs/KNOWN_LIMITATIONS.md) |
 | Run ROS 2 / Nav2 experiments | [ROS 2 documentation](docs/RESEARCH_RECORD_EN.md#ros-2--nav2) |
 
 ## The core question
@@ -200,7 +201,9 @@ Exact A\* claims require the stated cost and heuristic assumptions; arbitrary we
 | Gazebo / ROS 2 | Scoped simulated execution |
 | Physical deployment | Requires separate hardware trials |
 
-The [replicated study of C01–C26](research_experiments/replicated/README.md) tests one registered hypothesis per contribution over 5,922 paired simulated trials: 23 are supported and three are not shown (C04, C22, C24). A [follow-up](research_experiments/followup/README.md) tested a new idea for each of the three on unused seeds: supported for C22 and C24, and for C04 supported but too small to matter.
+The [replicated study of C01–C26](research_experiments/replicated/README.md) tests one registered hypothesis per contribution over 5,922 paired simulated trials: 23 are supported and three are not shown (C04, C22, C24). A [follow-up](research_experiments/followup/README.md) tested a new idea for each of the three on unused seeds: supported for C22 and C24, and for C04 supported but too small to matter. A [second follow-up](research_experiments/followup/README.md#c11-room-check) for C11 cut accepted wrong rooms from 68% to 2%, but it also rejected more good ones, and the overall gain is too small to matter.
+
+Each robot has one [recorded Gazebo mission](contributions/README.md). One run shows that the system works, not how often it works.
 
 The [claim–evidence matrix](CLAIM_EVIDENCE_MATRIX.md) is the starting point for scientific review.
 
@@ -216,7 +219,7 @@ pytest -q
 streamlit run app/dashboard.py
 ```
 
-For ROS 2 Jazzy, see the [research record](docs/RESEARCH_RECORD_EN.md#ros-2--nav2) and [repository guide](docs/REPOSITORY_GUIDE.md).
+For the robots in Gazebo, see [scripts/dedicated_robot](scripts/dedicated_robot/README.md).
 
 ---
 
@@ -230,7 +233,10 @@ For ROS 2 Jazzy, see the [research record](docs/RESEARCH_RECORD_EN.md#ros-2--nav
 | [paper/](paper/) | Manuscript and scientific reporting |
 | [evidence/](evidence/) | Retained experiment records |
 | [assets/](assets/) | SVG overviews and visual resources |
-| [docs/](docs/) | Technical documentation |
+| [research_experiments/](research_experiments/) | Replicated and follow-up studies |
+| [results/](results/) | Retained study results |
+| [ros2_ws/](ros2_ws/), [scripts/dedicated_robot/](scripts/dedicated_robot/) | Nav2 plugin, simulation launch and missions |
+| [docs/](docs/) | Technical documentation ([how it is organised](docs/README.md)) |
 | [tests/](tests/) | Software verification |
 
 ---

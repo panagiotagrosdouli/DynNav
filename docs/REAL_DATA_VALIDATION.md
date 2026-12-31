@@ -45,7 +45,7 @@ Required run metadata: robot and sensor identifiers, ROS distribution and packag
 
 ## Evidence status
 
-The first real-data validation pass is complete for the official office map, the `dynamics_0` ground-truth trajectory, a static A* baseline, and offline ROS1 bag inspection. See the evidence-based [LILocBench real-data report](LILOCBENCH_REAL_DATA_REPORT.md), its retained JSON/CSV artifacts in [`results/real_data`](../results/real_data/), and the [verified map/trajectory overlay](../website/public/lilocbench-dynamics-0-verified-overlay.svg). The portal publishes this same overlay and its provenance artifacts.
+The first real-data validation pass is complete for the official office map, the `dynamics_0` ground-truth trajectory, a static A* baseline, and offline ROS1 bag inspection. See the evidence-based [LILocBench real-data report](studies/LILOCBENCH_REAL_DATA_REPORT.md), its retained JSON/CSV artifacts in [`results/real_data`](../results/real_data/), and the [verified map/trajectory overlay](../website/public/lilocbench-dynamics-0-verified-overlay.svg). The portal publishes this same overlay and its provenance artifacts.
 
 The bag was fully decoded and timestamped offline, but it was not played through a live ROS graph or Nav2. Its TF tree has no `map → odom`; therefore odometry was not transformed onto the map. No time-varying occupancy map, planner counterfactual, controlled dynamic-replanning experiment, Gazebo run, or physical-robot trial was established. The trajectory statistics describe recorded robot motion; they do not show that DynNav caused, avoided, or recovered from an event. Physical-robot efficacy remains pending matched trials under the frozen protocol.
 

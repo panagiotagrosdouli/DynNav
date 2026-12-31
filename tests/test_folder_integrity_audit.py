@@ -1,5 +1,7 @@
 import ast
+import re
 import runpy
+import subprocess
 import sys
 from pathlib import Path
 
@@ -30,3 +32,10 @@ def test_documentation_catalogue_paths_exist():
                       and any(isinstance(target, ast.Name) and target.id == "DOCUMENTS" for target in node.targets))
     for paths in ast.literal_eval(assignment.value).values():
         assert all((ROOT / path).is_file() for path in paths)
+
+
+def test_tracked_paths_can_be_checked_out_on_windows():
+    listed = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True)
+    paths = listed.stdout.decode("utf-8").split("\0")
+    bad = [path for path in paths if re.search(r'[<>:"|?*\\]|[ .](/|$)', path)]
+    assert bad == []

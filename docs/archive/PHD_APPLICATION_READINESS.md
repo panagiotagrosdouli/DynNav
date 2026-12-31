@@ -18,20 +18,20 @@ The current publication-facing contribution includes:
 - ROS 2 Jazzy / Nav2 C++ integration with persistent executed-history state;
 - a frozen action-triggered Gazebo validation protocol.
 
-Read the precise scope in the [smallest publishable core](../CORE_CONTRIBUTION.md).
+Read the precise scope in the [smallest publishable core](../../CORE_CONTRIBUTION.md).
 
 ## Ten-minute review path
 
 | Time | Inspect | What it establishes |
 |---:|---|---|
-| 1 min | [README](../README.md) | Current question, implementation map and retained evidence snapshot |
-| 2 min | [IEEE paper](../paper/dynnav_r/main.tex) | Scientific argument, baselines, results and limitations |
-| 1 min | [Evidence manifest](../paper/dynnav_r/evidence_manifest.json) | Machine-readable run/artifact provenance |
-| 1 min | [Claim–evidence matrix](../CLAIM_EVIDENCE_MATRIX.md) | Supported vs explicitly unsupported claims |
-| 1 min | [History hazard model](../dynnav/commitment_hazard.py) | Action-triggered state semantics |
-| 1 min | [Exact planner](../dynnav/planners/commitment_aware_astar.py) | Augmented `(cell, activated hazards)` search |
-| 2 min | [Nav2 plugin](../ros2_ws/src/dynnav_nav2_cpp/) and [benchmark](../ros2_ws/src/dynnav_nav2_benchmark/) | ROS 2 implementation and execution-validation infrastructure |
-| 1 min | [Repository guide](REPOSITORY_GUIDE.md) | Canonical paths, maturity levels and exploratory areas |
+| 1 min | [README](../../README.md) | Current question, implementation map and retained evidence snapshot |
+| 2 min | [IEEE paper](../../paper/dynnav_r/main.tex) | Scientific argument, baselines, results and limitations |
+| 1 min | [Evidence manifest](../../paper/dynnav_r/evidence_manifest.json) | Machine-readable run/artifact provenance |
+| 1 min | [Claim–evidence matrix](../../CLAIM_EVIDENCE_MATRIX.md) | Supported vs explicitly unsupported claims |
+| 1 min | [History hazard model](../../dynnav/commitment_hazard.py) | Action-triggered state semantics |
+| 1 min | [Exact planner](../../dynnav/planners/commitment_aware_astar.py) | Augmented `(cell, activated hazards)` search |
+| 2 min | [Nav2 plugin](../../ros2_ws/src/dynnav_nav2_cpp/) and [benchmark](../../ros2_ws/src/dynnav_nav2_benchmark/) | ROS 2 implementation and execution-validation infrastructure |
+| 1 min | [Repository guide](../REPOSITORY_GUIDE.md) | Canonical paths, maturity levels and exploratory areas |
 
 ## Demonstrated capabilities
 

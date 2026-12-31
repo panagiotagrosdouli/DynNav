@@ -6,8 +6,8 @@ Two exploratory paired studies ran on the same 1,316 authentic preprocessed LiDA
 
 - [Frozen chronological protocol](C01_C04_INTEGRATED_OFFLINE_PROTOCOL_2026-12-11.md)
 - [Cross-site amendment](C01_C04_CROSS_SITE_CALIBRATION_AMENDMENT_2026-12-11.md) (post-hoc, after first study)
-- [Chronological summary](../evidence/c01_c04_offline_summary_2026-12-11.json) · [Intel trials](../evidence/c01_c04_offline_intel_trials_2026-12-11.json) · [MIT trials](../evidence/c01_c04_offline_mit_trials_2026-12-11.json)
-- [Cross-site summary](../evidence/c01_c04_transfer_summary_2026-12-11.json) · [Intel trials](../evidence/c01_c04_transfer_intel_trials_2026-12-11.json) · [MIT trials](../evidence/c01_c04_transfer_mit_trials_2026-12-11.json)
+- [Chronological summary](../../evidence/c01_c04_offline_summary_2026-12-11.json) · [Intel trials](../../evidence/c01_c04_offline_intel_trials_2026-12-11.json) · [MIT trials](../../evidence/c01_c04_offline_mit_trials_2026-12-11.json)
+- [Cross-site summary](../../evidence/c01_c04_transfer_summary_2026-12-11.json) · [Intel trials](../../evidence/c01_c04_transfer_intel_trials_2026-12-11.json) · [MIT trials](../../evidence/c01_c04_transfer_mit_trials_2026-12-11.json)
 
 ## 1. Chronological within-site diagnostic
 

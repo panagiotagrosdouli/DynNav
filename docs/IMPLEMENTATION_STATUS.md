@@ -1,6 +1,6 @@
 # DynNav Implementation Status
 
-## Summary (as of 2026-12-30)
+## Summary (as of 2026-12-31)
 
 | Component | Status | Notes |
 |-----------|--------|-------|
@@ -10,14 +10,14 @@
 | Baseline A\* (`dynnav/planners/astar.py`) | ✅ Complete | AStarResult dataclass, Manhattan heuristic |
 | Grid map (`dynnav/planners/grid_map.py`) | ✅ Complete | GridCell, GridMap, 4-connectivity neighbors |
 | Streamlit dashboard (`app/`) | ✅ Importable | Run `streamlit run app/dashboard.py`; CI starts the container and checks its health endpoint |
-| FastAPI REST (`apps/api/`) | ✅ Present | Run `uvicorn apps.api.main:app`; CI starts it and checks `/health` |
+| FastAPI REST (`apps/api/`) | ✅ Present | Run `uvicorn apps.api.main:app`; CI starts it, runs an experiment from a browser and builds its container |
 | Robot fleet SDF (`ros2_ws/`) | ✅ Present | 26 Gazebo platforms; run in CI with ROS 2 Jazzy, Nav2 and Gazebo |
 | Test suite | ✅ Passing | `tests/` runs in CI on Python 3.10, 3.11 and 3.12; see the workflow for current counts |
 | Ruff (`dynnav/`) | ✅ All checks passed | |
 | Ruff (`tests/`) | ✅ All checks passed | E701/E702 suppressed for compressed test style; B023 fixed |
 | Black formatting | ✅ Configured | line-length 120, target-version py310 |
 | CI workflow | ✅ Valid YAML | `.github/workflows/ci.yml` — Python 3.10/3.11/3.12 matrix |
-| Documentation | ✅ Present | `SYSTEM_ARCHITECTURE.md`, `KNOWN_LIMITATIONS.md`, `REPRODUCIBILITY.md`, `DYNNAV_2_ARCHITECTURE.md` |
+| Documentation | ✅ Present | `SYSTEM_ARCHITECTURE.md`, `KNOWN_LIMITATIONS.md`, `REPRODUCIBILITY.md`, `ROADMAP.md` |
 
 ## Planner Inventory
 

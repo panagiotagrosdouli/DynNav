@@ -212,7 +212,7 @@ The original `dynamics_0.bag` contains 2,328 Odometry messages with `header.fram
 
 ### Offline real LiDAR-to-odom projection
 
-The original LILocBench Dingo `dynamics_0.bag` contains a recorded **dynamic** `base_link → scan_front_link` relation on `/tf`, not the expected direct `/tf_static` relation. The conservative offline projection now uses nearest timestamped recorded `/tf` transform and Odometry pose (both with a maximum 100 ms header gap), validates unit quaternions and rejects extrapolated samples. The successful sampled run projected 4,838 valid observed LaserScan endpoints from 119/120 selected scans into `odom` coordinates, with 1 rejected for temporal coverage. This is NOT a validated tf2 scan-time lookup, scan-motion deskew, global map registration or robot navigation efficacy. See `docs/LILOCBENCH_DINGO_SENSOR_TIMING_AUDIT.md` for assumptions and provenance.
+The original LILocBench Dingo `dynamics_0.bag` contains a recorded **dynamic** `base_link → scan_front_link` relation on `/tf`, not the expected direct `/tf_static` relation. The conservative offline projection now uses nearest timestamped recorded `/tf` transform and Odometry pose (both with a maximum 100 ms header gap), validates unit quaternions and rejects extrapolated samples. The successful sampled run projected 4,838 valid observed LaserScan endpoints from 119/120 selected scans into `odom` coordinates, with 1 rejected for temporal coverage. This is NOT a validated tf2 scan-time lookup, scan-motion deskew, global map registration or robot navigation efficacy. See `docs/studies/LILOCBENCH_DINGO_SENSOR_TIMING_AUDIT.md` for assumptions and provenance.
 
 ### Candidate real Odometry–GT XY alignment
 

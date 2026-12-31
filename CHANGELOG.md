@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-12-31 · Records that match the evidence
+
+- **Deep-dive PDFs:** their evaluation tables, some with "real robot" success rates, came from no experiment. Every page now says so, and `pdfs/README.md` explains it.
+- The researcher API image could not be built, because its health check used Compose syntax. It now builds in CI, and experiments run in it record their source revision.
+- `docs/KNOWN_LIMITATIONS.md` still said that ROS 2, Gazebo and Docker had never run. It is rewritten, and so is the roadmap.
+- 71 historical documents moved from `docs/` to `docs/studies/` and `docs/archive/`. One file name contained a colon, which stopped a checkout on Windows; a test now rejects such names.
+
 ## 2026-12-31 · New robot recordings
 
 - C01–C26 were recorded again with the repaired wheels and a clear view of the robot, the arena and its map. All 26 missions exited 0; in the previous published set C03, C04, C22 and C26 had failed. In many missions the robot stands still and only senses.

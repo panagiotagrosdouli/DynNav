@@ -1,0 +1,2221 @@
+{
+  "tracked_files": 4960,
+  "folders": {
+    ".": {
+      "files": 4960,
+      "parsed_direct_files": 7
+    },
+    ".devcontainer": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    ".github": {
+      "files": 237
+    },
+    ".github/ISSUE_TEMPLATE": {
+      "files": 2
+    },
+    ".github/workflows": {
+      "files": 233,
+      "parsed_direct_files": 233
+    },
+    ".streamlit": {
+      "files": 2,
+      "parsed_direct_files": 1
+    },
+    ".v4": {
+      "files": 3
+    },
+    "analysis": {
+      "files": 42,
+      "parsed_direct_files": 41
+    },
+    "app": {
+      "files": 29,
+      "parsed_direct_files": 3
+    },
+    "app/data": {
+      "files": 7,
+      "parsed_direct_files": 7
+    },
+    "app/pages": {
+      "files": 18,
+      "parsed_direct_files": 18
+    },
+    "apps": {
+      "files": 24,
+      "parsed_direct_files": 1
+    },
+    "apps/agent_monitor": {
+      "files": 3,
+      "parsed_direct_files": 1
+    },
+    "apps/agent_monitor/tests": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "apps/api": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "apps/web": {
+      "files": 19,
+      "parsed_direct_files": 4
+    },
+    "apps/web/app": {
+      "files": 4
+    },
+    "apps/web/app/agents": {
+      "files": 1
+    },
+    "apps/web/components": {
+      "files": 1
+    },
+    "apps/web/lib": {
+      "files": 4
+    },
+    "apps/web/tests": {
+      "files": 3
+    },
+    "assets": {
+      "files": 30
+    },
+    "assets/contributions": {
+      "files": 27
+    },
+    "assets/readme": {
+      "files": 1
+    },
+    "assets/styleguide": {
+      "files": 1
+    },
+    "benchmarks": {
+      "files": 64,
+      "parsed_direct_files": 2
+    },
+    "benchmarks/agent10": {
+      "files": 19,
+      "parsed_direct_files": 12
+    },
+    "benchmarks/agent10/results": {
+      "files": 7,
+      "parsed_direct_files": 7
+    },
+    "benchmarks/dynamic_self_aware_astar": {
+      "files": 5,
+      "parsed_direct_files": 3
+    },
+    "benchmarks/fragile_commitment": {
+      "files": 22,
+      "parsed_direct_files": 20
+    },
+    "benchmarks/fragile_commitment/configs": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "benchmarks/self_aware_astar": {
+      "files": 8,
+      "parsed_direct_files": 4
+    },
+    "benchmarks/self_aware_navigation": {
+      "files": 2,
+      "parsed_direct_files": 1
+    },
+    "benchmarks/v4": {
+      "files": 5,
+      "parsed_direct_files": 4
+    },
+    "code_scripts": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "configs": {
+      "files": 26,
+      "parsed_direct_files": 16
+    },
+    "configs/contributions": {
+      "files": 9,
+      "parsed_direct_files": 9
+    },
+    "contributions": {
+      "files": 2217,
+      "parsed_direct_files": 2
+    },
+    "contributions/01_learned_astar": {
+      "files": 360
+    },
+    "contributions/01_learned_astar/assets": {
+      "files": 1
+    },
+    "contributions/01_learned_astar/code": {
+      "files": 31,
+      "parsed_direct_files": 13
+    },
+    "contributions/01_learned_astar/dataset": {
+      "files": 6,
+      "parsed_direct_files": 2
+    },
+    "contributions/01_learned_astar/docs": {
+      "files": 43,
+      "parsed_direct_files": 1
+    },
+    "contributions/01_learned_astar/experiments": {
+      "files": 123,
+      "parsed_direct_files": 26
+    },
+    "contributions/01_learned_astar/models": {
+      "files": 14
+    },
+    "contributions/01_learned_astar/results": {
+      "files": 60,
+      "parsed_direct_files": 49
+    },
+    "contributions/01_learned_astar/robot": {
+      "files": 28,
+      "parsed_direct_files": 15
+    },
+    "contributions/01_learned_astar/tests": {
+      "files": 31,
+      "parsed_direct_files": 10
+    },
+    "contributions/02_uncertainty_calibration": {
+      "files": 199
+    },
+    "contributions/02_uncertainty_calibration/assets": {
+      "files": 1
+    },
+    "contributions/02_uncertainty_calibration/code": {
+      "files": 14,
+      "parsed_direct_files": 14
+    },
+    "contributions/02_uncertainty_calibration/docs": {
+      "files": 2
+    },
+    "contributions/02_uncertainty_calibration/experiments": {
+      "files": 92,
+      "parsed_direct_files": 65
+    },
+    "contributions/02_uncertainty_calibration/models": {
+      "files": 5
+    },
+    "contributions/02_uncertainty_calibration/results": {
+      "files": 42,
+      "parsed_direct_files": 24
+    },
+    "contributions/02_uncertainty_calibration/results/uncertainty_plots": {
+      "files": 2
+    },
+    "contributions/02_uncertainty_calibration/robot": {
+      "files": 22,
+      "parsed_direct_files": 12
+    },
+    "contributions/02_uncertainty_calibration/tests": {
+      "files": 6,
+      "parsed_direct_files": 6
+    },
+    "contributions/03_belief_risk_planning": {
+      "files": 115
+    },
+    "contributions/03_belief_risk_planning/assets": {
+      "files": 1
+    },
+    "contributions/03_belief_risk_planning/code": {
+      "files": 12,
+      "parsed_direct_files": 10
+    },
+    "contributions/03_belief_risk_planning/docs": {
+      "files": 9
+    },
+    "contributions/03_belief_risk_planning/experiments": {
+      "files": 26,
+      "parsed_direct_files": 13
+    },
+    "contributions/03_belief_risk_planning/results": {
+      "files": 24,
+      "parsed_direct_files": 14
+    },
+    "contributions/03_belief_risk_planning/robot": {
+      "files": 26,
+      "parsed_direct_files": 14
+    },
+    "contributions/03_belief_risk_planning/tests": {
+      "files": 7,
+      "parsed_direct_files": 7
+    },
+    "contributions/04_irreversibility_returnability": {
+      "files": 114
+    },
+    "contributions/04_irreversibility_returnability/assets": {
+      "files": 1
+    },
+    "contributions/04_irreversibility_returnability/code": {
+      "files": 14,
+      "parsed_direct_files": 10
+    },
+    "contributions/04_irreversibility_returnability/docs": {
+      "files": 5
+    },
+    "contributions/04_irreversibility_returnability/experiments": {
+      "files": 26,
+      "parsed_direct_files": 20
+    },
+    "contributions/04_irreversibility_returnability/results": {
+      "files": 24,
+      "parsed_direct_files": 5
+    },
+    "contributions/04_irreversibility_returnability/robot": {
+      "files": 26,
+      "parsed_direct_files": 14
+    },
+    "contributions/04_irreversibility_returnability/tests": {
+      "files": 7,
+      "parsed_direct_files": 7
+    },
+    "contributions/05_safe_mode_navigation": {
+      "files": 120
+    },
+    "contributions/05_safe_mode_navigation/assets": {
+      "files": 1
+    },
+    "contributions/05_safe_mode_navigation/code": {
+      "files": 11,
+      "parsed_direct_files": 10
+    },
+    "contributions/05_safe_mode_navigation/docs": {
+      "files": 11
+    },
+    "contributions/05_safe_mode_navigation/experiments": {
+      "files": 23,
+      "parsed_direct_files": 17
+    },
+    "contributions/05_safe_mode_navigation/results": {
+      "files": 25,
+      "parsed_direct_files": 9
+    },
+    "contributions/05_safe_mode_navigation/robot": {
+      "files": 26,
+      "parsed_direct_files": 14
+    },
+    "contributions/05_safe_mode_navigation/tests": {
+      "files": 12,
+      "parsed_direct_files": 12
+    },
+    "contributions/06_energy_connectivity": {
+      "files": 75
+    },
+    "contributions/06_energy_connectivity/assets": {
+      "files": 1
+    },
+    "contributions/06_energy_connectivity/code": {
+      "files": 9,
+      "parsed_direct_files": 9
+    },
+    "contributions/06_energy_connectivity/docs": {
+      "files": 1
+    },
+    "contributions/06_energy_connectivity/experiments": {
+      "files": 11,
+      "parsed_direct_files": 9
+    },
+    "contributions/06_energy_connectivity/results": {
+      "files": 20,
+      "parsed_direct_files": 4
+    },
+    "contributions/06_energy_connectivity/robot": {
+      "files": 23,
+      "parsed_direct_files": 13
+    },
+    "contributions/06_energy_connectivity/tests": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/07_nbv_exploration": {
+      "files": 56
+    },
+    "contributions/07_nbv_exploration/code": {
+      "files": 9,
+      "parsed_direct_files": 9
+    },
+    "contributions/07_nbv_exploration/experiments": {
+      "files": 9,
+      "parsed_direct_files": 9
+    },
+    "contributions/07_nbv_exploration/results": {
+      "files": 35,
+      "parsed_direct_files": 1
+    },
+    "contributions/07_nbv_exploration/tests": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/07_next_best_view": {
+      "files": 47
+    },
+    "contributions/07_next_best_view/assets": {
+      "files": 1
+    },
+    "contributions/07_next_best_view/code": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/07_next_best_view/docs": {
+      "files": 1
+    },
+    "contributions/07_next_best_view/experiments": {
+      "files": 6,
+      "parsed_direct_files": 4
+    },
+    "contributions/07_next_best_view/results": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "contributions/07_next_best_view/robot": {
+      "files": 26,
+      "parsed_direct_files": 14
+    },
+    "contributions/07_next_best_view/tests": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "contributions/08_security_ids": {
+      "files": 93
+    },
+    "contributions/08_security_ids/code": {
+      "files": 9,
+      "parsed_direct_files": 9
+    },
+    "contributions/08_security_ids/docs": {
+      "files": 2
+    },
+    "contributions/08_security_ids/experiments": {
+      "files": 11,
+      "parsed_direct_files": 10
+    },
+    "contributions/08_security_ids/results": {
+      "files": 37,
+      "parsed_direct_files": 2
+    },
+    "contributions/08_security_ids/robot": {
+      "files": 22,
+      "parsed_direct_files": 12
+    },
+    "contributions/08_security_ids/tests": {
+      "files": 4,
+      "parsed_direct_files": 4
+    },
+    "contributions/09_multi_robot": {
+      "files": 65
+    },
+    "contributions/09_multi_robot/code": {
+      "files": 11,
+      "parsed_direct_files": 11
+    },
+    "contributions/09_multi_robot/docs": {
+      "files": 2
+    },
+    "contributions/09_multi_robot/experiments": {
+      "files": 10,
+      "parsed_direct_files": 6
+    },
+    "contributions/09_multi_robot/results": {
+      "files": 12,
+      "parsed_direct_files": 3
+    },
+    "contributions/09_multi_robot/robot": {
+      "files": 22,
+      "parsed_direct_files": 12
+    },
+    "contributions/09_multi_robot/tests": {
+      "files": 2,
+      "parsed_direct_files": 1
+    },
+    "contributions/10_human_language_ethics": {
+      "files": 79
+    },
+    "contributions/10_human_language_ethics/code": {
+      "files": 15,
+      "parsed_direct_files": 15
+    },
+    "contributions/10_human_language_ethics/demos": {
+      "files": 20,
+      "parsed_direct_files": 20
+    },
+    "contributions/10_human_language_ethics/docs": {
+      "files": 3
+    },
+    "contributions/10_human_language_ethics/experiments": {
+      "files": 5,
+      "parsed_direct_files": 2
+    },
+    "contributions/10_human_language_ethics/results": {
+      "files": 6,
+      "parsed_direct_files": 2
+    },
+    "contributions/10_human_language_ethics/robot": {
+      "files": 22,
+      "parsed_direct_files": 12
+    },
+    "contributions/10_human_language_ethics/tests": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "contributions/11_vlm_navigation_agent": {
+      "files": 50,
+      "parsed_direct_files": 2
+    },
+    "contributions/11_vlm_navigation_agent/code": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "contributions/11_vlm_navigation_agent/docs": {
+      "files": 3
+    },
+    "contributions/11_vlm_navigation_agent/experiments": {
+      "files": 5,
+      "parsed_direct_files": 4
+    },
+    "contributions/11_vlm_navigation_agent/results": {
+      "files": 4,
+      "parsed_direct_files": 1
+    },
+    "contributions/11_vlm_navigation_agent/robot": {
+      "files": 25,
+      "parsed_direct_files": 14
+    },
+    "contributions/11_vlm_navigation_agent/tests": {
+      "files": 4,
+      "parsed_direct_files": 4
+    },
+    "contributions/12_diffusion_occupancy": {
+      "files": 42,
+      "parsed_direct_files": 3
+    },
+    "contributions/12_diffusion_occupancy/code": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "contributions/12_diffusion_occupancy/docs": {
+      "files": 1
+    },
+    "contributions/12_diffusion_occupancy/experiments": {
+      "files": 4,
+      "parsed_direct_files": 3
+    },
+    "contributions/12_diffusion_occupancy/results": {
+      "files": 2,
+      "parsed_direct_files": 1
+    },
+    "contributions/12_diffusion_occupancy/robot": {
+      "files": 23,
+      "parsed_direct_files": 13
+    },
+    "contributions/12_diffusion_occupancy/tests": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "contributions/13_latent_world_model": {
+      "files": 48,
+      "parsed_direct_files": 3
+    },
+    "contributions/13_latent_world_model/code": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "contributions/13_latent_world_model/docs": {
+      "files": 1
+    },
+    "contributions/13_latent_world_model/experiments": {
+      "files": 6,
+      "parsed_direct_files": 2
+    },
+    "contributions/13_latent_world_model/results": {
+      "files": 3,
+      "parsed_direct_files": 2
+    },
+    "contributions/13_latent_world_model/robot": {
+      "files": 23,
+      "parsed_direct_files": 13
+    },
+    "contributions/13_latent_world_model/tests": {
+      "files": 4,
+      "parsed_direct_files": 4
+    },
+    "contributions/14_causal_risk_attribution": {
+      "files": 49,
+      "parsed_direct_files": 2
+    },
+    "contributions/14_causal_risk_attribution/code": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "contributions/14_causal_risk_attribution/docs": {
+      "files": 1
+    },
+    "contributions/14_causal_risk_attribution/experiments": {
+      "files": 5,
+      "parsed_direct_files": 4
+    },
+    "contributions/14_causal_risk_attribution/results": {
+      "files": 3,
+      "parsed_direct_files": 1
+    },
+    "contributions/14_causal_risk_attribution/robot": {
+      "files": 23,
+      "parsed_direct_files": 13
+    },
+    "contributions/14_causal_risk_attribution/tests": {
+      "files": 6,
+      "parsed_direct_files": 6
+    },
+    "contributions/15_neuromorphic_sensing": {
+      "files": 47,
+      "parsed_direct_files": 2
+    },
+    "contributions/15_neuromorphic_sensing/code": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/15_neuromorphic_sensing/docs": {
+      "files": 1
+    },
+    "contributions/15_neuromorphic_sensing/experiments": {
+      "files": 8,
+      "parsed_direct_files": 4
+    },
+    "contributions/15_neuromorphic_sensing/results": {
+      "files": 5,
+      "parsed_direct_files": 3
+    },
+    "contributions/15_neuromorphic_sensing/robot": {
+      "files": 22,
+      "parsed_direct_files": 12
+    },
+    "contributions/15_neuromorphic_sensing/tests": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "contributions/16_federated_nav_learning": {
+      "files": 42,
+      "parsed_direct_files": 2
+    },
+    "contributions/16_federated_nav_learning/code": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/16_federated_nav_learning/docs": {
+      "files": 1
+    },
+    "contributions/16_federated_nav_learning/experiments": {
+      "files": 5,
+      "parsed_direct_files": 4
+    },
+    "contributions/16_federated_nav_learning/results": {
+      "files": 2,
+      "parsed_direct_files": 1
+    },
+    "contributions/16_federated_nav_learning/robot": {
+      "files": 23,
+      "parsed_direct_files": 13
+    },
+    "contributions/16_federated_nav_learning/tests": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "contributions/17_topological_semantic_maps": {
+      "files": 54,
+      "parsed_direct_files": 2
+    },
+    "contributions/17_topological_semantic_maps/code": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/17_topological_semantic_maps/docs": {
+      "files": 1
+    },
+    "contributions/17_topological_semantic_maps/experiments": {
+      "files": 11,
+      "parsed_direct_files": 5
+    },
+    "contributions/17_topological_semantic_maps/results": {
+      "files": 7,
+      "parsed_direct_files": 7
+    },
+    "contributions/17_topological_semantic_maps/robot": {
+      "files": 22,
+      "parsed_direct_files": 12
+    },
+    "contributions/17_topological_semantic_maps/tests": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "contributions/18_formal_safety_shields": {
+      "files": 42,
+      "parsed_direct_files": 5
+    },
+    "contributions/18_formal_safety_shields/code": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/18_formal_safety_shields/docs": {
+      "files": 1
+    },
+    "contributions/18_formal_safety_shields/experiments": {
+      "files": 4,
+      "parsed_direct_files": 3
+    },
+    "contributions/18_formal_safety_shields/results": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "contributions/18_formal_safety_shields/robot": {
+      "files": 24,
+      "parsed_direct_files": 13
+    },
+    "contributions/18_formal_safety_shields/tests": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/19_llm_mission_planner": {
+      "files": 41,
+      "parsed_direct_files": 4
+    },
+    "contributions/19_llm_mission_planner/code": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/19_llm_mission_planner/docs": {
+      "files": 1
+    },
+    "contributions/19_llm_mission_planner/experiments": {
+      "files": 3,
+      "parsed_direct_files": 1
+    },
+    "contributions/19_llm_mission_planner/results": {
+      "files": 2,
+      "parsed_direct_files": 1
+    },
+    "contributions/19_llm_mission_planner/robot": {
+      "files": 24,
+      "parsed_direct_files": 14
+    },
+    "contributions/19_llm_mission_planner/tests": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "contributions/20_multimodal_failure_explainer": {
+      "files": 36,
+      "parsed_direct_files": 2
+    },
+    "contributions/20_multimodal_failure_explainer/code": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/20_multimodal_failure_explainer/docs": {
+      "files": 1
+    },
+    "contributions/20_multimodal_failure_explainer/experiments": {
+      "files": 3,
+      "parsed_direct_files": 1
+    },
+    "contributions/20_multimodal_failure_explainer/results": {
+      "files": 2,
+      "parsed_direct_files": 1
+    },
+    "contributions/20_multimodal_failure_explainer/robot": {
+      "files": 23,
+      "parsed_direct_files": 13
+    },
+    "contributions/20_multimodal_failure_explainer/tests": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/21_ppo_navigation_agent": {
+      "files": 44,
+      "parsed_direct_files": 2
+    },
+    "contributions/21_ppo_navigation_agent/code": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "contributions/21_ppo_navigation_agent/docs": {
+      "files": 1
+    },
+    "contributions/21_ppo_navigation_agent/experiments": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "contributions/21_ppo_navigation_agent/results": {
+      "files": 7,
+      "parsed_direct_files": 1
+    },
+    "contributions/21_ppo_navigation_agent/results/trained_policy": {
+      "files": 5,
+      "parsed_direct_files": 1
+    },
+    "contributions/21_ppo_navigation_agent/robot": {
+      "files": 23,
+      "parsed_direct_files": 13
+    },
+    "contributions/21_ppo_navigation_agent/tests": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "contributions/22_curriculum_rl": {
+      "files": 42,
+      "parsed_direct_files": 2
+    },
+    "contributions/22_curriculum_rl/code": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "contributions/22_curriculum_rl/docs": {
+      "files": 1
+    },
+    "contributions/22_curriculum_rl/experiments": {
+      "files": 4,
+      "parsed_direct_files": 4
+    },
+    "contributions/22_curriculum_rl/results": {
+      "files": 2,
+      "parsed_direct_files": 1
+    },
+    "contributions/22_curriculum_rl/robot": {
+      "files": 24,
+      "parsed_direct_files": 14
+    },
+    "contributions/22_curriculum_rl/tests": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "contributions/23_gaussian_splatting_mapper": {
+      "files": 38,
+      "parsed_direct_files": 2
+    },
+    "contributions/23_gaussian_splatting_mapper/code": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "contributions/23_gaussian_splatting_mapper/docs": {
+      "files": 1
+    },
+    "contributions/23_gaussian_splatting_mapper/experiments": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/23_gaussian_splatting_mapper/results": {
+      "files": 2,
+      "parsed_direct_files": 1
+    },
+    "contributions/23_gaussian_splatting_mapper/robot": {
+      "files": 25,
+      "parsed_direct_files": 14
+    },
+    "contributions/23_gaussian_splatting_mapper/tests": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/24_nerf_uncertainty": {
+      "files": 38,
+      "parsed_direct_files": 3
+    },
+    "contributions/24_nerf_uncertainty/code": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "contributions/24_nerf_uncertainty/docs": {
+      "files": 1
+    },
+    "contributions/24_nerf_uncertainty/experiments": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/24_nerf_uncertainty/results": {
+      "files": 2,
+      "parsed_direct_files": 1
+    },
+    "contributions/24_nerf_uncertainty/robot": {
+      "files": 23,
+      "parsed_direct_files": 13
+    },
+    "contributions/24_nerf_uncertainty/tests": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "contributions/25_adversarial_attack_simulator": {
+      "files": 38,
+      "parsed_direct_files": 3
+    },
+    "contributions/25_adversarial_attack_simulator/code": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "contributions/25_adversarial_attack_simulator/docs": {
+      "files": 1
+    },
+    "contributions/25_adversarial_attack_simulator/experiments": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/25_adversarial_attack_simulator/results": {
+      "files": 2,
+      "parsed_direct_files": 1
+    },
+    "contributions/25_adversarial_attack_simulator/robot": {
+      "files": 23,
+      "parsed_direct_files": 13
+    },
+    "contributions/25_adversarial_attack_simulator/tests": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "contributions/26_swarm_consensus": {
+      "files": 41,
+      "parsed_direct_files": 2
+    },
+    "contributions/26_swarm_consensus/code": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "contributions/26_swarm_consensus/docs": {
+      "files": 1
+    },
+    "contributions/26_swarm_consensus/experiments": {
+      "files": 3,
+      "parsed_direct_files": 1
+    },
+    "contributions/26_swarm_consensus/results": {
+      "files": 3,
+      "parsed_direct_files": 2
+    },
+    "contributions/26_swarm_consensus/robot": {
+      "files": 25,
+      "parsed_direct_files": 15
+    },
+    "contributions/26_swarm_consensus/tests": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/27_Recoverability_Theory": {
+      "files": 15
+    },
+    "contributions/27_Recoverability_Theory/code": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "contributions/27_Recoverability_Theory/experiments": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/27_Recoverability_Theory/reference": {
+      "files": 5,
+      "parsed_direct_files": 3
+    },
+    "contributions/27_Recoverability_Theory/results": {
+      "files": 3,
+      "parsed_direct_files": 1
+    },
+    "contributions/27_Recoverability_Theory/robot": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/27_Recoverability_Theory/tests": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/_unsorted": {
+      "files": 114
+    },
+    "contributions/_unsorted/results": {
+      "files": 114
+    },
+    "contributions/ablation_study": {
+      "files": 5,
+      "parsed_direct_files": 1
+    },
+    "contributions/ablation_study/code": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "contributions/ablation_study/experiments": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/ablation_study/results": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/benchmarking": {
+      "files": 7,
+      "parsed_direct_files": 1
+    },
+    "contributions/benchmarking/code": {
+      "files": 4,
+      "parsed_direct_files": 4
+    },
+    "contributions/benchmarking/experiments": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/benchmarking/results": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/hybrid_learned_astar": {
+      "files": 17,
+      "parsed_direct_files": 1
+    },
+    "contributions/hybrid_learned_astar/code": {
+      "files": 4,
+      "parsed_direct_files": 4
+    },
+    "contributions/hybrid_learned_astar/experiments": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "contributions/hybrid_learned_astar/results": {
+      "files": 8
+    },
+    "contributions/hybrid_planner": {
+      "files": 6,
+      "parsed_direct_files": 1
+    },
+    "contributions/hybrid_planner/code": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "contributions/hybrid_planner/experiments": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/hybrid_planner/results": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/learned_uncertainty_astar": {
+      "files": 21,
+      "parsed_direct_files": 1
+    },
+    "contributions/learned_uncertainty_astar/code": {
+      "files": 5,
+      "parsed_direct_files": 5
+    },
+    "contributions/learned_uncertainty_astar/experiments": {
+      "files": 3,
+      "parsed_direct_files": 2
+    },
+    "contributions/learned_uncertainty_astar/results": {
+      "files": 12
+    },
+    "contributions/realtime_replanning": {
+      "files": 8,
+      "parsed_direct_files": 1
+    },
+    "contributions/realtime_replanning/code": {
+      "files": 5,
+      "parsed_direct_files": 5
+    },
+    "contributions/realtime_replanning/experiments": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/realtime_replanning/results": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "contributions/tests": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "core": {
+      "files": 28,
+      "parsed_direct_files": 27
+    },
+    "cpp_extension": {
+      "files": 6,
+      "parsed_direct_files": 5
+    },
+    "cybersecurity_ros2": {
+      "files": 13,
+      "parsed_direct_files": 1
+    },
+    "cybersecurity_ros2/nodes": {
+      "files": 11,
+      "parsed_direct_files": 11
+    },
+    "data": {
+      "files": 3
+    },
+    "data/plots": {
+      "files": 3
+    },
+    "datasets": {
+      "files": 7
+    },
+    "docker": {
+      "files": 2
+    },
+    "docs": {
+      "files": 237,
+      "parsed_direct_files": 6
+    },
+    "docs/agents": {
+      "files": 23
+    },
+    "docs/agents/02": {
+      "files": 3
+    },
+    "docs/archive": {
+      "files": 45
+    },
+    "docs/audits": {
+      "files": 32,
+      "parsed_direct_files": 6
+    },
+    "docs/research": {
+      "files": 29
+    },
+    "docs/studies": {
+      "files": 30
+    },
+    "docs/web": {
+      "files": 6,
+      "parsed_direct_files": 2
+    },
+    "dynnav": {
+      "files": 160,
+      "parsed_direct_files": 38
+    },
+    "dynnav/contributions": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "dynnav/core": {
+      "files": 6,
+      "parsed_direct_files": 6
+    },
+    "dynnav/evaluation": {
+      "files": 5,
+      "parsed_direct_files": 5
+    },
+    "dynnav/experiments": {
+      "files": 60,
+      "parsed_direct_files": 60
+    },
+    "dynnav/mapping": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "dynnav/planners": {
+      "files": 17,
+      "parsed_direct_files": 17
+    },
+    "dynnav/prediction": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "dynnav/researcher": {
+      "files": 8,
+      "parsed_direct_files": 8
+    },
+    "dynnav/safety": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "dynnav/security": {
+      "files": 13,
+      "parsed_direct_files": 13
+    },
+    "dynnav/simulation": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "dynnav/uncertainty": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "evidence": {
+      "files": 123,
+      "parsed_direct_files": 91
+    },
+    "evidence/agent06": {
+      "files": 9,
+      "parsed_direct_files": 7
+    },
+    "evidence/agent07": {
+      "files": 4,
+      "parsed_direct_files": 4
+    },
+    "evidence/authentic_mrclam_2026-12-10": {
+      "files": 2,
+      "parsed_direct_files": 1
+    },
+    "evidence/c01_cpu_training_inference_2026-11-29": {
+      "files": 4,
+      "parsed_direct_files": 1
+    },
+    "evidence/c16_multiprocess_smoke_2026-11-29": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "evidence/correlated_cpp_parity_2026-12-09": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "evidence/correlated_monte_carlo_v1_1_2026-12-09": {
+      "files": 8,
+      "parsed_direct_files": 8
+    },
+    "evidence/ultimate": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "experiments": {
+      "files": 39,
+      "parsed_direct_files": 9
+    },
+    "experiments/authentic_data": {
+      "files": 2
+    },
+    "experiments/c00_recorded_history": {
+      "files": 6,
+      "parsed_direct_files": 5
+    },
+    "experiments/config": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "experiments/protocols": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "experiments/recorded_pilots": {
+      "files": 13,
+      "parsed_direct_files": 12
+    },
+    "generators": {
+      "files": 16,
+      "parsed_direct_files": 15
+    },
+    "ig_explorer": {
+      "files": 9,
+      "parsed_direct_files": 2
+    },
+    "ig_explorer/ig_explorer": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ig_explorer/resource": {
+      "files": 1
+    },
+    "ig_explorer/test": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "launch": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "modules": {
+      "files": 83,
+      "parsed_direct_files": 1
+    },
+    "modules/control": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "modules/costmap_monitor": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "modules/coverage_clustering": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "modules/drl_planner": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "modules/evaluation": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "modules/exploration": {
+      "files": 4,
+      "parsed_direct_files": 4
+    },
+    "modules/fusion": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "modules/graph_planning": {
+      "files": 5,
+      "parsed_direct_files": 5
+    },
+    "modules/mapping": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "modules/nce_monitor": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "modules/photogrammetry": {
+      "files": 22,
+      "parsed_direct_files": 22
+    },
+    "modules/planning": {
+      "files": 6,
+      "parsed_direct_files": 6
+    },
+    "modules/priority_mapping": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "modules/utils": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "modules/visual_odometry": {
+      "files": 7,
+      "parsed_direct_files": 7
+    },
+    "modules/visualization": {
+      "files": 9,
+      "parsed_direct_files": 9
+    },
+    "modules/vla": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "modules/vo_fusion": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "modules/vo_uncertainty": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "nav_research": {
+      "files": 18,
+      "parsed_direct_files": 3
+    },
+    "nav_research/calib_active": {
+      "files": 8,
+      "parsed_direct_files": 8
+    },
+    "nav_research/vla": {
+      "files": 6,
+      "parsed_direct_files": 6
+    },
+    "neural_uncertainty": {
+      "files": 76,
+      "parsed_direct_files": 38
+    },
+    "neural_uncertainty/results": {
+      "files": 30
+    },
+    "neural_uncertainty/results/statistical_runs": {
+      "files": 30
+    },
+    "neural_uncertainty/results/statistical_runs/full": {
+      "files": 5
+    },
+    "neural_uncertainty/results/statistical_runs/no_coverage": {
+      "files": 5
+    },
+    "neural_uncertainty/results/statistical_runs/no_online": {
+      "files": 5
+    },
+    "neural_uncertainty/results/statistical_runs/no_priority": {
+      "files": 5
+    },
+    "neural_uncertainty/results/statistical_runs/no_vla": {
+      "files": 5
+    },
+    "neural_uncertainty/results/statistical_runs/no_vo_unc": {
+      "files": 5
+    },
+    "orchestrator": {
+      "files": 16,
+      "parsed_direct_files": 10
+    },
+    "orchestrator/verification": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "paper": {
+      "files": 37
+    },
+    "paper/dynnav_r": {
+      "files": 29,
+      "parsed_direct_files": 6
+    },
+    "paper/dynnav_r/agent01_evidence": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "pdfs": {
+      "files": 27
+    },
+    "photogrammetry_module": {
+      "files": 6,
+      "parsed_direct_files": 3
+    },
+    "photogrammetry_module/code_scripts": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "photogrammetry_module/photogrammetry_module": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "research_experiments": {
+      "files": 92,
+      "parsed_direct_files": 44
+    },
+    "research_experiments/followup": {
+      "files": 5,
+      "parsed_direct_files": 4
+    },
+    "research_experiments/replicated": {
+      "files": 5,
+      "parsed_direct_files": 4
+    },
+    "research_experiments/trust_aware_cvar": {
+      "files": 38
+    },
+    "research_experiments/trust_aware_cvar/analysis": {
+      "files": 4,
+      "parsed_direct_files": 4
+    },
+    "research_experiments/trust_aware_cvar/benchmark": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "research_experiments/trust_aware_cvar/core": {
+      "files": 7,
+      "parsed_direct_files": 7
+    },
+    "research_experiments/trust_aware_cvar/figures": {
+      "files": 7
+    },
+    "research_experiments/trust_aware_cvar/paper": {
+      "files": 1
+    },
+    "research_experiments/trust_aware_cvar/results": {
+      "files": 16
+    },
+    "research_experiments/trust_aware_cvar/results/tables": {
+      "files": 8
+    },
+    "research_results": {
+      "files": 1
+    },
+    "resource": {
+      "files": 2
+    },
+    "results": {
+      "files": 209,
+      "parsed_direct_files": 1
+    },
+    "results/followup_c04_c22_c24": {
+      "files": 3,
+      "parsed_direct_files": 1
+    },
+    "results/followup_c11": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "results/fragile_commitment_v2": {
+      "files": 4
+    },
+    "results/gazebo_dynnav": {
+      "files": 1
+    },
+    "results/manifests": {
+      "files": 8,
+      "parsed_direct_files": 6
+    },
+    "results/multiseed": {
+      "files": 53
+    },
+    "results/noisy_activation": {
+      "files": 3,
+      "parsed_direct_files": 2
+    },
+    "results/real_data": {
+      "files": 11,
+      "parsed_direct_files": 5
+    },
+    "results/replicated_c01_c26": {
+      "files": 3,
+      "parsed_direct_files": 1
+    },
+    "results/research_gap_program": {
+      "files": 15,
+      "parsed_direct_files": 15
+    },
+    "results/robot_odometry": {
+      "files": 3,
+      "parsed_direct_files": 2
+    },
+    "results/ros2_gazebo": {
+      "files": 38
+    },
+    "results/ros2_gazebo/dynamic_run_31488640894": {
+      "files": 26,
+      "parsed_direct_files": 6
+    },
+    "results/ros2_gazebo/dynamic_run_31488640894/behavior_trees": {
+      "files": 4,
+      "parsed_direct_files": 4
+    },
+    "results/ros2_gazebo/static_run_31488640827": {
+      "files": 11,
+      "parsed_direct_files": 4
+    },
+    "results/statistical_runs": {
+      "files": 40
+    },
+    "results/statistical_runs/astar_classic": {
+      "files": 5
+    },
+    "results/statistical_runs/astar_learned": {
+      "files": 5
+    },
+    "results/statistical_runs/full": {
+      "files": 5
+    },
+    "results/statistical_runs/no_coverage": {
+      "files": 5
+    },
+    "results/statistical_runs/no_online": {
+      "files": 5
+    },
+    "results/statistical_runs/no_priority": {
+      "files": 5
+    },
+    "results/statistical_runs/no_vla": {
+      "files": 5
+    },
+    "results/statistical_runs/no_vo_unc": {
+      "files": 5
+    },
+    "robots": {
+      "files": 59,
+      "parsed_direct_files": 10
+    },
+    "robots/agent09": {
+      "files": 21,
+      "parsed_direct_files": 1
+    },
+    "robots/agent09/cad": {
+      "files": 7,
+      "parsed_direct_files": 7
+    },
+    "robots/agent09/engineering": {
+      "files": 8,
+      "parsed_direct_files": 3
+    },
+    "robots/agent09/firmware": {
+      "files": 3
+    },
+    "robots/electrical": {
+      "files": 4,
+      "parsed_direct_files": 3
+    },
+    "robots/lidar": {
+      "files": 3,
+      "parsed_direct_files": 1
+    },
+    "robots/mechanical": {
+      "files": 4,
+      "parsed_direct_files": 2
+    },
+    "robots/ppo": {
+      "files": 4,
+      "parsed_direct_files": 1
+    },
+    "robots/rgbd": {
+      "files": 8,
+      "parsed_direct_files": 2
+    },
+    "ros2": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws": {
+      "files": 258
+    },
+    "ros2_ws/lidar_slam_tb3": {
+      "files": 106
+    },
+    "ros2_ws/lidar_slam_tb3/src": {
+      "files": 103
+    },
+    "ros2_ws/lidar_slam_tb3/src/dynamic_nav": {
+      "files": 11,
+      "parsed_direct_files": 2
+    },
+    "ros2_ws/lidar_slam_tb3/src/dynamic_nav/config": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/dynamic_nav/dynamic_nav": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "ros2_ws/lidar_slam_tb3/src/dynamic_nav/launch": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/dynamic_nav/resource": {
+      "files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/dynamic_nav/test": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "ros2_ws/lidar_slam_tb3/src/my_arm_sim": {
+      "files": 9,
+      "parsed_direct_files": 2
+    },
+    "ros2_ws/lidar_slam_tb3/src/my_arm_sim/my_arm_sim": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/my_arm_sim/resource": {
+      "files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/my_arm_sim/test": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "ros2_ws/lidar_slam_tb3/src/my_arm_sim/urdf": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/my_robot_bringup": {
+      "files": 2,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/nav_research": {
+      "files": 11,
+      "parsed_direct_files": 3
+    },
+    "ros2_ws/lidar_slam_tb3/src/nav_research/config": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/nav_research/launch": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/nav_research/nav_research": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/nav_research/resource": {
+      "files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/nav_research/test": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "ros2_ws/lidar_slam_tb3/src/rl_robot": {
+      "files": 15,
+      "parsed_direct_files": 3
+    },
+    "ros2_ws/lidar_slam_tb3/src/rl_robot/resource": {
+      "files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/rl_robot/rl_robot": {
+      "files": 7,
+      "parsed_direct_files": 7
+    },
+    "ros2_ws/lidar_slam_tb3/src/rl_robot/test": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "ros2_ws/lidar_slam_tb3/src/robotic_arm_advanced": {
+      "files": 11,
+      "parsed_direct_files": 2
+    },
+    "ros2_ws/lidar_slam_tb3/src/robotic_arm_advanced/resource": {
+      "files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/robotic_arm_advanced/robotic_arm_advanced": {
+      "files": 4,
+      "parsed_direct_files": 4
+    },
+    "ros2_ws/lidar_slam_tb3/src/robotic_arm_advanced/test": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_benchmark": {
+      "files": 8,
+      "parsed_direct_files": 2
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_benchmark/resource": {
+      "files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_benchmark/tb3_benchmark": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_benchmark/test": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_fsm_controller": {
+      "files": 8,
+      "parsed_direct_files": 2
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_fsm_controller/resource": {
+      "files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_fsm_controller/tb3_fsm_controller": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_fsm_controller/test": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_nav": {
+      "files": 8,
+      "parsed_direct_files": 2
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_nav/resource": {
+      "files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_nav/tb3_nav": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_nav/test": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_sim_bringup": {
+      "files": 10,
+      "parsed_direct_files": 2
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_sim_bringup/launch": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_sim_bringup/resource": {
+      "files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_sim_bringup/tb3_sim_bringup": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_sim_bringup/test": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_sim_bringup/worlds": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_slam": {
+      "files": 10,
+      "parsed_direct_files": 2
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_slam/config": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_slam/launch": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_slam/resource": {
+      "files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_slam/tb3_slam": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/lidar_slam_tb3/src/tb3_slam/test": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "ros2_ws/src": {
+      "files": 152
+    },
+    "ros2_ws/src/dynnav_bringup": {
+      "files": 19,
+      "parsed_direct_files": 2
+    },
+    "ros2_ws/src/dynnav_bringup/config": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/src/dynnav_bringup/dynnav_bringup": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "ros2_ws/src/dynnav_bringup/launch": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/src/dynnav_bringup/resource": {
+      "files": 1
+    },
+    "ros2_ws/src/dynnav_bringup/rviz": {
+      "files": 1
+    },
+    "ros2_ws/src/dynnav_bringup/scripts": {
+      "files": 5,
+      "parsed_direct_files": 5
+    },
+    "ros2_ws/src/dynnav_bringup/test": {
+      "files": 4,
+      "parsed_direct_files": 4
+    },
+    "ros2_ws/src/dynnav_c06_resources": {
+      "files": 9,
+      "parsed_direct_files": 2
+    },
+    "ros2_ws/src/dynnav_c06_resources/dynnav_c06_resources": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "ros2_ws/src/dynnav_c06_resources/launch": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/src/dynnav_c06_resources/resource": {
+      "files": 1
+    },
+    "ros2_ws/src/dynnav_c06_resources/test": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/src/dynnav_c07_next_best_view": {
+      "files": 6,
+      "parsed_direct_files": 3
+    },
+    "ros2_ws/src/dynnav_c07_next_best_view/launch": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/src/dynnav_c07_next_best_view/test": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/src/dynnav_c09_multi_robot": {
+      "files": 6,
+      "parsed_direct_files": 3
+    },
+    "ros2_ws/src/dynnav_c09_multi_robot/launch": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/src/dynnav_c09_multi_robot/test": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/src/dynnav_nav2": {
+      "files": 15,
+      "parsed_direct_files": 2
+    },
+    "ros2_ws/src/dynnav_nav2/config": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/src/dynnav_nav2/docs": {
+      "files": 3
+    },
+    "ros2_ws/src/dynnav_nav2/dynnav_nav2": {
+      "files": 5,
+      "parsed_direct_files": 5
+    },
+    "ros2_ws/src/dynnav_nav2/launch": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/src/dynnav_nav2/resource": {
+      "files": 1
+    },
+    "ros2_ws/src/dynnav_nav2_benchmark": {
+      "files": 60,
+      "parsed_direct_files": 2
+    },
+    "ros2_ws/src/dynnav_nav2_benchmark/config": {
+      "files": 8,
+      "parsed_direct_files": 8
+    },
+    "ros2_ws/src/dynnav_nav2_benchmark/dynnav_nav2_benchmark": {
+      "files": 23,
+      "parsed_direct_files": 23
+    },
+    "ros2_ws/src/dynnav_nav2_benchmark/launch": {
+      "files": 7,
+      "parsed_direct_files": 7
+    },
+    "ros2_ws/src/dynnav_nav2_benchmark/maps": {
+      "files": 2,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/src/dynnav_nav2_benchmark/models": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "ros2_ws/src/dynnav_nav2_benchmark/resource": {
+      "files": 1
+    },
+    "ros2_ws/src/dynnav_nav2_benchmark/test": {
+      "files": 11,
+      "parsed_direct_files": 11
+    },
+    "ros2_ws/src/dynnav_nav2_benchmark/worlds": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/src/dynnav_nav2_cpp": {
+      "files": 20,
+      "parsed_direct_files": 2
+    },
+    "ros2_ws/src/dynnav_nav2_cpp/config": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/src/dynnav_nav2_cpp/include": {
+      "files": 5
+    },
+    "ros2_ws/src/dynnav_nav2_cpp/include/dynnav_nav2_cpp": {
+      "files": 5
+    },
+    "ros2_ws/src/dynnav_nav2_cpp/src": {
+      "files": 5
+    },
+    "ros2_ws/src/dynnav_nav2_cpp/test": {
+      "files": 5
+    },
+    "ros2_ws/src/dynnav_research_interfaces": {
+      "files": 7,
+      "parsed_direct_files": 1
+    },
+    "ros2_ws/src/dynnav_research_interfaces/msg": {
+      "files": 4
+    },
+    "ros2_ws/src/dynnav_turtlebot3": {
+      "files": 10,
+      "parsed_direct_files": 2
+    },
+    "ros2_ws/src/dynnav_turtlebot3/config": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "ros2_ws/src/dynnav_turtlebot3/launch": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "ros2_ws/src/dynnav_turtlebot3/worlds": {
+      "files": 1
+    },
+    "scripts": {
+      "files": 287,
+      "parsed_direct_files": 105
+    },
+    "scripts/agent06": {
+      "files": 7,
+      "parsed_direct_files": 1
+    },
+    "scripts/agent06/ci_artifacts": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "scripts/agent06/overlap": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "scripts/agent07": {
+      "files": 8,
+      "parsed_direct_files": 7
+    },
+    "scripts/authentic_late": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "scripts/ci": {
+      "files": 2
+    },
+    "scripts/dataset_program": {
+      "files": 7,
+      "parsed_direct_files": 5
+    },
+    "scripts/dedicated_robot": {
+      "files": 52,
+      "parsed_direct_files": 48
+    },
+    "scripts/live_nav2": {
+      "files": 13,
+      "parsed_direct_files": 7
+    },
+    "scripts/live_nav2/bin": {
+      "files": 1
+    },
+    "scripts/maintenance": {
+      "files": 3
+    },
+    "scripts/portfolio_video": {
+      "files": 3,
+      "parsed_direct_files": 2
+    },
+    "scripts/real_robot": {
+      "files": 29,
+      "parsed_direct_files": 28
+    },
+    "scripts/real_slam": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "scripts/rendered_fleet": {
+      "files": 16,
+      "parsed_direct_files": 15
+    },
+    "scripts/research": {
+      "files": 4,
+      "parsed_direct_files": 4
+    },
+    "scripts/research_fleet": {
+      "files": 7,
+      "parsed_direct_files": 7
+    },
+    "scripts/research_missions": {
+      "files": 13,
+      "parsed_direct_files": 11
+    },
+    "scripts/research_safety_missions": {
+      "files": 2,
+      "parsed_direct_files": 2
+    },
+    "scripts/rgbd_replay": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "scripts/slam_video": {
+      "files": 1
+    },
+    "src": {
+      "files": 58
+    },
+    "src/cybersecurity_ros2": {
+      "files": 8,
+      "parsed_direct_files": 2
+    },
+    "src/cybersecurity_ros2/cybersecurity_ros2": {
+      "files": 4,
+      "parsed_direct_files": 1
+    },
+    "src/cybersecurity_ros2/cybersecurity_ros2/nodes": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "src/cybersecurity_ros2/resource": {
+      "files": 1
+    },
+    "src/dynnav_dashboard": {
+      "files": 49,
+      "parsed_direct_files": 20
+    },
+    "src/dynnav_dashboard/contributions": {
+      "files": 29,
+      "parsed_direct_files": 29
+    },
+    "test": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "tests": {
+      "files": 301,
+      "parsed_direct_files": 291
+    },
+    "tests/agent06": {
+      "files": 1,
+      "parsed_direct_files": 1
+    },
+    "tests/security": {
+      "files": 7,
+      "parsed_direct_files": 7
+    },
+    "tools": {
+      "files": 17,
+      "parsed_direct_files": 13
+    },
+    "tools/agent11_worker_tasks": {
+      "files": 3,
+      "parsed_direct_files": 3
+    },
+    "utils": {
+      "files": 32,
+      "parsed_direct_files": 31
+    },
+    "website": {
+      "files": 31,
+      "parsed_direct_files": 3
+    },
+    "website/app": {
+      "files": 4
+    },
+    "website/app/contributions": {
+      "files": 1
+    },
+    "website/app/contributions/[id]": {
+      "files": 1
+    },
+    "website/components": {
+      "files": 4
+    },
+    "website/data": {
+      "files": 5,
+      "parsed_direct_files": 5
+    },
+    "website/public": {
+      "files": 12
+    },
+    "website/public/results": {
+      "files": 10
+    },
+    "website/public/results/real_data": {
+      "files": 10,
+      "parsed_direct_files": 5
+    }
+  },
+  "file_types": {
+    ".json": 594,
+    "(no extension)": 31,
+    ".md": 714,
+    ".yml": 234,
+    ".yaml": 58,
+    ".toml": 2,
+    ".cff": 1,
+    ".researcher": 1,
+    ".py": 2071,
+    ".example": 1,
+    ".tsx": 11,
+    ".css": 2,
+    ".ts": 8,
+    ".mjs": 217,
+    ".svg": 100,
+    ".txt": 25,
+    ".cpp": 30,
+    ".hpp": 14,
+    ".npz": 21,
+    ".pt": 20,
+    ".csv": 352,
+    ".png": 200,
+    ".sdf": 31,
+    ".gif": 53,
+    ".rviz": 30,
+    ".cjs": 7,
+    ".sh": 16,
+    ".dockerfile": 1,
+    ".log": 4,
+    ".xml": 28,
+    ".cfg": 16,
+    ".pkl": 4,
+    ".save": 1,
+    ".tex": 10,
+    ".bib": 1,
+    ".pdf": 26,
+    ".ini": 1,
+    ".gz": 8,
+    ".pgm": 3,
+    ".tsv": 2,
+    ".dot": 1,
+    ".pcd": 1,
+    ".ply": 1,
+    ".obj": 1,
+    ".xacro": 2,
+    ".msg": 4,
+    ".world": 1
+  },
+  "ros_packages": {
+    "ig_explorer": [
+      "ig_explorer/package.xml"
+    ],
+    "nav_research": [
+      "ros2/package.xml",
+      "ros2_ws/lidar_slam_tb3/src/nav_research/package.xml"
+    ],
+    "dynamic_nav": [
+      "ros2_ws/lidar_slam_tb3/src/dynamic_nav/package.xml"
+    ],
+    "my_arm_sim": [
+      "ros2_ws/lidar_slam_tb3/src/my_arm_sim/package.xml"
+    ],
+    "my_robot_bringup": [
+      "ros2_ws/lidar_slam_tb3/src/my_robot_bringup/package.xml"
+    ],
+    "rl_robot": [
+      "ros2_ws/lidar_slam_tb3/src/rl_robot/package.xml"
+    ],
+    "robotic_arm_advanced": [
+      "ros2_ws/lidar_slam_tb3/src/robotic_arm_advanced/package.xml"
+    ],
+    "tb3_benchmark": [
+      "ros2_ws/lidar_slam_tb3/src/tb3_benchmark/package.xml"
+    ],
+    "tb3_fsm_controller": [
+      "ros2_ws/lidar_slam_tb3/src/tb3_fsm_controller/package.xml"
+    ],
+    "tb3_nav": [
+      "ros2_ws/lidar_slam_tb3/src/tb3_nav/package.xml"
+    ],
+    "tb3_sim_bringup": [
+      "ros2_ws/lidar_slam_tb3/src/tb3_sim_bringup/package.xml"
+    ],
+    "tb3_slam": [
+      "ros2_ws/lidar_slam_tb3/src/tb3_slam/package.xml"
+    ],
+    "dynnav_bringup": [
+      "ros2_ws/src/dynnav_bringup/package.xml"
+    ],
+    "dynnav_c06_resources": [
+      "ros2_ws/src/dynnav_c06_resources/package.xml"
+    ],
+    "dynnav_c07_next_best_view": [
+      "ros2_ws/src/dynnav_c07_next_best_view/package.xml"
+    ],
+    "dynnav_c09_multi_robot": [
+      "ros2_ws/src/dynnav_c09_multi_robot/package.xml"
+    ],
+    "dynnav_nav2": [
+      "ros2_ws/src/dynnav_nav2/package.xml"
+    ],
+    "dynnav_nav2_benchmark": [
+      "ros2_ws/src/dynnav_nav2_benchmark/package.xml"
+    ],
+    "dynnav_nav2_cpp": [
+      "ros2_ws/src/dynnav_nav2_cpp/package.xml"
+    ],
+    "dynnav_research_interfaces": [
+      "ros2_ws/src/dynnav_research_interfaces/package.xml"
+    ],
+    "dynnav_turtlebot3": [
+      "ros2_ws/src/dynnav_turtlebot3/package.xml"
+    ],
+    "cybersecurity_ros2": [
+      "src/cybersecurity_ros2/package.xml"
+    ]
+  },
+  "findings": [
+    {
+      "path": "ros2/package.xml",
+      "kind": "duplicate ROS package name across workspaces",
+      "detail": "nav_research",
+      "related": [
+        "ros2/package.xml",
+        "ros2_ws/lidar_slam_tb3/src/nav_research/package.xml"
+      ]
+    }
+  ],
+  "scope": "Static parse and manifest checks only; JSON accepts legacy nonfinite constants; binary files are inventoried, not decoded.",
+  "source_revision": "13f44148f3fda81453cc8dcb7aba369a8ed9a822"
+}

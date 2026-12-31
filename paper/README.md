@@ -21,4 +21,4 @@ Before advancing a research claim, define fair baselines and ablations, report m
 
 Generate figures and tables from [raw results](../results/README.md), retaining the configuration, seed, command and revision. ROS 2/Nav2, Gazebo and physical validation require distinct evidence.
 
-[Evaluation protocol](../docs/EVALUATION_PROTOCOL.md) · [Repository audit](../docs/REPOSITORY_AUDIT.md) · [Project overview](../README.md)
+[Evaluation protocol](../docs/EVALUATION_PROTOCOL.md) · [Repository audit](../docs/archive/REPOSITORY_AUDIT.md) · [Project overview](../README.md)

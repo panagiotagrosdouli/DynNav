@@ -50,7 +50,7 @@ Five observed camera frames. Motion commissioning recorded scan × 27. The share
 
 Published NAVBOT25 CSV verified by publisher MD5; 192,213 valid real flow records. Recall 48.79%, FPR 10.21%; identical aggregate outcomes for tested scores. Offline defensive labels, no live traffic or physical mitigation.
 
-[Evidence 1](../../evidence/c08_c25_real_navbot25_2026-12-14.json) · [C01–C26 evidence inventory](../../docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
+[Evidence 1](../../evidence/c08_c25_real_navbot25_2026-12-14.json) · [C01–C26 evidence inventory](../../docs/studies/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
 
 ## Resilient — dedicated C25 research robot
 

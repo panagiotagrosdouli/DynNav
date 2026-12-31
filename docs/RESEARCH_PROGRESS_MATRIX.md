@@ -2,7 +2,7 @@
 
 [Updated bilingual contribution documentation and simulation index](CONTRIBUTION_PORTFOLIO.md). Scoped mission and scientific validation remain separate.
 
-[Audit scope](FULL_REPOSITORY_AUDIT.md) · [Ten separate status fields](research_tasks.json) · [Pilot measurements](SCIENTIFIC_GAPS.md)
+[Audit scope](archive/FULL_REPOSITORY_AUDIT.md) · [Ten separate status fields](research_tasks.json) · [Pilot measurements](SCIENTIFIC_GAPS.md)
 
 All tracks remain partially implemented. Prior simulation refers to a separate fleet branch. Physical validation and fresh CI verification remain blocked in this review.
 
