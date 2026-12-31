@@ -57,8 +57,9 @@ def test_summary_counts_failures():
 
 
 def test_retained_trips_match_their_summary():
-    folder = ROOT / "results/door_trips"
-    rows = [json.loads(line) for line in (folder / "trips.jsonl").read_text().splitlines()]
-    assert summary["summarize"](rows) == json.loads((folder / "summary.json").read_text())
-    seeds = {mode: sorted(r["seed"] for r in rows if r["mode"] == mode) for mode in ("history", "navfn")}
-    assert seeds["history"] == seeds["navfn"] == list(range(100, 115))
+    for series, first in (("series_1", 100), ("series_2", 200)):
+        folder = ROOT / "results/door_trips" / series
+        rows = [json.loads(line) for line in (folder / "trips.jsonl").read_text().splitlines()]
+        assert summary["summarize"](rows) == json.loads((folder / "summary.json").read_text())
+        seeds = {mode: sorted(r["seed"] for r in rows if r["mode"] == mode) for mode in ("history", "navfn")}
+        assert seeds["history"] == seeds["navfn"] == list(range(first, first + 15))

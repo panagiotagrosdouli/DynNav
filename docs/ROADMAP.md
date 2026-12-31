@@ -15,7 +15,7 @@ C04 (returnability), C05 (safe mode), C07 (exploration), C18 (safety filter) and
 
 ## 1. Repeated live missions
 
-One recorded mission per robot shows that the system runs, not how reliably. Repeat paired missions in Gazebo with matched conditions and an alternating policy order, and keep every attempt, start-up failures included. Tracking: [#635](https://github.com/panagiotagrosdouli/DynNav/issues/635), [#640](https://github.com/panagiotagrosdouli/DynNav/issues/640).
+Every robot has [repeated its own mission ten times](../results/mission_repeats/RESULTS.md), and all 270 runs finished. What is missing is a comparison between planners in the robots' own scenes. Repeat paired missions in Gazebo with matched conditions and an alternating policy order, and keep every attempt, start-up failures included. Tracking: [#635](https://github.com/panagiotagrosdouli/DynNav/issues/635), [#640](https://github.com/panagiotagrosdouli/DynNav/issues/640).
 
 Done when: success rates with intervals exist, and the applied policy is read back from each run.
 
