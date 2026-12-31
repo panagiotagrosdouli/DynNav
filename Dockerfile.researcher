@@ -1,0 +1,39 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    DYNNAV_ARTIFACT_ROOT=/workspace/artifacts/researcher
+
+WORKDIR /workspace
+
+COPY pyproject.toml README.md ./
+COPY dynnav ./dynnav
+COPY nav_research ./nav_research
+COPY src ./src
+COPY apps ./apps
+COPY configs ./configs
+COPY scripts ./scripts
+COPY docs ./docs
+COPY CLAIM_EVIDENCE_MATRIX.md ./CLAIM_EVIDENCE_MATRIX.md
+COPY CORE_CONTRIBUTION.md ./CORE_CONTRIBUTION.md
+COPY paper/dynnav_r/evidence_manifest.json ./paper/dynnav_r/evidence_manifest.json
+COPY evidence ./evidence
+COPY experiments/recorded_pilots ./experiments/recorded_pilots
+COPY contributions ./contributions
+
+RUN python -m pip install --upgrade pip && \
+    python -m pip install -e ".[researcher]"
+
+RUN useradd --create-home --uid 10001 dynnav && \
+    mkdir -p /workspace/artifacts/researcher && \
+    chown -R dynnav:dynnav /workspace
+
+USER dynnav
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+  CMD-SHELL python -c "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.environ.get('PORT', '8000') + '/health', timeout=3)" || exit 1
+
+CMD ["sh", "-c", "python -m uvicorn apps.api.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
