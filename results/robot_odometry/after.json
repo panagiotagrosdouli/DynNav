@@ -1,0 +1,546 @@
+{
+  "max_error_percent": 1.0,
+  "robots": [
+    {
+      "id": "C01",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.8112,
+          "true": 3.8095,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.8112,
+          "true": -3.8124,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.0712,
+          "true": 1.0695,
+          "error_percent": 0.16
+        }
+      }
+    },
+    {
+      "id": "C02",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.8136,
+          "true": 3.8119,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.8088,
+          "true": -3.81,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.0712,
+          "true": 1.0694,
+          "error_percent": 0.16
+        }
+      }
+    },
+    {
+      "id": "C03",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.8136,
+          "true": 3.8119,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.816,
+          "true": -3.8171,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.0728,
+          "true": 1.071,
+          "error_percent": 0.17
+        }
+      }
+    },
+    {
+      "id": "C04",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.8088,
+          "true": 3.8071,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.8064,
+          "true": -3.8076,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.0512,
+          "true": 1.0497,
+          "error_percent": 0.14
+        }
+      }
+    },
+    {
+      "id": "C05",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.792,
+          "true": 3.7905,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.864,
+          "true": -3.8653,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.0536,
+          "true": 1.0521,
+          "error_percent": 0.15
+        }
+      }
+    },
+    {
+      "id": "C06",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.8136,
+          "true": 3.812,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.8232,
+          "true": -3.8244,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.0792,
+          "true": 1.0772,
+          "error_percent": 0.18
+        }
+      }
+    },
+    {
+      "id": "C07",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.7848,
+          "true": 3.7832,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.8184,
+          "true": -3.8195,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.0808,
+          "true": 1.0792,
+          "error_percent": 0.15
+        }
+      }
+    },
+    {
+      "id": "C08",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.8184,
+          "true": 3.8167,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.8208,
+          "true": -3.822,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.0424,
+          "true": 1.0407,
+          "error_percent": 0.16
+        }
+      }
+    },
+    {
+      "id": "C09",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.852,
+          "true": 3.8503,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.816,
+          "true": -3.8171,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.052,
+          "true": 1.0503,
+          "error_percent": 0.17
+        }
+      }
+    },
+    {
+      "id": "C10",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.888,
+          "true": 3.8864,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.8232,
+          "true": -3.8243,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.0504,
+          "true": 1.049,
+          "error_percent": 0.14
+        }
+      }
+    },
+    {
+      "id": "C11",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.816,
+          "true": 3.8144,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.816,
+          "true": -3.8172,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.0632,
+          "true": 1.0614,
+          "error_percent": 0.17
+        }
+      }
+    },
+    {
+      "id": "C12",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.8208,
+          "true": 3.8192,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.876,
+          "true": -3.8771,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.0536,
+          "true": 1.0517,
+          "error_percent": 0.18
+        }
+      }
+    },
+    {
+      "id": "C13",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.8136,
+          "true": 3.812,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.8208,
+          "true": -3.8221,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.072,
+          "true": 1.0705,
+          "error_percent": 0.14
+        }
+      }
+    },
+    {
+      "id": "C14",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.7848,
+          "true": 3.7833,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.8544,
+          "true": -3.8556,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.06,
+          "true": 1.0584,
+          "error_percent": 0.15
+        }
+      }
+    },
+    {
+      "id": "C15",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.8112,
+          "true": 3.8095,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.7872,
+          "true": -3.7885,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.0504,
+          "true": 1.0487,
+          "error_percent": 0.16
+        }
+      }
+    },
+    {
+      "id": "C16",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.8184,
+          "true": 3.8167,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.8136,
+          "true": -3.8148,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.0528,
+          "true": 1.0511,
+          "error_percent": 0.16
+        }
+      }
+    },
+    {
+      "id": "C17",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.8232,
+          "true": 3.8215,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.7824,
+          "true": -3.7835,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.064,
+          "true": 1.0623,
+          "error_percent": 0.16
+        }
+      }
+    },
+    {
+      "id": "C18",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.8376,
+          "true": 3.8359,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.8232,
+          "true": -3.8243,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.0656,
+          "true": 1.0638,
+          "error_percent": 0.17
+        }
+      }
+    },
+    {
+      "id": "C19",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.8808,
+          "true": 3.8791,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.876,
+          "true": -3.8772,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.0544,
+          "true": 1.0529,
+          "error_percent": 0.14
+        }
+      }
+    },
+    {
+      "id": "C20",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.8568,
+          "true": 3.8553,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.7872,
+          "true": -3.7885,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.052,
+          "true": 1.0505,
+          "error_percent": 0.15
+        }
+      }
+    },
+    {
+      "id": "C21",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.8448,
+          "true": 3.8432,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.8544,
+          "true": -3.8556,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.0552,
+          "true": 1.0534,
+          "error_percent": 0.17
+        }
+      }
+    },
+    {
+      "id": "C22",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.7896,
+          "true": 3.788,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.8256,
+          "true": -3.8267,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.0528,
+          "true": 1.0512,
+          "error_percent": 0.15
+        }
+      }
+    },
+    {
+      "id": "C23",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.8544,
+          "true": 3.8527,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.8256,
+          "true": -3.8268,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.0576,
+          "true": 1.0559,
+          "error_percent": 0.16
+        }
+      }
+    },
+    {
+      "id": "C24",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.8208,
+          "true": 3.8191,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.8184,
+          "true": -3.8197,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.0664,
+          "true": 1.0647,
+          "error_percent": 0.16
+        }
+      }
+    },
+    {
+      "id": "C25",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.7992,
+          "true": 3.7977,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.8232,
+          "true": -3.8248,
+          "error_percent": -0.04
+        },
+        "straight": {
+          "odometry": 1.0776,
+          "true": 1.0762,
+          "error_percent": 0.13
+        }
+      }
+    },
+    {
+      "id": "C26",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.816,
+          "true": 3.8144,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.8256,
+          "true": -3.8268,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.0472,
+          "true": 1.0454,
+          "error_percent": 0.17
+        }
+      }
+    },
+    {
+      "id": "C27",
+      "moves": {
+        "turn_left": {
+          "odometry": 3.8208,
+          "true": 3.8192,
+          "error_percent": 0.04
+        },
+        "turn_right": {
+          "odometry": -3.7896,
+          "true": -3.7908,
+          "error_percent": -0.03
+        },
+        "straight": {
+          "odometry": 1.076,
+          "true": 1.0744,
+          "error_percent": 0.15
+        }
+      }
+    }
+  ],
+  "failed": []
+}

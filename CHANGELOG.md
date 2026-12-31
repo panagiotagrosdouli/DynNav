@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-31 · Robot wheels
+
+- All 27 robots touched the floor on the inner edge of their wheels, so wheel odometry under-reported turns by about 12%. A crowned tread brings the error to 0.04% ([measurements](results/robot_odometry/README.md)). Missions recorded before this date used the old wheels.
+
 ## 2026-12-30 · Whole-repository repair
 
 - 46 older scripts could not find the modules they import and stopped at start; they run again, and a test now checks every script. An automatic import reordering had caused this in the planner and LiDAR safety missions.

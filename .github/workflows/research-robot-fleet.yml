@@ -5,6 +5,7 @@ on:
     paths:
       - 'robots/**'
       - 'scripts/research_fleet/**'
+      - 'scripts/dedicated_robot/odometry_check.py'
       - 'scripts/ci/**'
       - 'configs/contributions/robot_fleet.json'
       - 'contributions/*/robot/**'
@@ -13,6 +14,7 @@ on:
     paths:
       - 'robots/**'
       - 'scripts/research_fleet/**'
+      - 'scripts/dedicated_robot/odometry_check.py'
       - 'scripts/ci/**'
       - 'configs/contributions/robot_fleet.json'
       - 'contributions/*/robot/**'
@@ -61,6 +63,11 @@ jobs:
           source /opt/ros/jazzy/setup.bash
           gz sim --versions
           ros2 pkg prefix ros_gz_bridge
+      - name: Compare wheel odometry with true motion for each robot
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          python3 scripts/dedicated_robot/odometry_check.py --ids "${{ matrix.ids }}${{ matrix.batch == 'C21-C26' && ',C27' || '' }}" \
+            --out "results/research_fleet/${{ matrix.batch }}/odometry_check.json"
       - name: Run real simulator and ROS bridge, retain raw world and wheel poses
         run: |
           set -eo pipefail

@@ -12,7 +12,7 @@
       "imu",
       "rgb"
     ],
-    "model_git_blob": "89f4d394c6f05d32a7f39054bdd3945d99ea3cb4"
+    "model_git_blob": "397345a8ce48766b34fd92e09e24ceada483d561"
   },
   "physical_calibration": {
     "status": "missing_measured_hardware_evidence",
