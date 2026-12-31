@@ -1,0 +1,87 @@
+# Committed before the final seeds were run. Changes after that go under "deviations".
+question: When must a planner carry the set of activated closures in its state?
+date: 2026-12-31
+evidence_level: simulation
+
+model:
+  objective: length + weight * (-log return probability at the goal)
+  weight: 20            # one e-fold of lost reliability is worth 20 steps
+  closures: independent, drawn after the goal is reached; return is to the start cell
+  known_to_planner: trigger places, closure places, closure probabilities (except in "learned")
+
+planners:
+  shortest: ignores hazards
+  fixed_field: the state-only exact control of the paper; every hazard always counts as active; stepwise cost, weight 8
+  history_soft: the history-conditioned planner of the paper; stepwise cost, weight 8
+  modular: positions only; each trigger is charged its single-hazard log-loss (new)
+  cautious: positions only; each trigger is charged -log(1 - p), as if it always mattered (new)
+  memoryless: the better of modular and cautious under the true objective (new)
+  history: exact minimum of the objective over (position, active set) (new)
+
+seeds: {development: [0, 9999], final: [100000, 199999]}
+
+experiments:
+  suite96:
+    data: the 96 published scenarios of the paper (generator seed 20260925)
+    status: exploratory. The result was seen before this protocol was written.
+    weights: [1, 2, 4, 8, 16, 32]
+  buildings:
+    mechanisms: [self, remote]
+    loops: [0.0, 0.1, 0.25, 0.5, 1.0]
+    worlds_per_cell: 400
+  maps:
+    names: [ecss_corridor, small_office, hospital, warehouse, depot]
+    worlds_per_map: 200
+  learned:
+    worlds: the remote buildings with loops 0.25 and 0.5, first 200 of each
+    observations_per_hazard: [0, 1, 3, 10, 30, 100]
+    estimate: (closures + 1) / (observations + 2)
+  scaling:
+    rooms: [4, 5, 6, 8, 10]
+    loops: 0.25
+    mechanism: remote
+    worlds: 30
+    history_without_hazard_bound_limit: 200000 expansions
+  drawn_closures:
+    worlds: the remote buildings with loops 0.25 and 0.5, first 100 of each
+    draws: 500   # shared by all planners
+
+primary_hypotheses:       # unit = world; Holm correction over the four
+  H1:
+    claim: Carrying history raises the exact return probability over the memoryless planner.
+    data: remote buildings, loops 0.25 and 0.5 (800 worlds)
+    smallest_effect_of_interest: 0.02
+  H2:
+    claim: The memoryless planner raises the exact return probability over the shortest path.
+    data: same as H1
+    smallest_effect_of_interest: 0.02
+  H3:
+    claim: Carrying history raises the exact return probability over the memoryless planner on published maps.
+    data: maps (1000 worlds, resampled within each map)
+    smallest_effect_of_interest: 0.02
+  H4:
+    claim: With probabilities estimated from 10 observations, the memoryless planner has a lower true objective than the shortest path.
+    data: learned
+    smallest_effect_of_interest: 0.5   # steps
+
+checks_that_must_hold:    # consequences of the propositions; one violation is a bug or a false proof
+  - the modular planner has zero regret in every building with loops 0.0
+  - the regret of modular and memoryless never exceeds their certificate gap
+  - the modular lower bound never exceeds the exact optimum
+
+statistics:
+  estimate: mean paired difference
+  interval: 95% percentile bootstrap, 10000 resamples of worlds (seed 7)
+  test: two-sided sign-flip permutation, 10000 draws
+  verdicts:
+    supported: Holm p < 0.05, difference in the claimed direction, at least the smallest effect of interest
+    supported, too small to matter: Holm p < 0.05, claimed direction, below it
+    not shown: anything else
+  proportions: Wilson 95% interval
+
+stopping: fixed sample sizes; no interim look at the final seeds
+expected_before_the_run: >
+  Development runs (seeds 0-59) suggested an effect of about 0.02 to 0.03 for H1 before the
+  cautious planner existed, almost nothing for H3, and that the shortest path is often
+  already optimal. A 5% trial with the cautious planner gave 0.008 for H1. H1 is therefore open; H3 is expected to fail.
+deviations: []

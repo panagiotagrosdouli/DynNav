@@ -1,0 +1,52 @@
+{
+  "ecss_corridor": {
+    "file": "ecss_corridor.pgm",
+    "sha256": "8f1a06a0792527a1a28fc22bdff25c269a66abfc8361dda4a6895489be11d57c",
+    "origin": "IRVLUTD/IntelX @ 307529d83ffac71d1a60835f8d1966d8c6ad017b",
+    "path": "data/maps/real/ecss_corridor.pgm",
+    "licence": "MIT",
+    "kind": "recorded in a building",
+    "pixels_per_cell": 20,
+    "free_from": 250
+  },
+  "small_office": {
+    "file": "small_office3.pgm",
+    "sha256": "5046d58a1d7e0aad726bb1ff0f1975a3d6182d8bdcb63cf2bf57b440afbad915",
+    "origin": "IRVLUTD/IntelX @ 307529d83ffac71d1a60835f8d1966d8c6ad017b",
+    "path": "data/maps/test/small_office3.pgm",
+    "licence": "MIT",
+    "kind": "simulated office",
+    "pixels_per_cell": 10,
+    "free_from": 250
+  },
+  "hospital": {
+    "file": "hospital.pgm",
+    "sha256": "feb653c068c288dd9ebc239d9a9477b7e35205b241ba211539ac39789cfac71b",
+    "origin": "IRVLUTD/IntelX @ 307529d83ffac71d1a60835f8d1966d8c6ad017b",
+    "path": "data/maps/ood/aws_maps/hospital.pgm",
+    "licence": "MIT",
+    "kind": "simulated hospital",
+    "pixels_per_cell": 14,
+    "free_from": 250
+  },
+  "warehouse": {
+    "file": "warehouse.pgm",
+    "sha256": "934ce2ca1feacc2216b68142349c6ebb3e46cc7c76fd80a9c2d2a6fb85ba7ff7",
+    "origin": "Nav2 1.3.13, nav2_bringup/maps",
+    "path": "warehouse.pgm",
+    "licence": "Apache-2.0",
+    "kind": "simulated warehouse",
+    "pixels_per_cell": 24,
+    "free_from": 250
+  },
+  "depot": {
+    "file": "depot.pgm",
+    "sha256": "71bbac79cfc2f5db89095182bfa86b29d96b07d4ed3b7726e513ed57afffc851",
+    "origin": "Nav2 1.3.13, nav2_bringup/maps",
+    "path": "depot.pgm",
+    "licence": "Apache-2.0",
+    "kind": "simulated depot",
+    "pixels_per_cell": 12,
+    "free_from": 250
+  }
+}
