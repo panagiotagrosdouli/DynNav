@@ -38,7 +38,7 @@
 
 Δύο πραγματικές εκπαιδεύσεις volumetric radiance field με 28.722 ακτίνες TUM· PSNR 14,37/14,07 dB, RMSE βάθους 0,221/0,242 m. Δεν τεκμηριώνεται βαθμονόμηση αβεβαιότητας.
 
-[Τεκμήριο 1](../../evidence/c23_c24_real_tum_training_2026-12-14.json) · [Συνολική απογραφή](../../docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
+[Τεκμήριο 1](../../evidence/c23_c24_real_tum_training_2026-12-14.json) · [Συνολική απογραφή](../../docs/studies/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
 
 ## Το ερευνητικό ρομπότ Radiance (C24)
 

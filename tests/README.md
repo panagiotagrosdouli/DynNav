@@ -37,4 +37,4 @@ Tests should assert behavior, not merely import or execute code. New work should
 
 Passing unit tests does not establish navigation safety, real-time performance, ROS integration, simulation validity, or hardware readiness. Those claims require separate evidence.
 
-See [`../docs/EVALUATION_PROTOCOL.md`](../docs/EVALUATION_PROTOCOL.md), [`../docs/REPOSITORY_AUDIT.md`](../docs/REPOSITORY_AUDIT.md), and the [root README](../README.md).
+See [`../docs/EVALUATION_PROTOCOL.md`](../docs/EVALUATION_PROTOCOL.md), [`../docs/REPOSITORY_AUDIT.md`](../docs/archive/REPOSITORY_AUDIT.md), and the [root README](../README.md).

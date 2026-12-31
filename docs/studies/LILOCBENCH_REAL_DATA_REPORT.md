@@ -14,9 +14,9 @@ Downloaded from the official [LILocBench dataset page](https://www.ipb.uni-bonn.
 | Ground-truth trajectory | [`dynamics_0/gt_poses.txt`](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/gt_poses_public/dynamics_0/gt_poses.txt) | 518,851 | `606f9392c1a992c9acdb5e680a9108ef7647ba8943d747435c90dfa56feaa38f` |
 | Reduced ROS1 bag, without cameras | [`dynamics_0.bag`](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/data/bagfiles_no_cams/dynamics_0.bag) | 38,063,988 | `df4abb923df1bb1ff46326abab8667188f4bc17e7ae12ea16905e9d632470c58` |
 
-LILocBench describes `dynamics_0` as an indoor Clearpath Dingo sequence with moving people. The ground truth is provided for `base_link` in a global frame common across sequences. The occupancy map was made from the mapping sequence's front 2D LiDAR using ground-truth poses and scan-matching refinement. The map YAML is ROS1 map-server format. Dataset material is CC BY-NC-SA 4.0; attribution and per-file licensing are recorded in [`results/real_data/LICENSE.md`](../results/real_data/LICENSE.md).
+LILocBench describes `dynamics_0` as an indoor Clearpath Dingo sequence with moving people. The ground truth is provided for `base_link` in a global frame common across sequences. The occupancy map was made from the mapping sequence's front 2D LiDAR using ground-truth poses and scan-matching refinement. The map YAML is ROS1 map-server format. Dataset material is CC BY-NC-SA 4.0; attribution and per-file licensing are recorded in [`results/real_data/LICENSE.md`](../../results/real_data/LICENSE.md).
 
-Raw map, pose, and bag downloads are excluded from Git. Their checksums and analysis outputs are retained in [`lilocbench_map_and_trajectory_provenance.json`](../results/real_data/lilocbench_map_and_trajectory_provenance.json) and [`lilocbench_dynamics_0_ros1_bag_audit.json`](../results/real_data/lilocbench_dynamics_0_ros1_bag_audit.json).
+Raw map, pose, and bag downloads are excluded from Git. Their checksums and analysis outputs are retained in [`lilocbench_map_and_trajectory_provenance.json`](../../results/real_data/lilocbench_map_and_trajectory_provenance.json) and [`lilocbench_dynamics_0_ros1_bag_audit.json`](../../results/real_data/lilocbench_dynamics_0_ros1_bag_audit.json).
 
 ## ROS map ingestion and static A* run
 
@@ -68,7 +68,7 @@ The overlay uses the dataset's documented common global frame directly: no extra
 - Repeating the point-in-cell check with the image's vertical axis left unflipped yields 0/3,194 known-free cells.
 - The distance from each sampled base-position cell center to the nearest blocked cell center has minimum 0.224 m and median 0.949 m. This is a grid-center distance, not robot-footprint clearance or a safety margin.
 
-The combination of source frame documentation, the provided map origin, and these occupancy checks supports the displayed map/ground-truth overlay. It is not an independent survey-control or point-cloud registration. It does not establish localization accuracy. The overlay is [`lilocbench-dynamics-0-verified-overlay.svg`](../website/public/lilocbench-dynamics-0-verified-overlay.svg); it visibly identifies the dataset, metrics, evidence status, source hashes, and license.
+The combination of source frame documentation, the provided map origin, and these occupancy checks supports the displayed map/ground-truth overlay. It is not an independent survey-control or point-cloud registration. It does not establish localization accuracy. The overlay is [`lilocbench-dynamics-0-verified-overlay.svg`](../../website/public/lilocbench-dynamics-0-verified-overlay.svg); it visibly identifies the dataset, metrics, evidence status, source hashes, and license.
 
 ## ROS1 bag inspection and synchronization
 

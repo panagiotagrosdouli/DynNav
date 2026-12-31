@@ -110,7 +110,6 @@
 - [`core/README.md`](../core/README.md) — Directory or subsystem overview; maturity: **Research Prototype**
 - [`cpp_extension/README.md`](../cpp_extension/README.md) — ROS2 integration documentation; maturity: **Unclassified**
 - [`cybersecurity_ros2/README.md`](../cybersecurity_ros2/README.md) — Contribution guidance; maturity: **Unclassified**
-- [`docs/Abstract_and_Contributions.md`](../docs/Abstract_and_Contributions.md) — Contribution guidance; maturity: **Experimental**
 - [`docs/agents/02/C15_EVENT_FORECAST_STATE.md`](../docs/agents/02/C15_EVENT_FORECAST_STATE.md) — Audit report; maturity: **Implemented**
 - [`docs/agents/02/C17_TOPOLOGY_TRANSFER_STATE.md`](../docs/agents/02/C17_TOPOLOGY_TRANSFER_STATE.md) — Technical documentation; maturity: **Unclassified**
 - [`docs/agents/02/EXECUTION_STATE.md`](../docs/agents/02/EXECUTION_STATE.md) — Contribution guidance; maturity: **Implemented**
@@ -134,9 +133,51 @@
 - [`docs/agents/AGENT_10_STATE.md`](../docs/agents/AGENT_10_STATE.md) — Reproducibility report; maturity: **Experimental**
 - [`docs/agents/AGENT_11_ORCHESTRATION_STATE.md`](../docs/agents/AGENT_11_ORCHESTRATION_STATE.md) — Experiment documentation; maturity: **Implemented**
 - [`docs/agents/AGENT_11_STATE.md`](../docs/agents/AGENT_11_STATE.md) — Contribution guidance; maturity: **Implemented**
+- [`docs/archive/Abstract_and_Contributions.md`](../docs/archive/Abstract_and_Contributions.md) — Contribution guidance; maturity: **Experimental**
+- [`docs/archive/AUTHENTIC_DATASET_ACQUISITION_CATALOG.md`](../docs/archive/AUTHENTIC_DATASET_ACQUISITION_CATALOG.md) — Technical documentation; maturity: **Unclassified**
+- [`docs/archive/AUTHENTIC_LATE_CONTRIBUTIONS_DEC14.md`](../docs/archive/AUTHENTIC_LATE_CONTRIBUTIONS_DEC14.md) — Contribution guidance; maturity: **Unclassified**
+- [`docs/archive/AUTONOMOUS_REPAIR_AUDIT.md`](../docs/archive/AUTONOMOUS_REPAIR_AUDIT.md) — Reproducibility report; maturity: **Experimental**
+- [`docs/archive/DATASET_AUDIT.md`](../docs/archive/DATASET_AUDIT.md) — Audit report; maturity: **Unclassified**
+- [`docs/archive/DYNNAV_2_ARCHITECTURE.md`](../docs/archive/DYNNAV_2_ARCHITECTURE.md) — Technical documentation; maturity: **Planned**
+- [`docs/archive/DYNNAV_2_DECISION_LOG.md`](../docs/archive/DYNNAV_2_DECISION_LOG.md) — Technical documentation; maturity: **Implemented**
+- [`docs/archive/DYNNAV_2_DEVELOPMENT_ROADMAP.md`](../docs/archive/DYNNAV_2_DEVELOPMENT_ROADMAP.md) — Audit report; maturity: **Unclassified**
+- [`docs/archive/DYNNAV_2_TECHNICAL_AUDIT.md`](../docs/archive/DYNNAV_2_TECHNICAL_AUDIT.md) — Audit report; maturity: **Planned**
+- [`docs/archive/DYNNAV_V2_RESEARCH_ROADMAP.md`](../docs/archive/DYNNAV_V2_RESEARCH_ROADMAP.md) — Roadmap; maturity: **Experimental**
+- [`docs/archive/EARLY_PROJECT_README.md`](../docs/archive/EARLY_PROJECT_README.md) — Directory or subsystem overview; maturity: **Experimental**
+- [`docs/archive/ENGINEERING_AND_SCIENTIFIC_AUDIT.md`](../docs/archive/ENGINEERING_AND_SCIENTIFIC_AUDIT.md) — Audit report; maturity: **Planned**
 - [`docs/archive/EXPERIMENT_PROTOCOL_V2_J0J3.md`](../docs/archive/EXPERIMENT_PROTOCOL_V2_J0J3.md) — Experiment documentation; maturity: **Unclassified**
+- [`docs/archive/FRONTIER_RESTRICTED_NBV_BENCHMARK.md`](../docs/archive/FRONTIER_RESTRICTED_NBV_BENCHMARK.md) — Technical documentation; maturity: **Unclassified**
+- [`docs/archive/FULL_REPOSITORY_AUDIT.md`](../docs/archive/FULL_REPOSITORY_AUDIT.md) — Contribution guidance; maturity: **Experimental**
+- [`docs/archive/FULL_REPOSITORY_TOPOLOGY_2026-11-09.md`](../docs/archive/FULL_REPOSITORY_TOPOLOGY_2026-11-09.md) — Reproducibility report; maturity: **Experimental**
+- [`docs/archive/FULL_SYSTEM_AUDIT.md`](../docs/archive/FULL_SYSTEM_AUDIT.md) — Contribution guidance; maturity: **Experimental**
+- [`docs/archive/G1_G5_INTEGRATION_CANDIDATE_2026-12-10.md`](../docs/archive/G1_G5_INTEGRATION_CANDIDATE_2026-12-10.md) — Technical documentation; maturity: **Unclassified**
+- [`docs/archive/GAZEBO_VALIDATION_REPORT_2026-12-29.md`](../docs/archive/GAZEBO_VALIDATION_REPORT_2026-12-29.md) — ROS2 integration documentation; maturity: **Unclassified**
+- [`docs/archive/HUMAN_PREFERENCE_AWARE_RISK_NAVIGATION.md`](../docs/archive/HUMAN_PREFERENCE_AWARE_RISK_NAVIGATION.md) — Technical documentation; maturity: **Unclassified**
+- [`docs/archive/IMPLEMENTATION_MASTER_PLAN.md`](../docs/archive/IMPLEMENTATION_MASTER_PLAN.md) — Technical documentation; maturity: **Unclassified**
+- [`docs/archive/INNOVATION_BASED_IDS_UKF.md`](../docs/archive/INNOVATION_BASED_IDS_UKF.md) — Technical documentation; maturity: **Experimental**
+- [`docs/archive/Irreversibility_Aware_Navigation_New_Contribution.md`](../docs/archive/Irreversibility_Aware_Navigation_New_Contribution.md) — Contribution guidance; maturity: **Experimental**
+- [`docs/archive/IRREVERSIBILITY_AWARE_NAVIGATION_PLANNING.md`](../docs/archive/IRREVERSIBILITY_AWARE_NAVIGATION_PLANNING.md) — Technical documentation; maturity: **Unclassified**
+- [`docs/archive/IRREVERSIBILITY_AWARE_PLANNING_RESULTS.md`](../docs/archive/IRREVERSIBILITY_AWARE_PLANNING_RESULTS.md) — Technical documentation; maturity: **Planned**
+- [`docs/archive/MARKDOWN_AUDIT.md`](../docs/archive/MARKDOWN_AUDIT.md) — Contribution guidance; maturity: **Planned**
+- [`docs/archive/MASTER_RESEARCH_STATUS.md`](../docs/archive/MASTER_RESEARCH_STATUS.md) — Audit report; maturity: **Unclassified**
+- [`docs/archive/MULTI_ROBOT_SAFE_MODE_NAVIGATION.md`](../docs/archive/MULTI_ROBOT_SAFE_MODE_NAVIGATION.md) — Reproducibility report; maturity: **Experimental**
+- [`docs/archive/PHD_APPLICATION_READINESS.md`](../docs/archive/PHD_APPLICATION_READINESS.md) — Contribution guidance; maturity: **Experimental**
 - [`docs/archive/README.md`](../docs/archive/README.md) — Contribution guidance; maturity: **Experimental**
+- [`docs/archive/README_Energy_Connectivity_SafeMode.md`](../docs/archive/README_Energy_Connectivity_SafeMode.md) — Directory or subsystem overview; maturity: **Experimental**
+- [`docs/archive/README_LAB_GRADE_UPGRADE.md`](../docs/archive/README_LAB_GRADE_UPGRADE.md) — Contribution guidance; maturity: **Implemented**
+- [`docs/archive/README_LiDAR_SLAM_TurtleBot3_ROS2.md`](../docs/archive/README_LiDAR_SLAM_TurtleBot3_ROS2.md) — ROS2 integration documentation; maturity: **Unclassified**
+- [`docs/archive/README_safe_mode_experiments.md`](../docs/archive/README_safe_mode_experiments.md) — Experiment documentation; maturity: **Unclassified**
+- [`docs/archive/README_TF_Attack_Aware_IDS.md`](../docs/archive/README_TF_Attack_Aware_IDS.md) — Directory or subsystem overview; maturity: **Experimental**
+- [`docs/archive/README_trust_navigation.md`](../docs/archive/README_trust_navigation.md) — Directory or subsystem overview; maturity: **Unclassified**
+- [`docs/archive/REPOSITORY_AUDIT.md`](../docs/archive/REPOSITORY_AUDIT.md) — Audit report; maturity: **Planned**
 - [`docs/archive/RESEARCH_AUDIT_2026-08-18.md`](../docs/archive/RESEARCH_AUDIT_2026-08-18.md) — Audit report; maturity: **Experimental**
+- [`docs/archive/RESEARCH_CONTRIBUTION.md`](../docs/archive/RESEARCH_CONTRIBUTION.md) — Contribution guidance; maturity: **Unclassified**
+- [`docs/archive/RESEARCH_FOCUS.md`](../docs/archive/RESEARCH_FOCUS.md) — Technical documentation; maturity: **Unclassified**
+- [`docs/archive/RETURNABILITY_AWARE_FRONTIER_NBV.md`](../docs/archive/RETURNABILITY_AWARE_FRONTIER_NBV.md) — Technical documentation; maturity: **Unclassified**
+- [`docs/archive/SELF_HEALING_AND_LANGUAGE_SAFETY.md`](../docs/archive/SELF_HEALING_AND_LANGUAGE_SAFETY.md) — Experiment documentation; maturity: **Unclassified**
+- [`docs/archive/SELF_HEALING_LANGUAGE_SAFETY_SIMULATION.md`](../docs/archive/SELF_HEALING_LANGUAGE_SAFETY_SIMULATION.md) — Technical documentation; maturity: **Unclassified**
+- [`docs/archive/SELF_HEALING_TRUST_ETHICS_RESULTS.md`](../docs/archive/SELF_HEALING_TRUST_ETHICS_RESULTS.md) — Technical documentation; maturity: **Unclassified**
+- [`docs/archive/SIMULATION_AUDIT.md`](../docs/archive/SIMULATION_AUDIT.md) — Audit report; maturity: **Unclassified**
 - [`docs/audits/AGENT_04_CROSS_AGENT_REVIEW_2026-12-16.md`](../docs/audits/AGENT_04_CROSS_AGENT_REVIEW_2026-12-16.md) — Technical documentation; maturity: **Unclassified**
 - [`docs/audits/AGENT_04_INITIAL_AUDIT_2026-12-16.md`](../docs/audits/AGENT_04_INITIAL_AUDIT_2026-12-16.md) — Audit report; maturity: **Unclassified**
 - [`docs/audits/ALL_CONTRIBUTIONS_INTEGRATION_2026-12-16.md`](../docs/audits/ALL_CONTRIBUTIONS_INTEGRATION_2026-12-16.md) — Contribution guidance; maturity: **Unclassified**
@@ -166,32 +207,8 @@
 - [`docs/AUTHENTIC_CONTRIBUTION_INDEX.md`](../docs/AUTHENTIC_CONTRIBUTION_INDEX.md) — Contribution guidance; maturity: **Unclassified**
 - [`docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md`](../docs/AUTHENTIC_DATA_REPO_AUDIT_2026-12-10.md) — Contribution guidance; maturity: **Unclassified**
 - [`docs/AUTHENTIC_DATA_TRANSITION.md`](../docs/AUTHENTIC_DATA_TRANSITION.md) — Contribution guidance; maturity: **Unclassified**
-- [`docs/AUTHENTIC_DATASET_ACQUISITION_CATALOG.md`](../docs/AUTHENTIC_DATASET_ACQUISITION_CATALOG.md) — Technical documentation; maturity: **Unclassified**
-- [`docs/AUTHENTIC_LATE_CONTRIBUTIONS_DEC14.md`](../docs/AUTHENTIC_LATE_CONTRIBUTIONS_DEC14.md) — Contribution guidance; maturity: **Unclassified**
-- [`docs/AUTONOMOUS_REPAIR_AUDIT.md`](../docs/AUTONOMOUS_REPAIR_AUDIT.md) — Reproducibility report; maturity: **Experimental**
 - [`docs/BENCHMARK_PROTOCOL.md`](../docs/BENCHMARK_PROTOCOL.md) — Contribution guidance; maturity: **Unclassified**
 - [`docs/BENCHMARK_RESULTS_SUMMARY.md`](../docs/BENCHMARK_RESULTS_SUMMARY.md) — Experiment documentation; maturity: **Unclassified**
-- [`docs/C01_C03_FOLLOWUP_VALIDATION_2026-12-10.md`](../docs/C01_C03_FOLLOWUP_VALIDATION_2026-12-10.md) — LiDAR integration documentation; maturity: **Implemented**
-- [`docs/C01_C03_REMAINING_VALIDATION_2026-12-10.md`](../docs/C01_C03_REMAINING_VALIDATION_2026-12-10.md) — Experiment documentation; maturity: **Unclassified**
-- [`docs/C01_C04_CROSS_SITE_CALIBRATION_AMENDMENT_2026-12-11.md`](../docs/C01_C04_CROSS_SITE_CALIBRATION_AMENDMENT_2026-12-11.md) — Experiment documentation; maturity: **Unclassified**
-- [`docs/C01_C04_INTEGRATED_OFFLINE_PROTOCOL_2026-12-11.md`](../docs/C01_C04_INTEGRATED_OFFLINE_PROTOCOL_2026-12-11.md) — Contribution guidance; maturity: **Unclassified**
-- [`docs/C01_C04_INTEGRATED_OFFLINE_RESULTS_2026-12-11.md`](../docs/C01_C04_INTEGRATED_OFFLINE_RESULTS_2026-12-11.md) — Reproducibility report; maturity: **Unclassified**
-- [`docs/C01_C04_LILOCBENCH_NATIVE_PROTOCOL_2026-12-11.md`](../docs/C01_C04_LILOCBENCH_NATIVE_PROTOCOL_2026-12-11.md) — Technical documentation; maturity: **Unclassified**
-- [`docs/C01_C04_PHYSICAL_COMMISSIONING_PROTOCOL_2026-12-11.md`](../docs/C01_C04_PHYSICAL_COMMISSIONING_PROTOCOL_2026-12-11.md) — Contribution guidance; maturity: **Planned**
-- [`docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md`](../docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md) — Contribution guidance; maturity: **Implemented**
-- [`docs/C01_C27_COMPLETION_LEDGER_2026-12-11.md`](../docs/C01_C27_COMPLETION_LEDGER_2026-12-11.md) — Contribution guidance; maturity: **Unclassified**
-- [`docs/C02_C26_EXECUTION_MATRIX_2026-11-09.md`](../docs/C02_C26_EXECUTION_MATRIX_2026-11-09.md) — Contribution guidance; maturity: **Unclassified**
-- [`docs/C05_RECORDED_TIME_GAP_PROTOCOL_2026-12-11.md`](../docs/C05_RECORDED_TIME_GAP_PROTOCOL_2026-12-11.md) — LiDAR integration documentation; maturity: **Unclassified**
-- [`docs/C06_CHRONOLOGICAL_RSSI_PROTOCOL_2026-12-11.md`](../docs/C06_CHRONOLOGICAL_RSSI_PROTOCOL_2026-12-11.md) — Technical documentation; maturity: **Unclassified**
-- [`docs/C07_C09_C18_C26_RECORDED_DIAGNOSTICS_PROTOCOL_2026-12-11.md`](../docs/C07_C09_C18_C26_RECORDED_DIAGNOSTICS_PROTOCOL_2026-12-11.md) — Technical documentation; maturity: **Unclassified**
-- [`docs/C07_RECORDED_FRONTIER_ROS2_2026-12-14.md`](../docs/C07_RECORDED_FRONTIER_ROS2_2026-12-14.md) — ROS2 integration documentation; maturity: **Unclassified**
-- [`docs/C09_MRCLAM_PROXIMITY_ROS2_2026-12-14.md`](../docs/C09_MRCLAM_PROXIMITY_ROS2_2026-12-14.md) — Experiment documentation; maturity: **Unclassified**
-- [`docs/C15_DAVIS_SPIKING_PROTOCOL_2026-12-11.md`](../docs/C15_DAVIS_SPIKING_PROTOCOL_2026-12-11.md) — Technical documentation; maturity: **Unclassified**
-- [`docs/C17_C27_REFERENCE_GRAPH_PROTOCOL_2026-12-11.md`](../docs/C17_C27_REFERENCE_GRAPH_PROTOCOL_2026-12-11.md) — Reproducibility report; maturity: **Unclassified**
-- [`docs/C19_SCOUT_DIALOGUE_PROTOCOL_2026-12-11.md`](../docs/C19_SCOUT_DIALOGUE_PROTOCOL_2026-12-11.md) — Technical documentation; maturity: **Unclassified**
-- [`docs/C19_SCOUT_LLM_BLIND_SUBSET_PROTOCOL_2026-12-11.md`](../docs/C19_SCOUT_LLM_BLIND_SUBSET_PROTOCOL_2026-12-11.md) — Technical documentation; maturity: **Unclassified**
-- [`docs/C20_WRENCH_DIAGNOSTIC_PROTOCOL_2026-12-11.md`](../docs/C20_WRENCH_DIAGNOSTIC_PROTOCOL_2026-12-11.md) — Technical documentation; maturity: **Unclassified**
-- [`docs/C21_C22_LOCAL_TRAINING_EVIDENCE_2026-11-29.md`](../docs/C21_C22_LOCAL_TRAINING_EVIDENCE_2026-11-29.md) — Reproducibility report; maturity: **Unclassified**
 - [`docs/CI_RESOURCE_POLICY.md`](../docs/CI_RESOURCE_POLICY.md) — Contribution guidance; maturity: **Unclassified**
 - [`docs/CLAIMS_EVIDENCE.md`](../docs/CLAIMS_EVIDENCE.md) — Experiment documentation; maturity: **Experimental**
 - [`docs/CONTRIBUTION_DEPENDENCY_GRAPH.md`](../docs/CONTRIBUTION_DEPENDENCY_GRAPH.md) — Contribution guidance; maturity: **Experimental**
@@ -203,73 +220,32 @@
 - [`docs/CONTRIBUTION_VIDEO_EVIDENCE.md`](../docs/CONTRIBUTION_VIDEO_EVIDENCE.md) — Contribution guidance; maturity: **Unclassified**
 - [`docs/CONTRIBUTION_VISUAL_GALLERY.md`](../docs/CONTRIBUTION_VISUAL_GALLERY.md) — Contribution guidance; maturity: **Experimental**
 - [`docs/CONTRIBUTIONS_26_EXPERIMENTS.md`](../docs/CONTRIBUTIONS_26_EXPERIMENTS.md) — Contribution guidance; maturity: **Documentation Concept**
-- [`docs/DATASET_AUDIT.md`](../docs/DATASET_AUDIT.md) — Audit report; maturity: **Unclassified**
 - [`docs/DATASET_EXECUTION_PROGRAM.md`](../docs/DATASET_EXECUTION_PROGRAM.md) — Contribution guidance; maturity: **Experimental**
 - [`docs/DYNAMIC_EXECUTION_PROTOCOL.md`](../docs/DYNAMIC_EXECUTION_PROTOCOL.md) — ROS2 integration documentation; maturity: **Experimental**
-- [`docs/DYNNAV_2_ARCHITECTURE.md`](../docs/DYNNAV_2_ARCHITECTURE.md) — Technical documentation; maturity: **Planned**
-- [`docs/DYNNAV_2_DECISION_LOG.md`](../docs/DYNNAV_2_DECISION_LOG.md) — Technical documentation; maturity: **Implemented**
-- [`docs/DYNNAV_2_DEVELOPMENT_ROADMAP.md`](../docs/DYNNAV_2_DEVELOPMENT_ROADMAP.md) — Audit report; maturity: **Unclassified**
-- [`docs/DYNNAV_2_TECHNICAL_AUDIT.md`](../docs/DYNNAV_2_TECHNICAL_AUDIT.md) — Audit report; maturity: **Planned**
 - [`docs/DYNNAV_RESEARCHER_ARCHITECTURE.md`](../docs/DYNNAV_RESEARCHER_ARCHITECTURE.md) — Audit report; maturity: **Unclassified**
-- [`docs/DYNNAV_V2_RESEARCH_ROADMAP.md`](../docs/DYNNAV_V2_RESEARCH_ROADMAP.md) — Roadmap; maturity: **Experimental**
-- [`docs/ENGINEERING_AND_SCIENTIFIC_AUDIT.md`](../docs/ENGINEERING_AND_SCIENTIFIC_AUDIT.md) — Audit report; maturity: **Planned**
 - [`docs/EVALUATION_PROTOCOL.md`](../docs/EVALUATION_PROTOCOL.md) — Reproducibility report; maturity: **Unclassified**
-- [`docs/Frontier-Restricted NBV Benchmark.md`](../docs/Frontier-Restricted%20NBV%20Benchmark.md) — Technical documentation; maturity: **Unclassified**
-- [`docs/FULL_REPOSITORY_AUDIT.md`](../docs/FULL_REPOSITORY_AUDIT.md) — Contribution guidance; maturity: **Experimental**
-- [`docs/FULL_REPOSITORY_TOPOLOGY_2026-11-09.md`](../docs/FULL_REPOSITORY_TOPOLOGY_2026-11-09.md) — Reproducibility report; maturity: **Experimental**
-- [`docs/FULL_SYSTEM_AUDIT.md`](../docs/FULL_SYSTEM_AUDIT.md) — Contribution guidance; maturity: **Experimental**
-- [`docs/G1_G5_INTEGRATION_CANDIDATE_2026-12-10.md`](../docs/G1_G5_INTEGRATION_CANDIDATE_2026-12-10.md) — Technical documentation; maturity: **Unclassified**
 - [`docs/GAZEBO_BENCHMARK_PROTOCOL.md`](../docs/GAZEBO_BENCHMARK_PROTOCOL.md) — ROS2 integration documentation; maturity: **Experimental**
-- [`docs/GAZEBO_VALIDATION_REPORT.md`](../docs/GAZEBO_VALIDATION_REPORT.md) — ROS2 integration documentation; maturity: **Unclassified**
 - [`docs/HARDWARE_VALIDATION_CHECKLIST.md`](../docs/HARDWARE_VALIDATION_CHECKLIST.md) — LiDAR integration documentation; maturity: **Unclassified**
-- [`docs/Human Preference–Aware Risk Navigation.md`](../docs/Human%20Preference%E2%80%93Aware%20Risk%20Navigation.md) — Technical documentation; maturity: **Unclassified**
-- [`docs/IMPLEMENTATION_MASTER_PLAN.md`](../docs/IMPLEMENTATION_MASTER_PLAN.md) — Technical documentation; maturity: **Unclassified**
 - [`docs/IMPLEMENTATION_STATUS.md`](../docs/IMPLEMENTATION_STATUS.md) — Technical documentation; maturity: **Implemented**
 - [`docs/INDEPENDENT_REAL_WORLD_GAP_PROGRAMME.md`](../docs/INDEPENDENT_REAL_WORLD_GAP_PROGRAMME.md) — Experiment documentation; maturity: **Unclassified**
-- [`docs/Irreversibility_Aware_Navigation_New_Contribution.md`](../docs/Irreversibility_Aware_Navigation_New_Contribution.md) — Contribution guidance; maturity: **Experimental**
-- [`docs/KNOWN_LIMITATIONS.md`](../docs/KNOWN_LIMITATIONS.md) — Audit report; maturity: **Unclassified**
+- [`docs/KNOWN_LIMITATIONS.md`](../docs/KNOWN_LIMITATIONS.md) — Technical documentation; maturity: **Unclassified**
 - [`docs/LEGACY_SCRIPTS.md`](../docs/LEGACY_SCRIPTS.md) — Contribution guidance; maturity: **Unclassified**
-- [`docs/LILOCBENCH_DINGO_SENSOR_TIMING_AUDIT.md`](../docs/LILOCBENCH_DINGO_SENSOR_TIMING_AUDIT.md) — Reproducibility report; maturity: **Unclassified**
-- [`docs/LILOCBENCH_DYNAMICS_0_ANALYSIS.md`](../docs/LILOCBENCH_DYNAMICS_0_ANALYSIS.md) — Audit report; maturity: **Unclassified**
-- [`docs/LILOCBENCH_REAL_DATA_REPORT.md`](../docs/LILOCBENCH_REAL_DATA_REPORT.md) — Reproducibility report; maturity: **Unclassified**
-- [`docs/LILOCBENCH_REAL_MAP_RUN_2026-11-19.md`](../docs/LILOCBENCH_REAL_MAP_RUN_2026-11-19.md) — Technical documentation; maturity: **Planned**
 - [`docs/LIVE_NAV2_VIDEO_EVIDENCE.md`](../docs/LIVE_NAV2_VIDEO_EVIDENCE.md) — Audit report; maturity: **Unclassified**
-- [`docs/LIVE_PILOT_COMPARATOR_CONTRACT.md`](../docs/LIVE_PILOT_COMPARATOR_CONTRACT.md) — Technical documentation; maturity: **Unclassified**
 - [`docs/MAPPING.md`](../docs/MAPPING.md) — Technical documentation; maturity: **Unclassified**
-- [`docs/MARKDOWN_AUDIT.md`](../docs/MARKDOWN_AUDIT.md) — Contribution guidance; maturity: **Planned**
 - [`docs/MARKDOWN_STYLE_GUIDE.md`](../docs/MARKDOWN_STYLE_GUIDE.md) — Experiment documentation; maturity: **Planned**
-- [`docs/MASTER_RESEARCH_STATUS.md`](../docs/MASTER_RESEARCH_STATUS.md) — Audit report; maturity: **Unclassified**
 - [`docs/MATHEMATICAL_FORMULATION.md`](../docs/MATHEMATICAL_FORMULATION.md) — Experiment documentation; maturity: **Unclassified**
-- [`docs/Multi-Robot Safe Mode Navigation under Uncertainty.md`](../docs/Multi-Robot%20Safe%20Mode%20Navigation%20under%20Uncertainty.md) — Reproducibility report; maturity: **Experimental**
 - [`docs/NAVIGATION_PIPELINE.md`](../docs/NAVIGATION_PIPELINE.md) — Technical documentation; maturity: **Unclassified**
 - [`docs/PHASE2_RESULTS.md`](../docs/PHASE2_RESULTS.md) — Experiment documentation; maturity: **Unclassified**
-- [`docs/PHD_APPLICATION_READINESS.md`](../docs/PHD_APPLICATION_READINESS.md) — Contribution guidance; maturity: **Experimental**
 - [`docs/PHYSICAL_ROBOT_VALIDATION_PLAN.md`](../docs/PHYSICAL_ROBOT_VALIDATION_PLAN.md) — ROS2 integration documentation; maturity: **Unclassified**
 - [`docs/PRESENTATION_GUIDE.md`](../docs/PRESENTATION_GUIDE.md) — Reproducibility report; maturity: **Documentation Concept**
 - [`docs/PROJECT_OVERVIEW.md`](../docs/PROJECT_OVERVIEW.md) — Contribution guidance; maturity: **Planned**
 - [`docs/PROJECT_TOUR.md`](../docs/PROJECT_TOUR.md) — Directory or subsystem overview; maturity: **Planned**
 - [`docs/Proposition_Irreversibility_vs_Risk_Weighting.md`](../docs/Proposition_Irreversibility_vs_Risk_Weighting.md) — Technical documentation; maturity: **Unclassified**
-- [`docs/README Irreversibility-Aware Navigation Planning.md`](../docs/README%20Irreversibility-Aware%20Navigation%20Planning.md) — Directory or subsystem overview; maturity: **Unclassified**
-- [`docs/README Self-Healing Navigation & Language-Driven Safety.md`](../docs/README%20Self-Healing%20Navigation%20&%20Language-Driven%20Safety.md) — Experiment documentation; maturity: **Unclassified**
-- [`docs/README-large info.md`](../docs/README-large%20info.md) — Directory or subsystem overview; maturity: **Experimental**
 - [`docs/README.md`](../docs/README.md) — Contribution guidance; maturity: **Experimental**
-- [`docs/README_Energy_Connectivity_SafeMode.md`](../docs/README_Energy_Connectivity_SafeMode.md) — Directory or subsystem overview; maturity: **Experimental**
-- [`docs/README_Innovation-Based_IDS_for_UKF_Sensor_Fusion.md`](../docs/README_Innovation-Based_IDS_for_UKF_Sensor_Fusion.md) — Directory or subsystem overview; maturity: **Experimental**
-- [`docs/README_Irreversibility_Aware_Planning results.md`](../docs/README_Irreversibility_Aware_Planning%20results.md) — Directory or subsystem overview; maturity: **Planned**
-- [`docs/README_LAB_GRADE_UPGRADE.md`](../docs/README_LAB_GRADE_UPGRADE.md) — Contribution guidance; maturity: **Implemented**
-- [`docs/README_LiDAR_SLAM_TurtleBot3_ROS2.md`](../docs/README_LiDAR_SLAM_TurtleBot3_ROS2.md) — ROS2 integration documentation; maturity: **Unclassified**
-- [`docs/README_safe_mode_experiments.md`](../docs/README_safe_mode_experiments.md) — Experiment documentation; maturity: **Unclassified**
-- [`docs/README_TF_Attack_Aware_IDS.md`](../docs/README_TF_Attack_Aware_IDS.md) — Directory or subsystem overview; maturity: **Experimental**
-- [`docs/README_trust_navigation.md`](../docs/README_trust_navigation.md) — Directory or subsystem overview; maturity: **Unclassified**
-- [`docs/READMEResults: Self-Healing + Language Safety + Trust + Ethical Navigation.md`](../docs/READMEResults:%20Self-Healing%20%2B%20Language%20Safety%20%2B%20Trust%20%2B%20Ethical%20Navigation.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`docs/REAL_DATA_REQUIREMENTS_C00_C27.md`](../docs/REAL_DATA_REQUIREMENTS_C00_C27.md) — Contribution guidance; maturity: **Unclassified**
 - [`docs/REAL_DATA_VALIDATION.md`](../docs/REAL_DATA_VALIDATION.md) — Technical documentation; maturity: **Planned**
 - [`docs/REAL_INTEGRATION_LEDGER.md`](../docs/REAL_INTEGRATION_LEDGER.md) — Contribution guidance; maturity: **Planned**
 - [`docs/REAL_ROS2_SLAM_PROGRAMME.md`](../docs/REAL_ROS2_SLAM_PROGRAMME.md) — Audit report; maturity: **Unclassified**
-- [`docs/REAL_TRAJECTORY_REPLAY.md`](../docs/REAL_TRAJECTORY_REPLAY.md) — Technical documentation; maturity: **Unclassified**
-- [`docs/RECORDED_DINGO_SENSOR_PORTAL.md`](../docs/RECORDED_DINGO_SENSOR_PORTAL.md) — Reproducibility report; maturity: **Implemented**
-- [`docs/REPEATABILITY_PROTOCOL_635.md`](../docs/REPEATABILITY_PROTOCOL_635.md) — Experiment documentation; maturity: **Experimental**
-- [`docs/REPOSITORY_AUDIT.md`](../docs/REPOSITORY_AUDIT.md) — Audit report; maturity: **Planned**
 - [`docs/REPOSITORY_GUIDE.md`](../docs/REPOSITORY_GUIDE.md) — Reproducibility report; maturity: **Planned**
 - [`docs/REPRODUCIBILITY.md`](../docs/REPRODUCIBILITY.md) — Reproducibility report; maturity: **Unclassified**
 - [`docs/research/CLAIM_EVIDENCE_MATRIX.md`](../docs/research/CLAIM_EVIDENCE_MATRIX.md) — Technical documentation; maturity: **Planned**
@@ -301,28 +277,54 @@
 - [`docs/research/V4_DEVELOPMENT_FINDINGS.md`](../docs/research/V4_DEVELOPMENT_FINDINGS.md) — Technical documentation; maturity: **Experimental**
 - [`docs/research/V4_HELDOUT_O2_POSTOUTCOME_REVIEW.md`](../docs/research/V4_HELDOUT_O2_POSTOUTCOME_REVIEW.md) — Technical documentation; maturity: **Unclassified**
 - [`docs/research/VENUE_FIT.md`](../docs/research/VENUE_FIT.md) — Reproducibility report; maturity: **Unclassified**
-- [`docs/RESEARCH_CONTRIBUTION.md`](../docs/RESEARCH_CONTRIBUTION.md) — Contribution guidance; maturity: **Unclassified**
-- [`docs/RESEARCH_FOCUS.md`](../docs/RESEARCH_FOCUS.md) — Technical documentation; maturity: **Unclassified**
 - [`docs/RESEARCH_OVERVIEW.md`](../docs/RESEARCH_OVERVIEW.md) — Technical documentation; maturity: **Research Prototype**
 - [`docs/RESEARCH_PROGRESS_MATRIX.md`](../docs/RESEARCH_PROGRESS_MATRIX.md) — Contribution guidance; maturity: **Implemented**
 - [`docs/RESEARCH_RECORD_EN.md`](../docs/RESEARCH_RECORD_EN.md) — Directory or subsystem overview; maturity: **Experimental**
 - [`docs/RESEARCH_RECORD_GR.md`](../docs/RESEARCH_RECORD_GR.md) — Contribution guidance; maturity: **Planned**
 - [`docs/RESEARCH_TO_REALITY_C01_C27_PROTOCOL.md`](../docs/RESEARCH_TO_REALITY_C01_C27_PROTOCOL.md) — Contribution guidance; maturity: **Experimental**
+- [`docs/RESEARCHER_DEPLOYMENT.md`](../docs/RESEARCHER_DEPLOYMENT.md) — Experiment documentation; maturity: **Unclassified**
 - [`docs/RESEARCHER_RUNTIME_VALIDATION.md`](../docs/RESEARCHER_RUNTIME_VALIDATION.md) — Reproducibility report; maturity: **Implemented**
-- [`docs/Returnability- & Irreversibility-Aware Frontier NBV.md`](../docs/Returnability-%20&%20Irreversibility-Aware%20Frontier%20NBV.md) — Technical documentation; maturity: **Unclassified**
 - [`docs/REVIEWED_VIDEO_PUBLICATION.md`](../docs/REVIEWED_VIDEO_PUBLICATION.md) — Contribution guidance; maturity: **Unclassified**
 - [`docs/RISK_ESTIMATION.md`](../docs/RISK_ESTIMATION.md) — Technical documentation; maturity: **Planned**
-- [`docs/ROADMAP.md`](../docs/ROADMAP.md) — Roadmap; maturity: **Implemented**
+- [`docs/ROADMAP.md`](../docs/ROADMAP.md) — Roadmap; maturity: **Unclassified**
 - [`docs/ROS2_HISTORY_VALIDATION_PROTOCOL.md`](../docs/ROS2_HISTORY_VALIDATION_PROTOCOL.md) — ROS2 integration documentation; maturity: **Unclassified**
 - [`docs/ROS2_NAV2_INTEGRATION.md`](../docs/ROS2_NAV2_INTEGRATION.md) — ROS2 integration documentation; maturity: **Implemented**
 - [`docs/ROS2_REAL_DATA_MATRIX.md`](../docs/ROS2_REAL_DATA_MATRIX.md) — Contribution guidance; maturity: **Experimental**
 - [`docs/ROS2_REALDATA_CONTRIBUTION_COMMISSIONING.md`](../docs/ROS2_REALDATA_CONTRIBUTION_COMMISSIONING.md) — Contribution guidance; maturity: **Planned**
 - [`docs/SCIENTIFIC_GAPS.md`](../docs/SCIENTIFIC_GAPS.md) — Experiment documentation; maturity: **Unclassified**
 - [`docs/SELF_HOSTED_RUNNER.md`](../docs/SELF_HOSTED_RUNNER.md) — Contribution guidance; maturity: **Unclassified**
-- [`docs/SelfHealing_LanguageSafety_README.md`](../docs/SelfHealing_LanguageSafety_README.md) — Directory or subsystem overview; maturity: **Unclassified**
-- [`docs/SIMULATION_AUDIT.md`](../docs/SIMULATION_AUDIT.md) — Audit report; maturity: **Unclassified**
 - [`docs/STANDALONE_ROBOT_PLATFORMS.md`](../docs/STANDALONE_ROBOT_PLATFORMS.md) — Contribution guidance; maturity: **Unclassified**
 - [`docs/START_HERE.md`](../docs/START_HERE.md) — Audit report; maturity: **Documentation Concept**
+- [`docs/studies/C01_C03_FOLLOWUP_VALIDATION_2026-12-10.md`](../docs/studies/C01_C03_FOLLOWUP_VALIDATION_2026-12-10.md) — LiDAR integration documentation; maturity: **Implemented**
+- [`docs/studies/C01_C03_REMAINING_VALIDATION_2026-12-10.md`](../docs/studies/C01_C03_REMAINING_VALIDATION_2026-12-10.md) — Experiment documentation; maturity: **Unclassified**
+- [`docs/studies/C01_C04_CROSS_SITE_CALIBRATION_AMENDMENT_2026-12-11.md`](../docs/studies/C01_C04_CROSS_SITE_CALIBRATION_AMENDMENT_2026-12-11.md) — Experiment documentation; maturity: **Unclassified**
+- [`docs/studies/C01_C04_INTEGRATED_OFFLINE_PROTOCOL_2026-12-11.md`](../docs/studies/C01_C04_INTEGRATED_OFFLINE_PROTOCOL_2026-12-11.md) — Contribution guidance; maturity: **Unclassified**
+- [`docs/studies/C01_C04_INTEGRATED_OFFLINE_RESULTS_2026-12-11.md`](../docs/studies/C01_C04_INTEGRATED_OFFLINE_RESULTS_2026-12-11.md) — Reproducibility report; maturity: **Unclassified**
+- [`docs/studies/C01_C04_LILOCBENCH_NATIVE_PROTOCOL_2026-12-11.md`](../docs/studies/C01_C04_LILOCBENCH_NATIVE_PROTOCOL_2026-12-11.md) — Technical documentation; maturity: **Unclassified**
+- [`docs/studies/C01_C04_PHYSICAL_COMMISSIONING_PROTOCOL_2026-12-11.md`](../docs/studies/C01_C04_PHYSICAL_COMMISSIONING_PROTOCOL_2026-12-11.md) — Contribution guidance; maturity: **Planned**
+- [`docs/studies/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md`](../docs/studies/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md) — Contribution guidance; maturity: **Implemented**
+- [`docs/studies/C01_C27_COMPLETION_LEDGER_2026-12-11.md`](../docs/studies/C01_C27_COMPLETION_LEDGER_2026-12-11.md) — Contribution guidance; maturity: **Unclassified**
+- [`docs/studies/C02_C26_EXECUTION_MATRIX_2026-11-09.md`](../docs/studies/C02_C26_EXECUTION_MATRIX_2026-11-09.md) — Contribution guidance; maturity: **Unclassified**
+- [`docs/studies/C05_RECORDED_TIME_GAP_PROTOCOL_2026-12-11.md`](../docs/studies/C05_RECORDED_TIME_GAP_PROTOCOL_2026-12-11.md) — LiDAR integration documentation; maturity: **Unclassified**
+- [`docs/studies/C06_CHRONOLOGICAL_RSSI_PROTOCOL_2026-12-11.md`](../docs/studies/C06_CHRONOLOGICAL_RSSI_PROTOCOL_2026-12-11.md) — Technical documentation; maturity: **Unclassified**
+- [`docs/studies/C07_C09_C18_C26_RECORDED_DIAGNOSTICS_PROTOCOL_2026-12-11.md`](../docs/studies/C07_C09_C18_C26_RECORDED_DIAGNOSTICS_PROTOCOL_2026-12-11.md) — Technical documentation; maturity: **Unclassified**
+- [`docs/studies/C07_RECORDED_FRONTIER_ROS2_2026-12-14.md`](../docs/studies/C07_RECORDED_FRONTIER_ROS2_2026-12-14.md) — ROS2 integration documentation; maturity: **Unclassified**
+- [`docs/studies/C09_MRCLAM_PROXIMITY_ROS2_2026-12-14.md`](../docs/studies/C09_MRCLAM_PROXIMITY_ROS2_2026-12-14.md) — Experiment documentation; maturity: **Unclassified**
+- [`docs/studies/C15_DAVIS_SPIKING_PROTOCOL_2026-12-11.md`](../docs/studies/C15_DAVIS_SPIKING_PROTOCOL_2026-12-11.md) — Technical documentation; maturity: **Unclassified**
+- [`docs/studies/C17_C27_REFERENCE_GRAPH_PROTOCOL_2026-12-11.md`](../docs/studies/C17_C27_REFERENCE_GRAPH_PROTOCOL_2026-12-11.md) — Reproducibility report; maturity: **Unclassified**
+- [`docs/studies/C19_SCOUT_DIALOGUE_PROTOCOL_2026-12-11.md`](../docs/studies/C19_SCOUT_DIALOGUE_PROTOCOL_2026-12-11.md) — Technical documentation; maturity: **Unclassified**
+- [`docs/studies/C19_SCOUT_LLM_BLIND_SUBSET_PROTOCOL_2026-12-11.md`](../docs/studies/C19_SCOUT_LLM_BLIND_SUBSET_PROTOCOL_2026-12-11.md) — Technical documentation; maturity: **Unclassified**
+- [`docs/studies/C20_WRENCH_DIAGNOSTIC_PROTOCOL_2026-12-11.md`](../docs/studies/C20_WRENCH_DIAGNOSTIC_PROTOCOL_2026-12-11.md) — Technical documentation; maturity: **Unclassified**
+- [`docs/studies/C21_C22_LOCAL_TRAINING_EVIDENCE_2026-11-29.md`](../docs/studies/C21_C22_LOCAL_TRAINING_EVIDENCE_2026-11-29.md) — Reproducibility report; maturity: **Unclassified**
+- [`docs/studies/LILOCBENCH_DINGO_SENSOR_TIMING_AUDIT.md`](../docs/studies/LILOCBENCH_DINGO_SENSOR_TIMING_AUDIT.md) — Reproducibility report; maturity: **Unclassified**
+- [`docs/studies/LILOCBENCH_DYNAMICS_0_ANALYSIS.md`](../docs/studies/LILOCBENCH_DYNAMICS_0_ANALYSIS.md) — Audit report; maturity: **Unclassified**
+- [`docs/studies/LILOCBENCH_REAL_DATA_REPORT.md`](../docs/studies/LILOCBENCH_REAL_DATA_REPORT.md) — Reproducibility report; maturity: **Unclassified**
+- [`docs/studies/LILOCBENCH_REAL_MAP_RUN_2026-11-19.md`](../docs/studies/LILOCBENCH_REAL_MAP_RUN_2026-11-19.md) — Technical documentation; maturity: **Planned**
+- [`docs/studies/LIVE_PILOT_COMPARATOR_CONTRACT.md`](../docs/studies/LIVE_PILOT_COMPARATOR_CONTRACT.md) — Technical documentation; maturity: **Unclassified**
+- [`docs/studies/README.md`](../docs/studies/README.md) — Directory or subsystem overview; maturity: **Unclassified**
+- [`docs/studies/REAL_TRAJECTORY_REPLAY.md`](../docs/studies/REAL_TRAJECTORY_REPLAY.md) — Technical documentation; maturity: **Unclassified**
+- [`docs/studies/RECORDED_DINGO_SENSOR_PORTAL.md`](../docs/studies/RECORDED_DINGO_SENSOR_PORTAL.md) — Reproducibility report; maturity: **Implemented**
+- [`docs/studies/REPEATABILITY_PROTOCOL_635.md`](../docs/studies/REPEATABILITY_PROTOCOL_635.md) — Experiment documentation; maturity: **Experimental**
 - [`docs/SYSTEM_ARCHITECTURE.md`](../docs/SYSTEM_ARCHITECTURE.md) — Experiment documentation; maturity: **Unclassified**
 - [`docs/UNCERTAINTY_MODEL.md`](../docs/UNCERTAINTY_MODEL.md) — Reproducibility report; maturity: **Unclassified**
 - [`docs/web/BROWSER_TEST_REPORT.md`](../docs/web/BROWSER_TEST_REPORT.md) — Technical documentation; maturity: **Experimental**
@@ -340,6 +342,7 @@
 - [`orchestrator/README.md`](../orchestrator/README.md) — Experiment documentation; maturity: **Implemented**
 - [`paper/dynnav_r/README.md`](../paper/dynnav_r/README.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`paper/README.md`](../paper/README.md) — Contribution guidance; maturity: **Unclassified**
+- [`pdfs/README.md`](../pdfs/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`README.md`](../README.md) — Contribution guidance; maturity: **Experimental**
 - [`README_GR.md`](../README_GR.md) — Contribution guidance; maturity: **Unclassified**
 - [`research_experiments/followup/README.md`](../research_experiments/followup/README.md) — Contribution guidance; maturity: **Unclassified**
@@ -503,85 +506,27 @@
 - `core/README.md`
 - `cpp_extension/README.md`
 - `cybersecurity_ros2/README.md`
-- `docs/AUTHENTIC_DATASET_ACQUISITION_CATALOG.md`
-- `docs/AUTONOMOUS_REPAIR_AUDIT.md`
-- `docs/Abstract_and_Contributions.md`
 - `docs/BENCHMARK_RESULTS_SUMMARY.md`
-- `docs/C01_C03_FOLLOWUP_VALIDATION_2026-12-10.md`
-- `docs/C01_C03_REMAINING_VALIDATION_2026-12-10.md`
-- `docs/C01_C04_LILOCBENCH_NATIVE_PROTOCOL_2026-12-11.md`
-- `docs/C01_C04_PHYSICAL_COMMISSIONING_PROTOCOL_2026-12-11.md`
-- `docs/C02_C26_EXECUTION_MATRIX_2026-11-09.md`
-- `docs/C07_C09_C18_C26_RECORDED_DIAGNOSTICS_PROTOCOL_2026-12-11.md`
-- `docs/C07_RECORDED_FRONTIER_ROS2_2026-12-14.md`
-- `docs/C09_MRCLAM_PROXIMITY_ROS2_2026-12-14.md`
-- `docs/C15_DAVIS_SPIKING_PROTOCOL_2026-12-11.md`
-- `docs/C17_C27_REFERENCE_GRAPH_PROTOCOL_2026-12-11.md`
-- `docs/C19_SCOUT_DIALOGUE_PROTOCOL_2026-12-11.md`
-- `docs/C19_SCOUT_LLM_BLIND_SUBSET_PROTOCOL_2026-12-11.md`
-- `docs/C20_WRENCH_DIAGNOSTIC_PROTOCOL_2026-12-11.md`
 - `docs/CI_RESOURCE_POLICY.md`
 - `docs/CLAIMS_EVIDENCE.md`
 - `docs/CONTRIBUTION_READINESS_CHECKLIST.md`
 - `docs/CONTRIBUTION_VIDEO_EVIDENCE.md`
 - `docs/CONTRIBUTION_VISUAL_GALLERY.md`
-- `docs/DATASET_AUDIT.md`
-- `docs/DYNNAV_2_ARCHITECTURE.md`
-- `docs/DYNNAV_2_DECISION_LOG.md`
-- `docs/DYNNAV_2_DEVELOPMENT_ROADMAP.md`
-- `docs/DYNNAV_2_TECHNICAL_AUDIT.md`
 - `docs/DYNNAV_RESEARCHER_ARCHITECTURE.md`
-- `docs/DYNNAV_V2_RESEARCH_ROADMAP.md`
-- `docs/ENGINEERING_AND_SCIENTIFIC_AUDIT.md`
-- `docs/FULL_SYSTEM_AUDIT.md`
-- `docs/Frontier-Restricted NBV Benchmark.md`
-- `docs/G1_G5_INTEGRATION_CANDIDATE_2026-12-10.md`
-- `docs/GAZEBO_VALIDATION_REPORT.md`
-- `docs/Human Preference–Aware Risk Navigation.md`
 - `docs/IMPLEMENTATION_STATUS.md`
-- `docs/Irreversibility_Aware_Navigation_New_Contribution.md`
-- `docs/LEGACY_SCRIPTS.md`
-- `docs/LILOCBENCH_DINGO_SENSOR_TIMING_AUDIT.md`
-- `docs/LILOCBENCH_DYNAMICS_0_ANALYSIS.md`
-- `docs/LILOCBENCH_REAL_MAP_RUN_2026-11-19.md`
-- `docs/LIVE_PILOT_COMPARATOR_CONTRACT.md`
 - `docs/MAPPING.md`
-- `docs/MASTER_RESEARCH_STATUS.md`
-- `docs/Multi-Robot Safe Mode Navigation under Uncertainty.md`
-- `docs/PHD_APPLICATION_READINESS.md`
-- `docs/PHYSICAL_ROBOT_VALIDATION_PLAN.md`
 - `docs/PRESENTATION_GUIDE.md`
 - `docs/PROJECT_OVERVIEW.md`
-- `docs/README Irreversibility-Aware Navigation Planning.md`
-- `docs/README Self-Healing Navigation & Language-Driven Safety.md`
-- `docs/README-large info.md`
-- `docs/READMEResults: Self-Healing + Language Safety + Trust + Ethical Navigation.md`
-- `docs/README_Energy_Connectivity_SafeMode.md`
-- `docs/README_Innovation-Based_IDS_for_UKF_Sensor_Fusion.md`
-- `docs/README_Irreversibility_Aware_Planning results.md`
-- `docs/README_LAB_GRADE_UPGRADE.md`
-- `docs/README_LiDAR_SLAM_TurtleBot3_ROS2.md`
-- `docs/README_TF_Attack_Aware_IDS.md`
-- `docs/README_safe_mode_experiments.md`
-- `docs/README_trust_navigation.md`
 - `docs/REAL_INTEGRATION_LEDGER.md`
 - `docs/REAL_ROS2_SLAM_PROGRAMME.md`
-- `docs/REAL_TRAJECTORY_REPLAY.md`
-- `docs/RECORDED_DINGO_SENSOR_PORTAL.md`
-- `docs/REPEATABILITY_PROTOCOL_635.md`
 - `docs/RESEARCHER_RUNTIME_VALIDATION.md`
-- `docs/RESEARCH_CONTRIBUTION.md`
-- `docs/RESEARCH_FOCUS.md`
 - `docs/RESEARCH_OVERVIEW.md`
 - `docs/RESEARCH_TO_REALITY_C01_C27_PROTOCOL.md`
 - `docs/REVIEWED_VIDEO_PUBLICATION.md`
 - `docs/RISK_ESTIMATION.md`
-- `docs/ROADMAP.md`
 - `docs/ROS2_REALDATA_CONTRIBUTION_COMMISSIONING.md`
 - `docs/ROS2_REAL_DATA_MATRIX.md`
-- `docs/Returnability- & Irreversibility-Aware Frontier NBV.md`
 - `docs/SELF_HOSTED_RUNNER.md`
-- `docs/SelfHealing_LanguageSafety_README.md`
 - `docs/UNCERTAINTY_MODEL.md`
 - `docs/agents/02/C15_EVENT_FORECAST_STATE.md`
 - `docs/agents/02/C17_TOPOLOGY_TRANSFER_STATE.md`
@@ -633,7 +578,6 @@
 - `docs/research/G1_CORRELATED_GAZEBO_V2_1_AMENDMENT.md`
 - `docs/research/G1_CORRELATED_GAZEBO_V2_PROTOCOL.md`
 - `docs/research/G1_CORRELATED_GAZEBO_V4_PROTOCOL.md`
-- `docs/research/G1_FINITE_SAMPLE_THEORY.md`
 - `docs/research/G2_G4_CONTROL_PROTOCOL.md`
 - `docs/research/G3_G5_PUBLICATION_CONTROL_PROTOCOL.md`
 - `docs/research/G3_IDENTIFIABILITY_THEORY.md`

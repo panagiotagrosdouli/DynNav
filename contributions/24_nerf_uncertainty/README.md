@@ -56,7 +56,7 @@ Five observed camera frames. Motion commissioning recorded rgb × 16, depth × 1
 
 Actual depth-supervised volumetric field trained twice on 28,722 real TUM rays; held-out PSNR 14.37/14.07 dB, depth RMSE 0.221/0.242 m. No calibrated uncertainty guarantee.
 
-[Evidence 1](../../evidence/c23_c24_real_tum_training_2026-12-14.json) · [C01–C26 evidence inventory](../../docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
+[Evidence 1](../../evidence/c23_c24_real_tum_training_2026-12-14.json) · [C01–C26 evidence inventory](../../docs/studies/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
 
 ## Radiance — dedicated C24 research robot
 

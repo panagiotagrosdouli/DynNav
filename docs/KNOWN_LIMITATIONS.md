@@ -1,23 +1,44 @@
-# Known Limitations
+# Known limitations
 
-> Last updated: 2026-12-29
+Last reviewed: 2026-12-31. This page says what DynNav cannot show today. For what it can show, see the
+[claim–evidence matrix](../CLAIM_EVIDENCE_MATRIX.md).
 
-[Phase 2 Gazebo missions, mapping and training results](PHASE2_RESULTS.md)
+## The whole project
 
-## Phase 1 snapshot (December 14 review)
+| Limitation | What it means |
+|---|---|
+| No physical robot has run this code | Every robot result is from Gazebo or from offline replay of public recordings. The [validation plan](PHYSICAL_ROBOT_VALIDATION_PLAN.md) has not been executed. |
+| No safety certification | Return probabilities hold under the stated hazard model. They are not a guarantee about a building or a robot. |
+| Hazard probabilities are given, not learned | The planners assume that each closure probability is known. Calibration to a real site is open work. |
+| The comparison in the paper is narrow | The state-only baseline omits hazard history on purpose. The same history as an ordinary MDP state would remove the gap. |
 
-Single-map path queries, repeated episode splits and historical simulation logs cannot establish generalization or physical safety. The UCI task is manipulation. C20 still lacks paired images and language evaluation. C01 still lacks independent-site validation and robot inference. The other 24 tracks require independent replay. The bulk branch scan covers filenames and selected evidence, with no full manual certification. Local tests exclude ROS packages and hosted CI. See [simulation dependencies](SIMULATION_AUDIT.md).
+## The studies
 
-## ROS 2 / Gazebo / Hardware (December 29 audit)
+| Limitation | What it means |
+|---|---|
+| Simulated worlds of one author | The [replicated study](../results/replicated_c01_c26/RESULTS.md) uses separate development and final seeds, but the scenario generators are ours. Nobody outside the project has repeated it. |
+| Three hypotheses not shown | C04, C22 and C24 failed in the replicated study. The [follow-up](../results/followup_c04_c22_c24/RESULTS.md) tested new methods for them, so it does not reverse the first result. |
+| Two effects too small to matter | The C04 follow-up and the [C11 follow-up](../research_experiments/followup/README.md#c11-room-check) are below the useful size that was fixed before the run. In C11, fewer wrong rooms are accepted at the cost of more good ones rejected. |
+| Small learned models | C12, C13, C16, C21, C22, C23 and C24 are small CPU models. They show a mechanism; they do not compete with published large models. |
+| C11 and C19 use no large model in the studies | The studies measure the verification layer around a model, not the quality of any vendor's model. |
+| The [deep-dive PDFs](../pdfs/README.md) contain numbers that no experiment here produced | They are teaching texts. Do not cite their result tables. |
 
-| Limitation | Detail |
-|------------|--------|
-| ROS 2 Jazzy not tested in CI | `packages.ros.org` requires network allowlist in cloud containers; static validation only |
-| Gazebo Harmonic not run | Requires ROS 2 install + display server or headless GPU |
-| Docker image not built | Dockerfile written but not executed (Docker daemon socket absent in this container) |
-| `colcon build` not run | Requires ROS 2 to be installed; workspace is statically validated only |
-| No physical robot data | Physical robot validation plan exists but no runs have been performed |
-| No GPU available | CUDA not available; GPU-dependent modules (NeRF, Gaussian Splatting, neural policies) untested |
-| 15 planners: Python core only | All 15 planner variants pass pytest (CPU); ROS 2 plugin integration untested |
-| Nav2 plugin bridge | `dynnav_nav2_cpp` C++ plugin compiles correctly per package.xml/CMakeLists.txt review; link-time errors would only surface during `colcon build` |
-| 38 tests skipped by design | These are hardware/ROS integration tests; skip is expected and correct |
+## ROS 2 and Gazebo
+
+| Limitation | What it means |
+|---|---|
+| One recorded mission per robot | Each of the 26 recordings shows one successful run. It does not measure how often a mission succeeds. |
+| Not every robot runs its own planner | Many missions run the contribution as a live node beside the standard Nav2 stack. Each contribution's `robot/README.md` says which. |
+| No stable effect of history-aware planning in Gazebo | Integration works, but the difference in trigger exposure between planners was not stable across reruns. |
+| Start-up can stall | Nav2 or SLAM sometimes does not become ready on a shared CI machine. The harness relaunches only before any motion and records it. |
+| Tight timing gates | A run is rejected when executed-pose samples are too far apart. On a loaded machine this rejects some runs that would otherwise count. |
+| Smac2D can miss a blocker | In one dynamic scenario Smac2D's costmap did not always show the blocker in time. The trial is then invalid; it is not counted for either planner. |
+| Recordings made before 2026-12-31 | They used wheels whose odometry under-reported turns by about 12%. Do not pool them with new runs. See [`results/robot_odometry`](../results/robot_odometry/README.md). |
+
+## Software
+
+| Limitation | What it means |
+|---|---|
+| CPU only | No CUDA path is tested. |
+| Some older scripts need data that is not in the repository | They start and say what is missing. See [LEGACY_SCRIPTS.md](LEGACY_SCRIPTS.md). |
+| The researcher API has no login | See [RESEARCHER_DEPLOYMENT.md](RESEARCHER_DEPLOYMENT.md) before you expose it. |

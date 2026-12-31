@@ -41,7 +41,7 @@
       "directory": "contributions/01_learned_astar",
       "current_evidence": "Actual real-map search and native model replay; shared native runner prepared",
       "remaining_acceptance_gate": "Native independent LILocBench replay, source identity/terms, efficiency and synchronized integration",
-      "evidence": "docs/C01_C04_INTEGRATED_OFFLINE_RESULTS_2026-12-11.md",
+      "evidence": "docs/studies/C01_C04_INTEGRATED_OFFLINE_RESULTS_2026-12-11.md",
       "full_acceptance_verified": false,
       "new_execution_this_batch": false
     },
@@ -50,7 +50,7 @@
       "directory": "contributions/02_uncertainty_calibration",
       "current_evidence": "MR.CLAM real pose data; Dingo nominal 95% coverage 39.77%",
       "remaining_acceptance_gate": "Native independent pose coverage and validated frames/clocks; recalibration with true synchronized data",
-      "evidence": "docs/C01_C04_LILOCBENCH_NATIVE_PROTOCOL_2026-12-11.md",
+      "evidence": "docs/studies/C01_C04_LILOCBENCH_NATIVE_PROTOCOL_2026-12-11.md",
       "full_acceptance_verified": false,
       "new_execution_this_batch": false
     },
@@ -59,7 +59,7 @@
       "directory": "contributions/03_belief_risk_planning",
       "current_evidence": "Actual real LiDAR map CVaR and exact finite graph certificates",
       "remaining_acceptance_gate": "Independent risk/occupancy truth; native full shared-data replay and physical outcomes",
-      "evidence": "docs/C01_C04_INTEGRATED_OFFLINE_RESULTS_2026-12-11.md",
+      "evidence": "docs/studies/C01_C04_INTEGRATED_OFFLINE_RESULTS_2026-12-11.md",
       "full_acceptance_verified": false,
       "new_execution_this_batch": false
     },
@@ -68,7 +68,7 @@
       "directory": "contributions/04_irreversibility_returnability",
       "current_evidence": "Official recorded scene changes, exact graph contract tests, integrated offline proxy",
       "remaining_acceptance_gate": "Original common ROS bag replay; independently measured dynamic return and interventions",
-      "evidence": "docs/C01_C04_LILOCBENCH_NATIVE_PROTOCOL_2026-12-11.md",
+      "evidence": "docs/studies/C01_C04_LILOCBENCH_NATIVE_PROTOCOL_2026-12-11.md",
       "full_acceptance_verified": false,
       "new_execution_this_batch": false
     },

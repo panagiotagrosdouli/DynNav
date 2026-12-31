@@ -18,7 +18,7 @@ This upgrade adds repository-level documents and issue templates that push DynNa
 
 | File | Purpose |
 |---|---|
-| `docs/DYNNAV_V2_RESEARCH_ROADMAP.md` | Defines the scientific direction, core research thesis, benchmark categories, and publication-readiness criteria. |
+| `docs/archive/DYNNAV_V2_RESEARCH_ROADMAP.md` | Defines the scientific direction, core research thesis, benchmark categories, and publication-readiness criteria. |
 | `docs/BENCHMARK_PROTOCOL.md` | Defines common benchmark metadata, metrics, baselines, ablations, reporting rules, and failure-case logging. |
 | `docs/CONTRIBUTION_READINESS_CHECKLIST.md` | Gives each module a repeatable checklist for scientific framing, reproducibility, metrics, baselines, ablations, and documentation. |
 | `.github/ISSUE_TEMPLATE/research_module_upgrade.md` | Adds a structured GitHub issue template for upgrading a module. |

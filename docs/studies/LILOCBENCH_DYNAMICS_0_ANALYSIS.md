@@ -32,7 +32,7 @@ python scripts/analyze_lilocbench_ground_truth.py /path/to/gt_poses.txt \
 
 The JSON records the SHA-256 digest of the exact input file, sample timing, spatial bounds, and trajectory statistics. The source file is distributed by LILocBench under CC BY-NC-SA 4.0. Do not commit or redistribute the raw dataset file; include the attribution and license terms when sharing adaptations.
 
-The plot below shows the recorded XY path only. The separate [verified occupancy-map overlay](../website/public/lilocbench-dynamics-0-verified-overlay.svg) includes the static A* baseline and reports the provenance basis and evidence limitations.
+The plot below shows the recorded XY path only. The separate [verified occupancy-map overlay](../../website/public/lilocbench-dynamics-0-verified-overlay.svg) includes the static A* baseline and reports the provenance basis and evidence limitations.
 
 ## Attribution and source
 

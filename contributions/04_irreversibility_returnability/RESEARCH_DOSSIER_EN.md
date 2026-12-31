@@ -111,7 +111,7 @@ The image is a design schematic. Initial commissioning measures simulator motion
 
 ## Shared C01–C04 exploratory integration — 2026-12-11
 
-[Executed offline integration and cross-site transfer results](../../docs/C01_C04_INTEGRATED_OFFLINE_RESULTS_2026-12-11.md): 180 paired queries × 8 methods per study. Combined proxy reduces geometric peak but does not reduce paths touching later-observed occupied cells. C02-inspired occupancy recalibration is not native pose calibration; final-quarter coverage fails. Full synchronized native integration remains open.
+[Executed offline integration and cross-site transfer results](../../docs/studies/C01_C04_INTEGRATED_OFFLINE_RESULTS_2026-12-11.md): 180 paired queries × 8 methods per study. Combined proxy reduces geometric peak but does not reduce paths touching later-observed occupied cells. C02-inspired occupancy recalibration is not native pose calibration; final-quarter coverage fails. Full synchronized native integration remains open.
 
 ## Planner-contract follow-up — 2026-12-11
 

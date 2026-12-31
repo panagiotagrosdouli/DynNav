@@ -50,7 +50,7 @@ Five observed camera frames. Motion commissioning recorded scan × 27. The share
 
 Actual offline supervised learning from historical Dingo commands, 3 seeds; not PPO on recorded data. Persistence baseline wins.
 
-[Evidence 1](../../evidence/c20_c22_real_dingo_training_2026-12-14.json) · [C01–C26 evidence inventory](../../docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
+[Evidence 1](../../evidence/c20_c22_real_dingo_training_2026-12-14.json) · [C01–C26 evidence inventory](../../docs/studies/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
 
 ## Pioneer — dedicated C21 research robot
 

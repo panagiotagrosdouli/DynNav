@@ -1,9 +1,13 @@
 FROM python:3.11-slim
 
+# Full commit hash of the built source; every experiment manifest records it.
+ARG DYNNAV_GIT_COMMIT=""
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
-    DYNNAV_ARTIFACT_ROOT=/workspace/artifacts/researcher
+    DYNNAV_ARTIFACT_ROOT=/workspace/artifacts/researcher \
+    DYNNAV_GIT_COMMIT=${DYNNAV_GIT_COMMIT}
 
 WORKDIR /workspace
 
@@ -34,6 +38,6 @@ USER dynnav
 EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
-  CMD-SHELL python -c "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.environ.get('PORT', '8000') + '/health', timeout=3)" || exit 1
+  CMD python -c "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.environ.get('PORT', '8000') + '/health', timeout=3)" || exit 1
 
 CMD ["sh", "-c", "python -m uvicorn apps.api.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

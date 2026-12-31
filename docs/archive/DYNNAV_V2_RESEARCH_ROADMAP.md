@@ -190,7 +190,7 @@ These activities extend the evidence base but do not replace the focused algorit
 
 Learning, multi-robot, semantic, security, language, neural representation and swarm modules remain available as exploratory extensions. They are not milestones for the central research claim and should not delay the work packages above.
 
-See [`CONTRIBUTION_FEATURE_CATALOG.md`](CONTRIBUTION_FEATURE_CATALOG.md).
+See [`CONTRIBUTION_FEATURE_CATALOG.md`](../CONTRIBUTION_FEATURE_CATALOG.md).
 
 ## Success definition
 

@@ -8,6 +8,7 @@ import importlib.metadata
 import json
 import os
 import platform
+import re
 import shlex
 import subprocess
 import threading
@@ -676,6 +677,12 @@ class ExperimentService:
             )
             return commit, dirty
         except (OSError, subprocess.SubprocessError):
+            # A container image has no Git checkout. Use the revision that the
+            # image or the host declares; whether the tree was clean stays unknown.
+            for name in ("DYNNAV_GIT_COMMIT", "RENDER_GIT_COMMIT"):
+                declared = os.environ.get(name, "").strip().lower()
+                if re.fullmatch(r"[0-9a-f]{40}", declared):
+                    return declared, None
             return "unavailable", None
 
     @staticmethod

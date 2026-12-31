@@ -38,7 +38,7 @@
 
 463 πραγματικά επεισόδια χειρισμού με ετικέτες και 6.945 δείγματα δύναμης/ροπής· 2.305 ευθυγραμμισμένα βήματα Dingo. Δεν υπάρχουν ανεξάρτητες ετικέτες αιτιότητας ή αποτυχιών πλοήγησης.
 
-[Τεκμήριο 1](../../evidence/c20_uci_recorded_failure_2026-12-14.json) · [Τεκμήριο 2](../../evidence/c20_c22_real_dingo_training_2026-12-14.json) · [Συνολική απογραφή](../../docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
+[Τεκμήριο 1](../../evidence/c20_uci_recorded_failure_2026-12-14.json) · [Τεκμήριο 2](../../evidence/c20_c22_real_dingo_training_2026-12-14.json) · [Συνολική απογραφή](../../docs/studies/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
 
 ## Το ερευνητικό ρομπότ Clarity (C20)
 

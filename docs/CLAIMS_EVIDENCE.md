@@ -147,4 +147,4 @@ For each new claim, commit all of the following:
 6. environment and dependency information;
 7. a concise statement of limitations and evidence boundaries.
 
-Use relative links only after the target files exist on the same branch. See [Evaluation Protocol](EVALUATION_PROTOCOL.md), [Reproducibility](REPRODUCIBILITY.md), and [Repository Audit](REPOSITORY_AUDIT.md).
+Use relative links only after the target files exist on the same branch. See [Evaluation Protocol](EVALUATION_PROTOCOL.md), [Reproducibility](REPRODUCIBILITY.md), and [Repository Audit](archive/REPOSITORY_AUDIT.md).

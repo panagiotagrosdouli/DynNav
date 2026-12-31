@@ -36,7 +36,7 @@ IoU κατάληψης (καλύτερο το μεγαλύτερο): 0,674 έν�
 
 32 πραγματικά TUM RGB-D frames εκπαίδευσης, 12 αξιολόγησης, 1.163 Gaussian centers από 1.920 σημεία· RMSE 0,0614 m έναντι 0,0604 m. Όχι πλήρες differentiable 3DGS.
 
-[Τεκμήριο 1](../../evidence/c23_c24_real_tum_training_2026-12-14.json) · [Συνολική απογραφή](../../docs/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
+[Τεκμήριο 1](../../evidence/c23_c24_real_tum_training_2026-12-14.json) · [Συνολική απογραφή](../../docs/studies/C01_C26_EXECUTED_AUTHENTIC_GAZEBO_2026-12-14.md).
 
 ### Πραγματική λήψη Gazebo Harmonic και ROS bag — 14/12/2026
 

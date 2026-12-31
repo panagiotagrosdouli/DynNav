@@ -1,6 +1,6 @@
 # System Architecture
 
-**Current correction (2026-11-09):** The authoritative Python research package is `dynnav/` (verified by the CI canonical package assertion), not `src/dynnav/`. The following layered overview describes the historical research design; use [Repository Guide](REPOSITORY_GUIDE.md) and [Full Repository Topology](FULL_REPOSITORY_TOPOLOGY_2026-11-09.md) for current paths and execution boundaries.
+**Current correction (2026-11-09):** The authoritative Python research package is `dynnav/` (verified by the CI canonical package assertion), not `src/dynnav/`. The following layered overview describes the historical research design; use [Repository Guide](REPOSITORY_GUIDE.md) and [Full Repository Topology](archive/FULL_REPOSITORY_TOPOLOGY_2026-11-09.md) for current paths and execution boundaries.
 
 DynNav is structured as a layered research stack.
 

@@ -106,3 +106,30 @@ def test_configuration_and_status_are_detached(tmp_path):
         assert service.get_specification(status.experiment_id).seeds == [7]
     finally:
         service.close()
+
+
+@pytest.mark.parametrize(
+    ("dynnav", "render", "expected"),
+    [
+        ("a" * 40, "b" * 40, "a" * 40),
+        ("", "B" * 40, "b" * 40),
+        ("main", "", "unavailable"),
+    ],
+)
+def test_revision_comes_from_the_image_when_there_is_no_checkout(tmp_path, monkeypatch, dynnav, render, expected):
+    monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path.parent))
+    monkeypatch.setenv("DYNNAV_GIT_COMMIT", dynnav)
+    monkeypatch.setenv("RENDER_GIT_COMMIT", render)
+    service = ExperimentService(artifact_root=tmp_path / "artifacts", repository_root=tmp_path)
+    assert service._git_state() == (expected, None)
+
+
+def test_healthcheck_instructions_are_valid_dockerfile_syntax():
+    """``CMD-SHELL`` belongs to Compose; in a Dockerfile it stops the build."""
+    root = Path(__file__).resolve().parents[1]
+    for path in root.glob("Dockerfile*"):
+        lines = path.read_text(encoding="utf-8").replace("\\\n", " ").splitlines()
+        for line in lines:
+            if line.startswith("HEALTHCHECK"):
+                words = [word for word in line.split()[1:] if not word.startswith("--")]
+                assert words[0] in {"CMD", "NONE"}, f"{path.name}: {line}"

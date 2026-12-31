@@ -12,7 +12,7 @@ Use common 0.5 s epochs, latest prior groundtruth record within 0.05 s for each 
 - Below-1-m false negatives: 100 versus 13. False positives: 97 versus 18.
 - Minimum observed future center separation across scored pairs: 0.33246 m. No robot footprints, swept clearance or contact labels are inferred.
 
-The full source calculation ran in connector JavaScript, and five selected actual pair-1/2 epochs were checked with the exact local Python forecast core. Eight fixture tests passed (0.06 s); Git blobs for local code and tests match the committed files. Full independent Python raw replay, native ROS communication, live localization, multi-robot coordination and hardware control remain unverified. Pair-epochs are temporally and cross-robot correlated: do not present them as independent trials or claim population inference. [Full per-pair results](../contributions/09_multi_robot/results/c09_mrclam_proximity_forecast_2026-12-14.json).
+The full source calculation ran in connector JavaScript, and five selected actual pair-1/2 epochs were checked with the exact local Python forecast core. Eight fixture tests passed (0.06 s); Git blobs for local code and tests match the committed files. Full independent Python raw replay, native ROS communication, live localization, multi-robot coordination and hardware control remain unverified. Pair-epochs are temporally and cross-robot correlated: do not present them as independent trials or claim population inference. [Full per-pair results](../../contributions/09_multi_robot/results/c09_mrclam_proximity_forecast_2026-12-14.json).
 
 ## Independent ROS package
 
