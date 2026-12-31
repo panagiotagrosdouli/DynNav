@@ -1,0 +1,42 @@
+name: Stage new robot recordings for review
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Finished "Dedicated contribution robot ROS 2 Nav2" run with recordings
+        required: true
+permissions:
+  contents: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ inputs.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s scripts/real_robot -p test_stage_video_candidates.py
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dedicated-C*
+          path: /tmp/recordings
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Verify recordings and push them to a review branch
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          command -v ffmpeg >/dev/null || { sudo apt-get update -q; sudo apt-get install -y -q ffmpeg; }
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts?per_page=100" > /tmp/listing.json
+          python3 scripts/real_robot/stage_video_candidates.py --artifacts /tmp/recordings \
+            --listing /tmp/listing.json --run-id "$RUN_ID" --out video_review
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add video_review
+          git commit -qm "Candidate recordings from run $RUN_ID, not reviewed"
+          branch="video-review/$RUN_ID"
+          git push origin "HEAD:refs/heads/$branch"
+          echo "Review branch: $branch" >> "$GITHUB_STEP_SUMMARY"
