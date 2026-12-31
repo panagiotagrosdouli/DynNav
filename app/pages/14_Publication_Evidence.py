@@ -23,6 +23,12 @@ st.warning(
     "Gazebo probes validate integration, NOT a stable comparative navigation advantage."
 )
 
+st.info(
+    "Correction: a later study found that a planner without history is optimal on all 96 scenarios below. "
+    "The gain shown here comes from knowing which step triggers which hazard, not from remembering it. "
+    "See paper/hazard_interaction/README.md."
+)
+
 try:
     manifest = load_manifest()
     claim_rows = load_claim_rows()

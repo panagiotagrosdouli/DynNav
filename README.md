@@ -32,6 +32,7 @@
 | Understand the central contribution | [CORE_CONTRIBUTION.md](CORE_CONTRIBUTION.md) |
 | Audit reported evidence | [Claim–evidence matrix](CLAIM_EVIDENCE_MATRIX.md) |
 | See what does not hold or was not tested | [Known limitations](docs/KNOWN_LIMITATIONS.md) |
+| Use the Nav2 planner for doors that shut | [Doors guide](docs/DOORS.md) |
 | Run ROS 2 / Nav2 experiments | [ROS 2 documentation](docs/RESEARCH_RECORD_EN.md#ros-2--nav2) |
 
 ## The core question

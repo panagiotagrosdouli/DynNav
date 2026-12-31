@@ -106,6 +106,7 @@ st.title("🧭 DynNav | Research & Real-Data Portal")
 st.page_link("pages/15_Real_Robot_Data.py", label="🛰️ Real robot trajectories and dataset evidence C00–C27")
 st.page_link("pages/17_Recorded_Sensors.py", label="📡 Recorded LiDAR, odometry and TF")
 st.page_link("pages/14_Publication_Evidence.py", label="📑 Publication and retained experiments")
+st.page_link("pages/19_Doors_That_Shut.py", label="🚪 Doors that shut: try the planner")
 st.page_link("pages/18_History_Conditioned_Lab.py", label="C00 — History-conditioned planning lab")
 st.caption("C01–C26 have dedicated interactive renderers; C00 has a separate lab and C27 is covered in the evidence catalogue.")
 st.caption(

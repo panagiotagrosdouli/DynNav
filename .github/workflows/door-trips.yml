@@ -1,0 +1,56 @@
+name: Door-aware Nav2 round trip
+on:
+  pull_request:
+    paths:
+      - 'ros2_ws/src/dynnav_nav2_cpp/**'
+      - 'scripts/doors/**'
+      - 'scripts/dedicated_robot/build.py'
+      - 'scripts/dedicated_robot/sensor_adapter.py'
+      - '.github/workflows/door-trips.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trip:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    timeout-minutes: 40
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      QT_QPA_PLATFORM: offscreen
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install Nav2 and Gazebo, build the planner
+        run: |
+          bash scripts/ci/apt_install_retry.sh python3-colcon-common-extensions python3-rosdep python3-yaml python3-numpy ros-jazzy-rmw-cyclonedds-cpp ros-jazzy-ros-gz ros-jazzy-nav2-bringup ros-jazzy-slam-toolbox ros-jazzy-robot-state-publisher
+          rosdep init 2>/dev/null || true
+          rosdep update
+          rosdep install --from-paths ros2_ws/src/dynnav_nav2_cpp --ignore-src --rosdistro jazzy -r -y
+          source /opt/ros/jazzy/setup.bash
+          colcon build --base-paths ros2_ws/src/dynnav_nav2_cpp --packages-select dynnav_nav2_cpp
+      - name: Drive there and back; the doors shut on the way
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          mkdir -p trips
+          scripts/doors/run.sh history 1 trips/history_1.json
+          scripts/doors/run.sh navfn 1 trips/navfn_1.json
+          python3 - <<'PY'
+          import json
+          ours, default = (json.load(open(f"trips/{mode}_1.json")) for mode in ("history", "navfn"))
+          assert ours["returned"], "the door-aware robot did not get home"
+          assert ours["doors_used"] == ["south", "aisle"] and ours["shut"] == ["north"], ours["doors_used"]
+          assert default["out"]["outcome"] == "reached" and len(default["shut"]) == 2 and not default["returned"]
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: door-trips
+          path: trips/
+          if-no-files-found: warn

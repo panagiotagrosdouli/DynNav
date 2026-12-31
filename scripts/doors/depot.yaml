@@ -1,0 +1,20 @@
+# A small depot in metres. The robot starts at (0, 0), which is also the safe point.
+#
+#   home | middle | goal       North door:  short way, and it shuts the south door behind you.
+#        N        A            South door:  a little longer, harmless.
+#        |        |            Aisle door A: short way to the goal, and it shuts the north door.
+#        S        B            Bay door B:  long way round, harmless.
+#
+# Either trigger alone leaves a way home. North followed by A can shut both.
+bounds: [-1.5, -4.0, 8.5, 1.5]
+walls:
+  - [2.0, -4.0, 2.0, 1.5]
+  - [5.5, -4.0, 5.5, 1.5]
+safe_point: [0.0, 0.0]
+goal: [7.0, 0.0]
+doors:
+  north: {from: [2.0, -0.7], to: [2.0, 0.7], closes: south, probability: 0.9}
+  south: {from: [2.0, -3.3], to: [2.0, -1.9], closes: "", probability: 0.0}
+  aisle: {from: [5.5, -0.7], to: [5.5, 0.7], closes: north, probability: 0.9}
+  bay: {from: [5.5, -3.3], to: [5.5, -1.9], closes: "", probability: 0.0}
+reliability_weight_m: 6.0

@@ -25,6 +25,7 @@ find_package(tf2_geometry_msgs REQUIRED)
 add_library(dynnav_grid_search STATIC
   src/grid_search.cpp
   src/history_grid_search.cpp
+  src/door_graph.cpp
 )
 set_target_properties(dynnav_grid_search PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_include_directories(dynnav_grid_search PUBLIC
@@ -35,6 +36,7 @@ target_include_directories(dynnav_grid_search PUBLIC
 add_library(dynnav_global_planner SHARED
   src/dynnav_global_planner.cpp
   src/c01_ergo_planner.cpp
+  src/door_aware_planner.cpp
 )
 target_include_directories(dynnav_global_planner PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
@@ -90,6 +92,9 @@ if(BUILD_TESTING)
   ament_add_gtest(test_history_grid_search test/test_history_grid_search.cpp)
   target_link_libraries(test_history_grid_search dynnav_grid_search)
   target_include_directories(test_history_grid_search PRIVATE include)
+
+  ament_add_gtest(test_door_graph test/test_door_graph.cpp)
+  target_link_libraries(test_door_graph dynnav_grid_search)
 
   ament_add_gtest(test_c01_ergo test/test_c01_ergo.cpp)
   target_include_directories(test_c01_ergo PRIVATE include)
