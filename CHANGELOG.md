@@ -6,6 +6,7 @@
 - C24: combining model disagreement with ray spread ranks depth errors better, 0.604 against 0.508.
 - C04: a planner for round trips within an energy budget gains 1.4 points, too little to matter; knowing the true risk gives no more.
 - Protocol fixed before the final run; see `research_experiments/followup`.
+
 ## 2026-12-31 · Robot wheels
 
 - All 27 robots touched the floor on the inner edge of their wheels, so wheel odometry under-reported turns by about 12%. A crowned tread brings the error to 0.04% ([measurements](results/robot_odometry/README.md)). Missions recorded before this date used the old wheels.
