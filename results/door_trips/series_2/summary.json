@@ -1,0 +1,31 @@
+{
+ "evidence_level": "Gazebo and Nav2, one building of our own, no physical robot",
+ "planners": {
+  "history": {
+   "trips": 15,
+   "setup_failures": 0,
+   "reached_goal": 15,
+   "returned": 15,
+   "returned_ci95": [
+    0.7961,
+    1.0
+   ],
+   "both_ways_home_shut": 0,
+   "mean_seconds_out": 53.33,
+   "mean_seconds_back_when_returned": 59.0
+  },
+  "navfn": {
+   "trips": 15,
+   "setup_failures": 0,
+   "reached_goal": 15,
+   "returned": 1,
+   "returned_ci95": [
+    0.0119,
+    0.2982
+   ],
+   "both_ways_home_shut": 14,
+   "mean_seconds_out": 38.45,
+   "mean_seconds_back_when_returned": 44.7
+  }
+ }
+}

@@ -68,7 +68,14 @@ The planner notices by itself when the robot goes through a door. After a door h
 |---|---|
 | Exact plan against every possible set of doors, 60 random buildings | same optimum in all ([C++ test](../ros2_ws/src/dynnav_nav2_cpp/test/test_door_graph.cpp)) |
 | Return probability against a flood fill of every open/shut state | equal |
-| Round trips with Nav2, lidar and AMCL in Gazebo | [results](../results/door_trips/summary.json), [protocol](../scripts/doors/protocol.yaml) |
+| Round trips with Nav2, lidar and AMCL in Gazebo | table below, [protocol](../scripts/doors/protocol.yaml) |
+
+| Robot came home | Door-aware planner | Nav2's default planner |
+|---|---:|---:|
+| [Series 1](../results/door_trips/series_1/summary.json) | 14 of 15 | 6 of 15 |
+| [Series 2](../results/door_trips/series_2/summary.json), after two repairs of the test set-up | 15 of 15 | 1 of 15 |
+
+Both planners got the same door draws. The default planner takes the short way, which can shut both ways home; it does not know what the doors do. In series 1, Nav2 itself gave up two trips on a busy computer, one for each planner, and the recorder missed one door. The [protocol](../scripts/doors/protocol.yaml) describes both repairs.
 
 ## Limits
 

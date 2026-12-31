@@ -205,7 +205,7 @@ Exact A\* claims require the stated cost and heuristic assumptions; arbitrary we
 
 The [replicated study of C01–C26](research_experiments/replicated/README.md) tests one registered hypothesis per contribution over 5,922 paired simulated trials: 23 are supported and three are not shown (C04, C22, C24). A [follow-up](research_experiments/followup/README.md) tested a new idea for each of the three on unused seeds: supported for C22 and C24, and for C04 supported but too small to matter. A [second follow-up](research_experiments/followup/README.md#c11-room-check) for C11 cut accepted wrong rooms from 68% to 2%, but it also rejected more good ones, and the overall gain is too small to matter.
 
-Each robot has one [recorded Gazebo mission](contributions/README.md). One run shows that the system works, not how often it works.
+Each robot has one [recorded Gazebo mission](contributions/README.md). Each was then [repeated ten times](results/mission_repeats/RESULTS.md) on fresh machines, and all 270 missions finished. Every mission has one fixed scene.
 
 The [claim–evidence matrix](CLAIM_EVIDENCE_MATRIX.md) is the starting point for scientific review.
 

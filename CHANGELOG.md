@@ -1,5 +1,13 @@
 # Changes
 
+## 2026-12-31 · A Nav2 planner for doors that shut
+
+- New C++ plugin `dynnav_nav2_cpp::DoorAwarePlanner`: it plans with what each door does to the others, and it notices when the robot has used a door. Guide: `docs/DOORS.md`.
+- 60 round trips in Gazebo with Nav2, lidar and AMCL, protocol committed first. The door-aware planner came home in 14 of 15 and 15 of 15 trips, Nav2's default planner in 6 of 15 and 1 of 15. The building was drawn to contain the problem.
+- Every pull request that touches the planner drives one round trip.
+- Each robot C01–C26 repeated its own Gazebo mission ten times on fresh machines: 270 of 270 finished.
+- The dashboard has a page to try the doors, and the publication page now carries the correction about hazard history.
+
 ## 2026-12-31 · When must a robot remember what it triggered?
 
 - **Correction:** the 96 scenarios of the earlier paper do not show that a planner must carry hazard history. A planner without history that prices each trigger is optimal on all of them.
