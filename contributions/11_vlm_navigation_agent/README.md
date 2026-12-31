@@ -13,6 +13,8 @@
 Balanced accuracy of accepting goals (higher is better): 0.865 against 0.595 for the baseline (confidence threshold); difference 0.27 [0.265, 0.275], 95% CI, 200 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
 <!-- replicated-study:end -->
 
+**Follow-up: a room map stops goals in the wrong room.** The validator can now ask a map whether the waypoint lies in the room that was named. With an imperfect map, wrong-room goals accepted fall from 68% to 2%. The price is caution: good goals accepted without asking a person fall from 87% to 69%. Balanced accuracy therefore rises only from 0.822 to 0.839, below the 0.02 set in advance as useful (200 simulated runs). [Method and limits](../../research_experiments/followup/README.md#c11-room-check).
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [Room-to-Room (R2R) annotations](https://bringmeaspoon.org/).

@@ -46,7 +46,7 @@ def scheduler(strategy: str) -> CurriculumScheduler:
     raise ValueError(f"unsupported strategy: {strategy}")
 
 
-def train(strategy: str, seed: int, updates: int) -> PPOAgent:
+def train(strategy: str, seed: int, updates: int, environment=ShapedCurriculumEnv) -> PPOAgent:
     """Train for ``updates`` rollouts of 2048 environment steps."""
     agent = PPOAgent(PPOConfig(obs_dim=6, hidden_dim=32, rollout_len=2048, batch_size=128, n_epochs=8, gamma=0.98,
                                entropy_coef=0.001, optimizer="adam"))
@@ -55,7 +55,7 @@ def train(strategy: str, seed: int, updates: int) -> PPOAgent:
         layer.W = np.random.default_rng([seed, index]).standard_normal(layer.W.shape) / np.sqrt(layer.W.shape[0])
     agent.actor.out.W *= 0.01
     agent._rng = np.random.default_rng(seed)
-    agent.train(ShapedCurriculumEnv(scheduler(strategy), obs_dim=6, seed=seed), n_updates=updates)
+    agent.train(environment(scheduler(strategy), obs_dim=6, seed=seed), n_updates=updates)
     return agent
 
 

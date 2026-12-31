@@ -13,6 +13,8 @@
 Probability that a way back remains (higher is better): 0.628 against 0.633 for the baseline (shortest path); difference -0.00455 [-0.0118, 0.00242], 95% CI, 200 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
 <!-- replicated-study:end -->
 
+**Follow-up, new method on unused seeds: supported, but too small to matter.** When the round trip must fit an energy budget, choosing among routes by simulated closures fits it in 56.8% of cases against 55.4% for the shortest route (300 pairs, never worse). Giving the same search the true risk changes nothing on average, so a better risk estimate is not what it lacks. [Method and limits](../../research_experiments/followup/README.md).
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [LILocBench LiDAR scans](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/) — Intel, MIT CSAIL, Örebro sites.

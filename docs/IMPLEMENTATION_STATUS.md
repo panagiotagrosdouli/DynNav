@@ -11,7 +11,7 @@
 | Grid map (`dynnav/planners/grid_map.py`) | ✅ Complete | GridCell, GridMap, 4-connectivity neighbors |
 | Streamlit dashboard (`app/`) | ✅ Importable | Run `streamlit run app/dashboard.py`; CI starts the container and checks its health endpoint |
 | FastAPI REST (`apps/api/`) | ✅ Present | Run `uvicorn apps.api.main:app`; CI starts it and checks `/health` |
-| Robot fleet SDF (`ros2_ws/`) | ✅ Present | 26 Gazebo platforms; requires ROS 2 Jazzy + Nav2, not available in CI container |
+| Robot fleet SDF (`ros2_ws/`) | ✅ Present | 26 Gazebo platforms; run in CI with ROS 2 Jazzy, Nav2 and Gazebo |
 | Test suite | ✅ Passing | `tests/` runs in CI on Python 3.10, 3.11 and 3.12; see the workflow for current counts |
 | Ruff (`dynnav/`) | ✅ All checks passed | |
 | Ruff (`tests/`) | ✅ All checks passed | E701/E702 suppressed for compressed test style; B023 fixed |
@@ -41,7 +41,7 @@
 
 ## Known Gaps
 
-- **ROS 2 / Nav2 integration**: Not tested in CI (requires physical robot or Gazebo environment). See `KNOWN_LIMITATIONS.md`.
+- **ROS 2 / Nav2 integration**: Tested in CI with Gazebo; no physical robot trials. See `KNOWN_LIMITATIONS.md`.
 - **GPU acceleration**: Not implemented; all computation is CPU-bound numpy/scipy.
 - **Hardware validation**: 26 robot platforms defined in SDF; real-world runs require external data contracts (see `.github/workflows/`).
-- **Dashboard**: Streamlit app imports cleanly but UI smoke tests require a display/browser.
+- **Dashboard**: every page is run by `tests/test_dashboard_pages.py`; it is not tested in a real browser.

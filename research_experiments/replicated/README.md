@@ -44,6 +44,7 @@ The full study ran twice. After the first run, review found that the fitting dat
 - C12 and C15 use one trained model and C21 three trained policies. The intervals cover scenes, not retraining.
 - C09 needs 31% more steps than unobstructed shortest paths, C10 takes 47% longer and C17 routes are 17% longer.
 - C11 still accepts 67% of goals in the wrong room: the validator does not check visual grounding.
+  A later [room-map check](../followup/README.md#c11-room-check) addresses this.
 - C14 and C20 assume that the causal model is known exactly.
 - C18 is a point robot with static obstacles and known positions.
 - C19 failed every "A after B" and every negated instruction in this study. The parser was extended afterwards and has its own tests; the reported numbers are for the earlier parser (`91a9786e`). No language model was used.

@@ -1,0 +1,2026 @@
+{
+ "evidence_level": "simulation",
+ "split": "final",
+ "protocol_sha256": "30276ecff1ed4d40298dc535b45b5daf31ae1b318b47373d3939086e18d0fbd3",
+ "result": {
+  "n": 200,
+  "treatment_mean": 0.8393552351007554,
+  "baseline_mean": 0.8216478728016939,
+  "difference": 0.01770736229906154,
+  "ci95_low": 0.009089124353881187,
+  "ci95_high": 0.02600970089739697,
+  "p_two_sided": 0.00019998000199980003,
+  "units_better": 129,
+  "units_worse": 69,
+  "p_holm": 0.00019998000199980003,
+  "verdict": "supported, too small to matter",
+  "secondary_means": {
+   "wrong_room_accepted": 0.021415605093153354,
+   "wrong_room_accepted_without_map": 0.6795144587502903,
+   "good_accepted": 0.6863070882822438,
+   "good_accepted_without_map": 0.8699181059559344
+  }
+ },
+ "units": [
+  [
+   0.8043478260869565,
+   0.8114059853190287,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7307692307692307,
+    "good_accepted": 0.6086956521739131,
+    "good_accepted_without_map": 0.8695652173913043
+   }
+  ],
+  [
+   0.7270220588235294,
+   0.7435661764705883,
+   {
+    "wrong_room_accepted": 0.03333333333333333,
+    "wrong_room_accepted_without_map": 0.6666666666666666,
+    "good_accepted": 0.46875,
+    "good_accepted_without_map": 0.78125
+   }
+  ],
+  [
+   0.8498224251648909,
+   0.8143074581430745,
+   {
+    "wrong_room_accepted": 0.08333333333333333,
+    "wrong_room_accepted_without_map": 0.75,
+    "good_accepted": 0.7407407407407407,
+    "good_accepted_without_map": 0.8888888888888888
+   }
+  ],
+  [
+   0.8333333333333333,
+   0.8394097222222222,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6538461538461539,
+    "good_accepted": 0.6666666666666666,
+    "good_accepted_without_map": 0.9444444444444444
+   }
+  ],
+  [
+   0.8026315789473684,
+   0.797962648556876,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.9230769230769231,
+    "good_accepted": 0.6052631578947368,
+    "good_accepted_without_map": 0.7894736842105263
+   }
+  ],
+  [
+   0.8676470588235294,
+   0.7977941176470589,
+   {
+    "wrong_room_accepted": 0.041666666666666664,
+    "wrong_room_accepted_without_map": 0.7916666666666666,
+    "good_accepted": 0.75,
+    "good_accepted_without_map": 0.875
+   }
+  ],
+  [
+   0.7125668449197862,
+   0.7522281639928698,
+   {
+    "wrong_room_accepted": 0.1111111111111111,
+    "wrong_room_accepted_without_map": 0.8518518518518519,
+    "good_accepted": 0.47058823529411764,
+    "good_accepted_without_map": 0.8529411764705882
+   }
+  ],
+  [
+   0.7966269841269842,
+   0.8283730158730158,
+   {
+    "wrong_room_accepted": 0.047619047619047616,
+    "wrong_room_accepted_without_map": 0.8095238095238095,
+    "good_accepted": 0.6071428571428571,
+    "good_accepted_without_map": 0.8928571428571429
+   }
+  ],
+  [
+   0.921875,
+   0.8639705882352942,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5882352941176471,
+    "good_accepted": 0.84375,
+    "good_accepted_without_map": 0.875
+   }
+  ],
+  [
+   0.7509191176470589,
+   0.796875,
+   {
+    "wrong_room_accepted": 0.08333333333333333,
+    "wrong_room_accepted_without_map": 0.7083333333333334,
+    "good_accepted": 0.53125,
+    "good_accepted_without_map": 0.84375
+   }
+  ],
+  [
+   0.8333333333333333,
+   0.765625,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7,
+    "good_accepted": 0.6666666666666666,
+    "good_accepted_without_map": 0.75
+   }
+  ],
+  [
+   0.7794117647058824,
+   0.8796791443850267,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6,
+    "good_accepted": 0.5588235294117647,
+    "good_accepted_without_map": 0.9411764705882353
+   }
+  ],
+  [
+   0.9189189189189189,
+   0.9071214071214071,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5263157894736842,
+    "good_accepted": 0.8378378378378378,
+    "good_accepted_without_map": 0.972972972972973
+   }
+  ],
+  [
+   0.7922824302134648,
+   0.840311986863711,
+   {
+    "wrong_room_accepted": 0.1111111111111111,
+    "wrong_room_accepted_without_map": 0.7222222222222222,
+    "good_accepted": 0.6190476190476191,
+    "good_accepted_without_map": 0.9047619047619048
+   }
+  ],
+  [
+   0.8428571428571429,
+   0.8725274725274725,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.55,
+    "good_accepted": 0.6857142857142857,
+    "good_accepted_without_map": 0.9142857142857143
+   }
+  ],
+  [
+   0.8448275862068966,
+   0.8113161728994658,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7083333333333334,
+    "good_accepted": 0.6896551724137931,
+    "good_accepted_without_map": 0.8620689655172413
+   }
+  ],
+  [
+   0.9166666666666667,
+   0.8333333333333333,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.64,
+    "good_accepted": 0.8333333333333334,
+    "good_accepted_without_map": 0.9166666666666666
+   }
+  ],
+  [
+   0.7941176470588236,
+   0.679144385026738,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7,
+    "good_accepted": 0.5882352941176471,
+    "good_accepted_without_map": 0.6764705882352942
+   }
+  ],
+  [
+   0.889239176124422,
+   0.8503572929802439,
+   {
+    "wrong_room_accepted": 0.047619047619047616,
+    "wrong_room_accepted_without_map": 0.5714285714285714,
+    "good_accepted": 0.7948717948717948,
+    "good_accepted_without_map": 0.8974358974358975
+   }
+  ],
+  [
+   0.7638888888888888,
+   0.7126736111111112,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.76,
+    "good_accepted": 0.5277777777777778,
+    "good_accepted_without_map": 0.7222222222222222
+   }
+  ],
+  [
+   0.875,
+   0.8422619047619048,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.625,
+    "good_accepted": 0.75,
+    "good_accepted_without_map": 0.8928571428571429
+   }
+  ],
+  [
+   0.9,
+   0.7866666666666666,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7666666666666667,
+    "good_accepted": 0.8,
+    "good_accepted_without_map": 0.88
+   }
+  ],
+  [
+   0.8666666666666667,
+   0.875,
+   {
+    "wrong_room_accepted": 0.05555555555555555,
+    "wrong_room_accepted_without_map": 0.5,
+    "good_accepted": 0.75,
+    "good_accepted_without_map": 0.9
+   }
+  ],
+  [
+   0.7895220588235294,
+   0.7601102941176471,
+   {
+    "wrong_room_accepted": 0.034482758620689655,
+    "wrong_room_accepted_without_map": 0.7586206896551724,
+    "good_accepted": 0.59375,
+    "good_accepted_without_map": 0.84375
+   }
+  ],
+  [
+   0.875,
+   0.8072916666666667,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6363636363636364,
+    "good_accepted": 0.75,
+    "good_accepted_without_map": 0.8333333333333334
+   }
+  ],
+  [
+   0.8833333333333333,
+   0.819047619047619,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7619047619047619,
+    "good_accepted": 0.7666666666666667,
+    "good_accepted_without_map": 0.8666666666666667
+   }
+  ],
+  [
+   0.9145220588235294,
+   0.7913602941176471,
+   {
+    "wrong_room_accepted": 0.034482758620689655,
+    "wrong_room_accepted_without_map": 0.7586206896551724,
+    "good_accepted": 0.84375,
+    "good_accepted_without_map": 0.90625
+   }
+  ],
+  [
+   0.7895220588235294,
+   0.8023897058823529,
+   {
+    "wrong_room_accepted": 0.038461538461538464,
+    "wrong_room_accepted_without_map": 0.46153846153846156,
+    "good_accepted": 0.59375,
+    "good_accepted_without_map": 0.78125
+   }
+  ],
+  [
+   0.8306595365418895,
+   0.7758467023172906,
+   {
+    "wrong_room_accepted": 0.045454545454545456,
+    "wrong_room_accepted_without_map": 0.7272727272727273,
+    "good_accepted": 0.6764705882352942,
+    "good_accepted_without_map": 0.7941176470588235
+   }
+  ],
+  [
+   0.8243243243243243,
+   0.868940368940369,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.4444444444444444,
+    "good_accepted": 0.6486486486486487,
+    "good_accepted_without_map": 0.8648648648648649
+   }
+  ],
+  [
+   0.8488372093023255,
+   0.868625050999592,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7333333333333333,
+    "good_accepted": 0.6976744186046512,
+    "good_accepted_without_map": 0.9302325581395349
+   }
+  ],
+  [
+   0.7647058823529411,
+   0.9024064171122994,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5,
+    "good_accepted": 0.5294117647058824,
+    "good_accepted_without_map": 0.9411764705882353
+   }
+  ],
+  [
+   0.9163201663201663,
+   0.8206860706860707,
+   {
+    "wrong_room_accepted": 0.038461538461538464,
+    "wrong_room_accepted_without_map": 0.6923076923076923,
+    "good_accepted": 0.8461538461538461,
+    "good_accepted_without_map": 0.8846153846153846
+   }
+  ],
+  [
+   0.7073170731707317,
+   0.7875155022736668,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.625,
+    "good_accepted": 0.4146341463414634,
+    "good_accepted_without_map": 0.8292682926829268
+   }
+  ],
+  [
+   0.7895220588235294,
+   0.8584558823529411,
+   {
+    "wrong_room_accepted": 0.043478260869565216,
+    "wrong_room_accepted_without_map": 0.6521739130434783,
+    "good_accepted": 0.59375,
+    "good_accepted_without_map": 0.9375
+   }
+  ],
+  [
+   0.7647058823529411,
+   0.8128342245989304,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7894736842105263,
+    "good_accepted": 0.5294117647058824,
+    "good_accepted_without_map": 0.8529411764705882
+   }
+  ],
+  [
+   0.8261904761904761,
+   0.8047619047619048,
+   {
+    "wrong_room_accepted": 0.038461538461538464,
+    "wrong_room_accepted_without_map": 0.6923076923076923,
+    "good_accepted": 0.6666666666666666,
+    "good_accepted_without_map": 0.8666666666666667
+   }
+  ],
+  [
+   0.90625,
+   0.8575367647058824,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6842105263157895,
+    "good_accepted": 0.8125,
+    "good_accepted_without_map": 0.90625
+   }
+  ],
+  [
+   0.9145220588235294,
+   0.828125,
+   {
+    "wrong_room_accepted": 0.043478260869565216,
+    "wrong_room_accepted_without_map": 0.7391304347826086,
+    "good_accepted": 0.84375,
+    "good_accepted_without_map": 0.90625
+   }
+  ],
+  [
+   0.8428571428571429,
+   0.8119047619047619,
+   {
+    "wrong_room_accepted": 0.041666666666666664,
+    "wrong_room_accepted_without_map": 0.7083333333333334,
+    "good_accepted": 0.7,
+    "good_accepted_without_map": 0.8666666666666667
+   }
+  ],
+  [
+   0.8833333333333333,
+   0.8761904761904762,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.75,
+    "good_accepted": 0.7666666666666667,
+    "good_accepted_without_map": 0.9666666666666667
+   }
+  ],
+  [
+   0.9102564102564102,
+   0.8293400588482556,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5909090909090909,
+    "good_accepted": 0.8205128205128205,
+    "good_accepted_without_map": 0.8717948717948718
+   }
+  ],
+  [
+   0.8611111111111112,
+   0.8446180555555556,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7857142857142857,
+    "good_accepted": 0.7222222222222222,
+    "good_accepted_without_map": 0.8611111111111112
+   }
+  ],
+  [
+   0.8859126984126984,
+   0.8214285714285714,
+   {
+    "wrong_room_accepted": 0.04,
+    "wrong_room_accepted_without_map": 0.72,
+    "good_accepted": 0.7857142857142857,
+    "good_accepted_without_map": 0.8928571428571429
+   }
+  ],
+  [
+   0.8333333333333333,
+   0.8691019786910197,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.55,
+    "good_accepted": 0.6666666666666666,
+    "good_accepted_without_map": 0.8888888888888888
+   }
+  ],
+  [
+   0.8258706467661692,
+   0.7369968340117594,
+   {
+    "wrong_room_accepted": 0.037037037037037035,
+    "wrong_room_accepted_without_map": 0.7037037037037037,
+    "good_accepted": 0.6666666666666666,
+    "good_accepted_without_map": 0.7575757575757576
+   }
+  ],
+  [
+   0.8620689655172413,
+   0.8081593006313744,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7142857142857143,
+    "good_accepted": 0.7241379310344828,
+    "good_accepted_without_map": 0.8275862068965517
+   }
+  ],
+  [
+   0.7966269841269842,
+   0.810515873015873,
+   {
+    "wrong_room_accepted": 0.041666666666666664,
+    "wrong_room_accepted_without_map": 0.7083333333333334,
+    "good_accepted": 0.6071428571428571,
+    "good_accepted_without_map": 0.8571428571428571
+   }
+  ],
+  [
+   0.8243243243243243,
+   0.7601887601887602,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7142857142857143,
+    "good_accepted": 0.6486486486486487,
+    "good_accepted_without_map": 0.8378378378378378
+   }
+  ],
+  [
+   0.7899305555555556,
+   0.8098958333333333,
+   {
+    "wrong_room_accepted": 0.07692307692307693,
+    "wrong_room_accepted_without_map": 0.7307692307692307,
+    "good_accepted": 0.6111111111111112,
+    "good_accepted_without_map": 0.9166666666666666
+   }
+  ],
+  [
+   0.75,
+   0.8527164685908319,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6521739130434783,
+    "good_accepted": 0.5,
+    "good_accepted_without_map": 0.9473684210526315
+   }
+  ],
+  [
+   0.8214285714285714,
+   0.8214285714285714,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.8181818181818182,
+    "good_accepted": 0.6428571428571429,
+    "good_accepted_without_map": 0.8928571428571429
+   }
+  ],
+  [
+   0.7560763888888888,
+   0.7421875,
+   {
+    "wrong_room_accepted": 0.05,
+    "wrong_room_accepted_without_map": 0.85,
+    "good_accepted": 0.5277777777777778,
+    "good_accepted_without_map": 0.75
+   }
+  ],
+  [
+   0.8055555555555556,
+   0.7994791666666667,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6818181818181818,
+    "good_accepted": 0.6111111111111112,
+    "good_accepted_without_map": 0.8333333333333334
+   }
+  ],
+  [
+   0.8170731707317074,
+   0.8759818106655644,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5454545454545454,
+    "good_accepted": 0.6341463414634146,
+    "good_accepted_without_map": 0.8536585365853658
+   }
+  ],
+  [
+   0.8382352941176471,
+   0.8284313725490196,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5789473684210527,
+    "good_accepted": 0.6764705882352942,
+    "good_accepted_without_map": 0.8235294117647058
+   }
+  ],
+  [
+   0.8637362637362638,
+   0.8120879120879121,
+   {
+    "wrong_room_accepted": 0.034482758620689655,
+    "wrong_room_accepted_without_map": 0.5862068965517241,
+    "good_accepted": 0.7428571428571429,
+    "good_accepted_without_map": 0.8857142857142857
+   }
+  ],
+  [
+   0.8637362637362638,
+   0.8648351648351649,
+   {
+    "wrong_room_accepted": 0.05263157894736842,
+    "wrong_room_accepted_without_map": 0.631578947368421,
+    "good_accepted": 0.7428571428571429,
+    "good_accepted_without_map": 0.9142857142857143
+   }
+  ],
+  [
+   0.7096774193548387,
+   0.8485273492286115,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6666666666666666,
+    "good_accepted": 0.41935483870967744,
+    "good_accepted_without_map": 0.8709677419354839
+   }
+  ],
+  [
+   0.9065499717673631,
+   0.8461321287408243,
+   {
+    "wrong_room_accepted": 0.043478260869565216,
+    "wrong_room_accepted_without_map": 0.7391304347826086,
+    "good_accepted": 0.8260869565217391,
+    "good_accepted_without_map": 0.9130434782608695
+   }
+  ],
+  [
+   0.8923076923076924,
+   0.7835164835164836,
+   {
+    "wrong_room_accepted": 0.041666666666666664,
+    "wrong_room_accepted_without_map": 0.7083333333333334,
+    "good_accepted": 0.8,
+    "good_accepted_without_map": 0.8285714285714286
+   }
+  ],
+  [
+   0.8636363636363636,
+   0.7598371777476256,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7407407407407407,
+    "good_accepted": 0.7272727272727273,
+    "good_accepted_without_map": 0.8181818181818182
+   }
+  ],
+  [
+   0.8709677419354839,
+   0.7978027115474521,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7037037037037037,
+    "good_accepted": 0.7419354838709677,
+    "good_accepted_without_map": 0.8709677419354839
+   }
+  ],
+  [
+   0.8866723259762309,
+   0.8213073005093379,
+   {
+    "wrong_room_accepted": 0.045454545454545456,
+    "wrong_room_accepted_without_map": 0.6363636363636364,
+    "good_accepted": 0.7894736842105263,
+    "good_accepted_without_map": 0.868421052631579
+   }
+  ],
+  [
+   0.9066666666666667,
+   0.8266666666666667,
+   {
+    "wrong_room_accepted": 0.07692307692307693,
+    "wrong_room_accepted_without_map": 0.7692307692307693,
+    "good_accepted": 0.84,
+    "good_accepted_without_map": 0.92
+   }
+  ],
+  [
+   0.8214285714285714,
+   0.8065476190476191,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6,
+    "good_accepted": 0.6428571428571429,
+    "good_accepted_without_map": 0.8214285714285714
+   }
+  ],
+  [
+   0.8387096774193548,
+   0.8106591865357644,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6818181818181818,
+    "good_accepted": 0.6774193548387096,
+    "good_accepted_without_map": 0.8387096774193549
+   }
+  ],
+  [
+   0.7142857142857143,
+   0.8034960819770947,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6956521739130435,
+    "good_accepted": 0.42857142857142855,
+    "good_accepted_without_map": 0.8095238095238095
+   }
+  ],
+  [
+   0.8306595365418895,
+   0.8195187165775402,
+   {
+    "wrong_room_accepted": 0.045454545454545456,
+    "wrong_room_accepted_without_map": 0.8181818181818182,
+    "good_accepted": 0.6764705882352942,
+    "good_accepted_without_map": 0.9117647058823529
+   }
+  ],
+  [
+   0.8297604035308953,
+   0.7837326607818411,
+   {
+    "wrong_room_accepted": 0.08,
+    "wrong_room_accepted_without_map": 0.68,
+    "good_accepted": 0.6923076923076923,
+    "good_accepted_without_map": 0.8461538461538461
+   }
+  ],
+  [
+   0.7941176470588236,
+   0.8431372549019608,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6470588235294118,
+    "good_accepted": 0.5882352941176471,
+    "good_accepted_without_map": 0.8529411764705882
+   }
+  ],
+  [
+   0.8,
+   0.8357142857142857,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6956521739130435,
+    "good_accepted": 0.6,
+    "good_accepted_without_map": 0.9
+   }
+  ],
+  [
+   0.9166666666666667,
+   0.8714285714285714,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5789473684210527,
+    "good_accepted": 0.8333333333333334,
+    "good_accepted_without_map": 0.9
+   }
+  ],
+  [
+   0.95,
+   0.8809523809523809,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6666666666666666,
+    "good_accepted": 0.9,
+    "good_accepted_without_map": 0.9333333333333333
+   }
+  ],
+  [
+   0.7586206896551724,
+   0.7697911607576493,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5806451612903226,
+    "good_accepted": 0.5172413793103449,
+    "good_accepted_without_map": 0.7931034482758621
+   }
+  ],
+  [
+   0.8783783783783784,
+   0.811025311025311,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7083333333333334,
+    "good_accepted": 0.7567567567567568,
+    "good_accepted_without_map": 0.8918918918918919
+   }
+  ],
+  [
+   0.8970588235294117,
+   0.8725490196078431,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6470588235294118,
+    "good_accepted": 0.7941176470588235,
+    "good_accepted_without_map": 0.9117647058823529
+   }
+  ],
+  [
+   0.8571428571428572,
+   0.7615384615384615,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6428571428571429,
+    "good_accepted": 0.7142857142857143,
+    "good_accepted_without_map": 0.8
+   }
+  ],
+  [
+   0.8170731707317074,
+   0.7583712277800745,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7391304347826086,
+    "good_accepted": 0.6341463414634146,
+    "good_accepted_without_map": 0.8048780487804879
+   }
+  ],
+  [
+   0.8051470588235294,
+   0.7821691176470589,
+   {
+    "wrong_room_accepted": 0.034482758620689655,
+    "wrong_room_accepted_without_map": 0.6551724137931034,
+    "good_accepted": 0.625,
+    "good_accepted_without_map": 0.84375
+   }
+  ],
+  [
+   0.8076923076923077,
+   0.7900207900207901,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6666666666666666,
+    "good_accepted": 0.6153846153846154,
+    "good_accepted_without_map": 0.7692307692307693
+   }
+  ],
+  [
+   0.9193548387096775,
+   0.8050490883590462,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.75,
+    "good_accepted": 0.8387096774193549,
+    "good_accepted_without_map": 0.8709677419354839
+   }
+  ],
+  [
+   0.7580645161290323,
+   0.8702664796633941,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6,
+    "good_accepted": 0.5161290322580645,
+    "good_accepted_without_map": 0.8709677419354839
+   }
+  ],
+  [
+   0.8970588235294117,
+   0.7981283422459893,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.8333333333333334,
+    "good_accepted": 0.7941176470588235,
+    "good_accepted_without_map": 0.8235294117647058
+   }
+  ],
+  [
+   0.8166666666666667,
+   0.7761904761904762,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6521739130434783,
+    "good_accepted": 0.6333333333333333,
+    "good_accepted_without_map": 0.7666666666666667
+   }
+  ],
+  [
+   0.8566717402333841,
+   0.8437341451040081,
+   {
+    "wrong_room_accepted": 0.09090909090909091,
+    "wrong_room_accepted_without_map": 0.5454545454545454,
+    "good_accepted": 0.7407407407407407,
+    "good_accepted_without_map": 0.8518518518518519
+   }
+  ],
+  [
+   0.8676470588235294,
+   0.7526737967914439,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.8076923076923077,
+    "good_accepted": 0.7352941176470589,
+    "good_accepted_without_map": 0.8235294117647058
+   }
+  ],
+  [
+   0.8194444444444444,
+   0.7873263888888888,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.52,
+    "good_accepted": 0.6388888888888888,
+    "good_accepted_without_map": 0.7777777777777778
+   }
+  ],
+  [
+   0.8751902587519026,
+   0.7957889396245561,
+   {
+    "wrong_room_accepted": 0.058823529411764705,
+    "wrong_room_accepted_without_map": 0.5588235294117647,
+    "good_accepted": 0.7777777777777778,
+    "good_accepted_without_map": 0.8518518518518519
+   }
+  ],
+  [
+   0.8709677419354839,
+   0.8195418419822347,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.64,
+    "good_accepted": 0.7419354838709677,
+    "good_accepted_without_map": 0.8709677419354839
+   }
+  ],
+  [
+   0.8928571428571428,
+   0.8370279146141215,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6,
+    "good_accepted": 0.7857142857142857,
+    "good_accepted_without_map": 0.8809523809523809
+   }
+  ],
+  [
+   0.825,
+   0.8625,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5833333333333334,
+    "good_accepted": 0.65,
+    "good_accepted_without_map": 0.9
+   }
+  ],
+  [
+   0.8958333333333333,
+   0.8322368421052632,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.64,
+    "good_accepted": 0.7916666666666666,
+    "good_accepted_without_map": 0.875
+   }
+  ],
+  [
+   0.8870967741935484,
+   0.790556334735858,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.8695652173913043,
+    "good_accepted": 0.7741935483870968,
+    "good_accepted_without_map": 0.8709677419354839
+   }
+  ],
+  [
+   0.9074074074074074,
+   0.8143074581430745,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.76,
+    "good_accepted": 0.8148148148148148,
+    "good_accepted_without_map": 0.8888888888888888
+   }
+  ],
+  [
+   0.8637213651238898,
+   0.8356708742402992,
+   {
+    "wrong_room_accepted": 0.045454545454545456,
+    "wrong_room_accepted_without_map": 0.7272727272727273,
+    "good_accepted": 0.7419354838709677,
+    "good_accepted_without_map": 0.9032258064516129
+   }
+  ],
+  [
+   0.8676470588235294,
+   0.8566176470588236,
+   {
+    "wrong_room_accepted": 0.058823529411764705,
+    "wrong_room_accepted_without_map": 0.6470588235294118,
+    "good_accepted": 0.75,
+    "good_accepted_without_map": 0.875
+   }
+  ],
+  [
+   0.8829787234042553,
+   0.8135287033319952,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.8125,
+    "good_accepted": 0.7659574468085106,
+    "good_accepted_without_map": 0.8723404255319149
+   }
+  ],
+  [
+   0.8494505494505495,
+   0.8263736263736263,
+   {
+    "wrong_room_accepted": 0.041666666666666664,
+    "wrong_room_accepted_without_map": 0.7083333333333334,
+    "good_accepted": 0.7142857142857143,
+    "good_accepted_without_map": 0.9142857142857143
+   }
+  ],
+  [
+   0.9375,
+   0.828125,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7391304347826086,
+    "good_accepted": 0.875,
+    "good_accepted_without_map": 0.90625
+   }
+  ],
+  [
+   0.85,
+   0.9285714285714286,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5555555555555556,
+    "good_accepted": 0.7,
+    "good_accepted_without_map": 1.0
+   }
+  ],
+  [
+   0.8428571428571429,
+   0.7857142857142858,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.8125,
+    "good_accepted": 0.6857142857142857,
+    "good_accepted_without_map": 0.7714285714285715
+   }
+  ],
+  [
+   0.8103448275862069,
+   0.8317144244779019,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7916666666666666,
+    "good_accepted": 0.6206896551724138,
+    "good_accepted_without_map": 0.9310344827586207
+   }
+  ],
+  [
+   0.8809523809523809,
+   0.84688013136289,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.75,
+    "good_accepted": 0.7619047619047619,
+    "good_accepted_without_map": 0.9523809523809523
+   }
+  ],
+  [
+   0.8611111111111112,
+   0.7951388888888888,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5454545454545454,
+    "good_accepted": 0.7222222222222222,
+    "good_accepted_without_map": 0.7777777777777778
+   }
+  ],
+  [
+   0.8258706467661692,
+   0.8204432383536862,
+   {
+    "wrong_room_accepted": 0.037037037037037035,
+    "wrong_room_accepted_without_map": 0.7407407407407407,
+    "good_accepted": 0.6666666666666666,
+    "good_accepted_without_map": 0.9393939393939394
+   }
+  ],
+  [
+   0.7582720588235294,
+   0.8345588235294117,
+   {
+    "wrong_room_accepted": 0.05,
+    "wrong_room_accepted_without_map": 0.7,
+    "good_accepted": 0.53125,
+    "good_accepted_without_map": 0.875
+   }
+  ],
+  [
+   0.9117647058823529,
+   0.8418003565062389,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5862068965517241,
+    "good_accepted": 0.8235294117647058,
+    "good_accepted_without_map": 0.9411764705882353
+   }
+  ],
+  [
+   0.8333333333333333,
+   0.8394097222222222,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7391304347826086,
+    "good_accepted": 0.6666666666666666,
+    "good_accepted_without_map": 0.9444444444444444
+   }
+  ],
+  [
+   0.7419354838709677,
+   0.8452547919588593,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5333333333333333,
+    "good_accepted": 0.4838709677419355,
+    "good_accepted_without_map": 0.8064516129032258
+   }
+  ],
+  [
+   0.7741935483870968,
+   0.8574100046750819,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6190476190476191,
+    "good_accepted": 0.5483870967741935,
+    "good_accepted_without_map": 0.9032258064516129
+   }
+  ],
+  [
+   0.71875,
+   0.7794117647058824,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.52,
+    "good_accepted": 0.4375,
+    "good_accepted_without_map": 0.75
+   }
+  ],
+  [
+   0.7205882352941176,
+   0.7895220588235294,
+   {
+    "wrong_room_accepted": 0.13793103448275862,
+    "wrong_room_accepted_without_map": 0.6206896551724138,
+    "good_accepted": 0.5,
+    "good_accepted_without_map": 0.84375
+   }
+  ],
+  [
+   0.8561736770691994,
+   0.857756671189507,
+   {
+    "wrong_room_accepted": 0.05555555555555555,
+    "wrong_room_accepted_without_map": 0.8333333333333334,
+    "good_accepted": 0.7272727272727273,
+    "good_accepted_without_map": 0.9393939393939394
+   }
+  ],
+  [
+   0.828125,
+   0.8648897058823529,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7058823529411765,
+    "good_accepted": 0.65625,
+    "good_accepted_without_map": 0.90625
+   }
+  ],
+  [
+   0.7785714285714286,
+   0.7738095238095238,
+   {
+    "wrong_room_accepted": 0.08333333333333333,
+    "wrong_room_accepted_without_map": 0.7916666666666666,
+    "good_accepted": 0.6,
+    "good_accepted_without_map": 0.8333333333333334
+   }
+  ],
+  [
+   0.875,
+   0.8943014705882353,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5714285714285714,
+    "good_accepted": 0.75,
+    "good_accepted_without_map": 0.90625
+   }
+  ],
+  [
+   0.8636363636363636,
+   0.7749886928991407,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7407407407407407,
+    "good_accepted": 0.7272727272727273,
+    "good_accepted_without_map": 0.8484848484848485
+   }
+  ],
+  [
+   0.7027027027027027,
+   0.818103818103818,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6111111111111112,
+    "good_accepted": 0.40540540540540543,
+    "good_accepted_without_map": 0.8108108108108109
+   }
+  ],
+  [
+   0.9121084618980833,
+   0.8389434315100515,
+   {
+    "wrong_room_accepted": 0.03333333333333333,
+    "wrong_room_accepted_without_map": 0.6666666666666666,
+    "good_accepted": 0.8387096774193549,
+    "good_accepted_without_map": 0.967741935483871
+   }
+  ],
+  [
+   0.8125,
+   0.8501838235294117,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7,
+    "good_accepted": 0.625,
+    "good_accepted_without_map": 0.90625
+   }
+  ],
+  [
+   0.8717948717948718,
+   0.8036990332072299,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5652173913043478,
+    "good_accepted": 0.7435897435897436,
+    "good_accepted_without_map": 0.8205128205128205
+   }
+  ],
+  [
+   0.7713903743315509,
+   0.783868092691622,
+   {
+    "wrong_room_accepted": 0.13636363636363635,
+    "wrong_room_accepted_without_map": 0.5909090909090909,
+    "good_accepted": 0.5882352941176471,
+    "good_accepted_without_map": 0.7647058823529411
+   }
+  ],
+  [
+   0.8916666666666666,
+   0.8125,
+   {
+    "wrong_room_accepted": 0.045454545454545456,
+    "wrong_room_accepted_without_map": 0.6818181818181818,
+    "good_accepted": 0.8,
+    "good_accepted_without_map": 0.875
+   }
+  ],
+  [
+   0.9090909090909092,
+   0.8298368298368299,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7419354838709677,
+    "good_accepted": 0.8181818181818182,
+    "good_accepted_without_map": 0.9545454545454546
+   }
+  ],
+  [
+   0.8939393939393939,
+   0.8801447308909995,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5714285714285714,
+    "good_accepted": 0.7878787878787878,
+    "good_accepted_without_map": 0.9393939393939394
+   }
+  ],
+  [
+   0.75,
+   0.8556985294117647,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.375,
+    "good_accepted": 0.5,
+    "good_accepted_without_map": 0.84375
+   }
+  ],
+  [
+   0.734375,
+   0.8777573529411764,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6666666666666666,
+    "good_accepted": 0.46875,
+    "good_accepted_without_map": 0.84375
+   }
+  ],
+  [
+   0.8108108108108107,
+   0.8348348348348349,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5833333333333334,
+    "good_accepted": 0.6216216216216216,
+    "good_accepted_without_map": 0.8918918918918919
+   }
+  ],
+  [
+   0.8357142857142856,
+   0.7857142857142858,
+   {
+    "wrong_room_accepted": 0.10526315789473684,
+    "wrong_room_accepted_without_map": 0.8421052631578947,
+    "good_accepted": 0.7,
+    "good_accepted_without_map": 0.8
+   }
+  ],
+  [
+   0.8335594753505202,
+   0.8048394391677973,
+   {
+    "wrong_room_accepted": 0.08333333333333333,
+    "wrong_room_accepted_without_map": 0.6666666666666666,
+    "good_accepted": 0.696969696969697,
+    "good_accepted_without_map": 0.8484848484848485
+   }
+  ],
+  [
+   0.9412336085478388,
+   0.8074307916464303,
+   {
+    "wrong_room_accepted": 0.03571428571428571,
+    "wrong_room_accepted_without_map": 0.7142857142857143,
+    "good_accepted": 0.896551724137931,
+    "good_accepted_without_map": 0.896551724137931
+   }
+  ],
+  [
+   0.7896825396825397,
+   0.8988095238095238,
+   {
+    "wrong_room_accepted": 0.08695652173913043,
+    "wrong_room_accepted_without_map": 0.5217391304347826,
+    "good_accepted": 0.6071428571428571,
+    "good_accepted_without_map": 0.9642857142857143
+   }
+  ],
+  [
+   0.9032258064516129,
+   0.8267882187938289,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6521739130434783,
+    "good_accepted": 0.8064516129032258,
+    "good_accepted_without_map": 0.8709677419354839
+   }
+  ],
+  [
+   0.8501984126984128,
+   0.7886904761904762,
+   {
+    "wrong_room_accepted": 0.043478260869565216,
+    "wrong_room_accepted_without_map": 0.6521739130434783,
+    "good_accepted": 0.7142857142857143,
+    "good_accepted_without_map": 0.7857142857142857
+   }
+  ],
+  [
+   0.8284373725010199,
+   0.8164014687882497,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6153846153846154,
+    "good_accepted": 0.6744186046511628,
+    "good_accepted_without_map": 0.7906976744186046
+   }
+  ],
+  [
+   0.8452380952380952,
+   0.7495894909688013,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.8181818181818182,
+    "good_accepted": 0.6904761904761905,
+    "good_accepted_without_map": 0.8095238095238095
+   }
+  ],
+  [
+   0.8484848484848485,
+   0.8423790140208051,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5652173913043478,
+    "good_accepted": 0.696969696969697,
+    "good_accepted_without_map": 0.8787878787878788
+   }
+  ],
+  [
+   0.7857142857142857,
+   0.8494505494505494,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6666666666666666,
+    "good_accepted": 0.5714285714285714,
+    "good_accepted_without_map": 0.9142857142857143
+   }
+  ],
+  [
+   0.9142857142857144,
+   0.8351648351648351,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6666666666666666,
+    "good_accepted": 0.8285714285714286,
+    "good_accepted_without_map": 0.8857142857142857
+   }
+  ],
+  [
+   0.8289473684210527,
+   0.8234295415959253,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.68,
+    "good_accepted": 0.6578947368421053,
+    "good_accepted_without_map": 0.9210526315789473
+   }
+  ],
+  [
+   0.8333333333333333,
+   0.8607456140350878,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6206896551724138,
+    "good_accepted": 0.6666666666666666,
+    "good_accepted_without_map": 0.9583333333333334
+   }
+  ],
+  [
+   0.7580645161290323,
+   0.8050490883590462,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.75,
+    "good_accepted": 0.5161290322580645,
+    "good_accepted_without_map": 0.8709677419354839
+   }
+  ],
+  [
+   0.8448275862068966,
+   0.7972316658572123,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.8260869565217391,
+    "good_accepted": 0.6896551724137931,
+    "good_accepted_without_map": 0.8620689655172413
+   }
+  ],
+  [
+   0.7899305555555556,
+   0.8802083333333333,
+   {
+    "wrong_room_accepted": 0.08695652173913043,
+    "wrong_room_accepted_without_map": 0.43478260869565216,
+    "good_accepted": 0.6111111111111112,
+    "good_accepted_without_map": 0.9166666666666666
+   }
+  ],
+  [
+   0.7761904761904762,
+   0.7857142857142858,
+   {
+    "wrong_room_accepted": 0.043478260869565216,
+    "wrong_room_accepted_without_map": 0.6956521739130435,
+    "good_accepted": 0.5666666666666667,
+    "good_accepted_without_map": 0.8
+   }
+  ],
+  [
+   0.8157894736842105,
+   0.7949915110356536,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5,
+    "good_accepted": 0.631578947368421,
+    "good_accepted_without_map": 0.8157894736842105
+   }
+  ],
+  [
+   0.8366174055829227,
+   0.7614942528735633,
+   {
+    "wrong_room_accepted": 0.047619047619047616,
+    "wrong_room_accepted_without_map": 0.8571428571428571,
+    "good_accepted": 0.6904761904761905,
+    "good_accepted_without_map": 0.8333333333333334
+   }
+  ],
+  [
+   0.8894830659536541,
+   0.7896613190730838,
+   {
+    "wrong_room_accepted": 0.043478260869565216,
+    "wrong_room_accepted_without_map": 0.8695652173913043,
+    "good_accepted": 0.7941176470588235,
+    "good_accepted_without_map": 0.8823529411764706
+   }
+  ],
+  [
+   0.9189189189189189,
+   0.8595023595023595,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6956521739130435,
+    "good_accepted": 0.8378378378378378,
+    "good_accepted_without_map": 0.972972972972973
+   }
+  ],
+  [
+   0.8261904761904761,
+   0.8714285714285714,
+   {
+    "wrong_room_accepted": 0.043478260869565216,
+    "wrong_room_accepted_without_map": 0.4782608695652174,
+    "good_accepted": 0.6666666666666666,
+    "good_accepted_without_map": 0.9
+   }
+  ],
+  [
+   0.796875,
+   0.8272058823529411,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5555555555555556,
+    "good_accepted": 0.59375,
+    "good_accepted_without_map": 0.875
+   }
+  ],
+  [
+   0.875,
+   0.796875,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.85,
+    "good_accepted": 0.75,
+    "good_accepted_without_map": 0.84375
+   }
+  ],
+  [
+   0.7105263157894737,
+   0.847623089983022,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7,
+    "good_accepted": 0.42105263157894735,
+    "good_accepted_without_map": 0.9210526315789473
+   }
+  ],
+  [
+   0.890625,
+   0.8501838235294117,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7,
+    "good_accepted": 0.78125,
+    "good_accepted_without_map": 0.90625
+   }
+  ],
+  [
+   0.9095634095634095,
+   0.8544698544698545,
+   {
+    "wrong_room_accepted": 0.08333333333333333,
+    "wrong_room_accepted_without_map": 0.5416666666666666,
+    "good_accepted": 0.8461538461538461,
+    "good_accepted_without_map": 0.8846153846153846
+   }
+  ],
+  [
+   0.7435897435897436,
+   0.8118957545187053,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5714285714285714,
+    "good_accepted": 0.48717948717948717,
+    "good_accepted_without_map": 0.8205128205128205
+   }
+  ],
+  [
+   0.9027777777777778,
+   0.8098958333333333,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 1.0,
+    "good_accepted": 0.8055555555555556,
+    "good_accepted_without_map": 0.9166666666666666
+   }
+  ],
+  [
+   0.810719131614654,
+   0.8199909543193125,
+   {
+    "wrong_room_accepted": 0.043478260869565216,
+    "wrong_room_accepted_without_map": 0.6956521739130435,
+    "good_accepted": 0.6363636363636364,
+    "good_accepted_without_map": 0.8787878787878788
+   }
+  ],
+  [
+   0.9,
+   0.8666666666666667,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7777777777777778,
+    "good_accepted": 0.8,
+    "good_accepted_without_map": 0.9333333333333333
+   }
+  ],
+  [
+   0.875,
+   0.8290441176470589,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.95,
+    "good_accepted": 0.75,
+    "good_accepted_without_map": 0.9375
+   }
+  ],
+  [
+   0.9558823529411764,
+   0.8943850267379679,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.631578947368421,
+    "good_accepted": 0.9117647058823529,
+    "good_accepted_without_map": 0.9705882352941176
+   }
+  ],
+  [
+   0.8947368421052632,
+   0.8505942275042444,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6,
+    "good_accepted": 0.7894736842105263,
+    "good_accepted_without_map": 0.8947368421052632
+   }
+  ],
+  [
+   0.8428571428571429,
+   0.8428571428571429,
+   {
+    "wrong_room_accepted": 0.034482758620689655,
+    "wrong_room_accepted_without_map": 0.7586206896551724,
+    "good_accepted": 0.7,
+    "good_accepted_without_map": 1.0
+   }
+  ],
+  [
+   0.8243243243243243,
+   0.8665808665808665,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6666666666666666,
+    "good_accepted": 0.6486486486486487,
+    "good_accepted_without_map": 0.8918918918918919
+   }
+  ],
+  [
+   0.7825976661593099,
+   0.8259766615930999,
+   {
+    "wrong_room_accepted": 0.07692307692307693,
+    "wrong_room_accepted_without_map": 0.7692307692307693,
+    "good_accepted": 0.5925925925925926,
+    "good_accepted_without_map": 0.9259259259259259
+   }
+  ],
+  [
+   0.8529411764705883,
+   0.8275401069518716,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6818181818181818,
+    "good_accepted": 0.7058823529411765,
+    "good_accepted_without_map": 0.8823529411764706
+   }
+  ],
+  [
+   0.8895094706168043,
+   0.8394851869839728,
+   {
+    "wrong_room_accepted": 0.047619047619047616,
+    "wrong_room_accepted_without_map": 0.6190476190476191,
+    "good_accepted": 0.7931034482758621,
+    "good_accepted_without_map": 0.8620689655172413
+   }
+  ],
+  [
+   0.7923076923076924,
+   0.8351648351648351,
+   {
+    "wrong_room_accepted": 0.047619047619047616,
+    "wrong_room_accepted_without_map": 0.6666666666666666,
+    "good_accepted": 0.6,
+    "good_accepted_without_map": 0.8857142857142857
+   }
+  ],
+  [
+   0.8363970588235294,
+   0.8354779411764706,
+   {
+    "wrong_room_accepted": 0.043478260869565216,
+    "wrong_room_accepted_without_map": 0.6956521739130435,
+    "good_accepted": 0.6875,
+    "good_accepted_without_map": 0.90625
+   }
+  ],
+  [
+   0.8603565365025467,
+   0.8565365025466893,
+   {
+    "wrong_room_accepted": 0.058823529411764705,
+    "wrong_room_accepted_without_map": 0.47058823529411764,
+    "good_accepted": 0.7368421052631579,
+    "good_accepted_without_map": 0.8421052631578947
+   }
+  ],
+  [
+   0.8378378378378378,
+   0.8610038610038611,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6,
+    "good_accepted": 0.6756756756756757,
+    "good_accepted_without_map": 0.8648648648648649
+   }
+  ],
+  [
+   0.7992052360916316,
+   0.8267882187938289,
+   {
+    "wrong_room_accepted": 0.05263157894736842,
+    "wrong_room_accepted_without_map": 0.7894736842105263,
+    "good_accepted": 0.6129032258064516,
+    "good_accepted_without_map": 0.8709677419354839
+   }
+  ],
+  [
+   0.8377853326857698,
+   0.7838756677999028,
+   {
+    "wrong_room_accepted": 0.045454545454545456,
+    "wrong_room_accepted_without_map": 0.7272727272727273,
+    "good_accepted": 0.6896551724137931,
+    "good_accepted_without_map": 0.7931034482758621
+   }
+  ],
+  [
+   0.9069767441860466,
+   0.8337413300693595,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5789473684210527,
+    "good_accepted": 0.813953488372093,
+    "good_accepted_without_map": 0.8604651162790697
+   }
+  ],
+  [
+   0.8333333333333333,
+   0.7965531736023539,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7083333333333334,
+    "good_accepted": 0.6666666666666666,
+    "good_accepted_without_map": 0.8717948717948718
+   }
+  ],
+  [
+   0.8611111111111112,
+   0.8151041666666667,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.65,
+    "good_accepted": 0.7222222222222222,
+    "good_accepted_without_map": 0.8333333333333334
+   }
+  ],
+  [
+   0.9428571428571428,
+   0.8523809523809525,
+   {
+    "wrong_room_accepted": 0.047619047619047616,
+    "wrong_room_accepted_without_map": 0.7619047619047619,
+    "good_accepted": 0.9,
+    "good_accepted_without_map": 0.9333333333333333
+   }
+  ],
+  [
+   0.9078947368421053,
+   0.7992359932088284,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7407407407407407,
+    "good_accepted": 0.8157894736842105,
+    "good_accepted_without_map": 0.9210526315789473
+   }
+  ],
+  [
+   0.7966269841269842,
+   0.7609126984126984,
+   {
+    "wrong_room_accepted": 0.03571428571428571,
+    "wrong_room_accepted_without_map": 0.6785714285714286,
+    "good_accepted": 0.6071428571428571,
+    "good_accepted_without_map": 0.7857142857142857
+   }
+  ],
+  [
+   0.8066528066528067,
+   0.8466735966735968,
+   {
+    "wrong_room_accepted": 0.12,
+    "wrong_room_accepted_without_map": 0.68,
+    "good_accepted": 0.6538461538461539,
+    "good_accepted_without_map": 0.9230769230769231
+   }
+  ],
+  [
+   0.8787878787878788,
+   0.819538670284939,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.5714285714285714,
+    "good_accepted": 0.7575757575757576,
+    "good_accepted_without_map": 0.8181818181818182
+   }
+  ],
+  [
+   0.8636363636363636,
+   0.8065268065268065,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6956521739130435,
+    "good_accepted": 0.7272727272727273,
+    "good_accepted_without_map": 0.8181818181818182
+   }
+  ],
+  [
+   0.7692307692307692,
+   0.8534303534303534,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6956521739130435,
+    "good_accepted": 0.5384615384615384,
+    "good_accepted_without_map": 0.9230769230769231
+   }
+  ],
+  [
+   0.7758298270219729,
+   0.8251519401589529,
+   {
+    "wrong_room_accepted": 0.1,
+    "wrong_room_accepted_without_map": 0.65,
+    "good_accepted": 0.5806451612903226,
+    "good_accepted_without_map": 0.8387096774193549
+   }
+  ],
+  [
+   0.8487109905020354,
+   0.8123021257349616,
+   {
+    "wrong_room_accepted": 0.08695652173913043,
+    "wrong_room_accepted_without_map": 0.6521739130434783,
+    "good_accepted": 0.7272727272727273,
+    "good_accepted_without_map": 0.8484848484848485
+   }
+  ],
+  [
+   0.8864767073722297,
+   0.8423790140208051,
+   {
+    "wrong_room_accepted": 0.045454545454545456,
+    "wrong_room_accepted_without_map": 0.5909090909090909,
+    "good_accepted": 0.7878787878787878,
+    "good_accepted_without_map": 0.8787878787878788
+   }
+  ],
+  [
+   0.75,
+   0.7482638888888888,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.72,
+    "good_accepted": 0.5,
+    "good_accepted_without_map": 0.7777777777777778
+   }
+  ],
+  [
+   0.7349615558570782,
+   0.7971506105834465,
+   {
+    "wrong_room_accepted": 0.043478260869565216,
+    "wrong_room_accepted_without_map": 0.6521739130434783,
+    "good_accepted": 0.48484848484848486,
+    "good_accepted_without_map": 0.8181818181818182
+   }
+  ],
+  [
+   0.9117647058823529,
+   0.8422459893048129,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7142857142857143,
+    "good_accepted": 0.8235294117647058,
+    "good_accepted_without_map": 0.9117647058823529
+   }
+  ],
+  [
+   0.8998302207130731,
+   0.8556876061120543,
+   {
+    "wrong_room_accepted": 0.058823529411764705,
+    "wrong_room_accepted_without_map": 0.7647058823529411,
+    "good_accepted": 0.8157894736842105,
+    "good_accepted_without_map": 0.9210526315789473
+   }
+  ],
+  [
+   0.9,
+   0.8417582417582418,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.75,
+    "good_accepted": 0.8,
+    "good_accepted_without_map": 0.9142857142857143
+   }
+  ],
+  [
+   0.7586206896551724,
+   0.7768334142787761,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.68,
+    "good_accepted": 0.5172413793103449,
+    "good_accepted_without_map": 0.7931034482758621
+   }
+  ],
+  [
+   0.86,
+   0.8,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.75,
+    "good_accepted": 0.72,
+    "good_accepted_without_map": 0.84
+   }
+  ],
+  [
+   0.765625,
+   0.7821691176470589,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7037037037037037,
+    "good_accepted": 0.53125,
+    "good_accepted_without_map": 0.84375
+   }
+  ],
+  [
+   0.8823529411764706,
+   0.8128342245989304,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6,
+    "good_accepted": 0.7647058823529411,
+    "good_accepted_without_map": 0.8529411764705882
+   }
+  ],
+  [
+   0.9193548387096775,
+   0.8557737260402056,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.6470588235294118,
+    "good_accepted": 0.8387096774193549,
+    "good_accepted_without_map": 0.8709677419354839
+   }
+  ],
+  [
+   0.8846153846153846,
+   0.8331600831600832,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.7307692307692307,
+    "good_accepted": 0.7692307692307693,
+    "good_accepted_without_map": 0.9230769230769231
+   }
+  ],
+  [
+   0.8351648351648352,
+   0.7615384615384615,
+   {
+    "wrong_room_accepted": 0.043478260869565216,
+    "wrong_room_accepted_without_map": 0.782608695652174,
+    "good_accepted": 0.6857142857142857,
+    "good_accepted_without_map": 0.8
+   }
+  ],
+  [
+   0.8787878787878788,
+   0.8428312980551786,
+   {
+    "wrong_room_accepted": 0.0,
+    "wrong_room_accepted_without_map": 0.85,
+    "good_accepted": 0.7575757575757576,
+    "good_accepted_without_map": 0.9393939393939394
+   }
+  ]
+ ]
+}

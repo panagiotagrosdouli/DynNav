@@ -6,6 +6,8 @@
 Steps to goal on the hardest stage (lower is better): 132 against 116 for the baseline (PPO trained only on the hardest stage); difference 15.8 [-2.35, 33.6], 95% CI, 40 paired units. [Protocol, limits and all results](../../research_experiments/replicated/README.md).
 <!-- replicated-study:end -->
 
+**Follow-up on unused seeds: supported when only arrival is rewarded.** With equal training the curriculum reaches the goal in 78 steps against 191 without it (40 of 40 pairs better), and in 100% of episodes against 57%. With payment for every step towards the goal, as tested above, the curriculum does not help. [Method and limits](../../research_experiments/followup/README.md).
+
 ## Authentic recorded-data and ROS 2 evidence
 
 - **Recorded source:** [Dingo offline trajectories; curriculum rollout](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/).

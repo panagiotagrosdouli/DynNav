@@ -8,7 +8,7 @@ planner.
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import asdict, dataclass
 from enum import Enum
 
@@ -73,8 +73,14 @@ def validate_vlm_goal(
     metric_waypoint: tuple[float, float] | None = None,
     robot_xy: tuple[float, float] = (0.0, 0.0),
     cfg: ValidationConfig | None = None,
+    region_at: Callable[[tuple[float, float]], str | None] | None = None,
 ) -> GoalValidationReport:
-    """Validate a semantic VLM goal before navigation execution."""
+    """Validate a semantic VLM goal before navigation execution.
+
+    ``region_at`` looks up the region of a point on a semantic map, or returns
+    None where the map does not say. When it is given, a goal is accepted only
+    if the map places the waypoint in the region that the VLM named.
+    """
     cfg = cfg or ValidationConfig()
     confidence = float(confidence)
     region = str(region_label).lower().strip()
@@ -84,6 +90,12 @@ def validate_vlm_goal(
     valid_region = region in {r.lower() for r in cfg.allowed_regions}
     if _contains_forbidden_text(text, cfg.forbidden_words):
         valid_region = False
+
+    wrong_place = False
+    if region_at is not None:
+        found = None if metric_waypoint is None else region_at((float(metric_waypoint[0]), float(metric_waypoint[1])))
+        wrong_place = found is None or found.lower().strip() != region
+        valid_region = valid_region and not wrong_place
 
     valid_pixel = True
     if pixel_hint is not None and image_shape is not None:
@@ -114,7 +126,9 @@ def validate_vlm_goal(
             valid_region=valid_region,
             valid_pixel=valid_pixel,
             valid_waypoint=valid_waypoint,
-            reason="goal is partially plausible but needs human confirmation",
+            reason="the map does not confirm that the waypoint is in the named region"
+            if wrong_place
+            else "goal is partially plausible but needs human confirmation",
         )
 
     return GoalValidationReport(

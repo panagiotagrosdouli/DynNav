@@ -78,8 +78,9 @@ class VLMNavigationPlanner:
     """
 
     def __init__(self, config: VLMPlannerConfig | None = None,
-                 depth_scale: float = 1.0):
+                 depth_scale: float = 1.0, region_at=None):
         self.cfg = config or VLMPlannerConfig()
+        self.region_at = region_at   # optional map lookup: (x, y) -> region name or None
         self.depth_scale = depth_scale   # metres per depth unit
         self._session_goals: list[SemanticGoal] = []
 
@@ -139,7 +140,7 @@ class VLMNavigationPlanner:
             description=goal.description, region_label=goal.region_label,
             confidence=goal.confidence, pixel_hint=goal.pixel_hint,
             image_shape=rgb_frame.shape[:2], metric_waypoint=goal.metric_waypoint,
-            robot_xy=current_pose[:2],
+            robot_xy=current_pose[:2], region_at=self.region_at,
         )
         if report.decision != GoalDecision.ACCEPT:
             logger.warning("C11 goal blocked by validation: %s", report.reason)
