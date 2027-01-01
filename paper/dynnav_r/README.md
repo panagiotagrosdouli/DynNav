@@ -53,3 +53,10 @@ The exact CLI options for each runner are available with `--help`. Use the froze
 ## Scope
 
 The augmented state `(position, activated hazards)` is a standard Markovization of the declared finite model, not a novel general planning principle. The state-only marginal method is a restricted ablation that omits activated-hazard history. Evidence is synthetic and does not establish calibrated real-world probabilities, Gazebo efficacy, physical-robot efficacy, or a formal safety guarantee.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

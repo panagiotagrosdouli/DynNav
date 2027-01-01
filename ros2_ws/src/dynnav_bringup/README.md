@@ -27,3 +27,9 @@ For the two C01 modes the commissioning goal selector also reads the actual raw 
 ### Staged startup follow-up
 
 [First staged baseline attempt](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49345743853/artifacts/16786138285) reached clock/scan/odom/TF and SLAM map readiness but timed out during the map-saver manager startup request; navigation remained unconfigured. The independent occupancy exporter does not require the map saver service, so the revised candidate omits that nonessential lifecycle dependency and names the timed-out service in its evidence. This does not bypass the navigation manager or relax the full navigation gate. [Earlier native Manhattan run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49339670692/artifacts/16786013257) passed readiness, but navigation aborted with error 208; displacement 0.330300 m, terminal map error 0.616343 m. These failures are retained; no success claim.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../../README.md)

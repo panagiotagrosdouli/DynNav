@@ -31,3 +31,9 @@ mypy dynnav/mapping --strict --no-warn-unused-ignores --show-error-codes
 Only the mapping package is currently checked with strict mypy in CI. Repository-wide type coverage is **Pending Validation**.
 
 See the [package source](../dynnav/), the [architecture documentation](../docs/SYSTEM_ARCHITECTURE.md), and the [root README](../README.md).
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

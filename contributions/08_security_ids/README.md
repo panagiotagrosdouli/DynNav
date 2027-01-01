@@ -255,3 +255,10 @@ Detect anomalous observations and evaluate defensive responses.
 Recorded Dingo IDS workflow exists; normal recordings or injected test faults do not establish detection of actual attacks.
 
 Acquire authorized isolated labeled fault traces; measure false alarms, detection delay and recovery.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

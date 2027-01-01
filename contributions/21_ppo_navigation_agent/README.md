@@ -358,3 +358,10 @@ The clear gain is over plain greedy; over shielded greedy it is 4 to 6 points. T
 ```bash
 python contributions/21_ppo_navigation_agent/experiments/train_ppo_policy.py --out-dir /tmp/c21
 ```
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

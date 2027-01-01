@@ -40,3 +40,10 @@ The [actual run 49658702315](https://github.com/panagiotagrosdouli/DynNav/action
 ### Verified native planning on recorded map
 
 [Actual result](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49664386643/artifacts/16939156993): both planners passed all eight queries (16/16 actions), independent BFS costs agreed and all external costmap snapshots had the same hash. [Retained evidence](../../evidence/native_recorded_slam_nav2_verified_2026-12-16.json). Planning only, no closed-loop robot motion or absolute map accuracy claim.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

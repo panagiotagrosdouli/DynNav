@@ -67,3 +67,10 @@ Early README files, plans and audits. Their claims and numbers were not re-check
 ## Archival policy
 
 Preserve historical records and their provenance. Cite them as historical material, distinguish superseded hypotheses from active claims, and consult the current evidence matrix before reporting results.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

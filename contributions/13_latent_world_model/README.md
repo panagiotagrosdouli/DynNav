@@ -246,3 +246,10 @@ Official source: <https://www.ipb.uni-bonn.de/html/projects/localization_benchma
 Retained report: [MR.CLAM rollout evidence](../../evidence/c13_mrclam_cross_robot_rollout_2026-12-10.json).
 
 Independent longer-horizon stochastic world-model validation missing.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

@@ -268,3 +268,10 @@ Validate human instructions and human-aware navigation constraints.
 Guard tests do not establish real human-subject validation.
 
 Use licensed or consented human-motion/instruction data, independent annotations and appropriate approval.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

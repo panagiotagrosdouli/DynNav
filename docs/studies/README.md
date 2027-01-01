@@ -35,3 +35,10 @@ For the current state see the [claim–evidence matrix](../../CLAIM_EVIDENCE_MAT
 | [REAL_TRAJECTORY_REPLAY](REAL_TRAJECTORY_REPLAY.md) | Real trajectory replay — LILocBench |
 | [RECORDED_DINGO_SENSOR_PORTAL](RECORDED_DINGO_SENSOR_PORTAL.md) | Real recorded LiDAR + Odometry in Streamlit |
 | [REPEATABILITY_PROTOCOL_635](REPEATABILITY_PROTOCOL_635.md) | ROS2/Nav2 repeatability pilot |
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

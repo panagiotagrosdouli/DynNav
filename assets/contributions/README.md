@@ -18,3 +18,10 @@ Files follow the stable naming contract `C##_overview.svg` so documentation and 
 ## Interpretation and citation
 
 Use these diagrams to explain the proposed mechanisms, not to substantiate performance claims. For quantitative results, consult the corresponding [research contribution](../../contributions/README.md) and its linked evaluation artifacts. The documented C01–C26 visual coverage does not imply that later contributions have matching figures.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

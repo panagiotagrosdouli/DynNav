@@ -14,3 +14,10 @@ Only matching RGB and depth timestamps inside the Ground Truth CSV interval are 
 - [C24](C24.json) trains the existing depth-supervised volumetric field on its own robot's camera. The two seeds gave PSNR 40.19 and 41.78 dB and depth RMSE 0.088 and 0.073 m. Low color variance makes high PSNR relatively easy. See the [first](c24_trained_field_2026.pt) and [second](c24_trained_field_2027.pt) checkpoints.
 
 These are separate camera views. The scores do not rank the models against each other. Known-pose reconstruction does not validate SLAM or online control.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

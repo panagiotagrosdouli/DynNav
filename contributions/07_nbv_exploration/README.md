@@ -84,3 +84,10 @@ This supplemental code demonstrates that **option entropy negatively correlates 
 ## Conclusion
 
 This historical sprint code confirms the feasibility of entropy-regularised NBV planning and informed the design of the canonical `07_next_best_view/` contribution. See `EXECUTION_EVIDENCE.md` for raw experimental outputs.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

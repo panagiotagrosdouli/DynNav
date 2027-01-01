@@ -211,3 +211,10 @@ C27 currently contributes a structured research agenda, terminology, candidate f
 ## Independent physical return evidence gate
 
 [Paired physical trial intake](../../docs/INDEPENDENT_REAL_WORLD_GAP_PROGRAMME.md) retains observed outcomes and censoring, without inferring a theorem or unreachable state from an unattempted or unsuccessful return. No new physical return trial.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

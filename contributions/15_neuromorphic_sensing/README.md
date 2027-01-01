@@ -322,3 +322,10 @@ The latency gap mostly reflects the modelled 33 ms camera period, and 1 ms is th
 ```bash
 python contributions/15_neuromorphic_sensing/experiments/eval_trained_onset_latency.py --out-dir /tmp/c15
 ```
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

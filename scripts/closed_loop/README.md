@@ -24,3 +24,10 @@ The first C12 run trains its predictor once (about ten minutes on a processor) a
 | [`protocol.yaml`](protocol.yaml) | Scenes, test and rules, committed before the final drives |
 
 These drives use Gazebo directly. The [ROS 2 missions](../dedicated_robot/README.md) use the same robots with SLAM and Nav2.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

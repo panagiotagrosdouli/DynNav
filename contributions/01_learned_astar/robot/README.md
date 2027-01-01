@@ -135,3 +135,10 @@ considering physical commissioning.
 Dedicated Atlas live SLAM and native learned C++ Nav2 NavigateToPose passed the short mission: status 4/error 0, terminal map error 0.084577 m, wheel-odometry displacement 0.780677 m. Seven actual learned planner traces were retained. The overall CI job was cancelled during bag shutdown; no complete bag, world-pose scoring or comparative/physical result is claimed.
 
 [Verified artifact inspection and limits](../../../scripts/dedicated_robot/README.md#observed-dedicated-closed-loop-missions-with-1080-ray-lidar).
+
+---
+
+## Navigation
+
+- [DynNav project root](../../../README.md)
+- [Parent directory guide](../README.md)

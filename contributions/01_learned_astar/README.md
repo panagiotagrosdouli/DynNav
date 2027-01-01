@@ -82,3 +82,10 @@ Compare neural cost-to-go with Manhattan A* and Dijkstra.
 Verified offline: 36 generated-query method rows on the official real LILocBench map; checkpoint loaded; no learned efficiency advantage. Recorded Dingo ROS replay is separate.
 
 Train on independently sourced real maps; evaluate disjoint sites, cost optimality, expansions and latency.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

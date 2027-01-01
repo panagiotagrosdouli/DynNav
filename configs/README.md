@@ -37,3 +37,9 @@ See [`../docs/REPRODUCIBILITY.md`](../docs/REPRODUCIBILITY.md), [`../docs/EVALUA
 ## Reporting checklist
 
 For each reported run, retain the configuration, random seed, repository revision, dependency versions, command line and output artifact location. A deterministic configuration alone does not establish independent replication.
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

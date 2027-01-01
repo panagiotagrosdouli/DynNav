@@ -122,3 +122,9 @@ Use [`CONTRIBUTION_FEATURE_CATALOG.md`](CONTRIBUTION_FEATURE_CATALOG.md) for the
 ## Evidence policy
 
 Implementation is not equivalent to experimental proof. Passing tests establishes consistency with the implemented contract; synthetic experiments support only the evaluated assumptions and scenario families. Any stronger claim requires separately retained evidence with frozen configuration, seeds, validity rules, provenance and an explicit limitation boundary.
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

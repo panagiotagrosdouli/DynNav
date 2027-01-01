@@ -35,3 +35,10 @@ Each move was measured once per robot. Error is odometry relative to true motion
 
 The turn columns give the larger of the left and right errors. The change is explained in
 [the robot README](../../scripts/dedicated_robot/README.md#wheel-contact-and-odometry).
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

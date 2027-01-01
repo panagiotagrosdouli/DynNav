@@ -259,3 +259,10 @@ Coordinate paths and avoid conflicts among robots.
 Real multi-robot trajectories and transport evidence not established by this audit; software collision checks are separate.
 
 Acquire synchronized multi-robot poses and messages; evaluate collisions, deadlocks and coordination latency.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

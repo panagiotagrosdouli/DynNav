@@ -222,3 +222,10 @@ Reject unsafe/stale observations and supervise stop decisions.
 Recorded Dingo LiDAR workflow exists; earlier verified 20 tests / 480 scans (PR #280). Offline decisions are not measured braking.
 
 Measure actual supervisor command/odometry stop latency with calibrated sensors and commissioned hardware.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

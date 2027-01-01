@@ -63,3 +63,10 @@ node audit_m2dgr_plus.mjs /path/to/M2DGR-plus-at-14ca4511dcad0c31971b716a429c19c
 ```
 
 Executed in isolated JS: three full ASCII reference files, connector-reported blob IDs and byte lengths matched; 20 synthetic task-label checks passed with independent BFS. Independent native source hash replay, ROS bag exporter execution and full CI pending. No new own measurements, sensor replay, map benchmark or training claim.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../../README.md)
+- [Parent directory guide](../README.md)

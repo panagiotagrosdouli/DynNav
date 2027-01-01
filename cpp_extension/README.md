@@ -22,3 +22,9 @@ python -m pytest tests/test_cpp_extension.py -q
 ```
 
 Coverage ratio is the fraction of all grid cells visited, not free-space coverage. Reachability is a point-grid property only; downstream navigation must still check footprint, dynamic obstacles, controller constraints and safety. No physical or dataset trial is asserted by these tests.
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

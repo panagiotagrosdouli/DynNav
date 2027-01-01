@@ -92,3 +92,10 @@ Run from the repository root using the [fleet guide](../../../robots/README.md).
 Dedicated Aegis live SLAM and native contribution belief-space planner via FollowPath passed: status 4/error 0, terminal map error 0.099479 m, odometry displacement 0.787284 m. The overall CI job was cancelled during bag shutdown; the MCAP is incomplete. Additive uncertainty is not calibrated.
 
 [Verified artifact inspection and limits](../../../scripts/dedicated_robot/README.md#observed-dedicated-closed-loop-missions-with-1080-ray-lidar).
+
+---
+
+## Navigation
+
+- [DynNav project root](../../../README.md)
+- [Parent directory guide](../README.md)

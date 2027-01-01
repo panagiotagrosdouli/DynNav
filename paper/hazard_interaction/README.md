@@ -18,3 +18,10 @@ scripts/reproduce_interaction_paper.sh --full   # also reruns every world
 ```
 
 Experiments, protocols and limits: [`research_experiments/interaction`](../../research_experiments/interaction/README.md). Not submitted or peer reviewed.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

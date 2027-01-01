@@ -48,3 +48,10 @@ This benchmark is synthetic. It is designed to test whether the objective behave
 ## Main limitation
 
 The current benchmark uses one controlled map. The next milestone is a multi-seed randomized benchmark with statistical reporting and ablation runs.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

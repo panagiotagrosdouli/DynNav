@@ -86,3 +86,9 @@ Back up SQLite using the SQLite backup API or with all processes stopped; do not
 - GitHub REST pull request merge: <https://docs.github.com/en/rest/pulls/pulls> ; protection: <https://docs.github.com/en/rest/branches/branch-protection> ; Actions concurrency: <https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency>
 - Docker Compose service settings: <https://docs.docker.com/reference/compose-file/services/> ; resource specification: <https://docs.docker.com/reference/compose-file/deploy/>
 - OpenAI API spend/rate limits: <https://developers.openai.com/api/docs/guides/spend-limits> ; <https://developers.openai.com/api/docs/guides/rate-limits> (API backend not enabled).
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

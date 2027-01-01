@@ -250,3 +250,10 @@ Ground vision-language goals in safe navigable observations.
 Interface/goal checks are not proof of actual model inference on real images.
 
 Acquire licensed RGB and goal labels; run identified VLM and report grounding and rejection accuracy.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

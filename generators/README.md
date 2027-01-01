@@ -30,3 +30,9 @@ python generators/generate_planner_dataset.py
 # Export LaTeX tables (expects t_test_results.csv and ablation_t_test_results.csv)
 python generators/export_tables_to_latex.py
 ```
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

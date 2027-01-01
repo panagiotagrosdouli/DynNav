@@ -224,3 +224,10 @@ Compare distance and occupancy-weighted search on sensor-derived beliefs.
 Verified offline: 119 mapped scans, 9,672 beams, 2,458 comparable cells, Brier 0.1130 vs 0.25; two of three queries feasible, no planner advantage. Strict 100 ms TF protocol blocked; exploratory 200 ms bag window succeeded.
 
 Acquire independent occupancy and hazard labels, validate frame/time calibration and evaluate safety separately.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

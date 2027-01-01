@@ -251,3 +251,10 @@ The generated sigma was already close to nominal, so calibration gains little th
 ```bash
 python contributions/02_uncertainty_calibration/experiments/eval_uncertainty_calibration.py --sigma-scale 0.5 --out /tmp/c02.csv
 ```
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

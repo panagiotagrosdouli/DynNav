@@ -72,3 +72,10 @@ This is not yet a full benchmark or state-of-the-art claim. It is a controlled d
 ## Main limitation
 
 The current environment is synthetic and uses hand-defined candidate paths. The next step is to connect this cost function to an actual path search or replanning algorithm.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

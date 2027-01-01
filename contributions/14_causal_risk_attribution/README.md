@@ -261,3 +261,10 @@ At noise 0.10, faults in `obstacle_detection` and `path_risk` are recovered in a
 ```bash
 python contributions/14_causal_risk_attribution/experiments/eval_root_cause_recovery.py --out /tmp/c14.csv
 ```
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

@@ -32,3 +32,9 @@ python tools/summarize_results.py \
     --input results/benchmark_results.csv \
     --group-by Algorithm --ci
 ```
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

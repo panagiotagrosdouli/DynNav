@@ -34,3 +34,9 @@ ros2 run ig_explorer ig_explorer_node
 
 - C07 next-best-view contribution: `contributions/07_next_best_view/`
 - Nav2 bringup: `ros2_ws/src/dynnav_bringup/`
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

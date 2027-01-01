@@ -124,3 +124,9 @@ events updates the joint law. A joint model requires unchanged costmap
 geometry; the plugin rejects geometry changes instead of remapping indices.
 This is a fixed-model grid connectivity calculation, not calibrated field
 risk, collision avoidance, a full belief-state controller or certified safety.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../../README.md)

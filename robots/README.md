@@ -75,3 +75,9 @@ Follow the [original execution commands](FLEET_TECHNICAL_RECORD.md#run-one-or-mo
 ## 5. Experimental results
 
 The [fleet technical record](FLEET_TECHNICAL_RECORD.md) retains the full commissioning tables, rendered pilot evidence, contribution-specific missions, provenance and limitations. Individual platform pages link to their measured traces and SDF models.
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

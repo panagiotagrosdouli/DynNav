@@ -24,3 +24,10 @@ DynNav diagrams use a shared dark research-software style so contribution figure
 - Text remains selectable and the files contain no external fonts or embedded raster data.
 
 Generated contribution images live in [`assets/contributions/`](../contributions/).
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

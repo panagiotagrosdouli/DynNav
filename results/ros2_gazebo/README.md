@@ -19,3 +19,10 @@ Every directory contains the exact Actions artifact payload plus a human-readabl
 run note and `SHA256SUMS`. The `source_revision` inside result JSON is GitHub's
 ephemeral pull-request merge SHA; the stable branch head is recorded in each run
 note.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

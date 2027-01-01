@@ -233,3 +233,10 @@ Plan under energy and communication constraints.
 Recorded Dingo odometry evaluation exists; motion-derived resource proxies are not measured energy or radio performance.
 
 Acquire synchronized current, voltage and wireless telemetry; compare joules and link availability.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

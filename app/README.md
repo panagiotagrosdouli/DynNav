@@ -217,3 +217,9 @@ The original LILocBench Dingo `dynamics_0.bag` contains a recorded **dynamic** `
 ### Candidate real Odometry–GT XY alignment
 
 The Recorded Sensors page presents a **candidate** rigid planar fit between authentic Dingo odometry and official LILocBench TUM ground truth. In the first successful run, 2,328 unique timestamp-matched pairs were split chronologically: 1,629 for SE(2) fitting and 699 as a later held-out segment. The measured RMSE was 0.14488 m on the fitting segment and 0.40726 m on the holdout. This is **not** a verified `map → odom` ROS transform: ground-truth sensor/body origin, extrinsic calibration, and common clock semantics remain unverified. Reproduce with `scripts/fit_dingo_odometry_to_ground_truth.py` using the official original bag and GT file; the resulting aggregate is pinned in `app/data/dingo_candidate_odom_gt_alignment.json`.
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

@@ -54,3 +54,10 @@ This is a controlled synthetic benchmark. It demonstrates online replanning logi
 ## Next milestone
 
 The next step is a randomized dynamic benchmark with moving obstacles and comparison against static planning without online replanning.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

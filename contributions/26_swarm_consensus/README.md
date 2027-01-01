@@ -389,3 +389,10 @@ The upgraded version makes the module stronger by evaluating consensus accuracy,
 ### Verified Gazebo consensus repeat
 
 Three subsequent dedicated C26 jobs passed (runs 49731340051, 49732216511, 49733326562). The [last original artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49733326562/artifacts/16972843945) contains four stationary models, 12 rounds, 24 received messages per agent (96 total), mean preservation and final maximum numerical deviation 4.114486764521775e-6 m. All four checks passed. Original failed video remains historical evidence; no physical motion, BFT or wireless-network claim.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

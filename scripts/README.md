@@ -44,3 +44,9 @@ Inputs reside in [configs](../configs/README.md); generated outputs in [results]
 Preserve nonzero exit codes for required failures. MP4 generation may require an optional codec; GIF fallback does not establish MP4 success. Clean-clone, Docker, media and ROS 2/Gazebo validation require separate verification. Synthetic artifacts are not hardware evidence.
 
 [Reproducibility guide](../docs/REPRODUCIBILITY.md) · [Project overview](../README.md)
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)
