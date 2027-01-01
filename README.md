@@ -34,6 +34,7 @@
 | See what does not hold or was not tested | [Known limitations](docs/KNOWN_LIMITATIONS.md) |
 | Use the Nav2 planner for doors that shut | [Doors guide](docs/DOORS.md) |
 | Run ROS 2 / Nav2 experiments | [ROS 2 documentation](docs/RESEARCH_RECORD_EN.md#ros-2--nav2) |
+| Browse every README | [README index](docs/README_INDEX.md) |
 
 ## The core question
 
