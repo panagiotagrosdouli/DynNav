@@ -152,3 +152,9 @@ streamlit run app/dashboard.py
 ## Επιστημονική αναφορά
 
 Για επιστημονική αναφορά συμβουλευτείτε το [DynNav-R manuscript](paper/dynnav_r/README.md). Αναλυτικό ιστορικό: [τεκμήρια](docs/RESEARCH_RECORD_GR.md).
+
+---
+
+## Navigation
+
+- [DynNav project root](README.md)

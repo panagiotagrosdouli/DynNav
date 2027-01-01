@@ -92,3 +92,10 @@ detects all failures, that the trust score is calibrated on real robots, or that
 safe mode provides a certified safety guarantee. Reproducible conclusions require
 the exact configuration, seed set, implementation revision and generated result
 files to be retained with each run.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](README.md)

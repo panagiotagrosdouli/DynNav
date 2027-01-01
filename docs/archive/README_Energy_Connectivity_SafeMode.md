@@ -190,3 +190,10 @@ GitHub repository, 2026.
 See CITATION.cff for full citation metadata.
 
 ---
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](README.md)

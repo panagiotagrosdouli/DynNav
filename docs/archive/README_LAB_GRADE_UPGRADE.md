@@ -61,3 +61,10 @@ Consider adding these GitHub labels:
 - [ ] Benchmark protocol matches the repository's actual module structure.
 - [ ] Issue templates are useful for future work.
 - [ ] Future work is clearly separated from implemented results.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](README.md)

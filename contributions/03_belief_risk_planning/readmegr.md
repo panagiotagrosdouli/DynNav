@@ -52,3 +52,10 @@ J = L + λR
 Το αποτέλεσμα αποτελεί ένδειξη χρησιμότητας της μεθόδου υπό τις συγκεκριμένες πειραματικές παραδοχές.
 
 Η Contribution 03 αποτελεί τη γέφυρα μεταξύ uncertainty estimation (Contribution 02) και των πιο προηγμένων risk-aware planners που ακολουθούν στο DynNav.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](README.md)

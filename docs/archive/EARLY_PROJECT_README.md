@@ -391,3 +391,10 @@ Attribution-NonCommercial-ShareAlike 4.0 International License.
 
 Use of the code, results, figures or ideas in publications
 requires explicit citation and/or permission.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](README.md)

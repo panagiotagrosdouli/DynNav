@@ -7,3 +7,10 @@ The canonical technical documentation is maintained with the ROS 2 workspace:
 - [Documentation index](../README.md)
 
 This compatibility page preserves existing links while avoiding duplicated technical content. Consult the workspace documentation for implementation details and validation limitations.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](README.md)

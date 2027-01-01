@@ -68,3 +68,10 @@ This improves the credibility of the synthetic benchmark because the result is n
 - Confidence intervals are computed over synthetic randomized seeds.
 - Collision is currently a high-risk-cell proxy, not a physics collision.
 - The benchmark does not yet include dynamic obstacles, perception latency, or ROS/Nav2 execution.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](README.md)

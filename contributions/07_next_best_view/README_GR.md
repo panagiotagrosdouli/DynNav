@@ -57,3 +57,10 @@ $$q^*=\arg\max_{q\in\mathcal Q_{\mathrm{return}}}\left[\mathbb E[\Delta I(q)]-\l
 Υπάρχει workflow πραγματικού χάρτη γραφείου· οι παραγόμενες θέσεις θέασης δεν είναι εκτελεσμένες λήψεις.
 
 Επανεκτέλεση πραγματικών μερικών σαρώσεων και ανεξάρτητων παρατηρήσεων· μέτρηση πληροφορίας, κάλυψης και επιστροφής.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](README.md)
