@@ -84,6 +84,7 @@ def run_correlation_reliability_benchmark(
     marginal_probabilities: tuple[float, ...] = (0.25, 0.50, 0.80),
     correlations: tuple[float, ...] = (0.0, 0.25, 0.50, 0.75, 1.0),
 ) -> list[CorrelationReliabilityRecord]:
+    """Run every case and return one record for each."""
     worlds = {
         "parallel_joint_cut": _parallel_corridors(),
         "serial_any_cut": _serial_corridor(),
@@ -130,6 +131,7 @@ def run_correlation_reliability_benchmark(
 def summarize_correlation_reliability(
     records: list[CorrelationReliabilityRecord],
 ) -> dict[str, object]:
+    """Aggregate the records for the result table."""
     if not records:
         raise ValueError("records cannot be empty")
     by_topology: dict[str, list[CorrelationReliabilityRecord]] = {}
@@ -162,6 +164,7 @@ def write_correlation_reliability_artifacts(
     records: list[CorrelationReliabilityRecord],
     output_dir: str | Path,
 ) -> None:
+    """Write the results to disk."""
     if not records:
         raise ValueError("records cannot be empty")
     destination = Path(output_dir)

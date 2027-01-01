@@ -41,6 +41,8 @@ Last reviewed: 2026-12-31. This page says what DynNav cannot show today. For wha
 
 | Limitation | What it means |
 |---|---|
+| The type checker covers only the planners and the provenance code | The rest of the package, the dashboard and the older studies are linted and tested, but not type-checked. |
+| Exact planners slow down with many hazards | The time for the chance to return doubles with each active hazard. The [approximate planner](PLANNERS.md) is the fast alternative. |
 | CPU only | No CUDA path is tested. |
 | Some older scripts need data that is not in the repository | They start and say what is missing. See [LEGACY_SCRIPTS.md](LEGACY_SCRIPTS.md). |
 | The researcher API has no login | See [RESEARCHER_DEPLOYMENT.md](RESEARCHER_DEPLOYMENT.md) before you expose it. |

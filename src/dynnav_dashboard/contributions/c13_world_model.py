@@ -46,6 +46,7 @@ def _rollout(seed: int, horizon: int, action: float, drift: float, eps_growth: f
 
 
 def render(st_ctx=st) -> None:
+    """Draw the interactive panel of this contribution."""
     explanation_block(
         "C13 — World Model: Imagined Rollouts under a Learned Dynamics Model",
         "Model-based RL learns a compact dynamics model — a 'world model' — "
@@ -73,55 +74,81 @@ def render(st_ctx=st) -> None:
     fig = go.Figure()
     # Per-sample faint paths
     for k in range(states.shape[0]):
-        fig.add_trace(go.Scatter(
-            x=states[k, :, 0], y=states[k, :, 1], mode="lines",
-            line=dict(color="rgba(34,211,238,0.07)", width=1),
-            showlegend=False, hoverinfo="skip",
-        ))
+        fig.add_trace(
+            go.Scatter(
+                x=states[k, :, 0],
+                y=states[k, :, 1],
+                mode="lines",
+                line=dict(color="rgba(34,211,238,0.07)", width=1),
+                showlegend=False,
+                hoverinfo="skip",
+            )
+        )
     # Mean trajectory
-    fig.add_trace(go.Scatter(
-        x=mean_xy[:, 0], y=mean_xy[:, 1], mode="lines",
-        line=dict(color=COLORS["secondary"], width=3),
-        name="Mean trajectory",
-    ))
+    fig.add_trace(
+        go.Scatter(
+            x=mean_xy[:, 0],
+            y=mean_xy[:, 1],
+            mode="lines",
+            line=dict(color=COLORS["secondary"], width=3),
+            name="Mean trajectory",
+        )
+    )
     # Uncertainty hull at end-time
     final_x = states[:, -1, 0]
     final_y = states[:, -1, 1]
-    fig.add_trace(go.Scatter(
-        x=final_x, y=final_y, mode="markers",
-        marker=dict(color=COLORS["highlight"], size=6, opacity=0.85),
-        name="Terminal samples",
-    ))
-    fig.add_trace(go.Scatter(
-        x=[0], y=[0], mode="markers",
-        marker=dict(color=COLORS["primary"], size=18, symbol="square",
-                    line=dict(color="#0E1117", width=1.5)),
-        name="Start",
-    ))
+    fig.add_trace(
+        go.Scatter(
+            x=final_x,
+            y=final_y,
+            mode="markers",
+            marker=dict(color=COLORS["highlight"], size=6, opacity=0.85),
+            name="Terminal samples",
+        )
+    )
+    fig.add_trace(
+        go.Scatter(
+            x=[0],
+            y=[0],
+            mode="markers",
+            marker=dict(color=COLORS["primary"], size=18, symbol="square", line=dict(color="#0E1117", width=1.5)),
+            name="Start",
+        )
+    )
     fig.update_xaxes(scaleanchor="y", scaleratio=1)
     st.plotly_chart(apply_theme(fig, height=440), use_container_width=True)
 
     section_header("Per-step uncertainty (std of x, y)")
     fig2 = go.Figure()
-    fig2.add_trace(go.Scatter(
-        y=std_xy[:, 0], mode="lines", name="σ(x)",
-        line=dict(color=COLORS["primary"], width=2),
-    ))
-    fig2.add_trace(go.Scatter(
-        y=std_xy[:, 1], mode="lines", name="σ(y)",
-        line=dict(color=COLORS["accent"], width=2, dash="dot"),
-    ))
+    fig2.add_trace(
+        go.Scatter(
+            y=std_xy[:, 0],
+            mode="lines",
+            name="σ(x)",
+            line=dict(color=COLORS["primary"], width=2),
+        )
+    )
+    fig2.add_trace(
+        go.Scatter(
+            y=std_xy[:, 1],
+            mode="lines",
+            name="σ(y)",
+            line=dict(color=COLORS["accent"], width=2, dash="dot"),
+        )
+    )
     fig2.update_xaxes(title="Step")
     fig2.update_yaxes(title="Standard deviation")
     st.plotly_chart(apply_theme(fig2, height=240), use_container_width=True)
 
-    metrics_row([
-        ("Final mean x", f"{mean_xy[-1, 0]:+.2f}", COLORS["secondary"]),
-        ("Final mean y", f"{mean_xy[-1, 1]:+.2f}", COLORS["secondary"]),
-        ("Final σ(x)", f"{std_xy[-1, 0]:.3f}", COLORS["accent"]),
-        ("Final σ(y)", f"{std_xy[-1, 1]:.3f}", COLORS["accent"]),
-        ("Horizon", f"{horizon} steps", COLORS["primary"]),
-    ])
+    metrics_row(
+        [
+            ("Final mean x", f"{mean_xy[-1, 0]:+.2f}", COLORS["secondary"]),
+            ("Final mean y", f"{mean_xy[-1, 1]:+.2f}", COLORS["secondary"]),
+            ("Final σ(x)", f"{std_xy[-1, 0]:.3f}", COLORS["accent"]),
+            ("Final σ(y)", f"{std_xy[-1, 1]:.3f}", COLORS["accent"]),
+            ("Horizon", f"{horizon} steps", COLORS["primary"]),
+        ]
+    )
 
     interpretation_block(
         f"After {horizon} imagined steps, the ensemble's terminal "

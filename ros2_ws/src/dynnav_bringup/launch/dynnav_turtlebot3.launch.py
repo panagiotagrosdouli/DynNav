@@ -4,14 +4,17 @@ from tempfile import mkdtemp
 
 import yaml
 from ament_index_python.packages import get_package_share_directory
+from dynnav_bringup.planner_config import configure_planner, configure_stationary_mapping
+
 from launch import LaunchDescription
 from launch.actions import (
-    DeclareLaunchArgument, IncludeLaunchDescription, LogInfo, OpaqueFunction,
+    DeclareLaunchArgument,
+    IncludeLaunchDescription,
+    LogInfo,
+    OpaqueFunction,
 )
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
-
-from dynnav_bringup.planner_config import configure_planner, configure_stationary_mapping
 
 
 def _setup(context):

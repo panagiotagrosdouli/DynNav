@@ -17,7 +17,9 @@ from .statistics import chi_square_quantile, mahalanobis_squared
 class Detector(Protocol):
     name: str
 
-    def update(self, event: ResidualEvent) -> DetectorResult: ...
+    def update(self, event: ResidualEvent) -> DetectorResult:
+        """Process one event and return the detection result."""
+        ...
 
 
 @dataclass(frozen=True)
@@ -61,6 +63,7 @@ class NISDetector:
         self._first_flag: int | None = None
 
     def update(self, event: ResidualEvent) -> DetectorResult:
+        """Test one innovation with its normalized square."""
         statistic, covariance = mahalanobis_squared(event.innovation, event.covariance)
         self._count += 1
         threshold = chi_square_quantile(self.config.alpha, event.innovation.size)
@@ -107,6 +110,7 @@ class CUSUMDetector:
         self._first_flag: int | None = None
 
     def update(self, event: ResidualEvent) -> DetectorResult:
+        """Add one value to the cumulative sum and test it."""
         nis, covariance = mahalanobis_squared(event.innovation, event.covariance)
         self._count += 1
         normalized = nis / max(1, event.innovation.size) - 1.0
@@ -141,6 +145,7 @@ class EWMADetector:
         self._count = 0
 
     def update(self, event: ResidualEvent) -> DetectorResult:
+        """Add one value to the moving average and test it."""
         nis, covariance = mahalanobis_squared(event.innovation, event.covariance)
         self._count += 1
         normalized = nis / max(1, event.innovation.size)
@@ -172,6 +177,7 @@ DETECTOR_REGISTRY: dict[str, type[NISDetector] | type[CUSUMDetector] | type[EWMA
 
 
 def create_detector(name: str, config: DetectorConfig | None = None) -> Detector:
+    """Build a detector by name."""
     key = name.lower()
     if key not in DETECTOR_REGISTRY:
         raise ValueError(f"unknown detector {name!r}; available={sorted(DETECTOR_REGISTRY)}")

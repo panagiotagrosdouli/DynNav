@@ -35,6 +35,7 @@ class HazardReliabilityAStarConfig:
     max_hazard_cells: int = 16
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         if not math.isfinite(self.step_cost) or self.step_cost <= 0.0:
             raise ValueError("step_cost must be positive")
         if not math.isfinite(self.reliability_weight) or self.reliability_weight < 0.0:

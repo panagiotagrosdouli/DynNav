@@ -152,6 +152,7 @@ def run_geometric_pareto_benchmark(
 def summarize_geometric_pareto(
     records: list[GeometricParetoRecord],
 ) -> dict[str, object]:
+    """Aggregate the records for the result table."""
     if not records:
         raise ValueError("records cannot be empty")
 
@@ -200,6 +201,7 @@ def summarize_geometric_pareto(
 def write_geometric_pareto_artifacts(
     records: list[GeometricParetoRecord], output_dir: str | Path
 ) -> None:
+    """Write the results to disk."""
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
     with (target / "trials.csv").open("w", newline="", encoding="utf-8") as handle:

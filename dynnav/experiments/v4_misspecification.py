@@ -20,6 +20,7 @@ class V4MisspecificationCondition:
     role: str
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         if not self.condition_id:
             raise ValueError("condition_id cannot be empty")
         if not 0.0 <= self.assumed_sensitivity <= 1.0:
@@ -38,6 +39,7 @@ class V4MisspecificationMatrix:
     conditions: tuple[V4MisspecificationCondition, ...]
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         if self.true_regime != "O2":
             raise ValueError("V4 misspecification matrix must use true O2 regime")
         if not 0.0 <= self.true_sensitivity <= 1.0:
@@ -61,6 +63,7 @@ class V4MisspecificationMatrix:
 def load_misspecification_matrix(
     path: str | Path = "benchmarks/v4/misspecification.json",
 ) -> V4MisspecificationMatrix:
+    """Read and check the misspecification conditions."""
     payload = json.loads(Path(path).read_text(encoding="utf-8"))
     conditions = tuple(
         V4MisspecificationCondition(

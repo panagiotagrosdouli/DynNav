@@ -39,6 +39,7 @@ class PredictiveRiskMap:
         self.validate()
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         width = _integer(self.width, "width")
         height = _integer(self.height, "height")
         horizon = _integer(self.horizon, "horizon")
@@ -67,6 +68,7 @@ class PredictiveRiskMap:
                 _risk(risk, "risk")
 
     def in_bounds(self, cell: GridCell) -> bool:
+        """Tell whether a cell lies inside the map."""
         if not isinstance(cell, tuple) or len(cell) != 2:
             return False
         x, y = cell

@@ -36,6 +36,7 @@ def fuse_trust(
     method: FusionMethod | str = FusionMethod.RELIABILITY_WEIGHTED,
     weights: Mapping[str, float] | None = None,
 ) -> FusedTrust:
+    """Combine the trust of several sources."""
     if not states:
         raise ValueError("at least one trust state is required")
     method = FusionMethod(method)

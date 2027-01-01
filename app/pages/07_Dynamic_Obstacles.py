@@ -19,9 +19,11 @@ with st.sidebar:
     speed = st.slider("Obstacle speed", 0.1, 2.0, 0.8, 0.1)
     uncertainty_growth = st.slider("Uncertainty growth", 0.0, 0.5, 0.12, 0.01)
     frame = st.slider("Observed frame", 0, 30, 8)
-    seed = st.number_input("Seed", 0, 10000, 7)
+    seed = st.number_input("Seed", 0, 10000, 7, disabled=behavior != "Random walk", help="Used by the random walk.")
 
 rng = np.random.default_rng(int(seed))
+# One walk for the whole page: position t follows from position t - 1.
+random_walk = np.cumsum(rng.normal(0.0, speed, size=(frame + horizon + 1, 2)), axis=0)
 robot_start = np.array([2.0, 2.0])
 robot_goal = np.array([28.0, 28.0])
 robot_path = np.linspace(robot_start, robot_goal, 80)
@@ -44,9 +46,7 @@ def obstacle_position(t: float) -> np.ndarray:
         if phase < 30:
             return np.array([18.0 - (phase - 20), 18.0])
         return np.array([8.0, 18.0 - (phase - 30)])
-    # Deterministic pseudo-random walk generated from the seed and time index.
-    steps = rng.normal(0.0, speed, size=(max(int(t) + 1, 1), 2))
-    return np.clip(np.array([14.0, 14.0]) + steps.sum(axis=0), 1.0, 29.0)
+    return np.clip(np.array([14.0, 14.0]) + random_walk[int(t)], 1.0, 29.0)
 
 observed = obstacle_position(float(frame))
 predicted = np.array([obstacle_position(float(frame + i)) for i in range(horizon + 1)])

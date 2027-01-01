@@ -32,10 +32,9 @@ def _build_risk_field(size: int, grid: np.ndarray, seed: int) -> np.ndarray:
     for _ in range(n_peaks):
         cx, cy = rng.uniform(3, size - 3), rng.uniform(3, size - 3)
         s = rng.uniform(2.0, 4.0)
-        risk += np.exp(-((X - cx) ** 2 + (Y - cy) ** 2) / (2 * s ** 2))
+        risk += np.exp(-((X - cx) ** 2 + (Y - cy) ** 2) / (2 * s**2))
     # Inflate around obstacles
     pad = 2
-    H = grid.shape[0]
     obstacle_neighborhood = np.zeros_like(grid)
     for dy in range(-pad, pad + 1):
         for dx in range(-pad, pad + 1):
@@ -43,9 +42,7 @@ def _build_risk_field(size: int, grid: np.ndarray, seed: int) -> np.ndarray:
             if r > pad:
                 continue
             shifted = np.roll(np.roll(grid, dy, axis=0), dx, axis=1)
-            obstacle_neighborhood = np.maximum(
-                obstacle_neighborhood, shifted * (1.0 - r / (pad + 1))
-            )
+            obstacle_neighborhood = np.maximum(obstacle_neighborhood, shifted * (1.0 - r / (pad + 1)))
     risk = risk + obstacle_neighborhood * 1.5
     risk = risk / max(risk.max(), 1e-6)
     risk[grid > 0.5] = 1.0
@@ -61,6 +58,7 @@ def _cvar(values, alpha: float) -> float:
 
 
 def render(st_ctx=st) -> None:
+    """Draw the interactive panel of this contribution."""
     explanation_block(
         "C03 — CVaR A*: Risk-Sensitive Path Planning",
         "Conditional Value-at-Risk (CVaR) measures the expected loss in the "
@@ -100,11 +98,17 @@ def render(st_ctx=st) -> None:
     cmap, cpan = st.columns([1.5, 1.0], gap="large")
     with cmap:
         fig = go.Figure()
-        fig.add_trace(go.Heatmap(
-            z=risk, colorscale=PLOTLY_RISK_SCALE, showscale=True,
-            colorbar=dict(title="Risk", thickness=12, len=0.7),
-            hoverinfo="skip", zmin=0.0, zmax=1.0,
-        ))
+        fig.add_trace(
+            go.Heatmap(
+                z=risk,
+                colorscale=PLOTLY_RISK_SCALE,
+                showscale=True,
+                colorbar=dict(title="Risk", thickness=12, len=0.7),
+                hoverinfo="skip",
+                zmin=0.0,
+                zmax=1.0,
+            )
+        )
         fig.add_trace(grid_heatmap_trace(grid))
         if short["success"]:
             fig.add_trace(path_trace(short["path"], COLORS["primary"], "Shortest path", width=3.0))
@@ -123,41 +127,61 @@ def render(st_ctx=st) -> None:
         avg_r = float(np.mean(r_safe)) if r_safe else 0.0
         cvar_s = _cvar(r_short, alpha)
         cvar_r = _cvar(r_safe, alpha)
-        metrics_row([
-            ("Shortest length", f"{len_s:.2f}", COLORS["primary"]),
-            ("Risk-aware length", f"{len_r:.2f}", COLORS["secondary"]),
-        ])
+        metrics_row(
+            [
+                ("Shortest length", f"{len_s:.2f}", COLORS["primary"]),
+                ("Risk-aware length", f"{len_r:.2f}", COLORS["secondary"]),
+            ]
+        )
         st.write("")
-        metrics_row([
-            ("Shortest avg risk", f"{avg_s:.3f}", COLORS["primary"]),
-            ("Risk-aware avg risk", f"{avg_r:.3f}", COLORS["secondary"]),
-        ])
+        metrics_row(
+            [
+                ("Shortest avg risk", f"{avg_s:.3f}", COLORS["primary"]),
+                ("Risk-aware avg risk", f"{avg_r:.3f}", COLORS["secondary"]),
+            ]
+        )
         st.write("")
-        metrics_row([
-            (f"Shortest CVaR α={alpha:.2f}", f"{cvar_s:.3f}", COLORS["primary"]),
-            (f"Risk-aware CVaR α={alpha:.2f}", f"{cvar_r:.3f}", COLORS["secondary"]),
-        ])
+        metrics_row(
+            [
+                (f"Shortest CVaR α={alpha:.2f}", f"{cvar_s:.3f}", COLORS["primary"]),
+                (f"Risk-aware CVaR α={alpha:.2f}", f"{cvar_r:.3f}", COLORS["secondary"]),
+            ]
+        )
 
     # Per-step risk profile
     section_header("Per-step risk along each path")
     fig2 = go.Figure()
     if r_short:
-        fig2.add_trace(go.Scatter(
-            y=r_short, mode="lines", name="Shortest",
-            line=dict(color=COLORS["primary"], width=2),
-        ))
+        fig2.add_trace(
+            go.Scatter(
+                y=r_short,
+                mode="lines",
+                name="Shortest",
+                line=dict(color=COLORS["primary"], width=2),
+            )
+        )
     if r_safe:
-        fig2.add_trace(go.Scatter(
-            y=r_safe, mode="lines", name="Risk-aware",
-            line=dict(color=COLORS["secondary"], width=2, dash="dot"),
-        ))
+        fig2.add_trace(
+            go.Scatter(
+                y=r_safe,
+                mode="lines",
+                name="Risk-aware",
+                line=dict(color=COLORS["secondary"], width=2, dash="dot"),
+            )
+        )
     fig2.add_hline(
-        y=cvar_s, line_color=COLORS["primary"], line_dash="dash",
-        annotation_text=f"CVaR (shortest)", annotation_position="right",
+        y=cvar_s,
+        line_color=COLORS["primary"],
+        line_dash="dash",
+        annotation_text="CVaR (shortest)",
+        annotation_position="right",
     )
     fig2.add_hline(
-        y=cvar_r, line_color=COLORS["secondary"], line_dash="dash",
-        annotation_text=f"CVaR (risk-aware)", annotation_position="right",
+        y=cvar_r,
+        line_color=COLORS["secondary"],
+        line_dash="dash",
+        annotation_text="CVaR (risk-aware)",
+        annotation_position="right",
     )
     fig2.update_yaxes(title="Risk", range=[0, 1.05])
     fig2.update_xaxes(title="Step")

@@ -1,6 +1,6 @@
 # DynNav Interactive Robotics Lab
 
-The Streamlit application is an interactive research-software environment for exploring deterministic synthetic navigation, occupancy belief, uncertainty, risk-sensitive planning, dynamic obstacles, multi-robot coordination concepts, and the C01–C26 contribution demonstrations.
+The Streamlit application is an interactive research-software environment for exploring synthetic navigation with fixed seeds, occupancy belief, uncertainty, risk-sensitive planning, dynamic obstacles, multi-robot coordination concepts, and the C01–C26 contribution demonstrations.
 
 > The interactive laboratories are synthetic. The separate Real Robot Data page reports measured LILocBench trajectory/map-alignment evidence, NOT DynNav physical planner efficacy, Gazebo execution, certified autonomy, or safety guarantees.
 
@@ -67,7 +67,7 @@ The Real Robot Data page also indexes the C00–C27 recorded-data audit, links o
 | Risk & Safety Lab | Compose risk layers and test supervisor thresholds |
 | Dynamic Obstacles | Explore motion models, prediction, and route conflicts |
 | Multi-Robot Lab | Explore synthetic fleet communication and conflicts |
-| Contribution Explorer | Search and run C01–C26 interactive renderers |
+| Contribution Explorer | See what was measured for C01–C26, then try each idea |
 | Experiment Studio | Run single, multi-seed, comparison, and sweep experiments |
 | Results & Reports | Upload, filter, replay, compare, and export manifests |
 | Documentation | Browse curated repository Markdown safely |
@@ -75,6 +75,8 @@ The Real Robot Data page also indexes the C00–C27 recorded-data audit, links o
 | Publication Evidence | Browse pinned paper measurements, claim boundaries, and Gazebo integration evidence |
 | Real Robot Data | Inspect the measured LILocBench map/trajectory replay, provenance, and limitations |
 | History-Conditioned Lab | Recompute exact same-endpoint safe-return probabilities for executed paths that activate different hazards |
+| Complete Project | Read every study with its evidence and limits |
+| Doors That Shut | Try the door planner on a small map |
 | Recorded Sensors | Validate and inspect offline LILocBench real LiDAR + odometry summary artifacts (C05/C06) |
 
 ## Contribution registry
@@ -91,7 +93,7 @@ Renderers are registered in:
 src/dynnav_dashboard/contributions/__init__.py
 ```
 
-Each contribution retains its own controls, plots, metrics, interpretation, and maturity information. Contributions are synthetic research demonstrations and are not assumed to have equal validation maturity.
+Each contribution retains its own controls, plots, metrics, interpretation, and maturity information. The interactive part is a synthetic demonstration. The measured part comes from files in `results/` and says which.
 
 ## Determinism and session state
 

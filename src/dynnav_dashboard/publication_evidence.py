@@ -2,6 +2,7 @@
 
 This module never runs experiments and never upgrades claims automatically.
 """
+
 from __future__ import annotations
 
 import json
@@ -11,16 +12,18 @@ ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "paper" / "dynnav_r" / "evidence_manifest.json"
 CLAIMS = ROOT / "CLAIM_EVIDENCE_MATRIX.md"
 
+
 def load_manifest(path: Path = MANIFEST) -> dict:
+    """Read and check the manifest."""
     data = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         raise ValueError("Publication evidence manifest must be a JSON object")
-    required = {"paper_title", "claim_scope", "reviewer_measurement_expansion",
-                "gazebo_release_candidate_probe"}
+    required = {"paper_title", "claim_scope", "reviewer_measurement_expansion", "gazebo_release_candidate_probe"}
     missing = required - data.keys()
     if missing:
         raise ValueError("Publication evidence manifest missing: " + ", ".join(sorted(missing)))
     return data
+
 
 def load_claim_rows(path: Path = CLAIMS) -> list[dict[str, str]]:
     """Parse the repository's four-column claim table; do not infer any status."""
@@ -31,11 +34,11 @@ def load_claim_rows(path: Path = CLAIMS) -> list[dict[str, str]]:
         parts = [part.strip() for part in line.strip().strip("|").split("|")]
         if len(parts) != 4 or parts[2] not in {"SUPPORTED", "UNSUPPORTED"}:
             continue
-        result.append({"Claim": parts[0], "Evidence": parts[1],
-                       "Status": parts[2], "Boundary": parts[3]})
+        result.append({"Claim": parts[0], "Evidence": parts[1], "Status": parts[2], "Boundary": parts[3]})
     if not result:
         raise ValueError("No supported/unsupported claims found in evidence matrix")
     return result
+
 
 def publication_summary(manifest: dict) -> dict:
     """Expose only explicitly named pinned measurements, not invented estimates."""
@@ -54,7 +57,9 @@ def publication_summary(manifest: dict) -> dict:
         "nonworse_scenarios": comparator["nonworse_scenarios"],
     }
 
+
 def gazebo_probe_summary(manifest: dict) -> dict:
+    """Summarize the Gazebo probe of the manifest."""
     probe = manifest["gazebo_release_candidate_probe"]
     return {
         "workflow_run_id": probe["run_id"],

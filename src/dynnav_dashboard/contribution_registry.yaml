@@ -112,7 +112,7 @@ contributions:
     category: Mission reasoning
     summary: Convert natural-language instructions into mission structure.
     renderer: c19_llm_planner
-    maturity: Documentation Concept
+    maturity: Experimental
   - id: C20
     title: Failure Explanation
     category: Human interaction
@@ -136,13 +136,13 @@ contributions:
     category: Scene representation
     summary: Explore dense scene representations for navigation context.
     renderer: c23_gaussian_splatting
-    maturity: Documentation Concept
+    maturity: Experimental
   - id: C24
     title: NeRF Uncertainty
     category: Scene representation
     summary: Examine uncertainty-aware neural scene representations.
     renderer: c24_nerf_uncertainty
-    maturity: Documentation Concept
+    maturity: Experimental
   - id: C25
     title: Adversarial Navigation Testing
     category: Security and robustness

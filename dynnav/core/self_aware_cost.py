@@ -34,6 +34,7 @@ class SelfAwareCostWeights:
     kappa_information_gain: float = 1.5
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         for name, value in self.__dict__.items():
             if not math.isfinite(value) or value < 0.0:
                 raise ValueError(f"{name} must be non-negative, got {value!r}")

@@ -36,6 +36,7 @@ def generate_markdown_report(
     execution_command: str,
     evidence_references: dict[str, str],
 ) -> str:
+    """Write the results as a Markdown report."""
     completed_runs = [run for run in runs if run.status == "completed"]
     failed_runs = [run for run in runs if run.status == "failed"]
     lines = [

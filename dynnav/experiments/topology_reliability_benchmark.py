@@ -71,6 +71,7 @@ def _parallel_bridges(probability: float) -> TopologyReliabilityRecord:
 def run_topology_reliability_benchmark(
     probabilities: tuple[float, ...] = (0.1, 0.3, 0.5, 0.7, 0.9),
 ) -> list[TopologyReliabilityRecord]:
+    """Run every case and return one record for each."""
     if not probabilities:
         raise ValueError("at least one closure probability is required")
     for probability in probabilities:
@@ -87,6 +88,7 @@ def run_topology_reliability_benchmark(
 def summarize_topology_reliability(
     records: list[TopologyReliabilityRecord],
 ) -> dict[str, dict[str, float | int]]:
+    """Aggregate the records for the result table."""
     if not records:
         raise ValueError("records cannot be empty")
     grouped: dict[str, list[TopologyReliabilityRecord]] = {}
@@ -112,6 +114,7 @@ def summarize_topology_reliability(
 def write_topology_reliability_artifacts(
     records: list[TopologyReliabilityRecord], output_dir: str | Path
 ) -> None:
+    """Write the results to disk."""
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
     with (target / "trials.csv").open("w", newline="", encoding="utf-8") as handle:

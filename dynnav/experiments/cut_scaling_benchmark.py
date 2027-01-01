@@ -39,6 +39,7 @@ def run_cut_scaling_benchmark(
     hazard_counts: tuple[int, ...] = (1, 2, 4, 6, 8, 10, 12),
     closure_probability: float = 0.2,
 ) -> list[CutScalingRecord]:
+    """Run every case and return one record for each."""
     if not 0.0 <= closure_probability <= 1.0:
         raise ValueError("closure_probability must be in [0, 1]")
     records: list[CutScalingRecord] = []
@@ -69,6 +70,7 @@ def run_cut_scaling_benchmark(
 
 
 def summarize_cut_scaling(records: list[CutScalingRecord]) -> dict[str, object]:
+    """Aggregate the records for the result table."""
     if not records:
         raise ValueError("records cannot be empty")
     exact = {row.hazard_count: row for row in records if row.method == "exact"}
@@ -99,6 +101,7 @@ def summarize_cut_scaling(records: list[CutScalingRecord]) -> dict[str, object]:
 
 
 def write_cut_scaling_artifacts(records: list[CutScalingRecord], output_dir: str | Path) -> None:
+    """Write the results to disk."""
     summary = summarize_cut_scaling(records)
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)

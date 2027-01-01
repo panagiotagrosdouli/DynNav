@@ -5,7 +5,7 @@ from __future__ import annotations
 import csv
 import enum
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -43,30 +43,33 @@ STAGES: list[StageConfig] = [
 
 class CurriculumScheduler:
     def __init__(self, strategy: CurriculumStrategy = CurriculumStrategy.ADAPTIVE) -> None:
-        if strategy == CurriculumStrategy.REVERSE:
-            raise NotImplementedError("Reverse curriculum not yet implemented.")
         self.strategy = strategy
+        self._stages = STAGES
+        if strategy == CurriculumStrategy.REVERSE:
+            # The densest world from the first episode on; only the distance to the goal grows.
+            dense = STAGES[-1].obstacle_density
+            self._stages = [replace(stage, obstacle_density=dense) for stage in STAGES]
         self._stage_idx = 0
         self._window: list[float] = []
         self._window_size = 20
 
     @property
     def current_stage(self) -> StageConfig:
-        return STAGES[self._stage_idx]
+        return self._stages[self._stage_idx]
 
     def record(self, success: bool) -> bool:
         """Record episode result; return True if stage advanced."""
         self._window.append(float(success))
         if len(self._window) > self._window_size:
             self._window.pop(0)
-        if self.strategy == CurriculumStrategy.ADAPTIVE:
+        if self.strategy in (CurriculumStrategy.ADAPTIVE, CurriculumStrategy.REVERSE):
             return self._maybe_advance()
         return False
 
     def _maybe_advance(self) -> bool:
         cfg = self.current_stage
         if (
-            self._stage_idx < len(STAGES) - 1
+            self._stage_idx < len(self._stages) - 1
             and len(self._window) >= cfg.min_episodes
             and sum(self._window[-cfg.min_episodes:]) / cfg.min_episodes >= cfg.success_threshold
         ):

@@ -41,6 +41,7 @@ class ScenarioCommitmentAStarConfig:
     common_cause_mixture_weight: float = 0.5
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         if not math.isfinite(self.step_cost) or self.step_cost <= 0.0:
             raise ValueError("step_cost must be positive")
         if not math.isfinite(self.recoverability_weight) or self.recoverability_weight < 0.0:
@@ -136,7 +137,7 @@ def _common_cause_distribution(
         return {frozenset(): 1.0}
     p = _equal_marginal_probability(cells)
     all_closed = frozenset(cell for cell, _ in cells)
-    distribution = {frozenset(): 1.0 - p}
+    distribution: dict[frozenset[GridCell], float] = {frozenset(): 1.0 - p}
     if p > 0.0:
         distribution[all_closed] = p
     return {key: value for key, value in distribution.items() if value > 0.0}

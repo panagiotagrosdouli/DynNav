@@ -40,6 +40,7 @@ class MovingRiskSource:
             raise ValueError("radius must be positive")
 
     def position_at(self, time_step: int) -> tuple[float, float]:
+        """Return the position of the source at a time step."""
         if isinstance(time_step, bool) or not isinstance(time_step, int) or time_step < 0:
             raise ValueError("time_step must be a non-negative integer")
         return (
@@ -52,6 +53,7 @@ class RiskPredictor(Protocol):
     """Protocol for predictors that produce a time-indexed risk map."""
 
     def predict(self, width: int, height: int, horizon: int) -> PredictiveRiskMap:
+        """Predict the risk map for each step of the horizon."""
         ...
 
 
@@ -92,6 +94,7 @@ class StaticRiskPredictor:
                 raise ValueError("risk must be in [0, 1]")
 
     def predict(self, width: int, height: int, horizon: int) -> PredictiveRiskMap:
+        """Predict the risk map for each step of the horizon."""
         _validate_shape(width, height, horizon)
         layers = {
             time_step: {
@@ -120,6 +123,7 @@ class ConstantVelocityRiskPredictor:
                 raise TypeError("sources must contain MovingRiskSource instances")
 
     def predict(self, width: int, height: int, horizon: int) -> PredictiveRiskMap:
+        """Predict the risk map for each step of the horizon."""
         _validate_shape(width, height, horizon)
         layers: dict[int, dict[GridCell, float]] = {}
         for time_step in range(horizon + 1):

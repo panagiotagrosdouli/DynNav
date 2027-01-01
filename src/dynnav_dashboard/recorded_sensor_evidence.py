@@ -6,15 +6,21 @@ import json
 import math
 
 REQUIRED = {
-    "bag_sha256", "bag_bytes", "recorded_lidar_scans_evaluated",
-    "recorded_odometry_accepted_steps", "recorded_odometry_distance_m",
+    "bag_sha256",
+    "bag_bytes",
+    "recorded_lidar_scans_evaluated",
+    "recorded_odometry_accepted_steps",
+    "recorded_odometry_distance_m",
     "lidar_proximity_proxy_not_collision_probability",
-    "modeled_energy_not_measured", "real_battery_or_wireless_link_measurements",
-    "physical_dynnav_robot_trials", "planner_comparison_performed",
+    "modeled_energy_not_measured",
+    "real_battery_or_wireless_link_measurements",
+    "physical_dynnav_robot_trials",
+    "planner_comparison_performed",
 }
 
 
 def validate_report(report: dict) -> dict:
+    """Raise ``ValueError`` unless the report has the expected form and scope."""
     if not isinstance(report, dict) or REQUIRED - report.keys():
         raise ValueError("Missing recorded-sensor evidence fields")
     if report.get("evidence_class") != "prerecorded_physical_dingo_sensor_offline_replay":
@@ -26,7 +32,7 @@ def validate_report(report: dict) -> dict:
         if not isinstance(report[key], int) or report[key] < 1:
             raise ValueError(f"Invalid recorded sample count: {key}")
     meters = report["recorded_odometry_distance_m"]
-    if not isinstance(meters, (int, float)) or not math.isfinite(meters) or meters < 0:
+    if not isinstance(meters, int | float) or not math.isfinite(meters) or meters < 0:
         raise ValueError("Invalid measured odometry distance")
     if (
         report["physical_dynnav_robot_trials"] != 0
@@ -40,4 +46,5 @@ def validate_report(report: dict) -> dict:
 
 
 def parse_report(text: str) -> dict:
+    """Read a report from JSON text and validate it."""
     return validate_report(json.loads(text))

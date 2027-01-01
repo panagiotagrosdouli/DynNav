@@ -18,7 +18,7 @@ setup(
     maintainer_email="75089541+panagiotagrosdouli@users.noreply.github.com",
     description="Diagnostic ROS 2 bridge for the Python DynNav research planners.",
     license="Apache-2.0",
-    tests_require=["pytest"],
+    extras_require={"test": ["pytest"]},
     entry_points={
         "console_scripts": [
             "dynnav_planner_bridge = dynnav_nav2.dynnav_planner_bridge:main",

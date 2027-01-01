@@ -72,7 +72,7 @@ class OnlineDriftUncertaintyAdapterExp:
         # Προσπάθεια φόρτωσης προϋπάρχοντος πειραματικού μοντέλου
         # -----------------------------------------------------
         if model_path is not None and os.path.exists(model_path):
-            state = torch.load(model_path, map_location=self.device)
+            state = torch.load(model_path, map_location=self.device, weights_only=True)
 
             if isinstance(state, nn.Module):
                 self.model = state

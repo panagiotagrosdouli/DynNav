@@ -44,6 +44,7 @@ class SourceTrustEstimator:
         self._normal_streak = 0
 
     def update(self, result: DetectorResult, *, freshness: float = 1.0) -> TrustState:
+        """Update trust from a detection result."""
         if result.source_id != self.source_id:
             raise ValueError(f"expected source {self.source_id!r}, got {result.source_id!r}")
         if not 0 <= freshness <= 1 or not 0 <= result.confidence <= 1 or not np.isfinite(result.timestamp):
@@ -85,6 +86,7 @@ class SourceTrustEstimator:
         )
 
     def reset(self) -> None:
+        """Return to the initial state."""
         self._trust = self.config.initial_trust
         self._evidence = 0.0
         self._count = 0

@@ -30,6 +30,7 @@ class TrialOutcome:
 
     @property
     def valid_invalidation(self) -> bool:
+        """Tell whether the trial really invalidated the planned route."""
         return self.event_injected and self.event_observed and self.pre_event_path_invalidated
 
     @property
@@ -49,6 +50,7 @@ class TrialOutcome:
 
     @property
     def failure_reason(self) -> str:
+        """Name the reason why the trial failed, if it did."""
         if not self.event_injected:
             return "invalid_event_not_injected"
         if not self.event_observed:

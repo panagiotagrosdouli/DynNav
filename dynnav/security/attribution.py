@@ -27,6 +27,7 @@ def attribute_anomaly(
     evidence: AttributionEvidence,
     alternatives: Sequence[str] = (),
 ) -> AttributionResult:
+    """Rank the likely sources of an anomaly."""
     if detector.source_id != trust.source_id or evidence.source_id != trust.source_id:
         raise ValueError("attribution sources must match")
     if not 0 <= detector.confidence <= 1 or not 0 <= trust.filtered_trust <= 1:

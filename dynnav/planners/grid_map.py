@@ -40,6 +40,7 @@ class GridMap:
         risk: dict[GridCell, float] | None = None,
         uncertainty: dict[GridCell, float] | None = None,
     ) -> GridMap:
+        """Build a validated grid from obstacles and optional risk and uncertainty layers."""
         return cls(
             width=width,
             height=height,
@@ -49,6 +50,7 @@ class GridMap:
         )
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         if any(
             isinstance(value, bool) or not isinstance(value, Integral) or value <= 0
             for value in (self.width, self.height)
@@ -76,15 +78,18 @@ class GridMap:
                     raise ValueError(f"{layer_name} value must be finite and in [0, 1], got {value!r}")
 
     def in_bounds(self, cell: GridCell) -> bool:
+        """Tell whether a cell lies inside the map."""
         if not _valid_cell(cell):
             return False
         x, y = cell
         return 0 <= x < self.width and 0 <= y < self.height
 
     def passable(self, cell: GridCell) -> bool:
+        """Tell whether a cell lies inside the map and is free."""
         return self.in_bounds(cell) and cell not in self.obstacles
 
     def neighbors4(self, cell: GridCell) -> list[GridCell]:
+        """Return the free cells above, below, left and right."""
         if not self.passable(cell):
             return []
         x, y = map(int, cell)
@@ -92,11 +97,13 @@ class GridMap:
         return [candidate for candidate in candidates if self.in_bounds(candidate) and self.passable(candidate)]
 
     def cell_risk(self, cell: GridCell) -> float:
+        """Return the risk of a cell, 0 if none is set."""
         if not self.in_bounds(cell):
             return 1.0
         return float(self.risk.get(cell, 0.0))
 
     def cell_uncertainty(self, cell: GridCell) -> float:
+        """Return the uncertainty of a cell, 0 if none is set."""
         if not self.in_bounds(cell):
             return 1.0
         return float(self.uncertainty.get(cell, 0.0))
@@ -115,6 +122,7 @@ class GridMap:
 
 
 def manhattan(a: GridCell, b: GridCell) -> int:
+    """Return the Manhattan distance between two cells."""
     if not _valid_cell(a) or not _valid_cell(b):
         raise ValueError("manhattan cells must be integer coordinate pairs")
     return abs(a[0] - b[0]) + abs(a[1] - b[1])

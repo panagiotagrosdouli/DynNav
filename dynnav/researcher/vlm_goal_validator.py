@@ -53,6 +53,7 @@ class GoalValidationReport:
     reason: str
 
     def to_dict(self) -> dict[str, str | bool]:
+        """Return a dictionary that can be written as JSON."""
         row = asdict(self)
         row["decision"] = self.decision.value
         return row

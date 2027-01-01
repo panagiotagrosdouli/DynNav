@@ -49,6 +49,7 @@ def run_hazard_planner_pilot(
     hazard_count: int = 6,
     reliability_weight: float = 4.0,
 ) -> list[HazardPlannerPilotRecord]:
+    """Run every case and return one record for each."""
     if not seeds:
         raise ValueError("at least one development seed is required")
     if len(set(seeds)) != len(seeds):
@@ -108,6 +109,7 @@ def run_hazard_planner_pilot(
 def summarize_hazard_planner_pilot(
     records: list[HazardPlannerPilotRecord],
 ) -> dict[str, dict[str, float | int]]:
+    """Aggregate the records for the result table."""
     if not records:
         raise ValueError("records cannot be empty")
     grouped: dict[str, list[HazardPlannerPilotRecord]] = {}
@@ -140,6 +142,7 @@ def summarize_hazard_planner_pilot(
 def write_hazard_planner_pilot_artifacts(
     records: list[HazardPlannerPilotRecord], output_dir: str | Path
 ) -> None:
+    """Write the results to disk."""
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
     with (target / "trials.csv").open("w", newline="", encoding="utf-8") as handle:

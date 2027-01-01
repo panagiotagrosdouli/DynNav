@@ -17,7 +17,7 @@ All simulations are synthetic, deterministic given a seed, and depend only on
 
 from __future__ import annotations
 
-from typing import Callable, Dict
+from collections.abc import Callable
 
 from . import (
     c01_learned_astar,
@@ -48,7 +48,7 @@ from . import (
     c26_bft_swarm,
 )
 
-RENDERERS: Dict[str, Callable] = {
+RENDERERS: dict[str, Callable] = {
     "C01": c01_learned_astar.render,
     "C02": c02_ekf_ukf.render,
     "C03": c03_cvar_astar.render,

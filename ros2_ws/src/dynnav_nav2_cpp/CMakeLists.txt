@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 3.10)
 project(dynnav_nav2_cpp)
 
 set(CMAKE_CXX_STANDARD 17)
@@ -100,7 +100,7 @@ if(BUILD_TESTING)
   target_include_directories(test_c01_ergo PRIVATE include)
 
   ament_add_gtest(test_plugin_load test/test_plugin_load.cpp)
-  ament_target_dependencies(test_plugin_load nav2_core pluginlib)
+  ament_target_dependencies(test_plugin_load nav2_core nav2_costmap_2d pluginlib rclcpp rclcpp_lifecycle)
   add_dependencies(test_plugin_load dynnav_global_planner)
 endif()
 

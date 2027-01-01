@@ -29,6 +29,7 @@ class TwoHazardDependencePoint:
     joint_closure: float
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         for name, value in (
             ("p_first", self.p_first),
             ("p_second", self.p_second),
@@ -46,6 +47,7 @@ class TwoHazardDependencePoint:
 
     @property
     def independent_joint(self) -> float:
+        """Return the probability that both hazards occur if they were independent."""
         return self.p_first * self.p_second
 
     @property

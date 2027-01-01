@@ -124,6 +124,7 @@ def analyze_full_study_file(
     input_path: str | Path,
     output_path: str | Path,
 ) -> None:
+    """Analyse a saved result file and write the analysis."""
     source = Path(input_path)
     destination = Path(output_path)
     with source.open("r", encoding="utf-8") as handle:

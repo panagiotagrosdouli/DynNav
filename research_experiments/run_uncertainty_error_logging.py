@@ -82,7 +82,7 @@ class UncertaintyWrapper:
             )
         self.device = device
         self.model = HeuristicNetUncertainty()
-        self.model.load_state_dict(torch.load(model_path, map_location=device))
+        self.model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
         self.model.to(device)
         self.model.eval()
 

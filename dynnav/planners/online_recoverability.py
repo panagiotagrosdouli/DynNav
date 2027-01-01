@@ -145,7 +145,7 @@ class OnlineRecoverabilityPlanner:
             grid,
             position,
             self.goal,
-            safe_cells=set(self.safe_cells),
+            safe_cells=set(self.safe_cells or ()),
             mode=self.mode,
             config=self.config,
         )
@@ -156,6 +156,7 @@ class OnlineRecoverabilityPlanner:
         *,
         max_steps: int | None = None,
     ) -> OnlineReplanningResult:
+        """Execute the plan step by step and replan when the map changes."""
         raw_schedule = update_schedule or {}
         if any(not isinstance(step, Integral) or isinstance(step, bool) or step < 0 for step in raw_schedule):
             raise ValueError("update steps must be non-negative integers")

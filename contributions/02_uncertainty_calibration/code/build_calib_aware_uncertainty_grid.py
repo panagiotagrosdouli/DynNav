@@ -20,7 +20,7 @@ def load_model_and_stats():
     Φορτώνει το εκπαιδευμένο μοντέλο drift-uncertainty
     και τα normalization statistics (x_mean, x_std, y_mean, y_std).
     """
-    ckpt = torch.load(MODEL_PATH, map_location=DEVICE)
+    ckpt = torch.load(MODEL_PATH, map_location=DEVICE, weights_only=True)
     input_dim = ckpt["input_dim"]
     feature_cols = ckpt["feature_cols"]
     target_col = ckpt["target_col"]
@@ -89,12 +89,12 @@ def main():
     # -----------------------------
     try:
         from sklearn.cluster import KMeans
-    except ImportError:
+    except ImportError as error:
         raise ImportError(
             "Χρειάζεται scikit-learn. Τρέξε:\n"
             "  pip install scikit-learn\n"
             "και ξανατρέξε αυτό το script."
-        )
+        ) from error
 
     print(f"[INFO] Clustering in feature space into {N_CLUSTERS} clusters...")
     kmeans = KMeans(n_clusters=N_CLUSTERS, random_state=0, n_init=10)

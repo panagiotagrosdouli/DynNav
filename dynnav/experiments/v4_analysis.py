@@ -62,6 +62,7 @@ def fixed_bin_calibration(
     planner: str,
     observation_regime: str,
 ) -> tuple[CalibrationBin, ...]:
+    """Group predictions in fixed bins and compare them with outcomes."""
     selected = [
         row
         for row in rows
@@ -118,6 +119,7 @@ def calibration_metrics(
     planner: str,
     observation_regime: str,
 ) -> dict[str, float | int]:
+    """Return calibration errors over the valid, successful missions of one planner."""
     selected = [
         row
         for row in rows

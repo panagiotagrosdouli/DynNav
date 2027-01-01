@@ -15,7 +15,6 @@ Everything is pure-Python / NumPy — no external dependencies.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, List
 
 import numpy as np
 
@@ -39,7 +38,7 @@ class NavMetrics:
     success_rate: float
 
 
-def _cvar(values: List[float], alpha: float) -> float:
+def _cvar(values: list[float], alpha: float) -> float:
     """Conditional Value-at-Risk at level ``alpha`` (mean of the worst tail)."""
 
     if not values:
@@ -85,8 +84,7 @@ def rollout_metrics(
 ) -> NavMetrics:
     """Compute metrics for a closed-loop simulation rollout."""
 
-    path = [f.robot for f in rollout.frames]
-    risks: List[float] = []
+    risks: list[float] = []
     for f in rollout.frames:
         x, y = f.robot
         risks.append(float(f.risk_snapshot[y, x]))
@@ -103,7 +101,8 @@ def rollout_metrics(
         avg_risk=avg_r,
         cvar_risk=cvar_r,
         safety_score=_safety_score(
-            avg_r, cvar_r,
+            avg_r,
+            cvar_r,
             collisions=rollout.collisions,
             replans=rollout.total_replans,
             reached_goal=rollout.reached_goal,
@@ -124,10 +123,16 @@ def planner_metrics(
 
     if not planner.success:
         return NavMetrics(
-            name=name, path_length_m=0.0, replans=0, collisions=0,
-            avg_risk=1.0, cvar_risk=1.0, safety_score=0.0,
+            name=name,
+            path_length_m=0.0,
+            replans=0,
+            collisions=0,
+            avg_risk=1.0,
+            cvar_risk=1.0,
+            safety_score=0.0,
             compute_ms=planner.runtime_ms,
-            reached_goal=False, success_rate=0.0,
+            reached_goal=False,
+            success_rate=0.0,
         )
 
     # Euclidean length in meters
@@ -149,8 +154,11 @@ def planner_metrics(
         avg_risk=planner.avg_risk,
         cvar_risk=cvar_r,
         safety_score=_safety_score(
-            planner.avg_risk, cvar_r,
-            collisions=0, replans=0, reached_goal=True,
+            planner.avg_risk,
+            cvar_r,
+            collisions=0,
+            replans=0,
+            reached_goal=True,
         ),
         compute_ms=planner.runtime_ms,
         reached_goal=True,
@@ -180,7 +188,7 @@ def color_for(value: float, good: float, warn: float, lower_is_better: bool = Tr
     return "danger"
 
 
-def summary_dict(m: NavMetrics, t: MetricThresholds) -> Dict[str, Dict]:
+def summary_dict(m: NavMetrics, t: MetricThresholds) -> dict[str, dict]:
     """Bundle a metric + its colour tag for downstream rendering."""
 
     return {
@@ -208,7 +216,9 @@ def summary_dict(m: NavMetrics, t: MetricThresholds) -> Dict[str, Dict]:
             "value": f"{m.safety_score:.2f}",
             "raw": m.safety_score,
             "color": color_for(
-                m.safety_score, t.safety_score_good, t.safety_score_warn,
+                m.safety_score,
+                t.safety_score_good,
+                t.safety_score_warn,
                 lower_is_better=False,
             ),
         },

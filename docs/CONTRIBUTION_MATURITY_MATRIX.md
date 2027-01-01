@@ -6,8 +6,7 @@
 
 | Maturity | Count |
 |---|---:|
-| Documentation Concept | 3 |
-| Experimental | 16 |
+| Experimental | 19 |
 | Research Prototype | 7 |
 
 ## Contribution-level matrix
@@ -32,11 +31,11 @@
 | C16 | Federated Navigation Learning | Experimental | Synthetic/controlled evidence only |
 | C17 | Topological Semantic Maps | Experimental | Synthetic/controlled evidence only |
 | C18 | Formal Safety Shields | Experimental | Synthetic/controlled evidence only |
-| C19 | LLM Mission Planner | Documentation Concept | Conceptual documentation; no validated implementation claim |
+| C19 | LLM Mission Planner | Experimental | Synthetic/controlled evidence only |
 | C20 | Multimodal Failure Explainer | Experimental | Synthetic/controlled evidence only |
 | C21 | PPO Navigation Agent | Experimental | Synthetic/controlled evidence only |
 | C22 | Curriculum RL | Experimental | Synthetic/controlled evidence only |
-| C23 | Gaussian Splatting Mapper | Documentation Concept | Conceptual documentation; no validated implementation claim |
-| C24 | NeRF Uncertainty | Documentation Concept | Conceptual documentation; no validated implementation claim |
+| C23 | Gaussian Splatting Mapper | Experimental | Synthetic/controlled evidence only |
+| C24 | NeRF Uncertainty | Experimental | Synthetic/controlled evidence only |
 | C25 | Adversarial Attack Simulator | Experimental | Synthetic/controlled evidence only |
 | C26 | Swarm Consensus | Experimental | Synthetic/controlled evidence only |

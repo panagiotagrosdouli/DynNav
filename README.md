@@ -224,6 +224,8 @@ pytest -q
 streamlit run app/dashboard.py
 ```
 
+[Choose a planner](docs/PLANNERS.md) · [ROS 2 and Gazebo](docs/ROS2_GUIDE.md) · [Contribution catalogue](docs/CONTRIBUTION_CATALOGUE.md) · [If something does not start](docs/TROUBLESHOOTING.md)
+
 For the robots in Gazebo, see [scripts/dedicated_robot](scripts/dedicated_robot/README.md).
 
 ---

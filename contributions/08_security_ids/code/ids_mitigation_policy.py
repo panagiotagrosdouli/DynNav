@@ -15,8 +15,8 @@ class IDSMitigationPolicy:
     You can feed its outputs into your existing trust/self_trust_manager + risk policy.
     """
 
-    def __init__(self, cfg: MitigationConfig = MitigationConfig()):
-        self.cfg = cfg
+    def __init__(self, cfg: MitigationConfig | None = None):
+        self.cfg = cfg or MitigationConfig()
         self.safe_countdown = 0
         self.vo_trust_override = 1.0
 

@@ -36,6 +36,7 @@ class CommitmentClosure:
     closure_probability: float
 
     def validate(self, grid: GridMap) -> None:
+        """Raise ``ValueError`` when a value is invalid or does not fit the grid."""
         source, target = self.trigger
         if not grid.passable(source) or not grid.passable(target) or target not in grid.neighbors4(source):
             raise ValueError(f"trigger is not a traversable grid edge: {self.trigger}")
@@ -254,6 +255,7 @@ class CommitmentHazardModel:
         self,
         active: frozenset[int],
     ) -> JointTopologyHazardBelief:
+        """Return the joint closure distribution restricted to the activated events."""
         invalid = sorted(index for index in active if index < 0 or index >= len(self.closures))
         if invalid:
             raise ValueError(f"active hazard indices are out of range: {invalid}")
@@ -266,6 +268,7 @@ class CommitmentHazardModel:
         return JointTopologyHazardBelief(active_cells, dict(projected))
 
     def validate(self, grid: GridMap) -> None:
+        """Raise ``ValueError`` when a value is invalid or does not fit the grid."""
         seen: set[DirectedTransition] = set()
         cell_probabilities: dict[GridCell, float] = {}
         for closure in self.closures:

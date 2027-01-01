@@ -45,6 +45,7 @@ class DynamicSelfAwareAStarConfig:
     sensor_radius: int = 1
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         self.weights.validate()
         for name in ("max_steps", "sensor_radius"):
             value = getattr(self, name)

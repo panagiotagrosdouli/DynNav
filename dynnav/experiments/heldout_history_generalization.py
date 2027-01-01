@@ -241,6 +241,7 @@ def _paired_effect(
 def summarize_heldout_history_generalization(
     records: list[HeldoutHistoryRecord],
 ) -> dict[str, object]:
+    """Aggregate the records for the result table."""
     if not records:
         raise ValueError("records cannot be empty")
 
@@ -282,6 +283,7 @@ def summarize_heldout_history_generalization(
 def write_heldout_history_generalization_artifacts(
     records: list[HeldoutHistoryRecord], output_dir: str | Path
 ) -> None:
+    """Write the results to disk."""
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
     with (target / "trials.csv").open("w", newline="", encoding="utf-8") as handle:

@@ -22,6 +22,19 @@ def test_curriculum_uses_actual_ppo_updates_and_records_episode_stage(tmp_path):
     assert log == repeated
 
 
-def test_unimplemented_reverse_strategy_is_explicit():
-    with pytest.raises(NotImplementedError, match='Reverse'):
-        module.CurriculumScheduler(strategy=module.CurriculumStrategy.REVERSE)
+def test_reverse_strategy_keeps_the_final_world_and_moves_the_goal_away():
+    scheduler = module.CurriculumScheduler(strategy=module.CurriculumStrategy.REVERSE, window_size=3)
+    final = module.CURRICULUM_STAGES[-1]
+    distances = []
+    for _ in range(len(module.CURRICULUM_STAGES)):
+        stage = scheduler.current
+        assert (stage.n_obstacles, stage.map_size, stage.obstacle_speed) == (
+            final.n_obstacles, final.map_size, final.obstacle_speed)
+        distances.append(stage.goal_dist_range)
+        for _ in range(3):
+            scheduler.record_episode(False)
+        assert scheduler.current is stage
+        for _ in range(3):
+            scheduler.record_episode(True)
+    assert distances == [stage.goal_dist_range for stage in module.CURRICULUM_STAGES]
+    assert module.CURRICULUM_STAGES[0].n_obstacles == 2

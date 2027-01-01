@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-import numpy as np
 import networkx as nx
+import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
 
@@ -21,17 +21,17 @@ def _build_floor_plan(seed: int):
     """Synthetic floor plan of rooms as a topological graph."""
     rng = np.random.default_rng(seed)
     rooms = [
-        ("Entrance",    (0, 2), "lobby"),
-        ("Corridor 1",  (2, 2), "corridor"),
+        ("Entrance", (0, 2), "lobby"),
+        ("Corridor 1", (2, 2), "corridor"),
         ("Living Room", (4, 4), "social"),
-        ("Kitchen",     (5, 3), "service"),
-        ("Office",      (4, 1), "work"),
-        ("Bedroom 1",   (6, 5), "private"),
-        ("Bedroom 2",   (7, 4), "private"),
-        ("Bathroom",    (6, 2), "service"),
-        ("Corridor 2",  (5, 2), "corridor"),
-        ("Garage",      (1, 0), "service"),
-        ("Storage",     (3, 5), "service"),
+        ("Kitchen", (5, 3), "service"),
+        ("Office", (4, 1), "work"),
+        ("Bedroom 1", (6, 5), "private"),
+        ("Bedroom 2", (7, 4), "private"),
+        ("Bathroom", (6, 2), "service"),
+        ("Corridor 2", (5, 2), "corridor"),
+        ("Garage", (1, 0), "service"),
+        ("Storage", (3, 5), "service"),
     ]
     G = nx.Graph()
     for name, pos, cat in rooms:
@@ -50,7 +50,8 @@ def _build_floor_plan(seed: int):
         ("Bedroom 1", "Bedroom 2"),
     ]
     for u, v in doorways:
-        pu = np.array(G.nodes[u]["pos"]); pv = np.array(G.nodes[v]["pos"])
+        pu = np.array(G.nodes[u]["pos"])
+        pv = np.array(G.nodes[v]["pos"])
         w = float(np.linalg.norm(pu - pv) + rng.uniform(-0.1, 0.1))
         G.add_edge(u, v, weight=max(w, 0.3))
     return G
@@ -67,6 +68,7 @@ _CAT_COLORS = {
 
 
 def render(st_ctx=st) -> None:
+    """Draw the interactive panel of this contribution."""
     explanation_block(
         "C17 — Topological Maps: Semantic Graph Navigation",
         "At large scales metric grids become wasteful. DynNav builds a "
@@ -94,59 +96,80 @@ def render(st_ctx=st) -> None:
     fig = go.Figure()
     # Edges
     for u, v, data in G.edges(data=True):
-        x0, y0 = G.nodes[u]["pos"]; x1, y1 = G.nodes[v]["pos"]
+        x0, y0 = G.nodes[u]["pos"]
+        x1, y1 = G.nodes[v]["pos"]
         in_path = (
-            path
-            and (u, v) in zip(path, path[1:])
-            or path and (v, u) in zip(path, path[1:])
+            path and (u, v) in zip(path, path[1:], strict=False) or path and (v, u) in zip(path, path[1:], strict=False)
         )
-        fig.add_trace(go.Scatter(
-            x=[x0, x1], y=[y0, y1], mode="lines",
-            line=dict(
-                color=COLORS["success"] if in_path else "rgba(110,118,129,0.45)",
-                width=4 if in_path else 1.5,
-                dash="solid" if in_path else "dot",
-            ),
-            hoverinfo="text", hovertext=f"{u} ↔ {v} (w={data['weight']:.2f})",
-            showlegend=False,
-        ))
+        fig.add_trace(
+            go.Scatter(
+                x=[x0, x1],
+                y=[y0, y1],
+                mode="lines",
+                line=dict(
+                    color=COLORS["success"] if in_path else "rgba(110,118,129,0.45)",
+                    width=4 if in_path else 1.5,
+                    dash="solid" if in_path else "dot",
+                ),
+                hoverinfo="text",
+                hovertext=f"{u} ↔ {v} (w={data['weight']:.2f})",
+                showlegend=False,
+            )
+        )
     # Nodes
     nx_x, nx_y, nx_text, nx_color = [], [], [], []
     for n in G.nodes():
         x, y = G.nodes[n]["pos"]
-        nx_x.append(x); nx_y.append(y)
+        nx_x.append(x)
+        nx_y.append(y)
         cat = G.nodes[n]["category"]
         nx_text.append(f"{n}<br>{cat}")
         nx_color.append(_CAT_COLORS.get(cat, COLORS["primary"]))
-    fig.add_trace(go.Scatter(
-        x=nx_x, y=nx_y, mode="markers+text",
-        marker=dict(color=nx_color, size=42,
-                     line=dict(color="#0E1117", width=2)),
-        text=[n for n in G.nodes()], textposition="middle center",
-        textfont=dict(size=10, color=COLORS["text"]),
-        hovertext=nx_text, hoverinfo="text", showlegend=False,
-    ))
+    fig.add_trace(
+        go.Scatter(
+            x=nx_x,
+            y=nx_y,
+            mode="markers+text",
+            marker=dict(color=nx_color, size=42, line=dict(color="#0E1117", width=2)),
+            text=[n for n in G.nodes()],
+            textposition="middle center",
+            textfont=dict(size=10, color=COLORS["text"]),
+            hovertext=nx_text,
+            hoverinfo="text",
+            showlegend=False,
+        )
+    )
     # Highlight src and dst
     sx, sy = G.nodes[src]["pos"]
     gx, gy = G.nodes[dst]["pos"]
-    fig.add_trace(go.Scatter(
-        x=[sx, gx], y=[sy, gy], mode="markers",
-        marker=dict(color=[COLORS["primary"], COLORS["success"]], size=58,
-                     symbol=["square", "star"], line=dict(color="#0E1117", width=2),
-                     opacity=0.45),
-        showlegend=False, hoverinfo="skip",
-    ))
+    fig.add_trace(
+        go.Scatter(
+            x=[sx, gx],
+            y=[sy, gy],
+            mode="markers",
+            marker=dict(
+                color=[COLORS["primary"], COLORS["success"]],
+                size=58,
+                symbol=["square", "star"],
+                line=dict(color="#0E1117", width=2),
+                opacity=0.45,
+            ),
+            showlegend=False,
+            hoverinfo="skip",
+        )
+    )
     fig.update_xaxes(visible=False)
     fig.update_yaxes(visible=False, scaleanchor="x", scaleratio=1)
     st.plotly_chart(apply_theme(fig, height=460), use_container_width=True)
 
-    metrics_row([
-        ("Rooms (nodes)", f"{G.number_of_nodes()}", COLORS["primary"]),
-        ("Doorways (edges)", f"{G.number_of_edges()}", COLORS["primary"]),
-        ("Hops", f"{max(len(path) - 1, 0)}", COLORS["secondary"]),
-        ("Total walking cost",
-         "—" if not path else f"{cost:.2f}", COLORS["success"]),
-    ])
+    metrics_row(
+        [
+            ("Rooms (nodes)", f"{G.number_of_nodes()}", COLORS["primary"]),
+            ("Doorways (edges)", f"{G.number_of_edges()}", COLORS["primary"]),
+            ("Hops", f"{max(len(path) - 1, 0)}", COLORS["secondary"]),
+            ("Total walking cost", "—" if not path else f"{cost:.2f}", COLORS["success"]),
+        ]
+    )
 
     if path:
         st.markdown(

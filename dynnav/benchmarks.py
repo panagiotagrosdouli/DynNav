@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import argparse
 import csv
-from pathlib import Path
 import statistics
+from dataclasses import replace
+from pathlib import Path
 
+from dynnav import provenance
 from dynnav.config import DynNavConfig
 from dynnav.planning import RiskAwareAStar
 from dynnav.scenarios import generate_scenario
@@ -91,11 +93,21 @@ def main() -> None:
     parser.add_argument("--config", default="configs/benchmark.yaml")
     parser.add_argument("--out-csv", default="results/benchmarks/dynnav_benchmark.csv")
     parser.add_argument("--summary", default="results/benchmarks/summary.md")
+    parser.add_argument("--smoke", action="store_true", help="two scenarios")
+    parser.add_argument("--overwrite", action="store_true", help="allow replacing a result that git tracks")
     args = parser.parse_args()
     config = DynNavConfig.from_yaml(args.config)
+    if args.smoke:
+        config = replace(config, n_scenarios=2)
+    for output in (args.out_csv, args.summary):
+        provenance.protect(Path(output), overwrite=args.overwrite)
     rows = run_benchmark(config)
     write_csv(rows, Path(args.out_csv))
     write_summary(rows, Path(args.summary))
+    record = provenance.collect(
+        kind="synthetic", config=config.to_dict(), seed=config.seed, trials=len(rows), output=args.out_csv
+    )
+    provenance.write(Path(args.out_csv).with_suffix(".provenance.json"), record)
 
 
 if __name__ == "__main__":

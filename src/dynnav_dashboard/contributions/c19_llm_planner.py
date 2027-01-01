@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import re
-from typing import List, Tuple
 
 import numpy as np
 import plotly.graph_objects as go
@@ -17,7 +16,6 @@ from ._common import (
     metrics_row,
     section_header,
 )
-
 
 # Synthetic "semantic map" of named locations on a 10×10 area
 LOCATIONS: dict[str, tuple[float, float]] = {
@@ -40,16 +38,29 @@ LOCATIONS: dict[str, tuple[float, float]] = {
 
 # Intent verbs the planner understands
 VERBS = {
-    "go": "visit", "navigate": "visit", "move": "visit", "head": "visit",
-    "visit": "visit", "stop": "visit",
-    "pick": "pickup", "grab": "pickup", "collect": "pickup", "fetch": "pickup",
-    "drop": "dropoff", "deliver": "dropoff", "deposit": "dropoff",
-    "patrol": "patrol", "inspect": "inspect", "scan": "inspect",
-    "return": "return", "dock": "return", "recharge": "return",
+    "go": "visit",
+    "navigate": "visit",
+    "move": "visit",
+    "head": "visit",
+    "visit": "visit",
+    "stop": "visit",
+    "pick": "pickup",
+    "grab": "pickup",
+    "collect": "pickup",
+    "fetch": "pickup",
+    "drop": "dropoff",
+    "deliver": "dropoff",
+    "deposit": "dropoff",
+    "patrol": "patrol",
+    "inspect": "inspect",
+    "scan": "inspect",
+    "return": "return",
+    "dock": "return",
+    "recharge": "return",
 }
 
 
-def _parse_mission(text: str) -> Tuple[List[Tuple[str, str]], List[str]]:
+def _parse_mission(text: str) -> tuple[list[tuple[str, str]], list[str]]:
     """Very small rule-based 'LLM' parser → list of (action, location) steps.
 
     Returns the parsed plan and a list of warnings for unrecognised tokens.
@@ -60,8 +71,8 @@ def _parse_mission(text: str) -> Tuple[List[Tuple[str, str]], List[str]]:
     txt = text.lower().replace(",", " , ")
     # Split on sentence/clause boundaries
     clauses = re.split(r"\s*(?:then|;|\.|,|->|→|and then|, then)\s*", txt)
-    plan: List[Tuple[str, str]] = []
-    warnings: List[str] = []
+    plan: list[tuple[str, str]] = []
+    warnings: list[str] = []
     location_names = list(LOCATIONS.keys())
 
     for clause in clauses:
@@ -94,38 +105,39 @@ def _parse_mission(text: str) -> Tuple[List[Tuple[str, str]], List[str]]:
 
 
 def render(st_ctx=st) -> None:
+    """Draw the interactive panel of this contribution."""
     explanation_block(
         "C19 — LLM Planner: Natural Language Mission to Waypoints",
-        "DynNav exposes an LLM-driven planning layer so an operator can "
-        "issue missions in plain language. The LLM parses the utterance "
+        "An operator writes a mission in plain language. A language model "
+        "could parse the utterance "
         "into a typed plan — a sequence of (action, location) tuples — "
         "and the topological layer compiles it into a metric path. This "
         "demo uses a deterministic rule-based parser to stand in for the "
-        "LLM, but the contract with downstream layers is identical: "
-        "structured intent in, executable plan out.",
+        "LLM: no language model is called here.",
     )
 
     section_header("Interactive controls")
     examples = {
         "Multi-stop delivery": (
-            "Go to the warehouse, pick up the package, "
-            "then deliver to patient_room_a, then return to battery_dock."
+            "Go to the warehouse, pick up the package, " "then deliver to patient_room_a, then return to battery_dock."
         ),
-        "Inspection round": (
-            "Patrol the corridor, inspect the server_room, "
-            "then visit the lab and return to base."
-        ),
+        "Inspection round": ("Patrol the corridor, inspect the server_room, " "then visit the lab and return to base."),
         "Simple errand": "Navigate to the kitchen then go to the office.",
         "Free text (edit below)": "",
     }
     c1, c2 = st.columns([1.0, 2.0])
     choice = c1.selectbox(
-        "Example missions", list(examples.keys()), index=0, key="c19_ex",
+        "Example missions",
+        list(examples.keys()),
+        index=0,
+        key="c19_ex",
     )
     default_text = examples[choice] or "Go to kitchen then return to base."
     text = c2.text_area(
         "Mission (natural language)",
-        value=default_text, height=100, key="c19_text",
+        value=default_text,
+        height=100,
+        key="c19_text",
     )
 
     plan, warnings = _parse_mission(text)
@@ -162,12 +174,7 @@ def render(st_ctx=st) -> None:
     full = [LOCATIONS["base"]] + waypoints if waypoints else [LOCATIONS["base"]]
     xs = [p[0] for p in full]
     ys = [p[1] for p in full]
-    total_dist = float(
-        sum(
-            np.hypot(xs[i + 1] - xs[i], ys[i + 1] - ys[i])
-            for i in range(len(xs) - 1)
-        )
-    )
+    total_dist = float(sum(np.hypot(xs[i + 1] - xs[i], ys[i + 1] - ys[i]) for i in range(len(xs) - 1)))
 
     section_header("Compiled metric path")
     fig = go.Figure()
@@ -175,40 +182,50 @@ def render(st_ctx=st) -> None:
     lx = [p[0] for p in LOCATIONS.values()]
     ly = [p[1] for p in LOCATIONS.values()]
     ln = list(LOCATIONS.keys())
-    fig.add_trace(go.Scatter(
-        x=lx, y=ly, mode="markers+text",
-        marker=dict(color=COLORS["text_muted"], size=10,
-                    line=dict(color="#0E1117", width=1)),
-        text=ln, textposition="top center",
-        textfont=dict(size=10, color=COLORS["text_muted"]),
-        name="Known locations", hoverinfo="text",
-    ))
+    fig.add_trace(
+        go.Scatter(
+            x=lx,
+            y=ly,
+            mode="markers+text",
+            marker=dict(color=COLORS["text_muted"], size=10, line=dict(color="#0E1117", width=1)),
+            text=ln,
+            textposition="top center",
+            textfont=dict(size=10, color=COLORS["text_muted"]),
+            name="Known locations",
+            hoverinfo="text",
+        )
+    )
     if len(full) >= 2:
-        fig.add_trace(go.Scatter(
-            x=xs, y=ys, mode="lines+markers",
-            line=dict(color=COLORS["secondary"], width=3),
-            marker=dict(color=COLORS["secondary"], size=12,
-                        line=dict(color="#0E1117", width=1.5)),
-            name="Planned path",
-        ))
-    fig.add_trace(go.Scatter(
-        x=[LOCATIONS["base"][0]], y=[LOCATIONS["base"][1]],
-        mode="markers", marker=dict(color=COLORS["primary"], size=18,
-                                     symbol="square",
-                                     line=dict(color="#0E1117", width=1.5)),
-        name="Start (base)",
-    ))
+        fig.add_trace(
+            go.Scatter(
+                x=xs,
+                y=ys,
+                mode="lines+markers",
+                line=dict(color=COLORS["secondary"], width=3),
+                marker=dict(color=COLORS["secondary"], size=12, line=dict(color="#0E1117", width=1.5)),
+                name="Planned path",
+            )
+        )
+    fig.add_trace(
+        go.Scatter(
+            x=[LOCATIONS["base"][0]],
+            y=[LOCATIONS["base"][1]],
+            mode="markers",
+            marker=dict(color=COLORS["primary"], size=18, symbol="square", line=dict(color="#0E1117", width=1.5)),
+            name="Start (base)",
+        )
+    )
     fig.update_xaxes(scaleanchor="y", scaleratio=1)
     st.plotly_chart(apply_theme(fig, height=440), use_container_width=True)
 
-    metrics_row([
-        ("Parsed steps", f"{len(plan)}", COLORS["secondary"]),
-        ("Unique waypoints",
-         f"{len({loc for _, loc in plan})}", COLORS["primary"]),
-        ("Total path length", f"{total_dist:.2f} units", COLORS["success"]),
-        ("Parse warnings", f"{len(warnings)}",
-         COLORS["text_muted"] if not warnings else COLORS["highlight"]),
-    ])
+    metrics_row(
+        [
+            ("Parsed steps", f"{len(plan)}", COLORS["secondary"]),
+            ("Unique waypoints", f"{len({loc for _, loc in plan})}", COLORS["primary"]),
+            ("Total path length", f"{total_dist:.2f} units", COLORS["success"]),
+            ("Parse warnings", f"{len(warnings)}", COLORS["text_muted"] if not warnings else COLORS["highlight"]),
+        ]
+    )
 
     interpretation_block(
         f"The natural-language mission compiled into {len(plan)} discrete "

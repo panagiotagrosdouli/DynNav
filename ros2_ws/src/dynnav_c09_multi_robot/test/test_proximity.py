@@ -1,4 +1,3 @@
-import math
 import pytest
 from proximity_core import forecast, latest_prior
 

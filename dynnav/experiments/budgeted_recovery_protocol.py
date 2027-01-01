@@ -23,6 +23,7 @@ FAMILIES = {
 
 
 def main(out):
+    """Command line."""
     out.mkdir(parents=True, exist_ok=True)
     rows, summary = [], {}
     for family_id, (name, links) in enumerate(FAMILIES.items()):

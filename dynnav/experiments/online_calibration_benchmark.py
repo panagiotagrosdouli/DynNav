@@ -122,4 +122,5 @@ def run_online_calibration_benchmark(
 def records_as_dicts(
     records: list[OnlineCalibrationRecord],
 ) -> list[dict[str, object]]:
+    """Convert records to plain dictionaries."""
     return [asdict(record) for record in records]

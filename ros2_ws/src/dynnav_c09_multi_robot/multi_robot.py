@@ -6,12 +6,11 @@ import time
 from itertools import combinations
 
 import rclpy
+from geometry_msgs.msg import PoseArray
+from proximity_core import forecast
 from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
-from geometry_msgs.msg import PoseArray
 from std_msgs.msg import String
-
-from proximity_core import forecast
 
 
 class ProximityNode(Node):

@@ -169,6 +169,7 @@ def run_belief_scaling_benchmark(
     repetitions: int = 3,
     per_call_budget_s: float = 10.0,
 ) -> list[BeliefScalingRecord]:
+    """Run every case and return one record for each."""
     if not hazard_counts:
         raise ValueError("hazard_counts cannot be empty")
     if any(count < 0 for count in hazard_counts):
@@ -226,6 +227,7 @@ def run_belief_scaling_benchmark(
 def summarize_belief_scaling(
     records: list[BeliefScalingRecord],
 ) -> dict[str, object]:
+    """Aggregate the records for the result table."""
     if not records:
         raise ValueError("records cannot be empty")
 
@@ -275,6 +277,7 @@ def write_belief_scaling_artifacts(
     records: list[BeliefScalingRecord],
     output_dir: str | Path,
 ) -> None:
+    """Write the results to disk."""
     if not records:
         raise ValueError("records cannot be empty")
 

@@ -23,11 +23,11 @@ contributions:
   - {id: C16, slug: federated_navigation_learning, title: "Federated Navigation Learning", category: distributed_learning, status: Experimental, directory: contributions/16_federated_nav_learning, integrates_with: [C09, C26]}
   - {id: C17, slug: topological_semantic_maps, title: "Topological Semantic Maps", category: mapping, status: Experimental, directory: contributions/17_topological_semantic_maps, integrates_with: [C19]}
   - {id: C18, slug: formal_safety_shields, title: "Formal Safety Shields", category: formal_methods, status: Experimental, directory: contributions/18_formal_safety_shields, integrates_with: [C05]}
-  - {id: C19, slug: llm_mission_planner, title: "LLM Mission Planner", category: language_planning, status: "Documentation Concept", directory: contributions/19_llm_mission_planner, integrates_with: [C05, C20]}
+  - {id: C19, slug: llm_mission_planner, title: "LLM Mission Planner", category: language_planning, status: Experimental, directory: contributions/19_llm_mission_planner, integrates_with: [C05, C20]}
   - {id: C20, slug: multimodal_failure_explainer, title: "Multimodal Failure Explainer", category: explainability, status: Experimental, directory: contributions/20_multimodal_failure_explainer, integrates_with: []}
   - {id: C21, slug: ppo_navigation_agent, title: "PPO Navigation Agent", category: reinforcement_learning, status: Experimental, directory: contributions/21_ppo_navigation_agent, integrates_with: [C22]}
   - {id: C22, slug: curriculum_rl, title: "Curriculum RL", category: reinforcement_learning, status: Experimental, directory: contributions/22_curriculum_rl, integrates_with: [C21]}
-  - {id: C23, slug: gaussian_splatting_mapper, title: "Gaussian Splatting Mapper", category: neural_mapping, status: "Documentation Concept", directory: contributions/23_gaussian_splatting_mapper, integrates_with: [C03]}
-  - {id: C24, slug: nerf_uncertainty, title: "NeRF Uncertainty", category: neural_mapping, status: "Documentation Concept", directory: contributions/24_nerf_uncertainty, integrates_with: [C02, C03]}
+  - {id: C23, slug: gaussian_splatting_mapper, title: "Gaussian Splatting Mapper", category: neural_mapping, status: Experimental, directory: contributions/23_gaussian_splatting_mapper, integrates_with: [C03]}
+  - {id: C24, slug: nerf_uncertainty, title: "NeRF Uncertainty", category: neural_mapping, status: Experimental, directory: contributions/24_nerf_uncertainty, integrates_with: [C02, C03]}
   - {id: C25, slug: adversarial_attack_simulator, title: "Adversarial Attack Simulator", category: security, status: Experimental, directory: contributions/25_adversarial_attack_simulator, integrates_with: [C08, C05]}
   - {id: C26, slug: swarm_consensus, title: "Swarm Consensus", category: multi_robot, status: Experimental, directory: contributions/26_swarm_consensus, integrates_with: [C09, C16, C05]}

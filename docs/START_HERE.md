@@ -31,7 +31,7 @@ For a narrated walkthrough of the problem, algorithm, experiments and integratio
 
 **Exploratory and historical code:** `contributions/`, `nav_research/`, `neural_uncertainty/`, `cybersecurity_ros2/`, `photogrammetry_module/`, `ig_explorer/`, other earlier modules and historical logs remain available for research continuity. Their presence does not mean they all support the current paper.
 
-**C01–C26:** 7 research prototypes, 16 experimental, 3 documentation concepts in the programme registry. C27 is a separate theory proposal, not an independently validated experimental contribution.
+**C01–C26:** 7 research prototypes and 19 experimental modules in the programme registry. C27 is a separate theory proposal, not an independently validated experimental contribution.
 
 ## Minimal research workflow
 

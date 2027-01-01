@@ -1,4 +1,5 @@
 """Validation and JSON interoperability for the synthetic experiment workspace."""
+
 from __future__ import annotations
 
 import json
@@ -7,6 +8,7 @@ from typing import Any
 
 
 def validate_manifest(payload: Any) -> dict:
+    """Raise ``ValueError`` unless the report has the expected form and scope."""
     if not isinstance(payload, dict) or not isinstance(payload.get("runs"), list) or not payload["runs"]:
         raise ValueError("manifest must contain a non-empty runs array")
     for index, row in enumerate(payload["runs"], 1):
@@ -35,9 +37,13 @@ def validate_manifest(payload: Any) -> dict:
 
 
 def export_manifest(payload: dict, *, indent: int | None = 2, sort_keys: bool = False) -> str:
+    """Return the validated manifest as JSON text."""
     validate_manifest(payload)
-    result = {**payload, "runs": [
-        {**row, "cost": None if row["cost"] is None or row["cost"] == math.inf else row["cost"]}
-        for row in payload["runs"]
-    ]}
+    result = {
+        **payload,
+        "runs": [
+            {**row, "cost": None if row["cost"] is None or row["cost"] == math.inf else row["cost"]}
+            for row in payload["runs"]
+        ],
+    }
     return json.dumps(result, indent=indent, sort_keys=sort_keys, allow_nan=False)

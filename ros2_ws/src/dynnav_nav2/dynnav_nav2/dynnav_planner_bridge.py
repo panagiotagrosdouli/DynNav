@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
-from typing import Iterable
 
 try:
     import rclpy
     from nav_msgs.msg import Path
+    from rclpy.executors import ExternalShutdownException
     from rclpy.node import Node
     from std_msgs.msg import String
 except ImportError:  # pragma: no cover
@@ -23,6 +24,7 @@ from dynnav.planners.commitment_aware_astar import (
     CommitmentPlannerMode,
     commitment_aware_astar,
 )
+
 from .path_conversion import build_nav_path_message
 
 GridCell = tuple[int, int]
@@ -263,9 +265,11 @@ def main(args: list[str] | None = None) -> None:
     node = DynNavPlannerBridge()
     try:
         rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass  # the launch file stops the node this way
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        rclpy.try_shutdown()
 
 
 if __name__ == "__main__":

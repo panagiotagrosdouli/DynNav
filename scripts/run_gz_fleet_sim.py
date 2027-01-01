@@ -1,7 +1,12 @@
 #!/usr/bin/env python3.12
 """Run Gazebo physics simulation for all 27 DynNav robots."""
 from __future__ import annotations
-import json, math, os, subprocess, sys, time
+import json
+import math
+import os
+import subprocess
+import sys
+import time
 from pathlib import Path
 
 # --- Gazebo environment setup ---
@@ -104,7 +109,8 @@ def run_robot(robot_id, contrib_dir):
 
     try:
         gz.terminate(); gz.wait(timeout=5)
-    except: gz.kill()
+    except Exception:
+        gz.kill()
     world.unlink(missing_ok=True)
 
     result = {

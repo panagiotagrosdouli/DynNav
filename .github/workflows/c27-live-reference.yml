@@ -62,7 +62,7 @@ jobs:
             exit "$rc"
           }
           trap cleanup EXIT
-          capture_display_start
+          capture_display_start "$refdir/reference.rviz"
           timeout --signal=INT --kill-after=20s 15m ros2 launch "$PWD/scripts/dedicated_robot/dedicated.launch.py" bundle:="$out/bundle" rviz:=True rviz_config:="$refdir/reference.rviz" > "$out/launch.log" 2>&1 &
           pid=$!
           python3 ros2_ws/src/dynnav_bringup/scripts/start_staged_simulation.py --simulation-only --out "$out/startup.json"

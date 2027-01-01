@@ -48,6 +48,7 @@ class CommissionedGeometry:
 
 
 def load_costmap_snapshot(path: str | Path) -> CostmapSnapshot:
+    """Read and check one recorded costmap."""
     source = Path(path)
     with gzip.open(source, "rt", encoding="utf-8") as handle:
         payload = json.load(handle)
@@ -70,6 +71,7 @@ def reconstruct_static_baseline(
     first: CostmapSnapshot,
     second: CostmapSnapshot,
 ) -> CostmapSnapshot:
+    """Recover the static map from two recorded costmaps."""
     for name in ("resolution", "width", "height", "origin_x", "origin_y"):
         if not math.isclose(
             float(getattr(first, name)),
@@ -93,6 +95,7 @@ def world_to_cell(
     x: float,
     y: float,
 ) -> tuple[int, int]:
+    """Convert metres to a costmap cell."""
     return (
         math.floor((x - snapshot.origin_x) / snapshot.resolution),
         math.floor((y - snapshot.origin_y) / snapshot.resolution),
@@ -103,6 +106,7 @@ def cell_center(
     snapshot: CostmapSnapshot,
     cell: tuple[int, int],
 ) -> tuple[float, float]:
+    """Return the centre of a costmap cell in metres."""
     x, y = cell
     return (
         snapshot.origin_x + (x + 0.5) * snapshot.resolution,
@@ -118,6 +122,7 @@ def blocker_footprint_cells(
     size_x: float,
     size_y: float,
 ) -> frozenset[int]:
+    """Return the cells that the blocker covers."""
     if size_x <= 0.0 or size_y <= 0.0:
         raise ValueError("blocker dimensions must be positive")
     half_x = size_x / 2.0

@@ -21,6 +21,7 @@ class TriggerOutcomeRecord:
     execution_propensity: float
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         if not self.trigger_id or not self.closure_id:
             raise ValueError("trigger_id and closure_id must be non-empty")
         if (
@@ -44,6 +45,7 @@ class CausalEffectEstimate:
 
     @property
     def approximate_95_interval(self) -> tuple[float, float]:
+        """Return the normal-approximation 95% interval of the effect."""
         radius = 1.96 * self.standard_error
         return self.ate - radius, self.ate + radius
 

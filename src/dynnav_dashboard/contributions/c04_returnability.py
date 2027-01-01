@@ -26,15 +26,14 @@ def _carve_corridor(grid: np.ndarray, seed: int) -> np.ndarray:
     """Carve a dead-end corridor so we can see returnability in action."""
     g = grid.copy()
     H, W = g.shape
-    rng = np.random.default_rng(seed + 17)
     # Build a U-shaped trap toward the lower-right.
     cy = H - 8
     cx = W - 10
     # Open a corridor
-    g[cy:cy + 2, cx - 6:cx + 1] = 0.0
-    g[cy - 5:cy + 2, cx - 1:cx + 1] = 0.0
+    g[cy : cy + 2, cx - 6 : cx + 1] = 0.0
+    g[cy - 5 : cy + 2, cx - 1 : cx + 1] = 0.0
     # Cap the far end (dead-end)
-    g[cy - 5:cy - 3, cx - 6:cx + 1] = 1.0
+    g[cy - 5 : cy - 3, cx - 6 : cx + 1] = 1.0
     return g
 
 
@@ -81,6 +80,7 @@ def _ensure_returnable(
 
 
 def render(st_ctx=st) -> None:
+    """Draw the interactive panel of this contribution."""
     explanation_block(
         "C04 — Returnability: Mission-Safe Path Planning",
         "A path is 'returnable' if, in addition to reaching the goal, the "
@@ -102,8 +102,8 @@ def render(st_ctx=st) -> None:
     base = make_grid_with_obstacles(size, n_obs, seed)
     grid = _carve_corridor(base, seed)
     start = (2, 2)
-    goal_a = (size - 5, size - 6)        # in the dead-end trap
-    goal_b = (size - 3, 3)                # open area, returnable
+    goal_a = (size - 5, size - 6)  # in the dead-end trap
+    goal_b = (size - 3, 3)  # open area, returnable
     grid[start[1], start[0]] = 0
     grid[goal_a[1], goal_a[0]] = 0
     grid[goal_b[1], goal_b[0]] = 0
@@ -127,25 +127,43 @@ def render(st_ctx=st) -> None:
     fig = go.Figure()
     fig.add_trace(grid_heatmap_trace(grid))
     if ra["path"]:
-        fig.add_trace(path_trace(
-            ra["path"], COLORS["danger"],
-            "Outbound to trap goal", width=3.0,
-        ))
+        fig.add_trace(
+            path_trace(
+                ra["path"],
+                COLORS["danger"],
+                "Outbound to trap goal",
+                width=3.0,
+            )
+        )
     if ra.get("return"):
-        fig.add_trace(path_trace(
-            ra["return"], COLORS["highlight"],
-            "Return from trap goal", width=2.5, dash="dot",
-        ))
+        fig.add_trace(
+            path_trace(
+                ra["return"],
+                COLORS["highlight"],
+                "Return from trap goal",
+                width=2.5,
+                dash="dot",
+            )
+        )
     if rb["path"]:
-        fig.add_trace(path_trace(
-            rb["path"], COLORS["primary"],
-            "Outbound to safe goal", width=3.0,
-        ))
+        fig.add_trace(
+            path_trace(
+                rb["path"],
+                COLORS["primary"],
+                "Outbound to safe goal",
+                width=3.0,
+            )
+        )
     if rb.get("return"):
-        fig.add_trace(path_trace(
-            rb["return"], COLORS["secondary"],
-            "Return from safe goal", width=2.5, dash="dot",
-        ))
+        fig.add_trace(
+            path_trace(
+                rb["return"],
+                COLORS["secondary"],
+                "Return from safe goal",
+                width=2.5,
+                dash="dot",
+            )
+        )
     fig.add_trace(point_trace(*start, COLORS["primary"], "Start"))
     fig.add_trace(point_trace(*goal_a, COLORS["danger"], "Goal A (in trap)", symbol="x", size=18))
     fig.add_trace(point_trace(*goal_b, COLORS["success"], "Goal B (safe)", symbol="star", size=18))
@@ -157,17 +175,21 @@ def render(st_ctx=st) -> None:
     with c1:
         verdict_a = "RETURNABLE" if ra["returnable"] else "NOT RETURNABLE"
         color_a = COLORS["success"] if ra["returnable"] else COLORS["danger"]
-        metrics_row([
-            ("Goal A — verdict", verdict_a, color_a),
-            ("Reason", ra["reason"], COLORS["text_muted"]),
-        ])
+        metrics_row(
+            [
+                ("Goal A — verdict", verdict_a, color_a),
+                ("Reason", ra["reason"], COLORS["text_muted"]),
+            ]
+        )
     with c2:
         verdict_b = "RETURNABLE" if rb["returnable"] else "NOT RETURNABLE"
         color_b = COLORS["success"] if rb["returnable"] else COLORS["danger"]
-        metrics_row([
-            ("Goal B — verdict", verdict_b, color_b),
-            ("Reason", rb["reason"], COLORS["text_muted"]),
-        ])
+        metrics_row(
+            [
+                ("Goal B — verdict", verdict_b, color_b),
+                ("Reason", rb["reason"], COLORS["text_muted"]),
+            ]
+        )
 
     interpretation_block(
         "Goal A sits in a U-shaped corridor crafted to look attractive on "

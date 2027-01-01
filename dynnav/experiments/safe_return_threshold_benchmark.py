@@ -32,6 +32,7 @@ def run_safe_return_threshold_benchmark(
     closure_probabilities: tuple[float, ...] = (0.1, 0.3, 0.5, 0.7, 0.9),
     thresholds: tuple[float, ...] = (0.1, 0.3, 0.5, 0.7, 0.9, 0.99),
 ) -> list[SafeReturnThresholdRecord]:
+    """Run every case and return one record for each."""
     records: list[SafeReturnThresholdRecord] = []
     for probability in closure_probabilities:
         grid, start, goal, safe, model = multi_commitment_world(
@@ -68,6 +69,7 @@ def run_safe_return_threshold_benchmark(
 def summarize_safe_return_threshold(
     records: list[SafeReturnThresholdRecord],
 ) -> dict[str, object]:
+    """Aggregate the records for the result table."""
     if not records:
         raise ValueError("records cannot be empty")
     return {
@@ -102,6 +104,7 @@ def summarize_safe_return_threshold(
 def write_safe_return_threshold_artifacts(
     records: list[SafeReturnThresholdRecord], output_dir: str | Path
 ) -> None:
+    """Write the results to disk."""
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
     with (target / "trials.csv").open("w", newline="", encoding="utf-8") as handle:

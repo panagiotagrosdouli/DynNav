@@ -220,7 +220,7 @@ contributions/22_curriculum_rl/results/c22_curriculum_strategies.csv
 |---|---|
 | `adaptive` | Advance when rolling success rate crosses the stage threshold |
 | `fixed` | Advance after a fixed number of episodes |
-| `reverse` | Unsupported; raises `NotImplementedError` until goal-expansion semantics are implemented |
+| `reverse` | Trains in the final world from the start; the goal moves further away as the robot succeeds. Tested in code, not yet compared in a study |
 
 ---
 
@@ -316,9 +316,8 @@ silent random-policy fallback.
 
 The original synthetic strategy-evaluator artifacts remain separate and are not
 upgraded into learned-policy evidence. No curriculum benefit is established by
-the update regression tests. The `REVERSE` strategy now explicitly raises
-`NotImplementedError`; its goal-expansion semantics are still unsupported rather
-than silently doing nothing.
+the update regression tests. The `REVERSE` strategy
+keeps the final world and moves the goal away step by step; no study compares it yet.
 
 [C22 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c22)
 

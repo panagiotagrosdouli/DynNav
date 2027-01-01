@@ -9,6 +9,7 @@ import os
 import sys
 
 import numpy as np
+import pytest
 
 BASE = os.path.dirname(__file__)
 for pattern in [f"../{i:02d}_*" for i in range(19, 27)]:
@@ -135,6 +136,7 @@ class TestPPOAgent:
         assert ret.shape == (10,)
 
     def test_short_train(self):
+        pytest.importorskip("torch")
         log = self.agent.train(self.env, n_updates=3)
         assert len(log) == 3
         assert "mean_ep_reward" in log[0]

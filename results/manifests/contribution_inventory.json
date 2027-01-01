@@ -326,7 +326,7 @@
       "slug": "llm_mission_planner",
       "title": "LLM Mission Planner",
       "category": "language_planning",
-      "status": "Documentation Concept",
+      "status": "Experimental",
       "directory": "contributions/19_llm_mission_planner",
       "integrates_with": [
         "C05",
@@ -393,7 +393,7 @@
       "slug": "gaussian_splatting_mapper",
       "title": "Gaussian Splatting Mapper",
       "category": "neural_mapping",
-      "status": "Documentation Concept",
+      "status": "Experimental",
       "directory": "contributions/23_gaussian_splatting_mapper",
       "integrates_with": [
         "C03"
@@ -410,7 +410,7 @@
       "slug": "nerf_uncertainty",
       "title": "NeRF Uncertainty",
       "category": "neural_mapping",
-      "status": "Documentation Concept",
+      "status": "Experimental",
       "directory": "contributions/24_nerf_uncertainty",
       "integrates_with": [
         "C02",

@@ -33,7 +33,7 @@ class ResidualLearnedHeuristic:
 
         # φορτώνουμε το μοντέλο residual
         self.model = HeuristicNet(in_dim=4, hidden=hidden)
-        self.model.load_state_dict(torch.load(model_path, map_location=device))
+        self.model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
         self.model.to(device)
         self.model.eval()
 

@@ -29,6 +29,7 @@ class ProbabilityInterval:
     upper: float
 
     def validate(self, *, name: str = "probability interval") -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         if not isfinite(self.lower) or not isfinite(self.upper):
             raise ValueError(f"{name} bounds must be finite")
         if not 0.0 <= self.lower <= self.upper <= 1.0:
@@ -42,6 +43,7 @@ class PairwiseClosureConstraint:
     probability: ProbabilityInterval
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         if self.first == self.second:
             raise ValueError("pairwise constraint requires two distinct cells")
         self.probability.validate(name="pairwise probability interval")
@@ -55,6 +57,7 @@ class TopologyAmbiguitySet:
     pairwise: tuple[PairwiseClosureConstraint, ...] = ()
 
     def validate(self, grid: GridMap, *, max_hazard_cells: int = 12) -> None:
+        """Raise ``ValueError`` when a value is invalid or does not fit the grid."""
         grid.validate()
         if max_hazard_cells < 0:
             raise ValueError("max_hazard_cells must be non-negative")

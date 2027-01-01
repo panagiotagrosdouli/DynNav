@@ -108,7 +108,7 @@ class LearnedHeuristicWrapper:
     def __init__(self, model_path="heuristic_net_rich.pt", logger=None):
         self.device = torch.device("cpu")
         self.model = HeuristicNet(input_dim=11)
-        state = torch.load(model_path, map_location=self.device)
+        state = torch.load(model_path, map_location=self.device, weights_only=True)
         self.model.load_state_dict(state)
         self.model.to(self.device)
         self.model.eval()

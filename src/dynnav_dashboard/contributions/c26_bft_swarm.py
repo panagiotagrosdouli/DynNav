@@ -17,8 +17,11 @@ from ._common import (
 
 
 def _simulate_round(
-    n_robots: int, n_byzantine: int, true_heading_deg: float,
-    honest_noise_deg: float, seed: int,
+    n_robots: int,
+    n_byzantine: int,
+    true_heading_deg: float,
+    honest_noise_deg: float,
+    seed: int,
 ):
     """Each robot proposes a heading angle.
 
@@ -29,9 +32,7 @@ def _simulate_round(
     proposals = np.zeros(n_robots)
     honest_idx = np.arange(n_robots - n_byzantine)
     byz_idx = np.arange(n_robots - n_byzantine, n_robots)
-    proposals[honest_idx] = (
-        true_heading_deg + rng.normal(0, honest_noise_deg, len(honest_idx))
-    )
+    proposals[honest_idx] = true_heading_deg + rng.normal(0, honest_noise_deg, len(honest_idx))
     # Byzantine: extreme outliers
     skew = rng.choice([-1, 1], size=len(byz_idx))
     proposals[byz_idx] = true_heading_deg + skew * rng.uniform(80, 170, len(byz_idx))
@@ -46,7 +47,7 @@ def _trimmed_mean(values: np.ndarray, f: int) -> float:
     if 2 * f >= len(values):
         return float(np.median(values))
     sorted_v = np.sort(values)
-    trimmed = sorted_v[f:len(values) - f]
+    trimmed = sorted_v[f : len(values) - f]
     return float(trimmed.mean())
 
 
@@ -55,6 +56,7 @@ def _coordinate_wise_median(values: np.ndarray) -> float:
 
 
 def render(st_ctx=st) -> None:
+    """Draw the interactive panel of this contribution."""
     explanation_block(
         "C26 — Byzantine-Fault-Tolerant Swarm Consensus",
         "In a multi-robot swarm, a subset of robots may be compromised, "
@@ -76,7 +78,11 @@ def render(st_ctx=st) -> None:
     true_heading = 35.0
     f_byz = min(f_byz, max(0, n - 1))
     proposals, honest_idx, byz_idx = _simulate_round(
-        n, f_byz, true_heading, noise, seed,
+        n,
+        f_byz,
+        true_heading,
+        noise,
+        seed,
     )
 
     naive = float(proposals.mean())
@@ -85,33 +91,57 @@ def render(st_ctx=st) -> None:
 
     section_header("Per-robot proposals on the heading axis")
     fig = go.Figure()
-    fig.add_trace(go.Scatter(
-        x=proposals[honest_idx], y=np.zeros(len(honest_idx)) + 0.6,
-        mode="markers+text",
-        marker=dict(color=COLORS["secondary"], size=14, symbol="circle",
-                     line=dict(color="#0E1117", width=1.5)),
-        text=[f"R{i+1}" for i in honest_idx], textposition="top center",
-        textfont=dict(size=9, color=COLORS["text_muted"]),
-        name="Honest robots", hoverinfo="text",
-    ))
-    fig.add_trace(go.Scatter(
-        x=proposals[byz_idx], y=np.zeros(len(byz_idx)) - 0.6,
-        mode="markers+text",
-        marker=dict(color=COLORS["danger"], size=16, symbol="x",
-                     line=dict(color="#0E1117", width=1.5)),
-        text=[f"R{i+1}" for i in byz_idx], textposition="bottom center",
-        textfont=dict(size=9, color=COLORS["text_muted"]),
-        name="Byzantine robots", hoverinfo="text",
-    ))
+    fig.add_trace(
+        go.Scatter(
+            x=proposals[honest_idx],
+            y=np.zeros(len(honest_idx)) + 0.6,
+            mode="markers+text",
+            marker=dict(color=COLORS["secondary"], size=14, symbol="circle", line=dict(color="#0E1117", width=1.5)),
+            text=[f"R{i+1}" for i in honest_idx],
+            textposition="top center",
+            textfont=dict(size=9, color=COLORS["text_muted"]),
+            name="Honest robots",
+            hoverinfo="text",
+        )
+    )
+    fig.add_trace(
+        go.Scatter(
+            x=proposals[byz_idx],
+            y=np.zeros(len(byz_idx)) - 0.6,
+            mode="markers+text",
+            marker=dict(color=COLORS["danger"], size=16, symbol="x", line=dict(color="#0E1117", width=1.5)),
+            text=[f"R{i+1}" for i in byz_idx],
+            textposition="bottom center",
+            textfont=dict(size=9, color=COLORS["text_muted"]),
+            name="Byzantine robots",
+            hoverinfo="text",
+        )
+    )
     # Aggregator lines
-    fig.add_vline(x=true_heading, line_color=COLORS["success"], line_dash="solid",
-                   annotation_text="Ground truth", annotation_position="top")
-    fig.add_vline(x=naive, line_color=COLORS["danger"], line_dash="dot",
-                   annotation_text="Naive mean", annotation_position="bottom")
-    fig.add_vline(x=median, line_color=COLORS["primary"], line_dash="dash",
-                   annotation_text="Median", annotation_position="top")
-    fig.add_vline(x=trimmed, line_color=COLORS["highlight"], line_dash="dashdot",
-                   annotation_text="α-trimmed mean", annotation_position="bottom")
+    fig.add_vline(
+        x=true_heading,
+        line_color=COLORS["success"],
+        line_dash="solid",
+        annotation_text="Ground truth",
+        annotation_position="top",
+    )
+    fig.add_vline(
+        x=naive,
+        line_color=COLORS["danger"],
+        line_dash="dot",
+        annotation_text="Naive mean",
+        annotation_position="bottom",
+    )
+    fig.add_vline(
+        x=median, line_color=COLORS["primary"], line_dash="dash", annotation_text="Median", annotation_position="top"
+    )
+    fig.add_vline(
+        x=trimmed,
+        line_color=COLORS["highlight"],
+        line_dash="dashdot",
+        annotation_text="α-trimmed mean",
+        annotation_position="bottom",
+    )
     fig.update_xaxes(title="Proposed heading (deg)", range=[-185, 185])
     fig.update_yaxes(visible=False, range=[-1.5, 1.5])
     st.plotly_chart(apply_theme(fig, height=360), use_container_width=True)
@@ -120,26 +150,31 @@ def render(st_ctx=st) -> None:
     err_naive = abs(naive - true_heading)
     err_median = abs(median - true_heading)
     err_trim = abs(trimmed - true_heading)
-    fig2 = go.Figure(go.Bar(
-        x=["Naive mean", "Coordinate-wise median", "α-trimmed mean"],
-        y=[err_naive, err_median, err_trim],
-        marker_color=[COLORS["danger"], COLORS["primary"], COLORS["highlight"]],
-        text=[f"{err_naive:.1f}°", f"{err_median:.1f}°", f"{err_trim:.1f}°"],
-        textposition="auto",
-    ))
+    fig2 = go.Figure(
+        go.Bar(
+            x=["Naive mean", "Coordinate-wise median", "α-trimmed mean"],
+            y=[err_naive, err_median, err_trim],
+            marker_color=[COLORS["danger"], COLORS["primary"], COLORS["highlight"]],
+            text=[f"{err_naive:.1f}°", f"{err_median:.1f}°", f"{err_trim:.1f}°"],
+            textposition="auto",
+        )
+    )
     fig2.update_yaxes(title="Absolute heading error (deg)")
     st.plotly_chart(apply_theme(fig2, height=300), use_container_width=True)
 
     safe = n > 2 * f_byz
-    metrics_row([
-        ("Total robots", f"{n}", COLORS["primary"]),
-        ("Byzantine f", f"{f_byz}", COLORS["danger"]),
-        ("BFT condition n > 2f",
-         "SATISFIED" if safe else "VIOLATED",
-         COLORS["success"] if safe else COLORS["danger"]),
-        ("Median error", f"{err_median:.1f}°",
-         COLORS["success"] if err_median < 15 else COLORS["highlight"]),
-    ])
+    metrics_row(
+        [
+            ("Total robots", f"{n}", COLORS["primary"]),
+            ("Byzantine f", f"{f_byz}", COLORS["danger"]),
+            (
+                "BFT condition n > 2f",
+                "SATISFIED" if safe else "VIOLATED",
+                COLORS["success"] if safe else COLORS["danger"],
+            ),
+            ("Median error", f"{err_median:.1f}°", COLORS["success"] if err_median < 15 else COLORS["highlight"]),
+        ]
+    )
 
     interpretation_block(
         f"With n={n} and f={f_byz}, the BFT safety condition n > 2f is "

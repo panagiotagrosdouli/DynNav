@@ -67,6 +67,7 @@ class V4ExecutionScenario:
     assumed_detection_specificities: tuple[float, ...] | None = None
 
     def planning_arming_probabilities(self) -> tuple[float, ...]:
+        """Return the arming probabilities that the planner assumes."""
         return (
             self.arming_probabilities
             if self.assumed_arming_probabilities is None
@@ -74,6 +75,7 @@ class V4ExecutionScenario:
         )
 
     def planning_detection_sensitivities(self) -> tuple[float, ...]:
+        """Return the detector sensitivities that the planner assumes."""
         return (
             self.detection_sensitivities
             if self.assumed_detection_sensitivities is None
@@ -81,6 +83,7 @@ class V4ExecutionScenario:
         )
 
     def planning_detection_specificities(self) -> tuple[float, ...]:
+        """Return the detector specificities that the planner assumes."""
         return (
             self.detection_specificities
             if self.assumed_detection_specificities is None
@@ -88,6 +91,7 @@ class V4ExecutionScenario:
         )
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         self.grid.validate()
         self.hazard_model.validate(self.grid)
         n = len(self.hazard_model.closures)

@@ -23,21 +23,26 @@ from ._common import (
 
 
 def _social_field(
-    size: int, humans, sigma_intimate: float, sigma_social: float,
-    weight_intimate: float, weight_social: float,
+    size: int,
+    humans,
+    sigma_intimate: float,
+    sigma_social: float,
+    weight_intimate: float,
+    weight_social: float,
 ) -> np.ndarray:
     """Sum of two Gaussian discomfort fields around each human (intimate + social)."""
     Y, X = np.mgrid[0:size, 0:size]
     field = np.zeros((size, size), dtype=np.float32)
     for hx, hy in humans:
         d2 = (X - hx) ** 2 + (Y - hy) ** 2
-        field += weight_intimate * np.exp(-d2 / (2 * sigma_intimate ** 2))
-        field += weight_social * np.exp(-d2 / (2 * sigma_social ** 2))
+        field += weight_intimate * np.exp(-d2 / (2 * sigma_intimate**2))
+        field += weight_social * np.exp(-d2 / (2 * sigma_social**2))
     field = field / max(field.max(), 1e-6)
     return field.astype(np.float32)
 
 
 def render(st_ctx=st) -> None:
+    """Draw the interactive panel of this contribution."""
     explanation_block(
         "C10 — Human-Aware Navigation",
         "Mobile robots that share space with people must respect proxemics: "
@@ -76,7 +81,8 @@ def render(st_ctx=st) -> None:
     social_path = astar(grid, start, goal, risk_field=social, risk_weight=weight)
 
     def discomfort(path):
-        if not path: return 0.0
+        if not path:
+            return 0.0
         return float(np.mean([social[y, x] for x, y in path]))
 
     d_naive = discomfort(naive["path"])
@@ -86,26 +92,30 @@ def render(st_ctx=st) -> None:
     cmap, cpan = st.columns([1.5, 1.0], gap="large")
     with cmap:
         fig = go.Figure()
-        fig.add_trace(go.Heatmap(
-            z=social,
-            colorscale=[
-                [0.0, "rgba(14,17,23,0)"],
-                [0.5, "rgba(245,158,11,0.4)"],
-                [1.0, "rgba(239,68,68,0.85)"],
-            ],
-            showscale=True, colorbar=dict(title="Discomfort", thickness=10, len=0.65),
-            hoverinfo="skip", zmin=0.0, zmax=1.0,
-        ))
+        fig.add_trace(
+            go.Heatmap(
+                z=social,
+                colorscale=[
+                    [0.0, "rgba(14,17,23,0)"],
+                    [0.5, "rgba(245,158,11,0.4)"],
+                    [1.0, "rgba(239,68,68,0.85)"],
+                ],
+                showscale=True,
+                colorbar=dict(title="Discomfort", thickness=10, len=0.65),
+                hoverinfo="skip",
+                zmin=0.0,
+                zmax=1.0,
+            )
+        )
         fig.add_trace(grid_heatmap_trace(grid))
         if naive["success"]:
-            fig.add_trace(path_trace(naive["path"], COLORS["primary"],
-                                       "Shortest path", width=3))
+            fig.add_trace(path_trace(naive["path"], COLORS["primary"], "Shortest path", width=3))
         if social_path["success"]:
-            fig.add_trace(path_trace(social_path["path"], COLORS["secondary"],
-                                       "Social-aware path", width=3, dash="dot"))
+            fig.add_trace(
+                path_trace(social_path["path"], COLORS["secondary"], "Social-aware path", width=3, dash="dot")
+            )
         for i, (hx, hy) in enumerate(humans):
-            fig.add_trace(point_trace(hx, hy, COLORS["danger"],
-                                       f"Human {i+1}", symbol="circle", size=16))
+            fig.add_trace(point_trace(hx, hy, COLORS["danger"], f"Human {i+1}", symbol="circle", size=16))
         fig.add_trace(point_trace(*start, COLORS["primary"], "Start"))
         fig.add_trace(point_trace(*goal, COLORS["success"], "Goal", symbol="star", size=16))
         square_axes(fig, size)
@@ -113,23 +123,31 @@ def render(st_ctx=st) -> None:
 
     with cpan:
         section_header("Metrics")
-        metrics_row([
-            ("Shortest length", f"{naive['cost']:.2f}", COLORS["primary"]),
-            ("Social length", f"{social_path['cost']:.2f}", COLORS["secondary"]),
-        ])
+        metrics_row(
+            [
+                ("Shortest length", f"{naive['cost']:.2f}", COLORS["primary"]),
+                ("Social length", f"{social_path['cost']:.2f}", COLORS["secondary"]),
+            ]
+        )
         st.write("")
-        metrics_row([
-            ("Shortest discomfort", f"{d_naive:.3f}", COLORS["primary"]),
-            ("Social discomfort", f"{d_social:.3f}", COLORS["secondary"]),
-        ])
+        metrics_row(
+            [
+                ("Shortest discomfort", f"{d_naive:.3f}", COLORS["primary"]),
+                ("Social discomfort", f"{d_social:.3f}", COLORS["secondary"]),
+            ]
+        )
         st.write("")
         reduction = (1.0 - d_social / max(d_naive, 1e-6)) * 100
-        metrics_row([
-            ("Discomfort reduction", f"{reduction:+.1f}%", COLORS["success"]),
-            ("Length penalty",
-             f"{(social_path['cost'] - naive['cost']) / max(naive['cost'], 1e-6) * 100:+.1f}%",
-             COLORS["text_muted"]),
-        ])
+        metrics_row(
+            [
+                ("Discomfort reduction", f"{reduction:+.1f}%", COLORS["success"]),
+                (
+                    "Length penalty",
+                    f"{(social_path['cost'] - naive['cost']) / max(naive['cost'], 1e-6) * 100:+.1f}%",
+                    COLORS["text_muted"],
+                ),
+            ]
+        )
 
     interpretation_block(
         f"The social planner reduced cumulative discomfort by "

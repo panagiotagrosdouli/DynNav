@@ -49,7 +49,7 @@ class LearnedH:
 
         self.model = HeuristicNet(in_dim=4, hidden=64)
         self.model.load_state_dict(
-            torch.load(model_path, map_location="cpu")
+            torch.load(model_path, map_location="cpu", weights_only=True)
         )
         self.model.eval()
 
@@ -94,8 +94,14 @@ def viz_heatmap(grid_type="open", width=32, height=32, density=0.15):
         goal = (width-1, height-1)
         obstacles.discard(start); obstacles.discard(goal)
         problem = GridWorld(width, height, start, goal, obstacles)
+    elif grid_type == "rooms":
+        # four rooms; each inner wall has one door
+        middle_x, middle_y = width // 2, height // 2
+        doors = {(middle_x, height // 4), (middle_x, 3 * height // 4), (width // 4, middle_y), (3 * width // 4, middle_y)}
+        obstacles = {(middle_x, y) for y in range(height)} | {(x, middle_y) for x in range(width)}
+        problem = GridWorld(width, height, (0, 0), (width - 1, height - 1), obstacles - doors)
     else:
-        raise NotImplementedError("Μπορούμε να προσθέσουμε maze/rooms αργότερα")
+        raise ValueError(f"unknown grid type {grid_type!r}: use open or rooms")
 
     # compute h*
     h_star_map = dijkstra_from_goal(problem)

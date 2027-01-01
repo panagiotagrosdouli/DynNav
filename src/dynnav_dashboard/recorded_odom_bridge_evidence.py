@@ -7,6 +7,7 @@ import math
 
 
 def validate_bridge_report(result: dict, *, source_sha: str) -> dict:
+    """Raise ``ValueError`` unless the report has the expected form and scope."""
     if not isinstance(result, dict) or result.get("evidence_class") != "recorded_odometry_pose_candidate_frame_chain":
         raise ValueError("Not a recorded odometry-frame candidate report")
     if result.get("bag_sha256") != source_sha:
@@ -29,7 +30,7 @@ def validate_bridge_report(result: dict, *, source_sha: str) -> dict:
         raise ValueError("Header matching counts do not reconcile")
     for key in ("tolerance_ms", "absolute_header_difference_median_ms", "absolute_header_difference_max_ms"):
         value = matched.get(key)
-        if not isinstance(value, (float, int)) or not math.isfinite(value) or value < 0:
+        if not isinstance(value, float | int) or not math.isfinite(value) or value < 0:
             raise ValueError(f"Invalid header offset: {key}")
     if matched.get("clock_synchronization_proven") is not False or matched.get("tf_lookup_performed") is not False:
         raise ValueError("Nearest timestamp join cannot prove sync or TF")
@@ -37,4 +38,5 @@ def validate_bridge_report(result: dict, *, source_sha: str) -> dict:
 
 
 def parse_bridge_report(raw: str, *, source_sha: str) -> dict:
+    """Read a report from JSON text and validate it."""
     return validate_bridge_report(json.loads(raw), source_sha=source_sha)

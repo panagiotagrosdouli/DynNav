@@ -212,6 +212,7 @@ class RecoverabilityDStarLite:
         )
 
     def plan(self) -> DStarLiteResult:
+        """Compute the route from the current start."""
         t0 = time.perf_counter()
         if not self.grid.passable(self.start) or not self.grid.passable(self.goal):
             return self._result(None, 0, 0.0)
@@ -245,6 +246,7 @@ class RecoverabilityDStarLite:
                 self._update_vertex((x, y))
 
     def replan(self, *, new_start: GridCell | None = None) -> DStarLiteResult:
+        """Update the route after map changes, reusing earlier work."""
         if new_start is not None:
             if not self.grid.in_bounds(new_start):
                 raise ValueError("new start must be inside the grid")

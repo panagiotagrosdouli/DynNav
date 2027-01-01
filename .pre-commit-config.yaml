@@ -3,9 +3,12 @@ repos:
     rev: v0.5.7
     hooks:
       - id: ruff
-        args: [--fix]
-      - id: ruff-format
-  - repo: https://github.com/psf/black
-    rev: 24.8.0
+  - repo: local
     hooks:
-      - id: black
+      - id: contribution-catalogue
+        name: contribution catalogue
+        entry: python scripts/contribution_catalogue.py --check
+        language: python
+        additional_dependencies: [PyYAML]
+        files: ^(contributions/|configs/contributions/|docs/CONTRIBUTION_CATALOGUE\.md)
+        pass_filenames: false

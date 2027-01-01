@@ -969,7 +969,7 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as exc:
             navigator.get_logger().warning(f"Could not park blocker: {exc}")
         navigator.destroyNode()
-        rclpy.shutdown()
+        rclpy.try_shutdown()
 
     payload = _result_payload(
         status="completed",

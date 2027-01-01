@@ -104,6 +104,7 @@ class CampaignCorrelator:
         return CampaignLink(previous, current, score, tuple(reasons))
 
     def correlate(self, alerts: Iterable[SecurityAlert]) -> tuple[AttackCampaign, ...]:
+        """Group alerts that belong to one campaign."""
         ordered = sorted(alerts, key=lambda item: (item.timestamp, item.source_id, item.alert_type))
         if not ordered:
             return ()

@@ -21,6 +21,7 @@ class BetaClosurePosterior:
     closures: int = 0
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         if not isfinite(self.alpha) or not isfinite(self.beta):
             raise ValueError("beta posterior parameters must be finite")
         if self.alpha <= 0.0 or self.beta <= 0.0:
@@ -30,16 +31,19 @@ class BetaClosurePosterior:
 
     @property
     def mean(self) -> float:
+        """Posterior mean of the closure probability."""
         self.validate()
         return self.alpha / (self.alpha + self.beta)
 
     @property
     def variance(self) -> float:
+        """Posterior variance of the closure probability."""
         self.validate()
         total = self.alpha + self.beta
         return self.alpha * self.beta / (total * total * (total + 1.0))
 
     def credible_interval(self, mass: float = 0.95) -> tuple[float, float]:
+        """Return the central interval that holds ``mass`` of the posterior."""
         self.validate()
         if not 0.0 < mass < 1.0:
             raise ValueError("mass must be in (0, 1)")
@@ -76,6 +80,7 @@ class BetaClosurePosterior:
         return p * closed.variance + (1.0 - p) * open_.variance
 
     def expected_variance_reduction(self) -> float:
+        """Return how much one more observation is expected to reduce the variance."""
         return max(0.0, self.variance - self.expected_variance_after_one_exposure())
 
 
@@ -86,6 +91,7 @@ class SafeProbeCandidate:
     traversal_cost: float = 1.0
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         if self.hazard_index < 0:
             raise ValueError("hazard_index must be non-negative")
         if (

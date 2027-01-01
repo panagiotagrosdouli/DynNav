@@ -146,6 +146,7 @@ def run_geometric_heldout_benchmark(
     seeds: tuple[int, ...] = tuple(range(500)),
     recoverability_weight: float = 8.0,
 ) -> list[GeometricHeldoutRecord]:
+    """Run every case and return one record for each."""
     if not seeds:
         raise ValueError("seeds cannot be empty")
     records: list[GeometricHeldoutRecord] = []
@@ -236,6 +237,7 @@ def run_geometric_heldout_benchmark(
 def summarize_geometric_heldout(
     records: list[GeometricHeldoutRecord],
 ) -> dict[str, object]:
+    """Aggregate the records for the result table."""
     if not records:
         raise ValueError("records cannot be empty")
     summary: dict[str, object] = {}
@@ -282,6 +284,7 @@ def summarize_geometric_heldout(
 def write_geometric_heldout_artifacts(
     records: list[GeometricHeldoutRecord], output_dir: str | Path
 ) -> None:
+    """Write the results to disk."""
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
     with (target / "trials.csv").open("w", newline="", encoding="utf-8") as handle:

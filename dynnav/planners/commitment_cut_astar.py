@@ -21,6 +21,7 @@ class CommitmentCutAStarConfig:
     heuristic_weight: float = 1.0
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         if not math.isfinite(self.step_cost) or self.step_cost <= 0.0:
             raise ValueError("step_cost must be positive")
         if not math.isfinite(self.recoverability_weight) or self.recoverability_weight < 0.0:
@@ -93,17 +94,29 @@ def commitment_cut_astar(
     safe_cells: set[GridCell] | None = None,
     hazard_model: CommitmentHazardModel | None = None,
     config: CommitmentCutAStarConfig | None = None,
+    initial_activated_closures: frozenset[int] | None = None,
 ) -> CommitmentCutAStarResult:
-    """Plan over position/history using the critical-cut return upper bound."""
+    """Plan over position/history using the critical-cut return upper bound.
+
+    ``initial_activated_closures`` carries hazards that were activated before
+    this call. Replanning with them needs explicit ``safe_cells``, because the
+    current cell is not the place to return to.
+    """
     grid.validate()
     cfg = config or CommitmentCutAStarConfig()
     cfg.validate()
+    if initial_activated_closures and safe_cells is None:
+        raise ValueError("Replanning with activated history requires explicit safe_cells")
     safe = {start} if safe_cells is None else set(safe_cells)
     if not safe:
         raise ValueError("safe_cells cannot be empty")
     model = hazard_model or CommitmentHazardModel(())
     model.validate(grid)
     model.require_independent_hazards("commitment_cut_astar")
+    initial_active = frozenset(initial_activated_closures or ())
+    invalid = [index for index in initial_active if type(index) is not int or not 0 <= index < len(model.closures)]
+    if invalid:
+        raise ValueError(f"initial activated hazard indices are out of range: {invalid}")
 
     if not grid.in_bounds(start) or not grid.in_bounds(goal):
         raise ValueError("start and goal must be inside the grid")
@@ -111,7 +124,7 @@ def commitment_cut_astar(
         return CommitmentCutAStarResult((), False, float("inf"), 0, 0, 0.0, 0.0, 0.0, 0)
 
     t0 = time.perf_counter()
-    initial: AugmentedState = (start, frozenset())
+    initial: AugmentedState = (start, initial_active)
     frontier: list[tuple[float, int, float, AugmentedState]] = [(0.0, 0, 0.0, initial)]
     costs: dict[AugmentedState, float] = {initial: 0.0}
     parents: dict[AugmentedState, AugmentedState] = {}
@@ -169,5 +182,5 @@ def commitment_cut_astar(
 
     return CommitmentCutAStarResult(
         (), False, float("inf"), 0, expanded,
-        (time.perf_counter() - t0) * 1000.0, 0.0, 0.0, 0
+        (time.perf_counter() - t0) * 1000.0, 0.0, 0.0, len(initial_active)
     )

@@ -82,6 +82,7 @@ def run_repeated_timing_benchmark(
     planner_closure_probability: float = 0.5,
     recoverability_weight: float = 4.0,
 ) -> list[TimingRecord]:
+    """Run every case and return one record for each."""
     if repetitions < 2:
         raise ValueError("repetitions must be at least 2")
     if warmups < 0:
@@ -217,6 +218,7 @@ def run_repeated_timing_benchmark(
 
 
 def summarize_repeated_timings(records: list[TimingRecord]) -> dict[str, object]:
+    """Aggregate the records for the result table."""
     if not records:
         raise ValueError("records cannot be empty")
     summary: dict[str, object] = {}
@@ -250,6 +252,7 @@ def summarize_repeated_timings(records: list[TimingRecord]) -> dict[str, object]
 def write_repeated_timing_artifacts(
     records: list[TimingRecord], output_dir: str | Path
 ) -> None:
+    """Write the results to disk."""
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
     with (target / "trials.csv").open("w", newline="", encoding="utf-8") as handle:
@@ -266,6 +269,7 @@ def write_repeated_timing_artifacts(
 
 
 def main() -> None:
+    """Command line."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", default="results/repeated_timings")
     parser.add_argument("--repetitions", type=int, default=100)

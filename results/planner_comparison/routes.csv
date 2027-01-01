@@ -1,0 +1,481 @@
+scene,planner,found,steps,extra_steps,return_probability,expanded,milliseconds
+0,A*,True,18,0,0.015999999999999997,46,1.587
+0,Risk-aware A*,True,18,0,0.015999999999999997,50,253.341
+0,History-aware,True,18,0,1.0,41,81.988
+0,Compressed history,True,18,0,1.0,41,84.359
+0,Return cut (approximate),True,18,0,1.0,41,67.235
+0,Robust (worst dependence),True,18,0,1.0,41,1022.445
+0,Belief (arming 0.7),True,18,0,1.0,41,75.035
+0,Safe return >= 0.8,True,18,0,1.0,41,48.787
+1,A*,True,18,0,1.0,58,1.193
+1,Risk-aware A*,True,20,2,1.0,56,236.264
+1,History-aware,True,18,0,1.0,109,542.938
+1,Compressed history,True,18,0,1.0,109,451.567
+1,Return cut (approximate),True,18,0,1.0,109,158.574
+1,Robust (worst dependence),True,18,0,1.0,109,3141.439
+1,Belief (arming 0.7),True,18,0,1.0,109,1399.213
+1,Safe return >= 0.8,True,18,0,1.0,109,589.241
+2,A*,True,18,0,0.09999999999999998,79,1.9
+2,Risk-aware A*,True,18,0,1.0,81,266.418
+2,History-aware,True,18,0,1.0,127,385.101
+2,Compressed history,True,18,0,1.0,127,249.308
+2,Return cut (approximate),True,18,0,1.0,127,77.544
+2,Robust (worst dependence),True,18,0,1.0,127,1729.94
+2,Belief (arming 0.7),True,18,0,1.0,127,422.518
+2,Safe return >= 0.8,True,18,0,1.0,127,249.217
+3,A*,True,18,0,1.0,74,1.226
+3,Risk-aware A*,True,18,0,1.0,62,159.228
+3,History-aware,True,18,0,1.0,136,338.44
+3,Compressed history,True,18,0,1.0,136,338.842
+3,Return cut (approximate),True,18,0,1.0,136,119.077
+3,Robust (worst dependence),True,18,0,1.0,136,1961.83
+3,Belief (arming 0.7),True,18,0,1.0,136,814.253
+3,Safe return >= 0.8,True,18,0,1.0,136,338.756
+4,A*,True,18,0,1.0,78,1.225
+4,Risk-aware A*,True,18,0,1.0,64,178.305
+4,History-aware,True,18,0,1.0,279,976.955
+4,Compressed history,True,18,0,1.0,279,979.205
+4,Return cut (approximate),True,18,0,1.0,279,268.79
+4,Robust (worst dependence),True,18,0,1.0,279,4832.589
+4,Belief (arming 0.7),True,18,0,1.0,279,2196.865
+4,Safe return >= 0.8,True,18,0,1.0,279,1001.349
+5,A*,True,18,0,0.9999999999999999,49,0.837
+5,Risk-aware A*,True,18,0,1.0,45,131.457
+5,History-aware,True,18,0,0.9999999999999999,92,559.412
+5,Compressed history,True,18,0,0.9999999999999999,92,583.811
+5,Return cut (approximate),True,18,0,0.9999999999999999,92,186.628
+5,Robust (worst dependence),True,18,0,0.9999999999999999,92,2203.069
+5,Belief (arming 0.7),True,18,0,0.9999999999999999,92,1808.474
+5,Safe return >= 0.8,True,18,0,0.9999999999999999,92,555.298
+6,A*,True,18,0,0.9999999999999999,62,1.052
+6,Risk-aware A*,True,18,0,1.0,27,153.469
+6,History-aware,True,18,0,0.9999999999999999,94,284.49
+6,Compressed history,True,18,0,0.9999999999999999,94,284.659
+6,Return cut (approximate),True,18,0,0.9999999999999999,94,78.223
+6,Robust (worst dependence),True,18,0,0.9999999999999999,94,1614.917
+6,Belief (arming 0.7),True,18,0,0.9999999999999999,94,821.058
+6,Safe return >= 0.8,True,18,0,0.9999999999999999,94,383.08
+7,A*,True,18,0,0.7,36,0.627
+7,Risk-aware A*,True,20,2,1.0,47,160.312
+7,History-aware,True,18,0,1.0,46,131.79
+7,Compressed history,True,18,0,1.0,46,123.486
+7,Return cut (approximate),True,18,0,1.0,46,83.693
+7,Robust (worst dependence),True,18,0,1.0,46,589.138
+7,Belief (arming 0.7),True,18,0,1.0,46,188.344
+7,Safe return >= 0.8,True,18,0,1.0,46,115.759
+8,A*,True,18,0,0.9999999999999999,45,0.796
+8,Risk-aware A*,True,18,0,1.0,49,172.244
+8,History-aware,True,18,0,0.9999999999999999,90,699.405
+8,Compressed history,True,18,0,0.9999999999999999,90,653.322
+8,Return cut (approximate),True,18,0,0.9999999999999999,90,174.529
+8,Robust (worst dependence),True,18,0,0.9999999999999999,90,2438.333
+8,Belief (arming 0.7),True,18,0,0.9999999999999999,90,2746.944
+8,Safe return >= 0.8,True,18,0,0.9999999999999999,90,706.308
+9,A*,True,18,0,0.6999999999999998,41,0.714
+9,Risk-aware A*,True,18,0,0.7,39,135.615
+9,History-aware,True,20,2,1.0,88,145.248
+9,Compressed history,True,20,2,1.0,88,145.119
+9,Return cut (approximate),True,20,2,1.0,88,60.974
+9,Robust (worst dependence),True,20,2,1.0,88,1128.936
+9,Belief (arming 0.7),True,20,2,1.0,89,237.438
+9,Safe return >= 0.8,True,20,2,1.0,87,147.84
+10,A*,True,18,0,1.0,74,1.227
+10,Risk-aware A*,True,18,0,1.0,65,172.913
+10,History-aware,True,18,0,1.0,183,390.008
+10,Compressed history,True,18,0,1.0,183,375.562
+10,Return cut (approximate),True,18,0,1.0,183,193.472
+10,Robust (worst dependence),True,18,0,1.0,183,4904.881
+10,Belief (arming 0.7),True,18,0,1.0,183,1479.692
+10,Safe return >= 0.8,True,18,0,1.0,183,645.015
+11,A*,True,18,0,0.9999999999999998,55,0.917
+11,Risk-aware A*,True,18,0,1.0,47,226.112
+11,History-aware,True,18,0,0.9999999999999998,88,613.867
+11,Compressed history,True,18,0,0.9999999999999998,88,669.484
+11,Return cut (approximate),True,18,0,0.9999999999999998,88,405.815
+11,Robust (worst dependence),True,18,0,0.9999999999999998,88,3057.29
+11,Belief (arming 0.7),True,18,0,0.9999999999999998,88,2169.396
+11,Safe return >= 0.8,True,18,0,0.9999999999999998,88,939.296
+12,A*,True,18,0,1.0,83,3.194
+12,Risk-aware A*,True,18,0,1.0,75,435.363
+12,History-aware,True,18,0,1.0,168,851.216
+12,Compressed history,True,18,0,1.0,168,834.901
+12,Return cut (approximate),True,18,0,1.0,168,295.215
+12,Robust (worst dependence),True,18,0,1.0,168,5411.695
+12,Belief (arming 0.7),True,18,0,1.0,168,896.927
+12,Safe return >= 0.8,True,18,0,1.0,168,507.955
+13,A*,True,18,0,0.27999999999999997,68,1.406
+13,Risk-aware A*,True,18,0,0.28,74,258.045
+13,History-aware,True,18,0,1.0,219,1047.13
+13,Compressed history,True,18,0,1.0,219,832.715
+13,Return cut (approximate),True,18,0,1.0,219,309.534
+13,Robust (worst dependence),True,18,0,1.0,219,4125.598
+13,Belief (arming 0.7),True,18,0,1.0,219,2087.382
+13,Safe return >= 0.8,True,18,0,1.0,219,836.495
+14,A*,True,18,0,0.06999999999999998,40,0.718
+14,Risk-aware A*,True,18,0,0.06999999999999998,55,126.895
+14,History-aware,True,18,0,1.0,75,167.868
+14,Compressed history,True,18,0,1.0,75,170.718
+14,Return cut (approximate),True,18,0,1.0,75,63.032
+14,Robust (worst dependence),True,18,0,1.0,75,1020.705
+14,Belief (arming 0.7),True,18,0,1.0,75,301.44
+14,Safe return >= 0.8,True,18,0,1.0,75,166.905
+15,A*,True,18,0,1.0,73,1.172
+15,Risk-aware A*,True,18,0,1.0,65,178.45
+15,History-aware,True,18,0,1.0,277,1043.74
+15,Compressed history,True,18,0,1.0,277,1037.254
+15,Return cut (approximate),True,18,0,1.0,277,521.635
+15,Robust (worst dependence),True,18,0,1.0,277,5249.742
+15,Belief (arming 0.7),True,18,0,1.0,277,2438.492
+15,Safe return >= 0.8,True,18,0,1.0,277,1045.645
+16,A*,True,18,0,1.0,81,1.261
+16,Risk-aware A*,True,18,0,1.0,70,184.417
+16,History-aware,True,18,0,1.0,149,383.426
+16,Compressed history,True,18,0,1.0,149,381.179
+16,Return cut (approximate),True,18,0,1.0,149,152.659
+16,Robust (worst dependence),True,18,0,1.0,149,2141.181
+16,Belief (arming 0.7),True,18,0,1.0,149,746.423
+16,Safe return >= 0.8,True,18,0,1.0,149,381.047
+17,A*,True,18,0,0.009999999999999995,45,0.777
+17,Risk-aware A*,True,18,0,1.0,57,122.575
+17,History-aware,True,18,0,1.0,76,165.565
+17,Compressed history,True,18,0,1.0,76,164.383
+17,Return cut (approximate),True,18,0,1.0,76,71.743
+17,Robust (worst dependence),True,18,0,1.0,76,1038.099
+17,Belief (arming 0.7),True,18,0,1.0,76,280.286
+17,Safe return >= 0.8,True,18,0,1.0,76,162.285
+18,A*,True,18,0,1.0,59,0.993
+18,Risk-aware A*,True,18,0,1.0,29,155.913
+18,History-aware,True,18,0,1.0,91,268.221
+18,Compressed history,True,18,0,1.0,91,268.433
+18,Return cut (approximate),True,18,0,1.0,91,78.687
+18,Robust (worst dependence),True,18,0,1.0,91,1518.599
+18,Belief (arming 0.7),True,18,0,1.0,91,672.495
+18,Safe return >= 0.8,True,18,0,1.0,91,266.427
+19,A*,True,18,0,0.039999999999999994,40,0.681
+19,Risk-aware A*,True,20,2,0.09999999999999998,65,136.873
+19,History-aware,True,20,2,0.09999999999999998,159,476.343
+19,Compressed history,True,20,2,0.09999999999999998,159,481.505
+19,Return cut (approximate),True,20,2,0.09999999999999998,159,131.774
+19,Robust (worst dependence),True,20,2,0.09999999999999998,159,2379.638
+19,Belief (arming 0.7),True,20,2,0.09999999999999998,282,3014.365
+19,Safe return >= 0.8,False,,,,1612,9043.457
+20,A*,True,18,0,0.9999999999999997,60,0.964
+20,Risk-aware A*,True,18,0,1.0,55,156.966
+20,History-aware,True,18,0,0.9999999999999997,169,597.034
+20,Compressed history,True,18,0,0.9999999999999997,169,597.227
+20,Return cut (approximate),True,18,0,0.9999999999999997,169,163.472
+20,Robust (worst dependence),True,18,0,0.9999999999999997,169,2936.946
+20,Belief (arming 0.7),True,18,0,0.9999999999999997,169,1452.583
+20,Safe return >= 0.8,True,18,0,0.9999999999999997,169,607.946
+21,A*,True,18,0,1.0,51,0.858
+21,Risk-aware A*,True,20,2,1.0,53,155.547
+21,History-aware,True,18,0,1.0,138,516.155
+21,Compressed history,True,18,0,1.0,138,512.873
+21,Return cut (approximate),True,18,0,1.0,138,177.857
+21,Robust (worst dependence),True,18,0,1.0,135,2427.228
+21,Belief (arming 0.7),True,18,0,1.0,138,1426.005
+21,Safe return >= 0.8,True,18,0,1.0,138,502.872
+22,A*,True,18,0,0.9999999999999999,65,1.109
+22,Risk-aware A*,True,18,0,1.0,52,163.494
+22,History-aware,True,18,0,0.9999999999999999,96,267.372
+22,Compressed history,True,18,0,0.9999999999999999,96,269.526
+22,Return cut (approximate),True,18,0,0.9999999999999999,96,126.167
+22,Robust (worst dependence),True,18,0,0.9999999999999999,96,1437.0
+22,Belief (arming 0.7),True,18,0,0.9999999999999999,96,545.549
+22,Safe return >= 0.8,True,18,0,0.9999999999999999,96,267.512
+23,A*,True,18,0,1.0,61,1.001
+23,Risk-aware A*,True,18,0,1.0,49,131.87
+23,History-aware,True,18,0,1.0,148,580.406
+23,Compressed history,True,18,0,1.0,148,537.935
+23,Return cut (approximate),True,18,0,1.0,148,279.643
+23,Robust (worst dependence),True,18,0,1.0,148,2680.528
+23,Belief (arming 0.7),True,18,0,1.0,148,1172.054
+23,Safe return >= 0.8,True,18,0,1.0,148,522.583
+24,A*,True,18,0,0.4,71,1.132
+24,Risk-aware A*,True,18,0,1.0,68,187.954
+24,History-aware,True,18,0,1.0,212,872.921
+24,Compressed history,True,18,0,1.0,212,870.427
+24,Return cut (approximate),True,18,0,1.0,212,317.389
+24,Robust (worst dependence),True,18,0,1.0,212,4478.167
+24,Belief (arming 0.7),True,18,0,1.0,212,2119.43
+24,Safe return >= 0.8,True,18,0,1.0,212,879.432
+25,A*,True,18,0,1.0,72,1.187
+25,Risk-aware A*,True,18,0,1.0,53,166.693
+25,History-aware,True,18,0,1.0,149,471.421
+25,Compressed history,True,18,0,1.0,149,474.886
+25,Return cut (approximate),True,18,0,1.0,149,183.254
+25,Robust (worst dependence),True,18,0,1.0,149,2313.266
+25,Belief (arming 0.7),True,18,0,1.0,149,1072.324
+25,Safe return >= 0.8,True,18,0,1.0,149,470.108
+26,A*,True,18,0,0.9999999999999999,74,1.213
+26,Risk-aware A*,True,18,0,1.0,65,174.213
+26,History-aware,True,18,0,0.9999999999999999,122,406.005
+26,Compressed history,True,18,0,0.9999999999999999,122,408.297
+26,Return cut (approximate),True,18,0,0.9999999999999999,122,172.518
+26,Robust (worst dependence),True,18,0,0.9999999999999999,122,2042.176
+26,Belief (arming 0.7),True,18,0,0.9999999999999999,122,969.573
+26,Safe return >= 0.8,True,18,0,0.9999999999999999,122,411.136
+27,A*,True,18,0,1.0,64,1.356
+27,Risk-aware A*,True,18,0,1.0,60,175.281
+27,History-aware,True,18,0,1.0,142,793.042
+27,Compressed history,True,18,0,1.0,142,788.091
+27,Return cut (approximate),True,18,0,1.0,142,410.093
+27,Robust (worst dependence),True,18,0,1.0,142,2620.639
+27,Belief (arming 0.7),True,18,0,1.0,142,2493.859
+27,Safe return >= 0.8,True,18,0,1.0,142,797.902
+28,A*,True,18,0,1.0,54,0.909
+28,Risk-aware A*,True,18,0,1.0,36,146.069
+28,History-aware,True,18,0,1.0,102,344.763
+28,Compressed history,True,18,0,1.0,102,344.08
+28,Return cut (approximate),True,18,0,1.0,102,163.72
+28,Robust (worst dependence),True,18,0,1.0,102,1697.953
+28,Belief (arming 0.7),True,18,0,1.0,102,829.893
+28,Safe return >= 0.8,True,18,0,1.0,102,342.99
+29,A*,True,18,0,1.0,67,1.095
+29,Risk-aware A*,True,18,0,1.0,60,157.007
+29,History-aware,True,18,0,1.0,79,276.107
+29,Compressed history,True,18,0,1.0,79,279.707
+29,Return cut (approximate),True,18,0,1.0,79,81.212
+29,Robust (worst dependence),True,18,0,1.0,79,1382.027
+29,Belief (arming 0.7),True,18,0,1.0,79,800.492
+29,Safe return >= 0.8,True,18,0,1.0,79,275.453
+30,A*,True,18,0,1.0,59,0.99
+30,Risk-aware A*,True,18,0,1.0,51,174.401
+30,History-aware,True,18,0,1.0,124,410.43
+30,Compressed history,True,18,0,1.0,124,408.223
+30,Return cut (approximate),True,18,0,1.0,124,142.121
+30,Robust (worst dependence),True,18,0,1.0,124,2280.539
+30,Belief (arming 0.7),True,18,0,1.0,124,856.037
+30,Safe return >= 0.8,True,18,0,1.0,124,409.487
+31,A*,True,18,0,0.0009999999999999994,58,1.021
+31,Risk-aware A*,True,18,0,0.009999999999999995,72,138.699
+31,History-aware,True,18,0,0.09999999999999998,989,3882.911
+31,Compressed history,True,18,0,0.09999999999999998,989,3843.122
+31,Return cut (approximate),True,18,0,0.09999999999999998,989,1096.138
+31,Robust (worst dependence),True,18,0,0.09999999999999998,989,19625.79
+31,Belief (arming 0.7),True,18,0,0.09999999999999998,2676,37985.633
+31,Safe return >= 0.8,False,,,,1056,3792.747
+32,A*,True,18,0,0.7,48,0.813
+32,Risk-aware A*,True,20,2,0.7,58,140.144
+32,History-aware,True,18,0,1.0,86,128.092
+32,Compressed history,True,18,0,1.0,86,125.544
+32,Return cut (approximate),True,18,0,1.0,86,61.098
+32,Robust (worst dependence),True,18,0,1.0,86,1091.832
+32,Belief (arming 0.7),True,18,0,1.0,86,211.806
+32,Safe return >= 0.8,True,18,0,1.0,86,134.579
+33,A*,True,18,0,0.09999999999999998,50,0.868
+33,Risk-aware A*,True,18,0,1.0,42,172.964
+33,History-aware,True,18,0,1.0,63,209.923
+33,Compressed history,True,18,0,1.0,63,201.079
+33,Return cut (approximate),True,18,0,1.0,63,112.332
+33,Robust (worst dependence),True,18,0,1.0,63,1156.682
+33,Belief (arming 0.7),True,18,0,1.0,63,383.361
+33,Safe return >= 0.8,True,18,0,1.0,63,196.206
+34,A*,True,18,0,1.0,61,1.04
+34,Risk-aware A*,True,18,0,1.0,52,150.365
+34,History-aware,True,18,0,1.0,117,401.646
+34,Compressed history,True,18,0,1.0,117,704.464
+34,Return cut (approximate),True,18,0,1.0,117,239.756
+34,Robust (worst dependence),True,18,0,1.0,117,2358.073
+34,Belief (arming 0.7),True,18,0,1.0,117,1077.118
+34,Safe return >= 0.8,True,18,0,1.0,117,398.798
+35,A*,True,18,0,1.0,48,0.839
+35,Risk-aware A*,True,22,4,1.0,62,149.042
+35,History-aware,True,18,0,1.0,98,356.814
+35,Compressed history,True,18,0,1.0,98,355.232
+35,Return cut (approximate),True,18,0,1.0,98,179.534
+35,Robust (worst dependence),True,18,0,1.0,98,1563.546
+35,Belief (arming 0.7),True,18,0,1.0,98,854.063
+35,Safe return >= 0.8,True,18,0,1.0,98,355.685
+36,A*,True,18,0,0.9999999999999999,76,1.195
+36,Risk-aware A*,True,18,0,1.0,67,174.834
+36,History-aware,True,18,0,0.9999999999999999,215,614.241
+36,Compressed history,True,18,0,0.9999999999999999,215,616.865
+36,Return cut (approximate),True,18,0,0.9999999999999999,215,221.183
+36,Robust (worst dependence),True,18,0,0.9999999999999999,215,3626.819
+36,Belief (arming 0.7),True,18,0,0.9999999999999999,215,1313.979
+36,Safe return >= 0.8,True,18,0,0.9999999999999999,215,711.625
+37,A*,True,18,0,1.0,61,1.035
+37,Risk-aware A*,True,18,0,1.0,55,173.725
+37,History-aware,True,18,0,1.0,281,1870.395
+37,Compressed history,True,18,0,1.0,281,1807.172
+37,Return cut (approximate),True,18,0,1.0,281,702.433
+37,Robust (worst dependence),True,18,0,1.0,281,8287.863
+37,Belief (arming 0.7),True,18,0,1.0,281,9560.567
+37,Safe return >= 0.8,True,18,0,1.0,281,3438.352
+38,A*,True,18,0,1.0,36,0.634
+38,Risk-aware A*,True,18,0,1.0,31,280.387
+38,History-aware,True,18,0,1.0,56,527.053
+38,Compressed history,True,18,0,1.0,56,535.481
+38,Return cut (approximate),True,18,0,1.0,56,322.111
+38,Robust (worst dependence),True,18,0,1.0,56,2608.087
+38,Belief (arming 0.7),True,18,0,1.0,56,797.24
+38,Safe return >= 0.8,True,18,0,1.0,56,425.116
+39,A*,True,18,0,1.0,82,2.35
+39,Risk-aware A*,True,18,0,1.0,55,361.789
+39,History-aware,True,18,0,1.0,158,612.288
+39,Compressed history,True,18,0,1.0,158,547.154
+39,Return cut (approximate),True,18,0,1.0,158,199.349
+39,Robust (worst dependence),True,18,0,1.0,158,2682.181
+39,Belief (arming 0.7),True,18,0,1.0,158,681.011
+39,Safe return >= 0.8,True,18,0,1.0,158,352.569
+40,A*,True,18,0,0.9999999999999999,75,1.208
+40,Risk-aware A*,True,18,0,1.0,67,180.148
+40,History-aware,True,18,0,0.9999999999999999,119,290.605
+40,Compressed history,True,18,0,0.9999999999999999,119,291.353
+40,Return cut (approximate),True,18,0,0.9999999999999999,119,117.82
+40,Robust (worst dependence),True,18,0,0.9999999999999999,119,2220.37
+40,Belief (arming 0.7),True,18,0,0.9999999999999999,119,545.963
+40,Safe return >= 0.8,True,18,0,0.9999999999999999,119,294.152
+41,A*,True,18,0,0.006999999999999997,43,0.742
+41,Risk-aware A*,True,18,0,0.006999999999999997,69,123.839
+41,History-aware,True,20,2,0.009999999999999995,145,272.776
+41,Compressed history,True,20,2,0.009999999999999995,145,270.479
+41,Return cut (approximate),True,20,2,0.009999999999999995,145,138.814
+41,Robust (worst dependence),True,20,2,0.009999999999999995,145,1902.722
+41,Belief (arming 0.7),True,20,2,0.009999999999999995,855,9739.383
+41,Safe return >= 0.8,False,,,,158,250.952
+42,A*,True,18,0,0.4,55,1.016
+42,Risk-aware A*,True,18,0,1.0,43,155.596
+42,History-aware,True,18,0,1.0,145,525.318
+42,Compressed history,True,18,0,1.0,145,492.554
+42,Return cut (approximate),True,18,0,1.0,145,259.971
+42,Robust (worst dependence),True,18,0,1.0,145,2507.506
+42,Belief (arming 0.7),True,18,0,1.0,145,1152.328
+42,Safe return >= 0.8,True,18,0,1.0,145,457.646
+43,A*,True,18,0,0.09999999999999998,48,0.806
+43,Risk-aware A*,True,18,0,0.09999999999999998,68,167.555
+43,History-aware,True,20,2,1.0,219,832.621
+43,Compressed history,True,20,2,1.0,219,803.968
+43,Return cut (approximate),True,20,2,1.0,219,235.236
+43,Robust (worst dependence),True,20,2,1.0,219,4389.929
+43,Belief (arming 0.7),True,20,2,1.0,273,3495.237
+43,Safe return >= 0.8,True,20,2,1.0,219,1439.531
+44,A*,True,20,0,1.0,52,2.094
+44,Risk-aware A*,True,20,0,1.0,41,186.921
+44,History-aware,True,20,0,1.0,71,593.052
+44,Compressed history,True,20,0,1.0,71,524.381
+44,Return cut (approximate),True,20,0,1.0,71,225.039
+44,Robust (worst dependence),True,20,0,1.0,71,2890.575
+44,Belief (arming 0.7),True,20,0,1.0,97,2435.956
+44,Safe return >= 0.8,True,20,0,1.0,71,613.322
+45,A*,True,18,0,0.7,40,2.061
+45,Risk-aware A*,True,18,0,0.9999999999999999,38,204.883
+45,History-aware,True,18,0,0.9999999999999999,44,104.508
+45,Compressed history,True,18,0,0.9999999999999999,44,112.503
+45,Return cut (approximate),True,18,0,0.9999999999999999,44,66.61
+45,Robust (worst dependence),True,18,0,0.9999999999999999,44,734.866
+45,Belief (arming 0.7),True,18,0,0.9999999999999999,44,136.978
+45,Safe return >= 0.8,True,18,0,0.9999999999999999,44,78.481
+46,A*,True,18,0,1.0,75,1.191
+46,Risk-aware A*,True,18,0,0.9999999999999999,69,185.791
+46,History-aware,True,18,0,1.0,254,1112.298
+46,Compressed history,True,18,0,1.0,254,1111.261
+46,Return cut (approximate),True,18,0,1.0,254,362.509
+46,Robust (worst dependence),True,18,0,1.0,254,4912.5
+46,Belief (arming 0.7),True,18,0,1.0,254,3144.414
+46,Safe return >= 0.8,True,18,0,1.0,254,1141.246
+47,A*,True,18,0,0.09999999999999998,52,0.943
+47,Risk-aware A*,True,18,0,1.0,62,169.308
+47,History-aware,True,18,0,1.0,149,593.272
+47,Compressed history,True,18,0,1.0,149,602.695
+47,Return cut (approximate),True,18,0,1.0,149,294.677
+47,Robust (worst dependence),True,18,0,1.0,149,4211.883
+47,Belief (arming 0.7),True,18,0,1.0,149,1992.808
+47,Safe return >= 0.8,True,18,0,1.0,149,1257.15
+48,A*,True,18,0,0.009999999999999997,54,2.105
+48,Risk-aware A*,True,20,2,0.09999999999999998,70,323.899
+48,History-aware,True,18,0,1.0,61,206.982
+48,Compressed history,True,18,0,1.0,61,195.932
+48,Return cut (approximate),True,18,0,1.0,61,110.72
+48,Robust (worst dependence),True,18,0,1.0,61,1014.508
+48,Belief (arming 0.7),True,18,0,1.0,61,262.873
+48,Safe return >= 0.8,True,18,0,1.0,61,137.908
+49,A*,True,18,0,0.09999999999999998,78,1.296
+49,Risk-aware A*,True,18,0,1.0,79,174.579
+49,History-aware,True,18,0,1.0,123,338.82
+49,Compressed history,True,18,0,1.0,123,338.657
+49,Return cut (approximate),True,18,0,1.0,123,159.061
+49,Robust (worst dependence),True,18,0,1.0,123,1942.118
+49,Belief (arming 0.7),True,18,0,1.0,123,825.746
+49,Safe return >= 0.8,True,18,0,1.0,123,429.546
+50,A*,True,18,0,0.6399999999999999,34,0.602
+50,Risk-aware A*,True,18,0,0.6399999999999999,58,176.717
+50,History-aware,True,18,0,1.0,35,103.313
+50,Compressed history,True,18,0,1.0,35,101.302
+50,Return cut (approximate),True,18,0,0.6399999999999999,39,58.089
+50,Robust (worst dependence),True,18,0,1.0,35,547.387
+50,Belief (arming 0.7),True,18,0,1.0,35,233.674
+50,Safe return >= 0.8,True,18,0,1.0,35,100.418
+51,A*,True,18,0,1.0,65,1.083
+51,Risk-aware A*,True,18,0,1.0,26,147.151
+51,History-aware,True,18,0,1.0,80,179.516
+51,Compressed history,True,18,0,1.0,80,179.123
+51,Return cut (approximate),True,18,0,1.0,80,65.206
+51,Robust (worst dependence),True,18,0,1.0,80,1184.719
+51,Belief (arming 0.7),True,18,0,1.0,80,326.618
+51,Safe return >= 0.8,True,18,0,1.0,80,179.101
+52,A*,True,18,0,1.0,66,1.068
+52,Risk-aware A*,True,18,0,1.0,54,165.189
+52,History-aware,True,18,0,1.0,82,173.192
+52,Compressed history,True,18,0,1.0,82,174.141
+52,Return cut (approximate),True,18,0,1.0,82,107.016
+52,Robust (worst dependence),True,18,0,1.0,82,1271.14
+52,Belief (arming 0.7),True,18,0,1.0,82,322.094
+52,Safe return >= 0.8,True,18,0,1.0,82,176.76
+53,A*,True,18,0,0.28,41,0.7
+53,Risk-aware A*,True,18,0,0.28,41,126.799
+53,History-aware,True,18,0,0.7,390,1455.566
+53,Compressed history,True,18,0,0.7,390,1464.532
+53,Return cut (approximate),True,18,0,0.7,390,436.254
+53,Robust (worst dependence),True,18,0,0.7,380,6337.926
+53,Belief (arming 0.7),True,18,0,0.7,452,10088.858
+53,Safe return >= 0.8,False,,,,528,1117.094
+54,A*,True,18,0,1.0,76,1.209
+54,Risk-aware A*,True,18,0,1.0,72,166.394
+54,History-aware,True,18,0,1.0,162,546.914
+54,Compressed history,True,18,0,1.0,162,531.355
+54,Return cut (approximate),True,18,0,1.0,162,175.002
+54,Robust (worst dependence),True,18,0,1.0,162,3055.908
+54,Belief (arming 0.7),True,18,0,1.0,162,1368.482
+54,Safe return >= 0.8,True,18,0,1.0,162,689.088
+55,A*,True,18,0,0.9999999999999999,57,1.113
+55,Risk-aware A*,True,18,0,1.0,51,202.562
+55,History-aware,True,18,0,0.9999999999999999,95,340.487
+55,Compressed history,True,18,0,0.9999999999999999,95,324.711
+55,Return cut (approximate),True,18,0,0.9999999999999999,95,109.334
+55,Robust (worst dependence),True,18,0,0.9999999999999999,95,1576.259
+55,Belief (arming 0.7),True,18,0,0.9999999999999999,95,779.716
+55,Safe return >= 0.8,True,18,0,0.9999999999999999,95,318.494
+56,A*,True,18,0,1.0,75,1.175
+56,Risk-aware A*,True,18,0,1.0,65,173.249
+56,History-aware,True,18,0,1.0,236,916.305
+56,Compressed history,True,18,0,1.0,236,1081.139
+56,Return cut (approximate),True,18,0,1.0,236,305.898
+56,Robust (worst dependence),True,18,0,1.0,236,4681.978
+56,Belief (arming 0.7),True,18,0,1.0,236,2552.135
+56,Safe return >= 0.8,True,18,0,1.0,236,916.991
+57,A*,True,18,0,1.0,65,1.05
+57,Risk-aware A*,True,18,0,1.0,56,135.649
+57,History-aware,True,18,0,1.0,107,193.889
+57,Compressed history,True,18,0,1.0,107,195.209
+57,Return cut (approximate),True,18,0,1.0,107,107.074
+57,Robust (worst dependence),True,18,0,1.0,107,1623.192
+57,Belief (arming 0.7),True,18,0,1.0,107,393.112
+57,Safe return >= 0.8,True,18,0,1.0,107,207.3
+58,A*,True,18,0,0.9999999999999999,86,1.375
+58,Risk-aware A*,True,18,0,1.0,75,201.555
+58,History-aware,True,18,0,0.9999999999999999,129,356.662
+58,Compressed history,True,18,0,0.9999999999999999,129,347.674
+58,Return cut (approximate),True,18,0,0.9999999999999999,130,109.074
+58,Robust (worst dependence),True,18,0,0.9999999999999999,129,1999.463
+58,Belief (arming 0.7),True,18,0,0.9999999999999999,129,842.006
+58,Safe return >= 0.8,True,18,0,0.9999999999999999,129,347.25
+59,A*,True,18,0,1.0,66,1.079
+59,Risk-aware A*,True,18,0,0.9999999999999998,59,229.909
+59,History-aware,True,18,0,1.0,109,368.114
+59,Compressed history,True,18,0,1.0,109,291.949
+59,Return cut (approximate),True,18,0,1.0,109,109.546
+59,Robust (worst dependence),True,18,0,1.0,109,1541.36
+59,Belief (arming 0.7),True,18,0,1.0,109,626.996
+59,Safe return >= 0.8,True,18,0,1.0,109,277.626

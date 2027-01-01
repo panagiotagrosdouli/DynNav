@@ -1,5 +1,20 @@
 # Changes
 
+## 2027-01-01 · One project that installs, runs and explains itself
+
+- **Corrected:** the dashboard panels of C21 and C22 drew invented learning curves. They now show the kept trainings. Several captions of other panels claimed more than the code does, and now say what it does.
+- Every contribution page shows what was measured before the interactive demonstration. Controls that did nothing now work, and a test moves every control on every page.
+- New guides: `docs/PLANNERS.md`, `docs/ROS2_GUIDE.md`, `docs/TROUBLESHOOTING.md`, and a generated `docs/CONTRIBUTION_CATALOGUE.md` with inputs, outputs and needs of C01–C27.
+- New comparison of eight planners on 60 random grids: `results/planner_comparison/RESULTS.md`.
+- One test file checks all planners against a complete search and for invalid input. `commitment_cut_astar` can now replan with hazards that are already active.
+- Benchmarks record how they were made and do not replace kept results.
+- C22: the reverse curriculum existed only in name. It is implemented.
+- C19, C23 and C24 were still listed as concepts only. They have code and tests, and are now listed as experimental.
+- `ruff check .` covers the whole repository, and `mypy` covers the planners. Model files are loaded without running code from them.
+- **Fixed:** the C++ planner checked its hazard cells before the map had arrived, and then Nav2 sometimes did not start. It now waits up to three seconds for the map. Two ROS nodes stop without an error.
+- The C27 recording workflow failed since 2026-12-31 because it did not pass its RViz file. It does now.
+- The ROS package `dynnav_nav2_benchmark` now names three packages that it needs.
+
 ## 2026-12-31 · Robots that drive with their own algorithm
 
 - 19 robots that only watched their sensors in their ROS 2 missions now drive in Gazebo, and their contribution decides what they do. 760 drives, protocol committed first: `results/closed_loop/RESULTS.md`. It helped in 12 of 19. For C12, C15, C16, C17, C20, C23 and C24 no difference was shown.

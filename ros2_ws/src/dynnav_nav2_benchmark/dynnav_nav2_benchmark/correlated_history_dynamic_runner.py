@@ -539,7 +539,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if all(item["valid_trial"] for item in trials) else 2
     finally:
         nav.destroy_node()
-        rclpy.shutdown()
+        rclpy.try_shutdown()
 
 
 if __name__ == "__main__":

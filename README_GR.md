@@ -132,6 +132,8 @@ pytest -q
 streamlit run app/dashboard.py
 ```
 
+[Ποιον planner να διαλέξω](docs/PLANNERS.md) · [ROS 2 και Gazebo](docs/ROS2_GUIDE.md) · [Κατάλογος συνεισφορών](docs/CONTRIBUTION_CATALOGUE.md) · [Αν κάτι δεν ξεκινά](docs/TROUBLESHOOTING.md)
+
 [Οδηγός αποθετηρίου](docs/REPOSITORY_GUIDE.md) · [ROS 2 Jazzy](ros2_ws/) · [Πρωτόκολλα αναπαραγωγής](docs/REPRODUCIBILITY.md).
 
 ## 6. Δομή αποθετηρίου

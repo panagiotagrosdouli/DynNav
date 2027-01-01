@@ -42,6 +42,7 @@ class BeliefRouteRegime:
     recoverability_weight: float = 8.0
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         for name, value in (
             ("prior_arming_probability", self.prior_arming_probability),
             ("sensitivity", self.sensitivity),
@@ -270,6 +271,7 @@ def run_belief_route_development_benchmark(
 def summarize_belief_route_records(
     records: list[BeliefRouteRecord],
 ) -> dict[str, dict[str, dict[str, float]]]:
+    """Aggregate the records for the result table."""
     summary: dict[str, dict[str, dict[str, float]]] = {}
     groups: dict[tuple[str, str], list[BeliefRouteRecord]] = {}
     for record in records:
@@ -301,6 +303,7 @@ def write_belief_route_artifacts(
     records: list[BeliefRouteRecord],
     output_dir: str | Path,
 ) -> None:
+    """Write the results to disk."""
     if not records:
         raise ValueError("records cannot be empty")
     destination = Path(output_dir)

@@ -38,6 +38,7 @@ class OneStepActivationDecisionProblem:
     continue_cost: float = 0.0
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         for name in (
             "activation_probability",
             "closure_probability",

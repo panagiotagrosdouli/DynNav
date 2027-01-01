@@ -23,7 +23,9 @@ TRACKS = {
     "Retained results and summaries": ("results",),
 }
 # Deliberately do not expose binary/raw datasets, encrypted material or secrets.
-EXTENSIONS = frozenset({".py", ".md", ".yaml", ".yml", ".json", ".toml", ".tex", ".tsx", ".ts", ".sh", ".cpp", ".hpp", ".h", ".xml"})
+EXTENSIONS = frozenset(
+    {".py", ".md", ".yaml", ".yml", ".json", ".toml", ".tex", ".tsx", ".ts", ".sh", ".cpp", ".hpp", ".h", ".xml"}
+)
 IGNORE_PARTS = frozenset({".git", ".venv", "__pycache__", "node_modules", ".next", "secrets", "private", "raw"})
 MAX_FILES_PER_SECTION = 2500
 

@@ -15,7 +15,6 @@ from ._common import (
     interpretation_block,
     metrics_row,
     section_header,
-    square_axes,
 )
 
 
@@ -29,6 +28,7 @@ def _waypoint_chain(seed: int, base_station: tuple[float, float], scale: float =
 
 
 def render(st_ctx=st) -> None:
+    """Draw the interactive panel of this contribution."""
     explanation_block(
         "C06 — Energy & Connectivity Constraints",
         "Two hard constraints quietly dominate field robotics: battery and "
@@ -64,10 +64,7 @@ def render(st_ctx=st) -> None:
             infeasible_reason = f"link broken at WP{i+1} ({link:.1f} m > {link_radius:.1f} m)"
             break
         if cum_energy + e > battery:
-            infeasible_reason = (
-                f"battery exhausted at WP{i+1} "
-                f"({cum_energy + e:.1f} Wh > {battery:.1f} Wh)"
-            )
+            infeasible_reason = f"battery exhausted at WP{i+1} " f"({cum_energy + e:.1f} Wh > {battery:.1f} Wh)"
             break
         cum_energy += e
         feasible_idx = i + 1
@@ -79,69 +76,96 @@ def render(st_ctx=st) -> None:
     fig = go.Figure()
     # Link disc
     theta = np.linspace(0, 2 * np.pi, 80)
-    fig.add_trace(go.Scatter(
-        x=base[0] + link_radius * np.cos(theta),
-        y=base[1] + link_radius * np.sin(theta),
-        fill="toself", mode="lines",
-        line=dict(color=COLORS["secondary"], width=1, dash="dot"),
-        fillcolor="rgba(34,211,238,0.08)", name="Link coverage",
-        hoverinfo="skip",
-    ))
+    fig.add_trace(
+        go.Scatter(
+            x=base[0] + link_radius * np.cos(theta),
+            y=base[1] + link_radius * np.sin(theta),
+            fill="toself",
+            mode="lines",
+            line=dict(color=COLORS["secondary"], width=1, dash="dot"),
+            fillcolor="rgba(34,211,238,0.08)",
+            name="Link coverage",
+            hoverinfo="skip",
+        )
+    )
     # Base
-    fig.add_trace(go.Scatter(
-        x=[base[0]], y=[base[1]], mode="markers+text",
-        marker=dict(color=COLORS["primary"], size=18, symbol="square",
-                    line=dict(color="#0E1117", width=2)),
-        text=["Base"], textposition="top center",
-        name="Base station",
-    ))
+    fig.add_trace(
+        go.Scatter(
+            x=[base[0]],
+            y=[base[1]],
+            mode="markers+text",
+            marker=dict(color=COLORS["primary"], size=18, symbol="square", line=dict(color="#0E1117", width=2)),
+            text=["Base"],
+            textposition="top center",
+            name="Base station",
+        )
+    )
     # Waypoints
     wx = [p[0] for p in waypoints]
     wy = [p[1] for p in waypoints]
-    colors_pts = [
-        COLORS["success"] if i < feasible_idx else COLORS["danger"]
-        for i in range(len(waypoints))
-    ]
-    fig.add_trace(go.Scatter(
-        x=wx, y=wy, mode="markers+text",
-        marker=dict(color=colors_pts, size=12,
-                    line=dict(color="#0E1117", width=1.5)),
-        text=[f"WP{i+1}" for i in range(len(waypoints))],
-        textposition="bottom center",
-        textfont=dict(color="rgba(230,237,243,0.85)"),
-        name="Waypoints", hoverinfo="text",
-    ))
+    colors_pts = [COLORS["success"] if i < feasible_idx else COLORS["danger"] for i in range(len(waypoints))]
+    fig.add_trace(
+        go.Scatter(
+            x=wx,
+            y=wy,
+            mode="markers+text",
+            marker=dict(color=colors_pts, size=12, line=dict(color="#0E1117", width=1.5)),
+            text=[f"WP{i+1}" for i in range(len(waypoints))],
+            textposition="bottom center",
+            textfont=dict(color="rgba(230,237,243,0.85)"),
+            name="Waypoints",
+            hoverinfo="text",
+        )
+    )
     # Feasible polyline
     if feasible_idx >= 1:
         fxs = [base[0]] + wx[:feasible_idx]
         fys = [base[1]] + wy[:feasible_idx]
-        fig.add_trace(go.Scatter(
-            x=fxs, y=fys, mode="lines", name="Feasible segment",
-            line=dict(color=COLORS["success"], width=3),
-        ))
+        fig.add_trace(
+            go.Scatter(
+                x=fxs,
+                y=fys,
+                mode="lines",
+                name="Feasible segment",
+                line=dict(color=COLORS["success"], width=3),
+            )
+        )
     # Infeasible tail
     if feasible_idx < len(waypoints):
-        ixs = wx[max(feasible_idx - 1, 0):]
-        iys = wy[max(feasible_idx - 1, 0):]
+        ixs = wx[max(feasible_idx - 1, 0) :]
+        iys = wy[max(feasible_idx - 1, 0) :]
         # connect from last feasible point (or base) to the infeasible portion
         if feasible_idx == 0:
             ixs = [base[0]] + wx
             iys = [base[1]] + wy
-        fig.add_trace(go.Scatter(
-            x=ixs, y=iys, mode="lines", name="Infeasible segment",
-            line=dict(color=COLORS["danger"], width=2, dash="dot"),
-        ))
+        fig.add_trace(
+            go.Scatter(
+                x=ixs,
+                y=iys,
+                mode="lines",
+                name="Infeasible segment",
+                line=dict(color=COLORS["danger"], width=2, dash="dot"),
+            )
+        )
     fig.update_xaxes(scaleanchor="y", scaleratio=1)
     st.plotly_chart(apply_theme(fig, height=440), use_container_width=True)
 
-    metrics_row([
-        ("Reached waypoints", f"{feasible_idx} / {len(waypoints)}",
-         COLORS["success"] if success else COLORS["danger"]),
-        ("Energy used", f"{cum_energy:.2f} / {battery:.1f} Wh", COLORS["primary"]),
-        ("Battery margin", f"{max(battery - cum_energy, 0):.2f} Wh", COLORS["success"]),
-        ("Mission status", "FEASIBLE" if success else "INFEASIBLE",
-         COLORS["success"] if success else COLORS["danger"]),
-    ])
+    metrics_row(
+        [
+            (
+                "Reached waypoints",
+                f"{feasible_idx} / {len(waypoints)}",
+                COLORS["success"] if success else COLORS["danger"],
+            ),
+            ("Energy used", f"{cum_energy:.2f} / {battery:.1f} Wh", COLORS["primary"]),
+            ("Battery margin", f"{max(battery - cum_energy, 0):.2f} Wh", COLORS["success"]),
+            (
+                "Mission status",
+                "FEASIBLE" if success else "INFEASIBLE",
+                COLORS["success"] if success else COLORS["danger"],
+            ),
+        ]
+    )
 
     if not success:
         st.warning(f"Constraint violation: {infeasible_reason}")

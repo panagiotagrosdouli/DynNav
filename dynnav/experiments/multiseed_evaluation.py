@@ -34,6 +34,7 @@ class EvaluationConfig:
     bootstrap_resamples: int = 2000
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         if not self.seeds:
             raise ValueError("at least one seed is required")
         if len(set(self.seeds)) != len(self.seeds):
@@ -54,6 +55,7 @@ def run_multiseed(
     parameters: Mapping[str, float] | None = None,
     config: EvaluationConfig | None = None,
 ) -> list[TrialRecord]:
+    """Run every method on every seed."""
     cfg = config or EvaluationConfig()
     cfg.validate()
     if not methods or len(set(methods)) != len(methods):
@@ -191,6 +193,7 @@ def sensitivity_grid(
     *,
     config: EvaluationConfig | None = None,
 ) -> dict[str, dict]:
+    """Repeat one method while a single parameter changes."""
     if not values:
         raise ValueError("sensitivity values cannot be empty")
     result: dict[str, dict] = {}
@@ -208,6 +211,7 @@ def sensitivity_grid(
 def write_artifacts(
     records: Sequence[TrialRecord], summary: Mapping, output_dir: str | Path
 ) -> None:
+    """Write records and summary to ``output_dir``."""
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
     with (target / "trials.csv").open("w", newline="", encoding="utf-8") as handle:

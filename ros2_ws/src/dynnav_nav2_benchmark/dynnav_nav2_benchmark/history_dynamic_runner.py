@@ -394,7 +394,7 @@ def main(argv: list[str] | None = None) -> int:
     finally:
         del tf_listener
         nav.destroy_node()
-        rclpy.shutdown()
+        rclpy.try_shutdown()
 
 
 if __name__ == "__main__":

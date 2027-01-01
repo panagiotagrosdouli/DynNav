@@ -283,7 +283,7 @@ python contributions/18_formal_safety_shields/experiments/eval_shield_stress_tes
 
 ## C19 — LLM Mission Planner
 
-- **Maturity:** Documentation Concept
+- **Maturity:** Experimental
 - **Hypothesis:** Schema-constrained mission planning improves waypoint order, constraint satisfaction, and execution readiness over unchecked language output.
 - **Baseline(s):** Unchecked mission sequence
 - **Primary metrics:** `ordering_accuracy`, `exact_sequence_match`, `unresolved_waypoints`, `forbidden_violations`, `execution_ready`
@@ -343,7 +343,7 @@ python contributions/22_curriculum_rl/experiments/eval_curriculum_strategies.py 
 
 ## C23 — Gaussian Splatting Mapper
 
-- **Maturity:** Documentation Concept
+- **Maturity:** Experimental
 - **Hypothesis:** Incremental Gaussian-map proxies expose occupancy quality, uncertainty separation, and frontier utility as observations accumulate.
 - **Baseline(s):** Sparse occupancy proxy
 - **Primary metrics:** `occupancy_iou`, `occupancy_precision`, `occupancy_recall`, `uncertainty_unknown_gap`, `frontier_precision_proxy`
@@ -358,7 +358,7 @@ python contributions/23_gaussian_splatting_mapper/experiments/eval_gs_mapping_qu
 
 ## C24 — NeRF Uncertainty
 
-- **Maturity:** Documentation Concept
+- **Maturity:** Experimental
 - **Hypothesis:** Rendering-uncertainty proxies separate novel views from known space and improve risk-aware exploration decisions.
 - **Baseline(s):** Uniform uncertainty, Uncertainty-agnostic planning
 - **Primary metrics:** `brier_score`, `ece`, `ood_auroc`, `novel_view_uncertainty_gap`, `exploration_precision_at_k`, `planning_safety_gain`

@@ -34,8 +34,11 @@ def _true_environment(n_beams: int, seed: int):
 
 
 def _spoof(
-    angles: np.ndarray, ranges: np.ndarray,
-    n_fake: int, fake_dist: float, seed: int,
+    angles: np.ndarray,
+    ranges: np.ndarray,
+    n_fake: int,
+    fake_dist: float,
+    seed: int,
 ):
     """Inject fake near-distance returns into a sector — typical LiDAR spoof."""
     rng = np.random.default_rng(seed + 100)
@@ -46,7 +49,9 @@ def _spoof(
 
 
 def _robust_filter(
-    ranges: np.ndarray, window: int = 7, k_mad: float = 3.5,
+    ranges: np.ndarray,
+    window: int = 7,
+    k_mad: float = 3.5,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Median + MAD outlier filter: returns (cleaned, outlier_mask)."""
     n = len(ranges)
@@ -67,6 +72,7 @@ def _robust_filter(
 
 
 def render(st_ctx=st) -> None:
+    """Draw the interactive panel of this contribution."""
     explanation_block(
         "C25 — Adversarial Defence: Robust Response to LiDAR Spoofing",
         "Adversaries can inject fake near-distance returns into a LiDAR's "
@@ -100,67 +106,85 @@ def render(st_ctx=st) -> None:
     section_header("LiDAR scan (top-down)")
     fig = go.Figure()
     # Plot true scan as filled polygon
-    fig.add_trace(go.Scatter(
-        x=np.append(tx, tx[0]), y=np.append(ty, ty[0]),
-        mode="lines", line=dict(color=COLORS["success"], width=2),
-        name="True scan",
-    ))
+    fig.add_trace(
+        go.Scatter(
+            x=np.append(tx, tx[0]),
+            y=np.append(ty, ty[0]),
+            mode="lines",
+            line=dict(color=COLORS["success"], width=2),
+            name="True scan",
+        )
+    )
     # Spoofed beams
-    fig.add_trace(go.Scatter(
-        x=sx[target_idx], y=sy[target_idx], mode="markers",
-        marker=dict(color=COLORS["danger"], size=10, symbol="x",
-                     line=dict(color="#0E1117", width=1)),
-        name="Spoofed returns",
-    ))
+    fig.add_trace(
+        go.Scatter(
+            x=sx[target_idx],
+            y=sy[target_idx],
+            mode="markers",
+            marker=dict(color=COLORS["danger"], size=10, symbol="x", line=dict(color="#0E1117", width=1)),
+            name="Spoofed returns",
+        )
+    )
     # Cleaned scan
-    fig.add_trace(go.Scatter(
-        x=np.append(cx, cx[0]), y=np.append(cy, cy[0]),
-        mode="lines", line=dict(color=COLORS["secondary"], width=2, dash="dot"),
-        name="Cleaned scan (after filter)",
-    ))
+    fig.add_trace(
+        go.Scatter(
+            x=np.append(cx, cx[0]),
+            y=np.append(cy, cy[0]),
+            mode="lines",
+            line=dict(color=COLORS["secondary"], width=2, dash="dot"),
+            name="Cleaned scan (after filter)",
+        )
+    )
     # Outliers detected
-    fig.add_trace(go.Scatter(
-        x=sx[outlier_mask], y=sy[outlier_mask], mode="markers",
-        marker=dict(color=COLORS["highlight"], size=11, symbol="circle-open",
-                     line=dict(color=COLORS["highlight"], width=2)),
-        name="Detected outliers",
-    ))
-    fig.add_trace(go.Scatter(
-        x=[0], y=[0], mode="markers", name="Robot",
-        marker=dict(color=COLORS["primary"], size=16, symbol="square",
-                     line=dict(color="#0E1117", width=1.5)),
-    ))
+    fig.add_trace(
+        go.Scatter(
+            x=sx[outlier_mask],
+            y=sy[outlier_mask],
+            mode="markers",
+            marker=dict(
+                color=COLORS["highlight"], size=11, symbol="circle-open", line=dict(color=COLORS["highlight"], width=2)
+            ),
+            name="Detected outliers",
+        )
+    )
+    fig.add_trace(
+        go.Scatter(
+            x=[0],
+            y=[0],
+            mode="markers",
+            name="Robot",
+            marker=dict(color=COLORS["primary"], size=16, symbol="square", line=dict(color="#0E1117", width=1.5)),
+        )
+    )
     fig.update_xaxes(scaleanchor="y", scaleratio=1)
     st.plotly_chart(apply_theme(fig, height=440), use_container_width=True)
 
     section_header("Per-beam ranges")
     fig2 = go.Figure()
-    fig2.add_trace(go.Scatter(y=true_ranges, name="True",
-                                line=dict(color=COLORS["success"], width=2)))
-    fig2.add_trace(go.Scatter(y=spoofed, name="Spoofed",
-                                line=dict(color=COLORS["danger"], width=1.4, dash="dot")))
-    fig2.add_trace(go.Scatter(y=cleaned, name="Cleaned",
-                                line=dict(color=COLORS["secondary"], width=2)))
+    fig2.add_trace(go.Scatter(y=true_ranges, name="True", line=dict(color=COLORS["success"], width=2)))
+    fig2.add_trace(go.Scatter(y=spoofed, name="Spoofed", line=dict(color=COLORS["danger"], width=1.4, dash="dot")))
+    fig2.add_trace(go.Scatter(y=cleaned, name="Cleaned", line=dict(color=COLORS["secondary"], width=2)))
     fig2.update_xaxes(title="Beam index")
     fig2.update_yaxes(title="Range (m)")
     st.plotly_chart(apply_theme(fig2, height=260), use_container_width=True)
 
     # Detection scoring
-    truth_mask = np.zeros(n_beams, dtype=bool); truth_mask[target_idx] = True
+    truth_mask = np.zeros(n_beams, dtype=bool)
+    truth_mask[target_idx] = True
     tp = int((outlier_mask & truth_mask).sum())
     fp = int((outlier_mask & ~truth_mask).sum())
     fn = int((~outlier_mask & truth_mask).sum())
     prec = tp / max(tp + fp, 1)
     rec = tp / max(tp + fn, 1)
 
-    metrics_row([
-        ("Spoofed beams", f"{n_fake}", COLORS["danger"]),
-        ("Detected (TP)", f"{tp}", COLORS["success"]),
-        ("False alarms (FP)", f"{fp}",
-         COLORS["text_muted"] if fp == 0 else COLORS["highlight"]),
-        ("Precision / Recall",
-         f"{prec * 100:.0f}% / {rec * 100:.0f}%", COLORS["primary"]),
-    ])
+    metrics_row(
+        [
+            ("Spoofed beams", f"{n_fake}", COLORS["danger"]),
+            ("Detected (TP)", f"{tp}", COLORS["success"]),
+            ("False alarms (FP)", f"{fp}", COLORS["text_muted"] if fp == 0 else COLORS["highlight"]),
+            ("Precision / Recall", f"{prec * 100:.0f}% / {rec * 100:.0f}%", COLORS["primary"]),
+        ]
+    )
 
     interpretation_block(
         f"The median + MAD filter caught {tp} of {n_fake} spoofed beams "

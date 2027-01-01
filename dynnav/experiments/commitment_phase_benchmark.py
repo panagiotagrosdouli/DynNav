@@ -97,6 +97,7 @@ def run_commitment_phase_benchmark(
     closure_probabilities: tuple[float, ...] = (0.1, 0.3, 0.5, 0.7, 0.9),
     recoverability_weights: tuple[float, ...] = (1.0, 2.0, 4.0, 8.0, 16.0),
 ) -> list[CommitmentPhaseRecord]:
+    """Run every case and return one record for each."""
     if not detour_depths or not closure_probabilities or not recoverability_weights:
         raise ValueError("benchmark axes must be non-empty")
     records: list[CommitmentPhaseRecord] = []
@@ -138,6 +139,7 @@ def run_commitment_phase_benchmark(
 
 
 def summarize_commitment_phase(records: list[CommitmentPhaseRecord]) -> dict[str, dict[str, float | int]]:
+    """Aggregate the records for the result table."""
     if not records:
         raise ValueError("records cannot be empty")
     grouped: dict[str, list[CommitmentPhaseRecord]] = {}
@@ -157,6 +159,7 @@ def summarize_commitment_phase(records: list[CommitmentPhaseRecord]) -> dict[str
 
 
 def write_commitment_phase_artifacts(records: list[CommitmentPhaseRecord], output_dir: str | Path) -> None:
+    """Write the results to disk."""
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
     with (target / "trials.csv").open("w", newline="", encoding="utf-8") as handle:

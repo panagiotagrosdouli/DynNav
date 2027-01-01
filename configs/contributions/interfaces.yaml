@@ -1,0 +1,30 @@
+# What each contribution is, what goes in and what comes out. Source of docs/CONTRIBUTION_CATALOGUE.md.
+# kind: implementation (runs its own method), simulation (produces test conditions), theory (definitions and proofs)
+contributions:
+  C01: {kind: implementation, code: contributions/01_learned_astar/code/astar_learned_heuristic.py, inputs: "occupancy grid, start, goal, trained network", outputs: "heuristic values for A*, and a path", needs: PyTorch}
+  C02: {kind: implementation, code: contributions/02_uncertainty_calibration/code/uncertainty_calibrator.py, inputs: "predictions with their claimed spread, and true values", outputs: "corrected spread and coverage"}
+  C03: {kind: implementation, code: contributions/03_belief_risk_planning/code/risk_tradeoff_analyzer.py, inputs: "candidate routes with samples of their risk", outputs: "route that limits the worst cases"}
+  C04: {kind: implementation, code: contributions/04_irreversibility_returnability/code/returnability_planner.py, inputs: "occupancy grid, irreversibility and returnability maps, start, goal", outputs: "path that avoids places with no way back"}
+  C05: {kind: implementation, code: contributions/05_safe_mode_navigation/code/safe_mode_controller.py, inputs: "risk between 0 and 1, once per step", outputs: "mode and speed factor"}
+  C06: {kind: implementation, code: contributions/06_energy_connectivity/code/recharge_planner.py, inputs: "grid, start, goal, charging stations, battery", outputs: "path with charging stops"}
+  C07: {kind: implementation, code: contributions/07_next_best_view/code/nbv_scoring.py, inputs: "candidate views with information gain, distance and return chance", outputs: "ranked views"}
+  C08: {kind: implementation, code: contributions/08_security_ids/code/cusum_detector.py, inputs: "stream of sensor residuals", outputs: alarm}
+  C09: {kind: implementation, code: contributions/09_multi_robot/code/decentralized_nav.py, inputs: "grid, and start, goal and priority of each robot", outputs: "moves of each robot without conflicts"}
+  C10: {kind: implementation, code: contributions/10_human_language_ethics/code/human_ethics_policy.py, inputs: "distance to people and context", outputs: "speed limit, with its reason"}
+  C11: {kind: implementation, code: contributions/11_vlm_navigation_agent/vlm_goal_validator.py, inputs: "goal proposed by a vision-language model, and the map", outputs: "accept, ask again or reject", needs: "an external model for real proposals"}
+  C12: {kind: implementation, code: contributions/12_diffusion_occupancy/trained_predictor.py, inputs: "three past occupancy frames", outputs: "probability of occupancy three frames ahead", needs: PyTorch}
+  C13: {kind: implementation, code: contributions/13_latent_world_model/learned_motion.py, inputs: "log of poses and commands", outputs: "motion model for planning"}
+  C14: {kind: implementation, code: contributions/14_causal_risk_attribution/causal_risk.py, inputs: "causal graph and measured values", outputs: "causes, ranked by how unusual each one is"}
+  C15: {kind: implementation, code: contributions/15_neuromorphic_sensing/neuromorphic_sensing.py, inputs: "image stream, turned into events", outputs: "obstacle detection in each block"}
+  C16: {kind: implementation, code: contributions/16_federated_nav_learning/federated_nav.py, inputs: "driving logs that stay on each robot", outputs: "shared steering model"}
+  C17: {kind: implementation, code: contributions/17_topological_semantic_maps/topo_semantic_map.py, inputs: "rooms, doors and labels", outputs: "route through rooms"}
+  C18: {kind: implementation, code: contributions/18_formal_safety_shields/formal_safety_shields.py, inputs: "velocity command, position, obstacles", outputs: "corrected command"}
+  C19: {kind: implementation, code: contributions/19_llm_mission_planner/llm_mission_planner.py, inputs: "written order", outputs: "checked list of stops", needs: "an external model; without one it uses its own parser"}
+  C20: {kind: implementation, code: contributions/20_multimodal_failure_explainer/multimodal_failure_explainer.py, inputs: "failure event with measurements", outputs: "report with ranked causes and actions"}
+  C21: {kind: implementation, code: contributions/21_ppo_navigation_agent, inputs: "13 distances and goal values", outputs: "forward and turning speed"}
+  C22: {kind: implementation, code: contributions/22_curriculum_rl/curriculum_rl.py, inputs: "success rate on the current stage", outputs: "difficulty of the next training stage"}
+  C23: {kind: implementation, code: contributions/23_gaussian_splatting_mapper/gaussian_splatting_map.py, inputs: "3D points from a depth camera", outputs: "Gaussian map and occupancy grid"}
+  C24: {kind: implementation, code: contributions/24_nerf_uncertainty/trained_field.py, inputs: "camera rays with colours", outputs: "colour, depth and uncertainty of new views", needs: PyTorch}
+  C25: {kind: simulation, code: contributions/25_adversarial_attack_simulator/adversarial_attacks.py, inputs: "clean sensor data", outputs: "attacked sensor data, and a detector's alarm"}
+  C26: {kind: implementation, code: contributions/26_swarm_consensus/swarm_consensus.py, inputs: "route proposals, some of them false", outputs: "one agreed route"}
+  C27: {kind: theory, code: contributions/27_Recoverability_Theory/README.md, inputs: "grid, hazards and safe cells", outputs: "definitions and statements about the chance to return"}

@@ -82,7 +82,7 @@ class LearnedH:
         self.std = data["std"]
 
         self.model = HeuristicNet(in_dim=4, hidden=hidden)
-        self.model.load_state_dict(torch.load(model_path, map_location="cpu"))
+        self.model.load_state_dict(torch.load(model_path, map_location="cpu", weights_only=True))
         self.model.eval()
 
     def __call__(self, s, problem: GridWorld) -> float:

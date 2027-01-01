@@ -28,6 +28,7 @@ class ActivationObservationScenario:
     assumed_specificity: float
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         for name in (
             "activation_probability",
             "closure_probability",

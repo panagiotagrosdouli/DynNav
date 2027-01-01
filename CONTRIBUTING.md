@@ -32,7 +32,9 @@ pre-commit install
 Before opening a pull request, run the relevant subset of:
 
 ```bash
-ruff check dynnav ros2_ws/src/dynnav_nav2_benchmark
+ruff check .
+mypy
+python scripts/contribution_catalogue.py --check
 python -m pytest -q
 ```
 

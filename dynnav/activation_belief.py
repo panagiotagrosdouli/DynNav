@@ -82,6 +82,7 @@ class ActivationBelief:
         object.__setattr__(self, "probability_by_active_set", MappingProxyType(normalized))
 
     def validate(self, hazard_count: int) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         if hazard_count < 0:
             raise ValueError("hazard_count must be non-negative")
         if not self.probability_by_active_set:

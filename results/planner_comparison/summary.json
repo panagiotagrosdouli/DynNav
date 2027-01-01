@@ -1,0 +1,114 @@
+[
+  {
+    "planner": "A*",
+    "scenes": 60,
+    "no_route": 0,
+    "return_probability": 0.7409,
+    "gain_over_astar": 0.0,
+    "gain_interval_95": [
+      0.0,
+      0.0
+    ],
+    "extra_steps": 0.0,
+    "median_expanded": 60.5,
+    "median_milliseconds": 1.0735000000000001
+  },
+  {
+    "planner": "Risk-aware A*",
+    "scenes": 60,
+    "no_route": 0,
+    "return_probability": 0.85005,
+    "gain_over_astar": 0.10915000000000002,
+    "gain_interval_95": [
+      0.04500000000000003,
+      0.18460000000000004
+    ],
+    "extra_steps": 0.26666666666666666,
+    "median_expanded": 56.5,
+    "median_milliseconds": 172.57850000000002
+  },
+  {
+    "planner": "History-aware",
+    "scenes": 60,
+    "no_route": 0,
+    "return_probability": 0.9484999999999999,
+    "gain_over_astar": 0.20759999999999998,
+    "gain_interval_95": [
+      0.12265,
+      0.29750000000000004
+    ],
+    "extra_steps": 0.13333333333333333,
+    "median_expanded": 122.5,
+    "median_milliseconds": 403.82550000000003
+  },
+  {
+    "planner": "Compressed history",
+    "scenes": 60,
+    "no_route": 0,
+    "return_probability": 0.9484999999999999,
+    "gain_over_astar": 0.20759999999999998,
+    "gain_interval_95": [
+      0.12265,
+      0.29750000000000004
+    ],
+    "extra_steps": 0.13333333333333333,
+    "median_expanded": 122.5,
+    "median_milliseconds": 408.26
+  },
+  {
+    "planner": "Return cut (approximate)",
+    "scenes": 60,
+    "no_route": 0,
+    "return_probability": 0.9425,
+    "gain_over_astar": 0.2016,
+    "gain_interval_95": [
+      0.11810000000000001,
+      0.29185
+    ],
+    "extra_steps": 0.13333333333333333,
+    "median_expanded": 122.5,
+    "median_milliseconds": 163.596
+  },
+  {
+    "planner": "Robust (worst dependence)",
+    "scenes": 60,
+    "no_route": 0,
+    "return_probability": 0.9484999999999999,
+    "gain_over_astar": 0.20759999999999998,
+    "gain_interval_95": [
+      0.12265,
+      0.29750000000000004
+    ],
+    "extra_steps": 0.13333333333333333,
+    "median_expanded": 122.5,
+    "median_milliseconds": 2250.4545
+  },
+  {
+    "planner": "Belief (arming 0.7)",
+    "scenes": 60,
+    "no_route": 0,
+    "return_probability": 0.9484999999999999,
+    "gain_over_astar": 0.20759999999999998,
+    "gain_interval_95": [
+      0.12265,
+      0.29750000000000004
+    ],
+    "extra_steps": 0.13333333333333333,
+    "median_expanded": 122.5,
+    "median_milliseconds": 876.482
+  },
+  {
+    "planner": "Safe return >= 0.8",
+    "scenes": 60,
+    "no_route": 4,
+    "return_probability": 1.0,
+    "gain_over_astar": 0.2120357142857143,
+    "gain_interval_95": [
+      0.12150000000000001,
+      0.30728571428571433
+    ],
+    "extra_steps": 0.07142857142857142,
+    "median_expanded": 122.5,
+    "median_milliseconds": 410.3115
+  }
+]

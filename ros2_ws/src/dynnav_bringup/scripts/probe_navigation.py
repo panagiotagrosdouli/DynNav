@@ -1,12 +1,12 @@
 """Simulation-only short goal commissioning; not a planner efficacy benchmark."""
 import argparse
-from collections import deque
 import hashlib
 import json
 import math
 import os
-from pathlib import Path
 import time
+from collections import deque
+from pathlib import Path
 
 
 def choose_goal(data, width, height, resolution, origin, start,
@@ -107,11 +107,12 @@ def main():
 
     import rclpy
     from action_msgs.msg import GoalStatus
+    from clock_epoch import require_epoch
+    from clock_epoch import wait_until as wait_with_epoch
     from nav2_msgs.action import NavigateToPose
     from nav2_msgs.srv import GetCostmap
-    from rclpy.time import Time
     from probe_live_slam import Probe
-    from clock_epoch import require_epoch, wait_until as wait_with_epoch
+    from rclpy.time import Time
 
     class NavigationProbe(Probe):
         def __init__(self):
@@ -242,7 +243,8 @@ def main():
                       error_code=int(wrapped.result.error_code),
                       error_msg=str(wrapped.result.error_msg),
                       elapsed_wall_s=time.monotonic()-started)
-        if not wait_until(lambda: node.last_clock > start_clock and node.pose() is not None and node.odom_time is not None
+        if not wait_until(lambda: node.last_clock > start_clock and node.pose() is not None
+                          and node.odom_time is not None
                           and time.monotonic()-node.odom_time < 2, 5, epoch):
             raise RuntimeError("fresh final localization unavailable")
         final = node.pose()

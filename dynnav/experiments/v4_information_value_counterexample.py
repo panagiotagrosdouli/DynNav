@@ -48,6 +48,7 @@ def information_value_world() -> tuple[
     set[GridCell],
     CommitmentHazardModel,
 ]:
+    """Return grid, start, goal, safe cells and hazards of the counterexample."""
     width, height = 9, 6
     start = (0, 3)
     junction = (4, 3)
@@ -84,6 +85,7 @@ def information_value_world() -> tuple[
 
 
 def run_information_value_counterexample() -> InformationValueCounterexample:
+    """Compare the exact policy with receding-horizon planning on the counterexample."""
     grid, start, goal, safe, model = information_value_world()
 
     exact = exact_finite_horizon_belief_policy(
@@ -138,6 +140,7 @@ def run_information_value_counterexample() -> InformationValueCounterexample:
 def write_information_value_counterexample(
     output_path: str | Path,
 ) -> None:
+    """Write the results to disk."""
     destination = Path(output_path)
     destination.parent.mkdir(parents=True, exist_ok=True)
     payload = {

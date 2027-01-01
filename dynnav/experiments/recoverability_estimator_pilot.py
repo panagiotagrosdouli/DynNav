@@ -91,6 +91,7 @@ def run_estimator_pilot(
     *,
     hazard_count: int = 6,
 ) -> list[EstimatorPilotRecord]:
+    """Run every case and return one record for each."""
     if not seeds:
         raise ValueError("at least one development seed is required")
     if len(set(seeds)) != len(seeds):
@@ -131,6 +132,7 @@ def run_estimator_pilot(
 
 
 def summarize_estimator_pilot(records: list[EstimatorPilotRecord]) -> dict[str, float | int]:
+    """Aggregate the records for the result table."""
     if not records:
         raise ValueError("records cannot be empty")
     tolerance = 1e-12
@@ -162,6 +164,7 @@ def summarize_estimator_pilot(records: list[EstimatorPilotRecord]) -> dict[str, 
 def write_estimator_pilot_artifacts(
     records: list[EstimatorPilotRecord], output_dir: str | Path
 ) -> None:
+    """Write the results to disk."""
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
     with (target / "trials.csv").open("w", newline="", encoding="utf-8") as handle:

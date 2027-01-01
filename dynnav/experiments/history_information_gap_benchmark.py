@@ -51,6 +51,7 @@ def _counterfactual_problem(probability: float):
 def run_history_information_gap_benchmark(
     probabilities: tuple[float, ...] = (0.1, 0.3, 0.5, 0.7, 0.9),
 ) -> list[HistoryInformationGapRecord]:
+    """Run every case and return one record for each."""
     records: list[HistoryInformationGapRecord] = []
     for probability in probabilities:
         grid, start, endpoint, risky_path, safe_path, model = _counterfactual_problem(probability)
@@ -85,6 +86,7 @@ def run_history_information_gap_benchmark(
 def summarize_history_information_gap(
     records: list[HistoryInformationGapRecord],
 ) -> dict[str, float | int]:
+    """Aggregate the records for the result table."""
     if not records:
         raise ValueError("records cannot be empty")
     return {
@@ -99,6 +101,7 @@ def summarize_history_information_gap(
 def write_history_information_gap_artifacts(
     records: list[HistoryInformationGapRecord], output_dir: str | Path
 ) -> None:
+    """Write the results to disk."""
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
     with (target / "trials.csv").open("w", newline="", encoding="utf-8") as handle:

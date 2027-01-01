@@ -105,6 +105,7 @@ def run_joint_cut_counterexample(
     closure_probabilities: tuple[float, ...] = (0.2, 0.5, 0.8),
     recoverability_weights: tuple[float, ...] = (2.0, 4.0, 8.0),
 ) -> list[JointCutRecord]:
+    """Run every case and return one record for each."""
     records: list[JointCutRecord] = []
     for probability in closure_probabilities:
         grid, start, goal, safe, model = joint_cut_world(probability)
@@ -161,6 +162,7 @@ def run_joint_cut_counterexample(
 
 
 def summarize_joint_cut_counterexample(records: list[JointCutRecord]) -> dict[str, object]:
+    """Aggregate the records for the result table."""
     if not records:
         raise ValueError("records cannot be empty")
     paired = []
@@ -203,6 +205,7 @@ def summarize_joint_cut_counterexample(records: list[JointCutRecord]) -> dict[st
 def write_joint_cut_counterexample_artifacts(
     records: list[JointCutRecord], output_dir: str | Path
 ) -> None:
+    """Write the results to disk."""
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
     with (target / "trials.csv").open("w", newline="", encoding="utf-8") as handle:

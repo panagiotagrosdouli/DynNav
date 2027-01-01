@@ -19,6 +19,7 @@ def _load_specification(path: Path) -> ExperimentSpecification:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Build the command-line parser."""
     parser = argparse.ArgumentParser(prog="python -m dynnav.researcher.cli")
     subparsers = parser.add_subparsers(dest="command", required=True)
     run = subparsers.add_parser("run", help="Run a typed experiment configuration synchronously")
@@ -28,6 +29,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> int:
+    """Command line."""
     args = build_parser().parse_args()
     if args.command == "run":
         service = ExperimentService(args.artifact_root)

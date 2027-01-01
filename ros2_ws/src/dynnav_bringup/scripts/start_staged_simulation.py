@@ -2,15 +2,14 @@
 import argparse
 import json
 import os
-from pathlib import Path
 import time
+from pathlib import Path
 
 import rclpy
 from lifecycle_msgs.msg import State, Transition
 from lifecycle_msgs.srv import ChangeState, GetState
-from rcl_interfaces.srv import GetParameters
-
 from probe_live_slam import Probe
+from rcl_interfaces.srv import GetParameters
 
 
 def main():

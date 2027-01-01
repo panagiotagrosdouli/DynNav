@@ -23,7 +23,7 @@ DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
 def load_model_and_stats():
-    ckpt = torch.load(MODEL_PATH, map_location=DEVICE)
+    ckpt = torch.load(MODEL_PATH, map_location=DEVICE, weights_only=True)
     input_dim = ckpt["input_dim"]
     feature_cols = ckpt["feature_cols"]
     target_col = ckpt["target_col"]

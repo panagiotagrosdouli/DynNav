@@ -5,7 +5,7 @@
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -e .[dev]
+pip install -e ".[dev,dashboard,researcher]"
 ```
 
 Alternatively:
@@ -15,14 +15,21 @@ docker build -t dynnav .
 docker run --rm dynnav
 ```
 
-## Benchmarks
+## Commands
 
-```bash
-dynnav-benchmark \
-  --config configs/benchmark.yaml \
-  --out-csv results/benchmarks/dynnav_benchmark.csv \
-  --summary results/benchmarks/summary.md
-```
+| What | Command |
+|---|---|
+| Smoke check, seconds | `python -m dynnav.demo` and `python -m dynnav.experiments.planner_comparison --smoke` |
+| Unit tests | `python -m pytest -q` |
+| Planner benchmark | `python -m dynnav.benchmarks` |
+| Full planner comparison | `python -m dynnav.experiments.planner_comparison --out results/my_comparison` |
+| The 26 contributions | `python scripts/run_contribution_suite.py` |
+| Paper on hazard history, numbers and figures | `bash scripts/reproduce_interaction_paper.sh` |
+| Check the registry and the catalogue | `python scripts/validate_contribution_registry.py` and `python scripts/contribution_catalogue.py --check` |
+
+Each study keeps its protocol, its trials and its own commands next to its results.
+
+The benchmark and the comparison write a `provenance` file with the command, seed, settings, package versions and git commit. They refuse to replace a result that git tracks unless you add `--overwrite`.
 
 ## Figures
 
@@ -37,7 +44,9 @@ Synthetic scenarios are generated from explicit seeds. Reported benchmark tables
 
 ## Known reproducibility gaps
 
-ROS 2, Gazebo, and hardware experiments require platform-specific dependencies and are not part of the default CI job. Those experiments should include environment manifests and raw logs before being described as validated.
+- Times depend on the computer. Routes and probabilities do not.
+- Gazebo runs are not bit-identical. The studies therefore repeat each drive and report intervals.
+- The default CI needs no ROS 2. Gazebo runs in its own workflows; see the [ROS 2 guide](ROS2_GUIDE.md).
 
 ## December 14 offline pilots
 

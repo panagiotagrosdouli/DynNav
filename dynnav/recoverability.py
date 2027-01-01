@@ -24,6 +24,7 @@ class RecoverabilityWeights:
     return_failure: float = 1.0
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         values = (self.escape_deficit, self.bottleneck_exposure, self.return_failure)
         if any(not math.isfinite(value) or value < 0.0 for value in values):
             raise ValueError("recoverability weights must be finite and non-negative")
