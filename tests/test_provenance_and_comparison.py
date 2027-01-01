@@ -58,9 +58,10 @@ def test_invalid_comparisons_are_refused(bad):
         comparison.ComparisonConfig(**bad)
 
 
-def test_comparison_refuses_scenes_that_cannot_exist():
+def test_comparison_refuses_scenes_that_cannot_exist(monkeypatch):
+    monkeypatch.setattr(comparison, "MAX_DRAWS", 20)
     with pytest.raises(ValueError, match="too small"):
         comparison.ComparisonConfig(size=4, density=0.0, scenes=1)
-    crowded = comparison.ComparisonConfig(size=40, density=0.49, scenes=1)
+    crowded = comparison.ComparisonConfig(size=30, density=0.49, scenes=1)
     with pytest.raises(ValueError, match="lower density"):
         comparison.make_scene(crowded, 0)
