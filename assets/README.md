@@ -27,3 +27,9 @@ python scripts/make_demo_gif.py
 - Missing optional codecs must be reported as skipped or failed output, not as successful MP4 generation.
 
 Related material: [`../results/README.md`](../results/README.md), [`../scripts/README.md`](../scripts/README.md), and the [root README](../README.md).
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

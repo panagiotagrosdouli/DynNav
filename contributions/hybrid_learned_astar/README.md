@@ -48,3 +48,10 @@ PYTHONPATH=. python -m contributions.hybrid_learned_astar.experiments.run_hybrid
 - Learned-heuristic quality depends on training data and uncertainty calibration.
 - Lower node expansion does not establish safety or generalization.
 - Synthetic grid results do not establish real-time robot performance.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

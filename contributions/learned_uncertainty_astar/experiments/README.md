@@ -40,3 +40,9 @@ python run_experiment.py \
 The parent module contains code, experiments and results. Record seeds, training/evaluation splits, model checkpoints, timing and failure cases before drawing comparative conclusions.
 
 [Research portfolio](../../README.md) · [C01 learned A*](../../01_learned_astar/README.md) · [Evaluation protocol](../../../docs/EVALUATION_PROTOCOL.md)
+
+---
+
+## Navigation
+
+- [DynNav project root](../../../README.md)

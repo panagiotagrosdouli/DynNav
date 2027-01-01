@@ -97,3 +97,10 @@ Run from the repository root using the [fleet guide](../../../robots/README.md).
 ## Dedicated live C05 diagnostics — verified
 
 [Actual Sentinel Gazebo/ROS2 run](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49367171221/artifacts/16798103638) passed nine diagnostic checks, forwarded 24 actual simulated LiDAR scans, observed all three controller states, and detected the deliberate diagnostic relay dropout in 2.012266 s. No velocity output or measured physical braking. [Evidence details](../../../scripts/dedicated_robot/README.md#c05-dedicated-live-diagnostic-candidate).
+
+---
+
+## Navigation
+
+- [DynNav project root](../../../README.md)
+- [Parent directory guide](../README.md)

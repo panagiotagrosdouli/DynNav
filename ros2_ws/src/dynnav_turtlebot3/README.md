@@ -39,3 +39,9 @@ ros2 launch dynnav_turtlebot3 dynnav_tb3_sim.launch.py world:=<world.sdf>
 - Nav2 plugin: `ros2_ws/src/dynnav_nav2/`
 - Benchmark package: `ros2_ws/src/dynnav_nav2_benchmark/`
 - Scripts: `scripts/run_ros2_gazebo_smoke_test.sh`
+
+---
+
+## Navigation
+
+- [DynNav project root](../../../README.md)

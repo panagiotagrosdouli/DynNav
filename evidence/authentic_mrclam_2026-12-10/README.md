@@ -31,3 +31,9 @@ A new linear residual motion predictor uses only initial recorded velocities and
 - Synchronized timestamps: 1496; minimum sampled center separation 0.3327 m.
 
 Preserve all negative results and distinguish actual input provenance from method maturity. No newly controlled robot trials. One shared site/session, no independent site transfer. The fixed nominal 1-second horizon uses measured interval duration for evaluation; not a deployable forecast without known target timing. Groundtruth poses supply initial orientation for local-frame targets, not a sensor-free estimator.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)

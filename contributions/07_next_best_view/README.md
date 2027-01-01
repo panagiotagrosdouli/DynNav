@@ -243,3 +243,10 @@ Choose informative observations while maintaining returnability.
 Real-office map workflow exists; generated viewpoints are not executed sensor acquisitions.
 
 Replay real partial scans and held-out observations; measure information gain, coverage and executed return.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

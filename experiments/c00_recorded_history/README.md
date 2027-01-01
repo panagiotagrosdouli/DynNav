@@ -63,3 +63,10 @@ Cell+history improves both scores relative to cell-only, but history-only
 has the lowest Brier. No iid confidence interval, causal or physical claim.
 The test session is at the same site, and the original C00 planner was not
 executed in this observational study. Preserve negative comparison.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

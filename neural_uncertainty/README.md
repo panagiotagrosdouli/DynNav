@@ -61,3 +61,9 @@ calibrated = cal.predict(confidences)
 ctrl = SelfAwarenessController(trust_threshold_cautious=0.6, trust_threshold_stop=0.3)
 mode = ctrl.update(uncertainty_score=0.45)
 ```
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

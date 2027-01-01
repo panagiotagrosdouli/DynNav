@@ -28,3 +28,10 @@ Sizing: 6/8 kg assumed gross, CoM (-50,0,130) mm relative to axle at ground, cas
 ## Safety and commissioning
 
 BLOCKED_EXTERNAL: hardware, authorized operator, qualified electrical/mechanical review and supervised test plan unavailable. Do not energize. Risk gates: crush/entanglement -> guards and exclusion; battery/fire -> selected protected pack and fault protection; unintended motion -> independent physical cutoff plus hardware watchdog; stale sensors/commands -> latched fault and manual reset; tip/slip -> measured CoM, floor traction and stability; EMC/thermal -> measured temperature, transients and interference. Bench sequence after authorization: de-energized inspection, continuity and isolation, independent stop and default-off under qualified review, sensor/time/encoder calibration, restrained current-limited tests, supervised low-speed commissioning. Record raw logs, serials, calibrated instrumentation, operator, firmware SHA, failure and intervention. No physical trial or certification. Host C++ guard is logic-only, no board I/O, transport replay/CRC or hardware interlock implemented.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

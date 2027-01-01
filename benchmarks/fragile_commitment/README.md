@@ -160,3 +160,10 @@ paper/figures/
 The benchmark tests the falsifiable hypothesis that collision risk and recoverability are distinct route properties. Routes with similar collision risk may retain substantially different recovery freedom, leading to different outcomes after identical dynamic changes.
 
 This benchmark is a synthetic experimental research instrument and does not constitute a formal safety certificate or hardware-validation claim.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

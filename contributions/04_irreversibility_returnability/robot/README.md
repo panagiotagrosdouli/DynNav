@@ -89,3 +89,10 @@ Run from the repository root using the [fleet guide](../../../robots/README.md).
 Dedicated Odysseus outward leg passed; return failed progress (status 6/error 105, terminal map error 0.175206 m). The overall mission failed, and the bag was incomplete. No changed-topology or hardware result is claimed.
 
 [Verified artifact inspection and limits](../../../scripts/dedicated_robot/README.md#observed-dedicated-closed-loop-missions-with-1080-ray-lidar).
+
+---
+
+## Navigation
+
+- [DynNav project root](../../../README.md)
+- [Parent directory guide](../README.md)

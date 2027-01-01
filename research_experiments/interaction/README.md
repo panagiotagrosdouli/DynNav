@@ -28,3 +28,9 @@ PYTHONPATH=. python research_experiments/interaction/gazebo_run.py --out /tmp/in
 ## Limits
 
 Simulation only. Buildings, doorways and hazards come from our generators; only the floor plans of the five maps do not. Closures are independent and happen after the goal is reached. The triggers are known. The Gazebo robot knows its pose.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)

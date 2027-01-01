@@ -298,3 +298,10 @@ The upgraded version makes the module scientifically stronger by evaluating priv
 [C16 experimental scope and outstanding checks](../../docs/RESEARCH_PROGRESS_MATRIX.md#c16)
 
 [Experimental results and limitations](../../docs/PHASE2_RESULTS.md)
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

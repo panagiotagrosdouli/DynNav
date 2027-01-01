@@ -21,3 +21,9 @@ python -m pytest tests/test_legacy_modules_integration.py -q
 ```
 
 For the canonical implementation, see [dynnav](../dynnav/) and the [research overview](../README.md).
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

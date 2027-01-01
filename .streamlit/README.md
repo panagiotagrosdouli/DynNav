@@ -37,3 +37,9 @@ The Streamlit workflow checks:
 This configuration does not enable ROS 2, Nav2, Gazebo, hardware access, secrets,
 or physical-robot validation. Those capabilities require separate workflows and
 evidence artifacts.
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

@@ -65,3 +65,10 @@ Run from the repository root using the [fleet guide](../../../robots/README.md).
 ## Dedicated ROS 2 navigation candidate
 
 [Shared dedicated robot bringup](../../../scripts/dedicated_robot/README.md) generates the C02 Sigma SDF/URDF, sensor bridge, TF, SLAM and Nav2 configuration from this robot's own model. Baseline Nav2 is for common-stack commissioning only; it does not replace or validate this contribution's research algorithm. No physical robot is claimed.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../../README.md)
+- [Parent directory guide](../README.md)

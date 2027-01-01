@@ -49,3 +49,9 @@ The full study ran twice. After the first run, review found that the fitting dat
 - C18 is a point robot with static obstacles and known positions.
 - C19 failed every "A after B" and every negated instruction in this study. The parser was extended afterwards and has its own tests; the reported numbers are for the earlier parser (`91a9786e`). No language model was used.
 - C26 with three liars out of six selects a usable plan in 59% of cases.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)

@@ -259,3 +259,10 @@ exercise policy outputs without actuation or human subjects.
 
 The default PR matrix targets C08–C10; manual dispatch retains all 26.
 These new integrations require runtime validation.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

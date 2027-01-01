@@ -10,3 +10,10 @@ python scripts/portfolio_video/install_videos.py /tmp/scene-videos
 ```
 
 Original ZIP IDs and SHA-256 values are pinned in [rendered_archives.json](../../robots/rendered_archives.json). The exporter fails closed if archive, revision, message count or frame order is wrong. The installer validates source provenance against the existing per-robot metadata before modifying README links. The one-time publication workflow for the portfolio branch has been removed; the videos are now published through the [reviewed-previews workflow](../../.github/workflows/publish-reviewed-videos.yml).
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

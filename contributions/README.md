@@ -102,3 +102,9 @@ python scripts/run_contribution_demo.py contributions/04_irreversibility_returna
 ```
 
 See the [experiment registry](../configs/contributions/registry.yaml). C27 is outside the executable registry.
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

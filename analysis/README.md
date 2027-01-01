@@ -40,3 +40,9 @@ python analysis/analyze_lambda_sweep_risk_length.py
 # Generate comparison bar plot
 python analysis/plot_benchmark_comparison.py
 ```
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

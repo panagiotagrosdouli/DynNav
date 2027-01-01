@@ -31,3 +31,9 @@ Retain the commit SHA, command, configuration, seed, software and OS versions, s
 Preserve failed episodes and raw data. Generate manuscript values from traceable artifacts. Report sample sizes, aggregation methods and uncertainty where appropriate. Do not silently overwrite retained evidence.
 
 [Evaluation protocol](../docs/EVALUATION_PROTOCOL.md) · [Reproducibility](../docs/REPRODUCIBILITY.md) · [Media assets](../assets/README.md) · [Project overview](../README.md)
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

@@ -38,3 +38,9 @@ python -m pytest tests/test_legacy_*.py -q
 PyTorch-dependent tests require PyTorch; skipped tests are not passing evidence. The maintenance series added 97 regression cases; their execution and CI outcomes must be verified separately. No retained results, trained checkpoints or dataset files were rewritten by this series.
 
 See the [repository Actions history](https://github.com/panagiotagrosdouli/DynNav/actions) for actual CI outcomes. Dependency, algorithm and runtime verification remains necessary before deploying any prototype.
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

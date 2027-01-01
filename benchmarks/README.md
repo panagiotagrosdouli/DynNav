@@ -37,3 +37,9 @@ Module-specific extensions are permitted. Record units, denominators and missing
 Report uncertainty intervals and effect sizes where the experimental design supports them. Modeled collision and risk metrics do not establish physical safety. Preserve negative results and distinguish synthetic, simulator and hardware evidence.
 
 [Research overview](../README.md) · [Results and provenance](../results/README.md)
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

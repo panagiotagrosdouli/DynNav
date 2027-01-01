@@ -51,3 +51,9 @@ This artifact intentionally reports null and mixed results (Sections 5.2, 5.3, 5
 paper) rather than only favorable ones. The reduced experimental scale (12 vs. the originally
 requested 100 episodes/map) is documented, not hidden, and the code is parameterized to
 re-run at full scale without modification.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)

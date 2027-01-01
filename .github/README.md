@@ -27,3 +27,9 @@ When reporting a result, record the commit SHA, workflow run URL, configuration,
 ## Workflow review policy
 
 Use read-only token permissions by default and grant writes only to jobs that need them. Keep generated experiments separate from recorded-data evidence. Retain failure logs and test reports. Review workflow changes on a branch before merging; a queued or skipped run is not a pass. Pin external dependencies where practical and document any exceptions.
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

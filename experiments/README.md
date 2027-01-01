@@ -48,3 +48,9 @@ python experiments/eval_lilocbench_native_integration.py
 # Check observation bounds
 python experiments/recorded_observation_bounds.py
 ```
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

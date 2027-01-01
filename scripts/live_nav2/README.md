@@ -38,3 +38,10 @@ rule is retained pending a timestamped TF/odometry handoff protocol. Rejections
 now include the measured map-pose delta; neither a pass nor a failure of this
 check establishes physical continuity. No action-result or displacement gate
 is relaxed.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

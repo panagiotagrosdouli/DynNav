@@ -326,3 +326,10 @@ The upgraded version makes the module stronger by measuring attack detection, at
 ### Scoped recorded result
 
 Passive original simulated scan diagnostic; all five checks passed; no actual attack injection, detection efficacy, or actuation claim.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

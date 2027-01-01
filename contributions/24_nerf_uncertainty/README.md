@@ -330,3 +330,10 @@ The upgraded version makes the contribution stronger by evaluating whether NeRF-
 ### Scoped recorded result
 
 Two-seed live simulated RGB-D field fitting; 4096 training rays, 2966 held-out same-frame rays; PSNR 26.82/26.80 dB, depth RMSE 0.144/0.148 m. No novel-view or physical calibration claim.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

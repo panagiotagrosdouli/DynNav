@@ -60,3 +60,9 @@ The gain in balanced accuracy, +0.018 [0.009, 0.026], is below the 0.02 set as
 useful, and it was worse in 69 of 200 worlds. The check is for cases where going
 to the wrong room costs more than asking. The rooms are simulated squares and no
 vision model is involved. The lookup is off unless a map is supplied.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)

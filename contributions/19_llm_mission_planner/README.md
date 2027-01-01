@@ -318,3 +318,10 @@ The upgraded version makes the module stronger by validating whether parsed miss
 ### Actual independent NaviTrace result
 
 [Original run and result artifact](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49662933558/artifacts/16938532874): 502 public validation scenarios, 276 suitable wheeled-robot scenarios across 11 country groups. Mean normalized image-space endpoint errors: training mean 0.23895, text-only 0.32983, image-only 0.30634, image+text 0.32683. Lower is better; all retrieval methods underperformed the mean. Retain the negative result and geographic imbalance (168/276 Switzerland). [Verified report](../../evidence/navitrace_verified_grounding_2026-12-16.json). No VLM/LLM efficacy, metric or physical navigation claim.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

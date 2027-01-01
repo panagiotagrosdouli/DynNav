@@ -29,3 +29,9 @@ This package implements the security layer described in C08: anomaly detectors, 
 
 - C08 contribution: `contributions/08_security_ids/`
 - Analysis plots: `analysis/plot_ids_*.py`
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

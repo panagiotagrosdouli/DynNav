@@ -79,3 +79,9 @@ dynnav_planner_bridge:
 For Nav2 integration, build and configure `dynnav_nav2_cpp`. This Python bridge
 should be used for research diagnostics only; it currently plans on a
 parameter-defined grid rather than the live Nav2 costmap.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../../README.md)

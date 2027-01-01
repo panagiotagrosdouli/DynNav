@@ -40,3 +40,9 @@ cd ros2_ws
 colcon build --packages-select dynnav_research_interfaces
 source install/setup.bash
 ```
+
+---
+
+## Navigation
+
+- [DynNav project root](../../../README.md)

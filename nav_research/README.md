@@ -28,3 +28,9 @@ Advanced navigation research prototypes for DynNav — RL-based planners, sampli
 
 - Core canonical planner: `dynnav/planners/commitment_aware_astar.py`
 - C18/C19 contributions: `contributions/18_*/` and `contributions/19_*/`
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

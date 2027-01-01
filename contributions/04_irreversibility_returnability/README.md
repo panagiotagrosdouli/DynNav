@@ -239,3 +239,10 @@ Assess reachability to a reference base under changing observed topology.
 Verified offline: 934 scans, 76,025 beams; 245 prior-free cells later labeled occupied, 2,563 unknown/ambiguous. Independent pinned-source rerun reproduced the exact archive SHA-256; PR #287 merged. Not action-triggered causality or physical return.
 
 Compare verified recorded changes, independent map truth and controlled physical interventions; measure actual return success.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

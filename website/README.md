@@ -49,3 +49,9 @@ experiments; static hosting does not simulate or fabricate backend evidence.
 - Keep media links consistent with [`../assets/`](../assets/README.md) and generated outputs under [`../results/`](../results/README.md).
 
 See the [root README](../README.md) and [`../docs/README.md`](../docs/README.md).
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

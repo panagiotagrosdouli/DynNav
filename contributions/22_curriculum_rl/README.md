@@ -341,3 +341,10 @@ FrodoBots-Mini-4K: three physical teleoperated rides, 11,716 evaluated transitio
 ### Exact feedback failure observed before refresh correction
 
 The instrumented [curriculum](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49733326562/artifacts/16973821575) and [fixed-target](https://github.com/panagiotagrosdouli/DynNav/actions/runs/49733326562/artifacts/16973762916) reports both identify stamp skew as the sole failed guard predicate, at block 1 step 0: 876 ms and 888 ms versus the unchanged 350 ms limit. All other predicates passed. Both completed eight training steps and one block, no evaluation. The stopped-feedback refresh already merged in #502 is a candidate correction; native rerun remains pending. No causal proof or curriculum advantage.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

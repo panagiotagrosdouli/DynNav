@@ -71,3 +71,10 @@ See [mechanical CAD](../mechanical/README.md) and
 ## Agent 03 preliminary motor body packaging revision (2026-12-16)
 
 The original 36 mm height / 70 mm axial envelope deficiency has been addressed in the preliminary CAD generator with 45 x 80 x 45 mm nominal body space, shaft axis Y, and a raised plate. [Local measured CAD clearances and STEP reimport summary](../mechanical/AGENT03_CAD_SCREEN_2026-12-16.json). This is body-envelope screening only: shaft and hub dimensions, mounting brackets, wiring, electrical/thermal design and structural review remain blockers. No fabricated or energized hardware.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](../README.md)

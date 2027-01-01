@@ -17,3 +17,9 @@ The versioned adapter rejects unknown schemas and timestamps older than 60 secon
 Python 3.13.5: python -m unittest discover -s apps/agent_monitor/tests -v — 5 passed, 0 failed (2.040 seconds). Real loopback HTTP calls tested Basic authentication, server-side upstream bearer, no redirects, Host restriction, 503 on unavailable state, 405 for writes, escaped output and withheld raw result fields. Upstream is a test fixture matching the inspected reference schema, not a live coordinator.
 
 Node v22.16.0: node --experimental-strip-types --test apps/web/tests/operator-monitor-url.test.mjs — 3 passed, 0 failed. No full Next build, browser rendering, actual coordinator DB integration, public deployment or independent QA verified. Local DNS and CI capacity limitations remain. Read-only UI does not satisfy authenticated start/pause/priority controls until Agent 12 defines and validates the canonical control API. Agent 07 security review required before expanding access. No existing ChatGPT automation changed, no paid resources, no workflow dispatch, no merge.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)

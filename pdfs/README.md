@@ -9,3 +9,9 @@ Measured results are in the [replicated study](../results/replicated_c01_c26/RES
 C11 here describes a twin-critic reinforcement-learning method. The [current C11](../contributions/11_vlm_navigation_agent/README.md) is a vision-language navigation agent, so that PDF does not describe the code.
 
 Τα PDF είναι διδακτικά κείμενα. Οι αριθμοί επιδόσεων σε αυτά είναι ενδεικτικοί και δεν προέρχονται από μετρήσεις.
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)

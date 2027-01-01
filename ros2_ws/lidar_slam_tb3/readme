@@ -37,3 +37,9 @@ find ros2_ws/lidar_slam_tb3 -maxdepth 4 -type f -print
 - No formal safety or autonomous-operation guarantee is provided.
 - Simulation-only evidence does not establish hardware readiness.
 - The workspace may contain incomplete or archived components requiring further cleanup.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
