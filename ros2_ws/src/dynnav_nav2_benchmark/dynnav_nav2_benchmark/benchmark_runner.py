@@ -221,7 +221,7 @@ def main(argv: list[str] | None = None) -> int:
                     )
     finally:
         navigator.destroyNode()
-        rclpy.shutdown()
+        rclpy.try_shutdown()
 
     payload = {
         "schema_version": 1,

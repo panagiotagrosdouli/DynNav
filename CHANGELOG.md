@@ -11,6 +11,8 @@
 - C22: the reverse curriculum existed only in name. It is implemented.
 - C19, C23 and C24 were still listed as concepts only. They have code and tests, and are now listed as experimental.
 - `ruff check .` covers the whole repository, and `mypy` covers the planners. Model files are loaded without running code from them.
+- **Fixed:** the C++ planner checked its hazard cells before the map had arrived, and then Nav2 sometimes did not start. It now waits up to three seconds for the map. Two ROS nodes stop without an error.
+- The C27 recording workflow failed since 2026-12-31 because it did not pass its RViz file. It does now.
 - The ROS package `dynnav_nav2_benchmark` now names three packages that it needs.
 
 ## 2026-12-31 · Robots that drive with their own algorithm

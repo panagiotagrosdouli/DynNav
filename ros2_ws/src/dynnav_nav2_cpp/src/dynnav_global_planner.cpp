@@ -1,5 +1,6 @@
 #include "dynnav_nav2_cpp/dynnav_global_planner.hpp"
 
+#include <chrono>
 #include <cmath>
 #include <cstdint>
 #include <memory>
@@ -7,6 +8,7 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <thread>
 #include <utility>
 #include <vector>
 
@@ -118,6 +120,27 @@ std::vector<HistoryHazard> parseHistoryHazards(
       std::move(trigger_edges)});
   }
   return result;
+}
+
+// The planner is configured right after the static layer, often before the map has arrived.
+// Until then the costmap has its default size, and the cells of the history model do not fit.
+// The static layer resizes and locks the costmap under this mutex, so both are seen together.
+bool waitForStaticMap(
+  nav2_costmap_2d::LayeredCostmap & layers, const std::chrono::steady_clock::duration limit)
+{
+  const auto deadline = std::chrono::steady_clock::now() + limit;
+  for (;;) {
+    {
+      std::unique_lock<nav2_costmap_2d::Costmap2D::mutex_t> lock(*(layers.getCostmap()->getMutex()));
+      if (layers.isSizeLocked()) {
+        return true;
+      }
+    }
+    if (std::chrono::steady_clock::now() >= deadline) {
+      return false;
+    }
+    std::this_thread::sleep_for(std::chrono::milliseconds(20));
+  }
 }
 
 }  // namespace
@@ -232,6 +255,12 @@ void DynNavGlobalPlanner::configure(
     history_config_.neutral_cost = search_config_.neutral_cost;
     history_config_.max_iterations = search_config_.max_iterations;
     history_config_.max_hazard_cells = static_cast<std::size_t>(history_max_hazard_cells);
+    // Shorter than the 5 s that Nav2's lifecycle manager waits for this step.
+    if (!waitForStaticMap(*costmap_ros_->getLayeredCostmap(), std::chrono::seconds(3))) {
+      RCLCPP_WARN(
+        logger_, "%s: no static map after 3 s; checking the history model against the current costmap",
+        name_.c_str());
+    }
     try {
       history_safe_indices_ = parseSafeCells(costmap_, safe_cells_raw);
       history_hazards_ = parseHistoryHazards(costmap_, hazards_raw);

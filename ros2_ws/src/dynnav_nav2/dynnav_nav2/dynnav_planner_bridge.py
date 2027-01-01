@@ -8,6 +8,7 @@ from dataclasses import dataclass
 try:
     import rclpy
     from nav_msgs.msg import Path
+    from rclpy.executors import ExternalShutdownException
     from rclpy.node import Node
     from std_msgs.msg import String
 except ImportError:  # pragma: no cover
@@ -264,9 +265,11 @@ def main(args: list[str] | None = None) -> None:
     node = DynNavPlannerBridge()
     try:
         rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass  # the launch file stops the node this way
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        rclpy.try_shutdown()
 
 
 if __name__ == "__main__":
