@@ -16,6 +16,7 @@ class ScenarioConfig:
     maximum_risk: float = 0.9
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         if self.width < 4 or self.height < 4:
             raise ValueError("scenario dimensions must be at least 4")
         if not 0.0 <= self.obstacle_probability < 1.0:

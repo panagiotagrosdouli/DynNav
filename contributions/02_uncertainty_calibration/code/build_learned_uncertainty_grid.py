@@ -16,7 +16,7 @@ def load_model_and_stats():
     Φορτώνει το εκπαιδευμένο μοντέλο drift-uncertainty
     και τα normalization statistics (x_mean, x_std, y_mean, y_std).
     """
-    ckpt = torch.load(MODEL_PATH, map_location=DEVICE)
+    ckpt = torch.load(MODEL_PATH, map_location=DEVICE, weights_only=True)
     input_dim = ckpt["input_dim"]
     feature_cols = ckpt["feature_cols"]
     target_col = ckpt["target_col"]

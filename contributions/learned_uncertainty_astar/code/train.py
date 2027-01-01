@@ -291,7 +291,7 @@ def save_model(model: UncertaintyHeuristicNet, path: str | Path) -> None:
 def load_model(path: str | Path, device: torch.device | None = None) -> UncertaintyHeuristicNet:
     if device is None:
         device = torch.device("cpu")
-    ckpt = torch.load(path, map_location=device)
+    ckpt = torch.load(path, map_location=device, weights_only=True)
     model = UncertaintyHeuristicNet(
         input_dim=ckpt["input_dim"],
         hidden_dim=ckpt["hidden_dim"],

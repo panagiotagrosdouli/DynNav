@@ -110,6 +110,7 @@ def run_commitment_trap_benchmark(
     closure_probabilities: tuple[float, ...] = (0.1, 0.3, 0.5, 0.7, 0.9),
     reliability_weights: tuple[float, ...] = (1.0, 2.0, 4.0, 6.0, 8.0),
 ) -> list[CommitmentTrapRecord]:
+    """Run every case and return one record for each."""
     if not closure_probabilities or not reliability_weights:
         raise ValueError("probabilities and weights must be non-empty")
 
@@ -183,6 +184,7 @@ def run_commitment_trap_benchmark(
 def summarize_commitment_trap(
     records: list[CommitmentTrapRecord],
 ) -> dict[str, dict[str, float | int]]:
+    """Aggregate the records for the result table."""
     if not records:
         raise ValueError("records cannot be empty")
     grouped: dict[str, list[CommitmentTrapRecord]] = {}
@@ -207,6 +209,7 @@ def summarize_commitment_trap(
 def write_commitment_trap_artifacts(
     records: list[CommitmentTrapRecord], output_dir: str | Path
 ) -> None:
+    """Write the results to disk."""
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
     with (target / "trials.csv").open("w", newline="", encoding="utf-8") as handle:

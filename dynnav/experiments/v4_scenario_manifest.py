@@ -34,6 +34,7 @@ class FrozenV4HazardSpec:
     closure_probability: float
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         if not 0.0 <= self.arming_probability <= 1.0:
             raise ValueError("arming_probability must be in [0, 1]")
         if not 0.0 <= self.closure_probability <= 1.0:
@@ -54,6 +55,7 @@ class FrozenV4ScenarioSpec:
     notes: str = ""
 
     def grid(self) -> GridMap:
+        """Build the grid map of this scenario."""
         return GridMap.from_obstacles(
             self.width,
             self.height,
@@ -61,6 +63,7 @@ class FrozenV4ScenarioSpec:
         )
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         if not self.scenario_id:
             raise ValueError("scenario_id cannot be empty")
         if not self.family:
@@ -103,6 +106,7 @@ class FrozenV4ScenarioSpec:
         recoverability_weight: float = 8.0,
         hard_return_threshold: float = 0.90,
     ) -> V4ExecutionScenario:
+        """Convert the frozen specification to a scenario that can run."""
         self.validate()
         grid = self.grid()
         model = CommitmentHazardModel(
@@ -143,6 +147,7 @@ class FrozenV4ScenarioSpec:
         )
 
     def to_dict(self) -> dict[str, object]:
+        """Return a dictionary that can be written as JSON."""
         return asdict(self)
 
 
@@ -151,6 +156,7 @@ def _cell(value: list[int] | tuple[int, int]) -> GridCell:
 
 
 def scenario_from_dict(payload: dict[str, object]) -> FrozenV4ScenarioSpec:
+    """Build a scenario from its dictionary form."""
     hazards = tuple(
         FrozenV4HazardSpec(
             trigger=(
@@ -186,6 +192,7 @@ def write_manifest(
     split: str,
     seed: int,
 ) -> None:
+    """Write the scenarios as JSON."""
     for scenario in scenarios:
         scenario.validate()
     destination = Path(path)
@@ -205,6 +212,7 @@ def write_manifest(
 
 
 def load_manifest(path: str | Path) -> tuple[FrozenV4ScenarioSpec, ...]:
+    """Read and check the manifest."""
     payload = json.loads(Path(path).read_text(encoding="utf-8"))
     scenarios = tuple(
         scenario_from_dict(item)
@@ -552,6 +560,7 @@ def generate_v4_suite(
     seed: int,
     scenarios_per_family: int,
 ) -> tuple[FrozenV4ScenarioSpec, ...]:
+    """Generate the frozen suite of scenarios."""
     if split not in {"development", "validation", "heldout"}:
         raise ValueError("split must be development, validation or heldout")
     if scenarios_per_family < 1:
@@ -571,6 +580,7 @@ def generate_v4_suite(
 
 
 def development_suite() -> tuple[FrozenV4ScenarioSpec, ...]:
+    """Return the scenarios for development."""
     return generate_v4_suite(
         split="development",
         seed=V4_DEVELOPMENT_SEED,
@@ -579,6 +589,7 @@ def development_suite() -> tuple[FrozenV4ScenarioSpec, ...]:
 
 
 def validation_suite() -> tuple[FrozenV4ScenarioSpec, ...]:
+    """Return the scenarios for validation."""
     return generate_v4_suite(
         split="validation",
         seed=V4_VALIDATION_SEED,
@@ -587,6 +598,7 @@ def validation_suite() -> tuple[FrozenV4ScenarioSpec, ...]:
 
 
 def heldout_suite() -> tuple[FrozenV4ScenarioSpec, ...]:
+    """Return the held-out scenarios."""
     return generate_v4_suite(
         split="heldout",
         seed=V4_HELDOUT_SEED,

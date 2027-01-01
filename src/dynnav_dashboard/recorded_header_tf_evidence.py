@@ -7,6 +7,7 @@ import math
 
 
 def validate_header_tf(report: dict, *, expected_sha: str) -> dict:
+    """Raise ``ValueError`` unless the report has the expected form and scope."""
     if not isinstance(report, dict) or report.get("evidence_class") != "recorded_header_stamp_and_tf_inventory":
         raise ValueError("Unexpected header/TF evidence class")
     if report.get("bag_sha256") != expected_sha:
@@ -24,14 +25,20 @@ def validate_header_tf(report: dict, *, expected_sha: str) -> dict:
             raise ValueError("Header sample counts do not reconcile")
         for field in ("median_bag_minus_header_ms", "min_bag_minus_header_ms", "max_bag_minus_header_ms"):
             v = item.get(field)
-            if v is not None and (not isinstance(v, (int, float)) or not math.isfinite(v)):
+            if v is not None and (not isinstance(v, int | float) or not math.isfinite(v)):
                 raise ValueError(f"Invalid header timing statistic: {field}")
     graph = report.get("frame_graph")
     if not isinstance(graph, dict):
         raise ValueError("Missing TF frame inventory")
-    if graph.get("time_varying_transform_lookup_validated") is not False or graph.get("extrinsic_calibration_validated") is not False:
+    if (
+        graph.get("time_varying_transform_lookup_validated") is not False
+        or graph.get("extrinsic_calibration_validated") is not False
+    ):
         raise ValueError("TF edge inventory cannot claim scan-time transforms or calibration")
-    if report.get("header_time_clock_sync_proven") is not False or report.get("tf_lookup_at_scan_times_validated") is not False:
+    if (
+        report.get("header_time_clock_sync_proven") is not False
+        or report.get("tf_lookup_at_scan_times_validated") is not False
+    ):
         raise ValueError("Header inventory cannot prove clock sync or TF lookup")
     if report.get("physical_dynnav_robot_trials") != 0:
         raise ValueError("Offline TF inventory cannot assert physical trials")
@@ -39,4 +46,5 @@ def validate_header_tf(report: dict, *, expected_sha: str) -> dict:
 
 
 def parse_header_tf(text: str, *, expected_sha: str) -> dict:
+    """Read a report from JSON text and validate it."""
     return validate_header_tf(json.loads(text), expected_sha=expected_sha)

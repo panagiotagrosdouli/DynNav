@@ -35,6 +35,7 @@ class BeliefCommitmentAStarConfig:
     minimum_return_probability: float | None = None
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         if not math.isfinite(self.step_cost) or self.step_cost <= 0.0:
             raise ValueError("step_cost must be positive")
         if not math.isfinite(self.recoverability_weight) or self.recoverability_weight < 0.0:

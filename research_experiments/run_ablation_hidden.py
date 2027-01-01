@@ -45,7 +45,7 @@ class LearnedHeuristicCustom:
     def __init__(self, model_path: str, hidden: int, device: str = "cpu"):
         self.device = device
         self.model = HeuristicNet(in_dim=4, hidden=hidden)
-        self.model.load_state_dict(torch.load(model_path, map_location=device))
+        self.model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
         self.model.to(device)
         self.model.eval()
 
@@ -116,7 +116,7 @@ def run_ablation(
 
             # κάθε learned με διαφορετικό hidden
             for name, hdim, wrapper in wrappers:
-                stats = astar_search(problem, lambda s, p: wrapper(s, p))
+                stats = astar_search(problem, wrapper)
                 writer.writerow({
                     "instance_id": inst_id,
                     "method": name,

@@ -21,6 +21,7 @@ PLANNERS = {
 
 
 def load_config(path: str | Path | None) -> dict[str, Any]:
+    """Read a pipeline configuration from YAML."""
     data = yaml.safe_load(Path(path or "configs/default.yaml").read_text()) or {}
     data.setdefault("seed", 7)
     data.setdefault("map_size", [32, 48])
@@ -35,6 +36,7 @@ def load_config(path: str | Path | None) -> dict[str, Any]:
 
 
 def mkdirs(root: Path) -> None:
+    """Create the output folders."""
     for rel in ["metrics", "figures", "videos", "reports"]:
         (root / rel).mkdir(parents=True, exist_ok=True)
     for rel in ["assets/figures", "assets/gifs", "assets/videos"]:
@@ -42,6 +44,7 @@ def mkdirs(root: Path) -> None:
 
 
 def make_grid(cfg: dict[str, Any]) -> np.ndarray:
+    """Draw random obstacles and keep one route from start to goal free."""
     h, w = cfg["map_size"]
     rng = np.random.default_rng(int(cfg["seed"]))
     grid = (rng.random((h, w)) < float(cfg["obstacle_density"])).astype(np.int8)
@@ -136,6 +139,7 @@ def fields(
 
 
 def neighbors(p: tuple[int, int], grid: np.ndarray) -> list[tuple[int, int]]:
+    """Return the free cells next to ``p``."""
     x, y = p
     pts = [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
     return [(a, b) for a, b in pts if 0 <= a < grid.shape[1] and 0 <= b < grid.shape[0] and grid[b, a] == 0]
@@ -150,6 +154,7 @@ def plan(
     recoverability: np.ndarray,
     planner: str,
 ) -> tuple[list[tuple[int, int]], dict[str, int | float | bool]]:
+    """Search a route with the named planner."""
     import heapq
     import time
 
@@ -199,6 +204,7 @@ def plan(
 
 
 def write_csv(path: Path, rows: list[dict[str, Any]], cols: list[str]) -> None:
+    """Write rows as CSV."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=cols)
@@ -207,6 +213,7 @@ def write_csv(path: Path, rows: list[dict[str, Any]], cols: list[str]) -> None:
 
 
 def save_fig(path: Path, arr: np.ndarray, title: str) -> None:
+    """Save an array as a figure."""
     fig, ax = plt.subplots(figsize=(7, 4))
     ax.imshow(arr, origin="lower")
     ax.set_title(title)
@@ -216,6 +223,7 @@ def save_fig(path: Path, arr: np.ndarray, title: str) -> None:
 
 
 def run_pipeline(cfg: dict[str, Any], smoke: bool = False) -> dict[str, Any]:
+    """Run one planner from grid to saved results."""
     root = Path(cfg["output_dir"])
     mkdirs(root)
     grid = make_grid(cfg)
@@ -544,6 +552,7 @@ def run_pipeline(cfg: dict[str, Any], smoke: bool = False) -> dict[str, Any]:
 
 
 def main(argv=None):
+    """Command line."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", default="configs/default.yaml")
     parser.add_argument("--planner", choices=sorted(PLANNERS), default=None)

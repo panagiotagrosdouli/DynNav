@@ -72,6 +72,7 @@ class ScenarioDefinition(StrictModel):
     )
 
     def content_hash(self) -> str:
+        """SHA-256 of the scenario content."""
         payload = json.dumps(self.model_dump(mode="json"), sort_keys=True, separators=(",", ":"))
         return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
@@ -92,6 +93,7 @@ class PlannerConfiguration(StrictModel):
 
     @model_validator(mode="after")
     def validate_ablation(self) -> PlannerConfiguration:
+        """Check that the weights fit the named planner."""
         if self.planner_id == "shortest" and (self.risk_weight or self.irreversibility_weight):
             raise ValueError("shortest must set both objective weights to zero")
         if self.planner_id == "risk_aware" and self.irreversibility_weight:
@@ -118,6 +120,7 @@ class AnalysisPlan(StrictModel):
 
 
 def default_planners(risk_weight: float = 4.0, irreversibility_weight: float = 4.0) -> list[PlannerConfiguration]:
+    """Return the planners compared by default."""
     return [
         PlannerConfiguration(planner_id="shortest", risk_weight=0.0, irreversibility_weight=0.0),
         PlannerConfiguration(planner_id="risk_aware", risk_weight=risk_weight, irreversibility_weight=0.0),
@@ -161,6 +164,7 @@ class ExperimentSpecification(StrictModel):
 
     @model_validator(mode="after")
     def validate_protocol(self) -> ExperimentSpecification:
+        """Check that the protocol is complete and consistent."""
         if len(set(self.seeds)) != len(self.seeds):
             raise ValueError("seeds must be unique")
         if any(seed < 0 or seed > 2_147_483_647 for seed in self.seeds):
@@ -173,15 +177,18 @@ class ExperimentSpecification(StrictModel):
         return self
 
     def canonical_payload(self) -> dict[str, Any]:
+        """Return the specification in a stable form for hashing."""
         payload = self.model_dump(mode="json")
         payload.pop("evidence_status", None)
         return payload
 
     def configuration_hash(self) -> str:
+        """SHA-256 of the canonical specification."""
         canonical = json.dumps(self.canonical_payload(), sort_keys=True, separators=(",", ":"))
         return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
     def deterministic_id(self) -> str:
+        """Experiment identifier derived from the specification."""
         return f"exp_{self.configuration_hash()[:16]}"
 
 

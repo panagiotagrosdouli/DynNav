@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
 
@@ -58,6 +57,7 @@ def _explain(metrics: dict) -> tuple[list[tuple[str, float]], str]:
 
 
 def render(st_ctx=st) -> None:
+    """Draw the interactive panel of this contribution."""
     explanation_block(
         "C20 — Failure Explainer: From Metrics to Human-Readable Causes",
         "Post-incident analysis is only useful when the engineer on call "
@@ -71,16 +71,13 @@ def render(st_ctx=st) -> None:
 
     section_header("Interactive controls — synthetic episode metrics")
     c1, c2, c3 = st.columns(3)
-    min_clearance = c1.slider("Min clearance (m)", 0.05, 1.50, 0.25, 0.05,
-                                key="c20_clear")
+    min_clearance = c1.slider("Min clearance (m)", 0.05, 1.50, 0.25, 0.05, key="c20_clear")
     max_risk = c1.slider("Max risk", 0.0, 1.0, 0.82, 0.02, key="c20_risk")
     mode_tx = c1.slider("Safe-mode transitions", 0, 30, 12, key="c20_tx")
     replans = c2.slider("Replan count", 0, 20, 8, key="c20_rep")
     batt = c2.slider("Battery remaining", 0.0, 1.0, 0.10, 0.02, key="c20_bat")
-    mspeed = c2.slider("Mean commanded speed (norm.)", 0.1, 1.0, 0.92, 0.02,
-                         key="c20_sp")
-    est_rmse = c3.slider("Estimator RMSE (m)", 0.0, 1.0, 0.42, 0.02,
-                          key="c20_est")
+    mspeed = c2.slider("Mean commanded speed (norm.)", 0.1, 1.0, 0.92, 0.02, key="c20_sp")
+    est_rmse = c3.slider("Estimator RMSE (m)", 0.0, 1.0, 0.42, 0.02, key="c20_est")
     prox_viol = c3.slider("Human proximity violations", 0, 8, 2, key="c20_prox")
     success = c3.toggle("Mission outcome: success", value=False, key="c20_succ")
 
@@ -100,16 +97,19 @@ def render(st_ctx=st) -> None:
     if reasons:
         labels = [r[0] for r in reasons]
         scores = [r[1] for r in reasons]
-        fig = go.Figure(go.Bar(
-            x=scores, y=labels, orientation="h",
-            marker_color=[
-                COLORS["danger"] if s > 0.7 else
-                COLORS["highlight"] if s > 0.4 else
-                COLORS["primary"]
-                for s in scores
-            ],
-            text=[f"{s:.2f}" for s in scores], textposition="auto",
-        ))
+        fig = go.Figure(
+            go.Bar(
+                x=scores,
+                y=labels,
+                orientation="h",
+                marker_color=[
+                    COLORS["danger"] if s > 0.7 else COLORS["highlight"] if s > 0.4 else COLORS["primary"]
+                    for s in scores
+                ],
+                text=[f"{s:.2f}" for s in scores],
+                textposition="auto",
+            )
+        )
         fig.update_xaxes(title="Cause severity score", range=[0, 1.05])
         fig.update_yaxes(autorange="reversed")
         st.plotly_chart(apply_theme(fig, height=340), use_container_width=True)
@@ -136,16 +136,21 @@ def render(st_ctx=st) -> None:
         unsafe_allow_html=True,
     )
 
-    metrics_row([
-        ("Mission outcome",
-         "SUCCESS" if success else "FAILURE",
-         COLORS["success"] if success else COLORS["danger"]),
-        ("Causes flagged", f"{len(reasons)}",
-         COLORS["highlight"] if reasons else COLORS["success"]),
-        ("Top cause score",
-         f"{reasons[0][1]:.2f}" if reasons else "0.00",
-         COLORS["danger"] if reasons else COLORS["success"]),
-    ])
+    metrics_row(
+        [
+            (
+                "Mission outcome",
+                "SUCCESS" if success else "FAILURE",
+                COLORS["success"] if success else COLORS["danger"],
+            ),
+            ("Causes flagged", f"{len(reasons)}", COLORS["highlight"] if reasons else COLORS["success"]),
+            (
+                "Top cause score",
+                f"{reasons[0][1]:.2f}" if reasons else "0.00",
+                COLORS["danger"] if reasons else COLORS["success"],
+            ),
+        ]
+    )
 
     interpretation_block(
         "The explainer behaves like a rule-mined triage tool. Adjust the "

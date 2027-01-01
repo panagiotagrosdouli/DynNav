@@ -183,6 +183,7 @@ def run_exact_policy_search(
     candidates: int = 100,
     seed: int = 2026100305,
 ) -> list[ExactPolicySearchRecord]:
+    """Run every case and return one record for each."""
     if candidates <= 0:
         raise ValueError("candidates must be positive")
 
@@ -304,6 +305,7 @@ def run_exact_policy_search(
 def summarize_exact_policy_search(
     records: list[ExactPolicySearchRecord],
 ) -> dict[str, object]:
+    """Aggregate the records for the result table."""
     if not records:
         raise ValueError("records cannot be empty")
 
@@ -347,6 +349,7 @@ def write_exact_policy_search_artifacts(
     records: list[ExactPolicySearchRecord],
     output_dir: str | Path,
 ) -> None:
+    """Write the results to disk."""
     destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=True)
 

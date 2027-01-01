@@ -46,7 +46,7 @@ class DirectLearnedHeuristic:
     def __init__(self, model_path="heuristic_net.pt", stats_path="planner_dataset_norm_stats.npz", device="cpu", hidden=64):
         self.device = device
         self.model = HeuristicNet(in_dim=4, hidden=hidden)
-        self.model.load_state_dict(torch.load(model_path, map_location=device))
+        self.model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
         self.model.to(device)
         self.model.eval()
 
@@ -71,7 +71,7 @@ class CurriculumLearnedHeuristic:
                  device="cpu", hidden=64):
         self.device = device
         self.model = HeuristicNet(in_dim=4, hidden=hidden)
-        self.model.load_state_dict(torch.load(model_path, map_location=device))
+        self.model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
         self.model.to(device)
         self.model.eval()
 

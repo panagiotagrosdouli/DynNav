@@ -15,11 +15,11 @@ def main():
         for row in r:
             try:
                 t.append(float(row["t_sec"]))
-            except:
+            except (KeyError, TypeError, ValueError):
                 continue
             try:
                 alarm.append(float(row["tf_alarm"]))
-            except:
+            except (KeyError, TypeError, ValueError):
                 alarm.append(np.nan)
 
     t = np.array(t, dtype=float)

@@ -23,6 +23,7 @@ class SelfAwareAStarWeights:
     heuristic_cost: float = 1.0
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         for name, value in self.__dict__.items():
             if (
                 isinstance(value, bool)

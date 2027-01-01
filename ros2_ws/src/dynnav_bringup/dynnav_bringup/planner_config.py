@@ -1,7 +1,6 @@
 """Generate full Nav2 configuration while preserving default BT planner ID."""
 from copy import deepcopy
 
-
 # C01 plans only through zero-cost cells, so the global inflation radius is its
 # hard clearance. Nav2's 0.70 m default closes every 0.80 m gap in tb3_sandbox.
 # 0.35 m still exceeds the 0.22 m robot radius plus one 0.05 m cell diagonal.

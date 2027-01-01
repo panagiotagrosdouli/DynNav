@@ -42,6 +42,7 @@ def _read_float(patterns: list[str], text: str, default: float) -> float:
 
 
 def compile_research_request(request: str) -> ProtocolCompilation:
+    """Turn a research request into an experiment specification."""
     cleaned = " ".join(request.strip().split())
     if len(cleaned) < 10:
         raise ValueError("research request must contain at least 10 characters")

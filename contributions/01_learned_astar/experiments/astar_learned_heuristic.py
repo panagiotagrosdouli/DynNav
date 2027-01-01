@@ -221,10 +221,7 @@ class LearnedHeuristicWrapper:
             return
 
         self.model = HeuristicNet(input_dim=11)
-        try:
-            state = torch.load(self.model_path, map_location=self.device, weights_only=True)
-        except TypeError:  # Older PyTorch versions do not support weights_only.
-            state = torch.load(self.model_path, map_location=self.device)
+        state = torch.load(self.model_path, map_location=self.device, weights_only=True)
         self.model.load_state_dict(state)
         self.model.to(self.device)
         self.model.eval()

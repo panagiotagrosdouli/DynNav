@@ -51,6 +51,7 @@ def validate_covariance(
     regularization: float = 1e-9,
     condition_limit: float = 1e12,
 ) -> tuple[np.ndarray, CovarianceDiagnostics]:
+    """Return a checked covariance, regularized where needed, with diagnostics."""
     if isinstance(dimension, bool) or not isinstance(dimension, Integral) or dimension <= 0:
         raise ValueError("dimension must be a positive integer")
     if (
@@ -86,6 +87,7 @@ def mahalanobis_squared(
     regularization: float = 1e-9,
     condition_limit: float = 1e12,
 ) -> tuple[float, CovarianceDiagnostics]:
+    """Return the squared Mahalanobis distance of an innovation."""
     vector = np.asarray(innovation, dtype=float).reshape(-1)
     if vector.size == 0 or not np.all(np.isfinite(vector)):
         raise ValueError("innovation must be a non-empty finite vector")

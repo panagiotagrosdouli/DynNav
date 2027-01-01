@@ -152,8 +152,10 @@ class RecordedDataset:
 
     @property
     def available_modalities(self) -> frozenset[str]:
+        """Return the sensor types that the recording holds."""
         return frozenset(obs.modality for obs in self.sensors)
 
     def require_modality(self, modality: str) -> None:
+        """Raise an error if the recording lacks a sensor type."""
         if modality not in self.available_modalities:
             raise ValueError(f"recorded modality unavailable: {modality}")

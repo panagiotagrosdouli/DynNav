@@ -31,7 +31,7 @@ from __future__ import annotations
 import csv
 import logging
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import Enum
 
 import numpy as np
@@ -84,11 +84,16 @@ class CurriculumScheduler:
                  strategy: CurriculumStrategy = CurriculumStrategy.ADAPTIVE,
                  advance_every: int = 100,       # for FIXED strategy
                  window_size: int = 50):         # rolling window for success rate
-        self.stages = stages
-        if strategy == CurriculumStrategy.REVERSE:
-            raise NotImplementedError("Reverse curriculum goal-expansion semantics are not implemented")
         if not stages or advance_every <= 0 or window_size <= 0:
             raise ValueError("Curriculum requires nonempty stages and positive schedule/window")
+        if strategy == CurriculumStrategy.REVERSE:
+            # The final world from the first episode on; only the distance to the goal grows.
+            stages = [
+                replace(stages[-1], name=f"{stages[-1].name}, goal from {stage.name}",
+                        goal_dist_range=stage.goal_dist_range, success_threshold=stage.success_threshold)
+                for stage in stages
+            ]
+        self.stages = stages
         self.strategy = strategy
         self.advance_every = advance_every
         self.window = window_size
@@ -117,7 +122,7 @@ class CurriculumScheduler:
         self._outcomes.append(1.0 if success else 0.0)
 
         should_advance = False
-        if self.strategy == CurriculumStrategy.ADAPTIVE:
+        if self.strategy in (CurriculumStrategy.ADAPTIVE, CurriculumStrategy.REVERSE):
             should_advance = (
                 len(self._outcomes) >= self.window
                 and self.success_rate >= self.current.success_threshold

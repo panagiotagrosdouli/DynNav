@@ -123,3 +123,7 @@ paper/*/main.log
 paper/*/main.out
 paper/*/main.pdf
 .cache/
+
+# Outputs of dynnav-demo and dynnav-benchmark
+/assets/history_gap_demo.gif
+/results/benchmarks/

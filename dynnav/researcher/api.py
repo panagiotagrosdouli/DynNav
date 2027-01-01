@@ -35,6 +35,7 @@ TEXT_SUFFIXES = {
 
 
 def create_app(service: ExperimentService | None = None) -> FastAPI:
+    """Build the web application around an experiment service."""
     experiment_service = service or ExperimentService()
     app = FastAPI(
         title="EYRA Research Workspace API",

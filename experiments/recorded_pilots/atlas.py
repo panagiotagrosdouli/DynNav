@@ -86,7 +86,7 @@ def main():
         rng = random.Random(seed)
         points = rng.sample(cells,60)
         landmarks = [distances(nodes,p) for p in points[:4]]
-        def data(goals):
+        def data(goals, rng=rng):
             X,y = [],[]
             for g in goals:
                 dist = distances(nodes,g)

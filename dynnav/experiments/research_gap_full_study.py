@@ -156,6 +156,7 @@ def write_full_study(
     result: dict[str, object],
     output_path: str | Path,
 ) -> None:
+    """Write the results to disk."""
     destination = Path(output_path)
     destination.parent.mkdir(parents=True, exist_ok=True)
     with destination.open("w", encoding="utf-8") as handle:

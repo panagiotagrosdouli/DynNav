@@ -29,17 +29,21 @@ class HazardEventQuotient:
 
     @property
     def hazard_count(self) -> int:
+        """Number of hazards before compression."""
         return len(self.event_by_hazard_index)
 
     @property
     def event_count(self) -> int:
+        """Number of closure events after compression."""
         return len(self.event_keys)
 
     @property
     def worst_case_state_count_reduction(self) -> int:
+        """Number of history states that compression removes in the worst case."""
         return (2 ** self.hazard_count) - (2 ** self.event_count)
 
     def compress_active_indices(self, active: frozenset[int]) -> frozenset[int]:
+        """Map activated hazards to closure events."""
         invalid = [
             index for index in active
             if not isinstance(index, Integral) or isinstance(index, bool) or not 0 <= index < self.hazard_count
@@ -54,6 +58,7 @@ class HazardEventQuotient:
         *,
         current: GridCell | None = None,
     ) -> TopologyHazardBelief:
+        """Return the closure probabilities of activated events."""
         invalid = [
             index for index in active_events
             if not isinstance(index, Integral) or isinstance(index, bool) or not 0 <= index < self.event_count
@@ -69,6 +74,7 @@ class HazardEventQuotient:
 
 
 def build_hazard_event_quotient(model: CommitmentHazardModel) -> HazardEventQuotient:
+    """Group hazards that activate the same closure event."""
     key_to_event: dict[HazardEventKey, int] = {}
     event_keys: list[HazardEventKey] = []
     event_by_hazard: list[int] = []

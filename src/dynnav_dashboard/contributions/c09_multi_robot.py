@@ -28,6 +28,7 @@ def _hungarian(cost: np.ndarray) -> list[int]:
     # Greedy initial assignment, then iterative refinement via brute search
     # (fine for n <= 6 used here)
     from itertools import permutations
+
     best_perm = None
     best_cost = float("inf")
     for perm in permutations(range(n)):
@@ -39,14 +40,22 @@ def _hungarian(cost: np.ndarray) -> list[int]:
 
 
 def _line_segment_dist(
-    p: tuple[float, float], q: tuple[float, float],
-    r: tuple[float, float], s: tuple[float, float],
+    p: tuple[float, float],
+    q: tuple[float, float],
+    r: tuple[float, float],
+    s: tuple[float, float],
 ) -> float:
     """Minimum distance between two line segments pq and rs."""
-    p = np.array(p); q = np.array(q); r = np.array(r); s = np.array(s)
+    p = np.array(p)
+    q = np.array(q)
+    r = np.array(r)
+    s = np.array(s)
 
-    def dot(u, v): return float(np.dot(u, v))
-    d1 = q - p; d2 = s - r
+    def dot(u, v):
+        return float(np.dot(u, v))
+
+    d1 = q - p
+    d2 = s - r
     d3 = p - r
     a = dot(d1, d1)
     e = dot(d2, d2)
@@ -77,6 +86,7 @@ def _line_segment_dist(
 
 
 def render(st_ctx=st) -> None:
+    """Draw the interactive panel of this contribution."""
     explanation_block(
         "C09 — Multi-Robot Task Allocation",
         "Given <i>n</i> robots and <i>n</i> goal locations, the optimal "
@@ -106,7 +116,8 @@ def render(st_ctx=st) -> None:
     for i in range(n):
         cands = [j for j in range(n) if j not in used]
         j = min(cands, key=lambda jj: cost[i, jj])
-        naive.append(j); used.add(j)
+        naive.append(j)
+        used.add(j)
 
     opt_total = sum(cost[i, opt[i]] for i in range(n))
     naive_total = sum(cost[i, naive[i]] for i in range(n))
@@ -116,65 +127,83 @@ def render(st_ctx=st) -> None:
     for i in range(n):
         for j in range(i + 1, n):
             d = _line_segment_dist(
-                tuple(robots[i]), tuple(goals[opt[i]]),
-                tuple(robots[j]), tuple(goals[opt[j]]),
+                tuple(robots[i]),
+                tuple(goals[opt[i]]),
+                tuple(robots[j]),
+                tuple(goals[opt[j]]),
             )
             if d < safe_dist:
                 conflicts.append((i, j, d))
 
     palette = [
-        COLORS["primary"], COLORS["secondary"], COLORS["accent"],
-        COLORS["highlight"], COLORS["success"], "#F472B6",
+        COLORS["primary"],
+        COLORS["secondary"],
+        COLORS["accent"],
+        COLORS["highlight"],
+        COLORS["success"],
+        "#F472B6",
     ]
     fig = go.Figure()
     # Robots
-    fig.add_trace(go.Scatter(
-        x=robots[:, 0], y=robots[:, 1], mode="markers+text",
-        marker=dict(color=palette[:n], size=18, symbol="square",
-                    line=dict(color="#0E1117", width=1.5)),
-        text=[f"R{i+1}" for i in range(n)], textposition="top center",
-        name="Robots",
-    ))
+    fig.add_trace(
+        go.Scatter(
+            x=robots[:, 0],
+            y=robots[:, 1],
+            mode="markers+text",
+            marker=dict(color=palette[:n], size=18, symbol="square", line=dict(color="#0E1117", width=1.5)),
+            text=[f"R{i+1}" for i in range(n)],
+            textposition="top center",
+            name="Robots",
+        )
+    )
     # Goals
-    fig.add_trace(go.Scatter(
-        x=goals[:, 0], y=goals[:, 1], mode="markers+text",
-        marker=dict(color=palette[:n], size=18, symbol="star",
-                    line=dict(color="#0E1117", width=1.5)),
-        text=[f"G{i+1}" for i in range(n)], textposition="bottom center",
-        name="Goals",
-    ))
+    fig.add_trace(
+        go.Scatter(
+            x=goals[:, 0],
+            y=goals[:, 1],
+            mode="markers+text",
+            marker=dict(color=palette[:n], size=18, symbol="star", line=dict(color="#0E1117", width=1.5)),
+            text=[f"G{i+1}" for i in range(n)],
+            textposition="bottom center",
+            name="Goals",
+        )
+    )
     # Optimal assignment lines
     for i in range(n):
         is_conflict = any((i in (a, b)) for a, b, _ in conflicts)
-        fig.add_trace(go.Scatter(
-            x=[robots[i, 0], goals[opt[i], 0]],
-            y=[robots[i, 1], goals[opt[i], 1]],
-            mode="lines",
-            line=dict(
-                color=(COLORS["danger"] if is_conflict else palette[i]),
-                width=(3.5 if is_conflict else 2.5),
-                dash=("dot" if is_conflict else "solid"),
-            ),
-            name=f"R{i+1} → G{opt[i]+1}",
-            showlegend=False,
-        ))
+        fig.add_trace(
+            go.Scatter(
+                x=[robots[i, 0], goals[opt[i], 0]],
+                y=[robots[i, 1], goals[opt[i], 1]],
+                mode="lines",
+                line=dict(
+                    color=(COLORS["danger"] if is_conflict else palette[i]),
+                    width=(3.5 if is_conflict else 2.5),
+                    dash=("dot" if is_conflict else "solid"),
+                ),
+                name=f"R{i+1} → G{opt[i]+1}",
+                showlegend=False,
+            )
+        )
     fig.update_xaxes(scaleanchor="y", scaleratio=1)
     st.plotly_chart(apply_theme(fig, height=440), use_container_width=True)
 
-    metrics_row([
-        ("Hungarian total cost", f"{opt_total:.2f}", COLORS["success"]),
-        ("Greedy total cost", f"{naive_total:.2f}", COLORS["danger"]),
-        ("Savings vs greedy",
-         f"{(naive_total - opt_total) / max(naive_total, 1e-6) * 100:+.1f}%",
-         COLORS["primary"]),
-        ("Conflicts (< safe dist)", f"{len(conflicts)}",
-         COLORS["success"] if not conflicts else COLORS["danger"]),
-    ])
+    metrics_row(
+        [
+            ("Hungarian total cost", f"{opt_total:.2f}", COLORS["success"]),
+            ("Greedy total cost", f"{naive_total:.2f}", COLORS["danger"]),
+            (
+                "Savings vs greedy",
+                f"{(naive_total - opt_total) / max(naive_total, 1e-6) * 100:+.1f}%",
+                COLORS["primary"],
+            ),
+            ("Conflicts (< safe dist)", f"{len(conflicts)}", COLORS["success"] if not conflicts else COLORS["danger"]),
+        ]
+    )
 
     if conflicts:
         st.warning(
-            "Path pairs below safety distance: "
-            + ", ".join(f"R{a+1}↔R{b+1} ({d:.2f})" for a, b, d in conflicts)
+            "Path pairs below safety distance: " + ", ".join(f"R{a+1}↔R{b+1} ({d:.2f})" for a, b, d in conflicts)
         )
 
     interpretation_block(

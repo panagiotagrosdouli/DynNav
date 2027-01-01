@@ -31,6 +31,7 @@ class ExperimentResult:
 
 
 def make_runner(scenario_config: ScenarioConfig | None = None):
+    """Build a function that runs one trial of the scenario."""
     cfg = scenario_config or ScenarioConfig()
     cfg.validate()
 
@@ -81,6 +82,7 @@ def run_experiment(
     parameters: Mapping[str, float] | None = None,
     output_dir: str | Path | None = None,
 ) -> ExperimentResult:
+    """Run the experiment and return its records."""
     config = evaluation_config or EvaluationConfig()
     records = run_multiseed(
         make_runner(scenario_config), methods, parameters=parameters, config=config

@@ -6,12 +6,13 @@ import json
 
 import plotly.graph_objects as go
 import streamlit as st
-
 from dynnav.researcher.vlm_goal_validator import ValidationConfig, validate_vlm_goal
+
 from ._common import apply_theme, explanation_block, section_header
 
 
 def render(st_ctx=st) -> None:
+    """Draw the interactive panel of this contribution."""
     explanation_block(
         "C11 — VLM goal validation",
         "A vision-language model proposes a semantic destination. DynNav checks its confidence, region label, "
@@ -51,7 +52,7 @@ def render(st_ctx=st) -> None:
     st_ctx.markdown(
         f'<div style="border-left:5px solid {color};padding:1rem;border-radius:.5rem;'
         f'background:rgba(148,163,184,.10)"><strong style="font-size:1.25rem;color:{color}">'
-        f'{report.decision.value}</strong><br>{report.reason}</div>',
+        f"{report.decision.value}</strong><br>{report.reason}</div>",
         unsafe_allow_html=True,
     )
 
@@ -74,7 +75,12 @@ def render(st_ctx=st) -> None:
     fig = go.Figure(
         go.Bar(
             x=["confidence", "region", "pixel", "waypoint"],
-            y=[float(report.valid_confidence), float(report.valid_region), float(report.valid_pixel), float(report.valid_waypoint)],
+            y=[
+                float(report.valid_confidence),
+                float(report.valid_region),
+                float(report.valid_pixel),
+                float(report.valid_waypoint),
+            ],
             marker_color=["#16a34a" if value else "#dc2626" for value in checks.values()],
         )
     )

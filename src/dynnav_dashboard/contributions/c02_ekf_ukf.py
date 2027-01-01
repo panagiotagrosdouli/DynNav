@@ -41,8 +41,8 @@ def _simulate_localization(
     meas = true + rng.normal(scale=meas_noise, size=true.shape)
 
     # State: [x, y]. Linear KF.
-    Q = np.eye(2) * process_noise ** 2
-    R = np.eye(2) * meas_noise ** 2
+    Q = np.eye(2) * process_noise**2
+    R = np.eye(2) * meas_noise**2
     P = np.eye(2) * 1.0
     F = np.eye(2)
     H = np.eye(2)
@@ -66,6 +66,7 @@ def _simulate_localization(
 
 
 def render(st_ctx=st) -> None:
+    """Draw the interactive panel of this contribution."""
     explanation_block(
         "C02 — EKF / UKF: Recursive State Estimation",
         "An Extended Kalman Filter (EKF) linearises nonlinear motion / "
@@ -88,44 +89,68 @@ def render(st_ctx=st) -> None:
     true, meas, est = _simulate_localization(n, qn, rn, use_ukf, seed)
     err = np.linalg.norm(est - true, axis=1)
     meas_err = np.linalg.norm(meas - true, axis=1)
-    rmse = float(np.sqrt(np.mean(err ** 2)))
-    meas_rmse = float(np.sqrt(np.mean(meas_err ** 2)))
+    rmse = float(np.sqrt(np.mean(err**2)))
+    meas_rmse = float(np.sqrt(np.mean(meas_err**2)))
 
     section_header("Trajectory")
     fig = go.Figure()
-    fig.add_trace(go.Scatter(
-        x=meas[:, 0], y=meas[:, 1], mode="markers", name="Measurements",
-        marker=dict(color=COLORS["text_muted"], size=4, opacity=0.55),
-    ))
-    fig.add_trace(go.Scatter(
-        x=true[:, 0], y=true[:, 1], mode="lines", name="Ground truth",
-        line=dict(color=COLORS["success"], width=3),
-    ))
-    fig.add_trace(go.Scatter(
-        x=est[:, 0], y=est[:, 1], mode="lines",
-        name=("UKF estimate" if use_ukf else "EKF estimate"),
-        line=dict(color=COLORS["secondary"], width=2.5, dash="dot"),
-    ))
+    fig.add_trace(
+        go.Scatter(
+            x=meas[:, 0],
+            y=meas[:, 1],
+            mode="markers",
+            name="Measurements",
+            marker=dict(color=COLORS["text_muted"], size=4, opacity=0.55),
+        )
+    )
+    fig.add_trace(
+        go.Scatter(
+            x=true[:, 0],
+            y=true[:, 1],
+            mode="lines",
+            name="Ground truth",
+            line=dict(color=COLORS["success"], width=3),
+        )
+    )
+    fig.add_trace(
+        go.Scatter(
+            x=est[:, 0],
+            y=est[:, 1],
+            mode="lines",
+            name=("UKF estimate" if use_ukf else "EKF estimate"),
+            line=dict(color=COLORS["secondary"], width=2.5, dash="dot"),
+        )
+    )
     fig.update_xaxes(scaleanchor="y", scaleratio=1)
     st.plotly_chart(apply_theme(fig, height=420), use_container_width=True)
 
-    metrics_row([
-        ("Filter RMSE", f"{rmse:.3f} m", COLORS["secondary"]),
-        ("Raw-measurement RMSE", f"{meas_rmse:.3f} m", COLORS["text_muted"]),
-        ("Noise reduction", f"{(1 - rmse / max(meas_rmse, 1e-6)) * 100:.1f}%", COLORS["success"]),
-        ("Filter", "UKF" if use_ukf else "EKF", COLORS["primary"]),
-    ])
+    metrics_row(
+        [
+            ("Filter RMSE", f"{rmse:.3f} m", COLORS["secondary"]),
+            ("Raw-measurement RMSE", f"{meas_rmse:.3f} m", COLORS["text_muted"]),
+            ("Noise reduction", f"{(1 - rmse / max(meas_rmse, 1e-6)) * 100:.1f}%", COLORS["success"]),
+            ("Filter", "UKF" if use_ukf else "EKF", COLORS["primary"]),
+        ]
+    )
 
     section_header("Per-step error")
     fig2 = go.Figure()
-    fig2.add_trace(go.Scatter(
-        y=meas_err, mode="lines", name="Raw measurement error",
-        line=dict(color=COLORS["text_muted"], width=1.5),
-    ))
-    fig2.add_trace(go.Scatter(
-        y=err, mode="lines", name="Filtered error",
-        line=dict(color=COLORS["secondary"], width=2.0),
-    ))
+    fig2.add_trace(
+        go.Scatter(
+            y=meas_err,
+            mode="lines",
+            name="Raw measurement error",
+            line=dict(color=COLORS["text_muted"], width=1.5),
+        )
+    )
+    fig2.add_trace(
+        go.Scatter(
+            y=err,
+            mode="lines",
+            name="Filtered error",
+            line=dict(color=COLORS["secondary"], width=2.0),
+        )
+    )
     fig2.update_yaxes(title="Position error (m)")
     fig2.update_xaxes(title="Time step")
     st.plotly_chart(apply_theme(fig2, height=240), use_container_width=True)

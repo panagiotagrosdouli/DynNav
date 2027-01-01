@@ -33,6 +33,7 @@ class ConnectivityTruthTable:
     both_closed: int
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         values = (
             self.neither_closed,
             self.first_closed,

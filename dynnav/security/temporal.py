@@ -66,6 +66,7 @@ class SecurityStateMachine:
         critical_context: bool = False,
         recovery_possible: bool = True,
     ) -> StateTransition:
+        """Move to the next security state."""
         if (
             not math.isfinite(timestamp)
             or timestamp < self._last_timestamp

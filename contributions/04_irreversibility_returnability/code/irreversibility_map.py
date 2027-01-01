@@ -132,11 +132,12 @@ def build_irreversibility_map(
     uncertainty_grid: np.ndarray,
     free_mask: np.ndarray,
     feature_density_grid: np.ndarray | None = None,
-    cfg: IrreversibilityConfig = IrreversibilityConfig(),
+    cfg: IrreversibilityConfig | None = None,
 ) -> np.ndarray:
     """
     I = w_uncert * norm(uncertainty) + w_sparsity * (1-norm(feature_density)) + w_deadend * deadend_score
     """
+    cfg = cfg or IrreversibilityConfig()
     unc01 = _normalize01(uncertainty_grid, cfg.eps)
 
     if feature_density_grid is None:

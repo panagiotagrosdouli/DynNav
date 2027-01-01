@@ -18,6 +18,7 @@ class ContributionMetadata:
 
 
 def load_contribution_registry() -> list[ContributionMetadata]:
+    """Read the ordered registry of C01 to C26."""
     registry_path = files("dynnav_dashboard").joinpath("contribution_registry.yaml")
     payload: dict[str, Any] = yaml.safe_load(registry_path.read_text(encoding="utf-8")) or {}
     rows = payload.get("contributions", [])
@@ -29,6 +30,7 @@ def load_contribution_registry() -> list[ContributionMetadata]:
 
 
 def contribution_by_id(contribution_id: str) -> ContributionMetadata:
+    """Return one contribution or raise ``KeyError``."""
     for item in load_contribution_registry():
         if item.id == contribution_id:
             return item

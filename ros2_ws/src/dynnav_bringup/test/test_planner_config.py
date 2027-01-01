@@ -1,4 +1,5 @@
 from copy import deepcopy
+
 import pytest
 from dynnav_bringup.planner_config import C01_GLOBAL_INFLATION_RADIUS_M, configure_planner, configure_stationary_mapping
 

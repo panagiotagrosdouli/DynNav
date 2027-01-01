@@ -7,6 +7,7 @@ import math
 
 
 def validate_timing_report(report: dict, *, expected_bag_sha256: str | None = None) -> dict:
+    """Raise ``ValueError`` unless the report has the expected form and scope."""
     if not isinstance(report, dict):
         raise ValueError("Timing report must be an object")
     if report.get("evidence_class") != "recorded_bag_timestamp_proximity_audit":
@@ -23,14 +24,21 @@ def validate_timing_report(report: dict, *, expected_bag_sha256: str | None = No
         raise ValueError("Invalid scan count")
     if total < 1 or matched + unmatched != total:
         raise ValueError("Timestamp match counts do not reconcile")
-    if report.get("header_clock_alignment_validated") is not False or report.get("tf_frame_alignment_validated") is not False:
+    if (
+        report.get("header_clock_alignment_validated") is not False
+        or report.get("tf_frame_alignment_validated") is not False
+    ):
         raise ValueError("Bag timestamp proximity cannot prove sensor clock or TF alignment")
     if report.get("physical_dynnav_robot_trials") != 0:
         raise ValueError("Offline timing analysis cannot claim physical robot trials")
-    for key in ("matching_tolerance_ms", "nearest_odometry_abs_bag_time_ms_median",
-                "nearest_odometry_abs_bag_time_ms_p95", "nearest_odometry_abs_bag_time_ms_max"):
+    for key in (
+        "matching_tolerance_ms",
+        "nearest_odometry_abs_bag_time_ms_median",
+        "nearest_odometry_abs_bag_time_ms_p95",
+        "nearest_odometry_abs_bag_time_ms_max",
+    ):
         x = report.get(key)
-        if not isinstance(x, (int, float)) or not math.isfinite(x) or x < 0:
+        if not isinstance(x, int | float) or not math.isfinite(x) or x < 0:
             raise ValueError(f"Invalid timing measurement: {key}")
     if report["matching_tolerance_ms"] <= 0:
         raise ValueError("Timing tolerance must be positive")
@@ -38,4 +46,5 @@ def validate_timing_report(report: dict, *, expected_bag_sha256: str | None = No
 
 
 def parse_timing_report(raw: str, *, expected_bag_sha256: str | None = None) -> dict:
+    """Read a report from JSON text and validate it."""
     return validate_timing_report(json.loads(raw), expected_bag_sha256=expected_bag_sha256)

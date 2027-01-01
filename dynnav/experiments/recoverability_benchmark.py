@@ -92,6 +92,7 @@ def run_benchmark(
     output_csv: str | Path | None = None,
     config: RecoverabilityAStarConfig | None = None,
 ) -> list[BenchmarkRecord]:
+    """Run every case and return one record for each."""
     config = config or RecoverabilityAStarConfig()
     records: list[BenchmarkRecord] = []
 

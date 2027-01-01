@@ -38,6 +38,7 @@ class InteractionPlan:
 
     @property
     def length(self) -> int:
+        """Number of steps in the path."""
         return len(self.path) - 1
 
     @property
@@ -152,14 +153,17 @@ class ReturnProblem:
         return (1.0 - p) * self._factor(origin, rest, closed) + p * self._factor(origin, rest, closed | {pivot})
 
     def log_loss(self, active: frozenset[int]) -> float:
+        """Return ``-ln R`` for a set of activated closures at the goal."""
         reliability = self.return_probability(active)
         return -math.log(reliability) if reliability > 0.0 else math.inf
 
     def activated(self, path: tuple[GridCell, ...]) -> frozenset[int]:
+        """Return the closures that a path activates."""
         steps = zip(path, path[1:], strict=False)
         return frozenset(self.triggers[step] for step in steps if step in self.triggers)
 
     def objective(self, path: tuple[GridCell, ...], weight: float) -> float:
+        """Return length plus ``weight`` times the log loss of a path."""
         return len(path) - 1 + weight * self.log_loss(self.activated(path))
 
 

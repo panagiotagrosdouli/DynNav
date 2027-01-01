@@ -36,12 +36,14 @@ def _learned_heuristic_field(size: int, goal, grid: np.ndarray) -> np.ndarray:
     INF = float(H + W)
     dist = np.where(grid > 0.5, 0.0, INF).astype(np.float32)
     for _ in range(max(H, W)):
-        shifted = np.stack([
-            np.pad(dist, ((1, 0), (0, 0)), constant_values=INF)[:-1, :],
-            np.pad(dist, ((0, 1), (0, 0)), constant_values=INF)[1:, :],
-            np.pad(dist, ((0, 0), (1, 0)), constant_values=INF)[:, :-1],
-            np.pad(dist, ((0, 0), (0, 1)), constant_values=INF)[:, 1:],
-        ])
+        shifted = np.stack(
+            [
+                np.pad(dist, ((1, 0), (0, 0)), constant_values=INF)[:-1, :],
+                np.pad(dist, ((0, 1), (0, 0)), constant_values=INF)[1:, :],
+                np.pad(dist, ((0, 0), (1, 0)), constant_values=INF)[:, :-1],
+                np.pad(dist, ((0, 0), (0, 1)), constant_values=INF)[:, 1:],
+            ]
+        )
         new_dist = np.minimum(dist, shifted.min(axis=0) + 1.0)
         if np.allclose(new_dist, dist):
             break
@@ -52,6 +54,7 @@ def _learned_heuristic_field(size: int, goal, grid: np.ndarray) -> np.ndarray:
 
 
 def render(st_ctx=st) -> None:
+    """Draw the interactive panel of this contribution."""
     explanation_block(
         "C01 — Learned A*: Heuristic Guidance from Data",
         "Classical A* relies on hand-crafted admissible heuristics such as "
@@ -70,7 +73,10 @@ def render(st_ctx=st) -> None:
     n_obs = c3.slider("Obstacles", 5, 30, 18, key="c01_obs")
     weight = c4.slider(
         "Learned heuristic weight",
-        0.0, 2.0, 1.0, 0.05,
+        0.0,
+        2.0,
+        1.0,
+        0.05,
         key="c01_w",
         help="0 = vanilla A*, larger = more aggressive learned bias.",
     )
@@ -105,14 +111,15 @@ def render(st_ctx=st) -> None:
             )
         )
         if vanilla["success"]:
-            fig.add_trace(
-                path_trace(vanilla["path"], COLORS["primary"], "Vanilla A*", width=3.5)
-            )
+            fig.add_trace(path_trace(vanilla["path"], COLORS["primary"], "Vanilla A*", width=3.5))
         if learned["success"]:
             fig.add_trace(
                 path_trace(
-                    learned["path"], COLORS["secondary"], "Learned A*",
-                    width=3.5, dash="dot",
+                    learned["path"],
+                    COLORS["secondary"],
+                    "Learned A*",
+                    width=3.5,
+                    dash="dot",
                 )
             )
         fig.add_trace(point_trace(*start, COLORS["primary"], "Start"))
@@ -126,31 +133,35 @@ def render(st_ctx=st) -> None:
         exp_l = learned["expansions"]
         cost_v = vanilla["cost"] if vanilla["success"] else float("nan")
         cost_l = learned["cost"] if learned["success"] else float("nan")
-        reduction = (
-            100.0 * (exp_v - exp_l) / max(exp_v, 1) if exp_v else 0.0
+        reduction = 100.0 * (exp_v - exp_l) / max(exp_v, 1) if exp_v else 0.0
+        metrics_row(
+            [
+                ("Vanilla expansions", f"{exp_v}", COLORS["primary"]),
+                ("Learned expansions", f"{exp_l}", COLORS["secondary"]),
+            ]
         )
-        metrics_row([
-            ("Vanilla expansions", f"{exp_v}", COLORS["primary"]),
-            ("Learned expansions", f"{exp_l}", COLORS["secondary"]),
-        ])
         st.write("")
-        metrics_row([
-            ("Vanilla cost", f"{cost_v:.2f}", COLORS["primary"]),
-            ("Learned cost", f"{cost_l:.2f}", COLORS["secondary"]),
-        ])
+        metrics_row(
+            [
+                ("Vanilla cost", f"{cost_v:.2f}", COLORS["primary"]),
+                ("Learned cost", f"{cost_l:.2f}", COLORS["secondary"]),
+            ]
+        )
         st.write("")
-        metrics_row([
-            (
-                "Expansion reduction",
-                f"{reduction:+.1f}%",
-                COLORS["success"] if reduction > 0 else COLORS["danger"],
-            ),
-            (
-                "Cost overhead",
-                f"{(cost_l - cost_v):+.2f}",
-                COLORS["text_muted"],
-            ),
-        ])
+        metrics_row(
+            [
+                (
+                    "Expansion reduction",
+                    f"{reduction:+.1f}%",
+                    COLORS["success"] if reduction > 0 else COLORS["danger"],
+                ),
+                (
+                    "Cost overhead",
+                    f"{(cost_l - cost_v):+.2f}",
+                    COLORS["text_muted"],
+                ),
+            ]
+        )
 
     interpretation_block(
         f"On this instance, the learned heuristic reduced node expansions by "

@@ -26,8 +26,7 @@ def load_model(path):
     if not path.is_file():
         raise FileNotFoundError(f"Explicit learned checkpoint unavailable: {path}")
     model=HeuristicNet(input_dim=11)
-    try: state=torch.load(path,map_location="cpu",weights_only=True)
-    except TypeError: state=torch.load(path,map_location="cpu")
+    state=torch.load(path,map_location="cpu",weights_only=True)
     model.load_state_dict(state);model.eval()
     from importlib.util import module_from_spec, spec_from_file_location
     spec=spec_from_file_location("c01_reference",ROOT/"experiments"/"astar_learned_heuristic.py")

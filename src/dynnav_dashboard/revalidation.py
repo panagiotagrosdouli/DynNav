@@ -3,6 +3,7 @@
 No API calls on dashboard render. A snapshot is not a live result or evidence
 that a particular research algorithm passed.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -21,6 +22,7 @@ EXPECTED = [f"C{i:02d}" for i in range(28)]
 
 
 def read_json(path):
+    """Read a JSON file."""
     def pairs(items):
         result = {}
         for key, value in items:
@@ -32,11 +34,11 @@ def read_json(path):
     def reject_constant(value):
         raise ValueError(f"non-standard JSON constant: {value}")
 
-    return json.loads(path.read_text(encoding="utf-8"),
-                      object_pairs_hook=pairs, parse_constant=reject_constant)
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=pairs, parse_constant=reject_constant)
 
 
 def safe_path(root, value):
+    """Resolve a path and refuse one outside ``root``."""
     if not isinstance(value, str) or not value or "\\" in value:
         raise ValueError("unsafe repository path")
     path = PurePosixPath(value)
@@ -47,12 +49,14 @@ def safe_path(root, value):
 
 
 def keyed_tracks(rows):
+    """Index the tracks by their identifier."""
     if not isinstance(rows, list) or [row["id"] for row in rows] != EXPECTED:
         raise ValueError("expected ordered C00–C27 tracks")
     return {row["id"]: row for row in rows}
 
 
 def load_revalidation(root=ROOT, *, verify_workflow_files=False):
+    """Read and check the revalidation records."""
     root = Path(root)
     request = read_json(root / REQUEST)
     gate = read_json(root / GATE)
@@ -84,8 +88,18 @@ def load_revalidation(root=ROOT, *, verify_workflow_files=False):
             raise ValueError("unknown workflow status")
         if (status == "completed") != (conclusion is not None):
             raise ValueError("workflow status and conclusion disagree")
-        if conclusion not in {None, "success", "failure", "cancelled", "skipped",
-                              "timed_out", "action_required", "neutral", "stale", "startup_failure"}:
+        if conclusion not in {
+            None,
+            "success",
+            "failure",
+            "cancelled",
+            "skipped",
+            "timed_out",
+            "action_required",
+            "neutral",
+            "stale",
+            "startup_failure",
+        }:
             raise ValueError("unknown workflow conclusion")
         runs[workflow] = run
         seen_ids.add(rid)
@@ -111,15 +125,33 @@ def load_revalidation(root=ROOT, *, verify_workflow_files=False):
             raise ValueError(f"{track}: invalid declared source URL")
         report_path = safe_path(root, retained["retained_report"])
         run = runs[req["workflow"]]
-        rows.append(dict(id=track, dataset=retained["dataset"], declared_source=contract["official_source"],
-                         historical_run_id=retained["run_id"], historical_execution=retained["execution"],
-                         historical_scope=retained["scope"], evidence_class=contract["evidence_class"],
-                         remaining_gate=retained["remaining_gate"], retained_report=retained["retained_report"],
-                         retained_report_sha256=hashlib.sha256(report_path.read_bytes()).hexdigest(),
-                         historical_archive_reviewed=retained["archive_independently_reviewed_for_this_run"],
-                         workflow=req["workflow"], rerun_id=run["run_id"], rerun_status=run["status"],
-                         rerun_conclusion=run["conclusion"], full_real_world_validation=False,
-                         physical_dynnav_trials=0))
-    return dict(request=request["request"], observed_date=snapshot["observed_date"],
-                head_sha=snapshot["head_sha"], pull_request=snapshot["pull_request"],
-                scope=snapshot["scope"], workflow_count=len(runs), tracks=rows)
+        rows.append(
+            dict(
+                id=track,
+                dataset=retained["dataset"],
+                declared_source=contract["official_source"],
+                historical_run_id=retained["run_id"],
+                historical_execution=retained["execution"],
+                historical_scope=retained["scope"],
+                evidence_class=contract["evidence_class"],
+                remaining_gate=retained["remaining_gate"],
+                retained_report=retained["retained_report"],
+                retained_report_sha256=hashlib.sha256(report_path.read_bytes()).hexdigest(),
+                historical_archive_reviewed=retained["archive_independently_reviewed_for_this_run"],
+                workflow=req["workflow"],
+                rerun_id=run["run_id"],
+                rerun_status=run["status"],
+                rerun_conclusion=run["conclusion"],
+                full_real_world_validation=False,
+                physical_dynnav_trials=0,
+            )
+        )
+    return dict(
+        request=request["request"],
+        observed_date=snapshot["observed_date"],
+        head_sha=snapshot["head_sha"],
+        pull_request=snapshot["pull_request"],
+        scope=snapshot["scope"],
+        workflow_count=len(runs),
+        tracks=rows,
+    )

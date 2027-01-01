@@ -36,8 +36,7 @@ def _frontier_cells(known: np.ndarray, grid: np.ndarray) -> list[tuple[int, int]
             if known[y, x] < 0.5 or grid[y, x] > 0.5:
                 continue
             # check 4-neighborhood for unknown
-            if (known[y - 1, x] < 0.5 or known[y + 1, x] < 0.5
-                    or known[y, x - 1] < 0.5 or known[y, x + 1] < 0.5):
+            if known[y - 1, x] < 0.5 or known[y + 1, x] < 0.5 or known[y, x - 1] < 0.5 or known[y, x + 1] < 0.5:
                 frontiers.append((x, y))
     return frontiers
 
@@ -63,6 +62,7 @@ def _score_frontier(
 
 
 def render(st_ctx=st) -> None:
+    """Draw the interactive panel of this contribution."""
     explanation_block(
         "C07 — Next-Best-View: Frontier-Based Exploration",
         "When a robot must map an unknown environment, the natural choice of "
@@ -101,45 +101,56 @@ def render(st_ctx=st) -> None:
     section_header("Map: known area, frontiers, selected NBV")
     fig = go.Figure()
     # Unknown-as-noise background
-    fig.add_trace(go.Heatmap(
-        z=1.0 - known, colorscale=[
-            [0.0, "rgba(14,17,23,0)"],
-            [1.0, "rgba(110,118,129,0.35)"],
-        ],
-        showscale=False, hoverinfo="skip",
-    ))
+    fig.add_trace(
+        go.Heatmap(
+            z=1.0 - known,
+            colorscale=[
+                [0.0, "rgba(14,17,23,0)"],
+                [1.0, "rgba(110,118,129,0.35)"],
+            ],
+            showscale=False,
+            hoverinfo="skip",
+        )
+    )
     fig.add_trace(grid_heatmap_trace(grid))
     # Frontier cells
     fxs = [f[0] for f in frontiers]
     fys = [f[1] for f in frontiers]
-    fig.add_trace(go.Scatter(
-        x=fxs, y=fys, mode="markers",
-        marker=dict(color=COLORS["highlight"], size=6, opacity=0.85),
-        name="Frontiers",
-    ))
+    fig.add_trace(
+        go.Scatter(
+            x=fxs,
+            y=fys,
+            mode="markers",
+            marker=dict(color=COLORS["highlight"], size=6, opacity=0.85),
+            name="Frontiers",
+        )
+    )
     # Top-5 candidates
-    fig.add_trace(go.Scatter(
-        x=[t[0] for t in top5], y=[t[1] for t in top5], mode="markers",
-        marker=dict(color=COLORS["secondary"], size=12, symbol="diamond",
-                    line=dict(color="#0E1117", width=1.5)),
-        name="Top-5 NBV candidates",
-    ))
+    fig.add_trace(
+        go.Scatter(
+            x=[t[0] for t in top5],
+            y=[t[1] for t in top5],
+            mode="markers",
+            marker=dict(color=COLORS["secondary"], size=12, symbol="diamond", line=dict(color="#0E1117", width=1.5)),
+            name="Top-5 NBV candidates",
+        )
+    )
     # Best NBV
-    fig.add_trace(point_trace(best[0], best[1], COLORS["success"],
-                               "Next Best View", symbol="star", size=22))
+    fig.add_trace(point_trace(best[0], best[1], COLORS["success"], "Next Best View", symbol="star", size=22))
     # Robot
-    fig.add_trace(point_trace(*robot, COLORS["primary"], "Robot",
-                               symbol="diamond", size=18))
+    fig.add_trace(point_trace(*robot, COLORS["primary"], "Robot", symbol="diamond", size=18))
     square_axes(fig, size)
     st.plotly_chart(apply_theme(fig, height=460), use_container_width=True)
 
     explored = float(known.mean())
-    metrics_row([
-        ("Frontier cells", f"{len(frontiers)}", COLORS["highlight"]),
-        ("Best NBV score", f"{best_score:.1f}", COLORS["success"]),
-        ("Known fraction", f"{explored*100:.1f}%", COLORS["primary"]),
-        ("NBV coordinate", f"({best[0]}, {best[1]})", COLORS["secondary"]),
-    ])
+    metrics_row(
+        [
+            ("Frontier cells", f"{len(frontiers)}", COLORS["highlight"]),
+            ("Best NBV score", f"{best_score:.1f}", COLORS["success"]),
+            ("Known fraction", f"{explored*100:.1f}%", COLORS["primary"]),
+            ("NBV coordinate", f"({best[0]}, {best[1]})", COLORS["secondary"]),
+        ]
+    )
 
     interpretation_block(
         "The chosen viewpoint balances information gain (count of "

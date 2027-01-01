@@ -73,7 +73,7 @@ def main():
         raise FileNotFoundError(stats_path)
 
     net = HeuristicNetUncertainty()
-    net.load_state_dict(torch.load(model_path, map_location="cpu"))
+    net.load_state_dict(torch.load(model_path, map_location="cpu", weights_only=True))
     net.eval()
     stats = np.load(stats_path)
     mean = stats["mean"].astype(np.float32)

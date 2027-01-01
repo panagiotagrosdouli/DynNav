@@ -37,6 +37,7 @@ def run_history_state_scaling_benchmark(
     closure_probability: float = 0.5,
     recoverability_weight: float = 4.0,
 ) -> list[HistoryStateScalingRecord]:
+    """Run every case and return one record for each."""
     records: list[HistoryStateScalingRecord] = []
     for modules in module_counts:
         grid, start, goal, safe, model = multi_commitment_world(
@@ -98,6 +99,7 @@ def run_history_state_scaling_benchmark(
 def summarize_history_state_scaling(
     records: list[HistoryStateScalingRecord],
 ) -> dict[str, object]:
+    """Aggregate the records for the result table."""
     if not records:
         raise ValueError("records cannot be empty")
     grouped: dict[str, list[HistoryStateScalingRecord]] = {}
@@ -126,6 +128,7 @@ def summarize_history_state_scaling(
 def write_history_state_scaling_artifacts(
     records: list[HistoryStateScalingRecord], output_dir: str | Path
 ) -> None:
+    """Write the results to disk."""
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
     with (target / "trials.csv").open("w", newline="", encoding="utf-8") as handle:

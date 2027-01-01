@@ -34,7 +34,7 @@ class LearnedHeuristic:
         self.device = device
         # αν το HeuristicNet θέλει input_dim αντί για in_dim, άλλαξέ το ανάλογα
         self.model = HeuristicNet(in_dim=4)
-        self.model.load_state_dict(torch.load(model_path, map_location=device))
+        self.model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
         self.model.to(device)
         self.model.eval()
 
@@ -56,7 +56,7 @@ class UncertaintyAwareHeuristic:
     def __init__(self, model_path: str, k: float = 1.0, device: str = "cpu"):
         self.device = device
         self.model = HeuristicNetUncertainty(in_dim=4, hidden=64)
-        self.model.load_state_dict(torch.load(model_path, map_location=device))
+        self.model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
         self.model.to(device)
         self.model.eval()
         self.k = k

@@ -37,7 +37,7 @@ def _chi_square(stream: np.ndarray, window: int):
     for k in range(n):
         a, b = max(0, k - window + 1), k + 1
         seg = stream[a:b]
-        stat[k] = float(np.sum(seg ** 2))
+        stat[k] = float(np.sum(seg**2))
     return stat
 
 
@@ -51,6 +51,7 @@ def _cusum(stream: np.ndarray, drift: float):
 
 
 def render(st_ctx=st) -> None:
+    """Draw the interactive panel of this contribution."""
     explanation_block(
         "C08 — Security IDS: Anomaly Detection on Sensor Streams",
         "Robots are increasingly targeted by sensor-level attacks — LiDAR "
@@ -80,54 +81,68 @@ def render(st_ctx=st) -> None:
     tp = int((fired_any & (label == 1)).sum())
     fp = int((fired_any & (label == 0)).sum())
     fn = int((~fired_any & (label == 1)).sum())
-    tn = int((~fired_any & (label == 0)).sum())
     prec = tp / max(tp + fp, 1)
     rec = tp / max(tp + fn, 1)
     f1 = 2 * prec * rec / max(prec + rec, 1e-9)
 
     section_header("Raw sensor stream with ground-truth attack windows")
     fig = go.Figure()
-    fig.add_trace(go.Scatter(
-        y=stream, mode="lines", name="Sensor reading",
-        line=dict(color=COLORS["accent"], width=1.2),
-    ))
+    fig.add_trace(
+        go.Scatter(
+            y=stream,
+            mode="lines",
+            name="Sensor reading",
+            line=dict(color=COLORS["accent"], width=1.2),
+        )
+    )
     # Highlight attack windows
     starts = np.where(np.diff(np.r_[0, label, 0]) == 1)[0]
     ends = np.where(np.diff(np.r_[0, label, 0]) == -1)[0] - 1
-    for s, e in zip(starts, ends):
-        fig.add_vrect(x0=s, x1=e, fillcolor=COLORS["danger"],
-                       opacity=0.12, line_width=0, layer="below")
+    for s, e in zip(starts, ends, strict=False):
+        fig.add_vrect(x0=s, x1=e, fillcolor=COLORS["danger"], opacity=0.12, line_width=0, layer="below")
     fig.update_yaxes(title="Sensor value")
     fig.update_xaxes(title="Sample")
     st.plotly_chart(apply_theme(fig, height=260), use_container_width=True)
 
     section_header("Detectors")
     fig2 = go.Figure()
-    fig2.add_trace(go.Scatter(y=chi, name="χ² statistic", mode="lines",
-                                line=dict(color=COLORS["primary"], width=2)))
-    fig2.add_trace(go.Scatter(y=cu, name="CUSUM", mode="lines",
-                                line=dict(color=COLORS["secondary"], width=2, dash="dot"),
-                                yaxis="y2"))
-    fig2.add_hline(y=th_chi, line_color=COLORS["primary"], line_dash="dash",
-                    annotation_text="χ² threshold", annotation_position="right")
-    fig2.add_hline(y=th_cu, line_color=COLORS["secondary"], line_dash="dash",
-                    annotation_text="CUSUM threshold", annotation_position="right",
-                    annotation_yref="y2")
+    fig2.add_trace(go.Scatter(y=chi, name="χ² statistic", mode="lines", line=dict(color=COLORS["primary"], width=2)))
+    fig2.add_trace(
+        go.Scatter(
+            y=cu, name="CUSUM", mode="lines", line=dict(color=COLORS["secondary"], width=2, dash="dot"), yaxis="y2"
+        )
+    )
+    fig2.add_hline(
+        y=th_chi,
+        line_color=COLORS["primary"],
+        line_dash="dash",
+        annotation_text="χ² threshold",
+        annotation_position="right",
+    )
+    fig2.add_hline(
+        y=th_cu,
+        line_color=COLORS["secondary"],
+        line_dash="dash",
+        annotation_text="CUSUM threshold",
+        annotation_position="right",
+        annotation_yref="y2",
+    )
     fig2.update_layout(
         yaxis=dict(title="χ²", color=COLORS["primary"]),
-        yaxis2=dict(title="CUSUM", overlaying="y", side="right",
-                     color=COLORS["secondary"]),
+        yaxis2=dict(title="CUSUM", overlaying="y", side="right", color=COLORS["secondary"]),
     )
     fig2.update_xaxes(title="Sample")
     st.plotly_chart(apply_theme(fig2, height=260), use_container_width=True)
 
-    metrics_row([
-        ("Detected (TP)", f"{tp}", COLORS["success"]),
-        ("False alarms (FP)", f"{fp}", COLORS["danger"]),
-        ("Precision", f"{prec*100:.1f}%", COLORS["primary"]),
-        ("Recall", f"{rec*100:.1f}%", COLORS["primary"]),
-        ("F1", f"{f1*100:.1f}%", COLORS["secondary"]),
-    ])
+    metrics_row(
+        [
+            ("Detected (TP)", f"{tp}", COLORS["success"]),
+            ("False alarms (FP)", f"{fp}", COLORS["danger"]),
+            ("Precision", f"{prec*100:.1f}%", COLORS["primary"]),
+            ("Recall", f"{rec*100:.1f}%", COLORS["primary"]),
+            ("F1", f"{f1*100:.1f}%", COLORS["secondary"]),
+        ]
+    )
 
     interpretation_block(
         f"Under this attack strength (σ={strength:.1f}), the joint χ² / CUSUM "

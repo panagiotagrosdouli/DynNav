@@ -30,6 +30,7 @@ class ExactBeliefPolicyConfig:
     terminal_failure_cost: float = 1_000_000.0
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         if type(self.horizon) is not int or self.horizon < 0:
             raise ValueError("horizon must be a non-negative integer")
         if not math.isfinite(self.step_cost) or self.step_cost <= 0.0:
@@ -219,7 +220,7 @@ def exact_finite_horizon_belief_policy(
         for neighbor in grid.neighbors4(cell):
             hazard_index = _trigger_index(hazard_model, cell, neighbor)
             if hazard_index is None:
-                branches = ((1.0, belief),)
+                branches: tuple[tuple[float, ActivationBelief], ...] = ((1.0, belief),)
             else:
                 predicted = belief.predict_after_trigger_execution(
                     hazard_index,
@@ -272,7 +273,7 @@ def exact_finite_horizon_belief_policy(
     for neighbor in grid.neighbors4(start):
         hazard_index = _trigger_index(hazard_model, start, neighbor)
         if hazard_index is None:
-            branches = ((1.0, belief),)
+            branches: tuple[tuple[float, ActivationBelief], ...] = ((1.0, belief),)
         else:
             predicted = belief.predict_after_trigger_execution(
                 hazard_index,

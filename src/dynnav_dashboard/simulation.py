@@ -20,14 +20,14 @@ from __future__ import annotations
 import copy
 import heapq
 import time
+from collections.abc import Sequence
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
 from .config import ScenarioConfig
 
-Coord = Tuple[int, int]
+Coord = tuple[int, int]
 
 
 # ---------------------------------------------------------------------------
@@ -44,11 +44,11 @@ class Environment:
     """
 
     grid_size: int
-    static: np.ndarray                       # (H, W) in {0, 1}
-    dynamic: np.ndarray                      # (H, W) in {0, 1}
-    uncertainty: np.ndarray                  # (H, W) in [0, 1]
-    risk: np.ndarray                         # (H, W) in [0, 1]
-    dynamic_obstacles: List[Dict]            # tracked moving obstacles
+    static: np.ndarray  # (H, W) in {0, 1}
+    dynamic: np.ndarray  # (H, W) in {0, 1}
+    uncertainty: np.ndarray  # (H, W) in [0, 1]
+    risk: np.ndarray  # (H, W) in [0, 1]
+    dynamic_obstacles: list[dict]  # tracked moving obstacles
 
     @property
     def occupancy(self) -> np.ndarray:
@@ -56,6 +56,7 @@ class Environment:
         return np.clip(self.static + self.dynamic, 0, 1)
 
     def is_free(self, cell: Coord) -> bool:
+        """Tell whether a cell is inside the map and free."""
         x, y = cell
         if not (0 <= x < self.grid_size and 0 <= y < self.grid_size):
             return False
@@ -75,11 +76,11 @@ def _place_rect_obstacles(
     max_size: int,
     forbidden: Sequence[Coord],
     forbid_radius: int = 4,
-) -> List[Dict]:
+) -> list[dict]:
     """Drop ``n`` rectangular obstacles avoiding the forbidden cells."""
 
     H, W = grid.shape
-    placed: List[Dict] = []
+    placed: list[dict] = []
     attempts = 0
     while len(placed) < n and attempts < n * 50:
         attempts += 1
@@ -89,12 +90,12 @@ def _place_rect_obstacles(
         y = int(rng.integers(2, H - h - 2))
 
         # Don't smother start/goal
-        if any(abs((x + w // 2) - fx) < forbid_radius
-               and abs((y + h // 2) - fy) < forbid_radius
-               for fx, fy in forbidden):
+        if any(
+            abs((x + w // 2) - fx) < forbid_radius and abs((y + h // 2) - fy) < forbid_radius for fx, fy in forbidden
+        ):
             continue
 
-        grid[y:y + h, x:x + w] = 1.0
+        grid[y : y + h, x : x + w] = 1.0
         placed.append({"x": x, "y": y, "w": w, "h": h})
     return placed
 
@@ -116,7 +117,7 @@ def _build_uncertainty_field(
         cy = rng.integers(3, H - 3)
         amp = float(rng.uniform(0.4, 1.0))
         s = float(rng.uniform(sigma * 0.7, sigma * 1.4))
-        field_ += amp * np.exp(-((xx - cx) ** 2 + (yy - cy) ** 2) / (2 * s ** 2))
+        field_ += amp * np.exp(-((xx - cx) ** 2 + (yy - cy) ** 2) / (2 * s**2))
 
     # Always add a baseline "fog of war" gradient — uncertainty grows with
     # distance from origin (sensor range is finite).
@@ -166,7 +167,7 @@ def _build_risk_field(
     return risk.astype(np.float32)
 
 
-def build_environment(cfg: ScenarioConfig, seed: Optional[int] = None) -> Environment:
+def build_environment(cfg: ScenarioConfig, seed: int | None = None) -> Environment:
     """Construct a randomised but reproducible environment."""
 
     rng = np.random.default_rng(cfg.random_seed if seed is None else seed)
@@ -176,7 +177,8 @@ def build_environment(cfg: ScenarioConfig, seed: Optional[int] = None) -> Enviro
     dynamic = np.zeros((H, W), dtype=np.float32)
 
     _place_rect_obstacles(
-        static, rng,
+        static,
+        rng,
         n=cfg.n_static_obstacles,
         min_size=cfg.obstacle_min_size,
         max_size=cfg.obstacle_max_size,
@@ -184,7 +186,7 @@ def build_environment(cfg: ScenarioConfig, seed: Optional[int] = None) -> Enviro
     )
 
     # Dynamic obstacles are 2x2 blobs with a velocity vector
-    dyn_list: List[Dict] = []
+    dyn_list: list[dict] = []
     for _ in range(cfg.n_dynamic_obstacles):
         x = int(rng.integers(6, W - 6))
         y = int(rng.integers(6, H - 6))
@@ -208,7 +210,7 @@ def build_environment(cfg: ScenarioConfig, seed: Optional[int] = None) -> Enviro
     )
 
 
-def _render_dynamic(grid: np.ndarray, dyn: List[Dict], H: int, W: int) -> None:
+def _render_dynamic(grid: np.ndarray, dyn: list[dict], H: int, W: int) -> None:
     grid.fill(0.0)
     for d in dyn:
         x0 = max(0, d["x"])
@@ -235,7 +237,7 @@ def step_dynamic(env: Environment, cfg: ScenarioConfig) -> None:
             ny = d["y"] + d["vy"]
 
         # Reflect off static obstacles
-        if env.static[ny:ny + d["size"], nx:nx + d["size"]].sum() > 0:
+        if env.static[ny : ny + d["size"], nx : nx + d["size"]].sum() > 0:
             d["vx"] *= -1
             d["vy"] *= -1
             nx = d["x"] + d["vx"]
@@ -245,9 +247,7 @@ def step_dynamic(env: Environment, cfg: ScenarioConfig) -> None:
 
     _render_dynamic(env.dynamic, env.dynamic_obstacles, H, W)
     # Re-bake the risk field — cheap on small grids
-    env.risk = _build_risk_field(
-        env.static + env.dynamic, env.uncertainty, cfg.risk_inflation_radius
-    )
+    env.risk = _build_risk_field(env.static + env.dynamic, env.uncertainty, cfg.risk_inflation_radius)
 
 
 # ---------------------------------------------------------------------------
@@ -258,7 +258,7 @@ def step_dynamic(env: Environment, cfg: ScenarioConfig) -> None:
 @dataclass
 class PlannerResult:
     name: str
-    path: List[Coord]
+    path: list[Coord]
     expansions: int
     runtime_ms: float
     cost: float
@@ -267,12 +267,18 @@ class PlannerResult:
     success: bool
 
 
-def _neighbours(cell: Coord, grid_size: int) -> List[Tuple[Coord, float]]:
+def _neighbours(cell: Coord, grid_size: int) -> list[tuple[Coord, float]]:
     x, y = cell
-    out: List[Tuple[Coord, float]] = []
+    out: list[tuple[Coord, float]] = []
     for dx, dy, c in (
-        (1, 0, 1.0), (-1, 0, 1.0), (0, 1, 1.0), (0, -1, 1.0),
-        (1, 1, 1.4142), (1, -1, 1.4142), (-1, 1, 1.4142), (-1, -1, 1.4142),
+        (1, 0, 1.0),
+        (-1, 0, 1.0),
+        (0, 1, 1.0),
+        (0, -1, 1.0),
+        (1, 1, 1.4142),
+        (1, -1, 1.4142),
+        (-1, 1, 1.4142),
+        (-1, -1, 1.4142),
     ):
         nx, ny = x + dx, y + dy
         if 0 <= nx < grid_size and 0 <= ny < grid_size:
@@ -287,7 +293,7 @@ def _heuristic(a: Coord, b: Coord) -> float:
     return (dx + dy) + (1.4142 - 2) * min(dx, dy)
 
 
-def _reconstruct(came_from: Dict[Coord, Coord], current: Coord) -> List[Coord]:
+def _reconstruct(came_from: dict[Coord, Coord], current: Coord) -> list[Coord]:
     path = [current]
     while current in came_from:
         current = came_from[current]
@@ -301,7 +307,7 @@ def _astar_core(
     start: Coord,
     goal: Coord,
     risk_weight: float,
-) -> Tuple[List[Coord], int, float]:
+) -> tuple[list[Coord], int, float]:
     """Shared A* routine. ``risk_weight`` ≥ 0 enables the risk-aware variant.
 
     Returns ``(path, n_expansions, accumulated_cost)``. ``path`` is empty
@@ -311,10 +317,10 @@ def _astar_core(
     if not env.is_free(start) or not env.is_free(goal):
         return [], 0, float("inf")
 
-    open_heap: List[Tuple[float, Coord]] = []
+    open_heap: list[tuple[float, Coord]] = []
     heapq.heappush(open_heap, (0.0, start))
-    came_from: Dict[Coord, Coord] = {}
-    g_score: Dict[Coord, float] = {start: 0.0}
+    came_from: dict[Coord, Coord] = {}
+    g_score: dict[Coord, float] = {start: 0.0}
     closed: set = set()
     expansions = 0
 
@@ -369,23 +375,33 @@ def plan_risk_aware(
     path, expansions, cost = _astar_core(env, start, goal, risk_weight=risk_weight)
     runtime_ms = (time.perf_counter() - t0) * 1000.0
     return _wrap_result(
-        "Risk-Aware A* (CVaR proxy)", env, path, expansions, runtime_ms, cost,
+        "Risk-Aware A* (CVaR proxy)",
+        env,
+        path,
+        expansions,
+        runtime_ms,
+        cost,
     )
 
 
 def _wrap_result(
     name: str,
     env: Environment,
-    path: List[Coord],
+    path: list[Coord],
     expansions: int,
     runtime_ms: float,
     cost: float,
 ) -> PlannerResult:
     if not path:
         return PlannerResult(
-            name=name, path=[], expansions=expansions,
-            runtime_ms=runtime_ms, cost=float("inf"),
-            avg_risk=1.0, max_risk=1.0, success=False,
+            name=name,
+            path=[],
+            expansions=expansions,
+            runtime_ms=runtime_ms,
+            cost=float("inf"),
+            avg_risk=1.0,
+            max_risk=1.0,
+            success=False,
         )
 
     risks = [float(env.risk[y, x]) for x, y in path]
@@ -410,7 +426,7 @@ def _wrap_result(
 class RolloutFrame:
     step: int
     robot: Coord
-    path_remaining: List[Coord]
+    path_remaining: list[Coord]
     dynamic_snapshot: np.ndarray
     risk_snapshot: np.ndarray
     replanned: bool
@@ -420,7 +436,7 @@ class RolloutFrame:
 
 @dataclass
 class RolloutResult:
-    frames: List[RolloutFrame] = field(default_factory=list)
+    frames: list[RolloutFrame] = field(default_factory=list)
     final_robot: Coord = (0, 0)
     reached_goal: bool = False
     total_replans: int = 0
@@ -462,27 +478,32 @@ def simulate_rollout(
     def _plan() -> PlannerResult:
         if use_risk_aware:
             return planner(env, robot, goal, risk_w)  # type: ignore[arg-type]
-        return planner(env, robot, goal)              # type: ignore[misc]
+        return planner(env, robot, goal)  # type: ignore[misc]
 
     result = _plan()
-    path = list(result.path[1:]) if result.path else []   # drop the current cell
+    path = list(result.path[1:]) if result.path else []  # drop the current cell
     total_compute = result.runtime_ms
     replans = 0
-    risks: List[float] = []
-    runtimes: List[float] = [result.runtime_ms]
+    risks: list[float] = []
+    runtimes: list[float] = [result.runtime_ms]
     distance = 0.0
     collisions = 0
     stuck_counter = 0
     max_stuck = 6  # consecutive failed plans before giving up
 
     out = RolloutResult()
-    out.frames.append(RolloutFrame(
-        step=0, robot=robot, path_remaining=list(result.path),
-        dynamic_snapshot=env.dynamic.copy(),
-        risk_snapshot=env.risk.copy(),
-        replanned=True, replan_count=replans,
-        runtime_ms=result.runtime_ms,
-    ))
+    out.frames.append(
+        RolloutFrame(
+            step=0,
+            robot=robot,
+            path_remaining=list(result.path),
+            dynamic_snapshot=env.dynamic.copy(),
+            risk_snapshot=env.risk.copy(),
+            replanned=True,
+            replan_count=replans,
+            runtime_ms=result.runtime_ms,
+        )
+    )
 
     for step in range(1, cfg.max_steps + 1):
         replanned = False
@@ -501,51 +522,65 @@ def simulate_rollout(
                 stuck_counter += 1
                 if stuck_counter >= max_stuck:
                     # Genuinely blocked — record the frame and stop.
-                    out.frames.append(RolloutFrame(
-                        step=step, robot=robot,
-                        path_remaining=[robot],
-                        dynamic_snapshot=env.dynamic.copy(),
-                        risk_snapshot=env.risk.copy(),
-                        replanned=replanned, replan_count=replans, runtime_ms=rt,
-                    ))
+                    out.frames.append(
+                        RolloutFrame(
+                            step=step,
+                            robot=robot,
+                            path_remaining=[robot],
+                            dynamic_snapshot=env.dynamic.copy(),
+                            risk_snapshot=env.risk.copy(),
+                            replanned=replanned,
+                            replan_count=replans,
+                            runtime_ms=rt,
+                        )
+                    )
                     break
                 # Otherwise: let the world move, try again next step.
                 if step % max(dynamic_step_every, 1) == 0:
                     step_dynamic(env, cfg)
-                out.frames.append(RolloutFrame(
-                    step=step, robot=robot,
-                    path_remaining=[robot],
-                    dynamic_snapshot=env.dynamic.copy(),
-                    risk_snapshot=env.risk.copy(),
-                    replanned=replanned, replan_count=replans, runtime_ms=rt,
-                ))
+                out.frames.append(
+                    RolloutFrame(
+                        step=step,
+                        robot=robot,
+                        path_remaining=[robot],
+                        dynamic_snapshot=env.dynamic.copy(),
+                        risk_snapshot=env.risk.copy(),
+                        replanned=replanned,
+                        replan_count=replans,
+                        runtime_ms=rt,
+                    )
+                )
                 continue
             stuck_counter = 0
 
         # --- 2. Try to execute one step ------------------------------------
         next_cell = path[0]
-        if env.dynamic[next_cell[1], next_cell[0]] > 0.5 \
-                or env.static[next_cell[1], next_cell[0]] > 0.5:
+        if env.dynamic[next_cell[1], next_cell[0]] > 0.5 or env.static[next_cell[1], next_cell[0]] > 0.5:
             # Blocked — count it (only if dynamic), wait this turn, replan next.
             if env.dynamic[next_cell[1], next_cell[0]] > 0.5:
                 collisions += 1
             path = []  # force replan on the next iteration
         else:
             path.pop(0)
-            distance += float(np.hypot(next_cell[0] - robot[0],
-                                       next_cell[1] - robot[1]))
+            distance += float(np.hypot(next_cell[0] - robot[0], next_cell[1] - robot[1]))
             robot = next_cell
             risks.append(float(env.risk[robot[1], robot[0]]))
 
         # --- 3. Goal check -------------------------------------------------
         if robot == goal:
             out.reached_goal = True
-            out.frames.append(RolloutFrame(
-                step=step, robot=robot, path_remaining=[robot],
-                dynamic_snapshot=env.dynamic.copy(),
-                risk_snapshot=env.risk.copy(),
-                replanned=replanned, replan_count=replans, runtime_ms=rt,
-            ))
+            out.frames.append(
+                RolloutFrame(
+                    step=step,
+                    robot=robot,
+                    path_remaining=[robot],
+                    dynamic_snapshot=env.dynamic.copy(),
+                    risk_snapshot=env.risk.copy(),
+                    replanned=replanned,
+                    replan_count=replans,
+                    runtime_ms=rt,
+                )
+            )
             break
 
         # --- 4. Advance the world -----------------------------------------
@@ -553,10 +588,7 @@ def simulate_rollout(
             step_dynamic(env, cfg)
 
         # --- 5. Re-evaluate forward path ----------------------------------
-        if path and any(
-            env.dynamic[y, x] > 0.5 or env.static[y, x] > 0.5
-            for x, y in path[:cfg.sensing_radius]
-        ):
+        if path and any(env.dynamic[y, x] > 0.5 or env.static[y, x] > 0.5 for x, y in path[: cfg.sensing_radius]):
             # Lookahead invalidated — replan now, this turn.
             new_result = _plan()
             rt += new_result.runtime_ms
@@ -566,13 +598,18 @@ def simulate_rollout(
             replanned = True
             path = list(new_result.path[1:]) if new_result.path else []
 
-        out.frames.append(RolloutFrame(
-            step=step, robot=robot,
-            path_remaining=[robot] + path,
-            dynamic_snapshot=env.dynamic.copy(),
-            risk_snapshot=env.risk.copy(),
-            replanned=replanned, replan_count=replans, runtime_ms=rt,
-        ))
+        out.frames.append(
+            RolloutFrame(
+                step=step,
+                robot=robot,
+                path_remaining=[robot] + path,
+                dynamic_snapshot=env.dynamic.copy(),
+                risk_snapshot=env.risk.copy(),
+                replanned=replanned,
+                replan_count=replans,
+                runtime_ms=rt,
+            )
+        )
 
     out.final_robot = robot
     out.total_replans = replans

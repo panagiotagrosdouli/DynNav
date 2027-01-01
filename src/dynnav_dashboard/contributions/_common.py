@@ -2,15 +2,13 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+from collections.abc import Iterable, Sequence
 
 import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
 
 from ..config import COLORS
-
 
 DARK_BG = COLORS["bg"]
 SURFACE = COLORS["surface"]
@@ -23,17 +21,13 @@ MUTED = COLORS["text_muted"]
 # ---------------------------------------------------------------------------
 
 
-def section_header(label: str, sub: Optional[str] = None) -> None:
+def section_header(label: str, sub: str | None = None) -> None:
     """Render a small section header used inside each contribution panel."""
     st.markdown(
         f"<div style='margin-top:0.4rem;'>"
         f"<div style='font-size:0.78rem;letter-spacing:0.12em;color:{MUTED};"
         f"text-transform:uppercase;font-weight:600;'>{label}</div>"
-        + (
-            f"<div style='font-size:0.85rem;color:{MUTED};margin-top:0.15rem;'>{sub}</div>"
-            if sub
-            else ""
-        )
+        + (f"<div style='font-size:0.85rem;color:{MUTED};margin-top:0.15rem;'>{sub}</div>" if sub else "")
         + "</div>",
         unsafe_allow_html=True,
     )
@@ -72,7 +66,7 @@ def interpretation_block(body: str) -> None:
     )
 
 
-def metrics_row(items: Sequence[Tuple[str, str, Optional[str]]]) -> None:
+def metrics_row(items: Sequence[tuple[str, str, str | None]]) -> None:
     """Render a row of compact metric cards.
 
     Each item is (label, value, color). ``color`` may be ``None``.
@@ -80,7 +74,7 @@ def metrics_row(items: Sequence[Tuple[str, str, Optional[str]]]) -> None:
     if not items:
         return
     cols = st.columns(len(items))
-    for col, (label, value, color) in zip(cols, items):
+    for col, (label, value, color) in zip(cols, items, strict=False):
         c = color or COLORS["primary"]
         col.markdown(
             f"""
@@ -158,19 +152,19 @@ def make_grid_with_obstacles(
             continue
         if x + w >= size - 4 and y + h >= size - 4:
             continue
-        grid[y:y + h, x:x + w] = 1.0
+        grid[y : y + h, x : x + w] = 1.0
         placed += 1
     return grid
 
 
 def astar(
     grid: np.ndarray,
-    start: Tuple[int, int],
-    goal: Tuple[int, int],
-    heuristic_field: Optional[np.ndarray] = None,
+    start: tuple[int, int],
+    goal: tuple[int, int],
+    heuristic_field: np.ndarray | None = None,
     risk_weight: float = 0.0,
-    risk_field: Optional[np.ndarray] = None,
-) -> Dict:
+    risk_field: np.ndarray | None = None,
+) -> dict:
     """Generic 8-connected A* used by several demos.
 
     Parameters
@@ -197,10 +191,10 @@ def astar(
         bias = float(heuristic_field[y, x]) if heuristic_field is not None else 0.0
         return base + bias
 
-    open_heap: List[Tuple[float, int, Tuple[int, int]]] = []
+    open_heap: list[tuple[float, int, tuple[int, int]]] = []
     heapq.heappush(open_heap, (h(sx, sy), 0, (sx, sy)))
-    g_cost: Dict[Tuple[int, int], float] = {(sx, sy): 0.0}
-    came: Dict[Tuple[int, int], Tuple[int, int]] = {}
+    g_cost: dict[tuple[int, int], float] = {(sx, sy): 0.0}
+    came: dict[tuple[int, int], tuple[int, int]] = {}
     expansions = 0
     counter = 1
     closed = set()
@@ -263,11 +257,11 @@ def grid_heatmap_trace(grid: np.ndarray, name: str = "occupancy") -> go.Heatmap:
 
 
 def path_trace(
-    path: Iterable[Tuple[int, int]],
+    path: Iterable[tuple[int, int]],
     color: str,
     name: str,
     width: float = 3.0,
-    dash: Optional[str] = None,
+    dash: str | None = None,
 ) -> go.Scatter:
     """Return a Plotly Scatter trace for a path."""
     pts = list(path)

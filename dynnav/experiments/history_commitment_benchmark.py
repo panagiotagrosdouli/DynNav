@@ -163,6 +163,7 @@ def run_history_commitment_benchmark(
     closure_probabilities: tuple[float, ...] = (0.05, 0.2, 0.4, 0.6, 0.8, 0.95),
     recoverability_weights: tuple[float, ...] = (0.5, 1.0, 2.0, 4.0, 8.0),
 ) -> list[HistoryCommitmentRecord]:
+    """Run every case and return one record for each."""
     if not closure_probabilities or not recoverability_weights:
         raise ValueError("probabilities and weights must be non-empty")
 
@@ -198,6 +199,7 @@ def run_history_commitment_benchmark(
 def summarize_history_commitment(
     records: list[HistoryCommitmentRecord],
 ) -> dict[str, object]:
+    """Aggregate the records for the result table."""
     if not records:
         raise ValueError("records cannot be empty")
     history = [row for row in records if row.mode == CommitmentPlannerMode.HISTORY_AWARE.value]
@@ -247,6 +249,7 @@ def summarize_history_commitment(
 def write_history_commitment_artifacts(
     records: list[HistoryCommitmentRecord], output_dir: str | Path
 ) -> None:
+    """Write the results to disk."""
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
     with (target / "trials.csv").open("w", newline="", encoding="utf-8") as handle:

@@ -17,8 +17,12 @@ from ._common import (
 
 
 def _generate_events(
-    n_pixels: int, duration_ms: int, n_obstacles: int,
-    bg_rate: float, sig_rate: float, seed: int,
+    n_pixels: int,
+    duration_ms: int,
+    n_obstacles: int,
+    bg_rate: float,
+    sig_rate: float,
+    seed: int,
 ):
     """Synthetic event-camera stream.
 
@@ -42,25 +46,32 @@ def _generate_events(
         v = rng.uniform(-1.5, 1.5)
         n_evt = rng.poisson(sig_rate * (t_end - t_start))
         ts = rng.uniform(t_start, t_end, size=n_evt)
-        ys = np.clip(y_start + v * (ts - t_start) + rng.normal(0, 0.8, size=n_evt),
-                       0, n_pixels - 1)
+        ys = np.clip(y_start + v * (ts - t_start) + rng.normal(0, 0.8, size=n_evt), 0, n_pixels - 1)
         ps = rng.choice([-1, 1], size=n_evt)
-        sig_t.append(ts); sig_y.append(ys); sig_p.append(ps)
-        obstacles.append({"t_start": t_start, "t_end": t_end,
-                            "y_start": y_start, "v": v, "n_evt": n_evt})
+        sig_t.append(ts)
+        sig_y.append(ys)
+        sig_p.append(ps)
+        obstacles.append({"t_start": t_start, "t_end": t_end, "y_start": y_start, "v": v, "n_evt": n_evt})
 
     if sig_t:
         sig_t = np.concatenate(sig_t)
         sig_y = np.concatenate(sig_y)
         sig_p = np.concatenate(sig_p)
     else:
-        sig_t = np.array([]); sig_y = np.array([]); sig_p = np.array([])
+        sig_t = np.array([])
+        sig_y = np.array([])
+        sig_p = np.array([])
 
     return (bg_t, bg_y, bg_p, sig_t, sig_y, sig_p, obstacles)
 
 
 def _detect(
-    events_t, events_y, n_pixels, duration_ms, bin_ms, threshold,
+    events_t,
+    events_y,
+    n_pixels,
+    duration_ms,
+    bin_ms,
+    threshold,
 ):
     """Per-bin event count; bins above threshold flag an obstacle."""
     n_bins = max(1, int(duration_ms / bin_ms))
@@ -73,6 +84,7 @@ def _detect(
 
 
 def render(st_ctx=st) -> None:
+    """Draw the interactive panel of this contribution."""
     explanation_block(
         "C15 — Neuromorphic Event Cameras: Microsecond Obstacle Detection",
         "Event cameras emit a sparse asynchronous stream of pixel-level "
@@ -95,7 +107,12 @@ def render(st_ctx=st) -> None:
 
     n_pixels = 64
     bg_t, bg_y, bg_p, sig_t, sig_y, sig_p, obstacles = _generate_events(
-        n_pixels, duration, n_obs, bg_rate=0.4, sig_rate=12.0, seed=seed,
+        n_pixels,
+        duration,
+        n_obs,
+        bg_rate=0.4,
+        sig_rate=12.0,
+        seed=seed,
     )
     all_t = np.concatenate([bg_t, sig_t])
     all_y = np.concatenate([bg_y, sig_y])
@@ -103,16 +120,24 @@ def render(st_ctx=st) -> None:
 
     section_header("Event raster")
     fig = go.Figure()
-    fig.add_trace(go.Scattergl(
-        x=bg_t, y=bg_y, mode="markers",
-        marker=dict(color=COLORS["text_muted"], size=3, opacity=0.55),
-        name="Background events",
-    ))
-    fig.add_trace(go.Scattergl(
-        x=sig_t, y=sig_y, mode="markers",
-        marker=dict(color=COLORS["highlight"], size=4, opacity=0.95),
-        name="Object events",
-    ))
+    fig.add_trace(
+        go.Scattergl(
+            x=bg_t,
+            y=bg_y,
+            mode="markers",
+            marker=dict(color=COLORS["text_muted"], size=3, opacity=0.55),
+            name="Background events",
+        )
+    )
+    fig.add_trace(
+        go.Scattergl(
+            x=sig_t,
+            y=sig_y,
+            mode="markers",
+            marker=dict(color=COLORS["highlight"], size=4, opacity=0.95),
+            name="Object events",
+        )
+    )
     fig.update_xaxes(title="Time (ms)", range=[0, duration])
     fig.update_yaxes(title="Pixel row", range=[0, n_pixels])
     st.plotly_chart(apply_theme(fig, height=320), use_container_width=True)
@@ -120,13 +145,21 @@ def render(st_ctx=st) -> None:
     section_header("Per-bin event count with detection threshold")
     fig2 = go.Figure()
     centers = (np.arange(len(counts)) + 0.5) * bin_ms
-    fig2.add_trace(go.Bar(
-        x=centers, y=counts,
-        marker_color=[COLORS["danger"] if f else COLORS["primary"] for f in fired],
-        name="Events per bin",
-    ))
-    fig2.add_hline(y=thr, line_color=COLORS["highlight"], line_dash="dash",
-                    annotation_text="Threshold", annotation_position="right")
+    fig2.add_trace(
+        go.Bar(
+            x=centers,
+            y=counts,
+            marker_color=[COLORS["danger"] if f else COLORS["primary"] for f in fired],
+            name="Events per bin",
+        )
+    )
+    fig2.add_hline(
+        y=thr,
+        line_color=COLORS["highlight"],
+        line_dash="dash",
+        annotation_text="Threshold",
+        annotation_position="right",
+    )
     fig2.update_xaxes(title="Time (ms)")
     fig2.update_yaxes(title="Events / bin")
     st.plotly_chart(apply_theme(fig2, height=240), use_container_width=True)
@@ -138,13 +171,18 @@ def render(st_ctx=st) -> None:
 
     total_events = int(len(all_t))
     obj_events = int(len(sig_t))
-    metrics_row([
-        ("Total events", f"{total_events:,}", COLORS["primary"]),
-        ("Object events", f"{obj_events:,}", COLORS["highlight"]),
-        ("Detection bins fired", f"{int(fired.sum())}", COLORS["danger"]),
-        ("First alarm", f"{first_alarm:.1f} ms" if first_alarm is not None else "—",
-         COLORS["success"] if first_alarm is not None else COLORS["text_muted"]),
-    ])
+    metrics_row(
+        [
+            ("Total events", f"{total_events:,}", COLORS["primary"]),
+            ("Object events", f"{obj_events:,}", COLORS["highlight"]),
+            ("Detection bins fired", f"{int(fired.sum())}", COLORS["danger"]),
+            (
+                "First alarm",
+                f"{first_alarm:.1f} ms" if first_alarm is not None else "—",
+                COLORS["success"] if first_alarm is not None else COLORS["text_muted"],
+            ),
+        ]
+    )
 
     interpretation_block(
         "Event-camera streams give DynNav the option to react at the "

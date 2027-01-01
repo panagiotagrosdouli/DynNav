@@ -370,6 +370,7 @@ def run_unavoidable_history_benchmark(
 def summarize_unavoidable_history(
     records: list[UnavoidableRecord],
 ) -> dict[str, object]:
+    """Aggregate the records for the result table."""
     if not records:
         raise ValueError("records cannot be empty")
     result: dict[str, object] = {
@@ -509,6 +510,7 @@ def write_unavoidable_history_artifacts(
     records: list[UnavoidableRecord],
     output_dir: str | Path,
 ) -> None:
+    """Write the results to disk."""
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
     with (target / "trials.csv").open("w", newline="", encoding="utf-8") as handle:
@@ -534,6 +536,7 @@ def write_unavoidable_history_artifacts(
 
 
 def main() -> None:
+    """Command line."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", default="results/unavoidable_history")
     parser.add_argument("--scenario-count", type=int, default=FROZEN_SCENARIO_COUNT)

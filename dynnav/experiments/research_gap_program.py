@@ -364,6 +364,7 @@ def run_research_gap_program(
     trials: int = 10_000,
     seed: int = 20260925,
 ) -> dict[str, object]:
+    """Run every case and return one record for each."""
     if trials <= 0:
         raise ValueError("trials must be positive")
     return {
@@ -406,6 +407,7 @@ def write_research_gap_artifact(
     result: dict[str, object],
     output_path: str | Path,
 ) -> None:
+    """Write the results to disk."""
     destination = Path(output_path)
     destination.parent.mkdir(parents=True, exist_ok=True)
     with destination.open("w", encoding="utf-8") as handle:

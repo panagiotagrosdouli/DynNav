@@ -45,10 +45,12 @@ RunnerFactory = Callable[[ScenarioConfig | None], Runner]
 
 
 def utcnow() -> datetime:
+    """Return the current time in UTC."""
     return datetime.now(timezone.utc)
 
 
 def sha256_file(path: Path) -> str:
+    """Return the SHA-256 of a file."""
     digest = hashlib.sha256()
     with path.open("rb") as handle:
         for block in iter(lambda: handle.read(1024 * 1024), b""):
@@ -59,11 +61,13 @@ def sha256_file(path: Path) -> str:
 def deterministic_run_id(
     experiment_id: str, scenario_hash: str, planner_id: PlannerId, seed: int, configuration_hash: str
 ) -> str:
+    """Return an identifier that depends only on the run's inputs."""
     payload = f"{experiment_id}:{scenario_hash}:{planner_id}:{seed}:{configuration_hash}"
     return f"run_{hashlib.sha256(payload.encode('utf-8')).hexdigest()[:16]}"
 
 
 def build_execution_matrix(specification: ExperimentSpecification) -> ExecutionMatrix:
+    """List every combination of scenario, planner and seed."""
     experiment_id = specification.deterministic_id()
     configuration_hash = specification.configuration_hash()
     scenario_hash = specification.scenario.content_hash()
@@ -126,9 +130,11 @@ class ExperimentService:
         self._executor = ThreadPoolExecutor(max_workers=max_workers, thread_name_prefix="dynnav-experiment")
 
     def close(self) -> None:
+        """Stop the workers."""
         self._executor.shutdown(wait=True, cancel_futures=True)
 
     def register(self, specification: ExperimentSpecification) -> ExperimentStatus:
+        """Store a specification and return its status."""
         if specification.evidence_status != "configured":
             raise ValueError("only configured specifications may be registered")
         specification = specification.model_copy(deep=True)
@@ -167,6 +173,7 @@ class ExperimentService:
             return self._snapshot(state)
 
     def start(self, experiment_id: str) -> ExperimentStatus:
+        """Start a registered experiment in the background."""
         state = self._require_state(experiment_id)
         with state.lock:
             if state.evidence_status in {"queued", "running"}:
@@ -191,6 +198,7 @@ class ExperimentService:
         return self._snapshot(state)
 
     def run_sync(self, specification: ExperimentSpecification) -> ExperimentStatus:
+        """Run an experiment and wait for it."""
         status = self.register(specification)
         state = self._require_state(status.experiment_id)
         with state.lock:
@@ -205,6 +213,7 @@ class ExperimentService:
         return self._snapshot(state)
 
     def cancel(self, experiment_id: str) -> ExperimentStatus:
+        """Ask a running experiment to stop."""
         state = self._require_state(experiment_id)
         with state.lock:
             if state.evidence_status not in {"configured", "queued", "running"}:
@@ -226,6 +235,7 @@ class ExperimentService:
             return self._snapshot(state)
 
     def get_status(self, experiment_id: str, *, after_sequence: int | None = None) -> ExperimentStatus:
+        """Return the state and progress of an experiment."""
         state = self._require_state(experiment_id)
         snapshot = self._snapshot(state)
         if after_sequence is not None:
@@ -233,11 +243,13 @@ class ExperimentService:
         return snapshot
 
     def get_specification(self, experiment_id: str) -> ExperimentSpecification:
+        """Return a stored specification."""
         state = self._require_state(experiment_id)
         with state.lock:
             return state.specification.model_copy(deep=True)
 
     def system_context(self) -> dict[str, Any]:
+        """Describe the software environment."""
         commit, dirty = self._git_state()
         return {
             "git_commit_sha": commit,
@@ -248,6 +260,7 @@ class ExperimentService:
         }
 
     def get_artifact_path(self, experiment_id: str, filename: str) -> Path:
+        """Return the path of an output file inside the experiment folder."""
         state = self._require_state(experiment_id)
         with state.lock:
             artifact = next((item for item in state.artifacts if item.filename == filename), None)

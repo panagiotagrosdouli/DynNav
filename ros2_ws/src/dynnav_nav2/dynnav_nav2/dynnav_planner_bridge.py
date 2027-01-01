@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
-from typing import Iterable
 
 try:
     import rclpy
@@ -23,6 +23,7 @@ from dynnav.planners.commitment_aware_astar import (
     CommitmentPlannerMode,
     commitment_aware_astar,
 )
+
 from .path_conversion import build_nav_path_message
 
 GridCell = tuple[int, int]

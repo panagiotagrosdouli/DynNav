@@ -27,6 +27,7 @@ DINGO_SOURCE = (
 
 
 def dingo_provenance() -> DatasetProvenance:
+    """Describe where the Dingo recording comes from."""
     return DatasetProvenance(
         dataset_id="LILocBench",
         sequence_id="dynamics_0",

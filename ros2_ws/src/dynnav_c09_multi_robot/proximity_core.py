@@ -8,8 +8,8 @@ def forecast(prev_a, prev_b, cur_a, cur_b, *, step_s=.5, horizon_s=1., threshold
                    for p in (prev_a,prev_b,cur_a,cur_b))):
         raise ValueError("invalid pose or forecast configuration")
     k=horizon_s/step_s
-    a=tuple(c+k*(c-p) for p,c in zip(prev_a,cur_a))
-    b=tuple(c+k*(c-p) for p,c in zip(prev_b,cur_b))
+    a=tuple(c+k*(c-p) for p,c in zip(prev_a,cur_a, strict=False))
+    b=tuple(c+k*(c-p) for p,c in zip(prev_b,cur_b, strict=False))
     persistence=math.dist(cur_a,cur_b)
     velocity=math.dist(a,b)
     if not all(map(math.isfinite,(persistence,velocity))):

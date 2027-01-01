@@ -50,11 +50,8 @@ jobs:
           print(f"canonical dynnav package: {package}")
           PY
 
-      - name: Lint canonical Python package
-        run: >-
-          ruff check
-          dynnav
-          ros2_ws/src/dynnav_nav2_benchmark
+      - name: Lint the whole repository
+        run: ruff check .
 
       - name: Type-check mapping core
         run: >-
@@ -62,6 +59,12 @@ jobs:
           --strict
           --no-warn-unused-ignores
           --show-error-codes
+
+      - name: Type-check planners and provenance
+        run: mypy
+
+      - name: Check the contribution catalogue
+        run: python scripts/contribution_catalogue.py --check
 
       - name: Syntax-check dedicated frontier controller
         run: >-
@@ -90,6 +93,10 @@ jobs:
       - name: Reproducibility smoke tests
         if: matrix.python-version == '3.12'
         run: python scripts/run_all.py --config configs/default.yaml --smoke --out-dir results/ci_smoke
+
+      - name: Planner comparison smoke test
+        if: matrix.python-version == '3.12'
+        run: python -m dynnav.experiments.planner_comparison --smoke --out results/ci_planner_comparison
 
       - name: Benchmark smoke test
         if: matrix.python-version == '3.12'

@@ -20,7 +20,7 @@ class UncertaintyNet(nn.Module):
 
 # ✅ Load model
 model = UncertaintyNet()
-model.load_state_dict(torch.load("uncertainty_net.pt"))
+model.load_state_dict(torch.load("uncertainty_net.pt", weights_only=True))
 model.eval()
 
 # ✅ Load SAME scaler

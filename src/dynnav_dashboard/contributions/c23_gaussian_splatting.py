@@ -88,6 +88,7 @@ def _synthesise_scene(n_splats: int, complexity: float, seed: int):
 
 
 def render(st_ctx=st) -> None:
+    """Draw the interactive panel of this contribution."""
     explanation_block(
         "C23 — Gaussian Splatting: Reconstructive 3D Scene Representation",
         "3D Gaussian Splatting (3DGS) represents a scene as a soup of "
@@ -109,17 +110,21 @@ def render(st_ctx=st) -> None:
 
     section_header("Reconstructed scene (rotate / zoom in 3D)")
     fig = go.Figure()
-    fig.add_trace(go.Scatter3d(
-        x=P[:, 0], y=P[:, 1], z=P[:, 2],
-        mode="markers",
-        marker=dict(
-            size=S,
-            color=colorscale,
-            opacity=0.75,
-            line=dict(width=0),
-        ),
-        hoverinfo="skip",
-    ))
+    fig.add_trace(
+        go.Scatter3d(
+            x=P[:, 0],
+            y=P[:, 1],
+            z=P[:, 2],
+            mode="markers",
+            marker=dict(
+                size=S,
+                color=colorscale,
+                opacity=0.75,
+                line=dict(width=0),
+            ),
+            hoverinfo="skip",
+        )
+    )
     fig.update_scenes(
         xaxis=dict(showbackground=False, color=COLORS["text"], gridcolor="rgba(255,255,255,0.08)"),
         yaxis=dict(showbackground=False, color=COLORS["text"], gridcolor="rgba(255,255,255,0.08)"),
@@ -128,7 +133,8 @@ def render(st_ctx=st) -> None:
         bgcolor=COLORS["bg"],
     )
     fig.update_layout(
-        height=540, margin=dict(l=0, r=0, t=20, b=0),
+        height=540,
+        margin=dict(l=0, r=0, t=20, b=0),
         paper_bgcolor=COLORS["bg"],
     )
     st.plotly_chart(fig, use_container_width=True)
@@ -136,26 +142,29 @@ def render(st_ctx=st) -> None:
     # 2D top-down density
     section_header("Top-down density (occupancy footprint)")
     H, _, _ = np.histogram2d(P[:, 0], P[:, 1], bins=40, range=[[-4, 4], [-4, 4]])
-    fig2 = go.Figure(go.Heatmap(
-        z=H.T, colorscale=[
-            [0.0, "rgba(14,17,23,0)"],
-            [0.5, "rgba(34,211,238,0.5)"],
-            [1.0, "rgba(167,139,250,1.0)"],
-        ],
-        showscale=True, colorbar=dict(title="Splats / cell", thickness=10, len=0.7),
-    ))
+    fig2 = go.Figure(
+        go.Heatmap(
+            z=H.T,
+            colorscale=[
+                [0.0, "rgba(14,17,23,0)"],
+                [0.5, "rgba(34,211,238,0.5)"],
+                [1.0, "rgba(167,139,250,1.0)"],
+            ],
+            showscale=True,
+            colorbar=dict(title="Splats / cell", thickness=10, len=0.7),
+        )
+    )
     fig2.update_xaxes(scaleanchor="y", scaleratio=1)
     st.plotly_chart(apply_theme(fig2, height=320), use_container_width=True)
 
-    metrics_row([
-        ("Splats", f"{len(P):,}", COLORS["primary"]),
-        ("Footprint cells (>0)",
-         f"{int((H > 0).sum())}", COLORS["secondary"]),
-        ("Mean splat height",
-         f"{P[:, 2].mean():.2f} m", COLORS["highlight"]),
-        ("Scene complexity index",
-         f"{complexity:.2f}", COLORS["accent"]),
-    ])
+    metrics_row(
+        [
+            ("Splats", f"{len(P):,}", COLORS["primary"]),
+            ("Footprint cells (>0)", f"{int((H > 0).sum())}", COLORS["secondary"]),
+            ("Mean splat height", f"{P[:, 2].mean():.2f} m", COLORS["highlight"]),
+            ("Scene complexity index", f"{complexity:.2f}", COLORS["accent"]),
+        ]
+    )
 
     interpretation_block(
         f"This synthetic scene uses {len(P):,} Gaussian primitives to "

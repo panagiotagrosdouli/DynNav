@@ -1,6 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+
 from utils.trajectory_math import moving_average as _moving_average
 
 

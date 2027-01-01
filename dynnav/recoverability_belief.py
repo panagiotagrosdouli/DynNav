@@ -31,6 +31,7 @@ class TopologyHazardBelief:
     closure_probability: Mapping[GridCell, float]
 
     def validate(self, grid: GridMap) -> None:
+        """Raise ``ValueError`` when a value is invalid or does not fit the grid."""
         if not isinstance(self.closure_probability, Mapping):
             raise ValueError('closure_probability must be a mapping')
         for cell, probability in self.closure_probability.items():

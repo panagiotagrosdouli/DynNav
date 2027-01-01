@@ -50,6 +50,7 @@ def bootstrap_mean_interval(
     values: Iterable[float], *, confidence: float = 0.95,
     resamples: int = 2000, seed: int = 0,
 ) -> IntervalEstimate:
+    """Return a bootstrap interval of the mean."""
     data = _values(values)
     if not 0.0 < confidence < 1.0:
         raise ValueError("confidence must be in (0, 1)")
@@ -69,6 +70,7 @@ def paired_effect(
     baseline: Sequence[float], proposed: Sequence[float], *,
     confidence: float = 0.95, resamples: int = 2000, seed: int = 0,
 ) -> PairedEffect:
+    """Compare paired samples of a baseline and a proposed method."""
     if len(baseline) != len(proposed) or not baseline:
         raise ValueError("paired samples must have equal non-zero length")
     left, right = _values(baseline), _values(proposed)
@@ -150,6 +152,7 @@ def paired_binary_effect(
 
 
 def summarize(values: Iterable[float]) -> dict[str, float]:
+    """Return descriptive statistics of the values."""
     data = _values(values)
     return {
         "count": float(len(data)),

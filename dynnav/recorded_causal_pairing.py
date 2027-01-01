@@ -76,6 +76,7 @@ def pair_causal_dingo(
 
 
 def summarize_causal_pairs(dataset: RecordedDataset, *, tolerance_ms: float = 100.0) -> dict:
+    """Count the usable pairs of a recording."""
     pairs = pair_causal_dingo(dataset, max_header_gap_ms=tolerance_ms, max_bag_gap_ms=tolerance_ms)
     matched = [p for p in pairs if p.pose_index is not None]
     hg = [p.header_gap_ms for p in matched if p.header_gap_ms is not None]

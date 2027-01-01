@@ -29,6 +29,7 @@ class RecoverabilityAStarConfig:
     recoverability_weights: RecoverabilityWeights = RecoverabilityWeights()
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         for name in ("step_cost", "risk_weight", "irreversibility_weight", "heuristic_weight"):
             value = getattr(self, name)
             if not math.isfinite(value) or value < 0.0:

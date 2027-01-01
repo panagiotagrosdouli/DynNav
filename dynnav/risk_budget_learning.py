@@ -34,6 +34,7 @@ class ExplorationRiskBudget:
     exploratory_exposures: int = 0
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         if not isfinite(self.total) or self.total < 0.0:
             raise ValueError("total exploration risk budget must be finite and non-negative")
         if not isfinite(self.spent) or self.spent < 0.0:
@@ -49,10 +50,12 @@ class ExplorationRiskBudget:
 
     @property
     def remaining(self) -> float:
+        """Risk that may still be spent."""
         self.validate()
         return max(0.0, self.total - self.spent)
 
     def charge(self, amount: float) -> ExplorationRiskBudget:
+        """Spend part of the risk budget."""
         self.validate()
         if not isfinite(amount) or amount < 0.0:
             raise ValueError("risk charge must be finite and non-negative")

@@ -245,6 +245,7 @@ def analyze_g1_gazebo_v2_file(
     bootstrap_resamples: int = 5000,
     seed: int = 20260925,
 ) -> dict[str, Any]:
+    """Analyse a saved result file and write the analysis."""
     data = json.loads(Path(input_path).read_text(encoding="utf-8"))
     summary = analyze_g1_gazebo_v2(
         data,

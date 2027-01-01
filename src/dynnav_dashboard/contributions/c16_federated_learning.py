@@ -17,8 +17,13 @@ from ._common import (
 
 
 def _run_federated(
-    n_clients: int, n_rounds: int, local_epochs: int, lr: float,
-    heterogeneity: float, seed: int, drop_rate: float,
+    n_clients: int,
+    n_rounds: int,
+    local_epochs: int,
+    lr: float,
+    heterogeneity: float,
+    seed: int,
+    drop_rate: float,
 ):
     """Simulate FedAvg on a 1D scalar regression problem.
 
@@ -40,7 +45,7 @@ def _run_federated(
     history_centralised = []
     theta_central = float(rng.normal(0.0, 1.0))
 
-    for r in range(n_rounds):
+    for _ in range(n_rounds):
         # Local updates (a few gradient steps each)
         local_thetas = []
         for k, x in enumerate(clients_x):
@@ -70,6 +75,7 @@ def _run_federated(
 
 
 def render(st_ctx=st) -> None:
+    """Draw the interactive panel of this contribution."""
     explanation_block(
         "C16 — Federated Learning across a Robot Fleet",
         "Federated Learning lets a fleet of robots improve a shared model "
@@ -77,8 +83,8 @@ def render(st_ctx=st) -> None:
         "model parameters are aggregated (FedAvg). Convergence is "
         "slower than centralised training and sensitive to data "
         "heterogeneity and client dropout, but it preserves privacy and "
-        "saves bandwidth. DynNav uses FL for perception finetuning across "
-        "deployments.",
+        "saves bandwidth. This panel runs federated averaging on a "
+        "one-number toy problem.",
     )
 
     section_header("Interactive controls")
@@ -102,28 +108,46 @@ def render(st_ctx=st) -> None:
     section_header("Validation error per round")
     fig = go.Figure()
     palette = [
-        "rgba(59,130,246,0.45)", "rgba(34,211,238,0.45)",
-        "rgba(167,139,250,0.45)", "rgba(245,158,11,0.45)",
-        "rgba(34,197,94,0.45)", "rgba(239,68,68,0.45)",
-        "rgba(244,114,182,0.45)", "rgba(253,224,71,0.45)",
-        "rgba(110,231,183,0.45)", "rgba(125,211,252,0.45)",
-        "rgba(196,181,253,0.45)", "rgba(254,202,202,0.45)",
+        "rgba(59,130,246,0.45)",
+        "rgba(34,211,238,0.45)",
+        "rgba(167,139,250,0.45)",
+        "rgba(245,158,11,0.45)",
+        "rgba(34,197,94,0.45)",
+        "rgba(239,68,68,0.45)",
+        "rgba(244,114,182,0.45)",
+        "rgba(253,224,71,0.45)",
+        "rgba(110,231,183,0.45)",
+        "rgba(125,211,252,0.45)",
+        "rgba(196,181,253,0.45)",
+        "rgba(254,202,202,0.45)",
     ]
     for k, hist in enumerate(hc):
-        fig.add_trace(go.Scatter(
-            y=hist, mode="lines", name=f"Robot {k+1} local val",
-            line=dict(color=palette[k % len(palette)], width=1.4),
-            showlegend=(k < 4),
-        ))
-    fig.add_trace(go.Scatter(
-        y=hg, mode="lines+markers", name="FedAvg global val",
-        line=dict(color=COLORS["secondary"], width=3),
-        marker=dict(color=COLORS["secondary"], size=5),
-    ))
-    fig.add_trace(go.Scatter(
-        y=hcen, mode="lines", name="Centralised baseline",
-        line=dict(color=COLORS["success"], width=2.5, dash="dot"),
-    ))
+        fig.add_trace(
+            go.Scatter(
+                y=hist,
+                mode="lines",
+                name=f"Robot {k+1} local val",
+                line=dict(color=palette[k % len(palette)], width=1.4),
+                showlegend=(k < 4),
+            )
+        )
+    fig.add_trace(
+        go.Scatter(
+            y=hg,
+            mode="lines+markers",
+            name="FedAvg global val",
+            line=dict(color=COLORS["secondary"], width=3),
+            marker=dict(color=COLORS["secondary"], size=5),
+        )
+    )
+    fig.add_trace(
+        go.Scatter(
+            y=hcen,
+            mode="lines",
+            name="Centralised baseline",
+            line=dict(color=COLORS["success"], width=2.5, dash="dot"),
+        )
+    )
     fig.update_xaxes(title="Round")
     fig.update_yaxes(title="Validation MSE")
     st.plotly_chart(apply_theme(fig, height=420), use_container_width=True)
@@ -131,21 +155,25 @@ def render(st_ctx=st) -> None:
     final_global = float(hg[-1])
     final_centralised = float(hcen[-1])
     initial = float(hg[0])
-    metrics_row([
-        ("Initial val MSE", f"{initial:.4f}", COLORS["text_muted"]),
-        ("Final FedAvg MSE", f"{final_global:.4f}", COLORS["secondary"]),
-        ("Final centralised MSE", f"{final_centralised:.4f}", COLORS["success"]),
-        ("Convergence ratio",
-         f"{(initial - final_global) / max(initial - final_centralised, 1e-6):.2f}×",
-         COLORS["primary"]),
-    ])
+    metrics_row(
+        [
+            ("Initial val MSE", f"{initial:.4f}", COLORS["text_muted"]),
+            ("Final FedAvg MSE", f"{final_global:.4f}", COLORS["secondary"]),
+            ("Final centralised MSE", f"{final_centralised:.4f}", COLORS["success"]),
+            (
+                "Convergence ratio",
+                f"{(initial - final_global) / max(initial - final_centralised, 1e-6):.2f}×",
+                COLORS["primary"],
+            ),
+        ]
+    )
 
     interpretation_block(
         f"FedAvg reached MSE = {final_global:.4f} after {n_rounds} rounds; "
         f"the centralised baseline reached {final_centralised:.4f}. With "
         "high heterogeneity, FedAvg lags more — try slider ≥ 1.5 to see "
         "the gap widen. Increased client drop-out further slows convergence "
-        "but in DynNav this is the realistic regime (robots come online and "
+        "but this is the realistic regime (robots come online and "
         "go offline). FedAvg still beats per-client training because the "
         "aggregated model generalises across deployment sites."
     )

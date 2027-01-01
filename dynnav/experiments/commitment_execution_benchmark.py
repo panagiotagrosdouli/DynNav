@@ -120,6 +120,7 @@ def run_commitment_execution_benchmark(
     recoverability_weight: float = 8.0,
     safe_return_threshold: float = 0.9,
 ) -> list[CommitmentExecutionRecord]:
+    """Run every case and return one record for each."""
     if not seeds:
         raise ValueError("seeds cannot be empty")
     records: list[CommitmentExecutionRecord] = []
@@ -254,6 +255,7 @@ def _paired_failure_effect(
 
 
 def summarize_commitment_execution(records: list[CommitmentExecutionRecord]) -> dict[str, object]:
+    """Aggregate the records for the result table."""
     if not records:
         raise ValueError("records cannot be empty")
     grouped: dict[str, list[CommitmentExecutionRecord]] = {}
@@ -290,6 +292,7 @@ def summarize_commitment_execution(records: list[CommitmentExecutionRecord]) -> 
 def write_commitment_execution_artifacts(
     records: list[CommitmentExecutionRecord], output_dir: str | Path
 ) -> None:
+    """Write the results to disk."""
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
     with (target / "trials.csv").open("w", newline="", encoding="utf-8") as handle:

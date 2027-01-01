@@ -22,6 +22,7 @@ class SafeReturnConstraintConfig:
     max_hazard_cells: int = 16
 
     def validate(self) -> None:
+        """Raise ``ValueError`` when a value is invalid."""
         if not 0.0 <= self.minimum_return_probability <= 1.0:
             raise ValueError("minimum_return_probability must be in [0, 1]")
         if not math.isfinite(self.step_cost) or self.step_cost <= 0.0:

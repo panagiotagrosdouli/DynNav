@@ -31,6 +31,7 @@ def _interval_text(payload: dict[str, object] | None) -> str:
 
 
 def primary_table_tex(analysis: dict[str, object]) -> str:
+    """Format the primary results as a LaTeX table."""
     comparisons = analysis["comparisons"]
     if not isinstance(comparisons, dict):
         raise ValueError("analysis comparisons must be a mapping")
@@ -76,6 +77,7 @@ def primary_table_tex(analysis: dict[str, object]) -> str:
 
 
 def calibration_table_tex(analysis: dict[str, object]) -> str:
+    """Format the calibration results as a LaTeX table."""
     metrics = analysis["calibration_metrics"]
     if not isinstance(metrics, dict):
         raise ValueError("calibration_metrics must be a mapping")
@@ -105,6 +107,7 @@ def render_calibration_figure(
     analysis: dict[str, object],
     output_path: str | Path,
 ) -> None:
+    """Draw the calibration figure to ``output_path``."""
     calibration = analysis["calibration"]
     if not isinstance(calibration, dict):
         raise ValueError("calibration must be a mapping")
@@ -152,6 +155,7 @@ def render_v4_publication_outputs(
     analysis_path: str | Path,
     output_dir: str | Path,
 ) -> dict[str, object]:
+    """Write every table and figure from a saved analysis."""
     source = Path(analysis_path)
     destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=True)

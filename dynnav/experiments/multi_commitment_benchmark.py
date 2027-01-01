@@ -108,6 +108,7 @@ def run_multi_commitment_benchmark(
     closure_probabilities: tuple[float, ...] = (0.2, 0.5, 0.8),
     recoverability_weights: tuple[float, ...] = (1.0, 4.0, 8.0),
 ) -> list[MultiCommitmentRecord]:
+    """Run every case and return one record for each."""
     records: list[MultiCommitmentRecord] = []
     for modules in module_counts:
         for probability in closure_probabilities:
@@ -175,6 +176,7 @@ def run_multi_commitment_benchmark(
 
 
 def summarize_multi_commitment(records: list[MultiCommitmentRecord]) -> dict[str, object]:
+    """Aggregate the records for the result table."""
     if not records:
         raise ValueError("records cannot be empty")
     grouped: dict[str, list[MultiCommitmentRecord]] = {}
@@ -215,6 +217,7 @@ def summarize_multi_commitment(records: list[MultiCommitmentRecord]) -> dict[str
 def write_multi_commitment_artifacts(
     records: list[MultiCommitmentRecord], output_dir: str | Path
 ) -> None:
+    """Write the results to disk."""
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
     with (target / "trials.csv").open("w", newline="", encoding="utf-8") as handle:

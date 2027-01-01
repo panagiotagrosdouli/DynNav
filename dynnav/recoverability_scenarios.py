@@ -18,6 +18,7 @@ class TopologyScenarioBelief:
     scenarios: tuple[ClosureScenario, ...]
 
     def validate(self, grid: GridMap, *, tolerance: float = 1e-9) -> None:
+        """Raise ``ValueError`` when a value is invalid or does not fit the grid."""
         if not self.scenarios:
             raise ValueError("at least one closure scenario is required")
         total = 0.0

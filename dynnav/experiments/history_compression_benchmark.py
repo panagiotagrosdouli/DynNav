@@ -130,4 +130,5 @@ def run_history_compression_scaling(
 def records_as_dicts(
     records: list[CompressionScalingRecord],
 ) -> list[dict[str, object]]:
+    """Convert records to plain dictionaries."""
     return [asdict(record) for record in records]

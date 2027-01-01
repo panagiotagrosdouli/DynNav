@@ -85,7 +85,20 @@ src = [
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
 
+[tool.coverage.run]
+source = ["dynnav"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+exclude_also = ["if __name__ == .__main__.:", "if TYPE_CHECKING:"]
+
+[tool.mypy]
+files = ["dynnav/mapping", "dynnav/provenance.py", "dynnav/planners"]
+ignore_missing_imports = true
+
 [tool.ruff.lint.per-file-ignores]
+"tests/test_ultimate_orchestrator.py" = ["B023"]
 "tests/*.py" = ["E402", "E501", "E701", "E702", "F401", "F841", "I001"]
 "tests/**/*.py" = ["E402", "E501", "E701", "E702", "F401", "F841", "I001"]
 "dynnav/__init__.py" = ["I001"]
@@ -103,7 +116,26 @@ select = ["E", "F", "I", "B", "UP"]
 "utils/*.py" = ["E501", "E701", "E702", "F401"]
 "tools/**/*.py" = ["E501", "E701", "E702", "E731", "E741", "F401", "B007"]
 "nav_research/**/*.py" = ["E501", "E402"]
-"contributions/**/*.py" = ["E402", "E501", "E701", "E702", "E741", "F401", "F841", "I001", "B007", "B023"]
+"contributions/**/*.py" = ["B905", "E401", "UP", "E402", "E501", "E701", "E702", "E741", "F401", "F841", "I001", "B007", "B023"]
 "modules/**/*.py" = ["E402", "E501", "E701", "E702", "E741", "F401", "F841", "I001", "B007", "B023"]
+# Finished studies and older prototypes are kept as they ran. Layout and style rules are off there;
+# rules that find wrong behaviour stay on.
+"analysis/**" = ["B007", "B905", "E401", "E402", "E501", "E701", "E702", "F401", "F541", "F841", "I001", "UP"]
+"benchmarks/**" = ["B905", "E401", "E402", "E501", "E701", "E702", "E731", "F401", "I001", "UP"]
+"code_scripts/**" = ["E402", "E501", "F841", "I001", "UP"]
+"cybersecurity_ros2/**" = ["E501", "F401", "I001", "UP"]
+"generators/**" = ["B905", "E501", "E701", "E741", "F401", "F541", "F841", "I001", "UP"]
+"ig_explorer/**" = ["I001"]
+"launch/**" = ["E501", "F401", "I001"]
+"neural_uncertainty/**" = ["B905", "E402", "E501", "F401", "F541", "F841", "I001", "UP"]
+"orchestrator/**" = ["E501", "E701", "E702", "I001", "UP"]
+"paper/**" = ["B905", "E501", "E701", "E702", "I001", "UP"]
+"photogrammetry_module/**" = ["E501", "F841", "I001", "UP"]
+"research_experiments/**" = ["B007", "B905", "E402", "E501", "E701", "E702", "F401", "F541", "F841", "I001", "UP"]
+"robots/**" = ["B905", "E401", "E501", "E701", "E702", "F401", "I001", "UP"]
+"ros2_ws/lidar_slam_tb3/**" = ["B905", "E401", "E501", "E702", "F401", "I001", "UP"]
+"src/cybersecurity_ros2/**" = ["F401", "I001", "UP"]
+"test/**" = ["I001"]
+"experiments/eval_lilocbench_native_integration.py" = ["E741"]
 "experiments/**/*.py" = ["E402", "E501", "E701", "E702", "F401", "F841", "I001"]
 "core/**/*.py" = ["E402", "E501", "E701", "E702", "E741", "F401", "F841", "I001", "B007", "B023"]

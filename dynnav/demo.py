@@ -128,6 +128,7 @@ def generate_demo(
 
 
 def main() -> None:
+    """Command line."""
     parser = argparse.ArgumentParser(description="Generate DynNav same-state/different-history demo")
     parser.add_argument("--assets-dir", default="assets")
     parser.add_argument("--videos-dir", default="results/videos")

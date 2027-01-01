@@ -31,9 +31,11 @@ class SecurityMonitorCUSUM:
     def __init__(
         self,
         sensors: list | None = None,
-        ewma_cfg: EWMAConfig = EWMAConfig(lam=0.05),
-        cusum_cfg: CUSUMConfig = CUSUMConfig(k=1.5, h=20.0),
+        ewma_cfg: EWMAConfig | None = None,
+        cusum_cfg: CUSUMConfig | None = None,
     ):
+        ewma_cfg = ewma_cfg or EWMAConfig(lam=0.05)
+        cusum_cfg = cusum_cfg or CUSUMConfig(k=1.5, h=20.0)
         if sensors is None:
             sensors = ["vo", "wheel"]
 

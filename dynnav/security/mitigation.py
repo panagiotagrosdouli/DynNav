@@ -56,6 +56,7 @@ def choose_mitigation(
     duration: int,
     context: NavigationContext,
 ) -> MitigationDecision:
+    """Choose a response from severity, trust and context."""
     severity = severity.upper()
     if (
         severity not in {"NORMAL", "WARNING", "CRITICAL"}
@@ -127,6 +128,7 @@ def security_risk(
     global_weight: float = 1.0,
     context_weight: float = 1.0,
 ) -> float:
+    """Add penalties for low trust and a sensitive context to a base risk."""
     if not all(0 <= v <= 1 for v in (source_trust, global_trust)) or any(
         not isfinite(v) or v < 0
         for v in (base_risk, context_sensitivity, source_weight, global_weight, context_weight)

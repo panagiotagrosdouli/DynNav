@@ -2,13 +2,14 @@
 import argparse
 import json
 import math
-from pathlib import Path
 import time
+from pathlib import Path
 
 import rclpy
 from lifecycle_msgs.srv import GetState
 from nav2_msgs.action import NavigateToPose
 from nav_msgs.msg import OccupancyGrid, Odometry
+from occupancy_export import validate_grid
 from rclpy.action import ActionClient
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
@@ -16,7 +17,6 @@ from rclpy.time import Time
 from rosgraph_msgs.msg import Clock
 from sensor_msgs.msg import LaserScan
 from tf2_ros import Buffer, TransformListener
-from occupancy_export import validate_grid
 
 
 class Probe(Node):
