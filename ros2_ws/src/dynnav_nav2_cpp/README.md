@@ -6,7 +6,7 @@
 | `dynnav_nav2_cpp::DynNavGlobalPlanner` | Cost- and history-aware A* on map cells, described below |
 | `dynnav_nav2_cpp::C01ErgoPlanner` | A* with learned tie-breaking for robot C01 |
 
-# DynNav Nav2 Global Planner
+## DynNav Nav2 Global Planner
 
 `dynnav_nav2_cpp` is a ROS 2 Jazzy/Nav2 global-planner plugin backed by a
 deterministic, costmap-aware A* search.

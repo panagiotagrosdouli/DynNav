@@ -2,7 +2,7 @@
 
 ## Scope and implementation status
 
-These are historical research prototypes, not the canonical Nav2 implementation. The two grid A*entry points delegate to the canonical Python A* while retaining their historical signatures and returning None for invalid or unreachable endpoints. The DStarLite name is a compatibility alias for repeated A*and must not be used as evidence of incremental D* Lite performance.
+These are historical research prototypes, not the canonical Nav2 implementation. The two grid A*entry points delegate to the canonical Python A* while retaining their historical signatures and returning None for invalid or unreachable endpoints. The DStarLite name is a compatibility alias for repeated A* and must not be used as evidence of incremental D* Lite performance.
 
 ## Algorithmic contracts
 
