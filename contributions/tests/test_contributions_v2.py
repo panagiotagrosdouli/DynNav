@@ -9,6 +9,7 @@ import os
 import sys
 
 import numpy as np
+import pytest
 
 BASE = os.path.dirname(__file__)
 for pattern in [f"../{i:02d}_*" for i in range(19, 27)]:
