@@ -246,7 +246,7 @@ The links below are generated from the repository tree so new README files can b
 ## ros2_ws
 
 - [`ros2_ws/lidar_slam_tb3/README_LiDAR_SLAM_TurtleBot3_ROS2`](../ros2_ws/lidar_slam_tb3/README_LiDAR_SLAM_TurtleBot3_ROS2.md) — 🧭 Dynamic Navigation & LiDAR-Based SLAM with TurtleBot3 (ROS 2 Jazzy)
-- [`ros2_ws/lidar_slam_tb3`](../ros2_ws/lidar_slam_tb3/readme) — LiDAR SLAM TurtleBot3 Workspace Notes
+- [`ros2_ws/lidar_slam_tb3`](../ros2_ws/lidar_slam_tb3/README_NOTES.md) — LiDAR SLAM TurtleBot3 Workspace Notes
 - [`ros2_ws/src/dynnav_bringup`](../ros2_ws/src/dynnav_bringup/README.md) — Unified simulation entry point (development candidate)
 - [`ros2_ws/src/dynnav_nav2`](../ros2_ws/src/dynnav_nav2/README.md) — DynNav Python ROS 2 Diagnostic Bridge
 - [`ros2_ws/src/dynnav_nav2_benchmark`](../ros2_ws/src/dynnav_nav2_benchmark/README.md) — DynNav Nav2 benchmark package

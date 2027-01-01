@@ -220,4 +220,4 @@ Democritus University of Thrace
 ## Navigation
 
 - [DynNav project root](../../README.md)
-- [Parent directory guide](readme)
+- [Parent directory guide](README_NOTES.md)
