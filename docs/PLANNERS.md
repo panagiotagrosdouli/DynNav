@@ -29,7 +29,7 @@ print(plan.success, plan.path, plan.final_return_probability)
 | Planner | Use it when | What is exact |
 |---|---|---|
 | [`astar`](../dynnav/planners/astar.py) | There are no hazards | Shortest path |
-| [`commitment_aware_astar`](../dynnav/planners/commitment_aware_astar.py) | Hazards are known, up to 12 of them | Lowest cost over position and history |
+| [`commitment_aware_astar`](../dynnav/planners/commitment_aware_astar.py) | Hazards are known, and there are at most 16 | Lowest cost over position and history |
 | [`compressed_commitment_astar`](../dynnav/planners/compressed_commitment_astar.py) | Several steps trigger the same closure | Same cost as the one above |
 | [`commitment_cut_astar`](../dynnav/planners/commitment_cut_astar.py) | You need speed | Approximate: it may overestimate `R`, never underestimate it |
 | [`commitment_safe_return_astar`](../dynnav/planners/commitment_safe_return_astar.py) | `R` must stay above a limit | Shortest path that keeps the limit, or no path |

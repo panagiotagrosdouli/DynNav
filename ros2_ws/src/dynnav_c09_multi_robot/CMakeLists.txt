@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 3.10)
 project(dynnav_c09_multi_robot)
 find_package(ament_cmake REQUIRED)
 install(PROGRAMS multi_robot.py DESTINATION lib/${PROJECT_NAME})

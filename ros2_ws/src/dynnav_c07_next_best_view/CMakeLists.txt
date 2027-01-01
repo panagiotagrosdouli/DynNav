@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 3.10)
 project(dynnav_c07_next_best_view)
 find_package(ament_cmake REQUIRED)
 install(PROGRAMS next_best_view.py DESTINATION lib/${PROJECT_NAME})
