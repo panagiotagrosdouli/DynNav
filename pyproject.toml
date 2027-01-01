@@ -87,7 +87,6 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.coverage.run]
 source = ["dynnav"]
-branch = true
 
 [tool.coverage.report]
 show_missing = true

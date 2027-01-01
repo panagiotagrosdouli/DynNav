@@ -56,3 +56,11 @@ def test_same_optimum_for_raw_and_compressed_history(tmp_path):
 def test_invalid_comparisons_are_refused(bad):
     with pytest.raises(ValueError):
         comparison.ComparisonConfig(**bad)
+
+
+def test_comparison_refuses_scenes_that_cannot_exist():
+    with pytest.raises(ValueError, match="too small"):
+        comparison.ComparisonConfig(size=4, density=0.0, scenes=1)
+    crowded = comparison.ComparisonConfig(size=40, density=0.49, scenes=1)
+    with pytest.raises(ValueError, match="lower density"):
+        comparison.make_scene(crowded, 0)

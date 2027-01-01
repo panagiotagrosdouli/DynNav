@@ -41,6 +41,7 @@ from dynnav.planners.robust_commitment_astar import robust_commitment_astar
 
 WEIGHT = 4.0
 SAFE_RETURN = 0.8
+MAX_DRAWS = 10_000
 Planner = Callable[[GridMap, GridCell, GridCell, CommitmentHazardModel], object]
 
 
@@ -61,6 +62,8 @@ class ComparisonConfig:
             raise ValueError("density must be in [0, 0.5)")
         if self.hazards > 12:
             raise ValueError("the exact score supports at most 12 hazards")
+        if 2 * self.size - 1 < self.hazards + 3:
+            raise ValueError("the grid is too small for this many hazards on a route")
 
 
 PLANNERS: dict[str, Planner] = {
@@ -104,7 +107,7 @@ def make_scene(config: ComparisonConfig, number: int) -> tuple[GridMap, GridCell
     """Draw one connected grid; half of the triggers and closures lie on a shortest route."""
     rng = random.Random(f"{config.seed}:{number}")
     start, goal = (0, 0), (config.size - 1, config.size - 1)
-    while True:
+    for _ in range(MAX_DRAWS):
         cells = [(x, y) for x in range(config.size) for y in range(config.size)]
         blocked = {c for c in cells if rng.random() < config.density} - {start, goal}
         grid = GridMap.from_obstacles(config.size, config.size, blocked)
@@ -124,6 +127,7 @@ def make_scene(config: ComparisonConfig, number: int) -> tuple[GridMap, GridCell
             for edge, cell in zip(triggers, shut, strict=True)
         )
         return grid, start, goal, CommitmentHazardModel(closures)
+    raise ValueError(f"no scene with a long enough route in {MAX_DRAWS} draws; use a lower density or fewer hazards")
 
 
 def run(config: ComparisonConfig) -> list[dict[str, object]]:
