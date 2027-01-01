@@ -69,3 +69,10 @@
 [C19 πειραματικά όρια και εκκρεμείς έλεγχοι](../../docs/RESEARCH_PROGRESS_MATRIX.md#c19)
 
 [Αποτελέσματα και όρια αξιολόγησης](../../docs/PHASE2_RESULTS.md)
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](README.md)

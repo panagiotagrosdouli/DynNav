@@ -90,3 +90,10 @@ python scripts/run_contribution_suite.py --output-dir results/contribution_suite
 ```
 
 Η C27 είναι θεωρητική πρόταση εκτός του εκτελέσιμου μητρώου. [Μητρώο](../configs/contributions/registry.yaml) · [Πίνακας ωριμότητας](../docs/CONTRIBUTION_MATURITY_MATRIX.md).
+
+---
+
+## Navigation
+
+- [DynNav project root](../README.md)
+- [Parent directory guide](README.md)

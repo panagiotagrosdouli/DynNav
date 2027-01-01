@@ -171,3 +171,10 @@ This code and documentation are intended for **research and educational use only
 They are not certified for safety-critical deployment.
 
 **Author:** Panagiota Grosdouli
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](README.md)

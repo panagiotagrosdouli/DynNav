@@ -54,3 +54,10 @@ The figures are communication aids, not a substitute for the statistical report.
 ## Limitation
 
 The plots summarize synthetic benchmark data. They do not represent real-robot validation or physics-based simulation performance.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](README.md)

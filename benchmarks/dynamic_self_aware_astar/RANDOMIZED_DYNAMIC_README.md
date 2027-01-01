@@ -57,3 +57,10 @@ This benchmark is stronger than a single dynamic demo because it evaluates repea
 - Add dynamic obstacle prediction.
 - Add physics simulation or ROS/Nav2 traces.
 - Add failure-case taxonomy for blocked path, high-risk path, and timeout failures.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](README.md)

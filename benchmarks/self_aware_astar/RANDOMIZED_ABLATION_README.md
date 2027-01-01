@@ -59,3 +59,10 @@ To reach benchmark-ready status, the next step is to add:
 - dynamic obstacle variants,
 - generated figures,
 - CI smoke run with a small number of seeds.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](README.md)

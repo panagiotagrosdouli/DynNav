@@ -310,3 +310,10 @@ This module delivers:
 
 It provides a practical bridge between **human-centered robotics**,  
 **trust modeling**, and **risk-aware motion planning**.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](README.md)

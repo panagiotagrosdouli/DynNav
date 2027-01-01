@@ -22,3 +22,10 @@ The primary comparison should use identical maps, start–goal pairs and cost mo
 | Comparative evaluation | Independent sites, repeated trials and timing |
 
 The [full validation record](PHYSICAL_VALIDATION_RECORD.md) retains the historical offline pilot, implementation inventory, execution instructions and acceptance gates. The [native Nav2 commissioning](NATIVE_NAV2_COMMISSIONING.md) is a separate software integration result.
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](README.md)

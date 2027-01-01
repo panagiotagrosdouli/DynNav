@@ -214,3 +214,10 @@ MIT License
 Developed by **Panagiota Grosdouli**  
 Democritus University of Thrace  
 2025
+
+---
+
+## Navigation
+
+- [DynNav project root](../../README.md)
+- [Parent directory guide](readme)
