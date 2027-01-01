@@ -19,6 +19,7 @@ The central question is whether executed action history can carry recoverability
 | Plan through doors that may shut | [DOORS.md](DOORS.md) |
 | Work with ROS 2 / Nav2 | [ROS 2 validation protocol](ROS2_HISTORY_VALIDATION_PROTOCOL.md) |
 | Browse the wider research catalogue | [Contributions index](../contributions/README.md) |
+| Browse every README | [Complete README index](README_INDEX.md) |
 
 The documentation distinguishes executable software, recorded evidence, simulation-only commissioning and theory proposals. A README link is a navigation aid; it is not, by itself, evidence of physical validation.
 
