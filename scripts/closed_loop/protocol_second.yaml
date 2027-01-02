@@ -1,0 +1,22 @@
+# Committed before the first of these trials was driven. Rules were chosen on seeds 1-60 only.
+question: >
+  Do C12 and C23 help their robots after their faults are repaired, and do they help more than a simple method does?
+why: The first series showed no benefit for either. C12 looked ahead at the wrong times. C23 placed obstacles up to
+  one cell off and treated single wrong depth readings as obstacles.
+seeds: {C12: 200-399, C23: 200-349}   # never used before
+wrong_readings: [0.03, 0.3]           # C23: share of wrong depth readings; 0.03 is the first series
+arms: plain (as in the first series), simple (a textbook method), own (the contribution); see second.py
+measure: done                         # arrived without touching anything
+tests: >
+  Exact two-sided McNemar tests on the same scenes, 5%. Main question, own against plain: three tests (C12, C23 with
+  3% and C23 with 30% wrong readings), Holm-corrected. Second question, own against simple: the same three,
+  Holm-corrected separately.
+development: >
+  On 60 scenes without Gazebo, C12 finished 45, the simple method 54 and the plain one 33. In Gazebo on seeds 1-24,
+  own / simple / plain were 18 / 20 / 14 (C12), 24 / 23 / 23 (C23, 3%), 22 / 22 / 21 (15%) and 24 / 21 / 20 (30%).
+  The level of 15% was left out to keep the number of tests small, not because of its result.
+rules:
+  - every trial is kept; a trial that breaks or runs out of time counts as not done
+  - no scene, rule or code changes after the first trial
+  - the result is reported whichever way it goes
+scope: Simulation only. The robot knows its own position from the simulator. The carts and boxes are always there.
