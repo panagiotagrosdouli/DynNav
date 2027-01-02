@@ -17,6 +17,20 @@ class GaussianMapValidationTests(unittest.TestCase):
         self.assertAlmostEqual(mapper.gaussians[0].mu[0], 0.01)
         self.assertAlmostEqual(mapper.gaussians[0].cov[0, 0], 0.9 * 0.01 + 0.1 * 0.1**2 - 0.01**2)
 
+    def test_negative_positions_fall_into_their_own_cell(self):
+        mapper = GaussianSplattingMap(GSMapConfig(grid_resolution=0.1, grid_size=(10, 10)))
+        mapper.add_frame(np.asarray([[-0.05, 0.05, 0.5]]))
+        self.assertEqual(np.unravel_index(mapper.to_occupancy_grid().argmax(), (10, 10)), (5, 4))
+
+    def test_obstacles_need_support_and_follow_the_shape(self):
+        mapper = GaussianSplattingMap(GSMapConfig(grid_resolution=0.1, grid_size=(40, 40), merge_threshold=1.5))
+        wall = np.column_stack([np.full(40, 1.0), np.linspace(-1, 1, 40), np.full(40, 0.5)])
+        mapper.add_frame(np.vstack([wall, wall, [[-1.0, -1.0, 0.5]]]))
+        cells = mapper.occupied_cells()
+        self.assertFalse(cells[:, :20].any())  # the single stray point is no obstacle
+        self.assertTrue(cells[11:30, 28:32].any(1).all())  # the wall has no holes
+        self.assertFalse(cells[:, 34:].any())
+
     def test_rejects_mismatched_colors_and_invalid_pose(self):
         mapper = GaussianSplattingMap()
         with self.assertRaisesRegex(ValueError, "colors"):

@@ -44,6 +44,7 @@ class Gaussian3D:
     color: np.ndarray        # (3,) RGB [0,1]
     id: int = -1
     confidence: float = 1.0  # decreases if not reinforced by new frames
+    hits: int = 1            # measured points merged into this Gaussian
 
     def mahalanobis(self, point: np.ndarray) -> float:
         """Mahalanobis distance from point to this Gaussian's centre."""
@@ -174,6 +175,7 @@ class GaussianSplattingMap:
                 # Covariance of the old Gaussian (weight 1 - alpha) mixed with the point (weight alpha).
                 g.cov = (1 - alpha) * (g.cov + alpha * np.outer(delta, delta))
                 g.confidence = min(1.0, g.confidence + 0.05)
+                g.hits += 1
                 return True
         return False
 
@@ -209,8 +211,8 @@ class GaussianSplattingMap:
             if g.alpha < self.cfg.occupancy_alpha_threshold:
                 continue
 
-            cx = int(g.mu[0] / res) + W // 2
-            cy = int(g.mu[1] / res) + H // 2
+            cx = int(np.floor(g.mu[0] / res)) + W // 2
+            cy = int(np.floor(g.mu[1] / res)) + H // 2
             if not (0 <= cx < W and 0 <= cy < H):
                 continue
 
@@ -226,6 +228,38 @@ class GaussianSplattingMap:
 
         return grid
 
+    def occupied_cells(self, min_hits: int = 2, reach: float = 1.5,
+                       z_min: float = 0.1, z_max: float = 2.0) -> np.ndarray:
+        """
+        Cells that the Gaussians cover, as an (H, W) array of bool.
+
+        A Gaussian counts only when at least ``min_hits`` points support it, so
+        a single wrong depth reading is no obstacle. It covers the cells whose
+        centre is within ``reach`` standard deviations along its own axes.
+        """
+        H, W = self.cfg.grid_size
+        res = self.cfg.grid_resolution
+        cells = np.zeros((H, W), dtype=bool)
+        for g in self.gaussians:
+            if g.hits < min_hits or not (z_min <= g.mu[2] <= z_max):
+                continue
+            mean, cov = g.project_2d()
+            inverse = np.linalg.inv(cov + np.eye(2) * (0.25 * res) ** 2)
+            span = reach * np.sqrt(np.diag(cov)) + res
+            first = np.maximum(np.floor((mean - span) / res).astype(int) + [W // 2, H // 2], 0)
+            last = np.minimum(np.floor((mean + span) / res).astype(int) + [W // 2, H // 2], [W - 1, H - 1])
+            if (first > last).any():
+                continue
+            xs = (np.arange(first[0], last[0] + 1) - W // 2 + 0.5) * res - mean[0]
+            ys = (np.arange(first[1], last[1] + 1) - H // 2 + 0.5) * res - mean[1]
+            dx, dy = np.meshgrid(xs, ys)
+            far = inverse[0, 0] * dx**2 + 2 * inverse[0, 1] * dx * dy + inverse[1, 1] * dy**2
+            cells[first[1]:last[1] + 1, first[0]:last[0] + 1] |= far <= reach**2
+            row, column = (int(np.floor(mean[k] / res)) + n // 2 for k, n in ((1, H), (0, W)))
+            if 0 <= row < H and 0 <= column < W:
+                cells[row, column] = True
+        return cells
+
     def uncertainty_map(self) -> np.ndarray:
         """
         Per-cell uncertainty: regions with few/low-confidence Gaussians
@@ -238,8 +272,8 @@ class GaussianSplattingMap:
         res = self.cfg.grid_resolution
 
         for g in self.gaussians:
-            cx = int(g.mu[0] / res) + W // 2
-            cy = int(g.mu[1] / res) + H // 2
+            cx = int(np.floor(g.mu[0] / res)) + W // 2
+            cy = int(np.floor(g.mu[1] / res)) + H // 2
             if 0 <= cx < W and 0 <= cy < H:
                 conf_grid[cy, cx] = max(conf_grid[cy, cx], g.confidence)
 
