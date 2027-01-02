@@ -8,6 +8,7 @@
 - **ROS 2 mission:** the robot stands still while C12 works on its live sensor data. Finished in [10 of 10 repetitions](../../../results/mission_repeats/RESULTS.md).
 - **Drive of its own:** the robot must cross between two carts. C12 decides: when to cross, from predicted carts. Done in 11 of 20 scenes; the plain alternative (crosses when the lane is clear now) in 10. [All robots](../../../results/closed_loop/RESULTS.md) · [run it](../../../scripts/closed_loop/README.md)
 - No difference between the two was shown.
+- **After a repair:** 137 of 200 new scenes, the plain alternative 110. A line through each cart's last positions reaches 162. [Second series](../../../results/closed_loop_second/README.md)
 
 Simulation only; no physical robot.
 

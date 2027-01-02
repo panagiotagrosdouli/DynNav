@@ -7,6 +7,7 @@
 - **ROS 2 mission:** the robot stands still while C23 works on its live sensor data. Finished in [10 of 10 repetitions](../../../results/mission_repeats/RESULTS.md).
 - **Drive of its own:** the robot must reach a goal behind boxes. C23 decides: route on a Gaussian map. Done in 16 of 20 scenes; the plain alternative (route on raw depth points) in 20. [All robots](../../../results/closed_loop/RESULTS.md) · [run it](../../../scripts/closed_loop/README.md)
 - No difference between the two was shown.
+- **After a repair:** 145 of 150 new scenes, the plain alternative 134. Counting points per cell gives 146. No benefit shown. [Second series](../../../results/closed_loop_second/README.md)
 
 Simulation only; no physical robot.
 

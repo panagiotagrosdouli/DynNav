@@ -43,3 +43,19 @@ def test_repeat_after_the_corrections_says_what_the_page_says():
     assert len(again) == 440
     assert {key[0] for key in again if again[key] != first[key]} == {"C23"}
     assert sum(again[key] for key in again if key[0] == "C23" and key[2]) == 18
+
+
+def test_second_series_is_complete_and_its_table_follows_from_it(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts/closed_loop"))
+    second = runpy.run_path(str(ROOT / "scripts/closed_loop/report_second.py"))
+    protocol = yaml.safe_load((ROOT / "scripts/closed_loop/protocol_second.yaml").read_text())
+    rows = [json.loads(line) for line in second["TRIALS"].read_text().splitlines()]
+    wanted = set()
+    for name, seeds in protocol["seeds"].items():
+        low, high = map(int, seeds.split("-"))
+        for wrong in protocol["wrong_readings"] if name == "C23" else [0.0]:
+            wanted |= {(name, wrong, s, arm) for s in range(low, high + 1) for arm in ("plain", "simple", "own")}
+    assert len(rows) == len(wanted) == 1500
+    assert {(r["id"], r["wrong"], r["seed"], r["arm"]) for r in rows} == wanted
+    page = second["TRIALS"].with_name("RESULTS.md").read_text()
+    assert page == second["results"](second["analyse"](rows), sum("error" in r for r in rows))

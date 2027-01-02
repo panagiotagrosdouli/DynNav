@@ -371,6 +371,7 @@
 - [`research_experiments/replicated/README.md`](../research_experiments/replicated/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`research_experiments/trust_aware_cvar/README.md`](../research_experiments/trust_aware_cvar/README.md) — Experiment documentation; maturity: **Experimental**
 - [`results/audits/2026-11-12/README.md`](../results/audits/2026-11-12/README.md) — Contribution guidance; maturity: **Unclassified**
+- [`results/closed_loop_second/README.md`](../results/closed_loop_second/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`results/contribution_suite/2026-11-09/README.md`](../results/contribution_suite/2026-11-09/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`results/contribution_suite/2027-01-02/README.md`](../results/contribution_suite/2027-01-02/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`results/README.md`](../results/README.md) — Reproducibility report; maturity: **Experimental**

@@ -1,5 +1,10 @@
 # Changes
 
+## 2027-01-02 · Second series for C12 and C23
+
+- **Fixed:** the C23 map placed obstacles at negative coordinates one cell off. `occupied_cells()` follows the shape of each Gaussian and ignores single wrong readings.
+- 1,500 new drives with a protocol committed first. **C12 now helps** (137 of 200 scenes, plain 110), but a line through the last positions of each cart does better (162). **C23 shows no benefit.** See `results/closed_loop_second/README.md`.
+
 ## 2027-01-02 · Fixes recovered from two old pull requests
 
 Pull requests #213 and #240 held corrections, tests and evidence that never reached `main`. What was still missing is now here.

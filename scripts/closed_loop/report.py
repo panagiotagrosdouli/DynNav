@@ -56,6 +56,10 @@ ROS = {
     "C21": "the robot learns to drive to a point with PPO, on the spot",
     "C22": "the robot learns to drive with PPO, with and without a curriculum",
 }
+SECOND = {
+    "C12": "137 of 200 new scenes, the plain alternative 110. A line through each cart's last positions reaches 162.",
+    "C23": "145 of 150 new scenes, the plain alternative 134. Counting points per cell gives 146. No benefit shown.",
+}
 PASSIVE = "the robot stands still while {} works on its live sensor data"
 
 
@@ -132,6 +136,9 @@ def results(table: dict[str, dict]) -> str:
         "[repeat_2027-01-02.jsonl](repeat_2027-01-02.jsonl). Ten robots finished exactly the same scenes. C23 reached "
         "18/20 instead of 16/20, which still shows no benefit over 20/20. Some of its plain drives moved a little too, "
         "so the correction is not the only possible reason. The table keeps the registered drives.",
+        "- **C12 and C23 were repaired and driven again**, 1,500 drives with a stronger simple method next to them: "
+        "[second series](../closed_loop_second/README.md). C12 then helps, but less than the simple method. "
+        "C23 still shows no benefit.",
         "- C01–C04, C07, C21 and C22 are not listed because they already drive in their "
         "[ROS 2 missions](../mission_repeats/RESULTS.md).",
         "",
@@ -159,6 +166,8 @@ def block(name: str, table: dict[str, dict]) -> str:
         ]
         if r["verdict"] == "not shown":
             lines.append("- No difference between the two was shown.")
+        if name in SECOND:
+            lines.append(f"- **After a repair:** {SECOND[name]} [Second series](../../../results/closed_loop_second/README.md)")
     lines += ["", "Simulation only; no physical robot.", "", END]
     return "\n".join(lines)
 
