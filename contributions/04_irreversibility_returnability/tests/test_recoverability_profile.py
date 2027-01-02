@@ -5,6 +5,7 @@ from __future__ import annotations
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
@@ -13,6 +14,7 @@ CODE_DIR = MODULE_ROOT / "code"
 if str(CODE_DIR) not in sys.path:
     sys.path.insert(0, str(CODE_DIR))
 
+import recoverability_metrics  # noqa: E402
 from recoverability_metrics import build_path_recoverability_profile  # noqa: E402
 
 
@@ -82,6 +84,11 @@ class RecoverabilityProfileTests(unittest.TestCase):
             )
         with self.assertRaisesRegex(ValueError, "2D"):
             build_path_recoverability_profile(np.zeros((2, 2, 2)), [self.base], self.base)
+
+    def test_grid_is_checked_once_for_a_whole_search(self) -> None:
+        with mock.patch.object(recoverability_metrics, "checked_grid", wraps=recoverability_metrics.checked_grid) as check:
+            recoverability_metrics.shortest_path_distance(np.zeros((30, 30)), (0, 0), (29, 29))
+        self.assertEqual(check.call_count, 1)
 
     def test_penalty_rejects_nonfinite_weights(self) -> None:
         profile = build_path_recoverability_profile(self.grid, [self.base], self.base)
