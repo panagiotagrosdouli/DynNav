@@ -1,5 +1,22 @@
 # Changes
 
+## 2027-01-02 · Fixes recovered from two old pull requests
+
+Pull requests #213 and #240 held corrections, tests and evidence that never reached `main`. What was still missing is now here.
+
+- **C10:** the message "not safe" changed nothing. It now raises the risk.
+- **C05:** a cooldown of N steps blocked only N − 1.
+- **C14:** causes were compared with zero, which is the worst value for an accuracy, not the healthy one.
+- **C15, C25:** invalid frames and events are refused, and random parts follow a seed.
+- **C16:** privacy noise was added to clipped weights, which bounds nothing. It is now added to the clipped change of each robot. The old "weighted" privacy setting is refused.
+- **C18:** the plain robot and the shielded robot are now judged on the same number of samples.
+- **C20:** reports printed a fixed confidence such as 0.7, and "visual analysis pending" without an image model. Both are gone.
+- **C23:** the spread of merged Gaussians used a wrong formula. #213 had a different one that was also wrong.
+- **Nav2 planner:** it copied the map without holding its lock for the size, so a map that grew in that moment could be read past its end. Hazards are refused when the map has changed. Driven steps may carry a frame and a time, which are then checked.
+- Inputs that make no sense are refused in C03, C04, C06–C09, C12, C13, C17, C19, C24 and C25.
+- Eleven robots whose code changed drove their 440 scenes again. See `results/closed_loop/RESULTS.md`.
+- Evidence of November 2026 is kept in `results/audits/2026-11-12` and `results/contribution_suite/2026-11-09`.
+
 ## 2027-01-01 · One project that installs, runs and explains itself
 
 - **Corrected:** the dashboard panels of C21 and C22 drew invented learning curves. They now show the kept trainings. Several captions of other panels claimed more than the code does, and now say what it does.

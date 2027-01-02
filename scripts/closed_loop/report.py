@@ -128,6 +128,10 @@ def results(table: dict[str, dict]) -> str:
         "battery in C06 and the stand-in for a vision-language model in C11.",
         "- The contact check was made finer after these drives. The 98 drives where it could matter were repeated, and "
         "no outcome changed.",
+        "- **Repeated on 2 January 2027.** The code of eleven robots had been corrected, so their 440 drives ran again: "
+        "[repeat_2027-01-02.jsonl](repeat_2027-01-02.jsonl). Ten robots finished exactly the same scenes. C23 reached "
+        "18/20 instead of 16/20, which still shows no benefit over 20/20. Some of its plain drives moved a little too, "
+        "so the correction is not the only possible reason. The table keeps the registered drives.",
         "- C01–C04, C07, C21 and C22 are not listed because they already drive in their "
         "[ROS 2 missions](../mission_repeats/RESULTS.md).",
         "",

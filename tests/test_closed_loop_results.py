@@ -33,3 +33,13 @@ def test_exact_test_and_correction():
     assert report["mcnemar"](6, 0) == pytest.approx(2 / 64)
     assert report["mcnemar"](3, 3) == 1.0
     assert report["holm"]({"a": 0.01, "b": 0.03, "c": 0.02}) == pytest.approx({"a": 0.03, "c": 0.04, "b": 0.04})
+
+
+def test_repeat_after_the_corrections_says_what_the_page_says():
+    def done(path):
+        return {(r["id"], r["seed"], r["with"]): r["done"] for r in map(json.loads, path.read_text().splitlines())}
+
+    first, again = done(report["TRIALS"]), done(report["TRIALS"].with_name("repeat_2027-01-02.jsonl"))
+    assert len(again) == 440
+    assert {key[0] for key in again if again[key] != first[key]} == {"C23"}
+    assert sum(again[key] for key in again if key[0] == "C23" and key[2]) == 18

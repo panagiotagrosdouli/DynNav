@@ -372,6 +372,7 @@
 - [`research_experiments/trust_aware_cvar/README.md`](../research_experiments/trust_aware_cvar/README.md) — Experiment documentation; maturity: **Experimental**
 - [`results/audits/2026-11-12/README.md`](../results/audits/2026-11-12/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`results/contribution_suite/2026-11-09/README.md`](../results/contribution_suite/2026-11-09/README.md) — Contribution guidance; maturity: **Unclassified**
+- [`results/contribution_suite/2027-01-02/README.md`](../results/contribution_suite/2027-01-02/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`results/README.md`](../results/README.md) — Reproducibility report; maturity: **Experimental**
 - [`results/robot_odometry/README.md`](../results/robot_odometry/README.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`results/ros2_gazebo/README.md`](../results/ros2_gazebo/README.md) — Directory or subsystem overview; maturity: **Unclassified**
@@ -640,6 +641,7 @@
 - `results/contribution_suite/2026-11-09/c26/summary.md`
 - `results/contribution_suite/2026-11-09/first_eleven/summary.md`
 - `results/contribution_suite/2026-11-09/full/summary.md`
+- `results/contribution_suite/2027-01-02/README.md`
 - `results/fragile_commitment_v2/MANIFEST.md`
 - `results/ros2_gazebo/dynamic_run_31488640894/RUN.md`
 - `results/ros2_gazebo/static_run_31488640827/RUN.md`

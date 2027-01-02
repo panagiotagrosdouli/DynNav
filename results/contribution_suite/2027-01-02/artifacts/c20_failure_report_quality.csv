@@ -1,0 +1,4 @@
+case_name,completeness_score,root_cause_recall,action_relevance,stl_coverage,operator_readiness,total_score
+collision_near_obstacle,0.75,0.0,1.0,1.0,0.0,0.5375
+sensor_fault,0.75,0.0,1.0,1.0,0.0,0.5375
+irreversible_state,0.75,0.0,1.0,1.0,0.0,0.5375
