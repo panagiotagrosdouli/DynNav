@@ -1,15 +1,15 @@
 """
 Contribution 18: Formal Safety Shields — STL + Control Barrier Functions
 =========================================================================
-Provides runtime-verifiable safety guarantees by wrapping any navigation
+Monitors a robot at run time and filters its velocity by wrapping any navigation
 planner with two complementary mechanisms:
 
 1. Signal Temporal Logic (STL) monitor: evaluates temporal safety
    specifications over the robot's state trajectory and flags violations.
 
-2. Control Barrier Function (CBF) filter: modifies velocity commands in
-   real-time to guarantee obstacle avoidance with formal Lyapunov-style
-   safety certificates.
+2. Control Barrier Function (CBF) filter: changes a velocity command as little
+   as possible so that it satisfies the barrier condition at this instant, for a
+   point robot and known obstacles. This is not a safety guarantee for a robot.
 
 Research Question (RQ-Formal): Do STL+CBF safety shields reduce constraint
 violations without significantly degrading navigation efficiency?
@@ -165,9 +165,12 @@ class STLMonitor:
 class CBFConfig:
     safety_radius: float = 0.4       # minimum distance to obstacle (metres)
     alpha: float = 1.5               # CBF class-K function gain
-    gamma: float = 0.95              # margin relaxation factor
-    max_iter: int = 20               # QP solver iterations (gradient projection)
-    step_size: float = 0.05          # gradient projection step
+
+    def __post_init__(self) -> None:
+        if not np.isfinite(self.safety_radius) or self.safety_radius <= 0:
+            raise ValueError("safety_radius must be finite and positive")
+        if not np.isfinite(self.alpha) or self.alpha <= 0:
+            raise ValueError("alpha must be finite and positive")
 
 
 class CBFSafetyFilter:

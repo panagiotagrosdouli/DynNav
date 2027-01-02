@@ -68,11 +68,14 @@ def evaluate_event_detector(
     dt_us: float = 10_000.0,
     detect_threshold: float = 0.05,
     readout: tuple[list[float], float] | None = None,
+    seed: int = 0,
 ) -> DetectionMetrics:
     if not frames:
         raise ValueError("frames must not be empty")
     h, w = frames[0].shape
-    sim = DVSSimulator(DVSSimulatorConfig(height=h, width=w, noise_rate=0.0, threshold_pos=0.12, threshold_neg=0.12))
+    sim = DVSSimulator(DVSSimulatorConfig(
+        height=h, width=w, noise_rate=0.0, threshold_pos=0.12, threshold_neg=0.12, seed=seed
+    ))
     detector = SNNObstacleDetector(grid_n=4, grid_m=4)
     if readout is not None:
         detector.load_readout(*readout)

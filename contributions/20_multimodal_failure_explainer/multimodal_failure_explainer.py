@@ -62,7 +62,7 @@ class FailureReport:
         lines = [
             f"# Failure Report — {self.failure_type}",
             f"**Time:** {self.timestamp:.2f}s | **Position:** {self.robot_pos}",
-            f"**Confidence:** {self.confidence:.2f}",
+            "**Confidence:** unavailable (no calibrated confidence model)",
             "",
             "## Scene Description",
             self.scene_description,
@@ -92,6 +92,8 @@ class FailureReport:
             "stl_summary": self.stl_summary,
             "corrective_actions": self.corrective_actions,
             "confidence": self.confidence,
+            "confidence_status": "unavailable_uncalibrated",
+            "causal_attribution_status": "ranked_from_measurements" if self.root_causes else "no_measured_evidence",
         }
 
 
@@ -146,9 +148,8 @@ class MultimodalFailureExplainer:
         stl_summary = self._summarise_stl(event)
         actions = self.CORRECTIVE_ACTIONS.get(event.failure_type, ["Investigate manually"])
 
-        confidence = 0.7 if scene_desc != "Scene analysis unavailable." else 0.4
-        if root_causes:
-            confidence = min(0.95, confidence + 0.1)
+        # There is no calibrated confidence model. Earlier versions printed fixed numbers such as 0.7.
+        confidence = 0.0
 
         report = FailureReport(
             failure_type=event.failure_type.value,
@@ -182,16 +183,8 @@ class MultimodalFailureExplainer:
 
     def _vlm_describe(self, frame: np.ndarray,
                        failure_type: FailureType) -> str:
-        """Query VLM for scene description (stub — calls vlm_planner if available)."""
-        try:
-            import os
-            import sys
-            sys.path.insert(0, os.path.join(os.path.dirname(__file__),
-                                             "../19_llm_mission_planner"))
-            # Placeholder — in production call the VLM API
-            return f"[VLM] Scene at time of {failure_type.value}: visual analysis pending."
-        except Exception:
-            return "Scene analysis unavailable."
+        """No image model is connected, so the report says that the scene is unknown."""
+        return "Scene analysis unavailable."
 
     def _attribute_causes(self, event: FailureEvent
                            ) -> list[tuple[str, float]]:

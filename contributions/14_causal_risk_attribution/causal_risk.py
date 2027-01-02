@@ -19,6 +19,7 @@ References:
 from __future__ import annotations
 
 import logging
+from collections import deque
 from dataclasses import dataclass, field
 from enum import Enum
 
@@ -44,6 +45,9 @@ class CausalNode:
     # structural equation: f(parent_values, noise) → value
     # stored as a callable; defaults to weighted sum + noise
     structural_eq: callable | None = None
+    # The healthy value. Attribution asks what would change if this node were healthy;
+    # zero is healthy for an error, but the worst case for an accuracy.
+    reference_value: float = 0.0
     _value: float | None = field(default=None, init=False, repr=False)
 
     def evaluate(self, parent_values: dict[str, float],
@@ -91,7 +95,8 @@ class NavigationSCM:
         self.add_node(CausalNode(
             "map_accuracy", NodeType.ENDOGENOUS,
             parents=["sensor_noise"],
-            structural_eq=lambda p, n: 1.0 - 0.5 * abs(p["sensor_noise"]) + 0.1 * n
+            structural_eq=lambda p, n: 1.0 - 0.5 * abs(p["sensor_noise"]) + 0.1 * n,
+            reference_value=1.0,
         ))
         self.add_node(CausalNode(
             "obstacle_detection", NodeType.ENDOGENOUS,
@@ -99,7 +104,8 @@ class NavigationSCM:
             structural_eq=lambda p, n: (
                 1.0 - 0.4 * abs(p["localization_error"])
                 - 0.3 * abs(p["sensor_noise"]) + 0.05 * n
-            )
+            ),
+            reference_value=1.0,
         ))
         self.add_node(CausalNode(
             "path_risk", NodeType.ENDOGENOUS,
@@ -216,6 +222,12 @@ class NavigationSCM:
         E[Y | do(X=treatment)] - E[Y | do(X=control)]
         Estimated by Monte-Carlo over noise distributions.
         """
+        if treatment_node not in self.nodes:
+            raise ValueError(f"unknown treatment node: {treatment_node}")
+        if outcome_node not in self.nodes:
+            raise ValueError(f"unknown outcome node: {outcome_node}")
+        if n_samples < 1:
+            raise ValueError("n_samples must be at least 1")
         rng = np.random.default_rng(42)
         diffs = []
         for _ in range(n_samples):
@@ -311,7 +323,7 @@ class NavigationSCM:
                 continue
             differences = [
                 self.observational_query(noise)[outcome_node]
-                - self.counterfactual_query(noise, {name: 0.0})[outcome_node]
+                - self.counterfactual_query(noise, {name: self.nodes[name].reference_value})[outcome_node]
                 for noise in realizations
             ]
             scores[name] = float(np.mean(differences))

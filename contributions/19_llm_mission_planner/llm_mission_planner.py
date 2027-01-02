@@ -91,6 +91,18 @@ class LLMPlannerConfig:
         "]}"
     )
 
+    def __post_init__(self) -> None:
+        if not self.model or not self.endpoint:
+            raise ValueError("model and endpoint must not be empty")
+        if not math.isfinite(self.temperature) or self.temperature < 0:
+            raise ValueError("temperature must be finite and nonnegative")
+        if self.max_tokens < 1:
+            raise ValueError("max_tokens must be positive")
+        if not math.isfinite(self.confidence_threshold) or not 0 <= self.confidence_threshold <= 1:
+            raise ValueError("confidence_threshold must be in [0, 1]")
+        if not self.known_zones or any(not zone.strip() for zone in self.known_zones):
+            raise ValueError("known_zones must contain nonempty labels")
+
 
 # ---------------------------------------------------------------------------
 # LLM Mission Planner
@@ -114,6 +126,8 @@ class LLMMissionPlanner:
         Main entry: parse a natural-language instruction into a Mission.
         Tries LLM first, falls back to keyword extractor.
         """
+        if not instruction or not instruction.strip():
+            raise ValueError("instruction must not be empty")
         raw = self._query_llm(instruction)
         if raw:
             mission = self._parse_llm_response(instruction, raw)

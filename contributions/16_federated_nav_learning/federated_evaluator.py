@@ -80,6 +80,7 @@ def run_federated_eval(
         lr=0.02,
         aggregation=aggregation,
         dp_epsilon=dp_epsilon,
+        dp_seed=0,
     )
     global_model = NavModel.random_init(cfg.input_dim, cfg.output_dim, seed=42)
     clients = [FederatedRobotClient(i, global_model, cfg) for i in range(cfg.n_robots)]
