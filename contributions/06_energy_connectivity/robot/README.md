@@ -11,6 +11,7 @@
 
 - **ROS 2 mission:** the robot stands still while C06 follows a battery model. Finished in [10 of 10 repetitions](../../../results/mission_repeats/RESULTS.md).
 - **Drive of its own:** the robot must reach the goal before the battery is empty. C06 decides: route with charging stops. Done in 20 of 20 scenes; the plain alternative (shortest route) in 10. [All robots](../../../results/closed_loop/RESULTS.md) · [run it](../../../scripts/closed_loop/README.md)
+- **Against a stronger simple method** (nearest useful station when the battery will not last): 50 of 50 new scenes, the simple method 50. No advantage in finishing the job was shown. [Third series](../../../results/closed_loop_strong/README.md)
 
 Simulation only; no physical robot.
 

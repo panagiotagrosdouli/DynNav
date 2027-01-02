@@ -11,6 +11,7 @@
 
 - **ROS 2 mission:** the robot stands still while C05 watches the live lidar, also when the scans stop. Finished in [10 of 10 repetitions](../../../results/mission_repeats/RESULTS.md).
 - **Drive of its own:** the robot must pass a crossing person without touching. C05 decides: speed, from the risk that the lidar sees. Done in 18 of 20 scenes; the plain alternative (full speed) in 0. [All robots](../../../results/closed_loop/RESULTS.md) · [run it](../../../scripts/closed_loop/README.md)
+- **Against a stronger simple method** (stop while anything in front is nearer than 1 m): 47 of 50 new scenes, the simple method 50. No advantage in finishing the job was shown. [Third series](../../../results/closed_loop_strong/README.md)
 
 Simulation only; no physical robot.
 

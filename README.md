@@ -208,7 +208,7 @@ The [replicated study of C01–C26](research_experiments/replicated/README.md) t
 
 Each robot has one [recorded Gazebo mission](contributions/README.md). Each was then [repeated ten times](results/mission_repeats/RESULTS.md) on fresh machines, and all 270 missions finished. Every mission has one fixed scene.
 
-In many of these missions the robot only watches. So 19 robots also [drive with their own algorithm](results/closed_loop/RESULTS.md) in 20 Gazebo scenes each, against a plain alternative. The scenes contain the problem that the algorithm is meant for.
+In many of these missions the robot only watches. So 19 robots also [drive with their own algorithm](results/closed_loop/RESULTS.md) in 20 Gazebo scenes each, against a plain alternative. The scenes contain the problem that the algorithm is meant for. Twelve beat the plain alternative. Against [a simple method that looks at the problem](results/closed_loop_strong/README.md), only C19 still finishes more often.
 
 The [claim–evidence matrix](CLAIM_EVIDENCE_MATRIX.md) is the starting point for scientific review.
 

@@ -60,6 +60,21 @@ SECOND = {
     "C12": "137 of 200 new scenes, the plain alternative 110. A line through each cart's last positions reaches 162.",
     "C23": "145 of 150 new scenes, the plain alternative 134. Counting points per cell gives 146. No benefit shown.",
 }
+# A stronger simple method, and how many of 50 new scenes it and the contribution finished.
+STRONG = {
+    "C05": ("stop while anything in front is nearer than 1 m", 50, 47),
+    "C06": ("nearest useful station when the battery will not last", 50, 50),
+    "C08": ("average difference of wheels and gyro over one second", 50, 50),
+    "C09": ("one robot crosses at a time", 50, 50),
+    "C10": ("a quarter of full speed within 1.6 m", 50, 50),
+    "C11": ("the same answer must come twice", 48, 50),
+    "C13": ("one correction factor for each wheel", 46, 50),
+    "C14": ("blame a slow wheel, otherwise the gyro", 50, 50),
+    "C18": ("obstacles push the robot away", 47, 47),
+    "C19": ("places in the order of the text", 25, 50),
+    "C25": ("alarm when a scan loses 3% of its returns", 50, 50),
+    "C26": ("the offer with the middle cost", 50, 50),
+}
 PASSIVE = "the robot stands still while {} works on its live sensor data"
 
 
@@ -111,7 +126,9 @@ def results(table: dict[str, dict]) -> str:
         "once with a plain alternative. "
         "[Protocol](../../scripts/closed_loop/protocol.yaml), committed before the first of these drives.",
         "",
-        f"**The contribution helps in {helps} of {len(table)} robots.** For the others no difference was shown.",
+        f"**The contribution helps in {helps} of {len(table)} robots.** For the others no difference was shown. "
+        "**The plain alternative ignores the problem.** Against a simple method that looks at it, only C19 finished "
+        "more often: [third series](../closed_loop_strong/README.md).",
         "",
         "| Robot | Its algorithm decides | Plain alternative | Job | Done with | Done plain | p (Holm) | Result |",
         "|---|---|---|---|---:|---:|---:|---|",
@@ -166,6 +183,13 @@ def block(name: str, table: dict[str, dict]) -> str:
         ]
         if r["verdict"] == "not shown":
             lines.append("- No difference between the two was shown.")
+        if name in STRONG:
+            method, simple, own = STRONG[name]
+            lines.append(
+                f"- **Against a stronger simple method** ({method}): {own} of 50 new scenes, the simple method {simple}. "
+                + ("The contribution is better." if name == "C19" else "No advantage in finishing the job was shown.")
+                + " [Third series](../../../results/closed_loop_strong/README.md)"
+            )
         if name in SECOND:
             lines.append(f"- **After a repair:** {SECOND[name]} [Second series](../../../results/closed_loop_second/README.md)")
     lines += ["", "Simulation only; no physical robot.", "", END]

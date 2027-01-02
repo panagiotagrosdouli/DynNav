@@ -6,6 +6,7 @@
 
 - **ROS 2 mission:** the robot stands still while C19 works on its live sensor data. Finished in [10 of 10 repetitions](../../../results/mission_repeats/RESULTS.md).
 - **Drive of its own:** the robot must visit the ordered places in order. C19 decides: stops, read from a written order. Done in 20 of 20 scenes; the plain alternative (place names in list order) in 1. [All robots](../../../results/closed_loop/RESULTS.md) · [run it](../../../scripts/closed_loop/README.md)
+- **Against a stronger simple method** (places in the order of the text): 50 of 50 new scenes, the simple method 25. The contribution is better. [Third series](../../../results/closed_loop_strong/README.md)
 
 Simulation only; no physical robot.
 

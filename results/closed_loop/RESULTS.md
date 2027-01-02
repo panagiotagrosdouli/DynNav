@@ -2,7 +2,7 @@
 
 19 robots, 760 drives in Gazebo. In each scene the robot drives once with its contribution and once with a plain alternative. [Protocol](../../scripts/closed_loop/protocol.yaml), committed before the first of these drives.
 
-**The contribution helps in 12 of 19 robots.** For the others no difference was shown.
+**The contribution helps in 12 of 19 robots.** For the others no difference was shown. **The plain alternative ignores the problem.** Against a simple method that looks at it, only C19 finished more often: [third series](../closed_loop_strong/README.md).
 
 | Robot | Its algorithm decides | Plain alternative | Job | Done with | Done plain | p (Holm) | Result |
 |---|---|---|---|---:|---:|---:|---|
