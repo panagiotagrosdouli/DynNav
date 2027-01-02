@@ -1,0 +1,23 @@
+# Committed before the first of these trials was driven. The simple methods were written and tuned on seeds 1-12 only.
+question: Do the twelve contributions that beat a plain alternative also beat a stronger simple method?
+why: >
+  In the first series "helps" meant better than a robot that ignores the problem. For C12 a simple method then turned
+  out to be better than the contribution. The other twelve deserve the same test.
+seeds: 400-449                        # never used before, the same scenes for both arms
+arms: simple (a few lines, see strong.py), own (the contribution)
+measure: done                         # the job of each mission, as in missions.py
+second_measure: >
+  seconds of the scenes that both arms finished, as a median for each arm. Described, not tested.
+tests: exact two-sided McNemar test for each of the twelve missions, Holm-corrected over the twelve, 5%
+development: >
+  On seeds 1-12 every contribution finished all its scenes. The simple methods finished all of theirs except C13
+  (11 of 12), C19 (2 of 4, seeds 1-4 only) and C18, whose first setting finished 6 of 12. Its strength was then raised
+  from 0.12 to 0.25, which finished 12 of 12. No other method was tuned.
+rules:
+  - every trial is kept; a trial that breaks or runs out of time counts as not done
+  - no scene, method or code changes after the first trial
+  - the result is reported whichever way it goes
+  - a difference that is not significant is "not shown"; that is not proof that the two are equal
+scope: >
+  Simulation only, in scenes that contain the problem. The jobs were written for the first series, and both arms may
+  find them easy. The table then says that the job does not need the contribution, not that no job does.
