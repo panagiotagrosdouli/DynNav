@@ -72,5 +72,7 @@ def test_third_series_is_complete_and_its_table_follows_from_it(monkeypatch):
     table = strong["analyse"](rows)
     assert {name for name, r in table.items() if r["verdict"] != "not shown"} == {"C19"}
     assert {n: (r["simple"], r["own"]) for n, r in table.items()} == {n: v[1:] for n, v in report["STRONG"].items()}
+    never = [{**r, "done": r["done"] and (r["id"], r["arm"]) != ("C05", "simple")} for r in rows]
+    assert "| 0/50 | 47/50 | – / – |" in strong["results"](strong["analyse"](never), 0)
     page = strong["TRIALS"].with_name("RESULTS.md").read_text()
     assert page == strong["results"](table, sum("error" in r for r in rows))

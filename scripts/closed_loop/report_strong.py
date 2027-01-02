@@ -42,7 +42,7 @@ def analyse(rows: list[dict]) -> dict[str, dict]:
         table[name] = {
             "scenes": len(seeds),
             **{arm: sum(done[s, arm] for s in seeds) for arm in ("simple", "own")},
-            **{f"{arm}_s": median(mine[s, arm]["seconds"] for s in both) for arm in ("simple", "own")},
+            **{f"{arm}_s": median(mine[s, arm]["seconds"] for s in both) if both else None for arm in ("simple", "own")},
             "p": mcnemar(better, worse),
         }
     for name, p in holm({k: v["p"] for k, v in table.items()}).items():
@@ -65,9 +65,10 @@ def results(table: dict[str, dict], broken: int) -> str:
         "|---|---|---|---:|---:|---:|---:|---|",
     ]
     for name, r in table.items():
+        seconds = " / ".join("–" if r[key] is None else f"{r[key]:.0f}" for key in ("simple_s", "own_s"))
         lines.append(
             f"| {name} | {MISSIONS[name][2]} | {METHODS[name]} | {r['simple']}/{r['scenes']} | {r['own']}/{r['scenes']} | "
-            f"{r['simple_s']:.0f} / {r['own_s']:.0f} | {chance(r['p_holm'])} | {r['verdict']} |"
+            f"{seconds} | {chance(r['p_holm'])} | {r['verdict']} |"
         )
     lines += [
         "",
