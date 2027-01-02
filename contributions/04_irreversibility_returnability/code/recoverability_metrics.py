@@ -96,11 +96,6 @@ class PathRecoverabilityProfile:
 
 
 def in_bounds(grid: Grid, node: Node) -> bool:
-    grid = np.asarray(grid)
-    if grid.ndim != 2 or 0 in grid.shape or not np.isfinite(grid).all():
-        raise ValueError("grid must be a non-empty finite 2D array")
-    if len(node) != 2 or any(not isinstance(v, (int, np.integer)) for v in node):
-        raise ValueError("node coordinates must be two integers")
     x, y = node
     height, width = grid.shape
     return 0 <= x < width and 0 <= y < height
@@ -121,10 +116,19 @@ def neighbours4(grid: Grid, node: Node) -> list[Node]:
     return out
 
 
-def shortest_path_distance(grid: Grid, start: Node, goal: Node) -> float:
+def checked_grid(grid: Grid, *nodes: Node) -> Grid:
+    """Check a whole query once. The search looks up every cell, so its own checks must stay cheap."""
     grid = np.asarray(grid)
     if grid.ndim != 2 or 0 in grid.shape or not np.isfinite(grid).all():
         raise ValueError("grid must be a non-empty finite 2D array")
+    for node in nodes:
+        if len(node) != 2 or any(not isinstance(v, int | np.integer) for v in node):
+            raise ValueError("node coordinates must be two integers")
+    return grid
+
+
+def shortest_path_distance(grid: Grid, start: Node, goal: Node) -> float:
+    grid = checked_grid(grid, start, goal)
     if not is_free(grid, start) or not is_free(grid, goal):
         return float("inf")
     q: deque[Node] = deque([start])

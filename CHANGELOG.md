@@ -5,7 +5,7 @@
 Pull requests #213 and #240 held corrections, tests and evidence that never reached `main`. What was still missing is now here.
 
 - **C10:** the message "not safe" changed nothing. It now raises the risk.
-- **C05:** a cooldown of N steps blocked only N − 1.
+- **C05:** a cooldown of N steps blocked only N − 1. It now blocks N, and the default is 1 instead of 2, so the robot behaves as in its kept recordings.
 - **C14:** causes were compared with zero, which is the worst value for an accuracy, not the healthy one.
 - **C15, C25:** invalid frames and events are refused, and random parts follow a seed.
 - **C16:** privacy noise was added to clipped weights, which bounds nothing. It is now added to the clipped change of each robot. The old "weighted" privacy setting is refused.

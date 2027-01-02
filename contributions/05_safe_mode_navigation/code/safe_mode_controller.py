@@ -39,7 +39,7 @@ class SafeModeConfig:
     critical_threshold: float = 0.95
     activation_steps_required: int = 2
     recovery_steps_required: int = 3
-    cooldown_steps: int = 2
+    cooldown_steps: int = 1  # whole updates; the kept recordings were made with one blocked update
     normal_speed: float = 1.0
     safe_speed: float = 0.35
     normal_inflation_radius: float = 1.0
