@@ -12,6 +12,7 @@
 #include <utility>
 #include <vector>
 
+#include "dynnav_nav2_cpp/history_observation.hpp"
 #include "nav2_core/planner_exceptions.hpp"
 #include "nav2_util/node_utils.hpp"
 #include "pluginlib/class_list_macros.hpp"
@@ -34,27 +35,6 @@ std::vector<std::string> split(const std::string & text, const char delimiter)
     }
   }
   return parts;
-}
-
-std::pair<unsigned int, unsigned int> parseCell(const std::string & text)
-{
-  const auto parts = split(text, ':');
-  if (parts.size() != 2U) {
-    throw std::invalid_argument("cell must be encoded as x:y");
-  }
-  const auto x = std::stoul(parts[0]);
-  const auto y = std::stoul(parts[1]);
-  return {static_cast<unsigned int>(x), static_cast<unsigned int>(y)};
-}
-
-std::pair<std::pair<unsigned int, unsigned int>, std::pair<unsigned int, unsigned int>>
-parseTransition(const std::string & text)
-{
-  const auto parts = split(text, '>');
-  if (parts.size() != 2U) {
-    throw std::invalid_argument("transition must be encoded as x:y>x:y");
-  }
-  return {parseCell(parts[0]), parseCell(parts[1])};
 }
 
 std::size_t checkedIndex(
@@ -111,11 +91,16 @@ std::vector<HistoryHazard> parseHistoryHazards(
     for (const auto & closure_part : closure_parts) {
       closure_indices.push_back(checkedIndex(costmap, parseCell(closure_part)));
     }
+    std::size_t consumed = 0;
+    const double probability = std::stod(fields[2], &consumed);
+    if (consumed != fields[2].size()) {
+      throw std::invalid_argument("history hazard probability must be one number");
+    }
     result.push_back({
       trigger_edges.front().first,
       trigger_edges.front().second,
       closure_indices.front(),
-      std::stod(fields[2]),
+      probability,
       std::move(closure_indices),
       std::move(trigger_edges)});
   }
@@ -312,6 +297,7 @@ void DynNavGlobalPlanner::cleanup()
     std::lock_guard<std::mutex> lock(history_mutex_);
     active_history_mask_ = 0U;
     observed_cell_valid_ = false;
+    last_observation_ns_ = 0U;
   }
   costmap_ = nullptr;
   costmap_ros_.reset();
@@ -329,6 +315,17 @@ void DynNavGlobalPlanner::deactivate()
   RCLCPP_INFO(logger_, "Deactivating DynNav planner %s", name_.c_str());
 }
 
+void DynNavGlobalPlanner::requireUnchangedHistoryGeometry() const
+{
+  if (costmap_->getSizeInCellsX() != history_width_ || costmap_->getSizeInCellsY() != history_height_ ||
+    costmap_->getOriginX() != history_origin_x_ || costmap_->getOriginY() != history_origin_y_ ||
+    costmap_->getResolution() != history_resolution_)
+  {
+    throw nav2_core::PlannerException(
+            "the map changed after the hazard cells were set; configure the planner again");
+  }
+}
+
 void DynNavGlobalPlanner::onExecutedTransition(const std_msgs::msg::String::SharedPtr message)
 {
   if (!history_aware_ || costmap_ == nullptr) {
@@ -338,15 +335,33 @@ void DynNavGlobalPlanner::onExecutedTransition(const std_msgs::msg::String::Shar
     std::lock_guard<std::mutex> lock(history_mutex_);
     active_history_mask_ = 0U;
     observed_cell_valid_ = false;
+    last_observation_ns_ = 0U;
     observed_cell_ = 0U;
     RCLCPP_DEBUG(logger_, "Reset executed-history state for %s", name_.c_str());
     return;
   }
   try {
-    const auto transition = parseTransition(message->data);
+    // Same lock order as createPlan: first the map, then the history.
+    std::unique_lock<nav2_costmap_2d::Costmap2D::mutex_t> map_lock(*(costmap_->getMutex()));
+    requireUnchangedHistoryGeometry();
+    std::lock_guard<std::mutex> lock(history_mutex_);
+    HistoryTransition transition;
+    std::uint64_t stamp = 0U;
+    if (message->data.find('|') != std::string::npos) {
+      const auto now = clock_->now().nanoseconds();
+      const auto observation = parseObservation(
+        message->data, global_frame_, now > 0 ? static_cast<std::uint64_t>(now) : 0U,
+        last_observation_ns_);
+      transition = observation.transition;
+      stamp = observation.stamp_ns;
+    } else {
+      transition = parseTransition(message->data);
+    }
     const auto source = checkedIndex(costmap_, transition.first);
     const auto target = checkedIndex(costmap_, transition.second);
-    std::lock_guard<std::mutex> lock(history_mutex_);
+    if (stamp != 0U) {
+      last_observation_ns_ = stamp;
+    }
     if (observed_cell_valid_ && source != observed_cell_) {
       RCLCPP_WARN(
         logger_,
@@ -379,6 +394,7 @@ void DynNavGlobalPlanner::onHistoryReset(const std_msgs::msg::String::SharedPtr 
   std::lock_guard<std::mutex> lock(history_mutex_);
   active_history_mask_ = 0U;
   observed_cell_valid_ = false;
+  last_observation_ns_ = 0U;
   RCLCPP_INFO(
     logger_,
     "Reset persistent history state%s%s",
@@ -399,6 +415,11 @@ nav_msgs::msg::Path DynNavGlobalPlanner::createPlan(
             "Start and goal must be expressed in the global costmap frame " + global_frame_);
   }
 
+  // The map may be resized by the costmap thread, so size, cells and origin are read together.
+  std::unique_lock<nav2_costmap_2d::Costmap2D::mutex_t> map_lock(*(costmap_->getMutex()));
+  if (history_aware_) {
+    requireUnchangedHistoryGeometry();
+  }
   unsigned int start_x = 0;
   unsigned int start_y = 0;
   unsigned int goal_x = 0;
@@ -415,20 +436,12 @@ nav_msgs::msg::Path DynNavGlobalPlanner::createPlan(
   const auto start_index = static_cast<std::size_t>(costmap_->getIndex(start_x, start_y));
   const auto goal_index = static_cast<std::size_t>(costmap_->getIndex(goal_x, goal_y));
 
-  std::vector<std::uint8_t> costs;
-  {
-    std::unique_lock<nav2_costmap_2d::Costmap2D::mutex_t> lock(*(costmap_->getMutex()));
-    if (!history_config_.joint_outcomes.empty() && history_aware_ &&
-      (width != history_width_ || height != history_height_ ||
-      costmap_->getSizeInCellsX() != history_width_ || costmap_->getSizeInCellsY() != history_height_ ||
-      costmap_->getOriginX() != history_origin_x_ || costmap_->getOriginY() != history_origin_y_ ||
-      costmap_->getResolution() != history_resolution_))
-    {
-      throw nav2_core::PlannerException("joint history model requires unchanged costmap geometry");
-    }
-    const auto * char_map = costmap_->getCharMap();
-    costs.assign(char_map, char_map + width * height);
-  }
+  const auto * char_map = costmap_->getCharMap();
+  std::vector<std::uint8_t> costs(char_map, char_map + width * height);
+  const double origin_x = costmap_->getOriginX();
+  const double origin_y = costmap_->getOriginY();
+  const double resolution = costmap_->getResolution();
+  map_lock.unlock();
   costs[start_index] = 0U;
 
   std::vector<std::size_t> planned_indices;
@@ -507,9 +520,8 @@ nav_msgs::msg::Path DynNavGlobalPlanner::createPlan(
   for (const auto index : planned_indices) {
     const auto map_x = static_cast<unsigned int>(index % width);
     const auto map_y = static_cast<unsigned int>(index / width);
-    double world_x = 0.0;
-    double world_y = 0.0;
-    costmap_->mapToWorld(map_x, map_y, world_x, world_y);
+    const double world_x = origin_x + (static_cast<double>(map_x) + 0.5) * resolution;
+    const double world_y = origin_y + (static_cast<double>(map_y) + 0.5) * resolution;
 
     geometry_msgs::msg::PoseStamped pose;
     pose.header = path.header;

@@ -205,8 +205,8 @@ The new benchmark compares:
 |---|---|---|
 | `weighted_no_dp` | sample-weighted FedAvg | none |
 | `uniform_no_dp` | equal client weights | none |
-| `weighted_dp_eps_2` | sample-weighted FedAvg | Gaussian DP noise, epsilon 2 |
-| `weighted_dp_eps_1` | sample-weighted FedAvg | stronger Gaussian DP noise, epsilon 1 |
+| `uniform_dp_eps_2` | uniform FedAvg | Gaussian noise on the clipped mean update, epsilon 2 |
+| `uniform_dp_eps_1` | uniform FedAvg | stronger Gaussian DP noise, epsilon 1 |
 
 ---
 

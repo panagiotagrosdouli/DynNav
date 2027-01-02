@@ -20,6 +20,7 @@ Early README files, plans and audits. Their claims and numbers were not re-check
 | Document | Subject |
 |---|---|
 | [Abstract_and_Contributions](Abstract_and_Contributions.md) | Abstract & Main Contributions |
+| [Audit of 9 November 2026](audits_2026-11-09/FINAL_CONTRIBUTIONS_REPORT.md) | Fourteen reports on C00 to C27 |
 | [AUTHENTIC_DATASET_ACQUISITION_CATALOG](AUTHENTIC_DATASET_ACQUISITION_CATALOG.md) | Authentic data acquisition catalog C01–C26 — 2026-12-10 |
 | [AUTHENTIC_LATE_CONTRIBUTIONS_DEC14](AUTHENTIC_LATE_CONTRIBUTIONS_DEC14.md) | Late contribution authentic dataset programme |
 | [AUTONOMOUS_REPAIR_AUDIT](AUTONOMOUS_REPAIR_AUDIT.md) | Autonomous Repair Audit |

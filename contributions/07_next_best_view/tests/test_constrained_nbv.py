@@ -37,12 +37,9 @@ def test_abstention_and_boundary():
 
 
 def test_invalid_input_rejected():
-    for c in (MOD.ViewCandidate("x", float('nan'), 1, 0, 1),
-              MOD.ViewCandidate("x", 1, 0, 0, 1),
-              MOD.ViewCandidate("x", 1, 1, -.1, 1),
-              MOD.ViewCandidate("x", 1, 1, 0, 2)):
+    for values in ((float('nan'), 1, 0, 1), (1, 0, 0, 1), (1, 1, -.1, 1), (1, 1, 0, 2)):
         with pytest.raises(ValueError):
-            select([c])
+            select([MOD.ViewCandidate("x", *values)])
     good = MOD.ViewCandidate("good", 1, 1, 0, 1)
     with pytest.raises(ValueError):
         select([good, good])

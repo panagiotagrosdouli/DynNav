@@ -99,6 +99,12 @@ if(BUILD_TESTING)
   ament_add_gtest(test_c01_ergo test/test_c01_ergo.cpp)
   target_include_directories(test_c01_ergo PRIVATE include)
 
+  ament_add_gtest(test_history_observation test/test_history_observation.cpp)
+  target_include_directories(test_history_observation PRIVATE include)
+  ament_add_gtest(test_planner_observations test/test_planner_observations.cpp)
+  target_link_libraries(test_planner_observations dynnav_global_planner)
+  ament_target_dependencies(test_planner_observations
+    rclcpp nav2_core nav2_costmap_2d geometry_msgs std_msgs)
   ament_add_gtest(test_plugin_load test/test_plugin_load.cpp)
   ament_target_dependencies(test_plugin_load nav2_core nav2_costmap_2d pluginlib rclcpp rclcpp_lifecycle)
   add_dependencies(test_plugin_load dynnav_global_planner)

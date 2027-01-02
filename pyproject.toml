@@ -72,6 +72,7 @@ line-length = 120
 target-version = ["py310"]
 
 [tool.ruff]
+extend-exclude = ["results/audits"]  # kept evidence, not code
 line-length = 120
 target-version = "py310"
 src = [

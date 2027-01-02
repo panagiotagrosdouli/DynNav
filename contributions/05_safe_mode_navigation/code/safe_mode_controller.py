@@ -145,7 +145,8 @@ class SafeModeController:
         invalid_risk = not math.isfinite(risk) or not 0.0 <= risk <= 1.0
         if invalid_risk:
             risk = 1.0  # explicit finite critical sentinel for telemetry
-        if self.cooldown_remaining > 0:
+        cooling_down = self.cooldown_remaining > 0  # a cooldown of N blocks N whole updates
+        if cooling_down:
             self.cooldown_remaining -= 1
 
         if invalid_risk or risk >= self.cfg.critical_threshold:
@@ -157,7 +158,7 @@ class SafeModeController:
 
         elif self.state == SafeModeState.NORMAL:
             self.recovery_counter = 0
-            if risk >= self.cfg.risk_on_threshold and self.cooldown_remaining == 0:
+            if risk >= self.cfg.risk_on_threshold and not cooling_down:
                 self.activation_counter += 1
             else:
                 self.activation_counter = 0

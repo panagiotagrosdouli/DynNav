@@ -157,4 +157,6 @@ def test_causes_follow_the_event_and_are_withheld_without_measurements(explainer
     assert report({"localization_error": -5.0}).root_causes[0][0] == "localization_error"
     unmeasured = explainer.explain(FailureEvent(FailureType.COLLISION, 0.0, (0.0, 0.0), (0.1, 0.0)))
     assert unmeasured.root_causes == []
-    assert unmeasured.confidence < report({"map_accuracy": 5.0}).confidence
+    assert unmeasured.to_dict()["causal_attribution_status"] == "no_measured_evidence"
+    assert report({"map_accuracy": 5.0}).to_dict()["causal_attribution_status"] == "ranked_from_measurements"
+    assert report({"map_accuracy": 5.0}).confidence == 0.0  # there is no calibrated confidence

@@ -94,6 +94,13 @@ class TopologicalSemanticMap:
                  centroid_xy: tuple[float, float],
                  embedding: np.ndarray | None = None,
                  **props) -> int:
+        centroid = np.asarray(centroid_xy, dtype=float)
+        if not label or centroid.shape != (2,) or not np.all(np.isfinite(centroid)):
+            raise ValueError("node label must be nonempty and centroid must be a finite 2D point")
+        if embedding is not None:
+            embedding = np.asarray(embedding, dtype=float).reshape(-1)
+            if embedding.size == 0 or not np.all(np.isfinite(embedding)):
+                raise ValueError("embedding must be a nonempty finite vector")
         nid = self._next_id
         self._next_id += 1
         self.nodes[nid] = SemanticNode(nid, label, centroid_xy,
@@ -135,6 +142,11 @@ class TopologicalSemanticMap:
         Find top-k nodes whose embedding best matches a query.
         Returns list of (node_id, label, similarity).
         """
+        query_embedding = np.asarray(query_embedding, dtype=float).reshape(-1)
+        if top_k < 1:
+            raise ValueError("top_k must be positive")
+        if query_embedding.size == 0 or not np.all(np.isfinite(query_embedding)):
+            raise ValueError("query embedding must be a nonempty finite vector")
         scored = [
             (nid, node.label, node.similarity(query_embedding))
             for nid, node in self.nodes.items()

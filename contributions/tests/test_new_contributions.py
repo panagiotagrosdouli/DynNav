@@ -218,7 +218,7 @@ class TestFederatedNav:
 
     def test_dp_noise(self):
         from federated_nav import FederatedRobotClient, FedNavConfig, NavModel
-        cfg = FedNavConfig(dp_epsilon=1.0, local_epochs=1, input_dim=8, output_dim=2)
+        cfg = FedNavConfig(dp_epsilon=1.0, local_epochs=1, input_dim=8, output_dim=2, aggregation="uniform")
         client = FederatedRobotClient(0, NavModel.random_init(8, 2), cfg)
         client.collect_experience(5)
         params = client.local_train()

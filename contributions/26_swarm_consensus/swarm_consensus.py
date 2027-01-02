@@ -1,21 +1,12 @@
 """
 Contribution 26: Swarm Consensus Navigation
 ============================================
-N robots reach a fault-tolerant consensus on the best navigation plan
-through a distributed Byzantine-fault-tolerant (BFT) agreement protocol.
+Robots send their plans and costs to one coordinator. It drops costs far from
+the median and picks one of the remaining plans. This runs in one process: there
+is no agreement protocol between robots, and no Byzantine-fault-tolerance proof.
 
-Each robot independently computes a local plan and broadcasts its
-risk-weighted cost estimate. The swarm then uses a weighted median
-consensus (robust to Byzantine agents) to select the global plan.
-
-Extensions:
-    - Raft-based leader election for coordinator
-    - Gossip protocol for scalable plan propagation
-    - Disagreement detection (builds on Contribution 09 multi-robot)
-
-Research Question (RQ-Swarm): Does BFT swarm consensus improve
-navigation robustness in the presence of compromised/faulty robots
-compared to naive majority voting?
+Research Question (RQ-Swarm): Does this choice still work when some robots
+report wrong costs, stay silent or lose messages?
 
 References:
     Lamport et al. (1982) "Byzantine Generals Problem"

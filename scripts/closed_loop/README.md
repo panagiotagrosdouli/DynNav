@@ -18,7 +18,7 @@ The first C12 run trains its predictor once (about ten minutes on a processor) a
 
 | File | What it does |
 |---|---|
-| [`sim.py`](sim.py) | A small arena with the fleet's own robot models. Gazebo advances only when asked, so a busy computer cannot change a result |
+| [`sim.py`](sim.py) | A small arena with the fleet's own robot models. Gazebo advances only when asked, so a busy computer does not change the timing. Repeated drives still differ a little |
 | [`missions.py`](missions.py) | One function for each robot. Its text names the job, the plain alternative and what is simulated in software |
 | [`run.py`](run.py) | Runs the trials, each in its own process, and keeps every one |
 | [`protocol.yaml`](protocol.yaml) | Scenes, test and rules, committed before the final drives |

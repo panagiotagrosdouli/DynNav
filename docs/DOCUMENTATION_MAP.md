@@ -134,6 +134,20 @@
 - [`docs/agents/AGENT_11_ORCHESTRATION_STATE.md`](../docs/agents/AGENT_11_ORCHESTRATION_STATE.md) — Experiment documentation; maturity: **Implemented**
 - [`docs/agents/AGENT_11_STATE.md`](../docs/agents/AGENT_11_STATE.md) — Contribution guidance; maturity: **Implemented**
 - [`docs/archive/Abstract_and_Contributions.md`](../docs/archive/Abstract_and_Contributions.md) — Contribution guidance; maturity: **Experimental**
+- [`docs/archive/audits_2026-11-09/C00_CORE_RESEARCH_AUDIT.md`](../docs/archive/audits_2026-11-09/C00_CORE_RESEARCH_AUDIT.md) — Audit report; maturity: **Implemented**
+- [`docs/archive/audits_2026-11-09/C01_C26_EXECUTION_MATRIX.md`](../docs/archive/audits_2026-11-09/C01_C26_EXECUTION_MATRIX.md) — Audit report; maturity: **Documentation Concept**
+- [`docs/archive/audits_2026-11-09/C27_RECOVERABILITY_THEORY_REVIEW.md`](../docs/archive/audits_2026-11-09/C27_RECOVERABILITY_THEORY_REVIEW.md) — Directory or subsystem overview; maturity: **Unclassified**
+- [`docs/archive/audits_2026-11-09/CONTRIBUTION_DEPENDENCY_REVIEW.md`](../docs/archive/audits_2026-11-09/CONTRIBUTION_DEPENDENCY_REVIEW.md) — Contribution guidance; maturity: **Experimental**
+- [`docs/archive/audits_2026-11-09/CONTRIBUTION_FOLLOWUP_REPAIRS.md`](../docs/archive/audits_2026-11-09/CONTRIBUTION_FOLLOWUP_REPAIRS.md) — Contribution guidance; maturity: **Unclassified**
+- [`docs/archive/audits_2026-11-09/CONTRIBUTION_INTEGRATION_REPORT.md`](../docs/archive/audits_2026-11-09/CONTRIBUTION_INTEGRATION_REPORT.md) — Contribution guidance; maturity: **Unclassified**
+- [`docs/archive/audits_2026-11-09/CONTRIBUTION_PUBLICATION_READINESS.md`](../docs/archive/audits_2026-11-09/CONTRIBUTION_PUBLICATION_READINESS.md) — Contribution guidance; maturity: **Documentation Concept**
+- [`docs/archive/audits_2026-11-09/CONTRIBUTION_STATISTICAL_ANALYSIS.md`](../docs/archive/audits_2026-11-09/CONTRIBUTION_STATISTICAL_ANALYSIS.md) — Contribution guidance; maturity: **Unclassified**
+- [`docs/archive/audits_2026-11-09/CONTRIBUTION_WEBSITE_INTEGRATION.md`](../docs/archive/audits_2026-11-09/CONTRIBUTION_WEBSITE_INTEGRATION.md) — Contribution guidance; maturity: **Unclassified**
+- [`docs/archive/audits_2026-11-09/CONTRIBUTIONS_FULL_AUDIT.md`](../docs/archive/audits_2026-11-09/CONTRIBUTIONS_FULL_AUDIT.md) — Contribution guidance; maturity: **Unclassified**
+- [`docs/archive/audits_2026-11-09/EXPERIMENT_REPRODUCIBILITY_REPORT.md`](../docs/archive/audits_2026-11-09/EXPERIMENT_REPRODUCIBILITY_REPORT.md) — Contribution guidance; maturity: **Unclassified**
+- [`docs/archive/audits_2026-11-09/FINAL_CONTRIBUTIONS_REPORT.md`](../docs/archive/audits_2026-11-09/FINAL_CONTRIBUTIONS_REPORT.md) — Contribution guidance; maturity: **Unclassified**
+- [`docs/archive/audits_2026-11-09/REAL_DATA_EVIDENCE_MATRIX.md`](../docs/archive/audits_2026-11-09/REAL_DATA_EVIDENCE_MATRIX.md) — Contribution guidance; maturity: **Unclassified**
+- [`docs/archive/audits_2026-11-09/ROS2_GAZEBO_CONTRIBUTION_VALIDATION.md`](../docs/archive/audits_2026-11-09/ROS2_GAZEBO_CONTRIBUTION_VALIDATION.md) — Contribution guidance; maturity: **Unclassified**
 - [`docs/archive/AUTHENTIC_DATASET_ACQUISITION_CATALOG.md`](../docs/archive/AUTHENTIC_DATASET_ACQUISITION_CATALOG.md) — Technical documentation; maturity: **Unclassified**
 - [`docs/archive/AUTHENTIC_LATE_CONTRIBUTIONS_DEC14.md`](../docs/archive/AUTHENTIC_LATE_CONTRIBUTIONS_DEC14.md) — Contribution guidance; maturity: **Unclassified**
 - [`docs/archive/AUTONOMOUS_REPAIR_AUDIT.md`](../docs/archive/AUTONOMOUS_REPAIR_AUDIT.md) — Reproducibility report; maturity: **Experimental**
@@ -356,6 +370,9 @@
 - [`research_experiments/interaction/README.md`](../research_experiments/interaction/README.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`research_experiments/replicated/README.md`](../research_experiments/replicated/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`research_experiments/trust_aware_cvar/README.md`](../research_experiments/trust_aware_cvar/README.md) — Experiment documentation; maturity: **Experimental**
+- [`results/audits/2026-11-12/README.md`](../results/audits/2026-11-12/README.md) — Contribution guidance; maturity: **Unclassified**
+- [`results/contribution_suite/2026-11-09/README.md`](../results/contribution_suite/2026-11-09/README.md) — Contribution guidance; maturity: **Unclassified**
+- [`results/contribution_suite/2027-01-02/README.md`](../results/contribution_suite/2027-01-02/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`results/README.md`](../results/README.md) — Reproducibility report; maturity: **Experimental**
 - [`results/robot_odometry/README.md`](../results/robot_odometry/README.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`results/ros2_gazebo/README.md`](../results/ros2_gazebo/README.md) — Directory or subsystem overview; maturity: **Unclassified**
@@ -537,6 +554,18 @@
 - `docs/agents/AGENT_10_STATE.md`
 - `docs/agents/AGENT_11_ORCHESTRATION_STATE.md`
 - `docs/agents/AGENT_11_STATE.md`
+- `docs/archive/audits_2026-11-09/C00_CORE_RESEARCH_AUDIT.md`
+- `docs/archive/audits_2026-11-09/C01_C26_EXECUTION_MATRIX.md`
+- `docs/archive/audits_2026-11-09/C27_RECOVERABILITY_THEORY_REVIEW.md`
+- `docs/archive/audits_2026-11-09/CONTRIBUTIONS_FULL_AUDIT.md`
+- `docs/archive/audits_2026-11-09/CONTRIBUTION_DEPENDENCY_REVIEW.md`
+- `docs/archive/audits_2026-11-09/CONTRIBUTION_INTEGRATION_REPORT.md`
+- `docs/archive/audits_2026-11-09/CONTRIBUTION_PUBLICATION_READINESS.md`
+- `docs/archive/audits_2026-11-09/CONTRIBUTION_STATISTICAL_ANALYSIS.md`
+- `docs/archive/audits_2026-11-09/CONTRIBUTION_WEBSITE_INTEGRATION.md`
+- `docs/archive/audits_2026-11-09/EXPERIMENT_REPRODUCIBILITY_REPORT.md`
+- `docs/archive/audits_2026-11-09/REAL_DATA_EVIDENCE_MATRIX.md`
+- `docs/archive/audits_2026-11-09/ROS2_GAZEBO_CONTRIBUTION_VALIDATION.md`
 - `docs/audits/ALL_CONTRIBUTIONS_INTEGRATION_2026-12-16.md`
 - `docs/audits/C03_C04_RECORDED_OBSERVATION_BOUNDS_2026-12-16.md`
 - `docs/audits/C03_CONTROLLER_PATH_2026-12-16.md`
@@ -603,7 +632,16 @@
 - `paper/dynnav_r/SUBMISSION_READINESS.md`
 - `paper/future_work.md`
 - `research_experiments/trust_aware_cvar/paper/paper.md`
+- `results/audits/2026-11-12/README.md`
+- `results/audits/2026-11-12/c01/summary.md`
+- `results/audits/2026-11-12/c02-c26-with-torch/summary.md`
+- `results/audits/2026-11-12/contributions/summary.md`
 - `results/benchmarks/summary.md`
+- `results/contribution_suite/2026-11-09/README.md`
+- `results/contribution_suite/2026-11-09/c26/summary.md`
+- `results/contribution_suite/2026-11-09/first_eleven/summary.md`
+- `results/contribution_suite/2026-11-09/full/summary.md`
+- `results/contribution_suite/2027-01-02/README.md`
 - `results/fragile_commitment_v2/MANIFEST.md`
 - `results/ros2_gazebo/dynamic_run_31488640894/RUN.md`
 - `results/ros2_gazebo/static_run_31488640827/RUN.md`
@@ -619,5 +657,6 @@
 - `ros2_ws/src/dynnav_nav2/docs/OCCUPANCY_GRID_CONVERSION.md`
 - `ros2_ws/src/dynnav_nav2/docs/PLANNING_REQUEST_INTERFACE.md`
 - `ros2_ws/src/dynnav_nav2_benchmark/ACTION_TRIGGER_PROTOCOL.md`
+- `ros2_ws/src/dynnav_nav2_cpp/OBSERVATION_CONTRACT_V1.md`
 - `website/out/results/real_data/LICENSE.md`
 - `website/public/results/real_data/LICENSE.md`
