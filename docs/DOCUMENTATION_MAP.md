@@ -79,7 +79,7 @@
 - [`contributions/18_formal_safety_shields/robot/README.md`](../contributions/18_formal_safety_shields/robot/README.md) — Directory or subsystem overview; maturity: **Unclassified**
 - [`contributions/19_llm_mission_planner/README.md`](../contributions/19_llm_mission_planner/README.md) — Contribution guidance; maturity: **Experimental**
 - [`contributions/19_llm_mission_planner/README_GR.md`](../contributions/19_llm_mission_planner/README_GR.md) — Experiment documentation; maturity: **Unclassified**
-- [`contributions/19_llm_mission_planner/robot/README.md`](../contributions/19_llm_mission_planner/robot/README.md) — Directory or subsystem overview; maturity: **Unclassified**
+- [`contributions/19_llm_mission_planner/robot/README.md`](../contributions/19_llm_mission_planner/robot/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`contributions/20_multimodal_failure_explainer/README.md`](../contributions/20_multimodal_failure_explainer/README.md) — Contribution guidance; maturity: **Experimental**
 - [`contributions/20_multimodal_failure_explainer/README_GR.md`](../contributions/20_multimodal_failure_explainer/README_GR.md) — Experiment documentation; maturity: **Unclassified**
 - [`contributions/20_multimodal_failure_explainer/robot/README.md`](../contributions/20_multimodal_failure_explainer/robot/README.md) — Directory or subsystem overview; maturity: **Unclassified**
@@ -372,6 +372,7 @@
 - [`research_experiments/trust_aware_cvar/README.md`](../research_experiments/trust_aware_cvar/README.md) — Experiment documentation; maturity: **Experimental**
 - [`results/audits/2026-11-12/README.md`](../results/audits/2026-11-12/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`results/closed_loop_second/README.md`](../results/closed_loop_second/README.md) — Contribution guidance; maturity: **Unclassified**
+- [`results/closed_loop_strong/README.md`](../results/closed_loop_strong/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`results/contribution_suite/2026-11-09/README.md`](../results/contribution_suite/2026-11-09/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`results/contribution_suite/2027-01-02/README.md`](../results/contribution_suite/2027-01-02/README.md) — Contribution guidance; maturity: **Unclassified**
 - [`results/README.md`](../results/README.md) — Reproducibility report; maturity: **Experimental**

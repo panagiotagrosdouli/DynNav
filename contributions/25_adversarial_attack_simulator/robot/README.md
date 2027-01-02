@@ -6,6 +6,7 @@
 
 - **ROS 2 mission:** the robot stands still while C25 works on its live sensor data. Finished in [10 of 10 repetitions](../../../results/mission_repeats/RESULTS.md).
 - **Drive of its own:** the robot must stop before a box that an attacker hides. C25 decides: when to distrust the lidar. Done in 20 of 20 scenes; the plain alternative (believes every scan) in 5. [All robots](../../../results/closed_loop/RESULTS.md) · [run it](../../../scripts/closed_loop/README.md)
+- **Against a stronger simple method** (alarm when a scan loses 3% of its returns): 50 of 50 new scenes, the simple method 50. No advantage in finishing the job was shown. [Third series](../../../results/closed_loop_strong/README.md)
 
 Simulation only; no physical robot.
 

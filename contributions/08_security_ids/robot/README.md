@@ -9,6 +9,7 @@
 
 - **ROS 2 mission:** the robot stands still while C08 checks live scans. Finished in [10 of 10 repetitions](../../../results/mission_repeats/RESULTS.md).
 - **Drive of its own:** the robot must drive a corridor while odometry is attacked. C08 decides: when to stop trusting the wheels. Done in 20 of 20 scenes; the plain alternative (trusts the wheels) in 0. [All robots](../../../results/closed_loop/RESULTS.md) · [run it](../../../scripts/closed_loop/README.md)
+- **Against a stronger simple method** (average difference of wheels and gyro over one second): 50 of 50 new scenes, the simple method 50. No advantage in finishing the job was shown. [Third series](../../../results/closed_loop_strong/README.md)
 
 Simulation only; no physical robot.
 

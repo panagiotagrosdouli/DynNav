@@ -7,6 +7,7 @@
 
 - **ROS 2 mission:** the robot stands still while C11 works on its live sensor data. Finished in [10 of 10 repetitions](../../../results/mission_repeats/RESULTS.md).
 - **Drive of its own:** the robot must go to the requested place. C11 decides: whether to accept a proposed goal. Done in 20 of 20 scenes; the plain alternative (accepts any confident answer) in 9. [All robots](../../../results/closed_loop/RESULTS.md) · [run it](../../../scripts/closed_loop/README.md)
+- **Against a stronger simple method** (the same answer must come twice): 50 of 50 new scenes, the simple method 48. No advantage in finishing the job was shown. [Third series](../../../results/closed_loop_strong/README.md)
 
 Simulation only; no physical robot.
 

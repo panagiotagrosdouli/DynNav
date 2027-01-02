@@ -1,5 +1,9 @@
 # Changes
 
+## 2027-01-02 · Twelve contributions against stronger simple methods
+
+- **Important for every claim:** in the first series "helps" meant better than a robot that ignores the problem. Against a simple method of a few lines, **eleven of the twelve are not shown to be better**. C19 is. C09 finishes equally often, but in about half the time. 1,200 drives, protocol committed first: `results/closed_loop_strong/README.md`.
+
 ## 2027-01-02 · Second series for C12 and C23
 
 - **Fixed:** the C23 map placed obstacles at negative coordinates one cell off. `occupied_cells()` follows the shape of each Gaussian and ignores single wrong readings.

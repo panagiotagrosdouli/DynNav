@@ -11,6 +11,7 @@
 
 - **ROS 2 mission:** two robots stand still while C09 forecasts their distance. Finished in [10 of 10 repetitions](../../../results/mission_repeats/RESULTS.md).
 - **Drive of its own:** the robot must four robots cross one room without touching. C09 decides: who goes first. Done in 20 of 20 scenes; the plain alternative (everybody takes the shortest route) in 2. [All robots](../../../results/closed_loop/RESULTS.md) · [run it](../../../scripts/closed_loop/README.md)
+- **Against a stronger simple method** (one robot crosses at a time): 50 of 50 new scenes, the simple method 50. No advantage in finishing the job was shown. [Third series](../../../results/closed_loop_strong/README.md)
 
 Simulation only; no physical robot.
 

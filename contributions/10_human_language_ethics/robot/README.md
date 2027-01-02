@@ -11,6 +11,7 @@
 
 - **ROS 2 mission:** the robot stands still while C10 judges the distance to a person-sized pillar. Finished in [10 of 10 repetitions](../../../results/mission_repeats/RESULTS.md).
 - **Drive of its own:** the robot must pass two people slowly enough. C10 decides: speed near people. Done in 20 of 20 scenes; the plain alternative (full speed) in 0. [All robots](../../../results/closed_loop/RESULTS.md) · [run it](../../../scripts/closed_loop/README.md)
+- **Against a stronger simple method** (a quarter of full speed within 1.6 m): 50 of 50 new scenes, the simple method 50. No advantage in finishing the job was shown. [Third series](../../../results/closed_loop_strong/README.md)
 
 Simulation only; no physical robot.
 

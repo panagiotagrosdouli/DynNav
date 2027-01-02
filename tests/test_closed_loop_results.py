@@ -59,3 +59,18 @@ def test_second_series_is_complete_and_its_table_follows_from_it(monkeypatch):
     assert {(r["id"], r["wrong"], r["seed"], r["arm"]) for r in rows} == wanted
     page = second["TRIALS"].with_name("RESULTS.md").read_text()
     assert page == second["results"](second["analyse"](rows), sum("error" in r for r in rows))
+
+
+def test_third_series_is_complete_and_its_table_follows_from_it(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts/closed_loop"))
+    strong = runpy.run_path(str(ROOT / "scripts/closed_loop/report_strong.py"))
+    low, high = map(int, yaml.safe_load((ROOT / "scripts/closed_loop/protocol_strong.yaml").read_text())["seeds"].split("-"))
+    rows = [json.loads(line) for line in strong["TRIALS"].read_text().splitlines()]
+    wanted = {(name, s, arm) for name in strong["METHODS"] for s in range(low, high + 1) for arm in ("simple", "own")}
+    assert len(rows) == len(wanted) == 1200
+    assert {(r["id"], r["seed"], r["arm"]) for r in rows} == wanted
+    table = strong["analyse"](rows)
+    assert {name for name, r in table.items() if r["verdict"] != "not shown"} == {"C19"}
+    assert {n: (r["simple"], r["own"]) for n, r in table.items()} == {n: v[1:] for n, v in report["STRONG"].items()}
+    page = strong["TRIALS"].with_name("RESULTS.md").read_text()
+    assert page == strong["results"](table, sum("error" in r for r in rows))
